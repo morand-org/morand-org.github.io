@@ -151,6 +151,17 @@
     majIndices();
   }));
 
+  /* ---------- Fiche du pays (après la réponse) ---------- */
+  const habitants = (n, an) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("fr-CA", { maximumFractionDigits: n >= 1e8 ? 0 : 1 })} millions`
+    : n >= 1e4 ? `${Math.round(n / 1e3).toLocaleString("fr-CA")} 000` : n.toLocaleString("fr-CA")) + ` (${an})`;
+  function ficheePays(p) {
+    const i = p.infos || {}, dl = $("#cp-fiche");
+    const lignes = [["Population", i.population ? habitants(i.population, i.annee) : ""], ["Langues", i.langues], ["Religion", i.religion],
+      ["Indépendance", i.independance], ["Reconnu pour", i.reconnu]].filter(([, v]) => v);
+    dl.innerHTML = lignes.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    dl.hidden = lignes.length < 2;
+  }
+
   /* ---------- Réponse ---------- */
   $("#cp-form").addEventListener("submit", e => {
     e.preventDefault(); if (!partie || partie.repondu) return;
@@ -177,6 +188,7 @@
     $("#cp-bonne").innerHTML = `${esc(p.pays)} : <b>${esc(bonne)}</b>`;
     $("#cp-note").textContent = p.note; $("#cp-note").hidden = !p.note;
     $("#cp-fait").textContent = p.fait;
+    ficheePays(p);
     $("#cp-retour").hidden = false;
     majEtat(); majIndices();
     if (partie.mode === "serie" && !j.ok) { $("#cp-suivante").textContent = "Voir le résultat"; $("#cp-suivante").focus(); return; }
