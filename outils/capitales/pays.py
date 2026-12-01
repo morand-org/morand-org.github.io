@@ -285,7 +285,13 @@ if __name__ == "__main__":
     for n, l in VILLES.items():
         for v in l: assert v not in toutes, (n, v, "est une capitale acceptée")
     sans = [n for n in noms if not VILLES.get(n)]; print("pays sans grande ville autre que la capitale :", ", ".join(sans))
-    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": m, "fait": f} for n, c, r, a, note, m, f in P]
+    # Fiche du pays après la réponse : population (Banque mondiale) + langues, religion, indépendance, « reconnu pour » (infos.json).
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "infos.json"), encoding="utf8") as fh: INFOS = json.load(fh)
+    def infos(n):
+        i = dict(INFOS.get(n, {})); a_n = INFOS["_population"].get(n)
+        if a_n: i["population"], i["annee"] = a_n[1], a_n[0]
+        return i
+    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": m, "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
     racine = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
     with open(os.path.join(racine, "capitales/pays.json"), "w", encoding="utf8") as fh:
         json.dump(sorted(sortie, key=lambda x: x["pays"]), fh, ensure_ascii=False, indent=0)
