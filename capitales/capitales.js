@@ -1,13 +1,14 @@
 /* Morand : quiz des capitales du monde (page cachée). Trois modes : pratique libre, contre-la-montre, série sans faute.
    Réponse en choix multiples ou tapée. Indices à la demande : deux mauvais choix retirés (choix multiples) ou première lettre
-   (réponse tapée), truc mnémotechnique, fait connu ; trois de chaque sorte par partie (illimités en pratique libre). Données : /capitales/pays.json (produit par outils/capitales/pays.py). */
+   (réponse tapée), truc mnémotechnique ; trois de chaque sorte par partie (illimités en pratique libre). Le fait connu
+   s'affiche après la réponse. Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py). */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const MODES = { libre: "Pratique libre", chrono: "Contre-la-montre", serie: "Série sans faute" };
-  const SORTES = { moitie: "Retirer 2 choix", lettre: "Première lettre", memo: "Truc mnémotechnique", fait: "Fait connu" };
+  const SORTES = { moitie: "Retirer 2 choix", lettre: "Première lettre", memo: "Truc mnémotechnique" };
   const JETONS = 3;   // indices de chaque sorte par partie (contre-la-montre, série sans faute)
 
   /* ---------- Records (stockage local, facultatif) ---------- */
@@ -61,7 +62,7 @@
     if (!PAYS.length) return;
     const r = reglage(), liste = PAYS.filter(p => !r.continent || p.continent === r.continent);
     partie = { mode, duree, reglage: r, liste, paquet: melanger(liste), i: -1, bonnes: 0, repondues: 0, serie: 0, erreurs: [],
-      jetons: { moitie: JETONS, lettre: JETONS, memo: JETONS, fait: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false };
+      jetons: { moitie: JETONS, lettre: JETONS, memo: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false };
     $("#cp-accueil").hidden = true; $("#cp-fin").hidden = true; $("#cp-partie").hidden = false;
     $("#cp-choix").hidden = r.reponse !== "choix"; $("#cp-form").hidden = r.reponse !== "tape";
     $("#cp-chrono").hidden = mode !== "chrono";
@@ -109,7 +110,8 @@
     let leurres = villes.concat(prendre(PAYS.filter(x => x.continent === p.continent)));
     if (leurres.length < 3) leurres = leurres.concat(prendre(PAYS).filter(c => !leurres.includes(c)));
     const options = melanger([p.capitales[0], ...leurres.slice(0, 3)]);
-    $("#cp-choix").innerHTML = options.map((c, k) => `<button type="button" class="cp-option" data-c="${esc(c)}"><span class="cp-touche" aria-hidden="true">${k + 1}</span>${esc(c)}</button>`).join("");
+    const ou = c => c === p.capitales[0] ? p.pays : (PAYS.find(x => x.capitales[0] === c) || PAYS.find(x => (x.villes || []).includes(c)) || {}).pays || "";
+    $("#cp-choix").innerHTML = options.map((c, k) => `<button type="button" class="cp-option" data-c="${esc(c)}" data-pays="${esc(ou(c))}"><span class="cp-touche" aria-hidden="true">${k + 1}</span><span class="cp-option-nom">${esc(c)}</span></button>`).join("");
     $$("#cp-choix .cp-option").forEach(b => b.addEventListener("click", () => repondre(b.dataset.c, b)));
   }
 
@@ -125,7 +127,7 @@
   }
   function texteIndice(p, s) {
     if (s === "lettre") { const c = p.capitales[0], lettres = c.replace(/[^\p{L}]/gu, "").length; return `${p.capitales.length > 1 ? "Une des réponses commence" : "Commence"} par « ${c[0].toUpperCase()} » (${lettres} lettres).`; }
-    return masquer(p, s === "memo" ? p.memo : p.fait);
+    return masquer(p, p.memo);
   }
   // Avant la réponse, le nom de la capitale est caché dans le truc et le fait (« Chypre : …, la ville coupée en deux »).
   function masquer(p, t) {
@@ -165,6 +167,8 @@
     // Retour visuel.
     if (partie.reglage.reponse === "choix") $$("#cp-choix .cp-option").forEach(b => {
       b.disabled = true; if (formes(p).includes(normaliser(b.dataset.c))) b.classList.add("cp-bon"); else if (b === bouton) b.classList.add("cp-faux");
+      // Mauvais choix : on dit de quel pays c'est (capitale d'un autre pays, ou grande ville du même pays).
+      if (!b.classList.contains("cp-bon") && b.dataset.pays) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend", ` <span class="cp-option-pays">(${esc(b.dataset.pays)})</span>`);
     });
     else { $("#cp-q").disabled = true; $("#cp-valider").disabled = true; $("#cp-passer").disabled = true; }
     const bonne = p.capitales.length > 1 ? p.capitales.join(", ") : p.capitales[0];
