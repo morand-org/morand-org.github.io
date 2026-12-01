@@ -285,13 +285,24 @@ if __name__ == "__main__":
     for n, l in VILLES.items():
         for v in l: assert v not in toutes, (n, v, "est une capitale acceptée")
     sans = [n for n in noms if not VILLES.get(n)]; print("pays sans grande ville autre que la capitale :", ", ".join(sans))
-    # Fiche du pays après la réponse : population (Banque mondiale) + langues, religion, indépendance, « reconnu pour » (infos.json).
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "infos.json"), encoding="utf8") as fh: INFOS = json.load(fh)
+    # Truc mnémotechnique et fiche du pays (après la réponse) : fiches/<continent>.py (truc, langues, religion, indépendance,
+    # reconnu pour) + population de la Banque mondiale (infos.json, clé « _population »).
+    import importlib.util, glob
+    ici = os.path.dirname(os.path.abspath(__file__))
+    FICHES = {}
+    for chemin in sorted(glob.glob(os.path.join(ici, "fiches", "*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(chemin)[:-3], chemin)
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        for n, v in mod.D.items(): assert n not in FICHES, ("fiche en double", n); FICHES[n] = v
+    manque = set(noms) - set(FICHES); assert not manque, ("fiches manquantes", manque)
+    inconnus = set(FICHES) - set(noms); assert not inconnus, ("fiches inconnues", inconnus)
+    with open(os.path.join(ici, "infos.json"), encoding="utf8") as fh: POP = json.load(fh)["_population"]
     def infos(n):
-        i = dict(INFOS.get(n, {})); a_n = INFOS["_population"].get(n)
-        if a_n: i["population"], i["annee"] = a_n[1], a_n[0]
+        _, lang, rel, ind, rec = FICHES[n]
+        i = {"langues": lang, "religion": rel, "independance": ind, "reconnu": rec}
+        if n in POP: i["annee"], i["population"] = POP[n]
         return i
-    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": m, "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
+    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
     racine = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
     with open(os.path.join(racine, "capitales/pays.json"), "w", encoding="utf8") as fh:
         json.dump(sorted(sortie, key=lambda x: x["pays"]), fh, ensure_ascii=False, indent=0)

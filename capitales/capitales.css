@@ -78,7 +78,7 @@ button.cp-mode:hover, button.cp-mode:focus-visible { background: var(--jaune-fon
 .cp-fiche { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; margin: 12px auto 0; border: 1px solid var(--filet); border-radius: 12px; overflow: hidden; text-align: left; background: var(--carte); }
 .cp-fiche div { padding: 9px 14px; border-bottom: 1px solid var(--filet); }
 .cp-fiche div:nth-child(odd) { border-right: 1px solid var(--filet); }
-.cp-fiche div:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; background: color-mix(in srgb, var(--or) 9%, transparent); }
+.cp-fiche div:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
 .cp-fiche div:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--filet); }
 .cp-fiche dt { margin: 0 0 2px; font: 600 0.66rem/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--or-texte); }
 .cp-fiche dd { margin: 0; font: 400 0.95rem/1.4 var(--serif); color: var(--encre); }
