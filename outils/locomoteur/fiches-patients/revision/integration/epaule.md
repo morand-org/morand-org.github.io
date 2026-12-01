@@ -108,6 +108,7 @@ Règles : on garde ce qui rend la fiche plus juste ou plus sûre (signes d'alarm
 - **retenu** (urgence ; signes : classement retenu) : « une seule puce » → « Douleur à l'épaule accompagnée de douleur dans la poitrine, d'essoufflement ou de malaise : appelez le 911. » — séparer l'appel au 911 de la visite à l'urgence ; choix de rédaction, sans référence
 - **retenu** (urgence ; puce séparée (mise en forme)) : Épaule rouge, chaude et enflée avec fièvre.
 - **retenu** (exercice 4 : position_de_depart ; cohérence) : « mains à plat un peu plus écartées que les épaules » → « mains à plat à la largeur des épaules » — contradiction interne : la fiche conseille une prise moins large, et une prise plus étroite réduit la compression de l'articulation ; Noteboom et coll., Front P
+- **retenu** (regle_de_douleur ; retouche manuelle) : «  » → « "Si c'est de l'arthrose : pendant et après les exercices, une douleur jusqu'à 3 sur 10 est acceptable. Elle doit être revenue à son niveau habituel le lendemain. Si c'est une ostéolyse (le bout de la clavicule qui réagit »
 
 ## EPA-11 · Tendinopathie du long biceps
 

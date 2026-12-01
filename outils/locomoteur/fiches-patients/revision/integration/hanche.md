@@ -78,6 +78,7 @@ Règles : on garde ce qui rend la fiche plus juste ou plus sûre (signes d'alarm
 - **retenu** (regle_de_douleur ; règle de douleur (tri ensuite)) : « dans l'heure qui suit l'exercice » → « au plus tard le lendemain matin » — modèle de surveillance de la douleur ; un programme pour douleur pubienne exigeait une douleur inférieure à 3/10 pour progresser
 - **retenu** (regle_de_douleur ; règle de douleur (lendemain matin)) : « Pendant et après les exercices, une douleur jusqu'à 3 sur 10 est acceptable si elle est revenue à son niveau habituel le lendemain matin. » → « Pendant et après les exercices, une douleur jusqu'à 3 sur 10 est acceptable si elle revient à son niveau habituel au plus tard le lendemain matin. » — variante du lendemain
 - **retenu** (urgence ; signes : classement retenu) : « Fièvre, ou douleur qui s'aggrave malgré l'arrêt du sport » → « Fièvre ou frissons, ou douleur au pubis devenue très forte avec difficulté à marcher (infection à vérifier). » — infection de la symphyse : fièvre chez 74 % seulement, démarche douloureuse chez 59 % ; souvent confondue avec l'ostéite pubienne
+- **retenu** (regle_de_douleur ; retouche manuelle) : «  » → « "Aucune douleur au pubis n'est acceptable pendant ou après les exercices. Arrêtez l'exercice qui la donne. Une fatigue des muscles est normale. Le pubis ne doit pas être plus douloureux le lendemain matin. Avant de repre »
 
 ## HAN-10 · Pubalgie pariétale
 

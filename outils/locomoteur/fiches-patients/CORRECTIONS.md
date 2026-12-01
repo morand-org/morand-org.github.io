@@ -33,3 +33,26 @@ Faite après l'intégration de toutes les révisions d'OpenEvidence, puis les fi
 - Les PDF de la version 2 remplacent ceux de la version 1 **sous les mêmes noms de fichiers**, pour que les liens déjà donnés (résultats du calcul, listes, favoris) restent bons. Les listes et le lien du calcul affichent le titre médical et le sous-titre.
 - Pour republier après une correction : `node outils/locomoteur/fiches-patients/produire-fiches.mjs [région]`, puis `node outils/locomoteur/fiches-patients.mjs` (copie les PDF v2 et refait les listes).
 - La fiche du doigt à ressaut corrigée le 24 novembre est reprise dans la version 2 (mêmes dessins).
+
+## Stress osseux : aucune douleur à l'os pendant l'effort (1er décembre 2026)
+
+Demande du Dr Morand : pour les atteintes de stress osseux, aucune douleur n'est tolérée à l'effort, contrairement à la règle
+de 3 sur 10 des douleurs chroniques. Les 129 règles de douleur ont été vérifiées. Quatre fiches ont été corrigées (retouches dans
+`revision/decisions-revues.json` ; les paires de simplification qui visaient les anciennes règles ont été retirées) :
+
+- EPA-10, arthrose acromio-claviculaire ou ostéolyse distale de la clavicule : 3 sur 10 pour l'arthrose ; aucune douleur au bout de la clavicule pendant l'effort en cas d'ostéolyse.
+- CHE-05, syndrome de stress tibial médial : aucune douleur au tibia pendant la marche, la course ou les sauts ; marche rapide et petits sauts sans douleur avant de courir.
+- LOM-10, spondylolyse : les exercices ne doivent pas faire mal au dos.
+- HAN-09, ostéite pubienne : aucune douleur au pubis pendant ou après les exercices.
+
+Déjà conformes : poignet du gymnaste (MAI-08), ostéochondrite disséquante du capitulum (COU-08), apophysite de l'épicondyle médial
+(COU-03), apophysite de la crête iliaque (HAN-13). Conservées après vérification : apophysites d'Osgood-Schlatter, de
+Sinding-Larsen-Johansson, de Sever et d'Iselin (2 sur 10, sans boiter ; Rathleff et coll., Orthop J Sports Med 2020) ;
+avulsion apophysaire du bassin (aucune douleur au début, puis 3 sur 10, os indolore avant la course) ; sésamoïdite (3 sur 10 :
+pas de seuil dans les sources fiables, AAOS et Manuel MSD, qui demandent une reprise graduelle).
+
+Sources : revue de portée sur le retour à la course après une lésion de stress du tibia (Sports Medicine, 2024, marche sans
+douleur comme seul critère faisant consensus) ; protocoles de spondylolyse de Nationwide Children's (2024) et de Mass General
+(mouvements et gestes du sport sans douleur) ; Verrall et coll. (2001, lésion de stress de l'os du pubis) et Jardí et coll.
+(2014, progression quand les exercices se font sans douleur) ; StatPearls, ostéolyse distale de la clavicule (modifier ou
+éviter les activités douloureuses, dont le développé couché).
