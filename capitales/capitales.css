@@ -61,6 +61,7 @@ button.cp-mode:hover, button.cp-mode:focus-visible { background: var(--jaune-fon
 .cp-option.cp-bon { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); }
 .cp-option.cp-faux { border-color: var(--alerte); background: var(--alerte-fond); }
 .cp-option:disabled { cursor: default; }
+.cp-option-pays { font: 400 0.86rem var(--sans); color: var(--discret); }
 .cp-option.cp-retire { opacity: 0.35; text-decoration: line-through; text-decoration-color: var(--discret); }
 .cp-passer { min-height: 46px; }
 
