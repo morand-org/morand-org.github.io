@@ -611,6 +611,8 @@ function fichiers() {
   verifier("Capitales : 195 pays uniques, chacun avec capitale, truc et fait", pays.length === 195 && new Set(pays.map(p => p.pays)).size === 195 && pays.every(p => p.capitales.length && p.memo && p.fait && p.continent && Array.isArray(p.villes) && !p.villes.some(v => p.capitales.includes(v))));
   verifier("Capitales : chaque pays a un truc mnémotechnique et une fiche (population, langues, religion, indépendance, reconnu pour)",
     pays.every(p => p.memo && p.infos && p.infos.population > 0 && p.infos.langues && p.infos.religion && p.infos.independance && p.infos.reconnu));
+  verifier("Capitales : chaque illustration de truc existe (capitales/trucs/)",
+    pays.filter(p => p.image).length >= 5 && pays.filter(p => p.image).every(p => fs.existsSync(path.join(RACINE, p.image))));
   const carte = JSON.parse(lire("capitales/carte.json"));
   verifier("Capitales, carte : chaque pays a les coordonnées de toutes ses capitales acceptées, et presque tous un contour",
     pays.every(p => (carte.capitales[p.pays] || []).length === p.capitales.length && carte.capitales[p.pays].every(([n, la, lo]) => p.capitales.includes(n) && Math.abs(la) <= 90 && Math.abs(lo) <= 180))

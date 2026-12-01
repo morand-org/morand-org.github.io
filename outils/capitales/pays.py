@@ -302,7 +302,12 @@ if __name__ == "__main__":
         i = {"langues": lang, "religion": rel, "independance": ind, "reconnu": rec}
         if n in POP: i["annee"], i["population"] = POP[n]
         return i
-    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
+    # Illustration du truc (capitales/trucs/<pays sans accents>.webp), si elle existe.
+    import unicodedata, re as _re
+    def image(n):
+        slug = _re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode().lower()).strip("-")
+        return f"/capitales/trucs/{slug}.webp" if os.path.exists(os.path.join(ici, "../../capitales/trucs", slug + ".webp")) else ""
+    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "image": image(n), "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
     racine = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
     with open(os.path.join(racine, "capitales/pays.json"), "w", encoding="utf8") as fh:
         json.dump(sorted(sortie, key=lambda x: x["pays"]), fh, ensure_ascii=False, indent=0)

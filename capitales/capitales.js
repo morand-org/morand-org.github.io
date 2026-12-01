@@ -1,6 +1,7 @@
 /* Morand : quiz des capitales du monde (page cachée). Trois modes : pratique libre, contre-la-montre, série sans faute.
    Réponse en choix multiples ou tapée. Indices à la demande : deux mauvais choix retirés (choix multiples) ou première lettre
-   (réponse tapée), truc mnémotechnique ; trois de chaque sorte par partie (illimités en pratique libre). Le fait connu
+   (réponse tapée), truc mnémotechnique ; trois de chaque sorte par partie (illimités en pratique libre ; le truc l'est
+   toujours). Quand le pays a une illustration, l'indice montre l'image ; le texte du truc vient avec la réponse. Le fait connu
    s'affiche après la réponse. Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py). */
 (function () {
   "use strict";
@@ -116,13 +117,13 @@
   }
 
   /* ---------- Indices ---------- */
-  const illimite = () => partie.mode === "libre";
+  const illimite = s => partie.mode === "libre" || s === "memo";   // le truc mnémotechnique est toujours illimité
   function majIndices() {
     for (const s of Object.keys(SORTES)) {
-      const b = $(`[data-indice=${s}]`), deja = !!partie.revele[s], plus = illimite() || partie.jetons[s] > 0;
+      const b = $(`[data-indice=${s}]`), deja = !!partie.revele[s], plus = illimite(s) || partie.jetons[s] > 0;
       b.disabled = deja || !plus || partie.repondu;
       const n = partie.jetons[s];
-      $(`[data-reste=${s}]`).textContent = illimite() ? "" : n > 1 ? `· ${n} restants` : n === 1 ? "· 1 restant" : "· épuisé";
+      $(`[data-reste=${s}]`).textContent = illimite(s) ? "" : n > 1 ? `· ${n} restants` : n === 1 ? "· 1 restant" : "· épuisé";
     }
   }
   function texteIndice(p, s) {
@@ -139,7 +140,7 @@
   }
   $$("[data-indice]").forEach(b => b.addEventListener("click", () => {
     const s = b.dataset.indice; if (!partie || partie.repondu || partie.revele[s]) return;
-    if (!illimite()) { if (partie.jetons[s] <= 0) return; partie.jetons[s]--; }
+    if (!illimite(s)) { if (partie.jetons[s] <= 0) return; partie.jetons[s]--; }
     partie.revele[s] = true;
     if (s === "moitie") {   // retirer 2 des 3 mauvais choix, au hasard
       const bon = new Set(formes(partie.courant));
@@ -147,7 +148,10 @@
         .forEach(o => { o.disabled = true; o.classList.add("cp-retire"); o.setAttribute("aria-label", `${o.dataset.c} (retiré)`); });
       majIndices(); return;
     }
-    $("#cp-indices").insertAdjacentHTML("beforeend", `<li class="ml-indice"><b>${esc(SORTES[s])} :</b> ${esc(texteIndice(partie.courant, s))}</li>`);
+    const p = partie.courant;
+    if (s === "memo" && p.image)   // l'image d'abord ; le texte du truc viendra avec la réponse
+      $("#cp-indices").insertAdjacentHTML("beforeend", `<li class="ml-indice cp-indice-image"><b>${esc(SORTES[s])} :</b><img class="cp-truc-img" src="${esc(p.image)}" alt="Illustration du truc mnémotechnique ; le texte viendra avec la réponse" width="1200" height="805" decoding="async"></li>`);
+    else $("#cp-indices").insertAdjacentHTML("beforeend", `<li class="ml-indice"><b>${esc(SORTES[s])} :</b> ${esc(texteIndice(p, s))}</li>`);
     majIndices();
   }));
 
@@ -188,6 +192,9 @@
     $("#cp-bonne").innerHTML = `${esc(p.pays)} : <b>${esc(bonne)}</b>`;
     $("#cp-note").textContent = p.note; $("#cp-note").hidden = !p.note;
     $("#cp-fait").textContent = p.fait;
+    // Le truc complet (avec son illustration) vient avec la réponse.
+    $("#cp-truc").innerHTML = (p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="1200" height="805" decoding="async">` : "")
+      + `<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p>`;
     ficheePays(p);
     $("#cp-retour").hidden = false;
     majEtat(); majIndices();

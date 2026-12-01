@@ -15,7 +15,7 @@
   const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || { records: {} }; } catch (e) { return { records: {} }; } };
   const ecrire = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
 
-  let CARTE = null, PAYS = null, partie = null, vb = null, cadre = null, punaise = null;
+  let CARTE = null, PAYS = null, partie = null, vb = null, cadre = null, punaise = null, atlas = false;
   const svg = $("#cp-svg");
   if (!svg) return;
 
@@ -130,7 +130,10 @@
   function fin(e) {
     if (!pointeurs.has(e.pointerId)) return;
     pointeurs.delete(e.pointerId);
-    if (geste && !geste.bouge && pointeurs.size === 0 && e.type === "pointerup") { const c = versCarte(e.clientX, e.clientY); planter(c.x, c.y); }
+    if (geste && !geste.bouge && pointeurs.size === 0 && e.type === "pointerup") {
+      if (atlas) toucherAtlas(e.clientX, e.clientY);
+      else { const c = versCarte(e.clientX, e.clientY); planter(c.x, c.y); }
+    }
     if (pointeurs.size === 0) geste = null;
   }
   svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
@@ -146,6 +149,7 @@
     const cont = ($("#cp-continent") || {}).value || "";
     charger().then(() => {
       const liste = PAYS.filter(p => !cont || p.continent === cont);
+      quitterAtlas(false);
       partie = { continent: cont, indices: { pays: INDICES, or: INDICES }, paquet: melanger(liste).slice(0, Math.min(MANCHES, liste.length)), i: -1, total: 0, manches: [] };
       $("#cp-accueil").hidden = true; $("#cp-carte-fin").hidden = true; $("#cp-carte-jeu").hidden = false;
       document.body.classList.add("cp-en-jeu"); window.scrollTo(0, 0); hauteur();
@@ -257,4 +261,75 @@
   }
   $("#cp-carte-rejouer").addEventListener("click", () => partie && demarrer());
   $("#cp-carte-accueil").addEventListener("click", () => { document.body.classList.remove("cp-en-jeu"); $("#cp-carte-fin").hidden = true; $("#cp-carte-jeu").hidden = true; $("#cp-accueil").hidden = false; partie = null; recordTexte(); });
+
+  /* ---------- Atlas : la carte à explorer ; chaque pays (et chaque capitale) ouvre sa fiche ---------- */
+  const AIDE_JEU = $("#cp-carte-aide").textContent;
+  const habitants = (n, an) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("fr-CA", { maximumFractionDigits: n >= 1e8 ? 0 : 1 })} millions`
+    : n >= 1e4 ? `${Math.round(n / 1e3).toLocaleString("fr-CA")} 000` : n.toLocaleString("fr-CA")) + ` (${an})`;
+  $("#cp-atlas-ouvrir").addEventListener("click", ouvrirAtlas);
+  function ouvrirAtlas() {
+    charger().then(() => {
+      partie = null; atlas = true;
+      const sec = $("#cp-carte-jeu"); sec.classList.add("cp-mode-atlas");
+      $("#cp-accueil").hidden = true; $("#cp-carte-fin").hidden = true; sec.hidden = false;
+      $("#cp-carte-pays").textContent = "Atlas des capitales";
+      $("#cp-carte-etat").textContent = "195 pays";
+      $("#cp-carte-aide").textContent = "Touchez un pays ou un point (sa capitale) pour ouvrir sa fiche. Glissez pour vous déplacer, pincez ou utilisez + et − pour zoomer.";
+      const choix = $("#cp-atlas-choix");
+      if (choix.options.length < 2) choix.insertAdjacentHTML("beforeend", PAYS.map(p => `<option value="${esc(p.pays)}">${esc(p.pays)}</option>`).join(""));
+      // Un point par capitale : les petits pays (Vatican, îles du Pacifique) restent faciles à toucher.
+      const calque = $("#cp-calque"); calque.innerHTML = "";
+      $$(".cp-terre.cp-or, .cp-terre.cp-revele").forEach(e => e.classList.remove("cp-or", "cp-revele"));
+      for (const [pays, caps] of Object.entries(CARTE.capitales)) {
+        const [x, y] = versXY(caps[0][1], caps[0][2]);
+        calque.appendChild(el("circle", { class: "cp-point", cx: x, cy: y, "data-r": 3.2, r: 1, "data-trait": 1, "data-pays": pays }));
+      }
+      document.body.classList.add("cp-en-jeu"); window.scrollTo(0, 0); hauteur();
+      requestAnimationFrame(() => { toutVoir(); $("#cp-carte-pays").focus({ preventScroll: true }); });
+    }).catch(() => { $("#cp-carte-record").textContent = "La carte n'a pas pu être chargée. Rechargez la page."; });
+  }
+  function quitterAtlas(versAccueil) {
+    if (!atlas) return;
+    atlas = false; fermerFiche();
+    $("#cp-carte-jeu").classList.remove("cp-mode-atlas"); $("#cp-carte-aide").textContent = AIDE_JEU; $("#cp-calque").innerHTML = "";
+    if (versAccueil) { $("#cp-carte-jeu").hidden = true; $("#cp-accueil").hidden = false; document.body.classList.remove("cp-en-jeu"); }
+  }
+  $("#cp-atlas-quitter").addEventListener("click", () => quitterAtlas(true));
+  function toucherAtlas(cx, cy) {
+    const cible = document.elementFromPoint(cx, cy), n = cible && cible.closest("[data-pays]");
+    if (n) ouvrirFiche(n.dataset.pays); else fermerFiche();
+  }
+  $("#cp-atlas-choix").addEventListener("change", e => { if (e.target.value) ouvrirFiche(e.target.value); });
+  $("#cp-atlas-fermer").addEventListener("click", fermerFiche);
+  function fermerFiche() {
+    $("#cp-atlas-fiche").hidden = true;
+    $$(".cp-terre.cp-or").forEach(e => e.classList.remove("cp-or")); $$(".cp-point.cp-actif").forEach(e => e.classList.remove("cp-actif"));
+  }
+  function ouvrirFiche(nom) {
+    const p = PAYS.find(x => x.pays === nom); if (!p) return;
+    fermerFiche();
+    const t = $(`.cp-terre[data-pays="${CSS.escape(nom)}"]`), pt = $(`.cp-point[data-pays="${CSS.escape(nom)}"]`);
+    if (t) t.classList.add("cp-or"); if (pt) { pt.classList.add("cp-actif"); pt.parentNode.appendChild(pt); }
+    const i = p.infos || {}, caps = CARTE.capitales[nom] || [];
+    const lignes = [["Population", i.population ? habitants(i.population, i.annee) : ""], ["Langues", i.langues], ["Religion", i.religion],
+      ["Indépendance", i.independance], ["Reconnu pour", i.reconnu]].filter(([, v]) => v);
+    $("#cp-atlas-contenu").innerHTML = `<h3>${esc(nom)}</h3>`
+      + `<p class="cp-atlas-cap">${caps.length > 1 ? "Capitales" : "Capitale"} : <b>${caps.map(c => esc(c[0])).join("</b>, <b>")}</b></p>`
+      + (p.note ? `<p class="cp-note">${esc(p.note)}</p>` : "")
+      + `<div class="cp-truc">${p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="1200" height="805" decoding="async">` : ""}<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p></div>`
+      + `<dl class="cp-fiche">${lignes.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`
+      + (p.fait ? `<p class="cp-fait">${esc(p.fait)}</p>` : "");
+    $("#cp-atlas-choix").value = nom;
+    const fiche = $("#cp-atlas-fiche"); fiche.hidden = false; fiche.scrollTop = 0;
+    // Cadrer le pays dans la partie de la carte que la fiche ne cache pas (à gauche sur ordinateur, en haut sur téléphone).
+    let pts = caps.map(c => versXY(c[1], c[2]));
+    if (t) { const b = t.getBBox(); if (b.width < CARTE.largeur / 2) pts = pts.concat([[b.x, b.y], [b.x + b.width, b.y + b.height]]); }
+    const r = svg.getBoundingClientRect(), f = fiche.getBoundingClientRect(), enBas = f.top - r.top > r.height * 0.2;
+    const fx = enBas ? 1 : Math.max(0.35, (f.left - r.left - 10) / r.width), fy = enBas ? Math.max(0.3, (f.top - r.top - 10) / r.height) : 1;
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), a = rapport();
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const w = Math.max((x1 - x0) / fx, (y1 - y0) / fy * a) * 1.5 + 60, h = w / a;
+    vb = { x: (x0 + x1) / 2 - w * fx / 2, y: (y0 + y1) / 2 - h * fy / 2, w, h }; appliquer();
+  }
+  document.addEventListener("keydown", e => { if (atlas && e.key === "Escape") fermerFiche(); });
 })();

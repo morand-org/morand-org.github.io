@@ -39,7 +39,7 @@
   <section class="cr-intro ml-intro">
     <figure class="cp-cadre"><picture><source srcset="/capitales/entete.webp" media="(prefers-reduced-motion: reduce)"><img class="cp-entete" src="/capitales/entete-anime.webp" alt="" width="640" height="360" decoding="async"></picture></figure>
     <h1>Capitales du monde</h1>
-    <p class="cr-devise">195 pays · quatre façons de jouer</p>
+    <p class="cr-devise">195 pays · quatre façons de jouer · un atlas</p>
     <p class="cr-lead">Trouvez la capitale de chaque pays. Besoin d'un coup de pouce ? Deux indices : retirer deux mauvais choix et un truc pour s'en souvenir. Un fait connu suit chaque réponse.</p>
   </section>
 
@@ -82,7 +82,13 @@
       <p class="cp-carte-go"><button type="button" class="lo-bouton" data-carte="jouer">Jouer</button></p>
       <p class="cp-record" id="cp-carte-record"></p>
     </div>
-    <p class="cp-regle">Indices : trois de chaque sorte par partie en contre-la-montre et en série sans faute ; à volonté en pratique libre. En réponse tapée, la première lettre remplace le retrait de deux choix.</p>
+    <div class="cp-mode cp-mode-large cp-mode-carte">
+      <p class="cp-mode-tag">Carte · pour apprendre</p>
+      <h3 class="cp-mode-titre">Atlas des capitales</h3>
+      <p class="cp-mode-desc">Explorez la carte : touchez un pays pour voir sa capitale, son truc mnémotechnique et sa fiche.</p>
+      <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cp-atlas-ouvrir">Explorer la carte</button></p>
+    </div>
+    <p class="cp-regle">Indices : trois de chaque sorte par partie en contre-la-montre et en série sans faute, à volonté en pratique libre ; le truc mnémotechnique est toujours à volonté. En réponse tapée, la première lettre remplace le retrait de deux choix.</p>
     <p class="ml-message" id="cp-chargement" role="status"></p>
   </section>
 
@@ -112,6 +118,7 @@
       <p class="cp-bonne" id="cp-bonne"></p>
       <p class="cp-note" id="cp-note"></p>
       <p class="cp-fait" id="cp-fait"></p>
+      <div class="cp-truc" id="cp-truc"></div>
       <dl class="cp-fiche" id="cp-fiche" hidden></dl>
       <p class="cp-suite"><button type="button" class="lo-bouton" id="cp-suivante">Question suivante</button></p>
     </div>
@@ -126,7 +133,8 @@
       <span class="cp-beta">Bêta</span>
     </div>
     <img class="cp-fleuron" src="/capitales/fleuron.svg" alt="" width="160" height="18">
-    <div class="cp-carte-indices" role="group" aria-label="Indices">
+    <p class="cp-atlas-outils cp-atlas-seul"><label for="cp-atlas-choix">Aller à</label> <select id="cp-atlas-choix"><option value="">Choisir un pays…</option></select></p>
+    <div class="cp-carte-indices cp-jeu-seul" role="group" aria-label="Indices">
       <button type="button" class="ml-btn-sec" id="cp-indice-pays">Nom du pays <span class="cp-reste" data-reste-carte="pays"></span></button>
       <button type="button" class="ml-btn-sec" id="cp-indice-or">Pays en or <span class="cp-reste" data-reste-carte="or"></span></button>
       <p class="cp-carte-indice" id="cp-carte-indice" aria-live="polite" hidden></p>
@@ -135,6 +143,10 @@
       <svg id="cp-svg" role="img" aria-label="Carte du monde : touchez pour planter l’épingle" xmlns="http://www.w3.org/2000/svg"></svg>
       <img class="cp-rose" src="/capitales/rose.svg" alt="" width="120" height="120">
       <p class="cp-zoom" role="group" aria-label="Zoom"><button type="button" id="cp-zoom-plus" aria-label="Zoomer">+</button><button type="button" id="cp-zoom-moins" aria-label="Dézoomer">−</button><button type="button" id="cp-zoom-tout" aria-label="Voir le monde entier">⤢</button></p>
+      <aside class="cp-atlas-fiche" id="cp-atlas-fiche" hidden aria-live="polite" aria-label="Fiche du pays">
+        <button type="button" class="cp-atlas-fermer" id="cp-atlas-fermer" aria-label="Fermer la fiche">×</button>
+        <div id="cp-atlas-contenu"></div>
+      </aside>
       <div class="cp-carte-retour" id="cp-carte-retour" hidden aria-live="polite">
         <p class="cp-verdict" id="cp-carte-verdict"></p>
         <p class="cp-bonne" id="cp-carte-bonne"></p>
@@ -144,9 +156,10 @@
     </div>
     <p class="cp-carte-aide" id="cp-carte-aide">Touchez la carte pour planter l'épingle. Glissez pour vous déplacer, pincez ou utilisez + et − pour zoomer.</p>
     <p class="cp-carte-actions">
-      <button type="button" class="ml-btn-sec" id="cp-carte-terminer">Terminer</button>
-      <button type="button" class="lo-bouton cp-bouton-rouge" id="cp-carte-valider" disabled>Valider mon épingle</button>
-      <button type="button" class="lo-bouton cp-bouton-rouge" id="cp-carte-suivant" hidden>Capitale suivante</button>
+      <button type="button" class="ml-btn-sec cp-jeu-seul" id="cp-carte-terminer">Terminer</button>
+      <button type="button" class="lo-bouton cp-bouton-rouge cp-atlas-seul" id="cp-atlas-quitter">Retour à l'accueil</button>
+      <button type="button" class="lo-bouton cp-bouton-rouge cp-jeu-seul" id="cp-carte-valider" disabled>Valider mon épingle</button>
+      <button type="button" class="lo-bouton cp-bouton-rouge cp-jeu-seul" id="cp-carte-suivant" hidden>Capitale suivante</button>
     </p>
   </section>
 
