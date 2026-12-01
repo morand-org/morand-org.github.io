@@ -316,7 +316,7 @@
     $("#cp-atlas-contenu").innerHTML = `<h3>${esc(nom)}</h3>`
       + `<p class="cp-atlas-cap">${caps.length > 1 ? "Capitales" : "Capitale"} : <b>${caps.map(c => esc(c[0])).join("</b>, <b>")}</b></p>`
       + (p.note ? `<p class="cp-note">${esc(p.note)}</p>` : "")
-      + `<div class="cp-truc">${p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="1200" height="805" decoding="async">` : ""}<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p></div>`
+      + `<div class="cp-truc">${p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : ""}<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p></div>`
       + `<dl class="cp-fiche">${lignes.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`
       + (p.fait ? `<p class="cp-fait">${esc(p.fait)}</p>` : "");
     $("#cp-atlas-choix").value = nom;
