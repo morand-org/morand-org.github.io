@@ -150,7 +150,7 @@
     }
     const p = partie.courant;
     if (s === "memo" && p.image)   // l'image d'abord ; le texte du truc viendra avec la réponse
-      $("#cp-indices").insertAdjacentHTML("beforeend", `<li class="ml-indice cp-indice-image"><b>${esc(SORTES[s])} :</b><img class="cp-truc-img" src="${esc(p.image)}" alt="Illustration du truc mnémotechnique ; le texte viendra avec la réponse" width="1200" height="805" decoding="async"></li>`);
+      $("#cp-indices").insertAdjacentHTML("beforeend", `<li class="ml-indice cp-indice-image"><b>${esc(SORTES[s])} :</b><img class="cp-truc-img" src="${esc(p.image)}" alt="Illustration du truc mnémotechnique ; le texte viendra avec la réponse" width="960" height="644" decoding="async"></li>`);
     else $("#cp-indices").insertAdjacentHTML("beforeend", `<li class="ml-indice"><b>${esc(SORTES[s])} :</b> ${esc(texteIndice(p, s))}</li>`);
     majIndices();
   }));
@@ -193,7 +193,7 @@
     $("#cp-note").textContent = p.note; $("#cp-note").hidden = !p.note;
     $("#cp-fait").textContent = p.fait;
     // Le truc complet (avec son illustration) vient avec la réponse.
-    $("#cp-truc").innerHTML = (p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="1200" height="805" decoding="async">` : "")
+    $("#cp-truc").innerHTML = (p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : "")
       + `<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p>`;
     ficheePays(p);
     $("#cp-retour").hidden = false;
