@@ -65,6 +65,7 @@
     partie = { mode, duree, reglage: r, liste, paquet: melanger(liste), i: -1, bonnes: 0, repondues: 0, serie: 0, erreurs: [],
       jetons: { moitie: JETONS, lettre: JETONS, memo: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false };
     $("#cp-accueil").hidden = true; $("#cp-fin").hidden = true; $("#cp-partie").hidden = false;
+    document.body.classList.add("cp-en-jeu");
     $("#cp-choix").hidden = r.reponse !== "choix"; $("#cp-form").hidden = r.reponse !== "tape";
     $("#cp-chrono").hidden = mode !== "chrono";
     $("[data-indice=lettre]").hidden = r.reponse === "choix";   // en choix multiples, la première lettre donnerait la réponse
@@ -95,8 +96,11 @@
     $("#cp-retour").hidden = true;
     majEtat(); majIndices();
     if (partie.reglage.reponse === "choix") proposerChoix(p);
-    else { const q = $("#cp-q"); q.value = ""; q.disabled = false; $("#cp-valider").disabled = false; $("#cp-passer").disabled = false; q.focus(); }
+    else { const q = $("#cp-q"); q.value = ""; q.disabled = false; $("#cp-valider").disabled = false; $("#cp-passer").disabled = false; q.focus({ preventScroll: true }); }
+    enHaut();
   }
+  // Chaque question commence au même endroit : le haut de la partie, juste sous l'en-tête du site.
+  function enHaut() { const s = $("#cp-partie"); window.scrollTo({ top: Math.max(0, s.getBoundingClientRect().top + window.scrollY - 8), behavior: "instant" }); }
   function majEtat() {
     const t = partie.mode === "libre" ? `${partie.bonnes} / ${partie.repondues} réussis`
       : partie.mode === "serie" ? `Série : ${partie.serie} · pays ${partie.i + 1} sur ${partie.paquet.length}` : `${partie.bonnes} bonne${partie.bonnes > 1 ? "s" : ""} réponse${partie.bonnes > 1 ? "s" : ""}`;
@@ -169,7 +173,7 @@
   /* ---------- Réponse ---------- */
   $("#cp-form").addEventListener("submit", e => {
     e.preventDefault(); if (!partie || partie.repondu) return;
-    if (!$("#cp-q").value.trim()) { $("#cp-q").focus(); return; }   // Entrée sur un champ vide : rien (« Passer » sert à passer)
+    if (!$("#cp-q").value.trim()) { $("#cp-q").focus({ preventScroll: true }); return; }   // Entrée sur un champ vide : rien (« Passer » sert à passer)
     repondre($("#cp-q").value);
   });
   $("#cp-passer").addEventListener("click", () => { if (partie && !partie.repondu) repondre(""); });
@@ -192,16 +196,16 @@
     $("#cp-bonne").innerHTML = `${esc(p.pays)} : <b>${esc(bonne)}</b>`;
     $("#cp-note").textContent = p.note; $("#cp-note").hidden = !p.note;
     $("#cp-fait").textContent = p.fait;
-    // Le truc complet (avec son illustration) vient avec la réponse.
-    $("#cp-truc").innerHTML = (p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : "")
+    // Le truc complet (avec son illustration) vient avec la réponse ; pas d'image en double si l'indice l'a déjà montrée.
+    $("#cp-truc").innerHTML = (p.image && !partie.revele.memo ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : "")
       + `<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p>`;
     ficheePays(p);
     $("#cp-retour").hidden = false;
     majEtat(); majIndices();
-    if (partie.mode === "serie" && !j.ok) { $("#cp-suivante").textContent = "Voir le résultat"; $("#cp-suivante").focus(); return; }
+    if (partie.mode === "serie" && !j.ok) { $("#cp-suivante").textContent = "Voir le résultat"; $("#cp-suivante").focus({ preventScroll: true }); return; }
     $("#cp-suivante").textContent = "Question suivante";
     if (partie.mode === "chrono") attente = setTimeout(suivante, j.ok ? 700 : 1800);
-    else $("#cp-suivante").focus();
+    else $("#cp-suivante").focus({ preventScroll: true });   // le bouton reste collé au bas de l'écran : pas besoin de défiler
   }
   $("#cp-suivante").addEventListener("click", () => {
     if (!partie) return;
@@ -236,12 +240,12 @@
       m.records[cle] = (m.records[cle] || 0) + partie.bonnes;
     }
     ecrire(m);
-    $("#cp-partie").hidden = true; $("#cp-fin").hidden = false;
+    $("#cp-partie").hidden = true; $("#cp-fin").hidden = false; window.scrollTo({ top: 0, behavior: "instant" });
     $("#cp-fin-titre").textContent = titre; $("#cp-fin-score").textContent = score; $("#cp-fin-record").textContent = record;
     const err = partie.erreurs;
     $("#cp-erreurs").innerHTML = err.length ? `<h3>À revoir</h3><ul>${err.map(x => `<li><span>${esc(x.pays)}</span><b>${esc(x.capitales.join(", "))}</b></li>`).join("")}</ul>` : "";
     $("#cp-fin-titre").focus();
   }
   $("#cp-rejouer").addEventListener("click", () => partie && demarrer(partie.mode, partie.duree));
-  $("#cp-accueil-btn").addEventListener("click", () => { partie = null; $("#cp-fin").hidden = true; $("#cp-partie").hidden = true; $("#cp-accueil").hidden = false; afficherRecords(); });
+  $("#cp-accueil-btn").addEventListener("click", () => { partie = null; document.body.classList.remove("cp-en-jeu"); $("#cp-fin").hidden = true; $("#cp-partie").hidden = true; $("#cp-accueil").hidden = false; afficherRecords(); });
 })();

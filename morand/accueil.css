@@ -88,6 +88,7 @@ h1 em { color: var(--or); }
 .pied a:hover { color: var(--encre); }
 /* « MMXXVI » : rien ne change à l'œil ; seul le curseur devient une étoile dorée au survol (point actif au centre).
    Zone de toucher agrandie sans rien déplacer. */
+.pied-point { display: inline-block; padding: 12px 10px; margin: -12px -6px; cursor: url("curseur-etoile.svg") 16 16, url("curseur-etoile.png") 16 16, default; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .pied-annee { padding: 14px 0 14px 18px; margin-left: -18px; cursor: url("curseur-etoile.svg") 16 16, url("curseur-etoile.png") 16 16, default; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 /* « Installer l'app » : sous le titre, au-dessus des outils (à droite du titre sur grand écran) ; seulement là où
    l'installation est possible. */
@@ -258,8 +259,9 @@ a.tete-lien { text-decoration: none; }
 .cat, .maj { display: none; }
 .accueil .outils a:hover .nom { color: var(--encre); }
 /* Pied : « Montérégie · Édition 2026 » au centre sur ordinateur. */
-.pied-centre { display: none; }
-@media (min-width: 720px) { .pied-centre { display: inline; color: var(--encre-2); opacity: 0.85; } }
+.pied-centre { color: var(--encre-2); opacity: 0.85; }
+.pied-mot { display: none; }   /* sur téléphone, seul le point « · » reste, au centre (il ouvre les capitales) */
+@media (min-width: 720px) { .pied-mot { display: inline; } }
 
 /* Téléphone : les recherches fréquentes tiennent sur une ligne qui défile ; cachées sur un écran bas. */
 @media (max-width: 719px) {
