@@ -67,3 +67,22 @@
 
 /* Pages « Fiches résumées » et « Fiches patients » : la grille des régions sous l'introduction. */
 .hy-regions { margin-top: 28px; }
+
+/* Fiches synthèse de médecine sportive (fiches-synthese.mjs) : même papier que les fiches résumées, en une colonne. */
+.sy-section { margin: 0 0 14px; padding: 10px 14px 12px; border-top: 2px solid var(--hy-rouge); border-bottom: 1px solid var(--hy-filet); background: var(--hy-case); font: 400 1rem/1.5 var(--serif); }
+.sy-section h2 { margin: 0 0 6px; font: 700 0.8rem/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--hy-rouge); }
+.sy-section p { margin: 6px 0; }
+.sy-section ul, .sy-section ol { margin: 6px 0; padding-left: 1.3em; }
+.sy-section li { margin: 3px 0; }
+.sy-section li > p { margin: 0; }
+.sy-section strong { font-weight: 700; }
+.sy-avant { border-top-color: var(--hy-filet); }
+.sy-table { overflow-x: auto; margin: 8px 0; -webkit-overflow-scrolling: touch; }
+.sy-table table, .sy-intro-source table { width: 100%; border-collapse: collapse; font: 400 0.88rem/1.4 var(--sans); }
+.sy-table th, .sy-table td, .sy-intro-source th, .sy-intro-source td { padding: 6px 8px; border-bottom: 1px solid var(--hy-filet); text-align: left; vertical-align: top; }
+.sy-table th { font-weight: 700; color: var(--hy-rouge); }
+.sy-mention { margin: 14px 0 0; font: italic 400 0.86rem/1.45 var(--serif); opacity: 0.8; }
+.sy-liste { list-style: none; margin: 22px 0 18px; padding: 0; display: grid; gap: 8px; }
+.sy-liste a { display: flex; gap: 12px; align-items: baseline; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte); color: var(--encre); text-decoration: none; font: 400 1.05rem/1.35 var(--serif); }
+.sy-liste a:hover, .sy-liste a:focus-visible { border-color: var(--or); }
+.sy-no { flex: none; min-width: 1.6em; font: 700 0.85rem var(--sans); color: var(--hy-rouge); }

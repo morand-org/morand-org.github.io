@@ -36,10 +36,24 @@ for (const r of Object.keys(REGIONS)) {
     const h = fs.readFileSync(page, "utf8");
     if (/http-equiv="refresh"/i.test(h)) continue;   // ancienne adresse redirigée
     const titre = decode((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]+>/g, "");
-    const code = ((h.match(/<title>([A-Z]+\d+)\s/) || [])[1]) || "";
+    const code = ((h.match(/<title>((?:Co|Ch|Pi|[A-Z])\d+(?:[–-]\d+)?)\s/) || [])[1]) || "";
     const tags = decode((h.match(/class="hy-tags">([^<]*)</) || [])[1] || "");
     if (!titre) throw new Error(`${page} : titre introuvable`);
     fiches.push({ t: titre, s: `${REGIONS[r]}${code ? " · " + code : ""}`, u: `/locomoteur/${r}/fiches/${f}/`, w: `${titre} ${tags} ${alias(titre + " " + tags)} ${REGIONS[r]} ${code} fiche resumee pathologie msk` });
+  }
+}
+
+// Fiches synthèse de médecine sportive (fiches-synthese.mjs) : une page par fiche, plus les annexes de chaque région.
+for (const r of Object.keys(REGIONS)) {
+  const dossier = path.join(RACINE, "locomoteur", r, "synthese");
+  if (!fs.existsSync(dossier)) continue;
+  for (const f of fs.readdirSync(dossier).sort()) {
+    const page = path.join(dossier, f, "index.html");
+    if (!fs.existsSync(page)) continue;
+    const h = fs.readFileSync(page, "utf8"), titre = decode((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]+>/g, "");
+    const nom = decode((h.match(/class="hy-tags">([^<·]*)/) || [])[1] || REGIONS[r]);
+    fiches.push({ t: f === "annexes" ? `Annexes : ${nom}` : titre, s: `Synthèse · ${nom}`, u: `/locomoteur/${r}/synthese/${f}/`,
+      w: `${titre} ${alias(titre)} ${nom} synthese complete medecine sportive ${f === "annexes" ? "annexes ottawa drapeaux rouges differentiel" : ""}` });
   }
 }
 

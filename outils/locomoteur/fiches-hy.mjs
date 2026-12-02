@@ -112,6 +112,8 @@ const pied = `</main>
 const redirection = d => { const f = path.join(d, "index.html"); return fs.existsSync(f) && fs.readFileSync(f, "utf8").includes('http-equiv="refresh"'); };
 
 // 1. Toutes les fiches, indexées par code, pour les renvois d'une région à l'autre.
+// Fiches synthèse de médecine sportive liées (outils/locomoteur/synthese-liens.json, produit par fiches-synthese.mjs).
+const SYNTHESE = fs.existsSync(path.join(RACINE, "outils/locomoteur/synthese-liens.json")) ? JSON.parse(fs.readFileSync(path.join(RACINE, "outils/locomoteur/synthese-liens.json"), "utf8")) : {};
 const index = new Map(), parRegion = {};
 for (const [region, R] of Object.entries(REGIONS)) {
   parRegion[region] = [];
@@ -181,7 +183,7 @@ ${listeRefs}
       </ol>
     </section>
 ` : ""}  </article>
-  <p class="hy-actions">${dx ? `<a class="lo-bouton" href="/locomoteur/${region}/">Ouvrir le calcul pour ${esc(R.calcul)}</a>` : ""}<a class="lo-lien" href="${base}">Toutes les fiches</a></p>
+  <p class="hy-actions">${dx ? `<a class="lo-bouton" href="/locomoteur/${region}/">Ouvrir le calcul pour ${esc(R.calcul)}</a>` : ""}${(SYNTHESE[f.u] || []).map((s, k, l) => `<a class="lo-lien" href="${s.u}">${l.length > 1 ? `Synthèse : ${esc(s.t)}` : "Synthèse complète"}</a>`).join("")}<a class="lo-lien" href="${base}">Toutes les fiches</a></p>
   <nav class="hy-suite" aria-label="Fiches voisines">${prec ? `<a href="${prec.u}" rel="prev"><span>${prec.no}</span> ${esc(prec.titreFr)}</a>` : "<span></span>"}${suiv ? `<a href="${suiv.u}" rel="next"><span>${suiv.no}</span> ${esc(suiv.titreFr)}</a>` : "<span></span>"}</nav>
 ` + pied;
     ecrire(`locomoteur/${region}/fiches/${f.slug}/index.html`, html);
