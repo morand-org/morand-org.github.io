@@ -2,14 +2,18 @@
    Réponse en choix multiples ou tapée. Indices à la demande : deux mauvais choix retirés (choix multiples) ou première lettre
    (réponse tapée), truc mnémotechnique ; trois de chaque sorte par partie (illimités en pratique libre ; le truc l'est
    toujours). Quand le pays a une illustration, l'indice montre l'image ; le texte du truc vient avec la réponse. Le fait connu
-   s'affiche après la réponse. Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py). */
+   s'affiche après la réponse. Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py).
+   Quiz des drapeaux (même moteur, sujet « drapeau ») : un drapeau, quatre pays au choix parmi des drapeaux semblables
+   (outils/capitales/drapeaux.mjs) ; indices : retirer 2 choix, la capitale ; records à part. */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const MODES = { libre: "Pratique libre", chrono: "Contre-la-montre", serie: "Série sans faute" };
-  const SORTES = { moitie: "Retirer 2 choix", lettre: "Première lettre", memo: "Truc mnémotechnique" };
+  const SORTES = { moitie: "Retirer 2 choix", lettre: "Première lettre", capitale: "Capitale", memo: "Truc mnémotechnique" };
+  const drap = p => p ? `<img class="cp-mini-drapeau" src="${esc(p.drapeau)}" alt="" width="24" height="18">` : "";
+  const parNom = n => PAYS.find(x => x.pays === n);
   const JETONS = 3;   // indices de chaque sorte par partie (contre-la-montre, série sans faute)
 
   /* ---------- Records (stockage local, facultatif) ---------- */
@@ -38,7 +42,8 @@
   /* ---------- État ---------- */
   let PAYS = [], partie = null, chronoId = null, attente = null;
   const reglage = () => ({ reponse: ($("input[name=cp-reponse]:checked") || {}).value || "choix", continent: $("#cp-continent").value });
-  const cleRecord = (mode, r, duree) => [mode, r.reponse, r.continent || "tous", duree || ""].join("|");
+  const cleRecord = (mode, r, duree, sujet) => sujet === "drapeau" ? ["drapeau", mode, r.continent || "tous", duree || ""].join("|")
+    : [mode, r.reponse, r.continent || "tous", duree || ""].join("|");
 
   fetch("/capitales/pays.json", { cache: "no-cache" }).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }).then(d => {
     PAYS = d;
@@ -53,23 +58,29 @@
     $("[data-record=chrono]").textContent = ch.length ? "Records · " + ch.join(" · ") : "";
     const s = rec[cleRecord("serie", r)]; $("[data-record=serie]").textContent = s !== undefined ? `Record : ${s} de suite` : "";
     const l = rec[cleRecord("libre", r)]; $("[data-record=libre]").textContent = l !== undefined ? `Pays réussis au total : ${l}` : "";
+    const dc = rec[cleRecord("chrono", r, 60, "drapeau")], ds = rec[cleRecord("serie", r, 0, "drapeau")];
+    $("[data-record=drapeau]").textContent = [dc !== undefined ? `1 min : ${dc}` : "", ds !== undefined ? `série : ${ds}` : ""].filter(Boolean).join(" · ").replace(/^./, c => "Records · " + c);
   }
   $("#cp-continent").addEventListener("change", afficherRecords);
   $$("input[name=cp-reponse]").forEach(x => x.addEventListener("change", afficherRecords));
 
   /* ---------- Démarrer ---------- */
-  $$("[data-mode]").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.mode, Number(b.dataset.duree) || 0)));
-  function demarrer(mode, duree) {
+  $$("[data-mode]").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.mode, Number(b.dataset.duree) || 0, b.dataset.sujet || "capitale")));
+  function demarrer(mode, duree, sujet) {
     if (!PAYS.length) return;
     const r = reglage(), liste = PAYS.filter(p => !r.continent || p.continent === r.continent);
-    partie = { mode, duree, reglage: r, liste, paquet: melanger(liste), i: -1, bonnes: 0, repondues: 0, serie: 0, erreurs: [],
-      jetons: { moitie: JETONS, lettre: JETONS, memo: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false };
+    if (sujet === "drapeau") r.reponse = "choix";   // les drapeaux se jouent en choix multiples
+    partie = { mode, duree, sujet, reglage: r, liste, paquet: melanger(liste), i: -1, bonnes: 0, repondues: 0, serie: 0, erreurs: [],
+      jetons: { moitie: JETONS, lettre: JETONS, capitale: JETONS, memo: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false };
     $("#cp-accueil").hidden = true; $("#cp-fin").hidden = true; $("#cp-partie").hidden = false;
     document.body.classList.add("cp-en-jeu");
     $("#cp-choix").hidden = r.reponse !== "choix"; $("#cp-form").hidden = r.reponse !== "tape";
     $("#cp-chrono").hidden = mode !== "chrono";
     $("[data-indice=lettre]").hidden = r.reponse === "choix";   // en choix multiples, la première lettre donnerait la réponse
     $("[data-indice=moitie]").hidden = r.reponse !== "choix";
+    $("[data-indice=memo]").hidden = sujet === "drapeau"; $("[data-indice=capitale]").hidden = sujet !== "drapeau";
+    $("#cp-question").textContent = sujet === "drapeau" ? "Quel est ce pays ?" : "Quelle est la capitale de ce pays ?";
+    $("#cp-partie").classList.toggle("cp-sujet-drapeau", sujet === "drapeau");
     if (mode === "chrono") { partie.fin = Date.now() + duree * 1000; tic(); chronoId = setInterval(tic, 250); }
     suivante();
   }
@@ -91,7 +102,8 @@
       partie.paquet = melanger(partie.liste); partie.i = 0;
     }
     const p = partie.paquet[partie.i]; partie.courant = p; partie.revele = {}; partie.repondu = false;
-    $("#cp-pays").textContent = p.pays;
+    if (partie.sujet === "drapeau") $("#cp-pays").innerHTML = `<img class="cp-drapeau" src="${esc(p.drapeau)}" alt="Drapeau à reconnaître" width="320" height="240">`;
+    else $("#cp-pays").textContent = p.pays;
     $("#cp-indices").innerHTML = "";
     $("#cp-retour").hidden = true;
     majEtat(); majIndices();
@@ -107,6 +119,7 @@
     $("#cp-etat").textContent = `${MODES[partie.mode]} · ${t}`;
   }
   function proposerChoix(p) {
+    if (partie.sujet === "drapeau") return choixDrapeau(p);
     const bon = new Set(formes(p));
     const voisin = c => { const n = normaliser(c); return [...bon].some(f => f === n || f.includes(n) || n.includes(f)); };
     const prendre = l => melanger(l.filter(x => x !== p).map(x => x.capitales[0])).filter((c, k, a) => !voisin(c) && a.indexOf(c) === k);
@@ -120,6 +133,16 @@
     $$("#cp-choix .cp-option").forEach(b => b.addEventListener("click", () => repondre(b.dataset.c, b)));
   }
 
+  // Drapeaux : la bonne réponse et trois pays aux drapeaux semblables (pris au hasard parmi les plus proches).
+  function choixDrapeau(p) {
+    const leurres = melanger((p.semblables || []).slice(0, 6)).slice(0, 3);
+    for (const x of melanger(PAYS)) { if (leurres.length >= 3) break; if (x.pays !== p.pays && !leurres.includes(x.pays)) leurres.push(x.pays); }
+    const options = melanger([p.pays, ...leurres]);
+    $("#cp-choix").innerHTML = options.map((c, k) => `<button type="button" class="cp-option" data-c="${esc(c)}" data-pays="${esc(c)}"><span class="cp-touche" aria-hidden="true">${k + 1}</span><span class="cp-option-nom">${esc(c)}</span></button>`).join("");
+    $$("#cp-choix .cp-option").forEach(b => b.addEventListener("click", () => repondre(b.dataset.c, b)));
+  }
+  const estBon = (p, c) => partie.sujet === "drapeau" ? c === p.pays : formes(p).includes(normaliser(c));
+
   /* ---------- Indices ---------- */
   const illimite = s => partie.mode === "libre" || s === "memo";   // le truc mnémotechnique est toujours illimité
   function majIndices() {
@@ -131,6 +154,7 @@
     }
   }
   function texteIndice(p, s) {
+    if (s === "capitale") return p.capitales.join(", ");
     if (s === "lettre") { const c = p.capitales[0], lettres = c.replace(/[^\p{L}]/gu, "").length; return `${p.capitales.length > 1 ? "Une des réponses commence" : "Commence"} par « ${c[0].toUpperCase()} » (${lettres} lettres).`; }
     return masquer(p, p.memo);
   }
@@ -147,8 +171,7 @@
     if (!illimite(s)) { if (partie.jetons[s] <= 0) return; partie.jetons[s]--; }
     partie.revele[s] = true;
     if (s === "moitie") {   // retirer 2 des 3 mauvais choix, au hasard
-      const bon = new Set(formes(partie.courant));
-      melanger($$("#cp-choix .cp-option").filter(o => !bon.has(normaliser(o.dataset.c)))).slice(0, 2)
+      melanger($$("#cp-choix .cp-option").filter(o => !estBon(partie.courant, o.dataset.c))).slice(0, 2)
         .forEach(o => { o.disabled = true; o.classList.add("cp-retire"); o.setAttribute("aria-label", `${o.dataset.c} (retiré)`); });
       majIndices(); return;
     }
@@ -180,23 +203,25 @@
   function repondre(reponse, bouton) {
     if (!partie || partie.repondu || partie.finie) return;
     const p = partie.courant;
-    const j = partie.reglage.reponse === "choix" ? { ok: formes(p).includes(normaliser(reponse)), exact: true } : juger(p, reponse);
+    const j = partie.reglage.reponse === "choix" ? { ok: estBon(p, reponse), exact: true } : juger(p, reponse);
     partie.repondu = true; partie.repondues++;
     if (j.ok) { partie.bonnes++; partie.serie++; } else partie.erreurs.push({ pays: p.pays, capitales: p.capitales, donne: reponse });
     // Retour visuel.
     if (partie.reglage.reponse === "choix") $$("#cp-choix .cp-option").forEach(b => {
-      b.disabled = true; if (formes(p).includes(normaliser(b.dataset.c))) b.classList.add("cp-bon"); else if (b === bouton) b.classList.add("cp-faux");
-      // Mauvais choix : on dit de quel pays c'est (capitale d'un autre pays, ou grande ville du même pays).
-      if (!b.classList.contains("cp-bon") && b.dataset.pays) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend", ` <span class="cp-option-pays">(${esc(b.dataset.pays)})</span>`);
+      b.disabled = true; if (estBon(p, b.dataset.c)) b.classList.add("cp-bon"); else if (b === bouton) b.classList.add("cp-faux");
+      // Mauvais choix : on dit de quel pays c'est (capitale d'un autre pays, ou grande ville du même pays) ; aux drapeaux, on montre son drapeau.
+      if (partie.sujet === "drapeau") { if (!b.classList.contains("cp-bon")) b.querySelector(".cp-option-nom").insertAdjacentHTML("afterbegin", drap(parNom(b.dataset.c))); }
+      else if (!b.classList.contains("cp-bon") && b.dataset.pays) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend", ` <span class="cp-option-pays">(${esc(b.dataset.pays)})</span>`);
     });
     else { $("#cp-q").disabled = true; $("#cp-valider").disabled = true; $("#cp-passer").disabled = true; }
     const bonne = p.capitales.length > 1 ? p.capitales.join(", ") : p.capitales[0];
     $("#cp-verdict").textContent = j.ok ? (j.exact ? "Bonne réponse !" : `Bonne réponse ! (on écrit : ${p.capitales.find(c => distance(normaliser(c), normaliser(reponse)) <= 2) || p.capitales[0]})`) : reponse.trim() ? "Ce n'est pas ça." : "Passé.";
     $("#cp-verdict").className = "cp-verdict " + (j.ok ? "cp-ok" : "cp-non");
-    $("#cp-bonne").innerHTML = `${esc(p.pays)} : <b>${esc(bonne)}</b>`;
+    $("#cp-bonne").innerHTML = partie.sujet === "drapeau" ? `${drap(p)} <b>${esc(p.pays)}</b> · capitale : ${esc(bonne)}` : `${drap(p)} ${esc(p.pays)} : <b>${esc(bonne)}</b>`;
     $("#cp-note").textContent = p.note; $("#cp-note").hidden = !p.note;
     $("#cp-fait").textContent = p.fait;
     // Le truc complet (avec son illustration) vient avec la réponse ; pas d'image en double si l'indice l'a déjà montrée.
+    $("#cp-truc").hidden = partie.sujet === "drapeau";
     $("#cp-truc").innerHTML = (p.image && !partie.revele.memo ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : "")
       + `<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p>`;
     ficheePays(p);
@@ -225,14 +250,14 @@
   function terminer(tout) {
     if (!partie || partie.finie) return;
     partie.finie = true; clearInterval(chronoId); clearTimeout(attente);
-    const m = lire(), r = partie.reglage, cle = cleRecord(partie.mode, r, partie.duree);
+    const m = lire(), r = partie.reglage, cle = cleRecord(partie.mode, r, partie.duree, partie.sujet);
     let titre, score, record = "";
     if (partie.mode === "chrono") {
       titre = "Temps écoulé !"; score = `${partie.bonnes} bonne${partie.bonnes > 1 ? "s" : ""} réponse${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues}`;
       if (m.records[cle] === undefined || partie.bonnes > m.records[cle]) { if (m.records[cle] !== undefined || partie.bonnes) record = "Nouveau record !"; m.records[cle] = partie.bonnes; }
       else record = `Record : ${m.records[cle]}`;
     } else if (partie.mode === "serie") {
-      titre = tout ? "Sans faute : tous les pays !" : "Fin de la série"; score = `${partie.serie} capitale${partie.serie > 1 ? "s" : ""} de suite`;
+      titre = tout ? "Sans faute : tous les pays !" : "Fin de la série"; score = `${partie.serie} ${partie.sujet === "drapeau" ? "drapeau" + (partie.serie > 1 ? "x" : "") : "capitale" + (partie.serie > 1 ? "s" : "")} de suite`;
       if (m.records[cle] === undefined || partie.serie > m.records[cle]) { if (partie.serie) record = "Nouveau record !"; m.records[cle] = partie.serie; }
       else record = `Record : ${m.records[cle]}`;
     } else {
@@ -243,9 +268,9 @@
     $("#cp-partie").hidden = true; $("#cp-fin").hidden = false; window.scrollTo({ top: 0, behavior: "instant" });
     $("#cp-fin-titre").textContent = titre; $("#cp-fin-score").textContent = score; $("#cp-fin-record").textContent = record;
     const err = partie.erreurs;
-    $("#cp-erreurs").innerHTML = err.length ? `<h3>À revoir</h3><ul>${err.map(x => `<li><span>${esc(x.pays)}</span><b>${esc(x.capitales.join(", "))}</b></li>`).join("")}</ul>` : "";
+    $("#cp-erreurs").innerHTML = err.length ? `<h3>À revoir</h3><ul>${err.map(x => `<li><span>${drap(parNom(x.pays))} ${esc(x.pays)}</span><b>${esc(x.capitales.join(", "))}</b></li>`).join("")}</ul>` : "";
     $("#cp-fin-titre").focus();
   }
-  $("#cp-rejouer").addEventListener("click", () => partie && demarrer(partie.mode, partie.duree));
+  $("#cp-rejouer").addEventListener("click", () => partie && demarrer(partie.mode, partie.duree, partie.sujet));
   $("#cp-accueil-btn").addEventListener("click", () => { partie = null; document.body.classList.remove("cp-en-jeu"); $("#cp-fin").hidden = true; $("#cp-partie").hidden = true; $("#cp-accueil").hidden = false; afficherRecords(); });
 })();

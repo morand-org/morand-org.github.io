@@ -116,6 +116,11 @@ button.cp-mode:hover, button.cp-mode:focus-visible { background: var(--jaune-fon
 /* Punaise sur la carte (bêta) : carte d'antan sur parchemin. Le parchemin reste clair même en mode sombre
    (comme une vraie carte posée sur une table) : les couleurs du site y sont redéfinies localement. */
 .cp-mode-carte { margin: 10px 0 0; border-style: dashed; }
+.cp-mode-drapeaux { margin: 10px 0 0; }
+/* Quiz des drapeaux : le drapeau prend la place du nom du pays */
+.cp-drapeau { display: block; width: min(280px, 62vw); height: auto; margin: 4px auto 0; border: 1px solid var(--filet); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
+.cp-mini-drapeau { display: inline-block; width: 24px; height: 18px; margin-right: 6px; vertical-align: -3px; border: 1px solid var(--filet); border-radius: 2px; }
+.cp-erreurs .cp-mini-drapeau { margin-right: 4px; }
 .cp-carte-go { margin: 8px 0 0; text-align: center; }
 .cp-carte-go .lo-bouton { width: min(100%, 360px); }
 
@@ -200,6 +205,7 @@ button.cp-mode:hover, button.cp-mode:focus-visible { background: var(--jaune-fon
 .cp-atlas-fiche { position: absolute; top: 10px; right: 58px; bottom: 10px; width: min(380px, 46%); box-sizing: border-box; overflow-y: auto; padding: 14px 16px 16px;
   border: 1px solid #8a6a3e; border-radius: 4px; background: url("/capitales/papier.webp") #f4ead2; box-shadow: 0 0 0 3px rgba(244, 234, 210, 0.9), 0 8px 22px rgba(50, 30, 10, 0.35); }
 .cp-atlas-fermer { position: sticky; top: 0; float: right; width: 32px; height: 32px; margin: -4px -6px 0 8px; border: 1px solid #8a6a3e; border-radius: 6px; background: #fbf4e1; color: #3b2a1a; font: 500 1.2rem/1 var(--sans); cursor: pointer; }
+.cp-atlas-drapeau { display: inline-block; width: 40px; height: 30px; margin-right: 10px; vertical-align: -4px; border: 1px solid #b39463; border-radius: 3px; }
 .cp-atlas-fiche h3 { margin: 0; font: 400 1.6rem/1.15 var(--serif); color: var(--encre); }
 .cp-atlas-cap { margin: 4px 0 0; font: 500 1rem/1.4 var(--sans); color: var(--encre-2); }
 .cp-atlas-cap b { color: var(--or-texte); }

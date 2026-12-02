@@ -313,7 +313,7 @@
     const i = p.infos || {}, caps = CARTE.capitales[nom] || [];
     const lignes = [["Population", i.population ? habitants(i.population, i.annee) : ""], ["Langues", i.langues], ["Religion", i.religion],
       ["Indépendance", i.independance], ["Reconnu pour", i.reconnu]].filter(([, v]) => v);
-    $("#cp-atlas-contenu").innerHTML = `<h3>${esc(nom)}</h3>`
+    $("#cp-atlas-contenu").innerHTML = `<h3>${p.drapeau ? `<img class="cp-atlas-drapeau" src="${esc(p.drapeau)}" alt="" width="40" height="30">` : ""}${esc(nom)}</h3>`
       + `<p class="cp-atlas-cap">${caps.length > 1 ? "Capitales" : "Capitale"} : <b>${caps.map(c => esc(c[0])).join("</b>, <b>")}</b></p>`
       + (p.note ? `<p class="cp-note">${esc(p.note)}</p>` : "")
       + `<div class="cp-truc">${p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : ""}<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p></div>`

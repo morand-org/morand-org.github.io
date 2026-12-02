@@ -307,7 +307,11 @@ if __name__ == "__main__":
     def image(n):
         slug = _re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode().lower()).strip("-")
         return f"/capitales/trucs/{slug}.webp" if os.path.exists(os.path.join(ici, "../../capitales/trucs", slug + ".webp")) else ""
-    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "image": image(n), "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
+    # Drapeau (capitales/drapeaux/<code>.svg) et drapeaux qui lui ressemblent (leurres du quiz des drapeaux) : drapeaux.json,
+    # produit par drapeaux.mjs.
+    with open(os.path.join(ici, "drapeaux.json"), encoding="utf8") as fh: DRAP = json.load(fh)["pays"]
+    assert set(DRAP) == set(noms), "drapeaux.json ne couvre pas exactement les 195 pays"
+    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "image": image(n), "drapeau": f"/capitales/drapeaux/{DRAP[n]['code']}.svg", "semblables": DRAP[n]["semblables"], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
     racine = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
     with open(os.path.join(racine, "capitales/pays.json"), "w", encoding="utf8") as fh:
         json.dump(sorted(sortie, key=lambda x: x["pays"]), fh, ensure_ascii=False, indent=0)
