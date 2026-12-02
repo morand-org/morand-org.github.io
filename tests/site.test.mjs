@@ -613,6 +613,8 @@ function fichiers() {
     pays.every(p => p.memo && p.infos && p.infos.population > 0 && p.infos.langues && p.infos.religion && p.infos.independance && p.infos.reconnu));
   verifier("Capitales : les 195 pays ont une illustration de truc, et chaque fichier existe (capitales/trucs/)",
     pays.filter(p => p.image).length === 195 && pays.filter(p => p.image).every(p => fs.existsSync(path.join(RACINE, p.image))));
+  verifier("Capitales, drapeaux : les 195 pays ont un drapeau qui existe et au moins 3 drapeaux semblables (des pays du quiz)",
+    pays.every(p => p.drapeau && fs.existsSync(path.join(RACINE, p.drapeau)) && (p.semblables || []).length >= 3 && p.semblables.every(n => n !== p.pays && pays.some(x => x.pays === n))));
   const carte = JSON.parse(lire("capitales/carte.json"));
   verifier("Capitales, carte : chaque pays a les coordonnées de toutes ses capitales acceptées, et presque tous un contour",
     pays.every(p => (carte.capitales[p.pays] || []).length === p.capitales.length && carte.capitales[p.pays].every(([n, la, lo]) => p.capitales.includes(n) && Math.abs(la) <= 90 && Math.abs(lo) <= 180))
