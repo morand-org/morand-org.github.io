@@ -74,6 +74,10 @@ button.cp-mode:hover, button.cp-mode:focus-visible { background: var(--jaune-fon
 .cp-note { margin: 6px 0 0; font: 400 0.86rem/1.45 var(--sans); color: var(--encre-2); }
 .cp-fait { margin: 8px auto 0; max-width: 520px; font: italic 400 0.95rem/1.5 var(--serif); color: var(--encre-2); }
 .cp-suite { margin: 12px 0 0; }
+/* « Question suivante » reste collé au bas de l'écran tant que le retour est visible : on lit la fiche sans perdre le bouton. */
+#cp-retour .cp-suite { position: sticky; bottom: 0; z-index: 2; margin: 12px -16px -14px; padding: 10px 16px 12px; border-radius: 0 0 14px 14px;
+  background: var(--papier); border-top: 1px solid var(--filet); box-shadow: 0 -6px 14px color-mix(in srgb, var(--encre) 8%, transparent); }
+.cp-en-jeu .cp-partie { margin-top: 12px; }
 /* Truc mnémotechnique (et son illustration) */
 .cp-truc-img { display: block; width: 100%; max-width: 520px; height: auto; margin: 8px auto 0; border: 1px solid var(--filet); border-radius: 10px; }
 .cp-indice-image { padding-right: 14px; }
@@ -104,6 +108,7 @@ button.cp-mode:hover, button.cp-mode:focus-visible { background: var(--jaune-fon
   .cp-modes { grid-template-columns: 1fr; }
   .cp-choix { grid-template-columns: 1fr; }
   .cp-passer { width: 100%; }
+  .cp-indice-image .cp-truc-img { max-height: 24vh; }
   .cp-fiche { grid-template-columns: 1fr; }
   .cp-fiche div:nth-child(odd) { border-right: 0; }
 }

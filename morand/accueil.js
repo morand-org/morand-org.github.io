@@ -74,6 +74,13 @@ if ("serviceWorker" in navigator) addEventListener("load", () => { navigator.ser
   if (annee) annee.addEventListener("click", () => { location.href = "/merci/"; });
 })();
 
+/* Autre clin d'œil : le point « · » au centre du pied de l'accueil ouvre le quiz des capitales (page cachée, non indexée).
+   Même principe que « MMXXVI » : pas un lien, seulement le curseur doré au survol. */
+(() => {
+  const point = document.querySelector(".pied-point");
+  if (point) point.addEventListener("click", () => { location.href = "/capitales/"; });
+})();
+
 /* Recherche : ⌘K (Mac) ou Ctrl K place le curseur dans le champ (raccourci discret, sans pastille) ; les recherches fréquentes remplissent le champ et
    lancent la recherche (recherche.js écoute la saisie). */
 (() => {
