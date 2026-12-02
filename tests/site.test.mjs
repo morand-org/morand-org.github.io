@@ -612,8 +612,16 @@ function fichiers() {
   const pdfs = fs.readdirSync(path.join(RACINE, "locomoteur")).flatMap(r => { const d = path.join(RACINE, "locomoteur", r, "patients");
     return fs.existsSync(d) && fs.statSync(d).isDirectory() ? fs.readdirSync(d).filter(x => x.endsWith(".pdf")).map(x => `/locomoteur/${r}/patients/${x}`) : []; });
   verifier("Recherche : l'index couvre toutes les fiches résumées et toutes les fiches patients publiées, sans lien mort",
-    pagesHY.length > 200 && pagesHY.every(u => rech.fiches.some(x => x.u === u)) && rech.fiches.length === pagesHY.length
+    pagesHY.length > 200 && pagesHY.every(u => rech.fiches.some(x => x.u === u)) && rech.fiches.filter(x => x.u.includes("/fiches/")).length === pagesHY.length
+    && rech.fiches.filter(x => x.u.includes("/synthese/")).length === 77 && rech.fiches.every(x => fs.existsSync(path.join(RACINE, x.u, "index.html")))
     && rech.patients.length >= 129 && rech.patients.every(x => pdfs.includes(x.u)));
+  // Fiches synthèse : 70 fiches et 7 pages d'annexes, sans style en ligne (CSP), liées depuis leurs fiches résumées.
+  const synth = fs.readdirSync(path.join(RACINE, "locomoteur")).flatMap(r => { const d = path.join(RACINE, "locomoteur", r, "synthese");
+    return fs.existsSync(d) && fs.statSync(d).isDirectory() ? fs.readdirSync(d).filter(x => fs.existsSync(path.join(d, x, "index.html"))).map(x => path.join(d, x, "index.html")) : []; });
+  const liensSy = JSON.parse(lire("outils/locomoteur/synthese-liens.json"));
+  verifier("Fiches synthèse : 70 fiches et 7 annexes, sans style ni script en ligne, et le lien « Synthèse » sur chaque fiche résumée liée",
+    synth.length === 77 && synth.every(f => { const h = fs.readFileSync(f, "utf8"); return !/ style="|<script(?! src)/.test(h); })
+    && Object.entries(liensSy).every(([u, l]) => l.every(x => fs.readFileSync(path.join(RACINE, u, "index.html"), "utf8").includes(`href="${x.u}"`))));
   const pays = JSON.parse(lire("capitales/pays.json"));
   verifier("Capitales : page cachée (non indexée, absente du plan du site, liée de nulle part)", lire("capitales/index.html").includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/capitales/")
     && ["index.html", "locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
