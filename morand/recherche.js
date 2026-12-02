@@ -1,5 +1,5 @@
 /* Accueil de Morand : une recherche dans tous les outils (Guide, ressources communautaires, CRDS, accueil clinique,
-   Codes, cliniques de la carte). Les données ne sont chargées qu'au premier usage du champ ; rien ne quitte l'appareil.
+   Codes, cliniques de la carte, fiches MSK résumées et fiches patients). Les données ne sont chargées qu'au premier usage du champ ; rien ne quitte l'appareil.
    Tout le texte passe par textContent. */
 (() => {
   "use strict";
@@ -14,7 +14,7 @@
   let index = null, minuterie = 0;
 
   // Un groupe par outil : son nom, son sceau, où mène « Voir tout », et ses fiches (titre, sous-titre, lien, mots).
-  const charger = () => index || (index = Promise.all(["/guides/donnees.json", "/crds/crds_data.json", "/codes/codes_data.json", "/map/data.json"].map(json)).then(([g, c, k, m]) => {
+  const charger = () => index || (index = Promise.all(["/guides/donnees.json", "/crds/crds_data.json", "/codes/codes_data.json", "/map/data.json", "/locomoteur/recherche.json"].map(json)).then(([g, c, k, m, l]) => {
     const pb = (c.accueil_clinique && c.accueil_clinique.pierre_boucher) || { protocoles: [] }, noms = Object.fromEntries(k.groupes);
     const guide = x => ({ t: x.title, s: [x.org, x.cat].filter(Boolean).join(" · "), u: x.url, dehors: true, w: mots(`${x.title} ${x.tags} ${x.org} ${x.cat}`) });
     return [
@@ -26,6 +26,9 @@
         items: [...k.actes.map(a => ({ t: a.n, s: [noms[a.g], a.c.join(", ")].filter(Boolean).join(" · "), u: u("/codes/", a.c[0] || a.n), codes: a.c, w: mots(`${a.n} ${a.c.join(" ")} ${a.k || ""}`) })),
           ...k.vulnerabilite.map(v => ({ t: `Code de vulnérabilité ${v.code}`, s: v.libelle, u: `/codes/?g=vulnerabilite&q=${encodeURIComponent(v.code)}`, w: mots(`${v.code} ${v.libelle} ${v.m} vulnerabilite`) }))] },
       { nom: "Guides cliniques", sceau: "/morand/sceau-guide.svg", tout: t => u("/guides/", t), items: g.filter(x => x.format).map(guide) },
+      // Fiches MSK (locomoteur/recherche.json, produit par outils/locomoteur/recherche-index.mjs) : pathologie et patients.
+      { nom: "Fiches MSK", sceau: "/locomoteur/sceau-msk.webp", tout: () => "/locomoteur/fiches/", items: l.fiches.map(x => ({ t: x.t, s: x.s, u: x.u, w: mots(x.w) })) },
+      { nom: "Fiches patients", sceau: "/locomoteur/sceau-msk.webp", tout: () => "/locomoteur/patients/", items: l.patients.map(x => ({ t: x.t, s: x.s, u: x.u, dehors: true, w: mots(x.w) })) },
       { nom: "Ressources communautaires", sceau: "/morand/sceau-guide.svg", tout: t => u("/guides/ressources-communautaires/", t), items: g.filter(x => !x.format).map(guide) },
       { nom: "Cliniques", sceau: "/morand/sceau-map.svg", tout: () => "/map/",
         items: [...(m.cliniques || []), ...(m.hopitaux || [])].map(x => ({ t: x.nom, s: [x.ville, x.rls ? "RLS " + x.rls : ""].filter(Boolean).join(" · "), u: "/map/", w: mots(`${x.nom} ${x.alias || ""} ${x.ville} ${x.rls || ""}`) })) },
@@ -46,7 +49,8 @@
       h.append(im, document.createTextNode(g.nom), el("span", null, String(r.length))); s.appendChild(h);
       const ul = el("ul");
       r.slice(0, 3).forEach(x => { const li = el("li"), a = el("a"), t = q.value.trim();
-        a.href = x.codes && x.codes.includes(t) ? u("/codes/", t) : x.u;   // le code tapé, s'il est un des codes de l'acte if (x.dehors) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        a.href = x.codes && x.codes.includes(t) ? u("/codes/", t) : x.u;   // le code tapé, s'il est un des codes de l'acte
+        if (x.dehors) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
         a.append(el("span", "rg-t", x.t), el("span", "rg-s", x.s)); li.appendChild(a); ul.appendChild(li); });
       s.appendChild(ul);
       if (r.length > 3) { const a = el("a", "rg-tout", `Voir les ${r.length} résultats`); a.href = g.tout(q.value.trim()); s.appendChild(a); }

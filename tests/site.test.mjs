@@ -605,6 +605,15 @@ function fichiers() {
     ["entrainement/index.html", "locomoteur/morandle/index.html"].every(f => !lire(f).includes("noindex")) && plan.includes("/entrainement/") && plan.includes("/locomoteur/morandle/")
     && ["index.html", "locomoteur/index.html"].every(f => lire(f).includes('href="/entrainement/"') && lire(f).includes('href="/locomoteur/morandle/"'))
     && lire("entrainement/index.html").includes('href="/locomoteur/morandle/"') && lire("locomoteur/morandle/index.html").includes('href="/entrainement/"'));
+  // Recherche de l'accueil : l'index des fiches MSK couvre toutes les fiches publiées (relancer outils/locomoteur/recherche-index.mjs).
+  const rech = JSON.parse(lire("locomoteur/recherche.json"));
+  const pagesHY = fs.readdirSync(path.join(RACINE, "locomoteur")).flatMap(r => { const d = path.join(RACINE, "locomoteur", r, "fiches");
+    return fs.existsSync(d) && fs.statSync(d).isDirectory() ? fs.readdirSync(d).filter(x => fs.existsSync(path.join(d, x, "index.html")) && !/http-equiv="refresh"/i.test(fs.readFileSync(path.join(d, x, "index.html"), "utf8"))).map(x => `/locomoteur/${r}/fiches/${x}/`) : []; });
+  const pdfs = fs.readdirSync(path.join(RACINE, "locomoteur")).flatMap(r => { const d = path.join(RACINE, "locomoteur", r, "patients");
+    return fs.existsSync(d) && fs.statSync(d).isDirectory() ? fs.readdirSync(d).filter(x => x.endsWith(".pdf")).map(x => `/locomoteur/${r}/patients/${x}`) : []; });
+  verifier("Recherche : l'index couvre toutes les fiches résumées et toutes les fiches patients publiées, sans lien mort",
+    pagesHY.length > 200 && pagesHY.every(u => rech.fiches.some(x => x.u === u)) && rech.fiches.length === pagesHY.length
+    && rech.patients.length >= 129 && rech.patients.every(x => pdfs.includes(x.u)));
   const pays = JSON.parse(lire("capitales/pays.json"));
   verifier("Capitales : page cachée (non indexée, absente du plan du site, liée de nulle part)", lire("capitales/index.html").includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/capitales/")
     && ["index.html", "locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
