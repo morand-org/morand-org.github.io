@@ -39,6 +39,35 @@
     return { ok: false };
   }
 
+  /* ---------- Étoiles et maîtrise (stockage local) ----------
+     Étoiles : pays choisis à la main, par quiz (capitale, drapeau). Cote de maîtrise 0 à 4 par pays et par quiz (boîtes de
+     Leitner) : bonne réponse rapide sans indice +1 ; avec un indice, rien ne bouge ; réponse lente (> LENT) −1 ; erreur ou
+     « Passer » → 0. En pratique libre, le tirage est pondéré (cote 0–1 ×3 ; 2 ×2 ; 3–4 ×0,5 ; jamais vu ×1 ; étoile : au moins ×4). */
+  const LENT = 8000, RECENTS = 5;
+  const memoire = () => { const m = lire(); m.etoiles = m.etoiles || { capitale: [], drapeau: [] }; m.cotes = m.cotes || { capitale: {}, drapeau: {} }; return m; };
+  const etoile = (s, n) => memoire().etoiles[s].includes(n);
+  function basculerEtoile(s, n) {
+    const m = memoire(), l = m.etoiles[s], i = l.indexOf(n);
+    if (i < 0) l.push(n); else l.splice(i, 1);
+    ecrire(m); return i < 0;
+  }
+  const cote = (s, n) => memoire().cotes[s][n];
+  function noterReponse(s, n, ok, aide, lent) {
+    const m = memoire(), c = m.cotes[s][n];
+    m.cotes[s][n] = !ok ? 0 : aide ? (c === undefined ? 1 : c) : lent ? Math.max(0, (c === undefined ? 1 : c) - 1) : Math.min(4, (c === undefined ? 1 : c) + 1);
+    ecrire(m);
+  }
+  // Une étoile garde son effet même quand le pays est maîtrisé : au moins ×4.
+  const poids = (s, n, m) => { const c = m.cotes[s][n], base = c === undefined ? 1 : c <= 1 ? 3 : c === 2 ? 2 : 0.5; return m.etoiles[s].includes(n) ? 4 * Math.max(1, base) : base; };
+  const ETOILES = "__etoiles", FAIBLES = "__faibles";
+  const listeSpeciale = v => v === ETOILES || v === FAIBLES;
+  function paysDeListe(v, s) {
+    const m = memoire();
+    if (v === ETOILES) return PAYS.filter(p => m.etoiles[s].includes(p.pays));
+    if (v === FAIBLES) return PAYS.filter(p => m.cotes[s][p.pays] !== undefined && m.cotes[s][p.pays] <= 1);
+    return PAYS.filter(p => !v || p.continent === v);
+  }
+
   /* ---------- État ---------- */
   let PAYS = [], partie = null, chronoId = null, attente = null;
   const reglage = () => ({ reponse: ($("input[name=cp-reponse]:checked") || {}).value || "choix", continent: $("#cp-continent").value });
@@ -48,11 +77,23 @@
   fetch("/capitales/pays.json", { cache: "no-cache" }).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }).then(d => {
     PAYS = d;
     const n = {}; for (const p of PAYS) n[p.continent] = (n[p.continent] || 0) + 1;
-    $("#cp-continent").innerHTML = `<option value="">Tous les pays (${PAYS.length})</option>` + Object.keys(n).sort((a, b) => a.localeCompare(b, "fr")).map(c => `<option value="${esc(c)}">${esc(c)} (${n[c]})</option>`).join("");
+    $("#cp-continent").innerHTML = `<option value="">Tous les pays (${PAYS.length})</option>` + Object.keys(n).sort((a, b) => a.localeCompare(b, "fr")).map(c => `<option value="${esc(c)}">${esc(c)} (${n[c]})</option>`).join("")
+      + `<option value="${ETOILES}"></option><option value="${FAIBLES}"></option>`;
     afficherRecords();
   }).catch(() => { $("#cp-chargement").textContent = "Les pays n'ont pas pu être chargés. Rechargez la page."; });
 
   function afficherRecords() {
+    // Listes personnelles : leurs nombres (capitales · drapeaux) et le bilan de chaque quiz.
+    const m = memoire(), nb = (v, s) => paysDeListe(v, s).length;
+    const oe = $(`#cp-continent option[value="${ETOILES}"]`), of = $(`#cp-continent option[value="${FAIBLES}"]`);
+    if (oe) oe.textContent = `★ Mes étoiles (capitales ${nb(ETOILES, "capitale")} · drapeaux ${nb(ETOILES, "drapeau")})`;
+    if (of) of.textContent = `À retravailler (capitales ${nb(FAIBLES, "capitale")} · drapeaux ${nb(FAIBLES, "drapeau")})`;
+    for (const s of ["capitale", "drapeau"]) {
+      const el = $(`[data-bilan=${s}]`); if (!el) continue;
+      const vus = Object.values(m.cotes[s]), maitrise = vus.filter(c => c >= 3).length, faibles = vus.filter(c => c <= 1).length;
+      el.querySelector("span").textContent = vus.length || m.etoiles[s].length ? `${maitrise} maîtrisé${maitrise > 1 ? "s" : ""} · ${faibles} à retravailler · ${m.etoiles[s].length} ★` : "";
+      el.hidden = !(vus.length || m.etoiles[s].length);
+    }
     const r = reglage(), rec = lire().records;
     const ch = [60, 120, 300].map(d => rec[cleRecord("chrono", r, d)] !== undefined ? `${d < 120 ? "1 min" : d / 60 + " min"} : ${rec[cleRecord("chrono", r, d)]}` : "").filter(Boolean);
     $("[data-record=chrono]").textContent = ch.length ? "Records · " + ch.join(" · ") : "";
@@ -68,9 +109,11 @@
   $$("[data-mode]").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.mode, Number(b.dataset.duree) || 0, b.dataset.sujet || "capitale")));
   function demarrer(mode, duree, sujet) {
     if (!PAYS.length) return;
-    const r = reglage(), liste = PAYS.filter(p => !r.continent || p.continent === r.continent);
+    const r = reglage(), liste = paysDeListe(r.continent, sujet === "drapeau" ? "drapeau" : "capitale");
+    if (!liste.length) { $("#cp-chargement").textContent = r.continent === ETOILES ? "Aucune étoile pour ce quiz : touchez ☆ pendant une partie pour en ajouter." : "Rien à retravailler pour ce quiz pour l'instant."; return; }
+    $("#cp-chargement").textContent = "";
     if (sujet === "drapeau") r.reponse = "choix";   // les drapeaux se jouent en choix multiples
-    partie = { mode, duree, sujet, reglage: r, liste, paquet: melanger(liste), i: -1, bonnes: 0, repondues: 0, serie: 0, erreurs: [],
+    partie = { mode, duree, sujet, reglage: r, liste, paquet: melanger(liste), i: -1, recents: [], debut: 0, bonnes: 0, repondues: 0, serie: 0, erreurs: [],
       jetons: { moitie: JETONS, lettre: JETONS, capitale: JETONS, memo: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false };
     $("#cp-accueil").hidden = true; $("#cp-fin").hidden = true; $("#cp-partie").hidden = false;
     document.body.classList.add("cp-en-jeu");
@@ -97,11 +140,16 @@
     clearTimeout(attente);
     if (!partie || partie.finie) return;
     partie.i++;
-    if (partie.i >= partie.paquet.length) {
-      if (partie.mode === "serie") return terminer(true);
-      partie.paquet = melanger(partie.liste); partie.i = 0;
+    let p;
+    if (partie.mode === "libre") p = tirer();   // pratique libre : les étoiles et les pays fragiles reviennent plus souvent
+    else {
+      if (partie.i >= partie.paquet.length) {
+        if (partie.mode === "serie") return terminer(true);
+        partie.paquet = melanger(partie.liste); partie.i = 0;
+      }
+      p = partie.paquet[partie.i];
     }
-    const p = partie.paquet[partie.i]; partie.courant = p; partie.revele = {}; partie.repondu = false;
+    partie.courant = p; partie.debut = Date.now(); majEtoile(); partie.revele = {}; partie.repondu = false;
     if (partie.sujet === "drapeau") $("#cp-pays").innerHTML = `<img class="cp-drapeau" src="${esc(p.drapeau)}" alt="Drapeau à reconnaître" width="320" height="240">`;
     else $("#cp-pays").textContent = p.pays;
     $("#cp-indices").innerHTML = "";
@@ -111,6 +159,26 @@
     else { const q = $("#cp-q"); q.value = ""; q.disabled = false; $("#cp-valider").disabled = false; $("#cp-passer").disabled = false; q.focus({ preventScroll: true }); }
     enHaut();
   }
+  // Tirage pondéré, sans reprendre un des derniers pays vus (s'il y a assez de pays).
+  function tirer() {
+    const s = sujetQuiz(), m = memoire(), recents = new Set(partie.recents);
+    const cand = partie.liste.filter(p => !recents.has(p.pays) || partie.liste.length <= RECENTS);
+    const w = cand.map(p => poids(s, p.pays, m)), total = w.reduce((a, b) => a + b, 0);
+    let x = Math.random() * total, k = 0;
+    while (k < cand.length - 1 && (x -= w[k]) > 0) k++;
+    const p = cand[k];
+    partie.recents.push(p.pays); if (partie.recents.length > Math.min(RECENTS, partie.liste.length - 1)) partie.recents.shift();
+    return p;
+  }
+  const sujetQuiz = () => partie && partie.sujet === "drapeau" ? "drapeau" : "capitale";
+  // Étoile de la question en cours (en haut à droite de la partie).
+  function majEtoile() {
+    const b = $("#cp-etoile"), on = !!partie && !!partie.courant && etoile(sujetQuiz(), partie.courant.pays);
+    b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", on ? "Retirer des étoiles" : "Ajouter aux étoiles (revient plus souvent en pratique)");
+    b.classList.toggle("cp-etoile-on", on);
+  }
+  $("#cp-etoile").addEventListener("click", () => { if (partie && partie.courant) { basculerEtoile(sujetQuiz(), partie.courant.pays); majEtoile(); } });
   // Chaque question commence au même endroit : le haut de la partie, juste sous l'en-tête du site.
   function enHaut() { const s = $("#cp-partie"); window.scrollTo({ top: Math.max(0, s.getBoundingClientRect().top + window.scrollY - 8), behavior: "instant" }); }
   function majEtat() {
@@ -206,6 +274,7 @@
     const j = partie.reglage.reponse === "choix" ? { ok: estBon(p, reponse), exact: true } : juger(p, reponse);
     partie.repondu = true; partie.repondues++;
     if (j.ok) { partie.bonnes++; partie.serie++; } else partie.erreurs.push({ pays: p.pays, capitales: p.capitales, donne: reponse });
+    noterReponse(sujetQuiz(), p.pays, j.ok, Object.values(partie.revele).some(Boolean), Date.now() - partie.debut > LENT);
     // Retour visuel.
     if (partie.reglage.reponse === "choix") $$("#cp-choix .cp-option").forEach(b => {
       b.disabled = true; if (estBon(p, b.dataset.c)) b.classList.add("cp-bon"); else if (b === bouton) b.classList.add("cp-faux");
@@ -250,7 +319,7 @@
   function terminer(tout) {
     if (!partie || partie.finie) return;
     partie.finie = true; clearInterval(chronoId); clearTimeout(attente);
-    const m = lire(), r = partie.reglage, cle = cleRecord(partie.mode, r, partie.duree, partie.sujet);
+    const m = lire(), r = partie.reglage, cle = cleRecord(partie.mode, r, partie.duree, partie.sujet), perso = listeSpeciale(r.continent);
     let titre, score, record = "";
     if (partie.mode === "chrono") {
       titre = "Temps écoulé !"; score = `${partie.bonnes} bonne${partie.bonnes > 1 ? "s" : ""} réponse${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues}`;
@@ -264,13 +333,25 @@
       titre = "Fin de la pratique"; score = `${partie.bonnes} réussi${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues}`;
       m.records[cle] = (m.records[cle] || 0) + partie.bonnes;
     }
-    ecrire(m);
+    if (perso) record = "Liste personnelle : pas de record.";
+    if (!perso) ecrire(m);
     $("#cp-partie").hidden = true; $("#cp-fin").hidden = false; window.scrollTo({ top: 0, behavior: "instant" });
     $("#cp-fin-titre").textContent = titre; $("#cp-fin-score").textContent = score; $("#cp-fin-record").textContent = record;
     const err = partie.erreurs;
-    $("#cp-erreurs").innerHTML = err.length ? `<h3>À revoir</h3><ul>${err.map(x => `<li><span>${drap(parNom(x.pays))} ${esc(x.pays)}</span><b>${esc(x.capitales.join(", "))}</b></li>`).join("")}</ul>` : "";
+    $("#cp-erreurs").innerHTML = err.length ? `<h3>À revoir <small>touchez ☆ pour qu'un pays revienne plus souvent</small></h3><ul>${err.map(x => { const on = etoile(sujetQuiz(), x.pays);
+      return `<li><span><button type="button" class="cp-etoile cp-etoile-mini${on ? " cp-etoile-on" : ""}" data-etoile="${esc(x.pays)}" aria-pressed="${on}" aria-label="${on ? "Retirer des étoiles" : "Ajouter aux étoiles"} : ${esc(x.pays)}">${on ? "★" : "☆"}</button>${drap(parNom(x.pays))} ${esc(x.pays)}</span><b>${esc(x.capitales.join(", "))}</b></li>`; }).join("")}</ul>` : "";
+    $$("#cp-erreurs [data-etoile]").forEach(b => b.addEventListener("click", () => {
+      const on = basculerEtoile(sujetQuiz(), b.dataset.etoile);
+      b.textContent = on ? "★" : "☆"; b.classList.toggle("cp-etoile-on", on); b.setAttribute("aria-pressed", String(on));
+    }));
     $("#cp-fin-titre").focus();
   }
+  // Bilan : remettre à zéro les étoiles et la maîtrise d'un quiz.
+  $$("[data-raz]").forEach(b => b.addEventListener("click", () => {
+    const s = b.dataset.raz;
+    if (!confirm(`Effacer les étoiles et la maîtrise du quiz des ${s === "drapeau" ? "drapeaux" : "capitales"} ?`)) return;
+    const m = memoire(); m.etoiles[s] = []; m.cotes[s] = {}; ecrire(m); afficherRecords();
+  }));
   $("#cp-rejouer").addEventListener("click", () => partie && demarrer(partie.mode, partie.duree, partie.sujet));
   $("#cp-accueil-btn").addEventListener("click", () => { partie = null; document.body.classList.remove("cp-en-jeu"); $("#cp-fin").hidden = true; $("#cp-partie").hidden = true; $("#cp-accueil").hidden = false; afficherRecords(); });
 })();

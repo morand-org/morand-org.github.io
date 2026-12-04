@@ -71,11 +71,13 @@
         <span class="cp-record" data-record="libre"></span>
       </button>
     </div>
+    <p class="cp-bilan" data-bilan="capitale" hidden>Capitales : <span></span> <button type="button" class="cp-raz" data-raz="capitale">Remettre à zéro</button></p>
     <div class="cp-mode cp-mode-large cp-mode-drapeaux">
       <p class="cp-mode-tag">Drapeaux</p>
       <h3 class="cp-mode-titre">Quel est ce pays ?</h3>
       <p class="cp-durees" role="group" aria-label="Quiz des drapeaux"><button type="button" class="lo-bouton" data-mode="libre" data-sujet="drapeau">Pratique</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="60" data-sujet="drapeau">1 min</button><button type="button" class="lo-bouton" data-mode="serie" data-sujet="drapeau">Série</button></p>
       <p class="cp-record" data-record="drapeau"></p>
+      <p class="cp-bilan" data-bilan="drapeau" hidden>Drapeaux : <span></span> <button type="button" class="cp-raz" data-raz="drapeau">Remettre à zéro</button></p>
     </div>
     <div class="cp-mode cp-mode-large cp-mode-carte">
       <p class="cp-mode-tag">Carte · bêta</p>
@@ -93,7 +95,7 @@
 
   <!-- Partie -->
   <section class="ml-jeu cp-partie" id="cp-partie" hidden aria-labelledby="cp-pays">
-    <p class="ml-sur"><span id="cp-etat"></span><span class="cp-chrono" id="cp-chrono" hidden></span></p>
+    <p class="ml-sur"><span id="cp-etat"></span><span class="cp-sur-droite"><span class="cp-chrono" id="cp-chrono" hidden></span><button type="button" class="cp-etoile" id="cp-etoile" aria-pressed="false" aria-label="Ajouter aux étoiles">☆</button></span></p>
     <p class="cp-question" id="cp-question">Quelle est la capitale de ce pays ?</p>
     <h2 class="ml-titre cp-pays" id="cp-pays" tabindex="-1"></h2>
 

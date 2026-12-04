@@ -146,7 +146,8 @@
   /* ---------- Partie ---------- */
   $$("[data-carte]").forEach(b => b.addEventListener("click", demarrer));
   function demarrer() {
-    const cont = ($("#cp-continent") || {}).value || "";
+    let cont = ($("#cp-continent") || {}).value || "";
+    if (cont.startsWith("__")) cont = "";   // les listes personnelles (★, à retravailler) ne s'appliquent pas à l'épingle
     charger().then(() => {
       const liste = PAYS.filter(p => !cont || p.continent === cont);
       quitterAtlas(false);
