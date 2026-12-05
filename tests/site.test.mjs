@@ -590,6 +590,39 @@ async function antidepresseurs(nav) {
   verifier("Antidépresseurs, outil : le bouton disparaît une fois le top 5 à l'écran", !e.voir);
   await p.click("button[type=reset]"); await p.waitForTimeout(150); e = await etat();
   verifier("Antidépresseurs, outil : « Tout décocher » vide le classement", e.vide && e.top.length === 0);
+
+  // Essais antérieurs : molécule, issue, dose et durée adéquates, effets indésirables.
+  const essai = async (mol, issue, { adequat = true, effets = [] } = {}) => {
+    await p.click("#ajouter-essai"); const b = p.locator(".essai").last();
+    await b.locator("select").selectOption(mol); await b.locator(`.e-issue input[value="${issue}"]`).check();
+    if (!adequat) await b.locator(".e-adequat").uncheck();
+    for (const x of effets) await b.locator(`.e-effet[value="${x}"]`).check();
+    await p.waitForTimeout(100);
+    return { ...(await etat()), ...(await p.evaluate(() => ({ bilan: (document.querySelector(".bilan-essais") || {}).textContent || "", alerte: !!document.querySelector(".bilan-essais .alerte"),
+      complet: [...document.querySelectorAll(".complet li")].map(li => li.textContent), retenues: (document.querySelector(".retenues") || {}).textContent || "" }))) };
+  };
+  const coteEscit = (ligne("resistante").c.escit || {}).cote, ptsEscit = (PTS[coteEscit] || 0) - 1;
+  e = await essai("sert", "inefficace");
+  verifier("Antidépresseurs, essais antérieurs : sertraline inefficace à dose adéquate → écartée, options d'appoint proposées, pas encore l'eskétamine",
+    e.ecartees.includes("Sertraline") && !e.top.some(x => x.dci === "Sertraline") && e.appoint.includes("Aripiprazole") && !e.appoint.includes("Eskétamine") && /1 échec/.test(e.bilan), e);
+  e = await essai("cit", "inefficace");
+  verifier("Antidépresseurs, essais antérieurs : 2 échecs d'ISRS → eskétamine proposée et les autres ISRS perdent 1 point",
+    e.appoint.includes("Eskétamine") && /2 échecs avec des ISRS/.test(e.bilan) && e.complet.some(t => t.includes("Escitalopram — " + (ptsEscit < 0 ? "−" + -ptsEscit : ptsEscit > 0 ? "+" + ptsEscit : "0") + " point")), { bilan: e.bilan, complet: e.complet });
+  e = await cocher([]);
+  verifier("Antidépresseurs, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await essai("parox", "effets", { effets: ["sexuel"] });
+  const attSexuel = attendu(["sexuel"]).filter(x => x.dci !== "Paroxétine").slice(0, 5).map(x => x.dci);
+  verifier("Antidépresseurs, essais antérieurs : dysfonction sexuelle sous paroxétine → paroxétine écartée et ligne « troubles sexuels » appliquée",
+    e.ecartees.includes("Paroxétine") && /troubles sexuels \(d'après les essais\)/.test(e.retenues) && e.top.map(x => x.dci).join() === attSexuel.join(), { page: e.top.map(x => x.dci), attendu: attSexuel });
+  e = await cocher([]); e = await essai("escit", "bonne");
+  verifier("Antidépresseurs, essais antérieurs : bonne réponse antérieure → +2 points", e.top[0].dci === "Escitalopram" && e.top[0].pts === "+2 points", e.top);
+  e = await cocher([]); e = await essai("sert", "inefficace", { adequat: false });
+  verifier("Antidépresseurs, essais antérieurs : essai trop court ou à dose insuffisante → pas un échec (ni exclusion ni appoint)",
+    !e.ecartees.includes("Sertraline") && e.appoint.length === 0 && /non concluant/.test(e.bilan), e);
+  e = await essai("fluox", "effets", { effets: ["virage"] });
+  verifier("Antidépresseurs, essais antérieurs : virage hypomaniaque → alerte (trouble bipolaire)", e.alerte && /bipolaire/.test(e.bilan));
+  await p.locator(".essai .retirer").first().click(); await p.locator(".essai .retirer").first().click(); await p.waitForTimeout(100); e = await etat();
+  verifier("Antidépresseurs, essais antérieurs : « Retirer » enlève l'essai", e.vide && await p.locator(".essai").count() === 0);
   verifier("Antidépresseurs, outil : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
 }
