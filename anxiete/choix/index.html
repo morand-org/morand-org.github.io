@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Traiter un trouble anxieux — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Outil d'aide à la décision : cochez le trouble anxieux et les caractéristiques du patient (sans dépression) et obtenez les 5 traitements de fond les mieux adaptés, les agents d'usage ciblé et la place des benzodiazépines, avec la posologie et les mises en garde.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+</head>
+<body>
+<a class="saut" href="#profil">Aller aux caractéristiques du patient</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Traiter un trouble <em>anxieux</em></h1>
+<p class="chapeau">Sans dépression majeure. Cochez le trouble, puis ce qui décrit le patient : le classement se refait à chaque case,
+selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Teboul M.D. Dépression majeure :
+<a href="/antidepresseurs/choix/">choisir un antidépresseur</a>.</p>
+<p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
+<p class="liens-haut"><a href="/anxiete/">Tableau 2026</a><a href="/anxiete/guide-anxiete-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a></p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil">
+<div class="tete-col">
+<h2 id="titre-profil">Le patient</h2>
+<button type="reset" class="effacer">Tout décocher</button>
+</div>
+<p class="consigne">Cochez d'abord le trouble anxieux (section I) : seules les molécules favorables à chaque trouble coché entrent dans
+le top 5. Puis tout ce qui s'applique : 38 caractéristiques en 5 sections, et les essais antérieurs au besoin.</p>
+<fieldset class="grp"><legend><span class="no">I.</span><span class="t">Trouble anxieux et but du traitement</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Trouble d&#x27;anxiété généralisée (TAG) ou anxiété non spécifiée</span><input type="checkbox" name="c" value="tag" role="switch"></label>
+<label class="crit"><span class="lib">Trouble panique (avec ou sans agoraphobie)</span><input type="checkbox" name="c" value="panique" role="switch"></label>
+<label class="crit"><span class="lib">Anxiété sociale (phobie sociale) généralisée</span><input type="checkbox" name="c" value="tas" role="switch"></label>
+<label class="crit"><span class="lib">Anxiété de performance ponctuelle (parler en public, examen, scène) <span class="prec">(affiche aussi le propranolol)</span></span><input type="checkbox" name="c" value="performance" role="switch"></label>
+<label class="crit"><span class="lib">Trouble de stress post-traumatique (TSPT)</span><input type="checkbox" name="c" value="tspt" role="switch"></label>
+<label class="crit"><span class="lib">Cauchemars liés à un TSPT <span class="prec">(affiche aussi la prazosine)</span></span><input type="checkbox" name="c" value="cauchemars" role="switch"></label>
+<label class="crit"><span class="lib">Trouble obsessionnel-compulsif (TOC)</span><input type="checkbox" name="c" value="toc" role="switch"></label>
+<label class="crit"><span class="lib">Réponse partielle à un ISRS ou IRSN à dose optimale (potentialisation) <span class="prec">(affiche aussi l&#x27;aripiprazole)</span></span><input type="checkbox" name="c" value="potentialisation" role="switch"></label>
+<label class="crit"><span class="lib">Soulagement rapide requis (en attendant l&#x27;effet de l&#x27;antidépresseur) <span class="prec">(affiche aussi les benzodiazépines)</span></span><input type="checkbox" name="c" value="rapide" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">II.</span><span class="t">Profil clinique et préférences</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Insomnie marquée (molécule sédative souhaitée)</span><input type="checkbox" name="c" value="insomnie" role="switch"></label>
+<label class="crit"><span class="lib">À risque d&#x27;une tentative de suicide par surdose de médicaments</span><input type="checkbox" name="c" value="surdose" role="switch"></label>
+<label class="crit"><span class="lib">Ne tolérerait pas le gain pondéral</span><input type="checkbox" name="c" value="poids" role="switch"></label>
+<label class="crit"><span class="lib">Ne tolérerait pas des troubles sexuels</span><input type="checkbox" name="c" value="sexuel" role="switch"></label>
+<label class="crit"><span class="lib">Oublie souvent des doses (risque de symptômes d&#x27;arrêt)</span><input type="checkbox" name="c" value="oubli" role="switch"></label>
+<label class="crit"><span class="lib">Consommation abusive d&#x27;alcool ou trouble lié aux substances</span><input type="checkbox" name="c" value="alcool" role="switch"></label>
+<label class="crit"><span class="lib">Conduit un véhicule ou fait un travail exigeant de la vigilance</span><input type="checkbox" name="c" value="conduite" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">III.</span><span class="t">Interactions médicamenteuses</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Prend un opioïde</span><input type="checkbox" name="c" value="opioides" role="switch"></label>
+<label class="crit"><span class="lib">Prend un substrat du CYP2D6 (codéine, tramadol, tamoxifène)</span><input type="checkbox" name="c" value="cyp2d6" role="switch"></label>
+<label class="crit"><span class="lib">Prend un inhibiteur puissant du CYP3A4 (clarithromycine, ritonavir)</span><input type="checkbox" name="c" value="cyp3a4" role="switch"></label>
+<label class="crit"><span class="lib">Prend un anticoagulant, un antiplaquettaire ou un AINS</span><input type="checkbox" name="c" value="saignement" role="switch"></label>
+<label class="crit"><span class="lib">Prend plusieurs médicaments</span><input type="checkbox" name="c" value="polypharmacie" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">IV.</span><span class="t">Comorbidité médicale</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Apnée du sommeil ou insuffisance respiratoire grave</span><input type="checkbox" name="c" value="respiratoire" role="switch"></label>
+<label class="crit"><span class="lib">Asthme ou bronchospasme</span><input type="checkbox" name="c" value="asthme" role="switch"></label>
+<label class="crit"><span class="lib">Intervalle QT long; prend agents qui prolongent l&#x27;int. QT</span><input type="checkbox" name="c" value="qt" role="switch"></label>
+<label class="crit"><span class="lib">Maladie coronarienne (post-infarctus) ou insuffisance cardiaque</span><input type="checkbox" name="c" value="coronarien" role="switch"></label>
+<label class="crit"><span class="lib">Hypertension artérielle non contrôlée</span><input type="checkbox" name="c" value="hta" role="switch"></label>
+<label class="crit"><span class="lib">Maladie du foie ou insuffisance hépatique</span><input type="checkbox" name="c" value="foie" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance rénale sévère (ClCr &lt; 30 ml/min)</span><input type="checkbox" name="c" value="rein" role="switch"></label>
+<label class="crit"><span class="lib">Épilepsie ou risque de convulsions</span><input type="checkbox" name="c" value="epilepsie" role="switch"></label>
+<label class="crit"><span class="lib">Glaucome à angle fermé</span><input type="checkbox" name="c" value="glaucome" role="switch"></label>
+<label class="crit"><span class="lib">Hypertrophie de la prostate ou rétention urinaire</span><input type="checkbox" name="c" value="prostate" role="switch"></label>
+<label class="crit"><span class="lib">Douleur neuropathique ou fibromyalgie</span><input type="checkbox" name="c" value="douleur" role="switch"></label>
+<label class="crit"><span class="lib">Céphalées chroniques (migraine, céphalée de tension)</span><input type="checkbox" name="c" value="migraine" role="switch"></label>
+<label class="crit"><span class="lib">Diabète</span><input type="checkbox" name="c" value="diabete" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">V.</span><span class="t">Situations spéciales</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Âge &lt; 18 ans <span class="prec">(surveiller : idées suicidaires)</span></span><input type="checkbox" name="c" value="moins18" role="switch"></label>
+<label class="crit"><span class="lib">Âge ≥ 65 ans <span class="prec">(chutes, hyponatrémie, interactions)</span></span><input type="checkbox" name="c" value="plus65" role="switch"></label>
+<label class="crit"><span class="lib">Enceinte ou planifie l&#x27;être</span><input type="checkbox" name="c" value="enceinte" role="switch"></label>
+<label class="crit"><span class="lib">Allaite</span><input type="checkbox" name="c" value="allaite" role="switch"></label>
+</fieldset>
+<fieldset class="grp essais" id="essais"><legend><span class="no">VI.</span><span class="t">Essais antérieurs</span><span class="nb">facultatif</span></legend>
+<p class="aide">Pour chaque médicament déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
+Le classement en tient compte (voir la méthode au bas de la page).</p>
+<div id="liste-essais"></div>
+<button type="button" id="ajouter-essai" class="ajouter">+ Ajouter un essai antérieur</button>
+</fieldset>
+</form>
+<section id="resultats" class="resultats" aria-labelledby="titre-res">
+<div class="tete-col">
+<h2 id="titre-res">Le classement</h2>
+<span class="sur">Top 5</span>
+<a class="modifier" href="#profil">Modifier</a>
+</div>
+<p id="etat" class="cache" role="status" aria-live="polite"></p>
+<div id="sortie"><p class="vide">Cochez le trouble anxieux du patient (section I) pour obtenir le classement.</p></div>
+<noscript><p class="vide">Cet outil a besoin de JavaScript. Le <a href="/anxiete/">tableau 2026</a> reste consultable sans JavaScript.</p></noscript>
+</section>
+</main>
+<a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
+<footer class="pied">
+<h2>Méthode</h2>
+<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026 : <b>OO</b> +2, <b>O</b> +1, case vide 0, <b>X</b> −2.
+Une cote <b>XX</b> (fortement désavantageux, contre-indiqué selon la monographie canadienne, ou recommandation forte contre) écarte la
+molécule; elle est alors listée avec la raison. Pour les troubles anxieux, OO correspond à la 1re intention et O à la 2e intention
+(Katzman 2014; CANMAT/ICOCS 2025 pour le TOC; VA/DoD 2023 pour le TSPT). Le top 5 compare les traitements de fond (antidépresseurs et
+autres anxiolytiques) cotés O ou OO pour <b>chacun</b> des troubles cochés; si aucun ne l'est, ceux qui sont favorables à au moins un
+trouble. À pointage égal, la molécule qui a le moins de X passe devant, puis celle qui a le plus de OO; les ex æquo restants partagent le
+même rang (dans l'ordre des colonnes du tableau). La jauge de chaque fiche compare son pointage à celui de la première.</p>
+<p><b>Agents d'usage ciblé.</b> Le propranolol n'est proposé que si l'anxiété de performance est cochée, la prazosine que si les
+cauchemars liés au TSPT le sont, et l'aripiprazole que si une réponse partielle à un ISRS ou un IRSN l'est. Les lignes de trouble ne
+comptent pas pour le propranolol et la prazosine (le propranolol est « non recommandé » comme traitement de fond, mais utile avant une
+performance). <b>Benzodiazépines</b> : affichées à part, à court terme, quand un trouble coché ou le besoin d'un soulagement rapide leur
+est favorable; elles sont écartées dans le TSPT (recommandation forte contre, VA/DoD 2023).</p>
+<p><b>Essais antérieurs (facultatif).</b> Une molécule inefficace à dose et durée adéquates (dose efficace pendant au moins 6 à 8
+semaines; TOC : 12 semaines à la dose maximale tolérée, CANMAT/ICOCS 2025) ou mal tolérée est écartée; une bonne réponse antérieure lui
+donne +2. Un essai trop court ou à dose insuffisante ne compte pas comme un échec : optimiser avant de conclure. Chaque effet indésirable
+rapporté applique la ligne correspondante du tableau, comme si elle était cochée (ex. dysfonction sexuelle → « ne tolérerait pas des
+troubles sexuels »; dépendance ou mésusage → « consommation abusive d'alcool ou trouble lié aux substances »); l'hyponatrémie défavorise
+les ISRS, les IRSN et la vortioxétine et favorise la mirtazapine (De Picker 2014). Une réponse partielle à un ISRS ou un IRSN, ou deux
+échecs de traitement de fond, appliquent la ligne « potentialisation ». Un virage hypomaniaque ou maniaque fait évoquer un trouble
+bipolaire (CANMAT et ISBD 2018).</p>
+<p class="sources">Katzman MA, Bleau P, Blier P, et al. Canadian clinical practice guidelines for the management of anxiety, posttraumatic
+stress and obsessive-compulsive disorders. BMC Psychiatry 2014;14 Suppl 1:S1 · Van Ameringen M, Fineberg NA, Ravindran A, et al. CANMAT
+and ICOCS 2025 international guidelines for the management of patients with obsessive-compulsive disorder. J Psychiatr Res
+2026;199:404-488 · Schnurr PP, Hamblen JL, Wolf J, et al. Synopsis of the 2023 VA/DoD Clinical Practice Guideline for PTSD. Ann Intern
+Med 2024;177(3):363-374 · De Picker L, Van Den Eede F, Dumont G, Moorkens G, Sabbe BG. Antidepressants and the risk of hyponatremia: a
+class-by-class review of literature. Psychosomatics 2014;55(6):536-547 · Yatham LN, Kennedy SH, Parikh SV, et al. CANMAT and ISBD 2018
+guidelines for the management of patients with bipolar disorder. Bipolar Disord 2018;20(2):97-170 · Autres références : voir le
+tableau.</p>
+<p>La psychothérapie (TCC; psychothérapie axée sur le trauma dans le TSPT; exposition avec prévention de la réponse dans le TOC) est un
+traitement de 1re intention. Le classement reflète le profil du patient (trouble, effets indésirables, comorbidités, interactions);
+les réponses antérieures, les préférences du patient et le jugement clinique priment. Les cases cochées ne sont ni conservées ni
+transmises.</p>
+<p class="liens"><a href="/anxiete/">Tableau 2026 et références</a> · <a href="/anxiete/guide-anxiete-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a> ·
+<a href="/antidepresseurs/choix/">Choisir un antidépresseur</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
+vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
+</footer>
+<script src="/anxiete/choix/donnees.js"></script>
+<script src="/anxiete/choix/choix.js"></script>
+</body>
+</html>
