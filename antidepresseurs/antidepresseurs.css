@@ -1,0 +1,110 @@
+/* Individualiser le traitement par antidépresseur — 2026. Reprend le style du tableau de mai 2017. */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #000; }
+body { font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }
+.cadre { padding: 16px; }
+.defile { overflow-x: auto; }
+.feuille, .bas { width: 1570px; margin: 0 auto; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- tableau */
+.ad { width: 1570px; table-layout: fixed; border-collapse: collapse; border-spacing: 0; }
+.c-grp { width: 150px; } .c-lib { width: 414px; } .c-m { width: 50px; } .c-fin { width: 56px; }
+.ad th, .ad td { border: 1px solid #000; padding: 0; font-weight: normal; }
+.ad tbody td, .ad tbody th { height: 20px; }
+.ad td { text-align: center; position: relative; white-space: nowrap; }
+.cy { background: #CCFFFF; } .bl { background: #99CCFF; } .n1 { background: #8DB4E2; } .n2 { background: #B8CCE4; }
+
+/* rangée du titre */
+.titre td, .titre th { height: 22px; border-width: 2px 1px; background: #fff; text-align: left; padding: 0 3px; }
+.titre th:first-child { border-left-width: 2px; }
+.t-titre { background: #CCFFCC !important; font-weight: bold !important; }
+.titre td.t-fin { border-right-width: 2px; }
+
+/* en-têtes inclinés */
+.tetes th, .tetes td { height: 126px; }
+.profil { background: #FFCC99; text-align: center; border-left-width: 2px !important; border-right-width: 0 !important; }
+.tetes .m { position: relative; border-width: 0 0 1px 0; background: transparent; vertical-align: bottom; }
+.tetes .m.premier { background: linear-gradient(to top left, transparent 50%, #FFCC99 50%); }
+.pg { position: absolute; left: 0; bottom: 0; width: 50px; height: 126px; transform-origin: 0 100%;
+  transform: skewX(-21.644deg); border-left: 1px solid #000; z-index: 1; }
+.tetes .cy .pg { background: #CCFFFF; } .tetes .bl .pg { background: #99CCFF; }
+.tetes .n1 .pg { background: #8DB4E2; } .tetes .n2 .pg { background: #B8CCE4; }
+.tetes .m:nth-last-child(2) .pg { border-right: 1px solid #000; }
+.tetes .m.cy, .tetes .m.bl, .tetes .m.n1, .tetes .m.n2 { background-color: transparent; }
+.tx { position: absolute; left: 41.1px; bottom: 0; z-index: 2; transform-origin: 0 100%;
+  transform: rotate(-68.356deg) translateX(5px); white-space: nowrap; text-align: left; line-height: 15px; }
+.tx > span { display: block; }
+.dci { font-size: 13px; } .dci.petit { font-size: 11px; } .dci small { font-size: 9.5px; }
+.mq { font-size: 14px; }
+.fnh { display: inline-block; margin-left: 3px; padding: 0 2px; background: #fff; color: #BE1F2C; font-size: 12px; line-height: 12px;
+  transform: rotate(68.356deg); }
+.fin-tete { border-width: 2px 2px 1px 0 !important; border-top: 0 !important; background: #fff; }
+.tetes th.profil { border-top: 0; }
+
+/* groupes, libellés et cases */
+.g { background: #FFCC99; text-align: center; padding: 0 8px !important; line-height: 1.55; border-left-width: 2px !important; }
+.lib { background: #FFCC99; text-align: right; padding: 0 2px 0 0 !important; white-space: nowrap; overflow: hidden; }
+.fin { background: #fff; border-right-width: 2px !important; }
+.fn { position: absolute; top: -3px; right: 2px; background: #fff; color: #BE1F2C; font-size: 12px; line-height: 13px; padding: 0 2px; }
+.fnl { display: inline-block; margin-left: 3px; background: #fff; color: #BE1F2C; font-size: 12px; line-height: 13px; padding: 0 2px;
+  vertical-align: 3px; }
+.sep td { height: 6px !important; background: #fff; border-left-width: 2px; border-right-width: 2px; border-top: 2px solid #000;
+  border-bottom: 2px solid #000; }
+.ad tbody:last-child tr:last-child > * { border-bottom-width: 2px; }
+
+/* ---------------------------------------------------------------- légende */
+.legende { background: #CCFFCC; padding: 4px 6px 6px; }
+.legende p { margin: 0 0 3px; padding-left: 1.6em; text-indent: -1.6em; }
+.legende .l-titre { font-weight: bold; margin-bottom: 2px; }
+.legende .renvoi { padding-left: 2.2em; text-indent: -2.2em; }
+
+/* ---------------------------------------------------------------- guide PDF, références, avis */
+.guide { margin: 14px 0 10px; }
+.guide a { display: block; padding: 10px 14px; border: 2px solid #000; background: #CCFFFF; color: #000; text-decoration: none;
+  font-size: 14px; line-height: 1.4; }
+.guide a:hover, .guide a:focus-visible { background: #99CCFF; }
+.guide a:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.refs h2 { font-size: 14px; margin: 16px 0 6px; }
+.refs ol { margin: 0; padding-left: 2.6em; columns: 2; column-gap: 28px; font-size: 11px; line-height: 1.35; }
+.refs li { margin: 0 0 3px; break-inside: avoid; }
+.avis { font-size: 11px; color: #333; border-top: 1px solid #999; padding-top: 6px; margin: 14px 0 0; }
+
+/* ---------------------------------------------------------------- mise à l'échelle selon l'écran */
+@media (min-width: 1800px) { .feuille, .bas { zoom: 1.1; } }
+@media (max-width: 1649px) { .feuille, .bas { zoom: .95; } }
+@media (max-width: 1549px) { .feuille, .bas { zoom: .89; } }
+@media (max-width: 1449px) { .feuille, .bas { zoom: .82; } }
+@media (max-width: 1349px) { .feuille, .bas { zoom: .76; } }
+@media (max-width: 1249px) { .feuille, .bas { zoom: .7; } }
+@media (max-width: 1149px) { .feuille, .bas { zoom: .63; } }
+@media (max-width: 1049px) { .feuille, .bas { zoom: .57; } }
+/* téléphone et tablette : le tableau défile à l'horizontale, les libellés restent visibles à gauche */
+@media (max-width: 949px) {
+  .cadre { padding: 10px; }
+  .feuille, .bas { zoom: 1; }
+  .feuille, .ad { width: 1236px; }
+  .bas { width: auto; }
+  .c-grp { width: 30px; } .c-lib { width: 200px; }
+  .g { padding: 4px 0 !important; }
+  .g span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9.5px; line-height: 1.15; }
+  .lib { position: sticky; left: 0; z-index: 4; white-space: normal; font-size: 11.5px; line-height: 1.2; padding: 2px 3px !important;
+    box-shadow: 1px 0 0 #000; }
+  .refs ol { columns: 1; padding-left: 2.2em; }
+}
+
+/* ---------------------------------------------------------------- impression : lettre paysage */
+@page { size: letter landscape; margin: 7mm; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cadre { padding: 0; overflow: visible; }
+  .feuille, .bas { zoom: .64; }
+  .defile { overflow: visible; }
+  .ad, .legende { break-inside: avoid; }
+  .guide a { border-width: 1px; }
+  .ad th, .ad td { border-width: 1.6px; }
+  .tetes .m { border-width: 0 0 1.6px 0; }
+  .pg { border-left-width: 1.6px; }
+  .tetes .m:nth-last-child(2) .pg { border-right-width: 1.6px; }
+}
