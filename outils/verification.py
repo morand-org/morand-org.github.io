@@ -1,0 +1,225 @@
+# -*- coding: utf-8 -*-
+"""Exporte les données d'un outil d'aide à la décision (colonnes, renvois, lignes et cotes, justifications, références,
+fiches posologiques, règles du comparateur) en Markdown, découpé en blocs autonomes à coller dans un outil de vérification
+(p. ex. OpenEvidence). Chaque bloc rappelle le contexte et la légende des cotes.
+
+Usage : python3 outils/verification.py <dossier de l'outil> <fichier de sortie> [taille maximale d'un bloc, en caractères]
+Exemple : python3 outils/verification.py outils/anxiete /tmp/verification-anxiete.md"""
+import os
+import sys
+
+DOSSIER = os.path.abspath(sys.argv[1])
+SORTIE = sys.argv[2]
+TAILLE = int(sys.argv[3]) if len(sys.argv) > 3 else 6000
+OUTIL = os.path.basename(DOSSIER)
+sys.path.insert(0, DOSSIER)
+
+import data    # noqa: E402
+import fiches  # noqa: E402
+import refs    # noqa: E402
+try:
+    import choix  # noqa: E402
+except Exception:  # un outil sans comparateur
+    choix = None
+
+TITRES = {
+    "antidepresseurs": "Individualiser le traitement par antidépresseur (dépression majeure de l'adulte), version 2026",
+    "anxiete": "Individualiser le traitement d'un trouble anxieux sans dépression majeure (adulte), version 2026",
+    "douleur": "Individualiser le traitement de la douleur aiguë ou chronique non cancéreuse (adulte), version 2026",
+}
+TITRE = TITRES.get(OUTIL, OUTIL)
+
+LEGENDE = ("OO = 1re intention ou avantage marqué; O = 2e intention ou avantage; case vide = 3e intention, neutre ou données "
+           "insuffisantes; X = désavantage ou « non recommandé »; XX = contre-indiqué ou recommandation forte contre. Une lettre "
+           "(a, b, c…) renvoie à la légende des renvois.")
+CONTEXTE = (f"Contexte : outil « {TITRE} », destiné aux médecins de famille du Québec (Canada). Molécules et indications : "
+            f"monographies de produit canadiennes; couverture : Liste des médicaments de la RAMQ. Cotes : {LEGENDE}")
+
+CONSIGNE = """Consigne suggérée (à coller avec chaque bloc) :
+
+> Tu es un vérificateur clinique. Voici une partie des données d'un outil d'aide à la décision pour médecins de famille au
+> Québec (Canada), à jour en décembre 2026. Pour chaque ligne ou fiche : (1) les cotes attribuées à chaque molécule
+> sont-elles conformes aux lignes directrices et aux monographies canadiennes citées? (2) les affirmations de la
+> justification et les doses sont-elles exactes et à jour? (3) les références sont-elles exactes (auteurs, année, revue)
+> et appuient-elles l'affirmation? Signale seulement les erreurs, les omissions importantes et les données périmées,
+> en citant ta source. Indique aussi si une molécule n'est pas commercialisée au Canada ou n'est pas couverte par la RAMQ."""
+
+CHAMPS = [("classe", "Classe"), ("formes", "Formes offertes au Canada"), ("indications", "Indications canadiennes"),
+          ("depart", "Dose de départ"), ("titration", "Titration"), ("habituelle", "Dose habituelle"), ("max", "Dose maximale"),
+          ("ages", "Personne âgée"), ("ih", "Insuffisance hépatique"), ("ir", "Insuffisance rénale"), ("prise", "Prise"),
+          ("ci", "Contre-indications et interactions"), ("surveillance", "Surveillance"), ("arret", "Arrêt"),
+          ("grossesse", "Grossesse et allaitement"), ("ramq", "Couverture RAMQ"), ("coanalgesie", "Co-analgésie")]
+
+COTES = [("OO", "OO (1re intention / avantage marqué)"), ("O", "O (2e intention / avantage)"),
+         ("X", "X (désavantage / non recommandé)"), ("XX", "XX (contre-indiqué / recommandation forte contre)")]
+
+NOM = {c["id"]: c["dci"] for c in data.COLS}
+LIB = {l["id"]: l["libelle"] for g in data.GROUPES for l in g["lignes"]}
+lib = lambda ids: ", ".join(f"« {LIB.get(i, i)} »" for i in ids)
+BLOCS = getattr(data, "BLOCS", {})
+
+
+def cellule(v):
+    """« XX b » -> ("XX", ["b"]); « b » -> ("", ["b"]); « » -> ("", [])."""
+    morceaux = (v or "").split()
+    if morceaux and morceaux[0] in ("OO", "O", "X", "XX"):
+        return morceaux[0], morceaux[1:]
+    return "", morceaux
+
+
+def citation(k):
+    r = refs.REFS.get(k) or getattr(refs, "TOUTES", {}).get(k)
+    return r[1] if r else f"(référence « {k} » introuvable)"
+
+
+def ligne(groupe, l):
+    c = l["c"]
+    out = [f"### {groupe} — « {l['libelle']} »"]
+    for cote, titre in COTES:
+        noms = []
+        for i in data.IDS:
+            v, rv = cellule(c.get(i, ""))
+            if v == cote:
+                noms.append(NOM[i] + (f" (renvoi {', '.join(rv)})" if rv else ""))
+        if noms:
+            out.append(f"- {titre} : {', '.join(noms)}")
+    seuls = [NOM[i] + f" (renvoi {', '.join(cellule(c[i])[1])})" for i in data.IDS if i in c and not cellule(c[i])[0] and cellule(c[i])[1]]
+    if seuls:
+        out.append(f"- Renvoi sans cote : {', '.join(seuls)}")
+    vides = [NOM[i] for i in data.IDS if not cellule(c.get(i, ""))[0]]
+    if vides:
+        out.append(f"- Case vide : {', '.join(vides)}")
+    out.append(f"\nJustification : {l['just']}")
+    rr = list(l.get("refs") or [])
+    co = getattr(data, "CO_ANALGESIE", {}).get(l["id"])
+    if co:   # associations affichées par l'outil pour ce type de douleur
+        out.append(f"\nCo-analgésie (associations utiles affichées par l'outil) : {co[0]}")
+        rr += [k for k in co[1] if k not in rr]
+    if rr:
+        out.append("\nRéférences :\n" + "\n".join(f"{n}. {citation(k)}" for n, k in enumerate(rr, 1)))
+    return "\n".join(out)
+
+
+def fiche(i, f):
+    out = [f"### Fiche posologique — {NOM.get(i, i)}"]
+    for k, lib in CHAMPS:
+        if f.get(k):
+            out.append(f"- {lib} : {f[k]}")
+    for k, v in f.items():
+        if k not in dict(CHAMPS) and k != "refs" and isinstance(v, str) and v:
+            out.append(f"- {k} : {v}")
+    rc = getattr(fiches, "RECAP", {}).get(i)
+    if rc:
+        out.append(f"- Récapitulatif (départ; paliers / délai; dose habituelle; maximum) : {'; '.join(rc)}")
+    if f.get("refs"):
+        out.append("\nRéférences :\n" + "\n".join(f"{n}. {citation(k)}" for n, k in enumerate(f["refs"], 1)))
+    return "\n".join(out)
+
+
+def regles():
+    """Règles du comparateur, en clair, et données propres au comparateur."""
+    out = ["### Règles de calcul du comparateur",
+           "- Chaque caractéristique cochée applique la ligne correspondante du tableau : OO = +2 points, O = +1, case vide = 0, "
+           "X = −2; XX écarte la molécule (elle est listée parmi les molécules écartées, avec la raison).",
+           "- Égalité de points : moins de X d'abord, puis plus de OO, " + ("puis la molécule inscrite à la RAMQ, " if OUTIL == "douleur" else "")
+           + "puis l'ordre des colonnes du tableau.",
+           "- Essais antérieurs : un essai inefficace à dose et durée adéquates écarte la molécule; un essai non concluant (dose ou "
+           "durée insuffisante) ne l'écarte pas; une intolérance écarte la molécule et applique la ligne de l'effet indésirable "
+           "(voir la correspondance ci-dessous); une bonne réponse antérieure donne +2 points."]
+    if OUTIL == "antidepresseurs":
+        out += ["- 1 échec : les options d'appoint sont affichées; 2 échecs ou plus : dépression difficile à traiter (options d'appoint "
+                "et eskétamine affichées). 2 échecs dans une même famille : les autres molécules de cette famille perdent 1 point "
+                "(Papakostas 2008).",
+                "- Le top 5 ne retient que les antidépresseurs de la section principale; les agents d'appoint ou restreints sont "
+                "présentés à part, selon les conditions ci-dessous."]
+        for i, r in choix.RESTREINTES.items():
+            out.append(f"- {NOM[i]} : section « {r['section']} », affichée si l'une de ces lignes est cochée : "
+                       f"{lib(r['conditions'])}. {r['note']}")
+    if OUTIL == "anxiete":
+        out += ["- Il faut cocher au moins un trouble anxieux. Le top 5 ne retient que les traitements de fond (antidépresseurs et "
+                "autres anxiolytiques de fond) cotés O ou OO pour chacun des troubles cochés; à défaut, ceux qui sont favorables à "
+                "au moins un trouble (avec un message).",
+                "- Une réponse partielle à un ISRS ou un IRSN, ou 2 échecs, appliquent la ligne « potentialisation ».",
+                "- Les benzodiazépines sont présentées à part (court terme), si une ligne cochée parmi les troubles ou « soulagement "
+                "rapide » leur est favorable; elles sont écartées si un XX vient d'une ligne cochée (p. ex. TSPT)."]
+        for i, s in choix.SECTIONS.items():
+            if s["section"] != "bzd":
+                out.append(f"- {NOM[i]} : usage ciblé, affiché seulement si l'une de ces lignes est cochée : "
+                           f"{lib(s['conditions'])}. {s['note']}")
+        out += [f"- Note affichée pour {NOM[i]} : {n}" for i, n in choix.NOTES.items()]
+    if OUTIL == "douleur":
+        out += ["- Il faut cocher au moins un type de douleur (aiguë ou chronique). Le top 5 ne retient que les non-opioïdes et les "
+                "co-analgésiques cotés O ou OO pour chacun des types cochés; à défaut, ceux qui sont favorables à au moins un type "
+                "(avec un message).",
+                "- Les opioïdes sont présentés à part, après les non-opioïdes, classés selon les mêmes points (3 fiches détaillées, les "
+                "autres en liste), avec ce rappel : douleur aiguë — libération immédiate, plus faible dose efficace, 3 jours ou moins le "
+                "plus souvent (au plus 7); douleur chronique — essai encadré, moins de 50 mg d'équivalent morphine par jour de "
+                "préférence et moins de 90 (Busse 2017); naloxone. Si tous les opioïdes sont cotés X ou XX pour un type coché : "
+                "« non recommandés pour ce type selon les lignes directrices ». Si « déjà sous opioïde » est coché : « ajouter un 2e "
+                "opioïde n'est pas recommandé; optimiser les non-opioïdes ».",
+                "- Pour chaque type de douleur coché, l'outil affiche les associations utiles (co-analgésie; texte reproduit sous "
+                "chaque ligne de type de douleur), et rappelle toujours : jamais deux AINS ensemble, y compris un AINS topique avec un "
+                "AINS oral; compter l'acétaminophène des associations (au plus 4 g/j); avec un opioïde, éviter d'ajouter un "
+                "gabapentinoïde ou une benzodiazépine.",
+                "- Chaque fiche affiche le statut RAMQ (inscrit ou non inscrit, avec la raison) et la place de la molécule en "
+                "co-analgésie. Cocher « coût couvert par la RAMQ » applique la ligne correspondante (O inscrit, X non inscrit)."]
+        out += [f"- Traitement en cours {lib([k])} : {', '.join(NOM[i] for i in v['ids'])} retiré(s) du classement; message : "
+                f"{v['message']}" for k, v in choix.EN_COURS.items()]
+        out.append("- Réponse partielle lors d'un essai antérieur → ligne de co-analgésie appliquée (ajouter plutôt que remplacer) : "
+                   + "; ".join(f"{fam} → {lib([l])}" for fam, l in choix.PARTIELLE.items()) + ".")
+        out.append("- Molécules hors tableau qu'on peut inscrire comme essai antérieur : "
+                   + "; ".join(f"{d} (famille : {fam})" for _, d, fam in choix.AUTRES_ESSAIS) + ".")
+    if choix is not None and hasattr(choix, "EFFETS"):
+        out.append("- Correspondance effet indésirable d'un essai antérieur → ligne du tableau appliquée : " + "; ".join(
+            f"{effet} → {lib([cible]) if cible else 'alerte seulement'}" for _, effet, cible in choix.EFFETS))
+    if choix is not None and hasattr(choix, "HYPONATREMIE"):
+        h = choix.HYPONATREMIE["c"]
+        out.append("- Ligne propre aux essais, « hyponatrémie lors d'un essai antérieur » : X pour " +
+                   ", ".join(NOM[i] for i, v in h.items() if v["cote"] == "X") + "; O pour " +
+                   ", ".join(NOM[i] for i, v in h.items() if v["cote"] == "O") + " (De Picker 2014).")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- unités (jamais coupées)
+unites = []
+blocs_col = {}
+for c in data.COLS:
+    blocs_col.setdefault(c.get("bloc", ""), []).append(c["dci"] + (" " + c["marque"] if c["marque"].startswith("(") else f" ({c['marque']})"))
+cols = "\n".join(f"- {BLOCS.get(b, b) or 'Molécules'} : {', '.join(v)}" for b, v in blocs_col.items())
+renvois = "\n".join(f"- {k} : {t}" for k, t in data.RENVOIS)
+unites.append(("Colonnes et renvois", f"### Molécules (colonnes du tableau)\n{cols}\n\n### Légende des renvois\n{renvois}"))
+for g in data.GROUPES:
+    for l in g["lignes"]:
+        unites.append((f"Lignes — {g['titre'].capitalize()}", ligne(g["titre"], l)))
+for i in data.IDS:
+    if i in fiches.FICHES:
+        unites.append(("Fiches posologiques", fiche(i, fiches.FICHES[i])))
+if choix is not None:
+    unites.append(("Règles du comparateur", regles()))
+cles = refs.ordre_alpha() if hasattr(refs, "ordre_alpha") else sorted(refs.REFS)
+for d in range(0, len(cles), 15):
+    unites.append(("Liste des références", "### Références\n" + "\n".join(f"- {citation(k)}" for k in cles[d:d + 15])))
+
+# ---------------------------------------------------------------- regroupement en blocs
+blocs, courant, taille = [], [], 0
+for sujet, texte in unites:
+    if courant and (taille + len(texte) > TAILLE or courant[-1][0] != sujet and taille > TAILLE * 0.6):
+        blocs.append(courant)
+        courant, taille = [], 0
+    courant.append((sujet, texte))
+    taille += len(texte) + 2
+if courant:
+    blocs.append(courant)
+
+n = len(blocs)
+with open(SORTIE, "w", encoding="utf-8") as f:
+    f.write(f"# Données à vérifier — {TITRE}\n\n")
+    f.write(f"{len(data.COLS)} molécules, {sum(len(g['lignes']) for g in data.GROUPES)} lignes, {len(fiches.FICHES)} fiches "
+            f"posologiques, {len(refs.REFS)} références. Export en {n} blocs autonomes d'au plus {TAILLE} caractères environ : "
+            "coller un bloc à la fois, précédé de la consigne.\n\n")
+    f.write(CONSIGNE + "\n\n")
+    for k, b in enumerate(blocs, 1):
+        sujets = list(dict.fromkeys(s for s, _ in b))
+        f.write(f"---\n\n## Bloc {k}/{n} — {' · '.join(sujets)}\n\n{CONTEXTE}\n\n")
+        f.write("\n\n".join(t for _, t in b) + "\n\n")
+print(SORTIE, n, "blocs;", sum(len(t) for _, t in unites), "caractères")

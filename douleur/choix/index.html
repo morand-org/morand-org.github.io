@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Traiter la douleur — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Outil d'aide à la décision : cochez le type de douleur, aiguë ou chronique, le traitement en cours et les caractéristiques du patient adulte, et obtenez les 5 non-opioïdes ou co-analgésiques les mieux adaptés, la co-analgésie, les opioïdes à part et le statut RAMQ, avec la posologie et les mises en garde.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+</head>
+<body>
+<a class="saut" href="#profil">Aller aux caractéristiques du patient</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Traiter la <em>douleur</em></h1>
+<p class="chapeau">Adulte, douleur aiguë ou chronique non cancéreuse. Cochez le type de douleur, le traitement déjà en cours, puis ce qui
+décrit le patient : le classement se refait à chaque case, selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric
+Teboul M.D. Statut RAMQ indiqué pour chaque molécule.</p>
+<p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
+<p class="liens-haut"><a href="/douleur/">Tableau 2026</a><a href="/douleur/guide-douleur-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a></p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil">
+<div class="tete-col">
+<h2 id="titre-profil">Le patient</h2>
+<button type="reset" class="effacer">Tout décocher</button>
+</div>
+<p class="consigne">Cochez d'abord le type de douleur (sections I et II) : seules les molécules favorables à chaque type coché entrent
+dans le top 5. Section III : le traitement déjà en cours (co-analgésie). Puis tout ce qui s'applique : 41 caractéristiques en 7
+sections, et les essais antérieurs au besoin.</p>
+<fieldset class="grp"><legend><span class="no">I.</span><span class="t">Douleur aiguë (moins de 3 mois)</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Entorse, foulure, contusion ou autre blessure musculosquelettique aiguë (hors lombalgie)</span><input type="checkbox" name="c" value="aigue_msk" role="switch"></label>
+<label class="crit"><span class="lib">Lombalgie aiguë ou subaiguë (moins de 12 semaines), sans signe d&#x27;alarme</span><input type="checkbox" name="c" value="lomb_aigue" role="switch"></label>
+<label class="crit"><span class="lib">Douleur dentaire aiguë ou après une extraction</span><input type="checkbox" name="c" value="dentaire" role="switch"></label>
+<label class="crit"><span class="lib">Douleur postopératoire après le congé</span><input type="checkbox" name="c" value="postop" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">II.</span><span class="t">Douleur chronique (3 mois ou plus)</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Arthrose (genou, hanche ou main)</span><input type="checkbox" name="c" value="arthrose" role="switch"></label>
+<label class="crit"><span class="lib">Lombalgie chronique (12 semaines ou plus) sans radiculopathie</span><input type="checkbox" name="c" value="lomb_chron" role="switch"></label>
+<label class="crit"><span class="lib">Radiculopathie lombaire (sciatique)</span><input type="checkbox" name="c" value="radic" role="switch"></label>
+<label class="crit"><span class="lib">Douleur neuropathique périphérique (neuropathie diabétique, névralgie post-zostérienne, etc.)</span><input type="checkbox" name="c" value="neuro" role="switch"></label>
+<label class="crit"><span class="lib">Névralgie du trijumeau</span><input type="checkbox" name="c" value="nt" role="switch"></label>
+<label class="crit"><span class="lib">Fibromyalgie ou autre douleur chronique diffuse primaire</span><input type="checkbox" name="c" value="fibro" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">III.</span><span class="t">Co-analgésie (ajout à un traitement en cours)</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Déjà sous acétaminophène à dose optimale, soulagement insuffisant <span class="prec">(l&#x27;acétaminophène sort du classement)</span></span><input type="checkbox" name="c" value="co_acet" role="switch"></label>
+<label class="crit"><span class="lib">Déjà sous AINS oral, soulagement insuffisant <span class="prec">(écarte un 2e AINS)</span></span><input type="checkbox" name="c" value="co_ains" role="switch"></label>
+<label class="crit"><span class="lib">Déjà sous opioïde (épargne d&#x27;opioïdes recherchée) <span class="prec">(favorise l&#x27;épargne d&#x27;opioïdes)</span></span><input type="checkbox" name="c" value="co_opioide" role="switch"></label>
+<label class="crit"><span class="lib">Douleur neuropathique : réponse partielle à un premier agent (association) <span class="prec">(favorise une association)</span></span><input type="checkbox" name="c" value="co_neuro" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">IV.</span><span class="t">Profil clinique et préférences</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Coût couvert par le régime public d&#x27;assurance médicaments (RAMQ) <span class="prec">(favorise les molécules couvertes)</span></span><input type="checkbox" name="c" value="ramq" role="switch"></label>
+<label class="crit"><span class="lib">Âge ≥ 65 ans (chutes, troubles cognitifs, fonction rénale)</span><input type="checkbox" name="c" value="plus65" role="switch"></label>
+<label class="crit"><span class="lib">Trouble lié à l&#x27;usage d&#x27;opioïdes ou d&#x27;une autre substance (actif)</span><input type="checkbox" name="c" value="tus" role="switch"></label>
+<label class="crit"><span class="lib">Doit rester vigilant (conduite automobile, machines, travail en hauteur)</span><input type="checkbox" name="c" value="vigilance" role="switch"></label>
+<label class="crit"><span class="lib">Insomnie associée (agent sédatif au coucher souhaité)</span><input type="checkbox" name="c" value="insomnie" role="switch"></label>
+<label class="crit"><span class="lib">Dépression ou trouble anxieux associé</span><input type="checkbox" name="c" value="depression" role="switch"></label>
+<label class="crit"><span class="lib">À risque d&#x27;une tentative de suicide par surdose de médicaments</span><input type="checkbox" name="c" value="surdose" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">V.</span><span class="t">Interactions médicamenteuses</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Prend un ISRS, un IRSN ou un autre médicament sérotoninergique</span><input type="checkbox" name="c" value="serot" role="switch"></label>
+<label class="crit"><span class="lib">Prend un inhibiteur puissant du CYP2D6 (fluoxétine, paroxétine, bupropion)</span><input type="checkbox" name="c" value="cyp2d6" role="switch"></label>
+<label class="crit"><span class="lib">Prend un inhibiteur puissant du CYP3A4 (clarithromycine, kétoconazole, ritonavir)</span><input type="checkbox" name="c" value="cyp3a4" role="switch"></label>
+<label class="crit"><span class="lib">Prend un anticoagulant oral direct, un contraceptif hormonal ou un antirétroviral</span><input type="checkbox" name="c" value="inducteur" role="switch"></label>
+<label class="crit"><span class="lib">Prend un IECA ou un ARA et un diurétique</span><input type="checkbox" name="c" value="iec_diur" role="switch"></label>
+<label class="crit"><span class="lib">Prend du lithium ou du méthotrexate</span><input type="checkbox" name="c" value="lithium" role="switch"></label>
+<label class="crit"><span class="lib">Allongement du QT ou médicament qui l&#x27;allonge</span><input type="checkbox" name="c" value="qt" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">VI.</span><span class="t">Comorbidité médicale</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Insuffisance rénale (DFGe &lt; 30 ml/min)</span><input type="checkbox" name="c" value="rein" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance hépatique ou cirrhose</span><input type="checkbox" name="c" value="foie" role="switch"></label>
+<label class="crit"><span class="lib">Antécédent d&#x27;ulcère peptique ou de saignement digestif</span><input type="checkbox" name="c" value="gi" role="switch"></label>
+<label class="crit"><span class="lib">Prend un anticoagulant ou un antiplaquettaire (y compris l&#x27;AAS)</span><input type="checkbox" name="c" value="anticoag" role="switch"></label>
+<label class="crit"><span class="lib">Maladie cardiovasculaire athérosclérotique (coronarienne, AVC) ou risque cardiovasculaire élevé</span><input type="checkbox" name="c" value="cv" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance cardiaque</span><input type="checkbox" name="c" value="ic" role="switch"></label>
+<label class="crit"><span class="lib">Hypertension artérielle mal maîtrisée</span><input type="checkbox" name="c" value="hta" role="switch"></label>
+<label class="crit"><span class="lib">Asthme, urticaire ou polypes nasaux déclenchés par l&#x27;AAS ou un AINS</span><input type="checkbox" name="c" value="asthme" role="switch"></label>
+<label class="crit"><span class="lib">Apnée du sommeil, MPOC ou autre atteinte respiratoire</span><input type="checkbox" name="c" value="resp" role="switch"></label>
+<label class="crit"><span class="lib">Épilepsie ou antécédent de convulsions</span><input type="checkbox" name="c" value="epilepsie" role="switch"></label>
+<label class="crit"><span class="lib">Glaucome à angle fermé, rétention urinaire ou hypertrophie de la prostate</span><input type="checkbox" name="c" value="glaucome" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">VII.</span><span class="t">Situations spéciales</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Enceinte ou planifie l&#x27;être</span><input type="checkbox" name="c" value="enceinte" role="switch"></label>
+<label class="crit"><span class="lib">Allaite</span><input type="checkbox" name="c" value="allaite" role="switch"></label>
+</fieldset>
+<fieldset class="grp essais" id="essais"><legend><span class="no">VIII.</span><span class="t">Essais antérieurs</span><span class="nb">facultatif</span></legend>
+<p class="aide">Pour chaque médicament déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
+Le classement en tient compte (voir la méthode au bas de la page).</p>
+<div id="liste-essais"></div>
+<button type="button" id="ajouter-essai" class="ajouter">+ Ajouter un essai antérieur</button>
+</fieldset>
+</form>
+<section id="resultats" class="resultats" aria-labelledby="titre-res">
+<div class="tete-col">
+<h2 id="titre-res">Le classement</h2>
+<span class="sur">Top 5</span>
+<a class="modifier" href="#profil">Modifier</a>
+</div>
+<p id="etat" class="cache" role="status" aria-live="polite"></p>
+<div id="sortie"><p class="vide">Cochez le type de douleur du patient (section I ou II) pour obtenir le classement.</p></div>
+<noscript><p class="vide">Cet outil a besoin de JavaScript. Le <a href="/douleur/">tableau 2026</a> reste consultable sans JavaScript.</p></noscript>
+</section>
+</main>
+<a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
+<footer class="pied">
+<h2>Méthode</h2>
+<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026 : <b>OO</b> +2, <b>O</b> +1, case vide 0, <b>X</b> −2.
+Une cote <b>XX</b> (fortement désavantageux, contre-indiqué selon la monographie canadienne, ou recommandation forte contre) écarte la
+molécule; elle est alors listée avec la raison. Pour un type de douleur, OO correspond à la 1re intention et O à la 2e intention selon la
+ligne directrice de référence (voir le guide). Le top 5 compare les non-opioïdes et les co-analgésiques cotés O ou OO pour <b>chacun</b>
+des types de douleur cochés; si aucun ne l'est, ceux qui sont favorables à au moins un type. À pointage égal, la molécule qui a le moins
+de X passe devant, puis celle qui a le plus de OO, puis celle qui est inscrite à la Liste de la RAMQ; les ex æquo restants partagent le
+même rang (dans l'ordre des colonnes du tableau). La jauge de chaque fiche compare son pointage à celui de la première.</p>
+<p><b>Co-analgésie.</b> Pour chaque type de douleur coché, l'outil rappelle les associations utiles. La section III décrit le traitement
+déjà en cours : « déjà sous acétaminophène » retire l'acétaminophène du classement (à poursuivre); « déjà sous AINS oral » écarte un 2e
+AINS, y compris topique; « déjà sous opioïde » favorise les non-opioïdes et défavorise les gabapentinoïdes et les sédatifs.
+<b>Opioïdes</b> : affichés à part, après les non-opioïdes, classés selon les mêmes points; ils ne s'envisagent qu'après optimisation des
+non-opioïdes, à la plus faible dose et pour la durée la plus courte (renvoi i). <b>RAMQ</b> : chaque fiche précise la couverture; cocher
+« coût couvert par la RAMQ » donne +1 aux molécules inscrites et −2 aux autres.</p>
+<p><b>Essais antérieurs (facultatif).</b> Une molécule inefficace à dose et durée adéquates ou mal tolérée est écartée; une bonne réponse
+antérieure lui donne +2. Un essai trop court ou à dose insuffisante ne compte pas comme un échec : optimiser avant de conclure. Une réponse
+partielle applique la ligne de co-analgésie correspondante (ajouter plutôt que remplacer : acétaminophène, AINS, opioïde, agent de la
+douleur neuropathique). Chaque effet indésirable rapporté applique la ligne correspondante du tableau, comme si elle était cochée (ex.
+saignement digestif → « antécédent d'ulcère peptique ou de saignement digestif »; somnolence → « doit rester vigilant »).</p>
+<p class="sources">Busse JW, Craigie S, Juurlink DN, et al. Guideline for opioid therapy and chronic noncancer pain. CMAJ
+2017;189(18):E659-E666 · Soliman N, Moisset X, Ferraro MC, et al. Pharmacotherapy and non-invasive neuromodulation for neuropathic pain:
+a systematic review and meta-analysis. Lancet Neurol 2025;24(5):413-428 · Qaseem A, McLean RM, O'Gurek D, et al. Nonpharmacologic and
+pharmacologic management of acute pain from non-low back, musculoskeletal injuries in adults. Ann Intern Med 2020;173(9):739-748 ·
+Qaseem A, Wilt TJ, McLean RM, Forciea MA. Noninvasive treatments for acute, subacute, and chronic low back pain. Ann Intern Med
+2017;166(7):514-530 · Autres références : voir le tableau.</p>
+<p>Le traitement non pharmacologique (maintien des activités, exercice, physiothérapie, approches psychologiques) est au cœur du
+traitement de l'arthrose, de la lombalgie et de la fibromyalgie. Le classement reflète le profil du patient (type de douleur,
+comorbidités, interactions, couverture); les réponses antérieures, les préférences du patient et le jugement clinique priment. Les cases
+cochées ne sont ni conservées ni transmises.</p>
+<p class="liens"><a href="/douleur/">Tableau 2026 et références</a> · <a href="/douleur/guide-douleur-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a> ·
+<a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
+vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
+</footer>
+<script src="/douleur/choix/donnees.js"></script>
+<script src="/douleur/choix/choix.js"></script>
+</body>
+</html>
