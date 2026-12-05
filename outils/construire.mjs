@@ -169,6 +169,9 @@ function remplacer(t, motif, rempl, nom) {
   if (apres === t) throw new Error(`Guide Morand : « ${nom} » introuvable ; vérifier la page d'origine.`);
   return apres;
 }
+/* Troisième onglet du Guide : les outils d'aide à la décision (/guides/aide-decision/, page écrite ici, non indexée).
+   Sur téléphone, « Aide à la » s'efface : l'onglet se lit « Décision ». */
+const ONGLET_AIDE = '<a href="/guides/aide-decision/" aria-label="Aide à la décision"><span class="gm-long">Aide à la </span>décision</a>';
 function habiller(t, pageGuides) {
   const nav = t.match(/\s*<nav class="guides-band guides-onglets" aria-label="Catalogue">([\s\S]*?)<\/nav>/);
   if (!nav) throw new Error("Guide Morand : « onglets » introuvables ; vérifier la page d'origine.");
@@ -185,7 +188,7 @@ function habiller(t, pageGuides) {
     `<section class="guides-band gm-intro"><a class="gm-logo" href="/guides/" tabindex="-1" aria-hidden="true"><img src="/morand/sceau-guide.svg" alt="" width="128" height="128"></a>` +
     `<h1><a class="gm-nom" href="/guides/">Guide Morand</a><span class="visually-hidden"> : ${sujet}</span></h1>` +
     `<p class="gm-devise">Prévention · Pertinence · Expérience</p>${lead.replace('class="lead"', 'class="gm-lead"')}` +
-    `<nav class="gm-sous" aria-label="Catalogue">${catalogues}</nav></section>`, "introduction");
+    `<nav class="gm-sous" aria-label="Catalogue">${catalogues}${ONGLET_AIDE}</nav></section>`, "introduction");
   t = remplacer(t, 'class="guides-band guides-band--green guides-search"', 'class="guides-band guides-search gm-recherche"', "bande de recherche");
   t = remplacer(t, '<h2 id="guides-search-title">', '<h2 id="guides-search-title" class="visually-hidden">', "titre de la recherche");
   t = remplacer(t, '<div class="guides-filter-area" hidden>', '<details class="gm-filtres"><summary>Filtres</summary><div class="guides-filter-area" hidden>', "zone des filtres");
@@ -228,6 +231,15 @@ function seoGuide(t, chemin) {
 // ---------- Guide Morand : le catalogue de guides (/guides/) ----------
 copier("guides", "guides");
 { const f = path.join(RACINE, "guides/donnees.json"); fs.writeFileSync(f, fs.readFileSync(f, "utf8").replaceAll("https://trouvetaclinique.ca/guides/", "/guides/")); }
+/* Le service worker des guides range toute page inconnue sous /guides/ : la page d'aide à la décision (écrite ici) aurait
+   remplacé la copie hors ligne des guides. Elle reçoit sa propre copie ; le nom du cache change avec le fichier. */
+{
+  const f = path.join(RACINE, "guides/sw.js"), s = fs.readFileSync(f, "utf8");
+  const apres = s.replace(/const PAGES = \[([^\]]*?)\];/, (m, l) => `const PAGES = [${l}, '/guides/aide-decision/'];`)
+    .replace(/const CACHE = '(ttc-guides-v\d+)';/, "const CACHE = '$1-aide';");
+  if (!apres.includes("'/guides/aide-decision/'") || !apres.includes("-aide';")) throw new Error("Guide Morand : PAGES ou CACHE introuvable dans guides/sw.js.");
+  fs.writeFileSync(f, apres);
+}
 for (const f of ["guides-aiguillage.js", "guides-cliniques.css", "guides-cliniques.js", "guides-installer.js", "guides-recherche.js",
   "logo-128.webp", "logo-128.png", "og-guides.png", "recherche.js", "seo-pages.css", "theme.js", "polices"])
   if (fs.existsSync(path.join(source, "assets", f))) copier("assets/" + f, "assets/" + f);

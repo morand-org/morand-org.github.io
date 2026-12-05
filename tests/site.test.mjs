@@ -5,6 +5,7 @@
    Aucune donnée personnelle : seulement les pages et les données publiées. */
 import http from "node:http";
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -27,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/guides/aide-decision/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -656,7 +657,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "guides/aide-decision/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -705,7 +706,7 @@ function fichiers() {
   // Antidépresseurs : tableau 2026 caché, avec son guide PDF.
   const ad = lire("antidepresseurs/index.html");
   // Le tableau reste caché ; seul l'outil (comparateur) est mis en avant, par une pastille de l'accueil.
-  verifier("Antidépresseurs : tableau caché (non indexé, absent du plan du site, lié seulement depuis l'outil)", ad.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/antidepresseurs/"))
+  verifier("Antidépresseurs : tableau caché (non indexé, absent du plan du site, lié seulement depuis l'outil et la page « Aide à la décision »)", ad.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/antidepresseurs/"))
     && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes('href="/antidepresseurs/"')));
   verifier("Antidépresseurs : tableau signé Philippe Teboul M.D., décembre 2026, 19 molécules et 46 lignes",
     ad.includes('class="t-auteur">Philippe Teboul M.D.<') && ad.includes(">décembre 2026<")
@@ -721,9 +722,21 @@ function fichiers() {
     && fs.existsSync(t2017) && fs.readFileSync(t2017).subarray(0, 5).toString() === "%PDF-" && fs.readFileSync(t2017).includes("Eric Teboul"));
   verifier("Antidépresseurs : le tableau d'Eric Teboul (mai 2017) est la première référence", /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017[^<]*— <a href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"/.test(refsAD));
   const choix = lire("antidepresseurs/choix/index.html"), AD = donneesAD();
-  verifier("Antidépresseurs, outil : non indexé, lié depuis le tableau et par la pastille « Antidépresseur · le comparateur » de l'accueil", choix.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/choix/")
+  verifier("Antidépresseurs, outil : non indexé, lié depuis le tableau, la page « Aide à la décision » du Guide et la pastille « Antidépresseur · le comparateur » de l'accueil", choix.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/choix/")
     && ad.includes('href="/antidepresseurs/choix/"') && /class="promo"><a href="\/locomoteur\/morandle\/">[\s\S]*?<\/a><a href="\/antidepresseurs\/choix\/"><span class="promo-nv">Nouveau<\/span><span class="promo-texte"><strong>Antidépresseur<\/strong><span class="promo-detail"> · le comparateur</.test(lire("index.html"))
+    && lire("guides/aide-decision/index.html").includes('href="/antidepresseurs/choix/"')
     && ["locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes("/antidepresseurs/")));
+  // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
+  const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
+  verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
+    aide.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/guides/aide-decision/")
+    && /<nav class="sous" aria-label="Catalogue">[\s\S]*?<a href="\/guides\/aide-decision\/" aria-current="page"/.test(aide)
+    && ["guides/index.html", "guides/ressources-communautaires/index.html"].every(f => /<nav class="gm-sous" aria-label="Catalogue">(?:(?!<\/nav>)[\s\S])*<a href="\/guides\/aide-decision\/" aria-label="Aide à la décision">/.test(lire(f)))
+    && lire("outils/construire.mjs").includes("${catalogues}${ONGLET_AIDE}"));
+  verifier("Aide à la décision : le service worker des guides lui garde sa propre copie (pas celle de /guides/)",
+    /const PAGES = \[[^\]]*'\/guides\/aide-decision\/'[^\]]*\];/.test(swGuides));
+  verifier("Aide à la décision : la feuille de style porte l'empreinte de son contenu (cache des guides)",
+    aide.includes(`/guides/aide-decision/aide-decision.css?v=${crypto.createHash("sha256").update(fs.readFileSync(path.join(RACINE, "guides/aide-decision/aide-decision.css"))).digest("hex").slice(0, 10)}"`));
   verifier("Antidépresseurs, outil : une case par ligne du tableau (46), 19 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
     AD.lignes.length === 46 && AD.lignes.every(l => choix.includes(`value="${l.id}"`)) && AD.molecules.length === 19
     && AD.molecules.every(m => ["depart", "titration", "habituelle", "max"].every(k => m.fiche[k].length > 3) && m.page >= 20 && ["O", "X"].includes(m.ramq)));

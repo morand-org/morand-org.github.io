@@ -113,23 +113,33 @@ def molecules(pages_fiches):
     return out
 
 
+ROMAINS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+NAV = [("wealth", "/wealth/", "Wealth"), ("guide", "/guides/", "Guide"), ("map", "/map/", "Map"), ("crds", "/crds/", "CRDS"),
+       ("codes", "/codes/", "Codes"), ("msk", "/locomoteur/", "MSK")]
+
+
 def formulaire():
+    """Une section par groupe du tableau (chiffres romains), une ligne par caractéristique, un interrupteur à droite."""
     o = []
-    for g in data.GROUPES:
+    for k, g in enumerate(data.GROUPES):
         titre = g["titre"].capitalize()
-        o.append(f'<fieldset class="grp"><legend>{e(titre)}</legend>')
+        o.append(f'<fieldset class="grp"><legend><span class="no">{ROMAINS[k]}.</span><span class="t">{e(titre)}</span>'
+                 f'<span class="nb" aria-hidden="true"></span></legend>')
         for l in g["lignes"]:
             lib = LIBELLES.get(l["id"], l["libelle"])
             lib = lib[0].upper() + lib[1:]
             pr = PRECISIONS.get(l["id"])
             pr = f' <span class="prec">({e(pr)})</span>' if pr else ""
-            o.append(f'<label class="crit"><input type="checkbox" name="c" value="{l["id"]}"><span>{e(lib)}{pr}</span></label>')
+            o.append(f'<label class="crit"><span class="lib">{e(lib)}{pr}</span>'
+                     f'<input type="checkbox" name="c" value="{l["id"]}" role="switch"></label>')
         o.append("</fieldset>")
     return "\n".join(o)
 
 
 def page():
     n = sum(len(g["lignes"]) for g in data.GROUPES)
+    actif = ' aria-current="page"'
+    nav = "".join(f'<a href="{u}"{actif if k == "guide" else ""}>{t}</a>' for k, u, t in NAV)
     return f"""<!doctype html>
 <html lang="fr-CA">
 <head>
@@ -139,30 +149,39 @@ def page():
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light">
-<title>Choisir un antidépresseur — outil d'aide à la décision (2026)</title>
+<title>Choisir un antidépresseur — Aide à la décision | Guide Morand</title>
 <meta name="description" content="Outil d'aide à la décision : cochez les caractéristiques du patient et obtenez les 5 antidépresseurs les mieux adaptés selon le tableau 2026, avec les raisons, la posologie et les mises en garde de chacun.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
 <link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
 </head>
 <body>
-<header class="entete">
-<p class="surtitre">Outil d'aide à la décision · version 2026</p>
-<h1>Choisir un antidépresseur selon le profil du patient</h1>
-<p class="auteur">Philippe Teboul M.D. · décembre 2026 · d'après le tableau <a href="/antidepresseurs/">Individualiser le traitement par antidépresseur</a></p>
+<a class="saut" href="#profil">Aller aux caractéristiques du patient</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand">{nav}</nav>
 </header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Choisir un <em>antidépresseur</em></h1>
+<p class="chapeau">Cochez ce qui décrit le patient : le classement se refait à chaque case, selon les cotes du tableau 2026
+adapté du tableau d'Eric Teboul M.D.</p>
+<p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
+<p class="liens-haut"><a href="/antidepresseurs/">Tableau 2026</a><a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a></p>
+</div>
 <main class="outil">
 <form id="profil" class="profil" aria-labelledby="titre-profil">
-<div class="tete-form">
-<h2 id="titre-profil">Caractéristiques du patient</h2>
+<div class="tete-col">
+<h2 id="titre-profil">Le patient</h2>
 <button type="reset" class="effacer">Tout décocher</button>
 </div>
-<p class="consigne">Cochez tout ce qui s'applique ({n} caractéristiques en 7 sections). Le classement se met à jour à chaque case.</p>
+<p class="consigne">Cochez tout ce qui s'applique : {n} caractéristiques en 7 sections, et les essais antérieurs au besoin.</p>
 {formulaire()}
-<fieldset class="grp essais" id="essais"><legend>Essais antérieurs (facultatif)</legend>
+<fieldset class="grp essais" id="essais"><legend><span class="no">VIII.</span><span class="t">Essais antérieurs</span><span class="nb">facultatif</span></legend>
 <p class="aide">Pour chaque antidépresseur déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
 Le classement en tient compte (voir la méthode au bas de la page).</p>
 <div id="liste-essais"></div>
@@ -170,22 +189,24 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 </fieldset>
 </form>
 <section id="resultats" class="resultats" aria-labelledby="titre-res">
-<div class="tete-res">
-<h2 id="titre-res">Top 5</h2>
-<a class="modifier" href="#profil">Modifier les caractéristiques</a>
+<div class="tete-col">
+<h2 id="titre-res">Le classement</h2>
+<span class="sur">Top 5</span>
+<a class="modifier" href="#profil">Modifier</a>
 </div>
 <p id="etat" class="cache" role="status" aria-live="polite"></p>
 <div id="sortie"><p class="vide">Cochez au moins une caractéristique du patient ou décrivez un essai antérieur pour obtenir le classement.</p></div>
 <noscript><p class="vide">Cet outil a besoin de JavaScript. Le <a href="/antidepresseurs/">tableau 2026</a> reste consultable sans JavaScript.</p></noscript>
 </section>
 </main>
-<a id="voir" class="voir" href="#resultats" hidden>Voir le top 5 <span id="compte"></span></a>
+<a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
 <footer class="pied">
 <h2>Méthode</h2>
 <p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026 : <b>OO</b> +2, <b>O</b> +1, case vide 0, <b>X</b> −2.
 Une cote <b>XX</b> (fortement désavantageux ou contre-indiqué selon la monographie canadienne) écarte la molécule; elle est alors
 listée avec la raison. À pointage égal, la molécule qui a le moins de X passe devant, puis celle qui a le plus de OO; les ex æquo
-restants partagent le même rang (dans l'ordre des colonnes du tableau). Le top 5 compare les 14 antidépresseurs de 1re intention (CANMAT 2023). La quétiapine XR,
+restants partagent le même rang (dans l'ordre des colonnes du tableau). La jauge de chaque fiche compare son pointage à celui de la
+première. Le top 5 compare les 14 antidépresseurs de 1re intention (CANMAT 2023). La quétiapine XR,
 l'aripiprazole, le brexpiprazole et l'eskétamine ne sont proposés que si une réponse partielle, une dépression résistante ou un épisode
 grave est coché; la zuranolone, que si la dépression du post-partum est cochée.</p>
 <p><b>Essais antérieurs (facultatif).</b> Une molécule inefficace à dose et durée adéquates (dose efficace pendant au moins 4 à 6 semaines)
@@ -209,7 +230,8 @@ CANMAT 2023 et les autres références : voir le tableau.</p>
 <p>L'efficacité moyenne des antidépresseurs de 1re intention est comparable : le classement reflète seulement le profil du patient
 (effets indésirables, comorbidités, interactions, préférences, coût). Les réponses antérieures du patient ou de sa famille à un
 antidépresseur, ses préférences et le jugement clinique priment. Les cases cochées ne sont ni conservées ni transmises.</p>
-<p class="liens"><a href="/antidepresseurs/">Tableau 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a></p>
+<p class="liens"><a href="/antidepresseurs/">Tableau 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a> ·
+<a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
 vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>
