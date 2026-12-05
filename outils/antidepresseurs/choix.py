@@ -26,6 +26,37 @@ RESTREINTES = {
     "zur": dict(section="postpartum", conditions=["postpartum"],
                 note="Dépression post-partum modérée à grave seulement : cure unique de 14 jours."),
 }
+# Familles, pour les essais antérieurs (2 échecs dans une famille de 2 molécules ou plus : les autres perdent 1 point).
+FAMILLES = {"fluox": "ISRS", "fluvox": "ISRS", "parox": "ISRS", "sert": "ISRS", "cit": "ISRS", "escit": "ISRS",
+            "venla": "IRSN", "dulox": "IRSN", "desv": "IRSN", "levo": "IRSN", "bup": "bupropion", "mirt": "mirtazapine",
+            "vort": "multimodaux", "vila": "multimodaux", "quet": "antipsychotiques", "arip": "antipsychotiques", "brex": "antipsychotiques",
+            "esk": "eskétamine", "zur": "zuranolone"}
+# Antidépresseurs hors tableau qu'on peut inscrire comme essai antérieur (ils comptent dans le nombre d'échecs).
+AUTRES_ESSAIS = [("tricyclique", "Antidépresseur tricyclique", "tricycliques"), ("imao", "IMAO ou moclobémide", "IMAO"),
+                 ("trazodone", "Trazodone", "trazodone"), ("autre", "Autre antidépresseur", "autres")]
+# Familles qui ne comptent pas comme un essai d'antidépresseur (agents d'appoint, eskétamine, zuranolone).
+NON_ANTIDEPRESSEURS = ["antipsychotiques", "eskétamine", "zuranolone"]
+# Effet indésirable d'un essai antérieur -> ligne du tableau appliquée comme si elle était cochée (None : alerte ou molécule seulement).
+EFFETS = [
+    ("sexuel", "dysfonction sexuelle", "sexuel"),
+    ("poids", "gain de poids", "poids"),
+    ("digestif", "nausées ou troubles digestifs", "nausees"),
+    ("activation", "insomnie, agitation ou anxiété accrue", "sedatif"),
+    ("somnolence", "somnolence ou fatigue", "asthenie"),
+    ("arret", "symptômes d'arrêt marqués", "oubli"),
+    ("ta", "hausse de la pression artérielle", "hta"),
+    ("qt", "allongement du QT", "qt"),
+    ("saignement", "saignements", "saignement"),
+    ("hyponatremie", "hyponatrémie", "hyponatremie"),
+    ("virage", "virage hypomaniaque ou maniaque", None),
+    ("autre", "autre effet indésirable", None),
+]
+# Ligne propre aux essais : hyponatrémie (De Picker 2014 : risque plus élevé avec les ISRS et les IRSN; la mirtazapine,
+# alternative de choix; données insuffisantes pour le bupropion). Vortioxétine et vilazodone : mise en garde des monographies.
+HYPONATREMIE = {"id": "hyponatremie", "groupe": "Essais antérieurs", "libelle": "hyponatrémie lors d'un essai antérieur", "renvoi": "",
+                "c": {**{m: {"cote": "X", "renvois": []} for m in ("fluox", "fluvox", "parox", "sert", "cit", "escit", "venla", "dulox", "desv", "levo",
+                                                                    "vort", "vila")}, "mirt": {"cote": "O", "renvois": []}}}
+
 # Libellés du formulaire, quand celui du tableau est trop elliptique.
 LIBELLES = {
     "surdose": "à risque d'une tentative de suicide par surdose de médicaments",
@@ -72,6 +103,7 @@ def molecules(pages_fiches):
         out.append({
             "id": i, "dci": data.NOM[i], "dciTableau": col["dci"], "marque": col["marque"], "nouveau": col["nouveau"],
             "section": r["section"] if r else "principal", "conditions": r["conditions"] if r else [], "note": r["note"] if r else "",
+            "famille": FAMILLES[i],
             "renvois": [x for x in (col["fn_dci"], col["fn_marque"]) if x],
             "ramq": cellule(ramq.get(i, ""))[0],
             "page": pages_fiches.get(i),
@@ -130,6 +162,12 @@ def page():
 </div>
 <p class="consigne">Cochez tout ce qui s'applique ({n} caractéristiques en 7 sections). Le classement se met à jour à chaque case.</p>
 {formulaire()}
+<fieldset class="grp essais" id="essais"><legend>Essais antérieurs (facultatif)</legend>
+<p class="aide">Pour chaque antidépresseur déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
+Le classement en tient compte (voir la méthode au bas de la page).</p>
+<div id="liste-essais"></div>
+<button type="button" id="ajouter-essai" class="ajouter">+ Ajouter un essai antérieur</button>
+</fieldset>
 </form>
 <section id="resultats" class="resultats" aria-labelledby="titre-res">
 <div class="tete-res">
@@ -137,7 +175,7 @@ def page():
 <a class="modifier" href="#profil">Modifier les caractéristiques</a>
 </div>
 <p id="etat" class="cache" role="status" aria-live="polite"></p>
-<div id="sortie"><p class="vide">Cochez au moins une caractéristique du patient pour obtenir le classement.</p></div>
+<div id="sortie"><p class="vide">Cochez au moins une caractéristique du patient ou décrivez un essai antérieur pour obtenir le classement.</p></div>
 <noscript><p class="vide">Cet outil a besoin de JavaScript. Le <a href="/antidepresseurs/">tableau 2026</a> reste consultable sans JavaScript.</p></noscript>
 </section>
 </main>
@@ -150,6 +188,24 @@ listée avec la raison. À pointage égal, la molécule qui a le moins de X pass
 restants partagent le même rang (dans l'ordre des colonnes du tableau). Le top 5 compare les 14 antidépresseurs de 1re intention (CANMAT 2023). La quétiapine XR,
 l'aripiprazole, le brexpiprazole et l'eskétamine ne sont proposés que si une réponse partielle, une dépression résistante ou un épisode
 grave est coché; la zuranolone, que si la dépression du post-partum est cochée.</p>
+<p><b>Essais antérieurs (facultatif).</b> Une molécule inefficace à dose et durée adéquates (dose efficace pendant au moins 4 à 6 semaines)
+ou mal tolérée est écartée; une bonne réponse antérieure lui donne +2 (la réponse antérieure guide le choix, CANMAT 2023). Un essai trop
+court ou à dose insuffisante ne compte pas comme un échec : optimiser avant de conclure. Chaque effet indésirable rapporté applique la ligne
+correspondante du tableau, comme si elle était cochée (ex. dysfonction sexuelle → « ne tolérerait pas des troubles sexuels »);
+l'hyponatrémie défavorise les ISRS, les IRSN, la vortioxétine et la vilazodone et favorise la mirtazapine (De Picker 2014). Un échec
+(absence de réponse ou réponse partielle) affiche les options d'appoint : après une réponse partielle, la potentialisation est préférée;
+après une absence de réponse, changer d'antidépresseur est aussi raisonnable (CANMAT 2023). Deux échecs ou plus : dépression difficile
+à traiter, l'eskétamine s'ajoute. Après 2 échecs dans la même classe d'antidépresseurs (ISRS, IRSN ou multimodaux), les autres molécules de cette classe perdent 1 point (avis
+d'experts : petit avantage au changement de classe après l'échec d'un ISRS dans une méta-analyse, Papakostas 2008; pas de différence
+nette dans STAR*D, Rush 2006). Un virage hypomaniaque ou maniaque sous antidépresseur fait évoquer un trouble bipolaire (CANMAT et
+ISBD 2018).</p>
+<p class="sources">Papakostas GI, Fava M, Thase ME. Treatment of SSRI-resistant depression: a meta-analysis comparing within- versus
+across-class switches. Biol Psychiatry 2008;63(7):699-704 · Rush AJ, Trivedi MH, Wisniewski SR, et al. Bupropion-SR, sertraline, or
+venlafaxine-XR after failure of SSRIs for depression. N Engl J Med 2006;354(12):1231-1242 · Yatham LN, Kennedy SH, Parikh SV, et al.
+Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 guidelines for the
+management of patients with bipolar disorder. Bipolar Disord 2018;20(2):97-170 · De Picker L, Van Den Eede F, Dumont G, Moorkens G,
+Sabbe BG. Antidepressants and the risk of hyponatremia: a class-by-class review of literature. Psychosomatics 2014;55(6):536-547 ·
+CANMAT 2023 et les autres références : voir le tableau.</p>
 <p>L'efficacité moyenne des antidépresseurs de 1re intention est comparable : le classement reflète seulement le profil du patient
 (effets indésirables, comorbidités, interactions, préférences, coût). Les réponses antérieures du patient ou de sa famille à un
 antidépresseur, ses préférences et le jugement clinique priment. Les cases cochées ne sont ni conservées ni transmises.</p>
@@ -167,7 +223,9 @@ vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 if __name__ == "__main__":
     f = os.path.join(OUT, "pages.json")
     pages_fiches = (json.load(open(f)).get("fiches", {}) if os.path.exists(f) else {})
-    donnees = {"pdf": PDF, "lignes": lignes(), "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS)}
+    donnees = {"pdf": PDF, "lignes": lignes(), "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS),
+               "essais": {"effets": [{"id": i, "libelle": l, "ligne": r} for i, l, r in EFFETS], "lignes": [HYPONATREMIE],
+                          "autres": [{"id": i, "dci": d, "famille": f} for i, d, f in AUTRES_ESSAIS], "nonAntidepresseurs": NON_ANTIDEPRESSEURS}}
     os.makedirs(SORTIE, exist_ok=True)
     with open(os.path.join(SORTIE, "index.html"), "w", encoding="utf-8") as h:
         h.write(page())
