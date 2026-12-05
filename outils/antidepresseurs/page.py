@@ -147,6 +147,8 @@ def page():
 </div></div>
 <div class="bas">
 {legende()}
+<p class="guide"><a href="/antidepresseurs/choix/"><strong>Outil d'aide à la décision</strong> — cochez les caractéristiques du patient
+et obtenez les 5 antidépresseurs les mieux adaptés selon ce tableau, avec les raisons, la posologie et les mises en garde de chacun.</a></p>
 <p class="guide"><a href="{PDF}" type="application/pdf"><strong>Guide détaillé 2026 (PDF)</strong> — analyse en profondeur du tableau de mai 2017
 et des corrections apportées, justification de chaque ligne avec ses références, principes de prescription (évaluation, durée,
 changement, arrêt) et fiche posologique de chacune des 19 molécules : dose de départ, paliers d'augmentation, dose habituelle,

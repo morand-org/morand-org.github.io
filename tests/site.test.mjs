@@ -27,7 +27,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -45,6 +45,7 @@ async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = fals
   return { ctx, p, erreurs, statut: rep.status() };
 }
 const deborde = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+const donneesAD = () => JSON.parse(lire("antidepresseurs/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.AD = /, "").replace(/;\s*$/, ""));
 
 /* 1. Chaque page s'ouvre, sans erreur de script, sans défilement horizontal, à trois largeurs. */
 async function pages(nav) {
@@ -550,6 +551,49 @@ async function locomoteur(nav) {
 }
 
 /* 8. Mode sombre : les textes restent lisibles (contraste d'au moins 3 pour 1) sur chaque page. */
+/* Antidépresseurs : l'outil d'aide à la décision classe selon les cotes du tableau 2026 (OO +2, O +1, X −2, XX écartée). */
+async function antidepresseurs(nav) {
+  const AD = donneesAD(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => AD.lignes.find(l => l.id === id);
+  const attendu = ids => AD.molecules.filter(m => m.section === "principal").map(m => {
+    let pts = 0, nX = 0, nOO = 0, xx = false;
+    for (const id of ids) { const c = ligne(id).c[m.id]; if (!c || !c.cote) continue; if (c.cote === "XX") xx = true; else { pts += PTS[c.cote]; nX += c.cote === "X"; nOO += c.cote === "OO"; } }
+    return { dci: m.dci, pts, nX, nOO, xx }; }).filter(r => !r.xx).sort((a, b) => b.pts - a.pts || a.nX - b.nX || b.nOO - a.nOO);
+  const { ctx, p, erreurs } = await ouvrir(nav, "/antidepresseurs/choix/", { largeur: 390 });
+  const etat = () => p.evaluate(() => ({
+    top: [...document.querySelectorAll("#sortie > .carte")].map(a => ({ dci: a.querySelector("h3").firstChild.textContent.trim(), pts: a.querySelector(".pts").textContent,
+      poso: a.querySelectorAll(".poso dt").length, pdf: a.querySelector("a.fiche").getAttribute("href"), ajust: a.querySelectorAll(".ajust li").length })),
+    appoint: [...document.querySelectorAll(".section-r .carte h3")].map(h => h.firstChild.textContent.trim()),
+    ecartees: [...document.querySelectorAll(".ecartees li b")].map(b => b.textContent), vide: !!document.querySelector("#sortie .vide"),
+    voir: !document.getElementById("voir").hidden, deborde: document.documentElement.scrollWidth > innerWidth + 1 }));
+  const cocher = async ids => { await p.click("button[type=reset]"); for (const id of ids) await p.check(`input[value="${id}"]`); await p.waitForTimeout(150); return etat(); };
+  let e = await etat();
+  verifier("Antidépresseurs, outil : au départ, rien n'est classé", e.vide && e.top.length === 0, e);
+  for (const ids of [["tag", "sexuel", "boulimie", "plus65"], ["cyp2d6", "saignement", "qt", "ramq"], ["asthenie", "tdah", "tabac", "diabete", "moins18"]]) {
+    e = await cocher(ids);
+    const att = attendu(ids);
+    verifier(`Antidépresseurs, outil (${ids.join(", ")}) : le top 5 suit les cotes du tableau`, e.top.length === 5 && e.top.map(x => x.dci).join() === att.slice(0, 5).map(x => x.dci).join(), { page: e.top.map(x => x.dci + " " + x.pts), attendu: att.slice(0, 5).map(x => x.dci + " " + x.pts) });
+    verifier(`Antidépresseurs, outil (${ids.join(", ")}) : chaque molécule écartée a une cote XX`, e.ecartees.length === AD.molecules.filter(m => m.section === "principal").length - att.length, e.ecartees);
+    verifier(`Antidépresseurs, outil (${ids.join(", ")}) : chaque fiche a sa posologie et le lien vers sa page du guide`, e.top.every(x => x.poso === 4 && /guide-antidepresseurs-2026\.pdf#page=\d+$/.test(x.pdf)) && !e.deborde, e.top);
+  }
+  e = await cocher(["tag", "sexuel", "boulimie", "plus65"]);
+  verifier("Antidépresseurs, outil : bupropion écarté (boulimie), vortioxétine en tête, ajustements de la personne âgée affichés", e.ecartees.includes("Bupropion") && e.top[0].dci === "Vortioxétine" && e.top[0].pts === "+3 points" && e.top.every(x => x.ajust >= 1), e);
+  verifier("Antidépresseurs, outil : pas d'agent d'appoint sans réponse partielle, dépression résistante, épisode grave ni post-partum", e.appoint.length === 0, e.appoint);
+  e = await cocher(["resistante"]);
+  verifier("Antidépresseurs, outil : réponse partielle → quétiapine XR, aripiprazole, brexpiprazole et eskétamine proposés à part", ["Quétiapine XR", "Aripiprazole", "Brexpiprazole", "Eskétamine"].every(n => e.appoint.includes(n)) && !e.appoint.includes("Zuranolone") && e.top.every(x => !e.appoint.includes(x.dci)), e.appoint);
+  e = await cocher(["resistante", "poids", "postpartum"]);
+  verifier("Antidépresseurs, outil : quétiapine XR écartée (gain pondéral) et zuranolone proposée (post-partum)", e.ecartees.includes("Quétiapine XR") && !e.appoint.includes("Quétiapine XR") && e.appoint.includes("Zuranolone"), e);
+  await p.check('input[value="moins18"]'); await p.check('input[value="plus65"]');
+  verifier("Antidépresseurs, outil : « < 18 ans » et « ≥ 65 ans » s'excluent", await p.isChecked('input[value="plus65"]') && !(await p.isChecked('input[value="moins18"]')));
+  e = await cocher(["asthenie"]);
+  verifier("Antidépresseurs, outil : sur cellulaire, un bouton mène au top 5 quand il n'est pas à l'écran", e.voir);
+  await p.click("#voir"); await p.waitForTimeout(400); e = await etat();
+  verifier("Antidépresseurs, outil : le bouton disparaît une fois le top 5 à l'écran", !e.voir);
+  await p.click("button[type=reset]"); await p.waitForTimeout(150); e = await etat();
+  verifier("Antidépresseurs, outil : « Tout décocher » vide le classement", e.vide && e.top.length === 0);
+  verifier("Antidépresseurs, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
 async function sombre(nav) {
   for (const u of ["/", "/guides/", "/guides/ressources-communautaires/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/"]) {
     const { ctx, p } = await ouvrir(nav, u, { sombre: true });
@@ -579,7 +623,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -636,6 +680,12 @@ function fichiers() {
   verifier("Antidépresseurs : le guide PDF existe et est lié sous le tableau", ad.includes('href="/antidepresseurs/guide-antidepresseurs-2026.pdf"')
     && fs.existsSync(guidePdf) && fs.readFileSync(guidePdf).subarray(0, 5).toString() === "%PDF-");
   verifier("Antidépresseurs : références numérotées sous le tableau", (ad.match(/<li>/g) || []).length >= 120);
+  const choix = lire("antidepresseurs/choix/index.html"), AD = donneesAD();
+  verifier("Antidépresseurs, outil : page cachée, liée seulement depuis le tableau", choix.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/choix/")
+    && ad.includes('href="/antidepresseurs/choix/"') && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes("/antidepresseurs/")));
+  verifier("Antidépresseurs, outil : une case par ligne du tableau (46), 19 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
+    AD.lignes.length === 46 && AD.lignes.every(l => choix.includes(`value="${l.id}"`)) && AD.molecules.length === 19
+    && AD.molecules.every(m => ["depart", "titration", "habituelle", "max"].every(k => m.fiche[k].length > 3) && m.page >= 20 && ["O", "X"].includes(m.ramq)));
   verifier("Capitales : 195 pays uniques, chacun avec capitale, truc et fait", pays.length === 195 && new Set(pays.map(p => p.pays)).size === 195 && pays.every(p => p.capitales.length && p.memo && p.fait && p.continent && Array.isArray(p.villes) && !p.villes.some(v => p.capitales.includes(v))));
   verifier("Capitales : chaque pays a un truc mnémotechnique et une fiche (population, langues, religion, indépendance, reconnu pour)",
     pays.every(p => p.memo && p.infos && p.infos.population > 0 && p.infos.langues && p.infos.religion && p.infos.independance && p.infos.reconnu));
@@ -923,7 +973,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

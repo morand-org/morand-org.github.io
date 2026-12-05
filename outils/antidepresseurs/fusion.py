@@ -83,8 +83,10 @@ with open(DEST, "wb") as f:
     w.write(f)
 
 pj = {str(n): debuts[n] + 1 for n, _ in PARTIES}
-ancien = json.load(open(os.path.join(OUT, "pages.json"))) if os.path.exists(os.path.join(OUT, "pages.json")) else None
+ancien = json.load(open(os.path.join(OUT, "pages.json"))) if os.path.exists(os.path.join(OUT, "pages.json")) else {}
+stable = {k: v for k, v in ancien.items() if k != "fiches"} == pj
+pj["fiches"] = {i: k + 1 for i, (_, k) in zip(data.IDS, fiches)}   # pour les liens de l'outil /antidepresseurs/choix/
 json.dump(pj, open(os.path.join(OUT, "pages.json"), "w"))
-print("pages", N, "parties", pj, "stable" if ancien == pj else "CHANGÉ")
+print("pages", N, "parties", {k: v for k, v in pj.items() if k != "fiches"}, "stable" if stable else "CHANGÉ")
 print("groupes", [(g[:20], k + 1) for g, k in groupes])
 print("fiches", [(nm, k + 1) for nm, k in fiches])
