@@ -28,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/guides/aide-decision/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/guides/aide-decision/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -48,6 +48,7 @@ async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = fals
 const deborde = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
 const donneesAD = () => JSON.parse(lire("antidepresseurs/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.AD = /, "").replace(/;\s*$/, ""));
 const donneesANX = () => JSON.parse(lire("anxiete/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.ANX = /, "").replace(/;\s*$/, ""));
+const donneesDOU = () => JSON.parse(lire("douleur/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.DOU = /, "").replace(/;\s*$/, ""));
 
 /* 1. Chaque page s'ouvre, sans erreur de script, sans défilement horizontal, à trois largeurs. */
 async function pages(nav) {
@@ -715,6 +716,100 @@ async function anxiete(nav) {
   await ctx.close();
 }
 
+/* Douleur : non-opioïdes et co-analgésiques favorables (O ou OO) à chaque type de douleur coché, classés comme pour les antidépresseurs
+   (RAMQ en dernier départage); opioïdes à part; co-analgésie selon le traitement en cours. */
+async function douleur(nav) {
+  const D = donneesDOU(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => D.lignes.find(l => l.id === id), TYPES = D.types.map(t => t.id);
+  const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
+  const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
+  const ordre = D.molecules.map(m => m.id);
+  const attendu = ids => {
+    const ty = ids.filter(id => TYPES.includes(id)), enCours = Object.keys(D.enCours).filter(id => ids.includes(id)).flatMap(id => D.enCours[id].ids);
+    const fond = D.molecules.filter(m => m.section === "principal" && !enCours.includes(m.id)).map(m => {
+      let pts = 0, nX = 0, nOO = 0, xx = false;
+      for (const id of ids) { const c = coteDe(id, m.id); if (!c) continue; if (c === "XX") xx = true; else { pts += PTS[c]; nX += c === "X"; nOO += c === "OO"; } }
+      return { id: m.id, dci: m.dci, pts, nX, nOO, xx, ramq: m.ramq }; }).filter(r => !r.xx);
+    let r = fond.filter(x => ty.every(t => fav(t, x.id)));
+    if (!r.length) r = fond.filter(x => ty.some(t => fav(t, x.id)));
+    return r.sort((a, b) => b.pts - a.pts || a.nX - b.nX || b.nOO - a.nOO || b.ramq - a.ramq || ordre.indexOf(a.id) - ordre.indexOf(b.id));
+  };
+  const { ctx, p, erreurs } = await ouvrir(nav, "/douleur/choix/", { largeur: 390 });
+  const etat = () => p.evaluate(() => ({
+    top: [...document.querySelectorAll("#sortie > .carte")].map(a => ({ dci: a.querySelector("h3").firstChild.textContent.trim(), pts: a.querySelector(".pts").textContent,
+      poso: a.querySelectorAll(".poso dt").length, pdf: a.querySelector("a.fiche").getAttribute("href"), ajust: a.querySelectorAll(".ajust li").length, info: a.querySelector(".info").textContent })),
+    opioides: [...document.querySelectorAll(".section-r .carte h3")].map(h => h.firstChild.textContent.trim()), introOpi: (document.querySelector(".section-r .intro-r") || {}).textContent || "",
+    ecartees: [...document.querySelectorAll(".ecartees li b")].flatMap(b => b.textContent.split(", ")), vide: !!document.querySelector("#sortie .vide"),
+    co: [...document.querySelectorAll(".bilan-essais")].map(s => s.textContent).join(" "),
+    retenues: (document.querySelector(".retenues") || {}).textContent || "", deborde: document.documentElement.scrollWidth > innerWidth + 1 }));
+  const cocher = async ids => { await p.click("button[type=reset]"); await p.waitForTimeout(50); for (const id of ids) await p.check(`input[value="${id}"]`); await p.waitForTimeout(150); return etat(); };
+  const AINS = ["Ibuprofène", "Naproxène", "Célécoxib", "Diclofénac topique"], FORTS = ["Tapentadol", "Morphine", "Hydromorphone", "Oxycodone", "Buprénorphine transdermique"];
+  let e = await etat();
+  verifier("Douleur, outil : au départ, rien n'est classé", e.vide && e.top.length === 0, e);
+  e = await cocher(["rein", "plus65"]);
+  verifier("Douleur, outil : sans type de douleur coché, rien n'est classé", e.vide && e.top.length === 0, e);
+  for (const ids of [["dentaire"], ["arthrose", "plus65", "gi"], ["neuro", "rein", "depression"], ["lomb_chron", "ramq", "anticoag"], ["aigue_msk", "lomb_aigue", "asthme"]]) {
+    e = await cocher(ids);
+    const att = attendu(ids);
+    verifier(`Douleur, outil (${ids.join(", ")}) : le top 5 suit les cotes du tableau, parmi les non-opioïdes et co-analgésiques favorables à chaque type coché`,
+      e.top.length === Math.min(5, att.length) && e.top.map(x => x.dci).join() === att.slice(0, 5).map(x => x.dci).join(), { page: e.top.map(x => x.dci + " " + x.pts), attendu: att.slice(0, 5).map(x => x.dci + " " + x.pts) });
+    const xx = D.molecules.filter(m => ids.some(id => coteDe(id, m.id) === "XX")).map(m => m.dci);
+    verifier(`Douleur, outil (${ids.join(", ")}) : chaque molécule cotée XX est écartée`, xx.every(n => e.ecartees.includes(n)) && !e.top.some(x => xx.includes(x.dci)) && !e.opioides.some(n => xx.includes(n)), { xx, ecartees: e.ecartees });
+    verifier(`Douleur, outil (${ids.join(", ")}) : chaque fiche a sa posologie, son statut RAMQ, son rang par type de douleur et le lien vers sa page du guide; co-analgésie rappelée`,
+      e.top.every(x => x.poso === 4 && /guide-douleur-2026\.pdf#page=\d+$/.test(x.pdf) && /intention/.test(x.info) && /RAMQ : (non )?inscrit/.test(x.info))
+      && ids.filter(id => TYPES.includes(id)).every(t => e.co.includes(D.coanalgesie[t])) && !e.deborde, e.top);
+  }
+  e = await cocher(["dentaire"]);
+  verifier("Douleur, outil : douleur dentaire → ibuprofène et naproxène en tête, association avec l'acétaminophène rappelée, opioïdes à part (codéine non proposée en tête)",
+    e.top.slice(0, 2).map(x => x.dci).sort().join() === "Ibuprofène,Naproxène" && /acétaminophène 500 mg/.test(e.co) && !e.top.some(x => FORTS.includes(x.dci)) && e.opioides[0] !== "Codéine (± acétaminophène)", e);
+  e = await cocher(["lomb_aigue", "co_ains"]);
+  verifier("Douleur, outil : déjà sous AINS oral → aucun 2e AINS (y compris topique), tous écartés", AINS.every(n => e.ecartees.includes(n)) && !e.top.some(x => AINS.includes(x.dci)), e);
+  e = await cocher(["arthrose", "co_acet"]);
+  verifier("Douleur, outil : déjà sous acétaminophène → retiré du classement, message « le poursuivre » et AINS proposés en ajout",
+    !e.top.some(x => x.dci === "Acétaminophène") && /Acétaminophène déjà en cours/.test(e.co) && e.top.some(x => x.dci === "Ibuprofène"), e);
+  e = await cocher(["neuro", "co_opioide"]);
+  verifier("Douleur, outil : déjà sous opioïde → avertissement contre un 2e opioïde; gabapentinoïdes défavorisés (X)",
+    /déjà sous opioïde/.test(e.introOpi) && e.top.filter(x => ["Gabapentine", "Prégabaline"].includes(x.dci)).every(x => /^\+?[0-9]/.test(x.pts) && parseInt(x.pts) <= 0), e);
+  e = await cocher(["fibro"]);
+  verifier("Douleur, outil : fibromyalgie → opioïdes forts écartés (recommandation forte contre)", FORTS.every(n => e.ecartees.includes(n)), e.ecartees);
+  e = await cocher(["aigue_msk"]);
+  verifier("Douleur, outil : blessure musculosquelettique aiguë → opioïdes « non recommandés »; buprénorphine transdermique écartée",
+    /Non recommandés pour blessure musculosquelettique aiguë/.test(e.introOpi) && e.ecartees.includes("Buprénorphine transdermique"), e.introOpi);
+  e = await cocher(["lomb_chron", "epilepsie"]);
+  verifier("Douleur, outil : épilepsie → tous les opioïdes écartés (contre-indiqués selon les monographies)", D.molecules.filter(m => m.section === "opi").every(m => e.ecartees.includes(m.dci)) && e.opioides.length === 0, e);
+  e = await cocher(["arthrose", "plus65"]);
+  verifier("Douleur, outil : personne âgée → ajustements affichés; amitriptyline, nortriptyline et cyclobenzaprine écartées",
+    e.top.every(x => x.ajust >= 1) && ["Amitriptyline", "Nortriptyline", "Cyclobenzaprine"].every(n => e.ecartees.includes(n)), e);
+  e = await cocher(["arthrose"]);
+  const sansRamq = e.top.map(x => x.dci);
+  e = await cocher(["arthrose", "ramq"]);
+  const avecRamq = e.top.map(x => x.dci);
+  verifier("Douleur, outil : à cote égale, la molécule inscrite à la RAMQ passe devant; « coût couvert par la RAMQ » fait reculer le diclofénac topique (non inscrit) derrière la duloxétine",
+    sansRamq.indexOf("Diclofénac topique") === 3 && sansRamq.indexOf("Célécoxib") === 2 && avecRamq.indexOf("Diclofénac topique") > avecRamq.indexOf("Duloxétine"), { sansRamq, avecRamq });
+
+  const essai = async (mol, issue, { adequat = true, effets = [] } = {}) => {
+    await p.click("#ajouter-essai"); const b = p.locator(".essai").last();
+    await b.locator("select").selectOption(mol); await b.locator(`.e-issue input[value="${issue}"]`).check();
+    if (!adequat) await b.locator(".e-adequat").uncheck();
+    for (const x of effets) await b.locator(`.e-effet[value="${x}"]`).check();
+    await p.waitForTimeout(100);
+    return etat();
+  };
+  e = await cocher(["neuro"]); e = await essai("prega", "partielle");
+  verifier("Douleur, essais antérieurs : réponse partielle à la prégabaline → ligne d'association (co-analgésie neuropathique) appliquée",
+    /réponse partielle à prégabaline/.test(e.co) && /réponse partielle à un premier agent \(association\) \(d'après les essais\)/.test(e.retenues), e);
+  e = await essai("ibu", "effets", { effets: ["digestif"] });
+  verifier("Douleur, essais antérieurs : saignement digestif sous ibuprofène → ibuprofène écarté et ligne « ulcère ou saignement digestif » appliquée",
+    e.ecartees.includes("Ibuprofène") && /saignement digestif \(d'après les essais\)/.test(e.retenues), e);
+  e = await cocher([]);
+  verifier("Douleur, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await cocher(["dentaire"]); e = await essai("napro", "bonne");
+  verifier("Douleur, essais antérieurs : bonne réponse antérieure → +2 points", e.top[0].dci === "Naproxène" && e.top[0].pts === "+4 points", e.top);
+  e = await essai("ibu", "inefficace", { adequat: false });
+  verifier("Douleur, essais antérieurs : essai trop court ou à dose insuffisante → pas un échec", !e.ecartees.includes("Ibuprofène") && /non concluant/.test(e.co), e);
+  verifier("Douleur, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
 async function sombre(nav) {
   for (const u of ["/", "/guides/", "/guides/ressources-communautaires/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/"]) {
     const { ctx, p } = await ouvrir(nav, u, { sombre: true });
@@ -744,7 +839,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "guides/aide-decision/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "guides/aide-decision/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -834,8 +929,30 @@ function fichiers() {
     ANX.lignes.length === 38 && ANX.lignes.every(l => choixAnx.includes(`value="${l.id}"`)) && ANX.molecules.length === 24
     && ANX.molecules.every(m => ["depart", "titration", "habituelle", "max"].every(k => m.fiche[k].length > 3) && m.page >= 15)
     && ANX.troubles.map(t => t.id).join() === "tag,panique,tas,tspt,toc");
-  verifier("Aide à la décision : deux outils offerts (antidépresseurs, anxiété) et trois en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 2 && lire("guides/aide-decision/index.html").includes("En préparation <small>3 outils</small>"));
+  // Douleur aiguë et chronique : tableau 2026 caché, guide PDF et outil, sur le même modèle; statut RAMQ et co-analgésie.
+  const dou = lire("douleur/index.html"), choixDou = lire("douleur/choix/index.html"), DOU = donneesDOU();
+  verifier("Douleur : tableau et outil cachés (non indexés, absents du plan du site, non liés de l'accueil, du MSK, du quiz ni des guides)",
+    [dou, choixDou].every(h => h.includes('<meta name="robots" content="noindex, nofollow">')) && !plan.some(u => u.startsWith("/douleur/"))
+    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !/href="\/douleur\//.test(lire(f))));
+  verifier("Douleur : tableau signé Philippe Teboul M.D., décembre 2026, 20 molécules en trois blocs et 41 lignes",
+    dou.includes('class="t-auteur">Philippe Teboul M.D.<') && dou.includes(">décembre 2026<") && dou.includes(">CO-ANALGÉSIQUES (ADJUVANTS)<")
+    && (dou.match(/<th scope="col" class="m /g) || []).length === 20 && (dou.match(/<th scope="row" class="lib"/g) || []).length === 41);
+  const guideDou = path.join(RACINE, "douleur/guide-douleur-2026.pdf");
+  verifier("Douleur : le guide PDF existe et est lié sous le tableau", dou.includes('href="/douleur/guide-douleur-2026.pdf"')
+    && fs.existsSync(guideDou) && fs.readFileSync(guideDou).subarray(0, 5).toString() === "%PDF-");
+  verifier("Douleur : encadré « Méthode du tableau d'Eric Teboul M.D. » (lien vers son tableau de mai 2017), qui est aussi la première référence",
+    /<aside class="source"[^>]*>[\s\S]*?Méthode du tableau d'Eric Teboul M\.D\.[\s\S]*?href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"[\s\S]*?<\/aside>\s*<section class="refs"/.test(dou)
+    && /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017/.test(dou.slice(dou.indexOf('class="refs"'))) && (dou.match(/<li>/g) || []).length >= 60);
+  verifier("Douleur, outil : lié depuis son tableau et la page « Aide à la décision »",
+    dou.includes('href="/douleur/choix/"') && lire("guides/aide-decision/index.html").includes('href="/douleur/choix/"') && choixDou.includes('href="/douleur/"'));
+  verifier("Douleur, outil : une case par ligne du tableau (41), 20 molécules avec posologie, statut RAMQ, co-analgésie et page de leur fiche dans le guide",
+    DOU.lignes.length === 41 && DOU.lignes.every(l => choixDou.includes(`value="${l.id}"`)) && DOU.molecules.length === 20
+    && DOU.molecules.every(m => ["depart", "titration", "habituelle", "max", "ramq", "coanalgesie"].every(k => m.fiche[k].length > 3) && m.page >= 15 && typeof m.ramq === "boolean")
+    && DOU.types.length === 10 && DOU.types.every(t => DOU.coanalgesie[t.id]));
+  verifier("Douleur : non inscrits à la RAMQ (selon l'INESSS) — diclofénac topique, tramadol, tapentadol, buprénorphine transdermique; les autres le sont",
+    DOU.molecules.filter(m => !m.ramq).map(m => m.id).join() === "diclot,trama,tapen,bupre" && DOU.molecules.filter(m => !m.ramq).every(m => /non inscrit/.test(m.fiche.ramq)));
+  verifier("Aide à la décision : trois outils offerts (antidépresseurs, anxiété, douleur) et deux en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 3 && lire("guides/aide-decision/index.html").includes("En préparation <small>2 outils</small>"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
@@ -1140,7 +1257,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, anxiete, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, anxiete, douleur, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
