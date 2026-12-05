@@ -81,13 +81,9 @@ if ("serviceWorker" in navigator) addEventListener("load", () => { navigator.ser
   if (point) point.addEventListener("click", () => { location.href = "/capitales/"; });
 })();
 
-/* Recherche : ⌘K (Mac) ou Ctrl K place le curseur dans le champ (raccourci discret, sans pastille) ; les recherches fréquentes remplissent le champ et
-   lancent la recherche (recherche.js écoute la saisie). */
+/* Recherche : ⌘K (Mac) ou Ctrl K place le curseur dans le champ (raccourci discret, sans pastille). */
 (() => {
   const q = document.getElementById("rg-q");
   if (!q) return;
   addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); q.focus(); q.select(); } });
-  document.querySelectorAll(".rg-frequentes [data-q]").forEach(b => b.addEventListener("click", () => {
-    q.value = b.dataset.q; q.dispatchEvent(new Event("input", { bubbles: true })); q.focus();
-  }));
 })();

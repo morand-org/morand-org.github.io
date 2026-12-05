@@ -671,8 +671,9 @@ function fichiers() {
     && ["index.html", "locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
   // Antidépresseurs : tableau 2026 caché, avec son guide PDF.
   const ad = lire("antidepresseurs/index.html");
-  verifier("Antidépresseurs : page cachée (non indexée, absente du plan du site, liée de nulle part)", ad.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/")
-    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes("/antidepresseurs/")));
+  // Le tableau reste caché ; seul l'outil (comparateur) est mis en avant, par une pastille de l'accueil.
+  verifier("Antidépresseurs : tableau caché (non indexé, absent du plan du site, lié seulement depuis l'outil)", ad.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/antidepresseurs/"))
+    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes('href="/antidepresseurs/"')));
   verifier("Antidépresseurs : tableau signé Philippe Teboul M.D., décembre 2026, 19 molécules et 46 lignes",
     ad.includes(">Philippe Teboul M.D.<") && !ad.includes("Eric Teboul") && ad.includes(">décembre 2026<")
     && (ad.match(/<th scope="col" class="m /g) || []).length === 19 && (ad.match(/<th scope="row" class="lib"/g) || []).length === 46);
@@ -681,8 +682,9 @@ function fichiers() {
     && fs.existsSync(guidePdf) && fs.readFileSync(guidePdf).subarray(0, 5).toString() === "%PDF-");
   verifier("Antidépresseurs : références numérotées sous le tableau", (ad.match(/<li>/g) || []).length >= 120);
   const choix = lire("antidepresseurs/choix/index.html"), AD = donneesAD();
-  verifier("Antidépresseurs, outil : page cachée, liée seulement depuis le tableau", choix.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/choix/")
-    && ad.includes('href="/antidepresseurs/choix/"') && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes("/antidepresseurs/")));
+  verifier("Antidépresseurs, outil : non indexé, lié depuis le tableau et par la pastille « Antidépresseur · le comparateur » de l'accueil", choix.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/choix/")
+    && ad.includes('href="/antidepresseurs/choix/"') && /class="promo"><a href="\/locomoteur\/morandle\/">[\s\S]*?<\/a><a href="\/antidepresseurs\/choix\/"><span class="promo-nv">Nouveau<\/span><span class="promo-texte"><strong>Antidépresseur<\/strong><span class="promo-detail"> · le comparateur</.test(lire("index.html"))
+    && ["locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes("/antidepresseurs/")));
   verifier("Antidépresseurs, outil : une case par ligne du tableau (46), 19 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
     AD.lignes.length === 46 && AD.lignes.every(l => choix.includes(`value="${l.id}"`)) && AD.molecules.length === 19
     && AD.molecules.every(m => ["depart", "titration", "habituelle", "max"].every(k => m.fiche[k].length > 3) && m.page >= 20 && ["O", "X"].includes(m.ramq)));
@@ -969,6 +971,9 @@ async function morandle(nav) {
     const { ctx, p } = await ouvrir(nav, "/", { largeur: l, hauteur: h });
     const vu = await p.evaluate(() => { const r = document.querySelector(".promo a").getBoundingClientRect(); return { haut: r.top, bas: r.bottom, larg: r.width, ecran: innerHeight }; });
     verifier(`Morandle : bandeau « Nouveau » visible à l'accueil sans défiler (${l} px)`, vu.larg > 150 && vu.bas <= vu.ecran && !(await deborde(p)), vu);
+    const ad = await p.evaluate(() => { const a = document.querySelector('.promo a[href="/antidepresseurs/choix/"]'), r = a.getBoundingClientRect(), t = a.querySelector(".promo-texte");
+      return { larg: r.width, bas: r.bottom, ecran: innerHeight, entier: t.scrollWidth <= t.clientWidth + 1 }; });
+    verifier(`Antidépresseurs : pastille « le comparateur » visible à l'accueil sans défiler, texte entier (${l} px)`, ad.larg > 150 && ad.bas <= ad.ecran && ad.entier, ad);
     await ctx.close();
   }
 }
