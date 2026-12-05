@@ -28,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/guides/aide-decision/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/guides/aide-decision/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -47,6 +47,7 @@ async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = fals
 }
 const deborde = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
 const donneesAD = () => JSON.parse(lire("antidepresseurs/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.AD = /, "").replace(/;\s*$/, ""));
+const donneesANX = () => JSON.parse(lire("anxiete/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.ANX = /, "").replace(/;\s*$/, ""));
 
 /* 1. Chaque page s'ouvre, sans erreur de script, sans défilement horizontal, à trois largeurs. */
 async function pages(nav) {
@@ -628,6 +629,92 @@ async function antidepresseurs(nav) {
   await ctx.close();
 }
 
+/* Anxiété sans dépression : traitements de fond favorables (O ou OO) à chaque trouble coché, classés comme pour les antidépresseurs;
+   agents d'usage ciblé selon leur ligne; benzodiazépines à part (court terme), écartées dans le TSPT. */
+async function anxiete(nav) {
+  const D = donneesANX(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => D.lignes.find(l => l.id === id), TROUBLES = D.troubles.map(t => t.id);
+  const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
+  const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
+  const attendu = ids => {
+    const tr = ids.filter(id => TROUBLES.includes(id));
+    const fond = D.molecules.filter(m => m.section === "principal").map(m => {
+      let pts = 0, nX = 0, nOO = 0, xx = false;
+      for (const id of ids) { const c = coteDe(id, m.id); if (!c) continue; if (c === "XX") xx = true; else { pts += PTS[c]; nX += c === "X"; nOO += c === "OO"; } }
+      return { id: m.id, dci: m.dci, pts, nX, nOO, xx }; }).filter(r => !r.xx);
+    let r = fond.filter(x => tr.every(t => fav(t, x.id)));
+    if (!r.length) r = fond.filter(x => tr.some(t => fav(t, x.id)));
+    return r.sort((a, b) => b.pts - a.pts || a.nX - b.nX || b.nOO - a.nOO);
+  };
+  const { ctx, p, erreurs } = await ouvrir(nav, "/anxiete/choix/", { largeur: 390 });
+  const etat = () => p.evaluate(() => ({
+    top: [...document.querySelectorAll("#sortie > .carte")].map(a => ({ dci: a.querySelector("h3").firstChild.textContent.trim(), pts: a.querySelector(".pts").textContent,
+      poso: a.querySelectorAll(".poso dt").length, pdf: a.querySelector("a.fiche").getAttribute("href"), ajust: a.querySelectorAll(".ajust li").length, info: a.querySelector(".info").textContent })),
+    sections: Object.fromEntries([...document.querySelectorAll(".section-r")].map(s => [s.querySelector("h3").textContent, [...s.querySelectorAll(".carte h3")].map(h => h.firstChild.textContent.trim())])),
+    ecartees: [...document.querySelectorAll(".ecartees li b")].flatMap(b => b.textContent.split(", ")), vide: !!document.querySelector("#sortie .vide"),
+    bilan: (document.querySelector(".bilan-essais") || {}).textContent || "", alerte: !!document.querySelector(".bilan-essais .alerte"),
+    retenues: (document.querySelector(".retenues") || {}).textContent || "", deborde: document.documentElement.scrollWidth > innerWidth + 1 }));
+  const cocher = async ids => { await p.click("button[type=reset]"); await p.waitForTimeout(50); for (const id of ids) await p.check(`input[value="${id}"]`); await p.waitForTimeout(150); return etat(); };
+  const BZD = "Benzodiazépines : court terme seulement", CIBLE = "Usage ciblé";
+  let e = await etat();
+  verifier("Anxiété, outil : au départ, rien n'est classé", e.vide && e.top.length === 0, e);
+  e = await cocher(["sexuel", "plus65"]);
+  verifier("Anxiété, outil : sans trouble anxieux coché, rien n'est classé", e.vide && e.top.length === 0, e);
+  for (const ids of [["tag", "sexuel", "plus65"], ["panique", "insomnie", "alcool"], ["toc", "tspt", "poids"], ["tas", "foie", "cyp2d6"]]) {
+    e = await cocher(ids);
+    const att = attendu(ids);
+    verifier(`Anxiété, outil (${ids.join(", ")}) : le top 5 suit les cotes du tableau, parmi les traitements de fond favorables à chaque trouble coché`,
+      e.top.length === Math.min(5, att.length) && e.top.map(x => x.dci).join() === att.slice(0, 5).map(x => x.dci).join(), { page: e.top.map(x => x.dci + " " + x.pts), attendu: att.slice(0, 5).map(x => x.dci + " " + x.pts) });
+    const xxFond = D.molecules.filter(m => m.section === "principal" && ids.some(id => coteDe(id, m.id) === "XX")).map(m => m.dci);
+    verifier(`Anxiété, outil (${ids.join(", ")}) : chaque traitement de fond coté XX est écarté`, xxFond.every(n => e.ecartees.includes(n)) && !e.top.some(x => xxFond.includes(x.dci)), { xxFond, ecartees: e.ecartees });
+    verifier(`Anxiété, outil (${ids.join(", ")}) : chaque fiche a sa posologie, son rang par trouble et le lien vers sa page du guide`,
+      e.top.every(x => x.poso === 4 && /guide-anxiete-2026\.pdf#page=\d+$/.test(x.pdf) && /intention/.test(x.info)) && !e.deborde, e.top);
+  }
+  e = await cocher(["tag", "plus65"]);
+  verifier("Anxiété, outil : personne âgée → ajustements affichés; clomipramine, hydroxyzine, alprazolam, bromazépam et diazépam écartés",
+    e.top.every(x => x.ajust >= 1) && ["Clomipramine", "Hydroxyzine", "Alprazolam", "Bromazépam", "Diazépam"].every(n => e.ecartees.includes(n)), e);
+  e = await cocher(["tag"]);
+  verifier("Anxiété, outil : TAG → benzodiazépines à part (alprazolam, bromazépam, diazépam, lorazépam), pas d'agent d'usage ciblé",
+    (e.sections[BZD] || []).sort().join() === "Alprazolam,Bromazépam,Diazépam,Lorazépam" && !e.sections[CIBLE], e.sections);
+  e = await cocher(["tas"]);
+  verifier("Anxiété, outil : anxiété sociale sans anxiété de performance → pas de propranolol", !(e.sections[CIBLE] || []).includes("Propranolol"), e.sections);
+  e = await cocher(["tas", "performance"]);
+  verifier("Anxiété, outil : anxiété de performance → propranolol proposé à part (pas dans le top 5)", (e.sections[CIBLE] || []).includes("Propranolol") && !e.top.some(x => x.dci === "Propranolol"), e.sections);
+  e = await cocher(["tspt"]);
+  verifier("Anxiété, outil : TSPT → les six benzodiazépines sont écartées et aucune n'est proposée",
+    ["Alprazolam", "Bromazépam", "Clonazépam", "Diazépam", "Lorazépam", "Oxazépam"].every(n => e.ecartees.includes(n)) && !e.sections[BZD], e);
+  e = await cocher(["tspt", "cauchemars"]);
+  verifier("Anxiété, outil : cauchemars liés au TSPT → prazosine proposée", (e.sections[CIBLE] || []).join() === "Prazosine", e.sections);
+  e = await cocher(["toc", "potentialisation"]);
+  verifier("Anxiété, outil : réponse partielle à un ISRS (TOC) → aripiprazole proposé", (e.sections[CIBLE] || []).includes("Aripiprazole"), e.sections);
+  await p.check('input[value="moins18"]'); await p.check('input[value="plus65"]');
+  verifier("Anxiété, outil : « < 18 ans » et « ≥ 65 ans » s'excluent", await p.isChecked('input[value="plus65"]') && !(await p.isChecked('input[value="moins18"]')));
+
+  const essai = async (mol, issue, { adequat = true, effets = [] } = {}) => {
+    await p.click("#ajouter-essai"); const b = p.locator(".essai").last();
+    await b.locator("select").selectOption(mol); await b.locator(`.e-issue input[value="${issue}"]`).check();
+    if (!adequat) await b.locator(".e-adequat").uncheck();
+    for (const x of effets) await b.locator(`.e-effet[value="${x}"]`).check();
+    await p.waitForTimeout(100);
+    return etat();
+  };
+  e = await cocher(["toc"]); e = await essai("sert", "partielle");
+  verifier("Anxiété, essais antérieurs : réponse partielle à la sertraline → ligne « potentialisation » appliquée et aripiprazole proposé",
+    /Réponse partielle à sertraline/.test(e.bilan) && /potentialisation\) \(d'après les essais\)/.test(e.retenues) && (e.sections[CIBLE] || []).includes("Aripiprazole"), e);
+  e = await essai("parox", "effets", { effets: ["poids"] });
+  verifier("Anxiété, essais antérieurs : gain de poids sous paroxétine → paroxétine écartée et ligne « gain pondéral » appliquée",
+    e.ecartees.includes("Paroxétine") && /gain pondéral \(d'après les essais\)/.test(e.retenues) && ["Mirtazapine"].every(n => e.ecartees.includes(n)), e);
+  e = await cocher([]);
+  verifier("Anxiété, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await cocher(["tag"]); e = await essai("escit", "bonne");
+  verifier("Anxiété, essais antérieurs : bonne réponse antérieure → +2 points", e.top[0].dci === "Escitalopram" && e.top[0].pts === "+4 points", e.top);
+  e = await essai("venla", "inefficace", { adequat: false });
+  verifier("Anxiété, essais antérieurs : essai trop court ou à dose insuffisante → pas un échec", !e.ecartees.includes("Venlafaxine XR") && /non concluant/.test(e.bilan), e);
+  e = await essai("sert", "effets", { effets: ["virage"] });
+  verifier("Anxiété, essais antérieurs : virage hypomaniaque → alerte (trouble bipolaire)", e.alerte && /bipolaire/.test(e.bilan));
+  verifier("Anxiété, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
 async function sombre(nav) {
   for (const u of ["/", "/guides/", "/guides/ressources-communautaires/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/"]) {
     const { ctx, p } = await ouvrir(nav, u, { sombre: true });
@@ -657,7 +744,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "guides/aide-decision/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "guides/aide-decision/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -726,6 +813,29 @@ function fichiers() {
     && ad.includes('href="/antidepresseurs/choix/"') && /class="promo"><a href="\/locomoteur\/morandle\/">[\s\S]*?<\/a><a href="\/antidepresseurs\/choix\/"><span class="promo-nv">Nouveau<\/span><span class="promo-texte"><strong>Antidépresseur<\/strong><span class="promo-detail"> · le comparateur</.test(lire("index.html"))
     && lire("guides/aide-decision/index.html").includes('href="/antidepresseurs/choix/"')
     && ["locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes("/antidepresseurs/")));
+  // Anxiété sans dépression : tableau 2026 caché, guide PDF et outil, sur le modèle des antidépresseurs.
+  const anx = lire("anxiete/index.html"), choixAnx = lire("anxiete/choix/index.html"), ANX = donneesANX();
+  verifier("Anxiété : tableau et outil cachés (non indexés, absents du plan du site, non liés de l'accueil, du MSK, du quiz ni des guides)",
+    [anx, choixAnx].every(h => h.includes('<meta name="robots" content="noindex, nofollow">')) && !plan.some(u => u.startsWith("/anxiete/"))
+    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !/href="\/anxiete\//.test(lire(f))));
+  verifier("Anxiété : tableau signé Philippe Teboul M.D., décembre 2026, 24 molécules et 38 lignes",
+    anx.includes('class="t-auteur">Philippe Teboul M.D.<') && anx.includes(">décembre 2026<")
+    && (anx.match(/<th scope="col" class="m /g) || []).length === 24 && (anx.match(/<th scope="row" class="lib"/g) || []).length === 38);
+  const guideAnx = path.join(RACINE, "anxiete/guide-anxiete-2026.pdf");
+  verifier("Anxiété : le guide PDF existe et est lié sous le tableau", anx.includes('href="/anxiete/guide-anxiete-2026.pdf"')
+    && fs.existsSync(guideAnx) && fs.readFileSync(guideAnx).subarray(0, 5).toString() === "%PDF-");
+  verifier("Anxiété : encadré « Méthode du tableau d'Eric Teboul M.D. » (lien vers son tableau de mai 2017), qui est aussi la première référence",
+    /<aside class="source"[^>]*>[\s\S]*?Méthode du tableau d'Eric Teboul M\.D\.[\s\S]*?href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"[\s\S]*?<\/aside>\s*<section class="refs"/.test(anx)
+    && /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017/.test(anx.slice(anx.indexOf('class="refs"'))) && (anx.match(/<li>/g) || []).length >= 80);
+  verifier("Anxiété, outil : lié depuis son tableau, la page « Aide à la décision » et l'outil des antidépresseurs (et inversement)",
+    anx.includes('href="/anxiete/choix/"') && lire("guides/aide-decision/index.html").includes('href="/anxiete/choix/"')
+    && choix.includes('href="/anxiete/choix/"') && choixAnx.includes('href="/antidepresseurs/choix/"'));
+  verifier("Anxiété, outil : une case par ligne du tableau (38), 24 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
+    ANX.lignes.length === 38 && ANX.lignes.every(l => choixAnx.includes(`value="${l.id}"`)) && ANX.molecules.length === 24
+    && ANX.molecules.every(m => ["depart", "titration", "habituelle", "max"].every(k => m.fiche[k].length > 3) && m.page >= 15)
+    && ANX.troubles.map(t => t.id).join() === "tag,panique,tas,tspt,toc");
+  verifier("Aide à la décision : deux outils offerts (antidépresseurs, anxiété) et trois en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 2 && lire("guides/aide-decision/index.html").includes("En préparation <small>3 outils</small>"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
@@ -1030,7 +1140,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, anxiete, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
