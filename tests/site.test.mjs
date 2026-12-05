@@ -708,12 +708,18 @@ function fichiers() {
   verifier("Antidépresseurs : tableau caché (non indexé, absent du plan du site, lié seulement depuis l'outil)", ad.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/antidepresseurs/"))
     && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes('href="/antidepresseurs/"')));
   verifier("Antidépresseurs : tableau signé Philippe Teboul M.D., décembre 2026, 19 molécules et 46 lignes",
-    ad.includes(">Philippe Teboul M.D.<") && !ad.includes("Eric Teboul") && ad.includes(">décembre 2026<")
+    ad.includes('class="t-auteur">Philippe Teboul M.D.<') && ad.includes(">décembre 2026<")
     && (ad.match(/<th scope="col" class="m /g) || []).length === 19 && (ad.match(/<th scope="row" class="lib"/g) || []).length === 46);
   const guidePdf = path.join(RACINE, "antidepresseurs/guide-antidepresseurs-2026.pdf");
   verifier("Antidépresseurs : le guide PDF existe et est lié sous le tableau", ad.includes('href="/antidepresseurs/guide-antidepresseurs-2026.pdf"')
     && fs.existsSync(guidePdf) && fs.readFileSync(guidePdf).subarray(0, 5).toString() === "%PDF-");
   verifier("Antidépresseurs : références numérotées sous le tableau", (ad.match(/<li>/g) || []).length >= 120);
+  // Le tableau d'origine d'Eric Teboul (mai 2017) : encadré « Adapté du tableau… » au-dessus des références, première référence, PDF hébergé ici.
+  const t2017 = path.join(RACINE, "antidepresseurs/tableau-eric-teboul-mai-2017.pdf"), refsAD = ad.slice(ad.indexOf('class="refs"'));
+  verifier("Antidépresseurs : encadré « Adapté du tableau d'Eric Teboul M.D. » avec un lien vers son tableau de mai 2017, au-dessus des références",
+    /<aside class="source"[^>]*>[\s\S]*?Adapté du tableau d'Eric Teboul M\.D\.[\s\S]*?href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"[\s\S]*?<\/aside>\s*<section class="refs"/.test(ad)
+    && fs.existsSync(t2017) && fs.readFileSync(t2017).subarray(0, 5).toString() === "%PDF-" && fs.readFileSync(t2017).includes("Eric Teboul"));
+  verifier("Antidépresseurs : le tableau d'Eric Teboul (mai 2017) est la première référence", /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017[^<]*— <a href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"/.test(refsAD));
   const choix = lire("antidepresseurs/choix/index.html"), AD = donneesAD();
   verifier("Antidépresseurs, outil : non indexé, lié depuis le tableau et par la pastille « Antidépresseur · le comparateur » de l'accueil", choix.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/choix/")
     && ad.includes('href="/antidepresseurs/choix/"') && /class="promo"><a href="\/locomoteur\/morandle\/">[\s\S]*?<\/a><a href="\/antidepresseurs\/choix\/"><span class="promo-nv">Nouveau<\/span><span class="promo-texte"><strong>Antidépresseur<\/strong><span class="promo-detail"> · le comparateur</.test(lire("index.html"))

@@ -4,7 +4,15 @@ Clé -> (clé de tri alphabétique, citation)."""
 
 M = "Monographie de produit canadienne"
 
+# Le tableau d'origine : toujours la première référence (voir ordre_alpha), avec un lien vers le PDF hébergé sur morand.org.
+ORIGINE = "teboul2017"
+TABLEAU_2017 = "/antidepresseurs/tableau-eric-teboul-mai-2017.pdf"
+LIENS = {ORIGINE: TABLEAU_2017}
+
 REFS = {
+    # ------------------------------------------------------------ tableau d'origine
+    ORIGINE: ("Teboul", "Teboul E. Individualiser le traitement par antidépresseur [tableau]. Mai 2017 (tableau original dont cette "
+                        "version est adaptée)"),
     # ------------------------------------------------------------ lignes directrices
     "canmat2023": ("Lam", "Lam RW, Kennedy SH, Adams C, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) 2023 Update on "
                    "Clinical Guidelines for Management of Major Depressive Disorder in Adults. Can J Psychiatry 2024;69(9):641-687"),
@@ -270,5 +278,6 @@ def tri(k):
 
 
 def ordre_alpha(cles=None):
+    """Ordre alphabétique, le tableau d'origine (Eric Teboul, mai 2017) en premier."""
     cles = list(REFS) if cles is None else list(cles)
-    return sorted(cles, key=tri)
+    return sorted(cles, key=lambda k: (k != ORIGINE, tri(k)))
