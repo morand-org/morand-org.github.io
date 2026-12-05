@@ -590,6 +590,39 @@ async function antidepresseurs(nav) {
   verifier("Antidépresseurs, outil : le bouton disparaît une fois le top 5 à l'écran", !e.voir);
   await p.click("button[type=reset]"); await p.waitForTimeout(150); e = await etat();
   verifier("Antidépresseurs, outil : « Tout décocher » vide le classement", e.vide && e.top.length === 0);
+
+  // Essais antérieurs : molécule, issue, dose et durée adéquates, effets indésirables.
+  const essai = async (mol, issue, { adequat = true, effets = [] } = {}) => {
+    await p.click("#ajouter-essai"); const b = p.locator(".essai").last();
+    await b.locator("select").selectOption(mol); await b.locator(`.e-issue input[value="${issue}"]`).check();
+    if (!adequat) await b.locator(".e-adequat").uncheck();
+    for (const x of effets) await b.locator(`.e-effet[value="${x}"]`).check();
+    await p.waitForTimeout(100);
+    return { ...(await etat()), ...(await p.evaluate(() => ({ bilan: (document.querySelector(".bilan-essais") || {}).textContent || "", alerte: !!document.querySelector(".bilan-essais .alerte"),
+      complet: [...document.querySelectorAll(".complet li")].map(li => li.textContent), retenues: (document.querySelector(".retenues") || {}).textContent || "" }))) };
+  };
+  const coteEscit = (ligne("resistante").c.escit || {}).cote, ptsEscit = (PTS[coteEscit] || 0) - 1;
+  e = await essai("sert", "inefficace");
+  verifier("Antidépresseurs, essais antérieurs : sertraline inefficace à dose adéquate → écartée, options d'appoint proposées, pas encore l'eskétamine",
+    e.ecartees.includes("Sertraline") && !e.top.some(x => x.dci === "Sertraline") && e.appoint.includes("Aripiprazole") && !e.appoint.includes("Eskétamine") && /1 échec/.test(e.bilan), e);
+  e = await essai("cit", "inefficace");
+  verifier("Antidépresseurs, essais antérieurs : 2 échecs d'ISRS → eskétamine proposée et les autres ISRS perdent 1 point",
+    e.appoint.includes("Eskétamine") && /2 échecs avec des ISRS/.test(e.bilan) && e.complet.some(t => t.includes("Escitalopram — " + (ptsEscit < 0 ? "−" + -ptsEscit : ptsEscit > 0 ? "+" + ptsEscit : "0") + " point")), { bilan: e.bilan, complet: e.complet });
+  e = await cocher([]);
+  verifier("Antidépresseurs, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await essai("parox", "effets", { effets: ["sexuel"] });
+  const attSexuel = attendu(["sexuel"]).filter(x => x.dci !== "Paroxétine").slice(0, 5).map(x => x.dci);
+  verifier("Antidépresseurs, essais antérieurs : dysfonction sexuelle sous paroxétine → paroxétine écartée et ligne « troubles sexuels » appliquée",
+    e.ecartees.includes("Paroxétine") && /troubles sexuels \(d'après les essais\)/.test(e.retenues) && e.top.map(x => x.dci).join() === attSexuel.join(), { page: e.top.map(x => x.dci), attendu: attSexuel });
+  e = await cocher([]); e = await essai("escit", "bonne");
+  verifier("Antidépresseurs, essais antérieurs : bonne réponse antérieure → +2 points", e.top[0].dci === "Escitalopram" && e.top[0].pts === "+2 points", e.top);
+  e = await cocher([]); e = await essai("sert", "inefficace", { adequat: false });
+  verifier("Antidépresseurs, essais antérieurs : essai trop court ou à dose insuffisante → pas un échec (ni exclusion ni appoint)",
+    !e.ecartees.includes("Sertraline") && e.appoint.length === 0 && /non concluant/.test(e.bilan), e);
+  e = await essai("fluox", "effets", { effets: ["virage"] });
+  verifier("Antidépresseurs, essais antérieurs : virage hypomaniaque → alerte (trouble bipolaire)", e.alerte && /bipolaire/.test(e.bilan));
+  await p.locator(".essai .retirer").first().click(); await p.locator(".essai .retirer").first().click(); await p.waitForTimeout(100); e = await etat();
+  verifier("Antidépresseurs, essais antérieurs : « Retirer » enlève l'essai", e.vide && await p.locator(".essai").count() === 0);
   verifier("Antidépresseurs, outil : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
 }
@@ -675,12 +708,18 @@ function fichiers() {
   verifier("Antidépresseurs : tableau caché (non indexé, absent du plan du site, lié seulement depuis l'outil)", ad.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/antidepresseurs/"))
     && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes('href="/antidepresseurs/"')));
   verifier("Antidépresseurs : tableau signé Philippe Teboul M.D., décembre 2026, 19 molécules et 46 lignes",
-    ad.includes(">Philippe Teboul M.D.<") && !ad.includes("Eric Teboul") && ad.includes(">décembre 2026<")
+    ad.includes('class="t-auteur">Philippe Teboul M.D.<') && ad.includes(">décembre 2026<")
     && (ad.match(/<th scope="col" class="m /g) || []).length === 19 && (ad.match(/<th scope="row" class="lib"/g) || []).length === 46);
   const guidePdf = path.join(RACINE, "antidepresseurs/guide-antidepresseurs-2026.pdf");
   verifier("Antidépresseurs : le guide PDF existe et est lié sous le tableau", ad.includes('href="/antidepresseurs/guide-antidepresseurs-2026.pdf"')
     && fs.existsSync(guidePdf) && fs.readFileSync(guidePdf).subarray(0, 5).toString() === "%PDF-");
   verifier("Antidépresseurs : références numérotées sous le tableau", (ad.match(/<li>/g) || []).length >= 120);
+  // Le tableau d'origine d'Eric Teboul (mai 2017) : encadré « Adapté du tableau… » au-dessus des références, première référence, PDF hébergé ici.
+  const t2017 = path.join(RACINE, "antidepresseurs/tableau-eric-teboul-mai-2017.pdf"), refsAD = ad.slice(ad.indexOf('class="refs"'));
+  verifier("Antidépresseurs : encadré « Adapté du tableau d'Eric Teboul M.D. » avec un lien vers son tableau de mai 2017, au-dessus des références",
+    /<aside class="source"[^>]*>[\s\S]*?Adapté du tableau d'Eric Teboul M\.D\.[\s\S]*?href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"[\s\S]*?<\/aside>\s*<section class="refs"/.test(ad)
+    && fs.existsSync(t2017) && fs.readFileSync(t2017).subarray(0, 5).toString() === "%PDF-" && fs.readFileSync(t2017).includes("Eric Teboul"));
+  verifier("Antidépresseurs : le tableau d'Eric Teboul (mai 2017) est la première référence", /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017[^<]*— <a href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"/.test(refsAD));
   const choix = lire("antidepresseurs/choix/index.html"), AD = donneesAD();
   verifier("Antidépresseurs, outil : non indexé, lié depuis le tableau et par la pastille « Antidépresseur · le comparateur » de l'accueil", choix.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/choix/")
     && ad.includes('href="/antidepresseurs/choix/"') && /class="promo"><a href="\/locomoteur\/morandle\/">[\s\S]*?<\/a><a href="\/antidepresseurs\/choix\/"><span class="promo-nv">Nouveau<\/span><span class="promo-texte"><strong>Antidépresseur<\/strong><span class="promo-detail"> · le comparateur</.test(lire("index.html"))

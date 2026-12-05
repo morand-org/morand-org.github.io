@@ -115,7 +115,8 @@ def legende():
 
 def references():
     cles = refs.ordre_alpha()
-    li = "\n".join(f'<li>{e(refs.REFS[k][1])}</li>' for k in cles)
+    lien = lambda k: (f' — <a href="{refs.LIENS[k]}" type="application/pdf">PDF</a>' if k in refs.LIENS else "")
+    li = "\n".join(f'<li>{e(refs.REFS[k][1])}{lien(k)}</li>' for k in cles)
     return (f'<section class="refs" aria-labelledby="ad-refs"><h2 id="ad-refs">Références</h2>\n<ol>\n{li}\n</ol></section>')
 
 
@@ -153,6 +154,11 @@ et obtenez les 5 antidépresseurs les mieux adaptés selon ce tableau, avec les 
 et des corrections apportées, justification de chaque ligne avec ses références, principes de prescription (évaluation, durée,
 changement, arrêt) et fiche posologique de chacune des 19 molécules : dose de départ, paliers d'augmentation, dose habituelle,
 dose maximale et ajustements (personne âgée, insuffisance hépatique ou rénale).</a></p>
+<aside class="source" aria-labelledby="ad-source"><p><strong id="ad-source">Adapté du tableau d'Eric Teboul M.D.</strong>
+Cette version 2026 est basée sur le tableau « Individualiser le traitement par antidépresseur » d'Eric Teboul M.D. (mai 2017),
+dont elle reprend la présentation, la légende et la démarche. Les molécules, les cotes, les renvois et les références ont été mis à jour
+pour décembre 2026.</p>
+<p><a href="{refs.TABLEAU_2017}" type="application/pdf">Consulter le tableau original d'Eric Teboul, mai 2017 (PDF)</a></p></aside>
 {references()}
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni les
 monographies canadiennes, ni la Liste des médicaments de la RAMQ en vigueur. Version de décembre 2026.</p>
@@ -232,6 +238,11 @@ body {{ font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }}
   font-size: 14px; line-height: 1.4; }}
 .guide a:hover, .guide a:focus-visible {{ background: {BLEU}; }}
 .guide a:focus-visible {{ outline: 3px solid #000; outline-offset: 2px; }}
+.source {{ margin: 16px 0 10px; padding: 10px 14px; border: 2px solid #000; border-left-width: 8px; background: {VERT}; font-size: 14px; line-height: 1.45; }}
+.source p {{ margin: 0; }}
+.source p + p {{ margin-top: 6px; }}
+.source a {{ color: #0B3D91; font-weight: bold; }}
+.source a:focus-visible {{ outline: 3px solid #000; outline-offset: 2px; }}
 .refs h2 {{ font-size: 14px; margin: 16px 0 6px; }}
 .refs ol {{ margin: 0; padding-left: 2.6em; columns: 2; column-gap: 28px; font-size: 11px; line-height: 1.35; }}
 .refs li {{ margin: 0 0 3px; break-inside: avoid; }}

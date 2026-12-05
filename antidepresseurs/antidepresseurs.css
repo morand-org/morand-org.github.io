@@ -66,6 +66,11 @@ body { font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }
   font-size: 14px; line-height: 1.4; }
 .guide a:hover, .guide a:focus-visible { background: #99CCFF; }
 .guide a:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.source { margin: 16px 0 10px; padding: 10px 14px; border: 2px solid #000; border-left-width: 8px; background: #CCFFCC; font-size: 14px; line-height: 1.45; }
+.source p { margin: 0; }
+.source p + p { margin-top: 6px; }
+.source a { color: #0B3D91; font-weight: bold; }
+.source a:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
 .refs h2 { font-size: 14px; margin: 16px 0 6px; }
 .refs ol { margin: 0; padding-left: 2.6em; columns: 2; column-gap: 28px; font-size: 11px; line-height: 1.35; }
 .refs li { margin: 0 0 3px; break-inside: avoid; }

@@ -91,7 +91,7 @@ def partie1():
     return f"""
 <h1 id="p1"><span>1</span> Analyse du tableau de mai 2017</h1>
 <h2>1.1 Ce que contient le tableau</h2>
-<p>Le tableau « Individualiser le traitement par antidépresseur » (Eric Teboul M.D., mai 2017) tient sur une page lettre en paysage.
+<p>Le tableau « Individualiser le traitement par antidépresseur » (Eric Teboul M.D., mai 2017) {cites([refs.ORIGINE])} tient sur une page lettre en paysage.
 Il croise <b>14 antidépresseurs</b> commercialisés au Canada — six ISRS (fluoxétine, fluvoxamine, paroxétine, sertraline, citalopram,
 escitalopram), le bupropion, la mirtazapine, quatre IRSN (venlafaxine, duloxétine, desvenlafaxine, lévomilnacipran), la quétiapine XR et
 la vortioxétine — avec <b>36 caractéristiques du patient</b> réparties en 7 sections : caractéristiques de la dépression (3 lignes),
@@ -408,8 +408,12 @@ d'un antidépresseur. Eskétamine : séances supervisées. Zuranolone : cure uni
 """
 
 
+SITE = "https://www.morand.org"
+
+
 def references():
-    li = "".join(f'<li id="r{NUM[k]}">{e(refs.REFS[k][1])}</li>' for k in ORDRE)
+    lien = lambda k: (f'. <a href="{SITE}{refs.LIENS[k]}">www.morand.org{refs.LIENS[k]}</a>' if k in refs.LIENS else "")
+    li = "".join(f'<li id="r{NUM[k]}">{e(refs.REFS[k][1])}{lien(k)}</li>' for k in ORDRE)
     return f'<h1 id="refs"><span>8</span> Références</h1><ol class="refs">{li}</ol>'
 
 
@@ -438,6 +442,10 @@ d'augmentation, dose maximale, ajustements).</p>
 {sommaire()}
 </ol>
 </div>
+<div class="source"><p><b>Adapté du tableau d'Eric Teboul M.D.</b> Ce guide et le tableau 2026 sont basés sur le tableau
+« Individualiser le traitement par antidépresseur » d'Eric Teboul M.D. (mai 2017), dont ils reprennent la présentation, la légende et la
+démarche; les molécules, les cotes, les renvois et les références ont été mis à jour pour décembre 2026. Tableau original :
+<a href="{SITE}{refs.TABLEAU_2017}">www.morand.org{refs.TABLEAU_2017}</a></p></div>
 <p class="avert">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les
 monographies; vérifier la Liste des médicaments de la RAMQ en vigueur. Toutes les molécules sont commercialisées au Canada en décembre 2026.</p>
 </section>
@@ -491,6 +499,9 @@ ol.refs { font-size: 8.3pt; line-height: 1.32; padding-left: 26px; } ol.refs li 
 .couv .resume { font-size: 11pt; max-width: 92%; }
 .som { border: 2px solid #000; background: #FFCC99; padding: 10px 16px; margin: 24px 0; width: 70%; }
 .somt { font-weight: bold; font-size: 12pt; margin-bottom: 4px; } .som ol { font-size: 11pt; margin: 0; } .som li { margin: 2px 0; } .som .pn { float: right; }
+.couv .source { border: 2px solid #000; border-left: 8px solid #000; background: #CCFFCC; padding: 8px 12px; margin: 18px 0 0; font-size: 9.5pt; }
+.couv .source p { margin: 0; } .couv .source a { color: #0B3D91; }
+ol.refs a { color: #0B3D91; }
 .avert { font-size: 9pt; color: #333; border-top: 1px solid #999; padding-top: 8px; margin-top: 40px; }
 """
 
