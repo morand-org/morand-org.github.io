@@ -27,7 +27,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -579,7 +579,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -625,6 +625,17 @@ function fichiers() {
   const pays = JSON.parse(lire("capitales/pays.json"));
   verifier("Capitales : page cachée (non indexée, absente du plan du site, liée de nulle part)", lire("capitales/index.html").includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/capitales/")
     && ["index.html", "locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
+  // Antidépresseurs : tableau 2026 caché, avec son guide PDF.
+  const ad = lire("antidepresseurs/index.html");
+  verifier("Antidépresseurs : page cachée (non indexée, absente du plan du site, liée de nulle part)", ad.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/")
+    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes("/antidepresseurs/")));
+  verifier("Antidépresseurs : tableau signé Philippe Teboul M.D., décembre 2026, 19 molécules et 46 lignes",
+    ad.includes(">Philippe Teboul M.D.<") && !ad.includes("Eric Teboul") && ad.includes(">décembre 2026<")
+    && (ad.match(/<th scope="col" class="m /g) || []).length === 19 && (ad.match(/<th scope="row" class="lib"/g) || []).length === 46);
+  const guidePdf = path.join(RACINE, "antidepresseurs/guide-antidepresseurs-2026.pdf");
+  verifier("Antidépresseurs : le guide PDF existe et est lié sous le tableau", ad.includes('href="/antidepresseurs/guide-antidepresseurs-2026.pdf"')
+    && fs.existsSync(guidePdf) && fs.readFileSync(guidePdf).subarray(0, 5).toString() === "%PDF-");
+  verifier("Antidépresseurs : références numérotées sous le tableau", (ad.match(/<li>/g) || []).length >= 120);
   verifier("Capitales : 195 pays uniques, chacun avec capitale, truc et fait", pays.length === 195 && new Set(pays.map(p => p.pays)).size === 195 && pays.every(p => p.capitales.length && p.memo && p.fait && p.continent && Array.isArray(p.villes) && !p.villes.some(v => p.capitales.includes(v))));
   verifier("Capitales : chaque pays a un truc mnémotechnique et une fiche (population, langues, religion, indépendance, reconnu pour)",
     pays.every(p => p.memo && p.infos && p.infos.population > 0 && p.infos.langues && p.infos.religion && p.infos.independance && p.infos.reconnu));
