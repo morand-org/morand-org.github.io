@@ -26,6 +26,10 @@
     return e;
   }
   const signe = p => (p > 0 ? "+" + p : p < 0 ? "−" + Math.abs(p) : "0");
+  const ROMAINS = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
+  const romain = n => ROMAINS[n] || String(n);
+  const voirTop = document.getElementById("voir-top");
+  const groupes = [...form.querySelectorAll("fieldset.grp:not(.essais)")], nbEssais = form.querySelector(".essais .nb");
   const points = p => signe(p) + (Math.abs(p) > 1 ? " points" : " point");
   const cochees = () => [...form.querySelectorAll('input[name="c"]:checked')].map(i => i.value);
   const nomMol = id => (MOL[id] || AUTRES[id]).dci;
@@ -163,15 +167,23 @@
     const a = el("article", "carte" + (m.nouveau ? " nouveau" : ""));
     const tete = el("div", "tete-carte");
     if (avecRang) {
-      const rg = el("span", "rang", String(r.rang));
+      const rg = el("span", "rang", romain(r.rang) + ".");
       rg.title = r.exaequo ? "Rang " + r.rang + " (ex æquo)" : "Rang " + r.rang;
       tete.append(rg);
     }
-    const h3 = el("h3");
-    h3.append(m.dci + " ", el("span", "mq", m.marque));
+    const nom = el("div", "nom"), h3 = el("h3");
+    h3.append(m.dci);
     if (avecRang && r.exaequo) h3.append(" ", el("span", "eq", "ex æquo"));
-    tete.append(h3, el("span", "pts" + (r.pts > 0 ? " plus" : r.pts < 0 ? " moins" : ""), points(r.pts)));
-    a.append(tete);
+    nom.append(h3, el("span", "mq", m.marque));
+    const pt = el("span", "pts" + (r.pts > 0 ? " plus" : r.pts < 0 ? " moins" : ""), signe(r.pts));
+    pt.append(el("small", null, Math.abs(r.pts) > 1 ? " points" : " point"));
+    tete.append(nom, pt);
+    // Jauge : le pointage comparé à celui de la première molécule (référence r.ref).
+    const jauge = el("div", "jauge"), barre = el("span");
+    jauge.setAttribute("aria-hidden", "true");
+    barre.style.width = (r.pts > 0 ? Math.max(4, Math.round(100 * r.pts / Math.max(1, r.ref || r.pts))) : 0) + "%";
+    jauge.append(barre);
+    a.append(tete, jauge);
 
     const corps = el("div", "corps");
     const info = el("p", "info");
@@ -238,8 +250,9 @@
 
   function sectionRestreinte(titre, intro, liste, ids) {
     const s = el("section", "section-r");
-    s.append(el("h3", null, titre), el("p", "intro", intro));
-    classer(liste).forEach(r => s.append(carte(r, ids, false)));
+    s.append(el("h3", null, titre), el("p", "intro-r", intro));
+    const ref = Math.max(1, ...liste.map(r => r.pts));
+    classer(liste).forEach(r => { r.ref = ref; s.append(carte(r, ids, false)); });
     return s;
   }
 
@@ -263,7 +276,16 @@
   function maj() {
     const ids = cochees(), essais = lireEssais();
     const n = ids.length + essais.length;
-    compte.textContent = n ? "(" + n + ")" : "";
+    const parties = [];
+    if (ids.length) parties.push(ids.length + (ids.length > 1 ? " caractéristiques" : " caractéristique"));
+    if (essais.length) parties.push(essais.length + (essais.length > 1 ? " essais" : " essai"));
+    compte.textContent = parties.join(" · ");
+    voirTop.textContent = "";
+    // Nombre de cases cochées par section.
+    groupes.forEach(g => { const k = g.querySelectorAll('input[name="c"]:checked').length, nb = g.querySelector(".nb");
+      nb.textContent = k ? k + (k > 1 ? " cochées" : " cochée") : ""; nb.classList.toggle("actif", k > 0); });
+    nbEssais.textContent = essais.length ? essais.length + (essais.length > 1 ? " essais" : " essai") : "facultatif";
+    nbEssais.classList.toggle("actif", essais.length > 0);
     sortie.replaceChildren();
     if (!n) {
       sortie.append(el("p", "vide", "Cochez au moins une caractéristique du patient ou décrivez un essai antérieur pour obtenir le classement."));
@@ -298,6 +320,9 @@
     const ecartees = tous.filter(r => r.ecart.length && admissible(r.m));
     const principaux = classer(tous.filter(r => r.m.section === "principal" && !r.ecart.length));
     const top = principaux.slice(0, 5), reste = principaux.slice(5);
+    const ref = Math.max(1, principaux.length ? principaux[0].pts : 1);
+    principaux.forEach(r => { r.ref = ref; });
+    voirTop.textContent = top.length ? top.slice(0, 2).map(r => r.m.dci).join(", ") + (top.length > 2 ? "…" : "") : "";
 
     if (!top.length) {
       sortie.append(el("p", "vide", "Toutes les molécules de 1re intention sont écartées (voir plus bas)."));
@@ -341,7 +366,7 @@
       const ol = el("ol");
       principaux.forEach(r => {
         const li = el("li");
-        li.append(el("span", "rg", r.rang + "."), " " + r.m.dci + " — " + points(r.pts) + (r.nX ? " · " + r.nX + " X" : "") + (r.nOO ? " · " + r.nOO + " OO" : ""));
+        li.append(el("span", "rg", romain(r.rang) + "."), " " + r.m.dci + " — " + points(r.pts) + (r.nX ? " · " + r.nX + " X" : "") + (r.nOO ? " · " + r.nOO + " OO" : ""));
         ol.append(li);
       });
       d.append(ol);
