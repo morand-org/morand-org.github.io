@@ -782,6 +782,33 @@ async function anxiete(nav) {
   await ctx.close();
 }
 
+
+/* Capitales : une carte par quiz (Pratique · 2 min · Série); l'illustration du truc accompagne chaque question, son texte vient avec
+   la réponse (en légende sous l'image); plus d'indice « truc mnémotechnique ». */
+async function capitales(nav) {
+  const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 390 });
+  const accueil = await p.evaluate(() => [...document.querySelectorAll(".cp-mode-quiz")].map(c => ({ tag: c.querySelector(".cp-mode-tag").textContent,
+    boutons: [...c.querySelectorAll(".cp-durees button")].map(b => b.textContent + (b.dataset.duree ? "=" + b.dataset.duree : "")).join(),
+    uneLigne: new Set([...c.querySelectorAll(".cp-durees button")].map(b => Math.round(b.getBoundingClientRect().top))).size === 1 })));
+  verifier("Capitales, accueil : une carte par quiz (capitales, drapeaux), Pratique · 2 min · Série sur une même ligne",
+    accueil.map(c => c.tag).join() === "Capitales,Drapeaux" && accueil.every(c => c.boutons === "Pratique,2 min=120,Série" && c.uneLigne), accueil);
+  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=libre]"); await p.waitForTimeout(300);
+  const q = await p.evaluate(() => ({ img: !!document.querySelector("#cp-illus:not([hidden]) img.cp-truc-img"), legende: !!document.querySelector(".cp-illus-texte"),
+    memo: !!document.querySelector("[data-indice=memo]"), indices: [...document.querySelectorAll("[data-indice]")].filter(b => !b.hidden).map(b => b.textContent.trim()) }));
+  verifier("Capitales, question : l'illustration du truc est affichée d'emblée, sans son texte; plus d'indice « truc mnémotechnique »",
+    q.img && !q.legende && !q.memo && q.indices.join() === "Retirer 2 choix", q);
+  await p.click(".cp-option"); await p.waitForTimeout(200);
+  const r = await p.evaluate(async () => { const pays = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent);
+    return { legende: (document.querySelector(".cp-illus-texte") || {}).textContent || "", memo: pays.memo, retour: document.querySelector("#cp-truc").hidden, alt: document.querySelector("#cp-illus img").alt }; });
+  verifier("Capitales, réponse : le texte du truc apparaît en légende sous l'illustration (pas de répétition dans le retour)",
+    r.legende === "Truc mnémotechnique : " + r.memo && r.retour && r.alt === "", r);
+  await p.click("#cp-suivante"); await p.waitForTimeout(200);
+  verifier("Capitales, question suivante : nouvelle illustration, sans légende", await p.evaluate(() => !!document.querySelector("#cp-illus img") && !document.querySelector(".cp-illus-texte")));
+  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.click("[data-sujet=drapeau][data-mode=chrono]"); await p.waitForTimeout(300);
+  verifier("Drapeaux : chrono de 2 min, sans illustration de truc", await p.evaluate(() => document.querySelector("#cp-chrono").textContent === "2:00" && document.querySelector("#cp-illus").hidden));
+  verifier("Capitales : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
 /* Douleur : non-opioïdes et co-analgésiques favorables (O ou OO) à chaque type de douleur coché, classés comme pour les antidépresseurs
    (RAMQ en dernier départage); opioïdes à part; co-analgésie selon le traitement en cours. */
 async function douleur(nav) {
@@ -1465,7 +1492,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, anxiete, douleur, migraine, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
