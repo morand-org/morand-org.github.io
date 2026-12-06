@@ -28,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/guides/aide-decision/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/guides/aide-decision/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -49,6 +49,7 @@ const deborde = p => p.evaluate(() => document.documentElement.scrollWidth > inn
 const donneesAD = () => JSON.parse(lire("antidepresseurs/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.AD = /, "").replace(/;\s*$/, ""));
 const donneesANX = () => JSON.parse(lire("anxiete/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.ANX = /, "").replace(/;\s*$/, ""));
 const donneesDOU = () => JSON.parse(lire("douleur/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.DOU = /, "").replace(/;\s*$/, ""));
+const donneesMIG = () => JSON.parse(lire("migraine/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.MIG = /, "").replace(/;\s*$/, ""));
 
 /* 1. Chaque page s'ouvre, sans erreur de script, sans défilement horizontal, à trois largeurs. */
 async function pages(nav) {
@@ -554,12 +555,15 @@ async function locomoteur(nav) {
 }
 
 /* 8. Mode sombre : les textes restent lisibles (contraste d'au moins 3 pour 1) sur chaque page. */
-/* Antidépresseurs : l'outil d'aide à la décision classe selon les cotes du tableau 2026 (OO +2, O +1, X −2, XX écartée). */
+/* Antidépresseurs : l'outil d'aide à la décision classe selon les cotes du tableau 2026 et leur valeur fine (OO +2 ou +3, O +1,
+   X −1 à −3, XX écartée; outils/antidepresseurs/comparateur.py). */
+const PTS = { OO: 2, O: 1, X: -2 };
+const fine = c => (c.f !== undefined ? c.f : PTS[c.cote]);
 async function antidepresseurs(nav) {
-  const AD = donneesAD(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => AD.lignes.find(l => l.id === id);
+  const AD = donneesAD(), ligne = id => AD.lignes.find(l => l.id === id);
   const attendu = ids => AD.molecules.filter(m => m.section === "principal").map(m => {
     let pts = 0, nX = 0, nOO = 0, xx = false;
-    for (const id of ids) { const c = ligne(id).c[m.id]; if (!c || !c.cote) continue; if (c.cote === "XX") xx = true; else { pts += PTS[c.cote]; nX += c.cote === "X"; nOO += c.cote === "OO"; } }
+    for (const id of ids) { const c = ligne(id).c[m.id]; if (!c || !c.cote) continue; if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
     return { dci: m.dci, pts, nX, nOO, xx }; }).filter(r => !r.xx).sort((a, b) => b.pts - a.pts || a.nX - b.nX || b.nOO - a.nOO);
   const { ctx, p, erreurs } = await ouvrir(nav, "/antidepresseurs/choix/", { largeur: 390 });
   const etat = () => p.evaluate(() => ({
@@ -571,6 +575,13 @@ async function antidepresseurs(nav) {
   const cocher = async ids => { await p.click("button[type=reset]"); for (const id of ids) await p.check(`input[value="${id}"]`); await p.waitForTimeout(150); return etat(); };
   let e = await etat();
   verifier("Antidépresseurs, outil : au départ, rien n'est classé", e.vide && e.top.length === 0, e);
+  const memo = () => p.evaluate(() => { const b = document.querySelector('input[value="urgent"]').closest(".crit").querySelector(".info-i");
+    return { cache: b.nextElementSibling.hidden, coche: document.querySelector('input[value="urgent"]').checked, texte: b.nextElementSibling.textContent }; });
+  const m0 = await memo();
+  await p.click('input[value="urgent"] >> xpath=ancestor::label//button[contains(@class,"info-i")]'); await p.waitForTimeout(80);
+  const m1 = await memo();
+  verifier("Antidépresseurs, formulaire : le mémo « affiche aussi… » est masqué derrière un « i »; le « i » l'ouvre sans cocher la case",
+    m0.cache && !m1.cache && !m1.coche && /eskétamine/.test(m1.texte), { m0, m1 });
   for (const ids of [["tag", "sexuel", "boulimie", "plus65"], ["cyp2d6", "saignement", "qt", "ramq"], ["asthenie", "tdah", "tabac", "diabete", "moins18"]]) {
     e = await cocher(ids);
     const att = attendu(ids);
@@ -584,7 +595,53 @@ async function antidepresseurs(nav) {
   e = await cocher(["resistante"]);
   verifier("Antidépresseurs, outil : réponse partielle → quétiapine XR, aripiprazole, brexpiprazole et eskétamine proposés à part", ["Quétiapine XR", "Aripiprazole", "Brexpiprazole", "Eskétamine"].every(n => e.appoint.includes(n)) && !e.appoint.includes("Zuranolone") && e.top.every(x => !e.appoint.includes(x.dci)), e.appoint);
   e = await cocher(["resistante", "poids", "postpartum"]);
-  verifier("Antidépresseurs, outil : quétiapine XR écartée (gain pondéral) et zuranolone proposée (post-partum)", e.ecartees.includes("Quétiapine XR") && !e.appoint.includes("Quétiapine XR") && e.appoint.includes("Zuranolone"), e);
+  verifier("Antidépresseurs, outil : gain pondéral → quétiapine XR pénalisée (désavantage majeur, −3) mais proposée; zuranolone proposée (post-partum)",
+    !e.ecartees.includes("Quétiapine XR") && e.appoint.includes("Quétiapine XR") && e.appoint.indexOf("Quétiapine XR") > e.appoint.indexOf("Aripiprazole") && e.appoint.includes("Zuranolone"), e);
+  e = await cocher(["resistante", "hta"]);
+  verifier("Antidépresseurs, outil : HTA non contrôlée → eskétamine écartée (XX), les autres options d'appoint restent", e.ecartees.includes("Eskétamine") && !e.appoint.includes("Eskétamine") && e.appoint.includes("Aripiprazole"), e);
+  e = await cocher(["tabac"]);
+  verifier("Antidépresseurs, outil : échelle fine → bupropion +3 (arrêt tabagique : avantage majeur)", e.top[0].dci === "Bupropion" && e.top[0].pts === "+3 points", e.top);
+
+  // Précisions : une fois la ligne cochée, « non précisé » garde la cote du tableau.
+  const ouvert = id => p.evaluate(i => { const b = document.querySelector(`input[name="c"][value="${i}"]`).closest(".crit").nextElementSibling;
+    return !!b && b.classList.contains("detail-crit") && !b.hidden; }, id);
+  verifier("Antidépresseurs, précisions : rien n'est affiché sous une ligne non cochée", !(await ouvert("cyp2d6")) && !(await ouvert("sexuel")));
+  e = await cocher(["sexuel", "cyp2d6"]);
+  verifier("Antidépresseurs, précisions : la question apparaît sous la ligne cochée qui en a une, pas sous les autres", await ouvert("cyp2d6") && !(await ouvert("sexuel")));
+  verifier("Antidépresseurs, précisions : substrat non précisé → paroxétine, fluoxétine et bupropion pénalisés mais pas écartés", !["Paroxétine", "Fluoxétine", "Bupropion"].some(n => e.ecartees.includes(n)), e.ecartees);
+  await p.check('input[name="q-cyp2d6"][value="tamox"]'); await p.waitForTimeout(120); e = await etat();
+  const ret = await p.evaluate(() => document.querySelector(".retenues").textContent);
+  verifier("Antidépresseurs, précisions : tamoxifène → paroxétine, fluoxétine et bupropion écartés; la précision figure dans les caractéristiques retenues",
+    ["Paroxétine", "Fluoxétine", "Bupropion"].every(n => e.ecartees.includes(n)) && /CYP2D6[^·]*\(tamoxifène\)/.test(ret), { ecartees: e.ecartees, ret });
+  const avecCase = e.top.filter(x => { const m = AD.molecules.find(y => y.dci === x.dci); return (ligne("cyp2d6").c[m.id] || {}).cote; });
+  verifier("Antidépresseurs, précisions : la note du tamoxifène s'ajoute aux ajustements des fiches concernées par la ligne", avecCase.length >= 2 && avecCase.every(x => x.ajust >= 1), e.top);
+  e = await cocher(["qt"]);
+  verifier("Antidépresseurs, précisions : QT non précisé → citalopram et escitalopram écartés (XX)", ["Citalopram", "Escitalopram"].every(n => e.ecartees.includes(n)), e.ecartees);
+  await p.check('input[name="q-qt"][value="rx"]'); await p.waitForTimeout(120); e = await etat();
+  const complet = await p.evaluate(() => [...document.querySelectorAll(".complet li")].map(li => li.textContent));
+  verifier("Antidépresseurs, précisions : médicament qui allonge le QT (QT normal) → citalopram et escitalopram gardés, à −3",
+    !e.ecartees.includes("Citalopram") && complet.some(t => /Citalopram — −3 points/.test(t)) && complet.some(t => /Escitalopram — −3 points/.test(t)), { ecartees: e.ecartees, complet });
+
+  // Options avancées : importance de chaque caractéristique (secondaire ×½, importante ×1, essentielle ×2).
+  e = await cocher(["sexuel"]);
+  const poidsVisible = () => p.evaluate(() => { const f = document.querySelector('input[name="p-sexuel"]').closest("fieldset"); return !f.hidden && !f.closest(".detail-crit").hidden; });
+  verifier("Antidépresseurs, options avancées : l'importance est masquée par défaut", !(await poidsVisible()) && e.top[0].dci === "Bupropion" && e.top[0].pts === "+2 points", e.top);
+  await p.check("#avance"); await p.waitForTimeout(80);
+  await p.check('input[name="p-sexuel"][value="2"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Antidépresseurs, options avancées : caractéristique essentielle → points doublés (bupropion +4)", await poidsVisible() && e.top[0].pts === "+4 points", e.top);
+  await p.check('input[name="p-sexuel"][value="0.5"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Antidépresseurs, options avancées : caractéristique secondaire → points réduits de moitié (bupropion +1)", e.top[0].pts === "+1 point", e.top);
+  await p.check('input[value="tabac"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Antidépresseurs, options avancées : les autres caractéristiques gardent leur importance (bupropion +3 + 1 = +4)", e.top[0].dci === "Bupropion" && e.top[0].pts === "+4 points", e.top);
+  await p.click("button[type=reset]"); await p.waitForTimeout(150);
+  verifier("Antidépresseurs, options avancées : « Tout décocher » referme les options avancées", !(await p.isChecked("#avance")));
+
+  // Raisons dépliables : niveau, justification et sources de la ligne.
+  e = await cocher(["sexuel", "cyp2d6"]);
+  const expl = await p.evaluate(() => { const d = document.querySelector("#sortie > .carte details.r");
+    if (!d) return null; d.open = true; const x = d.querySelector(".expl");
+    return { niv: x.querySelector(".niv").textContent, just: x.querySelector(".just").textContent.length, srcs: x.querySelectorAll(".srcs li").length }; });
+  verifier("Antidépresseurs, raisons : chaque raison se déplie (niveau, justification, sources)", !!expl && /\((\+|−)\d\)/.test(expl.niv) && expl.just > 80 && expl.srcs >= 1, expl);
   await p.check('input[value="moins18"]'); await p.check('input[value="plus65"]');
   verifier("Antidépresseurs, outil : « < 18 ans » et « ≥ 65 ans » s'excluent", await p.isChecked('input[value="plus65"]') && !(await p.isChecked('input[value="moins18"]')));
   e = await cocher(["asthenie"]);
@@ -633,14 +690,15 @@ async function antidepresseurs(nav) {
 /* Anxiété sans dépression : traitements de fond favorables (O ou OO) à chaque trouble coché, classés comme pour les antidépresseurs;
    agents d'usage ciblé selon leur ligne; benzodiazépines à part (court terme), écartées dans le TSPT. */
 async function anxiete(nav) {
-  const D = donneesANX(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => D.lignes.find(l => l.id === id), TROUBLES = D.troubles.map(t => t.id);
+  const D = donneesANX(), ligne = id => D.lignes.find(l => l.id === id), TROUBLES = D.troubles.map(t => t.id);
   const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
   const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
   const attendu = ids => {
     const tr = ids.filter(id => TROUBLES.includes(id));
     const fond = D.molecules.filter(m => m.section === "principal").map(m => {
       let pts = 0, nX = 0, nOO = 0, xx = false;
-      for (const id of ids) { const c = coteDe(id, m.id); if (!c) continue; if (c === "XX") xx = true; else { pts += PTS[c]; nX += c === "X"; nOO += c === "OO"; } }
+      for (const id of ids) { if (m.ignorer.includes(id)) continue; const c = ligne(id).c[m.id] || {}; if (!c.cote) continue;
+        if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
       return { id: m.id, dci: m.dci, pts, nX, nOO, xx }; }).filter(r => !r.xx);
     let r = fond.filter(x => tr.every(t => fav(t, x.id)));
     if (!r.length) r = fond.filter(x => tr.some(t => fav(t, x.id)));
@@ -703,9 +761,17 @@ async function anxiete(nav) {
     /Réponse partielle à sertraline/.test(e.bilan) && /potentialisation\) \(d'après les essais\)/.test(e.retenues) && (e.sections[CIBLE] || []).includes("Aripiprazole"), e);
   e = await essai("parox", "effets", { effets: ["poids"] });
   verifier("Anxiété, essais antérieurs : gain de poids sous paroxétine → paroxétine écartée et ligne « gain pondéral » appliquée",
-    e.ecartees.includes("Paroxétine") && /gain pondéral \(d'après les essais\)/.test(e.retenues) && ["Mirtazapine"].every(n => e.ecartees.includes(n)), e);
+    e.ecartees.includes("Paroxétine") && /gain pondéral \(d'après les essais\)/.test(e.retenues) && !e.ecartees.includes("Mirtazapine"), e);
   e = await cocher([]);
   verifier("Anxiété, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await cocher(["tag", "alcool"]);
+  verifier("Anxiété, précisions : alcool non précisé → duloxétine et benzodiazépines écartées", ["Duloxétine", "Alprazolam"].every(n => e.ecartees.includes(n)), e.ecartees);
+  await p.check('input[name="q-alcool"][value="autre"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Anxiété, précisions : autre substance que l'alcool → duloxétine gardée, benzodiazépines toujours écartées",
+    !e.ecartees.includes("Duloxétine") && e.ecartees.includes("Alprazolam") && e.top.some(x => x.dci === "Duloxétine"), e);
+  e = await cocher(["tag", "douleur"]);
+  verifier("Anxiété, échelle fine : douleur neuropathique → duloxétine et prégabaline +5 (TAG +2, comorbidité traitée +3)",
+    e.top.slice(0, 2).map(x => x.dci).sort().join() === "Duloxétine,Prégabaline" && e.top.slice(0, 2).every(x => x.pts === "+5 points"), e.top);
   e = await cocher(["tag"]); e = await essai("escit", "bonne");
   verifier("Anxiété, essais antérieurs : bonne réponse antérieure → +2 points", e.top[0].dci === "Escitalopram" && e.top[0].pts === "+4 points", e.top);
   e = await essai("venla", "inefficace", { adequat: false });
@@ -716,10 +782,52 @@ async function anxiete(nav) {
   await ctx.close();
 }
 
+
+/* Capitales : une carte par quiz (Pratique · 2 min · Série); l'illustration du truc accompagne chaque question, son texte vient avec
+   la réponse (en légende sous l'image); plus d'indice « truc mnémotechnique ». */
+async function capitales(nav) {
+  const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 390 });
+  const accueil = await p.evaluate(() => [...document.querySelectorAll(".cp-mode-quiz")].map(c => ({ tag: c.querySelector(".cp-mode-tag").textContent,
+    boutons: [...c.querySelectorAll(".cp-durees button")].map(b => b.textContent + (b.dataset.duree ? "=" + b.dataset.duree : "")).join(),
+    uneLigne: new Set([...c.querySelectorAll(".cp-durees button")].map(b => Math.round(b.getBoundingClientRect().top))).size === 1 })));
+  verifier("Capitales, accueil : une carte par quiz (capitales, drapeaux), Pratique · 2 min · Série sur une même ligne",
+    accueil.map(c => c.tag).join() === "Capitales,Drapeaux" && accueil.every(c => c.boutons === "Pratique,2 min=120,Série" && c.uneLigne), accueil);
+  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=libre]"); await p.waitForTimeout(300);
+  const q = await p.evaluate(() => ({ img: !!document.querySelector("#cp-illus:not([hidden]) img.cp-truc-img"), legende: !!document.querySelector(".cp-illus-texte"),
+    memo: !!document.querySelector("[data-indice=memo]"), indices: [...document.querySelectorAll("[data-indice]")].filter(b => !b.hidden).map(b => b.textContent.trim()) }));
+  verifier("Capitales, question : l'illustration du truc est affichée d'emblée, sans son texte; plus d'indice « truc mnémotechnique »",
+    q.img && !q.legende && !q.memo && q.indices.join() === "Retirer 2 choix", q);
+  await p.click(".cp-option"); await p.waitForTimeout(200);
+  const r = await p.evaluate(async () => { const pays = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent);
+    return { legende: (document.querySelector(".cp-illus-texte") || {}).textContent || "", memo: pays.memo, retour: document.querySelector("#cp-truc").hidden, alt: document.querySelector("#cp-illus img").alt }; });
+  verifier("Capitales, réponse : le texte du truc apparaît en légende sous l'illustration (pas de répétition dans le retour)",
+    r.legende === "Truc mnémotechnique : " + r.memo && r.retour && r.alt === "", r);
+  await p.click("#cp-suivante"); await p.waitForTimeout(200);
+  verifier("Capitales, question suivante : nouvelle illustration, sans légende", await p.evaluate(() => !!document.querySelector("#cp-illus img") && !document.querySelector(".cp-illus-texte")));
+  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.click("[data-sujet=drapeau][data-mode=chrono]"); await p.waitForTimeout(300);
+  verifier("Drapeaux : chrono de 2 min, sans illustration de truc", await p.evaluate(() => document.querySelector("#cp-chrono").textContent === "2:00" && document.querySelector("#cp-illus").hidden));
+  // Réponse tapée : propositions dès 2 lettres (capitales et grandes villes, sans le pays); toucher la bonne répond.
+  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="tape"]', { force: true });
+  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=libre]"); await p.waitForTimeout(300);
+  const cap = await p.evaluate(async () => (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent).capitales[0]);
+  await p.type("#cp-q", cap.slice(0, 1)); await p.waitForTimeout(80);
+  const une = await p.$eval("#cp-liste", l => l.hidden);
+  let items = [];
+  for (let n = 2; n <= cap.length; n++) { await p.fill("#cp-q", ""); await p.type("#cp-q", cap.slice(0, n)); await p.waitForTimeout(60);
+    items = await p.$$eval("#cp-liste li", l => l.map(li => li.textContent)); if (items.includes(cap)) break; }
+  const prop = await p.evaluate(() => ({ visible: !document.querySelector("#cp-liste").hidden, n: document.querySelectorAll("#cp-liste li").length, combobox: document.querySelector("#cp-q").getAttribute("aria-expanded") }));
+  verifier("Capitales, réponse tapée : rien après 1 lettre; dès 2 lettres, au plus 8 propositions (combobox), dont la bonne capitale",
+    une && prop.visible && prop.n <= 8 && prop.combobox === "true" && items.includes(cap), { cap, items, prop });
+  await p.click(`#cp-opt-${items.indexOf(cap)}`); await p.waitForTimeout(150);
+  verifier("Capitales, réponse tapée : toucher la bonne proposition répond (bonne réponse) et ferme la liste",
+    await p.evaluate(() => document.querySelector("#cp-verdict").textContent.startsWith("Bonne réponse") && document.querySelector("#cp-liste").hidden));
+  verifier("Capitales : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
 /* Douleur : non-opioïdes et co-analgésiques favorables (O ou OO) à chaque type de douleur coché, classés comme pour les antidépresseurs
    (RAMQ en dernier départage); opioïdes à part; co-analgésie selon le traitement en cours. */
 async function douleur(nav) {
-  const D = donneesDOU(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => D.lignes.find(l => l.id === id), TYPES = D.types.map(t => t.id);
+  const D = donneesDOU(), ligne = id => D.lignes.find(l => l.id === id), TYPES = D.types.map(t => t.id);
   const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
   const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
   const ordre = D.molecules.map(m => m.id);
@@ -727,7 +835,7 @@ async function douleur(nav) {
     const ty = ids.filter(id => TYPES.includes(id)), enCours = Object.keys(D.enCours).filter(id => ids.includes(id)).flatMap(id => D.enCours[id].ids);
     const fond = D.molecules.filter(m => m.section === "principal" && !enCours.includes(m.id)).map(m => {
       let pts = 0, nX = 0, nOO = 0, xx = false;
-      for (const id of ids) { const c = coteDe(id, m.id); if (!c) continue; if (c === "XX") xx = true; else { pts += PTS[c]; nX += c === "X"; nOO += c === "OO"; } }
+      for (const id of ids) { const c = ligne(id).c[m.id] || {}; if (!c.cote) continue; if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
       return { id: m.id, dci: m.dci, pts, nX, nOO, xx, ramq: m.ramq }; }).filter(r => !r.xx);
     let r = fond.filter(x => ty.every(t => fav(t, x.id)));
     if (!r.length) r = fond.filter(x => ty.some(t => fav(t, x.id)));
@@ -779,6 +887,15 @@ async function douleur(nav) {
   e = await cocher(["arthrose", "plus65"]);
   verifier("Douleur, outil : personne âgée → ajustements affichés; amitriptyline, nortriptyline et cyclobenzaprine écartées",
     e.top.every(x => x.ajust >= 1) && ["Amitriptyline", "Nortriptyline", "Cyclobenzaprine"].every(n => e.ecartees.includes(n)), e);
+  e = await cocher(["neuro", "rein"]);
+  verifier("Douleur, précisions : insuffisance rénale non précisée → duloxétine écartée (DFGe < 30)", e.ecartees.includes("Duloxétine"), e.ecartees);
+  await p.check('input[name="q-rein"][value="moderee"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Douleur, précisions : DFGe 30 à 59 → duloxétine gardée; note d'ajustement rénal sur les fiches",
+    !e.ecartees.includes("Duloxétine") && e.top.some(x => x.dci === "Duloxétine") && e.top.every(x => x.ajust >= 1), e);
+  e = await cocher(["lomb_chron", "tus"]);
+  verifier("Douleur, précisions : trouble lié aux substances non précisé → tous les opioïdes écartés", D.molecules.filter(m => m.section === "opi").every(m => e.ecartees.includes(m.dci)), e.ecartees);
+  await p.check('input[name="q-tus"][value="remission"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Douleur, précisions : trouble en rémission → opioïdes non écartés mais pénalisés (−3)", !e.ecartees.includes("Tramadol (± acétaminophène)") && e.opioides.length > 0, e);
   e = await cocher(["arthrose"]);
   const sansRamq = e.top.map(x => x.dci);
   e = await cocher(["arthrose", "ramq"]);
@@ -807,6 +924,114 @@ async function douleur(nav) {
   e = await essai("ibu", "inefficace", { adequat: false });
   verifier("Douleur, essais antérieurs : essai trop court ou à dose insuffisante → pas un échec", !e.ecartees.includes("Ibuprofène") && /non concluant/.test(e.co), e);
   verifier("Douleur, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
+/* Migraine (outil de l'INESSS) : plan de traitement. Crise : AINS, acétaminophène, triptans et naproxène-sumatriptan classés selon les cotes
+   (gépants seulement après l'échec de 2 triptans ou si tous les triptans sont écartés); prophylaxie de 1re ligne parmi les molécules favorables
+   au type de migraine coché; 2e ligne après l'échec de 2 classes; produits de santé naturels à part; plan suggéré et interactions. */
+async function migraine(nav) {
+  const D = donneesMIG(), ligne = id => D.lignes.find(l => l.id === id), ordre = D.molecules.map(m => m.id);
+  const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
+  const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
+  const TRIP = D.molecules.filter(m => m.famille === "triptan").map(m => m.id);
+  const classer = (ids, filtre) => D.molecules.filter(filtre).map(m => {
+    let pts = 0, nX = 0, nOO = 0, xx = false;
+    for (const id of ids) { const c = ligne(id).c[m.id] || {}; if (!c.cote) continue; if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
+    return { id: m.id, dci: m.dci, pts, nX, nOO, xx, ramq: m.ramq, m }; }).filter(r => !r.xx)
+    .sort((a, b) => b.pts - a.pts || a.nX - b.nX || b.nOO - a.nOO || b.ramq - a.ramq || ordre.indexOf(a.id) - ordre.indexOf(b.id));
+  const attendu = ids => {
+    const types = D.typesProph.filter(t => ids.includes(t));
+    const tripOk = classer(ids, m => TRIP.includes(m.id)).length > 0, option3 = ids.includes("echec_2trip") || !tripOk;
+    return { crise: classer(ids, m => m.section === "crise" && (option3 || m.famille !== "gépant de crise")),
+      p1: types.length ? classer(ids, m => m.section === "proph" && types.some(t => fav(t, m.id))) : [] };
+  };
+  const { ctx, p, erreurs } = await ouvrir(nav, "/migraine/choix/", { largeur: 390 });
+  const etat = () => p.evaluate(() => {
+    const sec = t => [...document.querySelectorAll("#sortie > .section-r")].find(s => s.querySelector("h3").textContent.startsWith(t));
+    const cartes = s => (s ? [...s.querySelectorAll(":scope > .carte")] : []).map(a => ({ dci: a.querySelector("h3").firstChild.textContent.trim(), pts: a.querySelector(".pts").textContent,
+      poso: a.querySelectorAll(".poso dt").length, pdf: a.querySelector("a.fiche").getAttribute("href"), ajust: a.querySelectorAll(".ajust li").length, info: a.querySelector(".info").textContent }));
+    const pl = document.querySelector("#sortie .plan");
+    return { crise: cartes(sec("Traitement de la crise")), p1: cartes(sec("Rx d'entretien : 1re ligne")), p2: cartes(sec("2e ligne")), psn: cartes(sec("Produits de santé naturels")),
+      antiem: cartes(sec("Antiémétique")), introCrise: ((sec("Traitement de la crise") || document.createElement("p")).querySelector(".intro-r") || {}).textContent || "",
+      plan: pl ? [...pl.querySelectorAll(":scope > ol > li")].map(li => li.textContent) : [], inter: pl ? [...pl.querySelectorAll(".inter li")].map(li => li.textContent) : [],
+      texte: document.getElementById("sortie").textContent,
+      ecartees: [...document.querySelectorAll(".ecartees li b")].flatMap(b => b.textContent.split(", ")), vide: !!document.querySelector("#sortie > .vide"),
+      essais: [...document.querySelectorAll(".bilan-essais")].map(s => s.textContent).join(" "),
+      retenues: (document.querySelector(".retenues") || {}).textContent || "", deborde: document.documentElement.scrollWidth > innerWidth + 1 }; });
+  const cocher = async ids => { await p.click("button[type=reset]"); await p.waitForTimeout(50); for (const id of ids) await p.check(`input[name="c"][value="${id}"]`); await p.waitForTimeout(150); return etat(); };
+  const GEPANTS = ["Ubrogépant", "Rimégépant"];
+  let e = await etat();
+  verifier("Migraine, outil : au départ, rien n'est classé", e.vide && e.crise.length === 0 && e.plan.length === 0, e);
+  for (const ids of [["legere"], ["severe", "proph_epi", "hta"], ["severe", "nausees", "proph_chro", "depression"], ["echec_ains", "proph_epi", "plus65", "asthme"], ["rapide", "longue", "proph_epi", "proph_chro", "obesite", "ramq"], ["echec_2trip", "cv", "proph_epi"]]) {
+    e = await cocher(ids);
+    const att = attendu(ids);
+    verifier(`Migraine, outil (${ids.join(", ")}) : le top 3 de la crise suit les cotes du tableau (gépants seulement à l'option 3 de l'INESSS)`,
+      e.crise.map(x => x.dci).join() === att.crise.slice(0, 3).map(x => x.dci).join(), { page: e.crise.map(x => x.dci + " " + x.pts), attendu: att.crise.slice(0, 3).map(x => x.dci + " " + x.pts) });
+    verifier(`Migraine, outil (${ids.join(", ")}) : le top 3 de la prophylaxie de 1re ligne suit les cotes, parmi les molécules favorables au type de migraine coché`,
+      e.p1.map(x => x.dci).join() === att.p1.slice(0, 3).map(x => x.dci).join(), { page: e.p1.map(x => x.dci + " " + x.pts), attendu: att.p1.slice(0, 3).map(x => x.dci + " " + x.pts) });
+    const xx = D.molecules.filter(m => ids.some(id => coteDe(id, m.id) === "XX")).map(m => m.dci);
+    verifier(`Migraine, outil (${ids.join(", ")}) : chaque molécule cotée XX est écartée`,
+      xx.every(n => e.ecartees.includes(n)) && ![...e.crise, ...e.p1, ...e.p2, ...e.psn].some(x => xx.includes(x.dci)), { xx, ecartees: e.ecartees });
+    const toutes = [...e.crise, ...e.p1, ...e.p2, ...e.psn, ...e.antiem];
+    verifier(`Migraine, outil (${ids.join(", ")}) : plan suggéré (crise en tête, Rx d'entretien si prophylaxie); chaque fiche a sa posologie, son statut RAMQ et le lien vers sa page du guide`,
+      e.plan[0].startsWith("Crise : " + att.crise[0].dci) && (!att.p1.length || e.plan.some(t => t.startsWith("Rx d'entretien : " + att.p1[0].dci)))
+      && toutes.every(x => x.poso === 4 && /guide-migraine-2026\.pdf#page=\d+$/.test(x.pdf) && /RAMQ : (non )?inscrit/.test(x.info)) && !e.deborde, { plan: e.plan, cartes: toutes.length });
+  }
+  e = await cocher(["severe"]);
+  verifier("Migraine, outil : crises sévères → triptan en tête (INESSS), naproxène ajouté au plan, gépants hors classement (option 3)",
+    e.plan[0].startsWith("Crise : Sumatriptan") && /\+ naproxène/.test(e.plan[0]) && !e.crise.some(x => GEPANTS.includes(x.dci)) && /Gépants \(ubrogépant, rimégépant\) : option 3/.test(e.texte), e.plan);
+  e = await cocher(["legere", "nausees"]);
+  verifier("Migraine, outil : nausées → antiémétique en appoint (fiche à part et ajouté au plan)", e.antiem.length === 1 && /si nausées/.test(e.plan[0]), { plan: e.plan, antiem: e.antiem });
+  e = await cocher(["severe", "proph_epi", "depression"]);
+  verifier("Migraine, outil : dépression → antidépresseurs en tête (venlafaxine +3 à égalité de points avec l'amitriptyline, plus probante en migraine), flunarizine écartée; antidépresseur + triptan signalé dans le plan",
+    e.p1.map(x => x.dci).sort().join() === "Amitriptyline,Nortriptyline,Venlafaxine XR" && e.p1.every(x => x.pts === e.p1[0].pts) && e.ecartees.includes("Flunarizine")
+    && e.inter.some(t => /^Antidépresseur \+ triptan : le syndrome sérotoninergique/.test(t)), { p1: e.p1, inter: e.inter });
+  e = await cocher(["severe", "proph_epi", "insomnie"]);
+  verifier("Migraine, outil : prophylaxie → 2 produits de santé naturels au plan (riboflavine, magnésium ou coenzyme Q10), mélatonine ajoutée en cas d'insomnie; tous non inscrits RAMQ",
+    e.plan.some(t => /^Produits de santé naturels : mélatonine .*\+ /.test(t)) && e.psn.length === 2 && e.psn.every(x => /RAMQ : non inscrit/.test(x.info)), { plan: e.plan, psn: e.psn });
+  e = await cocher(["naturel"]);
+  verifier("Migraine, outil : préférence pour les produits naturels, sans prophylaxie cochée → produits de santé naturels proposés seuls (sans Rx d'entretien)",
+    e.plan.some(t => t.startsWith("Produits de santé naturels :")) && !e.plan.some(t => t.startsWith("Rx d'entretien")) && e.psn.length === 2, e.plan);
+  e = await cocher(["severe", "proph_chro"]);
+  verifier("Migraine, outil : migraine chronique → molécules sans données listées à part; la 2e ligne (anticorps, atogépant, onabotulinumtoxinA) attend l'échec de 2 classes",
+    /Peu ou pas de données en migraine chronique/.test(e.texte) && e.p2.length === 0 && /2e ligne, après l'échec de 2 prophylaxies de classes différentes/.test(e.texte) && /OnabotulinumtoxinA/i.test(e.texte), e.p1);
+  e = await cocher(["legere", "surconso"]);
+  verifier("Migraine, outil : surconsommation de traitement de crise sans type coché → prophylaxie indiquée, rappel de la céphalée médicamenteuse",
+    /une prophylaxie est indiquée/.test(e.texte) && /céphalée médicamenteuse/.test(e.texte), e.texte.slice(0, 400));
+  e = await cocher(["legere", "asthme"]);
+  await p.check('input[name="q-asthme"][value="aas"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Migraine, précisions : asthme déclenché par l'AAS ou un AINS → tous les AINS et le naproxène-sumatriptan écartés",
+    ["Ibuprofène", "Naproxène", "Diclofénac potassique", "Naproxène-sumatriptan"].every(n => e.ecartees.includes(n)) && !e.crise.some(x => /^(Ibuprofène|Naproxène|Diclofénac)/.test(x.dci)), e.ecartees);
+  e = await cocher(["severe", "echec_triptan"]);
+  await p.check('input[name="q-echec_triptan"][value="suma"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Migraine, précisions : triptan inefficace précisé (sumatriptan) → écarté; restent un autre triptan et l'association triptan-AINS (INESSS)",
+    e.ecartees.includes("Sumatriptan") && !e.crise.some(x => x.dci === "Sumatriptan") && e.crise.some(x => x.dci === "Naproxène-sumatriptan") && e.crise.some(x => x.dci === "Rizatriptan"), { crise: e.crise.map(x => x.dci), ecartees: e.ecartees });
+  e = await cocher(["severe", "cyp3a4"]);
+  verifier("Migraine, outil : inhibiteur puissant du CYP3A4 → élétriptan écarté (monographie)", e.ecartees.includes("Élétriptan"), e.ecartees);
+
+  const essai = async (mol, issue, { adequat = true, effets = [] } = {}) => {
+    await p.click("#ajouter-essai"); const b = p.locator(".essai").last();
+    await b.locator("select").selectOption(mol); await b.locator(`.e-issue input[value="${issue}"]`).check();
+    if (!adequat) await b.locator(".e-adequat").uncheck();
+    for (const x of effets) await b.locator(`.e-effet[value="${x}"]`).check();
+    await p.waitForTimeout(100);
+    return etat();
+  };
+  e = await cocher(["severe"]); e = await essai("suma", "inefficace"); e = await essai("riza", "inefficace");
+  verifier("Migraine, essais antérieurs : échec de 2 triptans → ligne « échec de 2 triptans » appliquée, les deux écartés, gépants dans le classement (option 3)",
+    /\(d'après les essais\)/.test(e.retenues) && ["Sumatriptan", "Rizatriptan"].every(n => e.ecartees.includes(n)) && /Option 3 de l'INESSS ouverte/.test(e.introCrise), { retenues: e.retenues, intro: e.introCrise });
+  e = await cocher(["proph_epi"]); e = await essai("propra", "inefficace"); e = await essai("topi", "effets", { effets: ["cognitif"] });
+  verifier("Migraine, essais antérieurs : échec d'un antihypertenseur et d'un anticonvulsivant → critère de 2e ligne appliqué (anticorps, atogépant classés); troubles cognitifs reportés",
+    e.p2.length > 0 && /échec ou intolérance : antihypertenseur et anticonvulsivant/.test(e.essais) && /troubles cognitifs ou du langage sous topiramate/.test(e.essais)
+    && e.plan.some(t => t.startsWith("Rx d'entretien : " + e.p2[0].dci)), { p2: e.p2.map(x => x.dci), essais: e.essais, plan: e.plan });
+  e = await cocher([]);
+  verifier("Migraine, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await cocher(["legere"]); e = await essai("napro", "bonne");
+  verifier("Migraine, essais antérieurs : bonne réponse antérieure → +2 points", e.crise[0].dci === "Naproxène" && e.crise[0].pts === "+4 points", e.crise);
+  e = await essai("ibu", "inefficace", { adequat: false });
+  verifier("Migraine, essais antérieurs : essai mal conduit (dose ou moment de la prise) → pas un échec", !e.ecartees.includes("Ibuprofène") && /non concluant/.test(e.essais), e.essais);
+  verifier("Migraine, outil : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
 }
 
@@ -839,7 +1064,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "guides/aide-decision/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "guides/aide-decision/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -951,8 +1176,33 @@ function fichiers() {
     && DOU.types.length === 10 && DOU.types.every(t => DOU.coanalgesie[t.id]));
   verifier("Douleur : non inscrits à la RAMQ (selon l'INESSS) — diclofénac topique, tramadol, tapentadol, buprénorphine transdermique; les autres le sont",
     DOU.molecules.filter(m => !m.ramq).map(m => m.id).join() === "diclot,trama,tapen,bupre" && DOU.molecules.filter(m => !m.ramq).every(m => /non inscrit/.test(m.fiche.ramq)));
-  verifier("Aide à la décision : trois outils offerts (antidépresseurs, anxiété, douleur) et deux en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 3 && lire("guides/aide-decision/index.html").includes("En préparation <small>2 outils</small>"));
+  // Migraine (outil de l'INESSS) : deux tableaux (crise, prophylaxie), guide PDF et outil avec plan suggéré, sur le même modèle.
+  const mig = lire("migraine/index.html"), choixMig = lire("migraine/choix/index.html"), MIG = donneesMIG();
+  verifier("Migraine : tableaux et outil cachés (non indexés, absents du plan du site, non liés de l'accueil, du MSK, du quiz ni des guides)",
+    [mig, choixMig].every(h => h.includes('<meta name="robots" content="noindex, nofollow">')) && !plan.some(u => u.startsWith("/migraine/"))
+    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !/href="\/migraine\//.test(lire(f))));
+  verifier("Migraine : deux tableaux (crise et prophylaxie) signés Philippe Teboul M.D., décembre 2026, 41 molécules et 57 rangées (chaque tableau garde les lignes qui le concernent)",
+    (mig.match(/class="t-auteur">Philippe Teboul M\.D\. · décembre 2026</g) || []).length === 2 && (mig.match(/<table/g) || []).length === 2
+    && (mig.match(/<th scope="col" class="m /g) || []).length === 41 && (mig.match(/<th scope="row" class="lib"/g) || []).length === 57);
+  const guideMig = path.join(RACINE, "migraine/guide-migraine-2026.pdf");
+  verifier("Migraine : le guide PDF existe et est lié sous les tableaux", mig.includes('href="/migraine/guide-migraine-2026.pdf"')
+    && fs.existsSync(guideMig) && fs.readFileSync(guideMig).subarray(0, 5).toString() === "%PDF-");
+  verifier("Migraine : encadré « Méthode du tableau d'Eric Teboul M.D. » qui cite l'outil de l'INESSS; le tableau d'Eric Teboul est la première référence",
+    /<aside class="source"[^>]*>[\s\S]*?Méthode du tableau d'Eric Teboul M\.D\.[\s\S]*?INESSS[\s\S]*?href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"[\s\S]*?<\/aside>\s*<section class="refs"/.test(mig)
+    && /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017/.test(mig.slice(mig.indexOf('class="refs"'))) && (mig.match(/<li>/g) || []).length >= 60);
+  verifier("Migraine, outil : lié depuis ses tableaux et la page « Aide à la décision »",
+    mig.includes('href="/migraine/choix/"') && lire("guides/aide-decision/index.html").includes('href="/migraine/choix/"') && choixMig.includes('href="/migraine/"'));
+  verifier("Migraine, outil : une case par ligne (42), 41 molécules avec posologie, statut RAMQ, dose du plan et page de leur fiche dans le guide",
+    MIG.lignes.length === 42 && MIG.lignes.every(l => choixMig.includes(`value="${l.id}"`)) && MIG.molecules.length === 41
+    && MIG.molecules.every(m => ["depart", "titration", "habituelle", "max", "ramq", "association"].every(k => m.fiche[k].length > 3) && m.plan.length > 3 && m.page >= 20 && typeof m.ramq === "boolean")
+    && MIG.typesProph.join() === "proph_epi,proph_chro" && MIG.combinaisons.length >= 8);
+  verifier("Migraine : non inscrits à la RAMQ (selon l'INESSS) — frovatriptan, naproxène-sumatriptan, gépants de crise, mémantine, produits de santé naturels, érénumab, onabotulinumtoxinA",
+    MIG.molecules.filter(m => !m.ramq).map(m => m.id).join() === "frova,sumanap,ubro,rime,mema,ribo,mg,coq10,melat,ere,onabot" && MIG.molecules.filter(m => !m.ramq).every(m => /non inscrit|n'incluent pas la migraine/.test(m.fiche.ramq)));
+  verifier("Comparateurs : la section « Méthode » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
+    ["antidepresseurs", "anxiete", "douleur", "migraine"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
+      return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
+  verifier("Aide à la décision : quatre outils offerts (antidépresseurs, anxiété, douleur, migraine) et deux en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 4 && lire("guides/aide-decision/index.html").includes("En préparation <small>2 outils</small>"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
@@ -1203,6 +1453,12 @@ async function morandle(nav) {
     d.cas.every(x => typeof x === "string") && !/"indices"|consulte|"presentation"/.test(brut) && !(await p.$("#ml-statut")) && jouables.every(x => x.indices.length === 6));
   const c = jouables[(numero - 1) % jouables.length], voisin = d.diagnostics.find(x => x.r === c.r && !c.accepte.includes(x.c));
   const debut = await p.evaluate(() => ({ vus: document.querySelectorAll(".ml-indice:not(.ml-cache)").length, total: document.querySelectorAll(".ml-indice").length, robots: document.querySelector('meta[name="robots"]').content }));
+  // Entrée (OK ou Terminé du clavier d'un téléphone) sur un champ vide ferme le clavier sans passer : seul le bouton « Passer » passe.
+  await p.focus("#ml-q"); await p.press("#ml-q", "Enter"); await p.waitForTimeout(80);
+  const entreeVide = await p.evaluate(() => ({ essais: document.querySelectorAll("#ml-essais li").length, vus: document.querySelectorAll(".ml-indice:not(.ml-cache)").length,
+    focus: document.activeElement.id, touche: document.querySelector("#ml-q").getAttribute("enterkeyhint"), aide: document.querySelector("#ml-q").placeholder }));
+  verifier("Morandle : Entrée sur un champ vide ne passe pas (le clavier se ferme); la touche du clavier dit « envoyer »",
+    entreeVide.essais === 0 && entreeVide.vus === 1 && entreeVide.focus !== "ml-q" && entreeVide.touche === "send" && !/passer/.test(entreeVide.aide), entreeVide);
   await p.fill("#ml-q", "pas un diagnostic"); await p.click("#ml-bouton");
   const refus = await p.textContent("#ml-message");
   await p.fill("#ml-q", voisin.n); await p.click("#ml-bouton");
@@ -1257,7 +1513,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, anxiete, douleur, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

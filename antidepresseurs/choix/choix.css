@@ -82,6 +82,13 @@ a { color: inherit; }
 .crit:hover .lib { color: var(--or-texte); }
 .crit:has(input:checked) .lib { font-weight: 600; }
 .prec { color: var(--discret); font-size: .82rem; font-weight: 400; }
+.crit .prec { display: block; margin-top: 3px; font-style: italic; }
+.crit .prec[hidden] { display: none; }
+/* « i » : ouvre le mémo de la caractéristique sans la cocher. */
+.info-i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; padding: 0; vertical-align: 1px; border: 1px solid var(--or);
+  border-radius: 50%; background: none; color: var(--or-texte); font: italic 600 11px/1 var(--serif); cursor: pointer; }
+.info-i:hover, .info-i[aria-expanded="true"] { background: var(--or); color: var(--encre); }
+@media (pointer: coarse) { .info-i { width: 22px; height: 22px; font-size: 12px; } }
 /* Interrupteur : une case à cocher sans apparence native, le bouton dessiné par un dégradé (aucun pseudo-élément). */
 .crit input { flex: none; -webkit-appearance: none; appearance: none; width: 40px; height: 24px; margin: 0; border-radius: 999px; cursor: pointer;
   background: radial-gradient(circle at 12px 50%, #fff 0 8px, transparent 8.5px), var(--filet); box-shadow: inset 0 0 0 1px rgba(23, 22, 15, .06); }
@@ -90,6 +97,25 @@ a { color: inherit; }
   .crit input { background: radial-gradient(circle at 12px 50%, #8d877a 0 8px, transparent 8.5px), #2f2c25; }
   .crit input:checked { background: radial-gradient(circle at 28px 50%, #17160f 0 8px, transparent 8.5px), var(--or); }
 }
+
+/* Options avancées, précisions et importance (moteur.js) : sous la caractéristique cochée seulement. */
+.avance-bascule { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; padding: 10px 14px; border: 1px solid var(--filet); border-radius: 14px;
+  background: var(--carte); cursor: pointer; }
+.avance-txt { flex: 1; min-width: 0; font-size: .86rem; line-height: 1.35; color: var(--encre-2); }
+.avance-txt b { color: var(--encre); font-weight: 600; }
+.avance-bascule input { flex: none; -webkit-appearance: none; appearance: none; width: 40px; height: 24px; margin: 0; border-radius: 999px; cursor: pointer;
+  background: radial-gradient(circle at 12px 50%, #fff 0 8px, transparent 8.5px), var(--filet); box-shadow: inset 0 0 0 1px rgba(23, 22, 15, .06); }
+.avance-bascule input:checked { background: radial-gradient(circle at 28px 50%, var(--or) 0 8px, transparent 8.5px), var(--encre); }
+@media (prefers-color-scheme: dark) {
+  .avance-bascule input { background: radial-gradient(circle at 12px 50%, #8d877a 0 8px, transparent 8.5px), #2f2c25; }
+  .avance-bascule input:checked { background: radial-gradient(circle at 28px 50%, #17160f 0 8px, transparent 8.5px), var(--or); }
+}
+.detail-crit { clear: both; padding: 2px 0 10px 14px; border-bottom: 1px solid var(--filet); border-left: 2px solid var(--or); }
+.detail-crit[hidden], .detail-crit fieldset[hidden] { display: none; }
+.detail-crit fieldset { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin: 0; padding: 6px 0 2px; border: 0; }
+.detail-crit legend { float: left; width: 100%; margin: 0; padding: 2px 0 4px; font: 500 10px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--or-texte); }
+.detail-crit .opt { min-height: 32px; font-size: .84rem; }
+.crit:has(+ .detail-crit:not([hidden])) { border-bottom-color: transparent; }
 
 /* Essais antérieurs */
 .essais .aide { margin: 6px 0 10px; font: italic 400 .95rem/1.45 var(--serif); color: var(--encre-2); }
@@ -146,6 +172,22 @@ a { color: inherit; }
 .raisons .c-essai { background: var(--jaune-fond); color: var(--jaune); font-weight: 600; text-transform: none; }
 .raisons .lib { flex: 1; min-width: 0; }
 .raisons .pt { flex: none; font-size: .78rem; color: var(--discret); }
+/* Raison dépliable : niveau, justification et sources de la ligne du tableau. */
+.raisons li.deplie { display: block; padding: 0; }
+.raisons details.r { margin: 0; font-size: inherit; }
+.raisons details.r > summary { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; list-style: none; font: inherit; }
+.raisons details.r > summary::-webkit-details-marker { display: none; }
+.raisons details.r > summary .lib { text-decoration: underline dotted var(--filet); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.raisons details.r > summary:hover .lib, .raisons details.r[open] > summary .lib { color: var(--or-texte); text-decoration-color: var(--or); }
+.raisons details.r > summary .pt::after { content: " ▾"; color: var(--or-texte); }
+.raisons details.r[open] > summary .pt::after { content: " ▴"; }
+.expl { margin: 2px 0 8px 44px; padding: 8px 12px; border-left: 2px solid var(--filet); font-size: .84rem; color: var(--encre-2); }
+.expl p { margin: 0 0 6px; }
+.expl .niv b { color: var(--encre); font-weight: 600; }
+.expl .st-src { margin: 8px 0 2px; font: 500 9.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--or-texte); }
+.expl .srcs { margin: 0; padding-left: 18px; font-size: .78rem; color: var(--discret); }
+.expl .srcs li { margin: 2px 0; }
+@media (max-width: 560px) { .expl { margin-left: 0; } }
 .neutre { margin: 4px 0 8px; font: italic 400 .95rem/1.4 var(--serif); color: var(--encre-2); }
 .poso { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 14px 0 8px; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 12px; background: var(--papier); font-size: .88rem; }
 .poso dt { font: 500 9.5px/1.6 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--or-texte); padding-top: 2px; }
@@ -201,6 +243,15 @@ details p b { color: var(--encre); }
 .pied h2 { margin: 18px 0 8px; padding-top: 10px; border-top: 1px solid var(--encre); font: 400 1.4rem/1.2 var(--serif); color: var(--encre); }
 .pied p { max-width: 980px; margin: 8px 0; }
 .pied b { color: var(--encre); }
+/* Méthode : repliée d'emblée; le titre sert de bouton. */
+.pied details.methode { margin: 18px 0 8px; padding-top: 10px; border-top: 1px solid var(--encre); font-size: inherit; }
+.pied details.methode > summary { display: flex; align-items: baseline; gap: 14px; cursor: pointer; list-style: none; font: inherit; color: inherit; }
+.pied details.methode > summary::-webkit-details-marker { display: none; }
+.pied details.methode > summary h2 { margin: 0; padding: 0; border: 0; }
+.pied details.methode > summary::after { content: "Afficher ▾"; flex: none; font: 500 .8rem/1.4 var(--sans); color: var(--or-texte); }
+.pied details.methode[open] > summary::after { content: "Masquer ▴"; }
+.pied details.methode > summary:hover h2 { color: var(--or-texte); }
+.pied details.methode p { color: var(--encre-2); }
 .sources { font-size: .8rem; color: var(--discret); }
 .liens a { color: var(--or-texte); }
 .avis { font-size: .78rem; color: var(--discret); }
@@ -217,8 +268,19 @@ details p b { color: var(--encre); }
   @page { size: letter; margin: 12mm; }
   :root { --papier: #fff; --carte: #fff; --encre: #000; color-scheme: light; }
   body { font-size: 11px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .tete, .liens-haut, .profil, .voir, .modifier, .complet, .pied h2, .pied p:not(.avis), .saut { display: none !important; }
+  .tete, .liens-haut, .profil, .voir, .modifier, .complet, .pied h2, .pied details.methode, .pied p:not(.avis), .saut { display: none !important; }
+  .raisons details.r > summary .pt::after { content: none; }
   .outil { display: block; padding: 0; }
   .resultats { position: static; max-height: none; overflow: visible; }
   .carte { break-inside: avoid; box-shadow: none; }
 }
+
+/* ---------------------------------------------------------------- plan suggéré (outil de la migraine) */
+.plan { margin: 0 0 18px; padding: 16px 18px 14px; border: 1px solid var(--or); border-radius: 18px; background: var(--carte); box-shadow: var(--ombre); }
+.plan > h3 { margin: 0 0 8px; font: 400 1.35rem/1.2 var(--serif); }
+.plan ol { margin: 0; padding-left: 20px; }
+.plan ol > li { margin: 0 0 10px; font-size: .95rem; }
+.plan .pl-t { font-weight: 600; }
+.plan .pl-s { display: block; margin-top: 2px; font-size: .84rem; color: var(--encre-2); }
+.plan .inter { margin: 4px 0 6px; padding-left: 18px; font-size: .86rem; }
+.plan .inter li { margin: 3px 0; }

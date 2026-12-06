@@ -16,7 +16,7 @@ FICHES = {
     ages="âgé : 10 mg au départ, prudence (longue demi-vie)",
     ih="IH : 10 mg au départ, maximum 20 mg/j; non recommandée en IH modérée à grave (INESSS)",
     ir="IR importante : prudence",
-    prise="avec de la nourriture (meilleure absorption)",
+    prise="avec ou sans nourriture (la nourriture retarde l'absorption sans la diminuer)",
     ci=IMAO + "; attendre 5 semaines après l'arrêt de la fluoxétine avant un IMAO; pimozide, thioridazine. Inhibiteur puissant du "
        "CYP2D6 (et du 2C9) : codéine, tramadol, tamoxifène, métoprolol, rispéridone, warfarine",
     surveillance="activation, insomnie, nausées en début de traitement; dysfonction sexuelle; hyponatrémie (âgé)",
@@ -35,7 +35,7 @@ FICHES = {
     ih="IH : 25 mg au départ; non recommandée en IH grave",
     ir="IR : 25 mg au départ",
     prise="au coucher; BID si > 150 mg/j",
-    ci=IMAO + "; contre-indiquée avec tizanidine, thioridazine, pimozide, ramelteon. Inhibiteur puissant du CYP1A2 (duloxétine — "
+    ci=IMAO + "; contre-indiquée avec tizanidine, thioridazine, pimozide. Inhibiteur puissant du CYP1A2 (duloxétine — "
        "contre-indiquée —, clozapine, olanzapine, théophylline, caféine, mélatonine) et du 2C19; inhibe le 2C9 (warfarine)",
     surveillance="nausées (fréquentes), somnolence; nombreuses interactions",
     arret="diminuer graduellement sur plusieurs semaines",
@@ -159,7 +159,8 @@ FICHES = {
     refs=["inesss2024", "mono_effexor", "canmat2023", "henssler2024"]),
 "dulox": dict(
     classe="IRSN",
-    formes="capsules à libération retardée 30, 60 mg (le contenu peut être saupoudré sur les aliments; ne pas croquer les granules)",
+    formes="capsules à libération retardée 30, 60 mg (génériques; Cymbalta® retiré en 2024) : avaler entières, sans les ouvrir, les croquer "
+          "ni les saupoudrer (enrobage entérosoluble)",
     indications="dépression, TAG, douleur neuropathique diabétique, fibromyalgie, lombalgie chronique, douleur chronique de la gonarthrose",
     depart="30 mg une fois par jour pendant 1 à 2 semaines (avec de la nourriture : moins de nausées)",
     titration="passer à 60 mg après 1 à 2 semaines; paliers de 30 mg",
@@ -169,11 +170,11 @@ FICHES = {
     ih="contre-indiquée en présence de toute maladie hépatique avec insuffisance hépatique; éviter si consommation importante d'alcool",
     ir="contre-indiquée si ClCr < 30 ml/min ou insuffisance rénale terminale",
     prise="une fois par jour, avec de la nourriture",
-    ci=IMAO + "; attendre 5 jours après l'arrêt avant un IMAO; inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine, "
-       "énoxacine) : contre-indiqués; thioridazine. Inhibiteur modéré du CYP2D6",
+    ci=IMAO + "; attendre 5 jours après l'arrêt avant un IMAO; inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine) : "
+       "contre-indiqués; thioridazine. Inhibiteur modéré du CYP2D6",
     surveillance="nausées, sécheresse buccale, constipation, sudation; pression artérielle; enzymes hépatiques si facteurs de risque",
     arret="diminuer graduellement (30 mg toutes les 1 à 2 semaines, puis plus lentement)",
-    refs=["mono_cymbalta", "inesss2024", "canmat2023"]),
+    refs=["mono_duloxetine", "inesss2024", "canmat2023"]),
 "desv": dict(
     classe="IRSN (métabolite actif de la venlafaxine)",
     formes="comprimés à libération prolongée 50, 100 mg (ne pas couper)",
@@ -225,7 +226,8 @@ FICHES = {
        "paroxétine, quinidine) : réduire la dose de moitié; inducteurs puissants : envisager une hausse",
     surveillance="nausées (effet le plus fréquent, dose-dépendant, souvent transitoire), prurit, hyponatrémie",
     arret="risque faible de symptômes d'arrêt (demi-vie 66 h), mais des symptômes sont rapportés après un arrêt brusque : "
-          "diminuer graduellement (la monographie ne propose pas de calendrier précis)",
+          "diminuer graduellement : la monographie ne propose pas de calendrier précis; l'étiquetage américain suggère de passer de 15–20 mg "
+          "à 10 mg/j pendant 1 semaine avant l'arrêt",
     refs=["inesss2024", "mono_trintellix", "canmat2023"]),
 "levo": dict(
     classe="IRSN (énantiomère du milnacipran; inhibe davantage le recaptage de la noradrénaline)",
@@ -240,7 +242,7 @@ FICHES = {
     ir="ClCr 30 à 59 ml/min : maximum 80 mg/j; ClCr 15 à 29 ml/min : maximum 40 mg/j; insuffisance terminale : non recommandé",
     prise="une fois par jour, toujours au même moment, avec ou sans nourriture",
     ci=IMAO + "; HTA ou tachyarythmie non maîtrisée; infarctus ou chirurgie cardiaque récente (< 12 mois); insuffisance cardiaque "
-       "NYHA III ou IV; antécédent d'AVC. Kétoconazole : exposition augmentée de 57 %",
+       "NYHA III ou IV; antécédent d'AVC. Inhibiteur puissant du CYP3A4 (kétoconazole : exposition augmentée de 57 %) : maximum 80 mg/j",
     surveillance="pression artérielle et fréquence cardiaque; rétention urinaire, troubles de l'érection et de l'éjaculation "
                  "(dose-dépendants), nausées, sudation",
     arret="diminuer graduellement",
@@ -275,7 +277,8 @@ FICHES = {
     ir="IR : aucun ajustement",
     prise="une fois par jour, avec ou sans nourriture",
     ci="inhibiteurs puissants du CYP3A4 (clarithromycine, kétoconazole) ou du CYP2D6 (fluoxétine, paroxétine, bupropion, quinidine) : "
-       "moitié de la dose; inducteurs (carbamazépine) : doubler",
+       "moitié de la dose; inducteurs (carbamazépine) : doubler. En appoint dans la dépression, les essais incluaient la fluoxétine et la "
+       "paroxétine : l'étiquetage américain ne demande alors aucun ajustement pour les inhibiteurs du CYP2D6",
     surveillance="akathisie et agitation (surtout en début), symptômes extrapyramidaux, dyskinésie tardive, gain de poids, glycémie et "
                  "bilan lipidique, comportements impulsifs (jeu, achats)",
     arret="diminuer graduellement; réévaluer le besoin périodiquement (durée optimale inconnue)",
@@ -289,8 +292,8 @@ FICHES = {
     habituelle="2 mg/j (cible)",
     max="2 mg/j en dépression",
     ages="âgé : prudence",
-    ih="IH modérée à grave (Child-Pugh ≥ 7) : maximum 1,25 mg/j",
-    ir="ClCr < 60 ml/min : maximum 1,25 mg/j",
+    ih="IH modérée à grave (Child-Pugh ≥ 7) : maximum 2 mg/j en dépression",
+    ir="ClCr < 60 ml/min : maximum 2 mg/j en dépression",
     prise="une fois par jour, avec ou sans nourriture",
     ci="métaboliseur lent connu du CYP2D6 ou inhibiteur puissant du CYP3A4 : moitié de la dose (quart si les deux); inducteur "
        "puissant du CYP3A4 : doubler. En dépression, aucun ajustement requis avec la fluoxétine ou la paroxétine (déjà inclus dans "
@@ -303,13 +306,15 @@ FICHES = {
     formes="dispositif nasal de 28 mg (2 vaporisations); 56 mg = 2 dispositifs, 84 mg = 3 dispositifs (5 minutes entre chaque)",
     indications="dépression ayant résisté à au moins 2 antidépresseurs (avec un ISRS ou un IRSN); traitement de courte durée d'un "
                 "épisode modéré à grave nécessitant des soins psychiatriques urgents (avec un antidépresseur oral)",
-    depart="dépression résistante : 56 mg au jour 1 (28 mg à 65 ans et plus); soins urgents : 84 mg 2 fois par semaine",
+    depart="dépression résistante : 56 mg au jour 1 (28 mg à 65 ans et plus, voir Âgé); soins urgents : 84 mg 2 fois par semaine",
     titration="induction (semaines 1 à 4) : 56 ou 84 mg, 2 fois par semaine; évaluer la réponse après 4 semaines; entretien : "
               "56 ou 84 mg 1 fois par semaine (semaines 5 à 8), puis aux 1 à 2 semaines dès la semaine 9, à la plus faible "
               "fréquence efficace",
     habituelle="56 à 84 mg par séance",
-    max="84 mg par séance; pas plus de 2 séances par semaine après l'induction; soins urgents : 4 semaines (réduire à 56 mg si mal toléré)",
-    ages="65 ans et plus : amorce non recommandée (efficacité non établie); si utilisée, paliers de 28 mg",
+    max="84 mg par séance; au plus 2 séances par semaine pendant l'induction, puis 1 par semaine (semaines 5 à 8) et aux 1 à 2 semaines "
+        "ensuite; soins urgents : 4 semaines (réduire à 56 mg si mal toléré)",
+    ages="65 ans et plus : amorce non recommandée par la monographie (efficacité non établie); si elle est amorcée malgré tout : 28 mg "
+         "au jour 1, puis paliers de 28 mg",
     ih="IH modérée : surveillance prolongée; grave : non étudiée, non recommandée",
     ir="IR : aucun ajustement",
     prise="en clinique (programme Janssen Journey), sous supervision; éviter de manger 2 heures avant et de boire 30 minutes avant; "
@@ -336,8 +341,7 @@ FICHES = {
        "CYP3A : éviter; autres dépresseurs du SNC (benzodiazépines, opioïdes, alcool) : prudence ou réduction",
     surveillance="somnolence, étourdissements, sédation : ne pas conduire ni utiliser de machinerie pendant au moins 12 heures après "
                  "chaque dose; idées suicidaires; potentiel d'abus",
-    arret="peut être cessée sans diminution graduelle; allaitement : interrompre pendant la cure selon la monographie, sauf si les "
-          "bienfaits l'emportent nettement",
+    arret="peut être cessée sans diminution graduelle; allaitement non recommandé pendant la cure (monographie canadienne)",
     refs=["mono_zurzuvae", "deligiannidis2021", "deligiannidis2023", "canmat2024"]),
 }
 

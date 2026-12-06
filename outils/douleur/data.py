@@ -176,7 +176,7 @@ groupe("DOULEUR CHRONIQUE (3 MOIS OU PLUS)", [
       "(ligne ≥ 65 ans). Indications canadiennes : prégabaline (neuropathie diabétique, névralgie post-zostérienne, lésion médullaire), "
       "duloxétine (neuropathie diabétique); gabapentine, venlafaxine et tricycliques : hors indication. Société canadienne de la douleur "
       "(Moulin 2014) : mêmes agents en 1re intention.",
-      ["neupsig2025", "finnerup2015", "moulin2014", "mono_lyrica", "mono_apodulox", "mono_neurontin"]),
+      ["neupsig2025", "moulin2014", "mono_lyrica", "mono_apodulox", "mono_neurontin"]),
     L("nt", "névralgie du trijumeau",
       dict(carba="OO g", gaba="O f", prega="O f"),
       "EAN 2019 : carbamazépine (200 à 1200 mg/j) ou oxcarbazépine (300 à 1800 mg/j) en 1re intention pour le traitement prolongé : OO (au "
@@ -410,9 +410,10 @@ groupe("COMORBIDITÉ MÉDICALE", [
       "tricycliques : X. Prégabaline : œdème périphérique, prudence en insuffisance cardiaque (monographie) : X.",
       ["cnt2013", "mono_naprosyn", "mono_celebrex", "mono_cyclobenzaprine", "mono_amitriptyline", "mono_lyrica"]),
     L("hta", "hypertension artérielle mal maîtrisée",
-      ains("X b", venla="X"),
+      ains("X b", venla="X", dulox="X"),
       "AINS : rétention sodée et hausse de la pression artérielle, dose-dépendantes (monographies) : X. Venlafaxine : hausse de la pression "
-      "artérielle dose-dépendante (monographie) : X. Duloxétine : mesurer la pression artérielle (monographie).",
+      "artérielle dose-dépendante (monographie) : X. Duloxétine : hausse moyenne minime, mais crises hypertensives rapportées, surtout en "
+      "cas d'HTA préexistante; prudence si l'HTA n'est pas maîtrisée (monographie) : X.",
       ["mono_naprosyn", "mono_celebrex", "mono_effexor", "mono_apodulox"]),
     L("asthme", "asthme, urticaire ou polypes nasaux déclenchés par l'AAS ou un AINS",
       ains("XX b", diclot="XX", acet="O a"),
@@ -435,7 +436,8 @@ groupe("COMORBIDITÉ MÉDICALE", [
     L("glaucome", "glaucome à angle fermé, rétention urinaire ou hypertrophie de la prostate",
       dict(ami="X e", nortri="X e", cyclo="X", dulox="X"),
       "Effets anticholinergiques des tricycliques et de la cyclobenzaprine (crise de glaucome, rétention urinaire; monographies) : X. "
-      "Duloxétine : mydriase, à éviter en cas de glaucome à angle fermé non maîtrisé (monographie) : X. Les opioïdes peuvent aussi causer une "
+      "Duloxétine : mydriase; à éviter en cas de glaucome à angle fermé non maîtrisé (contre-indications de la monographie canadienne) : X "
+      "pour cette ligne mixte, mais le comparateur l'écarte quand ce glaucome est précisé. Les opioïdes peuvent aussi causer une "
       "rétention urinaire.",
       ["mono_amitriptyline", "mono_aventyl", "mono_cyclobenzaprine", "mono_apodulox"]),
 ])

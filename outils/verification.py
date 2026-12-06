@@ -21,17 +21,30 @@ try:
     import choix  # noqa: E402
 except Exception:  # un outil sans comparateur
     choix = None
+try:
+    import comparateur  # noqa: E402  (échelle fine et précisions du comparateur)
+except Exception:
+    comparateur = None
+FIN = getattr(comparateur, "FIN", {})
+QUESTIONS = getattr(comparateur, "QUESTIONS", {})
 
 TITRES = {
     "antidepresseurs": "Individualiser le traitement par antidépresseur (dépression majeure de l'adulte), version 2026",
     "anxiete": "Individualiser le traitement d'un trouble anxieux sans dépression majeure (adulte), version 2026",
     "douleur": "Individualiser le traitement de la douleur aiguë ou chronique non cancéreuse (adulte), version 2026",
+    "migraine": "Plan de traitement de la migraine chez l'adulte (crise et prophylaxie), d'après l'outil clinique de l'INESSS, version 2026",
 }
 TITRE = TITRES.get(OUTIL, OUTIL)
 
 LEGENDE = ("OO = 1re intention ou avantage marqué; O = 2e intention ou avantage; case vide = 3e intention, neutre ou données "
-           "insuffisantes; X = désavantage ou « non recommandé »; XX = contre-indiqué ou recommandation forte contre. Une lettre "
-           "(a, b, c…) renvoie à la légende des renvois.")
+           "insuffisantes (en grossesse et en allaitement, des données insuffisantes valent un X); X = désavantage ou « non "
+           "recommandé »; XX = contre-indiqué selon la monographie canadienne, recommandation forte contre d'une ligne directrice, "
+           "ou risque grave et irréversible (un désavantage, même marqué, est coté X). Le comparateur nuance ces cotes par une "
+           "valeur fine : OO +2 ou +3 (avantage majeur), O +1, X −1 (prudence ou ajustement de dose), −2 ou −3 (désavantage "
+           "majeur); XX écarte la molécule. Une lettre (a, b, c…) renvoie à la légende des renvois.")
+if OUTIL == "migraine":
+    LEGENDE += (" Lignes de sévérité des crises et de type de migraine : OO et O reprennent les niveaux de l'outil clinique de "
+                "l'INESSS (« devrait être considéré » = OO, « pourrait être considéré » = O, « peu ou pas de données » = case vide).")
 CONTEXTE = (f"Contexte : outil « {TITRE} », destiné aux médecins de famille du Québec (Canada). Molécules et indications : "
             f"monographies de produit canadiennes; couverture : Liste des médicaments de la RAMQ. Cotes : {LEGENDE}")
 
@@ -72,6 +85,11 @@ def citation(k):
     return r[1] if r else f"(référence « {k} » introuvable)"
 
 
+NIVEAU = {3: "avantage majeur", 2: "avantage net", 1: "avantage", 0: "neutre", -1: "prudence ou ajustement de dose", -2: "désavantage",
+          -3: "désavantage majeur"}
+nombre = lambda v: f"+{v}" if v > 0 else (f"−{-v}" if v < 0 else "0")
+
+
 def ligne(groupe, l):
     c = l["c"]
     out = [f"### {groupe} — « {l['libelle']} »"]
@@ -89,6 +107,19 @@ def ligne(groupe, l):
     vides = [NOM[i] for i in data.IDS if not cellule(c.get(i, ""))[0]]
     if vides:
         out.append(f"- Case vide : {', '.join(vides)}")
+    fin = FIN.get(l["id"], {})
+    if fin:
+        out.append("- Valeur fine dans le comparateur (autre que OO +2, O +1, X −2) : "
+                   + ", ".join(f"{NOM[m]} {nombre(v)} ({NIVEAU[v]})" for m, v in fin.items()))
+    q = QUESTIONS.get(l["id"])
+    if q:
+        out.append(f"- Précision offerte quand la ligne est cochée — « {q['texte']} » (« non précisé » garde les cotes ci-dessus) :")
+        for o in q["options"]:
+            eff = ", ".join(f"{NOM[m]} {'écartée (XX)' if v == 'XX' else nombre(v)}" for m, v in o.get("c", {}).items())
+            note = o.get("note", "")
+            notes = "; ".join(f"{NOM[m]} : {t}" for m, t in o.get("notes", {}).items())
+            out.append(f"  - {o['libelle']} : {eff or 'cotes du tableau'}" + (f". Note : {note}" if note else "")
+                       + (f" Notes propres : {notes}" if notes else ""))
     out.append(f"\nJustification : {l['just']}")
     rr = list(l.get("refs") or [])
     co = getattr(data, "CO_ANALGESIE", {}).get(l["id"])
@@ -119,9 +150,16 @@ def fiche(i, f):
 def regles():
     """Règles du comparateur, en clair, et données propres au comparateur."""
     out = ["### Règles de calcul du comparateur",
-           "- Chaque caractéristique cochée applique la ligne correspondante du tableau : OO = +2 points, O = +1, case vide = 0, "
-           "X = −2; XX écarte la molécule (elle est listée parmi les molécules écartées, avec la raison).",
-           "- Égalité de points : moins de X d'abord, puis plus de OO, " + ("puis la molécule inscrite à la RAMQ, " if OUTIL == "douleur" else "")
+           "- Chaque caractéristique cochée applique la ligne correspondante du tableau, avec sa valeur fine : OO = +2 points (+3 "
+           "pour un avantage majeur : 1re intention qui traite aussi la comorbidité, avec une indication canadienne), O = +1, case "
+           "vide = 0, X = −2 (−1 pour une simple prudence ou un ajustement de dose, −3 pour un désavantage majeur sans "
+           "contre-indication); XX écarte la molécule (elle est listée parmi les molécules écartées, avec la raison). Les valeurs "
+           "fines figurent sous chaque ligne.",
+           "- Précisions facultatives : sous certaines lignes cochées, l'utilisateur peut préciser la situation (options listées sous "
+           "la ligne); « non précisé » garde les cotes du tableau. Les notes des précisions s'ajoutent aux ajustements des fiches.",
+           "- Options avancées (facultatives) : chaque caractéristique cochée peut être secondaire (points × ½), importante (× 1, par "
+           "défaut) ou essentielle (× 2); un XX écarte la molécule quelle que soit l'importance.",
+           "- Égalité de points : moins de cases défavorables (valeur négative) d'abord, puis plus de cases à +2 ou +3, " + ("puis la molécule inscrite à la RAMQ, " if OUTIL in ("douleur", "migraine") else "")
            + "puis l'ordre des colonnes du tableau.",
            "- Essais antérieurs : un essai inefficace à dose et durée adéquates écarte la molécule; un essai non concluant (dose ou "
            "durée insuffisante) ne l'écarte pas; une intolérance écarte la molécule et applique la ligne de l'effet indésirable "
@@ -169,6 +207,33 @@ def regles():
                    + "; ".join(f"{fam} → {lib([l])}" for fam, l in choix.PARTIELLE.items()) + ".")
         out.append("- Molécules hors tableau qu'on peut inscrire comme essai antérieur : "
                    + "; ".join(f"{d} (famille : {fam})" for _, d, fam in choix.AUTRES_ESSAIS) + ".")
+    if OUTIL == "migraine":
+        out += ["- Crise : les AINS, l'acétaminophène, les triptans et le naproxène-sumatriptan sont classés selon les points (3 fiches "
+                "détaillées, les autres en liste). Les gépants de crise (ubrogépant, rimégépant) n'entrent dans le classement qu'à "
+                "l'option 3 de l'INESSS : ligne « échec de 2 triptans » cochée (ou déduite des essais), ou tous les triptans écartés; "
+                "sinon ils sont mentionnés à part.",
+                "- Antiémétique en appoint (métoclopramide, dompéridone) : affiché seulement si « nausées ou vomissements » est coché, "
+                "en soutien au traitement de la crise.",
+                "- Prophylaxie (si « migraine épisodique » ou « migraine chronique » est cochée) : top 3 parmi les molécules de 1re "
+                "ligne cotées O ou OO pour le type coché; les autres sont listées à part (peu ou pas de données pour ce type). La "
+                "2e ligne (anticorps anti-CGRP, atogépant, onabotulinumtoxinA en migraine chronique) n'est classée qu'après l'échec "
+                "de 2 prophylaxies de classes différentes (critère de la RAMQ), sinon listée. Les produits de santé naturels "
+                "(riboflavine, magnésium, coenzyme Q10, mélatonine) forment une section à part.",
+                "- Plan suggéré : 1. crise = 1re molécule du classement; si c'est un triptan et que « crises sévères », « échec d'un "
+                "triptan » ou « crises longues » est coché, + naproxène (s'il n'est pas écarté et a 0 point ou plus); + antiémétique si "
+                "nausées. 2. Rx d'entretien = 1re molécule de la 2e ligne si le critère de 2e ligne est rempli, sinon la 1re de la 1re "
+                "ligne; réévaluation après 2 à 3 mois à dose cible (3 à 6 mois pour un anticorps, 2 ou 3 cycles pour "
+                "l'onabotulinumtoxinA), objectif d'environ 50 % de jours de migraine en moins, poursuite environ 12 mois. 3. produits "
+                "de santé naturels : les 2 premiers (3 si seule la préférence pour les produits naturels est cochée) parmi ceux qui "
+                "ont 0 point ou plus; mélatonine ajoutée si insomnie.",
+                "- Doses courtes du plan : " + "; ".join(f"{NOM[i]} {d}" for i, d in choix.DOSE_PLAN.items())
+                + " (les autres : dose de départ du récapitulatif).",
+                "- Essais antérieurs : échec d'un AINS → ligne « échec d'un AINS »; échec d'un triptan → « échec d'un triptan »; échec "
+                "de 2 triptans ou plus → « échec de 2 triptans »; échec ou intolérance à 2 prophylaxies de classes différentes, dont "
+                "au moins un antihypertenseur, un antidépresseur ou un anticonvulsivant → critère de 2e ligne. Classes : "
+                + "; ".join(f"{NOM[i]} = {f}" for i, f in choix.FAMILLES.items() if f in choix.CLASSES_PROPH) + ".",
+                "- Interactions et précautions affichées quand les deux molécules sont dans le plan :"]
+        out += [f"  - {t}" for _, _, t in choix.COMBINAISONS]
     if choix is not None and hasattr(choix, "EFFETS"):
         out.append("- Correspondance effet indésirable d'un essai antérieur → ligne du tableau appliquée : " + "; ".join(
             f"{effet} → {lib([cible]) if cible else 'alerte seulement'}" for _, effet, cible in choix.EFFETS))
@@ -176,7 +241,7 @@ def regles():
         h = choix.HYPONATREMIE["c"]
         out.append("- Ligne propre aux essais, « hyponatrémie lors d'un essai antérieur » : X pour " +
                    ", ".join(NOM[i] for i, v in h.items() if v["cote"] == "X") + "; O pour " +
-                   ", ".join(NOM[i] for i, v in h.items() if v["cote"] == "O") + " (De Picker 2014).")
+                   ", ".join(NOM[i] for i, v in h.items() if v["cote"] == "O") + " (Gheysens 2024).")
     return "\n".join(out)
 
 

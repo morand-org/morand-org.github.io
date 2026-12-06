@@ -103,8 +103,7 @@ def legende():
          '<p>O = L\'utilisation de cet antidépresseur est particulièrement avantageuse pour ce patient ou les données probantes démontrent '
          'une efficacité dans ce sous-groupe</p>',
          '<p>X&nbsp; = L\'utilisation de cet antidépresseur est désavantageuse ou contre-indiquée pour ce type de patient</p>',
-         '<p>OO = avantage marqué (comorbidités psychiatriques : traitement de 1re intention; O = 2e intention) · XX = fortement '
-         'désavantageux ou contre-indiqué (monographie canadienne) · case vide = neutre, 3e intention ou données insuffisantes</p>',
+         '<p>OO = avantage marqué (comorbidités psychiatriques : traitement de 1re intention; O = 2e intention) · ' + 'XX = contre-indiqué (monographie canadienne), recommandation forte contre ou risque grave · case vide = neutre, 3e intention ou données insuffisantes (grossesse et allaitement : données insuffisantes = X)</p>',
          '<p>Colonnes plus foncées (vilazodone à zuranolone) : molécules ajoutées depuis le tableau de mai 2017. Toutes les molécules du '
          'tableau sont commercialisées au Canada en décembre 2026 (tricycliques et IMAO exclus, comme en 2017).</p>']
     for k, t in data.RENVOIS:

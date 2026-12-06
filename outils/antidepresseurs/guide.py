@@ -146,19 +146,21 @@ un traitement efficace. Les lignes directrices périnatales de CANMAT 2024 class
 <tr><td>Troubles sexuels</td><td>fluvoxamine, escitalopram, duloxétine O</td><td>X</td><td>Taux supérieurs au placebo dans la méta-analyse citée en 2017 (Serretti et Chiesa 2009).</td></tr>
 <tr><td>Âge &lt; 18 ans</td><td>paroxétine O, venlafaxine O; mirtazapine OO, desvenlafaxine O</td><td>X, X; vides</td><td>Paroxétine inefficace, venlafaxine associée à plus d'idées et de comportements suicidaires; essais pédiatriques négatifs pour la mirtazapine et la desvenlafaxine (Cipriani 2016; Hetrick 2021).</td></tr>
 <tr><td>Surdose</td><td>fluoxétine X; bupropion vide</td><td>O; X</td><td>Les ISRS (sauf le citalopram) sont les moins toxiques en surdose; le bupropion cause des convulsions (Nelson et Spyker 2017; CANMAT 2023).</td></tr>
-<tr><td>Alcool</td><td>bupropion vide; mirtazapine OO; duloxétine X</td><td>X; O; XX</td><td>Bupropion contre-indiqué lors d'un sevrage abrupt d'alcool; données de la mirtazapine issues d'un essai ouvert; duloxétine à éviter si consommation importante (hépatotoxicité).</td></tr>
+<tr><td>Alcool</td><td>bupropion vide; mirtazapine OO; duloxétine X; sertraline X; escitalopram O</td><td>X; O; XX; vide; vide</td><td>Bupropion contre-indiqué lors d'un sevrage abrupt d'alcool; données de la mirtazapine issues d'un essai ouvert; duloxétine à éviter si consommation importante (hépatotoxicité); sertraline sans effet propre sur la consommation (Pettinati 2000, 2010); escitalopram : données limitées.</td></tr>
 <tr><td>QT long</td><td>escitalopram : renvoi b seulement; desvenlafaxine OO</td><td>XX; O</td><td>Les deux énantiomères sont contre-indiqués en cas d'allongement connu du QT (monographies); aucune donnée ne place la desvenlafaxine au-dessus des autres agents neutres.</td></tr>
 <tr><td>Diabète</td><td>sertraline X</td><td>O</td><td>Prévient la récidive dépressive chez le diabétique dans un ECR (Lustman 2006).</td></tr>
 <tr><td>Insuffisance rénale</td><td>sertraline X</td><td>vide</td><td>Aucun ajustement nécessaire (Nagler 2012).</td></tr>
 <tr><td>Cardiovasculaire / HTA</td><td>bupropion, duloxétine, desvenlafaxine, vortioxétine O</td><td>ligne scindée</td><td>Le bupropion et la desvenlafaxine peuvent élever la pression artérielle (X pour l'HTA non contrôlée); la sertraline est la mieux étudiée après un syndrome coronarien (OO).</td></tr>
-<tr><td>Interactions</td><td>vortioxétine X (rispéridone, polypharmacie); bupropion X (2D6); fluvoxamine XX (2D6)</td><td>vide, O; XX; X</td><td>La vortioxétine est un substrat et non un inhibiteur du CYP2D6; le bupropion en est un inhibiteur puissant; la fluvoxamine inhibe surtout le 1A2 et le 2C19.</td></tr>
+<tr><td>Interactions</td><td>vortioxétine X (rispéridone, polypharmacie); fluvoxamine XX (2D6)</td><td>vide, O; X</td><td>La vortioxétine est un substrat et non un inhibiteur du CYP2D6; la fluvoxamine inhibe surtout le 1A2 et le 2C19.</td></tr>
+<tr><td>Désavantages cotés XX</td><td>mirtazapine et quétiapine (fatigue, poids); paroxétine (poids, grossesse); venlafaxine (oublis de doses); citalopram et venlafaxine (surdose); fluoxétine, fluvoxamine et paroxétine (polypharmacie, CYP2D6)</td><td>X</td><td>Le XX est réservé à la contre-indication, à la recommandation forte contre et au risque grave : un désavantage, même marqué, est coté X. Dans l'outil d'aide à la décision, un XX écarte la molécule.</td></tr>
 <tr><td>Tremblements</td><td>escitalopram, mirtazapine, duloxétine OO; venlafaxine O</td><td>vides</td><td>Aucune donnée favorable; la mirtazapine n'a pas fait mieux que le placebo dans le tremblement essentiel (Pahwa 2003).</td></tr>
 <tr><td>Ménopause</td><td>fluoxétine, mirtazapine, duloxétine, quétiapine O</td><td>vides</td><td>Non retenus par l'énoncé de position de la NAMS (2023); l'étude citée pour la quétiapine portait sur la dépression.</td></tr>
 <tr><td>Anxiété, panique, TSPT</td><td>duloxétine absente (TAG); desvenlafaxine O (panique); citalopram O (TSPT)</td><td>OO; vide; X</td><td>Classement de Katzman 2014 : duloxétine en 1re intention pour le TAG, aucune donnée pour la desvenlafaxine dans le trouble panique, citalopram non recommandé dans le TSPT.</td></tr>
 <tr><td>Grossesse / allaitement</td><td>X pour 6 molécules (grossesse); citalopram X, paroxétine OO (allaitement)</td><td>vides; O, vide</td><td>CANMAT 2024 : 2e intention pendant la grossesse; citalopram en 1re intention pendant l'allaitement; paroxétine en 3e intention en raison d'une grossesse ultérieure.</td></tr>
-<tr><td>Côlon irritable</td><td>fluoxétine, citalopram O</td><td>vides</td><td>L'Association canadienne de gastroentérologie suggère de ne pas utiliser les ISRS (Moayyedi 2019).</td></tr>
+<tr><td>Côlon irritable</td><td>mirtazapine, duloxétine OO</td><td>O</td><td>Données limitées : un ECR pour la mirtazapine (Khalilian 2021), une étude ouverte pour la duloxétine (Brennan 2009).</td></tr>
+<tr><td>TOC</td><td>citalopram O</td><td>OO</td><td>CANMAT/ICOCS 2025 : les six ISRS en 1re intention (Van Ameringen 2026).</td></tr>
 <tr><td>Nausées</td><td>vortioxétine vide</td><td>X</td><td>Les nausées sont son effet indésirable le plus fréquent (monographie).</td></tr>
-<tr><td>Céphalées, neuropathie</td><td>fluoxétine, citalopram O; fluvoxamine, sertraline X; paroxétine O</td><td>vides</td><td>ISRS non supérieurs au placebo en prévention de la migraine (Banzi 2015); données non concluantes en douleur neuropathique (Finnerup 2015).</td></tr>
+<tr><td>Céphalées, neuropathie</td><td>fluoxétine, citalopram O; fluvoxamine, sertraline X; paroxétine O</td><td>vides</td><td>ISRS non supérieurs au placebo en prévention de la migraine (Banzi 2015); données non concluantes en douleur neuropathique (NeuPSIG, Soliman 2025).</td></tr>
 </tbody></table>
 
 <h2>1.5 Bilan</h2>
@@ -217,10 +219,10 @@ données insuffisantes en périnatalité, statut RAMQ).</li>
 <b>1re intention</b> (Katzman 2014; CANMAT 2023); en périnatalité : 1re intention selon CANMAT 2024 lorsque les données sont les plus
 solides.</td></tr>
 <tr><td><b class="av">O</b></td><td>avantage probable ou données favorables plus limitées; comorbidités psychiatriques : <b>2e intention</b>.</td></tr>
-<tr><td>(vide)</td><td>neutre, 3e intention, ou données insuffisantes pour trancher.</td></tr>
+<tr><td>(vide)</td><td>neutre, 3e intention, ou données insuffisantes pour trancher (en grossesse et en allaitement, des données insuffisantes valent un X : préférer un agent mieux documenté).</td></tr>
 <tr><td><b class="de">X</b></td><td>désavantage (effet indésirable, interaction ou donnée défavorable), ou « non recommandé » par les lignes directrices;
 prudence ou ajustement de dose requis.</td></tr>
-<tr><td><b class="de">XX</b></td><td>fortement désavantageux ou <b>contre-indiqué</b> selon la monographie canadienne.</td></tr>
+<tr><td><b class="de">XX</b></td><td><b>contre-indiqué</b> selon la monographie canadienne, recommandation forte contre d'une ligne directrice, ou risque grave et irréversible pour ce patient (p. ex. bupropion dans l'épilepsie). Un désavantage, même marqué (gain de poids, sédation, interactions), est coté X.</td></tr>
 </tbody></table>
 
 <h2>2.5 Couverture par la RAMQ</h2>
@@ -352,7 +354,7 @@ vortioxétine, l'aripiprazole ou un autre substrat du 2D6.</li>
 encadrée des monographies d'antidépresseurs).</li>
 <li><b>Syndrome sérotoninergique</b> : éviter les associations de plusieurs agents sérotoninergiques (IMAO, linézolide, bleu de méthylène,
 tramadol, millepertuis, dextrométhorphane, lithium); signes : agitation, tremblements, myoclonies, hyperréflexie, sudation, fièvre.</li>
-<li><b>Hyponatrémie</b> (sécrétion inappropriée d'ADH) : surtout chez la personne âgée ou sous diurétique, dans les premières semaines{r('depicker2014')}.</li>
+<li><b>Hyponatrémie</b> (sécrétion inappropriée d'ADH) : surtout chez la personne âgée ou sous diurétique, dans les premières semaines{r('gheysens2024')}.</li>
 <li><b>Saignements</b> avec les agents qui inhibent le recaptage de la sérotonine, surtout combinés à un AINS, un antiplaquettaire ou un
 anticoagulant; un IPP réduit le risque digestif{r('laporte2017', 'canmat2023')}.</li>
 <li><b>Pression artérielle</b> : IRSN, bupropion, lévomilnacipran, eskétamine. <b>QT</b> : citalopram, escitalopram (renvoi b).

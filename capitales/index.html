@@ -53,29 +53,17 @@
       </fieldset>
       <label class="cp-continent">Pays <select id="cp-continent"><option value="">Tous les pays (195)</option></select></label>
     </div>
-    <div class="cp-modes">
-      <div class="cp-mode cp-mode-large">
-        <p class="cp-mode-tag">Chrono</p>
-        <h3 class="cp-mode-titre">Contre-la-montre</h3>
-        <p class="cp-durees" role="group" aria-label="Durée"><button type="button" class="lo-bouton" data-mode="chrono" data-duree="60">1 min</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="120">2 min</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="300">5 min</button></p>
-        <p class="cp-record" data-record="chrono"></p>
-      </div>
-      <button type="button" class="cp-mode" data-mode="serie">
-        <span class="cp-mode-tag">Mort subite</span>
-        <span class="cp-mode-titre">Série sans faute</span>
-        <span class="cp-record" data-record="serie"></span>
-      </button>
-      <button type="button" class="cp-mode" data-mode="libre">
-        <span class="cp-mode-tag">Sans chrono</span>
-        <span class="cp-mode-titre">Pratique libre</span>
-        <span class="cp-record" data-record="libre"></span>
-      </button>
+    <div class="cp-mode cp-mode-large cp-mode-quiz">
+      <p class="cp-mode-tag">Capitales</p>
+      <h3 class="cp-mode-titre">Quelle est la capitale ?</h3>
+      <p class="cp-durees" role="group" aria-label="Quiz des capitales"><button type="button" class="lo-bouton" data-mode="libre">Pratique</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="120">2 min</button><button type="button" class="lo-bouton" data-mode="serie">Série</button></p>
+      <p class="cp-record" data-record="capitale"></p>
+      <p class="cp-bilan" data-bilan="capitale" hidden>Capitales : <span></span> <button type="button" class="cp-raz" data-raz="capitale">Remettre à zéro</button></p>
     </div>
-    <p class="cp-bilan" data-bilan="capitale" hidden>Capitales : <span></span> <button type="button" class="cp-raz" data-raz="capitale">Remettre à zéro</button></p>
-    <div class="cp-mode cp-mode-large cp-mode-drapeaux">
+    <div class="cp-mode cp-mode-large cp-mode-quiz cp-mode-drapeaux">
       <p class="cp-mode-tag">Drapeaux</p>
       <h3 class="cp-mode-titre">Quel est ce pays ?</h3>
-      <p class="cp-durees" role="group" aria-label="Quiz des drapeaux"><button type="button" class="lo-bouton" data-mode="libre" data-sujet="drapeau">Pratique</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="60" data-sujet="drapeau">1 min</button><button type="button" class="lo-bouton" data-mode="serie" data-sujet="drapeau">Série</button></p>
+      <p class="cp-durees" role="group" aria-label="Quiz des drapeaux"><button type="button" class="lo-bouton" data-mode="libre" data-sujet="drapeau">Pratique</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="120" data-sujet="drapeau">2 min</button><button type="button" class="lo-bouton" data-mode="serie" data-sujet="drapeau">Série</button></p>
       <p class="cp-record" data-record="drapeau"></p>
       <p class="cp-bilan" data-bilan="drapeau" hidden>Drapeaux : <span></span> <button type="button" class="cp-raz" data-raz="drapeau">Remettre à zéro</button></p>
     </div>
@@ -98,19 +86,19 @@
     <p class="ml-sur"><span id="cp-etat"></span><span class="cp-sur-droite"><span class="cp-chrono" id="cp-chrono" hidden></span><button type="button" class="cp-etoile" id="cp-etoile" aria-pressed="false" aria-label="Ajouter aux étoiles">☆</button></span></p>
     <p class="cp-question" id="cp-question">Quelle est la capitale de ce pays ?</p>
     <h2 class="ml-titre cp-pays" id="cp-pays" tabindex="-1"></h2>
+    <figure class="cp-illus" id="cp-illus" hidden></figure>
 
     <p class="cp-indices-btns" role="group" aria-label="Indices">
       <button type="button" class="ml-btn-sec" data-indice="moitie">Retirer 2 choix <span class="cp-reste" data-reste="moitie"></span></button>
       <button type="button" class="ml-btn-sec" data-indice="lettre">Première lettre <span class="cp-reste" data-reste="lettre"></span></button>
       <button type="button" class="ml-btn-sec" data-indice="capitale" hidden>Capitale <span class="cp-reste" data-reste="capitale"></span></button>
-      <button type="button" class="ml-btn-sec" data-indice="memo">Truc mnémotechnique <span class="cp-reste" data-reste="memo"></span></button>
     </p>
     <ol class="ml-indices cp-indices" id="cp-indices" aria-live="polite"></ol>
 
     <div class="cp-choix" id="cp-choix" role="group" aria-label="Choix de réponse"></div>
     <form class="ml-form" id="cp-form" autocomplete="off" hidden>
       <label class="cache" for="cp-q">Votre réponse</label>
-      <div class="ml-champ"><input id="cp-q" type="text" placeholder="Capitale…" spellcheck="false" autocapitalize="words" enterkeyhint="done"></div>
+      <div class="ml-champ"><input id="cp-q" type="text" placeholder="Capitale… (2 lettres : propositions)" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cp-liste" spellcheck="false" autocapitalize="words" enterkeyhint="done"><ul class="ml-liste" id="cp-liste" role="listbox" aria-label="Propositions" hidden></ul></div>
       <button type="submit" class="lo-bouton ml-bouton" id="cp-valider">Valider</button>
       <button type="button" class="ml-btn-sec cp-passer" id="cp-passer">Passer</button>
     </form>

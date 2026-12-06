@@ -5,8 +5,9 @@ Les fiches des molécules communes reprennent celles du tableau des antidépress
 
 IMAO = ("IMAO (y compris linézolide et bleu de méthylène IV) : contre-indiqué en association; attendre 14 jours après l'arrêt d'un IMAO")
 SNC = "opioïdes, alcool et autres dépresseurs du SNC : sédation profonde, dépression respiratoire (mise en garde encadrée)"
-BZD_ARRET = ("ne jamais cesser brusquement après un usage régulier (sevrage, convulsions); diminuer d'environ 25 % toutes les 2 semaines, "
-             "plus lentement en fin de sevrage (Pottie 2018)")
+BZD_ARRET = ("ne jamais cesser brusquement après un usage régulier (sevrage, convulsions); diminuer de 5 à 10 % toutes les 2 à 4 "
+             "semaines, sans dépasser en général 25 % toutes les 2 semaines, plus lentement en fin de sevrage (ligne directrice conjointe, "
+             "Brunner 2025)")
 
 FICHES = {
 "escit": dict(
@@ -89,8 +90,8 @@ FICHES = {
     ih="IH : 25 mg au départ; non recommandée en IH grave",
     ir="IR : 25 mg au départ",
     prise="au coucher; 2 fois par jour au-delà de 150 mg/j",
-    ci=IMAO + "; tizanidine, thioridazine, pimozide, ramelteon (contre-indiqués). Inhibiteur puissant du CYP1A2 (duloxétine — "
-       "contre-indiquée —, clozapine, théophylline, caféine; multiplie l'exposition au bromazépam par 2,4) et du 2C19; inhibe le 2C9",
+    ci=IMAO + "; tizanidine, thioridazine, pimozide (contre-indiqués). Inhibiteur puissant du CYP1A2 (duloxétine — "
+       "contre-indiquée —, clozapine, théophylline, caféine; augmente l'exposition au bromazépam) et du 2C19; inhibe le 2C9",
     surveillance="nausées (fréquentes), somnolence; nombreuses interactions",
     arret="diminuer graduellement sur plusieurs semaines",
     refs=["mono_luvox", "katzman2014", "canmat_toc2025", "inesss2024", "mono_bromazepam"]),
@@ -140,11 +141,11 @@ FICHES = {
     ih="contre-indiquée en présence de toute maladie hépatique avec insuffisance hépatique; éviter si consommation importante d'alcool",
     ir="contre-indiquée si ClCr < 30 ml/min ou insuffisance rénale terminale",
     prise="une fois par jour, avec de la nourriture",
-    ci=IMAO + "; attendre 5 jours après l'arrêt avant un IMAO; inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine, énoxacine) : "
+    ci=IMAO + "; attendre 5 jours après l'arrêt avant un IMAO; inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine) : "
        "contre-indiqués; thioridazine. Inhibiteur modéré du CYP2D6",
     surveillance="nausées, sécheresse buccale, constipation, sudation; pression artérielle; enzymes hépatiques si facteurs de risque",
     arret="diminuer graduellement (30 mg toutes les 1 à 2 semaines, puis plus lentement)",
-    refs=["mono_cymbalta", "katzman2014", "inesss2024"]),
+    refs=["mono_duloxetine", "katzman2014", "inesss2024"]),
 "vort": dict(
     classe="multimodal (inhibiteur du recaptage de la sérotonine, modulateur de récepteurs 5-HT)",
     formes="comprimés 5, 10, 15, 20 mg",
@@ -187,7 +188,7 @@ FICHES = {
     titration="paliers de 25 mg tous les 3 à 4 jours selon la tolérance, jusqu'à 100 à 150 mg/j à 2 semaines, puis graduellement jusqu'à "
               "200 mg/j sur quelques semaines; doses fractionnées pendant l'ajustement",
     habituelle="TOC : 100 à 250 mg/j (CANMAT/ICOCS 2025); une fois la dose établie, prise unique possible au coucher",
-    max="250 mg/j (au-delà de 200 mg/j : cas graves seulement); 10 à 17 ans : 200 mg/j ou 3 mg/kg, la plus faible des deux",
+    max="250 mg/j (au-delà de 200 mg/j : cas graves seulement); 10 à 17 ans : non recommandée par la monographie canadienne (l'étiquette américaine autorise le TOC dès 10 ans, jusqu'à 3 mg/kg ou 200 mg/j, la plus faible des deux : hors indication au Canada)",
     ages="âgé : 20 à 30 mg/j au départ, augmentation très graduelle; vérifier souvent la pression et le rythme cardiaque; à éviter si "
          "possible (Beers)",
     ih="contre-indiquée en cas d'atteinte hépatique",
@@ -233,12 +234,13 @@ FICHES = {
     ir="contre-indiquée en IR grave; prudence et ajustement si l'atteinte est moindre",
     prise="2 ou 3 fois par jour, toujours de la même façon par rapport aux repas (la nourriture modifie l'absorption)",
     ci="IMAO dans les 14 jours (y compris linézolide et bleu de méthylène IV); insuffisance hépatique ou rénale grave. Inhibiteurs du "
-       "CYP3A4 (kétoconazole, ritonavir, érythromycine, itraconazole) : réduire la dose. La monographie générique de 2026 porte la mise "
+       "CYP3A4 : concentrations multipliées par 6 avec l'érythromycine et par 19 avec l'itraconazole (Kivistö 1997); débuter à 2,5 mg une "
+       "ou deux fois par jour avec un inhibiteur puissant (kétoconazole, ritonavir, érythromycine, itraconazole). La monographie générique de 2026 porte la mise "
        "en garde encadrée des benzodiazépines (opioïdes, abus, sevrage)",
     surveillance="étourdissements, nausées, céphalées, nervosité; délai d'action de 2 à 4 semaines; inefficace au besoin; ne prévient pas "
                  "le sevrage d'une benzodiazépine",
     arret="diminuer graduellement (la monographie mentionne des symptômes de sevrage ou de rebond possibles)",
-    refs=["mono_buspirone", "katzman2014", "chessick2006"]),
+    refs=["mono_buspirone", "katzman2014", "chessick2006", "kivisto1997"]),
 "hydrox": dict(
     classe="antihistaminique H1 de 1re génération (pipérazine)",
     formes="capsules 10, 25, 50 mg (génériques); sirop 10 mg/5 ml (Atarax®)",
@@ -271,7 +273,7 @@ FICHES = {
     ih="IH légère : débuter à 50 mg, paliers de 50 mg; IH modérée à grave : grande prudence (aucune donnée)",
     ir="IR : prudence, données limitées",
     prise="une fois par jour en début de soirée, avec ou sans nourriture",
-    ci="inhibiteurs puissants du CYP3A4 (kétoconazole, clarithromycine, ritonavir) : réduire la dose; inducteurs (carbamazépine, "
+    ci="inhibiteurs puissants du CYP3A4 (kétoconazole, clarithromycine, ritonavir) : réduire la dose au sixième; inducteurs (carbamazépine, "
        "phénytoïne) : exposition réduite; autres agents qui allongent le QT",
     surveillance="sédation, hypotension orthostatique, gain de poids, glycémie à jeun, bilan lipidique et tour de taille (départ, 3 mois, "
                  "puis chaque année), symptômes extrapyramidaux; la plus faible dose, le moins longtemps possible",
@@ -349,7 +351,7 @@ FICHES = {
     surveillance="somnolence, troubles de la mémoire et de la coordination, chutes; dépendance et mésusage; rebond entre les doses",
     arret="diminuer d'au plus 0,5 mg tous les 3 jours; plus lentement après de fortes doses (0,5 mg toutes les 2 à 3 semaines à partir de "
           "6 mg/j, puis 0,25 mg toutes les 2 à 3 semaines sous 2 mg/j); ne jamais cesser brusquement (convulsions)",
-    refs=["mono_xanax", "katzman2014", "pottie2018"]),
+    refs=["mono_xanax", "katzman2014", "brunner2025"]),
 "broma": dict(
     classe="benzodiazépine à demi-vie intermédiaire",
     formes="comprimés 1,5, 3, 6 mg (génériques)",
@@ -362,11 +364,11 @@ FICHES = {
     ih="contre-indiqué en IH grave",
     ir="IR : prudence",
     prise="en doses fractionnées",
-    ci="myasthénie, IH grave, insuffisance respiratoire grave, apnée du sommeil, glaucome à angle fermé; fluvoxamine (exposition × 2,4) "
+    ci="myasthénie, IH grave, insuffisance respiratoire grave, apnée du sommeil, glaucome à angle fermé; fluvoxamine (exposition accrue) "
        "et cimétidine (clairance réduite de moitié); " + SNC,
     surveillance="somnolence, ataxie, chutes; dépendance",
     arret=BZD_ARRET,
-    refs=["mono_bromazepam", "katzman2014", "pottie2018"]),
+    refs=["mono_bromazepam", "katzman2014", "brunner2025"]),
 "clona": dict(
     classe="benzodiazépine à demi-vie longue",
     formes="comprimés 0,5 et 2 mg (Rivotril®); génériques de 0,25 à 2 mg",
@@ -382,8 +384,9 @@ FICHES = {
     ci="IH grave, insuffisance respiratoire grave, apnée du sommeil, myasthénie, glaucome à angle fermé; inhibiteurs du CYP3A4 "
        "(fluconazole, etc.) : hausse des concentrations; " + SNC,
     surveillance="somnolence, ataxie, troubles cognitifs, humeur dépressive; dépendance; hypersalivation",
-    arret=BZD_ARRET + "; demi-vie longue : sert parfois de relais pour sevrer une benzodiazépine à demi-vie courte",
-    refs=["mono_rivotril", "katzman2014", "goddard2001", "pottie2018"]),
+    arret=BZD_ARRET + "; demi-vie longue : relais possible pour sevrer une benzodiazépine à demi-vie courte, à éviter chez la personne "
+          "âgée (accumulation; Brunner 2025)",
+    refs=["mono_rivotril", "katzman2014", "goddard2001", "brunner2025"]),
 "diaz": dict(
     classe="benzodiazépine à demi-vie très longue (métabolite actif : desméthyldiazépam)",
     formes="comprimés 5 mg (Valium®); génériques 2, 5, 10 mg",
@@ -399,8 +402,9 @@ FICHES = {
     ci="insuffisance respiratoire grave, IH grave, apnée du sommeil, myasthénie, glaucome à angle fermé, enfant de moins de 6 mois; "
        "inhibiteurs du CYP3A4 ou du CYP2C19 : hausse des concentrations; " + SNC,
     surveillance="somnolence, ataxie, accumulation chez l'âgé; dépendance",
-    arret=BZD_ARRET + "; sert souvent de relais pour sevrer une benzodiazépine à demi-vie courte",
-    refs=["mono_valium", "katzman2014", "pottie2018"]),
+    arret=BZD_ARRET + "; relais possible pour sevrer une benzodiazépine à demi-vie courte, à éviter chez la personne âgée "
+          "(accumulation; Brunner 2025)",
+    refs=["mono_valium", "katzman2014", "brunner2025"]),
 "lora": dict(
     classe="benzodiazépine à demi-vie intermédiaire, sans métabolite actif (glucuronidation)",
     formes="comprimés 0,5, 1, 2 mg; comprimés sublinguaux 0,5, 1, 2 mg",
@@ -417,7 +421,7 @@ FICHES = {
        "concentrations)",
     surveillance="somnolence, amnésie, chutes; dépendance; première ordonnance d'au plus 1 semaine, sans renouvellement automatique",
     arret=BZD_ARRET,
-    refs=["mono_ativan", "katzman2014", "pottie2018"]),
+    refs=["mono_ativan", "katzman2014", "brunner2025"]),
 "oxaz": dict(
     classe="benzodiazépine à demi-vie courte, sans métabolite actif (glucuronidation)",
     formes="comprimés sécables 10, 15, 30 mg",
@@ -433,7 +437,7 @@ FICHES = {
     ci="nourrissons, antécédent de glaucome, myasthénie; " + SNC,
     surveillance="somnolence, étourdissements; dépendance",
     arret=BZD_ARRET,
-    refs=["mono_oxazepam", "pottie2018"]),
+    refs=["mono_oxazepam", "brunner2025"]),
 }
 
 # Tableau récapitulatif : (départ, paliers / délai, dose habituelle, maximum)

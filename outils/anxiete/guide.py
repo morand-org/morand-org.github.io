@@ -82,13 +82,17 @@ benzodiazépines; durée du traitement</td></tr>
 potentialisation par aripiprazole ou rispéridone; évaluation à 12 semaines</td></tr>
 <tr><td><b>VA/DoD 2023</b>, TSPT{r('vadod2023')}</td><td>ligne TSPT : paroxétine, sertraline, venlafaxine (forte recommandation);
 benzodiazépines (forte recommandation contre); prazosine pour les cauchemars</td></tr>
+<tr><td><b>WFSBP 2023</b>, troubles anxieux{r('wfsbp2023')}</td><td>confirmation des rangs de Katzman 2014 (aucune mise à jour canadienne
+depuis); quétiapine en 3e intention dans le TAG; place restreinte des benzodiazépines</td></tr>
+<tr><td><b>Ligne directrice conjointe sur la diminution des benzodiazépines</b> (Brunner 2025){r('brunner2025')}</td><td>rythme de
+diminution des benzodiazépines (fiches); lorazépam à privilégier pendant l'allaitement</td></tr>
 <tr><td><b>CANMAT 2024</b>, périnatalité{r('canmat2024')}</td><td>lignes grossesse et allaitement (TAG, TOC, TSPT)</td></tr>
 <tr><td><b>Monographies canadiennes</b> (lues en décembre 2026)</td><td>indications, doses, contre-indications (cotes XX), mises en garde
 encadrées des benzodiazépines et de la buspirone</td></tr>
-<tr><td>Méta-analyses et essais ciblés</td><td>TAG (Slee 2019, Chessick 2006, Guaiana 2010), propranolol (Steenen 2016), benzodiazépines
-dans le TSPT (Guina 2015), prazosine (Raskind 2018), potentialisation dans le TOC (Bloch 2006), surdose d'alprazolam (Isbister 2004),
+<tr><td>Méta-analyses et essais ciblés</td><td>TAG (Slee 2019, Kopcalic 2025, Chessick 2006, Guaiana 2010), propranolol (Steenen 2016,
+Archer 2025), benzodiazépines dans le TSPT (Guina 2015), prazosine (Raskind 2018, Reist 2021, Mendes 2025), TOC (Cohen 2026), potentialisation dans le TOC (Bloch 2006), surdose d'alprazolam (Isbister 2004),
 mésusage de la prégabaline (Evoy 2017, Gomes 2018), conduite automobile (Rapoport 2009), déprescription des benzodiazépines (Pottie
-2018), personne âgée (critères de Beers 2023), enfant et adolescent (Walter 2020, Walkup 2008)</td></tr>
+2018, Brunner 2025), hyponatrémie (Gheysens 2024), personne âgée (critères de Beers 2023), enfant et adolescent (Walter 2020, Walkup 2008)</td></tr>
 </tbody></table>
 
 <h2>1.4 Limites</h2>
@@ -162,11 +166,10 @@ TOC; recommandation forte de VA/DoD 2023 pour le TSPT). Ailleurs : avantage net 
 périnatalité, 1re intention selon CANMAT 2024.</td></tr>
 <tr><td><b class="av">O</b></td><td>trouble anxieux : <b>2e intention</b>; ailleurs : avantage probable ou données favorables plus
 limitées.</td></tr>
-<tr><td>(vide)</td><td>neutre, 3e intention, ou données insuffisantes pour trancher.</td></tr>
+<tr><td>(vide)</td><td>neutre, 3e intention, ou données insuffisantes pour trancher (en grossesse et en allaitement, des données insuffisantes valent un X : préférer un agent mieux documenté).</td></tr>
 <tr><td><b class="de">X</b></td><td>désavantage (effet indésirable, interaction ou donnée défavorable), ou « non recommandé » par les
 lignes directrices; prudence ou ajustement de dose requis.</td></tr>
-<tr><td><b class="de">XX</b></td><td>fortement désavantageux : <b>contre-indiqué</b> selon la monographie canadienne, ou recommandation
-forte contre (p. ex. benzodiazépines dans le TSPT).</td></tr>
+<tr><td><b class="de">XX</b></td><td><b>contre-indiqué</b> selon la monographie canadienne, recommandation forte contre d'une ligne directrice, ou risque grave et irréversible pour ce patient (p. ex. benzodiazépines dans le TSPT; clomipramine en cas de risque de surdose). Un désavantage, même marqué (gain de poids, sédation, interactions), est coté X.</td></tr>
 </tbody></table>
 
 <h2>2.5 Comment lire le tableau</h2>
@@ -241,8 +244,9 @@ semaines{r('katzman2014', 'goddard2001', 'pollack2003')}.</li>
 glucuroconjugués) sont préférés en insuffisance hépatique et chez la personne âgée lorsqu'une benzodiazépine est inévitable{r('isbister2004')}.</li>
 <li>Première ordonnance d'au plus une semaine, sans renouvellement automatique (monographies); prévoir dès le départ la durée et le plan
 d'arrêt.</li>
-<li><b>Arrêt</b> : diminuer d'environ 25 % toutes les 2 semaines, plus lentement en fin de sevrage; la TCC augmente les chances de
-réussite{r('pottie2018')}.</li>
+<li><b>Arrêt</b> : diminuer de 5 à 10 % toutes les 2 à 4 semaines, sans dépasser en général 25 % toutes les 2 semaines, plus lentement
+en fin de sevrage; éviter chez la personne âgée le relais par une benzodiazépine à demi-vie longue{r('brunner2025')}. La TCC augmente les
+chances de réussite{r('pottie2018')}.</li>
 </ul>
 
 <h2>5.4 Particularités de chaque trouble</h2>
@@ -277,7 +281,7 @@ petites) a été proposée, mais n'a pas été évaluée dans des ECR{r('canmat2
 <li><b>Enfant et adolescent</b> : TCC d'abord; si un médicament est requis, un ISRS (la sertraline associée à la TCC fait mieux que chacune
 seule); surveiller les idées suicidaires en début de traitement; benzodiazépines non recommandées{r('walter2020', 'walkup2008')}.</li>
 <li><b>Personne âgée</b> : éviter les benzodiazépines, l'hydroxyzine, la paroxétine et la clomipramine (effets anticholinergiques,
-chutes); surveiller la natrémie avec les ISRS et les IRSN{r('beers2023', 'depicker2014')}.</li>
+chutes); surveiller la natrémie avec les ISRS et les IRSN{r('beers2023', 'gheysens2024')}.</li>
 <li><b>Grossesse et allaitement</b> : escitalopram et sertraline en 1re intention dans le TAG; citalopram, escitalopram, fluvoxamine et
 sertraline dans le TOC; sertraline dans le TSPT. Paroxétine en 3e intention; données insuffisantes pour la buspirone et l'hydroxyzine
 (contre-indiquée au 1er trimestre selon sa monographie). Éviter l'usage quotidien des benzodiazépines, surtout en fin de grossesse

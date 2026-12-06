@@ -21,9 +21,6 @@ NOUVELLES = {
     "vadod2023": ("Schnurr", "Schnurr PP, Hamblen JL, Wolf J, et al. The management of posttraumatic stress disorder and acute stress disorder: "
                   "synopsis of the 2023 U.S. Department of Veterans Affairs and U.S. Department of Defense Clinical Practice Guideline. "
                   "Ann Intern Med 2024;177(3):363-374"),
-    "canmat_toc2025": ("Van Ameringen", "Van Ameringen M, Fineberg NA, Ravindran A, et al. Canadian Network for Mood and Anxiety Treatments "
-                       "(CANMAT) and International College of Obsessive-Compulsive Spectrum Disorders (ICOCS) 2025 international guidelines "
-                       "for the management of patients with obsessive-compulsive disorder. J Psychiatr Res 2026;199:404-488"),
     "walter2020": ("Walter", "Walter HJ, Bukstein OG, Abright AR, et al. Clinical practice guideline for the assessment and treatment of "
                    "children and adolescents with anxiety disorders. J Am Acad Child Adolesc Psychiatry 2020;59(10):1107-1124"),
     "pottie2018": ("Pottie", "Pottie K, Thompson W, Davies S, et al. Deprescribing benzodiazepine receptor agonists: evidence-based clinical "
@@ -58,6 +55,33 @@ NOUVELLES = {
                   "case-control study. Ann Intern Med 2018;169(10):732-734"),
     "walkup2008": ("Walkup", "Walkup JT, Albano AM, Piacentini J, et al. Cognitive behavioral therapy, sertraline, or a combination in "
                    "childhood anxiety. N Engl J Med 2008;359(26):2753-2766"),
+    # ------------------------------------------------------------ ajouts de décembre 2026 (revue externe des données)
+    "archer2025": ("Archer", "Archer C, Wiles N, Kessler D, Turner K, Caldwell DM. Beta-blockers for the treatment of anxiety disorders: a "
+                   "systematic review and meta-analysis. J Affect Disord 2025;368:90-99"),
+    "brunner2025": ("Brunner", "Brunner E, Chen CA, Klein T, et al. Joint clinical practice guideline on benzodiazepine tapering: "
+                    "considerations when risks outweigh benefits. J Gen Intern Med 2025;40(12):2814-2859"),
+    "dudukina2023": ("Dudukina", "Dudukina E, Szépligeti SK, Karlsson P, et al. Prenatal exposure to pregabalin, birth outcomes and "
+                     "neurodevelopment: a population-based cohort study in four Nordic countries. Drug Saf 2023;46(7):661-675"),
+    "jacobsen2016": ("Jacobsen", "Jacobsen PL, Mahableshwarkar AR, Palo WA, et al. Treatment-emergent sexual dysfunction in randomized "
+                     "trials of vortioxetine for major depressive disorder or generalized anxiety disorder: a pooled analysis. CNS Spectr "
+                     "2016;21(5):367-378"),
+    "kivisto1997": ("Kivistö", "Kivistö KT, Lamberg TS, Kantola T, Neuvonen PJ. Plasma buspirone concentrations are greatly increased by "
+                    "erythromycin and itraconazole. Clin Pharmacol Ther 1997;62(3):348-354"),
+    "kopcalic2025": ("Kopcalic", "Kopcalic K, Arcaro J, Pinto A, et al. Antidepressants versus placebo for generalised anxiety disorder "
+                     "(GAD). Cochrane Database Syst Rev 2025;1:CD012942"),
+    "krutsch2024": ("Krutsch", "Krutsch K, Campbell L, Baker T, Datta P. Alleviating anxiety while breastfeeding: evaluating buspirone "
+                    "transfer into human milk. Arch Womens Ment Health 2024;27(4):619-623"),
+    "mendes2025": ("Mendes", "Mendes TP, Pereira BG, Coutinho ESF, et al. Factors impacting prazosin efficacy for nightmares and insomnia "
+                   "in PTSD patients: a systematic review and meta-regression analysis. Prog Neuropsychopharmacol Biol Psychiatry "
+                   "2025;136:111253"),
+    "reist2021": ("Reist", "Reist C, Streja E, Tang CC, et al. Prazosin for treatment of post-traumatic stress disorder: a systematic "
+                  "review and meta-analysis. CNS Spectr 2021;26(4):338-344"),
+    "richardson2023": ("Richardson", "Richardson JL, Damkier P, Diav-Citrin O, et al. A critical appraisal of controlled studies "
+                       "investigating malformation risks following pregabalin use in early pregnancy. Br J Clin Pharmacol "
+                       "2023;89(2):630-640"),
+    "wfsbp2023": ("Bandelow", "Bandelow B, Allgulander C, Baldwin DS, et al. World Federation of Societies of Biological Psychiatry "
+                  "(WFSBP) guidelines for treatment of anxiety, obsessive-compulsive and posttraumatic stress disorders, version 3. "
+                  "Part I: anxiety disorders. World J Biol Psychiatry 2023;24(2):79-117"),
     # ------------------------------------------------------------ monographies canadiennes (lues en décembre 2026)
     "mono_lyrica": ("Monographie Lyrica", f"{M} — Lyrica (prégabaline). BGP Pharma ULC (Viatris); révision du 4 mars 2024"),
     "mono_buspirone": ("Monographie pms-Buspirone", f"{M} — pms-Buspirone (chlorhydrate de buspirone). Pharmascience Inc.; révision du "

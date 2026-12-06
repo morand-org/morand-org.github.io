@@ -56,13 +56,13 @@ sections, et les essais antérieurs au besoin.</p>
 <label class="crit"><span class="lib">Fibromyalgie ou autre douleur chronique diffuse primaire</span><input type="checkbox" name="c" value="fibro" role="switch"></label>
 </fieldset>
 <fieldset class="grp"><legend><span class="no">III.</span><span class="t">Co-analgésie (ajout à un traitement en cours)</span><span class="nb" aria-hidden="true"></span></legend>
-<label class="crit"><span class="lib">Déjà sous acétaminophène à dose optimale, soulagement insuffisant <span class="prec">(l&#x27;acétaminophène sort du classement)</span></span><input type="checkbox" name="c" value="co_acet" role="switch"></label>
-<label class="crit"><span class="lib">Déjà sous AINS oral, soulagement insuffisant <span class="prec">(écarte un 2e AINS)</span></span><input type="checkbox" name="c" value="co_ains" role="switch"></label>
-<label class="crit"><span class="lib">Déjà sous opioïde (épargne d&#x27;opioïdes recherchée) <span class="prec">(favorise l&#x27;épargne d&#x27;opioïdes)</span></span><input type="checkbox" name="c" value="co_opioide" role="switch"></label>
-<label class="crit"><span class="lib">Douleur neuropathique : réponse partielle à un premier agent (association) <span class="prec">(favorise une association)</span></span><input type="checkbox" name="c" value="co_neuro" role="switch"></label>
+<label class="crit"><span class="lib">Déjà sous acétaminophène à dose optimale, soulagement insuffisant <button type="button" class="info-i" aria-expanded="false" aria-label="Information : l&#x27;acétaminophène sort du classement">i</button><span class="prec" hidden>l&#x27;acétaminophène sort du classement</span></span><input type="checkbox" name="c" value="co_acet" role="switch"></label>
+<label class="crit"><span class="lib">Déjà sous AINS oral, soulagement insuffisant <button type="button" class="info-i" aria-expanded="false" aria-label="Information : écarte un 2e AINS">i</button><span class="prec" hidden>écarte un 2e AINS</span></span><input type="checkbox" name="c" value="co_ains" role="switch"></label>
+<label class="crit"><span class="lib">Déjà sous opioïde (épargne d&#x27;opioïdes recherchée) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise l&#x27;épargne d&#x27;opioïdes">i</button><span class="prec" hidden>favorise l&#x27;épargne d&#x27;opioïdes</span></span><input type="checkbox" name="c" value="co_opioide" role="switch"></label>
+<label class="crit"><span class="lib">Douleur neuropathique : réponse partielle à un premier agent (association) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise une association">i</button><span class="prec" hidden>favorise une association</span></span><input type="checkbox" name="c" value="co_neuro" role="switch"></label>
 </fieldset>
 <fieldset class="grp"><legend><span class="no">IV.</span><span class="t">Profil clinique et préférences</span><span class="nb" aria-hidden="true"></span></legend>
-<label class="crit"><span class="lib">Coût couvert par le régime public d&#x27;assurance médicaments (RAMQ) <span class="prec">(favorise les molécules couvertes)</span></span><input type="checkbox" name="c" value="ramq" role="switch"></label>
+<label class="crit"><span class="lib">Coût couvert par le régime public d&#x27;assurance médicaments (RAMQ) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise les molécules couvertes">i</button><span class="prec" hidden>favorise les molécules couvertes</span></span><input type="checkbox" name="c" value="ramq" role="switch"></label>
 <label class="crit"><span class="lib">Âge ≥ 65 ans (chutes, troubles cognitifs, fonction rénale)</span><input type="checkbox" name="c" value="plus65" role="switch"></label>
 <label class="crit"><span class="lib">Trouble lié à l&#x27;usage d&#x27;opioïdes ou d&#x27;une autre substance (actif)</span><input type="checkbox" name="c" value="tus" role="switch"></label>
 <label class="crit"><span class="lib">Doit rester vigilant (conduite automobile, machines, travail en hauteur)</span><input type="checkbox" name="c" value="vigilance" role="switch"></label>
@@ -80,7 +80,7 @@ sections, et les essais antérieurs au besoin.</p>
 <label class="crit"><span class="lib">Allongement du QT ou médicament qui l&#x27;allonge</span><input type="checkbox" name="c" value="qt" role="switch"></label>
 </fieldset>
 <fieldset class="grp"><legend><span class="no">VI.</span><span class="t">Comorbidité médicale</span><span class="nb" aria-hidden="true"></span></legend>
-<label class="crit"><span class="lib">Insuffisance rénale (DFGe &lt; 30 ml/min)</span><input type="checkbox" name="c" value="rein" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance rénale (DFGe &lt; 60 ml/min) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes de l&#x27;atteinte grave, sauf si 30 à 59 est précisé">i</button><span class="prec" hidden>cotes de l&#x27;atteinte grave, sauf si 30 à 59 est précisé</span></span><input type="checkbox" name="c" value="rein" role="switch"></label>
 <label class="crit"><span class="lib">Insuffisance hépatique ou cirrhose</span><input type="checkbox" name="c" value="foie" role="switch"></label>
 <label class="crit"><span class="lib">Antécédent d&#x27;ulcère peptique ou de saignement digestif</span><input type="checkbox" name="c" value="gi" role="switch"></label>
 <label class="crit"><span class="lib">Prend un anticoagulant ou un antiplaquettaire (y compris l&#x27;AAS)</span><input type="checkbox" name="c" value="anticoag" role="switch"></label>
@@ -116,14 +116,18 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 </main>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
 <footer class="pied">
-<h2>Méthode</h2>
-<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026 : <b>OO</b> +2, <b>O</b> +1, case vide 0, <b>X</b> −2.
-Une cote <b>XX</b> (fortement désavantageux, contre-indiqué selon la monographie canadienne, ou recommandation forte contre) écarte la
+<details class="methode">
+<summary><h2>Méthode</h2></summary>
+<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
+ou +3 pour un avantage majeur (1re intention qui traite aussi la comorbidité, avec une indication canadienne); <b>O</b> +1; case vide
+0; <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans contre-indication.
+Une cote <b>XX</b> (contre-indiqué selon la monographie canadienne, recommandation forte contre ou risque grave) écarte la
 molécule; elle est alors listée avec la raison. Pour un type de douleur, OO correspond à la 1re intention et O à la 2e intention selon la
 ligne directrice de référence (voir le guide). Le top 5 compare les non-opioïdes et les co-analgésiques cotés O ou OO pour <b>chacun</b>
 des types de douleur cochés; si aucun ne l'est, ceux qui sont favorables à au moins un type. À pointage égal, la molécule qui a le moins
 de X passe devant, puis celle qui a le plus de OO, puis celle qui est inscrite à la Liste de la RAMQ; les ex æquo restants partagent le
 même rang (dans l'ordre des colonnes du tableau). La jauge de chaque fiche compare son pointage à celui de la première.</p>
+<p><b>Précisions et importance (facultatif).</b> Une fois cochées, certaines caractéristiques offrent une précision (ex. DFGe inférieur à 30 ou de 30 à 59 ml/min; trouble lié aux substances actif ou en rémission; quel anticoagulant; glaucome maîtrisé ou non); « non précisé » garde la cote du tableau. Les options avancées rendent une caractéristique secondaire (points × ½), importante (× 1, par défaut) ou essentielle (× 2); une cote XX écarte la molécule quelle que soit l'importance. Chaque raison d'une fiche se déplie : niveau sur l'échelle fine, justification de la ligne du tableau et sources. Les valeurs fines et les précisions figurent dans le fichier des données transmis pour vérification.</p>
 <p><b>Co-analgésie.</b> Pour chaque type de douleur coché, l'outil rappelle les associations utiles. La section III décrit le traitement
 déjà en cours : « déjà sous acétaminophène » retire l'acétaminophène du classement (à poursuivre); « déjà sous AINS oral » écarte un 2e
 AINS, y compris topique; « déjà sous opioïde » favorise les non-opioïdes et défavorise les gabapentinoïdes et les sédatifs.
@@ -141,6 +145,7 @@ a systematic review and meta-analysis. Lancet Neurol 2025;24(5):413-428 · Qasee
 pharmacologic management of acute pain from non-low back, musculoskeletal injuries in adults. Ann Intern Med 2020;173(9):739-748 ·
 Qaseem A, Wilt TJ, McLean RM, Forciea MA. Noninvasive treatments for acute, subacute, and chronic low back pain. Ann Intern Med
 2017;166(7):514-530 · Autres références : voir le tableau.</p>
+</details>
 <p>Le traitement non pharmacologique (maintien des activités, exercice, physiothérapie, approches psychologiques) est au cœur du
 traitement de l'arthrose, de la lombalgie et de la fibromyalgie. Le classement reflète le profil du patient (type de douleur,
 comorbidités, interactions, couverture); les réponses antérieures, les préférences du patient et le jugement clinique priment. Les cases
@@ -151,6 +156,7 @@ cochées ne sont ni conservées ni transmises.</p>
 vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>
 <script src="/douleur/choix/donnees.js"></script>
+<script src="/antidepresseurs/choix/moteur.js"></script>
 <script src="/douleur/choix/choix.js"></script>
 </body>
 </html>
