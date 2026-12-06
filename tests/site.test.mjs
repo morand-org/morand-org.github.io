@@ -28,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/guides/aide-decision/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/guides/aide-decision/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -50,6 +50,7 @@ const donneesAD = () => JSON.parse(lire("antidepresseurs/choix/donnees.js").repl
 const donneesANX = () => JSON.parse(lire("anxiete/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.ANX = /, "").replace(/;\s*$/, ""));
 const donneesDOU = () => JSON.parse(lire("douleur/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.DOU = /, "").replace(/;\s*$/, ""));
 const donneesMIG = () => JSON.parse(lire("migraine/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.MIG = /, "").replace(/;\s*$/, ""));
+const donneesINS = () => JSON.parse(lire("insomnie/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.INS = /, "").replace(/;\s*$/, ""));
 
 /* 1. Chaque page s'ouvre, sans erreur de script, sans défilement horizontal, à trois largeurs. */
 async function pages(nav) {
@@ -927,6 +928,105 @@ async function douleur(nav) {
   await ctx.close();
 }
 
+/* Insomnie : médicaments favorables (O ou OO) à chaque type d'insomnie coché, classés comme pour la douleur (RAMQ en dernier départage);
+   médicaments hors indication à part, seulement si une caractéristique cochée les favorise (comorbidité qu'ils traitent aussi). */
+async function insomnie(nav) {
+  const D = donneesINS(), ligne = id => D.lignes.find(l => l.id === id), TYPES = D.types.map(t => t.id);
+  const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
+  const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
+  const ordre = D.molecules.map(m => m.id);
+  const attendu = ids => {
+    const ty = ids.filter(id => TYPES.includes(id));
+    const fond = D.molecules.filter(m => m.section === "principal").map(m => {
+      let pts = 0, nX = 0, nOO = 0, xx = false;
+      for (const id of ids) { const c = ligne(id).c[m.id] || {}; if (!c.cote) continue; if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
+      return { id: m.id, dci: m.dci, pts, nX, nOO, xx, ramq: m.ramq }; }).filter(r => !r.xx);
+    let r = fond.filter(x => ty.every(t => fav(t, x.id)));
+    if (!r.length) r = fond.filter(x => ty.some(t => fav(t, x.id)));
+    return r.sort((a, b) => b.pts - a.pts || a.nX - b.nX || b.nOO - a.nOO || b.ramq - a.ramq || ordre.indexOf(a.id) - ordre.indexOf(b.id));
+  };
+  const { ctx, p, erreurs } = await ouvrir(nav, "/insomnie/choix/", { largeur: 390 });
+  const etat = () => p.evaluate(() => ({
+    top: [...document.querySelectorAll("#sortie > .carte")].map(a => ({ dci: a.querySelector("h3").firstChild.textContent.trim(), pts: a.querySelector(".pts").textContent,
+      poso: a.querySelectorAll(".poso dt").length, pdf: a.querySelector("a.fiche").getAttribute("href"), ajust: a.querySelectorAll(".ajust li").length,
+      info: a.querySelector(".info").textContent, place: /Place dans le traitement : .{10}/.test(a.textContent) })),
+    cible: [...document.querySelectorAll(".section-r .carte")].map(a => ({ dci: a.querySelector("h3").firstChild.textContent.trim(), pts: a.querySelector(".pts").textContent })),
+    ecartees: [...document.querySelectorAll(".ecartees li b")].flatMap(b => b.textContent.split(", ")), vide: !!document.querySelector("#sortie .vide"),
+    rappels: [...document.querySelectorAll(".bilan-essais")].map(s => s.textContent).join(" "), texte: document.getElementById("sortie").textContent,
+    retenues: (document.querySelector(".retenues") || {}).textContent || "", deborde: document.documentElement.scrollWidth > innerWidth + 1 }));
+  const cocher = async ids => { await p.click("button[type=reset]"); await p.waitForTimeout(50); for (const id of ids) await p.check(`input[value="${id}"]`); await p.waitForTimeout(150); return etat(); };
+  const ec = (e, n) => (", " + e.ecartees.join(", ") + ",").includes(", " + n + ",");   // « Diphenhydramine, doxylamine » contient une virgule
+  const Z = ["Zopiclone", "Eszopiclone", "Zolpidem"], BZD = ["Témazépam", "Lorazépam", "Oxazépam"], HORS = ["Trazodone", "Mirtazapine", "Quétiapine", "Gabapentine"];
+  let e = await etat();
+  verifier("Insomnie, outil : au départ, rien n'est classé", e.vide && e.top.length === 0, e);
+  e = await cocher(["plus65", "foie"]);
+  verifier("Insomnie, outil : sans type d'insomnie coché, rien n'est classé", e.vide && e.top.length === 0, e);
+  for (const ids of [["endormissement"], ["maintien", "plus65"], ["endormissement", "maintien", "long"], ["maintien", "ramq", "apnee"], ["circadien"], ["endormissement", "circadien", "chutes"]]) {
+    e = await cocher(ids);
+    const att = attendu(ids);
+    verifier(`Insomnie, outil (${ids.join(", ")}) : le top 5 suit les cotes du tableau, parmi les médicaments favorables à chaque type coché`,
+      e.top.length === Math.min(5, att.length) && e.top.map(x => x.dci).join() === att.slice(0, 5).map(x => x.dci).join(), { page: e.top.map(x => x.dci + " " + x.pts), attendu: att.slice(0, 5).map(x => x.dci + " " + x.pts) });
+    const xx = D.molecules.filter(m => m.section === "principal" && ids.some(id => coteDe(id, m.id) === "XX")).map(m => m.dci);
+    verifier(`Insomnie, outil (${ids.join(", ")}) : chaque molécule cotée XX est écartée`, xx.every(n => ec(e, n)) && !e.top.some(x => xx.includes(x.dci)), { xx, ecartees: e.ecartees });
+    verifier(`Insomnie, outil (${ids.join(", ")}) : chaque fiche a sa posologie, son statut RAMQ, sa place par type d'insomnie et dans le traitement, et le lien vers sa page du guide; TCC-I rappelée`,
+      e.top.every(x => x.poso === 4 && /guide-insomnie-2026\.pdf#page=\d+$/.test(x.pdf) && /choix|non retenu|non recommandé/.test(x.info) && /RAMQ : (non )?inscrit/.test(x.info) && x.place)
+      && /TCC-I/.test(e.rappels) && !e.deborde, e.top);
+  }
+  e = await cocher(["maintien"]);
+  verifier("Insomnie, outil : insomnie de maintien → lemborexant, daridorexant, doxépine et eszopiclone (OO) en tête; à cote égale, le témazépam (inscrit à la RAMQ) passe devant la zopiclone",
+    e.top.slice(0, 4).map(x => x.dci).join() === "Lemborexant,Daridorexant,Doxépine (faible dose),Eszopiclone" && e.top[4].dci === "Témazépam", e.top);
+  verifier("Insomnie, outil : sans comorbidité, aucun médicament hors indication n'est proposé (message explicatif)",
+    e.cible.length === 0 && /ne sont proposées que si une comorbidité/.test(e.texte) && !HORS.some(n => ec(e, n)), e);
+  e = await cocher(["maintien", "depression"]);
+  verifier("Insomnie, outil : dépression → mirtazapine (+3, indication canadienne) puis trazodone proposées à part, hors indication",
+    e.cible.map(x => x.dci).join() === "Mirtazapine,Trazodone" && e.cible[0].pts === "+3 points" && !e.top.some(x => HORS.includes(x.dci)), e.cible);
+  e = await cocher(["endormissement", "sjsr"]);
+  verifier("Insomnie, outil : jambes sans repos → gabapentine proposée à part; diphenhydramine non classée", e.cible.map(x => x.dci).join() === "Gabapentine" && !e.top.some(x => /Diphenhydramine/.test(x.dci)), e);
+  e = await cocher(["endormissement", "maintien", "long"]);
+  verifier("Insomnie, outil : traitement de plus de 4 semaines → lemborexant et daridorexant en tête, rappel des données à 12 mois",
+    e.top.slice(0, 2).map(x => x.dci).join() === "Lemborexant,Daridorexant" && /12 mois/.test(e.rappels), e.top);
+  e = await cocher(["circadien"]);
+  verifier("Insomnie, outil : retard de phase → mélatonine seule classée", e.top.map(x => x.dci).join() === "Mélatonine", e.top);
+  e = await cocher(["maintien", "plus65"]);
+  verifier("Insomnie, outil : 65 ans et plus → antihistaminiques écartés (Beers), ajustements affichés, rappel des critères de Beers",
+    ec(e, "Diphenhydramine, doxylamine") && e.top.every(x => x.ajust >= 1) && /Beers 2023/.test(e.rappels) && e.top[0].pts === "+4 points", e);
+  e = await cocher(["endormissement", "apnee"]);
+  verifier("Insomnie, précisions : apnée non précisée → hypnotiques Z et témazépam écartés", [...Z, "Témazépam"].every(n => ec(e, n)), e.ecartees);
+  await p.check('input[name="q-apnee"][value="traitee"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Insomnie, précisions : apnée légère ou traitée → hypnotiques Z gardés (pénalisés), témazépam toujours écarté",
+    !Z.some(n => ec(e, n)) && ec(e, "Témazépam") && e.top.some(x => Z.includes(x.dci)), e);
+  e = await cocher(["endormissement", "cyp3a4"]);
+  verifier("Insomnie, précisions : inhibiteur du CYP3A4 non précisé (puissant) → lemborexant et daridorexant écartés", ["Lemborexant", "Daridorexant"].every(n => ec(e, n)), e.ecartees);
+  await p.check('input[name="q-cyp3a4"][value="modere"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Insomnie, précisions : inhibiteur modéré → daridorexant gardé (25 mg), lemborexant écarté",
+    !ec(e, "Daridorexant") && ec(e, "Lemborexant") && e.top.some(x => x.dci === "Daridorexant" && x.ajust >= 1), e);
+  await p.check('input[name="q-cyp3a4"][value="faible"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Insomnie, précisions : inhibiteur faible → lemborexant gardé (−1, au plus 5 mg), classé derrière le daridorexant", !ec(e, "Lemborexant") && e.top[0].dci === "Daridorexant" && /Lemborexant — \+1 point/.test(e.texte), e.top);
+  e = await cocher(["maintien", "sevrage"]);
+  verifier("Insomnie, outil : sevrage souhaité → rappel de la diminution graduelle (Pottie 2018); hypnotiques Z et benzodiazépines reculent derrière les ADRO",
+    /Pottie 2018/.test(e.rappels) && e.top.slice(0, 2).map(x => x.dci).join() === "Lemborexant,Daridorexant", e.top);
+
+  const essai = async (mol, issue, { adequat = true, effets = [] } = {}) => {
+    await p.click("#ajouter-essai"); const b = p.locator(".essai").last();
+    await b.locator("select").selectOption(mol); await b.locator(`.e-issue input[value="${issue}"]`).check();
+    if (!adequat) await b.locator(".e-adequat").uncheck();
+    for (const x of effets) await b.locator(`.e-effet[value="${x}"]`).check();
+    await p.waitForTimeout(100);
+    return etat();
+  };
+  e = await cocher(["endormissement"]); e = await essai("zopi", "effets", { effets: ["lendemain"] });
+  verifier("Insomnie, essais antérieurs : somnolence le lendemain sous zopiclone → zopiclone écartée et ligne « pleine vigilance tôt le matin » appliquée",
+    ec(e, "Zopiclone") && /somnolence le lendemain\) \(d'après les essais\)/.test(e.retenues), e);
+  e = await cocher([]);
+  verifier("Insomnie, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await cocher(["endormissement"]); e = await essai("zolp", "bonne");
+  verifier("Insomnie, essais antérieurs : bonne réponse antérieure → +2 points", e.top[0].dci === "Zolpidem" && e.top[0].pts === "+4 points", e.top);
+  e = await essai("lembo", "inefficace", { adequat: false });
+  verifier("Insomnie, essais antérieurs : essai mal conduit (dose, durée ou moment) → pas un échec", !ec(e, "Lemborexant") && /non concluant/.test(e.texte), e);
+  verifier("Insomnie, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
 /* Migraine (outil de l'INESSS) : plan de traitement. Crise : AINS, acétaminophène, triptans et naproxène-sumatriptan classés selon les cotes
    (gépants seulement après l'échec de 2 triptans ou si tous les triptans sont écartés); prophylaxie de 1re ligne parmi les molécules favorables
    au type de migraine coché; 2e ligne après l'échec de 2 classes; produits de santé naturels à part; plan suggéré et interactions. */
@@ -1064,7 +1164,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "guides/aide-decision/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "insomnie/index.html", "insomnie/choix/index.html", "guides/aide-decision/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -1198,11 +1298,33 @@ function fichiers() {
     && MIG.typesProph.join() === "proph_epi,proph_chro" && MIG.combinaisons.length >= 8);
   verifier("Migraine : non inscrits à la RAMQ (selon l'INESSS) — frovatriptan, naproxène-sumatriptan, gépants de crise, mémantine, produits de santé naturels, érénumab, onabotulinumtoxinA",
     MIG.molecules.filter(m => !m.ramq).map(m => m.id).join() === "frova,sumanap,ubro,rime,mema,ribo,mg,coq10,melat,ere,onabot" && MIG.molecules.filter(m => !m.ramq).every(m => /non inscrit|n'incluent pas la migraine/.test(m.fiche.ramq)));
+  // Insomnie (adulte, médicaments) : tableau 2026 caché, guide PDF et outil, sur le même modèle; statut RAMQ et place dans le traitement.
+  const ins = lire("insomnie/index.html"), choixIns = lire("insomnie/choix/index.html"), INS = donneesINS();
+  verifier("Insomnie : tableau et outil cachés (non indexés, absents du plan du site, non liés de l'accueil, du MSK, du quiz ni des guides)",
+    [ins, choixIns].every(h => h.includes('<meta name="robots" content="noindex, nofollow">')) && !plan.some(u => u.startsWith("/insomnie/"))
+    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !/href="\/insomnie\//.test(lire(f))));
+  verifier("Insomnie : tableau signé Philippe Teboul M.D., décembre 2026, 15 molécules en quatre blocs et 30 lignes",
+    ins.includes('class="t-auteur">Philippe Teboul M.D.<') && ins.includes(">décembre 2026<") && ins.includes(">HORS INDICATION<") && ins.includes(">VENTE LIBRE<")
+    && (ins.match(/<th scope="col" class="m /g) || []).length === 15 && (ins.match(/<th scope="row" class="lib"/g) || []).length === 30);
+  const guideIns = path.join(RACINE, "insomnie/guide-insomnie-2026.pdf");
+  verifier("Insomnie : le guide PDF existe et est lié sous le tableau", ins.includes('href="/insomnie/guide-insomnie-2026.pdf"')
+    && fs.existsSync(guideIns) && fs.readFileSync(guideIns).subarray(0, 5).toString() === "%PDF-");
+  verifier("Insomnie : encadré « Méthode du tableau d'Eric Teboul M.D. » (lien vers son tableau de mai 2017), qui est aussi la première référence",
+    /<aside class="source"[^>]*>[\s\S]*?Méthode du tableau d'Eric Teboul M\.D\.[\s\S]*?href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"[\s\S]*?<\/aside>\s*<section class="refs"/.test(ins)
+    && /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017/.test(ins.slice(ins.indexOf('class="refs"'))) && (ins.match(/<li>/g) || []).length >= 35);
+  verifier("Insomnie, outil : lié depuis son tableau et la page « Aide à la décision »",
+    ins.includes('href="/insomnie/choix/"') && lire("guides/aide-decision/index.html").includes('href="/insomnie/choix/"') && choixIns.includes('href="/insomnie/"'));
+  verifier("Insomnie, outil : une case par ligne du tableau (30), 15 molécules avec posologie, statut RAMQ, place dans le traitement et page de leur fiche dans le guide",
+    INS.lignes.length === 30 && INS.lignes.every(l => choixIns.includes(`value="${l.id}"`)) && INS.molecules.length === 15
+    && INS.molecules.every(m => ["depart", "titration", "habituelle", "max", "ramq", "place"].every(k => m.fiche[k].length > 3) && m.page >= 15 && typeof m.ramq === "boolean")
+    && INS.types.map(t => t.id).join() === "endormissement,maintien,circadien" && INS.molecules.filter(m => m.section === "cible").map(m => m.id).join() === "trazo,mirta,quet,gaba");
+  verifier("Insomnie : non inscrits à la RAMQ — lemborexant, daridorexant (refus INESSS), doxépine à faible dose, hypnotiques Z, mélatonine et antihistaminiques; benzodiazépines et hors indication inscrits",
+    INS.molecules.filter(m => !m.ramq).map(m => m.id).join() === "lembo,dari,doxe,zopi,eszo,zolp,mela,antih" && INS.molecules.filter(m => !m.ramq).every(m => /non inscrit|vente libre/i.test(m.fiche.ramq)));
   verifier("Comparateurs : la section « Méthode » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
-    ["antidepresseurs", "anxiete", "douleur", "migraine"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
+    ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
-  verifier("Aide à la décision : quatre outils offerts (antidépresseurs, anxiété, douleur, migraine) et deux en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 4 && lire("guides/aide-decision/index.html").includes("En préparation <small>2 outils</small>"));
+  verifier("Aide à la décision : cinq outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie) et un en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 5 && lire("guides/aide-decision/index.html").includes("En préparation <small>1 outil</small>"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
@@ -1513,7 +1635,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, insomnie, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

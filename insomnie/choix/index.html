@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Traiter l'insomnie — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Outil d'aide à la décision : cochez le type d'insomnie, la durée prévue et les caractéristiques du patient adulte, et obtenez les 5 médicaments les mieux adaptés, les options hors indication selon la comorbidité et le statut RAMQ, avec la posologie et les mises en garde.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+</head>
+<body>
+<a class="saut" href="#profil">Aller aux caractéristiques du patient</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Traiter l'<em>insomnie</em></h1>
+<p class="chapeau">Adulte. Cochez le type d'insomnie, puis ce qui décrit le patient : le classement des médicaments se refait à chaque
+case, selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Teboul M.D. Statut RAMQ indiqué pour chaque molécule.</p>
+<p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
+<p class="liens-haut"><a href="/insomnie/">Tableau 2026</a><a href="/insomnie/guide-insomnie-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a></p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil">
+<div class="tete-col">
+<h2 id="titre-profil">Le patient</h2>
+<button type="reset" class="effacer">Tout décocher</button>
+</div>
+<p class="consigne">Cochez d'abord le type d'insomnie (section I) : seuls les médicaments favorables à chaque type coché entrent
+dans le top 5. Puis tout ce qui s'applique : 30 caractéristiques en 4 sections, et les essais antérieurs au besoin.</p>
+<fieldset class="grp"><legend><span class="no">I.</span><span class="t">Type d&#x27;insomnie et durée du traitement</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Difficulté à s&#x27;endormir (insomnie d&#x27;endormissement)</span><input type="checkbox" name="c" value="endormissement" role="switch"></label>
+<label class="crit"><span class="lib">Réveils nocturnes ou réveil précoce (insomnie de maintien)</span><input type="checkbox" name="c" value="maintien" role="switch"></label>
+<label class="crit"><span class="lib">Endormissement et réveil tardifs (syndrome de retard de phase du sommeil)</span><input type="checkbox" name="c" value="circadien" role="switch"></label>
+<label class="crit"><span class="lib">Traitement de courte durée prévu (4 semaines ou moins)</span><input type="checkbox" name="c" value="court" role="switch"></label>
+<label class="crit"><span class="lib">Traitement de plus de 4 semaines jugé nécessaire (insomnie chronique) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise les antagonistes de l&#x27;orexine">i</button><span class="prec" hidden>favorise les antagonistes de l&#x27;orexine</span></span><input type="checkbox" name="c" value="long" role="switch"></label>
+<label class="crit"><span class="lib">Prend un hypnotique Z ou une benzodiazépine depuis plus de 4 semaines (sevrage souhaité)</span><input type="checkbox" name="c" value="sevrage" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">II.</span><span class="t">Profil du patient et préférences</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Âge ≥ 65 ans</span><input type="checkbox" name="c" value="plus65" role="switch"></label>
+<label class="crit"><span class="lib">Risque de chute, fragilité ou trouble de l&#x27;équilibre</span><input type="checkbox" name="c" value="chutes" role="switch"></label>
+<label class="crit"><span class="lib">Conduit ou exige une pleine vigilance tôt le matin (somnolence le lendemain)</span><input type="checkbox" name="c" value="conduite" role="switch"></label>
+<label class="crit"><span class="lib">Consommation abusive d&#x27;alcool ou trouble lié à l&#x27;usage de substances (actuel ou passé)</span><input type="checkbox" name="c" value="substances" role="switch"></label>
+<label class="crit"><span class="lib">Pas d&#x27;assurance privée : préfère un médicament couvert par la RAMQ <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise les molécules couvertes">i</button><span class="prec" hidden>favorise les molécules couvertes</span></span><input type="checkbox" name="c" value="ramq" role="switch"></label>
+<label class="crit"><span class="lib">Doit éviter un gain de poids (obésité, diabète, syndrome métabolique)</span><input type="checkbox" name="c" value="poids" role="switch"></label>
+<label class="crit"><span class="lib">Grossesse ou projet de grossesse</span><input type="checkbox" name="c" value="grossesse" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">III.</span><span class="t">Comorbidités</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Dépression majeure associée</span><input type="checkbox" name="c" value="depression" role="switch"></label>
+<label class="crit"><span class="lib">Douleur chronique neuropathique ou fibromyalgie qui perturbe le sommeil</span><input type="checkbox" name="c" value="douleur" role="switch"></label>
+<label class="crit"><span class="lib">Syndrome des jambes sans repos (impatiences)</span><input type="checkbox" name="c" value="sjsr" role="switch"></label>
+<label class="crit"><span class="lib">Apnée obstructive du sommeil (non traitée) ou insuffisance respiratoire grave <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes de l&#x27;apnée importante non traitée, sauf précision">i</button><span class="prec" hidden>cotes de l&#x27;apnée importante non traitée, sauf précision</span></span><input type="checkbox" name="c" value="apnee" role="switch"></label>
+<label class="crit"><span class="lib">Narcolepsie</span><input type="checkbox" name="c" value="narcolepsie" role="switch"></label>
+<label class="crit"><span class="lib">Myasthénie grave</span><input type="checkbox" name="c" value="myasthenie" role="switch"></label>
+<label class="crit"><span class="lib">Antécédent de comportements complexes du sommeil (somnambulisme)</span><input type="checkbox" name="c" value="complexes" role="switch"></label>
+<label class="crit"><span class="lib">Trouble neurocognitif (démence)</span><input type="checkbox" name="c" value="tnc" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance hépatique <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes de l&#x27;atteinte grave, sauf si modérée est précisé">i</button><span class="prec" hidden>cotes de l&#x27;atteinte grave, sauf si modérée est précisé</span></span><input type="checkbox" name="c" value="foie" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance rénale (DFGe &lt; 30 ml/min)</span><input type="checkbox" name="c" value="rein" role="switch"></label>
+<label class="crit"><span class="lib">Glaucome à angle fermé non traité ou rétention urinaire grave</span><input type="checkbox" name="c" value="glaucome" role="switch"></label>
+<label class="crit"><span class="lib">QT long ou médicament qui allonge le QT</span><input type="checkbox" name="c" value="qt" role="switch"></label>
+<label class="crit"><span class="lib">Trouble psychotique ou bipolaire</span><input type="checkbox" name="c" value="psychose" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">IV.</span><span class="t">Interactions médicamenteuses</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Prend un inhibiteur du CYP3A4 (clarithromycine, kétoconazole, ritonavir, diltiazem, fluconazole…) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes d&#x27;un inhibiteur puissant, sauf précision">i</button><span class="prec" hidden>cotes d&#x27;un inhibiteur puissant, sauf précision</span></span><input type="checkbox" name="c" value="cyp3a4" role="switch"></label>
+<label class="crit"><span class="lib">Prend un inducteur du CYP3A4 (carbamazépine, phénytoïne, rifampicine, millepertuis)</span><input type="checkbox" name="c" value="inducteur" role="switch"></label>
+<label class="crit"><span class="lib">Prend un opioïde ou un autre dépresseur du SNC</span><input type="checkbox" name="c" value="opioides" role="switch"></label>
+<label class="crit"><span class="lib">Prend un IMAO (phénelzine, tranylcypromine, moclobémide)</span><input type="checkbox" name="c" value="imao" role="switch"></label>
+</fieldset>
+<fieldset class="grp essais" id="essais"><legend><span class="no">V.</span><span class="t">Essais antérieurs</span><span class="nb">facultatif</span></legend>
+<p class="aide">Pour chaque médicament déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
+Le classement en tient compte (voir la méthode au bas de la page).</p>
+<div id="liste-essais"></div>
+<button type="button" id="ajouter-essai" class="ajouter">+ Ajouter un essai antérieur</button>
+</fieldset>
+</form>
+<section id="resultats" class="resultats" aria-labelledby="titre-res">
+<div class="tete-col">
+<h2 id="titre-res">Le classement</h2>
+<span class="sur">Top 5</span>
+<a class="modifier" href="#profil">Modifier</a>
+</div>
+<p id="etat" class="cache" role="status" aria-live="polite"></p>
+<div id="sortie"><p class="vide">Cochez le type d'insomnie du patient (section I) pour obtenir le classement.</p></div>
+<noscript><p class="vide">Cet outil a besoin de JavaScript. Le <a href="/insomnie/">tableau 2026</a> reste consultable sans JavaScript.</p></noscript>
+</section>
+</main>
+<a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
+<footer class="pied">
+<details class="methode">
+<summary><h2>Méthode</h2></summary>
+<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
+ou +3 pour un avantage majeur (traite aussi la comorbidité, avec une indication canadienne pour celle-ci); <b>O</b> +1; case vide 0;
+<b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans contre-indication (p. ex.
+hypnotique Z ou benzodiazépine après 65 ans). Une cote <b>XX</b> (contre-indiqué selon la monographie canadienne, recommandation forte
+contre ou risque grave) écarte la molécule; elle est alors listée avec la raison. Pour un type d'insomnie, OO correspond à une efficacité
+démontrée sur ce symptôme avec un usage recommandé, O à une option de 2e choix (voir le guide). Le top 5 compare les médicaments indiqués,
+les benzodiazépines et les produits en vente libre cotés O ou OO pour <b>chacun</b> des types cochés; si aucun ne l'est, ceux qui sont
+favorables à au moins un type. À pointage égal, la molécule qui a le moins de X passe devant, puis celle qui a le plus de OO, puis celle
+qui est inscrite à la Liste de la RAMQ; les ex æquo restants partagent le même rang (dans l'ordre des colonnes du tableau). La jauge de
+chaque fiche compare son pointage à celui de la première.</p>
+<p><b>Précisions et importance (facultatif).</b> Une fois cochées, certaines caractéristiques offrent une précision (apnée importante non traitée ou traitée; insuffisance hépatique grave ou modérée; inhibiteur puissant, modéré ou faible du CYP3A4); « non précisé » garde la cote du tableau. Les options avancées rendent une caractéristique secondaire (points × ½), importante (× 1, par défaut) ou essentielle (× 2); une cote XX écarte la molécule quelle que soit l'importance. Chaque raison d'une fiche se déplie : niveau sur l'échelle fine, justification de la ligne du tableau et sources. Les valeurs fines et les précisions figurent dans le fichier des données transmis pour vérification.</p>
+<p><b>Hors indication.</b> Trazodone, mirtazapine, quétiapine et gabapentine n'ont pas d'indication canadienne pour l'insomnie et
+leurs données y sont faibles : elles ne sont proposées, à part, que si une caractéristique cochée les favorise (dépression, douleur
+neuropathique ou fibromyalgie, jambes sans repos, trouble psychotique, trouble lié aux substances, trouble neurocognitif).
+<b>RAMQ</b> : chaque fiche précise la couverture; cocher « préfère un médicament couvert par la RAMQ » donne −1 aux molécules non
+inscrites (seules les benzodiazépines et les médicaments hors indication sont inscrits).</p>
+<p><b>Essais antérieurs (facultatif).</b> Une molécule inefficace à dose et durée adéquates ou mal tolérée est écartée; une bonne réponse
+antérieure lui donne +2. Un essai trop court, à dose insuffisante ou pris au mauvais moment ne compte pas comme un échec. Chaque effet
+indésirable rapporté applique la ligne correspondante du tableau, comme si elle était cochée (ex. somnolence le lendemain → « conduit ou
+exige une pleine vigilance tôt le matin »; comportement complexe du sommeil → « antécédent de comportements complexes du sommeil »).</p>
+<p class="sources">Riemann D, Espie CA, Altena E, et al. The European Insomnia Guideline: an update on the diagnosis and treatment of
+insomnia 2023. J Sleep Res 2023;32(6):e14035 · Sateia MJ, Buysse DJ, Krystal AD, et al. Clinical practice guideline for the
+pharmacologic treatment of chronic insomnia in adults. J Clin Sleep Med 2017;13(2):307-349 · Dang-Vu T. L'insomnie : qui traiter,
+pourquoi et comment ? Le Médecin du Québec 2024;59(9):29-33 · Pottie K, Thompson W, Davies S, et al. Deprescribing benzodiazepine
+receptor agonists. Can Fam Physician 2018;64(5):339-351 · Autres références : voir le tableau.</p>
+</details>
+<p>La thérapie cognitivo-comportementale de l'insomnie (TCC-I), en personne, en groupe ou en ligne, est le traitement de 1re intention
+de l'insomnie chronique; rechercher et traiter d'abord une cause (douleur, dépression, apnée du sommeil, substances). Le classement
+reflète le profil du patient (type d'insomnie, durée, comorbidités, interactions, couverture); les réponses antérieures, les préférences
+du patient et le jugement clinique priment. Les cases cochées ne sont ni conservées ni transmises.</p>
+<p class="liens"><a href="/insomnie/">Tableau 2026 et références</a> · <a href="/insomnie/guide-insomnie-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a> ·
+<a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
+vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
+</footer>
+<script src="/insomnie/choix/donnees.js"></script>
+<script src="/antidepresseurs/choix/moteur.js"></script>
+<script src="/insomnie/choix/choix.js"></script>
+</body>
+</html>
