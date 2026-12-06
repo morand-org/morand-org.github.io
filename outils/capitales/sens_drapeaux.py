@@ -135,7 +135,7 @@ D = {
 "Moldavie": "Un tricolore proche de celui de la Roumanie (une histoire commune), avec l'aigle portant la tête d'aurochs, emblème moldave.",
 "Monaco": "Rouge et blanc, couleurs de la famille Grimaldi, qui règne depuis 1297; presque le drapeau de l'Indonésie.",
 "Monténégro": "L'aigle à deux têtes d'or, héritage byzantin, portant un lion, sur fond rouge bordé d'or.",
-"Norvège": "Une croix scandinave aux couleurs de la liberté (rouge, blanc et bleu), qui semble réunir les drapeaux du Danemark et de la Suède.",
+"Norvège": "La croix du drapeau danois, celui de la Norvège jusqu'en 1814; rouge, blanc et bleu, couleurs des nations libres (France, États-Unis).",
 "Pays-Bas": "Issu du drapeau du prince d'Orange (orange, blanc, bleu); l'orange est devenu rouge, mais reste la couleur royale.",
 "Pologne": "Blanc et rouge, couleurs des armoiries nationales : un aigle blanc sur fond rouge.",
 "Portugal": "Vert pour l'espoir, rouge pour le sang des héros; la sphère armillaire rappelle les grandes découvertes maritimes.",
