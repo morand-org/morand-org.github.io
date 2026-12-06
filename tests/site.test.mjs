@@ -28,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/guides/aide-decision/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/guides/aide-decision/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -49,6 +49,7 @@ const deborde = p => p.evaluate(() => document.documentElement.scrollWidth > inn
 const donneesAD = () => JSON.parse(lire("antidepresseurs/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.AD = /, "").replace(/;\s*$/, ""));
 const donneesANX = () => JSON.parse(lire("anxiete/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.ANX = /, "").replace(/;\s*$/, ""));
 const donneesDOU = () => JSON.parse(lire("douleur/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.DOU = /, "").replace(/;\s*$/, ""));
+const donneesMIG = () => JSON.parse(lire("migraine/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.MIG = /, "").replace(/;\s*$/, ""));
 
 /* 1. Chaque page s'ouvre, sans erreur de script, sans défilement horizontal, à trois largeurs. */
 async function pages(nav) {
@@ -884,6 +885,114 @@ async function douleur(nav) {
   await ctx.close();
 }
 
+/* Migraine (outil de l'INESSS) : plan de traitement. Crise : AINS, acétaminophène, triptans et naproxène-sumatriptan classés selon les cotes
+   (gépants seulement après l'échec de 2 triptans ou si tous les triptans sont écartés); prophylaxie de 1re ligne parmi les molécules favorables
+   au type de migraine coché; 2e ligne après l'échec de 2 classes; produits de santé naturels à part; plan suggéré et interactions. */
+async function migraine(nav) {
+  const D = donneesMIG(), ligne = id => D.lignes.find(l => l.id === id), ordre = D.molecules.map(m => m.id);
+  const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
+  const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
+  const TRIP = D.molecules.filter(m => m.famille === "triptan").map(m => m.id);
+  const classer = (ids, filtre) => D.molecules.filter(filtre).map(m => {
+    let pts = 0, nX = 0, nOO = 0, xx = false;
+    for (const id of ids) { const c = ligne(id).c[m.id] || {}; if (!c.cote) continue; if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
+    return { id: m.id, dci: m.dci, pts, nX, nOO, xx, ramq: m.ramq, m }; }).filter(r => !r.xx)
+    .sort((a, b) => b.pts - a.pts || a.nX - b.nX || b.nOO - a.nOO || b.ramq - a.ramq || ordre.indexOf(a.id) - ordre.indexOf(b.id));
+  const attendu = ids => {
+    const types = D.typesProph.filter(t => ids.includes(t));
+    const tripOk = classer(ids, m => TRIP.includes(m.id)).length > 0, option3 = ids.includes("echec_2trip") || !tripOk;
+    return { crise: classer(ids, m => m.section === "crise" && (option3 || m.famille !== "gépant de crise")),
+      p1: types.length ? classer(ids, m => m.section === "proph" && types.some(t => fav(t, m.id))) : [] };
+  };
+  const { ctx, p, erreurs } = await ouvrir(nav, "/migraine/choix/", { largeur: 390 });
+  const etat = () => p.evaluate(() => {
+    const sec = t => [...document.querySelectorAll("#sortie > .section-r")].find(s => s.querySelector("h3").textContent.startsWith(t));
+    const cartes = s => (s ? [...s.querySelectorAll(":scope > .carte")] : []).map(a => ({ dci: a.querySelector("h3").firstChild.textContent.trim(), pts: a.querySelector(".pts").textContent,
+      poso: a.querySelectorAll(".poso dt").length, pdf: a.querySelector("a.fiche").getAttribute("href"), ajust: a.querySelectorAll(".ajust li").length, info: a.querySelector(".info").textContent }));
+    const pl = document.querySelector("#sortie .plan");
+    return { crise: cartes(sec("Traitement de la crise")), p1: cartes(sec("Rx d'entretien : 1re ligne")), p2: cartes(sec("2e ligne")), psn: cartes(sec("Produits de santé naturels")),
+      antiem: cartes(sec("Antiémétique")), introCrise: ((sec("Traitement de la crise") || document.createElement("p")).querySelector(".intro-r") || {}).textContent || "",
+      plan: pl ? [...pl.querySelectorAll(":scope > ol > li")].map(li => li.textContent) : [], inter: pl ? [...pl.querySelectorAll(".inter li")].map(li => li.textContent) : [],
+      texte: document.getElementById("sortie").textContent,
+      ecartees: [...document.querySelectorAll(".ecartees li b")].flatMap(b => b.textContent.split(", ")), vide: !!document.querySelector("#sortie > .vide"),
+      essais: [...document.querySelectorAll(".bilan-essais")].map(s => s.textContent).join(" "),
+      retenues: (document.querySelector(".retenues") || {}).textContent || "", deborde: document.documentElement.scrollWidth > innerWidth + 1 }; });
+  const cocher = async ids => { await p.click("button[type=reset]"); await p.waitForTimeout(50); for (const id of ids) await p.check(`input[name="c"][value="${id}"]`); await p.waitForTimeout(150); return etat(); };
+  const GEPANTS = ["Ubrogépant", "Rimégépant"];
+  let e = await etat();
+  verifier("Migraine, outil : au départ, rien n'est classé", e.vide && e.crise.length === 0 && e.plan.length === 0, e);
+  for (const ids of [["legere"], ["severe", "proph_epi", "hta"], ["severe", "nausees", "proph_chro", "depression"], ["echec_ains", "proph_epi", "plus65", "asthme"], ["rapide", "longue", "proph_epi", "proph_chro", "obesite", "ramq"], ["echec_2trip", "cv", "proph_epi"]]) {
+    e = await cocher(ids);
+    const att = attendu(ids);
+    verifier(`Migraine, outil (${ids.join(", ")}) : le top 3 de la crise suit les cotes du tableau (gépants seulement à l'option 3 de l'INESSS)`,
+      e.crise.map(x => x.dci).join() === att.crise.slice(0, 3).map(x => x.dci).join(), { page: e.crise.map(x => x.dci + " " + x.pts), attendu: att.crise.slice(0, 3).map(x => x.dci + " " + x.pts) });
+    verifier(`Migraine, outil (${ids.join(", ")}) : le top 3 de la prophylaxie de 1re ligne suit les cotes, parmi les molécules favorables au type de migraine coché`,
+      e.p1.map(x => x.dci).join() === att.p1.slice(0, 3).map(x => x.dci).join(), { page: e.p1.map(x => x.dci + " " + x.pts), attendu: att.p1.slice(0, 3).map(x => x.dci + " " + x.pts) });
+    const xx = D.molecules.filter(m => ids.some(id => coteDe(id, m.id) === "XX")).map(m => m.dci);
+    verifier(`Migraine, outil (${ids.join(", ")}) : chaque molécule cotée XX est écartée`,
+      xx.every(n => e.ecartees.includes(n)) && ![...e.crise, ...e.p1, ...e.p2, ...e.psn].some(x => xx.includes(x.dci)), { xx, ecartees: e.ecartees });
+    const toutes = [...e.crise, ...e.p1, ...e.p2, ...e.psn, ...e.antiem];
+    verifier(`Migraine, outil (${ids.join(", ")}) : plan suggéré (crise en tête, Rx d'entretien si prophylaxie); chaque fiche a sa posologie, son statut RAMQ et le lien vers sa page du guide`,
+      e.plan[0].startsWith("Crise : " + att.crise[0].dci) && (!att.p1.length || e.plan.some(t => t.startsWith("Rx d'entretien : " + att.p1[0].dci)))
+      && toutes.every(x => x.poso === 4 && /guide-migraine-2026\.pdf#page=\d+$/.test(x.pdf) && /RAMQ : (non )?inscrit/.test(x.info)) && !e.deborde, { plan: e.plan, cartes: toutes.length });
+  }
+  e = await cocher(["severe"]);
+  verifier("Migraine, outil : crises sévères → triptan en tête (INESSS), naproxène ajouté au plan, gépants hors classement (option 3)",
+    e.plan[0].startsWith("Crise : Sumatriptan") && /\+ naproxène/.test(e.plan[0]) && !e.crise.some(x => GEPANTS.includes(x.dci)) && /Gépants \(ubrogépant, rimégépant\) : option 3/.test(e.texte), e.plan);
+  e = await cocher(["legere", "nausees"]);
+  verifier("Migraine, outil : nausées → antiémétique en appoint (fiche à part et ajouté au plan)", e.antiem.length === 1 && /si nausées/.test(e.plan[0]), { plan: e.plan, antiem: e.antiem });
+  e = await cocher(["severe", "proph_epi", "depression"]);
+  verifier("Migraine, outil : dépression → antidépresseurs en tête (venlafaxine +3 à égalité de points avec l'amitriptyline, plus probante en migraine), flunarizine écartée; antidépresseur + triptan signalé dans le plan",
+    e.p1.map(x => x.dci).sort().join() === "Amitriptyline,Nortriptyline,Venlafaxine XR" && e.p1.every(x => x.pts === e.p1[0].pts) && e.ecartees.includes("Flunarizine")
+    && e.inter.some(t => /^Antidépresseur \+ triptan : le syndrome sérotoninergique/.test(t)), { p1: e.p1, inter: e.inter });
+  e = await cocher(["severe", "proph_epi", "insomnie"]);
+  verifier("Migraine, outil : prophylaxie → 2 produits de santé naturels au plan (riboflavine, magnésium ou coenzyme Q10), mélatonine ajoutée en cas d'insomnie; tous non inscrits RAMQ",
+    e.plan.some(t => /^Produits de santé naturels : mélatonine .*\+ /.test(t)) && e.psn.length === 2 && e.psn.every(x => /RAMQ : non inscrit/.test(x.info)), { plan: e.plan, psn: e.psn });
+  e = await cocher(["naturel"]);
+  verifier("Migraine, outil : préférence pour les produits naturels, sans prophylaxie cochée → produits de santé naturels proposés seuls (sans Rx d'entretien)",
+    e.plan.some(t => t.startsWith("Produits de santé naturels :")) && !e.plan.some(t => t.startsWith("Rx d'entretien")) && e.psn.length === 2, e.plan);
+  e = await cocher(["severe", "proph_chro"]);
+  verifier("Migraine, outil : migraine chronique → molécules sans données listées à part; la 2e ligne (anticorps, atogépant, onabotulinumtoxinA) attend l'échec de 2 classes",
+    /Peu ou pas de données en migraine chronique/.test(e.texte) && e.p2.length === 0 && /2e ligne, après l'échec de 2 prophylaxies de classes différentes/.test(e.texte) && /OnabotulinumtoxinA/i.test(e.texte), e.p1);
+  e = await cocher(["legere", "surconso"]);
+  verifier("Migraine, outil : surconsommation de traitement de crise sans type coché → prophylaxie indiquée, rappel de la céphalée médicamenteuse",
+    /une prophylaxie est indiquée/.test(e.texte) && /céphalée médicamenteuse/.test(e.texte), e.texte.slice(0, 400));
+  e = await cocher(["legere", "asthme"]);
+  await p.check('input[name="q-asthme"][value="aas"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Migraine, précisions : asthme déclenché par l'AAS ou un AINS → tous les AINS et le naproxène-sumatriptan écartés",
+    ["Ibuprofène", "Naproxène", "Diclofénac potassique", "Naproxène-sumatriptan"].every(n => e.ecartees.includes(n)) && !e.crise.some(x => /^(Ibuprofène|Naproxène|Diclofénac)/.test(x.dci)), e.ecartees);
+  e = await cocher(["severe", "echec_triptan"]);
+  await p.check('input[name="q-echec_triptan"][value="suma"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Migraine, précisions : triptan inefficace précisé (sumatriptan) → écarté; restent un autre triptan et l'association triptan-AINS (INESSS)",
+    e.ecartees.includes("Sumatriptan") && !e.crise.some(x => x.dci === "Sumatriptan") && e.crise.some(x => x.dci === "Naproxène-sumatriptan") && e.crise.some(x => x.dci === "Rizatriptan"), { crise: e.crise.map(x => x.dci), ecartees: e.ecartees });
+  e = await cocher(["severe", "cyp3a4"]);
+  verifier("Migraine, outil : inhibiteur puissant du CYP3A4 → élétriptan écarté (monographie)", e.ecartees.includes("Élétriptan"), e.ecartees);
+
+  const essai = async (mol, issue, { adequat = true, effets = [] } = {}) => {
+    await p.click("#ajouter-essai"); const b = p.locator(".essai").last();
+    await b.locator("select").selectOption(mol); await b.locator(`.e-issue input[value="${issue}"]`).check();
+    if (!adequat) await b.locator(".e-adequat").uncheck();
+    for (const x of effets) await b.locator(`.e-effet[value="${x}"]`).check();
+    await p.waitForTimeout(100);
+    return etat();
+  };
+  e = await cocher(["severe"]); e = await essai("suma", "inefficace"); e = await essai("riza", "inefficace");
+  verifier("Migraine, essais antérieurs : échec de 2 triptans → ligne « échec de 2 triptans » appliquée, les deux écartés, gépants dans le classement (option 3)",
+    /\(d'après les essais\)/.test(e.retenues) && ["Sumatriptan", "Rizatriptan"].every(n => e.ecartees.includes(n)) && /Option 3 de l'INESSS ouverte/.test(e.introCrise), { retenues: e.retenues, intro: e.introCrise });
+  e = await cocher(["proph_epi"]); e = await essai("propra", "inefficace"); e = await essai("topi", "effets", { effets: ["cognitif"] });
+  verifier("Migraine, essais antérieurs : échec d'un antihypertenseur et d'un anticonvulsivant → critère de 2e ligne appliqué (anticorps, atogépant classés); troubles cognitifs reportés",
+    e.p2.length > 0 && /échec ou intolérance : antihypertenseur et anticonvulsivant/.test(e.essais) && /troubles cognitifs ou du langage sous topiramate/.test(e.essais)
+    && e.plan.some(t => t.startsWith("Rx d'entretien : " + e.p2[0].dci)), { p2: e.p2.map(x => x.dci), essais: e.essais, plan: e.plan });
+  e = await cocher([]);
+  verifier("Migraine, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await cocher(["legere"]); e = await essai("napro", "bonne");
+  verifier("Migraine, essais antérieurs : bonne réponse antérieure → +2 points", e.crise[0].dci === "Naproxène" && e.crise[0].pts === "+4 points", e.crise);
+  e = await essai("ibu", "inefficace", { adequat: false });
+  verifier("Migraine, essais antérieurs : essai mal conduit (dose ou moment de la prise) → pas un échec", !e.ecartees.includes("Ibuprofène") && /non concluant/.test(e.essais), e.essais);
+  verifier("Migraine, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
 async function sombre(nav) {
   for (const u of ["/", "/guides/", "/guides/ressources-communautaires/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/"]) {
     const { ctx, p } = await ouvrir(nav, u, { sombre: true });
@@ -913,7 +1022,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "guides/aide-decision/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "guides/aide-decision/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -1025,8 +1134,30 @@ function fichiers() {
     && DOU.types.length === 10 && DOU.types.every(t => DOU.coanalgesie[t.id]));
   verifier("Douleur : non inscrits à la RAMQ (selon l'INESSS) — diclofénac topique, tramadol, tapentadol, buprénorphine transdermique; les autres le sont",
     DOU.molecules.filter(m => !m.ramq).map(m => m.id).join() === "diclot,trama,tapen,bupre" && DOU.molecules.filter(m => !m.ramq).every(m => /non inscrit/.test(m.fiche.ramq)));
-  verifier("Aide à la décision : trois outils offerts (antidépresseurs, anxiété, douleur) et deux en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 3 && lire("guides/aide-decision/index.html").includes("En préparation <small>2 outils</small>"));
+  // Migraine (outil de l'INESSS) : deux tableaux (crise, prophylaxie), guide PDF et outil avec plan suggéré, sur le même modèle.
+  const mig = lire("migraine/index.html"), choixMig = lire("migraine/choix/index.html"), MIG = donneesMIG();
+  verifier("Migraine : tableaux et outil cachés (non indexés, absents du plan du site, non liés de l'accueil, du MSK, du quiz ni des guides)",
+    [mig, choixMig].every(h => h.includes('<meta name="robots" content="noindex, nofollow">')) && !plan.some(u => u.startsWith("/migraine/"))
+    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !/href="\/migraine\//.test(lire(f))));
+  verifier("Migraine : deux tableaux (crise et prophylaxie) signés Philippe Teboul M.D., décembre 2026, 41 molécules et 57 rangées (chaque tableau garde les lignes qui le concernent)",
+    (mig.match(/class="t-auteur">Philippe Teboul M\.D\. · décembre 2026</g) || []).length === 2 && (mig.match(/<table/g) || []).length === 2
+    && (mig.match(/<th scope="col" class="m /g) || []).length === 41 && (mig.match(/<th scope="row" class="lib"/g) || []).length === 57);
+  const guideMig = path.join(RACINE, "migraine/guide-migraine-2026.pdf");
+  verifier("Migraine : le guide PDF existe et est lié sous les tableaux", mig.includes('href="/migraine/guide-migraine-2026.pdf"')
+    && fs.existsSync(guideMig) && fs.readFileSync(guideMig).subarray(0, 5).toString() === "%PDF-");
+  verifier("Migraine : encadré « Méthode du tableau d'Eric Teboul M.D. » qui cite l'outil de l'INESSS; le tableau d'Eric Teboul est la première référence",
+    /<aside class="source"[^>]*>[\s\S]*?Méthode du tableau d'Eric Teboul M\.D\.[\s\S]*?INESSS[\s\S]*?href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"[\s\S]*?<\/aside>\s*<section class="refs"/.test(mig)
+    && /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017/.test(mig.slice(mig.indexOf('class="refs"'))) && (mig.match(/<li>/g) || []).length >= 60);
+  verifier("Migraine, outil : lié depuis ses tableaux et la page « Aide à la décision »",
+    mig.includes('href="/migraine/choix/"') && lire("guides/aide-decision/index.html").includes('href="/migraine/choix/"') && choixMig.includes('href="/migraine/"'));
+  verifier("Migraine, outil : une case par ligne (42), 41 molécules avec posologie, statut RAMQ, dose du plan et page de leur fiche dans le guide",
+    MIG.lignes.length === 42 && MIG.lignes.every(l => choixMig.includes(`value="${l.id}"`)) && MIG.molecules.length === 41
+    && MIG.molecules.every(m => ["depart", "titration", "habituelle", "max", "ramq", "association"].every(k => m.fiche[k].length > 3) && m.plan.length > 3 && m.page >= 20 && typeof m.ramq === "boolean")
+    && MIG.typesProph.join() === "proph_epi,proph_chro" && MIG.combinaisons.length >= 8);
+  verifier("Migraine : non inscrits à la RAMQ (selon l'INESSS) — frovatriptan, naproxène-sumatriptan, gépants de crise, mémantine, produits de santé naturels, érénumab, onabotulinumtoxinA",
+    MIG.molecules.filter(m => !m.ramq).map(m => m.id).join() === "frova,sumanap,ubro,rime,mema,ribo,mg,coq10,melat,ere,onabot" && MIG.molecules.filter(m => !m.ramq).every(m => /non inscrit|n'incluent pas la migraine/.test(m.fiche.ramq)));
+  verifier("Aide à la décision : quatre outils offerts (antidépresseurs, anxiété, douleur, migraine) et deux en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 4 && lire("guides/aide-decision/index.html").includes("En préparation <small>2 outils</small>"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
@@ -1331,7 +1462,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, anxiete, douleur, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, antidepresseurs, anxiete, douleur, migraine, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

@@ -265,3 +265,13 @@ details p b { color: var(--encre); }
   .resultats { position: static; max-height: none; overflow: visible; }
   .carte { break-inside: avoid; box-shadow: none; }
 }
+
+/* ---------------------------------------------------------------- plan suggéré (outil de la migraine) */
+.plan { margin: 0 0 18px; padding: 16px 18px 14px; border: 1px solid var(--or); border-radius: 18px; background: var(--carte); box-shadow: var(--ombre); }
+.plan > h3 { margin: 0 0 8px; font: 400 1.35rem/1.2 var(--serif); }
+.plan ol { margin: 0; padding-left: 20px; }
+.plan ol > li { margin: 0 0 10px; font-size: .95rem; }
+.plan .pl-t { font-weight: 600; }
+.plan .pl-s { display: block; margin-top: 2px; font-size: .84rem; color: var(--encre-2); }
+.plan .inter { margin: 4px 0 6px; padding-left: 18px; font-size: .86rem; }
+.plan .inter li { margin: 3px 0; }

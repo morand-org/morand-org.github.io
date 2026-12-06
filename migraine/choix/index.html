@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Traiter la migraine — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Outil d'aide à la décision fondé sur l'outil de l'INESSS : cochez le profil des crises, l'indication de prophylaxie et les caractéristiques du patient adulte, et obtenez un plan suggéré (traitement de la crise, Rx d'entretien, produits de santé naturels), le statut RAMQ, la posologie et les interactions.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+</head>
+<body>
+<a class="saut" href="#profil">Aller aux caractéristiques du patient</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Traiter la <em>migraine</em></h1>
+<p class="chapeau">Adulte. Cochez ce qui décrit les crises, l'indication de prophylaxie s'il y a lieu, puis ce qui décrit le patient :
+l'outil propose un plan (traitement de la crise, Rx d'entretien, produits de santé naturels) selon les cotes des tableaux 2026, fondés
+sur l'outil de l'INESSS (septembre 2025, révisé le 29 janvier 2026). Statut RAMQ indiqué pour chaque molécule.</p>
+<p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
+<p class="liens-haut"><a href="/migraine/">Tableaux 2026</a><a href="/migraine/guide-migraine-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a></p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil">
+<div class="tete-col">
+<h2 id="titre-profil">Le patient</h2>
+<button type="reset" class="effacer">Tout décocher</button>
+</div>
+<p class="consigne">Sections I et II : les crises (un traitement de crise est toujours proposé). Section III : cochez le type de migraine
+si un critère de prophylaxie est présent (4 jours ou plus de migraine par mois ne répondant pas au traitement de crise, impact
+important, traitement de crise inefficace ou pris souvent). Puis tout ce qui s'applique : 42 caractéristiques en 8 sections, et les
+essais antérieurs au besoin.</p>
+<fieldset class="grp"><legend><span class="no">I.</span><span class="t">Crises : sévérité et réponse antérieure</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Crises légères à modérées, sans traitement prescrit jusqu&#x27;ici <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise un AINS en premier">i</button><span class="prec" hidden>favorise un AINS en premier</span></span><input type="checkbox" name="c" value="legere" role="switch"></label>
+<label class="crit"><span class="lib">Crises sévères ou incapacitantes <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise un triptan, seul ou avec un AINS">i</button><span class="prec" hidden>favorise un triptan, seul ou avec un AINS</span></span><input type="checkbox" name="c" value="severe" role="switch"></label>
+<label class="crit"><span class="lib">AINS déjà essayé à dose adéquate et pris tôt, sans succès sur 3 crises</span><input type="checkbox" name="c" value="echec_ains" role="switch"></label>
+<label class="crit"><span class="lib">Réponse partielle ou échec à un premier triptan (pris tôt, à dose adéquate, sur 3 crises) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : précisez le triptan pour l&#x27;écarter">i</button><span class="prec" hidden>précisez le triptan pour l&#x27;écarter</span></span><input type="checkbox" name="c" value="echec_triptan" role="switch"></label>
+<label class="crit"><span class="lib">Échec à au moins 2 triptans et à l&#x27;association triptan-AINS, ou triptans mal tolérés <button type="button" class="info-i" aria-expanded="false" aria-label="Information : ouvre les gépants (option 3 de l&#x27;INESSS)">i</button><span class="prec" hidden>ouvre les gépants (option 3 de l&#x27;INESSS)</span></span><input type="checkbox" name="c" value="echec_2trip" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">II.</span><span class="t">Crises : profil</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Nausées ou vomissements importants pendant les crises <button type="button" class="info-i" aria-expanded="false" aria-label="Information : ajoute un antiémétique au plan">i</button><span class="prec" hidden>ajoute un antiémétique au plan</span></span><input type="checkbox" name="c" value="nausees" role="switch"></label>
+<label class="crit"><span class="lib">Crises d&#x27;apparition rapide ou présentes au réveil</span><input type="checkbox" name="c" value="rapide" role="switch"></label>
+<label class="crit"><span class="lib">Crises longues ou qui récidivent dans les 24 heures</span><input type="checkbox" name="c" value="longue" role="switch"></label>
+<label class="crit"><span class="lib">Reconnaît son prodrome (fatigue, bâillements, fringales, raideur de la nuque avant la céphalée)</span><input type="checkbox" name="c" value="prodrome" role="switch"></label>
+<label class="crit"><span class="lib">Migraine menstruelle (crises prévisibles autour des règles) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : schémas préventifs courts, hors INESSS">i</button><span class="prec" hidden>schémas préventifs courts, hors INESSS</span></span><input type="checkbox" name="c" value="menstruelle" role="switch"></label>
+<label class="crit"><span class="lib">Traitement de crise pris 10 jours ou plus par mois (risque de céphalée médicamenteuse) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise les gépants et une prophylaxie">i</button><span class="prec" hidden>favorise les gépants et une prophylaxie</span></span><input type="checkbox" name="c" value="surconso" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">III.</span><span class="t">Prophylaxie : indication et type de migraine</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Migraine épisodique (moins de 15 jours de céphalée par mois) avec un critère de prophylaxie <button type="button" class="info-i" aria-expanded="false" aria-label="Information : affiche la prophylaxie">i</button><span class="prec" hidden>affiche la prophylaxie</span></span><input type="checkbox" name="c" value="proph_epi" role="switch"></label>
+<label class="crit"><span class="lib">Migraine chronique (15 jours ou plus de céphalée par mois, plus de 3 mois) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : affiche la prophylaxie; données surtout pour le propranolol, le topiramate et la 2e ligne">i</button><span class="prec" hidden>affiche la prophylaxie; données surtout pour le propranolol, le topiramate et la 2e ligne</span></span><input type="checkbox" name="c" value="proph_chro" role="switch"></label>
+<label class="crit"><span class="lib">Échec, intolérance ou contre-indication à au moins 2 prophylaxies de classes différentes <button type="button" class="info-i" aria-expanded="false" aria-label="Information : ouvre la 2e ligne (critère RAMQ)">i</button><span class="prec" hidden>ouvre la 2e ligne (critère RAMQ)</span></span><input type="checkbox" name="c" value="echec2" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">IV.</span><span class="t">Préférences et situations</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Préfère une option naturelle ou est sensible aux effets indésirables</span><input type="checkbox" name="c" value="naturel" role="switch"></label>
+<label class="crit"><span class="lib">Coût couvert par le régime public d&#x27;assurance médicaments (RAMQ) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise les molécules couvertes">i</button><span class="prec" hidden>favorise les molécules couvertes</span></span><input type="checkbox" name="c" value="ramq" role="switch"></label>
+<label class="crit"><span class="lib">65 ans et plus</span><input type="checkbox" name="c" value="plus65" role="switch"></label>
+<label class="crit"><span class="lib">Peut devenir enceinte sans contraception très efficace, ou projet de grossesse</span><input type="checkbox" name="c" value="grossesse" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">V.</span><span class="t">Cœur, vaisseaux et métabolisme</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Hypertension artérielle maîtrisée</span><input type="checkbox" name="c" value="hta" role="switch"></label>
+<label class="crit"><span class="lib">Maladie cardio- ou cérébrovasculaire, ou hypertension non maîtrisée</span><input type="checkbox" name="c" value="cv" role="switch"></label>
+<label class="crit"><span class="lib">Phénomène de Raynaud</span><input type="checkbox" name="c" value="raynaud" role="switch"></label>
+<label class="crit"><span class="lib">Asthme (ou MPOC avec bronchospasme)</span><input type="checkbox" name="c" value="asthme" role="switch"></label>
+<label class="crit"><span class="lib">Bradycardie, bloc auriculoventriculaire ou maladie du sinus</span><input type="checkbox" name="c" value="brady" role="switch"></label>
+<label class="crit"><span class="lib">Diabète mal maîtrisé ou hypoglycémies fréquentes</span><input type="checkbox" name="c" value="diabete" role="switch"></label>
+<label class="crit"><span class="lib">Obésité, ou prise de poids à éviter</span><input type="checkbox" name="c" value="obesite" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">VI.</span><span class="t">Santé mentale, sommeil et neurologie</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Trouble dépressif</span><input type="checkbox" name="c" value="depression" role="switch"></label>
+<label class="crit"><span class="lib">Trouble anxieux</span><input type="checkbox" name="c" value="anxiete" role="switch"></label>
+<label class="crit"><span class="lib">Trouble bipolaire</span><input type="checkbox" name="c" value="bipolaire" role="switch"></label>
+<label class="crit"><span class="lib">Insomnie</span><input type="checkbox" name="c" value="insomnie" role="switch"></label>
+<label class="crit"><span class="lib">Douleur neuropathique ou fibromyalgie associée</span><input type="checkbox" name="c" value="douleur" role="switch"></label>
+<label class="crit"><span class="lib">Épilepsie</span><input type="checkbox" name="c" value="epilepsie" role="switch"></label>
+<label class="crit"><span class="lib">Trouble cognitif, ou travail exigeant sur le plan cognitif</span><input type="checkbox" name="c" value="cognition" role="switch"></label>
+<label class="crit"><span class="lib">Maladie de Parkinson ou symptômes extrapyramidaux</span><input type="checkbox" name="c" value="parkinson" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">VII.</span><span class="t">Autres comorbidités</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Constipation chronique ou importante</span><input type="checkbox" name="c" value="constipation" role="switch"></label>
+<label class="crit"><span class="lib">Glaucome à angle fermé ou rétention urinaire</span><input type="checkbox" name="c" value="glaucome" role="switch"></label>
+<label class="crit"><span class="lib">Antécédent de lithiase urinaire (calculs rénaux)</span><input type="checkbox" name="c" value="lithiase" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance rénale (DFGe &lt; 60 ml/min) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes de l&#x27;atteinte grave, sauf si 30 à 59 est précisé">i</button><span class="prec" hidden>cotes de l&#x27;atteinte grave, sauf si 30 à 59 est précisé</span></span><input type="checkbox" name="c" value="rein" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance hépatique grave (Child-Pugh C)</span><input type="checkbox" name="c" value="foie" role="switch"></label>
+<label class="crit"><span class="lib">Antécédent d&#x27;ulcère ou de saignement digestif, ou anticoagulant</span><input type="checkbox" name="c" value="digestif" role="switch"></label>
+<label class="crit"><span class="lib">QT long ou médicament qui allonge le QT</span><input type="checkbox" name="c" value="qt" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">VIII.</span><span class="t">Interactions médicamenteuses</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Prend un inhibiteur puissant du CYP3A4 (clarithromycine, itraconazole, kétoconazole, ritonavir)</span><input type="checkbox" name="c" value="cyp3a4" role="switch"></label>
+<label class="crit"><span class="lib">Prend un IMAO (phénelzine, tranylcypromine, moclobémide)</span><input type="checkbox" name="c" value="imao" role="switch"></label>
+</fieldset>
+<fieldset class="grp essais" id="essais"><legend><span class="no">IX.</span><span class="t">Essais antérieurs</span><span class="nb">facultatif</span></legend>
+<p class="aide">Pour chaque médicament déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
+Le classement en tient compte (voir la méthode au bas de la page).</p>
+<div id="liste-essais"></div>
+<button type="button" id="ajouter-essai" class="ajouter">+ Ajouter un essai antérieur</button>
+</fieldset>
+</form>
+<section id="resultats" class="resultats" aria-labelledby="titre-res">
+<div class="tete-col">
+<h2 id="titre-res">Le plan</h2>
+<span class="sur">Crise · entretien · PSN</span>
+<a class="modifier" href="#profil">Modifier</a>
+</div>
+<p id="etat" class="cache" role="status" aria-live="polite"></p>
+<div id="sortie"><p class="vide">Cochez ce qui décrit les crises du patient (section I ou II) pour obtenir le plan.</p></div>
+<noscript><p class="vide">Cet outil a besoin de JavaScript. Les <a href="/migraine/">tableaux 2026</a> restent consultables sans JavaScript.</p></noscript>
+</section>
+</main>
+<a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le plan ↓</span></a>
+<footer class="pied">
+<h2>Méthode</h2>
+<p>Chaque caractéristique cochée attribue des points selon la cote des tableaux 2026, nuancée par une échelle fine : <b>OO</b> +2,
+ou +3 pour un avantage majeur (option de 1re ligne qui traite aussi la comorbidité, avec une indication canadienne pour celle-ci);
+<b>O</b> +1; case vide 0; <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans
+contre-indication. Une cote <b>XX</b> (contre-indiqué selon la monographie canadienne ou l'INESSS, recommandation forte contre ou
+risque grave) écarte la molécule; elle est alors listée avec la raison. En prophylaxie, OO correspond à « devrait être considéré » et O à
+« pourrait être considéré » dans l'outil de l'INESSS.</p>
+<p><b>Traitement de la crise.</b> Top 3 parmi les AINS, l'acétaminophène, les triptans et l'association naproxène-sumatriptan. Les
+gépants (option 3 de l'INESSS) n'entrent dans le classement qu'après l'échec de 2 triptans et de l'association triptan-AINS, ou si tous
+les triptans sont écartés; sinon ils sont rappelés à part. Les antiémétiques s'ajoutent en présence de nausées; ils ne traitent pas la
+crise. <b>Prophylaxie</b> (si la migraine épisodique ou chronique est cochée) : top 3 des options de 1re ligne cotées O ou OO pour le type
+coché; la 2e ligne (anticorps, atogépant, onabotulinumtoxinA) n'est classée qu'après l'échec de 2 prophylaxies de classes différentes
+(critère de la RAMQ), cochée ou déduite des essais antérieurs. <b>Produits de santé naturels</b> : classés à part. À pointage égal, la
+molécule qui a le moins de X passe devant, puis celle qui a le plus de OO, puis celle qui est inscrite à la Liste de la RAMQ.</p>
+<p><b>Plan suggéré.</b> Il réunit le 1er traitement de crise (avec le naproxène si les crises sont sévères ou longues ou après un échec
+de triptan, et un antiémétique en présence de nausées), le 1er Rx d'entretien et les produits de santé naturels les mieux cotés, puis
+vérifie les interactions à l'intérieur du plan (p. ex. propranolol et rizatriptan). L'association d'une prophylaxie prescrite et de
+produits de santé naturels repose sur l'expérience clinique et sur leur bonne tolérance, pas sur des essais d'association.</p>
+<p><b>Précisions et importance (facultatif).</b> Une fois cochées, certaines caractéristiques offrent une précision (quel triptan a échoué;
+maladie établie, hypertension non maîtrisée ou facteurs de risque seulement; asthme déclenché par l'AAS; DFGe; quel anticoagulant);
+« non précisé » garde la cote du tableau. Les options avancées rendent une caractéristique secondaire (points × ½), importante (× 1, par
+défaut) ou essentielle (× 2). Chaque raison d'une fiche se déplie : niveau sur l'échelle fine, justification de la ligne du tableau et
+sources.</p>
+<p><b>Essais antérieurs (facultatif).</b> Une molécule inefficace à dose et durée adéquates ou mal tolérée est écartée; une bonne réponse
+antérieure lui donne +2. Un essai trop court ou à dose insuffisante ne compte pas comme un échec. Un AINS inefficace applique la ligne
+« AINS déjà essayé »; un triptan, la ligne « échec à un premier triptan », et deux triptans, la ligne « échec à au moins 2 triptans »;
+deux prophylaxies de classes différentes (dont un antihypertenseur, un antidépresseur ou un anticonvulsivant), la ligne « échec de 2
+prophylaxies ». Chaque effet indésirable rapporté applique la ligne correspondante du tableau (ex. constipation, humeur dépressive).</p>
+<p class="sources">Institut national d'excellence en santé et en services sociaux (INESSS). Traitement de la migraine chez l'adulte
+[outil clinique]. Septembre 2025 (révisé le 29 janvier 2026) · Medrea I, Cooper P, Langman M, et al. Updated Canadian Headache Society
+migraine prevention guideline with systematic review and meta-analysis. Can J Neurol Sci 2024 · Puledda F, Sacco S, Diener HC, et al.
+International Headache Society global practice recommendations for the acute pharmacological treatment of migraine. Cephalalgia
+2024;44(8) · Autres références : voir les tableaux.</p>
+<p>Le calendrier de la migraine, l'éducation et les saines habitudes de vie font partie du traitement. Grossesse et allaitement : hors
+du cadre de l'outil. Le classement reflète le profil du patient; les réponses antérieures, les préférences du patient et le jugement
+clinique priment. Les cases cochées ne sont ni conservées ni transmises.</p>
+<p class="liens"><a href="/migraine/">Tableaux 2026 et références</a> · <a href="/migraine/guide-migraine-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a> ·
+<a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni l'outil de
+l'INESSS, ni les monographies; vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
+</footer>
+<script src="/migraine/choix/donnees.js"></script>
+<script src="/antidepresseurs/choix/moteur.js"></script>
+<script src="/migraine/choix/choix.js"></script>
+</body>
+</html>
