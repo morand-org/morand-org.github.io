@@ -33,7 +33,11 @@ TITRES = {
     "anxiete": "Individualiser le traitement d'un trouble anxieux sans dépression majeure (adulte), version 2026",
     "douleur": "Individualiser le traitement de la douleur aiguë ou chronique non cancéreuse (adulte), version 2026",
     "migraine": "Plan de traitement de la migraine chez l'adulte (crise et prophylaxie), d'après l'outil clinique de l'INESSS, version 2026",
+    "insomnie": "Traiter l'insomnie chez l'adulte (médicaments), version 2026",
+    "contraception": "Individualiser la contraception (méthodes réversibles, choix de la pilule combinée), version 2026",
 }
+CONTRA = OUTIL == "contraception"
+MOLECULES = "méthodes" if CONTRA else "molécules"
 TITRE = TITRES.get(OUTIL, OUTIL)
 
 LEGENDE = ("OO = 1re intention ou avantage marqué; O = 2e intention ou avantage; case vide = 3e intention, neutre ou données "
@@ -45,8 +49,17 @@ LEGENDE = ("OO = 1re intention ou avantage marqué; O = 2e intention ou avantage
 if OUTIL == "migraine":
     LEGENDE += (" Lignes de sévérité des crises et de type de migraine : OO et O reprennent les niveaux de l'outil clinique de "
                 "l'INESSS (« devrait être considéré » = OO, « pourrait être considéré » = O, « peu ou pas de données » = case vide).")
-CONTEXTE = (f"Contexte : outil « {TITRE} », destiné aux médecins de famille du Québec (Canada). Molécules et indications : "
-            f"monographies de produit canadiennes; couverture : Liste des médicaments de la RAMQ. Cotes : {LEGENDE}")
+if CONTRA:
+    LEGENDE = ("Cotes tirées des critères d'admissibilité médicale (CAM : Protocole de contraception du Québec, INSPQ 2024; U.S. MEC "
+               "2024) et des monographies canadiennes : catégorie 4 = XX (écarte la méthode); catégorie 3 = X (−3 dans le "
+               "comparateur); catégorie 2 = X (−1) lorsqu'elle traduit un risque propre à la situation, case vide lorsqu'elle ne "
+               "reflète qu'une incertitude théorique; catégorie 1 = case vide ou avantage. Une contre-indication de la monographie "
+               "canadienne donne XX même si la catégorie est plus basse. Lignes de préférences et de bénéfices : OO = avantage marqué "
+               "(+2, ou +3 avec une indication canadienne pour ce problème), O = avantage (+1), X = désavantage (−2, ou −1 / −3 "
+               "selon la valeur fine indiquée). Une lettre (a, b, c…) renvoie à la légende des renvois.")
+CONTEXTE = (f"Contexte : outil « {TITRE} », destiné aux médecins de famille du Québec (Canada). "
+            f"{'Méthodes' if CONTRA else 'Molécules'} et indications : monographies de produit canadiennes; couverture : Liste des "
+            f"médicaments de la RAMQ. Cotes : {LEGENDE}")
 
 CONSIGNE = """Consigne suggérée (à coller avec chaque bloc) :
 
@@ -61,7 +74,10 @@ CHAMPS = [("classe", "Classe"), ("formes", "Formes offertes au Canada"), ("indic
           ("depart", "Dose de départ"), ("titration", "Titration"), ("habituelle", "Dose habituelle"), ("max", "Dose maximale"),
           ("ages", "Personne âgée"), ("ih", "Insuffisance hépatique"), ("ir", "Insuffisance rénale"), ("prise", "Prise"),
           ("ci", "Contre-indications et interactions"), ("surveillance", "Surveillance"), ("arret", "Arrêt"),
-          ("grossesse", "Grossesse et allaitement"), ("ramq", "Couverture RAMQ"), ("coanalgesie", "Co-analgésie")]
+          ("grossesse", "Grossesse et allaitement"), ("ramq", "Couverture RAMQ"), ("coanalgesie", "Co-analgésie"),
+          ("efficacite", "Efficacité"), ("duree", "Durée ou rythme"), ("debut", "Début (méthode d'appoint)"),
+          ("oubli", "Oubli ou retard"), ("saignements", "Saignements"), ("retour", "Retour de la fertilité"),
+          ("place", "Place dans le traitement")]
 
 COTES = [("OO", "OO (1re intention / avantage marqué)"), ("O", "O (2e intention / avantage)"),
          ("X", "X (désavantage / non recommandé)"), ("XX", "XX (contre-indiqué / recommandation forte contre)")]
@@ -132,8 +148,9 @@ def ligne(groupe, l):
 
 
 def fiche(i, f):
-    out = [f"### Fiche posologique — {NOM.get(i, i)}"]
-    for k, lib in CHAMPS:
+    out = [f"### {'Fiche de la méthode' if CONTRA else 'Fiche posologique'} — {NOM.get(i, i)}"]
+    ordre = [(k, dict(CHAMPS).get(k, k)) for k in f if k != "refs"] if CONTRA else CHAMPS
+    for k, lib in ordre:
         if f.get(k):
             out.append(f"- {lib} : {f[k]}")
     for k, v in f.items():
@@ -141,7 +158,8 @@ def fiche(i, f):
             out.append(f"- {k} : {v}")
     rc = getattr(fiches, "RECAP", {}).get(i)
     if rc:
-        out.append(f"- Récapitulatif (départ; paliers / délai; dose habituelle; maximum) : {'; '.join(rc)}")
+        quoi = "durée ou rythme; grossesses la 1re année; début; oubli" if CONTRA else "départ; paliers / délai; dose habituelle; maximum"
+        out.append(f"- Récapitulatif ({quoi}) : {'; '.join(rc)}")
     if f.get("refs"):
         out.append("\nRéférences :\n" + "\n".join(f"{n}. {citation(k)}" for n, k in enumerate(f["refs"], 1)))
     return "\n".join(out)
@@ -150,20 +168,33 @@ def fiche(i, f):
 def regles():
     """Règles du comparateur, en clair, et données propres au comparateur."""
     out = ["### Règles de calcul du comparateur",
-           "- Chaque caractéristique cochée applique la ligne correspondante du tableau, avec sa valeur fine : OO = +2 points (+3 "
+           ("- Chaque caractéristique cochée applique la ligne correspondante du tableau, avec sa valeur fine : OO = +2 points (+3 "
+            "pour un bénéfice recherché avec une indication canadienne), O = +1, case vide = 0, X = −2 (−1 pour une catégorie 2 des "
+            "CAM, −3 pour une catégorie 3); XX (catégorie 4 ou contre-indication de la monographie canadienne) écarte la méthode "
+            "(elle est listée parmi les méthodes écartées, avec la raison). Les valeurs fines figurent sous chaque ligne."
+            if CONTRA else
+            "- Chaque caractéristique cochée applique la ligne correspondante du tableau, avec sa valeur fine : OO = +2 points (+3 "
            "pour un avantage majeur : 1re intention qui traite aussi la comorbidité, avec une indication canadienne), O = +1, case "
            "vide = 0, X = −2 (−1 pour une simple prudence ou un ajustement de dose, −3 pour un désavantage majeur sans "
            "contre-indication); XX écarte la molécule (elle est listée parmi les molécules écartées, avec la raison). Les valeurs "
-           "fines figurent sous chaque ligne.",
+           "fines figurent sous chaque ligne."),
            "- Précisions facultatives : sous certaines lignes cochées, l'utilisateur peut préciser la situation (options listées sous "
            "la ligne); « non précisé » garde les cotes du tableau. Les notes des précisions s'ajoutent aux ajustements des fiches.",
            "- Options avancées (facultatives) : chaque caractéristique cochée peut être secondaire (points × ½), importante (× 1, par "
            "défaut) ou essentielle (× 2); un XX écarte la molécule quelle que soit l'importance.",
-           "- Égalité de points : moins de cases défavorables (valeur négative) d'abord, puis plus de cases à +2 ou +3, " + ("puis la molécule inscrite à la RAMQ, " if OUTIL in ("douleur", "migraine") else "")
-           + "puis l'ordre des colonnes du tableau.",
-           "- Essais antérieurs : un essai inefficace à dose et durée adéquates écarte la molécule; un essai non concluant (dose ou "
-           "durée insuffisante) ne l'écarte pas; une intolérance écarte la molécule et applique la ligne de l'effet indésirable "
-           "(voir la correspondance ci-dessous); une bonne réponse antérieure donne +2 points."]
+           ("- Égalité de points : moins de cases défavorables (valeur négative) d'abord, puis la méthode la plus efficace en usage "
+            "courant (rang 1 : implant, DIU au lévonorgestrel et au cuivre; rang 2 : injection; rang 3 : pilules, timbre et anneau; "
+            "Trussell 2011), puis plus de cases à +2 ou +3, puis la méthode remboursée par la RAMQ, puis l'ordre des colonnes. Sans "
+            "case cochée, le classement suit donc l'efficacité." if CONTRA else
+            "- Égalité de points : moins de cases défavorables (valeur négative) d'abord, puis plus de cases à +2 ou +3, "
+            + ("puis la molécule inscrite à la RAMQ, " if OUTIL in ("douleur", "migraine", "insomnie") else "")
+            + "puis l'ordre des colonnes du tableau."),
+           ("- Méthodes déjà essayées : des effets indésirables écartent la méthode et appliquent la ligne de l'effet (voir la "
+            "correspondance ci-dessous); des oublis ou une grossesse sous la méthode appliquent la ligne « oublie souvent ses "
+            "comprimés… »; une bonne expérience donne +2 points." if CONTRA else
+            "- Essais antérieurs : un essai inefficace à dose et durée adéquates écarte la molécule; un essai non concluant (dose ou "
+            "durée insuffisante) ne l'écarte pas; une intolérance écarte la molécule et applique la ligne de l'effet indésirable "
+            "(voir la correspondance ci-dessous); une bonne réponse antérieure donne +2 points.")]
     if OUTIL == "antidepresseurs":
         out += ["- 1 échec : les options d'appoint sont affichées; 2 échecs ou plus : dépression difficile à traiter (options d'appoint "
                 "et eskétamine affichées). 2 échecs dans une même famille : les autres molécules de cette famille perdent 1 point "
@@ -234,9 +265,46 @@ def regles():
                 + "; ".join(f"{NOM[i]} = {f}" for i, f in choix.FAMILLES.items() if f in choix.CLASSES_PROPH) + ".",
                 "- Interactions et précautions affichées quand les deux molécules sont dans le plan :"]
         out += [f"  - {t}" for _, _, t in choix.COMBINAISONS]
+    if OUTIL == "insomnie":
+        out += ["- Il faut cocher au moins un type d'insomnie (endormissement, maintien, retard de phase). Le top 5 ne retient que "
+                "les médicaments indiqués, les benzodiazépines et les produits en vente libre cotés O ou OO pour chacun des types "
+                "cochés; à défaut, ceux qui sont favorables à au moins un type (avec un message).",
+                "- Hors indication (" + ", ".join(NOM[i] for i, b in ((c["id"], c["bloc"]) for c in data.COLS) if choix.SECTION[b] == "cible")
+                + ") : présentés à part, seulement si une ligne cochée leur est favorable (O ou OO : comorbidité qu'ils traitent "
+                "aussi); sinon un message rappelle qu'ils ne sont proposés que dans ce cas.",
+                "- Chaque fiche affiche la place de la molécule pour chaque type d'insomnie coché (OO = 1er choix, O = 2e choix, X = "
+                "non recommandé, XX = à éviter, case vide = non retenu), son statut RAMQ et sa place dans le traitement.",
+                "- 2 échecs ou plus à dose et durée adéquates : message de revoir le diagnostic (apnée, jambes sans repos, rythme "
+                "circadien, dépression, substances) et l'accès à la TCC-I.",
+                "- Rappels affichés : " + " | ".join((f"si {lib([l])} : " if l else "toujours : ") + t for l, t in choix.RAPPELS),
+                "- Médicaments hors tableau qu'on peut inscrire comme essai antérieur : "
+                + "; ".join(f"{d} (famille : {fam})" for _, d, fam in choix.AUTRES_ESSAIS) + "."]
+    if CONTRA:
+        cocs = [c["id"] for c in data.COLS if c["bloc"] == "coc"]
+        out += [f"- Pilules combinées ({', '.join(NOM[i] for i in cocs)}) : une seule place dans le top 5, la mieux classée entre "
+                "elles; une section « Choisir la pilule combinée » les classe toutes, avec les mêmes points; à égalité, le risque "
+                "relatif de TEV le plus faible passe devant (" + ", ".join(NOM[i] for i in data.COC_LNG) + " : lévonorgestrel ou "
+                "norgestimate, de Bastos 2014), puis plus de cases à +2 ou +3, puis l'ordre des colonnes. Texte affiché : « Par "
+                "défaut, le lévonorgestrel (risque de TEV le plus faible, de Bastos 2014); 20 µg d'éthinylestradiol (EE) si nausées "
+                "ou tension mammaire, 30 µg si saignements intercurrents (Gallo 2013). »",
+                "- Schéma de la pilule combinée : « prolongé ou continu conseillé » si l'une de ces lignes est cochée : "
+                + lib(choix.CONTINU) + " (migraine : seulement sans aura, puisque l'aura écarte les méthodes combinées). Texte : toute "
+                "pilule monophasique peut se prendre sans semaine sans hormone (Seasonale® : 84 comprimés actifs); pas Tri-Cira® "
+                "(triphasique); saignements intercurrents fréquents les premiers mois : pause de 4 jours possible après au moins 21 "
+                "comprimés actifs, sans dépasser 7 jours sans hormone (INSPQ 2024). Sinon « schéma au choix » : cyclique (21 ou 24 "
+                "comprimés actifs, puis la pause) ou prolongé et continu, d'efficacité et d'innocuité semblables, avec moins de "
+                "jours de saignement (Edelman 2014; INSPQ 2024).",
+                "- Efficacité affichée (grossesses la 1re année, usage courant / parfait; Trussell 2011) : "
+                + "; ".join(f"{NOM[i]} {str(c).replace('.', ',')} % / {str(pf).replace('.', ',')} %" for i, (c, pf, _) in data.EFFICACITE.items()) + ".",
+                "- Rappels affichés : " + " | ".join((f"si {lib([l])} : " if l else "toujours : ") + t for l, t in choix.RAPPELS),
+                "- Conseils affichés selon l'effet indésirable d'une méthode essayée : " + " | ".join(
+                    f"{effet} ({'méthode combinée' if si == 'combine' else ', '.join(NOM[i] for i in si)}) : {c}"
+                    for _, effet, _, c, si in choix.EFFETS if c),
+                "- Méthodes hors tableau qu'on peut inscrire comme essai antérieur : "
+                + "; ".join(f"{d}" for _, d, _ in choix.AUTRES_ESSAIS) + "."]
     if choix is not None and hasattr(choix, "EFFETS"):
         out.append("- Correspondance effet indésirable d'un essai antérieur → ligne du tableau appliquée : " + "; ".join(
-            f"{effet} → {lib([cible]) if cible else 'alerte seulement'}" for _, effet, cible in choix.EFFETS))
+            f"{x[1]} → {lib([x[2]]) if x[2] else 'alerte seulement'}" for x in choix.EFFETS))
     if choix is not None and hasattr(choix, "HYPONATREMIE"):
         h = choix.HYPONATREMIE["c"]
         out.append("- Ligne propre aux essais, « hyponatrémie lors d'un essai antérieur » : X pour " +
@@ -252,13 +320,13 @@ for c in data.COLS:
     blocs_col.setdefault(c.get("bloc", ""), []).append(c["dci"] + (" " + c["marque"] if c["marque"].startswith("(") else f" ({c['marque']})"))
 cols = "\n".join(f"- {BLOCS.get(b, b) or 'Molécules'} : {', '.join(v)}" for b, v in blocs_col.items())
 renvois = "\n".join(f"- {k} : {t}" for k, t in data.RENVOIS)
-unites.append(("Colonnes et renvois", f"### Molécules (colonnes du tableau)\n{cols}\n\n### Légende des renvois\n{renvois}"))
+unites.append(("Colonnes et renvois", f"### {MOLECULES.capitalize()} (colonnes du tableau)\n{cols}\n\n### Légende des renvois\n{renvois}"))
 for g in data.GROUPES:
     for l in g["lignes"]:
         unites.append((f"Lignes — {g['titre'].capitalize()}", ligne(g["titre"], l)))
 for i in data.IDS:
     if i in fiches.FICHES:
-        unites.append(("Fiches posologiques", fiche(i, fiches.FICHES[i])))
+        unites.append(("Fiches des méthodes" if CONTRA else "Fiches posologiques", fiche(i, fiches.FICHES[i])))
 if choix is not None:
     unites.append(("Règles du comparateur", regles()))
 cles = refs.ordre_alpha() if hasattr(refs, "ordre_alpha") else sorted(refs.REFS)
@@ -279,8 +347,8 @@ if courant:
 n = len(blocs)
 with open(SORTIE, "w", encoding="utf-8") as f:
     f.write(f"# Données à vérifier — {TITRE}\n\n")
-    f.write(f"{len(data.COLS)} molécules, {sum(len(g['lignes']) for g in data.GROUPES)} lignes, {len(fiches.FICHES)} fiches "
-            f"posologiques, {len(refs.REFS)} références. Export en {n} blocs autonomes d'au plus {TAILLE} caractères environ : "
+    f.write(f"{len(data.COLS)} {MOLECULES}, {sum(len(g['lignes']) for g in data.GROUPES)} lignes, {len(fiches.FICHES)} fiches "
+            f"{'des méthodes' if CONTRA else 'posologiques'}, {len(refs.REFS)} références. Export en {n} blocs autonomes d'au plus {TAILLE} caractères environ : "
             "coller un bloc à la fois, précédé de la consigne.\n\n")
     f.write(CONSIGNE + "\n\n")
     for k, b in enumerate(blocs, 1):
