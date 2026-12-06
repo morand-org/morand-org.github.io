@@ -1156,6 +1156,9 @@ function fichiers() {
     && MIG.typesProph.join() === "proph_epi,proph_chro" && MIG.combinaisons.length >= 8);
   verifier("Migraine : non inscrits à la RAMQ (selon l'INESSS) — frovatriptan, naproxène-sumatriptan, gépants de crise, mémantine, produits de santé naturels, érénumab, onabotulinumtoxinA",
     MIG.molecules.filter(m => !m.ramq).map(m => m.id).join() === "frova,sumanap,ubro,rime,mema,ribo,mg,coq10,melat,ere,onabot" && MIG.molecules.filter(m => !m.ramq).every(m => /non inscrit|n'incluent pas la migraine/.test(m.fiche.ramq)));
+  verifier("Comparateurs : la section « Méthode » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
+    ["antidepresseurs", "anxiete", "douleur", "migraine"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
+      return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
   verifier("Aide à la décision : quatre outils offerts (antidépresseurs, anxiété, douleur, migraine) et deux en préparation",
     (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 4 && lire("guides/aide-decision/index.html").includes("En préparation <small>2 outils</small>"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.

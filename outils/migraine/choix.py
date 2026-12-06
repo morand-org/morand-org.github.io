@@ -210,7 +210,8 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 </main>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le plan ↓</span></a>
 <footer class="pied">
-<h2>Méthode</h2>
+<details class="methode">
+<summary><h2>Méthode</h2></summary>
 <p>Chaque caractéristique cochée attribue des points selon la cote des tableaux 2026, nuancée par une échelle fine : <b>OO</b> +2,
 ou +3 pour un avantage majeur (option de 1re ligne qui traite aussi la comorbidité, avec une indication canadienne pour celle-ci);
 <b>O</b> +1; case vide 0; <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans
@@ -243,6 +244,7 @@ prophylaxies ». Chaque effet indésirable rapporté applique la ligne correspon
 migraine prevention guideline with systematic review and meta-analysis. Can J Neurol Sci 2024 · Puledda F, Sacco S, Diener HC, et al.
 International Headache Society global practice recommendations for the acute pharmacological treatment of migraine. Cephalalgia
 2024;44(8) · Autres références : voir les tableaux.</p>
+</details>
 <p>Le calendrier de la migraine, l'éducation et les saines habitudes de vie font partie du traitement. Grossesse et allaitement : hors
 du cadre de l'outil. Le classement reflète le profil du patient; les réponses antérieures, les préférences du patient et le jugement
 clinique priment. Les cases cochées ne sont ni conservées ni transmises.</p>

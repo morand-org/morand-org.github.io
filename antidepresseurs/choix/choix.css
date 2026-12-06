@@ -243,6 +243,15 @@ details p b { color: var(--encre); }
 .pied h2 { margin: 18px 0 8px; padding-top: 10px; border-top: 1px solid var(--encre); font: 400 1.4rem/1.2 var(--serif); color: var(--encre); }
 .pied p { max-width: 980px; margin: 8px 0; }
 .pied b { color: var(--encre); }
+/* Méthode : repliée d'emblée; le titre sert de bouton. */
+.pied details.methode { margin: 18px 0 8px; padding-top: 10px; border-top: 1px solid var(--encre); font-size: inherit; }
+.pied details.methode > summary { display: flex; align-items: baseline; gap: 14px; cursor: pointer; list-style: none; font: inherit; color: inherit; }
+.pied details.methode > summary::-webkit-details-marker { display: none; }
+.pied details.methode > summary h2 { margin: 0; padding: 0; border: 0; }
+.pied details.methode > summary::after { content: "Afficher ▾"; flex: none; font: 500 .8rem/1.4 var(--sans); color: var(--or-texte); }
+.pied details.methode[open] > summary::after { content: "Masquer ▴"; }
+.pied details.methode > summary:hover h2 { color: var(--or-texte); }
+.pied details.methode p { color: var(--encre-2); }
 .sources { font-size: .8rem; color: var(--discret); }
 .liens a { color: var(--or-texte); }
 .avis { font-size: .78rem; color: var(--discret); }
@@ -259,7 +268,7 @@ details p b { color: var(--encre); }
   @page { size: letter; margin: 12mm; }
   :root { --papier: #fff; --carte: #fff; --encre: #000; color-scheme: light; }
   body { font-size: 11px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .tete, .liens-haut, .profil, .voir, .modifier, .complet, .pied h2, .pied p:not(.avis), .saut { display: none !important; }
+  .tete, .liens-haut, .profil, .voir, .modifier, .complet, .pied h2, .pied details.methode, .pied p:not(.avis), .saut { display: none !important; }
   .raisons details.r > summary .pt::after { content: none; }
   .outil { display: block; padding: 0; }
   .resultats { position: static; max-height: none; overflow: visible; }

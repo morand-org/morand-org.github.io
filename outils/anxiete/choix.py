@@ -221,7 +221,8 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 </main>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
 <footer class="pied">
-<h2>Méthode</h2>
+<details class="methode">
+<summary><h2>Méthode</h2></summary>
 <p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
 ou +3 pour un avantage majeur (1re intention qui traite aussi la comorbidité, avec une indication canadienne); <b>O</b> +1; case vide
 0; <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans contre-indication.
@@ -253,6 +254,7 @@ Med 2024;177(3):363-374 · Gheysens T, Van Den Eede F, De Picker L. The risk of 
 classes and compounds. Eur Psychiatry 2024;67(1):e20 · Yatham LN, Kennedy SH, Parikh SV, et al. CANMAT and ISBD 2018
 guidelines for the management of patients with bipolar disorder. Bipolar Disord 2018;20(2):97-170 · Autres références : voir le
 tableau.</p>
+</details>
 <p>La psychothérapie (TCC; psychothérapie axée sur le trauma dans le TSPT; exposition avec prévention de la réponse dans le TOC) est un
 traitement de 1re intention. Le classement reflète le profil du patient (trouble, effets indésirables, comorbidités, interactions);
 les réponses antérieures, les préférences du patient et le jugement clinique priment. Les cases cochées ne sont ni conservées ni
