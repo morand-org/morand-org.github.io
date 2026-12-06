@@ -806,6 +806,21 @@ async function capitales(nav) {
   verifier("Capitales, question suivante : nouvelle illustration, sans légende", await p.evaluate(() => !!document.querySelector("#cp-illus img") && !document.querySelector(".cp-illus-texte")));
   await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.click("[data-sujet=drapeau][data-mode=chrono]"); await p.waitForTimeout(300);
   verifier("Drapeaux : chrono de 2 min, sans illustration de truc", await p.evaluate(() => document.querySelector("#cp-chrono").textContent === "2:00" && document.querySelector("#cp-illus").hidden));
+  // Réponse tapée : propositions dès 2 lettres (capitales et grandes villes, sans le pays); toucher la bonne répond.
+  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="tape"]', { force: true });
+  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=libre]"); await p.waitForTimeout(300);
+  const cap = await p.evaluate(async () => (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent).capitales[0]);
+  await p.type("#cp-q", cap.slice(0, 1)); await p.waitForTimeout(80);
+  const une = await p.$eval("#cp-liste", l => l.hidden);
+  let items = [];
+  for (let n = 2; n <= cap.length; n++) { await p.fill("#cp-q", ""); await p.type("#cp-q", cap.slice(0, n)); await p.waitForTimeout(60);
+    items = await p.$$eval("#cp-liste li", l => l.map(li => li.textContent)); if (items.includes(cap)) break; }
+  const prop = await p.evaluate(() => ({ visible: !document.querySelector("#cp-liste").hidden, n: document.querySelectorAll("#cp-liste li").length, combobox: document.querySelector("#cp-q").getAttribute("aria-expanded") }));
+  verifier("Capitales, réponse tapée : rien après 1 lettre; dès 2 lettres, au plus 8 propositions (combobox), dont la bonne capitale",
+    une && prop.visible && prop.n <= 8 && prop.combobox === "true" && items.includes(cap), { cap, items, prop });
+  await p.click(`#cp-opt-${items.indexOf(cap)}`); await p.waitForTimeout(150);
+  verifier("Capitales, réponse tapée : toucher la bonne proposition répond (bonne réponse) et ferme la liste",
+    await p.evaluate(() => document.querySelector("#cp-verdict").textContent.startsWith("Bonne réponse") && document.querySelector("#cp-liste").hidden));
   verifier("Capitales : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
 }

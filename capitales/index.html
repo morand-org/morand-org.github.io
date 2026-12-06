@@ -98,7 +98,7 @@
     <div class="cp-choix" id="cp-choix" role="group" aria-label="Choix de réponse"></div>
     <form class="ml-form" id="cp-form" autocomplete="off" hidden>
       <label class="cache" for="cp-q">Votre réponse</label>
-      <div class="ml-champ"><input id="cp-q" type="text" placeholder="Capitale…" spellcheck="false" autocapitalize="words" enterkeyhint="done"></div>
+      <div class="ml-champ"><input id="cp-q" type="text" placeholder="Capitale… (2 lettres : propositions)" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cp-liste" spellcheck="false" autocapitalize="words" enterkeyhint="done"><ul class="ml-liste" id="cp-liste" role="listbox" aria-label="Propositions" hidden></ul></div>
       <button type="submit" class="lo-bouton ml-bouton" id="cp-valider">Valider</button>
       <button type="button" class="ml-btn-sec cp-passer" id="cp-passer">Passer</button>
     </form>

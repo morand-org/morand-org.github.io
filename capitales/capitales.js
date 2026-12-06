@@ -1,5 +1,6 @@
 /* Morand : quiz des capitales du monde (page cachée). Trois modes : pratique libre, contre-la-montre (2 min), série sans faute.
-   Réponse en choix multiples ou tapée. L'illustration du truc mnémotechnique accompagne chaque question ; le texte du truc
+   Réponse en choix multiples ou tapée (dès 2 lettres, des propositions : capitales et grandes villes, sans le pays ; en
+   toucher une répond). L'illustration du truc mnémotechnique accompagne chaque question ; le texte du truc
    (ce que l'image raconte) vient avec la réponse. Indices à la demande : deux mauvais choix retirés (choix multiples) ou
    première lettre (réponse tapée) ; trois par partie (illimités en pratique libre). Le fait connu s'affiche après la réponse. Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py).
    Quiz des drapeaux (même moteur, sujet « drapeau ») : un drapeau, quatre pays au choix parmi des drapeaux semblables
@@ -74,7 +75,7 @@
     : [mode, r.reponse, r.continent || "tous", duree || ""].join("|");
 
   fetch("/capitales/pays.json", { cache: "no-cache" }).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }).then(d => {
-    PAYS = d;
+    PAYS = d; preparerNoms();
     const n = {}; for (const p of PAYS) n[p.continent] = (n[p.continent] || 0) + 1;
     $("#cp-continent").innerHTML = `<option value="">Tous les pays (${PAYS.length})</option>` + Object.keys(n).sort((a, b) => a.localeCompare(b, "fr")).map(c => `<option value="${esc(c)}">${esc(c)} (${n[c]})</option>`).join("")
       + `<option value="${ETOILES}"></option><option value="${FAIBLES}"></option>`;
@@ -161,7 +162,7 @@
     $("#cp-retour").hidden = true;
     majEtat(); majIndices();
     if (partie.reglage.reponse === "choix") proposerChoix(p);
-    else { const q = $("#cp-q"); q.value = ""; q.disabled = false; $("#cp-valider").disabled = false; $("#cp-passer").disabled = false; q.focus({ preventScroll: true }); }
+    else { const q = $("#cp-q"); q.value = ""; fermerListe(); q.disabled = false; $("#cp-valider").disabled = false; $("#cp-passer").disabled = false; q.focus({ preventScroll: true }); }
     enHaut();
   }
   // Tirage pondéré, sans reprendre un des derniers pays vus (s'il y a assez de pays).
@@ -255,9 +256,58 @@
     dl.hidden = lignes.length < 2;
   }
 
+  /* ---------- Réponse tapée : propositions dès 2 lettres ----------
+     Capitales des 195 pays et grandes villes qui ne sont pas des capitales (les mêmes pièges qu'en choix multiples), sans le
+     pays. On cherche au début d'un mot du nom affiché (« pa » : Paris, La Paz…) ; une autre graphie tapée en entier (Kabul,
+     London) reste acceptée à la validation. Jusqu'à 8 propositions (la liste défile). Toucher une proposition répond ; au
+     clavier, flèches puis Entrée. */
+  const cle = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[ʻ’'`´]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  let NOMS = [], propositions = [], actif = -1;
+  function preparerNoms() {
+    const m = new Map();
+    for (const p of PAYS) for (const n of [...p.capitales, ...(p.villes || [])]) if (!m.has(cle(n))) m.set(cle(n), { n, f: cle(n) });
+    NOMS = [...m.values()];
+  }
+  const liste = $("#cp-liste"), champ = $("#cp-q");
+  function fermerListe() { liste.hidden = true; liste.textContent = ""; propositions = []; actif = -1; champ.setAttribute("aria-expanded", "false"); champ.removeAttribute("aria-activedescendant"); }
+  function choisir(i) { const n = propositions[i].n; champ.value = n; fermerListe(); repondre(n); }
+  function surligner(i) {
+    actif = i;
+    [...liste.children].forEach((li, k) => li.setAttribute("aria-selected", k === i ? "true" : "false"));
+    if (i >= 0) { champ.setAttribute("aria-activedescendant", `cp-opt-${i}`); liste.children[i].scrollIntoView({ block: "nearest" }); }
+  }
+  champ.addEventListener("input", () => {
+    const q = cle(champ.value);
+    if (q.length < 2 || !partie || partie.repondu) return fermerListe();
+    const debut = f => f.startsWith(q), mot = f => (" " + f).includes(" " + q);
+    propositions = NOMS.filter(x => mot(x.f))
+      .sort((a, b) => (debut(a.f) ? 0 : 1) - (debut(b.f) ? 0 : 1) || a.n.localeCompare(b.n, "fr")).slice(0, 8);
+    liste.textContent = "";
+    if (!propositions.length) return fermerListe();
+    propositions.forEach((x, i) => {
+      const li = document.createElement("li"); li.className = "ml-option"; li.id = `cp-opt-${i}`; li.textContent = x.n;
+      li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+      li.addEventListener("mousedown", ev => { ev.preventDefault(); choisir(i); });
+      liste.appendChild(li);
+    });
+    // Sous le champ (l'illustration reste visible) ; au-dessus seulement si le clavier du téléphone, ouvert, la cacherait.
+    const v = window.visualViewport, clavier = !!v && v.height < innerHeight - 120, r = champ.getBoundingClientRect();
+    const bas = v ? v.offsetTop + v.height : innerHeight, besoin = Math.min(240, propositions.length * 44 + 12);
+    liste.classList.toggle("cp-liste-haut", clavier && bas - r.bottom < besoin && r.top - (v ? v.offsetTop : 0) > besoin);
+    liste.hidden = false; champ.setAttribute("aria-expanded", "true"); actif = -1;
+  });
+  champ.addEventListener("keydown", e => {
+    if (liste.hidden) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); surligner(Math.min(propositions.length - 1, actif + 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); surligner(Math.max(0, actif - 1)); }
+    else if (e.key === "Escape") { e.preventDefault(); fermerListe(); }
+  });
+  champ.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== champ) fermerListe(); }, 150));
+
   /* ---------- Réponse ---------- */
   $("#cp-form").addEventListener("submit", e => {
     e.preventDefault(); if (!partie || partie.repondu) return;
+    if (!$("#cp-liste").hidden && actif >= 0) return choisir(actif);
     if (!$("#cp-q").value.trim()) { $("#cp-q").focus({ preventScroll: true }); return; }   // Entrée sur un champ vide : rien (« Passer » sert à passer)
     repondre($("#cp-q").value);
   });
@@ -276,7 +326,7 @@
       if (partie.sujet === "drapeau") { if (!b.classList.contains("cp-bon")) b.querySelector(".cp-option-nom").insertAdjacentHTML("afterbegin", drap(parNom(b.dataset.c))); }
       else if (!b.classList.contains("cp-bon") && b.dataset.pays) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend", ` <span class="cp-option-pays">(${esc(b.dataset.pays)})</span>`);
     });
-    else { $("#cp-q").disabled = true; $("#cp-valider").disabled = true; $("#cp-passer").disabled = true; }
+    else { fermerListe(); $("#cp-q").disabled = true; $("#cp-valider").disabled = true; $("#cp-passer").disabled = true; }
     const bonne = p.capitales.length > 1 ? p.capitales.join(", ") : p.capitales[0];
     $("#cp-verdict").textContent = j.ok ? (j.exact ? "Bonne réponse !" : `Bonne réponse ! (on écrit : ${p.capitales.find(c => distance(normaliser(c), normaliser(reponse)) <= 2) || p.capitales[0]})`) : reponse.trim() ? "Ce n'est pas ça." : "Passé.";
     $("#cp-verdict").className = "cp-verdict " + (j.ok ? "cp-ok" : "cp-non");
