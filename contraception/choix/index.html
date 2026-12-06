@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Choisir une contraception — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Outil d'aide à la décision : cochez les préférences et les antécédents de la patiente, et obtenez les 5 méthodes contraceptives les mieux adaptées selon les critères d'admissibilité médicale et les monographies canadiennes, puis la pilule combinée précise et son schéma, avec le statut RAMQ.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+</head>
+<body>
+<a class="saut" href="#profil">Aller aux caractéristiques de la patiente</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Choisir une <em>contraception</em></h1>
+<p class="chapeau">Cochez les préférences et les antécédents de la patiente : le classement des méthodes se refait à chaque case,
+selon les critères d'admissibilité médicale et les monographies canadiennes (tableau 2026, méthode du tableau d'Eric Teboul M.D.).
+Puis, s'il y a lieu, la pilule combinée précise et son schéma. Statut RAMQ indiqué pour chaque méthode.</p>
+<p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
+<p class="liens-haut"><a href="/contraception/">Tableau 2026</a><a href="/contraception/guide-contraception-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a></p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil">
+<div class="tete-col">
+<h2 id="titre-profil">La patiente</h2>
+<button type="reset" class="effacer">Tout décocher</button>
+</div>
+<p class="consigne">Aucune case n'est obligatoire : sans case cochée, les méthodes sont classées selon leur efficacité. Cochez ce qui
+s'applique (39 caractéristiques en 6 sections), et les méthodes déjà essayées au besoin.</p>
+<fieldset class="grp"><legend><span class="no">I.</span><span class="t">Préférences de la patiente</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Oublie souvent ses comprimés ou préfère ne pas y penser chaque jour</span><input type="checkbox" name="c" value="longue" role="switch"></label>
+<label class="crit"><span class="lib">Veut l&#x27;efficacité la plus élevée (grossesse à éviter absolument, p. ex. médicament tératogène)</span><input type="checkbox" name="c" value="efficacite" role="switch"></label>
+<label class="crit"><span class="lib">Préfère une méthode sans hormone</span><input type="checkbox" name="c" value="sanshormone" role="switch"></label>
+<label class="crit"><span class="lib">Souhaite des règles moins fréquentes ou absentes</span><input type="checkbox" name="c" value="regles" role="switch"></label>
+<label class="crit"><span class="lib">Tolère mal les saignements irréguliers ou imprévisibles</span><input type="checkbox" name="c" value="irreg" role="switch"></label>
+<label class="crit"><span class="lib">Souhaite une grossesse dans l&#x27;année suivant l&#x27;arrêt</span><input type="checkbox" name="c" value="retour" role="switch"></label>
+<label class="crit"><span class="lib">Craint un gain de poids</span><input type="checkbox" name="c" value="poids" role="switch"></label>
+<label class="crit"><span class="lib">Ne veut pas de dispositif intra-utérin (DIU)</span><input type="checkbox" name="c" value="pasdiu" role="switch"></label>
+<label class="crit"><span class="lib">Préfère une méthode couverte par la RAMQ <button type="button" class="info-i" aria-expanded="false" aria-label="Information : le DIU au cuivre n&#x27;est pas remboursé; toutes les méthodes hormonales du tableau sont inscrites">i</button><span class="prec" hidden>le DIU au cuivre n&#x27;est pas remboursé; toutes les méthodes hormonales du tableau sont inscrites</span></span><input type="checkbox" name="c" value="ramq" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">II.</span><span class="t">Symptômes et bénéfices recherchés</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Règles abondantes ou anémie ferriprive</span><input type="checkbox" name="c" value="menorragie" role="switch"></label>
+<label class="crit"><span class="lib">Dysménorrhée importante ou endométriose</span><input type="checkbox" name="c" value="dysmenorrhee" role="switch"></label>
+<label class="crit"><span class="lib">Acné ou hirsutisme</span><input type="checkbox" name="c" value="acne" role="switch"></label>
+<label class="crit"><span class="lib">Syndrome prémenstruel important ou trouble dysphorique prémenstruel</span><input type="checkbox" name="c" value="spm" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">III.</span><span class="t">Âge, post-partum et allaitement</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Moins de 18 ans</span><input type="checkbox" name="c" value="ado" role="switch"></label>
+<label class="crit"><span class="lib">40 ans ou plus</span><input type="checkbox" name="c" value="plus40" role="switch"></label>
+<label class="crit"><span class="lib">A accouché il y a moins de 6 semaines <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes des 21 premiers jours, sauf précision">i</button><span class="prec" hidden>cotes des 21 premiers jours, sauf précision</span></span><input type="checkbox" name="c" value="pp" role="switch"></label>
+<label class="crit"><span class="lib">Allaite</span><input type="checkbox" name="c" value="allaite" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">IV.</span><span class="t">Risque cardiovasculaire et de thrombose</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Fume <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes de 35 ans ou plus et 15 cigarettes ou plus par jour, sauf précision">i</button><span class="prec" hidden>cotes de 35 ans ou plus et 15 cigarettes ou plus par jour, sauf précision</span></span><input type="checkbox" name="c" value="tabac" role="switch"></label>
+<label class="crit"><span class="lib">IMC ≥ 30 ou poids ≥ 90 kg</span><input type="checkbox" name="c" value="imc30" role="switch"></label>
+<label class="crit"><span class="lib">Hypertension artérielle <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes d&#x27;une HTA ≥ 160/100 mm Hg, sauf précision">i</button><span class="prec" hidden>cotes d&#x27;une HTA ≥ 160/100 mm Hg, sauf précision</span></span><input type="checkbox" name="c" value="hta" role="switch"></label>
+<label class="crit"><span class="lib">Cardiopathie ischémique, AVC ou plusieurs facteurs de risque cardiovasculaire <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes d&#x27;une cardiopathie ischémique ou d&#x27;un AVC, sauf précision">i</button><span class="prec" hidden>cotes d&#x27;une cardiopathie ischémique ou d&#x27;un AVC, sauf précision</span></span><input type="checkbox" name="c" value="cv" role="switch"></label>
+<label class="crit"><span class="lib">Antécédent de thromboembolie veineuse (TVP, embolie pulmonaire)</span><input type="checkbox" name="c" value="tev" role="switch"></label>
+<label class="crit"><span class="lib">Antécédent familial de TEV (parent du 1er degré)</span><input type="checkbox" name="c" value="tevfam" role="switch"></label>
+<label class="crit"><span class="lib">Thrombophilie connue ou lupus avec anticorps antiphospholipides</span><input type="checkbox" name="c" value="thrombophilie" role="switch"></label>
+<label class="crit"><span class="lib">Chirurgie majeure avec immobilisation prolongée prévue</span><input type="checkbox" name="c" value="chirurgie" role="switch"></label>
+<label class="crit"><span class="lib">Migraine <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes de la migraine avec aura, sauf précision">i</button><span class="prec" hidden>cotes de la migraine avec aura, sauf précision</span></span><input type="checkbox" name="c" value="migraine" role="switch"></label>
+<label class="crit"><span class="lib">Valvulopathie compliquée (HTAP, risque de fibrillation auriculaire, endocardite)</span><input type="checkbox" name="c" value="valvulo" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">V.</span><span class="t">Autres antécédents</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Cancer du sein actuel ou au cours des 5 dernières années <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes d&#x27;un cancer actuel, sauf précision">i</button><span class="prec" hidden>cotes d&#x27;un cancer actuel, sauf précision</span></span><input type="checkbox" name="c" value="sein" role="switch"></label>
+<label class="crit"><span class="lib">Cavité utérine déformée (fibrome sous-muqueux, malformation)</span><input type="checkbox" name="c" value="uterus" role="switch"></label>
+<label class="crit"><span class="lib">ITS ou infection pelvienne en cours (chlamydia, gonorrhée, cervicite purulente)</span><input type="checkbox" name="c" value="its" role="switch"></label>
+<label class="crit"><span class="lib">Diabète avec atteinte vasculaire (rein, rétine, nerfs) ou depuis plus de 20 ans</span><input type="checkbox" name="c" value="diabete" role="switch"></label>
+<label class="crit"><span class="lib">Maladie hépatique active ou tumeur du foie (cirrhose décompensée, adénome, cancer)</span><input type="checkbox" name="c" value="foie" role="switch"></label>
+<label class="crit"><span class="lib">Insuffisance rénale chronique (modérée à grave, syndrome néphrotique ou dialyse)</span><input type="checkbox" name="c" value="rein" role="switch"></label>
+<label class="crit"><span class="lib">Drépanocytose</span><input type="checkbox" name="c" value="drepano" role="switch"></label>
+<label class="crit"><span class="lib">Chirurgie bariatrique malabsorptive (p. ex. dérivation gastrique Roux-en-Y)</span><input type="checkbox" name="c" value="bariatrique" role="switch"></label>
+<label class="crit"><span class="lib">Antécédent d&#x27;ictère cholestatique ou de pancréatite liée à une hypertriglycéridémie</span><input type="checkbox" name="c" value="cholestase" role="switch"></label>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">VI.</span><span class="t">Interactions médicamenteuses</span><span class="nb" aria-hidden="true"></span></legend>
+<label class="crit"><span class="lib">Prend un inducteur enzymatique (carbamazépine, phénytoïne, oxcarbazépine, topiramate, rifampicine, millepertuis…) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : cotes d&#x27;un anticonvulsivant inducteur ou de la rifampicine, sauf précision">i</button><span class="prec" hidden>cotes d&#x27;un anticonvulsivant inducteur ou de la rifampicine, sauf précision</span></span><input type="checkbox" name="c" value="inducteur" role="switch"></label>
+<label class="crit"><span class="lib">Prend de la lamotrigine</span><input type="checkbox" name="c" value="lamotrigine" role="switch"></label>
+<label class="crit"><span class="lib">Prend un médicament qui élève la kaliémie (IECA, ARA, spironolactone, AINS au long cours)</span><input type="checkbox" name="c" value="potassium" role="switch"></label>
+</fieldset>
+<fieldset class="grp essais" id="essais"><legend><span class="no">VII.</span><span class="t">Méthodes déjà essayées</span><span class="nb">facultatif</span></legend>
+<p class="aide">Pour chaque méthode déjà essayée : la méthode, l'expérience et, s'il y a lieu, les effets indésirables.
+Le classement en tient compte (voir la méthode au bas de la page).</p>
+<div id="liste-essais"></div>
+<button type="button" id="ajouter-essai" class="ajouter">+ Ajouter une méthode essayée</button>
+</fieldset>
+</form>
+<section id="resultats" class="resultats" aria-labelledby="titre-res">
+<div class="tete-col">
+<h2 id="titre-res">Le classement</h2>
+<span class="sur">Top 5</span>
+<a class="modifier" href="#profil">Modifier</a>
+</div>
+<p id="etat" class="cache" role="status" aria-live="polite"></p>
+<div id="sortie"><p class="vide">Chargement du classement…</p></div>
+<noscript><p class="vide">Cet outil a besoin de JavaScript. Le <a href="/contraception/">tableau 2026</a> reste consultable sans JavaScript.</p></noscript>
+</section>
+</main>
+<a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
+<footer class="pied">
+<details class="methode">
+<summary><h2>Méthode</h2></summary>
+<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
+ou +3 pour un bénéfice recherché avec une indication canadienne (p. ex. DIU au lévonorgestrel 52 mg et règles abondantes); <b>O</b> +1;
+case vide 0; <b>X</b> −2, ou −1 pour une catégorie 2 des critères d'admissibilité médicale (avantages généralement supérieurs aux
+risques), ou −3 pour une catégorie 3 (risques généralement supérieurs aux avantages). Une cote <b>XX</b> (catégorie 4, ou
+contre-indication de la monographie canadienne, parfois plus stricte que les critères) écarte la méthode; elle est alors listée avec la
+raison. À pointage égal, la méthode qui a le moins de X passe devant, puis la plus efficace en usage courant (implant et DIU, puis
+injection, puis pilules, timbre et anneau; Trussell 2011), puis celle qui a le plus de OO, puis celle qui est couverte par la RAMQ; les
+ex æquo restants partagent le même rang (dans l'ordre des colonnes du tableau). Sans case cochée, le classement suit donc l'efficacité.
+La jauge de chaque fiche compare son pointage à celui de la première.</p>
+<p><b>Pilule combinée.</b> Les 7 pilules combinées n'occupent qu'une place du top 5 : la mieux classée y représente le groupe, et la
+section « Choisir la pilule combinée » les compare entre elles (progestatif, dose d'éthinylestradiol). À pointage égal, le
+lévonorgestrel et le norgestimate passent devant (risque relatif de TEV le plus faible, de Bastos 2014). Le schéma prolongé ou continu
+est conseillé si des règles moins fréquentes, une dysménorrhée, des règles abondantes, un syndrome prémenstruel ou une migraine sans aura
+sont cochés; sinon, le schéma est au choix de la patiente.</p>
+<p><b>Précisions et importance (facultatif).</b> Une fois cochées, certaines caractéristiques offrent une précision (délai depuis
+l'accouchement; âge et consommation de tabac; HTA grave ou contrôlée; maladie cardiovasculaire ou facteurs de risque; migraine avec ou
+sans aura; cancer du sein actuel ou ancien; inducteur puissant ou millepertuis); « non précisé » garde la cote du tableau, qui est celle
+de la situation la plus à risque. Les options avancées rendent une caractéristique secondaire (points × ½), importante (× 1, par
+défaut) ou essentielle (× 2); une cote XX écarte la méthode quelle que soit l'importance. Chaque raison d'une fiche se déplie : niveau
+sur l'échelle fine, justification de la ligne du tableau et sources.</p>
+<p><b>Méthodes déjà essayées (facultatif).</b> Une méthode mal tolérée est écartée; une bonne expérience lui donne +2. Des oublis ou
+une grossesse sous la méthode appliquent la ligne « oublie souvent ses comprimés… ». Chaque effet indésirable rapporté applique la ligne
+correspondante du tableau, comme si elle était cochée (saignements irréguliers → « tolère mal les saignements irréguliers… »; gain de
+poids → « craint un gain de poids »; acné → « acné ou hirsutisme »).</p>
+<p><b>RAMQ</b> : toutes les méthodes hormonales du tableau sont inscrites à la Liste des médicaments (au moins une version); le DIU au
+cuivre, instrument médical, ne l'est pas. Cocher « préfère une méthode couverte par la RAMQ » lui donne −1.</p>
+<p class="sources">Institut national de santé publique du Québec. Protocole de contraception du Québec — mise à jour 2024 · Nguyen AT,
+Curtis KM, Tepper NK, et al. U.S. Medical Eligibility Criteria for Contraceptive Use, 2024. MMWR Recomm Rep 2024;73(4):1-126 ·
+Black A, Guilbert E, Costescu D, et al. Canadian Contraception Consensus. J Obstet Gynaecol Can 2015-2017 · Trussell J.
+Contraceptive failure in the United States. Contraception 2011;83(5):397-404 · Autres références : voir le tableau.</p>
+</details>
+<p>Le choix revient à la patiente : partir de ce qui compte pour elle (efficacité, règles, hormones, fréquence, retour de la
+fertilité). Les méthodes de longue durée (DIU, implant) sont les plus efficaces et conviennent aussi aux adolescentes et aux nullipares.
+La contraception d'urgence, les méthodes barrières et la stérilisation ne sont pas couvertes. Les cases cochées ne sont ni conservées ni
+transmises.</p>
+<p class="liens"><a href="/contraception/">Tableau 2026 et références</a> · <a href="/contraception/guide-contraception-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a> ·
+<a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
+vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
+</footer>
+<script src="/contraception/choix/donnees.js"></script>
+<script src="/antidepresseurs/choix/moteur.js"></script>
+<script src="/contraception/choix/choix.js"></script>
+</body>
+</html>

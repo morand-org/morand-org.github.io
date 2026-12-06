@@ -28,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/guides/aide-decision/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -51,6 +51,7 @@ const donneesANX = () => JSON.parse(lire("anxiete/choix/donnees.js").replace(/^\
 const donneesDOU = () => JSON.parse(lire("douleur/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.DOU = /, "").replace(/;\s*$/, ""));
 const donneesMIG = () => JSON.parse(lire("migraine/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.MIG = /, "").replace(/;\s*$/, ""));
 const donneesINS = () => JSON.parse(lire("insomnie/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.INS = /, "").replace(/;\s*$/, ""));
+const donneesCON = () => JSON.parse(lire("contraception/choix/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.CON = /, "").replace(/;\s*$/, ""));
 
 /* 1. Chaque page s'ouvre, sans erreur de script, sans défilement horizontal, à trois largeurs. */
 async function pages(nav) {
@@ -1027,6 +1028,107 @@ async function insomnie(nav) {
   await ctx.close();
 }
 
+/* Contraception : méthodes classées selon les cotes du tableau (critères d'admissibilité médicale et monographies canadiennes); à
+   pointage égal, la plus efficace en usage courant, puis la couverture RAMQ. Une seule place pour les pilules combinées (la mieux
+   classée entre elles; à pointage égal, le lévonorgestrel ou le norgestimate), comparées entre elles dans une section à part. */
+async function contraception(nav) {
+  const D = donneesCON(), ligne = id => D.lignes.find(l => l.id === id);
+  const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
+  const ordre = D.molecules.map(m => m.id);
+  const attendu = ids => {
+    const v = D.molecules.map(m => {
+      let pts = 0, nX = 0, nOO = 0, xx = false;
+      for (const id of ids) { const c = ligne(id).c[m.id] || {}; if (!c.cote) continue; if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
+      return { id: m.id, dci: m.dci, pts, nX, nOO, xx, ramq: m.ramq, eff: m.efficacite.rang, tev: m.tev, coc: m.bloc === "coc" }; }).filter(r => !r.xx);
+    const cocs = v.filter(r => r.coc).sort((a, b) => b.pts - a.pts || a.nX - b.nX || a.tev - b.tev || b.nOO - a.nOO || ordre.indexOf(a.id) - ordre.indexOf(b.id));
+    const met = v.filter(r => !r.coc || r === cocs[0])
+      .sort((a, b) => b.pts - a.pts || a.nX - b.nX || a.eff - b.eff || b.nOO - a.nOO || b.ramq - a.ramq || ordre.indexOf(a.id) - ordre.indexOf(b.id));
+    return { top: met.slice(0, 5), cocs };
+  };
+  const { ctx, p, erreurs } = await ouvrir(nav, "/contraception/choix/", { largeur: 390 });
+  const etat = () => p.evaluate(() => {
+    const pil = document.getElementById("pilule");
+    return {
+      top: [...document.querySelectorAll("#sortie > .carte")].map(a => ({ dci: a.querySelector("h3").firstChild.textContent.trim(), pts: a.querySelector(".pts").textContent,
+        dl: a.querySelectorAll(".poso dt").length, pdf: a.querySelector("a.fiche").getAttribute("href"), info: a.querySelector(".info").textContent,
+        place: /Place : .{10}/.test(a.textContent), represente: /Représente les pilules combinées/.test(a.textContent), ajust: a.querySelectorAll(".ajust li").length })),
+      pilules: pil ? [...pil.querySelectorAll("ol li > b")].map(b => b.textContent) : [], ouverte: pil ? pil.tagName === "SECTION" : null,
+      schema: pil ? (pil.querySelector(".exaequo b") || {}).textContent || "" : "",
+      ecartees: [...document.querySelectorAll(".ecartees li b")].flatMap(b => b.textContent.split(", ")),
+      rappels: [...document.querySelectorAll(".bilan-essais")].map(s => s.textContent).join(" "), texte: document.getElementById("sortie").textContent,
+      retenues: (document.querySelector(".retenues") || {}).textContent || "", deborde: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  const cocher = async ids => { await p.click("button[type=reset]"); await p.waitForTimeout(50); for (const id of ids) await p.check(`input[value="${id}"]`); await p.waitForTimeout(150); return etat(); };
+  const preciser = async (id, v) => { await p.check(`input[name="q-${id}"][value="${v}"]`); await p.waitForTimeout(120); return etat(); };
+  const nom = id => D.molecules.find(m => m.id === id).dci;
+  const COMBINES = D.molecules.filter(m => m.bloc === "coc" || m.bloc === "nono").map(m => m.dci);
+  let e = await etat();
+  const a0 = attendu([]);
+  verifier("Contraception, outil : sans case cochée, classement de départ selon l'efficacité (DIU-LNG, implant, DIU au cuivre, injection); pilules combinées repliées",
+    e.top.map(x => x.dci).join() === a0.top.map(x => x.dci).join() && e.top.map(x => x.dci).join() === ["lng52", "lng195", "implant", "cuivre", "dmpa"].map(nom).join()
+    && /Classement de départ/.test(e.retenues) && e.ouverte === false && e.pilules.length === 7 && e.pilules[0] === nom("lng20") && /ITS/.test(e.rappels), e);
+  for (const ids of [["acne", "regles"], ["tabac"], ["tev", "menorragie"], ["sanshormone", "ramq"], ["pasdiu", "longue", "imc30"], ["migraine", "plus40"],
+    ["inducteur", "dysmenorrhee"], ["allaite", "irreg", "poids"], ["spm", "potassium", "tevfam"]]) {
+    e = await cocher(ids);
+    const att = attendu(ids);
+    verifier(`Contraception, outil (${ids.join(", ")}) : le top 5 suit les cotes du tableau, avec une seule pilule combinée`,
+      e.top.map(x => x.dci).join() === att.top.map(x => x.dci).join() && e.top.filter(x => D.molecules.find(m => m.dci === x.dci).bloc === "coc").length <= 1,
+      { page: e.top.map(x => x.dci + " " + x.pts), attendu: att.top.map(x => x.dci + " " + x.pts) });
+    verifier(`Contraception, outil (${ids.join(", ")}) : les pilules combinées admissibles sont classées entre elles`,
+      e.pilules.join() === att.cocs.map(x => x.dci).join(), { page: e.pilules, attendu: att.cocs.map(x => x.dci) });
+    const xx = D.molecules.filter(m => ids.some(id => coteDe(id, m.id) === "XX")).map(m => m.dci);
+    verifier(`Contraception, outil (${ids.join(", ")}) : chaque méthode cotée XX est écartée`, xx.every(n => e.ecartees.includes(n)) && !e.top.some(x => xx.includes(x.dci)), { xx, ecartees: e.ecartees });
+    verifier(`Contraception, outil (${ids.join(", ")}) : chaque fiche a son efficacité, sa durée, ses saignements, la fertilité, sa place, son statut RAMQ et le lien vers sa page du guide`,
+      e.top.every(x => x.dl === 4 && /guide-contraception-2026\.pdf#page=\d+$/.test(x.pdf) && /de grossesses la 1re année/.test(x.info) && /RAMQ : (inscrit|non remboursé)/.test(x.info) && x.place)
+      && !e.deborde, e.top);
+  }
+  e = await cocher(["acne", "regles"]);
+  verifier("Contraception, outil : acné et règles moins fréquentes → lévonorgestrel / EE 20 en tête, représentant des pilules combinées; section des pilules ouverte, schéma continu conseillé",
+    e.top[0].dci === nom("lng20") && e.top[0].represente && e.ouverte === true && /Schéma prolongé ou continu conseillé/.test(e.schema), e);
+  e = await cocher(["sanshormone"]);
+  verifier("Contraception, outil : préfère une méthode sans hormone → DIU au cuivre en tête, non remboursé par la RAMQ", e.top[0].dci === nom("cuivre") && /non remboursé/.test(e.top[0].info), e.top);
+  e = await cocher(["tabac"]);
+  verifier("Contraception, précisions : tabac non précisé (35 ans ou plus, 15 cigarettes ou plus) → méthodes combinées et injection écartées, aucune pilule combinée",
+    COMBINES.every(n => e.ecartees.includes(n)) && e.ecartees.includes(nom("dmpa")) && e.pilules.length === 0 && /Aucune pilule combinée ne convient/.test(e.texte), e);
+  e = await preciser("tabac", "faible");
+  verifier("Contraception, précisions : 35 ans ou plus, moins de 15 cigarettes → Alesse, Min-Ovral et Nextstellis gardés (−3); les autres restent contre-indiqués par leur monographie",
+    e.pilules.slice().sort().join() === ["lng20", "lng30", "e4"].map(nom).sort().join() && ["dsg", "drsp30", "drsp20", "ngm", "timbre", "anneau"].every(i => e.ecartees.includes(nom(i))), e);
+  e = await preciser("tabac", "jeune");
+  verifier("Contraception, précisions : moins de 35 ans → toutes les méthodes combinées et l'injection gardées", !COMBINES.some(n => e.ecartees.includes(n)) && e.pilules.length === 7 && !e.ecartees.includes(nom("dmpa")), e);
+  e = await cocher(["migraine"]);
+  verifier("Contraception, précisions : migraine non précisée (avec aura) → méthodes combinées et injection écartées", COMBINES.every(n => e.ecartees.includes(n)) && e.ecartees.includes(nom("dmpa")), e.ecartees);
+  e = await preciser("migraine", "sansaura");
+  verifier("Contraception, précisions : migraine sans aura → méthodes combinées gardées (−1), schéma continu conseillé", e.pilules.length === 7 && /continu conseillé/.test(e.schema) && /migraine sans aura/.test(e.texte), e);
+  e = await cocher(["pp"]);
+  verifier("Contraception, outil : accouchement il y a moins de 6 semaines (non précisé : moins de 21 jours) → méthodes combinées écartées; rappel du post-partum",
+    COMBINES.every(n => e.ecartees.includes(n)) && /Post-partum : implant/.test(e.rappels), e);
+  e = await cocher(["tev"]);
+  verifier("Contraception, outil : antécédent de TEV → implant et injection écartés (monographies canadiennes), DIU au cuivre en tête",
+    ["implant", "dmpa"].every(i => e.ecartees.includes(nom(i))) && e.top[0].dci === nom("cuivre"), e);
+  e = await cocher(["efficacite"]);
+  verifier("Contraception, outil : efficacité la plus élevée → les quatre méthodes de longue durée en tête; rappel du médicament tératogène",
+    e.top.slice(0, 4).every(x => ["cuivre", "lng52", "lng195", "implant"].map(nom).includes(x.dci)) && /tératogène/.test(e.rappels), e.top);
+
+  const essai = async (mol, issue, effets = []) => {
+    await p.click("#ajouter-essai"); const b = p.locator(".essai").last();
+    await b.locator("select").selectOption(mol); await b.locator(`.e-issue input[value="${issue}"]`).check();
+    for (const x of effets) await b.locator(`.e-effet[value="${x}"]`).check();
+    await p.waitForTimeout(100);
+    return etat();
+  };
+  e = await cocher([]); e = await essai("lng20", "effets", ["saignements"]);
+  verifier("Contraception, essais : saignements sous Alesse → écartée, ligne « saignements irréguliers » appliquée, conseil de passer à 30 µg",
+    e.ecartees.includes(nom("lng20")) && /imprévisibles \(d'après les essais\)/.test(e.retenues) && /moins fréquents avec 30 µg/.test(e.rappels) && e.pilules[0] === nom("lng30"), e);
+  e = await cocher([]);
+  verifier("Contraception, essais : « Tout décocher » retire aussi les méthodes essayées", /Classement de départ/.test(e.retenues) && await p.locator(".essai").count() === 0);
+  e = await essai("implant", "bonne");
+  verifier("Contraception, essais : bonne expérience → +2 points, en tête", e.top[0].dci === nom("implant") && e.top[0].pts === "+2 points", e.top);
+  e = await cocher([]); e = await essai("lng30", "oublis");
+  verifier("Contraception, essais : oublis ou grossesse sous la pilule → ligne « oublie souvent ses comprimés » appliquée", /chaque jour \(d'après les essais\)/.test(e.retenues), e.retenues);
+  verifier("Contraception, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
 /* Migraine (outil de l'INESSS) : plan de traitement. Crise : AINS, acétaminophène, triptans et naproxène-sumatriptan classés selon les cotes
    (gépants seulement après l'échec de 2 triptans ou si tous les triptans sont écartés); prophylaxie de 1re ligne parmi les molécules favorables
    au type de migraine coché; 2e ligne après l'échec de 2 classes; produits de santé naturels à part; plan suggéré et interactions. */
@@ -1164,7 +1266,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "insomnie/index.html", "insomnie/choix/index.html", "guides/aide-decision/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "insomnie/index.html", "insomnie/choix/index.html", "contraception/index.html", "contraception/choix/index.html", "guides/aide-decision/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -1320,11 +1422,34 @@ function fichiers() {
     && INS.types.map(t => t.id).join() === "endormissement,maintien,circadien" && INS.molecules.filter(m => m.section === "cible").map(m => m.id).join() === "trazo,mirta,quet,gaba");
   verifier("Insomnie : non inscrits à la RAMQ — lemborexant, daridorexant (refus INESSS), doxépine à faible dose, hypnotiques Z, mélatonine et antihistaminiques; benzodiazépines et hors indication inscrits",
     INS.molecules.filter(m => !m.ramq).map(m => m.id).join() === "lembo,dari,doxe,zopi,eszo,zolp,mela,antih" && INS.molecules.filter(m => !m.ramq).every(m => /non inscrit|vente libre/i.test(m.fiche.ramq)));
+  // Contraception : tableau 2026 caché, guide PDF et outil, sur le même modèle; efficacité, statut RAMQ et place de chaque méthode.
+  const con = lire("contraception/index.html"), choixCon = lire("contraception/choix/index.html"), CON = donneesCON();
+  verifier("Contraception : tableau et outil cachés (non indexés, absents du plan du site, non liés de l'accueil, du MSK, du quiz ni des guides)",
+    [con, choixCon].every(h => h.includes('<meta name="robots" content="noindex, nofollow">')) && !plan.some(u => u.startsWith("/contraception/"))
+    && ["index.html", "locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !/href="\/contraception\//.test(lire(f))));
+  verifier("Contraception : tableau signé Philippe Teboul M.D., décembre 2026, 16 méthodes en quatre blocs et 39 lignes",
+    con.includes('class="t-sig">Philippe Teboul M.D. · décembre 2026<') && [">LONGUE DURÉE<", ">PROGESTATIF SEUL<", ">NON ORAUX<", ">PILULES COMBINÉES<"].every(t => con.includes(t))
+    && (con.match(/<th scope="col" class="m /g) || []).length === 16 && (con.match(/<th scope="row" class="lib"/g) || []).length === 39);
+  const guideCon = path.join(RACINE, "contraception/guide-contraception-2026.pdf");
+  verifier("Contraception : le guide PDF existe et est lié sous le tableau", con.includes('href="/contraception/guide-contraception-2026.pdf"')
+    && fs.existsSync(guideCon) && fs.readFileSync(guideCon).subarray(0, 5).toString() === "%PDF-");
+  verifier("Contraception : encadré « Méthode du tableau d'Eric Teboul M.D. » (lien vers son tableau de mai 2017), qui est aussi la première référence",
+    /<aside class="source"[^>]*>[\s\S]*?Méthode du tableau d'Eric Teboul M\.D\.[\s\S]*?href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"[\s\S]*?<\/aside>\s*<section class="refs"/.test(con)
+    && /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017/.test(con.slice(con.indexOf('class="refs"'))) && (con.match(/<li>/g) || []).length >= 40);
+  verifier("Contraception, outil : lié depuis son tableau et la page « Aide à la décision »",
+    con.includes('href="/contraception/choix/"') && lire("guides/aide-decision/index.html").includes('href="/contraception/choix/"') && choixCon.includes('href="/contraception/"'));
+  verifier("Contraception, outil : une case par ligne du tableau (39), 16 méthodes avec efficacité, durée, début, oubli, statut RAMQ, place et page de leur fiche dans le guide",
+    CON.lignes.length === 39 && CON.lignes.every(l => choixCon.includes(`value="${l.id}"`)) && CON.molecules.length === 16
+    && CON.molecules.every(m => ["efficacite", "duree", "debut", "oubli", "ramq", "place"].every(k => m.fiche[k].length > 3) && m.page >= 19 && typeof m.ramq === "boolean"
+      && [1, 2, 3].includes(m.efficacite.rang) && m.efficacite.courant > 0)
+    && CON.molecules.filter(m => m.bloc === "coc").length === 7 && CON.molecules.filter(m => m.tev === 1).map(m => m.id).join() === "lng20,lng30,ngm");
+  verifier("Contraception : seul le DIU au cuivre n'est pas remboursé par la RAMQ; toutes les méthodes hormonales sont inscrites",
+    CON.molecules.filter(m => !m.ramq).map(m => m.id).join() === "cuivre" && /non remboursé|n'est pas/i.test(CON.molecules[0].fiche.ramq + CON.renvois.h));
   verifier("Comparateurs : la section « Méthode » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
-    ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
+    ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
-  verifier("Aide à la décision : cinq outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie) et un en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 5 && lire("guides/aide-decision/index.html").includes("En préparation <small>1 outil</small>"));
+  verifier("Aide à la décision : six outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception), aucun en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 6 && !lire("guides/aide-decision/index.html").includes("En préparation"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
@@ -1635,7 +1760,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, insomnie, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
