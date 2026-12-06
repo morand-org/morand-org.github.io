@@ -801,13 +801,21 @@ async function capitales(nav) {
     q.img && !q.legende && !q.memo && q.indices.join() === "Retirer 2 choix", q);
   await p.click(".cp-option"); await p.waitForTimeout(200);
   const r = await p.evaluate(async () => { const pays = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent);
-    return { legende: (document.querySelector(".cp-illus-texte") || {}).textContent || "", memo: pays.memo, retour: document.querySelector("#cp-truc").hidden, alt: document.querySelector("#cp-illus img").alt }; });
-  verifier("Capitales, réponse : le texte du truc apparaît en légende sous l'illustration (pas de répétition dans le retour)",
-    r.legende === "Truc mnémotechnique : " + r.memo && r.retour && r.alt === "", r);
+    return { legende: (document.querySelector(".cp-illus-texte") || {}).textContent || "", memo: pays.memo, retour: document.querySelector("#cp-truc").hidden, alt: document.querySelector("#cp-illus img").alt,
+      sens: document.querySelector("#cp-sens").hidden }; });
+  verifier("Capitales, réponse : le texte du truc apparaît en légende sous l'illustration (pas de répétition dans le retour); pas de sens de drapeau",
+    r.legende === "Truc mnémotechnique : " + r.memo && r.retour && r.alt === "" && r.sens, r);
   await p.click("#cp-suivante"); await p.waitForTimeout(200);
   verifier("Capitales, question suivante : nouvelle illustration, sans légende", await p.evaluate(() => !!document.querySelector("#cp-illus img") && !document.querySelector(".cp-illus-texte")));
   await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.click("[data-sujet=drapeau][data-mode=chrono]"); await p.waitForTimeout(300);
-  verifier("Drapeaux : chrono de 2 min, sans illustration de truc", await p.evaluate(() => document.querySelector("#cp-chrono").textContent === "2:00" && document.querySelector("#cp-illus").hidden));
+  verifier("Drapeaux : chrono de 2 min, sans illustration de truc; le sens du drapeau reste caché avant la réponse",
+    await p.evaluate(() => document.querySelector("#cp-chrono").textContent === "2:00" && document.querySelector("#cp-illus").hidden && document.querySelector("#cp-sens").hidden));
+  await p.click(".cp-option"); await p.waitForTimeout(150);
+  const sd = await p.evaluate(async () => { const nom = document.querySelector("#cp-bonne b").textContent, pays = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === nom);
+    const s = document.querySelector("#cp-sens"), d = document.querySelector("#cp-pays .cp-drapeau").getBoundingClientRect(), r = s.getBoundingClientRect();
+    return { nom, texte: s.textContent, attendu: pays.sens, visible: !s.hidden, dessous: r.top >= d.bottom, deborde: document.documentElement.scrollWidth > innerWidth + 1 }; });
+  verifier("Drapeaux, réponse : sous le drapeau, une courte phrase sur ce qu'il montre et ce qu'il représente",
+    sd.visible && sd.texte === sd.attendu && sd.texte.length > 30 && sd.dessous && !sd.deborde, sd);
   // Réponse tapée : propositions dès 2 lettres (capitales et grandes villes, sans le pays); toucher la bonne répond.
   await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="tape"]', { force: true });
   await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=libre]"); await p.waitForTimeout(300);
@@ -1469,6 +1477,8 @@ function fichiers() {
     pays.every(p => p.memo && p.infos && p.infos.population > 0 && p.infos.langues && p.infos.religion && p.infos.independance && p.infos.reconnu));
   verifier("Capitales : les 195 pays ont une illustration de truc, et chaque fichier existe (capitales/trucs/)",
     pays.filter(p => p.image).length === 195 && pays.filter(p => p.image).every(p => fs.existsSync(path.join(RACINE, p.image))));
+  verifier("Capitales, drapeaux : les 195 pays ont une phrase sur le sens de leur drapeau (courte : 160 caractères au plus)",
+    pays.every(p => typeof p.sens === "string" && p.sens.length >= 40 && p.sens.length <= 160 && /[.!]$/.test(p.sens)), pays.filter(p => !p.sens || p.sens.length > 160).map(p => p.pays));
   verifier("Capitales, drapeaux : les 195 pays ont un drapeau qui existe et au moins 3 drapeaux semblables (des pays du quiz)",
     pays.every(p => p.drapeau && fs.existsSync(path.join(RACINE, p.drapeau)) && (p.semblables || []).length >= 3 && p.semblables.every(n => n !== p.pays && pays.some(x => x.pays === n))));
   const carte = JSON.parse(lire("capitales/carte.json"));

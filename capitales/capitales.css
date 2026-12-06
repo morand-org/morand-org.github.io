@@ -132,6 +132,9 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-mode-carte { margin: 10px 0 0; border-style: dashed; }
 /* Quiz des drapeaux : le drapeau prend la place du nom du pays */
 .cp-drapeau { display: block; width: min(280px, 62vw); height: auto; margin: 4px auto 0; border: 1px solid var(--filet); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
+/* Après la réponse : ce que montre le drapeau et ce qu'il représente, en une phrase, sous le drapeau */
+.cp-sens { max-width: min(340px, 86vw); margin: 10px auto 8px; font: italic 400 0.92rem/1.45 var(--serif); color: var(--encre-2); text-align: center; }
+.cp-sens[hidden] { display: none; }
 .cp-mini-drapeau { display: inline-block; width: 24px; height: 18px; margin-right: 6px; vertical-align: -3px; border: 1px solid var(--filet); border-radius: 2px; }
 .cp-erreurs .cp-mini-drapeau { margin-right: 4px; }
 .cp-carte-go { margin: 8px 0 0; text-align: center; }

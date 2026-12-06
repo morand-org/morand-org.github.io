@@ -2,7 +2,7 @@
    Réponse en choix multiples ou tapée (dès 2 lettres, des propositions : capitales et grandes villes, sans le pays ; en
    toucher une répond). L'illustration du truc mnémotechnique accompagne chaque question ; le texte du truc
    (ce que l'image raconte) vient avec la réponse. Indices à la demande : deux mauvais choix retirés (choix multiples) ou
-   première lettre (réponse tapée) ; trois par partie (illimités en pratique libre). Le fait connu s'affiche après la réponse. Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py).
+   première lettre (réponse tapée) ; trois par partie (illimités en pratique libre). Le fait connu s'affiche après la réponse (aux drapeaux, aussi ce que représente le drapeau, sous celui-ci). Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py).
    Quiz des drapeaux (même moteur, sujet « drapeau ») : un drapeau, quatre pays au choix parmi des drapeaux semblables
    (outils/capitales/drapeaux.mjs) ; indices : retirer 2 choix, la capitale ; records à part. */
 (function () {
@@ -158,6 +158,7 @@
     partie.courant = p; partie.debut = Date.now(); majEtoile(); partie.revele = {}; partie.repondu = false;
     if (partie.sujet === "drapeau") $("#cp-pays").innerHTML = `<img class="cp-drapeau" src="${esc(p.drapeau)}" alt="Drapeau à reconnaître" width="320" height="240">`;
     else $("#cp-pays").textContent = p.pays;
+    $("#cp-sens").textContent = ""; $("#cp-sens").hidden = true;   // le sens du drapeau ne vient qu'avec la réponse
     $("#cp-indices").innerHTML = "";
     $("#cp-retour").hidden = true;
     majEtat(); majIndices();
@@ -332,6 +333,8 @@
     $("#cp-verdict").className = "cp-verdict " + (j.ok ? "cp-ok" : "cp-non");
     $("#cp-bonne").innerHTML = partie.sujet === "drapeau" ? `${drap(p)} <b>${esc(p.pays)}</b> · capitale : ${esc(bonne)}` : `${drap(p)} ${esc(p.pays)} : <b>${esc(bonne)}</b>`;
     $("#cp-note").textContent = p.note; $("#cp-note").hidden = !p.note;
+    // Quiz des drapeaux : sous le drapeau, ce qu'il montre et ce qu'il représente, en une phrase.
+    if (partie.sujet === "drapeau" && p.sens) { $("#cp-sens").textContent = p.sens; $("#cp-sens").hidden = false; }
     $("#cp-fait").textContent = p.fait;
     // Le texte du truc (ce que l'illustration, déjà affichée, raconte) vient avec la réponse, en légende sous l'image.
     const img = $("#cp-illus img"), truc = `<b>Truc mnémotechnique :</b> ${esc(p.memo)}`;
