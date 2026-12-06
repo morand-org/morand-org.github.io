@@ -21,6 +21,12 @@ try:
     import choix  # noqa: E402
 except Exception:  # un outil sans comparateur
     choix = None
+try:
+    import comparateur  # noqa: E402  (échelle fine et précisions du comparateur)
+except Exception:
+    comparateur = None
+FIN = getattr(comparateur, "FIN", {})
+QUESTIONS = getattr(comparateur, "QUESTIONS", {})
 
 TITRES = {
     "antidepresseurs": "Individualiser le traitement par antidépresseur (dépression majeure de l'adulte), version 2026",
@@ -30,8 +36,11 @@ TITRES = {
 TITRE = TITRES.get(OUTIL, OUTIL)
 
 LEGENDE = ("OO = 1re intention ou avantage marqué; O = 2e intention ou avantage; case vide = 3e intention, neutre ou données "
-           "insuffisantes; X = désavantage ou « non recommandé »; XX = contre-indiqué ou recommandation forte contre. Une lettre "
-           "(a, b, c…) renvoie à la légende des renvois.")
+           "insuffisantes (en grossesse et en allaitement, des données insuffisantes valent un X); X = désavantage ou « non "
+           "recommandé »; XX = contre-indiqué selon la monographie canadienne, recommandation forte contre d'une ligne directrice, "
+           "ou risque grave et irréversible (un désavantage, même marqué, est coté X). Le comparateur nuance ces cotes par une "
+           "valeur fine : OO +2 ou +3 (avantage majeur), O +1, X −1 (prudence ou ajustement de dose), −2 ou −3 (désavantage "
+           "majeur); XX écarte la molécule. Une lettre (a, b, c…) renvoie à la légende des renvois.")
 CONTEXTE = (f"Contexte : outil « {TITRE} », destiné aux médecins de famille du Québec (Canada). Molécules et indications : "
             f"monographies de produit canadiennes; couverture : Liste des médicaments de la RAMQ. Cotes : {LEGENDE}")
 
@@ -72,6 +81,11 @@ def citation(k):
     return r[1] if r else f"(référence « {k} » introuvable)"
 
 
+NIVEAU = {3: "avantage majeur", 2: "avantage net", 1: "avantage", 0: "neutre", -1: "prudence ou ajustement de dose", -2: "désavantage",
+          -3: "désavantage majeur"}
+nombre = lambda v: f"+{v}" if v > 0 else (f"−{-v}" if v < 0 else "0")
+
+
 def ligne(groupe, l):
     c = l["c"]
     out = [f"### {groupe} — « {l['libelle']} »"]
@@ -89,6 +103,19 @@ def ligne(groupe, l):
     vides = [NOM[i] for i in data.IDS if not cellule(c.get(i, ""))[0]]
     if vides:
         out.append(f"- Case vide : {', '.join(vides)}")
+    fin = FIN.get(l["id"], {})
+    if fin:
+        out.append("- Valeur fine dans le comparateur (autre que OO +2, O +1, X −2) : "
+                   + ", ".join(f"{NOM[m]} {nombre(v)} ({NIVEAU[v]})" for m, v in fin.items()))
+    q = QUESTIONS.get(l["id"])
+    if q:
+        out.append(f"- Précision offerte quand la ligne est cochée — « {q['texte']} » (« non précisé » garde les cotes ci-dessus) :")
+        for o in q["options"]:
+            eff = ", ".join(f"{NOM[m]} {'écartée (XX)' if v == 'XX' else nombre(v)}" for m, v in o.get("c", {}).items())
+            note = o.get("note", "")
+            notes = "; ".join(f"{NOM[m]} : {t}" for m, t in o.get("notes", {}).items())
+            out.append(f"  - {o['libelle']} : {eff or 'cotes du tableau'}" + (f". Note : {note}" if note else "")
+                       + (f" Notes propres : {notes}" if notes else ""))
     out.append(f"\nJustification : {l['just']}")
     rr = list(l.get("refs") or [])
     co = getattr(data, "CO_ANALGESIE", {}).get(l["id"])
@@ -119,9 +146,16 @@ def fiche(i, f):
 def regles():
     """Règles du comparateur, en clair, et données propres au comparateur."""
     out = ["### Règles de calcul du comparateur",
-           "- Chaque caractéristique cochée applique la ligne correspondante du tableau : OO = +2 points, O = +1, case vide = 0, "
-           "X = −2; XX écarte la molécule (elle est listée parmi les molécules écartées, avec la raison).",
-           "- Égalité de points : moins de X d'abord, puis plus de OO, " + ("puis la molécule inscrite à la RAMQ, " if OUTIL == "douleur" else "")
+           "- Chaque caractéristique cochée applique la ligne correspondante du tableau, avec sa valeur fine : OO = +2 points (+3 "
+           "pour un avantage majeur : 1re intention qui traite aussi la comorbidité, avec une indication canadienne), O = +1, case "
+           "vide = 0, X = −2 (−1 pour une simple prudence ou un ajustement de dose, −3 pour un désavantage majeur sans "
+           "contre-indication); XX écarte la molécule (elle est listée parmi les molécules écartées, avec la raison). Les valeurs "
+           "fines figurent sous chaque ligne.",
+           "- Précisions facultatives : sous certaines lignes cochées, l'utilisateur peut préciser la situation (options listées sous "
+           "la ligne); « non précisé » garde les cotes du tableau. Les notes des précisions s'ajoutent aux ajustements des fiches.",
+           "- Options avancées (facultatives) : chaque caractéristique cochée peut être secondaire (points × ½), importante (× 1, par "
+           "défaut) ou essentielle (× 2); un XX écarte la molécule quelle que soit l'importance.",
+           "- Égalité de points : moins de cases défavorables (valeur négative) d'abord, puis plus de cases à +2 ou +3, " + ("puis la molécule inscrite à la RAMQ, " if OUTIL == "douleur" else "")
            + "puis l'ordre des colonnes du tableau.",
            "- Essais antérieurs : un essai inefficace à dose et durée adéquates écarte la molécule; un essai non concluant (dose ou "
            "durée insuffisante) ne l'écarte pas; une intolérance écarte la molécule et applique la ligne de l'effet indésirable "
@@ -176,7 +210,7 @@ def regles():
         h = choix.HYPONATREMIE["c"]
         out.append("- Ligne propre aux essais, « hyponatrémie lors d'un essai antérieur » : X pour " +
                    ", ".join(NOM[i] for i, v in h.items() if v["cote"] == "X") + "; O pour " +
-                   ", ".join(NOM[i] for i, v in h.items() if v["cote"] == "O") + " (De Picker 2014).")
+                   ", ".join(NOM[i] for i, v in h.items() if v["cote"] == "O") + " (Gheysens 2024).")
     return "\n".join(out)
 
 

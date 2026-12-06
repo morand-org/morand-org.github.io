@@ -166,7 +166,7 @@ FICHES = {
     arret="diminuer lentement (symptômes d'arrêt fréquents et marqués)",
     ramq=INSCRIT + " (génériques)",
     coanalgesie="douleur neuropathique : alternative à la duloxétine, ajout d'un ligand α2δ si réponse partielle",
-    refs=["mono_effexor", "neupsig2025", "finnerup2015", "moulin2014"]),
+    refs=["mono_effexor", "neupsig2025", "moulin2014"]),
 "ami": dict(
     classe="antidépresseur tricyclique (amine tertiaire)",
     formes="comprimés 10, 25, 50, 75 mg (génériques)",

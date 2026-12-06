@@ -554,12 +554,15 @@ async function locomoteur(nav) {
 }
 
 /* 8. Mode sombre : les textes restent lisibles (contraste d'au moins 3 pour 1) sur chaque page. */
-/* Antidépresseurs : l'outil d'aide à la décision classe selon les cotes du tableau 2026 (OO +2, O +1, X −2, XX écartée). */
+/* Antidépresseurs : l'outil d'aide à la décision classe selon les cotes du tableau 2026 et leur valeur fine (OO +2 ou +3, O +1,
+   X −1 à −3, XX écartée; outils/antidepresseurs/comparateur.py). */
+const PTS = { OO: 2, O: 1, X: -2 };
+const fine = c => (c.f !== undefined ? c.f : PTS[c.cote]);
 async function antidepresseurs(nav) {
-  const AD = donneesAD(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => AD.lignes.find(l => l.id === id);
+  const AD = donneesAD(), ligne = id => AD.lignes.find(l => l.id === id);
   const attendu = ids => AD.molecules.filter(m => m.section === "principal").map(m => {
     let pts = 0, nX = 0, nOO = 0, xx = false;
-    for (const id of ids) { const c = ligne(id).c[m.id]; if (!c || !c.cote) continue; if (c.cote === "XX") xx = true; else { pts += PTS[c.cote]; nX += c.cote === "X"; nOO += c.cote === "OO"; } }
+    for (const id of ids) { const c = ligne(id).c[m.id]; if (!c || !c.cote) continue; if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
     return { dci: m.dci, pts, nX, nOO, xx }; }).filter(r => !r.xx).sort((a, b) => b.pts - a.pts || a.nX - b.nX || b.nOO - a.nOO);
   const { ctx, p, erreurs } = await ouvrir(nav, "/antidepresseurs/choix/", { largeur: 390 });
   const etat = () => p.evaluate(() => ({
@@ -584,7 +587,53 @@ async function antidepresseurs(nav) {
   e = await cocher(["resistante"]);
   verifier("Antidépresseurs, outil : réponse partielle → quétiapine XR, aripiprazole, brexpiprazole et eskétamine proposés à part", ["Quétiapine XR", "Aripiprazole", "Brexpiprazole", "Eskétamine"].every(n => e.appoint.includes(n)) && !e.appoint.includes("Zuranolone") && e.top.every(x => !e.appoint.includes(x.dci)), e.appoint);
   e = await cocher(["resistante", "poids", "postpartum"]);
-  verifier("Antidépresseurs, outil : quétiapine XR écartée (gain pondéral) et zuranolone proposée (post-partum)", e.ecartees.includes("Quétiapine XR") && !e.appoint.includes("Quétiapine XR") && e.appoint.includes("Zuranolone"), e);
+  verifier("Antidépresseurs, outil : gain pondéral → quétiapine XR pénalisée (désavantage majeur, −3) mais proposée; zuranolone proposée (post-partum)",
+    !e.ecartees.includes("Quétiapine XR") && e.appoint.includes("Quétiapine XR") && e.appoint.indexOf("Quétiapine XR") > e.appoint.indexOf("Aripiprazole") && e.appoint.includes("Zuranolone"), e);
+  e = await cocher(["resistante", "hta"]);
+  verifier("Antidépresseurs, outil : HTA non contrôlée → eskétamine écartée (XX), les autres options d'appoint restent", e.ecartees.includes("Eskétamine") && !e.appoint.includes("Eskétamine") && e.appoint.includes("Aripiprazole"), e);
+  e = await cocher(["tabac"]);
+  verifier("Antidépresseurs, outil : échelle fine → bupropion +3 (arrêt tabagique : avantage majeur)", e.top[0].dci === "Bupropion" && e.top[0].pts === "+3 points", e.top);
+
+  // Précisions : une fois la ligne cochée, « non précisé » garde la cote du tableau.
+  const ouvert = id => p.evaluate(i => { const b = document.querySelector(`input[name="c"][value="${i}"]`).closest(".crit").nextElementSibling;
+    return !!b && b.classList.contains("detail-crit") && !b.hidden; }, id);
+  verifier("Antidépresseurs, précisions : rien n'est affiché sous une ligne non cochée", !(await ouvert("cyp2d6")) && !(await ouvert("sexuel")));
+  e = await cocher(["sexuel", "cyp2d6"]);
+  verifier("Antidépresseurs, précisions : la question apparaît sous la ligne cochée qui en a une, pas sous les autres", await ouvert("cyp2d6") && !(await ouvert("sexuel")));
+  verifier("Antidépresseurs, précisions : substrat non précisé → paroxétine, fluoxétine et bupropion pénalisés mais pas écartés", !["Paroxétine", "Fluoxétine", "Bupropion"].some(n => e.ecartees.includes(n)), e.ecartees);
+  await p.check('input[name="q-cyp2d6"][value="tamox"]'); await p.waitForTimeout(120); e = await etat();
+  const ret = await p.evaluate(() => document.querySelector(".retenues").textContent);
+  verifier("Antidépresseurs, précisions : tamoxifène → paroxétine, fluoxétine et bupropion écartés; la précision figure dans les caractéristiques retenues",
+    ["Paroxétine", "Fluoxétine", "Bupropion"].every(n => e.ecartees.includes(n)) && /CYP2D6[^·]*\(tamoxifène\)/.test(ret), { ecartees: e.ecartees, ret });
+  const avecCase = e.top.filter(x => { const m = AD.molecules.find(y => y.dci === x.dci); return (ligne("cyp2d6").c[m.id] || {}).cote; });
+  verifier("Antidépresseurs, précisions : la note du tamoxifène s'ajoute aux ajustements des fiches concernées par la ligne", avecCase.length >= 2 && avecCase.every(x => x.ajust >= 1), e.top);
+  e = await cocher(["qt"]);
+  verifier("Antidépresseurs, précisions : QT non précisé → citalopram et escitalopram écartés (XX)", ["Citalopram", "Escitalopram"].every(n => e.ecartees.includes(n)), e.ecartees);
+  await p.check('input[name="q-qt"][value="rx"]'); await p.waitForTimeout(120); e = await etat();
+  const complet = await p.evaluate(() => [...document.querySelectorAll(".complet li")].map(li => li.textContent));
+  verifier("Antidépresseurs, précisions : médicament qui allonge le QT (QT normal) → citalopram et escitalopram gardés, à −3",
+    !e.ecartees.includes("Citalopram") && complet.some(t => /Citalopram — −3 points/.test(t)) && complet.some(t => /Escitalopram — −3 points/.test(t)), { ecartees: e.ecartees, complet });
+
+  // Options avancées : importance de chaque caractéristique (secondaire ×½, importante ×1, essentielle ×2).
+  e = await cocher(["sexuel"]);
+  const poidsVisible = () => p.evaluate(() => { const f = document.querySelector('input[name="p-sexuel"]').closest("fieldset"); return !f.hidden && !f.closest(".detail-crit").hidden; });
+  verifier("Antidépresseurs, options avancées : l'importance est masquée par défaut", !(await poidsVisible()) && e.top[0].dci === "Bupropion" && e.top[0].pts === "+2 points", e.top);
+  await p.check("#avance"); await p.waitForTimeout(80);
+  await p.check('input[name="p-sexuel"][value="2"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Antidépresseurs, options avancées : caractéristique essentielle → points doublés (bupropion +4)", await poidsVisible() && e.top[0].pts === "+4 points", e.top);
+  await p.check('input[name="p-sexuel"][value="0.5"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Antidépresseurs, options avancées : caractéristique secondaire → points réduits de moitié (bupropion +1)", e.top[0].pts === "+1 point", e.top);
+  await p.check('input[value="tabac"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Antidépresseurs, options avancées : les autres caractéristiques gardent leur importance (bupropion +3 + 1 = +4)", e.top[0].dci === "Bupropion" && e.top[0].pts === "+4 points", e.top);
+  await p.click("button[type=reset]"); await p.waitForTimeout(150);
+  verifier("Antidépresseurs, options avancées : « Tout décocher » referme les options avancées", !(await p.isChecked("#avance")));
+
+  // Raisons dépliables : niveau, justification et sources de la ligne.
+  e = await cocher(["sexuel", "cyp2d6"]);
+  const expl = await p.evaluate(() => { const d = document.querySelector("#sortie > .carte details.r");
+    if (!d) return null; d.open = true; const x = d.querySelector(".expl");
+    return { niv: x.querySelector(".niv").textContent, just: x.querySelector(".just").textContent.length, srcs: x.querySelectorAll(".srcs li").length }; });
+  verifier("Antidépresseurs, raisons : chaque raison se déplie (niveau, justification, sources)", !!expl && /\((\+|−)\d\)/.test(expl.niv) && expl.just > 80 && expl.srcs >= 1, expl);
   await p.check('input[value="moins18"]'); await p.check('input[value="plus65"]');
   verifier("Antidépresseurs, outil : « < 18 ans » et « ≥ 65 ans » s'excluent", await p.isChecked('input[value="plus65"]') && !(await p.isChecked('input[value="moins18"]')));
   e = await cocher(["asthenie"]);
@@ -633,14 +682,15 @@ async function antidepresseurs(nav) {
 /* Anxiété sans dépression : traitements de fond favorables (O ou OO) à chaque trouble coché, classés comme pour les antidépresseurs;
    agents d'usage ciblé selon leur ligne; benzodiazépines à part (court terme), écartées dans le TSPT. */
 async function anxiete(nav) {
-  const D = donneesANX(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => D.lignes.find(l => l.id === id), TROUBLES = D.troubles.map(t => t.id);
+  const D = donneesANX(), ligne = id => D.lignes.find(l => l.id === id), TROUBLES = D.troubles.map(t => t.id);
   const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
   const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
   const attendu = ids => {
     const tr = ids.filter(id => TROUBLES.includes(id));
     const fond = D.molecules.filter(m => m.section === "principal").map(m => {
       let pts = 0, nX = 0, nOO = 0, xx = false;
-      for (const id of ids) { const c = coteDe(id, m.id); if (!c) continue; if (c === "XX") xx = true; else { pts += PTS[c]; nX += c === "X"; nOO += c === "OO"; } }
+      for (const id of ids) { if (m.ignorer.includes(id)) continue; const c = ligne(id).c[m.id] || {}; if (!c.cote) continue;
+        if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
       return { id: m.id, dci: m.dci, pts, nX, nOO, xx }; }).filter(r => !r.xx);
     let r = fond.filter(x => tr.every(t => fav(t, x.id)));
     if (!r.length) r = fond.filter(x => tr.some(t => fav(t, x.id)));
@@ -703,9 +753,17 @@ async function anxiete(nav) {
     /Réponse partielle à sertraline/.test(e.bilan) && /potentialisation\) \(d'après les essais\)/.test(e.retenues) && (e.sections[CIBLE] || []).includes("Aripiprazole"), e);
   e = await essai("parox", "effets", { effets: ["poids"] });
   verifier("Anxiété, essais antérieurs : gain de poids sous paroxétine → paroxétine écartée et ligne « gain pondéral » appliquée",
-    e.ecartees.includes("Paroxétine") && /gain pondéral \(d'après les essais\)/.test(e.retenues) && ["Mirtazapine"].every(n => e.ecartees.includes(n)), e);
+    e.ecartees.includes("Paroxétine") && /gain pondéral \(d'après les essais\)/.test(e.retenues) && !e.ecartees.includes("Mirtazapine"), e);
   e = await cocher([]);
   verifier("Anxiété, essais antérieurs : « Tout décocher » retire aussi les essais", e.vide && await p.locator(".essai").count() === 0);
+  e = await cocher(["tag", "alcool"]);
+  verifier("Anxiété, précisions : alcool non précisé → duloxétine et benzodiazépines écartées", ["Duloxétine", "Alprazolam"].every(n => e.ecartees.includes(n)), e.ecartees);
+  await p.check('input[name="q-alcool"][value="autre"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Anxiété, précisions : autre substance que l'alcool → duloxétine gardée, benzodiazépines toujours écartées",
+    !e.ecartees.includes("Duloxétine") && e.ecartees.includes("Alprazolam") && e.top.some(x => x.dci === "Duloxétine"), e);
+  e = await cocher(["tag", "douleur"]);
+  verifier("Anxiété, échelle fine : douleur neuropathique → duloxétine et prégabaline +5 (TAG +2, comorbidité traitée +3)",
+    e.top.slice(0, 2).map(x => x.dci).sort().join() === "Duloxétine,Prégabaline" && e.top.slice(0, 2).every(x => x.pts === "+5 points"), e.top);
   e = await cocher(["tag"]); e = await essai("escit", "bonne");
   verifier("Anxiété, essais antérieurs : bonne réponse antérieure → +2 points", e.top[0].dci === "Escitalopram" && e.top[0].pts === "+4 points", e.top);
   e = await essai("venla", "inefficace", { adequat: false });
@@ -719,7 +777,7 @@ async function anxiete(nav) {
 /* Douleur : non-opioïdes et co-analgésiques favorables (O ou OO) à chaque type de douleur coché, classés comme pour les antidépresseurs
    (RAMQ en dernier départage); opioïdes à part; co-analgésie selon le traitement en cours. */
 async function douleur(nav) {
-  const D = donneesDOU(), PTS = { OO: 2, O: 1, X: -2 }, ligne = id => D.lignes.find(l => l.id === id), TYPES = D.types.map(t => t.id);
+  const D = donneesDOU(), ligne = id => D.lignes.find(l => l.id === id), TYPES = D.types.map(t => t.id);
   const coteDe = (id, m) => ((ligne(id).c[m] || {}).cote || "");
   const fav = (id, m) => ["O", "OO"].includes(coteDe(id, m));
   const ordre = D.molecules.map(m => m.id);
@@ -727,7 +785,7 @@ async function douleur(nav) {
     const ty = ids.filter(id => TYPES.includes(id)), enCours = Object.keys(D.enCours).filter(id => ids.includes(id)).flatMap(id => D.enCours[id].ids);
     const fond = D.molecules.filter(m => m.section === "principal" && !enCours.includes(m.id)).map(m => {
       let pts = 0, nX = 0, nOO = 0, xx = false;
-      for (const id of ids) { const c = coteDe(id, m.id); if (!c) continue; if (c === "XX") xx = true; else { pts += PTS[c]; nX += c === "X"; nOO += c === "OO"; } }
+      for (const id of ids) { const c = ligne(id).c[m.id] || {}; if (!c.cote) continue; if (c.cote === "XX") xx = true; else { const f = fine(c); pts += f; nX += f < 0; nOO += f >= 2; } }
       return { id: m.id, dci: m.dci, pts, nX, nOO, xx, ramq: m.ramq }; }).filter(r => !r.xx);
     let r = fond.filter(x => ty.every(t => fav(t, x.id)));
     if (!r.length) r = fond.filter(x => ty.some(t => fav(t, x.id)));
@@ -779,6 +837,15 @@ async function douleur(nav) {
   e = await cocher(["arthrose", "plus65"]);
   verifier("Douleur, outil : personne âgée → ajustements affichés; amitriptyline, nortriptyline et cyclobenzaprine écartées",
     e.top.every(x => x.ajust >= 1) && ["Amitriptyline", "Nortriptyline", "Cyclobenzaprine"].every(n => e.ecartees.includes(n)), e);
+  e = await cocher(["neuro", "rein"]);
+  verifier("Douleur, précisions : insuffisance rénale non précisée → duloxétine écartée (DFGe < 30)", e.ecartees.includes("Duloxétine"), e.ecartees);
+  await p.check('input[name="q-rein"][value="moderee"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Douleur, précisions : DFGe 30 à 59 → duloxétine gardée; note d'ajustement rénal sur les fiches",
+    !e.ecartees.includes("Duloxétine") && e.top.some(x => x.dci === "Duloxétine") && e.top.every(x => x.ajust >= 1), e);
+  e = await cocher(["lomb_chron", "tus"]);
+  verifier("Douleur, précisions : trouble lié aux substances non précisé → tous les opioïdes écartés", D.molecules.filter(m => m.section === "opi").every(m => e.ecartees.includes(m.dci)), e.ecartees);
+  await p.check('input[name="q-tus"][value="remission"]'); await p.waitForTimeout(120); e = await etat();
+  verifier("Douleur, précisions : trouble en rémission → opioïdes non écartés mais pénalisés (−3)", !e.ecartees.includes("Tramadol (± acétaminophène)") && e.opioides.length > 0, e);
   e = await cocher(["arthrose"]);
   const sansRamq = e.top.map(x => x.dci);
   e = await cocher(["arthrose", "ramq"]);

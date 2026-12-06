@@ -4,7 +4,9 @@ et donnees.js (cotes du tableau, fiches posologiques, renvois, pages du guide PD
 La logique (anxiete/choix/choix.js) est écrite à la main; le style est celui de l'outil des antidépresseurs (choix.css)."""
 import html, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import data, fiches
+sys.path.insert(1, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import data, fiches, refs, comparateur
+from comparateur_commun import enrichir
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(ICI, "..", "..", "anxiete", "choix"))
@@ -70,7 +72,7 @@ EFFETS = [
     ("virage", "virage hypomaniaque ou maniaque", None),
     ("autre", "autre effet indésirable", None),
 ]
-# Ligne propre aux essais : hyponatrémie (De Picker 2014 : risque plus élevé avec les ISRS et les IRSN; la mirtazapine, alternative
+# Ligne propre aux essais : hyponatrémie (Gheysens 2024 : risque plus élevé avec les ISRS et les IRSN; la mirtazapine, alternative
 # de choix). Vortioxétine : mise en garde de la monographie.
 HYPONATREMIE = {"id": "hyponatremie", "groupe": "Essais antérieurs", "libelle": "hyponatrémie lors d'un essai antérieur", "renvoi": "",
                 "c": {**{m: {"cote": "X", "renvois": []} for m in ("escit", "sert", "parox", "fluox", "fluvox", "cit", "venla", "dulox", "vort")},
@@ -218,13 +220,16 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
 <footer class="pied">
 <h2>Méthode</h2>
-<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026 : <b>OO</b> +2, <b>O</b> +1, case vide 0, <b>X</b> −2.
-Une cote <b>XX</b> (fortement désavantageux, contre-indiqué selon la monographie canadienne, ou recommandation forte contre) écarte la
+<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
+ou +3 pour un avantage majeur (1re intention qui traite aussi la comorbidité, avec une indication canadienne); <b>O</b> +1; case vide
+0; <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans contre-indication.
+Une cote <b>XX</b> (contre-indiqué selon la monographie canadienne, recommandation forte contre ou risque grave) écarte la
 molécule; elle est alors listée avec la raison. Pour les troubles anxieux, OO correspond à la 1re intention et O à la 2e intention
 (Katzman 2014; CANMAT/ICOCS 2025 pour le TOC; VA/DoD 2023 pour le TSPT). Le top 5 compare les traitements de fond (antidépresseurs et
 autres anxiolytiques) cotés O ou OO pour <b>chacun</b> des troubles cochés; si aucun ne l'est, ceux qui sont favorables à au moins un
 trouble. À pointage égal, la molécule qui a le moins de X passe devant, puis celle qui a le plus de OO; les ex æquo restants partagent le
 même rang (dans l'ordre des colonnes du tableau). La jauge de chaque fiche compare son pointage à celui de la première.</p>
+<p><b>Précisions et importance (facultatif).</b> Une fois cochées, certaines caractéristiques offrent une précision (ex. alcool ou autre substance; glaucome maîtrisé ou non; quel substrat du CYP2D6; quel anticoagulant ou antiplaquettaire); « non précisé » garde la cote du tableau. Les options avancées rendent une caractéristique secondaire (points × ½), importante (× 1, par défaut) ou essentielle (× 2); une cote XX écarte la molécule quelle que soit l'importance. Chaque raison d'une fiche se déplie : niveau sur l'échelle fine, justification de la ligne du tableau et sources. Les valeurs fines et les précisions figurent dans le fichier des données transmis pour vérification.</p>
 <p><b>Agents d'usage ciblé.</b> Le propranolol n'est proposé que si l'anxiété de performance est cochée, la prazosine que si les
 cauchemars liés au TSPT le sont, et l'aripiprazole que si une réponse partielle à un ISRS ou un IRSN l'est. Les lignes de trouble ne
 comptent pas pour le propranolol et la prazosine (le propranolol est « non recommandé » comme traitement de fond, mais utile avant une
@@ -235,15 +240,15 @@ semaines; TOC : 12 semaines à la dose maximale tolérée, CANMAT/ICOCS 2025) ou
 donne +2. Un essai trop court ou à dose insuffisante ne compte pas comme un échec : optimiser avant de conclure. Chaque effet indésirable
 rapporté applique la ligne correspondante du tableau, comme si elle était cochée (ex. dysfonction sexuelle → « ne tolérerait pas des
 troubles sexuels »; dépendance ou mésusage → « consommation abusive d'alcool ou trouble lié aux substances »); l'hyponatrémie défavorise
-les ISRS, les IRSN et la vortioxétine et favorise la mirtazapine (De Picker 2014). Une réponse partielle à un ISRS ou un IRSN, ou deux
+les ISRS, les IRSN et la vortioxétine et favorise la mirtazapine (méta-analyse de Gheysens 2024 : IRSN 7,4 %, ISRS 5,6 %, mirtazapine 1,0 %). Une réponse partielle à un ISRS ou un IRSN, ou deux
 échecs de traitement de fond, appliquent la ligne « potentialisation ». Un virage hypomaniaque ou maniaque fait évoquer un trouble
 bipolaire (CANMAT et ISBD 2018).</p>
 <p class="sources">Katzman MA, Bleau P, Blier P, et al. Canadian clinical practice guidelines for the management of anxiety, posttraumatic
 stress and obsessive-compulsive disorders. BMC Psychiatry 2014;14 Suppl 1:S1 · Van Ameringen M, Fineberg NA, Ravindran A, et al. CANMAT
 and ICOCS 2025 international guidelines for the management of patients with obsessive-compulsive disorder. J Psychiatr Res
 2026;199:404-488 · Schnurr PP, Hamblen JL, Wolf J, et al. Synopsis of the 2023 VA/DoD Clinical Practice Guideline for PTSD. Ann Intern
-Med 2024;177(3):363-374 · De Picker L, Van Den Eede F, Dumont G, Moorkens G, Sabbe BG. Antidepressants and the risk of hyponatremia: a
-class-by-class review of literature. Psychosomatics 2014;55(6):536-547 · Yatham LN, Kennedy SH, Parikh SV, et al. CANMAT and ISBD 2018
+Med 2024;177(3):363-374 · Gheysens T, Van Den Eede F, De Picker L. The risk of antidepressant-induced hyponatremia: a meta-analysis of antidepressant
+classes and compounds. Eur Psychiatry 2024;67(1):e20 · Yatham LN, Kennedy SH, Parikh SV, et al. CANMAT and ISBD 2018
 guidelines for the management of patients with bipolar disorder. Bipolar Disord 2018;20(2):97-170 · Autres références : voir le
 tableau.</p>
 <p>La psychothérapie (TCC; psychothérapie axée sur le trauma dans le TSPT; exposition avec prévention de la réponse dans le TOC) est un
@@ -256,6 +261,7 @@ transmises.</p>
 vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>
 <script src="/anxiete/choix/donnees.js"></script>
+<script src="/antidepresseurs/choix/moteur.js"></script>
 <script src="/anxiete/choix/choix.js"></script>
 </body>
 </html>
@@ -265,7 +271,9 @@ vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 if __name__ == "__main__":
     f = os.path.join(OUT, "pages.json")
     pages_fiches = (json.load(open(f)).get("fiches", {}) if os.path.exists(f) else {})
-    donnees = {"pdf": PDF, "lignes": lignes(), "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS),
+    lg = lignes()
+    citations = enrichir(lg, data, refs.REFS, comparateur.FIN, comparateur.QUESTIONS)
+    donnees = {"pdf": PDF, "lignes": lg, "refs": citations, "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS),
                "troubles": [{"id": t, "nom": NOMS_TROUBLES[t]} for t in data.TROUBLES],
                "essais": {"effets": [{"id": i, "libelle": l, "ligne": r} for i, l, r in EFFETS], "lignes": [HYPONATREMIE],
                           "autres": [{"id": i, "dci": d, "famille": f} for i, d, f in AUTRES_ESSAIS], "nonFond": NON_FOND}}

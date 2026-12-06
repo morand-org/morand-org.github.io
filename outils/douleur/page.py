@@ -110,8 +110,7 @@ def legende():
          '<p>O = L\'utilisation de cette molécule est particulièrement avantageuse pour ce patient ou les données probantes démontrent '
          'une efficacité dans ce sous-groupe</p>',
          '<p>X&nbsp; = L\'utilisation de cette molécule est désavantageuse, non recommandée ou contre-indiquée pour ce type de patient</p>',
-         '<p>OO = avantage marqué (type de douleur : traitement de 1re intention; O = 2e intention) · XX = fortement désavantageux, '
-         'recommandation forte contre ou contre-indiqué (monographie canadienne) · case vide = neutre, 3e intention ou données insuffisantes</p>',
+         '<p>OO = avantage marqué (type de douleur : traitement de 1re intention; O = 2e intention) · ' + 'XX = contre-indiqué (monographie canadienne), recommandation forte contre ou risque grave · case vide = neutre, 3e intention ou données insuffisantes (grossesse et allaitement : données insuffisantes = X)</p>',
          '<p>Blocs de colonnes : non-opioïdes (bleu); co-analgésiques ou adjuvants (vert); opioïdes, après optimisation des non-opioïdes '
          '(jaune). Le groupe « co-analgésie » indique quoi ajouter à un traitement déjà en cours. Adulte, douleur non cancéreuse, hors soins '
          'palliatifs. Toutes les molécules sont commercialisées au Canada en décembre 2026; elles sont inscrites à la Liste des médicaments '

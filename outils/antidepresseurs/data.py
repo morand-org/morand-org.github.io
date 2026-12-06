@@ -50,10 +50,10 @@ RENVOIS = [
           "lendemain, après une nuit de sommeil réparateur"),
     ("h", "indiquée seulement pour la dépression post-partum modérée à grave (adulte) : cure unique de 14 jours, 50 mg le soir; ne pas conduire "
           "pendant au moins 12 heures après chaque dose; contre-indiquée pendant la grossesse (contraception hautement efficace pendant la cure "
-          "et 7 jours après); monographie : interrompre l'allaitement pendant la cure, sauf si les bienfaits l'emportent nettement"),
+          "et 7 jours après); allaitement non recommandé pendant la cure (monographie canadienne; l'étiquetage américain ne l'exige pas)"),
     ("i", "données insuffisantes sur l'innocuité pendant la grossesse ou l'allaitement (CANMAT 2024) : préférer un agent mieux documenté"),
     ("j", "statut établi d'après les décisions du ministre et les avis de l'INESSS connus en décembre 2026 (escitalopram inscrit en 2024, "
-          "vortioxétine en 2021); vérifier la Liste des médicaments de la RAMQ en vigueur avant de prescrire"),
+          "vortioxétine en 2021; brexpiprazole refusé par l'INESSS en 2017 et en 2020); vérifier la Liste des médicaments de la RAMQ en vigueur avant de prescrire"),
 ]
 
 # ---------------------------------------------------------------- lignes
@@ -70,18 +70,22 @@ def L(id, libelle, c2026, y2017, just, refs, lib2017=None, note2017=None):
 
 groupe("CARACTÉRISTIQUES DE LA DÉPRESSION", [
     L("asthenie", "souffre d'asthénie, fatigue, manque d'énergie",
-      dict(fluvox="X", sert="O", escit="O", bup="OO", mirt="XX", venla="O", dulox="O", desv="O", quet="XX", levo="O", zur="X"),
+      dict(fluvox="X", sert="O", escit="O", bup="OO", mirt="X", venla="O", dulox="O", desv="O", quet="X", levo="O", zur="X"),
       dict(fluvox="X", sert="O", escit="O", bup="O", mirt="XX", venla="O", dulox="O", desv="O", quet="XX", levo="O"),
-      "CANMAT 2023 (tableau 3.6, dimensions symptomatiques) : bupropion en 1re intention pour la fatigue (niveau 1), d'où OO; duloxétine, autres IRSN "
-      "et ISRS en 2e intention (niveau 2, comparaisons avec placebo seulement). Le bupropion règle davantage la somnolence et la fatigue résiduelles "
-      "que les ISRS (Cooper 2014). Lévomilnacipran : effet sur la motivation et l'énergie (Thase 2016). Mirtazapine, quétiapine XR et fluvoxamine : "
-      "sédation (CANMAT 2023, tableau 3.5; Alberti 2015). Zuranolone : somnolence et sédation parmi les effets les plus fréquents (monographie).",
+      "CANMAT 2023 (tableau 3.6, dimensions symptomatiques) : bupropion en 1re intention pour la fatigue (niveau 1), d'où OO; duloxétine, "
+      "autres IRSN et ISRS en 2e intention (niveau 2, comparaisons avec placebo seulement). Le bupropion règle davantage la somnolence et "
+      "la fatigue résiduelles que les ISRS (Cooper 2014). Lévomilnacipran : effet sur la motivation et l'énergie (Thase 2016). "
+      "Mirtazapine, quétiapine XR et fluvoxamine : sédation (CANMAT 2023, tableau 3.5; Alberti 2015); les XX de 2017 de la mirtazapine et "
+      "de la quétiapine deviennent X (désavantage marqué, mais ni contre-indication ni recommandation forte contre). Zuranolone : "
+      "somnolence et sédation parmi les effets les plus fréquents (monographie).",
       ["canmat2023", "cooper2014", "thase2016", "alberti2015", "mono_zurzuvae"]),
     L("sedatif", "requiert un antidépresseur sédatif (insomnie marquée)",
+      dict(fluvox="O", bup="X", mirt="OO", quet="OO"),
       dict(fluvox="O", bup="XX", mirt="OO", quet="OO"),
-      dict(fluvox="O", bup="XX", mirt="OO", quet="OO"),
-      "Inchangé. CANMAT 2023 (tableau 3.6) : pour les troubles du sommeil, mirtazapine et quétiapine XR en 2e intention (l'agomélatine, 1re intention, "
-      "n'est pas offerte au Canada). Le bupropion cause de l'insomnie (Alberti 2015; monographie Wellbutrin XL).",
+      "CANMAT 2023 (tableau 3.6) : pour les troubles du sommeil, mirtazapine et quétiapine XR en 2e intention (l'agomélatine, 1re "
+      "intention, n'est pas offerte au Canada; la trazodone est hors tableau). Dans cette ligne, OO désigne la propriété recherchée "
+      "(sédation marquée) et non le rang de CANMAT. Le bupropion cause de l'insomnie (Alberti 2015; monographie Wellbutrin XL) : X (XX en "
+      "2017 : désavantage, mais pas une contre-indication).",
       ["canmat2023", "alberti2015", "mono_wellbutrin"],
       lib2017="requiert un antidépresseur sédatif"),
     L("cognitif", "symptômes cognitifs marqués (concentration, mémoire)",
@@ -106,26 +110,30 @@ groupe("CARACTÉRISTIQUES DE LA DÉPRESSION", [
       "suicidaires ou la prévention du suicide n'est pas démontré, et l'eskétamine ne remplace pas l'hospitalisation (monographie).",
       ["fu2020", "mono_spravato"]),
     L("surdose", "si pt à risque d'une tentative de suicide par surdose Rx",
-      dict(fluox="O", fluvox="O", parox="O", sert="O", cit="XX b", escit="O", bup="X", mirt="X", venla="XX c", quet="X"),
+      dict(fluox="O", fluvox="O", parox="O", sert="O", cit="X b", escit="O", bup="X", mirt="X", venla="X c", quet="X"),
       dict(fluox="X", cit="XX b", mirt="X", venla="XX c"),
-      "CANMAT 2023 (Q.3.j) : privilégier les ISRS chez les personnes à risque important de surdose. Parmi les antidépresseurs récents, citalopram "
-      "(QT, convulsions), venlafaxine et bupropion (convulsions, toxicité cardiaque) ont la plus forte morbidité et mortalité en surdose; la mirtazapine "
-      "a un indice de toxicité fatale supérieur à celui des ISRS (Hawton 2010; Nelson et Spyker 2017). Quétiapine : sédation, hypotension et allongement "
-      "du QT en surdose (monographie). Le X de la fluoxétine en 2017 n'était pas appuyé par les références citées : il devient O. Remettre de petites "
-      "quantités à la fois.",
+      "CANMAT 2023 (Q.3.j) : privilégier les ISRS chez les personnes à risque important de surdose. Parmi les antidépresseurs récents, "
+      "citalopram (QT, convulsions), venlafaxine et bupropion (convulsions, toxicité cardiaque) ont la plus forte morbidité et mortalité "
+      "en surdose; la mirtazapine a un indice de toxicité fatale supérieur à celui des ISRS (Hawton 2010; Nelson et Spyker 2017). "
+      "Quétiapine : sédation, hypotension et allongement du QT en surdose (monographie). Le X de la fluoxétine en 2017 n'était pas appuyé "
+      "par les références citées : il devient O. Aucune de ces molécules n'est contre-indiquée : le citalopram et la venlafaxine, XX en "
+      "2017, deviennent X comme le bupropion et la mirtazapine. Remettre de petites quantités à la fois.",
       ["canmat2023", "hawton2010", "nelson2017", "deshauer2007", "mono_seroquel"]),
 ])
 
 groupe("PRÉFÉRENCES / STYLE DE VIE", [
     L("poids", "ne tolérerait pas le gain pondéral",
-      dict(fluox="O", fluvox="O", parox="XX", bup="OO", mirt="XX", desv="O", quet="XX", vort="O", levo="O", vila="O", arip="X", brex="X"),
+      dict(fluox="O", parox="X", bup="OO", mirt="X", desv="O", quet="X", vort="O", levo="O", vila="O", arip="X", brex="X"),
       dict(fluox="O", fluvox="O", parox="XX", sert="O", cit="X", escit="O", bup="OO", mirt="XX", venla="O", dulox="O", desv="O", quet="XX", vort="O", levo="OO"),
-      "CANMAT 2023 (tableau 3.5, gain de poids) : favorables — fluoxétine, fluvoxamine, escitalopram, desvenlafaxine, lévomilnacipran, bupropion, "
-      "vilazodone, vortioxétine; défavorables — paroxétine, mirtazapine; neutres — citalopram, sertraline, duloxétine, venlafaxine. Une vaste étude "
-      "d'émulation d'essai (Petimar 2024) montre moins de gain avec le bupropion, et un peu plus avec l'escitalopram, la paroxétine et la duloxétine "
-      "qu'avec la sertraline : l'escitalopram, aux données discordantes, est laissé neutre. Gain de poids et effets métaboliques des antipsychotiques "
-      "(quétiapine, aripiprazole, brexpiprazole; monographies). Paroxétine et mirtazapine : gain au long cours (Serretti et Mandelli 2010).",
-      ["canmat2023", "petimar2024", "serretti2010", "mono_seroquel", "mono_abilify", "mono_rexulti"]),
+      "CANMAT 2023 (tableau 3.5, gain de poids) : favorables — fluoxétine, fluvoxamine, escitalopram, desvenlafaxine, lévomilnacipran, "
+      "bupropion, vilazodone, vortioxétine; défavorables — paroxétine, mirtazapine; neutres — citalopram, sertraline, duloxétine, "
+      "venlafaxine. Une vaste étude d'émulation d'essai (Petimar 2024) montre moins de gain avec le bupropion, et un peu plus avec "
+      "l'escitalopram, la paroxétine et la duloxétine qu'avec la sertraline : l'escitalopram, aux données discordantes, est laissé neutre. "
+      "Gain de poids et effets métaboliques des antipsychotiques (quétiapine, aripiprazole, brexpiprazole; monographies). Paroxétine et "
+      "mirtazapine : gain au long cours (Serretti et Mandelli 2010). Les XX de 2017 (paroxétine, mirtazapine, quétiapine) deviennent X : "
+      "désavantage marqué, sans contre-indication. Fluvoxamine : gain d'environ 1 kg dans une méta-analyse en réseau récente (Pillinger "
+      "2025), à l'encontre de CANMAT : données discordantes, laissée neutre comme l'escitalopram.",
+      ["canmat2023", "petimar2024", "serretti2010", "pillinger2025", "mono_seroquel", "mono_abilify", "mono_rexulti"]),
     L("sexuel", "ne tolérerait pas des troubles sexuels",
       dict(fluox="X", fluvox="X", parox="X", sert="X", cit="X", escit="X", bup="OO", mirt="O", venla="X", dulox="X", desv="O", vort="O", vila="O"),
       dict(fluox="X", fluvox="O", parox="X", sert="X", cit="X", escit="O", bup="OO", mirt="O", venla="X", dulox="O", desv="O", quet="O", vort="O", levo="O"),
@@ -141,25 +149,30 @@ groupe("PRÉFÉRENCES / STYLE DE VIE", [
       dict(bup="O"),
       "Le bupropion à libération prolongée est indiqué au Canada pour l'abandon du tabac (Zyban®); l'essai EAGLES (Anthenelli 2016) confirme son "
       "efficacité sans hausse des événements neuropsychiatriques graves, y compris chez les personnes atteintes d'un trouble psychiatrique : OO.",
-      ["anthenelli2016", "mono_wellbutrin"]),
+      ["anthenelli2016", "mono_zyban"]),
     L("oubli", "oublie souvent des doses (risque de symptômes d'arrêt)",
-      dict(fluox="O", parox="X", bup="O", mirt="O", venla="XX", vort="O"),
+      dict(fluox="O", parox="X", bup="O", mirt="O", venla="X", desv="X", vort="O"),
       dict(fluox="O", parox="X", venla="XX", vort="O"),
-      "CANMAT 2023 (tableau 3.5 et tableau du risque de symptômes d'arrêt) : risque faible ou minime — bupropion, fluoxétine, mirtazapine, vortioxétine; "
-      "risque élevé — paroxétine, venlafaxine; risque modéré — les autres ISRS et IRSN, vilazodone. Demi-vies longues : fluoxétine (norfluoxétine "
-      "4 à 16 jours), vortioxétine (environ 66 heures). La monographie canadienne de la vortioxétine (juillet 2026) signale tout de même des symptômes "
-      "d'arrêt possibles après un arrêt brusque. Incidence des symptômes d'arrêt : Henssler 2024.",
-      ["canmat2023", "henssler2024", "mono_trintellix"],
+      "CANMAT 2023 (tableau 3.5 et tableau du risque de symptômes d'arrêt) : risque faible ou minime — bupropion, fluoxétine, mirtazapine, "
+      "vortioxétine; risque élevé — paroxétine, venlafaxine; risque modéré — les autres ISRS et IRSN, vilazodone. Demi-vies longues : "
+      "fluoxétine (norfluoxétine 4 à 16 jours), vortioxétine (environ 66 heures). La monographie canadienne de la vortioxétine (juillet "
+      "2026) signale tout de même des symptômes d'arrêt possibles après un arrêt brusque. Desvenlafaxine (métabolite actif de la "
+      "venlafaxine, demi-vie courte) : parmi les plus à risque dans les méta-analyses et en pharmacovigilance (Kalfas 2025; Gastaldon "
+      "2022) : X. Venlafaxine : X (XX en 2017 : désavantage, pas une contre-indication). Incidence des symptômes d'arrêt : Henssler 2024.",
+      ["canmat2023", "henssler2024", "kalfas2025", "gastaldon2022", "mono_trintellix"],
       lib2017="oublie souvent des doses (risque symptômes de sevrage)"),
     L("alcool", "consommation abusive d'alcool",
-      dict(sert="X", escit="O", bup="X", mirt="O", dulox="XX", esk="X", zur="X"),
+      dict(bup="X", mirt="O", dulox="XX", esk="X", zur="X"),
       dict(sert="X", escit="O", mirt="OO", dulox="X"),
-      "Bupropion : contre-indiqué en cas de sevrage abrupt d'alcool, de benzodiazépines ou d'autres sédatifs (risque de convulsions; monographie, "
-      "protocole INESSS) — case laissée vide en 2017. Duloxétine : ne devrait pas être prescrite en cas de consommation importante d'alcool, et elle "
-      "est contre-indiquée en présence de toute maladie hépatique avec insuffisance hépatique (monographie canadienne 2025; INESSS), d'où XX. Sertraline : évolution moins favorable chez les buveurs à début "
-      "précoce (Pettinati 2000). Escitalopram et mirtazapine : données favorables mais limitées (Muhonen 2008; Yoon 2006, essai ouvert), d'où O "
-      "seulement pour la mirtazapine. Eskétamine et zuranolone : dépresseurs du SNC, potentiel d'abus (monographies).",
-      ["mono_wellbutrin", "mono_cymbalta", "inesss2024", "pettinati2000", "muhonen2008", "yoon2006", "mono_spravato", "mono_zurzuvae"]),
+      "Bupropion : contre-indiqué en cas de sevrage abrupt d'alcool, de benzodiazépines ou d'autres sédatifs (risque de convulsions; "
+      "monographie, protocole INESSS) — case laissée vide en 2017. Duloxétine : en cas de consommation importante d'alcool, à n'utiliser "
+      "que dans des circonstances exceptionnelles (atteintes hépatiques graves, dont des insuffisances hépatiques mortelles), et elle est "
+      "contre-indiquée en présence de toute maladie hépatique avec insuffisance hépatique (monographie canadienne; INESSS), d'où XX. "
+      "Sertraline : bénéfice chez les buveurs à début tardif, aucun à début précoce (Pettinati 2000); seule, sans effet sur la "
+      "consommation, mais utile avec la naltrexone (Pettinati 2010) : case vide plutôt que X. Escitalopram et mirtazapine : données "
+      "favorables mais limitées (Muhonen 2008; Yoon 2006, essai ouvert), d'où O seulement pour la mirtazapine. Eskétamine et zuranolone : "
+      "dépresseurs du SNC, potentiel d'abus (monographies).",
+      ["mono_wellbutrin", "mono_duloxetine", "inesss2024", "pettinati2000", "pettinati2010", "muhonen2008", "yoon2006", "mono_spravato", "mono_zurzuvae"]),
 ])
 
 groupe("COMORBIDITÉS PSYCHIATRIQUES", [
@@ -186,12 +199,13 @@ groupe("COMORBIDITÉS PSYCHIATRIQUES", [
       ["katzman2014"],
       lib2017="trouble d'anxiété sociale ( phobie sociale )"),
     L("toc", "trouble obsessionnel-compulsif",
-      dict(fluox="OO", fluvox="OO", parox="OO", sert="OO", cit="O", escit="OO", bup="X", mirt="O", venla="O", arip="O"),
+      dict(fluox="OO", fluvox="OO", parox="OO", sert="OO", cit="OO", escit="OO", bup="X", mirt="O", venla="O", arip="O"),
       dict(fluox="O", fluvox="O", parox="O", sert="O", cit="O", escit="O", bup="X", mirt="O", venla="O"),
-      "Katzman 2014 — 1re intention : escitalopram, fluoxétine, fluvoxamine, paroxétine, sertraline (souvent à doses élevées); 2e intention : "
-      "citalopram, mirtazapine, venlafaxine XR (et clomipramine); potentialisation de 1re intention : aripiprazole (et rispéridone). Bupropion : "
-      "inefficace, aggravation possible (Vulink 2005).",
-      ["katzman2014", "vulink2005"],
+      "CANMAT/ICOCS 2025 (Van Ameringen 2026) : les six ISRS en 1re intention, dont le citalopram (2e intention dans Katzman 2014) : OO, "
+      "comme dans l'outil anxiété; une méta-analyse en réseau ne trouve toutefois pas le citalopram supérieur au placebo chez l'adulte "
+      "(Cohen 2026). Katzman 2014 — 2e intention : mirtazapine, venlafaxine XR (et clomipramine); potentialisation de 1re intention : "
+      "aripiprazole (et rispéridone). Doses souvent élevées. Bupropion : inefficace, aggravation possible (Vulink 2005).",
+      ["canmat_toc2025", "katzman2014", "cohen2026", "vulink2005"],
       lib2017="trouble obsessionnel compulsif"),
     L("tspt", "état de stress post-traumatique",
       dict(fluox="OO", fluvox="O", parox="OO", sert="OO", cit="X", mirt="O", venla="OO"),
@@ -200,11 +214,12 @@ groupe("COMORBIDITÉS PSYCHIATRIQUES", [
       "escitalopram, duloxétine, quétiapine, aripiprazole, bupropion SR; non recommandé : citalopram (le O de 2017 devient X).",
       ["katzman2014"]),
     L("tdah", "déficit d'attention/hyperactivité",
-      dict(bup="O", dulox="O"),
+      dict(bup="O"),
       dict(bup="OO", venla="O", dulox="O", desv="O"),
-      "Les psychostimulants et l'atomoxétine demeurent les traitements de choix du TDAH (CADDRA 2020); les ISRS n'améliorent pas le TDAH. Bupropion : "
-      "utilisation hors indication, efficacité modeste et données de faible qualité (Verbeeck 2017, Cochrane), d'où O. Duloxétine : un petit ECR positif "
-      "(Bilodeau 2014). Venlafaxine : études ouvertes seulement; desvenlafaxine : aucune donnée publiée.",
+      "Les psychostimulants demeurent le traitement de 1re intention du TDAH; atomoxétine en 2e intention, bupropion en 3e intention et "
+      "hors indication (CADDRA 2020); les ISRS n'améliorent pas le TDAH. Bupropion : efficacité modeste, données de faible qualité "
+      "(Verbeeck 2017, Cochrane), mais seul antidépresseur du tableau qui a des données dans le TDAH de l'adulte, d'où O. Duloxétine : un "
+      "seul petit ECR (Bilodeau 2014) : case vide. Venlafaxine : études ouvertes seulement; desvenlafaxine : aucune donnée publiée.",
       ["caddra2020", "verbeeck2017", "bilodeau2014"]),
     L("boulimie", "boulimie (bulimia nervosa)",
       dict(fluox="OO", sert="O", bup="XX"),
@@ -233,33 +248,37 @@ groupe("COMORBIDITÉS PSYCHIATRIQUES", [
 
 groupe("INTERACTIONS MÉDICAMENTEUSES", [
     L("cyp2d6", "prend un substrat du CYP2D6 (codéine, tamoxifène, rispéridone)",
-      dict(fluox="XX", fluvox="X", parox="XX", sert="X", bup="XX", mirt="O", venla="O", dulox="X", desv="O"),
+      dict(fluox="X", fluvox="X", parox="X", sert="X", bup="X", mirt="O", venla="O", dulox="X", desv="O"),
       dict(fluox="XX", fluvox="XX", parox="XX", sert="X", bup="X", vort="X"),
-      "Ligne élargie (2017 : « prend Risperidone »). Inhibiteurs puissants du CYP2D6 : fluoxétine, paroxétine et bupropion (XX : le bupropion n'était "
-      "coté que X); inhibiteurs modérés : duloxétine, sertraline (dose-dépendant); la fluvoxamine inhibe surtout les CYP1A2 et 2C19 (CANMAT 2023), "
-      "d'où X plutôt que XX. La vortioxétine est un substrat du CYP2D6 et non un inhibiteur : le X de 2017 est retiré. Codéine et tramadol : moins "
-      "d'analgésie; tamoxifène : moins de métabolite actif (Kelly 2010). Venlafaxine, desvenlafaxine et mirtazapine inhibent peu le CYP2D6 et sont "
-      "préférées avec le tamoxifène. L'escitalopram, inhibiteur faible à modéré (exposition au métoprolol presque doublée selon la monographie), "
-      "est laissé neutre.",
-      ["canmat2023", "kelly2010", "mono_cipralex", "mono_wellbutrin"],
+      "Ligne élargie (2017 : « prend Risperidone »). Inhibiteurs puissants du CYP2D6 : fluoxétine, paroxétine et bupropion (X : les XX de "
+      "2017 ne correspondent pas à une contre-indication); inhibiteurs modérés : duloxétine, sertraline (dose-dépendant); la fluvoxamine "
+      "inhibe surtout les CYP1A2 et 2C19 (CANMAT 2023), d'où X plutôt que XX. La vortioxétine est un substrat du CYP2D6 et non un "
+      "inhibiteur : le X de 2017 est retiré. Codéine et tramadol : moins d'analgésie; tamoxifène : moins de métabolite actif et "
+      "surmortalité par cancer du sein avec la paroxétine dans une cohorte (Kelly 2010), non retrouvée dans deux cohortes ultérieures "
+      "(Donneyong 2016; Haque 2016) : éviter tout de même ces trois molécules avec le tamoxifène (le comparateur les écarte quand le "
+      "tamoxifène est précisé). Venlafaxine, desvenlafaxine et mirtazapine inhibent peu le CYP2D6 et sont préférées avec le tamoxifène. "
+      "L'escitalopram, inhibiteur faible à modéré (exposition au métoprolol presque doublée selon la monographie), est laissé neutre.",
+      ["canmat2023", "kelly2010", "donneyong2016", "haque2016", "mono_cipralex", "mono_wellbutrin"],
       lib2017="prend Risperidone"),
     L("polypharmacie", "prend plusieurs médicaments",
-      dict(fluox="XX", fluvox="XX", parox="XX", cit="O", escit="O", bup="X", mirt="O", dulox="X", desv="OO", quet="X", vort="O", levo="O", vila="O",
-           arip="X", brex="X", zur="X"),
+      dict(fluox="X", fluvox="X", parox="X", cit="O", escit="O", bup="X", mirt="O", dulox="X", desv="OO", quet="X", vort="O", levo="O",
+           vila="O", arip="X", brex="X", zur="X"),
       dict(fluox="XX", fluvox="XX", parox="XX", sert="X", cit="O", escit="O", bup="X", mirt="OO", venla="O", dulox="X", desv="OO", quet="XX", vort="X"),
-      "CANMAT 2023 (tableau 3.5, interactions) : favorables — citalopram (attention au QT), escitalopram, desvenlafaxine, lévomilnacipran, mirtazapine, "
-      "vilazodone, vortioxétine; défavorables — fluoxétine, fluvoxamine, paroxétine; neutres — sertraline, duloxétine, venlafaxine, bupropion. Le X de "
-      "la vortioxétine en 2017 devient O. Bupropion (inhibiteur puissant du 2D6) et duloxétine (2D6, et à éviter avec les inhibiteurs du 1A2) restent X. "
-      "Quétiapine, aripiprazole, brexpiprazole et zuranolone : ajustements de dose avec les inhibiteurs ou inducteurs du CYP3A4 (et du 2D6 pour "
-      "l'aripiprazole), dépression additive du SNC (monographies).",
+      "CANMAT 2023 (tableau 3.5, interactions) : favorables — citalopram (attention au QT), escitalopram, desvenlafaxine, lévomilnacipran, "
+      "mirtazapine, vilazodone, vortioxétine; défavorables — fluoxétine, fluvoxamine, paroxétine (X : interactions nombreuses, à vérifier "
+      "une à une, mais pas de contre-indication générale; les XX de 2017 écartaient trois ISRS d'emblée); neutres — sertraline, "
+      "duloxétine, venlafaxine, bupropion. Le X de la vortioxétine en 2017 devient O. Bupropion (inhibiteur puissant du 2D6) et duloxétine "
+      "(2D6, et à éviter avec les inhibiteurs du 1A2) restent X. Quétiapine, aripiprazole, brexpiprazole et zuranolone : ajustements de "
+      "dose avec les inhibiteurs ou inducteurs du CYP3A4 (et du 2D6 pour l'aripiprazole), dépression additive du SNC (monographies).",
       ["canmat2023", "mono_seroquel", "mono_abilify", "mono_rexulti", "mono_zurzuvae"]),
-    L("cyp1a2", "prend un inhibiteur puissant du CYP1A2 (ciprofloxacine, énoxacine)",
+    L("cyp1a2", "prend un inhibiteur puissant du CYP1A2 (ciprofloxacine)",
       dict(fluvox="X", dulox="XX"),
       dict(fluvox="X", dulox="X"),
-      "Duloxétine : contre-indiquée avec les inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine, énoxacine); la fluvoxamine en multiplie "
-      "l'exposition par environ 6 (monographie canadienne 2025), d'où XX. Fluvoxamine : métabolisée en partie par le CYP1A2 et elle-même inhibiteur puissant du 1A2. La ticlopidine (citée en 2017) "
-      "n'est plus commercialisée au Canada; la cimétidine est un inhibiteur faible.",
-      ["mono_cymbalta", "inesss2024", "canmat2023"],
+      "Duloxétine : contre-indiquée avec les inhibiteurs puissants du CYP1A2 (fluvoxamine, ciprofloxacine); la fluvoxamine en multiplie "
+      "l'exposition par environ 6 (monographie canadienne 2025), d'où XX. Fluvoxamine : métabolisée en partie par le CYP1A2 et elle-même "
+      "inhibiteur puissant du 1A2. La ticlopidine (citée en 2017) n'est plus commercialisée au Canada; la cimétidine est un inhibiteur "
+      "faible.",
+      ["mono_duloxetine", "inesss2024", "canmat2023"],
       lib2017="prend un inhibiteur du 1A2 (Cipro, cimetidine, ticlopidine)"),
     L("cyp3a4", "prend un inhibiteur puissant du CYP3A4 (clarithromycine, ritonavir)",
       dict(quet="X", levo="X", vila="X", arip="X", brex="X", zur="X"),
@@ -270,24 +289,29 @@ groupe("INTERACTIONS MÉDICAMENTEUSES", [
       "(monographies; protocole INESSS).",
       ["mono_seroquel", "mono_viibryd", "mono_abilify", "mono_rexulti", "mono_zurzuvae", "mono_fetzima", "inesss2024"]),
     L("saignement", "prend un anticoagulant, un antiplaquettaire ou un AINS",
-      dict(fluox="XX", fluvox="XX", parox="X", sert="X", cit="X", escit="X", mirt="O", venla="X", dulox="X", desv="X", vort="X", levo="X", vila="X"),
+      dict(fluox="X", fluvox="X", parox="X", sert="X", cit="X", escit="X", mirt="O", venla="X", dulox="X", desv="X", vort="X", levo="X",
+           vila="X"),
       None,
-      "Nouvelle ligne. Les antidépresseurs qui inhibent le recaptage de la sérotonine (ISRS, IRSN, vortioxétine, vilazodone) augmentent le risque "
-      "hémorragique, surtout digestif avec les AINS (atténué par un IPP; CANMAT 2023; Laporte 2017) et avec la warfarine (Quinn 2014). Fluoxétine et "
-      "fluvoxamine inhibent en plus le CYP2C9 (hausse du RNI sous warfarine), d'où XX. La mirtazapine n'inhibe pas le recaptage de la sérotonine. "
-      "Le bupropion, qui ne l'inhibe pas non plus, voit ses concentrations augmenter avec le clopidogrel (inhibiteur du CYP2B6) : case laissée vide.",
-      ["canmat2023", "laporte2017", "quinn2014"]),
+      "Nouvelle ligne. Les antidépresseurs qui inhibent le recaptage de la sérotonine (ISRS, IRSN, vortioxétine, vilazodone) augmentent le "
+      "risque hémorragique, surtout digestif avec les AINS (atténué par un IPP; CANMAT 2023; Laporte 2017) et avec la warfarine (Quinn "
+      "2014). Fluoxétine et fluvoxamine inhibent en plus le CYP2C9 (hausse du RNI sous warfarine), sans excès démontré de saignements "
+      "majeurs par rapport aux autres ISRS (Dong 2017; Rahman 2024, anticoagulants oraux) : X comme les autres. Clopidogrel : la "
+      "fluvoxamine et la fluoxétine inhibent le CYP2C19 et réduisent son activation (Bykov 2017). La mirtazapine n'inhibe pas le recaptage "
+      "de la sérotonine. Le bupropion, qui ne l'inhibe pas non plus, voit ses concentrations augmenter avec le clopidogrel (inhibiteur du "
+      "CYP2B6) : case laissée vide.",
+      ["canmat2023", "laporte2017", "quinn2014", "dong2017", "rahman2024", "bykov2017"]),
 ])
 
 groupe("SYNDROMES DOULOUREUX CHRONIQUES", [
     L("cephalees", "céphalées chroniques (migraine, céphalée de tension)",
-      dict(mirt="O", venla="O", dulox="O"),
+      dict(mirt="O", venla="O"),
       dict(fluox="O", fluvox="X", sert="X", cit="O", mirt="O", venla="O", dulox="O"),
-      "Société canadienne des céphalées (Pringsheim 2012) : venlafaxine recommandée pour la prévention de la migraine (preuve de faible qualité). "
-      "Revue Cochrane (Banzi 2015) : les ISRS ne font pas mieux que le placebo, la venlafaxine possiblement : les O de la fluoxétine et du citalopram "
-      "sont retirés, tout comme les X de la fluvoxamine et de la sertraline, sans fondement retrouvé. Mirtazapine : céphalée de tension chronique "
-      "(Bendtsen 2004). Duloxétine : études ouvertes (Volpe 2008; Young 2013).",
-      ["pringsheim2012", "banzi2015", "bendtsen2004", "volpe2008", "young2013"],
+      "Société canadienne des céphalées (Pringsheim 2012) : venlafaxine recommandée pour la prévention de la migraine (preuve de faible "
+      "qualité). Revue Cochrane (Banzi 2015) : les ISRS ne font pas mieux que le placebo, la venlafaxine possiblement : les O de la "
+      "fluoxétine et du citalopram sont retirés, tout comme les X de la fluvoxamine et de la sertraline, sans fondement retrouvé. "
+      "Mirtazapine : céphalée de tension chronique (Bendtsen 2004). Duloxétine : études ouvertes seulement (Volpe 2008; Young 2013) et "
+      "recommandation faible contre dans la migraine épisodique (Ornello 2025) : O retiré.",
+      ["pringsheim2012", "banzi2015", "bendtsen2004", "volpe2008", "young2013", "ornello2025"],
       lib2017="céphalées chroniques"),
     L("fibromyalgie", "fibromyalgie",
       dict(fluox="O", parox="O", dulox="OO", quet="O"),
@@ -301,24 +325,26 @@ groupe("SYNDROMES DOULOUREUX CHRONIQUES", [
       "Ligne précisée (2017 : « douleurs sans cause décelée »). Duloxétine 60 mg : indiquée au Canada pour la lombalgie chronique et la douleur chronique "
       "de la gonarthrose (monographie); ECR positifs (Skljarevski 2010; Chappell 2011); efficace aussi chez les patients déprimés avec douleur "
       "(Brecht 2007), d'où OO.",
-      ["mono_cymbalta", "skljarevski2010", "chappell2011", "brecht2007"],
+      ["mono_duloxetine", "skljarevski2010", "chappell2011", "brecht2007"],
       lib2017="douleurs sans cause décelée"),
     L("neuropathie", "douleurs neuropathiques diabétiques",
       dict(venla="O d", dulox="OO"),
       dict(parox="O", venla="O d", dulox="OO"),
-      "IRSN (duloxétine, venlafaxine) en 1re intention (Finnerup 2015, NeuPSIG; Moulin 2014, Société canadienne de la douleur). Venlafaxine efficace "
-      "à 150–225 mg (Rowbotham 2004). Les ISRS ont des données non concluantes : le O de la paroxétine est retiré.",
-      ["finnerup2015", "moulin2014", "rowbotham2004"]),
+      "IRSN (duloxétine, venlafaxine) en 1re intention (NeuPSIG 2025, Soliman 2025; Moulin 2014, Société canadienne de la douleur). "
+      "Venlafaxine efficace à 150–225 mg (Rowbotham 2004). Les ISRS ont des données non concluantes : le O de la paroxétine est retiré.",
+      ["neupsig2025", "moulin2014", "rowbotham2004"]),
 ])
 
 groupe("COMORBIDITÉ MÉDICALE", [
     L("colon", "syndrome du côlon irritable",
-      dict(mirt="O", dulox="O"),
+      dict(fluox="O", cit="O", mirt="O", dulox="O"),
       dict(fluox="O", cit="O", mirt="OO", venla="O", dulox="OO"),
-      "Association canadienne de gastroentérologie (Moayyedi 2019) : les tricycliques (exclus du tableau) sont recommandés; elle suggère de ne pas "
-      "utiliser les ISRS : les O de la fluoxétine et du citalopram sont retirés. Mirtazapine : ECR positif dans le SCI à diarrhée prédominante "
-      "(Khalilian 2021). Duloxétine : étude ouverte (Brennan 2009). Données insuffisantes pour la venlafaxine. Les OO deviennent O.",
-      ["moayyedi2019", "khalilian2021", "brennan2009"]),
+      "L'Association canadienne de gastroentérologie (Moayyedi 2019) recommande les tricycliques (exclus du tableau). Les ISRS ont des "
+      "données modestes mais favorables (essais avec fluoxétine, citalopram et paroxétine; Ford 2018), alors que l'AGA suggère de ne pas "
+      "les utiliser dans le SCI à diarrhée (Lembo 2022) : les O de 2017 de la fluoxétine et du citalopram sont maintenus. Mirtazapine : "
+      "ECR positif dans le SCI à diarrhée prédominante (Khalilian 2021). Duloxétine : étude ouverte (Brennan 2009). Données insuffisantes "
+      "pour la venlafaxine. Les OO deviennent O.",
+      ["moayyedi2019", "ford2018", "lembo2022", "khalilian2021", "brennan2009"]),
     L("nausees", "nausées/vomissements",
       dict(fluvox="X", parox="X", sert="X", mirt="OO", venla="X", dulox="X", desv="X", vort="X", levo="X", vila="X", esk="X"),
       dict(fluvox="X", parox="X", sert="X", mirt="OO", venla="X", dulox="X", levo="X"),
@@ -354,46 +380,51 @@ groupe("COMORBIDITÉ MÉDICALE", [
     L("coronarien", "maladie coronarienne (post-infarctus) ou insuffisance cardiaque",
       dict(fluox="O", sert="OO", cit="O b", escit="O b", mirt="O", venla="X", desv="X", levo="XX", esk="XX"),
       dict(fluox="O", sert="O", cit="O", bup="O", mirt="O", venla="X", dulox="O", desv="O", vort="O", levo="X"),
-      "Scission de la ligne de 2017 « maladie cardiovasculaire ou HTA non contrôlée ». Sertraline : innocuité après un syndrome coronarien aigu "
-      "(SADHART, Glassman 2002) et en insuffisance cardiaque (SADHART-CHF), d'où OO; citalopram (CREATE, Lespérance 2007), escitalopram (moins "
-      "d'événements cardiaques majeurs, EsDEPACS, Kim 2018; innocuité en insuffisance cardiaque, MOOD-HF), mirtazapine (MIND-IT). Lévomilnacipran : "
-      "contre-indiqué après un infarctus ou une intervention cardiaque datant de moins de 12 mois et en insuffisance cardiaque de classe NYHA III-IV; "
-      "eskétamine : contre-indiquée moins de 6 semaines après un événement cardiovasculaire majeur (monographies). Venlafaxine et desvenlafaxine : "
-      "hausse de la fréquence cardiaque et de la pression artérielle.",
+      "Scission de la ligne de 2017 « maladie cardiovasculaire ou HTA non contrôlée ». Sertraline : innocuité après un syndrome coronarien "
+      "aigu (SADHART, Glassman 2002) et en insuffisance cardiaque (SADHART-CHF), d'où OO; citalopram (CREATE, Lespérance 2007), "
+      "escitalopram (moins d'événements cardiaques majeurs, EsDEPACS, Kim 2018; innocuité en insuffisance cardiaque, MOOD-HF), mirtazapine "
+      "(MIND-IT). Ces données établissent l'innocuité plutôt que l'efficacité : en insuffisance cardiaque, ni la sertraline (SADHART-CHF) "
+      "ni l'escitalopram (MOOD-HF) n'ont fait mieux que le placebo sur la dépression; l'avantage de la sertraline vaut surtout pour la "
+      "maladie coronarienne. Lévomilnacipran : contre-indiqué après un infarctus ou une intervention cardiaque datant de moins de 12 mois "
+      "et en insuffisance cardiaque de classe NYHA III-IV; eskétamine : contre-indiquée moins de 6 semaines après un événement "
+      "cardiovasculaire majeur (monographies). Venlafaxine et desvenlafaxine : hausse de la fréquence cardiaque et de la pression "
+      "artérielle.",
       ["sadhart2002", "sadhartchf2010", "create2007", "esdepacs2018", "moodhf2016", "mindit2007", "mono_fetzima", "mono_spravato"],
       lib2017="maladie cardiovasculaire ou HTA non contrôlée",
       note2017="La ligne de 2017 est scindée : maladie coronarienne ou insuffisance cardiaque, et HTA non contrôlée."),
     L("hta", "hypertension artérielle non contrôlée",
-      dict(fluox="O", sert="O", cit="O", escit="O", bup="X", mirt="O", venla="X", desv="X", vort="O", levo="XX", esk="XX"),
+      dict(fluox="O", sert="O", cit="O", escit="O", bup="X", mirt="O", venla="X", dulox="X", desv="X", vort="O", levo="XX", esk="XX"),
       dict(fluox="O", sert="O", cit="O", bup="O", mirt="O", venla="X", dulox="O", desv="O", vort="O", levo="X"),
-      "Lévomilnacipran : contre-indiqué en cas d'HTA ou de tachyarythmie non maîtrisée (monographie). Eskétamine : hausse transitoire de la pression "
-      "artérielle; si la pression de base est élevée (> 140/90), retarder ou éviter (monographie). Venlafaxine et desvenlafaxine : hausse "
-      "dose-dépendante et soutenue de la pression; maîtriser l'HTA avant de débuter (monographies, INESSS). Bupropion : hausse de la pression "
-      "artérielle possible, à surveiller (INESSS) — le O de 2017 devient X, tout comme celui de la desvenlafaxine. La duloxétine (hausse minime) "
-      "est laissée neutre. ISRS, mirtazapine et vortioxétine n'élèvent pas la pression artérielle.",
-      ["mono_fetzima", "mono_spravato", "inesss2024", "mono_wellbutrin"],
+      "Lévomilnacipran : contre-indiqué en cas d'HTA ou de tachyarythmie non maîtrisée (monographie). Eskétamine : hausse transitoire de "
+      "la pression artérielle; si la pression de base est élevée (> 140/90), retarder ou éviter (monographie). Venlafaxine et "
+      "desvenlafaxine : hausse dose-dépendante et soutenue de la pression; maîtriser l'HTA avant de débuter (monographies, INESSS). "
+      "Bupropion : hausse de la pression artérielle possible, à surveiller (INESSS) — le O de 2017 devient X, tout comme celui de la "
+      "desvenlafaxine. Duloxétine : hausse moyenne minime, mais crises hypertensives rapportées; prudence en cas d'HTA non maîtrisée "
+      "(monographie canadienne) : X. ISRS, mirtazapine et vortioxétine n'élèvent pas la pression artérielle.",
+      ["mono_fetzima", "mono_spravato", "inesss2024", "mono_wellbutrin", "mono_duloxetine"],
       lib2017="maladie cardiovasculaire ou HTA non contrôlée",
       note2017="La ligne de 2017 est scindée : maladie coronarienne ou insuffisance cardiaque, et HTA non contrôlée."),
     L("foie", "maladie du foie ou insuffisance hépatique",
-      dict(fluox="X", fluvox="X", parox="X", sert="X", cit="O", escit="O", bup="X", dulox="XX", desv="O", quet="X", levo="O", brex="X", esk="X"),
+      dict(fluox="X", fluvox="X", parox="X", sert="X", cit="O", escit="O", bup="X", venla="X", dulox="XX", desv="O", quet="X", levo="O",
+           brex="X", esk="X"),
       dict(parox="X", sert="X", cit="O", escit="O", bup="X", dulox="X", desv="O", quet="X"),
-      "Hépatotoxicité plus fréquente avec bupropion et duloxétine, moindre avec citalopram et escitalopram (CANMAT 2023; Voican 2014). Duloxétine : "
-      "contre-indiquée en présence de toute maladie hépatique avec insuffisance hépatique (monographie canadienne 2025) et à éviter en cas de "
-      "consommation importante d'alcool, d'où XX. INESSS : fluoxétine et "
-      "sertraline non recommandées en insuffisance hépatique modérée à grave, fluvoxamine et paroxétine en insuffisance grave; quétiapine : augmenter "
-      "plus lentement. Citalopram et escitalopram : doses maximales réduites (renvoi b). Aucun ajustement : lévomilnacipran (même grave), "
-      "desvenlafaxine (ne pas dépasser 100 mg/j). Brexpiprazole : maximum 1,25 mg/j (Child-Pugh ≥ 7); eskétamine : surveillance prolongée si "
-      "modérée, non étudiée si grave (monographies).",
-      ["mono_cymbalta", "canmat2023", "voican2014", "inesss2024", "mullish2014", "mono_fetzima", "mono_rexulti", "mono_spravato"]),
+      "Hépatotoxicité plus fréquente avec bupropion et duloxétine, moindre avec citalopram et escitalopram (CANMAT 2023; Voican 2014). "
+      "Duloxétine : contre-indiquée en présence de toute maladie hépatique avec insuffisance hépatique (monographie canadienne) et à "
+      "éviter en cas de consommation importante d'alcool, d'où XX. INESSS : fluoxétine et sertraline non recommandées en insuffisance "
+      "hépatique modérée à grave, fluvoxamine et paroxétine en insuffisance grave; quétiapine : augmenter plus lentement. Citalopram et "
+      "escitalopram : doses maximales réduites (renvoi b). Aucun ajustement : lévomilnacipran (même grave), desvenlafaxine (ne pas "
+      "dépasser 100 mg/j). Venlafaxine : dose réduite de 50 % (monographie), d'où X. Brexpiprazole : maximum 2 mg/j (Child-Pugh ≥ 7); "
+      "eskétamine : surveillance prolongée si modérée, non étudiée si grave (monographies).",
+      ["mono_duloxetine", "canmat2023", "voican2014", "inesss2024", "mullish2014", "mono_fetzima", "mono_rexulti", "mono_spravato", "mono_effexor"]),
     L("rein", "insuffisance rénale sévère (ClCr < 30 ml/min)",
       dict(parox="X", cit="X", escit="X", bup="X", mirt="X", venla="X", dulox="XX", desv="X", levo="X", brex="X", zur="X"),
       dict(parox="X", sert="X", cit="X", escit="X", mirt="X", dulox="X", levo="X"),
-      "Duloxétine : contre-indiquée si ClCr < 30 ml/min ou en insuffisance rénale terminale (monographie canadienne 2025), d'où XX. Ajustements requis (INESSS, monographies) : desvenlafaxine 50 mg aux 2 jours; "
-      "lévomilnacipran maximum 40 mg (non recommandé en insuffisance terminale); venlafaxine diminuée de 25 à 50 %; bupropion et mirtazapine à "
-      "doses réduites; paroxétine maximum 40 mg; brexpiprazole maximum 1,25 mg; zuranolone 30 mg; citalopram et escitalopram : prudence. La sertraline, "
-      "cotée X en 2017, ne requiert aucun ajustement (Nagler 2012) : X retiré (elle n'a toutefois pas fait mieux que le placebo dans l'essai CAST, "
-      "Hedayati 2017).",
-      ["mono_cymbalta", "inesss2024", "nagler2012", "cast2017", "mono_fetzima", "mono_rexulti", "mono_zurzuvae"],
+      "Duloxétine : contre-indiquée si ClCr < 30 ml/min ou en insuffisance rénale terminale (monographie canadienne), d'où XX. Ajustements "
+      "requis (INESSS, monographies) : desvenlafaxine 50 mg aux 2 jours; lévomilnacipran maximum 40 mg (non recommandé en insuffisance "
+      "terminale); venlafaxine diminuée de 25 à 50 %; bupropion et mirtazapine à doses réduites; paroxétine maximum 40 mg; brexpiprazole "
+      "maximum 2 mg; zuranolone 30 mg; citalopram et escitalopram : prudence. La sertraline, cotée X en 2017, ne requiert aucun ajustement "
+      "(Nagler 2012) : X retiré (elle n'a toutefois pas fait mieux que le placebo dans l'essai CAST, Hedayati 2017).",
+      ["mono_duloxetine", "inesss2024", "nagler2012", "cast2017", "mono_fetzima", "mono_rexulti", "mono_zurzuvae"],
       lib2017="insuffisance rénale sévère"),
     L("menopause", "bouffées de chaleur reliées à la ménopause",
       dict(parox="O", cit="O", escit="O", venla="O", desv="O"),
@@ -426,21 +457,25 @@ groupe("SITUATIONS SPÉCIALES", [
     L("plus65", "âge ≥ 65 ans (hyponatrémie, chutes, interactions)",
       dict(fluox="X", parox="X", sert="O", cit="b", escit="b", dulox="O", vort="O", arip="O", esk="X"),
       None,
-      "Nouvelle ligne. ECR positifs chez la personne âgée : duloxétine (Raskin 2007), vortioxétine (Katona 2012); sertraline largement étudiée et "
-      "peu d'interactions. Potentialisation par aripiprazole efficace dans la dépression résistante de la personne âgée (Lenze 2015; essai OPTIMUM, "
-      "Lenze 2023), même si la monographie canadienne de l'aripiprazole n'en établit pas l'innocuité à 65 ans et plus (faibles doses, surveiller "
-      "akathisie et parkinsonisme). INESSS : prudence avec la fluoxétine (longue demi-vie) et la paroxétine (effets anticholinergiques, hypotension orthostatique; "
-      "critères de Beers 2023). Eskétamine : amorcer le traitement n'est pas recommandé à 65 ans et plus (monographie). Citalopram et escitalopram : "
-      "doses maximales réduites (renvoi b). Surveiller la natrémie (De Picker 2014) et le risque de chute.",
-      ["raskin2007", "katona2012", "lenze2015", "lenze2023", "inesss2024", "beers2023", "depicker2014", "mono_spravato"]),
+      "Nouvelle ligne. ECR positifs chez la personne âgée : duloxétine (Raskin 2007), vortioxétine (Katona 2012); sertraline largement "
+      "étudiée et peu d'interactions. Potentialisation par aripiprazole efficace dans la dépression résistante de la personne âgée (Lenze "
+      "2015; essai OPTIMUM, Lenze 2023), même si la monographie canadienne de l'aripiprazole n'en établit pas l'innocuité à 65 ans et plus "
+      "(faibles doses, surveiller akathisie et parkinsonisme). INESSS : prudence avec la fluoxétine (longue demi-vie) et la paroxétine "
+      "(effets anticholinergiques, hypotension orthostatique; critères de Beers 2023). Eskétamine : amorcer le traitement n'est pas "
+      "recommandé à 65 ans et plus (monographie). Citalopram et escitalopram : doses maximales réduites (renvoi b). Surveiller la natrémie "
+      "(hyponatrémie plus fréquente avec les IRSN et les ISRS qu'avec la mirtazapine; Gheysens 2024) et le risque de chute.",
+      ["raskin2007", "katona2012", "lenze2015", "lenze2023", "inesss2024", "beers2023", "gheysens2024", "mono_spravato"]),
     L("enceinte", "enceinte ou planifie l'être",
-      dict(parox="XX", sert="O", cit="O", escit="O", quet="X", vort="X i", levo="X i", vila="X i", arip="X i", brex="X i", esk="XX", zur="XX h"),
+      dict(parox="X", sert="O", cit="O", escit="O", quet="X", vort="X i", levo="X i", vila="X i", arip="X i", brex="X i", esk="XX",
+           zur="XX h"),
       dict(fluox="X", fluvox="X", parox="XX", sert="O", cit="O", escit="O", bup="X", venla="X", dulox="X", desv="X", vort="X"),
-      "CANMAT 2024 (périnatalité, tableau 10) : 1re intention — citalopram, escitalopram, sertraline (données les plus rassurantes); 2e intention — "
-      "bupropion, desvenlafaxine, duloxétine, fluoxétine, fluvoxamine, mirtazapine, venlafaxine XR (laissés neutres, alors qu'ils étaient X en 2017); "
-      "3e intention — paroxétine (malformations cardiaques possibles; Huybrechts 2014; Reefhuis 2015), quétiapine; données insuffisantes — "
-      "lévomilnacipran, vilazodone, vortioxétine. Eskétamine : à éviter pendant la grossesse (CANMAT 2024, kétamine); zuranolone : contre-indiquée "
-      "(monographie). Ne pas cesser brusquement un antidépresseur efficace : évaluer le rapport risque-bienfait avec la patiente.",
+      "CANMAT 2024 (périnatalité, tableau 10) : 1re intention — citalopram, escitalopram, sertraline (données les plus rassurantes); 2e "
+      "intention — bupropion, desvenlafaxine, duloxétine, fluoxétine, fluvoxamine, mirtazapine, venlafaxine XR (laissés neutres, alors "
+      "qu'ils étaient X en 2017); 3e intention — paroxétine (signal de malformations cardiaques : Reefhuis 2015, Grigoriadis 2013; non "
+      "retrouvé dans Huybrechts 2014; mise en garde et non contre-indication, d'où X plutôt que XX), quétiapine (X : données moins "
+      "abondantes, risque métabolique); données insuffisantes — lévomilnacipran, vilazodone, vortioxétine. Eskétamine : à éviter pendant "
+      "la grossesse (CANMAT 2024, kétamine); zuranolone : contre-indiquée (monographie). Ne pas cesser brusquement un antidépresseur "
+      "efficace : évaluer le rapport risque-bienfait avec la patiente.",
       ["canmat2024", "huybrechts2014", "reefhuis2015", "grigoriadis2013", "mono_zurzuvae"]),
     L("allaite", "allaite",
       dict(fluox="X", sert="OO", cit="O", escit="O", vort="X i", levo="X i", vila="X i", arip="X", brex="X i", esk="X i", zur="X h"),
@@ -453,12 +488,14 @@ groupe("SITUATIONS SPÉCIALES", [
       "la prolactine; LactMed).",
       ["canmat2024", "lactmed", "larsen2015", "mono_zurzuvae"]),
     L("postpartum", "dépression du post-partum",
-      dict(sert="O", zur="OO h"),
+      dict(sert="OO", cit="O", escit="O", zur="O h"),
       None,
-      "Nouvelle ligne. Zuranolone : seul traitement indiqué au Canada pour la dépression post-partum (avis de conformité en décembre 2025, "
-      "commercialisée en 2026); effet rapide dès le jour 3 dans deux ECR (Deligiannidis 2021, 2023), cure unique de 14 jours (renvoi h). CANMAT 2024 : "
-      "les ISRS ont des données d'efficacité en post-partum; sertraline (Hantsoo 2014) compatible avec l'allaitement.",
-      ["deligiannidis2021", "deligiannidis2023", "mono_zurzuvae", "canmat2024", "hantsoo2014"]),
+      "Nouvelle ligne. CANMAT 2024 : les ISRS restent la 1re intention en post-partum; la sertraline est la plus documentée (Hantsoo 2014) "
+      "et compatible avec l'allaitement, d'où OO; citalopram et escitalopram : O. Zuranolone : seul traitement indiqué au Canada pour la "
+      "dépression post-partum (avis de conformité en décembre 2025, commercialisée en 2026); effet rapide dès le jour 3, mais seulement "
+      "deux ECR contre placebo, en dépression grave, sans comparateur actif (Deligiannidis 2021, 2023) : O, sans la placer devant les "
+      "ISRS. Cure unique de 14 jours; allaitement non recommandé pendant la cure (renvoi h).",
+      ["canmat2024", "hantsoo2014", "deligiannidis2021", "deligiannidis2023", "mono_zurzuvae"]),
     L("ramq", "coût couvert par le régime public d'assurance médicaments",
       dict(fluox="O", fluvox="O", parox="O", sert="O", cit="O", escit="O", bup="O", mirt="O", venla="O", dulox="O", desv="X", quet="O", vort="O",
            levo="X", vila="X", arip="O", brex="X", esk="X", zur="X"),

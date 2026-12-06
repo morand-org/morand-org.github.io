@@ -20,8 +20,6 @@ NOUVELLES = {
     ORIGINE: ("Teboul", "Teboul E. Individualiser le traitement par antidépresseur [tableau]. Mai 2017 (tableau dont ce tableau reprend la "
                         "méthode, la présentation et la légende)"),
     # ------------------------------------------------------------ lignes directrices
-    "neupsig2025": ("Soliman", "Soliman N, Moisset X, Ferraro MC, et al. Pharmacotherapy and non-invasive neuromodulation for neuropathic "
-                    "pain: a systematic review and meta-analysis. Lancet Neurol 2025;24(5):413-428"),
     "qaseem2020": ("Qaseem", "Qaseem A, McLean RM, O'Gurek D, et al. Nonpharmacologic and pharmacologic management of acute pain from "
                    "non-low back, musculoskeletal injuries in adults: a clinical guideline from the American College of Physicians and "
                    "American Academy of Family Physicians. Ann Intern Med 2020;173(9):739-748"),

@@ -172,11 +172,10 @@ Sur les {S['tot']} cases du tableau, {S['cases']} sont cotées.</p>
 directrices ou des ECR.</td></tr>
 <tr><td><b class="av">O</b></td><td>type de douleur : <b>2e intention</b> ou recommandation faible; ailleurs : avantage probable ou données
 favorables plus limitées. Ligne RAMQ : inscrit à la Liste.</td></tr>
-<tr><td>(vide)</td><td>neutre, 3e intention, ou données insuffisantes pour trancher.</td></tr>
+<tr><td>(vide)</td><td>neutre, 3e intention, ou données insuffisantes pour trancher (en grossesse et en allaitement, des données insuffisantes valent un X : préférer un agent mieux documenté).</td></tr>
 <tr><td><b class="de">X</b></td><td>désavantage (effet indésirable, interaction ou donnée défavorable), « non recommandé » par les lignes
 directrices, ou non inscrit à la RAMQ; prudence ou ajustement de dose requis.</td></tr>
-<tr><td><b class="de">XX</b></td><td>fortement désavantageux : <b>contre-indiqué</b> selon la monographie canadienne, ou recommandation
-forte contre (p. ex. opioïdes forts dans la fibromyalgie; deux AINS ensemble).</td></tr>
+<tr><td><b class="de">XX</b></td><td><b>contre-indiqué</b> selon la monographie canadienne, recommandation forte contre d'une ligne directrice, ou risque grave et irréversible pour ce patient (p. ex. opioïdes forts dans la fibromyalgie; deux AINS ensemble; tricycliques en cas de risque de surdose). Un désavantage, même marqué (gain de poids, sédation, interactions), est coté X.</td></tr>
 </tbody></table>
 
 <h2>2.5 Comment lire le tableau</h2>

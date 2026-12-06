@@ -4,7 +4,9 @@ tableau, fiches posologiques avec statut RAMQ et co-analgésie, renvois, pages d
 La logique (douleur/choix/choix.js) est écrite à la main; le style est celui de l'outil des antidépresseurs (choix.css)."""
 import html, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import data, fiches
+sys.path.insert(1, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import data, fiches, refs, comparateur
+from comparateur_commun import enrichir
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(ICI, "..", "..", "douleur", "choix"))
@@ -51,8 +53,11 @@ EFFETS = [
     ("autre", "autre effet indésirable", None),
 ]
 
+# Libellés du formulaire, quand celui du tableau ne suffit pas.
+LIBELLES = {"rein": "insuffisance rénale (DFGe < 60 ml/min)"}
 PRECISIONS = {
     "ramq": "favorise les molécules couvertes",
+    "rein": "cotes de l'atteinte grave, sauf si 30 à 59 est précisé",
     "co_acet": "l'acétaminophène sort du classement",
     "co_ains": "écarte un 2e AINS",
     "co_opioide": "favorise l'épargne d'opioïdes",
@@ -73,7 +78,7 @@ def lignes():
     for g in data.GROUPES:
         for l in g["lignes"]:
             c = {m: dict(zip(("cote", "renvois"), cellule(v))) for m, v in l["c"].items()}
-            sortie.append({"id": l["id"], "groupe": g["titre"].capitalize(), "libelle": l["libelle"],
+            sortie.append({"id": l["id"], "groupe": g["titre"].capitalize(), "libelle": LIBELLES.get(l["id"], l["libelle"]),
                            "renvoi": data.RENVOI_LIBELLE.get(l["id"], ""), "c": c})
     return sortie
 
@@ -107,7 +112,8 @@ def formulaire():
         o.append(f'<fieldset class="grp"><legend><span class="no">{ROMAINS[k]}.</span><span class="t">{e(titre)}</span>'
                  f'<span class="nb" aria-hidden="true"></span></legend>')
         for l in g["lignes"]:
-            lib = l["libelle"][0].upper() + l["libelle"][1:]
+            lib = LIBELLES.get(l["id"], l["libelle"])
+            lib = lib[0].upper() + lib[1:]
             pr = PRECISIONS.get(l["id"])
             pr = f' <span class="prec">({e(pr)})</span>' if pr else ""
             o.append(f'<label class="crit"><span class="lib">{e(lib)}{pr}</span>'
@@ -186,13 +192,16 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
 <footer class="pied">
 <h2>Méthode</h2>
-<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026 : <b>OO</b> +2, <b>O</b> +1, case vide 0, <b>X</b> −2.
-Une cote <b>XX</b> (fortement désavantageux, contre-indiqué selon la monographie canadienne, ou recommandation forte contre) écarte la
+<p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
+ou +3 pour un avantage majeur (1re intention qui traite aussi la comorbidité, avec une indication canadienne); <b>O</b> +1; case vide
+0; <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans contre-indication.
+Une cote <b>XX</b> (contre-indiqué selon la monographie canadienne, recommandation forte contre ou risque grave) écarte la
 molécule; elle est alors listée avec la raison. Pour un type de douleur, OO correspond à la 1re intention et O à la 2e intention selon la
 ligne directrice de référence (voir le guide). Le top 5 compare les non-opioïdes et les co-analgésiques cotés O ou OO pour <b>chacun</b>
 des types de douleur cochés; si aucun ne l'est, ceux qui sont favorables à au moins un type. À pointage égal, la molécule qui a le moins
 de X passe devant, puis celle qui a le plus de OO, puis celle qui est inscrite à la Liste de la RAMQ; les ex æquo restants partagent le
 même rang (dans l'ordre des colonnes du tableau). La jauge de chaque fiche compare son pointage à celui de la première.</p>
+<p><b>Précisions et importance (facultatif).</b> Une fois cochées, certaines caractéristiques offrent une précision (ex. DFGe inférieur à 30 ou de 30 à 59 ml/min; trouble lié aux substances actif ou en rémission; quel anticoagulant; glaucome maîtrisé ou non); « non précisé » garde la cote du tableau. Les options avancées rendent une caractéristique secondaire (points × ½), importante (× 1, par défaut) ou essentielle (× 2); une cote XX écarte la molécule quelle que soit l'importance. Chaque raison d'une fiche se déplie : niveau sur l'échelle fine, justification de la ligne du tableau et sources. Les valeurs fines et les précisions figurent dans le fichier des données transmis pour vérification.</p>
 <p><b>Co-analgésie.</b> Pour chaque type de douleur coché, l'outil rappelle les associations utiles. La section III décrit le traitement
 déjà en cours : « déjà sous acétaminophène » retire l'acétaminophène du classement (à poursuivre); « déjà sous AINS oral » écarte un 2e
 AINS, y compris topique; « déjà sous opioïde » favorise les non-opioïdes et défavorise les gabapentinoïdes et les sédatifs.
@@ -220,6 +229,7 @@ cochées ne sont ni conservées ni transmises.</p>
 vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>
 <script src="/douleur/choix/donnees.js"></script>
+<script src="/antidepresseurs/choix/moteur.js"></script>
 <script src="/douleur/choix/choix.js"></script>
 </body>
 </html>
@@ -229,7 +239,9 @@ vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 if __name__ == "__main__":
     f = os.path.join(OUT, "pages.json")
     pages_fiches = (json.load(open(f)).get("fiches", {}) if os.path.exists(f) else {})
-    donnees = {"pdf": PDF, "lignes": lignes(), "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS),
+    lg = lignes()
+    citations = enrichir(lg, data, refs.REFS, comparateur.FIN, comparateur.QUESTIONS)
+    donnees = {"pdf": PDF, "lignes": lg, "refs": citations, "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS),
                "types": [{"id": t, "nom": NOMS_TYPES[t]} for t in data.TYPES],
                "coanalgesie": {t: txt for t, (txt, _) in data.CO_ANALGESIE.items()},
                "enCours": EN_COURS, "partielle": PARTIELLE,

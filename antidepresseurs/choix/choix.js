@@ -4,10 +4,10 @@
   "use strict";
   const AD = window.AD;
   const form = document.getElementById("profil");
-  if (!AD || !form) return;
+  if (!AD || !form || !window.Moteur) return;
 
-  const POINTS = { OO: 2, O: 1, X: -2 };
   const E = AD.essais;
+  const M = window.Moteur.creer(AD, form, E.lignes);   // échelle fine, précisions, importance, raisons dépliables
   const sortie = document.getElementById("sortie"), etat = document.getElementById("etat");
   const voir = document.getElementById("voir"), compte = document.getElementById("compte"), resultats = document.getElementById("resultats");
   const listeEssais = document.getElementById("liste-essais"), ajouter = document.getElementById("ajouter-essai");
@@ -25,7 +25,7 @@
     if (texte !== undefined) e.textContent = texte;
     return e;
   }
-  const signe = p => (p > 0 ? "+" + p : p < 0 ? "−" + Math.abs(p) : "0");
+  const signe = p => window.Moteur.nombre(p);
   const ROMAINS = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
   const romain = n => ROMAINS[n] || String(n);
   const voirTop = document.getElementById("voir-top");
@@ -124,20 +124,9 @@
 
   /* ---------------------------------------------------------------- pointage */
   function evaluer(m, ids, A, origine) {
-    const r = { m, pts: 0, nX: 0, nOO: 0, pour: [], contre: [], ecart: [], notes: new Set(m.renvois), notesEssai: A.notes[m.id] || [] };
-    for (const id of ids) {
-      const l = LIGNES[id], c = l && l.c[m.id];
-      if (!c) continue;
-      const lib = l.libelle + (origine[id] ? " (" + origine[id] + ")" : "");
-      c.renvois.forEach(x => r.notes.add(x));
-      if (c.cote === "XX") { r.ecart.push(lib); continue; }
-      if (!c.cote) continue;
-      const p = POINTS[c.cote];
-      r.pts += p;
-      if (c.cote === "X") r.nX++;
-      if (c.cote === "OO") r.nOO++;
-      (p > 0 ? r.pour : r.contre).push({ cote: c.cote, lib, p });
-    }
+    const P = M.pointer(m, ids, id => LIGNES[id].libelle + (origine[id] ? " (" + origine[id] + ")" : ""));
+    const r = { m, pts: P.pts, nX: P.nX, nOO: P.nOO, pour: P.pour, contre: P.contre, ecart: P.ecart, notes: new Set([...m.renvois, ...P.renvois]),
+      notesEssai: A.notes[m.id] || [] };
     if (A.exclu[m.id]) r.ecart.push(...A.exclu[m.id]);
     if (A.bonus[m.id]) { r.pts += A.bonus[m.id]; r.pour.push({ cote: "essai", lib: "bonne réponse lors d'un essai antérieur (CANMAT 2023)", p: A.bonus[m.id] }); }
     if (A.penalisees.includes(m.famille) && !A.parFamille[m.famille].has(m.id)) {
@@ -155,11 +144,7 @@
     return liste;
   }
 
-  function raison(x) {
-    const li = el("li");
-    li.append(el("span", "cote" + (x.cote === "essai" || x.cote === "classe" ? " c-essai" : ""), x.cote), el("span", "lib", x.lib), el("span", "pt", signe(x.p)));
-    return li;
-  }
+  const raison = x => M.raison(x, x.cote === "essai" || x.cote === "classe");
 
   /* Fiche d'une molécule : raisons, posologie, ajustements, mises en garde, lien vers le guide. */
   function carte(r, ids, avecRang) {
@@ -215,10 +200,7 @@
     }
     corps.append(dl);
 
-    const ajust = [];
-    if (ids.includes("plus65") && f.ages) ajust.push(f.ages);
-    if (ids.includes("foie") && f.ih) ajust.push(f.ih);
-    if (ids.includes("rein") && f.ir) ajust.push(f.ir);
+    const ajust = M.ajustements(m, ids);
     if (ajust.length) {
       corps.append(el("p", "st", "Ajustements pour ce patient"));
       const u = el("ul", "ajust"); ajust.forEach(t => u.append(el("li", null, t))); corps.append(u);
@@ -306,7 +288,7 @@
 
     const ret = el("p", "retenues");
     ret.append(el("b", null, "Caractéristiques retenues (" + eff.length + ") : "),
-      eff.length ? eff.map(id => LIGNES[id].libelle + (origine[id] ? " (d'après les essais)" : "")).join(" · ") : "aucune");
+      eff.length ? eff.map(id => LIGNES[id].libelle + M.detail(id) + (origine[id] ? " (d'après les essais)" : "")).join(" · ") : "aucune");
     sortie.append(ret);
     if (essais.length) sortie.append(bilanEssais(A, essais, ajoutees));
 

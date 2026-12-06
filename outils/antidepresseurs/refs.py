@@ -39,8 +39,6 @@ REFS = {
                        "prophylaxis. Can J Neurol Sci 2012;39(2 Suppl 2):S1-S59"),
     "fitzcharles2013": ("Fitzcharles", "Fitzcharles MA, Ste-Marie PA, Goldenberg DL, et al. 2012 Canadian Guidelines for the diagnosis "
                         "and management of fibromyalgia syndrome: executive summary. Pain Res Manag 2013;18(3):119-126"),
-    "finnerup2015": ("Finnerup", "Finnerup NB, Attal N, Haroutounian S, et al. Pharmacotherapy for neuropathic pain in adults: a "
-                     "systematic review and meta-analysis. Lancet Neurol 2015;14(2):162-173"),
     "moulin2014": ("Moulin", "Moulin DE, Boulanger A, Clark AJ, et al. Pharmacological management of chronic neuropathic pain: revised "
                    "consensus statement from the Canadian Pain Society. Pain Res Manag 2014;19(6):328-335"),
     "moayyedi2019": ("Moayyedi", "Moayyedi P, Andrews CN, MacQueen G, et al. Canadian Association of Gastroenterology clinical practice "
@@ -63,7 +61,6 @@ REFS = {
     "mono_abilify": ("Monographie Abilify", M + " — Abilify (aripiprazole). Otsuka Canada Pharmaceutical Inc.; révision du 11 février 2021"),
     "mono_celexa": ("Monographie Celexa", M + " — Celexa (citalopram). Lundbeck Canada Inc.; 1er décembre 2025"),
     "mono_cipralex": ("Monographie Cipralex", M + " — Cipralex (escitalopram). Lundbeck Canada Inc.; révision du 1er septembre 2023"),
-    "mono_cymbalta": ("Monographie Cymbalta", M + " — Cymbalta (duloxétine). Eli Lilly Canada Inc.; 12 décembre 2025"),
     "mono_effexor": ("Monographie Effexor", M + " — Effexor XR (venlafaxine). BGP Pharma ULC (Viatris); révision du 31 octobre 2023"),
     "mono_fetzima": ("Monographie Fetzima", M + " — Fetzima (lévomilnacipran). AbbVie Corporation; révision du 11 août 2023"),
     "mono_luvox": ("Monographie Luvox", M + " — Luvox (fluvoxamine). BGP Pharma ULC (Viatris); révision du 20 juillet 2021"),
@@ -137,8 +134,6 @@ REFS = {
                           "in postpartum depression: a randomized clinical trial. JAMA Psychiatry 2021;78(9):951-959"),
     "deligiannidis2023": ("Deligiannidis 2023", "Deligiannidis KM, Meltzer-Brody S, Maximos B, et al. Zuranolone for the treatment of "
                           "postpartum depression. Am J Psychiatry 2023;180(9):668-675"),
-    "depicker2014": ("De Picker", "De Picker L, Van Den Eede F, Dumont G, Moorkens G, Sabbe BG. Antidepressants and the risk of "
-                     "hyponatremia: a class-by-class review of literature. Psychosomatics 2014;55(6):536-547"),
     "deshauer2007": ("Deshauer", "Deshauer D. Venlafaxine (Effexor): concerns about increased risk of fatal outcomes in overdose. CMAJ "
                      "2007;176(1):39-40"),
     "emslie2009": ("Emslie", "Emslie GJ, Ventura D, Korotzer A, Tourkodimitris S. Escitalopram in the treatment of adolescent depression: "
@@ -268,6 +263,51 @@ REFS = {
                   "without depression: a prospective study. Headache 2013;53(9):1430-1437"),
     "zivin2013": ("Zivin", "Zivin K, Pfeiffer PN, Bohnert AS, et al. Evaluation of the FDA warning against prescribing citalopram at doses "
                   "exceeding 40 mg. Am J Psychiatry 2013;170(6):642-650"),
+    # ------------------------------------------------------------ ajouts de décembre 2026 (revue externe des données)
+    "canmat_toc2025": ("Van Ameringen", "Van Ameringen M, Fineberg NA, Ravindran A, et al. Canadian Network for Mood and Anxiety Treatments "
+                       "(CANMAT) and International College of Obsessive-Compulsive Spectrum Disorders (ICOCS) 2025 international guidelines "
+                       "for the management of patients with obsessive-compulsive disorder. J Psychiatr Res 2026;199:404-488"),
+    "neupsig2025": ("Soliman", "Soliman N, Moisset X, Ferraro MC, et al. Pharmacotherapy and non-invasive neuromodulation for neuropathic "
+                    "pain: a systematic review and meta-analysis. Lancet Neurol 2025;24(5):413-428"),
+    "mono_duloxetine": ("Monographie Duloxetine", M + " — Duloxetine (duloxétine, capsules à libération retardée). Laboratoire Riva Inc.; "
+                        "révision du 8 avril 2025 (Cymbalta, la marque de référence, a été retirée du marché canadien en 2024)"),
+    "mono_zyban": ("Monographie Zyban", M + " — Zyban (bupropion à libération prolongée, aide à l'abandon du tabac). Bausch Health, Canada "
+                   "Inc.; 5 décembre 2023"),
+    "bykov2017": ("Bykov", "Bykov K, Schneeweiss S, Donneyong MM, et al. Impact of an interaction between clopidogrel and selective serotonin "
+                  "reuptake inhibitors. Am J Cardiol 2017;119(4):651-657"),
+    "cohen2026": ("Cohen", "Cohen S, Ostinelli E, Takamiya A, et al. Comparative efficacy and tolerability of pharmacological interventions "
+                  "for the acute treatment of obsessive-compulsive disorder across the lifespan: a systematic review and network "
+                  "meta-analysis. Lancet Psychiatry 2026;13(12):1021-1031"),
+    "dong2017": ("Dong", "Dong YH, Bykov K, Choudhry NK, et al. Clinical outcomes of concomitant use of warfarin and selective serotonin "
+                 "reuptake inhibitors: a multidatabase observational cohort study. J Clin Psychopharmacol 2017;37(2):200-209"),
+    "donneyong2016": ("Donneyong", "Donneyong MM, Bykov K, Bosco-Levy P, et al. Risk of mortality with concomitant use of tamoxifen and "
+                      "selective serotonin reuptake inhibitors: multi-database cohort study. BMJ 2016;354:i5014"),
+    "ford2018": ("Ford", "Ford AC, Moayyedi P, Chey WD, et al. American College of Gastroenterology monograph on management of irritable "
+                 "bowel syndrome. Am J Gastroenterol 2018;113(Suppl 2):1-18"),
+    "gastaldon2022": ("Gastaldon", "Gastaldon C, Schoretsanitis G, Arzenton E, et al. Withdrawal syndrome following discontinuation of 28 "
+                      "antidepressants: pharmacovigilance analysis of 31,688 reports from the WHO spontaneous reporting database. Drug Saf "
+                      "2022;45(12):1539-1549"),
+    "gheysens2024": ("Gheysens", "Gheysens T, Van Den Eede F, De Picker L. The risk of antidepressant-induced hyponatremia: a meta-analysis of "
+                     "antidepressant classes and compounds. Eur Psychiatry 2024;67(1):e20"),
+    "haque2016": ("Haque", "Haque R, Shi J, Schottinger JE, et al. Tamoxifen and antidepressant drug interaction in a cohort of 16,887 breast "
+                  "cancer survivors. J Natl Cancer Inst 2016;108(3):djv337"),
+    "kalfas2025": ("Kalfas", "Kalfas M, Tsapekos D, Butler M, et al. Incidence and nature of antidepressant discontinuation symptoms: a "
+                   "systematic review and meta-analysis. JAMA Psychiatry 2025;82(9):896-904"),
+    "lembo2022": ("Lembo", "Lembo A, Sultan S, Chang L, et al. AGA clinical practice guideline on the pharmacological management of irritable "
+                  "bowel syndrome with diarrhea. Gastroenterology 2022;163(1):137-151"),
+    "ornello2025": ("Ornello", "Ornello R, Caponnetto V, Ahmed F, et al. Evidence-based guidelines for the pharmacological treatment of "
+                    "migraine. Cephalalgia 2025;45(4):3331024241305381"),
+    "papakostas2008": ("Papakostas", "Papakostas GI, Fava M, Thase ME. Treatment of SSRI-resistant depression: a meta-analysis comparing "
+                       "within- versus across-class switches. Biol Psychiatry 2008;63(7):699-704"),
+    "pettinati2010": ("Pettinati 2010", "Pettinati HM, Oslin DW, Kampman KM, et al. A double-blind, placebo-controlled trial combining "
+                      "sertraline and naltrexone for treating co-occurring depression and alcohol dependence. Am J Psychiatry "
+                      "2010;167(6):668-675"),
+    "pillinger2025": ("Pillinger", "Pillinger T, Arumuham A, McCutcheon RA, et al. The effects of antidepressants on cardiometabolic and other "
+                      "physiological parameters: a systematic review and network meta-analysis. Lancet 2025;406(10515):2063-2077"),
+    "rahman2024": ("Rahman", "Rahman AA, Platt RW, Beradid S, et al. Concomitant use of selective serotonin reuptake inhibitors with oral "
+                   "anticoagulants and risk of major bleeding. JAMA Netw Open 2024;7(3):e243208"),
+    "rush2006": ("Rush", "Rush AJ, Trivedi MH, Wisniewski SR, et al. Bupropion-SR, sertraline, or venlafaxine-XR after failure of SSRIs for "
+                 "depression. N Engl J Med 2006;354(12):1231-1242"),
 }
 
 
