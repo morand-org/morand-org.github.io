@@ -1453,6 +1453,12 @@ async function morandle(nav) {
     d.cas.every(x => typeof x === "string") && !/"indices"|consulte|"presentation"/.test(brut) && !(await p.$("#ml-statut")) && jouables.every(x => x.indices.length === 6));
   const c = jouables[(numero - 1) % jouables.length], voisin = d.diagnostics.find(x => x.r === c.r && !c.accepte.includes(x.c));
   const debut = await p.evaluate(() => ({ vus: document.querySelectorAll(".ml-indice:not(.ml-cache)").length, total: document.querySelectorAll(".ml-indice").length, robots: document.querySelector('meta[name="robots"]').content }));
+  // Entrée (OK ou Terminé du clavier d'un téléphone) sur un champ vide ferme le clavier sans passer : seul le bouton « Passer » passe.
+  await p.focus("#ml-q"); await p.press("#ml-q", "Enter"); await p.waitForTimeout(80);
+  const entreeVide = await p.evaluate(() => ({ essais: document.querySelectorAll("#ml-essais li").length, vus: document.querySelectorAll(".ml-indice:not(.ml-cache)").length,
+    focus: document.activeElement.id, touche: document.querySelector("#ml-q").getAttribute("enterkeyhint"), aide: document.querySelector("#ml-q").placeholder }));
+  verifier("Morandle : Entrée sur un champ vide ne passe pas (le clavier se ferme); la touche du clavier dit « envoyer »",
+    entreeVide.essais === 0 && entreeVide.vus === 1 && entreeVide.focus !== "ml-q" && entreeVide.touche === "send" && !/passer/.test(entreeVide.aide), entreeVide);
   await p.fill("#ml-q", "pas un diagnostic"); await p.click("#ml-bouton");
   const refus = await p.textContent("#ml-message");
   await p.fill("#ml-q", voisin.n); await p.click("#ml-bouton");

@@ -106,7 +106,9 @@
   const liste = $("#ml-liste"), champ = $("#ml-q");
   let resultats = [];
   function fermer() { liste.hidden = true; liste.textContent = ""; actif = -1; champ.setAttribute("aria-expanded", "false"); champ.removeAttribute("aria-activedescendant"); }
-  function choisir(i) { champ.value = resultats[i].n; fermer(); bouton(); champ.focus(); }
+  // Écran tactile : le clavier se ferme après le choix, pour qu'on touche « Soumettre » (sa touche OK enverrait l'essai sans le vouloir).
+  const tactile = () => window.matchMedia("(pointer: coarse)").matches;
+  function choisir(i) { champ.value = resultats[i].n; fermer(); bouton(); if (tactile()) champ.blur(); else champ.focus(); }
   function surligner(i) {
     actif = i;
     [...liste.children].forEach((li, k) => li.setAttribute("aria-selected", k === i ? "true" : "false"));
@@ -126,6 +128,8 @@
     liste.hidden = false; champ.setAttribute("aria-expanded", "true"); actif = -1;
   });
   champ.addEventListener("keydown", e => {
+    // Entrée (ou OK, Terminé au téléphone) sur un champ vide ferme le clavier sans passer : on passe avec le bouton « Passer ».
+    if (e.key === "Enter" && !champ.value.trim() && (liste.hidden || actif < 0)) { e.preventDefault(); champ.blur(); return; }
     if (liste.hidden) return;
     if (e.key === "ArrowDown") { e.preventDefault(); surligner(Math.min(resultats.length - 1, actif + 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); surligner(Math.max(0, actif - 1)); }
