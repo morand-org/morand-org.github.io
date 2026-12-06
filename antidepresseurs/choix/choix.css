@@ -82,6 +82,13 @@ a { color: inherit; }
 .crit:hover .lib { color: var(--or-texte); }
 .crit:has(input:checked) .lib { font-weight: 600; }
 .prec { color: var(--discret); font-size: .82rem; font-weight: 400; }
+.crit .prec { display: block; margin-top: 3px; font-style: italic; }
+.crit .prec[hidden] { display: none; }
+/* « i » : ouvre le mémo de la caractéristique sans la cocher. */
+.info-i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; padding: 0; vertical-align: 1px; border: 1px solid var(--or);
+  border-radius: 50%; background: none; color: var(--or-texte); font: italic 600 11px/1 var(--serif); cursor: pointer; }
+.info-i:hover, .info-i[aria-expanded="true"] { background: var(--or); color: var(--encre); }
+@media (pointer: coarse) { .info-i { width: 22px; height: 22px; font-size: 12px; } }
 /* Interrupteur : une case à cocher sans apparence native, le bouton dessiné par un dégradé (aucun pseudo-élément). */
 .crit input { flex: none; -webkit-appearance: none; appearance: none; width: 40px; height: 24px; margin: 0; border-radius: 999px; cursor: pointer;
   background: radial-gradient(circle at 12px 50%, #fff 0 8px, transparent 8.5px), var(--filet); box-shadow: inset 0 0 0 1px rgba(23, 22, 15, .06); }

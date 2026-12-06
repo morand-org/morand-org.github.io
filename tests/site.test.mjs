@@ -574,6 +574,13 @@ async function antidepresseurs(nav) {
   const cocher = async ids => { await p.click("button[type=reset]"); for (const id of ids) await p.check(`input[value="${id}"]`); await p.waitForTimeout(150); return etat(); };
   let e = await etat();
   verifier("Antidépresseurs, outil : au départ, rien n'est classé", e.vide && e.top.length === 0, e);
+  const memo = () => p.evaluate(() => { const b = document.querySelector('input[value="urgent"]').closest(".crit").querySelector(".info-i");
+    return { cache: b.nextElementSibling.hidden, coche: document.querySelector('input[value="urgent"]').checked, texte: b.nextElementSibling.textContent }; });
+  const m0 = await memo();
+  await p.click('input[value="urgent"] >> xpath=ancestor::label//button[contains(@class,"info-i")]'); await p.waitForTimeout(80);
+  const m1 = await memo();
+  verifier("Antidépresseurs, formulaire : le mémo « affiche aussi… » est masqué derrière un « i »; le « i » l'ouvre sans cocher la case",
+    m0.cache && !m1.cache && !m1.coche && /eskétamine/.test(m1.texte), { m0, m1 });
   for (const ids of [["tag", "sexuel", "boulimie", "plus65"], ["cyp2d6", "saignement", "qt", "ramq"], ["asthenie", "tdah", "tabac", "diabete", "moins18"]]) {
     e = await cocher(ids);
     const att = attendu(ids);

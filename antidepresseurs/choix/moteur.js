@@ -75,7 +75,19 @@
       });
     }
     form.addEventListener("change", synchroniser);
-    form.addEventListener("reset", () => setTimeout(synchroniser, 0));
+    // Mémos du formulaire (« affiche aussi… ») : masqués derrière un « i » cliquable.
+    form.addEventListener("click", e => {
+      const b = e.target.closest(".info-i");
+      if (!b) return;
+      e.preventDefault();
+      const memo = b.nextElementSibling, ouvert = b.getAttribute("aria-expanded") === "true";
+      if (memo) memo.hidden = ouvert;
+      b.setAttribute("aria-expanded", String(!ouvert));
+    });
+    form.addEventListener("reset", () => setTimeout(() => {
+      form.querySelectorAll(".info-i").forEach(b => { b.setAttribute("aria-expanded", "false"); if (b.nextElementSibling) b.nextElementSibling.hidden = true; });
+      synchroniser();
+    }, 0));
     synchroniser();
 
     /* ------------------------------------------------------------ lecture de l'état */

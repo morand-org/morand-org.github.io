@@ -115,7 +115,9 @@ def formulaire():
             lib = LIBELLES.get(l["id"], l["libelle"])
             lib = lib[0].upper() + lib[1:]
             pr = PRECISIONS.get(l["id"])
-            pr = f' <span class="prec">({e(pr)})</span>' if pr else ""
+            # Mémo masqué derrière un « i » cliquable (moteur.js l'ouvre ou le ferme; un bouton dans l'étiquette ne coche pas la case).
+            pr = (f' <button type="button" class="info-i" aria-expanded="false" aria-label="Information : {e(pr)}">i</button>'
+                  f'<span class="prec" hidden>{e(pr)}</span>') if pr else ""
             o.append(f'<label class="crit"><span class="lib">{e(lib)}{pr}</span>'
                      f'<input type="checkbox" name="c" value="{l["id"]}" role="switch"></label>')
         o.append("</fieldset>")
