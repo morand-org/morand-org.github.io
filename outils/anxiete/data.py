@@ -83,14 +83,15 @@ TROUBLES = ["tag", "panique", "tas", "tspt", "toc"]
 
 groupe("TROUBLE ANXIEUX ET BUT DU TRAITEMENT", [
     L("tag", "trouble d'anxiété généralisée (TAG) ou anxiété non spécifiée",
-      dict(escit="OO", sert="OO", parox="OO", venla="OO", dulox="OO", prega="OO", vort="O", buspi="O", hydrox="O", quet="O",
+      dict(escit="OO", sert="OO", parox="OO", venla="OO", dulox="OO", prega="OO", buspi="O", hydrox="O", quet="O",
            alpra="O", broma="O", diaz="O", lora="O", propra="X"),
       "Katzman 2014 (TAG) : 1re intention — duloxétine, escitalopram, paroxétine, prégabaline, sertraline, venlafaxine XR (niveau 1; "
       "l'agomélatine, aussi de 1re intention, n'est pas offerte au Canada); 2e intention — alprazolam, bromazépam, diazépam et lorazépam "
       "(court terme), buspirone (efficacité limitée en pratique; Chessick 2006), hydroxyzine (peu d'expérience; Guaiana 2010), quétiapine "
-      "XR (réservée lorsque les antidépresseurs et les benzodiazépines ne conviennent pas, à cause des effets métaboliques), vortioxétine "
-      "(données contradictoires : effet non significatif dans Slee 2019 et dans la revue Cochrane de 2025, Kopcalic 2025); 3e intention — "
-      "citalopram, fluoxétine, mirtazapine (cases vides). Propranolol : non recommandé (niveau 2, négatif). La méta-analyse en réseau de "
+      "XR (réservée lorsque les antidépresseurs et les benzodiazépines ne conviennent pas, à cause des effets métaboliques); 3e intention — "
+      "citalopram, fluoxétine, mirtazapine (cases vides). Vortioxétine : 2e intention selon Katzman 2014, sur deux essais contradictoires "
+      "(niveau 1, données contradictoires), mais effet non significatif dans la méta-analyse en réseau de Slee 2019 et dans la revue "
+      "Cochrane de 2025 (Kopcalic 2025) : case vide. Propranolol : non recommandé (niveau 2, négatif). La méta-analyse en réseau de "
       "Slee 2019 classe la duloxétine, la prégabaline, la venlafaxine et l'escitalopram parmi les agents efficaces et bien acceptés; la "
       "quétiapine est efficace mais moins bien tolérée; le WFSBP 2023 la place en 3e intention (effets métaboliques), d'où O seulement. "
       "Anxiété non spécifiée (sous le seuil du TAG, ou mixte) : aucune donnée propre; les cotes du TAG servent de repère, après la "
@@ -112,7 +113,7 @@ groupe("TROUBLE ANXIEUX ET BUT DU TRAITEMENT", [
            buspi="X", propra="X", quet="X"),
       "Katzman 2014 (anxiété sociale) : 1re intention — escitalopram, fluvoxamine, paroxétine, prégabaline (à 600 mg/j seulement), sertraline, "
       "venlafaxine XR; 2e intention — alprazolam, bromazépam, clonazépam, citalopram (gabapentine et phénelzine, hors tableau); 3e intention — "
-      "clomipramine, duloxétine, fluoxétine, mirtazapine (cases vides). Non recommandés : aténolol et propranolol (niveau 2, négatif), buspirone "
+      "clomipramine, duloxétine, fluoxétine, mirtazapine (cases vides). Non recommandés : aténolol (niveau 1, négatif), propranolol (niveau 2, négatif), buspirone "
       "(niveau 1, négatif) et quétiapine (niveau 2, négatif). Le propranolol garde une place dans l'anxiété de performance ponctuelle (ligne "
       "suivante). Indications canadiennes : paroxétine, venlafaxine XR.",
       ["katzman2014", "mono_paxil", "mono_effexor"]),
@@ -127,17 +128,19 @@ groupe("TROUBLE ANXIEUX ET BUT DU TRAITEMENT", [
       "une TCC.",
       ["katzman2014", "steenen2016", "archer2025", "mono_propranolol"]),
     L("tspt", "trouble de stress post-traumatique (TSPT)",
-      bzd("XX", parox="OO", sert="OO", venla="OO", fluox="O", fluvox="O", mirt="O", cit="X", vort="X", arip="X"),
+      bzd("XX", parox="OO", sert="OO", venla="OO", fluox="O", cit="X", vort="X", arip="X"),
       "VA/DoD 2023 : paroxétine, sertraline et venlafaxine — recommandation forte (OO); la fluoxétine, de 1re intention selon Katzman "
       "2014, n'a montré aucun bénéfice sur le TSPT évalué par le clinicien dans le seul essai retenu par la revue du VA/DoD 2023 (données "
-      "insuffisantes) : O; fluvoxamine et mirtazapine, 2e intention (Katzman 2014) : O. Non recommandés : citalopram (Katzman 2014, niveau "
+      "insuffisantes) : O. Fluvoxamine et mirtazapine : 2e intention selon Katzman 2014, mais appuyées seulement par des essais "
+      "ouverts, un essai contre la réboxétine sans placebo (fluvoxamine) et un petit essai pilote contre placebo (mirtazapine, "
+      "Davidson 2003; niveau 2), et absentes des traitements recommandés par le VA/DoD 2023 : cases vides. Non recommandés : citalopram (Katzman 2014, niveau "
       "2 négatif), vortioxétine et antipsychotiques en potentialisation comme l'aripiprazole (VA/DoD 2023, recommandation faible contre). "
       "Benzodiazépines : recommandation forte contre (VA/DoD 2023; non recommandés selon Katzman 2014 pour l'alprazolam et le clonazépam) "
       "— sans effet sur les symptômes centraux, elles nuisent aux psychothérapies axées sur le trauma, et leur prise précoce après un "
       "trauma est associée à plus de TSPT (Guina 2015), d'où XX. Prazosine : recommandation faible contre pour l'ensemble des symptômes "
       "(VA/DoD 2023; Raskind 2018), voir la ligne des cauchemars. Les psychothérapies axées sur le trauma (thérapie des processus "
       "cognitifs, exposition prolongée, EMDR) sont à privilégier. Indication canadienne : paroxétine.",
-      ["vadod2023", "katzman2014", "guina2015", "raskind2018", "mono_paxil"]),
+      ["vadod2023", "katzman2014", "davidson2003", "guina2015", "raskind2018", "mono_paxil"]),
     L("cauchemars", "cauchemars liés à un TSPT",
       dict(prazo="O i"),
       "VA/DoD 2023 : prazosine — recommandation faible pour les cauchemars liés au TSPT (et faible contre pour l'ensemble du TSPT). "
