@@ -135,7 +135,8 @@ def partie2():
 <tbody>{tr}</tbody></table>
 <p class="note">Les marques Prozac® et Cymbalta® ont été retirées du marché canadien en 2024 : fluoxétine et duloxétine en version générique
 seulement (renvoi e). Toutes les molécules du tableau sont commercialisées au Canada en décembre 2026 et inscrites à la Liste des
-médicaments de la RAMQ; vérifier la Liste en vigueur avant de prescrire.</p>
+médicaments de la RAMQ, à la liste régulière (aucune n'est un médicament d'exception) : elles sont remboursées même hors indication, au
+prix du générique le moins cher. Vérifier la Liste en vigueur avant de prescrire.</p>
 
 <h2>2.2 Molécules volontairement exclues</h2>
 <ul>
@@ -296,8 +297,8 @@ def fiche_html(i):
             ("Dose de départ", f["depart"]), ("Augmentation", f["titration"]), ("Dose habituelle", f["habituelle"]),
             ("Dose maximale", f["max"]), ("Personne âgée", f["ages"]), ("Insuffisance hépatique", f["ih"]),
             ("Insuffisance rénale", f["ir"]), ("Administration", f["prise"]), ("Contre-indications et interactions", f["ci"]),
-            ("Effets et surveillance", f["surveillance"]), ("Arrêt", f["arret"])]
-    tr = "".join(f'<tr class="{"cle" if k in ("Dose de départ", "Augmentation", "Dose habituelle", "Dose maximale") else ""}">'
+            ("Effets et surveillance", f["surveillance"]), ("Arrêt", f["arret"]), ("Couverture RAMQ", f["ramq"])]
+    tr = "".join(f'<tr class="{"cle" if k in ("Dose de départ", "Augmentation", "Dose habituelle", "Dose maximale") else "ramq" if k == "Couverture RAMQ" else ""}">'
                  f'<th>{e(k)}</th><td>{e(v)}</td></tr>' for k, v in rows)
     bl = f' <span class="nv b-{c["bloc"]}">{e(data.BLOCS[c["bloc"]])}</span>'
     return (f'<div class="fiche f-{c["bloc"]}" id="f-{i}"><h3>{e(nom(i))} <span class="mq">{e(c["marque"])}</span>{bl}</h3>'
@@ -309,7 +310,8 @@ def partie6():
          '<p class="intro">Adulte, troubles anxieux, TSPT et TOC. Doses quotidiennes sauf mention contraire. Sources : monographies '
          'canadiennes, Katzman 2014, CANMAT/ICOCS 2025, VA/DoD 2023 et protocole médical national de l\'INESSS. IH : insuffisance '
          'hépatique; IR : insuffisance rénale; ClCr : clairance de la créatinine; HS : au coucher; BID, TID, QID : deux, trois, quatre '
-         'fois par jour.</p>']
+         'fois par jour. Couverture RAMQ : vérifiée en décembre 2026 dans l\'outil « Savoir si un médicament est couvert » '
+         'de la RAMQ.</p>']
     o += [fiche_html(i) for i in data.IDS]
     return "\n".join(o)
 
@@ -408,6 +410,7 @@ table.blocs td:first-child { width: 22%; } table.blocs td:nth-child(2) { width: 
 .fiche .nv { font-size: 8pt; font-weight: normal; background: #fff; border: 1px solid #000; padding: 1px 6px; margin-left: 6px; }
 table.ft { margin: 0; } table.ft th { width: 24%; background: #f2f2f2; font-weight: bold; }
 table.ft tr.cle th { background: #FFCC99; } table.ft tr.cle td { background: #fffaf3; font-weight: bold; }
+table.ft tr.ramq th { background: #CCFFCC; }
 .fref { font-size: 8.5pt; color: #555; margin-top: 2px; }
 table.recap th, table.recap td { font-size: 8.8pt; } table.recap tbody th { background: #CCFFFF; width: 17%; }
 table.recap tr.r-anx th { background: #D9F2C4; } table.recap tr.r-situ th { background: #FFF4BF; } table.recap tr.r-bzd th { background: #B8CCE4; }

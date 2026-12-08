@@ -112,7 +112,8 @@ def legende():
          '<p>OO = avantage marqué (troubles anxieux : traitement de 1re intention; O = 2e intention) · ' + 'XX = contre-indiqué (monographie canadienne), recommandation forte contre ou risque grave · case vide = neutre, 3e intention ou données insuffisantes (grossesse et allaitement : données insuffisantes = X)</p>',
          '<p>Blocs de colonnes : antidépresseurs (bleu); autres anxiolytiques de fond (vert); appoint ou usage ciblé, proposés seulement dans '
          'leur situation (jaune); benzodiazépines, à court terme seulement (bleu foncé). Toutes les molécules sont commercialisées au Canada '
-         'en décembre 2026 et inscrites à la Liste des médicaments de la RAMQ (vérifier la Liste en vigueur). En présence d\'une dépression '
+         'en décembre 2026 et inscrites à la Liste des médicaments de la RAMQ, à la liste régulière : remboursées quelle que soit l\'indication, '
+         'au prix du générique le moins cher (vérifié en décembre 2026; vérifier la Liste en vigueur). En présence d\'une dépression '
          'majeure, utiliser le <a href="/antidepresseurs/">tableau des antidépresseurs</a>.</p>']
     for k, t in data.RENVOIS:
         o.append(f'<p class="renvoi"><span class="rl">{k}</span> = {e(t)}</p>')

@@ -182,7 +182,7 @@
 
     const corps = el("div", "corps");
     const info = el("p", "info");
-    info.append(el("b", null, f.classe), " · " + m.blocNom);
+    info.append(el("b", null, f.classe), " · " + m.blocNom + " · RAMQ : inscrit");
     const it = intentions(m, troubles);
     if (it) info.append(" · " + it);
     corps.append(info);
@@ -225,9 +225,9 @@
     }
 
     const det = el("details");
-    det.append(el("summary", null, "Contre-indications, interactions, surveillance et arrêt"));
+    det.append(el("summary", null, "Contre-indications, interactions, surveillance, arrêt et couverture"));
     for (const [t, v] of [["Présentations", f.formes], ["Indications au Canada", f.indications], ["Contre-indications et interactions", f.ci],
-      ["Effets et surveillance", f.surveillance], ["Arrêt", f.arret]]) {
+      ["Effets et surveillance", f.surveillance], ["Arrêt", f.arret], ["Couverture RAMQ", f.ramq]]) {
       const p = el("p"); p.append(el("b", null, t + " : "), v); det.append(p);
     }
     corps.append(det);
