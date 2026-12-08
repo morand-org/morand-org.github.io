@@ -128,12 +128,12 @@ groupe("TROUBLE ANXIEUX ET BUT DU TRAITEMENT", [
       "une TCC.",
       ["katzman2014", "steenen2016", "archer2025", "mono_propranolol"]),
     L("tspt", "trouble de stress post-traumatique (TSPT)",
-      bzd("XX", parox="OO", sert="OO", venla="OO", fluox="O", fluvox="O", cit="X", vort="X", arip="X"),
+      bzd("XX", parox="OO", sert="OO", venla="OO", fluox="O", cit="X", vort="X", arip="X"),
       "VA/DoD 2023 : paroxétine, sertraline et venlafaxine — recommandation forte (OO); la fluoxétine, de 1re intention selon Katzman "
       "2014, n'a montré aucun bénéfice sur le TSPT évalué par le clinicien dans le seul essai retenu par la revue du VA/DoD 2023 (données "
-      "insuffisantes) : O; fluvoxamine, 2e intention (Katzman 2014) : O. Mirtazapine : 2e intention selon Katzman 2014, mais appuyée "
-      "seulement par un petit essai pilote contre placebo (Davidson 2003; niveau 2) et des essais ouverts, et absente des "
-      "traitements recommandés par le VA/DoD 2023 : case vide. Non recommandés : citalopram (Katzman 2014, niveau "
+      "insuffisantes) : O. Fluvoxamine et mirtazapine : 2e intention selon Katzman 2014, mais appuyées seulement par des essais "
+      "ouverts, un essai contre la réboxétine sans placebo (fluvoxamine) et un petit essai pilote contre placebo (mirtazapine, "
+      "Davidson 2003; niveau 2), et absentes des traitements recommandés par le VA/DoD 2023 : cases vides. Non recommandés : citalopram (Katzman 2014, niveau "
       "2 négatif), vortioxétine et antipsychotiques en potentialisation comme l'aripiprazole (VA/DoD 2023, recommandation faible contre). "
       "Benzodiazépines : recommandation forte contre (VA/DoD 2023; non recommandés selon Katzman 2014 pour l'alprazolam et le clonazépam) "
       "— sans effet sur les symptômes centraux, elles nuisent aux psychothérapies axées sur le trauma, et leur prise précoce après un "
