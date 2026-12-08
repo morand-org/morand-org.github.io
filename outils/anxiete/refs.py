@@ -96,6 +96,9 @@ NOUVELLES = {
     "mono_rivotril": ("Monographie Rivotril", f"{M} — Rivotril (clonazépam). CHEPLAPHARM Arzneimittel GmbH; révision du 28 avril 2022"),
     "mono_propranolol": ("Monographie propranolol", f"{M} — chlorhydrate de propranolol (versions génériques)"),
     "mono_prazosine": ("Monographie prazosine", f"{M} — chlorhydrate de prazosine (versions génériques)"),
+    # ------------------------------------------------------------ couverture
+    "ramq2026": ("RAMQ", "Régie de l'assurance maladie du Québec. Savoir si un médicament est couvert (Liste des médicaments du régime "
+                         "public d'assurance médicaments). Consulté en décembre 2026"),
 }
 
 # Toutes les références connues (antidépresseurs + anxiété); la liste publiée ne garde que celles qui sont citées.

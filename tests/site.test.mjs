@@ -1364,6 +1364,9 @@ function fichiers() {
     ANX.lignes.length === 38 && ANX.lignes.every(l => choixAnx.includes(`value="${l.id}"`)) && ANX.molecules.length === 24
     && ANX.molecules.every(m => ["depart", "titration", "habituelle", "max"].every(k => m.fiche[k].length > 3) && m.page >= 15)
     && ANX.troubles.map(t => t.id).join() === "tag,panique,tas,tspt,toc");
+  verifier("Anxiété : chaque fiche précise la couverture RAMQ (outil et guide PDF)",
+    ANX.molecules.every(m => /^inscrit à la Liste des médicaments de la RAMQ \(/.test(m.fiche.ramq))
+    && lire("anxiete/choix/choix.js").includes('["Couverture RAMQ", f.ramq]') && lire("outils/anxiete/guide.py").includes('("Couverture RAMQ", f["ramq"])'));
   // Douleur aiguë et chronique : tableau 2026 caché, guide PDF et outil, sur le même modèle; statut RAMQ et co-analgésie.
   const dou = lire("douleur/index.html"), choixDou = lire("douleur/choix/index.html"), DOU = donneesDOU();
   verifier("Douleur : tableau et outil cachés (non indexés, absents du plan du site, non liés de l'accueil, du MSK, du quiz ni des guides)",

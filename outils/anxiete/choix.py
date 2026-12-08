@@ -123,7 +123,7 @@ def molecules(pages_fiches):
             "ignorer": s["ignorer"] if s else [], "note": s["note"] if s else NOTES.get(i, ""),
             "famille": FAMILLES[i], "renvois": renvois, "page": pages_fiches.get(i),
             "fiche": {k: f[k] for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
-                                         "prise", "ci", "surveillance", "arret")},
+                                         "prise", "ci", "surveillance", "arret", "ramq")},
         })
     return out
 

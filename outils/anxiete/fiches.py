@@ -467,3 +467,39 @@ RECAP = {
     "lora": ("2 mg/j divisé (âgé ≤ 0,5)", "0,5 mg", "2–3 mg", "6 mg"),
     "oxaz": ("10 mg TID (âgé 5)", "graduellement", "30–120 mg", "120 mg"),
 }
+
+# ---------------------------------------------------------------- couverture RAMQ
+# Vérifiée en décembre 2026 dans l'outil « Savoir si un médicament est couvert » de la RAMQ : les 24 molécules sont inscrites à la
+# Liste des médicaments, à la liste régulière (aucune n'est un médicament d'exception), donc remboursées quelle que soit l'indication.
+# Valeur : (produits inscrits, usage hors indication pour les troubles anxieux).
+RAMQ = {
+    "escit": ("avis de l'INESSS d'avril 2024; génériques", False),
+    "sert": ("génériques", False),
+    "parox": ("génériques, y compris CR", False),
+    "fluox": ("génériques seulement : Prozac® retiré du marché en 2024", False),
+    "fluvox": ("Luvox® et génériques", False),
+    "cit": ("génériques", True),
+    "venla": ("génériques à libération prolongée", False),
+    "dulox": ("génériques seulement : Cymbalta® retiré du marché en 2024", False),
+    "vort": ("décision du ministre de février 2021; Trintellix® et générique", True),
+    "mirt": ("génériques", True),
+    "clomi": ("Anafranil® et générique", False),
+    "prega": ("Lyrica® et génériques", True),
+    "buspi": ("génériques, comprimés de 10 mg", False),
+    "hydrox": ("capsules de 10, 25 et 50 mg; sirop Atarax®", False),
+    "quet": ("Seroquel XR® et génériques à libération prolongée", True),
+    "propra": ("génériques", True),
+    "prazo": ("génériques", True),
+    "arip": ("comprimés génériques", True),
+    "alpra": ("Xanax®, Xanax TS® et génériques", False),
+    "broma": ("génériques", False),
+    "clona": ("génériques", True),
+    "diaz": ("génériques", False),
+    "lora": ("Ativan® et génériques", False),
+    "oxaz": ("génériques", False),
+}
+assert set(RAMQ) == set(FICHES), set(RAMQ) ^ set(FICHES)
+for _i, (_produits, _hors) in RAMQ.items():
+    FICHES[_i]["ramq"] = (f"inscrit à la Liste des médicaments de la RAMQ ({_produits})"
+                          + ("; liste régulière : couvert aussi pour cet usage hors indication" if _hors else ""))
+    FICHES[_i]["refs"] = FICHES[_i]["refs"] + ["ramq2026"] + {"escit": ["inesss_escit"], "vort": ["inesss_trintellix"]}.get(_i, [])
