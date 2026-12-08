@@ -34,6 +34,8 @@ NOUVELLES = {
                     "2010;(12):CD006815"),
     "goddard2001": ("Goddard", "Goddard AW, Brouette T, Almai A, et al. Early coadministration of clonazepam with sertraline for panic "
                     "disorder. Arch Gen Psychiatry 2001;58(7):681-686"),
+    "davidson2003": ("Davidson", "Davidson JR, Weisler RH, Butterfield MI, et al. Mirtazapine vs. placebo in posttraumatic stress "
+                     "disorder: a pilot trial. Biol Psychiatry 2003;53(2):188-191"),
     "pollack2003": ("Pollack", "Pollack MH, Simon NM, Worthington JJ, et al. Combined paroxetine and clonazepam treatment strategies compared "
                     "to paroxetine monotherapy for panic disorder. J Psychopharmacol 2003;17(3):276-282"),
     "steenen2016": ("Steenen", "Steenen SA, van Wijk AJ, van der Heijden GJ, et al. Propranolol for the treatment of anxiety disorders: "

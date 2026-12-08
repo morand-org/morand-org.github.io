@@ -3,14 +3,18 @@
 fiches posologiques, règles du comparateur) en Markdown, découpé en blocs autonomes à coller dans un outil de vérification
 (p. ex. OpenEvidence). Chaque bloc rappelle le contexte et la légende des cotes.
 
-Usage : python3 outils/verification.py <dossier de l'outil> <fichier de sortie> [taille maximale d'un bloc, en caractères]
-Exemple : python3 outils/verification.py outils/anxiete /tmp/verification-anxiete.md"""
+Usage : python3 outils/verification.py <dossier de l'outil> <fichier de sortie> [taille d'un bloc] [taille d'une partie]
+Tailles en caractères. Avec une taille de partie, écrit aussi <sortie>-partie-01.md, -02.md, etc. : chaque partie reprend la
+consigne et autant de blocs entiers qu'il en tient, pour un outil qui tronque les longs messages (OpenEvidence : environ 20 000;
+le rappel du contexte n'y figure qu'une fois).
+Exemple : python3 outils/verification.py outils/anxiete /tmp/verification-anxiete.md 6000 17000"""
 import os
 import sys
 
 DOSSIER = os.path.abspath(sys.argv[1])
 SORTIE = sys.argv[2]
 TAILLE = int(sys.argv[3]) if len(sys.argv) > 3 else 6000
+PARTIE = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 OUTIL = os.path.basename(DOSSIER)
 sys.path.insert(0, DOSSIER)
 
@@ -345,14 +349,34 @@ if courant:
     blocs.append(courant)
 
 n = len(blocs)
+textes, courts = [], []   # courts : sans le rappel du contexte, donné une seule fois en tête de chaque partie
+for k, b in enumerate(blocs, 1):
+    sujets = list(dict.fromkeys(s for s, _ in b))
+    tete, corps = f"---\n\n## Bloc {k}/{n} — {' · '.join(sujets)}\n\n", "\n\n".join(t for _, t in b) + "\n\n"
+    textes.append(tete + CONTEXTE + "\n\n" + corps)
+    courts.append(tete + corps)
 with open(SORTIE, "w", encoding="utf-8") as f:
     f.write(f"# Données à vérifier — {TITRE}\n\n")
     f.write(f"{len(data.COLS)} {MOLECULES}, {sum(len(g['lignes']) for g in data.GROUPES)} lignes, {len(fiches.FICHES)} fiches "
             f"{'des méthodes' if CONTRA else 'posologiques'}, {len(refs.REFS)} références. Export en {n} blocs autonomes d'au plus {TAILLE} caractères environ : "
             "coller un bloc à la fois, précédé de la consigne.\n\n")
     f.write(CONSIGNE + "\n\n")
-    for k, b in enumerate(blocs, 1):
-        sujets = list(dict.fromkeys(s for s, _ in b))
-        f.write(f"---\n\n## Bloc {k}/{n} — {' · '.join(sujets)}\n\n{CONTEXTE}\n\n")
-        f.write("\n\n".join(t for _, t in b) + "\n\n")
+    f.writelines(textes)
 print(SORTIE, n, "blocs;", sum(len(t) for _, t in unites), "caractères")
+
+# ---------------------------------------------------------------- parties (un fichier à coller d'un seul tenant)
+if PARTIE:
+    groupes, courant = [], []
+    for k, t in enumerate(courts, 1):
+        if courant and len(CONSIGNE) + len(CONTEXTE) + 300 + sum(len(x) for _, x in courant) + len(t) > PARTIE:
+            groupes.append(courant); courant = []
+        courant.append((k, t))
+    groupes.append(courant)
+    base = SORTIE[:-3] if SORTIE.endswith(".md") else SORTIE
+    for p, g in enumerate(groupes, 1):
+        nom = f"{base}-partie-{p:02d}.md"
+        with open(nom, "w", encoding="utf-8") as f:
+            f.write(f"{CONSIGNE}\n\n# {TITRE} — partie {p}/{len(groupes)} (blocs {g[0][0]} à {g[-1][0]} sur {n})\n\n"
+                    f"Vérifie tous les blocs de cette partie.\n\n{CONTEXTE}\n\n")
+            f.writelines(t for _, t in g)
+        print(nom, len(open(nom, encoding="utf-8").read()), "caractères")
