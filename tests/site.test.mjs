@@ -836,7 +836,7 @@ async function capitales(nav) {
   await capitalesCarte(nav);
 }
 
-/* Capitales, carte : Pratique (sans fin, indices illimités) · 10 capitales · Série (toucher le bon pays jusqu'à la première erreur). */
+/* Capitales, carte : Pratique (sans fin, indices illimités) · 10 capitales · Série (toucher le pays de la capitale demandée, jusqu'à la première erreur). */
 async function capitalesCarte(nav) {
   const m = await ouvrir(nav, "/capitales/", { largeur: 390 });
   const boutons = await m.p.evaluate(() => [...document.querySelectorAll(".cp-mode-carte .cp-durees button")].map(b => ({ t: b.textContent + "=" + b.dataset.carte, haut: Math.round(b.getBoundingClientRect().top) })));
@@ -846,6 +846,10 @@ async function capitalesCarte(nav) {
 
   const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 1280, hauteur: 800 });
   const txt = s => p.evaluate(s => document.querySelector(s).textContent, s);
+  const paysDemande = () => p.evaluate(async () => {   // la série nomme la capitale : on retrouve son pays
+    const c = await (await fetch("/capitales/carte.json")).json(), cap = document.getElementById("cp-carte-pays").textContent.replace(/^Où se trouve (.*) \?$/, "$1");
+    return Object.keys(c.capitales).find(k => c.capitales[k][0][0] === cap);
+  });
   // Un point visible (à l'écran) à l'intérieur du pays ; on zoome dessus s'il est trop petit.
   const pointDans = nom => p.evaluate(async nom => {
     const svg = document.getElementById("cp-svg"), q = svg.createSVGPoint(), m = svg.getScreenCTM();
@@ -873,24 +877,24 @@ async function capitalesCarte(nav) {
   const sansIndice = await p.evaluate(() => getComputedStyle(document.querySelector(".cp-carte-indices")).display === "none");
   const vus = [];
   for (let k = 0; k < 2; k++) {
-    const nom = await txt("#cp-carte-pays"); await epingler(nom);
-    vus.push({ nom, verdict: await txt("#cp-carte-verdict"), etat: await txt("#cp-carte-etat"), suite: await txt("#cp-carte-suivant") });
+    const question = await txt("#cp-carte-pays"), nom = await paysDemande(); await epingler(nom);
+    vus.push({ question, nom, verdict: await txt("#cp-carte-verdict"), etat: await txt("#cp-carte-etat"), suite: await txt("#cp-carte-suivant") });
     await p.click("#cp-carte-suivant"); await p.waitForTimeout(150);
   }
-  verifier("Capitales, carte, série : le pays demandé est nommé, sans indice; toucher le pays compte (2 de suite)",
-    sansIndice && vus.every((v, k) => v.verdict === "Bien vu !" && v.etat === `Touchez ce pays · série : ${k + 1}` && v.suite === "Pays suivant"), vus);
-  const cible = await txt("#cp-carte-pays"), ailleurs = cible === "Australie" ? "Brésil" : "Australie";
+  verifier("Capitales, carte, série : la capitale est demandée (pas le pays), sans indice; toucher son pays compte (2 de suite)",
+    sansIndice && vus.every((v, k) => v.nom && v.question !== v.nom && v.verdict === "Bien vu !" && v.etat === `Touchez son pays · série : ${k + 1}` && v.suite === "Capitale suivante"), vus);
+  const cible = await paysDemande(), ailleurs = cible === "Australie" ? "Brésil" : "Australie";
   await epingler(ailleurs);
   const rate = { verdict: await txt("#cp-carte-verdict"), bonne: await txt("#cp-carte-bonne"), note: await txt("#cp-carte-note"), suite: await txt("#cp-carte-suivant"),
     or: await p.evaluate(n => { const t = document.querySelector(`.cp-terre[data-pays="${CSS.escape(n)}"]`); return !t || t.classList.contains("cp-or"); }, cible) };
   verifier("Capitales, carte, série : un autre pays arrête la série, montre le bon pays en or et nomme celui touché",
-    rate.verdict === "Raté" && rate.bonne.startsWith(`Le voici, en or : ${cible}`) && rate.note === `Votre épingle est tombée sur : ${ailleurs}.` && rate.suite === "Voir le résultat" && rate.or, { cible, rate });
+    rate.verdict === "Raté" && rate.bonne.startsWith(`Le bon pays, en or : ${cible} (capitale : `) && rate.note === `Votre épingle est tombée sur : ${ailleurs}.` && rate.suite === "Voir le résultat" && rate.or, { cible, rate });
   await p.click("#cp-carte-suivant"); await p.waitForTimeout(200);
   const fin = { titre: await txt("#cp-carte-fin-titre"), score: await txt("#cp-carte-fin-score"), record: await txt("#cp-carte-fin-record"), manque: await txt("#cp-carte-manches") };
   await p.click("#cp-carte-accueil"); await p.waitForTimeout(150);
   fin.accueil = await txt("#cp-carte-record");
   verifier("Capitales, carte, série : fin de la série, 2 pays de suite, record gardé et affiché à l'accueil",
-    fin.titre === "Fin de la série" && fin.score === "2 pays de suite" && fin.record === "Nouveau record !" && fin.manque.includes(cible) && fin.accueil === "Records · série : 2 pays de suite", fin);
+    fin.titre === "Fin de la série" && fin.score === "2 pays de suite" && fin.record === "Nouveau record !" && fin.manque.startsWith("La capitale manquée") && fin.manque.includes(`(${cible})`) && fin.accueil === "Records · série : 2 pays de suite", fin);
 
   await p.click("[data-carte=libre]"); await p.waitForTimeout(600);
   const centre = await p.$eval("#cp-svg", e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 3]; });

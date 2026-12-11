@@ -3,7 +3,7 @@
      (5 000 × e^(−d / 1 492,7 km), comme le barème mondial de GeoGuessr). Indices gratuits, 3 de chaque sorte par partie, dans l'ordre
      voulu : le nom du pays, le pays en or. Contours seulement sinon. Record : le total de points (tous les pays).
    - Pratique : la même chose sans fin (une fois tous les pays vus, on rebrasse), indices illimités, sans record.
-   - Série : on touche le pays demandé ; une erreur arrête la série. L'épingle compte aussi à quelques pixels du pays (le doigt n'est pas
+   - Série : on touche le pays de la capitale demandée ; une erreur arrête la série. L'épingle compte aussi à quelques pixels du pays (le doigt n'est pas
      précis) : 10 px en mer, 4 px sur un pays voisin. Tuvalu et le Vatican, sans contour : autour de la capitale. Record par liste de pays.
    Carte : /capitales/carte.json (produit par outils/capitales/carte.py). */
 (function () {
@@ -154,7 +154,7 @@
 
   /* ---------- Partie ---------- */
   $$("[data-carte]").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.carte)));
-  const AIDE_SERIE = "Touchez le pays demandé, puis validez : une erreur et la série s'arrête. Glissez pour vous déplacer, pincez ou utilisez + et − pour zoomer.";
+  const AIDE_SERIE = "Touchez le pays de cette capitale, puis validez : une erreur et la série s'arrête. Glissez pour vous déplacer, pincez ou utilisez + et − pour zoomer.";
   function demarrer(mode) {   // jouer (10 capitales), libre (pratique sans fin) ou serie (le pays, jusqu'à la première erreur)
     const cont = continentCarte();
     charger().then(() => {
@@ -172,7 +172,7 @@
   const moyenne = () => partie.manches.length ? Math.round(partie.total / partie.manches.length) : 0;
   function etat() {
     const n = partie.manches.length;
-    $("#cp-carte-etat").textContent = partie.mode === "serie" ? `Touchez ce pays · série : ${partie.serie}`
+    $("#cp-carte-etat").textContent = partie.mode === "serie" ? `Touchez son pays · série : ${partie.serie}`
       : partie.mode === "libre" ? `Pratique libre${n ? ` · ${n} épingle${n > 1 ? "s" : ""} · moyenne ${nombre(moyenne())} points` : ""}`
       : `Capitale ${partie.i + 1} sur ${partie.paquet.length} · ${nombre(partie.total)} points`;
   }
@@ -186,11 +186,11 @@
       partie.paquet = melanger(partie.liste); partie.i = 0;
       if (partie.paquet.length > 1 && partie.paquet[0].pays === dernier) partie.paquet.push(partie.paquet.shift());
     }
-    // On demande la capitale principale ; pour un pays à plusieurs capitales, c'est celle-là qui compte. En série, on demande le pays.
+    // On demande la capitale principale ; pour un pays à plusieurs capitales, c'est celle-là qui compte. En série, on touche son pays.
     const q = partie.paquet[partie.i], c = CARTE.capitales[q.pays][0];
     const p = Object.assign({}, q, { capitale: { nom: c[0], la: c[1], lo: c[2] } }); partie.courant = p; partie.valide = false; punaise = null;
     p.vu = { pays: false, or: false };
-    $("#cp-carte-pays").textContent = partie.mode === "serie" ? p.pays : `Où se trouve ${p.capitale.nom} ?`;
+    $("#cp-carte-pays").textContent = `Où se trouve ${p.capitale.nom} ?`;
     $("#cp-carte-indice").textContent = ""; $("#cp-carte-indice").hidden = true;
     etat();
     $("#cp-carte-retour").hidden = true; $("#cp-carte-valider").disabled = true; $("#cp-carte-valider").hidden = false; $("#cp-carte-suivant").hidden = true;
@@ -291,7 +291,7 @@
     const p = partie.courant, [x, y] = punaise, ou = paysSous(x, y);
     const ok = ou === p.pays || pres(p.pays, x, y, ou ? TOL_VOISIN : TOL);
     if (ok) partie.serie++;
-    partie.manches.push({ pays: p.pays, ok, ou });
+    partie.manches.push({ pays: p.pays, capitale: p.capitale.nom, ok, ou });
     marquer(p.pays);
     const [cx, cy] = versXY(p.capitale.la, p.capitale.lo);
     $("#cp-calque").appendChild(el("circle", { class: "cp-capitale", cx, cy, "data-r": 6, r: 1, "data-trait": 2 }));
@@ -303,14 +303,15 @@
     }
     $("#cp-carte-verdict").textContent = ok ? "Bien vu !" : "Raté";
     $("#cp-carte-verdict").className = "cp-verdict " + (ok ? "cp-ok" : "cp-non");
-    const caps = CARTE.capitales[p.pays].map(k => k[0]);
-    $("#cp-carte-bonne").innerHTML = `${ok ? "" : "Le voici, en or : "}<b>${esc(p.pays)}</b> · ${caps.length > 1 ? "capitales" : "capitale"} : ${esc(caps.join(", "))}`;
-    $("#cp-carte-note").textContent = ok ? "" : ou ? `Votre épingle est tombée sur : ${ou}.` : "Votre épingle n'est sur aucun des 195 pays.";
+    const c = p.capitale.nom, autres = CARTE.capitales[p.pays].slice(1).map(k => k[0]);
+    $("#cp-carte-bonne").innerHTML = ok ? `<b>${esc(c)}</b> (${esc(p.pays)})` : `Le bon pays, en or : <b>${esc(p.pays)}</b> (capitale : ${esc(c)})`;
+    $("#cp-carte-note").textContent = !ok ? (ou ? `Votre épingle est tombée sur : ${ou}.` : "Votre épingle n'est sur aucun des 195 pays.")
+      : autres.length ? `${p.pays} a aussi ${autres.length > 1 ? "d'autres capitales" : "une autre capitale"} : ${autres.join(", ")}.` : "";
     $("#cp-carte-fait").textContent = p.fait;
     $("#cp-carte-valider").hidden = true; $("#cp-carte-suivant").hidden = false; $("#cp-carte-retour").hidden = false;
     const ep = $("#cp-punaise"); if (ep) ep.parentNode.appendChild(ep);   // l'épingle par-dessus le pays et la capitale
     etat();
-    $("#cp-carte-suivant").textContent = !ok || partie.i + 1 >= partie.paquet.length ? "Voir le résultat" : "Pays suivant";
+    $("#cp-carte-suivant").textContent = !ok || partie.i + 1 >= partie.paquet.length ? "Voir le résultat" : "Capitale suivante";
     $("#cp-carte-suivant").focus({ preventScroll: true });
   }
   $("#cp-carte-suivant").addEventListener("click", suivant);
@@ -349,7 +350,7 @@
     $("#cp-carte-fin-score").textContent = score;
     $("#cp-carte-fin-record").textContent = record;
     const rate = partie.manches.find(x => !x.ok);
-    $("#cp-carte-manches").innerHTML = mode === "serie" ? (rate ? `<h3>Le pays manqué</h3><ul><li><span>${esc(rate.pays)}</span><b>${rate.ou ? `épingle : ${esc(rate.ou)}` : "épingle hors des pays"}</b></li></ul>` : "")
+    $("#cp-carte-manches").innerHTML = mode === "serie" ? (rate ? `<h3>La capitale manquée</h3><ul><li><span>${esc(rate.capitale)} (${esc(rate.pays)})</span><b>${rate.ou ? `épingle : ${esc(rate.ou)}` : "épingle hors des pays"}</b></li></ul>` : "")
       : n ? `<h3>Vos épingles</h3><ul>${partie.manches.map(x => `<li><span>${esc(x.capitale)} (${esc(x.pays)})${x.indices ? ` · ${x.indices} indice${x.indices > 1 ? "s" : ""}` : ""}</span><b>${nombre(x.d)} km · ${nombre(x.pts)}</b></li>`).join("")}</ul>` : "";
     $("#cp-carte-fin-titre").focus(); recordTexte();
     partie.fini = true;
