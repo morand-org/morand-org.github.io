@@ -1485,8 +1485,8 @@ function fichiers() {
   verifier("Capitales, drapeaux : les 195 pays ont un drapeau qui existe et au moins 3 drapeaux semblables (des pays du quiz)",
     pays.every(p => p.drapeau && fs.existsSync(path.join(RACINE, p.drapeau)) && (p.semblables || []).length >= 3 && p.semblables.every(n => n !== p.pays && pays.some(x => x.pays === n))));
   const P_ = n => pays.find(p => p.pays === n);
-  verifier("Capitales, drapeaux : les drapeaux jumeaux (Monaco et Indonésie, Tchad et Roumanie) ne sont jamais proposés ensemble",
-    [["Monaco", "Indonésie"], ["Tchad", "Roumanie"]].every(([a, b]) => P_(a).jumeaux.includes(b) && P_(b).jumeaux.includes(a)
+  verifier("Capitales, drapeaux : Monaco et l'Indonésie (drapeaux jumeaux) ne sont jamais proposés ensemble; le Tchad et la Roumanie, oui",
+    P_("Tchad").semblables.includes("Roumanie") && [["Monaco", "Indonésie"]].every(([a, b]) => P_(a).jumeaux.includes(b) && P_(b).jumeaux.includes(a)
       && !P_(a).semblables.includes(b) && !P_(b).semblables.includes(a))
     && pays.every(p => Array.isArray(p.jumeaux)) && lire("capitales/capitales.js").includes("!jum.includes(x.pays)"));
   const carte = JSON.parse(lire("capitales/carte.json"));

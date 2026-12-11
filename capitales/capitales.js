@@ -209,7 +209,7 @@
   }
 
   // Drapeaux : la bonne réponse et trois pays aux drapeaux semblables (pris au hasard parmi les plus proches).
-  // Jamais un drapeau jumeau (Monaco et Indonésie, Tchad et Roumanie : impossibles à départager) parmi les choix.
+  // Jamais un drapeau jumeau (Monaco et Indonésie : impossibles à départager) parmi les choix.
   function choixDrapeau(p) {
     const jum = p.jumeaux || [];
     const leurres = melanger((p.semblables || []).filter(n => !jum.includes(n)).slice(0, 6)).slice(0, 3);

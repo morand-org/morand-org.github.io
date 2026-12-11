@@ -313,7 +313,7 @@ if __name__ == "__main__":
     assert set(DRAP) == set(noms), "drapeaux.json ne couvre pas exactement les 195 pays"
     # Drapeaux jumeaux : pratiquement identiques au format du quiz (4:3), donc impossibles à départager. Ils ne sont jamais
     # proposés ensemble (retirés des semblables; capitales.js les écarte aussi du tirage au hasard).
-    JUMEAUX = [("Monaco", "Indonésie"), ("Tchad", "Roumanie")]
+    JUMEAUX = [("Monaco", "Indonésie")]   # Tchad et Roumanie : bleus assez différents, gardés ensemble
     JUM = {n: [b if n == a else a for a, b in JUMEAUX if n in (a, b)] for n in noms}
     assert all(set(j) <= set(noms) for j in JUM.values())
     for n in noms:
