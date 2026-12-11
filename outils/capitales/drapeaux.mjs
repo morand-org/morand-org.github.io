@@ -40,7 +40,8 @@ const ISO = {
 "Yémen": "ye", "Zambie": "zm", "Zimbabwe": "zw", "Égypte": "eg", "Émirats arabes unis": "ae", "Équateur": "ec", "Érythrée": "er", "États-Unis": "us",
 "Éthiopie": "et", "Îles Marshall": "mh", "Îles Salomon": "sb",
 };
-// Sosies connus : drapeaux qu'on confond souvent (toujours proposés ensemble quand c'est possible).
+// Sosies connus : drapeaux qu'on confond souvent (toujours proposés ensemble quand c'est possible). Les jumeaux, impossibles à
+// départager (Monaco et Indonésie, Tchad et Roumanie), sont ensuite retirés des semblables l'un de l'autre par pays.py.
 const SOSIES = [
   ["Tchad", "Roumanie", "Andorre", "Moldavie"], ["Indonésie", "Monaco", "Pologne", "Singapour"], ["Irlande", "Côte d'Ivoire", "Italie"],
   ["Australie", "Nouvelle-Zélande", "Fidji", "Tuvalu"], ["Pays-Bas", "Luxembourg", "France", "Croatie"], ["Russie", "Slovaquie", "Slovénie", "Serbie"],

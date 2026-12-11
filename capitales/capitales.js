@@ -4,7 +4,7 @@
    (ce que l'image raconte) vient avec la réponse. Indices à la demande : deux mauvais choix retirés (choix multiples) ou
    première lettre (réponse tapée) ; trois par partie (illimités en pratique libre). Le fait connu s'affiche après la réponse (aux drapeaux, aussi ce que représente le drapeau, sous celui-ci). Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py).
    Quiz des drapeaux (même moteur, sujet « drapeau ») : un drapeau, quatre pays au choix parmi des drapeaux semblables
-   (outils/capitales/drapeaux.mjs) ; indices : retirer 2 choix, la capitale ; records à part. */
+   (outils/capitales/drapeaux.mjs), jamais deux drapeaux jumeaux ensemble ; indices : retirer 2 choix, la capitale ; records à part. */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -209,9 +209,11 @@
   }
 
   // Drapeaux : la bonne réponse et trois pays aux drapeaux semblables (pris au hasard parmi les plus proches).
+  // Jamais un drapeau jumeau (Monaco et Indonésie, Tchad et Roumanie : impossibles à départager) parmi les choix.
   function choixDrapeau(p) {
-    const leurres = melanger((p.semblables || []).slice(0, 6)).slice(0, 3);
-    for (const x of melanger(PAYS)) { if (leurres.length >= 3) break; if (x.pays !== p.pays && !leurres.includes(x.pays)) leurres.push(x.pays); }
+    const jum = p.jumeaux || [];
+    const leurres = melanger((p.semblables || []).filter(n => !jum.includes(n)).slice(0, 6)).slice(0, 3);
+    for (const x of melanger(PAYS)) { if (leurres.length >= 3) break; if (x.pays !== p.pays && !leurres.includes(x.pays) && !jum.includes(x.pays)) leurres.push(x.pays); }
     const options = melanger([p.pays, ...leurres]);
     $("#cp-choix").innerHTML = options.map((c, k) => `<button type="button" class="cp-option" data-c="${esc(c)}" data-pays="${esc(c)}"><span class="cp-touche" aria-hidden="true">${k + 1}</span><span class="cp-option-nom">${esc(c)}</span></button>`).join("");
     $$("#cp-choix .cp-option").forEach(b => b.addEventListener("click", () => repondre(b.dataset.c, b)));

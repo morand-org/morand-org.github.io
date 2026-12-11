@@ -1484,6 +1484,11 @@ function fichiers() {
     pays.every(p => typeof p.sens === "string" && p.sens.length >= 40 && p.sens.length <= 160 && /[.!]$/.test(p.sens)), pays.filter(p => !p.sens || p.sens.length > 160).map(p => p.pays));
   verifier("Capitales, drapeaux : les 195 pays ont un drapeau qui existe et au moins 3 drapeaux semblables (des pays du quiz)",
     pays.every(p => p.drapeau && fs.existsSync(path.join(RACINE, p.drapeau)) && (p.semblables || []).length >= 3 && p.semblables.every(n => n !== p.pays && pays.some(x => x.pays === n))));
+  const P_ = n => pays.find(p => p.pays === n);
+  verifier("Capitales, drapeaux : les drapeaux jumeaux (Monaco et Indonésie, Tchad et Roumanie) ne sont jamais proposés ensemble",
+    [["Monaco", "Indonésie"], ["Tchad", "Roumanie"]].every(([a, b]) => P_(a).jumeaux.includes(b) && P_(b).jumeaux.includes(a)
+      && !P_(a).semblables.includes(b) && !P_(b).semblables.includes(a))
+    && pays.every(p => Array.isArray(p.jumeaux)) && lire("capitales/capitales.js").includes("!jum.includes(x.pays)"));
   const carte = JSON.parse(lire("capitales/carte.json"));
   verifier("Capitales, carte : chaque pays a les coordonnées de toutes ses capitales acceptées, et presque tous un contour",
     pays.every(p => (carte.capitales[p.pays] || []).length === p.capitales.length && carte.capitales[p.pays].every(([n, la, lo]) => p.capitales.includes(n) && Math.abs(la) <= 90 && Math.abs(lo) <= 180))
