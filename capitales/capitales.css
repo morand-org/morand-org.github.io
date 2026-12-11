@@ -212,6 +212,7 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 /* Atlas : la même carte, sans pointage ; chaque pays (et chaque capitale) est cliquable */
 .cp-carte-jeu:not(.cp-mode-atlas) .cp-atlas-seul { display: none !important; }
 .cp-mode-atlas .cp-jeu-seul { display: none !important; }
+.cp-mode-serie .cp-carte-indices { display: none !important; }   /* série : pas d'indice (le pays en or donnerait la réponse) */
 .cp-atlas-outils { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 0 10px; font: italic 500 0.95rem var(--serif); color: var(--encre-2); }
 .cp-atlas-outils select { min-height: 38px; max-width: 60vw; padding: 4px 10px; border: 1px solid #b39463; border-radius: 6px; background: linear-gradient(#fbf4e1, #efe2c2); color: var(--encre); font: 500 0.92rem var(--serif); }
 .cp-mode-atlas .cp-terre[data-pays] { cursor: pointer; }

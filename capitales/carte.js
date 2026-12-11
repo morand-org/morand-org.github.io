@@ -1,6 +1,10 @@
-/* Morand : capitales, jeu « Punaise sur la carte » (bêta). 10 capitales ; on plante une épingle (à la tête de Morand), puis le score dépend de
-   la distance à la capitale demandée (5 000 × e^(−d / 1 492,7 km), comme le barème mondial de GeoGuessr). Indices gratuits,
-   3 de chaque sorte par partie, dans l'ordre voulu : le nom du pays, le pays en or. Contours seulement sinon.
+/* Morand : capitales, jeu « Épingle sur la carte » (bêta). Trois façons de jouer :
+   - 10 capitales : on plante une épingle (à la tête de Morand), puis le score dépend de la distance à la capitale demandée
+     (5 000 × e^(−d / 1 492,7 km), comme le barème mondial de GeoGuessr). Indices gratuits, 3 de chaque sorte par partie, dans l'ordre
+     voulu : le nom du pays, le pays en or. Contours seulement sinon. Record : le total de points (tous les pays).
+   - Pratique : la même chose sans fin (une fois tous les pays vus, on rebrasse), indices illimités, sans record.
+   - Série : on touche le pays demandé ; une erreur arrête la série. L'épingle compte aussi à quelques pixels du pays (le doigt n'est pas
+     précis) : 10 px en mer, 4 px sur un pays voisin. Tuvalu et le Vatican, sans contour : autour de la capitale. Record par liste de pays.
    Carte : /capitales/carte.json (produit par outils/capitales/carte.py). */
 (function () {
   "use strict";
@@ -10,7 +14,7 @@
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nombre = n => Math.round(n).toLocaleString("fr-CA");
-  const MANCHES = 10, MAX = 5000, INDICES = 3;
+  const MANCHES = 10, MAX = 5000, INDICES = 3, TOL = 10, TOL_VOISIN = 4;   // tolérances de la série, en pixels à l'écran
   const CLE = "morand-capitales-v1";
   const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || { records: {} }; } catch (e) { return { records: {} }; } };
   const ecrire = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
@@ -59,11 +63,16 @@
       svg.appendChild(el("g", { id: "cp-calque" }));
     });
   }
+  // La liste de pays choisie à l'accueil (les listes personnelles, ★ et « à retravailler », ne s'appliquent pas à la carte).
+  function continentCarte() { const c = ($("#cp-continent") || {}).value || ""; return c.startsWith("__") ? "" : c; }
+  const cleSerie = c => "carte-serie|" + (c || "tous");
   function recordTexte() {
-    const r = lire().records.carte;
-    $("#cp-carte-record").textContent = r !== undefined ? `Record : ${nombre(r)} points` : "";
+    const r = lire().records, cont = continentCarte(), s = r[cleSerie(cont)];
+    const t = [!cont && r.carte !== undefined ? `10 capitales : ${nombre(r.carte)} points` : "", s !== undefined ? `série : ${s} pays de suite` : ""].filter(Boolean);
+    $("#cp-carte-record").textContent = t.length ? "Records · " + t.join(" · ") : "";
   }
   recordTexte();
+  if ($("#cp-continent")) $("#cp-continent").addEventListener("change", recordTexte);
 
   /* ---------- Vue (viewBox), déplacement et zoom ---------- */
   function rapport() { const r = svg.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r.width / r.height : 2; }   // carte cachée : rapport par défaut
@@ -144,29 +153,46 @@
   window.addEventListener("resize", () => { if (vb && !$("#cp-carte-jeu").hidden) { hauteur(); appliquer(); } });
 
   /* ---------- Partie ---------- */
-  $$("[data-carte]").forEach(b => b.addEventListener("click", demarrer));
-  function demarrer() {
-    let cont = ($("#cp-continent") || {}).value || "";
-    if (cont.startsWith("__")) cont = "";   // les listes personnelles (★, à retravailler) ne s'appliquent pas à l'épingle
+  $$("[data-carte]").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.carte)));
+  const AIDE_SERIE = "Touchez le pays demandé, puis validez : une erreur et la série s'arrête. Glissez pour vous déplacer, pincez ou utilisez + et − pour zoomer.";
+  function demarrer(mode) {   // jouer (10 capitales), libre (pratique sans fin) ou serie (le pays, jusqu'à la première erreur)
+    const cont = continentCarte();
     charger().then(() => {
-      const liste = PAYS.filter(p => !cont || p.continent === cont);
+      const liste = PAYS.filter(p => !cont || p.continent === cont), paquet = melanger(liste), sans = mode === "libre" ? Infinity : INDICES;
       quitterAtlas(false);
-      partie = { continent: cont, indices: { pays: INDICES, or: INDICES }, paquet: melanger(liste).slice(0, Math.min(MANCHES, liste.length)), i: -1, total: 0, manches: [] };
-      $("#cp-accueil").hidden = true; $("#cp-carte-fin").hidden = true; $("#cp-carte-jeu").hidden = false;
+      partie = { mode, continent: cont, liste, indices: { pays: sans, or: sans }, paquet: mode === "jouer" ? paquet.slice(0, Math.min(MANCHES, liste.length)) : paquet,
+        i: -1, total: 0, manches: [], serie: 0 };
+      const sec = $("#cp-carte-jeu"); sec.classList.toggle("cp-mode-serie", mode === "serie");
+      $("#cp-carte-aide").textContent = mode === "serie" ? AIDE_SERIE : AIDE_JEU;
+      $("#cp-accueil").hidden = true; $("#cp-carte-fin").hidden = true; sec.hidden = false;
       document.body.classList.add("cp-en-jeu"); window.scrollTo(0, 0); hauteur();
       requestAnimationFrame(() => { toutVoir(); suivant(); });
     }).catch(() => { $("#cp-carte-record").textContent = "La carte n'a pas pu être chargée. Rechargez la page."; });
   }
+  const moyenne = () => partie.manches.length ? Math.round(partie.total / partie.manches.length) : 0;
+  function etat() {
+    const n = partie.manches.length;
+    $("#cp-carte-etat").textContent = partie.mode === "serie" ? `Touchez ce pays · série : ${partie.serie}`
+      : partie.mode === "libre" ? `Pratique libre${n ? ` · ${n} épingle${n > 1 ? "s" : ""} · moyenne ${nombre(moyenne())} points` : ""}`
+      : `Capitale ${partie.i + 1} sur ${partie.paquet.length} · ${nombre(partie.total)} points`;
+  }
   function suivant() {
+    if (partie.mode === "serie" && partie.manches.some(m => !m.ok)) return terminer();
     partie.i++;
-    if (partie.i >= partie.paquet.length) return terminer();
-    // On demande la capitale principale ; pour un pays à plusieurs capitales, c'est celle-là qui compte.
+    if (partie.i >= partie.paquet.length) {
+      if (partie.mode !== "libre") return terminer();
+      // Pratique sans fin : tous les pays vus, on rebrasse (sans redemander tout de suite le dernier).
+      const dernier = partie.courant.pays;
+      partie.paquet = melanger(partie.liste); partie.i = 0;
+      if (partie.paquet.length > 1 && partie.paquet[0].pays === dernier) partie.paquet.push(partie.paquet.shift());
+    }
+    // On demande la capitale principale ; pour un pays à plusieurs capitales, c'est celle-là qui compte. En série, on demande le pays.
     const q = partie.paquet[partie.i], c = CARTE.capitales[q.pays][0];
     const p = Object.assign({}, q, { capitale: { nom: c[0], la: c[1], lo: c[2] } }); partie.courant = p; partie.valide = false; punaise = null;
     p.vu = { pays: false, or: false };
-    $("#cp-carte-pays").textContent = `Où se trouve ${p.capitale.nom} ?`;
+    $("#cp-carte-pays").textContent = partie.mode === "serie" ? p.pays : `Où se trouve ${p.capitale.nom} ?`;
     $("#cp-carte-indice").textContent = ""; $("#cp-carte-indice").hidden = true;
-    $("#cp-carte-etat").textContent = `Capitale ${partie.i + 1} sur ${partie.paquet.length} · ${nombre(partie.total)} points`;
+    etat();
     $("#cp-carte-retour").hidden = true; $("#cp-carte-valider").disabled = true; $("#cp-carte-valider").hidden = false; $("#cp-carte-suivant").hidden = true;
     $("#cp-calque").innerHTML = "";
     $$(".cp-terre.cp-or, .cp-terre.cp-revele").forEach(e => e.classList.remove("cp-or", "cp-revele"));
@@ -179,7 +205,7 @@
     const bp = $("#cp-indice-pays"), bo = $("#cp-indice-or");
     bp.disabled = fini || p.vu.pays || r.pays <= 0;
     bo.disabled = fini || p.vu.or || r.or <= 0;
-    $("[data-reste-carte=pays]").textContent = `(${r.pays})`; $("[data-reste-carte=or]").textContent = `(${r.or})`;
+    for (const k of ["pays", "or"]) $(`[data-reste-carte=${k}]`).textContent = Number.isFinite(r[k]) ? `(${r[k]})` : "";   // illimités en pratique
   }
   $("#cp-indice-pays").addEventListener("click", () => {
     const p = partie && partie.courant; if (!p || partie.valide || p.vu.pays || partie.indices.pays <= 0) return;
@@ -190,15 +216,16 @@
   $("#cp-indice-or").addEventListener("click", () => {
     const p = partie && partie.courant; if (!p || partie.valide || p.vu.or || partie.indices.or <= 0) return;
     p.vu.or = true; partie.indices.or--;
-    const t = $(`.cp-terre[data-pays="${CSS.escape(p.pays)}"]`);
-    if (t) t.classList.add("cp-or");
-    else {   // Tuvalu, Vatican : trop petits pour un contour ; un anneau dont le centre est un peu décalé de la capitale
-      const [x, y] = versXY(p.capitale.la, p.capitale.lo), a = Math.random() * 2 * Math.PI;
-      $("#cp-calque").insertBefore(el("circle", { class: "cp-anneau", cx: x + Math.cos(a) * 4, cy: y + Math.sin(a) * 4, "data-r": 30, r: 1, "data-trait": 2 }), $("#cp-calque").firstChild);
-      appliquer();
-    }
-    boutonsIndices();
+    marquer(p.pays); boutonsIndices();
   });
+  const terre = nom => $(`.cp-terre[data-pays="${CSS.escape(nom)}"]`);
+  function marquer(nom) {   // le pays en or
+    const t = terre(nom); if (t) { t.classList.add("cp-or"); return; }
+    // Tuvalu, Vatican : trop petits pour un contour ; un anneau dont le centre est un peu décalé de la capitale
+    const c = CARTE.capitales[nom][0], [x, y] = versXY(c[1], c[2]), a = Math.random() * 2 * Math.PI;
+    $("#cp-calque").insertBefore(el("circle", { class: "cp-anneau", cx: x + Math.cos(a) * 4, cy: y + Math.sin(a) * 4, "data-r": 30, r: 1, "data-trait": 2 }), $("#cp-calque").firstChild);
+    appliquer();
+  }
 
   function planter(x, y) {
     if (!partie || partie.valide) return;
@@ -213,6 +240,7 @@
   $("#cp-carte-valider").addEventListener("click", () => {
     if (!partie || partie.valide || !punaise) return;
     partie.valide = true;
+    if (partie.mode === "serie") return validerPays();
     const p = partie.courant, ll = versLL(punaise[0], punaise[1]);
     const c = p.capitale; c.d = km(ll, [c.la, c.lo]);
     const pts = points(c.d); partie.total += pts;
@@ -231,10 +259,60 @@
     $("#cp-carte-fait").textContent = p.fait;
     $("#cp-carte-valider").hidden = true; $("#cp-carte-suivant").hidden = false; $("#cp-carte-retour").hidden = false;
     const ep = $("#cp-punaise"); if (ep) ep.parentNode.appendChild(ep);   // l'épingle par-dessus le trait et la capitale
-    $("#cp-carte-etat").textContent = `Capitale ${partie.i + 1} sur ${partie.paquet.length} · ${nombre(partie.total)} points`;
-    $("#cp-carte-suivant").textContent = partie.i + 1 >= partie.paquet.length ? "Voir le résultat" : "Capitale suivante";
+    etat();
+    $("#cp-carte-suivant").textContent = partie.mode === "jouer" && partie.i + 1 >= partie.paquet.length ? "Voir le résultat" : "Capitale suivante";
     $("#cp-carte-suivant").focus({ preventScroll: true });
   });
+
+  /* ---------- Série : l'épingle est-elle sur le pays demandé ? ---------- */
+  const unite = () => vb.w / Math.max(1, svg.getBoundingClientRect().width);   // unités de carte par pixel à l'écran
+  function contient(t, x, y) { const q = svg.createSVGPoint(); q.x = x; q.y = y; return t.isPointInFill(q); }
+  function paysSous(x, y) {   // le pays (des 195) sous l'épingle ; un pays enclavé l'emporte sur celui qui l'entoure
+    let nom = "", aire = Infinity;
+    for (const t of $$(".cp-terre[data-pays]")) {
+      const b = t.getBBox();
+      if (x < b.x || x > b.x + b.width || y < b.y || y > b.y + b.height || b.width * b.height >= aire || !contient(t, x, y)) continue;
+      aire = b.width * b.height; nom = t.dataset.pays;
+    }
+    return nom;
+  }
+  function pres(nom, x, y, tol) {   // l'épingle est-elle à moins de tol pixels (à l'écran) du pays ?
+    const u = unite(), r = tol * u, t = terre(nom);
+    if (!t) { const c = CARTE.capitales[nom][0], [cx, cy] = versXY(c[1], c[2]); return Math.hypot(x - cx, y - cy) <= Math.max(r, 12 * u); }
+    const b = t.getBBox();
+    if (x < b.x - r || x > b.x + b.width + r || y < b.y - r || y > b.y + b.height + r) return false;
+    if (Math.max(b.width, b.height) < r) return true;   // pays minuscule à cette échelle (Monaco, Nauru…) : sa boîte suffit
+    for (const f of [0.25, 0.5, 0.75, 1]) for (let k = 0; k < 16; k++) {
+      const a = k * Math.PI / 8; if (contient(t, x + Math.cos(a) * r * f, y + Math.sin(a) * r * f)) return true;
+    }
+    return false;
+  }
+  function validerPays() {
+    const p = partie.courant, [x, y] = punaise, ou = paysSous(x, y);
+    const ok = ou === p.pays || pres(p.pays, x, y, ou ? TOL_VOISIN : TOL);
+    if (ok) partie.serie++;
+    partie.manches.push({ pays: p.pays, ok, ou });
+    marquer(p.pays);
+    const [cx, cy] = versXY(p.capitale.la, p.capitale.lo);
+    $("#cp-calque").appendChild(el("circle", { class: "cp-capitale", cx, cy, "data-r": 6, r: 1, "data-trait": 2 }));
+    if (ok) appliquer();
+    else {   // montrer l'épingle et le pays demandé
+      const t = terre(p.pays); let pts = [punaise, [cx, cy]];
+      if (t) { const b = t.getBBox(); if (b.width < CARTE.largeur / 2) pts = pts.concat([[b.x, b.y], [b.x + b.width, b.y + b.height]]); }
+      cadrer(pts);
+    }
+    $("#cp-carte-verdict").textContent = ok ? "Bien vu !" : "Raté";
+    $("#cp-carte-verdict").className = "cp-verdict " + (ok ? "cp-ok" : "cp-non");
+    const caps = CARTE.capitales[p.pays].map(k => k[0]);
+    $("#cp-carte-bonne").innerHTML = `${ok ? "" : "Le voici, en or : "}<b>${esc(p.pays)}</b> · ${caps.length > 1 ? "capitales" : "capitale"} : ${esc(caps.join(", "))}`;
+    $("#cp-carte-note").textContent = ok ? "" : ou ? `Votre épingle est tombée sur : ${ou}.` : "Votre épingle n'est sur aucun des 195 pays.";
+    $("#cp-carte-fait").textContent = p.fait;
+    $("#cp-carte-valider").hidden = true; $("#cp-carte-suivant").hidden = false; $("#cp-carte-retour").hidden = false;
+    const ep = $("#cp-punaise"); if (ep) ep.parentNode.appendChild(ep);   // l'épingle par-dessus le pays et la capitale
+    etat();
+    $("#cp-carte-suivant").textContent = !ok || partie.i + 1 >= partie.paquet.length ? "Voir le résultat" : "Pays suivant";
+    $("#cp-carte-suivant").focus({ preventScroll: true });
+  }
   $("#cp-carte-suivant").addEventListener("click", suivant);
   $("#cp-carte-terminer").addEventListener("click", terminer);
   document.addEventListener("keydown", e => {
@@ -246,21 +324,37 @@
 
   function terminer() {
     if (!partie) return;
-    const m = lire(), cle = "carte", complet = partie.manches.length === partie.paquet.length;
-    let record = "";
-    if (complet && !partie.continent) {
-      if (m.records[cle] === undefined || partie.total > m.records[cle]) { record = "Nouveau record !"; m.records[cle] = partie.total; ecrire(m); }
-      else record = `Record : ${nombre(m.records[cle])}`;
+    const m = lire(), n = partie.manches.length, mode = partie.mode;
+    let titre, score, record = "";
+    if (mode === "serie") {
+      const s = partie.serie, cle = cleSerie(partie.continent), rate = partie.manches.some(x => !x.ok);
+      titre = !rate && n === partie.paquet.length ? "Sans faute : tous les pays !" : rate ? "Fin de la série" : "Série interrompue";
+      score = `${s} pays de suite`;
+      if (s && (m.records[cle] === undefined || s > m.records[cle])) { record = "Nouveau record !"; m.records[cle] = s; ecrire(m); }
+      else if (m.records[cle] !== undefined) record = `Record : ${m.records[cle]} pays de suite`;
+    } else if (mode === "libre") {
+      titre = "Pratique terminée";
+      score = n ? `${n} épingle${n > 1 ? "s" : ""} · ${nombre(moyenne())} points en moyenne` : "Aucune épingle plantée";
+    } else {
+      const complet = n === partie.paquet.length;
+      titre = complet ? "Partie terminée" : "Partie interrompue";
+      score = `${nombre(partie.total)} points sur ${nombre(MAX * partie.paquet.length)}`;
+      if (complet && !partie.continent) {
+        if (m.records.carte === undefined || partie.total > m.records.carte) { record = "Nouveau record !"; m.records.carte = partie.total; ecrire(m); }
+        else record = `Record : ${nombre(m.records.carte)}`;
+      }
     }
     $("#cp-carte-jeu").hidden = true; $("#cp-carte-fin").hidden = false; window.scrollTo(0, 0);
-    $("#cp-carte-fin-titre").textContent = complet ? "Partie terminée" : "Partie interrompue";
-    $("#cp-carte-fin-score").textContent = `${nombre(partie.total)} points sur ${nombre(MAX * partie.paquet.length)}`;
+    $("#cp-carte-fin-titre").textContent = titre;
+    $("#cp-carte-fin-score").textContent = score;
     $("#cp-carte-fin-record").textContent = record;
-    $("#cp-carte-manches").innerHTML = partie.manches.length ? `<h3>Vos épingles</h3><ul>${partie.manches.map(x => `<li><span>${esc(x.capitale)} (${esc(x.pays)})${x.indices ? ` · ${x.indices} indice${x.indices > 1 ? "s" : ""}` : ""}</span><b>${nombre(x.d)} km · ${nombre(x.pts)}</b></li>`).join("")}</ul>` : "";
+    const rate = partie.manches.find(x => !x.ok);
+    $("#cp-carte-manches").innerHTML = mode === "serie" ? (rate ? `<h3>Le pays manqué</h3><ul><li><span>${esc(rate.pays)}</span><b>${rate.ou ? `épingle : ${esc(rate.ou)}` : "épingle hors des pays"}</b></li></ul>` : "")
+      : n ? `<h3>Vos épingles</h3><ul>${partie.manches.map(x => `<li><span>${esc(x.capitale)} (${esc(x.pays)})${x.indices ? ` · ${x.indices} indice${x.indices > 1 ? "s" : ""}` : ""}</span><b>${nombre(x.d)} km · ${nombre(x.pts)}</b></li>`).join("")}</ul>` : "";
     $("#cp-carte-fin-titre").focus(); recordTexte();
     partie.fini = true;
   }
-  $("#cp-carte-rejouer").addEventListener("click", () => partie && demarrer());
+  $("#cp-carte-rejouer").addEventListener("click", () => partie && demarrer(partie.mode));
   $("#cp-carte-accueil").addEventListener("click", () => { document.body.classList.remove("cp-en-jeu"); $("#cp-carte-fin").hidden = true; $("#cp-carte-jeu").hidden = true; $("#cp-accueil").hidden = false; partie = null; recordTexte(); });
 
   /* ---------- Atlas : la carte à explorer ; chaque pays (et chaque capitale) ouvre sa fiche ---------- */
@@ -271,7 +365,7 @@
   function ouvrirAtlas() {
     charger().then(() => {
       partie = null; atlas = true;
-      const sec = $("#cp-carte-jeu"); sec.classList.add("cp-mode-atlas");
+      const sec = $("#cp-carte-jeu"); sec.classList.add("cp-mode-atlas"); sec.classList.remove("cp-mode-serie");
       $("#cp-accueil").hidden = true; $("#cp-carte-fin").hidden = true; sec.hidden = false;
       $("#cp-carte-pays").textContent = "Atlas des capitales";
       $("#cp-carte-etat").textContent = "195 pays";
