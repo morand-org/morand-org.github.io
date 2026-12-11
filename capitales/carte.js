@@ -4,7 +4,7 @@
      voulu : le nom du pays, le pays en or. Contours seulement sinon. Record : le total de points (tous les pays).
    - Pratique : la même chose sans fin (une fois tous les pays vus, on rebrasse), indices illimités, sans record.
    - Série : on touche le pays de la capitale demandée ; une erreur arrête la série. L'épingle compte aussi à quelques pixels du pays (le doigt n'est pas
-     précis) : 10 px en mer, 4 px sur un pays voisin. Tuvalu et le Vatican, sans contour : autour de la capitale. Record par liste de pays.
+     précis) : 10 px en mer, 4 px sur un pays voisin (des contours, ou de leurs points pour les îles sans surface comme Nauru). Tuvalu et le Vatican, sans contour : autour de la capitale. Record par liste de pays.
    Carte : /capitales/carte.json (produit par outils/capitales/carte.py). */
 (function () {
   "use strict";
@@ -285,8 +285,10 @@
     for (const f of [0.25, 0.5, 0.75, 1]) for (let k = 0; k < 16; k++) {
       const a = k * Math.PI / 8; if (contient(t, x + Math.cos(a) * r * f, y + Math.sin(a) * r * f)) return true;
     }
-    return false;
+    return sommets(nom).some(([a, c]) => Math.hypot(a - x, c - y) <= r);   // les plus petites îles (Nauru) n'ont pas de surface à cette précision
   }
+  const SOMMETS = {};
+  const sommets = nom => SOMMETS[nom] || (SOMMETS[nom] = (CARTE.pays[nom].match(/-?[\d.]+,-?[\d.]+/g) || []).map(s => s.split(",").map(Number)));
   function validerPays() {
     const p = partie.courant, [x, y] = punaise, ou = paysSous(x, y);
     const ok = ou === p.pays || pres(p.pays, x, y, ou ? TOL_VOISIN : TOL);

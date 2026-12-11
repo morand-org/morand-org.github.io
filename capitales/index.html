@@ -73,6 +73,13 @@
       <p class="cp-record" data-record="drapeau"></p>
       <p class="cp-bilan" data-bilan="drapeau" hidden>Drapeaux : <span></span> <button type="button" class="cp-raz" data-raz="drapeau">Remettre à zéro</button></p>
     </div>
+    <div class="cp-mode cp-mode-large cp-mode-quiz cp-mode-drapcap">
+      <p class="cp-mode-tag">Drapeaux et capitales</p>
+      <h3 class="cp-mode-titre">Quelle capitale pour ce drapeau ?</h3>
+      <p class="cp-durees" role="group" aria-label="Quiz des capitales d'après le drapeau"><button type="button" class="lo-bouton" data-mode="libre" data-sujet="drapcap">Pratique</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="120" data-sujet="drapcap">2 min</button><button type="button" class="lo-bouton" data-mode="serie" data-sujet="drapcap">Série</button></p>
+      <p class="cp-record" data-record="drapcap"></p>
+      <p class="cp-bilan" data-bilan="drapcap" hidden>Drapeaux et capitales : <span></span> <button type="button" class="cp-raz" data-raz="drapcap">Remettre à zéro</button></p>
+    </div>
     <div class="cp-mode cp-mode-large cp-mode-carte">
       <p class="cp-mode-tag">Carte · bêta</p>
       <h3 class="cp-mode-titre">Épingle sur la carte</h3>
@@ -100,6 +107,7 @@
       <button type="button" class="ml-btn-sec" data-indice="moitie">Retirer 2 choix <span class="cp-reste" data-reste="moitie"></span></button>
       <button type="button" class="ml-btn-sec" data-indice="lettre">Première lettre <span class="cp-reste" data-reste="lettre"></span></button>
       <button type="button" class="ml-btn-sec" data-indice="capitale" hidden>Capitale <span class="cp-reste" data-reste="capitale"></span></button>
+      <button type="button" class="ml-btn-sec" data-indice="pays" hidden>Pays <span class="cp-reste" data-reste="pays"></span></button>
     </p>
     <ol class="ml-indices cp-indices" id="cp-indices" aria-live="polite"></ol>
 

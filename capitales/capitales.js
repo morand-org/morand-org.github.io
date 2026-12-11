@@ -4,14 +4,19 @@
    (ce que l'image raconte) vient avec la réponse. Indices à la demande : deux mauvais choix retirés (choix multiples) ou
    première lettre (réponse tapée) ; trois par partie (illimités en pratique libre). Le fait connu s'affiche après la réponse (aux drapeaux, aussi ce que représente le drapeau, sous celui-ci). Après la réponse, chaque mauvais choix indique son pays. Données : /capitales/pays.json (produit par outils/capitales/pays.py).
    Quiz des drapeaux (même moteur, sujet « drapeau ») : un drapeau, quatre pays au choix parmi des drapeaux semblables
-   (outils/capitales/drapeaux.mjs), jamais deux drapeaux jumeaux ensemble ; indices : retirer 2 choix, la capitale ; records à part. */
+   (outils/capitales/drapeaux.mjs), jamais deux drapeaux jumeaux ensemble ; indices : retirer 2 choix, la capitale ; records à part.
+   Quiz « Drapeaux et capitales » (sujet « drapcap ») : un drapeau, on nomme la capitale (choix multiples ou réponse tapée). Mauvais
+   choix : 1 ou 2 grandes villes du pays, puis les capitales des pays aux drapeaux semblables (jamais celle d'un drapeau jumeau);
+   indices : retirer 2 choix ou première lettre, le pays ; le truc mnémotechnique (et son illustration) vient avec la réponse. */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const MODES = { libre: "Pratique libre", chrono: "Contre-la-montre", serie: "Série sans faute" };
-  const SORTES = { moitie: "Retirer 2 choix", lettre: "Première lettre", capitale: "Capitale" };
+  const SORTES = { moitie: "Retirer 2 choix", lettre: "Première lettre", capitale: "Capitale", pays: "Pays" };
+  const SUJETS = ["capitale", "drapeau", "drapcap"];   // capitale d'un pays nommé ; pays d'un drapeau ; capitale d'un drapeau
+  const NOMS_QUIZ = { capitale: "capitales", drapeau: "drapeaux", drapcap: "drapeaux et capitales" };
   const drap = p => p ? `<img class="cp-mini-drapeau" src="${esc(p.drapeau)}" alt="" width="24" height="18">` : "";
   const parNom = n => PAYS.find(x => x.pays === n);
   const JETONS = 3;   // indices de chaque sorte par partie (contre-la-montre, série sans faute)
@@ -44,7 +49,11 @@
      Leitner) : bonne réponse rapide sans indice +1 ; avec un indice, rien ne bouge ; réponse lente (> LENT) −1 ; erreur ou
      « Passer » → 0. En pratique libre, le tirage est pondéré (cote 0–1 ×3 ; 2 ×2 ; 3–4 ×0,5 ; jamais vu ×1 ; étoile : au moins ×4). */
   const LENT = 8000, RECENTS = 5;
-  const memoire = () => { const m = lire(); m.etoiles = m.etoiles || { capitale: [], drapeau: [] }; m.cotes = m.cotes || { capitale: {}, drapeau: {} }; return m; };
+  const memoire = () => {
+    const m = lire(); m.etoiles = m.etoiles || {}; m.cotes = m.cotes || {};
+    for (const s of SUJETS) { m.etoiles[s] = m.etoiles[s] || []; m.cotes[s] = m.cotes[s] || {}; }
+    return m;
+  };
   const etoile = (s, n) => memoire().etoiles[s].includes(n);
   function basculerEtoile(s, n) {
     const m = memoire(), l = m.etoiles[s], i = l.indexOf(n);
@@ -72,6 +81,7 @@
   let PAYS = [], partie = null, chronoId = null, attente = null;
   const reglage = () => ({ reponse: ($("input[name=cp-reponse]:checked") || {}).value || "choix", continent: $("#cp-continent").value });
   const cleRecord = (mode, r, duree, sujet) => sujet === "drapeau" ? ["drapeau", mode, r.continent || "tous", duree || ""].join("|")
+    : sujet === "drapcap" ? ["drapcap", mode, r.reponse, r.continent || "tous", duree || ""].join("|")
     : [mode, r.reponse, r.continent || "tous", duree || ""].join("|");
 
   fetch("/capitales/pays.json", { cache: "no-cache" }).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }).then(d => {
@@ -86,9 +96,10 @@
     // Listes personnelles : leurs nombres (capitales · drapeaux) et le bilan de chaque quiz.
     const m = memoire(), nb = (v, s) => paysDeListe(v, s).length;
     const oe = $(`#cp-continent option[value="${ETOILES}"]`), of = $(`#cp-continent option[value="${FAIBLES}"]`);
-    if (oe) oe.textContent = `★ Mes étoiles (capitales ${nb(ETOILES, "capitale")} · drapeaux ${nb(ETOILES, "drapeau")})`;
-    if (of) of.textContent = `À retravailler (capitales ${nb(FAIBLES, "capitale")} · drapeaux ${nb(FAIBLES, "drapeau")})`;
-    for (const s of ["capitale", "drapeau"]) {
+    const compte = v => SUJETS.map(s => `${NOMS_QUIZ[s]} ${nb(v, s)}`).join(" · ");
+    if (oe) oe.textContent = `★ Mes étoiles (${compte(ETOILES)})`;
+    if (of) of.textContent = `À retravailler (${compte(FAIBLES)})`;
+    for (const s of SUJETS) {
       const el = $(`[data-bilan=${s}]`); if (!el) continue;
       const vus = Object.values(m.cotes[s]), maitrise = vus.filter(c => c >= 3).length, faibles = vus.filter(c => c <= 1).length;
       el.querySelector("span").textContent = vus.length || m.etoiles[s].length ? `${maitrise} maîtrisé${maitrise > 1 ? "s" : ""} · ${faibles} à retravailler · ${m.etoiles[s].length} ★` : "";
@@ -96,7 +107,7 @@
     }
     // Une ligne par quiz : contre-la-montre (de la durée choisie), série et total de la pratique (selon la réponse et la liste de pays choisies).
     const r = reglage(), rec = lire().records, d = dureeChrono();
-    for (const q of ["capitale", "drapeau"]) {
+    for (const q of SUJETS) {
       const v = (mode, d) => rec[cleRecord(mode, r, d, q)], c = v("chrono", d), se = v("serie"), l = v("libre");
       const t = [c !== undefined ? `${d / 60} min : ${c}` : "", se !== undefined ? `série : ${se} de suite` : "", l ? `pratique : ${l} réussi${l > 1 ? "s" : ""}` : ""].filter(Boolean);
       $(`[data-record=${q}]`).textContent = t.length ? "Records · " + t.join(" · ") : "";
@@ -116,12 +127,12 @@
   $$("[data-mode]").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.mode, Number(b.dataset.duree) || 0, b.dataset.sujet || "capitale")));
   function demarrer(mode, duree, sujet) {
     if (!PAYS.length) return;
-    const r = reglage(), liste = paysDeListe(r.continent, sujet === "drapeau" ? "drapeau" : "capitale");
+    const r = reglage(), liste = paysDeListe(r.continent, sujet);
     if (!liste.length) { $("#cp-chargement").textContent = r.continent === ETOILES ? "Aucune étoile pour ce quiz : touchez ☆ pendant une partie pour en ajouter." : "Rien à retravailler pour ce quiz pour l'instant."; return; }
     $("#cp-chargement").textContent = "";
     if (sujet === "drapeau") r.reponse = "choix";   // les drapeaux se jouent en choix multiples
     partie = { mode, duree, sujet, reglage: r, liste, paquet: melanger(liste), i: -1, recents: [], debut: 0, bonnes: 0, repondues: 0, serie: 0, erreurs: [],
-      jetons: { moitie: JETONS, lettre: JETONS, capitale: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false };
+      jetons: { moitie: JETONS, lettre: JETONS, capitale: JETONS, pays: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false };
     $("#cp-accueil").hidden = true; $("#cp-fin").hidden = true; $("#cp-partie").hidden = false;
     document.body.classList.add("cp-en-jeu");
     $("#cp-choix").hidden = r.reponse !== "choix"; $("#cp-form").hidden = r.reponse !== "tape";
@@ -129,8 +140,9 @@
     $("[data-indice=lettre]").hidden = r.reponse === "choix";   // en choix multiples, la première lettre donnerait la réponse
     $("[data-indice=moitie]").hidden = r.reponse !== "choix";
     $("[data-indice=capitale]").hidden = sujet !== "drapeau";
+    $("[data-indice=pays]").hidden = sujet !== "drapcap";
     $("#cp-question").textContent = sujet === "drapeau" ? "Quel est ce pays ?" : "Quelle est la capitale de ce pays ?";
-    $("#cp-partie").classList.toggle("cp-sujet-drapeau", sujet === "drapeau");
+    $("#cp-partie").classList.toggle("cp-sujet-drapeau", sujet !== "capitale");
     if (mode === "chrono") { partie.fin = Date.now() + duree * 1000; tic(); chronoId = setInterval(tic, 250); }
     suivante();
   }
@@ -163,7 +175,7 @@
     const apres = partie.mode === "libre" ? partie.prochain : partie.paquet[partie.i + 1];
     if (partie.sujet === "capitale" && apres && apres.image) new Image().src = apres.image;
     partie.courant = p; partie.debut = Date.now(); majEtoile(); partie.revele = {}; partie.repondu = false;
-    if (partie.sujet === "drapeau") $("#cp-pays").innerHTML = `<img class="cp-drapeau" src="${esc(p.drapeau)}" alt="Drapeau à reconnaître" width="320" height="240">`;
+    if (partie.sujet !== "capitale") $("#cp-pays").innerHTML = `<img class="cp-drapeau" src="${esc(p.drapeau)}" alt="Drapeau à reconnaître" width="320" height="240">`;
     else $("#cp-pays").textContent = p.pays;
     $("#cp-sens").textContent = ""; $("#cp-sens").hidden = true;   // le sens du drapeau ne vient qu'avec la réponse
     $("#cp-indices").innerHTML = "";
@@ -184,7 +196,7 @@
     partie.recents.push(p.pays); if (partie.recents.length > Math.min(RECENTS, partie.liste.length - 1)) partie.recents.shift();
     return p;
   }
-  const sujetQuiz = () => partie && partie.sujet === "drapeau" ? "drapeau" : "capitale";
+  const sujetQuiz = () => partie ? partie.sujet : "capitale";
   // Étoile de la question en cours (en haut à droite de la partie).
   function majEtoile() {
     const b = $("#cp-etoile"), on = !!partie && !!partie.courant && etoile(sujetQuiz(), partie.courant.pays);
@@ -207,8 +219,15 @@
     const prendre = l => melanger(l.filter(x => x !== p).map(x => x.capitales[0])).filter((c, k, a) => !voisin(c) && a.indexOf(c) === k);
     // Plus difficile : 1 ou 2 grandes villes du pays qui ne sont pas la capitale (Toronto, Montréal pour le Canada), puis des capitales voisines.
     const villes = melanger((p.villes || []).filter(c => !voisin(c))).slice(0, Math.random() < 0.5 ? 1 : 2);
-    let leurres = villes.concat(prendre(PAYS.filter(x => x.continent === p.continent)));
-    if (leurres.length < 3) leurres = leurres.concat(prendre(PAYS).filter(c => !leurres.includes(c)));
+    let leurres = villes;
+    // D'après le drapeau : d'abord les capitales des drapeaux semblables (jamais celle d'un drapeau jumeau, impossible à départager).
+    if (partie.sujet === "drapcap") {
+      const jum = p.jumeaux || [], semblables = (p.semblables || []).filter(n => !jum.includes(n)).slice(0, 6).map(parNom).filter(Boolean);
+      leurres = leurres.concat(prendre(semblables).filter(c => !leurres.includes(c))).slice(0, 3);
+    }
+    const jumelles = new Set((p.jumeaux || []).map(n => (parNom(n) || { capitales: [] }).capitales[0]));
+    leurres = leurres.concat(prendre(PAYS.filter(x => x.continent === p.continent)).filter(c => !leurres.includes(c) && !jumelles.has(c)));
+    if (leurres.length < 3) leurres = leurres.concat(prendre(PAYS).filter(c => !leurres.includes(c) && !jumelles.has(c)));
     const options = melanger([p.capitales[0], ...leurres.slice(0, 3)]);
     const ou = c => c === p.capitales[0] ? p.pays : (PAYS.find(x => x.capitales[0] === c) || PAYS.find(x => (x.villes || []).includes(c)) || {}).pays || "";
     $("#cp-choix").innerHTML = options.map((c, k) => `<button type="button" class="cp-option" data-c="${esc(c)}" data-pays="${esc(ou(c))}"><span class="cp-touche" aria-hidden="true">${k + 1}</span><span class="cp-option-nom">${esc(c)}</span></button>`).join("");
@@ -239,6 +258,7 @@
   }
   function texteIndice(p, s) {
     if (s === "capitale") return p.capitales.join(", ");
+    if (s === "pays") return p.pays;
     const c = p.capitales[0], lettres = c.replace(/[^\p{L}]/gu, "").length;
     return `${p.capitales.length > 1 ? "Une des réponses commence" : "Commence"} par « ${c[0].toUpperCase()} » (${lettres} lettres).`;
   }
@@ -334,7 +354,7 @@
       b.disabled = true; if (estBon(p, b.dataset.c)) b.classList.add("cp-bon"); else if (b === bouton) b.classList.add("cp-faux");
       // Mauvais choix : on dit de quel pays c'est (capitale d'un autre pays, ou grande ville du même pays) ; aux drapeaux, on montre son drapeau.
       if (partie.sujet === "drapeau") { if (!b.classList.contains("cp-bon")) b.querySelector(".cp-option-nom").insertAdjacentHTML("afterbegin", drap(parNom(b.dataset.c))); }
-      else if (!b.classList.contains("cp-bon") && b.dataset.pays) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend", ` <span class="cp-option-pays">(${esc(b.dataset.pays)})</span>`);
+      else if (!b.classList.contains("cp-bon") && b.dataset.pays) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend", ` <span class="cp-option-pays">(${partie.sujet === "drapcap" ? drap(parNom(b.dataset.pays)) + " " : ""}${esc(b.dataset.pays)})</span>`);
     });
     else { fermerListe(); $("#cp-q").disabled = true; $("#cp-valider").disabled = true; $("#cp-passer").disabled = true; }
     const bonne = p.capitales.length > 1 ? p.capitales.join(", ") : p.capitales[0];
@@ -343,13 +363,14 @@
     $("#cp-bonne").innerHTML = partie.sujet === "drapeau" ? `${drap(p)} <b>${esc(p.pays)}</b> · capitale : ${esc(bonne)}` : `${drap(p)} ${esc(p.pays)} : <b>${esc(bonne)}</b>`;
     $("#cp-note").textContent = p.note; $("#cp-note").hidden = !p.note;
     // Quiz des drapeaux : sous le drapeau, ce qu'il montre et ce qu'il représente, en une phrase.
-    if (partie.sujet === "drapeau" && p.sens) { $("#cp-sens").textContent = p.sens; $("#cp-sens").hidden = false; }
+    if (partie.sujet !== "capitale" && p.sens) { $("#cp-sens").textContent = p.sens; $("#cp-sens").hidden = false; }
     $("#cp-fait").textContent = p.fait;
     // Le texte du truc (ce que l'illustration, déjà affichée, raconte) vient avec la réponse, en légende sous l'image.
     const img = $("#cp-illus img"), truc = `<b>Truc mnémotechnique :</b> ${esc(p.memo)}`;
     if (img) { img.alt = ""; $("#cp-illus").insertAdjacentHTML("beforeend", `<figcaption class="cp-illus-texte">${truc}</figcaption>`); }
     $("#cp-truc").hidden = partie.sujet === "drapeau" || !!img;
-    $("#cp-truc").innerHTML = img ? "" : `<p>${truc}</p>`;
+    // D'après le drapeau, l'illustration du truc n'est pas montrée avec la question (elle trahirait le pays) : elle vient avec son texte.
+    $("#cp-truc").innerHTML = img ? "" : (partie.sujet === "drapcap" && p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : "") + `<p>${truc}</p>`;
     ficheePays(p);
     $("#cp-retour").hidden = false;
     majEtat(); majIndices();
@@ -406,7 +427,7 @@
   // Bilan : remettre à zéro les étoiles et la maîtrise d'un quiz.
   $$("[data-raz]").forEach(b => b.addEventListener("click", () => {
     const s = b.dataset.raz;
-    if (!confirm(`Effacer les étoiles et la maîtrise du quiz des ${s === "drapeau" ? "drapeaux" : "capitales"} ?`)) return;
+    if (!confirm(`Effacer les étoiles et la maîtrise du quiz des ${NOMS_QUIZ[s]} ?`)) return;
     const m = memoire(); m.etoiles[s] = []; m.cotes[s] = {}; ecrire(m); afficherRecords();
   }));
   $("#cp-rejouer").addEventListener("click", () => partie && demarrer(partie.mode, partie.duree, partie.sujet));
