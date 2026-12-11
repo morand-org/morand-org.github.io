@@ -1,4 +1,4 @@
-/* Morand : quiz des capitales du monde (page cachée). Trois modes : pratique libre, contre-la-montre (2 min), série sans faute.
+/* Morand : quiz des capitales du monde (page cachée). Trois modes : pratique libre, contre-la-montre (2, 5 ou 10 min, au choix dans les réglages), série sans faute.
    Réponse en choix multiples ou tapée (dès 2 lettres, des propositions : capitales et grandes villes, sans le pays ; en
    toucher une répond). L'illustration du truc mnémotechnique accompagne chaque question ; le texte du truc
    (ce que l'image raconte) vient avec la réponse. Indices à la demande : deux mauvais choix retirés (choix multiples) ou
@@ -94,16 +94,23 @@
       el.querySelector("span").textContent = vus.length || m.etoiles[s].length ? `${maitrise} maîtrisé${maitrise > 1 ? "s" : ""} · ${faibles} à retravailler · ${m.etoiles[s].length} ★` : "";
       el.hidden = !(vus.length || m.etoiles[s].length);
     }
-    // Une ligne par quiz : 2 min, série et total de la pratique (selon la réponse et la liste de pays choisies).
-    const r = reglage(), rec = lire().records;
+    // Une ligne par quiz : contre-la-montre (de la durée choisie), série et total de la pratique (selon la réponse et la liste de pays choisies).
+    const r = reglage(), rec = lire().records, d = dureeChrono();
     for (const q of ["capitale", "drapeau"]) {
-      const v = (mode, d) => rec[cleRecord(mode, r, d, q)], c = v("chrono", 120), se = v("serie"), l = v("libre");
-      const t = [c !== undefined ? `2 min : ${c}` : "", se !== undefined ? `série : ${se} de suite` : "", l ? `pratique : ${l} réussi${l > 1 ? "s" : ""}` : ""].filter(Boolean);
+      const v = (mode, d) => rec[cleRecord(mode, r, d, q)], c = v("chrono", d), se = v("serie"), l = v("libre");
+      const t = [c !== undefined ? `${d / 60} min : ${c}` : "", se !== undefined ? `série : ${se} de suite` : "", l ? `pratique : ${l} réussi${l > 1 ? "s" : ""}` : ""].filter(Boolean);
       $(`[data-record=${q}]`).textContent = t.length ? "Records · " + t.join(" · ") : "";
     }
   }
   $("#cp-continent").addEventListener("change", afficherRecords);
   $$("input[name=cp-reponse]").forEach(x => x.addEventListener("change", afficherRecords));
+  // Durée du contre-la-montre (2, 5 ou 10 min) : le bouton du milieu de chaque quiz l'affiche et la prend.
+  function dureeChrono() { return Number(($("input[name=cp-duree]:checked") || {}).value) || 120; }
+  $$("input[name=cp-duree]").forEach(x => x.addEventListener("change", () => {
+    const d = dureeChrono();
+    $$("[data-mode=chrono]").forEach(b => { b.dataset.duree = d; b.textContent = `${d / 60} min`; });
+    afficherRecords();
+  }));
 
   /* ---------- Démarrer ---------- */
   $$("[data-mode]").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.mode, Number(b.dataset.duree) || 0, b.dataset.sujet || "capitale")));
@@ -372,7 +379,7 @@
     const m = lire(), r = partie.reglage, cle = cleRecord(partie.mode, r, partie.duree, partie.sujet), perso = listeSpeciale(r.continent);
     let titre, score, record = "";
     if (partie.mode === "chrono") {
-      titre = "Temps écoulé !"; score = `${partie.bonnes} bonne${partie.bonnes > 1 ? "s" : ""} réponse${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues}`;
+      titre = "Temps écoulé !"; score = `${partie.bonnes} bonne${partie.bonnes > 1 ? "s" : ""} réponse${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues} en ${partie.duree / 60} min`;
       if (m.records[cle] === undefined || partie.bonnes > m.records[cle]) { if (m.records[cle] !== undefined || partie.bonnes) record = "Nouveau record !"; m.records[cle] = partie.bonnes; }
       else record = `Record : ${m.records[cle]}`;
     } else if (partie.mode === "serie") {

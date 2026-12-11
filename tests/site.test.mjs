@@ -807,7 +807,16 @@ async function capitales(nav) {
     r.legende === "Truc mnémotechnique : " + r.memo && r.retour && r.alt === "" && r.sens, r);
   await p.click("#cp-suivante"); await p.waitForTimeout(200);
   verifier("Capitales, question suivante : nouvelle illustration, sans légende", await p.evaluate(() => !!document.querySelector("#cp-illus img") && !document.querySelector(".cp-illus-texte")));
-  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.click("[data-sujet=drapeau][data-mode=chrono]"); await p.waitForTimeout(300);
+  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn");
+  await p.check('input[name=cp-duree][value="600"]', { force: true }); await p.waitForTimeout(80);
+  const dix = await p.evaluate(() => [...document.querySelectorAll("[data-mode=chrono]")].map(b => b.textContent + "=" + b.dataset.duree).join());
+  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=chrono]"); await p.waitForTimeout(300);
+  const chrono10 = await p.textContent("#cp-chrono"); await p.click("#cp-terminer"); await p.waitForTimeout(150);
+  const fin10 = await p.textContent("#cp-fin-score"); await p.click("#cp-accueil-btn");
+  verifier("Capitales, contre-la-montre : la durée se choisit dans les réglages (10 min); les deux quiz l'affichent et la prennent",
+    dix === "10 min=600,10 min=600" && /^(10:00|9:5\d)$/.test(chrono10) && / en 10 min$/.test(fin10), { dix, chrono10, fin10 });
+  await p.check('input[name=cp-duree][value="120"]', { force: true });
+  await p.click("[data-sujet=drapeau][data-mode=chrono]"); await p.waitForTimeout(300);
   verifier("Drapeaux : chrono de 2 min, sans illustration de truc; le sens du drapeau reste caché avant la réponse",
     await p.evaluate(() => document.querySelector("#cp-chrono").textContent === "2:00" && document.querySelector("#cp-illus").hidden && document.querySelector("#cp-sens").hidden));
   await p.click(".cp-option"); await p.waitForTimeout(150);
