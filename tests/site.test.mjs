@@ -792,9 +792,9 @@ async function capitales(nav) {
   const accueil = await p.evaluate(() => [...document.querySelectorAll(".cp-mode-quiz")].map(c => ({ tag: c.querySelector(".cp-mode-tag").textContent,
     boutons: [...c.querySelectorAll(".cp-durees button")].map(b => b.textContent + (b.dataset.duree ? "=" + b.dataset.duree : "")).join(),
     uneLigne: new Set([...c.querySelectorAll(".cp-durees button")].map(b => Math.round(b.getBoundingClientRect().top))).size === 1 })));
-  verifier("Capitales, accueil : une carte par quiz (capitales, drapeaux), Pratique · 2 min · Série sur une même ligne",
-    accueil.map(c => c.tag).join() === "Capitales,Drapeaux" && accueil.every(c => c.boutons === "Pratique,2 min=120,Série" && c.uneLigne), accueil);
-  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=libre]"); await p.waitForTimeout(300);
+  verifier("Capitales, accueil : une carte par quiz (capitales, drapeaux, drapeaux et capitales), Pratique · 2 min · Série sur une même ligne",
+    accueil.map(c => c.tag).join() === "Capitales,Drapeaux,Drapeaux et capitales" && accueil.every(c => c.boutons === "Pratique,2 min=120,Série" && c.uneLigne), accueil);
+  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux):not(.cp-mode-drapcap) [data-mode=libre]"); await p.waitForTimeout(300);
   const q = await p.evaluate(() => ({ img: !!document.querySelector("#cp-illus:not([hidden]) img.cp-truc-img"), legende: !!document.querySelector(".cp-illus-texte"),
     memo: !!document.querySelector("[data-indice=memo]"), indices: [...document.querySelectorAll("[data-indice]")].filter(b => !b.hidden).map(b => b.textContent.trim()) }));
   verifier("Capitales, question : l'illustration du truc est affichée d'emblée, sans son texte; plus d'indice « truc mnémotechnique »",
@@ -810,11 +810,11 @@ async function capitales(nav) {
   await p.click("#cp-terminer"); await p.click("#cp-accueil-btn");
   await p.check('input[name=cp-duree][value="600"]', { force: true }); await p.waitForTimeout(80);
   const dix = await p.evaluate(() => [...document.querySelectorAll("[data-mode=chrono]")].map(b => b.textContent + "=" + b.dataset.duree).join());
-  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=chrono]"); await p.waitForTimeout(300);
+  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux):not(.cp-mode-drapcap) [data-mode=chrono]"); await p.waitForTimeout(300);
   const chrono10 = await p.textContent("#cp-chrono"); await p.click("#cp-terminer"); await p.waitForTimeout(150);
   const fin10 = await p.textContent("#cp-fin-score"); await p.click("#cp-accueil-btn");
-  verifier("Capitales, contre-la-montre : la durée se choisit dans les réglages (10 min); les deux quiz l'affichent et la prennent",
-    dix === "10 min=600,10 min=600" && /^(10:00|9:5\d)$/.test(chrono10) && / en 10 min$/.test(fin10), { dix, chrono10, fin10 });
+  verifier("Capitales, contre-la-montre : la durée se choisit dans les réglages (10 min); les trois quiz l'affichent et la prennent",
+    dix === "10 min=600,10 min=600,10 min=600" && /^(10:00|9:5\d)$/.test(chrono10) && / en 10 min$/.test(fin10), { dix, chrono10, fin10 });
   await p.check('input[name=cp-duree][value="120"]', { force: true });
   await p.click("[data-sujet=drapeau][data-mode=chrono]"); await p.waitForTimeout(300);
   verifier("Drapeaux : chrono de 2 min, sans illustration de truc; le sens du drapeau reste caché avant la réponse",
@@ -827,7 +827,7 @@ async function capitales(nav) {
     sd.visible && sd.texte === sd.attendu && sd.texte.length > 30 && sd.dessous && !sd.deborde, sd);
   // Réponse tapée : propositions dès 2 lettres (capitales et grandes villes, sans le pays); toucher la bonne répond.
   await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="tape"]', { force: true });
-  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux) [data-mode=libre]"); await p.waitForTimeout(300);
+  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux):not(.cp-mode-drapcap) [data-mode=libre]"); await p.waitForTimeout(300);
   const cap = await p.evaluate(async () => (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent).capitales[0]);
   await p.type("#cp-q", cap.slice(0, 1)); await p.waitForTimeout(80);
   const une = await p.$eval("#cp-liste", l => l.hidden);
@@ -840,6 +840,46 @@ async function capitales(nav) {
   await p.click(`#cp-opt-${items.indexOf(cap)}`); await p.waitForTimeout(150);
   verifier("Capitales, réponse tapée : toucher la bonne proposition répond (bonne réponse) et ferme la liste",
     await p.evaluate(() => document.querySelector("#cp-verdict").textContent.startsWith("Bonne réponse") && document.querySelector("#cp-liste").hidden));
+
+  // Drapeaux et capitales : le drapeau seul, on nomme la capitale.
+  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="choix"]', { force: true });
+  await p.click("[data-sujet=drapcap][data-mode=libre]"); await p.waitForTimeout(300);
+  const PAYS = JSON.parse(lire("capitales/pays.json")), parDrapeau = src => PAYS.find(x => src.endsWith(x.drapeau));
+  const questions = [];
+  for (let k = 0; k < 10; k++) {
+    const e = await p.evaluate(() => ({ question: document.querySelector("#cp-question").textContent, drapeau: (document.querySelector("#cp-pays img.cp-drapeau") || {}).src || "",
+      nomCache: !document.querySelector("#cp-pays").textContent.trim(), illus: !document.querySelector("#cp-illus").hidden,
+      indices: [...document.querySelectorAll("[data-indice]")].filter(b => !b.hidden).map(b => b.firstChild.textContent.trim()),
+      options: [...document.querySelectorAll("#cp-choix .cp-option")].map(b => b.dataset.c) }));
+    const pays = parDrapeau(e.drapeau);
+    if (k === 0) { await p.click("[data-indice=pays]"); await p.waitForTimeout(60); e.indicePays = await p.textContent("#cp-indices"); }
+    await p.click(`#cp-choix .cp-option[data-c="${pays.capitales[0]}"]`); await p.waitForTimeout(80);
+    Object.assign(e, await p.evaluate(() => ({ verdict: document.querySelector("#cp-verdict").textContent, sens: !document.querySelector("#cp-sens").hidden,
+      truc: !document.querySelector("#cp-truc").hidden && /Truc mnémotechnique/.test(document.querySelector("#cp-truc").textContent),
+      paysDesLeurres: [...document.querySelectorAll("#cp-choix .cp-option:not(.cp-bon) .cp-option-pays")].map(s => !!s.querySelector("img.cp-mini-drapeau")) })));
+    const proches = new Set([...(pays.villes || []), ...pays.semblables.filter(n => !pays.jumeaux.includes(n)).map(n => PAYS.find(x => x.pays === n).capitales[0])]);
+    const jumelles = pays.jumeaux.map(n => PAYS.find(x => x.pays === n).capitales[0]);
+    e.ok = !!pays && e.question === "Quelle est la capitale de ce pays ?" && e.nomCache && !e.illus && e.indices.join() === "Retirer 2 choix,Pays"
+      && e.options.length === 4 && new Set(e.options).size === 4 && e.options.filter(c => c === pays.capitales[0]).length === 1
+      && e.options.some(c => proches.has(c)) && !e.options.some(c => jumelles.includes(c))
+      && e.verdict === "Bonne réponse !" && e.sens && e.truc && e.paysDesLeurres.length === 3 && e.paysDesLeurres.every(Boolean)
+      && (k > 0 || e.indicePays.includes(pays.pays));
+    questions.push({ pays: pays && pays.pays, ...e });
+    await p.click("#cp-suivante"); await p.waitForTimeout(80);
+  }
+  verifier("Capitales, drapeaux et capitales : le drapeau seul; 4 capitales dont une bonne et au moins un piège (drapeau semblable ou grande ville), jamais celle d'un jumeau; indice « Pays »; après la réponse, le sens du drapeau, le truc et le pays de chaque mauvais choix",
+    questions.every(q => q.ok), questions.filter(q => !q.ok));
+  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="tape"]', { force: true });
+  await p.click("[data-sujet=drapcap][data-mode=libre]"); await p.waitForTimeout(300);
+  const t = parDrapeau(await p.$eval("#cp-pays img.cp-drapeau", i => i.src));
+  const tape = { form: await p.isVisible("#cp-form"), indices: await p.$$eval("[data-indice]", l => l.filter(b => !b.hidden).map(b => b.firstChild.textContent.trim()).join()) };
+  await p.fill("#cp-q", t.capitales[0]); await p.press("#cp-q", "Enter"); await p.waitForTimeout(100);
+  tape.verdict = await p.textContent("#cp-verdict");
+  verifier("Capitales, drapeaux et capitales : en réponse tapée, la capitale tapée est acceptée (indices : première lettre, pays)",
+    tape.form && tape.indices === "Première lettre,Pays" && tape.verdict.startsWith("Bonne réponse"), { pays: t.pays, ...tape });
+  await p.click("#cp-terminer"); await p.waitForTimeout(100);
+  const recs = await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); return Object.keys(m.records).filter(k => k.startsWith("drapcap|")).concat(Object.keys(m.cotes.drapcap || {}).length ? ["cotes"] : []); });
+  verifier("Capitales, drapeaux et capitales : records et maîtrise à part (drapcap)", recs.includes("drapcap|libre|choix|tous|") && recs.includes("drapcap|libre|tape|tous|") && recs.includes("cotes"), recs);
   verifier("Capitales : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
   await capitalesCarte(nav);
@@ -859,26 +899,30 @@ async function capitalesCarte(nav) {
     const c = await (await fetch("/capitales/carte.json")).json(), cap = document.getElementById("cp-carte-pays").textContent.replace(/^Où se trouve (.*) \?$/, "$1");
     return Object.keys(c.capitales).find(k => c.capitales[k][0][0] === cap);
   });
-  // Un point visible (à l'écran) à l'intérieur du pays ; on zoome dessus s'il est trop petit.
+  // Un point visible (à l'écran) à l'intérieur du pays : { s } ; sinon (trop petit à cette échelle) l'endroit où zoomer : { zoom }.
+  // Pays fait d'îles éparses (Kiribati, Micronésie) : on cherche autour d'une de ses côtes, pas au centre de sa boîte (en mer).
   const pointDans = nom => p.evaluate(async nom => {
     const svg = document.getElementById("cp-svg"), q = svg.createSVGPoint(), m = svg.getScreenCTM();
     const ecran = (x, y) => { q.x = x; q.y = y; const r = q.matrixTransform(m); return [r.x, r.y]; };
     const t = document.querySelector(`.cp-terre[data-pays="${CSS.escape(nom)}"]`);
-    if (!t) { const c = await (await fetch("/capitales/carte.json")).json(); const [, la, lo] = c.capitales[nom][0]; return ecran((lo + 180) / 360 * c.largeur, (90 - la) / 180 * c.hauteur); }
-    const b = t.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2; let mieux = null, d = Infinity;
-    for (let i = 1; i < 40; i++) for (let j = 1; j < 40; j++) {
-      const x = b.x + b.width * i / 40, y = b.y + b.height * j / 40; q.x = x; q.y = y; if (!t.isPointInFill(q)) continue;
-      const s = ecran(x, y), e = document.elementFromPoint(s[0], s[1]); if (!e || (e.closest("[data-pays]") || {}).dataset?.pays !== nom) continue;
-      if (Math.hypot(x - cx, y - cy) < d) { d = Math.hypot(x - cx, y - cy); mieux = s; }
-    }
-    return mieux;
+    if (!t) { const c = await (await fetch("/capitales/carte.json")).json(); const [, la, lo] = c.capitales[nom][0]; return { s: ecran((lo + 180) / 360 * c.largeur, (90 - la) / 180 * c.hauteur) }; }
+    const chercher = (x0, y0, w, h) => {
+      const cx = x0 + w / 2, cy = y0 + h / 2; let mieux = null, d = Infinity;
+      for (let i = 1; i < 40; i++) for (let j = 1; j < 40; j++) {
+        const x = x0 + w * i / 40, y = y0 + h * j / 40; q.x = x; q.y = y; if (!t.isPointInFill(q)) continue;
+        const s = ecran(x, y), e = document.elementFromPoint(s[0], s[1]); if (!e || (e.closest("[data-pays]") || {}).dataset?.pays !== nom) continue;
+        if (Math.hypot(x - cx, y - cy) < d) { d = Math.hypot(x - cx, y - cy); mieux = s; }
+      }
+      return mieux;
+    };
+    const b = t.getBBox(), u = svg.viewBox.baseVal.width / svg.getBoundingClientRect().width, a = t.getPointAtLength(0);
+    const s = chercher(b.x, b.y, b.width, b.height) || chercher(a.x - 40 * u, a.y - 40 * u, 80 * u, 80 * u);
+    return s ? { s } : { zoom: ecran(a.x, a.y) };
   }, nom);
   const epingler = async nom => {
-    let s = await pointDans(nom);
-    for (let z = 0; !s && z < 25; z++) {
-      const c = await p.evaluate(nom => { const r = document.querySelector(`.cp-terre[data-pays="${CSS.escape(nom)}"]`).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, nom);
-      await p.mouse.move(c[0], c[1]); await p.mouse.wheel(0, -100); await p.waitForTimeout(60); s = await pointDans(nom);
-    }
+    let r = await pointDans(nom);
+    for (let z = 0; r.zoom && z < 30; z++) { await p.mouse.move(r.zoom[0], r.zoom[1]); await p.mouse.wheel(0, -100); await p.waitForTimeout(60); r = await pointDans(nom); }
+    const s = r.s || r.zoom;   // îles sans surface à cette précision (Nauru, Monaco…) : sur leur contour
     await p.mouse.click(s[0], s[1]); await p.click("#cp-carte-valider"); await p.waitForTimeout(150);
   };
 
