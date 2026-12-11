@@ -833,6 +833,82 @@ async function capitales(nav) {
     await p.evaluate(() => document.querySelector("#cp-verdict").textContent.startsWith("Bonne réponse") && document.querySelector("#cp-liste").hidden));
   verifier("Capitales : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
+  await capitalesCarte(nav);
+}
+
+/* Capitales, carte : Pratique (sans fin, indices illimités) · 10 capitales · Série (toucher le bon pays jusqu'à la première erreur). */
+async function capitalesCarte(nav) {
+  const m = await ouvrir(nav, "/capitales/", { largeur: 390 });
+  const boutons = await m.p.evaluate(() => [...document.querySelectorAll(".cp-mode-carte .cp-durees button")].map(b => ({ t: b.textContent + "=" + b.dataset.carte, haut: Math.round(b.getBoundingClientRect().top) })));
+  verifier("Capitales, carte : Pratique · 10 capitales · Série sur une même ligne (téléphone)",
+    boutons.map(b => b.t).join() === "Pratique=libre,10 capitales=jouer,Série=serie" && new Set(boutons.map(b => b.haut)).size === 1, boutons);
+  await m.ctx.close();
+
+  const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 1280, hauteur: 800 });
+  const txt = s => p.evaluate(s => document.querySelector(s).textContent, s);
+  // Un point visible (à l'écran) à l'intérieur du pays ; on zoome dessus s'il est trop petit.
+  const pointDans = nom => p.evaluate(async nom => {
+    const svg = document.getElementById("cp-svg"), q = svg.createSVGPoint(), m = svg.getScreenCTM();
+    const ecran = (x, y) => { q.x = x; q.y = y; const r = q.matrixTransform(m); return [r.x, r.y]; };
+    const t = document.querySelector(`.cp-terre[data-pays="${CSS.escape(nom)}"]`);
+    if (!t) { const c = await (await fetch("/capitales/carte.json")).json(); const [, la, lo] = c.capitales[nom][0]; return ecran((lo + 180) / 360 * c.largeur, (90 - la) / 180 * c.hauteur); }
+    const b = t.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2; let mieux = null, d = Infinity;
+    for (let i = 1; i < 40; i++) for (let j = 1; j < 40; j++) {
+      const x = b.x + b.width * i / 40, y = b.y + b.height * j / 40; q.x = x; q.y = y; if (!t.isPointInFill(q)) continue;
+      const s = ecran(x, y), e = document.elementFromPoint(s[0], s[1]); if (!e || (e.closest("[data-pays]") || {}).dataset?.pays !== nom) continue;
+      if (Math.hypot(x - cx, y - cy) < d) { d = Math.hypot(x - cx, y - cy); mieux = s; }
+    }
+    return mieux;
+  }, nom);
+  const epingler = async nom => {
+    let s = await pointDans(nom);
+    for (let z = 0; !s && z < 25; z++) {
+      const c = await p.evaluate(nom => { const r = document.querySelector(`.cp-terre[data-pays="${CSS.escape(nom)}"]`).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, nom);
+      await p.mouse.move(c[0], c[1]); await p.mouse.wheel(0, -100); await p.waitForTimeout(60); s = await pointDans(nom);
+    }
+    await p.mouse.click(s[0], s[1]); await p.click("#cp-carte-valider"); await p.waitForTimeout(150);
+  };
+
+  await p.click("[data-carte=serie]"); await p.waitForTimeout(700);
+  const sansIndice = await p.evaluate(() => getComputedStyle(document.querySelector(".cp-carte-indices")).display === "none");
+  const vus = [];
+  for (let k = 0; k < 2; k++) {
+    const nom = await txt("#cp-carte-pays"); await epingler(nom);
+    vus.push({ nom, verdict: await txt("#cp-carte-verdict"), etat: await txt("#cp-carte-etat"), suite: await txt("#cp-carte-suivant") });
+    await p.click("#cp-carte-suivant"); await p.waitForTimeout(150);
+  }
+  verifier("Capitales, carte, série : le pays demandé est nommé, sans indice; toucher le pays compte (2 de suite)",
+    sansIndice && vus.every((v, k) => v.verdict === "Bien vu !" && v.etat === `Touchez ce pays · série : ${k + 1}` && v.suite === "Pays suivant"), vus);
+  const cible = await txt("#cp-carte-pays"), ailleurs = cible === "Australie" ? "Brésil" : "Australie";
+  await epingler(ailleurs);
+  const rate = { verdict: await txt("#cp-carte-verdict"), bonne: await txt("#cp-carte-bonne"), note: await txt("#cp-carte-note"), suite: await txt("#cp-carte-suivant"),
+    or: await p.evaluate(n => { const t = document.querySelector(`.cp-terre[data-pays="${CSS.escape(n)}"]`); return !t || t.classList.contains("cp-or"); }, cible) };
+  verifier("Capitales, carte, série : un autre pays arrête la série, montre le bon pays en or et nomme celui touché",
+    rate.verdict === "Raté" && rate.bonne.startsWith(`Le voici, en or : ${cible}`) && rate.note === `Votre épingle est tombée sur : ${ailleurs}.` && rate.suite === "Voir le résultat" && rate.or, { cible, rate });
+  await p.click("#cp-carte-suivant"); await p.waitForTimeout(200);
+  const fin = { titre: await txt("#cp-carte-fin-titre"), score: await txt("#cp-carte-fin-score"), record: await txt("#cp-carte-fin-record"), manque: await txt("#cp-carte-manches") };
+  await p.click("#cp-carte-accueil"); await p.waitForTimeout(150);
+  fin.accueil = await txt("#cp-carte-record");
+  verifier("Capitales, carte, série : fin de la série, 2 pays de suite, record gardé et affiché à l'accueil",
+    fin.titre === "Fin de la série" && fin.score === "2 pays de suite" && fin.record === "Nouveau record !" && fin.manque.includes(cible) && fin.accueil === "Records · série : 2 pays de suite", fin);
+
+  await p.click("[data-carte=libre]"); await p.waitForTimeout(600);
+  const centre = await p.$eval("#cp-svg", e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 3]; });
+  for (let k = 0; k < 11; k++) {
+    if (k < 4) await p.click("#cp-indice-pays");
+    await p.mouse.click(centre[0], centre[1]); await p.click("#cp-carte-valider"); await p.waitForTimeout(60);
+    if (k < 10) { await p.click("#cp-carte-suivant"); await p.waitForTimeout(60); }
+  }
+  const pr = { etat: await txt("#cp-carte-etat"), suite: await txt("#cp-carte-suivant"), indice: await p.$eval("#cp-indice-pays", b => b.disabled ? "désactivé" : b.textContent.trim()) };
+  await p.click("#cp-carte-suivant"); await p.waitForTimeout(100);
+  pr.indice12 = await p.$eval("#cp-indice-pays", b => b.disabled ? "désactivé" : b.textContent.trim());
+  await p.click("#cp-carte-terminer"); await p.waitForTimeout(150);
+  Object.assign(pr, { titre: await txt("#cp-carte-fin-titre"), score: await txt("#cp-carte-fin-score"), record: await txt("#cp-carte-fin-record") });
+  verifier("Capitales, carte, pratique : au-delà de 10 capitales, indices illimités, sans record",
+    /^Pratique libre · 11 épingles · moyenne [\d\s]+ points$/.test(pr.etat) && pr.suite === "Capitale suivante" && pr.indice12 === "Nom du pays"
+    && pr.titre === "Pratique terminée" && /^11 épingles · [\d\s]+ points en moyenne$/.test(pr.score) && pr.record === "", pr);
+  verifier("Capitales, carte : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
 }
 /* Douleur : non-opioïdes et co-analgésiques favorables (O ou OO) à chaque type de douleur coché, classés comme pour les antidépresseurs
    (RAMQ en dernier départage); opioïdes à part; co-analgésie selon le traitement en cours. */
@@ -1484,6 +1560,11 @@ function fichiers() {
     pays.every(p => typeof p.sens === "string" && p.sens.length >= 40 && p.sens.length <= 160 && /[.!]$/.test(p.sens)), pays.filter(p => !p.sens || p.sens.length > 160).map(p => p.pays));
   verifier("Capitales, drapeaux : les 195 pays ont un drapeau qui existe et au moins 3 drapeaux semblables (des pays du quiz)",
     pays.every(p => p.drapeau && fs.existsSync(path.join(RACINE, p.drapeau)) && (p.semblables || []).length >= 3 && p.semblables.every(n => n !== p.pays && pays.some(x => x.pays === n))));
+  const P_ = n => pays.find(p => p.pays === n);
+  verifier("Capitales, drapeaux : Monaco et l'Indonésie (drapeaux jumeaux) ne sont jamais proposés ensemble; le Tchad et la Roumanie, oui",
+    P_("Tchad").semblables.includes("Roumanie") && [["Monaco", "Indonésie"]].every(([a, b]) => P_(a).jumeaux.includes(b) && P_(b).jumeaux.includes(a)
+      && !P_(a).semblables.includes(b) && !P_(b).semblables.includes(a))
+    && pays.every(p => Array.isArray(p.jumeaux)) && lire("capitales/capitales.js").includes("!jum.includes(x.pays)"));
   const carte = JSON.parse(lire("capitales/carte.json"));
   verifier("Capitales, carte : chaque pays a les coordonnées de toutes ses capitales acceptées, et presque tous un contour",
     pays.every(p => (carte.capitales[p.pays] || []).length === p.capitales.length && carte.capitales[p.pays].every(([n, la, lo]) => p.capitales.includes(n) && Math.abs(la) <= 90 && Math.abs(lo) <= 180))

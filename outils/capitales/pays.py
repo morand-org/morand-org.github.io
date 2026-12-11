@@ -311,11 +311,18 @@ if __name__ == "__main__":
     # produit par drapeaux.mjs.
     with open(os.path.join(ici, "drapeaux.json"), encoding="utf8") as fh: DRAP = json.load(fh)["pays"]
     assert set(DRAP) == set(noms), "drapeaux.json ne couvre pas exactement les 195 pays"
+    # Drapeaux jumeaux : pratiquement identiques au format du quiz (4:3), donc impossibles à départager. Ils ne sont jamais
+    # proposés ensemble (retirés des semblables; capitales.js les écarte aussi du tirage au hasard).
+    JUMEAUX = [("Monaco", "Indonésie")]   # Tchad et Roumanie : bleus assez différents, gardés ensemble
+    JUM = {n: [b if n == a else a for a, b in JUMEAUX if n in (a, b)] for n in noms}
+    assert all(set(j) <= set(noms) for j in JUM.values())
+    for n in noms:
+        DRAP[n]["semblables"] = [s for s in DRAP[n]["semblables"] if s not in JUM[n]]
     # Sens du drapeau (une phrase, affichée sous le drapeau après la réponse au quiz des drapeaux) : sens_drapeaux.py.
     spec = importlib.util.spec_from_file_location("sens_drapeaux", os.path.join(ici, "sens_drapeaux.py"))
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); SENS = mod.D
     assert set(SENS) == set(noms), ("sens_drapeaux.py ne couvre pas exactement les 195 pays", set(noms) ^ set(SENS))
-    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "image": image(n), "drapeau": f"/capitales/drapeaux/{DRAP[n]['code']}.svg", "semblables": DRAP[n]["semblables"], "sens": SENS[n], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
+    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "image": image(n), "drapeau": f"/capitales/drapeaux/{DRAP[n]['code']}.svg", "semblables": DRAP[n]["semblables"], "jumeaux": JUM[n], "sens": SENS[n], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
     racine = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
     with open(os.path.join(racine, "capitales/pays.json"), "w", encoding="utf8") as fh:
         json.dump(sorted(sortie, key=lambda x: x["pays"]), fh, ensure_ascii=False, indent=0)
