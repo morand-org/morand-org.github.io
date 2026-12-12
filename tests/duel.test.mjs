@@ -26,7 +26,7 @@ for (let k = 0; k < 60; k++) { try { if ((await fetch(`${BASE_EMU}/.json${NS}`))
 await fetch(`${BASE_EMU}/.settings/rules.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: fs.readFileSync(path.join(RACINE, "capitales/duel/regles.json")) });
 const lireBase = async chemin => (await fetch(`${BASE_EMU}/${chemin}.json${NS}`, { headers: { Authorization: "Bearer owner" } })).json();
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".mp3": "audio/mpeg" };
 const serveur = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
   const f = path.join(RACINE, p);
@@ -101,8 +101,8 @@ try {
 
   await a.click("#dl-commencer");
   await Promise.all([a, b].map(p => p.waitForSelector("#dl-partie:not([hidden])")));
-  const decompte = await b.textContent("#dl-voile");
-  verifier("Duel : décompte 3, 2, 1 avant la première question", /^[123]$/.test(decompte.trim()), decompte);
+  const decompte = await b.evaluate(() => [document.querySelector("#dl-voile").textContent, !document.querySelector("#dl-decompte").hidden, document.querySelector("#dl-decompte-duel").textContent]);
+  verifier("Duel : décompte 3, 2, 1 dans la rose des vents avant la première question", /^[123]$/.test(decompte[0].trim()) && decompte[1] && decompte[2] === "Vous contre Alice", decompte);
   const partie = (await lireBase(`duels/${code}/partie`));
   verifier("Duel : 10 questions de 4 choix différents, une seule bonne", partie.q.length === 10 && partie.q.every(q => q.o.length === 4 && new Set(q.o).size === 4 && q.b >= 0 && q.b < 4), partie.q.slice(0, 2));
 
@@ -113,40 +113,55 @@ try {
   const faux = q => (q.b + 1) % 4;
   const verdict = (p, i) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && document.querySelector("#dl-bonne").textContent, i, { timeout: 15000 });
   const scores = async () => Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-pts-moi").textContent, document.querySelector("#dl-pts-lui").textContent].map(Number))));
+  // Barème : une bonne réponse vaut 10 points en moins d'une seconde, puis un de moins par seconde (1 en moins de 10 s) ; une mauvaise, 0.
+  const valeur = ms => ms < 10000 ? 10 - Math.floor(ms / 1000) : 0;
   const plan = [
-    ["A d'abord, B ensuite : point à A", async q => { await toucher(a, q.b); await attendre(250); await toucher(b, q.b); }, "a"],
-    ["B d'abord, A ensuite : point à B", async q => {
+    ["A tout de suite, B après 1,2 s : A marque plus", async q => { await toucher(a, q.b); await attendre(1200); await toucher(b, q.b); }, r => r.a === 10 && r.b >= 1 && r.b <= 9],
+    ["B d'abord, A ensuite : les deux marquent", async q => {
       const haut = () => a.evaluate(() => [...document.querySelectorAll("#dl-choix .cp-option")].map(x => Math.round(x.getBoundingClientRect().top)).join());
       const avant = await haut(); await toucher(b, q.b); await attendre(250);
       const signal = await a.evaluate(() => !document.querySelector("#dl-a-clique").hidden), apres = await haut();
       verifier("Duel : « a répondu » s'affiche chez l'autre sans déplacer les choix", signal && avant === apres, { signal, avant, apres });
-      await toucher(a, q.b); }, "b"],
-    ["A se trompe (bloqué), B trouve : point à B", async q => { await toucher(a, faux(q)); await attendre(150);
+      await toucher(a, q.b); }, r => r.a > 0 && r.b > 0],
+    ["A se trompe (bloqué, 0 point), B trouve", async q => { await toucher(a, faux(q)); await attendre(150);
       const bloque = await a.evaluate(() => [...document.querySelectorAll("#dl-choix .cp-option")].every(x => x.disabled));
-      verifier("Duel : après un mauvais choix, plus d'essai", bloque); await toucher(b, q.b); }, "b"],
-    ["les deux se trompent : personne", async q => { await toucher(a, faux(q)); await toucher(b, (q.b + 2) % 4); }, ""],
-    ["A trouve, B ne touche rien : point à A", async q => { await toucher(a, q.b); }, "a"],
-    ["personne ne touche : fin au bout de 10 s", async () => {}, ""],
-    ["B trouve, A se trompe ensuite : point à B", async q => { await toucher(b, q.b); await attendre(100); await toucher(a, faux(q)); }, "b"],
+      verifier("Duel : après un mauvais choix, plus d'essai", bloque); await toucher(b, q.b); }, r => r.a === 0 && r.b > 0],
+    ["les deux se trompent : personne ne marque", async q => { await toucher(a, faux(q)); await toucher(b, (q.b + 2) % 4); }, r => r.a === 0 && r.b === 0],
+    ["A trouve, B ne touche rien : seul A marque", async q => { await toucher(a, q.b); }, r => r.a > 0 && r.b === 0],
+    ["personne ne touche : fin au bout de 10 s", async () => {}, r => r.a === 0 && r.b === 0],
+    ["B trouve, A se trompe ensuite", async q => { await toucher(b, q.b); await attendre(100); await toucher(a, faux(q)); }, r => r.a === 0 && r.b > 0],
+    ["A répond après 2,1 s : 8 points au plus", async q => {
+      await attendre(2100);
+      const mise = await a.textContent("#dl-mise");
+      const allumes = await a.evaluate(() => document.querySelectorAll("#dl-crans i.dl-on").length);
+      verifier("Duel : les points en jeu baissent d'un par seconde (texte et crans)", /^vaut [1-8] pts?$/.test(mise) && allumes === Number(mise.match(/\d+/)[0]), { mise, allumes });
+      await toucher(a, q.b); await toucher(b, q.b); }, r => r.a >= 1 && r.a <= 8 && r.b >= 1],
   ];
   const attendu = { a: 0, b: 0 }, ecarts = [];
   for (let i = 0; i < 10; i++) {
     await Promise.all([visible(a, i), visible(b, i)]);
-    const q = partie.q[i], [nom, jouer, gagnant] = plan[i] || ["A d'abord : point à A", async q => { await toucher(a, q.b); await attendre(60); await toucher(b, q.b); }, "a"];
+    const q = partie.q[i], [nom, jouer, prevu] = plan[i] || ["les deux trouvent vite", async q => { await toucher(a, q.b); await attendre(60); await toucher(b, q.b); }, r => r.a > 0 && r.b > 0];
     if (i === 1) {   // même question, mêmes choix dans le même ordre chez les deux
       const vus = await Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-question img")?.getAttribute("src"), [...document.querySelectorAll("#dl-choix .cp-option-nom")].map(x => x.textContent)])));
       verifier("Duel : même drapeau et mêmes choix, dans le même ordre, sur les deux appareils", JSON.stringify(vus[0]) === JSON.stringify(vus[1]), vus);
     }
     await jouer(q);
     await Promise.all([verdict(a, i), verdict(b, i)]);
-    if (gagnant) attendu[gagnant]++;
-    const res = await lireBase(`duels/${code}/res/${partie.id}-${i}`);
-    verifier(`Duel, question ${i + 1} (${nom})`, res && res.g === gagnant, res);
+    const res = await lireBase(`duels/${code}/res/${partie.id}-${i}`), clics = (await lireBase(`duels/${code}/clics/${partie.id}-${i}`)) || {};
+    const selon = r => clics[r] && clics[r].c === q.b ? valeur(clics[r].ms) : 0;
+    verifier(`Duel, question ${i + 1} (${nom})`, res && prevu(res) && res.a === selon("a") && res.b === selon("b"), { res, clics });
+    if (res) { attendu.a += res.a; attendu.b += res.b; }
     const [sa, sb] = await scores();
     verifier(`Duel, question ${i + 1} : même score des deux côtés`, sa[0] === attendu.a && sa[1] === attendu.b && sb[0] === attendu.b && sb[1] === attendu.a, { sa, sb, attendu });
     if (i === 0) {
       const v = await Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-verdict").textContent, [...document.querySelectorAll(".dl-qui")].map(x => x.textContent)])));
-      verifier("Duel : verdict et temps de chacun sur la bonne réponse", v[0][0] === "Point pour vous !" && v[1][0] === "Point pour Alice" && v[0][1].length === 2 && v[0][1].some(t => /^Vous · \d+,\d\d s$/.test(t)), v);
+      verifier("Duel : verdict de la manche et points de chacun sur la bonne réponse", /^Manche pour vous : \+10 contre \+[1-9]$/.test(v[0][0]) && /^Manche pour Alice : \+10 contre \+[1-9]$/.test(v[1][0])
+        && v[0][1].length === 2 && v[0][1].some(t => /^Vous · \+10 · \d+,\d\d s$/.test(t)) && v[0][1].some(t => /^Bruno · \+[1-9] · \d+,\d\d s$/.test(t)), v);
+      const ecr = await Promise.all([a, b].map(p => p.evaluate(() => { const e = document.querySelector("#dl-manche"); return [e.hidden, e.className, (e.querySelector(".dl-ecran-titre") || {}).textContent, (e.querySelector(".dl-sceau b") || {}).textContent]; })));
+      verifier("Duel : écran de la manche, sceau « +10 » chez le gagnant, rafale « Alice passe devant vous » chez l'autre",
+        !ecr[0][0] && /dl-gagne/.test(ecr[0][1]) && ecr[0][2] === "Manche gagnée" && ecr[0][3] === "+10" && !ecr[1][0] && /dl-perd/.test(ecr[1][1]) && ecr[1][2] === "Alice passe devant vous", ecr);
+      await b.waitForFunction(() => !document.querySelector("#dl-intro").hidden && document.querySelector("#dl-intro-n").textContent === "2" && document.querySelector("#dl-manche").hidden, null, { timeout: 5000 });
+      verifier("Duel : « Question 2 » s'annonce avant la question suivante", true);
     }
   }
   const vusA = await a.evaluate(() => window.__vus), vusB = await b.evaluate(() => window.__vus);
@@ -157,9 +172,9 @@ try {
   await Promise.all([a, b].map(p => p.waitForSelector("#dl-fin:not([hidden])", { timeout: 10000 })));
   const finA = await a.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, lignes: document.querySelectorAll("#dl-recap li").length, hote: !document.querySelector("#dl-fin-hote").hidden }));
   const finB = await b.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, hote: !document.querySelector("#dl-fin-hote").hidden }));
-  const gagneA = attendu.a > attendu.b;
-  verifier("Duel, fin : titre, score et récapitulatif des 10 questions", finA.score === `${attendu.a} à ${attendu.b}` && finB.score === `${attendu.b} à ${attendu.a}` && finA.lignes === 10
-    && (gagneA ? finA.titre === "Victoire !" && finB.titre === "Alice gagne" : true), { finA, finB, attendu });
+  const titres = attendu.a > attendu.b ? ["Victoire !", "Alice gagne"] : attendu.a < attendu.b ? ["Bruno gagne", "Victoire !"] : ["Égalité !", "Égalité !"];
+  verifier("Duel, fin : titre, score en points et récapitulatif des 10 questions", finA.score === `${attendu.a} à ${attendu.b}` && finB.score === `${attendu.b} à ${attendu.a}` && finA.lignes === 10
+    && finA.titre === titres[0] && finB.titre === titres[1], { finA, finB, attendu });
   verifier("Duel, fin : seul l'hôte lance la revanche", finA.hote && !finB.hote, { finA, finB });
   verifier("Duel : pas de débordement horizontal", !(await a.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
 
@@ -173,7 +188,7 @@ try {
   await visible(b, 0);
   await toucher(b, p2.q[0].b);
   await verdict(a, 0);
-  verifier("Duel : après un rechargement, l'invité reprend la partie et marque", (await lireBase(`duels/${code}/res/${p2.id}-0`)).g === "b");
+  verifier("Duel : après un rechargement, l'invité reprend la partie et marque", (await lireBase(`duels/${code}/res/${p2.id}-0`)).b > 0);
   // L'invité perd le réseau (téléphone en veille) : hors ligne chez l'hôte après 12 s sans signe, puis de retour.
   await B.ctx.setOffline(true);
   await a.waitForFunction(() => /Bruno est hors ligne/.test(document.querySelector("#dl-reseau").textContent), null, { timeout: 20000 });

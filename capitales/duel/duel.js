@@ -6,18 +6,20 @@
    Base : Firebase Realtime Database (adresse dans config.js ; règles dans regles.json), sous duels/CODE :
      cree, etat (salon | jeu | fin), reglages {sujet, n}, joueurs {a, b} : {id, nom, la (false : a quitté), vu (dernier signe)},
      partie {id, sujet, n, q : [{p : pays, o : 4 choix, b : rang du bon}]}, manche {i, t0}, clics {« id-i » : {a, b : {c, ms}}},
-     res {« id-i » : {g : a | b | ""}}, finT.
+     res {« id-i » : {a, b : points}}, finT.
    Chaque question s'affiche sur les deux appareils à t0 (heure du serveur, estimée sur chaque appareil). Un seul clic par
    joueur et par question ; ms : temps de réaction mesuré sur l'appareil même, depuis l'affichage de la question (un réseau lent
-   ne désavantage pas). L'hôte tranche quand les deux ont cliqué, GRACE ms après la première bonne réponse reçue (le temps qu'un
-   clic plus rapide encore en route arrive) ou au bout de LIMITE : le point va à la bonne réponse la plus rapide. La question
-   suivante vient PAUSE ms plus tard. */
+   ne désavantage pas). Chacun marque selon sa vitesse : une bonne réponse vaut 10 points en moins d'une seconde, 9 en moins de
+   2 s, et ainsi de suite jusqu'à 1 point en moins de 10 s ; une mauvaise réponse, 0. L'hôte tranche quand les deux ont répondu,
+   ou au bout de LIMITE + MARGE (le temps qu'un clic de dernière seconde arrive). La question suivante vient PAUSE ms plus tard. */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const LIMITE = 10000, GRACE = 450, PAUSE = 1600, PAUSE_VIDE = 2400, DEPART = 3000, VIEILLE = 864e5;
+  const LIMITE = 10000, MARGE = 600, PAUSE = 3000, INTRO = 900, DEPART = 3600, VIEILLE = 864e5;   // DEPART : 3, 2, 1, « En route ! »
+  const valeur = ms => ms >= 0 && ms < LIMITE ? 10 - Math.floor(ms / 1000) : 0;   // points d'une bonne réponse donnée en ms
+  const pluriel = n => n > 1 ? "s" : "";
   const LETTRES = "ABCDEFGHJKLMNPQRSTUVWXYZ";   // ni I ni O (confondus avec 1 et 0) ; même règle que regles.json
   const NOMBRES = [10, 20, 30];
   const SUJETS = {
@@ -36,6 +38,105 @@
   const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(local)); } catch (e) { /* navigation privée */ } };
   if (!local.id) { local.id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); ecrireLocal(); }
   const MOI = local.id;
+
+  /* ---------- Sons, vibrations et musique de fond ----------
+     Sons synthétisés (Web Audio, aucun fichier) ; vibrations : navigator.vibrate (Android ; l'iPhone ne fait pas vibrer une page web).
+     Musique : musique.mp3 en boucle pendant la partie, par un élément audio branché sur un volume Web Audio (sur iPhone, le volume
+     d'un élément audio ne se règle pas autrement). Le navigateur n'accorde le son qu'après un geste : chaque toucher réveille le
+     contexte audio et, la première fois, amorce la musique à volume nul. Réglages (musique, effets) gardés sur l'appareil. */
+  const audio = (() => {
+    const AC = window.AudioContext || window.webkitAudioContext, VOLUME = 0.32;
+    let ctx = null, sortie = null, gainM = null, musique = null, voulue = false, amorcee = false, arret = null;
+    const actif = k => local[k] !== false;
+    const veut = () => voulue && actif("musique") && !document.hidden;
+    function contexte() {
+      if (!ctx && AC) try { ctx = new AC(); sortie = ctx.createGain(); sortie.gain.value = 0.55; sortie.connect(ctx.destination); } catch (e) { ctx = null; }
+      return ctx;
+    }
+    function element() {
+      if (!musique) { musique = new Audio("/capitales/duel/musique.mp3"); musique.loop = true; musique.preload = "auto"; musique.volume = VOLUME; }
+      if (ctx && !gainM) try {
+        const src = ctx.createMediaElementSource(musique);
+        gainM = ctx.createGain(); gainM.gain.value = musique.paused ? 0 : VOLUME; musique.volume = 1;
+        src.connect(gainM); gainM.connect(ctx.destination);
+      } catch (e) { gainM = null; }
+      return musique;
+    }
+    function volume(v, duree) {
+      if (gainM) { const t = ctx.currentTime, g = gainM.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + duree); }
+      else if (musique) musique.volume = v;
+    }
+    function lancer() {
+      if (!veut()) return;
+      const m = element(); clearTimeout(arret);
+      if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+      if (!m.paused) { volume(VOLUME, 1.2); return; }
+      if (gainM) gainM.gain.value = 0;
+      m.play().then(() => { amorcee = true; if (veut()) volume(VOLUME, 1.5); else couper(0.2); }).catch(() => {});   // refusé sans geste : réessayé au prochain toucher
+    }
+    function couper(duree) {
+      if (!musique || musique.paused) return;
+      volume(0, duree); clearTimeout(arret);
+      arret = setTimeout(() => { if (musique && !veut()) musique.pause(); }, duree * 1000 + 60);
+    }
+    function geste() {
+      const c = contexte();
+      if (c && c.state === "suspended") c.resume().catch(() => {});
+      if (voulue) { lancer(); return; }
+      const m = element();
+      if (!amorcee && gainM && m.paused) { gainM.gain.value = 0; m.play().then(() => { amorcee = true; if (!voulue) m.pause(); }).catch(() => {}); }
+    }
+    function ton(f, debut, duree, { type = "triangle", vol = 0.3, vers = 0 } = {}) {
+      const t = ctx.currentTime + debut, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t);
+      if (vers) o.frequency.exponentialRampToValueAtTime(vers, t + duree);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + duree);
+      o.connect(g); g.connect(sortie); o.start(t); o.stop(t + duree + 0.03);
+    }
+    // Rafale de sable : un souffle filtré qui descend.
+    function vent(duree) {
+      const n = Math.floor(ctx.sampleRate * duree), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime;
+      src.buffer = b; f.type = "bandpass"; f.Q.value = 0.9;
+      f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(320, t + duree);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.7, t + 0.18); g.gain.exponentialRampToValueAtTime(0.0001, t + duree);
+      src.connect(f); f.connect(g); g.connect(sortie); src.start(t); src.stop(t + duree);
+    }
+    const SONS = {
+      tic: () => ton(660, 0, 0.12, { type: "sine", vol: 0.4 }),
+      depart: () => { ton(880, 0, 0.16, { vol: 0.35 }); ton(1320, 0.08, 0.32, { vol: 0.3 }); },
+      bon: () => { ton(784, 0, 0.12); ton(1175, 0.08, 0.24); },
+      faux: () => ton(220, 0, 0.32, { type: "sawtooth", vol: 0.12, vers: 140 }),
+      autre: () => ton(520, 0, 0.07, { type: "sine", vol: 0.16 }),
+      gagne: () => [523, 659, 784, 1047].forEach((f, k) => ton(f, k * 0.085, 0.26, { vol: 0.28 })),
+      perdu: () => { vent(1.1); ton(392, 0.05, 0.2, { vol: 0.2 }); ton(311, 0.22, 0.4, { vol: 0.18, vers: 262 }); },
+      egal: () => { ton(587, 0, 0.16, { vol: 0.26 }); ton(587, 0.2, 0.24, { vol: 0.26 }); },
+      victoire: () => [523, 659, 784, 1047, 1319].forEach((f, k) => ton(f, k * 0.11, 0.42, { vol: 0.28 })),
+      defaite: () => [440, 392, 349, 262].forEach((f, k) => ton(f, k * 0.17, 0.38, { vol: 0.22 }))
+    };
+    const VIBRATIONS = { tic: 12, depart: 40, bon: 25, faux: [50, 40, 50], gagne: [30, 40, 60], perdu: 140, egal: [20, 60, 20], victoire: [40, 60, 40, 60, 120], defaite: 200 };
+    function jouer(nom) {
+      if (!actif("effets")) return;
+      try { if (ctx && ctx.state === "running" && SONS[nom]) SONS[nom](); } catch (e) { /* rien */ }
+      try { if (VIBRATIONS[nom] && navigator.vibrate) navigator.vibrate(VIBRATIONS[nom]); } catch (e) { /* rien */ }
+    }
+    const majBoutons = () => $$("[data-son]").forEach(b => b.setAttribute("aria-pressed", String(actif(b.dataset.son))));
+    $$("[data-son]").forEach(b => b.addEventListener("click", () => {
+      const k = b.dataset.son;
+      local[k] = !actif(k); ecrireLocal(); majBoutons();
+      if (k === "musique") { if (actif(k)) lancer(); else couper(0.3); }
+      else if (actif(k)) jouer("bon");
+    }));
+    majBoutons();
+    ["pointerdown", "keydown", "touchend"].forEach(t => addEventListener(t, geste, { capture: true, passive: true }));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) couper(0.2); else lancer(); });
+    return {
+      musique(on) { if (on === voulue) return; voulue = on; if (on) lancer(); else couper(1.6); },
+      jouer,
+      prechauffer: () => { element(); }
+    };
+  })();
 
   /* ---------- Pays et choix de réponse (comme capitales.js) ---------- */
   let PAYS = [], PARNOM = new Map();
@@ -205,7 +306,7 @@
     code = c; role = r; salle = null; recu = false; tranches.clear();
     try { sessionStorage.setItem(SESSION, JSON.stringify({ code: c, role: r })); } catch (e) { /* rien */ }
     history.replaceState(null, "", location.pathname + location.search + "#" + c);
-    ecouter(c);
+    ecouter(c); audio.prechauffer();
     clearInterval(battementId); premiers = 3;
     battement(); battementId = setInterval(battement, BATTEMENT);
   }
@@ -250,6 +351,8 @@
 
   function afficher(vue) {
     for (const v of ["accueil", "salon", "partie", "fin"]) $("#dl-" + v).hidden = v !== vue;
+    if (vue !== "partie") ecrans(null);
+    audio.musique(vue === "partie");
     const jeu = vue === "partie" || vue === "fin";
     if (jeu !== document.body.classList.contains("dl-en-jeu")) { document.body.classList.toggle("dl-en-jeu", jeu); window.scrollTo({ top: 0, behavior: "instant" }); }
     eveil(vue !== "accueil");
@@ -321,7 +424,7 @@
   const cleDe = (P, i) => P.id + "-" + i;
   function points() {
     const P = salle.partie, t = { a: 0, b: 0 }, pre = P.id + "-";
-    for (const [k, v] of Object.entries(salle.res || {})) if (k.startsWith(pre) && v && v.g in t) t[v.g]++;
+    for (const [k, v] of Object.entries(salle.res || {})) if (k.startsWith(pre) && v) for (const r of ["a", "b"]) t[r] += Number(v[r]) || 0;
     return t;
   }
   const nomDe = r => r === role ? "Vous" : ((salle.joueurs || {})[r] || {}).nom || "Adversaire";
@@ -340,16 +443,22 @@
     $("#dl-rang").textContent = `${i + 1} / ${P.n}`;
     $("#dl-a-clique").hidden = !clics[autre(role)] || !!res;
     if (!tour || tour.cle !== cle) preparer(cle, i, i === m.i ? m.t0 : 0, q, P.sujet, clics[role]);
+    if (clics[autre(role)] && !tour.autre) { tour.autre = true; if (tour.revele && !res) audio.jouer("autre"); }
     if (res && !tour.fini) conclure(res, q, clics, P.sujet);
   }
 
   function finTour() { if (tour) tour.ids.forEach(clearTimeout); tour = null; }
+  // Un seul écran à la fois par-dessus la question (décompte, manche, intro) ; null : aucun.
+  function ecrans(garde) { for (const e of ["#dl-decompte", "#dl-manche", "#dl-intro"]) $(e).hidden = e !== garde; }
+  // Crans dorés : autant d'allumés que de points en jeu (ou gagnés).
+  const crans = n => $$("#dl-crans i").forEach((x, k) => x.classList.toggle("dl-on", k < n));
+  function monter(sel, n) { const g = $(sel); g.textContent = n ? "+" + n : ""; g.classList.remove("dl-monte"); if (n) { void g.offsetWidth; g.classList.add("dl-monte"); } }
 
   // Nouvelle question : prête mais masquée jusqu'à t0 (les drapeaux sont déjà chargés), puis affichée en même temps sur les deux appareils.
   function preparer(cle, i, t0, q, sujet, dejaClic) {
     finTour();
     const p = parNom(q.p) || { pays: q.p, drapeau: "" };
-    tour = { cle, i, t0, revele: false, debut: 0, clic: dejaClic ? dejaClic.c : null, fini: false, ids: [] };
+    tour = { cle, i, t0, revele: false, debut: 0, clic: dejaClic ? dejaClic.c : null, mesMs: dejaClic ? dejaClic.ms : 0, fini: false, ids: [] };
     $("#dl-consigne").textContent = SUJETS[sujet].consigne;
     $("#dl-question").innerHTML = sujet === "capitale" ? esc(p.pays) : `<img class="cp-drapeau dl-drapeau" src="${esc(p.drapeau)}" alt="Drapeau à reconnaître" width="320" height="240">`;
     $("#dl-choix").innerHTML = q.o.map((c, k) => `<button type="button" class="cp-option" data-k="${k}" disabled><span class="cp-touche" aria-hidden="true">${k + 1}</span><span class="cp-option-nom">${esc(c)}</span></button>`).join("");
@@ -359,17 +468,30 @@
       b.addEventListener("pointerdown", e => { if (e.button === 0) { e.preventDefault(); repondre(k); } });
       b.addEventListener("click", () => repondre(k));
     });
-    $("#dl-verdict").textContent = ""; $("#dl-verdict").className = "dl-verdict"; $("#dl-bonne").innerHTML = "";
-    const barre = $("#dl-barre"); barre.className = "";
+    $("#dl-verdict").textContent = ""; $("#dl-verdict").className = "dl-verdict"; $("#dl-bonne").innerHTML = ""; $("#dl-mise").textContent = "";
+    crans(10); monter("#dl-gain-moi", 0); monter("#dl-gain-lui", 0);
     $(".dl-scene").classList.add("dl-cache");
     // Drapeaux de la partie : tous préchargés dès la première question.
     if (i === 0 && sujet !== "capitale") for (const x of salle.partie.q) { const d = (parNom(x.p) || {}).drapeau; if (d) new Image().src = d; }
-    const voile = $("#dl-voile");
-    const compte = () => { const s = Math.ceil((t0 - maintenant()) / 1000); voile.textContent = i === 0 && s > 0 ? String(s) : ""; };
-    compte();
     const reste = t0 - maintenant();
-    if (reste > 0) { if (i === 0) tour.ids.push(setInterval(compte, 100)); tour.ids.push(setTimeout(reveler, reste)); }
-    else reveler();
+    if (reste <= 0) { reveler(); return; }
+    if (i === 0) {
+      // Décompte dans la rose des vents : 3, 2, 1, « En route ! » (DEPART ms).
+      $("#dl-decompte-sur").textContent = `${SUJETS[sujet].nom} · ${salle.partie.n} questions`;
+      $("#dl-decompte-duel").textContent = `Vous contre ${nomDe(autre(role))}`;
+      ecrans("#dl-decompte");
+      const voile = $("#dl-voile");
+      let vu = "";
+      const compte = () => {
+        const r = t0 - maintenant(), t = r > 2600 ? "3" : r > 1600 ? "2" : r > 600 ? "1" : "En route !";
+        if (t === vu) return;
+        vu = t; voile.textContent = t; voile.classList.toggle("dl-va", t.length > 1);
+        voile.classList.remove("dl-pop"); void voile.offsetWidth; voile.classList.add("dl-pop");
+        audio.jouer(t.length > 1 ? "depart" : "tic");
+      };
+      compte(); tour.ids.push(setInterval(compte, 50));
+    } else if (reste > 150 && $("#dl-intro").hidden) { $("#dl-intro-n").textContent = i + 1; ecrans("#dl-intro"); }
+    tour.ids.push(setTimeout(reveler, reste));
   }
 
   function reveler() {
@@ -377,14 +499,23 @@
     tour.ids.forEach(clearTimeout); tour.ids = [];
     tour.revele = true; tour.debut = performance.now();
     $("#dl-voile").textContent = "";
+    ecrans(null);
     $(".dl-scene").classList.remove("dl-cache");
     $$("#dl-choix .cp-option").forEach(b => { b.disabled = tour.clic !== null; if (Number(b.dataset.k) === tour.clic) b.classList.add("dl-choisi"); });
-    // Barre du temps qui reste (rattrape le retard si la question s'affiche après t0, au retour sur la page).
-    const barre = $("#dl-barre"), retard = Math.max(0, maintenant() - tour.t0);
-    barre.className = ""; void barre.offsetWidth;
-    barre.style.animationDuration = LIMITE + "ms"; barre.style.animationDelay = -Math.min(retard, LIMITE) + "ms";
-    barre.className = "dl-court";
     tour.ids.push(setTimeout(() => { if (tour && !tour.fini && tour.clic === null) $$("#dl-choix .cp-option").forEach(b => { b.disabled = true; }); }, LIMITE));
+    // Points en jeu : un cran s'éteint à chaque seconde, jusqu'au clic.
+    const mise = $("#dl-mise");
+    if (tour.clic !== null) {   // déjà répondu avant un rechargement
+      const v = tour.clic === salle.partie.q[tour.i].b ? valeur(tour.mesMs) : 0;
+      crans(v); mise.textContent = v ? `Vous +${v}` : "Vous · 0";
+      return;
+    }
+    const enJeu = () => {
+      if (!tour || tour.fini || tour.clic !== null) return;
+      const ms = performance.now() - tour.debut, v = valeur(ms), t = ms < LIMITE ? `vaut ${v} pt${pluriel(v)}` : "temps écoulé";
+      if (mise.textContent !== t) { mise.textContent = t; crans(v); }
+    };
+    enJeu(); tour.ids.push(setInterval(enJeu, 100));
   }
 
   function repondre(k) {
@@ -392,9 +523,11 @@
     const ms = Math.round(performance.now() - tour.debut);
     if (ms > LIMITE) return;
     tour.clic = k;
-    const ok = k === salle.partie.q[tour.i].b;
+    const ok = k === salle.partie.q[tour.i].b, v = valeur(ms);
     $$("#dl-choix .cp-option").forEach(b => { b.disabled = true; if (Number(b.dataset.k) === k) b.classList.add(ok ? "cp-bon" : "cp-faux", "dl-choisi"); });
-    $("#dl-verdict").textContent = ok ? `Bonne réponse en ${secondes(ms)}…` : "Raté : plus d'essai pour cette question.";
+    crans(ok ? v : 0); $("#dl-mise").textContent = ok ? `Vous +${v}` : "Vous · 0";
+    audio.jouer(ok ? "bon" : "faux");
+    $("#dl-verdict").textContent = ok ? `Bonne réponse en ${secondes(ms)} : +${v} point${pluriel(v)}` : "Raté : 0 point pour cette question.";
     $("#dl-verdict").className = "dl-verdict " + (ok ? "cp-ok" : "cp-non");
     modifierSalle({ [`clics/${tour.cle}/${role}`]: { c: k, ms } });
   }
@@ -402,39 +535,58 @@
   function conclure(res, q, clics, sujet) {
     if (!tour.revele) reveler();
     tour.fini = true; tour.ids.forEach(clearTimeout); tour.ids = [];
-    $("#dl-barre").classList.add("dl-arret");
     $$("#dl-choix .cp-option").forEach(b => {
       const k = Number(b.dataset.k), qui = ["a", "b"].filter(r => clics[r] && clics[r].c === k);
       b.disabled = true;
       if (k === q.b) b.classList.add("cp-bon"); else if (qui.length) b.classList.add("cp-faux");
       if (qui.length) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend",
-        qui.map(r => ` <span class="dl-qui${r === role ? " dl-qui-moi" : ""}">${esc(nomDe(r))} · ${secondes(clics[r].ms)}</span>`).join(""));
+        qui.map(r => ` <span class="dl-qui${r === role ? " dl-qui-moi" : ""}">${esc(nomDe(r))} · ${k === q.b ? `+${Number(res[r]) || 0} · ` : ""}${secondes(clics[r].ms)}</span>`).join(""));
     });
-    const v = $("#dl-verdict");
-    if (res.g === role) { v.textContent = "Point pour vous !"; v.className = "dl-verdict cp-ok"; }
-    else if (res.g) { v.textContent = `Point pour ${nomDe(res.g)}`; v.className = "dl-verdict cp-non"; }
-    else { v.textContent = "Personne n'a le point"; v.className = "dl-verdict"; }
+    const v = $("#dl-verdict"), moi = Number(res[role]) || 0, lui = Number(res[autre(role)]) || 0;
+    crans(moi); $("#dl-mise").textContent = `Vous +${moi}`;
+    if (moi > lui) { v.textContent = `Manche pour vous : +${moi} contre +${lui}`; v.className = "dl-verdict cp-ok"; }
+    else if (lui > moi) { v.textContent = `Manche pour ${nomDe(autre(role))} : +${lui} contre +${moi}`; v.className = "dl-verdict cp-non"; }
+    else if (moi) { v.textContent = `Égalité : +${moi} chacun`; v.className = "dl-verdict"; }
+    else { v.textContent = "Personne ne marque"; v.className = "dl-verdict"; }
     $("#dl-bonne").innerHTML = reponse(q, sujet);
+    monter("#dl-gain-moi", moi); monter("#dl-gain-lui", lui);
+    ecranManche(res, q, clics, sujet, moi, lui);
+    // L'écran de la manche reste jusqu'à INTRO ms avant la question suivante, que son numéro annonce ; après la dernière, le bilan.
+    const m = salle.manche, n = tour.i + 2;
+    if (m && m.i > tour.i) tour.ids.push(setTimeout(() => { $("#dl-intro-n").textContent = n; ecrans("#dl-intro"); }, Math.max(0, m.t0 - INTRO - maintenant())));
+  }
+
+  // Résultat de la manche, par-dessus la question : sceau de cire (gagnée), rafale de sable (perdue), égalité.
+  function ecranManche(res, q, clics, sujet, moi, lui) {
+    const e = $("#dl-manche"), nl = esc(nomDe(autre(role)));
+    const ligne = r => { const c = clics[r]; return !c ? "pas de réponse" : c.c === q.b ? `+${Number(res[r]) || 0} en ${secondes(c.ms)}` : "mauvaise réponse"; };
+    const lm = `<span>Vous · ${ligne(role)}</span>`, ll = `<span>${nl} · ${ligne(autre(role))}</span>`;
+    let html, genre;
+    if (moi > lui) { genre = "gagne"; html = `<div class="dl-sceau"><span class="dl-etincelles">${"<i></i>".repeat(8)}</span><b>+${moi}</b></div><p class="dl-ecran-titre">Manche gagnée</p><p class="dl-lignes">${lm}${ll}</p>`; }
+    else if (lui > moi) { genre = "perdu"; html = `<span class="dl-rafales">${"<i></i>".repeat(7)}</span><p class="dl-ecran-titre">${nl} passe devant vous</p><p class="dl-lignes">${ll}${lm}</p>`; }
+    else { genre = "egal"; html = `<div class="dl-egal">=</div><p class="dl-ecran-titre">${moi ? "Égalité" : "Personne ne marque"}</p><p class="dl-lignes">${lm}${ll}</p>`; }
+    e.className = "dl-ecran dl-manche dl-" + (genre === "gagne" ? "gagne" : genre === "perdu" ? "perd" : "nul");
+    e.innerHTML = html + `<p class="dl-ecran-bonne">${reponse(q, sujet)}</p>`;
+    ecrans("#dl-manche");
+    audio.jouer(genre);
   }
 
   /* ---------- Arbitrage (hôte seulement) ---------- */
-  const tranches = new Set(), premiereBonne = {};
+  const tranches = new Set();
   function arbitrer() {
     clearTimeout(arbMin);
     if (role !== "a" || !salle || salle.etat !== "jeu" || !salle.partie || !salle.manche) return;
     const P = salle.partie, m = salle.manche, cle = cleDe(P, m.i), q = P.q[m.i];
     if (!q || (salle.res || {})[cle] || tranches.has(cle)) return;
-    const clics = (salle.clics || {})[cle] || {}, t = maintenant();
-    const bons = ["a", "b"].filter(r => clics[r] && clics[r].c === q.b && clics[r].ms <= LIMITE);
-    if (bons.length && !premiereBonne[cle]) premiereBonne[cle] = t;
-    const fin = Math.min(m.t0 + LIMITE + GRACE, premiereBonne[cle] ? premiereBonne[cle] + GRACE : Infinity);
-    if ((clics.a && clics.b) || t >= fin) return trancher(cle, m.i, clics, bons);
+    const clics = (salle.clics || {})[cle] || {}, t = maintenant(), fin = m.t0 + LIMITE + MARGE;
+    if ((clics.a && clics.b) || t >= fin) return trancher(cle, m.i, clics, q);
     arbMin = setTimeout(arbitrer, fin - t + 5);
   }
-  function trancher(cle, i, clics, bons) {
+  function trancher(cle, i, clics, q) {
     tranches.add(cle);
-    const g = bons.sort((x, y) => clics[x].ms - clics[y].ms)[0] || "", P = salle.partie, pause = g ? PAUSE : PAUSE_VIDE;
-    const maj = { ["res/" + cle]: { g } };
+    const pts = r => clics[r] && clics[r].c === q.b ? valeur(clics[r].ms) : 0;
+    const res = { a: pts("a"), b: pts("b") }, P = salle.partie, pause = PAUSE;
+    const maj = { ["res/" + cle]: res };
     if (i + 1 < P.n) maj.manche = { i: i + 1, t0: Math.round(maintenant() + pause) };
     else { maj.etat = "fin"; maj.finT = Math.round(maintenant() + pause); }
     modifierSalle(maj, () => tranches.delete(cle));
@@ -445,20 +597,21 @@
     const P = salle.partie, j = salle.joueurs, pts = points(), moi = pts[role], lui = pts[autre(role)], nl = nomDe(autre(role));
     $("#dl-fin-titre").textContent = moi > lui ? "Victoire !" : moi < lui ? `${nl} gagne` : "Égalité !";
     $("#dl-fin-score").textContent = `${moi} à ${lui}`;
-    // Temps moyen des points gagnés, de chaque côté.
+    // Bonnes réponses et leur temps moyen, de chaque côté.
     const moyennes = ["a", "b"].map(r => {
-      const t = P.q.map((x, i) => ((salle.res || {})[cleDe(P, i)] || {}).g === r ? (((salle.clics || {})[cleDe(P, i)] || {})[r] || {}).ms : null).filter(x => x != null);
-      return t.length ? `${nomDe(r)} : ${secondes(t.reduce((a, b) => a + b, 0) / t.length)} en moyenne` : "";
+      const t = P.q.map((x, i) => { const c = ((salle.clics || {})[cleDe(P, i)] || {})[r]; return c && c.c === x.b && c.ms < LIMITE ? c.ms : null; }).filter(x => x != null);
+      return t.length ? `${nomDe(r)} : ${t.length} bonne${pluriel(t.length)} réponse${pluriel(t.length)}, ${secondes(t.reduce((a, b) => a + b, 0) / t.length)} en moyenne` : "";
     }).filter(Boolean);
     $("#dl-fin-temps").textContent = `${SUJETS[P.sujet].nom} · ${P.n} questions` + (moyennes.length ? ` · ${moyennes.join(" · ")}` : "");
     $("#dl-recap").innerHTML = `<ul>${P.q.map((x, i) => {
-      const p = parNom(x.p) || { pays: x.p, capitales: [x.o[x.b]] }, g = ((salle.res || {})[cleDe(P, i)] || {}).g;
-      return `<li><span>${drap(p)} ${esc(p.pays)}</span><b>${esc(P.sujet === "drapeau" ? p.capitales[0] : p.capitales.join(", "))}</b><span class="dl-gagnant${g === role ? " dl-moi-gagne" : ""}">${g ? esc(nomDe(g)) : "—"}</span></li>`;
+      const p = parNom(x.p) || { pays: x.p, capitales: [x.o[x.b]] }, r = (salle.res || {})[cleDe(P, i)] || {};
+      const pm = Number(r[role]) || 0, pl = Number(r[autre(role)]) || 0;
+      return `<li><span>${drap(p)} ${esc(p.pays)}</span><b>${esc(P.sujet === "drapeau" ? p.capitales[0] : p.capitales.join(", "))}</b><span class="dl-gagnant${pm > pl ? " dl-moi-gagne" : ""}" title="Vous : ${pm} · ${esc(nl)} : ${pl}">${pm} – ${pl}</span></li>`;
     }).join("")}</ul>`;
     $("#dl-fin-hote").hidden = role !== "a";
     $("#dl-revanche").disabled = !enLigneJ(j.b);
     $("#dl-fin-invite").textContent = role === "a" ? (enLigneJ(j.b) ? "" : `${nl} est hors ligne.`) : `${j.a.nom} peut lancer la revanche…`;
-    if (vueFin !== code + P.id) { vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); }
+    if (vueFin !== code + P.id) { vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(moi > lui ? "victoire" : moi < lui ? "defaite" : "egal"); }
   }
 
   /* ---------- Clavier : 1 à 4 ---------- */

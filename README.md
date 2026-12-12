@@ -107,8 +107,9 @@ Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil
 `/capitales/duel/` : deux appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
 capitales), en choix multiples, sur 10, 20 ou 30 questions. Un appareil crée la partie et reçoit un code de 4 lettres
 (lien `/capitales/duel/#CODE`) ; l'autre le rejoint. Chaque question s'affiche au même moment sur les deux, un seul
-essai par joueur, et le point va à la bonne réponse la plus rapide, mesurée sur chaque appareil depuis l'affichage
-(un réseau lent ne désavantage pas). Détails dans l'en-tête de `capitales/duel/duel.js`.
+essai par joueur, et chacun marque selon sa vitesse : une bonne réponse vaut 10 points en moins d'une seconde, 9 en
+moins de 2 s, et ainsi de suite jusqu'à 1 point en moins de 10 s (une mauvaise, 0). Le temps est mesuré sur chaque
+appareil depuis l'affichage (un réseau lent ne désavantage pas). Détails dans l'en-tête de `capitales/duel/duel.js`.
 
 Les deux appareils passent par une base Firebase Realtime Database (Google, offre gratuite), sans aucun script de
 Google : la page lui parle par son API REST et son flux en direct (EventSource). Y transitent le code, les noms entrés,
