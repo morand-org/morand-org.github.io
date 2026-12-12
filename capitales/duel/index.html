@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Duel des capitales | Morand</title>
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/crds/crds.css">
+<link rel="stylesheet" href="/locomoteur/locomoteur.css">
+<link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
+<link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/duel/duel.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/duel/duel.js" defer></script>
+</head>
+<body>
+<header class="cr-tete">
+  <a class="cr-marque" href="/">Morand</a>
+  <nav class="cr-onglets" aria-label="Outils Morand">
+    <a href="/wealth/">Wealth</a>
+    <a href="/guides/">Guide</a>
+    <a href="/map/">Map</a>
+    <a href="/crds/">CRDS</a>
+    <a href="/codes/">Codes</a>
+    <a href="/locomoteur/">MSK</a>
+  </nav>
+</header>
+<main class="ml-page cp-page dl-page">
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/capitales/">Capitales</a><span aria-hidden="true">›</span><span>Duel</span></nav>
+  <p class="dl-reseau" id="dl-reseau" role="status" hidden></p>
+
+  <!-- Accueil : nom, créer ou rejoindre -->
+  <section class="ml-jeu dl-accueil" id="dl-accueil" aria-labelledby="dl-accueil-titre">
+    <h1 class="ml-titre" id="dl-accueil-titre">Duel</h1>
+    <p class="dl-sous">Deux appareils, les mêmes questions au même moment : le premier qui touche la bonne réponse gagne le point. Un seul essai par question.</p>
+    <p class="ml-message" id="dl-config" role="status" hidden>Le duel n'est pas encore relié à sa base Firebase (capitales/duel/config.js).</p>
+    <form class="dl-form" id="dl-form-nom" autocomplete="off">
+      <label class="dl-etiquette" for="dl-nom">Votre nom</label>
+      <input class="dl-champ" id="dl-nom" type="text" maxlength="16" placeholder="Prénom" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+    </form>
+    <div class="dl-entrees">
+      <div class="cp-mode dl-bloc">
+        <p class="cp-mode-tag">Nouvelle partie</p>
+        <p class="cp-mode-desc">Vous choisissez le quiz et le nombre de questions ; l'autre appareil entre le code.</p>
+        <p><button type="button" class="lo-bouton" id="dl-creer">Créer une partie</button></p>
+      </div>
+      <form class="cp-mode dl-bloc" id="dl-form-code" autocomplete="off">
+        <p class="cp-mode-tag">Rejoindre</p>
+        <label class="cache" for="dl-code">Code de la partie</label>
+        <input class="dl-champ dl-champ-code" id="dl-code" type="text" maxlength="4" placeholder="CODE" autocapitalize="characters" spellcheck="false" enterkeyhint="go" inputmode="text">
+        <p><button type="submit" class="lo-bouton" id="dl-rejoindre">Rejoindre</button></p>
+      </form>
+    </div>
+    <p class="ml-message dl-erreur" id="dl-erreur" role="alert"></p>
+  </section>
+
+  <!-- Salon : code, joueurs, réglages -->
+  <section class="ml-jeu dl-salon" id="dl-salon" hidden aria-labelledby="dl-salon-titre">
+    <h2 class="ml-titre" id="dl-salon-titre">Partie <span class="dl-code-grand" id="dl-code-affiche"></span></h2>
+    <p class="dl-partager"><button type="button" class="ml-btn-sec" id="dl-partager">Partager le lien</button> <span class="dl-copie" id="dl-copie" role="status"></span></p>
+    <ul class="dl-joueurs" id="dl-joueurs"></ul>
+    <div class="dl-reglages">
+      <fieldset class="cp-segment" id="dl-sujet">
+        <legend>Quiz</legend>
+        <label><input type="radio" name="dl-sujet" value="capitale"><span>Capitales</span></label>
+        <label><input type="radio" name="dl-sujet" value="drapeau"><span>Drapeaux</span></label>
+        <label><input type="radio" name="dl-sujet" value="drapcap"><span>Drapeaux et capitales</span></label>
+      </fieldset>
+      <fieldset class="cp-segment" id="dl-nombre">
+        <legend>Questions</legend>
+        <label><input type="radio" name="dl-n" value="10"><span>10</span></label>
+        <label><input type="radio" name="dl-n" value="20"><span>20</span></label>
+        <label><input type="radio" name="dl-n" value="30"><span>30</span></label>
+      </fieldset>
+    </div>
+    <p class="dl-attente" id="dl-attente" role="status"></p>
+    <p class="ml-actions"><button type="button" class="lo-bouton" id="dl-commencer" disabled>Commencer</button><button type="button" class="ml-btn-sec" id="dl-quitter-salon">Quitter</button></p>
+  </section>
+
+  <!-- Partie -->
+  <section class="ml-jeu dl-partie" id="dl-partie" hidden aria-labelledby="dl-question">
+    <div class="dl-tableau" aria-live="off">
+      <p class="dl-camp dl-moi"><span class="dl-nom" id="dl-nom-moi">Vous</span><b class="dl-points" id="dl-pts-moi">0</b></p>
+      <p class="dl-rang" id="dl-rang"></p>
+      <p class="dl-camp dl-lui"><b class="dl-points" id="dl-pts-lui">0</b><span class="dl-nom" id="dl-nom-lui"></span><span class="dl-a-clique" id="dl-a-clique" hidden>a répondu</span></p>
+    </div>
+    <div class="dl-temps" aria-hidden="true"><span id="dl-barre"></span></div>
+    <div class="dl-scene">
+      <p class="cp-question" id="dl-consigne"></p>
+      <h2 class="ml-titre cp-pays dl-question" id="dl-question" tabindex="-1"></h2>
+      <div class="cp-choix dl-choix" id="dl-choix" role="group" aria-label="Choix de réponse"></div>
+      <p class="dl-voile" id="dl-voile" aria-live="assertive"></p>
+    </div>
+    <p class="dl-verdict" id="dl-verdict" aria-live="polite"></p>
+    <p class="dl-bonne" id="dl-bonne"></p>
+    <p class="cp-bas"><button type="button" class="ml-btn-sec" id="dl-arreter">Quitter la partie</button></p>
+  </section>
+
+  <!-- Fin -->
+  <section class="ml-jeu cp-fin dl-fin" id="dl-fin" hidden aria-labelledby="dl-fin-titre">
+    <h2 class="ml-verdict" id="dl-fin-titre" tabindex="-1"></h2>
+    <p class="ml-reponse" id="dl-fin-score"></p>
+    <p class="dl-fin-temps" id="dl-fin-temps"></p>
+    <div class="cp-erreurs dl-recap" id="dl-recap"></div>
+    <p class="ml-actions" id="dl-fin-hote"><button type="button" class="lo-bouton" id="dl-revanche">Revanche</button><button type="button" class="ml-btn-sec" id="dl-reglages">Changer le quiz</button></p>
+    <p class="dl-attente" id="dl-fin-invite"></p>
+    <p class="cp-bas"><button type="button" class="ml-btn-sec" id="dl-quitter-fin">Quitter</button></p>
+  </section>
+
+  <details class="cr-sources">
+    <summary><h2>À propos</h2></summary>
+    <p class="cr-petit">Les deux appareils passent par une base Firebase (Google) : le code de la partie, les noms entrés, les questions et les réponses touchées y transitent. Une partie de plus d'un jour est effacée quand une nouvelle est créée.</p>
+    <p class="cr-petit">Le point va à celui qui a touché la bonne réponse le plus vite, compté sur son propre appareil à partir du moment où la question s'y affiche : un réseau plus lent ne désavantage pas. Chaque question dure au plus 10 secondes.</p>
+  </details>
+</main>
+<footer class="cr-pied"><a href="/confidentialite/">Confidentialité</a><span>MMXXVI</span></footer>
+</body>
+</html>

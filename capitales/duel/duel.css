@@ -1,0 +1,78 @@
+/* Morand, duel des capitales (page cachée). Chargé après capitales.css : reprend ses choix (.cp-option), ses segments et sa fin de partie. */
+
+/* Accueil */
+.dl-sous { max-width: 520px; margin: 0 auto 14px; text-align: center; font: 400 0.95rem/1.45 var(--sans); color: var(--encre-2); }
+.dl-form { display: grid; justify-items: center; gap: 6px; margin: 0 0 14px; }
+.dl-etiquette { font: 600 0.84rem var(--sans); color: var(--discret); }
+.dl-champ { box-sizing: border-box; width: min(260px, 100%); min-height: 44px; padding: 8px 12px; border: 1px solid var(--filet); border-radius: 10px;
+  background: var(--papier); color: var(--encre); font: 500 1.05rem var(--sans); text-align: center; }
+.dl-champ:focus { outline: 2px solid var(--or); outline-offset: 1px; }
+.dl-champ-code { width: 170px; font: 700 1.4rem var(--mono, var(--sans)); letter-spacing: 0.3em; text-transform: uppercase; }
+.dl-champ-code::placeholder { letter-spacing: 0.2em; font-weight: 500; }
+.dl-entrees { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dl-bloc { justify-items: center; gap: 8px; text-align: center; cursor: default; }
+.dl-bloc p { margin: 0; }
+.dl-erreur { min-height: 1.2em; }
+.lo-bouton:disabled { opacity: 0.5; cursor: default; }
+
+/* Salon */
+.dl-code-grand { font: 700 1em var(--mono, var(--sans)); letter-spacing: 0.15em; color: var(--or-texte); }
+.dl-partager { margin: 0 0 12px; text-align: center; }
+.dl-copie { font: 500 0.8rem var(--sans); color: var(--discret); word-break: break-all; }
+.dl-joueurs { max-width: 360px; margin: 0 auto 14px; padding: 0; list-style: none; }
+.dl-joueurs li { display: flex; align-items: center; gap: 8px; padding: 10px 4px; border-bottom: 1px solid var(--filet); font: 500 1rem var(--sans); }
+.dl-joueurs small { font-weight: 400; color: var(--discret); }
+.dl-vide { font-style: italic; color: var(--discret); }
+.dl-pastille { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--filet); }
+.dl-pastille.dl-la { background: var(--ok); }
+.dl-reglages { display: grid; justify-items: center; gap: 10px; margin: 0 0 12px; }
+.dl-reglages .cp-segment { flex-wrap: wrap; justify-content: center; border-radius: 20px; }
+.cp-segment input:disabled { cursor: default; }
+.cp-segment input:disabled:not(:checked) + span { opacity: 0.55; }
+.dl-attente { min-height: 1.2em; margin: 8px 0 0; text-align: center; font: 500 0.9rem/1.4 var(--sans); color: var(--discret); }
+
+/* Partie : tout tient sur un écran de téléphone (l'en-tête du site s'efface). */
+.dl-en-jeu .cr-tete, .dl-en-jeu .ml-fil, .dl-en-jeu .cr-sources, .dl-en-jeu .cr-pied { display: none; }
+.dl-en-jeu .dl-partie, .dl-en-jeu .dl-fin { margin-top: 10px; }
+.dl-partie { padding-top: 12px; padding-bottom: 12px; }
+.dl-reseau { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--alerte); border-radius: 10px; background: var(--alerte-fond); color: var(--alerte); text-align: center; font: 600 0.86rem var(--sans); }
+.dl-tableau { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin: 0 0 4px; padding-bottom: 14px; }
+.dl-camp { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; margin: 0; font: 600 0.9rem/1.2 var(--sans); }
+.dl-lui { justify-content: flex-end; text-align: right; }
+.dl-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-points { min-width: 1.1em; font: 400 2rem/1 var(--serif); color: var(--or-texte); text-align: center; }
+.dl-rang { margin: 0; font: 600 0.8rem var(--sans); color: var(--discret); white-space: nowrap; }
+/* « A répondu » : sous le nom de l'adversaire, dans une place réservée (rien ne bouge sous le doigt pendant la course). */
+.dl-a-clique { position: absolute; right: 0; bottom: 0; font: 600 0.68rem/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--or-texte); }
+.dl-temps { height: 4px; margin: 0 0 6px; overflow: hidden; border-radius: 2px; background: var(--filet); }
+.dl-temps span { display: block; height: 100%; background: var(--or); transform: scaleX(0); transform-origin: left; }
+.dl-temps span.dl-court { animation: dl-temps 10s linear forwards; }
+.dl-temps span.dl-arret { animation-play-state: paused; }
+@keyframes dl-temps { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.dl-scene { position: relative; }
+.dl-scene.dl-cache > :not(.dl-voile) { visibility: hidden; }
+.dl-voile { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 400 5rem/1 var(--serif); color: var(--or-texte); pointer-events: none; }
+.dl-scene:not(.dl-cache) .dl-voile { display: none; }
+.dl-question { margin-top: 2px; margin-bottom: 12px; }
+.dl-drapeau { width: auto; max-width: min(280px, 70vw); height: min(190px, 22vh); object-fit: contain; }
+.dl-choix .cp-option { -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.dl-choix .cp-option:disabled { color: var(--encre); }
+.cp-option.dl-choisi { box-shadow: 0 0 0 2px var(--or) inset; }
+.dl-qui { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--filet); font: 600 0.7rem/1.5 var(--sans); color: var(--encre-2); white-space: nowrap; }
+.dl-qui-moi { background: var(--or); color: #17160f; }
+.dl-verdict { min-height: 1.25em; margin: 10px 0 0; text-align: center; font: 400 1.3rem/1.2 var(--serif); }
+.dl-bonne { min-height: 1.3em; margin: 2px 0 0; text-align: center; font: 500 0.92rem/1.4 var(--sans); color: var(--encre-2); }
+.dl-bonne b { color: var(--or-texte); }
+.dl-partie .cp-bas { margin-top: 10px; }
+
+/* Fin */
+.dl-fin-temps { margin: 4px 0 0; font: 500 0.86rem/1.4 var(--sans); color: var(--discret); }
+.dl-recap li > span:first-child { flex: 1; min-width: 0; }
+.dl-recap .dl-gagnant { flex: none; min-width: 4.5em; text-align: right; font: 600 0.78rem var(--sans); color: var(--discret); }
+.dl-recap .dl-gagnant.dl-moi-gagne { color: var(--ok); }
+
+@media (max-width: 560px) {
+  .dl-entrees { grid-template-columns: 1fr; }
+  .dl-choix .cp-option { min-height: 50px; padding: 8px 12px; }
+  .dl-voile { font-size: 4rem; }
+}
