@@ -573,7 +573,8 @@
   });
 
   /* ---------- Défi du jour ----------
-     10 questions par jour, les mêmes pour tous (date de l'Est) : capitales, drapeaux et capitales d'après le drapeau, mélangés,
+     10 questions par jour, les mêmes pour tous (date de l'Est) : capitales, drapeaux, capitales d'après le drapeau et, depuis le
+     14 décembre 2026, deux silhouettes, mélangés,
      des pays les plus peuplés (les plus connus) aux moins peuplés ; choix multiples, sans indice ; un seul essai (quitter, ou
      recharger la page, termine le défi). Le temps compté est le temps de réflexion (de la question à la réponse). Résultat gardé
      ici (« morand-defi-v1 ») ; classement du jour avec un compte (épreuve « defi-AAAAMMJJ » : bonnes réponses × 100 000 −
@@ -591,18 +592,21 @@
   function questionsDuJour(date) {
     const r = graine(`defi|${date}`), avant = hasard; hasard = r;
     const ordre = PAYS.slice().sort((a, b) => ((b.infos || {}).population || 0) - ((a.infos || {}).population || 0) || a.pays.localeCompare(b.pays, "fr"));
-    const sujets = melanger(["capitale", "capitale", "capitale", "capitale", "drapeau", "drapeau", "drapeau", "drapcap", "drapcap", "drapcap"]);
+    const sujets = melanger(avecSilhouettes(date) ? ["capitale", "capitale", "capitale", "drapeau", "drapeau", "drapeau", "drapcap", "drapcap", "silhouette", "silhouette"]
+      : ["capitale", "capitale", "capitale", "capitale", "drapeau", "drapeau", "drapeau", "drapcap", "drapcap", "drapcap"]);
     // Rangs de population où l'on pioche, question par question : de plus en plus difficile.
     const paliers = [[0, 40], [0, 50], [0, 60], [20, 80], [30, 100], [40, 120], [60, 140], [80, 160], [100, 195], [120, 195]];
     const pris = new Set(), q = [];
     paliers.forEach(([a, b], i) => {
-      const n = Math.min(b, ordre.length); let p, k = 0;
-      do p = ordre[a + Math.floor(r() * (n - a))]; while (pris.has(p.pays) && ++k < 50);
-      pris.add(p.pays); q.push({ p, sujet: sujets[i] });
+      const n = Math.min(b, ordre.length), s = sujets[i]; let p, k = 0;
+      do p = ordre[a + Math.floor(r() * (n - a))]; while ((pris.has(p.pays) || (s === "silhouette" && !p.forme)) && ++k < 50);
+      pris.add(p.pays); q.push({ p, sujet: s === "silhouette" && !p.forme ? "drapeau" : s });   // (un pays sans silhouette : son drapeau)
     });
     hasard = avant;
     return q;
   }
+  // Les silhouettes (chargées avant le tirage) entrent au défi le 14 décembre 2026 : un défi déjà commencé la veille ne change pas.
+  const avecSilhouettes = date => date >= "20261214";
   function lireDefis() { try { return JSON.parse(localStorage.getItem(CLE_DEFI)) || {}; } catch (e) { return {}; } }
   function garderDefi(date, v) {
     const d = lireDefis(); d[date] = Object.assign(d[date] || {}, v);
@@ -631,9 +635,14 @@
   function demarrerDefi() {
     const date = dateEst();
     if (lireDefis()[date]) return resultatDefi();
-    const questions = questionsDuJour(date);
-    garderDefi(date, { reps: [], sec: 0, fini: false });
-    demarrer("defi", 0, questions[0].sujet, { reponse: "choix", continent: "" }, { date, questions });
+    const go = () => {
+      if (lireDefis()[date]) return resultatDefi();
+      const questions = questionsDuJour(date);
+      garderDefi(date, { reps: [], sec: 0, fini: false });
+      demarrer("defi", 0, questions[0].sujet, { reponse: "choix", continent: "" }, { date, questions });
+    };
+    if (!avecSilhouettes(date)) return go();
+    chargerFormes().then(go, () => { $("#cp-reglage-message").textContent = "Le défi n'a pas pu être chargé. Réessayez."; });
   }
   // Résultat d'un défi déjà joué (depuis l'accueil).
   function resultatDefi() {

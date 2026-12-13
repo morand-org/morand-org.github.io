@@ -957,7 +957,7 @@ async function capitales(nav) {
 
 /* Défi du jour : 10 questions (capitales, drapeaux, capitales d'après le drapeau), les mêmes pour tous le même jour, un seul essai. */
 async function defi(nav) {
-  const horloge = "2026-12-20T15:00:00-05:00", PAYS = JSON.parse(lire("capitales/pays.json")), vus = [];
+  const horloge = "2026-12-20T15:00:00-05:00", PAYS = JSON.parse(lire("capitales/pays.json")), FORMES = JSON.parse(lire("capitales/silhouettes.json")).pays, vus = [];
   for (const largeur of [390, 1280]) {
     const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur, horloge, sombre: largeur > 600 });
     const avant = { bouton: await p.textContent("#cp-defi-go") };
@@ -968,8 +968,9 @@ async function defi(nav) {
     for (let k = 0; k < 10; k++) {
       const e = await p.evaluate(() => ({ etat: document.querySelector("#cp-etat").textContent, q: document.querySelector("#cp-question").textContent, nom: document.querySelector("#cp-pays").textContent,
         drapeau: (document.querySelector("#cp-pays img.cp-drapeau") || {}).src || "", options: [...document.querySelectorAll("#cp-choix .cp-option")].map(b => b.dataset.c),
+        forme: (document.querySelector("#cp-pays .cp-silhouette path") || { getAttribute: () => "" }).getAttribute("d"),
         indices: getComputedStyle(document.querySelector(".cp-indices-btns")).display }));
-      const pays = e.drapeau ? PAYS.find(x => e.drapeau.endsWith(x.drapeau)) : PAYS.find(x => x.pays === e.nom);
+      const pays = e.drapeau ? PAYS.find(x => e.drapeau.endsWith(x.drapeau)) : e.forme ? PAYS.find(x => FORMES[x.pays] && FORMES[x.pays].d === e.forme) : PAYS.find(x => x.pays === e.nom);
       const bonne = !pays ? "" : e.q === "Quel est ce pays ?" ? pays.pays : pays.capitales[0];
       const choix = k === 3 || k === 7 ? e.options.find(c => c !== bonne) : bonne;   // deux erreurs voulues
       await p.click(`#cp-choix .cp-option[data-c="${choix}"]`); await p.waitForTimeout(80);
@@ -993,9 +994,9 @@ async function defi(nav) {
     vus.push({ largeur, avant, qs, fin, erreurs });
     await ctx.close();
   }
-  const [a, b] = vus, sujets = new Set(a.qs.map(q => q.q + (q.drapeau ? " (drapeau)" : "")));
-  verifier("Défi du jour : un écran d'accueil sans réglages, puis 10 questions de trois sortes (capitale, drapeau, capitale d'après le drapeau), sans indice, la bonne réponse parmi 4 choix",
-    a.avant.bouton === "Jouer" && a.avant.intro.titre === "Défi du jour" && a.avant.intro.lignes && sujets.size === 3
+  const [a, b] = vus, sujets = new Set(a.qs.map(q => q.q + (q.drapeau ? " (drapeau)" : q.forme ? " (silhouette)" : "")));
+  verifier("Défi du jour : un écran d'accueil sans réglages, puis 10 questions de quatre sortes (capitale, drapeau, capitale d'après le drapeau, deux silhouettes), sans indice, la bonne réponse parmi 4 choix",
+    a.avant.bouton === "Jouer" && a.avant.intro.titre === "Défi du jour" && a.avant.intro.lignes && sujets.size === 4 && a.qs.filter(q => q.forme).length === 2
     && a.qs.every((q, k) => q.pays && q.options.length === 4 && new Set(q.options).size === 4 && q.options.includes(q.bonne) && q.indices === "none" && q.etat === `Défi du jour · question ${k + 1} sur 10`)
     && a.qs[8].suite === "Question suivante" && a.qs[9].suite === "Voir le résultat", { avant: a.avant, sujets: [...sujets], qs: a.qs });
   verifier("Défi du jour : les mêmes questions et les mêmes choix, dans le même ordre, sur un autre appareil le même jour",
