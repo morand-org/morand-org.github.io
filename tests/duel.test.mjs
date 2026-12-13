@@ -25,6 +25,10 @@ const BASE_EMU = `http://127.0.0.1:${PORT_EMU}`, NS = "?ns=demo-duel";
 for (let k = 0; k < 60; k++) { try { if ((await fetch(`${BASE_EMU}/.json${NS}`)).status) break; } catch (e) { /* pas encore prêt */ } await new Promise(r => setTimeout(r, 250)); }
 await fetch(`${BASE_EMU}/.settings/rules.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: fs.readFileSync(path.join(RACINE, "capitales/duel/regles.json")) });
 const lireBase = async chemin => (await fetch(`${BASE_EMU}/${chemin}.json${NS}`, { headers: { Authorization: "Bearer owner" } })).json();
+// Classement des duels : 6 joueurs, dont un portrait inconnu et un pseudo piégé (écrits directement, sans les règles).
+const TOP = { u1: ["Mira", 7, "explorateur"], u2: ["Zoé", 5, "aviatrice"], u3: ["Hugo", 5, "guide"], u4: ["Lina", 3, "etudiante"], u5: ["<b>Tom</b>", 2, "../../x"], u6: ["Paul", 1, "erudit"] };
+await fetch(`${BASE_EMU}/classement/duel-victoires.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" },
+  body: JSON.stringify(Object.fromEntries(Object.entries(TOP).map(([u, [p, s, a]], k) => [u, { p, s, a, t: 1000 + k }]))) });
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".mp3": "audio/mpeg" };
 const serveur = http.createServer((req, res) => {
@@ -67,6 +71,14 @@ try {
   const A = await joueur(nav), a = A.p;
   await a.fill("#dl-nom", "Alice");
   // Portraits : les 14 du compte, aucun choisi sur un nouvel appareil ; le choix est gardé sur l'appareil.
+  await a.waitForSelector("#dl-top-accueil:not([hidden])", { timeout: 10000 });
+  const top0 = await a.evaluate(() => { const e = document.querySelector("#dl-top-accueil"); return { lignes: [...e.querySelectorAll(".dl-top-ligne")].map(l => [l.querySelector(".mc-rang").textContent,
+    l.querySelector(".dl-top-nom").textContent, l.querySelector(".dl-top-score").textContent, (l.querySelector("img.mc-avatar") || { getAttribute: () => "boussole" }).getAttribute("src")]),
+    boussole: !!e.querySelector(".dl-top-ligne:nth-child(5) .mc-sans"), lien: !!e.querySelector("a[href='/capitales/classement/#duel-victoires']"), connexion: /Se connecter pour y entrer/.test(e.textContent), pirate: !!e.querySelector("b") }; });
+  verifier("Duel, accueil : les 5 meilleurs duellistes avec leur portrait, ex æquo compris", top0.lignes.length === 5 && top0.lignes.map(l => l[0]).join() === "1,2,2,4,5"
+    && top0.lignes[0][1] === "Mira" && top0.lignes[0][2] === "7 victoires" && /explorateur/.test(top0.lignes[0][3]) && /aviatrice/.test(top0.lignes[1][3]) && /etudiante/.test(top0.lignes[3][3]), top0);
+  verifier("Duel, accueil : portrait inconnu en boussole et pseudo affiché tel quel", top0.boussole && top0.lignes[4][1] === "<b>Tom</b>" && !top0.pirate, top0.lignes[4]);
+  verifier("Duel, accueil : lien vers le classement complet et invitation à se connecter", top0.lien && top0.connexion, top0);
   const choix0 = await a.evaluate(() => ({ visible: !document.querySelector("#dl-choix-portrait").hidden, n: document.querySelectorAll("#dl-portraits input[name=dl-av]").length,
     coches: document.querySelectorAll("#dl-portraits input:checked").length, noms: [...document.querySelectorAll("#dl-portraits img")].every(i => i.alt && i.complete && i.naturalWidth > 0) }));
   verifier("Duel, accueil : 14 portraits au choix sous « Votre nom », aucun choisi d'avance sans compte", choix0.visible && choix0.n === 14 && choix0.coches === 0 && choix0.noms, choix0);
@@ -199,6 +211,8 @@ try {
   verifier("Duel, fin : titre, score en points et récapitulatif des 10 questions", finA.score === `${attendu.a} à ${attendu.b}` && finB.score === `${attendu.b} à ${attendu.a}` && finA.lignes === 10
     && finA.titre === titres[0] && finB.titre === titres[1], { finA, finB, attendu });
   verifier("Duel, fin : seul l'hôte lance la revanche", finA.hote && !finB.hote, { finA, finB });
+  await Promise.all([a, b].map(p => p.waitForSelector("#dl-top-fin:not([hidden])", { timeout: 10000 })));
+  verifier("Duel, fin : les meilleurs duellistes sous le récapitulatif", (await Promise.all([a, b].map(p => p.locator("#dl-top-fin .dl-top-ligne img.mc-avatar").count()))).every(n => n === 4));
   const finPortraits = await Promise.all([a, b].map(p => p.evaluate(() => [...document.querySelectorAll("#dl-fin-portraits img")].map(i => i.getAttribute("src")))));
   const vainqueurs = attendu.a > attendu.b ? ["aviatrice"] : attendu.a < attendu.b ? ["navigateur"] : ["aviatrice", "navigateur"];
   verifier("Duel, fin : le portrait du vainqueur en grand (les deux en cas d'égalité)", finPortraits.every((l, k) => l.length === vainqueurs.length
@@ -244,7 +258,10 @@ try {
 
   // Ménage : une partie de plus d'un jour est effacée quand on en crée une.
   await fetch(`${BASE_EMU}/duels/QWER.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: JSON.stringify({ cree: Date.now() - 2 * 864e5, etat: "salon", joueurs: { a: { id: "x", nom: "Vieux", la: false } } }) });
+  await fetch(`${BASE_EMU}/classement.json${NS}`, { method: "DELETE", headers: { Authorization: "Bearer owner" } });
   const E = await joueur(nav);
+  await E.p.waitForSelector("#dl-top-accueil:not([hidden])", { timeout: 10000 });
+  verifier("Duel, accueil : classement des duels vide", /Personne encore/.test(await E.p.textContent("#dl-top-accueil")));
   await E.p.click("#dl-creer"); await E.p.waitForSelector("#dl-salon:not([hidden])"); await attendre(500);
   verifier("Duel : les parties de plus d'un jour sont effacées", (await lireBase("duels/QWER")) === null);
   await E.ctx.close();

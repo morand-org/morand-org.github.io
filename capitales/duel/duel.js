@@ -197,6 +197,31 @@
       if (!profil) { local.av = monPortrait; ecrireLocal(); }
     });
   }
+  /* ---------- Meilleurs duellistes : les 5 premiers du classement des duels (victoires), avec leur portrait ----------
+     Lu sans compte ; un joueur connecté se voit surligné, ou son rang s'il est plus loin. Sur l'accueil et à l'écran de fin. */
+  const TOP = "duel-victoires";
+  async function afficherTop(sel) {
+    const el = $(sel); if (!MC || !MC.disponible) return;
+    const n = String(Math.random()); el.dataset.n = n;
+    let liste, vous = "";
+    try { liste = await MC.lireClassement(TOP, 5); } catch (e) { return; }
+    const s = MC.session(), moi = s && s.uid, mien = s && s.profil && s.profil.scores && s.profil.scores[TOP];
+    if (mien > 0 && !s.banni && !liste.some(x => x.uid === moi)) {
+      try { const x = await MC.rang(TOP, mien); vous = `<p class="dl-top-vous">Vous : ${x.rang}<sup>e</sup> sur ${x.total} · ${esc(MC.unite(TOP, mien))}</p>`; } catch (e) { /* sans rang */ }
+    }
+    if (el.dataset.n !== n) return;
+    const lignes = liste.length ? liste.map(x => {
+      const rang = 1 + liste.filter(y => y.s > x.s).length, cMoi = x.uid === moi;
+      return `<li class="dl-top-ligne mc-r${rang}${cMoi ? " dl-top-moi" : ""}"><span class="mc-rang">${rang}</span>${MC.avatar(x.a, "petit")}`
+        + `<span class="dl-top-nom">${esc(x.p || "?")}${cMoi ? " <small>(vous)</small>" : ""}</span><span class="dl-top-score">${esc(MC.unite(TOP, x.s))}</span></li>`;
+    }).join("") : `<li class="dl-top-vide">Personne encore : le premier duel gagné par un joueur connecté ouvrira le classement.</li>`;
+    const entrer = s && s.profil ? "" : ` · <a href="/capitales/compte/">${s ? "Choisir un pseudo pour y entrer" : "Se connecter pour y entrer"}</a>`;
+    el.innerHTML = `<p class="cp-mode-tag">Meilleurs duellistes</p><ol class="dl-top-liste">${lignes}</ol>${vous}`
+      + `<p class="dl-top-bas"><a href="/capitales/classement/#${TOP}">Classement complet</a>${entrer}</p>`;
+    el.hidden = false;
+  }
+  afficherTop("#dl-top-accueil");
+
   // Portrait d'un joueur dans un emplacement : remplacé seulement s'il change (pas de clignotement à chaque mise à jour).
   const poserPortrait = (sel, a, taille) => { const e = $(sel), k = valide(a) ? a : ""; if (e.dataset.av === k) return; e.dataset.av = k; e.innerHTML = av(k, taille); };
   const nomOu = defaut => { const n = champNom.value.trim().replace(/\s+/g, " ").slice(0, 16); local.nom = n; ecrireLocal(); return n || defaut; };
@@ -370,6 +395,7 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && code) eveil(true); });
 
   function afficher(vue) {
+    if (vue === "accueil" && $("#dl-accueil").hidden) afficherTop("#dl-top-accueil");   // retour à l'accueil : classement à jour
     for (const v of ["accueil", "salon", "partie", "fin"]) $("#dl-" + v).hidden = v !== vue;
     if (vue !== "partie") ecrans(null);
     audio.musique(vue === "partie");
@@ -641,7 +667,8 @@
     if (vueFin !== code + P.id) {
       vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(moi > lui ? "victoire" : moi < lui ? "defaite" : "egal");
       // Classement des duels (compte facultatif) : une fois par partie, même après un rechargement.
-      if (window.MorandCompte) window.MorandCompte.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, points: moi });
+      // Puis les meilleurs duellistes, une fois ce duel compté.
+      Promise.resolve(MC && MC.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, points: moi })).catch(() => {}).then(() => afficherTop("#dl-top-fin"));
     }
   }
 
