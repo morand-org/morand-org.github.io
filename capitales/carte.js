@@ -5,7 +5,7 @@
    - Pratique : la même chose sans fin (une fois tous les pays vus, on rebrasse), indices illimités, sans record.
    - Série : on touche le pays de la capitale demandée ; une erreur arrête la série. L'épingle compte aussi à quelques pixels du pays (le doigt n'est pas
      précis) : 10 px en mer, 4 px sur un pays voisin (des contours, ou de leurs points pour les îles sans surface comme Nauru). Tuvalu et le Vatican, sans contour : autour de la capitale. Record par liste de pays.
-   Carte : /capitales/carte.json (produit par outils/capitales/carte.py). */
+   La carte, son dessin et ses gestes (déplacement, zoom) : carte-vue.js, partagé avec le duel sur la carte. */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -20,49 +20,18 @@
   // maj et « morand-capitales-ecrit » : pour le compte facultatif (compte/compte.js), qui envoie le progrès à la base après une pause.
   const ecrire = m => { m.maj = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } document.dispatchEvent(new CustomEvent("morand-capitales-ecrit")); };
 
-  let CARTE = null, PAYS = null, partie = null, vb = null, cadre = null, punaise = null, atlas = false;
+  let CARTE = null, PAYS = null, partie = null, punaise = null, atlas = false;
   const svg = $("#cp-svg");
-  if (!svg) return;
-
-  /* ---------- Géographie ---------- */
-  const versXY = (lat, lon) => [(lon + 180) / 360 * CARTE.largeur, (90 - lat) / 180 * CARTE.hauteur];
-  const versLL = (x, y) => [90 - y / CARTE.hauteur * 180, x / CARTE.largeur * 360 - 180];
-  function km(a, b) {
-    const r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
-    const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
-    return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
-  }
+  if (!svg || !window.MorandCarteVue) return;
+  // La carte et ses gestes (carte-vue.js) : un simple toucher plante l'épingle, ou ouvre la fiche du pays (atlas).
+  const V = MorandCarteVue(svg, { calque: "cp-calque", toucher: (x, y, cx, cy) => { if (atlas) toucherAtlas(cx, cy); else planter(x, y); } });
+  const { versXY, versLL, km, rapport, appliquer, toutVoir, zoomer, cadrer, unite } = V;
   const points = d => Math.round(MAX * Math.exp(-d / 1492.7));
 
   /* ---------- Chargement ---------- */
   function charger() {
     if (CARTE) return Promise.resolve();
-    return Promise.all([fetch("/capitales/carte.json").then(r => r.json()), fetch("/capitales/pays.json").then(r => r.json())]).then(([c, p]) => {
-      CARTE = c; PAYS = p; cadre = { x: c.cadre[0], y: c.cadre[1], w: c.cadre[2], h: c.cadre[3] };
-      // Style carte ancienne : mer dégradée, halo le long des côtes, quelques vagues.
-      const defs = el("defs", {});
-      const deg = el("radialGradient", { id: "cp-mer-degrade", cx: "50%", cy: "50%", r: "75%" });
-      deg.appendChild(el("stop", { offset: "0%", "stop-color": "#d6e6e0" })); deg.appendChild(el("stop", { offset: "100%", "stop-color": "#b7cfc7" }));
-      defs.appendChild(deg); svg.appendChild(defs);
-      svg.appendChild(el("rect", { class: "cp-mer", x: -500, y: -500, width: c.largeur + 1000, height: c.hauteur + 1000, fill: "url(#cp-mer-degrade)" }));
-      const tous = [c.autres, ...Object.values(c.pays)];
-      for (const classe of ["cp-halo cp-halo-large", "cp-halo"]) {
-        const h = el("g", { class: classe });
-        for (const d of tous) h.appendChild(el("path", { d }));
-        svg.appendChild(h);
-      }
-      const vagues = el("g", { class: "cp-vagues" });
-      for (const [lo, la] of [[-150, 30], [-128, -28], [-38, 26], [-25, -30], [70, -22], [88, -45], [160, 5], [-90, -15]]) {
-        const [x, y] = versXY(la, lo);
-        for (const dy of [0, 4]) vagues.appendChild(el("path", { d: `M${x - 12} ${y + dy}q3 -3 6 0t6 0t6 0t6 0` }));
-      }
-      svg.appendChild(vagues);
-      const g = el("g", { class: "cp-terres" });
-      g.appendChild(el("path", { class: "cp-terre", d: c.autres }));
-      for (const [n, d] of Object.entries(c.pays)) g.appendChild(el("path", { class: "cp-terre", d, "data-pays": n }));
-      svg.appendChild(g);
-      svg.appendChild(el("g", { id: "cp-calque" }));
-    });
+    return Promise.all([V.charger(), fetch("/capitales/pays.json").then(r => r.json())]).then(([c, p]) => { CARTE = c; PAYS = p; });
   }
   // Les pays choisis sur l'écran de réglages de la carte (gardés par capitales.js ; les listes personnelles ne s'y appliquent pas).
   function continentCarte() {
@@ -80,103 +49,17 @@
   recordTexte();
   window.MorandCarte = { recordTexte };   // l'écran de réglages de la carte (capitales.js) affiche les mêmes records
 
-  /* ---------- Vue (viewBox), déplacement et zoom ---------- */
-  function rapport() { const r = svg.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r.width / r.height : 2; }   // carte cachée : rapport par défaut
-  function borner(v) {
-    const a = rapport(), wMax = Math.max(cadre.w, cadre.h * a), wMin = cadre.w / 60;
-    v.w = Math.min(wMax, Math.max(wMin, v.w)); v.h = v.w / a;
-    const cx = Math.min(cadre.x + cadre.w, Math.max(cadre.x, v.x + v.w / 2)), cy = Math.min(cadre.y + cadre.h, Math.max(cadre.y, v.y + v.h / 2));
-    if (v.w >= cadre.w) v.x = cadre.x + cadre.w / 2 - v.w / 2; else v.x = Math.min(cadre.x + cadre.w - v.w, Math.max(cadre.x, cx - v.w / 2));
-    if (v.h >= cadre.h) v.y = cadre.y + cadre.h / 2 - v.h / 2; else v.y = Math.min(cadre.y + cadre.h - v.h, Math.max(cadre.y, cy - v.h / 2));
-    return v;
-  }
-  function appliquer() {
-    vb = borner(vb); svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-    const u = vb.w / Math.max(1, svg.getBoundingClientRect().width);   // unités de carte par pixel
-    svg.style.setProperty("--u", u);
-    $$("#cp-calque [data-r]").forEach(c => c.setAttribute("r", Number(c.dataset.r) * u));
-    $$("#cp-calque [data-trait]").forEach(c => c.setAttribute("stroke-width", Number(c.dataset.trait) * u));
-    // L'épingle garde la même taille à l'écran ; sa pointe touche l'endroit choisi.
-    $$("#cp-calque [data-l]").forEach(i => {
-      const l = Number(i.dataset.l) * u, h = Number(i.dataset.h) * u;
-      i.setAttribute("width", l); i.setAttribute("height", h);
-      i.setAttribute("x", Number(i.dataset.px) - l / 2); i.setAttribute("y", Number(i.dataset.py) - h);
-    });
-  }
+  /* ---------- Vue ---------- */
   // Pendant la partie, le jeu occupe exactement la hauteur de l'écran (sans défiler).
   function hauteur() {
     const sec = $("#cp-carte-jeu"); if (sec.hidden) return;
     const haut = sec.getBoundingClientRect().top + window.scrollY;
     sec.style.setProperty("--haut-jeu", Math.max(matchMedia("(max-width: 560px)").matches ? 380 : 460, window.innerHeight - haut - 8) + "px");
   }
-  function toutVoir() { vb = { x: cadre.x, y: cadre.y, w: Math.max(cadre.w, cadre.h * rapport()), h: 0 }; appliquer(); }
-  function zoomer(f, px, py) {
-    const nw = vb.w / f, ax = px === undefined ? vb.x + vb.w / 2 : px, ay = py === undefined ? vb.y + vb.h / 2 : py;
-    const nh = nw / rapport();
-    vb = { x: ax - (ax - vb.x) * (nw / vb.w), y: ay - (ay - vb.y) * (nh / vb.h), w: nw, h: nh }; appliquer();
-  }
-  function versCarte(cx, cy) { const p = svg.createSVGPoint(); p.x = cx; p.y = cy; return p.matrixTransform(svg.getScreenCTM().inverse()); }
-  function cadrer(pts) {   // montrer tous ces points (en unités de carte), avec une marge
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), a = rapport();
-    // Marge généreuse, et les points placés dans le haut de la vue : l'encart du résultat occupe le bas de la carte.
-    const w = Math.max(x1 - x0, (y1 - y0) * 1.9 * a) * 1.8 + 90, h = w / a;
-    vb = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h * 0.36, w, h }; appliquer();
-  }
-
-  /* Gestes : un doigt (ou la souris) déplace la carte ; deux doigts zooment et déplacent à la fois : le point de la carte pris
-     entre les doigts reste sous leur milieu. Chaque fois qu'un doigt se pose ou se lève, le geste repart de la vue actuelle
-     (avant, lever un doigt ramenait la carte au zoom d'avant le pincement). Un geste à deux doigts n'est jamais un toucher. */
-  const pointeurs = new Map(); let geste = null;
-  function ecart() { const [a, b] = [...pointeurs.values()]; return { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; }
-  function rebaser() {
-    const g = { vb: { ...vb }, bouge: !!(geste && geste.bouge), multi: !!(geste && geste.multi) || pointeurs.size > 1 };
-    if (pointeurs.size > 1) { const p = ecart(); g.d0 = p.d; g.m0 = versCarte(p.cx, p.cy); }
-    else { const [q] = pointeurs.values(); g.depart = { x: q.x, y: q.y }; }
-    geste = g;
-  }
-  svg.addEventListener("pointerdown", e => {
-    svg.setPointerCapture(e.pointerId); pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointeurs.size === 1) geste = null;
-    rebaser();
-  });
-  svg.addEventListener("pointermove", e => {
-    if (!pointeurs.has(e.pointerId) || !geste) return;
-    pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    const r = svg.getBoundingClientRect();
-    if (pointeurs.size > 1) {
-      const p = ecart(), w = geste.vb.w * geste.d0 / p.d, h = w / rapport();
-      geste.bouge = true;
-      vb = { x: geste.m0.x - (p.cx - r.left) * w / r.width, y: geste.m0.y - (p.cy - r.top) * h / r.height, w, h }; appliquer(); return;
-    }
-    const dx = e.clientX - geste.depart.x, dy = e.clientY - geste.depart.y;
-    if (!geste.bouge && Math.hypot(dx, dy) < 6) return;
-    geste.bouge = true; const u = geste.vb.w / r.width;
-    vb = { ...geste.vb, x: geste.vb.x - dx * u, y: geste.vb.y - dy * u }; appliquer();
-  });
-  function fin(e) {
-    if (!pointeurs.has(e.pointerId)) return;
-    pointeurs.delete(e.pointerId);
-    if (pointeurs.size) { rebaser(); return; }   // un doigt se lève : on continue depuis la vue actuelle
-    if (geste && !geste.bouge && !geste.multi && e.type === "pointerup") {   // simple toucher : épingle, ou fiche du pays (atlas)
-      if (atlas) toucherAtlas(e.clientX, e.clientY);
-      else { const c = versCarte(e.clientX, e.clientY); planter(c.x, c.y); }
-    }
-    geste = null;
-  }
-  svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
-  // Molette : par crans (comme avant) ; pavé tactile (pincement = ctrl + molette, ou défilement à deux doigts) : en continu.
-  svg.addEventListener("wheel", e => {
-    e.preventDefault();
-    const c = versCarte(e.clientX, e.clientY), d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
-    zoomer(Math.exp(-Math.max(-250, Math.min(250, d)) * (e.ctrlKey ? 0.01 : 0.002)), c.x, c.y);
-  }, { passive: false });
-  // Safari : pas de zoom de la page par-dessus celui de la carte.
-  for (const t of ["gesturestart", "gesturechange"]) svg.addEventListener(t, e => e.preventDefault());
   $("#cp-zoom-plus").addEventListener("click", () => zoomer(1.6));
   $("#cp-zoom-moins").addEventListener("click", () => zoomer(1 / 1.6));
   $("#cp-zoom-tout").addEventListener("click", toutVoir);
-  window.addEventListener("resize", () => { if (vb && !$("#cp-carte-jeu").hidden) { hauteur(); appliquer(); } });
+  window.addEventListener("resize", () => { if (V.vue && !$("#cp-carte-jeu").hidden) { hauteur(); appliquer(); } });
 
   /* ---------- Partie ---------- */
   document.addEventListener("cp-carte-demarrer", e => demarrer(e.detail));   // « Commencer » sur l'écran de réglages de la carte
@@ -291,7 +174,6 @@
   });
 
   /* ---------- Série : l'épingle est-elle sur le pays demandé ? ---------- */
-  const unite = () => vb.w / Math.max(1, svg.getBoundingClientRect().width);   // unités de carte par pixel à l'écran
   function contient(t, x, y) { const q = svg.createSVGPoint(); q.x = x; q.y = y; return t.isPointInFill(q); }
   function paysSous(x, y) {   // le pays (des 195) sous l'épingle ; un pays enclavé l'emporte sur celui qui l'entoure
     let nom = "", aire = Infinity;
@@ -466,7 +348,7 @@
     const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), a = rapport();
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const w = Math.max((x1 - x0) / fx, (y1 - y0) / fy * a) * 1.5 + 60, h = w / a;
-    vb = { x: (x0 + x1) / 2 - w * fx / 2, y: (y0 + y1) / 2 - h * fy / 2, w, h }; appliquer();
+    V.poser({ x: (x0 + x1) / 2 - w * fx / 2, y: (y0 + y1) / 2 - h * fy / 2, w, h });
   }
   document.addEventListener("keydown", e => { if (atlas && e.key === "Escape") fermerFiche(); });
 })();

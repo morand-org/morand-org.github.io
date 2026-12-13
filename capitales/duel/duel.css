@@ -100,6 +100,21 @@
 /* Question et choix */
 .dl-scene { position: relative; }
 .dl-scene.dl-cache { visibility: hidden; }
+/* Sur la carte : la carte prend la place des choix, sur toute la hauteur libre. */
+.dl-sur-carte .dl-scene { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.dl-carte { flex: 1 1 auto; min-height: 280px; margin: 0 2px; }
+#dl-svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.dl-sur-carte .dl-question { margin-bottom: 10px; }
+.dl-q-pays { display: block; margin-top: 3px; font: 600 0.72rem/1.3 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--or-texte); }
+.dl-epingle { pointer-events: none; }
+.dl-epingle-corps { stroke: #3b2a1a; stroke-width: 1.2px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 2px 2px rgba(59, 42, 26, 0.45)); }
+.dl-epingle-moi .dl-epingle-corps { fill: #c9a45c; }
+.dl-epingle-lui .dl-epingle-corps { fill: #b0503a; }
+.dl-epingle-point { fill: #fbf4e1; }
+.dl-epingle-anim { animation: dl-plante 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) both; }
+@keyframes dl-plante { from { transform: translateY(-16px); opacity: 0; } }
+.dl-trait-moi { stroke: #6b4a1e; }
+.dl-trait-lui { stroke: #8f3a27; }
 .dl-question { margin-top: 2px; margin-bottom: 12px; font-family: var(--atlas); font-weight: 600; }
 .dl-drapeau { width: auto; max-width: min(280px, 70vw); height: min(180px, 20vh); object-fit: contain; }
 .dl-choix .cp-option { -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; background: var(--papier); font: 600 1.25rem/1.15 var(--atlas); }

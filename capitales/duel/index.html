@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/capitales/compte/compte.css">
 <script src="/capitales/duel/config.js" defer></script>
 <script src="/capitales/compte/compte.js" defer></script>
+<script src="/capitales/carte-vue.js" defer></script>
 <script src="/capitales/duel/duel.js" defer></script>
 <script src="/morand/info.js" defer></script>
 </head>
@@ -44,7 +45,7 @@
   <!-- Accueil : identité, créer ou rejoindre -->
   <section class="ml-jeu dl-accueil" id="dl-accueil" aria-labelledby="dl-accueil-titre">
     <h1 class="ml-titre" id="dl-accueil-titre">Duel</h1>
-    <div class="dl-sous">Deux appareils, les mêmes questions au même moment. <details class="info"><summary aria-label="Les points">i</summary><div><p>5 secondes par question. Une bonne réponse vaut 10 points, plus 1 point par demi-seconde qui reste au compteur : jusqu'à 20 points. Un seul essai par question.</p></div></details></div>
+    <div class="dl-sous">Deux appareils, les mêmes questions au même moment. <details class="info"><summary aria-label="Les points">i</summary><div><p>5 secondes par question. Une bonne réponse vaut 10 points, plus 1 point par demi-seconde qui reste au compteur : jusqu'à 20 points. Un seul essai par question.</p><p>Sur la carte : 10 secondes pour planter l'épingle. Plus elle est près de la capitale et rapide, plus elle rapporte (20 points au plus, la moitié à 1 000 km).</p></div></details></div>
     <p class="ml-message" id="dl-config" role="status" hidden>Le duel n'est pas encore relié à sa base Firebase (capitales/duel/config.js).</p>
     <div class="dl-identite" id="dl-identite">
       <span class="dl-identite-portrait" id="dl-moi-portrait"></span>
@@ -82,6 +83,7 @@
         <label><input type="radio" name="dl-sujet" value="capitale"><span>Capitales</span></label>
         <label><input type="radio" name="dl-sujet" value="drapeau"><span>Drapeaux</span></label>
         <label><input type="radio" name="dl-sujet" value="drapcap"><span>Drapeaux et capitales</span></label>
+        <label><input type="radio" name="dl-sujet" value="carte"><span>Carte</span></label>
       </fieldset>
       <fieldset class="cp-segment" id="dl-nombre">
         <legend>Questions</legend>
@@ -120,6 +122,10 @@
       <p class="cp-question" id="dl-consigne"></p>
       <h2 class="ml-titre cp-pays dl-question" id="dl-question" tabindex="-1"></h2>
       <div class="cp-choix dl-choix" id="dl-choix" role="group" aria-label="Choix de réponse"></div>
+      <div class="cp-carte dl-carte" id="dl-carte" hidden>
+        <svg id="dl-svg" role="img" aria-label="Carte du monde : touchez pour planter l’épingle" xmlns="http://www.w3.org/2000/svg"></svg>
+        <p class="cp-zoom" role="group" aria-label="Zoom"><button type="button" id="dl-zoom-plus" aria-label="Zoomer">+</button><button type="button" id="dl-zoom-moins" aria-label="Dézoomer">−</button><button type="button" id="dl-zoom-tout" aria-label="Voir le monde entier">⤢</button></p>
+      </div>
     </div>
     <p class="dl-verdict" id="dl-verdict" aria-live="polite"></p>
     <p class="dl-bonne" id="dl-bonne"></p>
@@ -138,7 +144,7 @@
         </svg>
         <p class="dl-voile" id="dl-voile" aria-live="assertive"></p>
       </div>
-      <p class="dl-ecran-note">10 points par bonne réponse,<br>plus 1 par demi-seconde qui reste</p>
+      <p class="dl-ecran-note" id="dl-decompte-note">10 points par bonne réponse,<br>plus 1 par demi-seconde qui reste</p>
     </div>
     <div class="dl-ecran dl-manche" id="dl-manche" hidden aria-hidden="true"></div>
     <div class="dl-ecran dl-intro" id="dl-intro" hidden aria-hidden="true"><p>Question</p><b id="dl-intro-n"></b><i></i></div>
@@ -162,6 +168,7 @@
     <summary><h2>À propos</h2></summary>
     <p class="cr-petit">Les deux appareils passent par une base Firebase (Google) : le code de la partie, les noms entrés, les questions et les réponses touchées y transitent. Une partie de plus d'un jour est effacée quand une nouvelle est créée.</p>
     <p class="cr-petit">Une bonne réponse vaut 10 points, plus 1 point par demi-seconde qui reste au compteur : 20 points en moins d'une demi-seconde, 11 dans la dernière ; une mauvaise réponse ne rapporte rien. Le temps est compté sur chaque appareil à partir du moment où la question s'y affiche : un réseau plus lent ne désavantage pas. Chaque question dure au plus 5 secondes.</p>
+    <p class="cr-petit">Sur la carte, un toucher plante l'épingle (on peut d'abord déplacer la carte et zoomer) ; on a 10 secondes. Elle vaut 10 points, plus 1 par seconde qui reste, multipliés par sa précision : 1 sur la capitale, la moitié à 1 000 km, presque rien à l'autre bout du monde. Le même barème qu'Épingle sur la carte.</p>
     <p class="cr-petit">Musique, sons et vibrations se coupent avec les boutons du salon ou du haut de la partie ; le choix reste sur l'appareil. L'iPhone ne permet pas aux pages web de vibrer.</p>
   </details>
 </main>
