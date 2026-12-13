@@ -1534,12 +1534,21 @@ function fichiers() {
     verifier(`${f} : pas de « viewport-fit=cover » dans le navigateur ; ajouté par plein-ecran.js dans l'app installée`, !h.includes("viewport-fit=cover") && h.indexOf('<script src="/morand/plein-ecran.js"></script>') > h.indexOf('name="viewport"'));
   }
   verifier("plein-ecran.js : n'ajoute « cover » qu'en mode app installée", /display-mode: standalone/.test(lire("morand/plein-ecran.js")) && /viewport-fit=cover/.test(lire("morand/plein-ecran.js")));
+  // Fiches résumées et synthèses du locomoteur : toutes au plan (sauf les « noindex »), aucune adresse en double ni vers un dossier absent.
+  const fichesLoco = fs.readdirSync(path.join(RACINE, "locomoteur")).flatMap(r => ["fiches", "synthese"].flatMap(s => {
+    const d = path.join(RACINE, "locomoteur", r, s); if (!fs.existsSync(d) || !fs.statSync(d).isDirectory()) return [];
+    return fs.readdirSync(d).filter(n => fs.existsSync(path.join(d, n, "index.html"))).map(n => `/locomoteur/${r}/${s}/${n}/`); }));
+  const manquent = fichesLoco.filter(u => !plan.includes(u) && !lire(u.slice(1) + "index.html").includes('content="noindex'));
+  const caches = fichesLoco.filter(u => plan.includes(u) && lire(u.slice(1) + "index.html").includes('content="noindex'));
+  verifier("plan du site : chaque fiche résumée et synthèse du locomoteur (sauf « noindex »), sans doublon ni page absente",
+    fichesLoco.length > 300 && !manquent.length && !caches.length && new Set(plan).size === plan.length && plan.every(u => u === "/wealth/" || fs.existsSync(path.join(RACINE, u.slice(1), "index.html"))),
+    { total: fichesLoco.length, manquent, caches });
   verifier("remerciements : page cachée (non indexée, absente du plan du site)", lire("merci/index.html").includes('<meta name="robots" content="noindex,nofollow">') && !plan.includes("/merci/"));
   verifier("MSK Morand : pages publiques (indexées, au plan du site et à l'accueil)", ["locomoteur/index.html", "locomoteur/genou/index.html"].every(f => !lire(f).includes("noindex"))
     && plan.includes("/locomoteur/") && plan.includes("/locomoteur/consultation/") && lire("index.html").includes('href="/locomoteur/"'));
-  verifier("Quiz et Morandle : pages publiques (indexées, au plan du site, liées de l'accueil et du hub MSK, liées entre elles)",
+  verifier("Quiz et Morandle : pages publiques (indexées, au plan du site, liées du hub MSK et entre elles ; Morandle aussi de l'accueil)",
     ["entrainement/index.html", "locomoteur/morandle/index.html"].every(f => !lire(f).includes("noindex")) && plan.includes("/entrainement/") && plan.includes("/locomoteur/morandle/")
-    && ["index.html", "locomoteur/index.html"].every(f => lire(f).includes('href="/entrainement/"') && lire(f).includes('href="/locomoteur/morandle/"'))
+    && lire("locomoteur/index.html").includes('href="/entrainement/"') && ["index.html", "locomoteur/index.html"].every(f => lire(f).includes('href="/locomoteur/morandle/"'))
     && lire("entrainement/index.html").includes('href="/locomoteur/morandle/"') && lire("locomoteur/morandle/index.html").includes('href="/entrainement/"'));
   // Recherche de l'accueil : l'index des fiches MSK couvre toutes les fiches publiées (relancer outils/locomoteur/recherche-index.mjs).
   const rech = JSON.parse(lire("locomoteur/recherche.json"));
@@ -1559,8 +1568,8 @@ function fichiers() {
     synth.length === 77 && synth.every(f => { const h = fs.readFileSync(f, "utf8"); return !/ style="|<script(?! src)/.test(h); })
     && Object.entries(liensSy).every(([u, l]) => l.every(x => fs.readFileSync(path.join(RACINE, u, "index.html"), "utf8").includes(`href="${x.u}"`))));
   const pays = JSON.parse(lire("capitales/pays.json"));
-  verifier("Capitales : page cachée (non indexée, absente du plan du site, liée de nulle part)", lire("capitales/index.html").includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/capitales/")
-    && ["index.html", "locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
+  verifier("Capitales : non indexée, absente du plan du site ; liée seulement par « Géographie », en tête de l'accueil", lire("capitales/index.html").includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/capitales/")
+    && lire("index.html").split('href="/capitales/"').length === 2 && ["locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
   // Antidépresseurs : tableau 2026 caché, avec son guide PDF.
   const ad = lire("antidepresseurs/index.html");
   // Le tableau reste caché ; seul l'outil (comparateur) est mis en avant, par une pastille de l'accueil.
@@ -2010,8 +2019,8 @@ async function morandle(nav) {
   }
   // Mise en avant : en-tête et bandeau « Nouveau » de l'accueil, carte en haut du hub MSK (avant « Démarrer la consultation »).
   const hub = lire("locomoteur/index.html"), acc = lire("index.html");
-  verifier("Morandle : mis en avant à l'accueil (en-tête « Nouveau », bandeau) et en haut du hub MSK", /class="tete-lien" href="\/locomoteur\/morandle\/">Morandle<span class="tete-nv">Nouveau/.test(acc)
-    && /class="promo"><a href="\/locomoteur\/morandle\/"/.test(acc) && hub.indexOf('class="lo-ml" href="/locomoteur/morandle/"') > 0 && hub.indexOf('class="lo-ml"') < hub.indexOf("lo-demarrer"));
+  verifier("Accueil : « Géographie · Nouveau » seul en en-tête ; Morandle mis en avant dans le bandeau et en haut du hub MSK", /<nav class="tete-nav" aria-label="Accès rapide"><a class="tete-lien" href="\/capitales\/">Géographie<span class="tete-nv">Nouveau<\/span><\/a><\/nav>/.test(acc)
+    && !/Montérégie <\/span>|Édition 2026/.test(acc) && /class="promo"><a href="\/locomoteur\/morandle\/"/.test(acc) && hub.indexOf('class="lo-ml" href="/locomoteur/morandle/"') > 0 && hub.indexOf('class="lo-ml"') < hub.indexOf("lo-demarrer"));
   for (const [l, h] of [[390, 844], [1280, 800]]) {
     const { ctx, p } = await ouvrir(nav, "/", { largeur: l, hauteur: h });
     const vu = await p.evaluate(() => { const r = document.querySelector(".promo a").getBoundingClientRect(); return { haut: r.top, bas: r.bottom, larg: r.width, ecran: innerHeight }; });

@@ -21,7 +21,7 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-segment label { position: relative; }
 .cp-segment input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .cp-segment span { display: block; padding: 8px 14px; border-radius: 999px; font: 600 0.84rem var(--sans); color: var(--discret); }
-.cp-segment input:checked + span { background: var(--or); color: var(--carte); }
+.cp-segment input:checked + span { background: var(--or); color: #1a1815; }
 .cp-segment input:focus-visible + span { outline: 2px solid var(--or); outline-offset: 2px; }
 .cp-continent { display: inline-flex; align-items: center; gap: 8px; font: 600 0.84rem var(--sans); color: var(--discret); }
 .cp-continent { max-width: 100%; }
@@ -282,12 +282,13 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 
 /* Bandeau des réglages : réponse · chrono · pays, sur une ligne (retour à la ligne sur téléphone) */
 .cp-reglages { max-width: 940px; box-sizing: border-box; gap: 10px 18px; margin: 0 auto 22px; padding: 12px 20px; border: 1px solid var(--cp-bandeau-bord); border-radius: 14px; background: var(--cp-bandeau); }
-.cp-segment { border-color: var(--cp-bandeau-bord); background: var(--cp-carte); }
-.cp-segment span { padding: 7px 14px; color: var(--cp-encre-2); font-variant-numeric: tabular-nums; transition: background-color 0.2s ease, color 0.2s ease; }
-.cp-segment input:checked + span { background: var(--cp-or); color: #1a1815; }
-.cp-segment label:hover input:not(:checked) + span { background: var(--cp-or-pale); color: var(--cp-encre); }
-.cp-continent { color: var(--cp-encre-2); }
-.cp-continent select { border-color: var(--cp-bord); border-radius: 999px; padding: 6px 14px; background: var(--cp-carte); color: var(--cp-encre); }
+/* Valeurs de repli : le salon du duel (sans .cp-corps) utilise aussi ces boutons. */
+.cp-segment { border-color: var(--cp-bandeau-bord, var(--filet)); background: var(--cp-carte, var(--carte)); }
+.cp-segment span { padding: 7px 14px; color: var(--cp-encre-2, var(--encre-2)); font-variant-numeric: tabular-nums; transition: background-color 0.2s ease, color 0.2s ease; }
+.cp-segment input:checked + span { background: var(--cp-or, var(--or)); color: #1a1815; }
+.cp-segment label:hover input:not(:checked):not(:disabled) + span { background: var(--cp-or-pale, var(--jaune-fond)); color: var(--cp-encre, var(--encre)); }
+.cp-continent { color: var(--cp-encre-2, var(--discret)); }
+.cp-continent select { border-color: var(--cp-bord, var(--filet)); border-radius: 999px; padding: 6px 14px; background: var(--cp-carte, var(--papier)); color: var(--cp-encre, var(--encre)); }
 
 /* La grille : une colonne sur téléphone, deux ailleurs */
 .cp-planche { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 940px; margin: 0 auto; }

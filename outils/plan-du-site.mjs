@@ -1,6 +1,7 @@
 // Plan du site (sitemap.xml) : les pages de Morand référencées par Google, avec la date de leur dernier changement
-// (dernier commit du fichier, sinon aujourd'hui). Ajouter ici toute nouvelle page publique : le script réécrit tout le fichier. La carte (/map/) n'y est pas : son adresse canonique reste
-// celle de Trouve ta clinique. Wealth est dans son propre dépôt, servi sous /wealth/.
+// (dernier commit du fichier, sinon la date déjà au plan, sinon aujourd'hui). Ajouter ici toute nouvelle page publique : le script réécrit tout le fichier.
+// Les fiches résumées et les synthèses du locomoteur s'ajoutent d'elles-mêmes (sauf les pages « noindex »). La carte (/map/) n'y est pas : son adresse
+// canonique reste celle de Trouve ta clinique. Wealth est dans son propre dépôt, servi sous /wealth/.
 //   node outils/plan-du-site.mjs [dossier du dépôt wealth]
 import fs from "node:fs";
 import path from "node:path";
@@ -10,9 +11,13 @@ const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..
 const WEALTH = process.argv[2] || path.join(RACINE, "../wealth");
 const BASE = "https://www.morand.org";
 const date = (depot, fichier) => {
-  try { return execFileSync("git", ["-C", depot, "log", "-1", "--format=%cs", "--", fichier], { encoding: "utf8" }).trim() || null; } catch { return null; }
+  try { return execFileSync("git", ["-C", depot, "log", "-1", "--format=%cs", "--", fichier], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null; } catch { return null; }
 };
 const aujourdhui = new Date().toISOString().slice(0, 10);
+// Dates déjà au plan : gardées quand le dépôt du fichier est absent (Wealth sans son dépôt à côté).
+const ANCIEN = fs.existsSync(path.join(RACINE, "sitemap.xml"))
+  ? Object.fromEntries([...fs.readFileSync(path.join(RACINE, "sitemap.xml"), "utf8").matchAll(/<loc>[^<]*?morand\.org(\/[^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]))
+  : {};
 const PAGES = [
   ["/", RACINE, "index.html"],
   ["/wealth/", WEALTH, "index.html"],
@@ -65,9 +70,24 @@ const PAGES = [
   ["/locomoteur/morandle/", RACINE, "locomoteur/morandle/index.html"],
   ["/entrainement/", RACINE, "entrainement/index.html"],
 ];
+// Fiches résumées (/locomoteur/<région>/fiches/<fiche>/) et synthèses (/locomoteur/<région>/synthese/<n>-…/ et annexes/), par région puis par nom.
+const LOCO = path.join(RACINE, "locomoteur");
+for (const region of fs.readdirSync(LOCO).sort()) {
+  for (const sorte of ["fiches", "synthese"]) {
+    const dossier = path.join(LOCO, region, sorte);
+    if (!fs.existsSync(dossier) || !fs.statSync(dossier).isDirectory()) continue;
+    const noms = fs.readdirSync(dossier).filter(n => fs.existsSync(path.join(dossier, n, "index.html")))
+      .sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+    for (const n of noms) {
+      const f = `locomoteur/${region}/${sorte}/${n}/index.html`;
+      if (/<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(RACINE, f), "utf8"))) continue;
+      PAGES.push([`/locomoteur/${region}/${sorte}/${n}/`, RACINE, f]);
+    }
+  }
+}
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map(([u, d, f]) => `  <url><loc>${BASE}${u}</loc><lastmod>${date(d, f) || aujourdhui}</lastmod></url>`).join("\n")}
+${PAGES.map(([u, d, f]) => `  <url><loc>${BASE}${u}</loc><lastmod>${date(d, f) || ANCIEN[u] || aujourdhui}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(RACINE, "sitemap.xml"), xml);
