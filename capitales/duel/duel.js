@@ -4,20 +4,26 @@
    les questions et leurs 4 choix (mêmes pièges qu'au quiz seul, capitales.js : grandes villes du pays, capitales voisines,
    drapeaux semblables, jamais un drapeau jumeau), puis arbitre chaque question.
    Base : Firebase Realtime Database (adresse dans config.js ; règles dans regles.json), sous duels/CODE :
-     cree, etat (salon | jeu | fin), reglages {sujet, n}, joueurs {a, b} : {id, nom, la (false : a quitté), vu (dernier signe)},
-     partie {id, sujet, n, q : [{p : pays, o : 4 choix, b : rang du bon}]}, manche {i, t0}, clics {« id-i » : {a, b : {c, ms}}},
-     res {« id-i » : {a, b : points}}, finT.
+     cree, etat (salon | jeu), reglages {sujet, n}, joueurs {a, b} : {id, nom, la (false : a quitté), vu (dernier signe)},
+     partie {id, sujet, n, t0 : départ de la 1re question, q : [{p : pays, o : 4 choix, b : rang du bon}]},
+     clics {« id-i » : {a, b : {c, ms}}}, res {« id-i » : {a, b : points, t : départ de la question suivante, ou du bilan}}.
+   La question en cours est la première sans résultat : les résultats ne font que s'ajouter, et chaque écriture peut être
+   rejouée sans dommage. Un réseau mobile peut en effet livrer une écriture en retard, ou deux fois ; avec une « manche en
+   cours » écrite à part, une vieille écriture arrivée après la suivante faisait reculer la partie, qui restait figée.
    Chaque question s'affiche sur les deux appareils à t0 (heure du serveur, estimée sur chaque appareil). Un seul clic par
    joueur et par question ; ms : temps de réaction mesuré sur l'appareil même, depuis l'affichage de la question (un réseau lent
    ne désavantage pas). Chacun marque selon sa vitesse : une bonne réponse vaut 10 points en moins d'une seconde, 9 en moins de
    2 s, et ainsi de suite jusqu'à 1 point en moins de 10 s ; une mauvaise réponse, 0. L'hôte tranche quand les deux ont répondu,
-   ou au bout de LIMITE + MARGE (le temps qu'un clic de dernière seconde arrive). La question suivante vient PAUSE ms plus tard. */
+   ou au bout de LIMITE + MARGE (le temps qu'un clic de dernière seconde arrive). La question suivante vient PAUSE ms plus tard.
+   Si l'hôte tarde (onglet en veille, téléphone verrouillé, réseau coupé), l'invité tranche à sa place RELAIS ms plus tard :
+   même calcul, à partir des mêmes clics. */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const LIMITE = 10000, MARGE = 600, PAUSE = 3000, INTRO = 900, DEPART = 3600, VIEILLE = 864e5;   // DEPART : 3, 2, 1, « En route ! »
+  const RELAIS = 3000, RENVOI = 8000, SILENCE = 12000;   // relais de l'invité ; résultat renvoyé faute d'écho ; flux muet
   const valeur = ms => ms >= 0 && ms < LIMITE ? 10 - Math.floor(ms / 1000) : 0;   // points d'une bonne réponse donnée en ms
   const pluriel = n => n > 1 ? "s" : "";
   const LETTRES = "ABCDEFGHJKLMNPQRSTUVWXYZ";   // ni I ni O (confondus avec 1 et 0) ; même règle que regles.json
@@ -251,11 +257,15 @@
     for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
     return u.href;
   };
-  async function requete(methode, chemin, corps, { params = {}, garder = false } = {}) {
-    const r = methode === "GET" ? await fetch(adresse(chemin, params), { cache: "no-store" })
-      : await fetch(adresse(chemin, { ...params, "x-http-method-override": methode }), { method: "POST", body: corps === undefined ? "" : JSON.stringify(corps), keepalive: garder, cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
+  async function requete(methode, chemin, corps, { params = {}, garder = false, delai = 0 } = {}) {
+    // delai : abandon au bout de tant de ms (réseau mobile bloqué) ; l'appelant relit alors la partie.
+    const ctl = delai && !garder ? new AbortController() : null, minuterie = ctl && setTimeout(() => ctl.abort(), delai), signal = ctl ? ctl.signal : null;
+    try {
+      const r = methode === "GET" ? await fetch(adresse(chemin, params), { cache: "no-store", signal })
+        : await fetch(adresse(chemin, { ...params, "x-http-method-override": methode }), { method: "POST", body: corps === undefined ? "" : JSON.stringify(corps), keepalive: garder, cache: "no-store", signal });
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    } finally { clearTimeout(minuterie); }
   }
   let decalage = 0, meilleur = Infinity;
   const maintenant = () => Date.now() + decalage;
@@ -283,16 +293,19 @@
   function modifierSalle(maj, siEchec) {
     if (!code) return;
     for (const [k, v] of Object.entries(maj)) salle = poser(salle, k, JSON.parse(JSON.stringify(v)));
-    requete("PATCH", "duels/" + code, maj).catch(() => { if (siEchec) siEchec(); if (code) ecouter(code); });
+    requete("PATCH", "duels/" + code, maj, { delai: RENVOI }).catch(() => { if (siEchec) siEchec(); if (code) ecouter(code); });
     rendre(); arbitrer();
   }
 
+  let dernierFlux = 0;   // heure (appareil) du dernier message du flux
   function ecouter(c) {
     if (flux) flux.close();
+    dernierFlux = Date.now(); connecte = false;
     flux = new EventSource(adresse("duels/" + c));
-    flux.onopen = () => { connecte = ouvertUneFois = true; majReseau(); };
+    flux.onopen = () => { dernierFlux = Date.now(); connecte = ouvertUneFois = true; majReseau(); };
     flux.onerror = () => { connecte = false; majReseau(); };   // EventSource se reconnecte seul ; le serveur renvoie alors toute la partie
     const recevoir = fusion => e => {
+      dernierFlux = Date.now();
       let m; try { m = JSON.parse(e.data); } catch (x) { return; }
       if (!m || typeof m.path !== "string" || flux === null) return;
       if (fusion) for (const [k, v] of Object.entries(m.data || {})) salle = poser(salle, m.path + "/" + k, v);
@@ -301,6 +314,7 @@
     };
     flux.addEventListener("put", recevoir(false));
     flux.addEventListener("patch", recevoir(true));
+    flux.addEventListener("keep-alive", () => { dernierFlux = Date.now(); });
     flux.addEventListener("cancel", () => { quitter(); erreur("La partie n'est plus accessible."); });
   }
 
@@ -363,10 +377,25 @@
     horodater("PATCH", `duels/${c}/joueurs/${r}`, { la: true, vu: SV }, "vu")
       .then(() => { if (code === c && premiers-- > 0) setTimeout(battement, 250); }).catch(() => {});
   }
-  // Toutes les 2 s : qui est encore là (un joueur sans battement depuis HORS_LIGNE est hors ligne).
-  setInterval(() => { if (code && recu && salle) rendre(); }, 2000);
+  // Toutes les 2 s : qui est encore là (un joueur sans battement depuis HORS_LIGNE est hors ligne), une question à trancher
+  // en retard, et un flux muet. Nos propres battements y reviennent toutes les BATTEMENT ms : muet depuis SILENCE ms, le flux
+  // est coupé sans le dire (réseau mobile) ; on le rouvre, et le serveur renvoie toute la partie.
+  function veiller() {
+    if (!code) return;
+    if (Date.now() - dernierFlux > SILENCE) ecouter(code);
+    if (recu && salle) { rendre(); arbitrer(); }
+  }
+  setInterval(veiller, 2000);
+  // Retour sur la page (téléphone déverrouillé, autre application) : signe de vie, et flux rouvert s'il s'est tu.
+  function reveil() {
+    if (!code) return;
+    battement();
+    if (Date.now() - dernierFlux > BATTEMENT + 1000) ecouter(code);
+    veiller();
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reveil(); });
   window.addEventListener("pagehide", () => { if (code) requete("PATCH", `duels/${code}/joueurs/${role}`, { la: false }, { garder: true }).catch(() => {}); });
-  window.addEventListener("pageshow", e => { if (e.persisted && code) battement(); });
+  window.addEventListener("pageshow", e => { if (e.persisted) reveil(); });
 
   function quitter() {
     if (code) requete("PATCH", `duels/${code}/joueurs/${role}`, { la: false }, { garder: true }).catch(() => {});
@@ -378,6 +407,18 @@
     afficher("accueil"); majReseau();
   }
   $("#dl-quitter-salon").addEventListener("click", quitter);
+  // Partager le lien de la partie : feuille de partage du téléphone, sinon copie dans le presse-papiers, sinon le lien affiché.
+  $("#dl-partager").addEventListener("click", async () => {
+    if (!code) return;
+    const lien = `${location.origin}/capitales/duel/#${code}`, note = $("#dl-copie");
+    const montrer = t => { note.textContent = t; clearTimeout(note._id); note._id = setTimeout(() => { note.textContent = ""; }, 4000); };
+    if (navigator.share) {
+      try { await navigator.share({ title: "Duel des capitales", text: `Rejoignez ma partie (code ${code}) :`, url: lien }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(lien); montrer("Lien copié !"); }
+    catch (e) { note.textContent = lien; }
+  });
   $("#dl-quitter-fin").addEventListener("click", quitter);
   $("#dl-arreter").addEventListener("click", () => {
     if (role === "a") { if (confirm("Arrêter la partie ? Les deux joueurs reviennent au salon.")) modifierSalle({ etat: "salon" }); }
@@ -419,11 +460,12 @@
     if (!j[role] || j[role].id !== MOI) { quitter(); erreur("Un autre appareil a pris votre place dans cette partie."); return; }
     majReseau();
     if (salle.etat === "salon") { finTour(); vueFin = ""; afficher("salon"); return rendreSalon(); }
-    if (!salle.partie || !salle.partie.q) return;
-    // La dernière réponse reste affichée PAUSE ms avant le bilan.
-    if (salle.etat === "jeu" || maintenant() < (salle.finT || 0)) {
-      vueFin = ""; afficher("partie"); rendrePartie();
-      if (salle.etat === "fin") rendreId = setTimeout(rendre, salle.finT - maintenant() + 20);
+    const m = enCours();
+    if (!m) return;
+    // Après la dernière question, sa réponse reste affichée PAUSE ms avant le bilan.
+    if (salle.etat === "jeu" && (!m.fini || maintenant() < m.t0)) {
+      vueFin = ""; afficher("partie"); rendrePartie(m);
+      if (m.fini) rendreId = setTimeout(rendre, m.t0 - maintenant() + 20);
       return;
     }
     finTour(); afficher("fin"); rendreFin();
@@ -459,8 +501,12 @@
     if (role !== "a" || !salle || !PAYS.length) return;
     const reg = salle.reglages || {}, sujet = SUJETS[reg.sujet] ? reg.sujet : "drapcap", n = NOMBRES.includes(reg.n) ? reg.n : 10;
     const q = melanger(PAYS).slice(0, n).map(p => question(p, sujet));
-    const id = ((salle.partie && salle.partie.id) || 0) + 1;
-    modifierSalle({ etat: "jeu", partie: { id, sujet, n, q }, manche: { i: 0, t0: Math.round(maintenant() + DEPART) }, clics: null, res: null, finT: null });
+    const avant = salle.partie, id = ((avant && avant.id) || 0) + 1;
+    // Clics et résultats de la partie précédente effacés un à un : rejouée plus tard par le réseau, cette écriture ne touche
+    // pas la nouvelle partie. (manche et finT : restes de l'ancienne version de la page.)
+    const maj = { etat: "jeu", partie: { id, sujet, n, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null };
+    if (avant && avant.q) avant.q.forEach((x, i) => { maj["res/" + cleDe(avant, i)] = null; maj["clics/" + cleDe(avant, i)] = null; });
+    modifierSalle(maj);
   }
   $("#dl-commencer").addEventListener("click", commencer);
   $("#dl-revanche").addEventListener("click", commencer);
@@ -468,6 +514,16 @@
 
   /* ---------- Partie ---------- */
   const cleDe = (P, i) => P.id + "-" + i;
+  // Question en cours : la première sans résultat. Son départ (t0) est inscrit dans le résultat précédent (dans la partie pour
+  // la première) ; après la dernière, fini, et t0 est l'heure du bilan.
+  function enCours() {
+    const P = salle && salle.partie, R = (salle && salle.res) || {};
+    if (!P || !Array.isArray(P.q) || !P.q.length) return null;
+    const n = Math.min(Number(P.n) || P.q.length, P.q.length);
+    let i = 0;
+    while (i < n && R[cleDe(P, i)]) i++;
+    return { i, n, t0: i ? Number(R[cleDe(P, i - 1)].t) || 0 : Number(P.t0) || 0, fini: i >= n };
+  }
   function points() {
     const P = salle.partie, t = { a: 0, b: 0 }, pre = P.id + "-";
     for (const [k, v] of Object.entries(salle.res || {})) if (k.startsWith(pre) && v) for (const r of ["a", "b"]) t[r] += Number(v[r]) || 0;
@@ -475,19 +531,20 @@
   }
   const nomDe = r => r === role ? "Vous" : ((salle.joueurs || {})[r] || {}).nom || "Adversaire";
 
-  function rendrePartie() {
-    const P = salle.partie, m = salle.manche; if (!m || !P.q[m.i]) return;
-    // L'hôte envoie le résultat et la question suivante d'un coup : pendant la pause, la question tranchée reste affichée
-    // avec sa réponse ; la suivante se prépare 100 ms avant son t0.
+  function rendrePartie(m) {
+    const P = salle.partie;
+    // Le résultat porte le départ de la question suivante : pendant la pause, la question tranchée reste affichée avec sa
+    // réponse ; la suivante se prépare 100 ms avant son t0. Après la dernière, sa réponse reste jusqu'au bilan.
     let i = m.i;
     const avant = m.t0 - maintenant();
-    if (i > 0 && avant > 120) { i--; rendreId = setTimeout(rendre, avant - 100); }
-    const cle = cleDe(P, i), q = P.q[i], res = (salle.res || {})[cle], clics = (salle.clics || {})[cle] || {}, pts = points();
+    if (i > 0 && (avant > 120 || m.fini)) { i--; if (avant > 120 && !m.fini) rendreId = setTimeout(rendre, avant - 100); }
+    const cle = cleDe(P, i), q = P.q[i]; if (!q) return;
+    const res = (salle.res || {})[cle], clics = (salle.clics || {})[cle] || {}, pts = points();
     $("#dl-nom-moi").textContent = (salle.joueurs[role] || {}).nom || "Vous";
     $("#dl-nom-lui").textContent = nomDe(autre(role));
     poserPortrait("#dl-av-moi", (salle.joueurs[role] || {}).av, "petit"); poserPortrait("#dl-av-lui", (salle.joueurs[autre(role)] || {}).av, "petit");
     $("#dl-pts-moi").textContent = pts[role]; $("#dl-pts-lui").textContent = pts[autre(role)];
-    $("#dl-rang").textContent = `${i + 1} / ${P.n}`;
+    $("#dl-rang").textContent = `${i + 1} / ${m.n}`;
     $("#dl-a-clique").hidden = !clics[autre(role)] || !!res;
     if (!tour || tour.cle !== cle) preparer(cle, i, i === m.i ? m.t0 : 0, q, P.sujet, clics[role]);
     if (clics[autre(role)] && !tour.autre) { tour.autre = true; if (tour.revele && !res) audio.jouer("autre"); }
@@ -577,7 +634,8 @@
     audio.jouer(ok ? "bon" : "faux");
     $("#dl-verdict").textContent = ok ? `Bonne réponse en ${secondes(ms)} : +${v} point${pluriel(v)}` : "Raté : 0 point pour cette question.";
     $("#dl-verdict").className = "dl-verdict " + (ok ? "cp-ok" : "cp-non");
-    modifierSalle({ [`clics/${tour.cle}/${role}`]: { c: k, ms } });
+    const clic = { [`clics/${tour.cle}/${role}`]: { c: k, ms } };
+    modifierSalle(clic, () => setTimeout(() => modifierSalle(clic), 300));
   }
 
   function conclure(res, q, clics, sujet) {
@@ -600,8 +658,8 @@
     monter("#dl-gain-moi", moi); monter("#dl-gain-lui", lui);
     ecranManche(res, q, clics, sujet, moi, lui);
     // L'écran de la manche reste jusqu'à INTRO ms avant la question suivante, que son numéro annonce ; après la dernière, le bilan.
-    const m = salle.manche, n = tour.i + 2;
-    if (m && m.i > tour.i) tour.ids.push(setTimeout(() => { $("#dl-intro-n").textContent = n; ecrans("#dl-intro"); }, Math.max(0, m.t0 - INTRO - maintenant())));
+    const m = enCours(), n = tour.i + 2;
+    if (m && !m.fini && m.i > tour.i) tour.ids.push(setTimeout(() => { $("#dl-intro-n").textContent = n; ecrans("#dl-intro"); }, Math.max(0, m.t0 - INTRO - maintenant())));
   }
 
   // Résultat de la manche, par-dessus la question : sceau de cire (gagnée), rafale de sable (perdue), égalité.
@@ -620,25 +678,28 @@
     audio.jouer(genre);
   }
 
-  /* ---------- Arbitrage (hôte seulement) ---------- */
-  const tranches = new Set();
+  /* ---------- Arbitrage ---------- */
+  // L'hôte tranche ; l'invité, RELAIS ms après l'heure limite, si rien n'est venu. Sans écho de la base au bout de RENVOI ms,
+  // le résultat est renvoyé.
+  const tranches = new Map();   // question → heure de l'envoi de son résultat
+  // On ne tranche que sur une partie à jour : flux ouvert, et pas muet (sinon, l'autre joueur relaie).
+  const fluxSain = () => connecte && Date.now() - dernierFlux < SILENCE;
   function arbitrer() {
     clearTimeout(arbMin);
-    if (role !== "a" || !salle || salle.etat !== "jeu" || !salle.partie || !salle.manche) return;
-    const P = salle.partie, m = salle.manche, cle = cleDe(P, m.i), q = P.q[m.i];
-    if (!q || (salle.res || {})[cle] || tranches.has(cle)) return;
-    const clics = (salle.clics || {})[cle] || {}, t = maintenant(), fin = m.t0 + LIMITE + MARGE;
-    if ((clics.a && clics.b) || t >= fin) return trancher(cle, m.i, clics, q);
+    if (!role || !salle || salle.etat !== "jeu") return;
+    const m = enCours(); if (!m || m.fini) return;
+    if (!fluxSain()) { arbMin = setTimeout(arbitrer, 1000); return; }
+    const P = salle.partie, cle = cleDe(P, m.i), q = P.q[m.i], envoi = tranches.get(cle);
+    if (envoi !== undefined && Date.now() - envoi < RENVOI) { arbMin = setTimeout(arbitrer, RENVOI - (Date.now() - envoi) + 5); return; }
+    const clics = (salle.clics || {})[cle] || {}, t = maintenant(), fin = m.t0 + LIMITE + MARGE + (role === "a" ? 0 : RELAIS);
+    if ((role === "a" && clics.a && clics.b) || t >= fin) return trancher(cle, clics, q);
     arbMin = setTimeout(arbitrer, fin - t + 5);
   }
-  function trancher(cle, i, clics, q) {
-    tranches.add(cle);
+  // Résultat et départ de la suite en une seule écriture.
+  function trancher(cle, clics, q) {
+    tranches.set(cle, Date.now());
     const pts = r => clics[r] && clics[r].c === q.b ? valeur(clics[r].ms) : 0;
-    const res = { a: pts("a"), b: pts("b") }, P = salle.partie, pause = PAUSE;
-    const maj = { ["res/" + cle]: res };
-    if (i + 1 < P.n) maj.manche = { i: i + 1, t0: Math.round(maintenant() + pause) };
-    else { maj.etat = "fin"; maj.finT = Math.round(maintenant() + pause); }
-    modifierSalle(maj, () => tranches.delete(cle));
+    modifierSalle({ ["res/" + cle]: { a: pts("a"), b: pts("b"), t: Math.round(maintenant() + PAUSE) } }, () => tranches.delete(cle));
   }
 
   /* ---------- Fin ---------- */

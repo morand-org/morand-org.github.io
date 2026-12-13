@@ -88,6 +88,16 @@ try {
   await a.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
   const code = (await a.textContent("#dl-code-affiche")).trim();
   verifier("Duel : la partie créée a un code de 4 lettres sans I ni O, dans l'adresse", /^[A-HJ-NP-Z]{4}$/.test(code) && a.url().endsWith("#" + code), { code, url: a.url() });
+  // Le réglage choisi se voit (fond doré, texte foncé) ; « Partager le lien » copie l'adresse de la partie (sans feuille de partage).
+  const choisi = await a.evaluate(() => { const s = document.querySelector("#dl-sujet input:checked + span"), n = document.querySelector("#dl-nombre input:checked + span"), cs = x => getComputedStyle(x);
+    return { sujet: s && cs(s).backgroundColor, nombre: n && cs(n).backgroundColor, texte: s && cs(s).color, autre: cs(document.querySelector("#dl-sujet input:not(:checked) + span")).backgroundColor }; });
+  const fond = c => c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c);
+  verifier("Duel, salon : le quiz et le nombre de questions choisis se voient (fond doré, texte foncé)", fond(choisi.sujet) && fond(choisi.nombre) && !fond(choisi.autre) && choisi.texte === "rgb(26, 24, 21)", choisi);
+  await a.evaluate(() => { window.__copie = null; Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: t => { window.__copie = t; return Promise.resolve(); } }, configurable: true }); });
+  await a.click("#dl-partager"); await a.waitForFunction(() => window.__copie);
+  const partage = await a.evaluate(() => ({ lien: window.__copie, note: document.querySelector("#dl-copie").textContent }));
+  verifier("Duel, salon : « Partager le lien » copie l'adresse de la partie", partage.lien.endsWith(`/capitales/duel/#${code}`) && /copié/.test(partage.note), partage);
 
   // Le lien partagé remplit le code ; l'invité rejoint.
   const B = await joueur(nav, "#" + code), b = B.p;
@@ -119,6 +129,10 @@ try {
   await D.ctx.close();
 
   // Réglages : drapeaux et capitales, 10 questions ; l'invité les voit changer.
+  await a.click("#dl-sujet label:has(input[value=capitale])");
+  await attendre(450);   // fin du fondu (0,2 s) et retour de la base
+  const vu = await a.evaluate(() => getComputedStyle(document.querySelector("#dl-sujet input[value=capitale] + span")).backgroundColor);
+  verifier("Duel, salon : un clic sur « Capitales » le sélectionne visiblement", !/rgba\(0, 0, 0, 0\)/.test(vu), vu);
   await a.click("#dl-sujet label:has(input[value=drapcap])");
   await a.click("#dl-nombre label:has(input[value='10'])");
   await b.waitForFunction(() => document.querySelector("input[name=dl-sujet][value=drapcap]").checked && document.querySelector("input[name=dl-n][value='10']").checked);
@@ -135,8 +149,8 @@ try {
   verifier("Duel : 10 questions de 4 choix différents, une seule bonne", partie.q.length === 10 && partie.q.every(q => q.o.length === 4 && new Set(q.o).size === 4 && q.b >= 0 && q.b < 4), partie.q.slice(0, 2));
 
   // Une question : attendre qu'elle soit affichée chez les deux, jouer, attendre le verdict.
-  const visible = (p, i) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && !document.querySelector(".dl-scene").classList.contains("dl-cache")
-    && [...document.querySelectorAll("#dl-choix .cp-option")].some(x => !x.disabled), i, { timeout: 15000 });
+  const visible = (p, i, ms = 15000) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && !document.querySelector(".dl-scene").classList.contains("dl-cache")
+    && [...document.querySelectorAll("#dl-choix .cp-option")].some(x => !x.disabled), i, { timeout: ms });
   const toucher = (p, k) => p.locator("#dl-choix .cp-option").nth(k).click();
   const faux = q => (q.b + 1) % 4;
   const verdict = (p, i) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && document.querySelector("#dl-bonne").textContent, i, { timeout: 15000 });
@@ -230,6 +244,27 @@ try {
   await toucher(b, p2.q[0].b);
   await verdict(a, 0);
   verifier("Duel : après un rechargement, l'invité reprend la partie et marque", (await lireBase(`duels/${code}/res/${p2.id}-0`)).b > 0);
+  // Le blocage vu en vrai : l'hôte perd le réseau en pleine partie. L'invité tranche à sa place, la partie avance ;
+  // revenu en ligne, l'hôte la rattrape.
+  await visible(b, 1);
+  await A.ctx.setOffline(true);
+  await toucher(b, p2.q[1].b);
+  const relais = await visible(b, 2, 30000).then(() => true, () => false);
+  const r1 = await lireBase(`duels/${code}/res/${p2.id}-1`);
+  verifier("Duel : l'hôte sans réseau, l'invité tranche à sa place et la partie continue", relais && r1 && r1.b > 0 && r1.a === 0 && r1.t > 0, { relais, r1 });
+  await A.ctx.setOffline(false);
+  const rang = p => p.evaluate(() => Number(document.querySelector("#dl-rang").textContent.split(" / ")[0]));
+  const rattrape = await a.waitForFunction(() => Number(document.querySelector("#dl-rang").textContent.split(" / ")[0]) >= 3, null, { timeout: 30000 }).then(() => true, () => false);
+  await attendre(300);
+  const [s2a, s2b] = await scores();
+  verifier("Duel : revenu en ligne, l'hôte rattrape la partie, même score des deux côtés", rattrape && s2a[0] === s2b[1] && s2a[1] === s2b[0] && s2b[0] > 0, { rattrape, s2a, s2b });
+  // Une vieille écriture livrée en retard par le réseau (départ de la partie, premier résultat, ancienne « manche ») : rien ne recule.
+  const avantRejeu = [await rang(a), await rang(b)], r0 = await lireBase(`duels/${code}/res/${p2.id}-0`);
+  await fetch(`${BASE_EMU}/duels/${code}.json${NS}`, { method: "PATCH", headers: { Authorization: "Bearer owner" },
+    body: JSON.stringify({ etat: "jeu", partie: p2, [`res/${p2.id}-0`]: r0, manche: { i: 0, t0: Date.now() - 60000 } }) });
+  await attendre(2500);
+  const apresRejeu = [await rang(a), await rang(b)];
+  verifier("Duel : une vieille écriture rejouée par le réseau ne fait pas reculer la partie", apresRejeu.every((x, k) => x >= avantRejeu[k]) && (await lireBase(`duels/${code}/res/${p2.id}-1`)) !== null, { avantRejeu, apresRejeu });
   // Un portrait inconnu écrit dans la base (que tout joueur peut écrire) devient une boussole, jamais une autre image ou du code.
   await fetch(`${BASE_EMU}/duels/${code}/joueurs/b/av.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: JSON.stringify('"><img src=x onerror="window.__pirate=1">') });
   await a.waitForFunction(() => document.querySelector("#dl-av-lui .mc-sans"), null, { timeout: 5000 }).catch(() => {});
