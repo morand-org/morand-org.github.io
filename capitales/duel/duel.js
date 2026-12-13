@@ -1,12 +1,14 @@
 /* Morand : duel des capitales et des drapeaux, sur deux appareils (page cachée).
    Un appareil crée la partie (l'hôte, « a ») et reçoit un code de 4 lettres ; l'autre (« b ») l'entre, ou ouvre le lien
-   /capitales/duel/#CODE. L'hôte choisit le quiz (capitales, drapeaux, drapeaux et capitales) et 10, 20 ou 30 questions, tire
+   /capitales/duel/#CODE. L'hôte choisit le quiz (capitales, drapeaux, drapeaux et capitales, ou l'épingle sur la carte) et 10, 20
+   ou 30 questions, tire
    les questions et leurs 4 choix (mêmes pièges qu'au quiz seul, capitales.js : grandes villes du pays, capitales voisines,
    drapeaux semblables, jamais un drapeau jumeau), puis arbitre chaque question.
    Base : Firebase Realtime Database (adresse dans config.js ; règles dans regles.json), sous duels/CODE :
      cree, etat (salon | jeu), reglages {sujet, n, facile}, joueurs {a, b} : {id, nom, la (false : a quitté), vu (dernier signe)},
-     partie {id, sujet, n, t0 : départ de la 1re question, q : [{p : pays, o : 4 choix, b : rang du bon}]},
-     clics {« id-i » : {a, b : {c, ms}}}, res {« id-i » : {a, b : points, t : départ de la question suivante, ou du bilan}}.
+     partie {id, sujet, n, facile, limite, t0 : départ de la 1re question, q : [{p : pays, o : 4 choix, b : rang du bon}]}
+     (sur la carte, q : [{p}] : on plante l'épingle sur sa capitale), clics {« id-i » : {a, b : {c : rang du choix, ou [lat, lon]
+     de l'épingle, ms}}}, res {« id-i » : {a, b : points, t : départ de la question suivante, ou du bilan}}.
    La question en cours est la première sans résultat : les résultats ne font que s'ajouter, et chaque écriture peut être
    rejouée sans dommage. Un réseau mobile peut en effet livrer une écriture en retard, ou deux fois ; avec une « manche en
    cours » écrite à part, une vieille écriture arrivée après la suivante faisait reculer la partie, qui restait figée.
@@ -17,6 +19,10 @@
    moins d'une demi-seconde, 1 dans la dernière) : de 20 à 11 points ; une mauvaise réponse, 0. L'hôte tranche quand les deux
    ont répondu, ou au bout de la limite + MARGE (le temps qu'un clic de dernière seconde arrive). La question suivante vient
    PAUSE ms plus tard.
+   Sur la carte (sujet « carte ») : 10 s par question (LIMITE_CARTE) ; un toucher plante l'épingle (un seul essai). Elle vaut
+   (10 + 1 par seconde restante) × e^(−d / 1 492,7 km), d : sa distance à la capitale (le barème d'Épingle sur la carte : la
+   moitié des points à 1 035 km) ; 20 points au plus. Les deux épingles et la capitale se montrent VUE_CARTE ms avant l'écran de
+   la manche ; la question suivante vient PAUSE_CARTE ms après le résultat.
    Si l'hôte tarde (onglet en veille, téléphone verrouillé, réseau coupé), l'invité tranche à sa place RELAIS ms plus tard :
    même calcul, à partir des mêmes clics. */
 (function () {
@@ -25,6 +31,7 @@
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const LIMITE = 5000, MARGE = 600, PAUSE = 3000, INTRO = 900, DEPART = 3600, VIEILLE = 864e5;   // DEPART : 3, 2, 1, « En route ! »
+  const LIMITE_CARTE = 10000, PAUSE_CARTE = 5000, VUE_CARTE = 1800;   // sur la carte : 10 s pour planter ; les épingles, 1,8 s avant l'écran de la manche
   const RELAIS = 3000, RENVOI = 8000, SILENCE = 12000;   // relais de l'invité ; résultat renvoyé faute d'écho ; flux muet
   const BONNE = 10;   // une bonne réponse : BONNE points, plus 1 par cran restant au compteur (10 crans : la limite en dixièmes)
   // Limite de la partie en cours : 5 s ; 10 s pour une partie lancée par une page d'avant (sans « limite »).
@@ -37,7 +44,8 @@
   const SUJETS = {
     capitale: { nom: "Capitales", consigne: "Quelle est la capitale ?" },
     drapeau: { nom: "Drapeaux", consigne: "Quel est ce pays ?" },
-    drapcap: { nom: "Drapeaux et capitales", consigne: "Quelle capitale pour ce drapeau ?" }
+    drapcap: { nom: "Drapeaux et capitales", consigne: "Quelle capitale pour ce drapeau ?" },
+    carte: { nom: "Épingle sur la carte", consigne: "Où se trouve cette capitale ?" }
   };
   const autre = r => r === "a" ? "b" : "a";
   const secondes = ms => (ms / 1000).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " s";
@@ -194,8 +202,69 @@
     if (l.length < 3) l = l.concat(prendre(PAYS).filter(c => !l.includes(c) && !jumelles.has(c)));
     return l.slice(0, 3);
   }
-  const reponse = (q, sujet) => { const p = parNom(q.p) || { pays: q.p, capitales: [q.o[q.b]] };
-    return sujet === "drapeau" ? `${drap(p)} <b>${esc(p.pays)}</b> · capitale : ${esc(p.capitales.join(", "))}` : `${drap(p)} ${esc(p.pays)} : <b>${esc(p.capitales.join(", "))}</b>`; };
+  const reponse = (q, sujet) => { const p = parNom(q.p) || { pays: q.p, capitales: [(q.o || [])[q.b] || ""] };
+    return sujet === "drapeau" ? `${drap(p)} <b>${esc(p.pays)}</b> · capitale : ${esc(p.capitales.join(", "))}`
+      : `${drap(p)} ${esc(p.pays)} : <b>${esc(sujet === "carte" ? p.capitales[0] : p.capitales.join(", "))}</b>`; };
+
+  /* ---------- Carte (épingle) ----------
+     La vue de carte-vue.js (la même qu'Épingle sur la carte), créée à la première question sur la carte, ou dès que le salon la
+     choisit (pour que carte.json soit déjà là au départ). Un toucher plante l'épingle (un seul essai) ; on peut d'abord
+     déplacer la carte et zoomer. Épingles : une goutte dorée (la vôtre) ou rouille (l'adversaire), avec le portrait du joueur. */
+  let vue = null;
+  const carte = () => vue || (window.MorandCarteVue ? (vue = MorandCarteVue($("#dl-svg"), { calque: "dl-calque", toucher: epingler })) : null);
+  const kmTexte = d => `${Math.round(d).toLocaleString("fr-CA")} km`;
+  const capitaleDe = nom => { const c = vue && vue.carte && (vue.carte.capitales[nom] || [])[0]; return c ? { nom: c[0], la: c[1], lo: c[2] } : null; };
+  const llValide = c => Array.isArray(c) && c.length === 2 && c.every(Number.isFinite) && Math.abs(c[0]) <= 90 && Math.abs(c[1]) <= 540;
+  // Distance (km) d'une épingle {c : [lat, lon]} à la capitale de la question ; null : pas d'épingle, ou carte pas encore chargée.
+  const distanceDe = (c, q) => { const cap = c && llValide(c.c) && capitaleDe(q.p); return cap ? MorandCarteVue.km(c.c, [cap.la, cap.lo]) : null; };
+  const valeurCarte = (ms, d) => ms >= 0 && ms < limite() ? Math.round((BONNE + reste(ms)) * Math.exp(-d / 1492.7)) : 0;
+  // Points d'une épingle : 0 sans épingle valable ; null si la carte n'est pas encore chargée (on ne tranche pas encore).
+  function ptsEpingle(c, q) {
+    if (!c || !llValide(c.c)) return 0;
+    const d = distanceDe(c, q);
+    return d === null ? null : valeurCarte(Number(c.ms), d);
+  }
+  const SVG = "http://www.w3.org/2000/svg";
+  const svgEl = (n, a) => { const e = document.createElementNS(SVG, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  // L'épingle d'un joueur, pointe sur [lat, lon] ; même taille à l'écran à tout zoom (data-echelle). Portrait : un des 15
+  // connus seulement (MC.avatarValide), sinon un rond clair.
+  function poserEpingle(r, ll) {
+    if (!vue || !vue.calque) return;
+    const qui = r === role ? "moi" : "lui", [x, y] = vue.versXY(ll[0], ll[1]), a = ((salle && salle.joueurs) || {})[r] || {};
+    const vieille = vue.calque.querySelector(".dl-epingle-" + qui);
+    if (vieille) { if (Number(vieille.dataset.px) === x && Number(vieille.dataset.py) === y) return; vieille.remove(); }
+    const g = svgEl("g", { class: "dl-epingle dl-epingle-" + qui, "data-echelle": 1, "data-px": x, "data-py": y }), corps = svgEl("g", { class: "dl-epingle-anim" });
+    corps.appendChild(svgEl("path", { class: "dl-epingle-corps", d: "M0 0C-3 -8 -16 -14 -16 -28A16 16 0 1 1 16 -28C16 -14 3 -8 0 0Z" }));
+    corps.appendChild(valide(a.av) ? svgEl("image", { href: `/capitales/compte/avatars/${a.av}.webp`, x: -13, y: -41, width: 26, height: 26 })
+      : svgEl("circle", { class: "dl-epingle-point", cx: 0, cy: -28, r: 6 }));
+    g.appendChild(corps); vue.calque.appendChild(g); vue.appliquer();
+  }
+  // Une nouvelle question : le monde entier, sans épingle (la vôtre si vous aviez déjà planté avant un rechargement).
+  function viderCarte(dejaClic) {
+    if (!vue || !vue.calque) return;
+    vue.calque.innerHTML = "";
+    $$("#dl-svg .cp-terre.cp-revele").forEach(t => t.classList.remove("cp-revele"));
+    vue.toutVoir();
+    if (dejaClic && llValide(dejaClic.c)) poserEpingle(role, dejaClic.c);
+  }
+  // Le résultat : la capitale, le pays en relief, chaque épingle reliée à la capitale ; la vue les montre toutes.
+  function montrerEpingles(q, clics) {
+    const cap = capitaleDe(q.p); if (!cap || !vue.calque) return;
+    const [cx, cy] = vue.versXY(cap.la, cap.lo), pts = [[cx, cy]], calque = vue.calque;
+    const t = $(`#dl-svg .cp-terre[data-pays="${CSS.escape(q.p)}"]`); if (t) t.classList.add("cp-revele");
+    for (const r of [autre(role), role]) {
+      const c = clics[r]; if (!c || !llValide(c.c)) continue;
+      const [x, y] = vue.versXY(c.c[0], c.c[1]); pts.push([x, y]);
+      calque.insertBefore(svgEl("line", { class: "cp-trait dl-trait-" + (r === role ? "moi" : "lui"), x1: x, y1: y, x2: cx, y2: cy, "data-trait": 2 }), calque.firstChild);
+      poserEpingle(r, c.c);
+    }
+    calque.insertBefore(svgEl("circle", { class: "cp-capitale", cx, cy, "data-r": 7, r: 1, "data-trait": 2 }), calque.querySelector(".dl-epingle"));
+    vue.cadrer(pts, 0.5);
+  }
+  $("#dl-zoom-plus").addEventListener("click", () => { if (vue && vue.vue) vue.zoomer(1.6); });
+  $("#dl-zoom-moins").addEventListener("click", () => { if (vue && vue.vue) vue.zoomer(1 / 1.6); });
+  $("#dl-zoom-tout").addEventListener("click", () => { if (vue && vue.vue) vue.toutVoir(); });
+  window.addEventListener("resize", () => { if (vue && vue.vue && !$("#dl-carte").hidden) vue.appliquer(); });
 
   /* ---------- Accueil ---------- */
   const champCode = $("#dl-code");
@@ -272,8 +341,9 @@
 
   /* ---------- État ---------- */
   let code = null, role = null, salle = null, flux = null, tour = null, rendreId = null, vueFin = "", arbMin = null, battementId = null, premiers = 0;
-  // Version de la page (dans la présence de chaque joueur) : 2 = la revanche part quand les deux l'ont demandée.
-  const VERSION = 2;
+  // Version de la page (dans la présence de chaque joueur) : 2 = la revanche part quand les deux l'ont demandée ; 3 = le quiz
+  // sur la carte (une page d'avant ne sait pas le jouer : l'hôte attend que l'adversaire recharge la sienne).
+  const VERSION = 3;
   let revancheLancee = null;   // la revanche de cette partie, déjà lancée par l'hôte (une seule fois)
   let connecte = false, ouvertUneFois = false, recu = false;
 
@@ -519,9 +589,10 @@
     $$("input[name=dl-sujet]").forEach(x => { x.checked = x.value === reg.sujet; x.disabled = role !== "a"; });
     $$("input[name=dl-n]").forEach(x => { x.checked = Number(x.value) === reg.n; x.disabled = role !== "a"; });
     $$("input[name=dl-pays]").forEach(x => { x.checked = x.value === (reg.facile === true ? "facile" : "tous"); x.disabled = role !== "a"; });
-    const pret = enLigneJ(j.a) && enLigneJ(j.b);
-    $("#dl-commencer").hidden = role !== "a"; $("#dl-commencer").disabled = !pret;
-    $("#dl-attente").textContent = role === "a" ? (pret ? "" : j.b ? `${j.b.nom} est hors ligne.` : "Donnez le code (ou le lien) à votre adversaire.")
+    const pret = enLigneJ(j.a) && enLigneJ(j.b), vieux = reg.sujet === "carte" && !!j.b && !(j.b.v >= 3);
+    if (reg.sujet === "carte" && carte()) vue.charger().catch(() => {});
+    $("#dl-commencer").hidden = role !== "a"; $("#dl-commencer").disabled = !pret || vieux;
+    $("#dl-attente").textContent = role === "a" ? (vieux ? `${j.b.nom} doit recharger sa page pour jouer sur la carte.` : pret ? "" : j.b ? `${j.b.nom} est hors ligne.` : "Donnez le code (ou le lien) à votre adversaire.")
       : `${j.a.nom} choisit le quiz et lance la partie…`;
   }
   $$("input[name=dl-sujet], input[name=dl-n], input[name=dl-pays]").forEach(x => x.addEventListener("change", () => {
@@ -538,11 +609,12 @@
     if (role !== "a" || !salle || !PAYS.length) return;
     const reg = salle.reglages || {}, sujet = SUJETS[reg.sujet] ? reg.sujet : "drapcap", n = NOMBRES.includes(reg.n) ? reg.n : 10;
     const facile = reg.facile === true && DIFFICILES.size > 0;   // les leurres, eux, peuvent venir des 50 retirés
-    const q = melanger(facile ? PAYS.filter(p => !DIFFICILES.has(p.pays)) : PAYS).slice(0, n).map(p => question(p, sujet));
+    if (sujet === "carte" && !(((salle.joueurs || {}).b || {}).v >= 3)) return;   // l'adversaire doit d'abord recharger sa page
+    const q = melanger(facile ? PAYS.filter(p => !DIFFICILES.has(p.pays)) : PAYS).slice(0, n).map(p => sujet === "carte" ? { p: p.pays } : question(p, sujet));
     const avant = salle.partie, id = ((avant && avant.id) || 0) + 1;
     // Clics et résultats de la partie précédente effacés un à un : rejouée plus tard par le réseau, cette écriture ne touche
     // pas la nouvelle partie. (manche et finT : restes de l'ancienne version de la page.)
-    const maj = { etat: "jeu", partie: { id, sujet, n, facile, limite: LIMITE, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
+    const maj = { etat: "jeu", partie: { id, sujet, n, facile, limite: sujet === "carte" ? LIMITE_CARTE : LIMITE, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
     if (avant && avant.q) avant.q.forEach((x, i) => { maj["res/" + cleDe(avant, i)] = null; maj["clics/" + cleDe(avant, i)] = null; });
     modifierSalle(maj);
   }
@@ -608,9 +680,15 @@
     finTour();
     const p = parNom(q.p) || { pays: q.p, drapeau: "" };
     tour = { cle, i, t0, revele: false, debut: 0, clic: dejaClic ? dejaClic.c : null, mesMs: dejaClic ? dejaClic.ms : 0, fini: false, ids: [] };
+    const surCarte = sujet === "carte";
+    $("#dl-partie").classList.toggle("dl-sur-carte", surCarte);
+    $("#dl-choix").hidden = surCarte; $("#dl-carte").hidden = !surCarte;
     $("#dl-consigne").textContent = SUJETS[sujet].consigne;
-    $("#dl-question").innerHTML = sujet === "capitale" ? esc(p.pays) : `<img class="cp-drapeau dl-drapeau" src="${esc(p.drapeau)}" alt="Drapeau à reconnaître" width="320" height="240">`;
-    $("#dl-choix").innerHTML = q.o.map((c, k) => `<button type="button" class="cp-option" data-k="${k}" disabled><span class="cp-touche" aria-hidden="true">${k + 1}</span><span class="cp-option-nom">${esc(c)}</span></button>`).join("");
+    $("#dl-question").innerHTML = surCarte ? `${esc((p.capitales || [""])[0])}<small class="dl-q-pays">${esc(p.pays)}</small>`
+      : sujet === "capitale" ? esc(p.pays) : `<img class="cp-drapeau dl-drapeau" src="${esc(p.drapeau)}" alt="Drapeau à reconnaître" width="320" height="240">`;
+    if (surCarte && carte()) vue.charger().then(() => { if (tour && tour.cle === cle) viderCarte(dejaClic); })
+      .catch(() => { if (tour && tour.cle === cle) $("#dl-bonne").textContent = "La carte n'a pas pu être chargée. Rechargez la page."; });
+    $("#dl-choix").innerHTML = (q.o || []).map((c, k) => `<button type="button" class="cp-option" data-k="${k}" disabled><span class="cp-touche" aria-hidden="true">${k + 1}</span><span class="cp-option-nom">${esc(c)}</span></button>`).join("");
     // Au toucher (pointerdown) plutôt qu'au relâchement : la course se joue au centième. Le clavier passe par « click ».
     $$("#dl-choix .cp-option").forEach(b => {
       const k = Number(b.dataset.k);
@@ -621,12 +699,13 @@
     crans(10); monter("#dl-gain-moi", 0); monter("#dl-gain-lui", 0);
     $(".dl-scene").classList.add("dl-cache");
     // Drapeaux de la partie : tous préchargés dès la première question.
-    if (i === 0 && sujet !== "capitale") for (const x of salle.partie.q) { const d = (parNom(x.p) || {}).drapeau; if (d) new Image().src = d; }
+    if (i === 0 && sujet !== "capitale" && !surCarte) for (const x of salle.partie.q) { const d = (parNom(x.p) || {}).drapeau; if (d) new Image().src = d; }
     const reste = t0 - maintenant();
     if (reste <= 0) { reveler(); return; }
     if (i === 0) {
       // Décompte dans la rose des vents : 3, 2, 1, « En route ! » (DEPART ms).
       $("#dl-decompte-sur").textContent = `${SUJETS[sujet].nom} · ${salle.partie.n}\u00a0questions` + (salle.partie.facile ? " · " + SANS50 : "");
+      $("#dl-decompte-note").innerHTML = surCarte ? "Jusqu'à 20 points par épingle :<br>plus elle est près et rapide, plus elle rapporte" : "10 points par bonne réponse,<br>plus 1 par demi-seconde qui reste";
       // Face à face : vos deux portraits de part et d'autre du « contre ».
       $("#dl-decompte-duel").innerHTML = `<span class="dl-face dl-face-moi">${av((salle.joueurs[role] || {}).av, "moyen")}<span>Vous</span></span> <i>contre</i> <span class="dl-face dl-face-lui">${av((salle.joueurs[autre(role)] || {}).av, "moyen")}<span>${esc(nomDe(autre(role)))}</span></span>`;
       ecrans("#dl-decompte");
@@ -655,21 +734,22 @@
     tour.ids.push(setTimeout(() => { if (tour && !tour.fini && tour.clic === null) $$("#dl-choix .cp-option").forEach(b => { b.disabled = true; }); }, limite()));
     // Points en jeu : un cran s'éteint à chaque demi-seconde, jusqu'au clic.
     const mise = $("#dl-mise");
+    const surCarte = salle.partie.sujet === "carte";
     if (tour.clic !== null) {   // déjà répondu avant un rechargement
-      const v = tour.clic === salle.partie.q[tour.i].b ? valeur(tour.mesMs) : 0;
-      crans(v ? reste(tour.mesMs) : 0); mise.textContent = v ? `Vous +${v}` : "Vous · 0";
+      const q = salle.partie.q[tour.i], v = surCarte ? ptsEpingle({ c: tour.clic, ms: tour.mesMs }, q) || 0 : tour.clic === q.b ? valeur(tour.mesMs) : 0;
+      crans(surCarte ? Math.round(v / 2) : v ? reste(tour.mesMs) : 0); mise.textContent = v ? `Vous +${v}` : "Vous · 0";
       return;
     }
     const enJeu = () => {
       if (!tour || tour.fini || tour.clic !== null) return;
-      const ms = performance.now() - tour.debut, v = valeur(ms), t = ms < limite() ? `vaut ${v} pt${pluriel(v)}` : "temps écoulé";
+      const ms = performance.now() - tour.debut, v = valeur(ms), t = ms >= limite() ? "temps écoulé" : surCarte ? `jusqu'à ${v} pts` : `vaut ${v} pt${pluriel(v)}`;
       if (mise.textContent !== t) { mise.textContent = t; crans(reste(ms)); }
     };
     enJeu(); tour.ids.push(setInterval(enJeu, 100));
   }
 
   function repondre(k) {
-    if (!tour || !tour.revele || tour.fini || tour.clic !== null || !salle || !salle.partie) return;
+    if (!tour || !tour.revele || tour.fini || tour.clic !== null || !salle || !salle.partie || salle.partie.sujet === "carte") return;
     const ms = Math.round(performance.now() - tour.debut);
     if (ms > limite()) return;
     tour.clic = k;
@@ -683,9 +763,28 @@
     modifierSalle(clic, () => setTimeout(() => modifierSalle(clic), 300));
   }
 
+  // Sur la carte : un toucher plante l'épingle, réponse définitive.
+  function epingler(x, y) {
+    if (!tour || !tour.revele || tour.fini || tour.clic !== null || !salle || !salle.partie || salle.partie.sujet !== "carte" || !vue) return;
+    const ms = Math.round(performance.now() - tour.debut);
+    if (ms > limite()) return;
+    const [la, lo] = vue.versLL(x, y), c = [Math.round(Math.max(-90, Math.min(90, la)) * 1000) / 1000, Math.round(Math.max(-180, Math.min(180, lo)) * 1000) / 1000];
+    tour.clic = c;
+    const d = distanceDe({ c }, salle.partie.q[tour.i]), v = d === null ? 0 : valeurCarte(ms, d);
+    poserEpingle(role, c);
+    crans(Math.round(v / 2)); $("#dl-mise").textContent = `Vous +${v}`;
+    audio.jouer(v >= BONNE ? "bon" : "faux");
+    $("#dl-verdict").textContent = d === null ? `Épinglé en ${secondes(ms)}` : `À ${kmTexte(d)}, en ${secondes(ms)} : +${v} point${pluriel(v)}`;
+    $("#dl-verdict").className = "dl-verdict " + (v >= BONNE ? "cp-ok" : v < 5 ? "cp-non" : "");
+    const clic = { [`clics/${tour.cle}/${role}`]: { c, ms } };
+    modifierSalle(clic, () => setTimeout(() => modifierSalle(clic), 300));
+  }
+
   function conclure(res, q, clics, sujet) {
     if (!tour.revele) reveler();
     tour.fini = true; tour.ids.forEach(clearTimeout); tour.ids = [];
+    const surCarte = sujet === "carte";
+    if (surCarte && vue && vue.carte) montrerEpingles(q, clics);
     $$("#dl-choix .cp-option").forEach(b => {
       const k = Number(b.dataset.k), qui = ["a", "b"].filter(r => clics[r] && clics[r].c === k);
       b.disabled = true;
@@ -694,23 +793,27 @@
         qui.map(r => ` <span class="dl-qui${r === role ? " dl-qui-moi" : ""}">${esc(nomDe(r))} · ${k === q.b ? `+${Number(res[r]) || 0} · ` : ""}${secondes(clics[r].ms)}</span>`).join(""));
     });
     const v = $("#dl-verdict"), moi = Number(res[role]) || 0, lui = Number(res[autre(role)]) || 0;
-    crans(Math.max(0, moi - BONNE)); $("#dl-mise").textContent = `Vous +${moi}`;
+    crans(surCarte ? Math.round(moi / 2) : Math.max(0, moi - BONNE)); $("#dl-mise").textContent = `Vous +${moi}`;
     if (moi > lui) { v.textContent = `Manche pour vous : +${moi} contre +${lui}`; v.className = "dl-verdict cp-ok"; }
     else if (lui > moi) { v.textContent = `Manche pour ${nomDe(autre(role))} : +${lui} contre +${moi}`; v.className = "dl-verdict cp-non"; }
     else if (moi) { v.textContent = `Égalité : +${moi} chacun`; v.className = "dl-verdict"; }
     else { v.textContent = "Personne ne marque"; v.className = "dl-verdict"; }
     $("#dl-bonne").innerHTML = reponse(q, sujet);
     monter("#dl-gain-moi", moi); monter("#dl-gain-lui", lui);
-    ecranManche(res, q, clics, sujet, moi, lui);
     // L'écran de la manche reste jusqu'à INTRO ms avant la question suivante, que son numéro annonce ; après la dernière, le bilan.
+    // Sur la carte, il vient VUE_CARTE ms après les épingles (s'il reste le temps de le voir).
     const m = enCours(), n = tour.i + 2;
+    if (!surCarte) ecranManche(res, q, clics, sujet, moi, lui);
+    else tour.ids.push(setTimeout(() => { const m2 = enCours(); if (!m2 || m2.t0 - maintenant() > INTRO + 500) ecranManche(res, q, clics, sujet, moi, lui); }, VUE_CARTE));
     if (m && !m.fini && m.i > tour.i) tour.ids.push(setTimeout(() => { $("#dl-intro-n").textContent = n; ecrans("#dl-intro"); }, Math.max(0, m.t0 - INTRO - maintenant())));
   }
 
   // Résultat de la manche, par-dessus la question : sceau de cire (gagnée), rafale de sable (perdue), égalité.
   function ecranManche(res, q, clics, sujet, moi, lui) {
     const e = $("#dl-manche"), nl = esc(nomDe(autre(role))), avMoi = (salle.joueurs[role] || {}).av, avLui = (salle.joueurs[autre(role)] || {}).av;
-    const ligne = r => { const c = clics[r]; return !c ? "pas de réponse" : c.c === q.b ? `+${Number(res[r]) || 0} en ${secondes(c.ms)}` : "mauvaise réponse"; };
+    const ligne = r => { const c = clics[r], d = sujet === "carte" ? distanceDe(c, q) : null;
+      return !c ? "pas de réponse" : sujet === "carte" ? `${d === null ? "" : kmTexte(d) + " · "}+${Number(res[r]) || 0} en ${secondes(c.ms)}`
+        : c.c === q.b ? `+${Number(res[r]) || 0} en ${secondes(c.ms)}` : "mauvaise réponse"; };
     const lm = `<span>Vous · ${ligne(role)}</span>`, ll = `<span>${nl} · ${ligne(autre(role))}</span>`;
     let html, genre;
     // Gagnée : votre portrait dans le sceau, « +N » sur le bord. Perdue : le portrait de l'adversaire passe avec la rafale.
@@ -742,9 +845,12 @@
   }
   // Résultat et départ de la suite en une seule écriture.
   function trancher(cle, clics, q) {
+    const surCarte = salle.partie.sujet === "carte";
+    const pts = r => surCarte ? ptsEpingle(clics[r], q) : clics[r] && clics[r].c === q.b ? valeur(clics[r].ms) : 0;
+    const a = pts("a"), b = pts("b");
+    if (a === null || b === null) { if (carte()) vue.charger().catch(() => {}); arbMin = setTimeout(arbitrer, 500); return; }   // carte pas encore là
     tranches.set(cle, Date.now());
-    const pts = r => clics[r] && clics[r].c === q.b ? valeur(clics[r].ms) : 0;
-    modifierSalle({ ["res/" + cle]: { a: pts("a"), b: pts("b"), t: Math.round(maintenant() + PAUSE) } }, () => tranches.delete(cle));
+    modifierSalle({ ["res/" + cle]: { a, b, t: Math.round(maintenant() + (surCarte ? PAUSE_CARTE : PAUSE)) } }, () => tranches.delete(cle));
   }
 
   /* ---------- Fin ---------- */
@@ -758,14 +864,18 @@
     $("#dl-fin-score").textContent = `${moi} à ${lui}`;
     // Bonnes réponses et leur temps moyen, de chaque côté.
     const moyennes = ["a", "b"].map(r => {
+      if (P.sujet === "carte") {
+        const d = P.q.map((x, i) => { const c = ((salle.clics || {})[cleDe(P, i)] || {})[r]; return c && c.ms < limite() ? distanceDe(c, x) : null; }).filter(x => x != null);
+        return d.length ? `${nomDe(r)} : ${d.length} épingle${pluriel(d.length)}, à ${kmTexte(d.reduce((a, b) => a + b, 0) / d.length)} en moyenne` : "";
+      }
       const t = P.q.map((x, i) => { const c = ((salle.clics || {})[cleDe(P, i)] || {})[r]; return c && c.c === x.b && c.ms < limite() ? c.ms : null; }).filter(x => x != null);
       return t.length ? `${nomDe(r)} : ${t.length} bonne${pluriel(t.length)} réponse${pluriel(t.length)}, ${secondes(t.reduce((a, b) => a + b, 0) / t.length)} en moyenne` : "";
     }).filter(Boolean);
     $("#dl-fin-temps").textContent = `${SUJETS[P.sujet].nom} · ${P.n}\u00a0questions` + (P.facile ? " · " + SANS50 : "") + (moyennes.length ? ` · ${moyennes.join(" · ")}` : "");
     $("#dl-recap").innerHTML = `<ul>${P.q.map((x, i) => {
-      const p = parNom(x.p) || { pays: x.p, capitales: [x.o[x.b]] }, r = (salle.res || {})[cleDe(P, i)] || {};
+      const p = parNom(x.p) || { pays: x.p, capitales: [(x.o || [])[x.b] || ""] }, r = (salle.res || {})[cleDe(P, i)] || {};
       const pm = Number(r[role]) || 0, pl = Number(r[autre(role)]) || 0;
-      return `<li><span>${drap(p)} ${esc(p.pays)}</span><b>${esc(P.sujet === "drapeau" ? p.capitales[0] : p.capitales.join(", "))}</b><span class="dl-gagnant${pm > pl ? " dl-moi-gagne" : ""}" title="Vous : ${pm} · ${esc(nl)} : ${pl}">${pm} – ${pl}</span></li>`;
+      return `<li><span>${drap(p)} ${esc(p.pays)}</span><b>${esc(P.sujet === "drapeau" || P.sujet === "carte" ? p.capitales[0] : p.capitales.join(", "))}</b><span class="dl-gagnant${pm > pl ? " dl-moi-gagne" : ""}" title="Vous : ${pm} · ${esc(nl)} : ${pl}">${pm} – ${pl}</span></li>`;
     }).join("")}</ul>`;
     // Revanche : les deux joueurs la demandent ; l'hôte la lance quand les deux l'ont demandée.
     const adv = j[autre(role)] || {}, luiLa = enLigneJ(j[autre(role)]), ancien = !(adv.v >= 2);

@@ -105,12 +105,14 @@ Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil
 ## Duel des capitales (page cachée)
 
 `/capitales/duel/` : deux appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
-capitales), en choix multiples, sur 10, 20 ou 30 questions, avec tous les pays ou sans les 50 plus difficiles (les
+capitales, en choix multiples ; ou l'épingle sur la carte), sur 10, 20 ou 30 questions, avec tous les pays ou sans les 50 plus difficiles (les
 50 moins peuplés hors d'Europe ; les leurres peuvent encore en venir). Un appareil crée la partie et reçoit un code de 4 lettres
 (lien `/capitales/duel/#CODE`) ; l'autre le rejoint. Chaque question s'affiche au même moment sur les deux, un seul
 essai par joueur, et chacun marque selon sa vitesse : 5 secondes par question, et une bonne réponse vaut 10 points,
 plus 1 point par demi-seconde restante au compteur, soit de 20 à 11 points (une mauvaise, 0). Le temps est mesuré sur chaque
-appareil depuis l'affichage (un réseau lent ne désavantage pas). Détails dans l'en-tête de `capitales/duel/duel.js`.
+appareil depuis l'affichage (un réseau lent ne désavantage pas). Sur la carte (la vue d'Épingle sur la carte,
+`capitales/carte-vue.js`) : 10 secondes pour planter l'épingle, qui vaut (10 + 1 par seconde restante) × e^(−d / 1 492,7 km),
+la moitié à 1 000 km environ ; chaque épingle porte le portrait du joueur. Détails dans l'en-tête de `capitales/duel/duel.js`.
 Identité : un joueur connecté joue sous son pseudo et son portrait (à changer dans Mon compte) ; sans compte, un nom
 amusant et un portrait tirés au hasard, gardés le temps de la visite (« Un autre nom » en tire d'autres).
 
@@ -187,6 +189,8 @@ type de réponse, pays) avant de commencer.
   résultat à partager en émojis.
 - **Silhouettes** : quel pays a cette forme ? Contours de Natural Earth (domaine public) : voir l'en-tête de
   `outils/capitales/silhouettes.mjs`, qui refait `capitales/silhouettes.json`.
+- **Épingle sur la carte** et **Atlas des capitales** (`capitales/carte.js`) : la carte (`capitales/carte.json`), son
+  dessin et ses gestes (déplacement, zoom aux doigts) sont dans `capitales/carte-vue.js`, que le duel sur la carte reprend.
 
 Les joueurs connectés entrent au classement du jour (`palette-AAAAMMJJ`, `defi-AAAAMMJJ` : un seul résultat par jour)
 et au classement des Silhouettes. Après un changement de `capitales/duel/regles.json`, le republier dans la console

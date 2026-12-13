@@ -328,6 +328,104 @@ try {
   await E.p.click("#dl-creer"); await E.p.waitForSelector("#dl-salon:not([hidden])"); await attendre(500);
   verifier("Duel : les parties de plus d'un jour sont effacées", (await lireBase("duels/QWER")) === null);
   await E.ctx.close();
+
+  /* ---------- Duel sur la carte : Carla (hôte) et Denis ----------
+     10 s par question ; l'épingle vaut (10 + 1 par seconde restante) × e^(−d / 1 492,7 km). */
+  const CARTE = JSON.parse(fs.readFileSync(path.join(RACINE, "capitales/carte.json"), "utf8"));
+  const kmT = (x, y) => { const r = Math.PI / 180, dLa = (y[0] - x[0]) * r, dLo = (y[1] - x[1]) * r;
+    const h = Math.sin(dLa / 2) ** 2 + Math.cos(x[0] * r) * Math.cos(y[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))); };
+  const capT = pays => { const [, la, lo] = CARTE.capitales[pays][0]; return [la, lo]; };
+  const ptsC = (k, pays) => !k || !Array.isArray(k.c) || !(k.ms >= 0 && k.ms < 10000) ? 0 : Math.round((10 + Math.ceil((10000 - k.ms) / 1000)) * Math.exp(-kmT(k.c, capT(pays)) / 1492.7));
+  // Toucher la carte en [lat, lon], dans la vue actuelle.
+  const planter = async (p, [la, lo]) => {
+    const [x, y] = await p.evaluate(([la, lo, L, H]) => { const svg = document.querySelector("#dl-svg"), pt = svg.createSVGPoint();
+      pt.x = (lo + 180) / 360 * L; pt.y = (90 - la) / 180 * H; const e = pt.matrixTransform(svg.getScreenCTM()); return [e.x, e.y]; }, [la, lo, CARTE.largeur, CARTE.hauteur]);
+    await p.mouse.click(x, y);
+  };
+  const loin = ([, lo]) => lo > 0 ? [-30, -100] : [-30, 120];   // en plein Pacifique ou en Australie : à plus de 7 000 km
+  const Cj = await joueur(nav), c = Cj.p;
+  await poser(c, "Carla", "cartographe");
+  await c.click("#dl-creer"); await c.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
+  const codeC = (await c.textContent("#dl-code-affiche")).trim();
+  await c.click("#dl-sujet label:has(input[value=carte])");
+  await c.click("#dl-nombre label:has(input[value='10'])");
+  await attendre(500);
+  // Une page d'avant (version 2) ne sait pas jouer sur la carte : l'hôte attend qu'elle recharge.
+  await fetch(`${BASE_EMU}/duels/${codeC}/joueurs/b.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" },
+    body: JSON.stringify({ id: "vieux", nom: "Victor", la: true, vu: { ".sv": "timestamp" }, v: 2 }) });
+  await c.waitForFunction(() => /Victor/.test(document.querySelector("#dl-joueurs").textContent), null, { timeout: 5000 });
+  const vieux = await c.evaluate(() => ({ off: document.querySelector("#dl-commencer").disabled, texte: document.querySelector("#dl-attente").textContent }));
+  verifier("Duel sur la carte : face à une page d'avant, « Commencer » attend qu'elle recharge", vieux.off && vieux.texte === "Victor doit recharger sa page pour jouer sur la carte.", vieux);
+  await fetch(`${BASE_EMU}/duels/${codeC}/joueurs/b.json${NS}`, { method: "DELETE", headers: { Authorization: "Bearer owner" } });
+  const Dj = await joueur(nav, "#" + codeC), d = Dj.p;
+  await poser(d, "Denis", "navigateur");
+  await d.click("#dl-rejoindre"); await d.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
+  await d.waitForFunction(() => document.querySelector("input[name=dl-sujet][value=carte]").checked);
+  await c.waitForFunction(() => !document.querySelector("#dl-commencer").disabled, null, { timeout: 10000 });
+  await c.click("#dl-commencer");
+  let pc = null;
+  for (let k = 0; k < 50 && !(pc && pc.q); k++) { pc = await lireBase(`duels/${codeC}/partie`); if (!(pc && pc.q)) await attendre(100); }
+  verifier("Duel sur la carte : 10 questions (un pays chacune), 10 s chacune", pc && pc.sujet === "carte" && pc.limite === 10000 && pc.q.length === 10 && pc.q.every(q => CARTE.capitales[q.p] && !q.o),
+    pc && { sujet: pc.sujet, limite: pc.limite, q: pc.q.slice(0, 2) });
+  const surCarte = await d.evaluate(() => [document.querySelector("#dl-decompte-sur").textContent, document.querySelector("#dl-decompte-note").textContent]);
+  verifier("Duel sur la carte : le décompte annonce l'épingle et son barème", /^Épingle sur la carte · 10\squestions$/.test(surCarte[0]) && /Jusqu'à 20 points par épingle/.test(surCarte[1]), surCarte);
+  const visibleC = (p, i) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && !document.querySelector(".dl-scene").classList.contains("dl-cache")
+    && document.querySelector("#dl-svg").getAttribute("viewBox") && !document.querySelector("#dl-calque .dl-epingle"), i, { timeout: 25000 });
+  const totalC = { c: 0, d: 0 };
+  for (let i = 0; i < 10; i++) {
+    await Promise.all([visibleC(c, i), visibleC(d, i)]);
+    const q = pc.q[i], cap = capT(q.p);
+    if (i === 0) {
+      const vu = await c.evaluate(() => ({ question: document.querySelector("#dl-question").textContent, choix: !document.querySelector("#dl-choix").hidden, carte: !document.querySelector("#dl-carte").hidden,
+        terres: document.querySelectorAll("#dl-svg .cp-terre").length, mise: document.querySelector("#dl-mise").textContent }));
+      await capture(c, "7-carte-question");
+      verifier("Duel sur la carte : la capitale et son pays, la carte à la place des choix, les points en jeu (« jusqu'à »)",
+        vu.question === CARTE.capitales[q.p][0][0] + q.p && !vu.choix && vu.carte && vu.terres > 190 && /^jusqu'à 20 pts$/.test(vu.mise), vu);
+      await planter(c, cap); await attendre(1200); await planter(d, loin(cap));
+    } else if (i === 1) {   // Denis ne plante pas ; Carla à 2° de la capitale
+      await planter(c, [cap[0] + 2, cap[1] + 2]);
+    } else if (i === 2) {   // personne ne plante
+    } else if (i === 3) {   // un seul essai : un 2e toucher ne déplace pas l'épingle
+      await planter(c, cap); await attendre(150); await planter(c, loin(cap)); await planter(d, cap);
+    } else if (i === 4) {   // zoom, puis le monde entier, puis l'épingle
+      const avant = await c.evaluate(() => Number(document.querySelector("#dl-svg").getAttribute("viewBox").split(" ")[2]));
+      await c.click("#dl-zoom-plus"); await attendre(100);
+      const apres = await c.evaluate(() => Number(document.querySelector("#dl-svg").getAttribute("viewBox").split(" ")[2]));
+      verifier("Duel sur la carte : le bouton + zoome", apres < avant * 0.7, { avant, apres });
+      await c.click("#dl-zoom-tout"); await attendre(100);
+      await planter(c, cap); await planter(d, cap);
+    } else { await planter(c, cap); await planter(d, cap); }
+    await Promise.all([verdict(c, i), verdict(d, i)]);
+    const res = await lireBase(`duels/${codeC}/res/${pc.id}-${i}`), clics = (await lireBase(`duels/${codeC}/clics/${pc.id}-${i}`)) || {};
+    const prevu = [r => r.a >= 15 && r.b <= 2, r => r.a >= 10 && r.b === 0, r => r.a === 0 && r.b === 0, r => r.a >= 15 && r.b >= 15][Math.min(i, 3)];
+    verifier(`Duel sur la carte, question ${i + 1} : points selon la distance et la vitesse`, res && res.a === ptsC(clics.a, q.p) && res.b === ptsC(clics.b, q.p) && prevu(res), { res, clics, cap });
+    if (res) { totalC.c += res.a; totalC.d += res.b; }
+    if (i === 3) verifier("Duel sur la carte : un seul essai (le 2e toucher ne déplace pas l'épingle)", clics.a && kmT(clics.a.c, cap) < 300, clics.a);
+    if (i === 0) {
+      const vu = await c.evaluate(() => ({ epingles: [...document.querySelectorAll("#dl-calque .dl-epingle")].map(g => [g.getAttribute("class"), (g.querySelector("image") || { getAttribute: () => "" }).getAttribute("href")]),
+        capitale: document.querySelectorAll("#dl-calque .cp-capitale").length, traits: document.querySelectorAll("#dl-calque .cp-trait").length, verdict: document.querySelector("#dl-verdict").textContent,
+        revele: document.querySelectorAll("#dl-svg .cp-terre.cp-revele").length }));
+      await attendre(300); await capture(c, "8-carte-epingles");
+      verifier("Duel sur la carte : les deux épingles (avec les portraits), la capitale et les traits ; verdict de la manche",
+        vu.epingles.length === 2 && vu.epingles.some(([k, h]) => /dl-epingle-moi/.test(k) && /cartographe/.test(h)) && vu.epingles.some(([k, h]) => /dl-epingle-lui/.test(k) && /navigateur/.test(h))
+        && vu.capitale === 1 && vu.traits === 2 && /^Manche pour vous : \+\d+ contre \+\d$/.test(vu.verdict), vu);
+      await c.waitForFunction(() => !document.querySelector("#dl-manche").hidden, null, { timeout: 4000 }).catch(() => {});
+      const ecran = await c.evaluate(() => ({ cache: document.querySelector("#dl-manche").hidden, titre: (document.querySelector("#dl-manche .dl-ecran-titre") || {}).textContent, lignes: (document.querySelector("#dl-manche .dl-lignes") || {}).textContent }));
+      await attendre(500); await capture(c, "9-carte-manche");
+      verifier("Duel sur la carte : puis l'écran de la manche, avec la distance de chaque épingle", !ecran.cache && ecran.titre === "Manche gagnée" && /Vous · [\d\s ]+ km · \+\d+ en/.test(ecran.lignes) && /Denis · [\d\s ]+ km · \+\d/.test(ecran.lignes), ecran);
+    }
+    const [sc, sd] = await Promise.all([c, d].map(p => p.evaluate(() => [document.querySelector("#dl-pts-moi").textContent, document.querySelector("#dl-pts-lui").textContent].map(Number))));
+    verifier(`Duel sur la carte, question ${i + 1} : même score des deux côtés`, sc[0] === totalC.c && sc[1] === totalC.d && sd[0] === totalC.d && sd[1] === totalC.c, { sc, sd, totalC });
+  }
+  await Promise.all([c, d].map(p => p.waitForSelector("#dl-fin:not([hidden])", { timeout: 15000 })));
+  await attendre(400); await capture(c, "10-carte-fin");
+  const finC = await c.evaluate(() => ({ temps: document.querySelector("#dl-fin-temps").textContent, score: document.querySelector("#dl-fin-score").textContent, lignes: [...document.querySelectorAll("#dl-recap li b")].map(b => b.textContent) }));
+  verifier("Duel sur la carte, fin : score, distance moyenne de chacun, et la capitale de chaque question",
+    finC.score === `${totalC.c} à ${totalC.d}` && /^Épingle sur la carte · 10\squestions · Vous : \d+ épingles, à [\d\s ]+ km en moyenne · Denis : \d+ épingles, à [\d\s ]+ km en moyenne$/.test(finC.temps)
+    && finC.lignes.length === 10 && finC.lignes.every((t, k) => t === CARTE.capitales[pc.q[k].p][0][0]), finC);
+  verifier("Duel sur la carte : pas de débordement horizontal", !(await c.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
+  for (const [n, x] of [["Carla", Cj], ["Denis", Dj]]) verifier(`Duel sur la carte : aucune erreur de script (${n})`, !x.erreurs.length, x.erreurs);
+  await Cj.ctx.close(); await Dj.ctx.close();
 } finally {
   await nav.close(); serveur.close(); emu.kill();
 }
