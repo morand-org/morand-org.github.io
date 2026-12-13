@@ -252,10 +252,8 @@ a.tete-lien { text-decoration: none; }
 /* Cartes : la catégorie et « Mis à jour » seulement sur grand écran (cartes) ; ailleurs, la liste reste sobre. */
 .cat, .maj { display: none; }
 .accueil .outils a:hover .nom { color: var(--encre); }
-/* Pied : « Montérégie · Édition 2026 » au centre sur ordinateur. */
+/* Pied : seul le point « · » reste au centre (il ouvre les capitales). */
 .pied-centre { color: var(--encre-2); opacity: 0.85; }
-.pied-mot { display: none; }   /* sur téléphone, seul le point « · » reste, au centre (il ouvre les capitales) */
-@media (min-width: 720px) { .pied-mot { display: inline; } }
 
 @media (max-width: 719px) { .accueil .installer-note { display: none; } }
 

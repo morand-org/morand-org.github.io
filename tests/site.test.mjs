@@ -2010,8 +2010,8 @@ async function morandle(nav) {
   }
   // Mise en avant : en-tête et bandeau « Nouveau » de l'accueil, carte en haut du hub MSK (avant « Démarrer la consultation »).
   const hub = lire("locomoteur/index.html"), acc = lire("index.html");
-  verifier("Morandle : mis en avant à l'accueil (en-tête « Nouveau », bandeau) et en haut du hub MSK", /class="tete-lien" href="\/locomoteur\/morandle\/">Morandle<span class="tete-nv">Nouveau/.test(acc)
-    && /class="promo"><a href="\/locomoteur\/morandle\/"/.test(acc) && hub.indexOf('class="lo-ml" href="/locomoteur/morandle/"') > 0 && hub.indexOf('class="lo-ml"') < hub.indexOf("lo-demarrer"));
+  verifier("Accueil : « Géographie · Nouveau » seul en en-tête ; Morandle mis en avant dans le bandeau et en haut du hub MSK", /<nav class="tete-nav" aria-label="Accès rapide"><a class="tete-lien" href="\/capitales\/">Géographie<span class="tete-nv">Nouveau<\/span><\/a><\/nav>/.test(acc)
+    && !/Montérégie <\/span>|Édition 2026/.test(acc) && /class="promo"><a href="\/locomoteur\/morandle\/"/.test(acc) && hub.indexOf('class="lo-ml" href="/locomoteur/morandle/"') > 0 && hub.indexOf('class="lo-ml"') < hub.indexOf("lo-demarrer"));
   for (const [l, h] of [[390, 844], [1280, 800]]) {
     const { ctx, p } = await ouvrir(nav, "/", { largeur: l, hauteur: h });
     const vu = await p.evaluate(() => { const r = document.querySelector(".promo a").getBoundingClientRect(); return { haut: r.top, bas: r.bottom, larg: r.width, ecran: innerHeight }; });
