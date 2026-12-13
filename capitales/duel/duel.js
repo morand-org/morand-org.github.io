@@ -4,7 +4,7 @@
    les questions et leurs 4 choix (mêmes pièges qu'au quiz seul, capitales.js : grandes villes du pays, capitales voisines,
    drapeaux semblables, jamais un drapeau jumeau), puis arbitre chaque question.
    Base : Firebase Realtime Database (adresse dans config.js ; règles dans regles.json), sous duels/CODE :
-     cree, etat (salon | jeu), reglages {sujet, n}, joueurs {a, b} : {id, nom, la (false : a quitté), vu (dernier signe)},
+     cree, etat (salon | jeu), reglages {sujet, n, facile}, joueurs {a, b} : {id, nom, la (false : a quitté), vu (dernier signe)},
      partie {id, sujet, n, t0 : départ de la 1re question, q : [{p : pays, o : 4 choix, b : rang du bon}]},
      clics {« id-i » : {a, b : {c, ms}}}, res {« id-i » : {a, b : points, t : départ de la question suivante, ou du bilan}}.
    La question en cours est la première sans résultat : les résultats ne font que s'ajouter, et chaque écriture peut être
@@ -152,12 +152,20 @@
 
   /* ---------- Pays et choix de réponse (comme capitales.js) ---------- */
   let PAYS = [], PARNOM = new Map();
+  const DIFFICILES = new Set();   // noms des 50 pays retirés par « Sans les 50 plus difficiles »
+  const SANS50 = "sans les 50 plus difficiles".replace(/ /g, "\u00a0");   // rappelé au décompte et à la fin, d'un bloc
   const parNom = n => PARNOM.get(n);
   const normaliser = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[ʻ’'`´]/g, "")
     .replace(/[^a-z0-9]+/g, " ").trim().replace(/^(la|le|les|l) /, "").replace(/\bste\b/g, "sainte").replace(/\bst\b/g, "saint");
   const formes = p => [...p.capitales, ...(p.aussi || [])].map(normaliser);
   const paysPrets = fetch("/capitales/pays.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => { PAYS = d; PARNOM = new Map(d.map(p => [p.pays, p])); });
+    .then(d => { PAYS = d; PARNOM = new Map(d.map(p => [p.pays, p]));
+      // Les 50 plus difficiles : les moins peuplés hors d'Europe (petites îles du Pacifique et des Antilles, petits pays
+      // d'Afrique et d'Asie). En Europe, les petits pays (Vatican, Monaco, Luxembourg…) sont connus.
+      const pop = p => (p.infos || {}).population || 0;
+      d.filter(p => p.continent !== "Europe").sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50)
+        .forEach(p => DIFFICILES.add(p.pays));
+      $("#dl-difficiles").textContent = [...DIFFICILES].sort((a, b) => a.localeCompare(b, "fr")).join(", "); });
 
   function question(p, sujet) {
     const bonne = sujet === "drapeau" ? p.pays : p.capitales[0];
@@ -356,7 +364,7 @@
         if (!v || maintenant() - (v.cree || 0) > VIEILLE) c = essai;
       }
       if (!c) throw new Error("aucun code libre");
-      const reglages = { sujet: SUJETS[local.sujet] ? local.sujet : "drapcap", n: NOMBRES.includes(local.n) ? local.n : 10 };
+      const reglages = { sujet: SUJETS[local.sujet] ? local.sujet : "drapcap", n: NOMBRES.includes(local.n) ? local.n : 10, facile: local.facile === true };
       await horodater("PUT", "duels/" + c, { cree: SV, etat: "salon", reglages, joueurs: { a: { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV, v: VERSION } } }, "cree");
       nettoyer();
       await entrer(c, "a");
@@ -510,28 +518,31 @@
     $("#dl-joueurs").innerHTML = ligne("a") + ligne("b");
     $$("input[name=dl-sujet]").forEach(x => { x.checked = x.value === reg.sujet; x.disabled = role !== "a"; });
     $$("input[name=dl-n]").forEach(x => { x.checked = Number(x.value) === reg.n; x.disabled = role !== "a"; });
+    $$("input[name=dl-pays]").forEach(x => { x.checked = x.value === (reg.facile === true ? "facile" : "tous"); x.disabled = role !== "a"; });
     const pret = enLigneJ(j.a) && enLigneJ(j.b);
     $("#dl-commencer").hidden = role !== "a"; $("#dl-commencer").disabled = !pret;
     $("#dl-attente").textContent = role === "a" ? (pret ? "" : j.b ? `${j.b.nom} est hors ligne.` : "Donnez le code (ou le lien) à votre adversaire.")
       : `${j.a.nom} choisit le quiz et lance la partie…`;
   }
-  $$("input[name=dl-sujet], input[name=dl-n]").forEach(x => x.addEventListener("change", () => {
+  $$("input[name=dl-sujet], input[name=dl-n], input[name=dl-pays]").forEach(x => x.addEventListener("change", () => {
     if (role !== "a" || !code) return;
-    const sujet = ($("input[name=dl-sujet]:checked") || {}).value, n = Number(($("input[name=dl-n]:checked") || {}).value);
+    const sujet = ($("input[name=dl-sujet]:checked") || {}).value, n = Number(($("input[name=dl-n]:checked") || {}).value),
+      facile = ($("input[name=dl-pays]:checked") || {}).value === "facile";
     if (!SUJETS[sujet] || !NOMBRES.includes(n)) return;
-    local.sujet = sujet; local.n = n; ecrireLocal();
-    modifierSalle({ reglages: { sujet, n } });
+    local.sujet = sujet; local.n = n; local.facile = facile; ecrireLocal();
+    modifierSalle({ reglages: { sujet, n, facile } });
   }));
 
   // L'hôte tire les questions et les envoie toutes d'un coup ; la première s'affiche dans DEPART ms (3, 2, 1).
   function commencer() {
     if (role !== "a" || !salle || !PAYS.length) return;
     const reg = salle.reglages || {}, sujet = SUJETS[reg.sujet] ? reg.sujet : "drapcap", n = NOMBRES.includes(reg.n) ? reg.n : 10;
-    const q = melanger(PAYS).slice(0, n).map(p => question(p, sujet));
+    const facile = reg.facile === true && DIFFICILES.size > 0;   // les leurres, eux, peuvent venir des 50 retirés
+    const q = melanger(facile ? PAYS.filter(p => !DIFFICILES.has(p.pays)) : PAYS).slice(0, n).map(p => question(p, sujet));
     const avant = salle.partie, id = ((avant && avant.id) || 0) + 1;
     // Clics et résultats de la partie précédente effacés un à un : rejouée plus tard par le réseau, cette écriture ne touche
     // pas la nouvelle partie. (manche et finT : restes de l'ancienne version de la page.)
-    const maj = { etat: "jeu", partie: { id, sujet, n, limite: LIMITE, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
+    const maj = { etat: "jeu", partie: { id, sujet, n, facile, limite: LIMITE, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
     if (avant && avant.q) avant.q.forEach((x, i) => { maj["res/" + cleDe(avant, i)] = null; maj["clics/" + cleDe(avant, i)] = null; });
     modifierSalle(maj);
   }
@@ -615,7 +626,7 @@
     if (reste <= 0) { reveler(); return; }
     if (i === 0) {
       // Décompte dans la rose des vents : 3, 2, 1, « En route ! » (DEPART ms).
-      $("#dl-decompte-sur").textContent = `${SUJETS[sujet].nom} · ${salle.partie.n} questions`;
+      $("#dl-decompte-sur").textContent = `${SUJETS[sujet].nom} · ${salle.partie.n}\u00a0questions` + (salle.partie.facile ? " · " + SANS50 : "");
       // Face à face : vos deux portraits de part et d'autre du « contre ».
       $("#dl-decompte-duel").innerHTML = `<span class="dl-face dl-face-moi">${av((salle.joueurs[role] || {}).av, "moyen")}<span>Vous</span></span> <i>contre</i> <span class="dl-face dl-face-lui">${av((salle.joueurs[autre(role)] || {}).av, "moyen")}<span>${esc(nomDe(autre(role)))}</span></span>`;
       ecrans("#dl-decompte");
@@ -750,7 +761,7 @@
       const t = P.q.map((x, i) => { const c = ((salle.clics || {})[cleDe(P, i)] || {})[r]; return c && c.c === x.b && c.ms < limite() ? c.ms : null; }).filter(x => x != null);
       return t.length ? `${nomDe(r)} : ${t.length} bonne${pluriel(t.length)} réponse${pluriel(t.length)}, ${secondes(t.reduce((a, b) => a + b, 0) / t.length)} en moyenne` : "";
     }).filter(Boolean);
-    $("#dl-fin-temps").textContent = `${SUJETS[P.sujet].nom} · ${P.n} questions` + (moyennes.length ? ` · ${moyennes.join(" · ")}` : "");
+    $("#dl-fin-temps").textContent = `${SUJETS[P.sujet].nom} · ${P.n}\u00a0questions` + (P.facile ? " · " + SANS50 : "") + (moyennes.length ? ` · ${moyennes.join(" · ")}` : "");
     $("#dl-recap").innerHTML = `<ul>${P.q.map((x, i) => {
       const p = parNom(x.p) || { pays: x.p, capitales: [x.o[x.b]] }, r = (salle.res || {})[cleDe(P, i)] || {};
       const pm = Number(r[role]) || 0, pl = Number(r[autre(role)]) || 0;

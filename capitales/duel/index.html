@@ -89,6 +89,14 @@
         <label><input type="radio" name="dl-n" value="20"><span>20</span></label>
         <label><input type="radio" name="dl-n" value="30"><span>30</span></label>
       </fieldset>
+      <div class="dl-ligne">
+        <fieldset class="cp-segment" id="dl-pays">
+          <legend>Pays</legend>
+          <label><input type="radio" name="dl-pays" value="tous"><span>Tous les pays</span></label>
+          <label><input type="radio" name="dl-pays" value="facile"><span>Sans les 50 plus difficiles</span></label>
+        </fieldset>
+        <details class="info"><summary aria-label="Les 50 pays retirés">i</summary><div><p>Les 50 pays les moins peuplés hors d'Europe : <span id="dl-difficiles"></span>.</p></div></details>
+      </div>
     </div>
     <p class="dl-sons"><button type="button" class="dl-bascule" data-son="musique" aria-pressed="true">Musique</button><button type="button" class="dl-bascule" data-son="effets" aria-pressed="true">Sons et vibrations</button></p>
     <p class="dl-attente" id="dl-attente" role="status"></p>
