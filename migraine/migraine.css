@@ -78,6 +78,9 @@ body { font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }
 .legende p { margin: 0 0 3px; padding-left: 1.6em; text-indent: -1.6em; }
 .legende .l-titre { font-weight: bold; margin-bottom: 2px; }
 .legende .renvoi { padding-left: 2.2em; text-indent: -2.2em; }
+.legende .l-court { margin-bottom: 4px; }
+.legende .l-plus > summary { padding: 4px 0; color: #0B3D91; font-weight: bold; cursor: pointer; }
+.legende .l-plus[open] > summary { margin-bottom: 3px; }
 .legende a { color: #0B3D91; font-weight: bold; }
 
 /* ---------------------------------------------------------------- guide PDF, références, avis */
@@ -127,6 +130,7 @@ body { font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }
 /* ---------------------------------------------------------------- impression : lettre paysage, un tableau par page */
 @page { size: letter landscape; margin: 7mm; }
 @media print {
+  .legende .l-plus > summary { display: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cadre { padding: 0; overflow: visible; }
   .f-crise { zoom: 0.644; }

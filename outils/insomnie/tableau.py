@@ -10,6 +10,7 @@ s = s.replace(tete, '<head>\n<meta charset="utf-8">\n<title>Tableau 2026</title>
 s = re.sub(r'<h1 class="cache">.*?</h1>\n?', "", s, flags=re.S)
 assert s.count('<div class="bas">') == 1
 s = s.replace('<div class="bas">', '<div class="bas saut" id="bas">')
+s = s.replace('<details class="l-plus">', '<details class="l-plus" open>')   # le guide PDF montre toute la légende
 n0 = len(s)
 s = re.sub(r'<p class="guide">.*?</section>\n?', "", s, flags=re.S)
 assert len(s) < n0 and 'class="refs"' not in s and "plein-ecran" not in s

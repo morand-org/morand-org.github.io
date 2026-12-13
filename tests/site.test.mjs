@@ -1790,6 +1790,17 @@ function fichiers() {
   const pays = JSON.parse(lire("capitales/pays.json"));
   verifier("Capitales : non indexée, absente du plan du site ; liée seulement par « Géographie », en tête de l'accueil", lire("capitales/index.html").includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/capitales/")
     && lire("index.html").split('href="/capitales/"').length === 2 && ["locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
+  // Tableaux 2026 : sous le tableau, une légende courte (les cotes) reste visible ; la légende complète et les renvois se replient
+  // derrière « Légende et renvois » (ouverts dans le guide PDF, et à l'impression par /morand/impression.js).
+  for (const t of ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"]) {
+    const h = lire(`${t}/index.html`), leg = (h.match(/<div class="legende" id="ad-legende">[\s\S]*?<\/div>/) || [""])[0];
+    const replie = (leg.match(/<details class="l-plus"><summary>Légende et renvois<\/summary>([\s\S]*?)<\/details>/) || ["", ""])[1];
+    verifier(`${t} : légende courte visible (OO, O, X, XX, case vide), légende complète et renvois repliés ; ouverts dans le guide PDF et à l'impression`,
+      /<p class="l-court"><b>OO<\/b> avantage marqué · <b>O<\/b> avantageux · <b>X<\/b> désavantageux · <b>XX<\/b> contre-indiqué · case vide : neutre<\/p>/.test(leg)
+      && /<p class="renvoi">/.test(replie) && !/<p class="renvoi">/.test(leg.replace(replie, "")) && replie.includes("<p>O = ")
+      && h.includes('<script src="/morand/impression.js" defer></script>') && lire(`outils/${t}/tableau.py`).includes('<details class=\"l-plus\" open>'));
+  }
+  verifier("impression.js : à l'impression, les parties repliées s'ouvrent, puis se referment", /beforeprint/.test(lire("morand/impression.js")) && /afterprint/.test(lire("morand/impression.js")));
   // Antidépresseurs : tableau 2026 caché, avec son guide PDF.
   const ad = lire("antidepresseurs/index.html");
   // Le tableau reste caché ; seul l'outil (comparateur) est mis en avant, par une pastille de l'accueil.
