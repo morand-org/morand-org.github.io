@@ -793,10 +793,11 @@ async function capitales(nav) {
       .map(h => (h.querySelector(".cp-groupe-no[aria-hidden=true]") || {}).textContent + " " + h.querySelector(".cp-groupe-nom").textContent).join(),
     tuiles: [...document.querySelectorAll(".cp-planche > *")].map(e => (e.className.match(/cp-tuile-\w+/) || ["?"])[0]).join(),
     jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length,
+    duel: [".cp-mode-tag", ".cp-mode-titre"].map(s => document.querySelector(".cp-tuile-duel " + s).textContent).join(" : "),
     boutons: [...document.querySelectorAll("#cp-accueil .cp-carte-go .lo-bouton")].map(b => b.textContent.trim()).join(),
     reglagesEnHaut: !!document.querySelector("#cp-accueil #cp-continent, #cp-accueil input[name=cp-duree], #cp-accueil input[name=cp-reponse]") }));
   verifier("Géographie, accueil : trois sections (I. Chaque jour, II. À deux, III. En solo), une jauge par quiz, un seul bouton par jeu, aucun réglage en haut",
-    planche.groupes === "I Chaque jour,II À deux,III En solo" && planche.jauges === 4 && !planche.reglagesEnHaut
+    planche.groupes === "I Chaque jour,II À deux,III En solo" && planche.jauges === 4 && !planche.reglagesEnHaut && planche.duel === "Duel · bêta : Mode multijoueur"
     && planche.tuiles === "cp-tuile-defi,cp-tuile-palette,cp-tuile-duel,cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-silhouette,cp-tuile-epingle,cp-tuile-atlas"
     && planche.boutons === "Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Explorer", planche);
   // Réglages propres à chaque jeu, sur son écran à lui.
