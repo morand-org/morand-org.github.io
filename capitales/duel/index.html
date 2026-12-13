@@ -48,6 +48,10 @@
     <form class="dl-form" id="dl-form-nom" autocomplete="off">
       <label class="dl-etiquette" for="dl-nom">Votre nom</label>
       <input class="dl-champ" id="dl-nom" type="text" maxlength="16" placeholder="Prénom" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+      <fieldset class="dl-choix-portrait" id="dl-choix-portrait" hidden>
+        <legend class="dl-etiquette">Votre portrait</legend>
+        <div class="dl-portraits" id="dl-portraits"></div>
+      </fieldset>
     </form>
     <div class="dl-entrees">
       <div class="cp-mode dl-bloc">
@@ -97,8 +101,8 @@
       <button type="button" class="dl-icone" data-son="effets" aria-pressed="true" aria-label="Sons et vibrations"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="dl-on" d="M15.5 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="dl-off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
     <div class="dl-tableau" aria-live="off">
-      <p class="dl-camp dl-moi"><span class="dl-nom" id="dl-nom-moi">Vous</span><b class="dl-points" id="dl-pts-moi">0</b></p>
-      <p class="dl-camp dl-lui"><b class="dl-points" id="dl-pts-lui">0</b><span class="dl-nom" id="dl-nom-lui"></span><span class="dl-a-clique" id="dl-a-clique" hidden>a répondu</span></p>
+      <p class="dl-camp dl-moi"><span class="dl-av" id="dl-av-moi" aria-hidden="true"></span><span class="dl-nom" id="dl-nom-moi">Vous</span><b class="dl-points" id="dl-pts-moi">0</b></p>
+      <p class="dl-camp dl-lui"><b class="dl-points" id="dl-pts-lui">0</b><span class="dl-nom" id="dl-nom-lui"></span><span class="dl-av" id="dl-av-lui" aria-hidden="true"></span><span class="dl-a-clique" id="dl-a-clique" hidden>a répondu</span></p>
       <span class="dl-gain dl-gain-moi" id="dl-gain-moi" aria-hidden="true"></span><span class="dl-gain dl-gain-lui" id="dl-gain-lui" aria-hidden="true"></span>
     </div>
     <div class="dl-mise" aria-hidden="true"><span class="dl-crans" id="dl-crans"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="dl-mise-txt" id="dl-mise"></span></div>
@@ -132,6 +136,7 @@
 
   <!-- Fin -->
   <section class="ml-jeu cp-fin dl-fin" id="dl-fin" hidden aria-labelledby="dl-fin-titre">
+    <div class="dl-fin-portraits" id="dl-fin-portraits" aria-hidden="true"></div>
     <h2 class="ml-verdict" id="dl-fin-titre" tabindex="-1"></h2>
     <p class="ml-reponse" id="dl-fin-score"></p>
     <p class="dl-fin-temps" id="dl-fin-temps"></p>

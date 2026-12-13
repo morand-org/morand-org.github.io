@@ -276,6 +276,11 @@ try {
   await b.goto(SITE + "/capitales/duel/" + EMU);
   await b.waitForFunction(() => window.MorandCompte && MorandCompte.session() && MorandCompte.session().profil);
   verifier("Duel : le nom est rempli avec le pseudo", await b.inputValue("#dl-nom") === "Bob");
+  const avDuel = await b.evaluate(() => ({ profil: MorandCompte.session().profil.avatar, coche: (document.querySelector("#dl-portraits input:checked") || {}).value }));
+  verifier("Duel : le portrait du profil est choisi d'avance", avDuel.profil && avDuel.coche === avDuel.profil, avDuel);
+  await b.click("#dl-portraits label:has(input[value=cartographe])");
+  verifier("Duel : un autre portrait vaut pour la visite, sans changer le profil ni l'appareil", await b.evaluate(() => MorandCompte.session().profil.avatar !== "cartographe"
+    && !(JSON.parse(localStorage.getItem("morand-duel-v1") || "{}").av)));
   await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-1", victoire: true, points: 87 }));
   await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-1", victoire: true, points: 87 }));
   const dv = await lireBase("classement/duel-victoires/g-bob"), dp = await lireBase("classement/duel-points/g-bob");

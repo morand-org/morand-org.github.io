@@ -179,9 +179,26 @@
 
   /* ---------- Accueil ---------- */
   const champNom = $("#dl-nom"), champCode = $("#dl-code");
-  const compte = window.MorandCompte && window.MorandCompte.session(), profil = compte && compte.profil;   // compte facultatif (compte/compte.js)
+  const MC = window.MorandCompte, compte = MC && MC.session(), profil = compte && compte.profil;   // compte facultatif (compte/compte.js)
   champNom.value = local.nom || (profil ? profil.pseudo : "");
-  const portrait = () => profil && window.MorandCompte.avatarValide(profil.avatar) ? profil.avatar : null;
+  // Portraits : les 14 du compte. Sans compte, le dernier choisi est gardé sur l'appareil ; avec un compte, celui du profil est
+  // présélectionné et un autre choix vaut pour cette visite. Le portrait de l'adversaire vient de la base (que tout joueur peut
+  // écrire) : il passe toujours par MC.avatar, qui n'accepte que les 14 noms connus (sinon, une boussole).
+  const valide = a => !!MC && MC.avatarValide(a);
+  const av = (a, taille) => MC ? MC.avatar(valide(a) ? a : null, taille) : "";
+  let monPortrait = profil && valide(profil.avatar) ? profil.avatar : valide(local.av) ? local.av : null;
+  const portrait = () => monPortrait;
+  if (MC) {
+    $("#dl-portraits").innerHTML = Object.entries(MC.PORTRAITS).map(([id, nom]) => `<label class="dl-portrait" title="${esc(nom)}"><input type="radio" name="dl-av" value="${id}"${id === monPortrait ? " checked" : ""}><img src="/capitales/compte/avatars/${id}.webp" alt="${esc(nom)}" width="240" height="240" decoding="async"></label>`).join("");
+    $("#dl-choix-portrait").hidden = false;
+    $("#dl-portraits").addEventListener("change", e => {
+      if (!valide(e.target.value)) return;
+      monPortrait = e.target.value;
+      if (!profil) { local.av = monPortrait; ecrireLocal(); }
+    });
+  }
+  // Portrait d'un joueur dans un emplacement : remplacé seulement s'il change (pas de clignotement à chaque mise à jour).
+  const poserPortrait = (sel, a, taille) => { const e = $(sel), k = valide(a) ? a : ""; if (e.dataset.av === k) return; e.dataset.av = k; e.innerHTML = av(k, taille); };
   const nomOu = defaut => { const n = champNom.value.trim().replace(/\s+/g, " ").slice(0, 16); local.nom = n; ecrireLocal(); return n || defaut; };
   const erreur = t => { $("#dl-erreur").textContent = t; };
   const occupe = b => { $("#dl-creer").disabled = b; $("#dl-rejoindre").disabled = b; };
@@ -393,7 +410,7 @@
     const ligne = r => {
       const x = j[r], la = enLigneJ(x);
       if (!x) return `<li class="dl-vide"><span class="dl-pastille" aria-hidden="true"></span>En attente d'un adversaire…</li>`;
-      return `<li><span class="dl-pastille${la ? " dl-la" : ""}" aria-hidden="true"></span>${window.MorandCompte && x.av ? window.MorandCompte.avatar(x.av, "petit") : ""}<span>${esc(x.nom)}${r === role ? " <small>(vous)</small>" : ""}${r === "a" ? " <small>· a créé la partie</small>" : ""}${la ? "" : " <small>· hors ligne</small>"}</span></li>`;
+      return `<li><span class="dl-pastille${la ? " dl-la" : ""}" aria-hidden="true"></span>${av(x.av, "petit")}<span>${esc(x.nom)}${r === role ? " <small>(vous)</small>" : ""}${r === "a" ? " <small>· a créé la partie</small>" : ""}${la ? "" : " <small>· hors ligne</small>"}</span></li>`;
     };
     $("#dl-joueurs").innerHTML = ligne("a") + ligne("b");
     $$("input[name=dl-sujet]").forEach(x => { x.checked = x.value === reg.sujet; x.disabled = role !== "a"; });
@@ -442,6 +459,7 @@
     const cle = cleDe(P, i), q = P.q[i], res = (salle.res || {})[cle], clics = (salle.clics || {})[cle] || {}, pts = points();
     $("#dl-nom-moi").textContent = (salle.joueurs[role] || {}).nom || "Vous";
     $("#dl-nom-lui").textContent = nomDe(autre(role));
+    poserPortrait("#dl-av-moi", (salle.joueurs[role] || {}).av, "petit"); poserPortrait("#dl-av-lui", (salle.joueurs[autre(role)] || {}).av, "petit");
     $("#dl-pts-moi").textContent = pts[role]; $("#dl-pts-lui").textContent = pts[autre(role)];
     $("#dl-rang").textContent = `${i + 1} / ${P.n}`;
     $("#dl-a-clique").hidden = !clics[autre(role)] || !!res;
@@ -481,7 +499,8 @@
     if (i === 0) {
       // Décompte dans la rose des vents : 3, 2, 1, « En route ! » (DEPART ms).
       $("#dl-decompte-sur").textContent = `${SUJETS[sujet].nom} · ${salle.partie.n} questions`;
-      $("#dl-decompte-duel").textContent = `Vous contre ${nomDe(autre(role))}`;
+      // Face à face : vos deux portraits de part et d'autre du « contre ».
+      $("#dl-decompte-duel").innerHTML = `<span class="dl-face dl-face-moi">${av((salle.joueurs[role] || {}).av, "moyen")}<span>Vous</span></span> <i>contre</i> <span class="dl-face dl-face-lui">${av((salle.joueurs[autre(role)] || {}).av, "moyen")}<span>${esc(nomDe(autre(role)))}</span></span>`;
       ecrans("#dl-decompte");
       const voile = $("#dl-voile");
       let vu = "";
@@ -561,12 +580,13 @@
 
   // Résultat de la manche, par-dessus la question : sceau de cire (gagnée), rafale de sable (perdue), égalité.
   function ecranManche(res, q, clics, sujet, moi, lui) {
-    const e = $("#dl-manche"), nl = esc(nomDe(autre(role)));
+    const e = $("#dl-manche"), nl = esc(nomDe(autre(role))), avMoi = (salle.joueurs[role] || {}).av, avLui = (salle.joueurs[autre(role)] || {}).av;
     const ligne = r => { const c = clics[r]; return !c ? "pas de réponse" : c.c === q.b ? `+${Number(res[r]) || 0} en ${secondes(c.ms)}` : "mauvaise réponse"; };
     const lm = `<span>Vous · ${ligne(role)}</span>`, ll = `<span>${nl} · ${ligne(autre(role))}</span>`;
     let html, genre;
-    if (moi > lui) { genre = "gagne"; html = `<div class="dl-sceau"><span class="dl-etincelles">${"<i></i>".repeat(8)}</span><b>+${moi}</b></div><p class="dl-ecran-titre">Manche gagnée</p><p class="dl-lignes">${lm}${ll}</p>`; }
-    else if (lui > moi) { genre = "perdu"; html = `<span class="dl-rafales">${"<i></i>".repeat(7)}</span><p class="dl-ecran-titre">${nl} passe devant vous</p><p class="dl-lignes">${ll}${lm}</p>`; }
+    // Gagnée : votre portrait dans le sceau, « +N » sur le bord. Perdue : le portrait de l'adversaire passe avec la rafale.
+    if (moi > lui) { genre = "gagne"; html = `<div class="dl-sceau${valide(avMoi) ? " dl-sceau-portrait" : ""}"><span class="dl-etincelles">${"<i></i>".repeat(8)}</span><b>${valide(avMoi) ? `${av(avMoi, "grand")}<em>+${moi}</em>` : `+${moi}`}</b></div><p class="dl-ecran-titre">Manche gagnée</p><p class="dl-lignes">${lm}${ll}</p>`; }
+    else if (lui > moi) { genre = "perdu"; html = `<span class="dl-rafales">${"<i></i>".repeat(7)}</span>${MC ? `<div class="dl-passe">${av(avLui, "grand")}</div>` : ""}<p class="dl-ecran-titre">${nl} passe devant vous</p><p class="dl-lignes">${ll}${lm}</p>`; }
     else { genre = "egal"; html = `<div class="dl-egal">=</div><p class="dl-ecran-titre">${moi ? "Égalité" : "Personne ne marque"}</p><p class="dl-lignes">${lm}${ll}</p>`; }
     e.className = "dl-ecran dl-manche dl-" + (genre === "gagne" ? "gagne" : genre === "perdu" ? "perd" : "nul");
     e.innerHTML = html + `<p class="dl-ecran-bonne">${reponse(q, sujet)}</p>`;
@@ -599,6 +619,10 @@
   function rendreFin() {
     const P = salle.partie, j = salle.joueurs, pts = points(), moi = pts[role], lui = pts[autre(role)], nl = nomDe(autre(role));
     $("#dl-fin-titre").textContent = moi > lui ? "Victoire !" : moi < lui ? `${nl} gagne` : "Égalité !";
+    // Le portrait du vainqueur en grand ; les deux en cas d'égalité.
+    const gagnants = moi > lui ? [role] : moi < lui ? [autre(role)] : [role, autre(role)], ep = $("#dl-fin-portraits");
+    const cleFin = code + P.id + gagnants.map(r => (j[r] || {}).av || "").join();
+    if (MC && ep.dataset.cle !== cleFin) { ep.dataset.cle = cleFin; ep.className = "dl-fin-portraits" + (gagnants.length > 1 ? " dl-deux" : ""); ep.innerHTML = gagnants.map(r => av((j[r] || {}).av, "grand")).join(""); }
     $("#dl-fin-score").textContent = `${moi} à ${lui}`;
     // Bonnes réponses et leur temps moyen, de chaque côté.
     const moyennes = ["a", "b"].map(r => {
