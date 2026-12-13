@@ -155,10 +155,10 @@ try {
   const faux = q => (q.b + 1) % 4;
   const verdict = (p, i) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && document.querySelector("#dl-bonne").textContent, i, { timeout: 15000 });
   const scores = async () => Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-pts-moi").textContent, document.querySelector("#dl-pts-lui").textContent].map(Number))));
-  // Barème : une bonne réponse vaut 10 points en moins d'une seconde, puis un de moins par seconde (1 en moins de 10 s) ; une mauvaise, 0.
-  const valeur = ms => ms < 10000 ? 10 - Math.floor(ms / 1000) : 0;
+  // Barème : une bonne réponse vaut 10 points, plus 1 par seconde restante au compteur (20 en moins d'une seconde, 11 dans la dernière) ; une mauvaise, 0.
+  const valeur = ms => ms < 10000 ? 20 - Math.floor(ms / 1000) : 0;
   const plan = [
-    ["A tout de suite, B après 1,2 s : A marque plus", async q => { await toucher(a, q.b); await attendre(1200); await toucher(b, q.b); }, r => r.a === 10 && r.b >= 1 && r.b <= 9],
+    ["A tout de suite, B après 1,2 s : A marque plus", async q => { await toucher(a, q.b); await attendre(1200); await toucher(b, q.b); }, r => r.a === 20 && r.b >= 11 && r.b <= 19],
     ["B d'abord, A ensuite : les deux marquent", async q => {
       const haut = () => a.evaluate(() => [...document.querySelectorAll("#dl-choix .cp-option")].map(x => Math.round(x.getBoundingClientRect().top)).join());
       const avant = await haut(); await toucher(b, q.b); await attendre(250);
@@ -172,13 +172,13 @@ try {
     ["A trouve, B ne touche rien : seul A marque", async q => { await toucher(a, q.b); }, r => r.a > 0 && r.b === 0],
     ["personne ne touche : fin au bout de 10 s", async () => {}, r => r.a === 0 && r.b === 0],
     ["B trouve, A se trompe ensuite", async q => { await toucher(b, q.b); await attendre(100); await toucher(a, faux(q)); }, r => r.a === 0 && r.b > 0],
-    ["A répond après 2,1 s : 8 points au plus", async q => {
+    ["A répond après 2,1 s : 18 points au plus", async q => {
       await attendre(2100);
       const mise = await a.textContent("#dl-mise");
       const allumes = await a.evaluate(() => document.querySelectorAll("#dl-crans i.dl-on").length);
       await capture(a, "2-question");
-      verifier("Duel : les points en jeu baissent d'un par seconde (texte et crans)", /^vaut [1-8] pts?$/.test(mise) && allumes === Number(mise.match(/\d+/)[0]), { mise, allumes });
-      await toucher(a, q.b); await toucher(b, q.b); }, r => r.a >= 1 && r.a <= 8 && r.b >= 1],
+      verifier("Duel : les points en jeu baissent d'un par seconde (texte ; crans : les secondes restantes)", /^vaut 1[1-8] pts$/.test(mise) && allumes === Number(mise.match(/\d+/)[0]) - 10, { mise, allumes });
+      await toucher(a, q.b); await toucher(b, q.b); }, r => r.a >= 11 && r.a <= 18 && r.b >= 11],
   ];
   const attendu = { a: 0, b: 0 }, ecarts = [];
   for (let i = 0; i < 10; i++) {
@@ -198,13 +198,13 @@ try {
     verifier(`Duel, question ${i + 1} : même score des deux côtés`, sa[0] === attendu.a && sa[1] === attendu.b && sb[0] === attendu.b && sb[1] === attendu.a, { sa, sb, attendu });
     if (i === 0) {
       const v = await Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-verdict").textContent, [...document.querySelectorAll(".dl-qui")].map(x => x.textContent)])));
-      verifier("Duel : verdict de la manche et points de chacun sur la bonne réponse", /^Manche pour vous : \+10 contre \+[1-9]$/.test(v[0][0]) && /^Manche pour Alice : \+10 contre \+[1-9]$/.test(v[1][0])
-        && v[0][1].length === 2 && v[0][1].some(t => /^Vous · \+10 · \d+,\d\d s$/.test(t)) && v[0][1].some(t => /^Bruno · \+[1-9] · \d+,\d\d s$/.test(t)), v);
+      verifier("Duel : verdict de la manche et points de chacun sur la bonne réponse", /^Manche pour vous : \+20 contre \+1[1-9]$/.test(v[0][0]) && /^Manche pour Alice : \+20 contre \+1[1-9]$/.test(v[1][0])
+        && v[0][1].length === 2 && v[0][1].some(t => /^Vous · \+20 · \d+,\d\d s$/.test(t)) && v[0][1].some(t => /^Bruno · \+1[1-9] · \d+,\d\d s$/.test(t)), v);
       const ecr = await Promise.all([a, b].map(p => p.evaluate(() => { const e = document.querySelector("#dl-manche"), src = s => { const i = e.querySelector(s); return i ? i.getAttribute("src") : ""; };
         return [e.hidden, e.className, (e.querySelector(".dl-ecran-titre") || {}).textContent, (e.querySelector(".dl-sceau b") || {}).textContent, src(".dl-sceau img"), src(".dl-passe img")]; })));
       await attendre(500); await capture(a, "3-manche-gagnee"); await capture(b, "4-manche-perdue");
-      verifier("Duel : écran de la manche, sceau « +10 » chez le gagnant, rafale « Alice passe devant vous » chez l'autre",
-        !ecr[0][0] && /dl-gagne/.test(ecr[0][1]) && ecr[0][2] === "Manche gagnée" && ecr[0][3] === "+10" && !ecr[1][0] && /dl-perd/.test(ecr[1][1]) && ecr[1][2] === "Alice passe devant vous", ecr);
+      verifier("Duel : écran de la manche, sceau « +20 » chez le gagnant, rafale « Alice passe devant vous » chez l'autre",
+        !ecr[0][0] && /dl-gagne/.test(ecr[0][1]) && ecr[0][2] === "Manche gagnée" && ecr[0][3] === "+20" && !ecr[1][0] && /dl-perd/.test(ecr[1][1]) && ecr[1][2] === "Alice passe devant vous", ecr);
       verifier("Duel, manche : votre portrait dans le sceau, celui d'Alice dans la rafale chez l'autre", /aviatrice/.test(ecr[0][4]) && /aviatrice/.test(ecr[1][5]) && !ecr[1][4], ecr);
       await b.waitForFunction(() => !document.querySelector("#dl-intro").hidden && document.querySelector("#dl-intro-n").textContent === "2" && document.querySelector("#dl-manche").hidden, null, { timeout: 5000 });
       verifier("Duel : « Question 2 » s'annonce avant la question suivante", true);

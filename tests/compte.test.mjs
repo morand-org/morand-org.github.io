@@ -118,7 +118,7 @@ await regle("duel : première victoire", true, req("PATCH", "", { ...score("duel
 await regle("duel : deuxième moins de 20 s après", false, req("PATCH", "", score("duel-victoires", "u1", 2, "Alicia"), "u1"));
 await proprio("PATCH", "classement/duel-victoires/u1", { t: Date.now() - 30000 }); await proprio("PATCH", "classement/duel-points/u1", { t: Date.now() - 30000 });
 await regle("duel : deux victoires d'un coup", false, req("PATCH", "", score("duel-victoires", "u1", 3, "Alicia"), "u1"));
-await regle("duel : plus de 300 points d'un coup", false, req("PATCH", "", score("duel-points", "u1", 421, "Alicia"), "u1"));
+await regle("duel : plus de 600 points d'un coup", false, req("PATCH", "", score("duel-points", "u1", 721, "Alicia"), "u1"));
 await regle("duel : partie suivante", true, req("PATCH", "", { ...score("duel-victoires", "u1", 2, "Alicia"), ...score("duel-points", "u1", 400, "Alicia") }, "u1"));
 await regle("duel : deux victoires d'entrée", false, req("PATCH", "", score("duel-victoires", "u2", 2, "Alice", "guide"), "u2"));
 await proprio("PUT", "admins/u2", true);

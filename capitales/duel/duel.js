@@ -12,8 +12,8 @@
    cours » écrite à part, une vieille écriture arrivée après la suivante faisait reculer la partie, qui restait figée.
    Chaque question s'affiche sur les deux appareils à t0 (heure du serveur, estimée sur chaque appareil). Un seul clic par
    joueur et par question ; ms : temps de réaction mesuré sur l'appareil même, depuis l'affichage de la question (un réseau lent
-   ne désavantage pas). Chacun marque selon sa vitesse : une bonne réponse vaut 10 points en moins d'une seconde, 9 en moins de
-   2 s, et ainsi de suite jusqu'à 1 point en moins de 10 s ; une mauvaise réponse, 0. L'hôte tranche quand les deux ont répondu,
+   ne désavantage pas). Une bonne réponse vaut 10 points, plus 1 point par seconde restante au compteur (10 en moins d'une
+   seconde, 1 dans la dernière) : de 20 à 11 points ; une mauvaise réponse, 0. L'hôte tranche quand les deux ont répondu,
    ou au bout de LIMITE + MARGE (le temps qu'un clic de dernière seconde arrive). La question suivante vient PAUSE ms plus tard.
    Si l'hôte tarde (onglet en veille, téléphone verrouillé, réseau coupé), l'invité tranche à sa place RELAIS ms plus tard :
    même calcul, à partir des mêmes clics. */
@@ -24,7 +24,9 @@
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const LIMITE = 10000, MARGE = 600, PAUSE = 3000, INTRO = 900, DEPART = 3600, VIEILLE = 864e5;   // DEPART : 3, 2, 1, « En route ! »
   const RELAIS = 3000, RENVOI = 8000, SILENCE = 12000;   // relais de l'invité ; résultat renvoyé faute d'écho ; flux muet
-  const valeur = ms => ms >= 0 && ms < LIMITE ? 10 - Math.floor(ms / 1000) : 0;   // points d'une bonne réponse donnée en ms
+  const BONNE = 10;   // une bonne réponse : BONNE points, plus 1 par seconde restante au compteur
+  const reste = ms => ms >= 0 && ms < LIMITE ? Math.ceil((LIMITE - ms) / 1000) : 0;   // secondes au compteur : 10 à 1
+  const valeur = ms => ms >= 0 && ms < LIMITE ? BONNE + reste(ms) : 0;   // points d'une bonne réponse donnée en ms : 20 à 11
   const pluriel = n => n > 1 ? "s" : "";
   const LETTRES = "ABCDEFGHJKLMNPQRSTUVWXYZ";   // ni I ni O (confondus avec 1 et 0) ; même règle que regles.json
   const NOMBRES = [10, 20, 30];
@@ -554,7 +556,7 @@
   function finTour() { if (tour) tour.ids.forEach(clearTimeout); tour = null; }
   // Un seul écran à la fois par-dessus la question (décompte, manche, intro) ; null : aucun.
   function ecrans(garde) { for (const e of ["#dl-decompte", "#dl-manche", "#dl-intro"]) $(e).hidden = e !== garde; }
-  // Crans dorés : autant d'allumés que de points en jeu (ou gagnés).
+  // Crans dorés : autant d'allumés que de secondes au compteur (le bonus en jeu, ou gagné).
   const crans = n => $$("#dl-crans i").forEach((x, k) => x.classList.toggle("dl-on", k < n));
   function monter(sel, n) { const g = $(sel); g.textContent = n ? "+" + n : ""; g.classList.remove("dl-monte"); if (n) { void g.offsetWidth; g.classList.add("dl-monte"); } }
 
@@ -612,13 +614,13 @@
     const mise = $("#dl-mise");
     if (tour.clic !== null) {   // déjà répondu avant un rechargement
       const v = tour.clic === salle.partie.q[tour.i].b ? valeur(tour.mesMs) : 0;
-      crans(v); mise.textContent = v ? `Vous +${v}` : "Vous · 0";
+      crans(v ? reste(tour.mesMs) : 0); mise.textContent = v ? `Vous +${v}` : "Vous · 0";
       return;
     }
     const enJeu = () => {
       if (!tour || tour.fini || tour.clic !== null) return;
       const ms = performance.now() - tour.debut, v = valeur(ms), t = ms < LIMITE ? `vaut ${v} pt${pluriel(v)}` : "temps écoulé";
-      if (mise.textContent !== t) { mise.textContent = t; crans(v); }
+      if (mise.textContent !== t) { mise.textContent = t; crans(reste(ms)); }
     };
     enJeu(); tour.ids.push(setInterval(enJeu, 100));
   }
@@ -630,9 +632,9 @@
     tour.clic = k;
     const ok = k === salle.partie.q[tour.i].b, v = valeur(ms);
     $$("#dl-choix .cp-option").forEach(b => { b.disabled = true; if (Number(b.dataset.k) === k) b.classList.add(ok ? "cp-bon" : "cp-faux", "dl-choisi"); });
-    crans(ok ? v : 0); $("#dl-mise").textContent = ok ? `Vous +${v}` : "Vous · 0";
+    crans(ok ? reste(ms) : 0); $("#dl-mise").textContent = ok ? `Vous +${v}` : "Vous · 0";
     audio.jouer(ok ? "bon" : "faux");
-    $("#dl-verdict").textContent = ok ? `Bonne réponse en ${secondes(ms)} : +${v} point${pluriel(v)}` : "Raté : 0 point pour cette question.";
+    $("#dl-verdict").textContent = ok ? `Bonne réponse en ${secondes(ms)} : +${v} points (${BONNE} + ${reste(ms)} s)` : "Raté : 0 point pour cette question.";
     $("#dl-verdict").className = "dl-verdict " + (ok ? "cp-ok" : "cp-non");
     const clic = { [`clics/${tour.cle}/${role}`]: { c: k, ms } };
     modifierSalle(clic, () => setTimeout(() => modifierSalle(clic), 300));
@@ -649,7 +651,7 @@
         qui.map(r => ` <span class="dl-qui${r === role ? " dl-qui-moi" : ""}">${esc(nomDe(r))} · ${k === q.b ? `+${Number(res[r]) || 0} · ` : ""}${secondes(clics[r].ms)}</span>`).join(""));
     });
     const v = $("#dl-verdict"), moi = Number(res[role]) || 0, lui = Number(res[autre(role)]) || 0;
-    crans(moi); $("#dl-mise").textContent = `Vous +${moi}`;
+    crans(Math.max(0, moi - BONNE)); $("#dl-mise").textContent = `Vous +${moi}`;
     if (moi > lui) { v.textContent = `Manche pour vous : +${moi} contre +${lui}`; v.className = "dl-verdict cp-ok"; }
     else if (lui > moi) { v.textContent = `Manche pour ${nomDe(autre(role))} : +${lui} contre +${moi}`; v.className = "dl-verdict cp-non"; }
     else if (moi) { v.textContent = `Égalité : +${moi} chacun`; v.className = "dl-verdict"; }
