@@ -46,12 +46,13 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const attendre = ms => new Promise(r => setTimeout(r, ms));
-// CAPTURES=dossier : captures d'écran aux moments clés (SOMBRE=1 pour le mode sombre).
+// CAPTURES=dossier : captures d'écran aux moments clés (SOMBRE=1 pour le mode sombre ; VUE=375x553 pour un petit téléphone).
 const capture = (p, nom) => process.env.CAPTURES ? p.screenshot({ path: path.join(process.env.CAPTURES, nom + ".png") }) : null;
 
 // La CSP de la page n'autorise que Firebase en ligne : l'émulateur local passe par bypassCSP.
 async function joueur(nav, hash = "") {
-  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, colorScheme: process.env.SOMBRE ? "dark" : "light", bypassCSP: true, serviceWorkers: "block", hasTouch: true });
+  const [largeur, hauteur] = (process.env.VUE || "390x844").split("x").map(Number);
+  const ctx = await nav.newContext({ viewport: { width: largeur, height: hauteur }, colorScheme: process.env.SOMBRE ? "dark" : "light", bypassCSP: true, serviceWorkers: "block", hasTouch: true });
   const p = await ctx.newPage(), erreurs = [];
   p.on("pageerror", e => erreurs.push(String(e)));
   // Les requêtes perdues pendant la coupure de réseau simulée ne sont pas des erreurs de la page.

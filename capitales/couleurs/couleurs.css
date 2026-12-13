@@ -68,3 +68,22 @@
 .pa-top-av .mc-avatar { width: 32px; height: 32px; }
 .pa-top-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pa-top-score { font-variant-numeric: tabular-nums; color: var(--cp-encre-2); }
+
+/* Téléphone : plein écran. L'en-tête du site s'efface (le fil d'Ariane ramène à la Géographie) ; titre, onglets et carte se
+   resserrent pour que le camembert et le champ tiennent dans l'écran sans défiler ; « Valider » à côté du champ. */
+@media (max-width: 560px) {
+  .pa-corps .cr-tete { display: none; }
+  .pa-corps main.ml-page { padding-top: calc(10px + env(safe-area-inset-top)); }
+  .pa-corps .ml-fil { margin: 0 0 4px; }
+  .pa-intro.cr-intro { padding-top: 0; }
+  .pa-intro h1 { margin: 0; font-size: 1.8rem; }
+  .pa-intro .cr-devise { margin: 4px 0 0; }
+  .pa-onglets { margin-top: 10px; }
+  .pa-onglet { min-height: 34px; padding: 4px 14px; }
+  .pa-jeu.ml-jeu { margin-top: 10px; padding: 12px 12px 12px; }
+  .pa-sur { font-size: 0.64rem; letter-spacing: 0.05em; }
+  .pa-camembert { margin: 4px 0 10px; }
+  .pa-camembert svg { width: min(250px, 66vw, calc(100svh - 290px)); }
+  #pa-form { flex-direction: row; }
+  #pa-form .ml-bouton { flex: none; width: auto; padding-left: 16px; padding-right: 16px; }
+}
