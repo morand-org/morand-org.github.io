@@ -203,6 +203,11 @@ Géographie), `antidepresseurs/choix/choix.css` (outils d'aide à la décision, 
 aux fiches), `guides/aide-decision/aide-decision.css`. `morand/info.js` (facultatif) garde un seul « i » ouvert et le
 referme par un toucher ailleurs ou par Échap.
 
+Tableaux 2026 (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception) : sous le tableau, une légende
+courte (les cotes) reste visible; la légende complète et les renvois se replient derrière « Légende et renvois »
+(`outils/<tableau>/page.py`). `morand/impression.js` les ouvre à l'impression; le guide PDF les reçoit ouverts
+(`outils/<tableau>/tableau.py`).
+
 ## Tests
 
 ```

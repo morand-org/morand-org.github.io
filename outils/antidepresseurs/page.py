@@ -108,8 +108,11 @@ def legende():
          'tableau sont commercialisées au Canada en décembre 2026 (tricycliques et IMAO exclus, comme en 2017).</p>']
     for k, t in data.RENVOIS:
         o.append(f'<p class="renvoi"><span class="rl">{k}</span> = {e(t)}</p>')
-    o.append('</div>')
-    return "\n".join(o)
+    # Visible : les cotes en une ligne. La légende complète et les renvois se déplient d'un toucher
+    # (ouverts dans le guide PDF : tableau.py; et à l'impression : /morand/impression.js).
+    court = ('<p class="l-court"><b>OO</b> avantage marqué · <b>O</b> avantageux · <b>X</b> désavantageux · '
+             '<b>XX</b> contre-indiqué · case vide : neutre</p>')
+    return "\n".join(o[:2] + [court, '<details class="l-plus"><summary>Légende et renvois</summary>'] + o[2:] + ['</details>', '</div>'])
 
 
 def references():
@@ -138,6 +141,7 @@ def page():
 <link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
 <link rel="stylesheet" href="/antidepresseurs/antidepresseurs.css">
+<script src="/morand/impression.js" defer></script>
 </head>
 <body>
 <main class="cadre">
@@ -231,6 +235,9 @@ body {{ font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }}
 .legende p {{ margin: 0 0 3px; padding-left: 1.6em; text-indent: -1.6em; }}
 .legende .l-titre {{ font-weight: bold; margin-bottom: 2px; }}
 .legende .renvoi {{ padding-left: 2.2em; text-indent: -2.2em; }}
+.legende .l-court {{ margin-bottom: 4px; }}
+.legende .l-plus > summary {{ padding: 4px 0; color: #0B3D91; font-weight: bold; cursor: pointer; }}
+.legende .l-plus[open] > summary {{ margin-bottom: 3px; }}
 
 /* ---------------------------------------------------------------- guide PDF, références, avis */
 .guide {{ margin: 14px 0 10px; }}
@@ -274,6 +281,7 @@ body {{ font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }}
 /* ---------------------------------------------------------------- impression : lettre paysage */
 @page {{ size: letter landscape; margin: 7mm; }}
 @media print {{
+  .legende .l-plus > summary {{ display: none; }}
   * {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
   .cadre {{ padding: 0; overflow: visible; }}
   .feuille, .bas {{ zoom: .64; }}
