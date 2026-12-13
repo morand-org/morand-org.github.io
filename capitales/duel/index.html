@@ -44,7 +44,7 @@
   <!-- Accueil : nom, créer ou rejoindre -->
   <section class="ml-jeu dl-accueil" id="dl-accueil" aria-labelledby="dl-accueil-titre">
     <h1 class="ml-titre" id="dl-accueil-titre">Duel</h1>
-    <div class="dl-sous">Deux appareils, les mêmes questions au même moment. <details class="info"><summary aria-label="Les points">i</summary><div><p>Une bonne réponse vaut 10 points en moins d'une seconde, puis un de moins à chaque seconde. Un seul essai par question.</p></div></details></div>
+    <div class="dl-sous">Deux appareils, les mêmes questions au même moment. <details class="info"><summary aria-label="Les points">i</summary><div><p>Une bonne réponse vaut 10 points, plus 1 point par seconde qui reste au compteur : jusqu'à 20 points. Un seul essai par question.</p></div></details></div>
     <p class="ml-message" id="dl-config" role="status" hidden>Le duel n'est pas encore relié à sa base Firebase (capitales/duel/config.js).</p>
     <form class="dl-form" id="dl-form-nom" autocomplete="off">
       <label class="dl-etiquette" for="dl-nom">Votre nom</label>
@@ -130,7 +130,7 @@
         </svg>
         <p class="dl-voile" id="dl-voile" aria-live="assertive"></p>
       </div>
-      <p class="dl-ecran-note">10 points en moins d'une seconde,<br>un de moins à chaque seconde qui passe</p>
+      <p class="dl-ecran-note">10 points par bonne réponse,<br>plus 1 par seconde qui reste</p>
     </div>
     <div class="dl-ecran dl-manche" id="dl-manche" hidden aria-hidden="true"></div>
     <div class="dl-ecran dl-intro" id="dl-intro" hidden aria-hidden="true"><p>Question</p><b id="dl-intro-n"></b><i></i></div>
@@ -153,7 +153,7 @@
   <details class="cr-sources">
     <summary><h2>À propos</h2></summary>
     <p class="cr-petit">Les deux appareils passent par une base Firebase (Google) : le code de la partie, les noms entrés, les questions et les réponses touchées y transitent. Une partie de plus d'un jour est effacée quand une nouvelle est créée.</p>
-    <p class="cr-petit">Une bonne réponse vaut 10 points en moins d'une seconde, 9 en moins de 2 secondes, et ainsi de suite jusqu'à 1 point en moins de 10 secondes ; une mauvaise réponse ne rapporte rien. Le temps est compté sur chaque appareil à partir du moment où la question s'y affiche : un réseau plus lent ne désavantage pas. Chaque question dure au plus 10 secondes.</p>
+    <p class="cr-petit">Une bonne réponse vaut 10 points, plus 1 point par seconde qui reste au compteur : 20 points en moins d'une seconde, 11 dans la dernière ; une mauvaise réponse ne rapporte rien. Le temps est compté sur chaque appareil à partir du moment où la question s'y affiche : un réseau plus lent ne désavantage pas. Chaque question dure au plus 10 secondes.</p>
     <p class="cr-petit">Musique, sons et vibrations se coupent avec les boutons du salon ou du haut de la partie ; le choix reste sur l'appareil. L'iPhone ne permet pas aux pages web de vibrer.</p>
   </details>
 </main>

@@ -107,8 +107,8 @@ Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil
 `/capitales/duel/` : deux appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
 capitales), en choix multiples, sur 10, 20 ou 30 questions. Un appareil crée la partie et reçoit un code de 4 lettres
 (lien `/capitales/duel/#CODE`) ; l'autre le rejoint. Chaque question s'affiche au même moment sur les deux, un seul
-essai par joueur, et chacun marque selon sa vitesse : une bonne réponse vaut 10 points en moins d'une seconde, 9 en
-moins de 2 s, et ainsi de suite jusqu'à 1 point en moins de 10 s (une mauvaise, 0). Le temps est mesuré sur chaque
+essai par joueur, et chacun marque selon sa vitesse : une bonne réponse vaut 10 points, plus 1 point par seconde
+restante au compteur, soit de 20 à 11 points (une mauvaise, 0). Le temps est mesuré sur chaque
 appareil depuis l'affichage (un réseau lent ne désavantage pas). Détails dans l'en-tête de `capitales/duel/duel.js`.
 
 Les deux appareils passent par une base Firebase Realtime Database (Google, offre gratuite), sans aucun script de
@@ -140,7 +140,7 @@ dans la même base que le duel. Détails et modèle des données dans l'en-tête
 
 Les règles de la base (`capitales/duel/regles.json`) protègent le reste : chacun n'écrit que son profil et ses
 scores, un pseudo n'appartient qu'à un joueur, un score ne fait que monter et reste plausible (au plus une bonne
-réponse par seconde au contre-la-montre, 195 de suite en série, +1 victoire et +300 points par duel, au plus un duel
+réponse par seconde au contre-la-montre, 195 de suite en série, +1 victoire et +600 points par duel, au plus un duel
 toutes les 20 s). Un admin retire un joueur depuis le classement (bouton « Retirer du classement ») ; il ne peut plus
 y revenir.
 

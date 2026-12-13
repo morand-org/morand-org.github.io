@@ -269,7 +269,7 @@
       const [v, p] = await Promise.all(["duel-victoires", "duel-points"].map(e => base("GET", `classement/${e}/${s.uid}`)));
       if (s.banni || !s.profil.avatar) return;
       const maj = {}, entree = (e, val) => { maj[`classement/${e}/${s.uid}`] = { s: val, p: s.profil.pseudo, a: s.profil.avatar, t: SV }; maj[`joueurs/${s.uid}/scores/${e}`] = val; };
-      if (points > 0) entree("duel-points", (p ? p.s : 0) + Math.min(300, Math.round(points)));
+      if (points > 0) entree("duel-points", (p ? p.s : 0) + Math.min(600, Math.round(points)));
       if (victoire) entree("duel-victoires", (v ? v.s : 0) + 1);
       if (Object.keys(maj).length) await base("PATCH", "", maj);
     } catch (e) { /* le classement des duels attendra la prochaine partie */ }
