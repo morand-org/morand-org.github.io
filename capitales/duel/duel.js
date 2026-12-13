@@ -12,9 +12,11 @@
    cours » écrite à part, une vieille écriture arrivée après la suivante faisait reculer la partie, qui restait figée.
    Chaque question s'affiche sur les deux appareils à t0 (heure du serveur, estimée sur chaque appareil). Un seul clic par
    joueur et par question ; ms : temps de réaction mesuré sur l'appareil même, depuis l'affichage de la question (un réseau lent
-   ne désavantage pas). Une bonne réponse vaut 10 points, plus 1 point par seconde restante au compteur (10 en moins d'une
-   seconde, 1 dans la dernière) : de 20 à 11 points ; une mauvaise réponse, 0. L'hôte tranche quand les deux ont répondu,
-   ou au bout de LIMITE + MARGE (le temps qu'un clic de dernière seconde arrive). La question suivante vient PAUSE ms plus tard.
+   ne désavantage pas). Chaque question dure 5 s (LIMITE, gardée dans la partie : une partie lancée par une page d'avant le
+   13 décembre 2026 en dure 10). Une bonne réponse vaut 10 points, plus 1 point par demi-seconde restante au compteur (10 en
+   moins d'une demi-seconde, 1 dans la dernière) : de 20 à 11 points ; une mauvaise réponse, 0. L'hôte tranche quand les deux
+   ont répondu, ou au bout de la limite + MARGE (le temps qu'un clic de dernière seconde arrive). La question suivante vient
+   PAUSE ms plus tard.
    Si l'hôte tarde (onglet en veille, téléphone verrouillé, réseau coupé), l'invité tranche à sa place RELAIS ms plus tard :
    même calcul, à partir des mêmes clics. */
 (function () {
@@ -22,11 +24,13 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const melanger = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const LIMITE = 10000, MARGE = 600, PAUSE = 3000, INTRO = 900, DEPART = 3600, VIEILLE = 864e5;   // DEPART : 3, 2, 1, « En route ! »
+  const LIMITE = 5000, MARGE = 600, PAUSE = 3000, INTRO = 900, DEPART = 3600, VIEILLE = 864e5;   // DEPART : 3, 2, 1, « En route ! »
   const RELAIS = 3000, RENVOI = 8000, SILENCE = 12000;   // relais de l'invité ; résultat renvoyé faute d'écho ; flux muet
-  const BONNE = 10;   // une bonne réponse : BONNE points, plus 1 par seconde restante au compteur
-  const reste = ms => ms >= 0 && ms < LIMITE ? Math.ceil((LIMITE - ms) / 1000) : 0;   // secondes au compteur : 10 à 1
-  const valeur = ms => ms >= 0 && ms < LIMITE ? BONNE + reste(ms) : 0;   // points d'une bonne réponse donnée en ms : 20 à 11
+  const BONNE = 10;   // une bonne réponse : BONNE points, plus 1 par cran restant au compteur (10 crans : la limite en dixièmes)
+  // Limite de la partie en cours : 5 s ; 10 s pour une partie lancée par une page d'avant (sans « limite »).
+  const limite = () => (salle && salle.partie && salle.partie.limite) || 10000;
+  const reste = ms => { const L = limite(); return ms >= 0 && ms < L ? Math.ceil((L - ms) / (L / 10)) : 0; };   // crans restants : 10 à 1
+  const valeur = ms => ms >= 0 && ms < limite() ? BONNE + reste(ms) : 0;   // points d'une bonne réponse donnée en ms : 20 à 11
   const pluriel = n => n > 1 ? "s" : "";
   const LETTRES = "ABCDEFGHJKLMNPQRSTUVWXYZ";   // ni I ni O (confondus avec 1 et 0) ; même règle que regles.json
   const NOMBRES = [10, 20, 30];
@@ -527,7 +531,7 @@
     const avant = salle.partie, id = ((avant && avant.id) || 0) + 1;
     // Clics et résultats de la partie précédente effacés un à un : rejouée plus tard par le réseau, cette écriture ne touche
     // pas la nouvelle partie. (manche et finT : restes de l'ancienne version de la page.)
-    const maj = { etat: "jeu", partie: { id, sujet, n, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
+    const maj = { etat: "jeu", partie: { id, sujet, n, limite: LIMITE, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
     if (avant && avant.q) avant.q.forEach((x, i) => { maj["res/" + cleDe(avant, i)] = null; maj["clics/" + cleDe(avant, i)] = null; });
     modifierSalle(maj);
   }
@@ -637,8 +641,8 @@
     ecrans(null);
     $(".dl-scene").classList.remove("dl-cache");
     $$("#dl-choix .cp-option").forEach(b => { b.disabled = tour.clic !== null; if (Number(b.dataset.k) === tour.clic) b.classList.add("dl-choisi"); });
-    tour.ids.push(setTimeout(() => { if (tour && !tour.fini && tour.clic === null) $$("#dl-choix .cp-option").forEach(b => { b.disabled = true; }); }, LIMITE));
-    // Points en jeu : un cran s'éteint à chaque seconde, jusqu'au clic.
+    tour.ids.push(setTimeout(() => { if (tour && !tour.fini && tour.clic === null) $$("#dl-choix .cp-option").forEach(b => { b.disabled = true; }); }, limite()));
+    // Points en jeu : un cran s'éteint à chaque demi-seconde, jusqu'au clic.
     const mise = $("#dl-mise");
     if (tour.clic !== null) {   // déjà répondu avant un rechargement
       const v = tour.clic === salle.partie.q[tour.i].b ? valeur(tour.mesMs) : 0;
@@ -647,7 +651,7 @@
     }
     const enJeu = () => {
       if (!tour || tour.fini || tour.clic !== null) return;
-      const ms = performance.now() - tour.debut, v = valeur(ms), t = ms < LIMITE ? `vaut ${v} pt${pluriel(v)}` : "temps écoulé";
+      const ms = performance.now() - tour.debut, v = valeur(ms), t = ms < limite() ? `vaut ${v} pt${pluriel(v)}` : "temps écoulé";
       if (mise.textContent !== t) { mise.textContent = t; crans(reste(ms)); }
     };
     enJeu(); tour.ids.push(setInterval(enJeu, 100));
@@ -656,13 +660,13 @@
   function repondre(k) {
     if (!tour || !tour.revele || tour.fini || tour.clic !== null || !salle || !salle.partie) return;
     const ms = Math.round(performance.now() - tour.debut);
-    if (ms > LIMITE) return;
+    if (ms > limite()) return;
     tour.clic = k;
     const ok = k === salle.partie.q[tour.i].b, v = valeur(ms);
     $$("#dl-choix .cp-option").forEach(b => { b.disabled = true; if (Number(b.dataset.k) === k) b.classList.add(ok ? "cp-bon" : "cp-faux", "dl-choisi"); });
     crans(ok ? reste(ms) : 0); $("#dl-mise").textContent = ok ? `Vous +${v}` : "Vous · 0";
     audio.jouer(ok ? "bon" : "faux");
-    $("#dl-verdict").textContent = ok ? `Bonne réponse en ${secondes(ms)} : +${v} points (${BONNE} + ${reste(ms)} s)` : "Raté : 0 point pour cette question.";
+    $("#dl-verdict").textContent = ok ? `Bonne réponse en ${secondes(ms)} : +${v} points (${BONNE} + ${reste(ms)} pour la vitesse)` : "Raté : 0 point pour cette question.";
     $("#dl-verdict").className = "dl-verdict " + (ok ? "cp-ok" : "cp-non");
     const clic = { [`clics/${tour.cle}/${role}`]: { c: k, ms } };
     modifierSalle(clic, () => setTimeout(() => modifierSalle(clic), 300));
@@ -721,7 +725,7 @@
     if (!fluxSain()) { arbMin = setTimeout(arbitrer, 1000); return; }
     const P = salle.partie, cle = cleDe(P, m.i), q = P.q[m.i], envoi = tranches.get(cle);
     if (envoi !== undefined && Date.now() - envoi < RENVOI) { arbMin = setTimeout(arbitrer, RENVOI - (Date.now() - envoi) + 5); return; }
-    const clics = (salle.clics || {})[cle] || {}, t = maintenant(), fin = m.t0 + LIMITE + MARGE + (role === "a" ? 0 : RELAIS);
+    const clics = (salle.clics || {})[cle] || {}, t = maintenant(), fin = m.t0 + limite() + MARGE + (role === "a" ? 0 : RELAIS);
     if ((role === "a" && clics.a && clics.b) || t >= fin) return trancher(cle, clics, q);
     arbMin = setTimeout(arbitrer, fin - t + 5);
   }
@@ -743,7 +747,7 @@
     $("#dl-fin-score").textContent = `${moi} à ${lui}`;
     // Bonnes réponses et leur temps moyen, de chaque côté.
     const moyennes = ["a", "b"].map(r => {
-      const t = P.q.map((x, i) => { const c = ((salle.clics || {})[cleDe(P, i)] || {})[r]; return c && c.c === x.b && c.ms < LIMITE ? c.ms : null; }).filter(x => x != null);
+      const t = P.q.map((x, i) => { const c = ((salle.clics || {})[cleDe(P, i)] || {})[r]; return c && c.c === x.b && c.ms < limite() ? c.ms : null; }).filter(x => x != null);
       return t.length ? `${nomDe(r)} : ${t.length} bonne${pluriel(t.length)} réponse${pluriel(t.length)}, ${secondes(t.reduce((a, b) => a + b, 0) / t.length)} en moyenne` : "";
     }).filter(Boolean);
     $("#dl-fin-temps").textContent = `${SUJETS[P.sujet].nom} · ${P.n} questions` + (moyennes.length ? ` · ${moyennes.join(" · ")}` : "");

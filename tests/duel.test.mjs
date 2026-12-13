@@ -162,8 +162,8 @@ try {
   const faux = q => (q.b + 1) % 4;
   const verdict = (p, i) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && document.querySelector("#dl-bonne").textContent, i, { timeout: 15000 });
   const scores = async () => Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-pts-moi").textContent, document.querySelector("#dl-pts-lui").textContent].map(Number))));
-  // Barème : une bonne réponse vaut 10 points, plus 1 par seconde restante au compteur (20 en moins d'une seconde, 11 dans la dernière) ; une mauvaise, 0.
-  const valeur = ms => ms < 10000 ? 20 - Math.floor(ms / 1000) : 0;
+  // Barème : 5 s par question ; une bonne réponse vaut 10 points, plus 1 par demi-seconde restante (20 en moins d'une demi-seconde, 11 dans la dernière) ; une mauvaise, 0.
+  const valeur = ms => ms < 5000 ? 20 - Math.floor(ms / 500) : 0;
   const plan = [
     ["A tout de suite, B après 1,2 s : A marque plus", async q => { await toucher(a, q.b); await attendre(1200); await toucher(b, q.b); }, r => r.a === 20 && r.b >= 11 && r.b <= 19],
     ["B d'abord, A ensuite : les deux marquent", async q => {
@@ -177,15 +177,15 @@ try {
       verifier("Duel : après un mauvais choix, plus d'essai", bloque); await toucher(b, q.b); }, r => r.a === 0 && r.b > 0],
     ["les deux se trompent : personne ne marque", async q => { await toucher(a, faux(q)); await toucher(b, (q.b + 2) % 4); }, r => r.a === 0 && r.b === 0],
     ["A trouve, B ne touche rien : seul A marque", async q => { await toucher(a, q.b); }, r => r.a > 0 && r.b === 0],
-    ["personne ne touche : fin au bout de 10 s", async () => {}, r => r.a === 0 && r.b === 0],
+    ["personne ne touche : fin au bout de 5 s", async () => {}, r => r.a === 0 && r.b === 0],
     ["B trouve, A se trompe ensuite", async q => { await toucher(b, q.b); await attendre(100); await toucher(a, faux(q)); }, r => r.a === 0 && r.b > 0],
-    ["A répond après 2,1 s : 18 points au plus", async q => {
+    ["A répond après 2,1 s : 16 points au plus", async q => {
       await attendre(2100);
       const mise = await a.textContent("#dl-mise");
       const allumes = await a.evaluate(() => document.querySelectorAll("#dl-crans i.dl-on").length);
       await capture(a, "2-question");
-      verifier("Duel : les points en jeu baissent d'un par seconde (texte ; crans : les secondes restantes)", /^vaut 1[1-8] pts$/.test(mise) && allumes === Number(mise.match(/\d+/)[0]) - 10, { mise, allumes });
-      await toucher(a, q.b); await toucher(b, q.b); }, r => r.a >= 11 && r.a <= 18 && r.b >= 11],
+      verifier("Duel : les points en jeu baissent d'un par demi-seconde (texte ; crans : les demi-secondes restantes)", /^vaut 1[1-6] pts$/.test(mise) && allumes === Number(mise.match(/\d+/)[0]) - 10, { mise, allumes });
+      await toucher(a, q.b); await toucher(b, q.b); }, r => r.a >= 11 && r.a <= 16 && r.b >= 11],
   ];
   const attendu = { a: 0, b: 0 }, ecarts = [];
   for (let i = 0; i < 10; i++) {
