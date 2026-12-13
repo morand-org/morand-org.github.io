@@ -5,14 +5,14 @@
 @font-face { font-family: "Newsreader"; src: url("/morand/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
   --papier: #fdfcf8; --carte: #ffffff; --beige: #f6edd5; --encre: #17160f; --encre-2: #55524a; --discret: #6f6b61; --filet: #e2dccd;
-  --or: #d9be7c; --or-texte: #7f6125; --ok: #3f6b3a; --ok-fond: #eaf2e6;
+  --or: #d9be7c; --or-texte: #7f6125; --or-pale: rgba(217, 190, 124, .42); --ok: #3f6b3a; --ok-fond: #eaf2e6;
   --serif: "Newsreader", ui-serif, "New York", Georgia, serif; --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ombre: 0 10px 28px -20px rgba(60, 45, 20, .35);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root { --papier: #12110d; --carte: #1a1914; --beige: #23211b; --encre: #efe9dc; --encre-2: #c9c2b2; --discret: #a59e8d; --filet: #2f2c25;
-    --or: #d9be7c; --or-texte: #e3cc94; --ok: #8fbf86; --ok-fond: #1b2a1a; --ombre: 0 10px 28px -18px rgba(0, 0, 0, .6); color-scheme: dark; }
+    --or: #d9be7c; --or-texte: #e3cc94; --or-pale: rgba(217, 190, 124, .26); --ok: #8fbf86; --ok-fond: #1b2a1a; --ombre: 0 10px 28px -18px rgba(0, 0, 0, .6); color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--papier); }
@@ -58,32 +58,33 @@ a { color: inherit; }
 .chapeau { max-width: 680px; margin: 12px 0 0; font: 400 1.08rem/1.55 var(--serif); color: var(--encre-2); }
 
 /* ---------------------------------------------------------------- outils offerts : cartes courtes
-   Icône et domaine, titre, but en une ligne, deux pastilles, révision et « Ouvrir l'outil ». Le détail (population, sources,
+   Chiffre romain et domaine, titre, but en une ligne, deux chiffres, révision et « Ouvrir l'outil » ; aucune icône. Le détail (population, sources,
    auteur, tableau et guide PDF) est replié derrière le « i » : une bulle qui s'ouvre sous l'en-tête de la carte, sans script. */
-.offerts { display: grid; gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+.offerts { display: grid; gap: 18px; margin: 28px 0 0; padding: 0; list-style: none; }
 @media (min-width: 760px) {
-  .offerts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .offerts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .offerts > .carte:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.carte { position: relative; display: flex; flex-direction: column; padding: 18px 20px 12px; border: 1px solid var(--filet); border-radius: 18px;
-  background: var(--carte); box-shadow: var(--ombre); transition: border-color .2s ease; }
-.carte:hover, .carte:focus-within { border-color: var(--or); }
-.haut { display: flex; align-items: center; gap: 10px; min-height: 36px; }
-.ico { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--beige); color: var(--or-texte); }
-.ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.domaine { font: 600 10.5px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--or-texte); }
-.carte h3 { margin: 14px 0 0; font: 400 clamp(1.4rem, 3vw, 1.65rem)/1.12 var(--serif); }
+/* Carte : double filet doré (le cadre, puis un filet pâle à 5 px), coins presque droits, comme une page de revue. */
+.carte { position: relative; display: flex; flex-direction: column; padding: 24px 28px 12px; border: 1px solid var(--or); border-radius: 4px;
+  background: var(--carte); box-shadow: var(--ombre); transition: border-color .25s ease, box-shadow .25s ease; }
+.carte::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--or-pale); border-radius: 2px; pointer-events: none; }
+.carte:hover, .carte:focus-within { border-color: var(--or-texte); box-shadow: 0 16px 34px -22px rgba(60, 45, 20, .45); }
+.haut { display: flex; align-items: center; gap: 14px; min-height: 32px; }
+.no { font: italic 400 1.75rem/1 var(--serif); color: var(--or-texte); letter-spacing: .02em; font-variant-numeric: lining-nums; }
+.domaine { padding-left: 14px; border-left: 1px solid var(--or); font: 600 10px/1.6 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--discret); }
+.carte h3 { margin: 16px 0 0; font: 400 clamp(1.45rem, 3vw, 1.75rem)/1.12 var(--serif); letter-spacing: -.005em; }
 .carte h3 a { text-decoration: none; }
 .carte h3 a:hover { color: var(--or-texte); }
 .carte h3 em { color: var(--or-texte); }
-.but { margin: 6px 0 0; color: var(--encre-2); font-size: .95rem; line-height: 1.45; }
-.puces { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; padding: 0; list-style: none; }
-.puces li { padding: 6px 10px; border-radius: 999px; background: var(--beige); color: var(--encre-2); font: 500 11.5px/1 var(--sans); font-variant-numeric: tabular-nums; }
-.bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: auto; padding-top: 4px; border-top: 1px solid var(--filet); }
-.revision { font: 400 .8rem/1.3 var(--sans); color: var(--discret); }
-.ouvrir { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; font: 600 .9rem/1 var(--sans); color: var(--or-texte); text-decoration: none; }
-.ouvrir:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ouvrir span { display: inline-block; transition: transform .2s ease; }
+.but { margin: 8px 0 0; font: 400 1.04rem/1.45 var(--serif); color: var(--encre-2); }
+.chiffres { margin: 14px 0 20px; font: 500 10.5px/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--or-texte); font-variant-numeric: lining-nums tabular-nums; }
+.bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: auto; border-top: 1px solid var(--filet); }
+.revision { font: italic 400 .95rem/1.3 var(--serif); color: var(--discret); }
+.ouvrir { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--or-texte); text-decoration: none; }
+.ouvrir:hover { text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 5px; }
+.ouvrir span { display: inline-block; letter-spacing: 0; transition: transform .2s ease; }
 .ouvrir:hover span { transform: translateX(3px); }
 
 /* « i » : <details class="info"><summary>i</summary><div>…</div></details>. La bulle se place dans la largeur de la carte. */
@@ -93,7 +94,7 @@ a { color: inherit; }
 .info > summary::-webkit-details-marker { display: none; }
 .info > summary::marker { content: ""; }
 .info > summary:hover, .info[open] > summary { background: var(--or); color: #17160f; }
-.info > div { position: absolute; z-index: 5; top: 62px; left: 12px; right: 12px; padding: 14px 16px; border: 1px solid var(--or); border-radius: 14px;
+.info > div { position: absolute; z-index: 5; top: 64px; left: 12px; right: 12px; padding: 14px 16px; border: 1px solid var(--or); border-radius: 4px;
   background: var(--carte); box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .32); font: 400 .9rem/1.5 var(--sans); color: var(--encre-2); }
 .info > div p { margin: 0; }
 .info > div p + p { margin-top: 8px; }
@@ -117,7 +118,8 @@ a { color: inherit; }
 .pied a { color: var(--or-texte); }
 
 @media (max-width: 560px) {
-  .carte { padding: 16px 16px 10px; }
+  .carte { padding: 20px 20px 10px; }
+  .no { font-size: 1.5rem; }
   .prep li { grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; }
 }
 @media print {
