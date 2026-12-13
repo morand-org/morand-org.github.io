@@ -169,7 +169,7 @@ node tests/compte.test.mjs
 
 ## Jeux de géographie : Palette, Défi du jour, Silhouettes
 
-L'accueil `/capitales/` range les jeux par rubrique (Chaque jour, Quiz, Cartes, À deux) ; chaque jeu a son écran de
+L'accueil `/capitales/` range les jeux par rubrique (Chaque jour, À deux, Quiz, Cartes) ; chaque jeu a son écran de
 réglages (durée, type de réponse, pays) avant de commencer.
 
 - **Palette** (`/capitales/couleurs/`) : un drapeau par jour, montré par ses couleurs en camembert ; on nomme le pays

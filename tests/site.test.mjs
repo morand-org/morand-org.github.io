@@ -794,10 +794,10 @@ async function capitales(nav) {
     jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length,
     boutons: [...document.querySelectorAll("#cp-accueil .cp-carte-go .lo-bouton")].map(b => b.textContent.trim()).join(),
     reglagesEnHaut: !!document.querySelector("#cp-accueil #cp-continent, #cp-accueil input[name=cp-duree], #cp-accueil input[name=cp-reponse]") }));
-  verifier("Géographie, accueil : les jeux par groupe (Chaque jour, Quiz, Cartes, À deux), une jauge par quiz, un seul bouton par jeu, aucun réglage en haut",
-    planche.groupes === "Chaque jour,Quiz,Cartes,À deux" && planche.jauges === 4 && !planche.reglagesEnHaut
-    && planche.tuiles === "cp-tuile-defi,cp-tuile-palette,cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-silhouette,cp-tuile-epingle,cp-tuile-atlas,cp-tuile-duel"
-    && planche.boutons === "Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Explorer,Jouer", planche);
+  verifier("Géographie, accueil : les jeux par groupe (Chaque jour, À deux, Quiz, Cartes), une jauge par quiz, un seul bouton par jeu, aucun réglage en haut",
+    planche.groupes === "Chaque jour,À deux,Quiz,Cartes" && planche.jauges === 4 && !planche.reglagesEnHaut
+    && planche.tuiles === "cp-tuile-defi,cp-tuile-palette,cp-tuile-duel,cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-silhouette,cp-tuile-epingle,cp-tuile-atlas"
+    && planche.boutons === "Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Explorer", planche);
   // Réglages propres à chaque jeu, sur son écran à lui.
   const ecran = async jeu => { await p.click(`[data-jeu=${jeu}]`); await p.waitForTimeout(250);
     return p.evaluate(() => ({ titre: document.querySelector("#cp-reglage-titre").textContent, modes: [...document.querySelectorAll("#cp-r-mode label")].map(l => l.textContent.trim()).join(),
