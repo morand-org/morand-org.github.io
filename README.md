@@ -167,6 +167,25 @@ pseudo unique, classement, synchro, fin de partie, duel, retrait, suppression) :
 node tests/compte.test.mjs
 ```
 
+## Jeux de géographie : Palette, Défi du jour, Silhouettes
+
+L'accueil `/capitales/` range les jeux par rubrique (Chaque jour, Quiz, Cartes, À deux) ; chaque jeu a son écran de
+réglages (durée, type de réponse, pays) avant de commencer.
+
+- **Palette** (`/capitales/couleurs/`) : un drapeau par jour, montré par ses couleurs en camembert ; on nomme le pays
+  en 6 essais. Chaque essai donne la ressemblance de son drapeau (en %) et chaque essai manqué ajoute un indice
+  (continent, population, première lettre, capitale). Données : `node outils/capitales/couleurs.mjs` (refait
+  `capitales/couleurs/donnees.json` à partir des drapeaux du quiz).
+- **Défi du jour** (dans `capitales/capitales.js`) : les mêmes 10 questions pour tous chaque jour (capitales, drapeaux,
+  drapeaux et capitales, du plus connu au moins connu), tirées d'une graine faite de la date de Montréal ; un seul essai,
+  résultat à partager en émojis.
+- **Silhouettes** : quel pays a cette forme ? Contours de Natural Earth (domaine public) : voir l'en-tête de
+  `outils/capitales/silhouettes.mjs`, qui refait `capitales/silhouettes.json`.
+
+Les joueurs connectés entrent au classement du jour (`palette-AAAAMMJJ`, `defi-AAAAMMJJ` : un seul résultat par jour)
+et au classement des Silhouettes. Après un changement de `capitales/duel/regles.json`, le republier dans la console
+Firebase (Realtime Database → Règles).
+
 ## Recherche de l'accueil
 
 `morand/recherche.js` cherche dans les données déjà publiées des outils (`guides/donnees.json`,

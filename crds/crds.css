@@ -284,3 +284,23 @@ main { flex: 1 0 auto; }
 @media (pointer: coarse) { .cr-fav { width: 44px; height: 44px; margin: -6px -8px 0 0; } }
 .cr-vide-favoris { grid-column: 1 / -1; }
 .cr-ac-panneau { margin-top: 0; }
+
+/* « i » : une description repliée derrière un petit bouton (details/summary, sans script). Le texte s'ouvre en bulle sous le « i ».
+   <details class="info"><summary aria-label="En savoir plus">i</summary><div>…</div></details> ; .info-g / .info-d : bulle alignée à gauche / droite. */
+.info { display: inline-block; position: relative; vertical-align: middle; text-align: left; }
+.info > summary { list-style: none; display: inline-grid; place-items: center; width: 24px; height: 24px; box-sizing: border-box; border: 1px solid var(--or); border-radius: 50%;
+  background: var(--carte); color: var(--or-texte); font: italic 600 14px/1 var(--serif); letter-spacing: 0; text-transform: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.info > summary::-webkit-details-marker { display: none; }
+.info > summary::marker { content: ""; }
+.info > summary:hover, .info[open] > summary { background: var(--or); color: var(--carte); }
+.info > summary:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.info > div { position: absolute; z-index: 30; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(340px, calc(100vw - 32px)); box-sizing: border-box;
+  padding: 12px 14px; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  font: 400 0.86rem/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--encre-2); white-space: normal; }
+.info > div p { margin: 0; }
+.info > div p + p { margin-top: 8px; }
+.info.info-g > div { left: -6px; transform: none; }
+.info.info-d > div { left: auto; right: -6px; transform: none; }
+.info:not([open]) > div { display: none; }
+/* Sur téléphone, la bulle prend toute la largeur de l'écran (marges de 16 px), sous le « i ». */
+@media (max-width: 600px) { .info[open] > div, .info.info-g[open] > div, .info.info-d[open] > div { position: fixed; top: auto; left: 16px; right: 16px; width: auto; max-width: none; margin-top: 8px; transform: none; } }

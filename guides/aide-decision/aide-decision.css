@@ -57,29 +57,48 @@ a { color: inherit; }
 .titre h2 em { color: var(--or-texte); }
 .chapeau { max-width: 680px; margin: 12px 0 0; font: 400 1.08rem/1.55 var(--serif); color: var(--encre-2); }
 
-/* ---------------------------------------------------------------- outils offerts : cartes */
-.offerts { display: grid; gap: 16px; margin: 26px 0 0; padding: 0; list-style: none; }
-.carte { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; padding: 22px 24px 20px; border: 1px solid var(--filet); border-radius: 18px;
-  background: var(--carte); box-shadow: var(--ombre); }
-.no { font: italic 400 1.5rem/1.15 var(--serif); color: var(--or-texte); }
-.carte h3 { margin: 0; font: 400 clamp(1.5rem, 3.4vw, 1.9rem)/1.1 var(--serif); }
+/* ---------------------------------------------------------------- outils offerts : cartes courtes
+   Icône et domaine, titre, but en une ligne, deux pastilles, révision et « Ouvrir l'outil ». Le détail (population, sources,
+   auteur, tableau et guide PDF) est replié derrière le « i » : une bulle qui s'ouvre sous l'en-tête de la carte, sans script. */
+.offerts { display: grid; gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+@media (min-width: 760px) {
+  .offerts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .offerts > .carte:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.carte { position: relative; display: flex; flex-direction: column; padding: 18px 20px 12px; border: 1px solid var(--filet); border-radius: 18px;
+  background: var(--carte); box-shadow: var(--ombre); transition: border-color .2s ease; }
+.carte:hover, .carte:focus-within { border-color: var(--or); }
+.haut { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+.ico { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--beige); color: var(--or-texte); }
+.ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.domaine { font: 600 10.5px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--or-texte); }
+.carte h3 { margin: 14px 0 0; font: 400 clamp(1.4rem, 3vw, 1.65rem)/1.12 var(--serif); }
 .carte h3 a { text-decoration: none; }
 .carte h3 a:hover { color: var(--or-texte); }
 .carte h3 em { color: var(--or-texte); }
-.etat { justify-self: start; display: inline-block; margin: 8px 0 0; padding: 5px 9px; border-radius: 999px; background: var(--ok-fond); color: var(--ok);
-  font: 600 9.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
-.carte p { margin: 10px 0 0; color: var(--encre-2); }
-.carte .chiffres { font: 500 10.5px/1.6 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--discret); }
-.carte .auteur { font: italic 400 .95rem/1.4 var(--serif); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
-.ouvrir { display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--encre); color: var(--papier);
-  font: 600 .88rem/1 var(--sans); text-decoration: none; }
-.ouvrir:hover { background: var(--or-texte); }
-.secondaire { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--filet); border-radius: 999px;
-  font: 500 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--encre-2); }
-.secondaire:hover { border-color: var(--or); color: var(--encre); }
-.carte > :not(.no) { grid-column: 2; }
-.carte > .no { grid-row: 1 / span 6; }
+.but { margin: 6px 0 0; color: var(--encre-2); font-size: .95rem; line-height: 1.45; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; padding: 0; list-style: none; }
+.puces li { padding: 6px 10px; border-radius: 999px; background: var(--beige); color: var(--encre-2); font: 500 11.5px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: auto; padding-top: 4px; border-top: 1px solid var(--filet); }
+.revision { font: 400 .8rem/1.3 var(--sans); color: var(--discret); }
+.ouvrir { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; font: 600 .9rem/1 var(--sans); color: var(--or-texte); text-decoration: none; }
+.ouvrir:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ouvrir span { display: inline-block; transition: transform .2s ease; }
+.ouvrir:hover span { transform: translateX(3px); }
+
+/* « i » : <details class="info"><summary>i</summary><div>…</div></details>. La bulle se place dans la largeur de la carte. */
+.info { margin-left: auto; }
+.info > summary { list-style: none; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--or); border-radius: 50%;
+  background: var(--carte); color: var(--or-texte); font: italic 600 15px/1 var(--serif); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.info > summary::-webkit-details-marker { display: none; }
+.info > summary::marker { content: ""; }
+.info > summary:hover, .info[open] > summary { background: var(--or); color: #17160f; }
+.info > div { position: absolute; z-index: 5; top: 62px; left: 12px; right: 12px; padding: 14px 16px; border: 1px solid var(--or); border-radius: 14px;
+  background: var(--carte); box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .32); font: 400 .9rem/1.5 var(--sans); color: var(--encre-2); }
+.info > div p { margin: 0; }
+.info > div p + p { margin-top: 8px; }
+.info .auteur { font: italic 400 .95rem/1.4 var(--serif); color: var(--encre); }
+.info .liens a { color: var(--or-texte); }
 
 /* ---------------------------------------------------------------- en préparation : filets, sans encadré */
 .prep { margin-top: 40px; }
@@ -98,14 +117,10 @@ a { color: inherit; }
 .pied a { color: var(--or-texte); }
 
 @media (max-width: 560px) {
-  /* Sur téléphone, le chiffre romain passe au-dessus du titre : le texte de la carte prend toute la largeur. */
-  .carte { grid-template-columns: minmax(0, 1fr); padding: 18px 18px 16px; }
-  .carte > :not(.no) { grid-column: 1; }
-  .carte > .no { grid-row: auto; margin-bottom: 4px; font-size: 1.1rem; }
+  .carte { padding: 16px 16px 10px; }
   .prep li { grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; }
-  .no { font-size: 1.25rem; }
 }
 @media print {
-  .tete, .sous, .actions { display: none !important; }
+  .tete, .sous, .info, .ouvrir { display: none !important; }
   .carte { box-shadow: none; }
 }

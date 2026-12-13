@@ -1,0 +1,70 @@
+/* Morand, Géographie : Palette (le drapeau du jour en couleurs). Chargé après crds.css, locomoteur.css, morandle.css, capitales.css et compte.css. */
+[hidden] { display: none !important; }
+.pa-page { width: min(640px, 100% - 32px); }
+.pa-intro h1 { display: inline-flex; align-items: center; gap: 10px; }
+.pa-intro .info > div { font-size: 0.9rem; }
+
+.pa-onglets { display: flex; justify-content: center; gap: 6px; width: max-content; max-width: 100%; margin: 18px auto 0; padding: 3px; border: 1px solid var(--cp-bandeau-bord); border-radius: 999px; background: var(--cp-carte); }
+.pa-onglet { min-height: 38px; padding: 6px 16px; border: 0; border-radius: 999px; background: none; color: var(--cp-encre-2); font: 600 0.86rem var(--sans); cursor: pointer; }
+.pa-onglet[aria-pressed="true"] { background: var(--cp-or); color: #1a1815; }
+.pa-onglet:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+
+.pa-jeu.ml-jeu { margin-top: 14px; border-color: var(--cp-bord); background: radial-gradient(120% 90% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
+.pa-sur { justify-content: space-between; }
+.pa-libre-choix { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 6px 0 0; font: 600 0.84rem var(--sans); color: var(--cp-encre-2); }
+.pa-libre-choix select { min-height: 38px; padding: 6px 12px; border: 1px solid var(--cp-bord); border-radius: 999px; background: var(--cp-carte); color: var(--cp-encre); font: 500 0.9rem var(--sans); }
+
+/* Camembert */
+.pa-camembert { display: flex; justify-content: center; margin: 6px 0 14px; }
+.pa-camembert svg { width: min(250px, 66vw); height: auto; overflow: visible; }
+.pa-part { stroke: #1a1815; stroke-width: 1.4; stroke-linejoin: round; }
+.pa-bord { fill: none; stroke: #1a1815; stroke-width: 2.4; }
+.pa-pc { font: 700 17px/1 var(--sans); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke-width: 3.5px; stroke-linejoin: round; }
+.pa-pc-fonce { fill: #1a1815; stroke: rgba(255, 255, 255, 0.85); }
+.pa-pc-clair { fill: #fff; stroke: rgba(0, 0, 0, 0.55); }
+.pa-pc-dehors { font-size: 13px; fill: var(--cp-encre); stroke: none; }
+.pa-trait { stroke: var(--cp-encre-2); stroke-width: 1.2; }
+@media (prefers-color-scheme: dark) { .pa-part, .pa-bord { stroke: #0c0b08; } .pa-camembert .pa-bord { stroke: #b9b09d; stroke-width: 2; } }
+
+/* Indices : une rangée, un de plus à chaque essai manqué */
+.pa-indices { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px; margin: 12px 0 0; padding: 9px 8px; border: 1px solid var(--cp-bord); border-radius: 12px; background: var(--cp-carte); }
+.pa-indice { padding: 0 11px; font: 500 0.88rem/1.35 var(--sans); color: var(--cp-encre); text-align: center; }
+.pa-indice + .pa-indice { border-left: 1px solid var(--filet); }
+
+/* Essais : du plus ressemblant au moins ressemblant */
+.pa-tete-essais { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 16px 2px 6px; }
+.pa-tete-essais h3 { margin: 0; font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-tag); }
+.pa-tete-essais span { font: 500 0.74rem var(--sans); color: var(--discret); }
+.pa-essais { list-style: none; display: grid; gap: 6px; margin: 0; padding: 0; }
+.pa-essai { display: grid; grid-template-columns: 30px minmax(0, 9em) minmax(40px, 1fr) 3.4em; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px 6px 8px;
+  border: 1px solid var(--filet); border-radius: 12px; background: var(--cp-carte); }
+.pa-essai.pa-dernier { border-color: var(--cp-or); box-shadow: 0 0 0 1px var(--cp-or) inset; }
+.pa-essai.pa-bon { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--cp-carte)); }
+.pa-mini svg { display: block; width: 30px; height: 30px; }
+.pa-mini .pa-bord { stroke-width: 5; }
+.pa-essai-nom { font: 600 0.9rem/1.25 var(--sans); color: var(--cp-encre); overflow-wrap: anywhere; }
+.pa-barre { height: 8px; border-radius: 4px; background: var(--cp-jauge); overflow: hidden; }
+.pa-barre-plein { display: block; height: 100%; border-radius: inherit; background: var(--cp-or); }
+.pa-bon .pa-barre-plein { background: var(--ok); }
+.pa-essai-pc { text-align: right; font: 700 1rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--cp-tag); }
+.pa-bon .pa-essai-pc { color: var(--ok); }
+@media (max-width: 420px) { .pa-essai { grid-template-columns: 26px minmax(0, 1fr) 3.2em; } .pa-barre { grid-column: 2 / 4; grid-row: 2; } .pa-mini svg { width: 26px; height: 26px; } }
+
+/* Fin */
+.pa-drapeau-fin { margin: 12px auto 0; }
+.pa-drapeau-fin img { display: block; width: min(220px, 60vw); height: auto; margin: 0 auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--filet), 0 6px 18px var(--cp-ombre-survol); }
+.pa-pareils { margin: 6px 0 0; font: 400 0.84rem/1.4 var(--sans); color: var(--cp-encre-2); }
+.pa-encore { background: var(--cp-sec); }
+.pa-lien { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pa-classement-fin { margin: 10px 0 0; font: 500 0.86rem/1.4 var(--sans); color: var(--cp-encre-2); }
+
+/* Classement du jour */
+.pa-classement .mc-barre { justify-content: center; margin: 8px 0; }
+.pa-top { list-style: none; display: grid; gap: 6px; margin: 10px 0 0; padding: 0; }
+.pa-top li { display: grid; grid-template-columns: 1.6em 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--filet); border-radius: 10px; font: 500 0.88rem var(--sans); }
+.pa-top li.pa-top-moi { border-color: var(--cp-or); background: var(--cp-or-pale); }
+.pa-top .pa-top-vide { display: block; text-align: center; color: var(--discret); }
+.pa-top-rang { font-weight: 700; color: var(--cp-tag); text-align: center; }
+.pa-top-av .mc-avatar { width: 32px; height: 32px; }
+.pa-top-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pa-top-score { font-variant-numeric: tabular-nums; color: var(--cp-encre-2); }
