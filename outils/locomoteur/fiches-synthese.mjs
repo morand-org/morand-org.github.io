@@ -36,7 +36,7 @@ const REGIONS = [
 const versHtml = md => execFileSync("pandoc", ["-f", "gfm", "-t", "html", "--wrap=none"], { input: md, encoding: "utf8" })
   .replace(/<colgroup>[\s\S]*?<\/colgroup>\s*/g, "").replace(/\sstyle="[^"]*"/g, "").replace(/\sid="[^"]*"/g, "")
   .replace(/>([^<]+)</g, (m, t) => `>${quebeciser(t)}<`)
-  .replace(/<table>/g, '<div class="sy-table"><table>').replace(/<\/table>/g, "</table></div>");
+  .replace(/<table>/g, '<div class="sy-table" tabindex="0" role="region" aria-label="Tableau"><table>').replace(/<\/table>/g, "</table></div>");
 const texte = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
 const decoupe = (md, niveau) => {   // « # Titre » (niveau 1) ou « ## Titre » (niveau 2) → [{ titre, corps }], avec ce qui précède le premier titre
   const re = new RegExp(`^${"#".repeat(niveau)} (.+)$`, "gm"), parts = [], titres = [...md.matchAll(re)];
