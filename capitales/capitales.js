@@ -248,6 +248,7 @@
       jetons: { moitie: JETONS, lettre: JETONS, capitale: JETONS, pays: JETONS }, fin: 0, finie: false, courant: null, revele: {}, repondu: false,
       defi: defi || null, temps: 0, reps: [] };
     $("#cp-accueil").hidden = true; $("#cp-reglage").hidden = true; $("#cp-fin").hidden = true; $("#cp-partie").hidden = false;
+    $("#cp-partie").dataset.mode = mode;
     document.body.classList.add("cp-en-jeu");
     $("#cp-choix").hidden = r.reponse !== "choix"; $("#cp-form").hidden = r.reponse !== "tape";
     $("#cp-chrono").hidden = mode !== "chrono" && mode !== "defi";
@@ -337,8 +338,27 @@
     b.classList.toggle("cp-etoile-on", on);
   }
   $("#cp-etoile").addEventListener("click", () => { if (partie && partie.courant) { basculerEtoile(sujetQuiz(), partie.courant.pays); majEtoile(); } });
-  // Chaque question commence au même endroit : le haut de la partie, juste sous l'en-tête du site.
-  function enHaut() { const s = $("#cp-partie"); window.scrollTo({ top: Math.max(0, s.getBoundingClientRect().top + window.scrollY - 8), behavior: "instant" }); }
+  // Chaque question commence au même endroit : le haut de la partie, juste sous l'en-tête du site. Sur téléphone, l'en-tête
+  // s'efface pendant la partie : tout en haut, la barre « ‹ Géographie » · « Terminer », et la question tient dans l'écran.
+  const TELEPHONE = matchMedia("(max-width: 560px)");
+  function enHaut() {
+    const s = $("#cp-partie");
+    window.scrollTo({ top: TELEPHONE.matches ? 0 : Math.max(0, s.getBoundingClientRect().top + window.scrollY - 8), behavior: "instant" });
+    ajuster();
+  }
+  // Téléphone : l'image de la question (illustration, drapeau ou silhouette) prend la place qui reste au-dessus des réponses,
+  // sans descendre sous 64 px ; le reste (titre, choix, indices) garde sa taille. Après la réponse, l'image ne bouge plus.
+  function ajuster() {
+    const s = $("#cp-partie");
+    if (partie && partie.repondu) return;
+    s.style.removeProperty("--cp-media");
+    if (!TELEPHONE.matches || s.hidden || !partie) return;
+    const m = s.querySelector("#cp-illus:not([hidden]) .cp-truc-img, #cp-pays .cp-drapeau, #cp-pays .cp-silhouette");
+    const trop = s.getBoundingClientRect().bottom + 8 - window.innerHeight;
+    if (m && trop > 0) s.style.setProperty("--cp-media", Math.max(64, Math.floor(m.getBoundingClientRect().height - trop)) + "px");
+  }
+  window.addEventListener("resize", ajuster);
+  if (document.fonts) document.fonts.ready.then(ajuster);
   function majEtat() {
     const t = partie.mode === "libre" ? `${partie.bonnes} / ${partie.repondues} réussis`
       : partie.mode === "serie" ? `Série : ${partie.serie} · pays ${partie.i + 1} sur ${partie.paquet.length}`
@@ -518,15 +538,19 @@
     $("#cp-verdict").className = "cp-verdict " + (j.ok ? "cp-ok" : "cp-non");
     $("#cp-bonne").innerHTML = PAR_PAYS.has(partie.sujet) ? `${drap(p)} <b>${esc(p.pays)}</b> · capitale : ${esc(bonne)}` : `${drap(p)} ${esc(p.pays)} : <b>${esc(bonne)}</b>`;
     $("#cp-note").textContent = p.note; $("#cp-note").hidden = !p.note;
-    // Quiz des drapeaux : sous le drapeau, ce qu'il montre et ce qu'il représente, en une phrase.
+    // Quiz des drapeaux : sous le drapeau, ce qu'il montre et ce qu'il représente, en une phrase. Sur téléphone, le verdict monte
+    // du bas de l'écran et couvrirait ce qui est sous l'image : cette phrase, et le truc mnémotechnique, vont dans le verdict.
+    const tel = TELEPHONE.matches;
+    if (tel) $("#cp-retour").insertBefore($("#cp-sens"), $("#cp-note")); else $("#cp-pays").after($("#cp-sens"));
     if ((partie.sujet === "drapeau" || partie.sujet === "drapcap") && p.sens) { $("#cp-sens").textContent = p.sens; $("#cp-sens").hidden = false; }
     $("#cp-fait").textContent = p.fait;
     // Le texte du truc (ce que l'illustration, déjà affichée, raconte) vient avec la réponse, en légende sous l'image.
-    const img = $("#cp-illus img"), truc = `<b>Truc mnémotechnique :</b> ${esc(p.memo)}`;
-    if (img) { img.alt = ""; $("#cp-illus").insertAdjacentHTML("beforeend", `<figcaption class="cp-illus-texte">${truc}</figcaption>`); }
-    $("#cp-truc").hidden = PAR_PAYS.has(partie.sujet) || !!img;
+    const img = $("#cp-illus img"), truc = `<b>Truc mnémotechnique :</b> ${esc(p.memo)}`, legende = !!img && !tel;
+    if (img) img.alt = "";
+    if (legende) $("#cp-illus").insertAdjacentHTML("beforeend", `<figcaption class="cp-illus-texte">${truc}</figcaption>`);
+    $("#cp-truc").hidden = PAR_PAYS.has(partie.sujet) || legende;
     // D'après le drapeau, l'illustration du truc n'est pas montrée avec la question (elle trahirait le pays) : elle vient avec son texte.
-    $("#cp-truc").innerHTML = img ? "" : (partie.sujet === "drapcap" && p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : "") + `<p>${truc}</p>`;
+    $("#cp-truc").innerHTML = legende ? "" : (partie.sujet === "drapcap" && p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : "") + `<p>${truc}</p>`;
     ficheePays(p);
     $("#cp-retour").hidden = false;
     majEtat(); majIndices();

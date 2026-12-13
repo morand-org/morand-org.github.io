@@ -107,7 +107,7 @@
   function hauteur() {
     const sec = $("#cp-carte-jeu"); if (sec.hidden) return;
     const haut = sec.getBoundingClientRect().top + window.scrollY;
-    sec.style.setProperty("--haut-jeu", Math.max(460, window.innerHeight - haut - 12) + "px");
+    sec.style.setProperty("--haut-jeu", Math.max(matchMedia("(max-width: 560px)").matches ? 380 : 460, window.innerHeight - haut - 8) + "px");
   }
   function toutVoir() { vb = { x: cadre.x, y: cadre.y, w: Math.max(cadre.w, cadre.h * rapport()), h: 0 }; appliquer(); }
   function zoomer(f, px, py) {
@@ -180,7 +180,7 @@
 
   /* ---------- Partie ---------- */
   document.addEventListener("cp-carte-demarrer", e => demarrer(e.detail));   // « Commencer » sur l'écran de réglages de la carte
-  const AIDE_SERIE = "Touchez le pays de cette capitale, puis validez : une erreur et la série s'arrête. Glissez pour vous déplacer, pincez ou utilisez + et − pour zoomer.";
+  const AIDE_SERIE = "Touchez le pays de cette capitale, puis validez : une erreur et la série s'arrête.";
   function demarrer(mode) {   // jouer (10 capitales), libre (pratique sans fin) ou serie (le pays, jusqu'à la première erreur)
     const cont = continentCarte();
     charger().then(() => {
@@ -402,7 +402,7 @@
       $("#cp-accueil").hidden = true; $("#cp-carte-fin").hidden = true; sec.hidden = false;
       $("#cp-carte-pays").textContent = "Atlas des capitales";
       $("#cp-carte-etat").textContent = "195 pays";
-      $("#cp-carte-aide").textContent = "Touchez un pays ou un point (sa capitale) pour ouvrir sa fiche. Glissez pour vous déplacer, pincez ou utilisez + et − pour zoomer.";
+      $("#cp-carte-aide").textContent = "Touchez un pays ou sa capitale pour ouvrir sa fiche.";
       const choix = $("#cp-atlas-choix");
       if (choix.options.length < 2) choix.insertAdjacentHTML("beforeend", PAYS.map(p => `<option value="${esc(p.pays)}">${esc(p.pays)}</option>`).join(""));
       // Un point par capitale : les petits pays (Vatican, îles du Pacifique) restent faciles à toucher.

@@ -238,15 +238,13 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 
 @media (max-width: 560px) {
   .cp-zoom button { width: 34px; height: 34px; }
-  .cp-mode-atlas #cp-svg { aspect-ratio: auto; height: 68svh; }
   .cp-atlas-fiche { top: auto; left: 6px; right: 6px; bottom: 6px; width: auto; max-height: 62%; }
   .cp-page .ml-jeu { padding: 14px 10px 12px; border-radius: 14px; }
   .cp-page .cp-parchemin { border-radius: 4px; }
   .cp-carte-tete { grid-template-columns: 1fr auto; }
   .cp-carte-question { grid-column: 1 / -1; grid-row: 2; }
-  .cp-en-jeu .cp-carte-jeu { height: auto; padding: 10px 8px 10px; }
-  .cp-carte { flex: none; }
-  #cp-svg, .cp-en-jeu #cp-svg { height: auto; aspect-ratio: 1.05; }
+  .cp-en-jeu .cp-carte-jeu { padding: 10px 8px 10px; }
+  .cp-carte { min-height: 180px; }
   .cp-carte-retour { bottom: 8px; padding: 8px 10px 10px; width: calc(100% - 16px); }
   .cp-carte-retour .cp-fait { display: none; }
   .cp-carte-actions .lo-bouton { min-width: 0; flex: 1; }
@@ -411,3 +409,57 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-defi-classement h3 { margin: 0 0 6px; font: 400 1.15rem/1.3 var(--serif); text-align: center; color: var(--cp-encre); }
 .cp-defi-classement .mc-fin { text-align: center; }
 .cp-defi-voir { margin: 8px 0 0; text-align: center; font: 400 0.86rem/1.4 var(--sans); }
+
+/* Téléphone : pendant une partie, plein écran. L'en-tête du site s'efface ; « ‹ Géographie » et « Terminer » partagent une barre
+   en haut ; l'image de la question (illustration, drapeau ou silhouette) rétrécit juste assez pour que tout tienne sans défiler
+   (--cp-media, calculée par ajuster() dans capitales.js) ; après la réponse, le verdict et « Question suivante » montent du bas
+   de l'écran, toujours à portée de pouce. */
+@media (max-width: 560px) {
+  .cp-en-jeu .cr-tete { display: none; }
+  .cp-en-jeu main.ml-page.cp-page { padding-top: calc(8px + env(safe-area-inset-top)); }
+  .cp-en-jeu .cp-vers-accueil { display: flex; margin: 0; }
+  .cp-en-jeu .cp-vers-accueil button { min-height: 34px; }
+  .cp-en-jeu .cp-partie, .cp-en-jeu .cp-carte-jeu, .cp-en-jeu .cp-fin { margin-top: 8px; }
+  .cp-en-jeu .cp-partie { position: relative; padding: 10px 10px 10px; }
+  .cp-en-jeu .cp-partie .cp-bas { position: absolute; top: -43px; right: 0; display: flex; margin: 0; }
+  .cp-en-jeu .cp-partie .cp-bas .ml-btn-sec { min-height: 34px; padding: 4px 14px; }
+  .cp-en-jeu .cp-partie .ml-sur { flex-wrap: nowrap; gap: 8px; margin: 0; text-align: left; }
+  .cp-en-jeu .cp-partie #cp-etat { flex: 1 1 auto; min-width: 0; font-size: 0.66rem; letter-spacing: 0.06em; }
+  .cp-en-jeu .cp-partie .cp-sur-droite { flex: none; gap: 6px; }
+  .cp-en-jeu .cp-partie .cp-chrono { padding: 2px 8px; font-size: 0.84rem; }
+  .cp-en-jeu #cp-retour .cp-sens { margin: 8px auto 0; }
+  .cp-en-jeu .cp-partie .cp-etoile { min-width: 34px; min-height: 34px; font-size: 1.1rem; }
+  .cp-en-jeu .cp-partie .cp-question { margin: 2px 0 0; }
+  .cp-en-jeu .cp-partie .cp-pays { margin-bottom: 10px; }
+  .cp-en-jeu .cp-partie .cp-pays::after { margin-top: 6px; }
+  .cp-en-jeu .cp-partie .cp-illus { margin: 0 0 8px; }
+  .cp-en-jeu .cp-partie .cp-illus .cp-truc-img { width: auto; height: min(26svh, var(--cp-media, 100svh)); max-height: none; margin-top: 0; }   /* hauteur connue avant le chargement */
+  .cp-en-jeu .cp-partie .cp-drapeau { width: min(280px, 62vw, calc(var(--cp-media, 999px) * 4 / 3)); margin-top: 2px; }
+  .cp-en-jeu .cp-partie .cp-silhouette { width: min(320px, 78vw, calc(var(--cp-media, 999px) * 4 / 3)); margin-top: 2px; }
+  .cp-en-jeu .cp-partie .cp-indices-btns { margin-bottom: 8px; }
+  .cp-en-jeu .cp-partie .cp-indices-btns { gap: 6px; }
+  .cp-en-jeu .cp-partie .cp-indices-btns .ml-btn-sec { min-height: 32px; padding: 4px 10px; font-size: 0.76rem; }
+  .cp-en-jeu .cp-partie .cp-indices:empty { margin: 0; }
+  .cp-en-jeu .cp-partie .cp-indices { margin-bottom: 8px; }
+  .cp-en-jeu .cp-partie .cp-choix { gap: 6px; }
+  .cp-en-jeu .cp-partie .cp-option { min-height: 48px; padding: 8px 12px; }
+  .cp-en-jeu .cp-carte-jeu { position: relative; }
+  .cp-en-jeu #cp-carte-terminer { position: absolute; top: -43px; right: 0; min-height: 34px; padding: 4px 14px; border: 1px solid var(--cp-bord); border-radius: 999px;
+    background: var(--cp-carte); color: var(--cp-encre); font: 600 0.84rem var(--sans); box-shadow: none; }
+  .cp-en-jeu .cp-mode-atlas .cp-carte-actions { display: none; }
+  .cp-en-jeu .cp-carte-indices { margin-bottom: 8px; }
+  .cp-en-jeu .cp-carte-indices .ml-btn-sec { min-height: 34px; padding: 4px 12px; }
+  .cp-en-jeu .cp-fleuron { width: 120px; margin: 2px auto 6px; }
+  .cp-en-jeu .cp-carte-aide { margin-top: 6px; font-size: 0.76rem; }
+  .cp-en-jeu .cp-carte-actions { margin-top: 6px; }
+  .cp-en-jeu .cp-carte-actions .lo-bouton { min-height: 42px; }
+  .cp-en-jeu #cp-retour { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 58svh; overflow-y: auto; overscroll-behavior: contain;
+    margin: 0; padding: 16px 18px 0; border: 0; border-top: 1px solid var(--filet); border-radius: 18px 18px 0 0;
+    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.2); animation: cp-monte 0.2s ease-out; }
+  .cp-en-jeu #cp-retour .cp-suite { margin: 12px -18px 0; padding: 10px 18px calc(12px + env(safe-area-inset-bottom)); border-radius: 0; }
+  /* Contre-la-montre : la question suivante vient toute seule ; le verdict reste court (bonne réponse), sans fiche ni bouton */
+  .cp-en-jeu .cp-partie[data-mode="chrono"] #cp-retour { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .cp-en-jeu .cp-partie[data-mode="chrono"] #cp-retour :is(.cp-note, .cp-fait, .cp-truc, .cp-fiche, .cp-suite) { display: none; }
+}
+@keyframes cp-monte { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cp-en-jeu #cp-retour { animation: none; } }

@@ -832,10 +832,11 @@ async function capitales(nav) {
     q.img && !q.legende && !q.memo && q.indices.join() === "Retirer 2 choix", q);
   await p.click(".cp-option"); await p.waitForTimeout(200);
   const r = await p.evaluate(async () => { const pays = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent);
-    return { legende: (document.querySelector(".cp-illus-texte") || {}).textContent || "", memo: pays.memo, retour: document.querySelector("#cp-truc").hidden, alt: document.querySelector("#cp-illus img").alt,
+    const t = document.querySelector("#cp-truc");
+    return { legende: (document.querySelector(".cp-illus-texte") || {}).textContent || "", memo: pays.memo, retour: t.hidden ? "" : t.textContent, alt: document.querySelector("#cp-illus img").alt,
       sens: document.querySelector("#cp-sens").hidden }; });
-  verifier("Capitales, réponse : le texte du truc apparaît en légende sous l'illustration (pas de répétition dans le retour); pas de sens de drapeau",
-    r.legende === "Truc mnémotechnique : " + r.memo && r.retour && r.alt === "" && r.sens, r);
+  verifier("Capitales, réponse (téléphone) : le texte du truc vient dans le verdict, qui monte du bas de l'écran (pas en légende sous l'illustration, que le verdict couvrirait); pas de sens de drapeau",
+    !r.legende && r.retour === "Truc mnémotechnique : " + r.memo && r.alt === "" && r.sens, r);
   await p.click("#cp-suivante"); await p.waitForTimeout(200);
   verifier("Capitales, question suivante : nouvelle illustration, sans légende", await p.evaluate(() => !!document.querySelector("#cp-illus img") && !document.querySelector(".cp-illus-texte")));
   // Contre-la-montre : la durée vient de l'écran du quiz et reste propre à ce quiz.
@@ -1047,6 +1048,51 @@ async function palette(nav) {
 }
 
 /* Capitales, carte : Pratique (sans fin, indices illimités) · 10 capitales · Série (toucher le pays de la capitale demandée, jusqu'à la première erreur). */
+/* Téléphone (iPhone SE dans Safari, 375 × 553) : chaque jeu tient dans l'écran, sans défiler. Pendant une partie, l'en-tête du site
+   s'efface ; « ‹ Géographie » et « Terminer » partagent la barre du haut ; après une réponse, « Question suivante » est dans l'écran. */
+async function telephone(nav) {
+  const SE = { largeur: 375, hauteur: 553 };
+  const barre = p => p.evaluate(() => { const r = s => { const e = document.querySelector(s); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; };
+    const g = r("#cp-vers-accueil"), t = r("#cp-terminer") || r("#cp-carte-terminer");
+    return { entete: getComputedStyle(document.querySelector(".cr-tete")).display, sy: scrollY, H: innerHeight, haut: g && t && g.top >= 0 && g.bottom <= 60 && Math.abs(g.top - t.top) <= 1 }; });
+  for (const [jeu, mode] of [["capitale", "libre"], ["drapcap", "serie"], ["silhouette", "libre"]]) {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", SE);
+    await p.click(`[data-jeu=${jeu}]`); await p.waitForTimeout(200);
+    await p.check(`input[name=cp-mode][value=${mode}]`, { force: true }); await p.click("#cp-commencer"); await p.waitForTimeout(500);
+    const avant = { ...(await barre(p)), bas: await p.evaluate(() => Math.max(...[...document.querySelectorAll("#cp-choix .cp-option")].map(b => b.getBoundingClientRect().bottom))) };
+    await p.click("#cp-choix .cp-option >> nth=0"); await p.waitForTimeout(400);
+    const apres = await p.evaluate(() => { const b = document.querySelector("#cp-suivante").getBoundingClientRect(), t = document.querySelector("#cp-truc");
+      return { suivante: b.top >= 0 && b.bottom <= innerHeight, truc: !t.hidden && /Truc mnémotechnique/.test(t.textContent), legende: !!document.querySelector(".cp-illus-texte") }; });
+    verifier(`Téléphone (375 × 553), quiz ${jeu} (${mode}) : en-tête du site effacé, « ‹ Géographie » et « Terminer » en haut, les 4 réponses dans l'écran ; après la réponse, « Question suivante » dans l'écran${jeu === "capitale" ? " et le truc mnémotechnique dans le verdict" : ""}`,
+      avant.entete === "none" && avant.sy === 0 && avant.haut && avant.bas <= avant.H && apres.suivante && (jeu !== "capitale" || (apres.truc && !apres.legende)) && !erreurs.length, { avant, apres, erreurs });
+    await ctx.close();
+  }
+  {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", SE);
+    await p.click("[data-jeu=carte]"); await p.waitForTimeout(200); await p.click("#cp-commencer"); await p.waitForTimeout(500);
+    const b = await barre(p), v = await p.evaluate(() => document.querySelector("#cp-carte-valider").getBoundingClientRect().bottom);
+    verifier("Téléphone (375 × 553), épingle sur la carte : la carte remplit l'écran, « Valider mon épingle » dans l'écran, « Terminer » en haut", b.entete === "none" && b.haut && v <= b.H && !erreurs.length, { b, v, erreurs });
+    await ctx.close();
+  }
+  {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 1280, hauteur: 800 });
+    await p.click("[data-jeu=capitale]"); await p.waitForTimeout(200);
+    await p.check("input[name=cp-mode][value=libre]", { force: true }); await p.click("#cp-commencer"); await p.waitForTimeout(400);
+    await p.click("#cp-choix .cp-option >> nth=0"); await p.waitForTimeout(300);
+    const r = await p.evaluate(async () => { const pays = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent);
+      return { entete: getComputedStyle(document.querySelector(".cr-tete")).display, legende: (document.querySelector(".cp-illus-texte") || {}).textContent || "", memo: pays.memo,
+        truc: document.querySelector("#cp-truc").hidden, retour: getComputedStyle(document.querySelector("#cp-retour")).position }; });
+    verifier("Ordinateur (1280 px) : pendant le quiz, l'en-tête du site reste ; le truc en légende sous l'illustration ; le verdict dans la page (pas en bas de l'écran)",
+      r.entete !== "none" && r.legende === "Truc mnémotechnique : " + r.memo && r.truc && r.retour === "static" && !erreurs.length, { r, erreurs });
+    await ctx.close();
+  }
+  {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/couleurs/", SE);
+    const r = await p.evaluate(() => ({ entete: getComputedStyle(document.querySelector(".cr-tete")).display, champ: document.querySelector("#pa-q").getBoundingClientRect().bottom, H: innerHeight }));
+    verifier("Téléphone (375 × 553), Palette : le camembert et le champ tiennent dans l'écran", r.entete === "none" && r.champ <= r.H && !erreurs.length, { r, erreurs });
+    await ctx.close();
+  }
+}
 async function capitalesCarte(nav) {
   const m = await ouvrir(nav, "/capitales/", { largeur: 390 });
   await m.p.click("[data-jeu=carte]"); await m.p.waitForTimeout(200);
@@ -1066,6 +1112,8 @@ async function capitalesCarte(nav) {
     const w0 = await vue();
     await touche("touchStart", [[c.x - 30, c.y, 0], [c.x + 30, c.y, 1]]);
     for (let k = 1; k <= 6; k++) await touche("touchMove", [[c.x - 30 - 15 * k, c.y, 0], [c.x + 30 + 15 * k, c.y, 1]]);
+    // Chrome livre les mouvements au rythme de l'affichage : on attend deux images pour que le dernier soit appliqué.
+    await t.p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const w1 = await vue();
     await touche("touchEnd", []); await t.p.waitForTimeout(250);
     const w2 = await vue(), fiche = await t.p.evaluate(() => !document.querySelector("#cp-atlas-fiche").hidden);
@@ -2218,7 +2266,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, defi, palette, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
