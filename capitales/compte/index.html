@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Mon compte | Capitales | Morand</title>
+<meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/crds/crds.css">
+<link rel="stylesheet" href="/locomoteur/locomoteur.css">
+<link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
+<link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/compte/compte.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/compte/compte.js" defer></script>
+<script src="/capitales/compte/page-compte.js" defer></script>
+</head>
+<body class="cp-corps">
+<header class="cr-tete">
+  <a class="cr-marque" href="/">Morand</a>
+  <nav class="cr-onglets" aria-label="Outils Morand">
+    <a href="/wealth/">Wealth</a>
+    <a href="/guides/">Guide</a>
+    <a href="/map/">Map</a>
+    <a href="/crds/">CRDS</a>
+    <a href="/codes/">Codes</a>
+    <a href="/locomoteur/">MSK</a>
+  </nav>
+</header>
+<main class="ml-page cp-page mc-page">
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/capitales/">Capitales</a><span aria-hidden="true">›</span><span>Mon compte</span></nav>
+
+  <section class="mc-carte" aria-labelledby="mc-titre">
+    <p class="mc-tag">Capitales du monde</p>
+    <h1 class="mc-titre" id="mc-titre" tabindex="-1">Mon compte</h1>
+    <p class="mc-message" id="mc-message" role="status" hidden></p>
+
+    <p class="mc-attente" id="mc-attente">Un instant…</p>
+
+    <!-- Les comptes ne sont pas encore ouverts (config.js) -->
+    <div id="mc-ferme" hidden>
+      <p class="mc-intro">Les comptes ne sont pas encore ouverts. Tous les jeux marchent sans compte : vos records restent sur cet appareil.</p>
+      <p class="mc-centre"><a class="mc-bouton-sec" href="/capitales/">Retour aux Capitales</a></p>
+    </div>
+
+    <!-- Pas connecté -->
+    <div id="mc-dehors" hidden>
+      <p class="mc-intro">Un compte est facultatif. Il garde vos records, votre maîtrise et vos étoiles d'un appareil à l'autre, et vous inscrit au classement avec un pseudo et un portrait.</p>
+      <ul class="mc-liste">
+        <li>Google confirme seulement qui vous êtes : le site ne reçoit ni votre nom, ni votre courriel, ni votre photo.</li>
+        <li>Au classement, on voit votre pseudo, votre portrait et vos meilleurs scores, rien d'autre.</li>
+        <li>Vous pouvez supprimer votre compte en tout temps, ici même.</li>
+      </ul>
+      <p class="mc-centre" id="mc-connexion"></p>
+      <p class="mc-petit-texte"><a href="/confidentialite/#capitales">Confidentialité</a> · Les jeux marchent toujours sans compte.</p>
+    </div>
+
+    <!-- Pseudo et portrait : création ou modification -->
+    <form class="mc-form" id="mc-profil" autocomplete="off" novalidate hidden>
+      <p class="mc-intro" id="mc-profil-intro">Choisissez un pseudo et un portrait : c'est ce qu'on verra au classement.</p>
+      <label class="mc-etiquette" for="mc-pseudo">Pseudo</label>
+      <input class="mc-champ" id="mc-pseudo" type="text" minlength="3" maxlength="16" required autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-describedby="mc-pseudo-aide">
+      <p class="mc-aide" id="mc-pseudo-aide">3 à 16 caractères : lettres, chiffres, espace, trait d'union ou _. Évitez votre nom complet.</p>
+      <fieldset class="mc-galerie">
+        <legend class="mc-etiquette">Portrait</legend>
+        <div class="mc-portraits" id="mc-portraits"></div>
+      </fieldset>
+      <p class="mc-actions"><button type="submit" class="mc-bouton" id="mc-enregistrer">Enregistrer</button><button type="button" class="mc-bouton-sec" id="mc-annuler" hidden>Annuler</button><button type="button" class="mc-bouton-sec" id="mc-sortir-form" hidden>Se déconnecter</button></p>
+    </form>
+
+    <!-- Profil -->
+    <div id="mc-moi" hidden>
+      <div class="mc-entete">
+        <span id="mc-moi-avatar"></span>
+        <p class="mc-pseudo" id="mc-moi-pseudo"></p>
+        <p class="mc-statut" id="mc-moi-statut"></p>
+      </div>
+      <p class="mc-centre"><button type="button" class="mc-bouton-sec" id="mc-modifier">Modifier le pseudo ou le portrait</button></p>
+      <h2>Mes classements</h2>
+      <ul class="mc-scores" id="mc-scores"></ul>
+      <p class="mc-centre"><a class="mc-bouton" href="/capitales/classement/">Voir le classement</a><a class="mc-bouton-sec" href="/capitales/">Retour aux Capitales</a></p>
+      <details class="mc-zone">
+        <summary>Gérer mon compte</summary>
+        <p class="mc-actions"><button type="button" class="mc-bouton-sec" id="mc-deconnecter">Se déconnecter</button><button type="button" class="mc-bouton-sec mc-danger" id="mc-supprimer">Supprimer mon compte</button></p>
+        <p>Se déconnecter laisse vos données en place. Supprimer efface votre pseudo, votre portrait, vos scores au classement et votre progrès gardé en ligne, puis ferme le compte. Le progrès de cet appareil reste.</p>
+        <p id="mc-uid"></p>
+      </details>
+    </div>
+  </section>
+</main>
+</body>
+</html>

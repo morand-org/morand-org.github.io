@@ -4,11 +4,11 @@
    nom ni courriel), retour sur /capitales/compte/ (état et nonce vérifiés), puis Firebase Authentication (accounts:signInWithIdp)
    donne un jeton d'une heure et un jeton de renouvellement, gardés dans ce navigateur (localStorage « morand-compte-v1 »).
    Base : la même que le duel (adresse dans /capitales/duel/config.js, règles dans /capitales/duel/regles.json) :
-     joueurs/{uid}      { pseudo, cle (pseudo en minuscules), avatar « icône-couleur », scores { épreuve : meilleur } }  public
+     joueurs/{uid}      { pseudo, cle (pseudo en minuscules), avatar (un des 14 portraits), scores { épreuve : meilleur } }  privé
      pseudos/{cle}      uid (un pseudo appartient à un seul joueur)
      progres/{uid}      { d : le stockage local des Capitales (« morand-capitales-v1 », en JSON), t }               privé
      classement/{épreuve}/{uid}   { s : score, p : pseudo, a : avatar, t }      public ; bornes et hausses seulement (règles)
-     admins/{uid}, bannis/{uid}   un admin (ajouté à la main dans la console) retire un joueur du classement
+     admins/{uid}, bannis/{uid}   un admin (ajouté à la main dans la console) retire un joueur du classement ; un banni n'y revient pas
    Synchro du progrès : à l'ouverture d'une page (connecté), le plus récent des deux gagne (champ « maj »), sauf les records,
    dont on garde le meilleur ; à la première connexion d'un appareil, on réunit tout (étoiles, maîtrise). Chaque écriture locale
    (événement « morand-capitales-ecrit », envoyé par capitales.js et carte.js) part vers la base après une courte pause.
@@ -18,35 +18,18 @@
   const CLE = "morand-compte-v1", CLE_JEU = "morand-capitales-v1", CLE_DUELS = "morand-compte-duels", CLE_OAUTH = "morand-compte-oauth";
   const SV = { ".sv": "timestamp" };
 
-  /* ---------- Avatars : 16 icônes dorées × 6 couleurs (« boussole-or ») ---------- */
-  const ICONES = {
-    boussole: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4"/>',
-    globe: '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17M5 7.6h14M5 16.4h14"/>',
-    voilier: '<path d="M12 3v14"/><path d="M12 4l6.5 11H12"/><path d="M11 7.5l-5 7.5h5"/><path d="M4 18h16l-2.2 3H6.2z"/>',
-    phare: '<path d="M9 21l1.2-11h3.6L15 21z"/><path d="M8.5 10h7"/><path d="M10 10V7.2h4V10"/><path d="M12 7.2V5.4"/><path d="M3.5 6.5l4 1.3M20.5 6.5l-4 1.3M4 10.5l3.4-.6M20 10.5l-3.4-.6"/><path d="M6.5 21h11"/>',
-    montagne: '<path d="M2.5 19.5l6.5-11 4 6.5 2.6-3.6 6 8.1z"/><path d="M7 11.5l2 1.3 1.6-1.1"/>',
-    pyramide: '<path d="M3 19L11 6l8 13z"/><path d="M11 6l2.4 13"/><circle cx="18.5" cy="5.5" r="2"/><path d="M1.8 19h20.4"/>',
-    ancre: '<circle cx="12" cy="4.8" r="2"/><path d="M12 6.8V20"/><path d="M8.2 10h7.6"/><path d="M4.5 13.5c.4 3.9 3.4 6.5 7.5 6.5s7.1-2.6 7.5-6.5"/><path d="M3 15l1.5-1.5L6 15M18 15l1.5-1.5L21 15"/>',
-    montgolfiere: '<path d="M12 2.8a6.6 6.6 0 0 0-6.6 6.6c0 3.4 3.4 5.9 5 8.1h3.2c1.6-2.2 5-4.7 5-8.1A6.6 6.6 0 0 0 12 2.8z"/><path d="M12 2.8c-1.9 2-2.6 4.5-2.6 6.6s.9 5.1 1 8.1M12 2.8c1.9 2 2.6 4.5 2.6 6.6s-.9 5.1-1 8.1"/><path d="M10.2 19.2h3.6v2.2h-3.6z"/>',
-    palmier: '<path d="M12.6 21c.5-4 .3-8-.9-11"/><path d="M11.7 10C9 7.5 5.5 7.6 3.5 9.5M11.7 10c-.5-3.2-3-5.2-6-5.4M11.7 10c2.3-2.8 5.8-3.2 8.3-1.6M11.7 10c1.8 1.2 4.2 3.8 4 6.5"/><path d="M6 21h13"/>',
-    tour: '<path d="M12 2.4v3"/><path d="M10.6 5.4h2.8l1.6 8H9z"/><path d="M9 13.4L6.5 21M15 13.4l2.5 7.6"/><path d="M8 17h8"/><path d="M10 21c0-1.7.9-3 2-3s2 1.3 2 3"/>',
-    hibou: '<path d="M6 4.5l2.5 2.4h7L18 4.5V14a6 6 0 0 1-12 0z"/><circle cx="9.5" cy="11" r="2"/><circle cx="14.5" cy="11" r="2"/><path d="M11.2 14.2l.8 1.2.8-1.2"/>',
-    baleine: '<path d="M3 13.2c0-3 3-5.2 7.5-5.2S18 10 19 12.5l2.5-2.5v5.5h-3c-1 2.5-3.8 4-8 4S3 16.5 3 13.2z"/><circle cx="7.4" cy="12.2" r=".7"/><path d="M10 7.8V6M8.4 4.4c.5.8 1 1.2 1.6 1.6.6-.4 1.1-.8 1.6-1.6"/>',
-    renard: '<path d="M4 4l4.5 4h7L20 4l-1 8-7 8-7-8z"/><path d="M9 12.4l1 1M15 12.4l-1 1"/><path d="M11 17h2"/>',
-    oiseau: '<path d="M2.8 9c3.6-1.5 6.6-.5 9.2 3 2.6-3.5 5.6-4.5 9.2-3-3 1-5 3-6.1 6L12 18l-3.1-3C7.8 12 5.8 10 2.8 9z"/>',
-    longuevue: '<path d="M3.5 14.6l11.6-5.8 2 4-11.6 5.8z"/><path d="M15.1 8.8l3.2-1.6 2 4-3.2 1.6"/><path d="M9.6 15.6L8 21.2M10.6 15.1l3.6 6.1"/>',
-    etoile: '<path d="M12 2.4l2 7.6 7.6 2-7.6 2-2 7.6-2-7.6-7.6-2 7.6-2z"/><path d="M12 9.2v5.6M9.2 12h5.6"/>',
-  };
-  const NOMS_ICONES = { boussole: "Boussole", globe: "Globe", voilier: "Voilier", phare: "Phare", montagne: "Montagne", pyramide: "Pyramide",
-    ancre: "Ancre", montgolfiere: "Montgolfière", palmier: "Palmier", tour: "Tour", hibou: "Hibou", baleine: "Baleine", renard: "Renard",
-    oiseau: "Oiseau", longuevue: "Longue-vue", etoile: "Étoile" };
-  const COULEURS = { or: "Or", vert: "Émeraude", bleu: "Azur", rouge: "Grenat", mauve: "Lavande", gris: "Ardoise" };
-  const AVATAR_DEFAUT = "boussole-or";
-  const avatarValide = a => typeof a === "string" && /^[a-z]+-[a-z]+$/.test(a) && ICONES[a.split("-")[0]] && COULEURS[a.split("-")[1]];
+  /* ---------- Avatars : 14 portraits (avatars/{id}.webp, ronds de 240 px) ---------- */
+  const PORTRAITS = { exploratrice: "L'exploratrice", erudit: "L'érudit", globetrotteur: "Le globe-trotteur", aviatrice: "L'aviatrice",
+    navigateur: "Le navigateur", etudiante: "L'étudiante", guide: "Le guide", conservatrice: "La conservatrice", archeologue: "L'archéologue",
+    aventuriere: "L'aventurière", athlete: "L'athlète voyageur", cartographe: "Le cartographe baroudeur", curieux: "L'aventurier curieux",
+    explorateur: "L'explorateur des terres" };
+  const avatarValide = a => typeof a === "string" && Object.prototype.hasOwnProperty.call(PORTRAITS, a);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Sans portrait (pas encore choisi) : une boussole dorée.
+  const SANS = '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4"/></svg>';
   function avatar(a, taille = "moyen") {
-    const [i, c] = (avatarValide(a) ? a : AVATAR_DEFAUT).split("-");
-    return `<span class="mc-avatar mc-${c} mc-${taille}" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${ICONES[i]}</svg></span>`;
+    if (!avatarValide(a)) return `<span class="mc-avatar mc-sans mc-${taille}" aria-hidden="true">${SANS}</span>`;
+    return `<img class="mc-avatar mc-${taille}" src="/capitales/compte/avatars/${a}.webp" alt="" width="240" height="240" decoding="async">`;
   }
 
   /* ---------- Épreuves du classement ---------- */
@@ -163,6 +146,7 @@
     poserSession({ uid: d.localId, jeton: d.idToken, renouv: d.refreshToken, expire: Date.now() + Number(d.expiresIn) * 1000, profil: null });
     await chargerProfil();
     await synchroniser(true);
+    await rattraper();
     return { retour: att.retour, nouveau: !(session() || {}).profil };
   }
   function deconnecter() {
@@ -174,17 +158,17 @@
   const PSEUDO = /^[0-9A-Za-zÀ-ÖØ-öø-ÿ _-]{3,16}$/;
   async function chargerProfil() {
     const s = session(); if (!s) return null;
-    const [p, adm] = await Promise.all([base("GET", "joueurs/" + s.uid), base("GET", "admins/" + s.uid).catch(() => null)]);
+    const [p, adm, ban] = await Promise.all([base("GET", "joueurs/" + s.uid), base("GET", "admins/" + s.uid).catch(() => null), base("GET", "bannis/" + s.uid).catch(() => null)]);
     const n = session(); if (!n) return null;
-    n.profil = p && p.pseudo ? { pseudo: p.pseudo, avatar: avatarValide(p.avatar) ? p.avatar : AVATAR_DEFAUT, scores: p.scores || {} } : null;
-    n.admin = adm === true; poserSession(n);
+    n.profil = p && p.pseudo ? { pseudo: p.pseudo, avatar: avatarValide(p.avatar) ? p.avatar : null, scores: p.scores || {} } : null;
+    n.admin = adm === true; n.banni = ban === true; poserSession(n);
     return n.profil;
   }
   async function enregistrerProfil(pseudo, av) {
     const s = session(); if (!s) throw new Error("Connectez-vous d'abord.");
     pseudo = String(pseudo || "").trim().replace(/\s+/g, " ");
     if (!PSEUDO.test(pseudo)) throw new Error("Pseudo : 3 à 16 caractères (lettres, chiffres, espace, trait d'union ou _).");
-    if (!avatarValide(av)) av = AVATAR_DEFAUT;
+    if (!avatarValide(av)) throw new Error("Choisissez un portrait.");
     const cle = pseudo.toLowerCase(), ancien = s.profil, nouveau = !ancien;
     const pris = await base("GET", "pseudos/" + cle);
     if (pris && pris !== s.uid) throw new Error("Ce pseudo est déjà pris : choisissez-en un autre.");
@@ -193,8 +177,8 @@
     try { await base("PATCH", "", maj); } catch (e) { throw new Error(e.status ? "Ce pseudo n'a pas pu être enregistré : essayez-en un autre." : "Pas de réseau : réessayez."); }
     const n = session(); n.profil = { pseudo, avatar: av, scores: (ancien && ancien.scores) || {} }; poserSession(n);
     // Le classement garde pseudo et avatar avec chaque score : on les met à jour (une épreuve à la fois ; un score retiré reste retiré).
-    await Promise.all(Object.keys(n.profil.scores).filter(valide).map(e => base("PATCH", `classement/${e}/${s.uid}`, { p: pseudo, a: av }).catch(() => null)));
-    if (nouveau) await envoyerRecords(lireJson(CLE_JEU, {}));
+    if (!nouveau && !n.banni) await Promise.all(Object.keys(n.profil.scores).filter(valide).map(e => base("PATCH", `classement/${e}/${s.uid}`, { p: pseudo, a: av }).catch(() => null)));
+    if (nouveau) await rattraper();
     return n.profil;
   }
 
@@ -210,24 +194,48 @@
       base("GET", "classement/" + e, undefined, { anonyme: true, params: { shallow: "true" } })]);
     return { rang: Object.keys(devant || {}).length + 1, total: Object.keys(tous || {}).length };
   }
-  // Envoie un score (gardé seulement s'il bat le meilleur) ; renvoie le rang du meilleur, ou null (pas connecté, pas de pseudo, refus).
+  // Envoie un score, gardé seulement s'il bat le meilleur ; renvoie le meilleur (ou null : pas connecté, pas de pseudo, retiré, refus).
+  async function envoyer(e, score) {
+    const s = session(); if (!disponible || !s || !s.profil || !s.profil.avatar || s.banni || !valide(e) || !(score > 0)) return null;
+    const actuel = await base("GET", `classement/${e}/${s.uid}`);
+    let meilleur = actuel ? actuel.s : 0;
+    if (score > meilleur) {
+      await base("PATCH", "", { [`classement/${e}/${s.uid}`]: { s: score, p: s.profil.pseudo, a: s.profil.avatar, t: SV }, [`joueurs/${s.uid}/scores/${e}`]: score });
+      meilleur = score;
+    }
+    const n = session(); if (n && n.profil && n.profil.scores[e] !== meilleur) { n.profil.scores[e] = meilleur; poserSession(n); }
+    return meilleur;
+  }
+  // Fin de partie : envoie le score, puis donne le rang du meilleur score du joueur.
   async function soumettre(e, score) {
-    const s = session(); if (!disponible || !s || !s.profil || !valide(e) || !(score > 0)) return null;
     try {
-      const actuel = await base("GET", `classement/${e}/${s.uid}`);
-      let meilleur = actuel ? actuel.s : 0;
-      if (score > meilleur) {
-        await base("PATCH", "", { [`classement/${e}/${s.uid}`]: { s: score, p: s.profil.pseudo, a: s.profil.avatar, t: SV }, [`joueurs/${s.uid}/scores/${e}`]: score });
-        meilleur = score; const n = session(); if (n && n.profil) { n.profil.scores[e] = score; poserSession(n); }
-      }
-      return { ...(await rang(e, meilleur)), meilleur, epreuve: e };
+      const meilleur = await envoyer(e, score);
+      return meilleur ? { ...(await rang(e, meilleur)), meilleur, epreuve: e } : null;
     } catch (err) { return null; }
   }
-  // Records déjà faits sur cet appareil (tous les pays) : au classement dès qu'il y a un pseudo.
-  async function envoyerRecords(m) {
+  // Records de cet appareil (tous les pays) plus hauts que ceux du classement : faits sans être connecté, ou hors ligne.
+  async function rattraper() {
+    const s = session(); if (!s || !s.profil || s.banni) return;
     const meilleurs = {};
-    for (const [k, v] of Object.entries((m && m.records) || {})) { const e = epreuve(k); if (e && typeof v === "number" && v > 0) meilleurs[e] = Math.max(meilleurs[e] || 0, v); }
-    for (const [e, v] of Object.entries(meilleurs)) await soumettre(e, v);
+    for (const [k, v] of Object.entries(lireJson(CLE_JEU, {}).records || {})) { const e = epreuve(k); if (e && typeof v === "number" && v > 0) meilleurs[e] = Math.max(meilleurs[e] || 0, v); }
+    for (const [e, v] of Object.entries(meilleurs)) if (v > (s.profil.scores[e] || 0)) await envoyer(e, v).catch(() => null);
+  }
+  // Ligne « classement » sous le score de fin d'une partie des Capitales (el : un élément vide, caché au départ).
+  async function finDePartie(el, cleRecord, score) {
+    if (!el) return;
+    el.hidden = true; el.textContent = "";
+    const e = epreuve(cleRecord), s = session();
+    if (!disponible || !e) return;
+    el.hidden = false;
+    const lien = `<a href="/capitales/classement/#${e}">Voir le classement</a>`;
+    if (!s) { el.innerHTML = `<span>Entrez au classement :</span> ${boutonGoogle("Se connecter avec Google")}`; return; }
+    if (!s.profil || !s.profil.avatar) { el.innerHTML = `<a href="/capitales/compte/">Choisissez un pseudo</a> pour entrer au classement.`; return; }
+    if (s.banni) { el.innerHTML = lien; return; }
+    el.textContent = "Classement…";
+    const r = await soumettre(e, score);
+    if (!r) { el.innerHTML = `Le classement n'a pas pu être joint. ${lien}`; return; }
+    const place = `<b>${r.rang === 1 ? "1<sup>er</sup>" : r.rang + "<sup>e</sup>"}</b> sur ${r.total}`;
+    el.innerHTML = (score >= r.meilleur ? `${place} au classement · ` : `Votre meilleur (${r.meilleur}) : ${place} au classement · `) + lien;
   }
   // Fin d'un duel (une seule fois par partie) : +1 victoire si gagné, points marqués ajoutés.
   async function duel({ id, victoire, points }) {
@@ -236,6 +244,7 @@
     ecrireJson(CLE_DUELS, vus.concat(id).slice(-40));
     try {
       const [v, p] = await Promise.all(["duel-victoires", "duel-points"].map(e => base("GET", `classement/${e}/${s.uid}`)));
+      if (s.banni || !s.profil.avatar) return;
       const maj = {}, entree = (e, val) => { maj[`classement/${e}/${s.uid}`] = { s: val, p: s.profil.pseudo, a: s.profil.avatar, t: SV }; maj[`joueurs/${s.uid}/scores/${e}`] = val; };
       if (points > 0) entree("duel-points", (p ? p.s : 0) + Math.min(300, Math.round(points)));
       if (victoire) entree("duel-victoires", (v ? v.s : 0) + 1);
@@ -308,12 +317,13 @@
   const boutonGoogle = (texte = "Se connecter avec Google") => `<button type="button" class="mc-google" data-compte="connecter">${LOGO_G}<span>${texte}</span></button>`;
   function pastilles() {
     const s = session();
+    for (const z of document.querySelectorAll("[data-compte-zone]")) z.hidden = !disponible;
     for (const el of document.querySelectorAll("[data-compte-pastille]")) {
       el.hidden = !disponible;
       if (!disponible) continue;
       el.innerHTML = !s ? `${boutonGoogle("Se connecter")}<span class="mc-facultatif">facultatif · pour le classement</span>`
         : s.profil ? `<a class="mc-moi" href="/capitales/compte/">${avatar(s.profil.avatar, "petit")}<span>${esc(s.profil.pseudo)}</span></a>`
-        : `<a class="mc-moi" href="/capitales/compte/">${avatar(AVATAR_DEFAUT, "petit")}<span>Choisir un pseudo</span></a>`;
+        : `<a class="mc-moi" href="/capitales/compte/">${avatar(null, "petit")}<span>Choisir un pseudo</span></a>`;
     }
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-compte=connecter]"); if (b) { e.preventDefault(); connecter(); } });
@@ -321,11 +331,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pastilles); else pastilles();
 
   // À l'ouverture d'une page (connecté, hors page du compte qui s'en charge) : profil à jour et progrès synchronisé.
-  if (disponible && session() && location.pathname !== "/capitales/compte/") chargerProfil().catch(() => {}).then(() => synchroniser(false));
+  if (disponible && session() && location.pathname !== "/capitales/compte/") chargerProfil().catch(() => {}).then(() => synchroniser(false)).then(rattraper).catch(() => {});
 
   window.MorandCompte = {
     disponible, session, connecter, retourGoogle, deconnecter, chargerProfil, enregistrerProfil, supprimer, synchroniser,
-    soumettre, duel, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, EPREUVES, QUIZ, ICONES, NOMS_ICONES, COULEURS,
-    AVATAR_DEFAUT, avatar, avatarValide, boutonGoogle, esc, get synchroFaite() { return synchroFaite; }
+    soumettre, finDePartie, duel, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, EPREUVES, QUIZ, PORTRAITS,
+    avatar, avatarValide, boutonGoogle, esc, get synchroFaite() { return synchroFaite; }
   };
 })();

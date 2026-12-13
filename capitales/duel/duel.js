@@ -179,7 +179,9 @@
 
   /* ---------- Accueil ---------- */
   const champNom = $("#dl-nom"), champCode = $("#dl-code");
-  champNom.value = local.nom || "";
+  const compte = window.MorandCompte && window.MorandCompte.session(), profil = compte && compte.profil;   // compte facultatif (compte/compte.js)
+  champNom.value = local.nom || (profil ? profil.pseudo : "");
+  const portrait = () => profil && window.MorandCompte.avatarValide(profil.avatar) ? profil.avatar : null;
   const nomOu = defaut => { const n = champNom.value.trim().replace(/\s+/g, " ").slice(0, 16); local.nom = n; ecrireLocal(); return n || defaut; };
   const erreur = t => { $("#dl-erreur").textContent = t; };
   const occupe = b => { $("#dl-creer").disabled = b; $("#dl-rejoindre").disabled = b; };
@@ -272,7 +274,7 @@
       }
       if (!c) throw new Error("aucun code libre");
       const reglages = { sujet: SUJETS[local.sujet] ? local.sujet : "drapcap", n: NOMBRES.includes(local.n) ? local.n : 10 };
-      await horodater("PUT", "duels/" + c, { cree: SV, etat: "salon", reglages, joueurs: { a: { id: MOI, nom: nomOu("Joueur 1"), la: true, vu: SV } } }, "cree");
+      await horodater("PUT", "duels/" + c, { cree: SV, etat: "salon", reglages, joueurs: { a: { id: MOI, nom: nomOu("Joueur 1"), av: portrait(), la: true, vu: SV } } }, "cree");
       nettoyer();
       await entrer(c, "a");
     } catch (e) { erreur("La partie n'a pas pu être créée. Vérifiez la connexion et réessayez."); }
@@ -291,7 +293,7 @@
       else if (j.a.id === MOI) await entrer(c, "a");
       // L'autre place est prise si son joueur s'est montré depuis moins de HORS_LIGNE (comparé au dernier signe de l'hôte : même horloge).
       else if (j.b && j.b.id !== MOI && j.b.la !== false && Math.abs((j.a.vu || 0) - (j.b.vu || 0)) < HORS_LIGNE) erreur("Cette partie a déjà deux joueurs.");
-      else { await horodater("PUT", `duels/${c}/joueurs/b`, { id: MOI, nom: nomOu("Joueur 2"), la: true, vu: SV }, "vu"); await entrer(c, "b"); }
+      else { await horodater("PUT", `duels/${c}/joueurs/b`, { id: MOI, nom: nomOu("Joueur 2"), av: portrait(), la: true, vu: SV }, "vu"); await entrer(c, "b"); }
     } catch (e) { erreur("Impossible de rejoindre la partie. Vérifiez la connexion et réessayez."); }
     occupe(false);
   });
@@ -391,7 +393,7 @@
     const ligne = r => {
       const x = j[r], la = enLigneJ(x);
       if (!x) return `<li class="dl-vide"><span class="dl-pastille" aria-hidden="true"></span>En attente d'un adversaire…</li>`;
-      return `<li><span class="dl-pastille${la ? " dl-la" : ""}" aria-hidden="true"></span><span>${esc(x.nom)}${r === role ? " <small>(vous)</small>" : ""}${r === "a" ? " <small>· a créé la partie</small>" : ""}${la ? "" : " <small>· hors ligne</small>"}</span></li>`;
+      return `<li><span class="dl-pastille${la ? " dl-la" : ""}" aria-hidden="true"></span>${window.MorandCompte && x.av ? window.MorandCompte.avatar(x.av, "petit") : ""}<span>${esc(x.nom)}${r === role ? " <small>(vous)</small>" : ""}${r === "a" ? " <small>· a créé la partie</small>" : ""}${la ? "" : " <small>· hors ligne</small>"}</span></li>`;
     };
     $("#dl-joueurs").innerHTML = ligne("a") + ligne("b");
     $$("input[name=dl-sujet]").forEach(x => { x.checked = x.value === reg.sujet; x.disabled = role !== "a"; });
@@ -612,7 +614,11 @@
     $("#dl-fin-hote").hidden = role !== "a";
     $("#dl-revanche").disabled = !enLigneJ(j.b);
     $("#dl-fin-invite").textContent = role === "a" ? (enLigneJ(j.b) ? "" : `${nl} est hors ligne.`) : `${j.a.nom} peut lancer la revanche…`;
-    if (vueFin !== code + P.id) { vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(moi > lui ? "victoire" : moi < lui ? "defaite" : "egal"); }
+    if (vueFin !== code + P.id) {
+      vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(moi > lui ? "victoire" : moi < lui ? "defaite" : "egal");
+      // Classement des duels (compte facultatif) : une fois par partie, même après un rechargement.
+      if (window.MorandCompte) window.MorandCompte.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, points: moi });
+    }
   }
 
   /* ---------- Clavier : 1 à 4 ---------- */

@@ -17,7 +17,8 @@
   const MANCHES = 10, MAX = 5000, INDICES = 3, TOL = 10, TOL_VOISIN = 4;   // tolérances de la série, en pixels à l'écran
   const CLE = "morand-capitales-v1";
   const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || { records: {} }; } catch (e) { return { records: {} }; } };
-  const ecrire = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
+  // maj et « morand-capitales-ecrit » : pour le compte facultatif (compte/compte.js), qui envoie le progrès à la base après une pause.
+  const ecrire = m => { m.maj = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } document.dispatchEvent(new CustomEvent("morand-capitales-ecrit")); };
 
   let CARTE = null, PAYS = null, partie = null, vb = null, cadre = null, punaise = null, atlas = false;
   const svg = $("#cp-svg");
@@ -351,6 +352,7 @@
     $("#cp-carte-fin-titre").textContent = titre;
     $("#cp-carte-fin-score").textContent = score;
     $("#cp-carte-fin-record").textContent = record;
+    if (window.MorandCompte) MorandCompte.finDePartie($("#cp-carte-fin-classement"), mode === "serie" ? cleSerie(partie.continent) : "", partie.serie);
     const rate = partie.manches.find(x => !x.ok);
     $("#cp-carte-manches").innerHTML = mode === "serie" ? (rate ? `<h3>La capitale manquée</h3><ul><li><span>${esc(rate.capitale)} (${esc(rate.pays)})</span><b>${rate.ou ? `épingle : ${esc(rate.ou)}` : "épingle hors des pays"}</b></li></ul>` : "")
       : n ? `<h3>Vos épingles</h3><ul>${partie.manches.map(x => `<li><span>${esc(x.capitale)} (${esc(x.pays)})${x.indices ? ` · ${x.indices} indice${x.indices > 1 ? "s" : ""}` : ""}</span><b>${nombre(x.d)} km · ${nombre(x.pts)}</b></li>`).join("")}</ul>` : "";
@@ -358,6 +360,7 @@
     partie.fini = true;
   }
   $("#cp-carte-rejouer").addEventListener("click", () => partie && demarrer(partie.mode));
+  document.addEventListener("morand-compte-synchro", recordTexte);
   $("#cp-carte-accueil").addEventListener("click", () => { document.body.classList.remove("cp-en-jeu"); $("#cp-carte-fin").hidden = true; $("#cp-carte-jeu").hidden = true; $("#cp-accueil").hidden = false; partie = null; recordTexte(); });
 
   /* ---------- Atlas : la carte à explorer ; chaque pays (et chaque capitale) ouvre sa fiche ---------- */

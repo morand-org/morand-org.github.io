@@ -1,0 +1,343 @@
+/* Test des comptes facultatifs des Capitales (/capitales/compte/, /capitales/classement/, compte/compte.js) : règles de la base
+   (capitales/duel/regles.json) sur l'émulateur Firebase Realtime Database, puis plusieurs navigateurs qui se connectent par un faux
+   service d'authentification (rien ne sort de la machine, pas de Google) : profil, pseudo unique, classement, synchro d'un appareil
+   à l'autre, fin de partie, duel, retrait par un admin, suppression du compte.
+   Demande Java et l'émulateur (npx firebase-tools setup:emulators:database), puis : node tests/compte.test.mjs
+   Sans l'émulateur, le test le dit et s'arrête sans échec. */
+import http from "node:http";
+import fs from "node:fs";
+import os from "node:os";
+import net from "node:net";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+
+const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const DOSSIER_EMU = path.join(os.homedir(), ".cache", "firebase", "emulators");
+const jar = fs.existsSync(DOSSIER_EMU) && fs.readdirSync(DOSSIER_EMU).filter(f => /^firebase-database-emulator-.*\.jar$/.test(f)).sort().pop();
+if (!jar) { console.log("Comptes : émulateur Firebase absent (npx firebase-tools setup:emulators:database) : test sauté."); process.exit(0); }
+
+const portLibre = () => new Promise(ok => { const s = net.createServer(); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => ok(p)); }); });
+const PORT_EMU = await portLibre();
+const emu = spawn("java", ["-jar", path.join(DOSSIER_EMU, jar), "--host", "127.0.0.1", "--port", String(PORT_EMU)], { stdio: "ignore" });
+const BASE_EMU = `http://127.0.0.1:${PORT_EMU}`, NS = "ns=demo-duel";
+for (let k = 0; k < 80; k++) { try { if ((await fetch(`${BASE_EMU}/.json?${NS}`)).status) break; } catch (e) { /* pas encore prêt */ } await new Promise(r => setTimeout(r, 250)); }
+const charge = await fetch(`${BASE_EMU}/.settings/rules.json?${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: fs.readFileSync(path.join(RACINE, "capitales/duel/regles.json")) });
+const proprio = (m, chemin, v) => fetch(`${BASE_EMU}/${chemin}.json?${NS}`, { method: m, headers: { Authorization: "Bearer owner" }, body: v === undefined ? undefined : JSON.stringify(v) });
+const lireBase = async chemin => (await proprio("GET", chemin)).json();
+
+// Jetons non signés : l'émulateur les accepte (auth.uid = sub), comme le ferait Firebase avec de vrais jetons.
+const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url");
+const jetonDe = uid => `${b64({ alg: "none", typ: "JWT" })}.${b64({ sub: uid, user_id: uid, aud: "demo-duel", iss: "https://securetoken.google.com/demo-duel",
+  iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 3600, firebase: { sign_in_provider: "google.com" } })}.`;
+
+// Faux service d'authentification : signInWithIdp, renouvellement, suppression.
+const supprimes = [];
+const auth = http.createServer((req, res) => {
+  const entete = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+  if (req.method === "OPTIONS") { res.writeHead(204, entete); res.end(); return; }
+  let corps = ""; req.on("data", d => corps += d); req.on("end", () => {
+    const u = new URL(req.url, "http://x"), json = (code, o) => { res.writeHead(code, { ...entete, "Content-Type": "application/json" }); res.end(JSON.stringify(o)); };
+    if (u.searchParams.get("key") !== "cle-de-test") return json(400, { error: { message: "API_KEY_INVALID" } });
+    if (u.pathname.endsWith("/accounts:signInWithIdp")) {
+      const b = JSON.parse(corps), idt = JSON.parse(new URLSearchParams(b.postBody).get("id_token")), uid = "g-" + idt.sub;
+      return json(200, { localId: uid, idToken: jetonDe(uid), refreshToken: "r-" + uid, expiresIn: "3600" });
+    }
+    if (u.pathname.endsWith("/token")) { const uid = new URLSearchParams(corps).get("refresh_token").slice(2); return json(200, { id_token: jetonDe(uid), refresh_token: "r-" + uid, expires_in: "3600" }); }
+    if (u.pathname.endsWith("/accounts:delete")) { const t = JSON.parse(corps).idToken; supprimes.push(JSON.parse(Buffer.from(t.split(".")[1], "base64url")).user_id); return json(200, {}); }
+    json(404, { error: { message: "inconnu" } });
+  });
+});
+await new Promise(r => auth.listen(0, "127.0.0.1", r));
+const PORT_AUTH = auth.address().port;
+
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".mp3": "audio/mpeg" };
+const serveur = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
+  const f = path.join(RACINE, p);
+  if (!f.startsWith(RACINE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end("introuvable"); return; }
+  res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => serveur.listen(0, "127.0.0.1", r));
+const SITE = `http://127.0.0.1:${serveur.address().port}`, EMU = `?emulateur=127.0.0.1:${PORT_EMU}&emulateur-auth=127.0.0.1:${PORT_AUTH}`;
+
+let reussis = 0, echecs = 0;
+function verifier(nom, condition, detail) {
+  if (condition) reussis++;
+  else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
+}
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- 1. Règles de la base ---------- */
+verifier("Règles : chargées dans l'émulateur", charge.status === 200, await charge.text());
+const SV = { ".sv": "timestamp" };
+async function req(m, chemin, corps, uid) {
+  const r = await fetch(`${BASE_EMU}/${chemin}.json?${NS}${uid ? "&auth=" + jetonDe(uid) : ""}`, { method: m, body: corps === undefined ? undefined : JSON.stringify(corps) });
+  return r.status;
+}
+const regle = async (nom, accepte, promesse) => { const s = await promesse; verifier(`Règles : ${nom}`, (s === 200) === accepte, `statut ${s}`); };
+const profil = (uid, pseudo, av = "curieux") => ({ [`pseudos/${pseudo.toLowerCase()}`]: uid, [`joueurs/${uid}/pseudo`]: pseudo, [`joueurs/${uid}/cle`]: pseudo.toLowerCase(), [`joueurs/${uid}/avatar`]: av });
+const score = (e, uid, s, pseudo, av = "curieux") => ({ [`classement/${e}/${uid}`]: { s, p: pseudo, a: av, t: SV }, [`joueurs/${uid}/scores/${e}`]: s });
+await regle("sans compte, la racine est fermée", false, req("GET", ""));
+await regle("le duel reste ouvert", true, req("PUT", "duels/ABCD", { cree: 1 }));
+await regle("créer son profil", true, req("PATCH", "", profil("u1", "Alice"), "u1"));
+await regle("pseudo trop court", false, req("PATCH", "", profil("u2", "Al"), "u2"));
+await regle("pseudo déjà pris (casse différente)", false, req("PATCH", "", profil("u2", "alice"), "u2"));
+await regle("clé de pseudo incohérente", false, req("PATCH", "", { "pseudos/bob": "u2", "joueurs/u2/pseudo": "Bob", "joueurs/u2/cle": "robert", "joueurs/u2/avatar": "guide" }, "u2"));
+await regle("pseudo sans réservation", false, req("PATCH", "", { "joueurs/u2/pseudo": "Bob", "joueurs/u2/cle": "bob", "joueurs/u2/avatar": "guide" }, "u2"));
+await regle("écrire le profil d'un autre", false, req("PATCH", "", profil("u1", "Mallory"), "u2"));
+await regle("champ inconnu dans un profil", false, req("PATCH", "", { "joueurs/u1/courriel": "x" }, "u1"));
+await regle("un deuxième joueur se crée", true, req("PATCH", "", profil("u2", "Bob", "guide"), "u2"));
+await regle("lire son profil", true, req("GET", "joueurs/u1", undefined, "u1"));
+await regle("lire le profil d'un autre", false, req("GET", "joueurs/u1", undefined, "u2"));
+await regle("voler le pseudo d'un autre", false, req("PUT", "pseudos/alice", "u2", "u2"));
+await regle("effacer le pseudo d'un autre", false, req("DELETE", "pseudos/alice", undefined, "u2"));
+await regle("se renommer (l'ancien pseudo est libéré)", true, req("PATCH", "", { ...profil("u1", "Alicia"), "pseudos/alice": null }, "u1"));
+await regle("reprendre un pseudo libéré", true, req("PATCH", "", { ...profil("u2", "Alice", "guide"), "pseudos/bob": null }, "u2"));
+await regle("écrire son progrès", true, req("PUT", "progres/u1", { d: "{}", t: SV }, "u1"));
+await regle("lire le progrès d'un autre", false, req("GET", "progres/u1", undefined, "u2"));
+await regle("progrès trop gros", false, req("PUT", "progres/u1", { d: "x".repeat(500001), t: SV }, "u1"));
+await regle("score valide", true, req("PATCH", "", score("chrono-capitale-choix-120", "u1", 40, "Alicia"), "u1"));
+await regle("classement lisible sans compte, trié", true, fetch(`${BASE_EMU}/classement/chrono-capitale-choix-120.json?${NS}&orderBy=%22s%22&limitToLast=50`).then(r => r.status));
+await regle("score en baisse", false, req("PATCH", "", score("chrono-capitale-choix-120", "u1", 30, "Alicia"), "u1"));
+await regle("score en hausse", true, req("PATCH", "", score("chrono-capitale-choix-120", "u1", 55, "Alicia"), "u1"));
+await regle("plus d'une bonne réponse par seconde (121 en 2 min)", false, req("PATCH", "", score("chrono-capitale-choix-120", "u1", 121, "Alicia"), "u1"));
+await regle("série de 196 (plus que de pays)", false, req("PATCH", "", score("serie-carte", "u1", 196, "Alicia"), "u1"));
+await regle("série de 195", true, req("PATCH", "", score("serie-carte", "u1", 195, "Alicia"), "u1"));
+await regle("score à virgule", false, req("PATCH", "", score("serie-drapeau", "u1", 12.5, "Alicia"), "u1"));
+await regle("épreuve inconnue", false, req("PATCH", "", score("chrono-capitale-choix-60", "u1", 5, "Alicia"), "u1"));
+await regle("pseudo d'un autre sur son score", false, req("PATCH", "", score("serie-drapeau", "u1", 12, "Bob"), "u1"));
+await regle("portrait qui n'est pas le sien", false, req("PATCH", "", score("serie-drapeau", "u1", 12, "Alicia", "guide"), "u1"));
+await regle("écrire le score d'un autre", false, req("PATCH", "", { "classement/serie-drapeau/u2": { s: 12, p: "Alice", a: "guide", t: SV } }, "u1"));
+await regle("score sans compte", false, req("PUT", "classement/serie-drapeau/u9", { s: 12, p: "X", a: "guide", t: SV }));
+await regle("effacer le score d'un autre", false, req("DELETE", "classement/chrono-capitale-choix-120/u1", undefined, "u2"));
+await regle("champ en trop dans un score", false, req("PUT", "classement/serie-drapeau/u1", { s: 12, p: "Alicia", a: "curieux", t: SV, x: 1 }, "u1"));
+await regle("pseudo et portrait mis à jour au classement", true, req("PATCH", "classement/chrono-capitale-choix-120/u1", { p: "Alicia", a: "curieux" }, "u1"));
+await regle("duel : première victoire", true, req("PATCH", "", { ...score("duel-victoires", "u1", 1, "Alicia"), ...score("duel-points", "u1", 120, "Alicia") }, "u1"));
+await regle("duel : deuxième moins de 20 s après", false, req("PATCH", "", score("duel-victoires", "u1", 2, "Alicia"), "u1"));
+await proprio("PATCH", "classement/duel-victoires/u1", { t: Date.now() - 30000 }); await proprio("PATCH", "classement/duel-points/u1", { t: Date.now() - 30000 });
+await regle("duel : deux victoires d'un coup", false, req("PATCH", "", score("duel-victoires", "u1", 3, "Alicia"), "u1"));
+await regle("duel : plus de 300 points d'un coup", false, req("PATCH", "", score("duel-points", "u1", 421, "Alicia"), "u1"));
+await regle("duel : partie suivante", true, req("PATCH", "", { ...score("duel-victoires", "u1", 2, "Alicia"), ...score("duel-points", "u1", 400, "Alicia") }, "u1"));
+await regle("duel : deux victoires d'entrée", false, req("PATCH", "", score("duel-victoires", "u2", 2, "Alice", "guide"), "u2"));
+await proprio("PUT", "admins/u2", true);
+await regle("lire son statut d'admin", true, req("GET", "admins/u2", undefined, "u2"));
+await regle("lire le statut d'admin d'un autre", false, req("GET", "admins/u2", undefined, "u1"));
+await regle("se nommer admin", false, req("PUT", "admins/u1", true, "u1"));
+await regle("un joueur ne peut pas bannir", false, req("PUT", "bannis/u2", true, "u1"));
+await regle("l'admin retire un joueur", true, req("PATCH", "", { "bannis/u1": true, "classement/chrono-capitale-choix-120/u1": null, "classement/serie-carte/u1": null }, "u2"));
+await regle("l'admin ne peut pas écrire un score à la place d'un autre", false, req("PUT", "classement/serie-drapeau/u1", { s: 1, p: "Alicia", a: "curieux", t: SV }, "u2"));
+await regle("un joueur retiré ne revient pas au classement", false, req("PATCH", "", score("serie-carte", "u1", 10, "Alicia"), "u1"));
+const toutU1 = { "joueurs/u1": null, "progres/u1": null, "pseudos/alicia": null };
+for (const e of ["chrono-capitale-choix-120", "chrono-drapeau-300", "serie-carte", "serie-drapeau", "duel-victoires", "duel-points"]) toutU1[`classement/${e}/u1`] = null;
+await regle("supprimer tout son compte d'un coup (même retiré)", true, req("PATCH", "", toutU1, "u1"));
+await proprio("PUT", "", null);   // base vide pour la suite
+
+/* ---------- 2. Navigateurs ---------- */
+const nav = await chromium.launch();
+const erreurs = [];
+async function appareil(nom) {
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, colorScheme: process.env.SOMBRE ? "dark" : "light", bypassCSP: true, serviceWorkers: "block" });
+  const p = await ctx.newPage();
+  p.on("pageerror", e => erreurs.push(`${nom} : ${e}`));
+  p.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) erreurs.push(`${nom} : ${m.text()}`); });
+  p.on("dialog", d => d.accept());
+  return { ctx, p };
+}
+// Connexion par le bouton Google (faux service : le « sub » vient de sessionStorage).
+async function connecter(p, sub) {
+  await p.evaluate(s => sessionStorage.setItem("morand-emu-sub", s), sub);
+  await p.click("[data-compte=connecter]");
+  await p.waitForURL(/\/capitales\//, { timeout: 10000 });
+}
+const RECORDS = { "chrono|choix|tous|120": 42, "drapeau|serie|tous|": 17, "chrono|choix|Europe|120": 30, "libre|choix|tous|": 12 };
+
+try {
+  // Comptes fermés (config.js vide) : rien ne s'affiche.
+  const Z = await appareil("fermé");
+  await Z.p.goto(SITE + "/capitales/");
+  await Z.p.waitForFunction(() => window.MorandCompte);
+  verifier("Comptes fermés : pas de barre de compte sur l'accueil", await Z.p.evaluate(() => document.querySelector("[data-compte-zone]").hidden && !MorandCompte.disponible));
+  await Z.p.goto(SITE + "/capitales/compte/");
+  verifier("Comptes fermés : la page du compte le dit", await Z.p.isVisible("#mc-ferme"));
+  await Z.ctx.close();
+
+  // Alice : records déjà faits sur son téléphone, puis connexion depuis l'accueil.
+  const A = await appareil("Alice"), a = A.p;
+  await a.goto(SITE + "/capitales/" + EMU);
+  await a.evaluate(r => localStorage.setItem("morand-capitales-v1", JSON.stringify({ records: r, etoiles: { capitale: ["France"] }, cotes: {}, maj: 1000 })), RECORDS);
+  await a.reload();
+  await a.waitForSelector("[data-compte-zone]:not([hidden]) [data-compte=connecter]");
+  verifier("Accueil : bouton « Se connecter » et lien Classement", await a.isVisible(".mc-lien-classement") && /facultatif/.test(await a.textContent("[data-compte-pastille]")));
+  await connecter(a, "alice");
+  await a.waitForSelector("#mc-profil:not([hidden])");
+  verifier("Première connexion : on arrive au choix du pseudo et du portrait (14 portraits)", await a.locator(".mc-portrait").count() === 14);
+  await a.fill("#mc-pseudo", "Alice"); await a.click("#mc-enregistrer");
+  await a.waitForFunction(() => /portrait/.test(document.querySelector("#mc-message").textContent));
+  verifier("Profil : un portrait est obligatoire", true);
+  await a.fill("#mc-pseudo", "Al"); await a.click(".mc-portrait:has(input[value=aviatrice])"); await a.click("#mc-enregistrer");
+  await a.waitForFunction(() => /3 à 16/.test(document.querySelector("#mc-message").textContent));
+  verifier("Profil : pseudo trop court refusé", true);
+  await a.fill("#mc-pseudo", "Alice"); await a.click("#mc-enregistrer");
+  await a.waitForSelector("#mc-moi:not([hidden])");
+  await a.waitForFunction(() => [...document.querySelectorAll("#mc-scores [data-rang]")].every(x => /sur/.test(x.textContent)));
+  const vueA = await a.evaluate(() => ({ pseudo: document.querySelector("#mc-moi-pseudo").textContent, img: document.querySelector("#mc-moi-avatar img").getAttribute("src"),
+    scores: [...document.querySelectorAll("#mc-scores li")].map(li => li.textContent.replace(/\s+/g, " ").trim()), reprendre: document.querySelector("a.mc-bouton[href='/capitales/']") !== null }));
+  verifier("Profil créé : pseudo, portrait, records de l'appareil au classement (tous les pays seulement)", vueA.pseudo === "Alice" && /aviatrice\.webp$/.test(vueA.img)
+    && vueA.scores.length === 2 && vueA.scores.some(t => /Capitales · choix multiples · 2 min.*42 bonnes réponses.*1er sur 1/.test(t)) && vueA.scores.some(t => /Drapeaux · série.*17 de suite/.test(t)), vueA);
+  verifier("Profil créé : lien pour reprendre où l'on était", vueA.reprendre);
+  const baseA = await lireBase("");
+  const uidA = "g-alice";
+  verifier("Base : profil, pseudo réservé, scores et progrès d'Alice", baseA.joueurs[uidA].pseudo === "Alice" && baseA.pseudos.alice === uidA
+    && baseA.classement["chrono-capitale-choix-120"][uidA].s === 42 && baseA.classement["serie-drapeau"][uidA].s === 17 && /"France"/.test(baseA.progres[uidA].d), Object.keys(baseA));
+  verifier("Base : pas de nom, pas de courriel", !/courriel|email|@/.test(JSON.stringify(baseA.joueurs)));
+
+  await a.goto(SITE + "/capitales/");
+  await a.waitForSelector(".mc-moi");
+  verifier("Accueil : pastille avec le portrait et le pseudo", /Alice/.test(await a.textContent(".mc-moi")) && await a.locator(".mc-moi img.mc-avatar").count() === 1);
+
+  // Bob : pseudo déjà pris, puis un autre ; un meilleur score.
+  const B = await appareil("Bob"), b = B.p;
+  await b.goto(SITE + "/capitales/compte/" + EMU);
+  await b.waitForSelector("#mc-dehors:not([hidden]) [data-compte=connecter]");
+  verifier("Page du compte : explique le compte facultatif avant la connexion", /ni votre nom, ni votre courriel/.test(await b.textContent("#mc-dehors")));
+  await b.evaluate(() => localStorage.setItem("morand-capitales-v1", JSON.stringify({ records: { "chrono|choix|tous|120": 50 }, maj: 1000 })));
+  await connecter(b, "bob");
+  await b.waitForSelector("#mc-profil:not([hidden])");
+  await b.fill("#mc-pseudo", "ALICE"); await b.click(".mc-portrait:has(input[value=guide])"); await b.click("#mc-enregistrer");
+  await b.waitForFunction(() => /déjà pris/.test(document.querySelector("#mc-message").textContent));
+  verifier("Profil : un pseudo déjà pris (casse différente) est refusé", true);
+  await b.fill("#mc-pseudo", "Bob"); await b.click("#mc-enregistrer");
+  await b.waitForSelector("#mc-moi:not([hidden])");
+
+  // Classement
+  await a.goto(SITE + "/capitales/classement/#chrono-capitale-choix-120");
+  await a.waitForSelector(".mc-ligne");
+  const cl = await a.evaluate(() => [...document.querySelectorAll(".mc-ligne")].map(l => [l.querySelector(".mc-rang").textContent, l.querySelector(".mc-nom").textContent, l.querySelector(".mc-score").textContent, l.classList.contains("mc-c-moi"), !!l.querySelector("img.mc-avatar")]));
+  verifier("Classement : Bob 1er (50), Alice 2e (42, en surbrillance), avec portraits", JSON.stringify(cl) === JSON.stringify([["1", "Bob", "50bonnes réponses", false, true], ["2", "Alice (vous)", "42bonnes réponses", true, true]]), cl);
+  await a.click("#mc-type label:has(input[value=serie])");
+  await a.selectOption("#mc-quiz", "drapeau");
+  await a.waitForFunction(() => location.hash === "#serie-drapeau" && document.querySelector(".mc-ligne .mc-nom") && /Drapeaux · série/.test(document.querySelector("#mc-epreuve").textContent));
+  verifier("Classement : changer d'épreuve met l'adresse à jour (#serie-drapeau)", /Alice/.test(await a.textContent(".mc-ligne .mc-nom")));
+  await a.selectOption("#mc-quiz", "carte");
+  await a.waitForFunction(() => /Personne encore/.test(document.querySelector("#mc-tableau").textContent));
+  verifier("Classement : épreuve vide", true);
+
+  // Deuxième appareil d'Alice : le progrès arrive, puis repart.
+  const A2 = await appareil("Alice, tablette"), a2 = A2.p;
+  await a2.goto(SITE + "/capitales/compte/" + EMU);
+  await a2.waitForSelector("[data-compte=connecter]");
+  await connecter(a2, "alice");
+  await a2.waitForSelector("#mc-moi:not([hidden])");
+  const recu = await a2.evaluate(() => JSON.parse(localStorage.getItem("morand-capitales-v1")));
+  verifier("Synchro : le deuxième appareil reçoit records et étoiles", recu.records["chrono|choix|tous|120"] === 42 && recu.records["chrono|choix|Europe|120"] === 30 && recu.etoiles.capitale.includes("France"), recu);
+  await a2.goto(SITE + "/capitales/");
+  await a2.waitForSelector(".mc-moi");
+  await a2.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); m.records["chrono|tape|tous|300"] = 25; m.maj = Date.now();
+    localStorage.setItem("morand-capitales-v1", JSON.stringify(m)); document.dispatchEvent(new CustomEvent("morand-capitales-ecrit")); });
+  await attendre(1800);
+  await a.goto(SITE + "/capitales/");
+  await a.waitForFunction(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); return m.records["chrono|tape|tous|300"] === 25; }, null, { timeout: 8000 });
+  verifier("Synchro : un record fait sur la tablette arrive sur le téléphone", true);
+  let c300 = null;
+  for (let k = 0; k < 25 && !c300; k++) { c300 = await lireBase(`classement/chrono-capitale-tape-300/${uidA}`); if (!c300) await attendre(200); }
+  verifier("Synchro : ce record entre aussi au classement", c300 && c300.s === 25, c300);
+
+  // Fin de partie : série des capitales, une bonne réponse puis une erreur.
+  await a.click(".cp-tuile-capitale [data-mode=serie]");
+  await a.waitForSelector("#cp-choix .cp-option");
+  const bonne = await a.evaluate(async () => (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent).capitales[0]);
+  const pays1 = await a.textContent("#cp-pays");
+  await a.click(`#cp-choix .cp-option[data-c="${bonne}"]`);
+  await a.click("#cp-suivante");
+  await a.waitForFunction(p => document.querySelector("#cp-pays").textContent !== p && [...document.querySelectorAll("#cp-choix .cp-option")].some(o => !o.disabled), pays1);
+  const mauvaise = await a.evaluate(async () => { const p = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent);
+    return [...document.querySelectorAll("#cp-choix .cp-option")].map(o => o.dataset.c).find(c => !p.capitales.includes(c)); });
+  await a.click(`#cp-choix .cp-option[data-c="${mauvaise}"]`);
+  await a.click("#cp-suivante");
+  await a.waitForFunction(() => /au classement/.test(document.querySelector("#cp-fin-classement").textContent), null, { timeout: 8000 });
+  verifier("Fin de partie : rang au classement et lien", /1er sur 1 au classement/.test(await a.textContent("#cp-fin-classement")) && await a.locator("#cp-fin-classement a[href='/capitales/classement/#serie-capitale-choix']").count() === 1, await a.textContent("#cp-fin-classement"));
+
+  // Fin de partie sans compte : invitation à se connecter.
+  const N = await appareil("anonyme"), n = N.p;
+  await n.goto(SITE + "/capitales/" + EMU);
+  await n.click(".cp-tuile-capitale [data-mode=serie]");
+  await n.waitForSelector("#cp-choix .cp-option");
+  const faux = await n.evaluate(async () => { const p = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent);
+    return [...document.querySelectorAll("#cp-choix .cp-option")].map(o => o.dataset.c).find(c => !p.capitales.includes(c)); });
+  await n.click(`#cp-choix .cp-option[data-c="${faux}"]`); await n.click("#cp-suivante");
+  await n.waitForSelector("#cp-fin-classement:not([hidden]) [data-compte=connecter]");
+  verifier("Fin de partie sans compte : « Entrez au classement » avec le bouton Google", /Entrez au classement/.test(await n.textContent("#cp-fin-classement")));
+  await N.ctx.close();
+
+  // Duel : victoires et points, une seule fois par partie.
+  await b.goto(SITE + "/capitales/duel/" + EMU);
+  await b.waitForFunction(() => window.MorandCompte && MorandCompte.session() && MorandCompte.session().profil);
+  verifier("Duel : le nom est rempli avec le pseudo", await b.inputValue("#dl-nom") === "Bob");
+  await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-1", victoire: true, points: 87 }));
+  await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-1", victoire: true, points: 87 }));
+  const dv = await lireBase("classement/duel-victoires/g-bob"), dp = await lireBase("classement/duel-points/g-bob");
+  verifier("Duel : une victoire et 87 points au classement, comptés une seule fois", dv && dv.s === 1 && dp && dp.s === 87, { dv, dp });
+
+  // Admin : Bob retire Alice.
+  await proprio("PUT", "admins/g-bob", true);
+  await b.goto(SITE + "/capitales/classement/#chrono-capitale-choix-120");
+  await b.waitForSelector(".mc-retirer");
+  verifier("Admin : « Retirer du classement » sur les autres seulement", await b.locator(".mc-retirer").count() === 1);
+  await b.click(".mc-retirer");
+  await b.waitForFunction(() => document.querySelectorAll(".mc-ligne").length === 1);
+  const apres = await lireBase("");
+  verifier("Admin : Alice retirée de toutes les épreuves et bannie", apres.bannis["g-alice"] === true && Object.values(apres.classement).every(x => !x["g-alice"]), apres.bannis);
+  await a.goto(SITE + "/capitales/compte/");
+  await a.waitForSelector("#mc-moi:not([hidden])");
+  verifier("Joueur retiré : sa page le dit", /retiré du classement/.test(await a.textContent("#mc-moi-statut")));
+
+  // Modifier pseudo et portrait : le classement suit.
+  await b.goto(SITE + "/capitales/compte/");
+  await b.waitForSelector("#mc-moi:not([hidden])");
+  await b.click("#mc-modifier"); await b.fill("#mc-pseudo", "Bobby"); await b.click(".mc-portrait:has(input[value=navigateur])"); await b.click("#mc-enregistrer");
+  await b.waitForFunction(() => document.querySelector("#mc-moi-pseudo").textContent === "Bobby");
+  const bobby = await lireBase("");
+  verifier("Profil modifié : pseudo libéré, classement à jour", !bobby.pseudos.bob && bobby.pseudos.bobby === "g-bob" && bobby.classement["chrono-capitale-choix-120"]["g-bob"].p === "Bobby"
+    && bobby.classement["duel-points"]["g-bob"].a === "navigateur", bobby.pseudos);
+
+  // Suppression du compte de Bob.
+  await b.click(".mc-zone summary"); await b.click("#mc-supprimer");
+  await b.waitForSelector("#mc-dehors:not([hidden])");
+  const fin = await lireBase("");
+  verifier("Suppression : profil, pseudo, scores et progrès effacés ; compte fermé", !(fin.joueurs || {})["g-bob"] && !(fin.pseudos || {}).bobby && !(fin.progres || {})["g-bob"]
+    && Object.values(fin.classement || {}).every(x => !x["g-bob"]) && supprimes.includes("g-bob"), { supprimes });
+  verifier("Suppression : le progrès reste sur l'appareil", (await b.evaluate(() => JSON.parse(localStorage.getItem("morand-capitales-v1")).records["chrono|choix|tous|120"])) === 50);
+
+  // Déconnexion
+  await a2.goto(SITE + "/capitales/compte/");
+  await a2.waitForSelector("#mc-moi:not([hidden])");
+  await a2.click(".mc-zone summary"); await a2.click("#mc-deconnecter");
+  await a2.waitForSelector("#mc-dehors:not([hidden])");
+  verifier("Déconnexion : plus de session dans ce navigateur", await a2.evaluate(() => localStorage.getItem("morand-compte-v1") === null));
+
+  verifier("Pages : aucune erreur dans la console", erreurs.length === 0, erreurs);
+  if (process.env.CAPTURES) {
+    const C = await appareil("captures"), c = C.p;
+    await c.goto(SITE + "/capitales/compte/" + EMU); await c.waitForSelector("[data-compte=connecter]"); await connecter(c, "camille");
+    await c.waitForSelector("#mc-profil:not([hidden])"); await c.click(".mc-portrait:has(input[value=exploratrice])"); await c.fill("#mc-pseudo", "Camille");
+    await c.screenshot({ path: path.join(process.env.CAPTURES, "compte-profil.png"), fullPage: true });
+    await c.click("#mc-enregistrer"); await c.waitForSelector("#mc-moi:not([hidden])");
+    await c.screenshot({ path: path.join(process.env.CAPTURES, "compte-moi.png"), fullPage: true });
+    const autres = [["Théo", "athlete", 71], ["Maëlle", "aviatrice", 64], ["Jules", "cartographe", 58], ["Nora", "conservatrice", 58], ["Léon", "erudit", 44], ["Inès", "etudiante", 39]];
+    for (const [i, [p, av, sc]] of autres.entries()) await proprio("PUT", `classement/chrono-capitale-choix-120/x${i}`, { s: sc, p, a: av, t: Date.now() - i * 1000 });
+    await c.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1") || "{}"); m.records = { ...(m.records || {}), "chrono|choix|tous|120": 52 }; localStorage.setItem("morand-capitales-v1", JSON.stringify(m)); });
+    await c.goto(SITE + "/capitales/"); await c.waitForFunction(async () => true); await attendre(1500);
+    await c.goto(SITE + "/capitales/classement/#chrono-capitale-choix-120"); await c.waitForSelector(".mc-ligne"); await attendre(500);
+    await c.screenshot({ path: path.join(process.env.CAPTURES, "classement.png"), fullPage: true });
+    await c.goto(SITE + "/capitales/"); await c.waitForSelector(".mc-moi"); await attendre(300);
+    await c.screenshot({ path: path.join(process.env.CAPTURES, "accueil-compte.png") });
+  }
+} catch (e) {
+  echecs++; console.error("ÉCHEC : exception", e);
+} finally {
+  await nav.close(); serveur.close(); auth.close(); emu.kill();
+}
+console.log(`Comptes : ${reussis} vérifications réussies, ${echecs} échec${echecs > 1 ? "s" : ""}.`);
+process.exit(echecs ? 1 : 0);
