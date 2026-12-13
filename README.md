@@ -105,7 +105,8 @@ Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil
 ## Duel des capitales (page cachée)
 
 `/capitales/duel/` : deux appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
-capitales), en choix multiples, sur 10, 20 ou 30 questions. Un appareil crée la partie et reçoit un code de 4 lettres
+capitales), en choix multiples, sur 10, 20 ou 30 questions, avec tous les pays ou sans les 50 plus difficiles (les
+50 moins peuplés hors d'Europe ; les leurres peuvent encore en venir). Un appareil crée la partie et reçoit un code de 4 lettres
 (lien `/capitales/duel/#CODE`) ; l'autre le rejoint. Chaque question s'affiche au même moment sur les deux, un seul
 essai par joueur, et chacun marque selon sa vitesse : 5 secondes par question, et une bonne réponse vaut 10 points,
 plus 1 point par demi-seconde restante au compteur, soit de 20 à 11 points (une mauvaise, 0). Le temps est mesuré sur chaque

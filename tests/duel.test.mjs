@@ -142,8 +142,18 @@ try {
   verifier("Duel, salon : un clic sur « Capitales » le sélectionne visiblement", !/rgba\(0, 0, 0, 0\)/.test(vu), vu);
   await a.click("#dl-sujet label:has(input[value=drapcap])");
   await a.click("#dl-nombre label:has(input[value='10'])");
-  await b.waitForFunction(() => document.querySelector("input[name=dl-sujet][value=drapcap]").checked && document.querySelector("input[name=dl-n][value='10']").checked);
+  const tous = await a.evaluate(() => document.querySelector("input[name=dl-pays][value=tous]").checked);
+  await a.click("#dl-pays label:has(input[value=facile])");
+  await b.waitForFunction(() => document.querySelector("input[name=dl-sujet][value=drapcap]").checked && document.querySelector("input[name=dl-n][value='10']").checked
+    && document.querySelector("input[name=dl-pays][value=facile]").checked);
   verifier("Duel, salon : les réglages de l'hôte arrivent chez l'invité", true);
+  // Les 50 plus difficiles : les moins peuplés hors d'Europe (même calcul que la page).
+  const PAYS = JSON.parse(fs.readFileSync(path.join(RACINE, "capitales/pays.json"), "utf8")), pop = p => (p.infos || {}).population || 0;
+  const DIFFICILES = PAYS.filter(p => p.continent !== "Europe").sort((x, y) => pop(x) - pop(y) || x.pays.localeCompare(y.pays, "fr")).slice(0, 50).map(p => p.pays);
+  const liste = (await b.textContent("#dl-difficiles")).split(", ");
+  verifier("Duel, salon : « Tous les pays » par défaut ; le « i » liste les 50 pays que retire « Sans les 50 plus difficiles »",
+    tous && liste.length === 50 && DIFFICILES.every(n => liste.includes(n)) && liste.includes("Tuvalu") && !liste.includes("Monaco"), { tous, liste });
+  await capture(a, "0-salon-hote"); await capture(b, "0-salon-invite");
 
   await a.click("#dl-commencer");
   await Promise.all([a, b].map(p => p.waitForSelector("#dl-partie:not([hidden])")));
@@ -154,6 +164,9 @@ try {
   verifier("Duel, décompte : les deux portraits face à face (le vôtre à gauche)", decompte[3].length === 2 && /navigateur/.test(decompte[3][0]) && /aviatrice/.test(decompte[3][1]), decompte[3]);
   const partie = (await lireBase(`duels/${code}/partie`));
   verifier("Duel : 10 questions de 4 choix différents, une seule bonne", partie.q.length === 10 && partie.q.every(q => q.o.length === 4 && new Set(q.o).size === 4 && q.b >= 0 && q.b < 4), partie.q.slice(0, 2));
+  const sur = await b.textContent("#dl-decompte-sur");
+  verifier("Duel, sans les 50 plus difficiles : aucune question sur l'un d'eux, et le décompte le rappelle",
+    partie.facile === true && partie.q.every(q => !DIFFICILES.includes(q.p)) && /sans\s+les\s+50\s+plus\s+difficiles/.test(sur), { facile: partie.facile, pays: partie.q.map(q => q.p), sur });
 
   // Une question : attendre qu'elle soit affichée chez les deux, jouer, attendre le verdict.
   const visible = (p, i, ms = 15000) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && !document.querySelector(".dl-scene").classList.contains("dl-cache")
