@@ -1056,6 +1056,36 @@ async function capitalesCarte(nav) {
     ecranCarte.modes === "libre=Pratique,jouer=10 capitales,serie=Série" && ecranCarte.reponse && ecranCarte.haut === 1, ecranCarte);
   await m.ctx.close();
 
+  // Zoom à deux doigts (vrais événements tactiles) : le zoom tient quand les doigts se lèvent, un à un ; ce geste n'ouvre aucune fiche.
+  {
+    const t = await ouvrir(nav, "/capitales/", { largeur: 390, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" });
+    await t.p.click("#cp-atlas-ouvrir"); await t.p.waitForSelector("#cp-carte-jeu:not([hidden])"); await t.p.waitForTimeout(600);
+    const vue = () => t.p.evaluate(() => Number(document.querySelector("#cp-svg").getAttribute("viewBox").split(" ")[2]));
+    const c = await t.p.evaluate(() => { const b = document.querySelector("#cp-svg").getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
+    const cdp = await t.ctx.newCDPSession(t.p), touche = (type, pts) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id })) });
+    const w0 = await vue();
+    await touche("touchStart", [[c.x - 30, c.y, 0], [c.x + 30, c.y, 1]]);
+    for (let k = 1; k <= 6; k++) await touche("touchMove", [[c.x - 30 - 15 * k, c.y, 0], [c.x + 30 + 15 * k, c.y, 1]]);
+    const w1 = await vue();
+    await touche("touchEnd", []); await t.p.waitForTimeout(250);
+    const w2 = await vue(), fiche = await t.p.evaluate(() => !document.querySelector("#cp-atlas-fiche").hidden);
+    // Un doigt se lève avant l'autre, qui glisse encore (le cas qui faisait revenir le zoom) : pointeurs simulés un à un.
+    const recul = await t.p.evaluate(([x, y]) => {
+      const s = document.querySelector("#cp-svg"), w = () => Number(s.getAttribute("viewBox").split(" ")[2]);
+      s.setPointerCapture = () => {};   // pointeurs simulés : rien à capturer
+      const ev = (type, id, px, py) => s.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: "touch", isPrimary: id === 1, clientX: px, clientY: py, bubbles: true }));
+      const a = w(); ev("pointerdown", 1, x - 30, y); ev("pointerdown", 2, x + 30, y);
+      for (let k = 1; k <= 4; k++) { ev("pointermove", 1, x - 30 - 10 * k, y); ev("pointermove", 2, x + 30 + 10 * k, y); }
+      const b = w(); ev("pointerup", 1, x - 70, y);
+      for (let k = 1; k <= 3; k++) ev("pointermove", 2, x + 70 - 8 * k, y + 4 * k);
+      const d = w(); ev("pointerup", 2, x + 46, y + 12);
+      return { a, b, d, e: w(), fiche: !document.querySelector("#cp-atlas-fiche").hidden };
+    }, [c.x, c.y]);
+    verifier("Géographie, carte (tactile) : le pincement zoome et le zoom tient quand les doigts se lèvent, même un à un (plus de retour en arrière) ; aucune fiche ouverte",
+      w1 < w0 / 3 && Math.abs(w2 - w1) < 0.5 && !fiche && recul.b < recul.a / 1.5 && Math.abs(recul.d - recul.b) < 0.5 && Math.abs(recul.e - recul.b) < 0.5 && !recul.fiche, { w0, w1, w2, fiche, recul });
+    await t.ctx.close();
+  }
+
   const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 1280, hauteur: 800 });
   const txt = s => p.evaluate(s => document.querySelector(s).textContent, s);
   const paysDemande = () => p.evaluate(async () => {   // la série nomme la capitale : on retrouve son pays
