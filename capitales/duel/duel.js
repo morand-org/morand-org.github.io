@@ -260,6 +260,9 @@
 
   /* ---------- État ---------- */
   let code = null, role = null, salle = null, flux = null, tour = null, rendreId = null, vueFin = "", arbMin = null, battementId = null, premiers = 0;
+  // Version de la page (dans la présence de chaque joueur) : 2 = la revanche part quand les deux l'ont demandée.
+  const VERSION = 2;
+  let revancheLancee = null;   // la revanche de cette partie, déjà lancée par l'hôte (une seule fois)
   let connecte = false, ouvertUneFois = false, recu = false;
 
   /* ---------- Firebase, sans bibliothèque : API REST (fetch) et flux en direct (EventSource) ----------
@@ -350,7 +353,7 @@
       }
       if (!c) throw new Error("aucun code libre");
       const reglages = { sujet: SUJETS[local.sujet] ? local.sujet : "drapcap", n: NOMBRES.includes(local.n) ? local.n : 10 };
-      await horodater("PUT", "duels/" + c, { cree: SV, etat: "salon", reglages, joueurs: { a: { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV } } }, "cree");
+      await horodater("PUT", "duels/" + c, { cree: SV, etat: "salon", reglages, joueurs: { a: { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV, v: VERSION } } }, "cree");
       nettoyer();
       await entrer(c, "a");
     } catch (e) { erreur("La partie n'a pas pu être créée. Vérifiez la connexion et réessayez."); }
@@ -369,7 +372,7 @@
       else if (j.a.id === MOI) await entrer(c, "a");
       // L'autre place est prise si son joueur s'est montré depuis moins de HORS_LIGNE (comparé au dernier signe de l'hôte : même horloge).
       else if (j.b && j.b.id !== MOI && j.b.la !== false && Math.abs((j.a.vu || 0) - (j.b.vu || 0)) < HORS_LIGNE) erreur("Cette partie a déjà deux joueurs.");
-      else { await horodater("PUT", `duels/${c}/joueurs/b`, { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV }, "vu"); await entrer(c, "b"); }
+      else { await horodater("PUT", `duels/${c}/joueurs/b`, { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV, v: VERSION }, "vu"); await entrer(c, "b"); }
     } catch (e) { erreur("Impossible de rejoindre la partie. Vérifiez la connexion et réessayez."); }
     occupe(false);
   });
@@ -394,7 +397,7 @@
   function battement() {
     if (!code) return;
     const c = code, r = role;
-    horodater("PATCH", `duels/${c}/joueurs/${r}`, { la: true, vu: SV }, "vu")
+    horodater("PATCH", `duels/${c}/joueurs/${r}`, { la: true, vu: SV, v: VERSION }, "vu")
       .then(() => { if (code === c && premiers-- > 0) setTimeout(battement, 250); }).catch(() => {});
   }
   // Toutes les 2 s : qui est encore là (un joueur sans battement depuis HORS_LIGNE est hors ligne), une question à trancher
@@ -524,13 +527,20 @@
     const avant = salle.partie, id = ((avant && avant.id) || 0) + 1;
     // Clics et résultats de la partie précédente effacés un à un : rejouée plus tard par le réseau, cette écriture ne touche
     // pas la nouvelle partie. (manche et finT : restes de l'ancienne version de la page.)
-    const maj = { etat: "jeu", partie: { id, sujet, n, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null };
+    const maj = { etat: "jeu", partie: { id, sujet, n, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
     if (avant && avant.q) avant.q.forEach((x, i) => { maj["res/" + cleDe(avant, i)] = null; maj["clics/" + cleDe(avant, i)] = null; });
     modifierSalle(maj);
   }
   $("#dl-commencer").addEventListener("click", commencer);
-  $("#dl-revanche").addEventListener("click", commencer);
-  $("#dl-reglages").addEventListener("click", () => { if (role === "a") modifierSalle({ etat: "salon" }); });
+  /* Revanche : chacun la demande (« revanche/a », « revanche/b » : le numéro de la partie finie) ; elle part quand les deux l'ont
+     demandée, lancée par l'hôte. Face à une page d'avant cette règle (sans version), l'hôte la lance seul, comme avant. */
+  $("#dl-revanche").addEventListener("click", () => {
+    const P = salle && salle.partie; if (!P || !role) return;
+    const lui = (salle.joueurs || {})[autre(role)] || {};
+    if (role === "a" && !(lui.v >= 2)) return commencer();
+    modifierSalle({ ["revanche/" + role]: P.id });
+  });
+  $("#dl-reglages").addEventListener("click", () => { if (role === "a") modifierSalle({ etat: "salon", revanche: null }); });
 
   /* ---------- Partie ---------- */
   const cleDe = (P, i) => P.id + "-" + i;
@@ -742,15 +752,24 @@
       const pm = Number(r[role]) || 0, pl = Number(r[autre(role)]) || 0;
       return `<li><span>${drap(p)} ${esc(p.pays)}</span><b>${esc(P.sujet === "drapeau" ? p.capitales[0] : p.capitales.join(", "))}</b><span class="dl-gagnant${pm > pl ? " dl-moi-gagne" : ""}" title="Vous : ${pm} · ${esc(nl)} : ${pl}">${pm} – ${pl}</span></li>`;
     }).join("")}</ul>`;
-    $("#dl-fin-hote").hidden = role !== "a";
-    $("#dl-revanche").disabled = !enLigneJ(j.b);
-    $("#dl-fin-invite").textContent = role === "a" ? (enLigneJ(j.b) ? "" : `${nl} est hors ligne.`) : `${j.a.nom} peut lancer la revanche…`;
+    // Revanche : les deux joueurs la demandent ; l'hôte la lance quand les deux l'ont demandée.
+    const adv = j[autre(role)] || {}, luiLa = enLigneJ(j[autre(role)]), ancien = !(adv.v >= 2);
+    const rv = salle.revanche || {}, moiOk = rv[role] === P.id, luiOk = rv[autre(role)] === P.id, bR = $("#dl-revanche");
+    $("#dl-fin-hote").hidden = role !== "a" && ancien;
+    $("#dl-reglages").hidden = role !== "a";
+    bR.disabled = moiOk || !luiLa;
+    bR.textContent = moiOk ? "Revanche demandée" : luiOk ? "Accepter la revanche" : "Revanche";
+    bR.classList.toggle("dl-revanche-offerte", luiOk && !moiOk);
+    $("#dl-fin-invite").textContent = !luiLa ? `${nl} est hors ligne.` : role !== "a" && ancien ? `${j.a.nom} peut lancer la revanche…`
+      : moiOk ? `En attente de ${nl}…` : luiOk ? `${nl} veut une revanche !` : "";
     if (vueFin !== code + P.id) {
       vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(moi > lui ? "victoire" : moi < lui ? "defaite" : "egal");
       // Classement des duels (compte facultatif) : une fois par partie, même après un rechargement.
       // Puis les meilleurs duellistes, une fois ce duel compté.
       Promise.resolve(MC && MC.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, points: moi })).catch(() => {}).then(() => afficherTop("#dl-top-fin"));
     }
+    // Les deux ont demandé la revanche : l'hôte la lance (une seule fois), après avoir compté ce duel.
+    if (role === "a" && moiOk && luiOk && revancheLancee !== code + P.id) { revancheLancee = code + P.id; commencer(); }
   }
 
   /* ---------- Clavier : 1 à 4 ---------- */

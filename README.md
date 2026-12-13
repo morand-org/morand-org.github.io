@@ -144,7 +144,8 @@ Les règles de la base (`capitales/duel/regles.json`) protègent le reste : chac
 scores, un pseudo n'appartient qu'à un joueur, un score ne fait que monter et reste plausible (au plus une bonne
 réponse par seconde au contre-la-montre, 195 de suite en série, +1 victoire et +600 points par duel, au plus un duel
 toutes les 20 s). Un admin retire un joueur depuis le classement (bouton « Retirer du classement ») ; il ne peut plus
-y revenir.
+y revenir. Fin d'un duel : la victoire et les points partent séparément (les points par tranches de 300) ; ce que la
+base refuse attend sur l'appareil et repart ensuite. La revanche part quand les deux joueurs l'ont demandée.
 
 Ouvrir les comptes (une fois, après la base du duel) :
 
