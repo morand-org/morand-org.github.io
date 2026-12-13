@@ -33,7 +33,9 @@
   const CLE = "morand-capitales-v1";
   const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || { records: {} }; } catch (e) { return { records: {} }; } };
   // maj et « morand-capitales-ecrit » : pour le compte facultatif (compte/compte.js), qui envoie le progrès à la base après une pause.
-  const ecrire = m => { m.maj = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } document.dispatchEvent(new CustomEvent("morand-capitales-ecrit")); };
+  // La pratique n'a pas de record : les anciens totaux de pratique (clé dont le mode est « libre ») sont retirés à l'écriture.
+  const sansPratique = m => { for (const k of Object.keys(m.records || {})) { const s = k.split("|"); if (s[0] === "libre" || s[1] === "libre") delete m.records[k]; } return m; };
+  const ecrire = m => { sansPratique(m); m.maj = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } document.dispatchEvent(new CustomEvent("morand-capitales-ecrit")); };
 
   /* ---------- Comparaison des réponses tapées ---------- */
   const normaliser = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[ʻ’'`´]/g, "")
@@ -137,10 +139,10 @@
   const reglagesDe = j => Object.assign({ mode: "libre", duree: 120, reponse: "choix", continent: "" }, lireReglages()[j] || {});
   function garderReglages(j, r) { const t = lireReglages(); t[j] = r; try { localStorage.setItem(CLE_REGLAGES, JSON.stringify(t)); } catch (e) { /* navigation privée */ } }
   const pc = (n, sur) => `${Math.min(100, Math.round(n / Math.max(1, sur) * 1000) / 10)}%`;
-  // Records d'un quiz pour des réglages : contre-la-montre (de la durée choisie), série et total de la pratique.
+  // Records d'un quiz pour des réglages : contre-la-montre (de la durée choisie) et série ; la pratique n'en a pas.
   function texteRecords(q, r) {
-    const rec = lire().records, d = Number(r.duree) || 120, v = (mode, du) => rec[cleRecord(mode, r, du, q)], c = v("chrono", d), se = v("serie"), l = v("libre");
-    const t = [c !== undefined ? `${d / 60} min : ${c}` : "", se !== undefined ? `série : ${se} de suite` : "", l ? `pratique : ${l} réussi${l > 1 ? "s" : ""}` : ""].filter(Boolean);
+    const rec = lire().records, d = Number(r.duree) || 120, v = (mode, du) => rec[cleRecord(mode, r, du, q)], c = v("chrono", d), se = v("serie");
+    const t = [c !== undefined ? `${d / 60} min : ${c}` : "", se !== undefined ? `série : ${se} de suite` : ""].filter(Boolean);
     return t.length ? "Records · " + t.join(" · ") : "";
   }
   // Accueil : jauge de maîtrise (pays maîtrisés sur 195) et records de chaque quiz, selon ses derniers réglages ; état de la Palette du jour.
@@ -312,7 +314,7 @@
     majEtat(); majIndices();
     if (partie.mode === "defi") hasard = graine(`defi|${partie.defi.date}|${partie.i}`);
     if (partie.reglage.reponse === "choix") { proposerChoix(p); hasard = Math.random; }
-    else { const q = $("#cp-q"); q.value = ""; fermerListe(); q.disabled = false; $("#cp-valider").disabled = false; $("#cp-passer").disabled = false; q.focus({ preventScroll: true }); }
+    else { const q = $("#cp-q"); q.value = ""; fermerListe(); q.disabled = false; $("#cp-passer").disabled = false; q.focus({ preventScroll: true }); }
     enHaut();
   }
   // Tirage pondéré, sans reprendre un des derniers pays vus (s'il y a assez de pays).
@@ -452,6 +454,11 @@
     if (i >= 0) { champ.setAttribute("aria-activedescendant", `cp-opt-${i}`); liste.children[i].scrollIntoView({ block: "nearest" }); }
   }
   champ.addEventListener("input", () => {
+    // Réponse juste, tapée en entier : validée aussitôt, sans Entrée (Entrée sert à donner une réponse fausse ou approximative).
+    if (partie && !partie.repondu && !partie.finie && partie.reglage.reponse === "tape" && champ.value.trim()) {
+      const j = juger(partie.courant, champ.value);
+      if (j.ok && j.exact) { fermerListe(); return repondre(champ.value); }
+    }
     const q = cle(champ.value);
     if (q.length < 2 || !partie || partie.repondu) return fermerListe();
     const debut = f => f.startsWith(q), mot = f => (" " + f).includes(" " + q);
@@ -505,7 +512,7 @@
       if (PAR_PAYS.has(partie.sujet)) { if (!b.classList.contains("cp-bon")) b.querySelector(".cp-option-nom").insertAdjacentHTML("afterbegin", drap(parNom(b.dataset.c))); }
       else if (!b.classList.contains("cp-bon") && b.dataset.pays) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend", ` <span class="cp-option-pays">(${partie.sujet === "drapcap" ? drap(parNom(b.dataset.pays)) + " " : ""}${esc(b.dataset.pays)})</span>`);
     });
-    else { fermerListe(); $("#cp-q").disabled = true; $("#cp-valider").disabled = true; $("#cp-passer").disabled = true; }
+    else { fermerListe(); $("#cp-q").disabled = true; $("#cp-passer").disabled = true; }
     const bonne = p.capitales.length > 1 ? p.capitales.join(", ") : p.capitales[0];
     $("#cp-verdict").textContent = j.ok ? (j.exact ? "Bonne réponse !" : `Bonne réponse ! (on écrit : ${p.capitales.find(c => distance(normaliser(c), normaliser(reponse)) <= 2) || p.capitales[0]})`) : reponse.trim() ? "Ce n'est pas ça." : "Passé.";
     $("#cp-verdict").className = "cp-verdict " + (j.ok ? "cp-ok" : "cp-non");
@@ -711,8 +718,7 @@
       if (m.records[cle] === undefined || partie.serie > m.records[cle]) { if (partie.serie) record = "Nouveau record !"; m.records[cle] = partie.serie; }
       else record = `Record : ${m.records[cle]}`;
     } else {
-      titre = "Fin de la pratique"; score = `${partie.bonnes} réussi${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues}`;
-      m.records[cle] = (m.records[cle] || 0) + partie.bonnes;
+      titre = "Fin de la pratique"; score = `${partie.bonnes} réussi${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues}`;   // pas de record en pratique
     }
     if (perso && !defi) record = "Liste personnelle : pas de record.";
     if (!perso && !defi) ecrire(m);

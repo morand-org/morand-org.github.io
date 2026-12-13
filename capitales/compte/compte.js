@@ -287,6 +287,7 @@
     const m = JSON.parse(JSON.stringify(recent));
     m.records = { ...(m.records || {}) };
     for (const [k, v] of Object.entries(autre.records || {})) if (typeof v === "number" && !(m.records[k] >= v)) m.records[k] = v;
+    for (const k of Object.keys(m.records)) { const s = k.split("|"); if (s[0] === "libre" || s[1] === "libre") delete m.records[k]; }   // la pratique n'a pas de record
     if (toutReunir) {
       m.etoiles = m.etoiles || {}; m.cotes = m.cotes || {};
       for (const [s, l] of Object.entries(autre.etoiles || {})) m.etoiles[s] = [...new Set([...(m.etoiles[s] || []), ...l])];

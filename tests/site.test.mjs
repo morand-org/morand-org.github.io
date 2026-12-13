@@ -913,12 +913,15 @@ async function capitales(nav) {
   await jouer("drapcap", { mode: "libre", reponse: "tape" });
   const t = parDrapeau(await p.$eval("#cp-pays img.cp-drapeau", i => i.src));
   const tape = { form: await p.isVisible("#cp-form"), indices: await p.$$eval("[data-indice]", l => l.filter(b => !b.hidden).map(b => b.firstChild.textContent.trim()).join()) };
-  await p.fill("#cp-q", t.capitales[0]); await p.press("#cp-q", "Enter"); await p.waitForTimeout(100);
-  tape.verdict = await p.textContent("#cp-verdict");
+  await p.fill("#cp-q", t.capitales[0]); await p.waitForTimeout(100);   // juste et en entier : validée sans Entrée
+  tape.verdict = await p.textContent("#cp-verdict"); tape.valider = await p.$("#cp-valider");
   verifier("Capitales, drapeaux et capitales : en réponse tapée, la capitale tapée est acceptée (indices : première lettre, pays)",
     tape.form && tape.indices === "Première lettre,Pays" && tape.verdict.startsWith("Bonne réponse"), { pays: t.pays, ...tape });
+  verifier("Capitales, réponse tapée : la bonne réponse tapée en entier est validée sans Entrée ; plus de bouton « Valider »",
+    tape.verdict.startsWith("Bonne réponse") && !tape.valider, { verdict: tape.verdict });
   await p.click("#cp-terminer"); await p.waitForTimeout(100);
-  const recs = await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); return Object.keys(m.records).filter(k => k.startsWith("drapcap|")).concat(Object.keys(m.cotes.drapcap || {}).length ? ["cotes"] : []); });
+  // Pratique : pas de record (clé dont le mode est « libre »), ni dans la mémoire ni dans le texte des records.
+  const recs = await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); return Object.keys(m.records).filter(k => k.startsWith("drapcap|") || k.split("|").slice(0, 2).includes("libre")).concat(Object.keys(m.cotes.drapcap || {}).length ? ["cotes"] : []); });
 
   // Silhouettes : la forme du pays; on retrouve le pays d'après le tracé.
   await jouer("silhouette", { mode: "libre", continent: "" }); await p.waitForTimeout(400);
@@ -944,7 +947,8 @@ async function capitales(nav) {
   await p.click("#cp-atlas-ouvrir"); await p.waitForSelector("#cp-carte-jeu:not([hidden])"); vu.push(await retour());
   verifier("Géographie : en jeu, « ‹ Géographie » ramène à l'accueil (fin de partie, réglages, question, atlas) et disparaît ensuite; « Remettre à zéro » apparaît sur l'écran d'un quiz déjà joué",
     vu.join() === "true,true,false,true,true,true,true", vu);
-  verifier("Capitales, drapeaux et capitales : records et maîtrise à part (drapcap)", recs.includes("drapcap|libre|choix|tous|") && recs.includes("drapcap|libre|tape|tous|") && recs.includes("cotes"), recs);
+  verifier("Capitales, drapeaux et capitales : maîtrise à part (drapcap) ; la pratique n'a pas de record", recs.includes("cotes") && !recs.some(k => k.split("|").slice(0, 2).includes("libre"))
+    && !(await p.evaluate(() => document.body.textContent)).includes("pratique :"), recs);
   verifier("Capitales : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
   await capitalesCarte(nav);

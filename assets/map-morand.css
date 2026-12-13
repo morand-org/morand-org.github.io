@@ -55,3 +55,9 @@ header .header-right { display: none !important; }
 /* Cinq outils dans l'en-tête : sur téléphone, les onglets se serrent pour tenir sur une ligne. */
 @media (max-width: 480px) { .mo-outils { gap: 11px; } .mo-outils a { font-size: 9.5px; letter-spacing: .1em; } }
 @media (max-width: 360px) { .mo-outils { gap: 7px; } .mo-outils a { font-size: 8.5px; letter-spacing: .04em; } }
+
+/* Les « i » de la carte dans la police du site (Newsreader, servie par le site) : même dessin sur tous les appareils,
+   lettre centrée dans son rond (marges mesurées : l'italique penche à droite, d'où la marge droite). */
+.btn-info, .all-clinics-info, .info-dot, .recruit-status .status-i { box-sizing: border-box; font-family: "Newsreader", Georgia, serif !important; font-weight: 600 !important; }
+.btn-info { padding: .28em .14em 0 0 !important; }
+.all-clinics-info, .info-dot, .recruit-status .status-i { padding: .28em .12em 0 0 !important; }
