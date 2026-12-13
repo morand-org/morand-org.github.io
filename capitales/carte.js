@@ -124,35 +124,55 @@
     vb = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h * 0.36, w, h }; appliquer();
   }
 
+  /* Gestes : un doigt (ou la souris) déplace la carte ; deux doigts zooment et déplacent à la fois : le point de la carte pris
+     entre les doigts reste sous leur milieu. Chaque fois qu'un doigt se pose ou se lève, le geste repart de la vue actuelle
+     (avant, lever un doigt ramenait la carte au zoom d'avant le pincement). Un geste à deux doigts n'est jamais un toucher. */
   const pointeurs = new Map(); let geste = null;
+  function ecart() { const [a, b] = [...pointeurs.values()]; return { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; }
+  function rebaser() {
+    const g = { vb: { ...vb }, bouge: !!(geste && geste.bouge), multi: !!(geste && geste.multi) || pointeurs.size > 1 };
+    if (pointeurs.size > 1) { const p = ecart(); g.d0 = p.d; g.m0 = versCarte(p.cx, p.cy); }
+    else { const [q] = pointeurs.values(); g.depart = { x: q.x, y: q.y }; }
+    geste = g;
+  }
   svg.addEventListener("pointerdown", e => {
     svg.setPointerCapture(e.pointerId); pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    geste = { depart: { x: e.clientX, y: e.clientY }, vb: { ...vb }, bouge: false, pinch: pointeurs.size > 1 ? ecart() : null };
+    if (pointeurs.size === 1) geste = null;
+    rebaser();
   });
-  function ecart() { const [a, b] = [...pointeurs.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; }
   svg.addEventListener("pointermove", e => {
     if (!pointeurs.has(e.pointerId) || !geste) return;
     pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const r = svg.getBoundingClientRect();
     if (pointeurs.size > 1) {
-      const p = ecart(); if (!geste.pinch) { geste.pinch = p; geste.vb = { ...vb }; return; }
-      geste.bouge = true; const f = p.d / Math.max(1, geste.pinch.d); vb = { ...geste.vb }; const c = versCarte(p.cx, p.cy); zoomer(f, c.x, c.y); return;
+      const p = ecart(), w = geste.vb.w * geste.d0 / p.d, h = w / rapport();
+      geste.bouge = true;
+      vb = { x: geste.m0.x - (p.cx - r.left) * w / r.width, y: geste.m0.y - (p.cy - r.top) * h / r.height, w, h }; appliquer(); return;
     }
     const dx = e.clientX - geste.depart.x, dy = e.clientY - geste.depart.y;
     if (!geste.bouge && Math.hypot(dx, dy) < 6) return;
-    geste.bouge = true; const u = geste.vb.w / svg.getBoundingClientRect().width;
+    geste.bouge = true; const u = geste.vb.w / r.width;
     vb = { ...geste.vb, x: geste.vb.x - dx * u, y: geste.vb.y - dy * u }; appliquer();
   });
   function fin(e) {
     if (!pointeurs.has(e.pointerId)) return;
     pointeurs.delete(e.pointerId);
-    if (geste && !geste.bouge && pointeurs.size === 0 && e.type === "pointerup") {
+    if (pointeurs.size) { rebaser(); return; }   // un doigt se lève : on continue depuis la vue actuelle
+    if (geste && !geste.bouge && !geste.multi && e.type === "pointerup") {   // simple toucher : épingle, ou fiche du pays (atlas)
       if (atlas) toucherAtlas(e.clientX, e.clientY);
       else { const c = versCarte(e.clientX, e.clientY); planter(c.x, c.y); }
     }
-    if (pointeurs.size === 0) geste = null;
+    geste = null;
   }
   svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
-  svg.addEventListener("wheel", e => { e.preventDefault(); const c = versCarte(e.clientX, e.clientY); zoomer(e.deltaY < 0 ? 1.25 : 0.8, c.x, c.y); }, { passive: false });
+  // Molette : par crans (comme avant) ; pavé tactile (pincement = ctrl + molette, ou défilement à deux doigts) : en continu.
+  svg.addEventListener("wheel", e => {
+    e.preventDefault();
+    const c = versCarte(e.clientX, e.clientY), d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+    zoomer(Math.exp(-Math.max(-250, Math.min(250, d)) * (e.ctrlKey ? 0.01 : 0.002)), c.x, c.y);
+  }, { passive: false });
+  // Safari : pas de zoom de la page par-dessus celui de la carte.
+  for (const t of ["gesturestart", "gesturechange"]) svg.addEventListener(t, e => e.preventDefault());
   $("#cp-zoom-plus").addEventListener("click", () => zoomer(1.6));
   $("#cp-zoom-moins").addEventListener("click", () => zoomer(1 / 1.6));
   $("#cp-zoom-tout").addEventListener("click", toutVoir);
