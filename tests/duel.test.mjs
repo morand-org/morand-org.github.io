@@ -66,6 +66,12 @@ const nav = await chromium.launch();
 try {
   const A = await joueur(nav), a = A.p;
   await a.fill("#dl-nom", "Alice");
+  // Portraits : les 14 du compte, aucun choisi sur un nouvel appareil ; le choix est gardé sur l'appareil.
+  const choix0 = await a.evaluate(() => ({ visible: !document.querySelector("#dl-choix-portrait").hidden, n: document.querySelectorAll("#dl-portraits input[name=dl-av]").length,
+    coches: document.querySelectorAll("#dl-portraits input:checked").length, noms: [...document.querySelectorAll("#dl-portraits img")].every(i => i.alt && i.complete && i.naturalWidth > 0) }));
+  verifier("Duel, accueil : 14 portraits au choix sous « Votre nom », aucun choisi d'avance sans compte", choix0.visible && choix0.n === 14 && choix0.coches === 0 && choix0.noms, choix0);
+  await a.click("#dl-portraits label:has(input[value=aviatrice])");
+  verifier("Duel, accueil : le portrait choisi est gardé sur l'appareil", await a.evaluate(() => JSON.parse(localStorage.getItem("morand-duel-v1")).av === "aviatrice"));
   await a.click("#dl-creer");
   await a.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
   const code = (await a.textContent("#dl-code-affiche")).trim();
@@ -75,6 +81,7 @@ try {
   const B = await joueur(nav, "#" + code), b = B.p;
   verifier("Duel : le lien /capitales/duel/#CODE remplit le code", await b.inputValue("#dl-code") === code);
   await b.fill("#dl-nom", "Bruno");
+  await b.click("#dl-portraits label:has(input[value=navigateur])");
   await b.click("#dl-rejoindre");
   await b.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
   await a.waitForFunction(() => document.querySelectorAll("#dl-joueurs .dl-la").length === 2);
@@ -83,6 +90,10 @@ try {
     figes: [...document.querySelectorAll("#dl-salon input")].every(x => x.disabled), attente: document.querySelector("#dl-attente").textContent }));
   verifier("Duel, salon : les deux joueurs en ligne ; l'hôte peut commencer", /Alice/.test(salonA.joueurs) && /Bruno/.test(salonA.joueurs) && salonA.commencer, salonA);
   verifier("Duel, salon : l'invité voit les réglages sans pouvoir les changer ni lancer", salonB.cache && salonB.figes && /Alice/.test(salonB.attente), salonB);
+  const joueursBase = await lireBase(`duels/${code}/joueurs`);
+  const srcSalon = await a.evaluate(() => [...document.querySelectorAll("#dl-joueurs img.mc-avatar")].map(i => i.getAttribute("src")));
+  verifier("Duel, salon : chaque joueur avec le portrait qu'il a choisi", joueursBase.a.av === "aviatrice" && joueursBase.b.av === "navigateur"
+    && srcSalon.length === 2 && /aviatrice/.test(srcSalon[0]) && /navigateur/.test(srcSalon[1]), { joueursBase, srcSalon });
 
   // Un troisième appareil ne peut pas entrer.
   const C = await joueur(nav, "#" + code);
@@ -103,9 +114,11 @@ try {
 
   await a.click("#dl-commencer");
   await Promise.all([a, b].map(p => p.waitForSelector("#dl-partie:not([hidden])")));
-  const decompte = await b.evaluate(() => [document.querySelector("#dl-voile").textContent, !document.querySelector("#dl-decompte").hidden, document.querySelector("#dl-decompte-duel").textContent]);
-  await capture(b, "1-decompte");
+  const decompte = await b.evaluate(() => [document.querySelector("#dl-voile").textContent, !document.querySelector("#dl-decompte").hidden, document.querySelector("#dl-decompte-duel").textContent,
+    [...document.querySelectorAll("#dl-decompte-duel .mc-avatar")].map(i => i.getAttribute("src"))]);
+  await attendre(300); await capture(b, "1-decompte");
   verifier("Duel : décompte 3, 2, 1 dans la rose des vents avant la première question", /^[123]$/.test(decompte[0].trim()) && decompte[1] && decompte[2] === "Vous contre Alice", decompte);
+  verifier("Duel, décompte : les deux portraits face à face (le vôtre à gauche)", decompte[3].length === 2 && /navigateur/.test(decompte[3][0]) && /aviatrice/.test(decompte[3][1]), decompte[3]);
   const partie = (await lireBase(`duels/${code}/partie`));
   verifier("Duel : 10 questions de 4 choix différents, une seule bonne", partie.q.length === 10 && partie.q.every(q => q.o.length === 4 && new Set(q.o).size === 4 && q.b >= 0 && q.b < 4), partie.q.slice(0, 2));
 
@@ -161,14 +174,18 @@ try {
       const v = await Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-verdict").textContent, [...document.querySelectorAll(".dl-qui")].map(x => x.textContent)])));
       verifier("Duel : verdict de la manche et points de chacun sur la bonne réponse", /^Manche pour vous : \+10 contre \+[1-9]$/.test(v[0][0]) && /^Manche pour Alice : \+10 contre \+[1-9]$/.test(v[1][0])
         && v[0][1].length === 2 && v[0][1].some(t => /^Vous · \+10 · \d+,\d\d s$/.test(t)) && v[0][1].some(t => /^Bruno · \+[1-9] · \d+,\d\d s$/.test(t)), v);
-      const ecr = await Promise.all([a, b].map(p => p.evaluate(() => { const e = document.querySelector("#dl-manche"); return [e.hidden, e.className, (e.querySelector(".dl-ecran-titre") || {}).textContent, (e.querySelector(".dl-sceau b") || {}).textContent]; })));
+      const ecr = await Promise.all([a, b].map(p => p.evaluate(() => { const e = document.querySelector("#dl-manche"), src = s => { const i = e.querySelector(s); return i ? i.getAttribute("src") : ""; };
+        return [e.hidden, e.className, (e.querySelector(".dl-ecran-titre") || {}).textContent, (e.querySelector(".dl-sceau b") || {}).textContent, src(".dl-sceau img"), src(".dl-passe img")]; })));
       await attendre(500); await capture(a, "3-manche-gagnee"); await capture(b, "4-manche-perdue");
       verifier("Duel : écran de la manche, sceau « +10 » chez le gagnant, rafale « Alice passe devant vous » chez l'autre",
         !ecr[0][0] && /dl-gagne/.test(ecr[0][1]) && ecr[0][2] === "Manche gagnée" && ecr[0][3] === "+10" && !ecr[1][0] && /dl-perd/.test(ecr[1][1]) && ecr[1][2] === "Alice passe devant vous", ecr);
+      verifier("Duel, manche : votre portrait dans le sceau, celui d'Alice dans la rafale chez l'autre", /aviatrice/.test(ecr[0][4]) && /aviatrice/.test(ecr[1][5]) && !ecr[1][4], ecr);
       await b.waitForFunction(() => !document.querySelector("#dl-intro").hidden && document.querySelector("#dl-intro-n").textContent === "2" && document.querySelector("#dl-manche").hidden, null, { timeout: 5000 });
       verifier("Duel : « Question 2 » s'annonce avant la question suivante", true);
     }
   }
+  const tableau = await Promise.all([a, b].map(p => p.evaluate(() => ["#dl-av-moi", "#dl-av-lui"].map(s => { const i = document.querySelector(s + " img"); return i ? i.getAttribute("src") : ""; }))));
+  verifier("Duel, scores : un petit portrait à côté de chaque nom", /aviatrice/.test(tableau[0][0]) && /navigateur/.test(tableau[0][1]) && /navigateur/.test(tableau[1][0]) && /aviatrice/.test(tableau[1][1]), tableau);
   const vusA = await a.evaluate(() => window.__vus), vusB = await b.evaluate(() => window.__vus);
   for (const k of Object.keys(vusA)) ecarts.push(Math.abs(vusA[k] - (vusB[k] ?? Infinity)));
   verifier("Duel : chaque question s'affiche en même temps sur les deux appareils (moins de 120 ms d'écart)", ecarts.length === 10 && Math.max(...ecarts) < 120, ecarts);
@@ -182,6 +199,10 @@ try {
   verifier("Duel, fin : titre, score en points et récapitulatif des 10 questions", finA.score === `${attendu.a} à ${attendu.b}` && finB.score === `${attendu.b} à ${attendu.a}` && finA.lignes === 10
     && finA.titre === titres[0] && finB.titre === titres[1], { finA, finB, attendu });
   verifier("Duel, fin : seul l'hôte lance la revanche", finA.hote && !finB.hote, { finA, finB });
+  const finPortraits = await Promise.all([a, b].map(p => p.evaluate(() => [...document.querySelectorAll("#dl-fin-portraits img")].map(i => i.getAttribute("src")))));
+  const vainqueurs = attendu.a > attendu.b ? ["aviatrice"] : attendu.a < attendu.b ? ["navigateur"] : ["aviatrice", "navigateur"];
+  verifier("Duel, fin : le portrait du vainqueur en grand (les deux en cas d'égalité)", finPortraits.every((l, k) => l.length === vainqueurs.length
+    && (k === 0 ? vainqueurs : vainqueurs.slice().reverse()).every((v, n) => l[n].includes(v))), { finPortraits, vainqueurs });
   verifier("Duel : pas de débordement horizontal", !(await a.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
 
   // Revanche : nouvelle partie, score remis à zéro ; l'invité recharge la page en pleine partie et reprend sa place.
@@ -195,6 +216,11 @@ try {
   await toucher(b, p2.q[0].b);
   await verdict(a, 0);
   verifier("Duel : après un rechargement, l'invité reprend la partie et marque", (await lireBase(`duels/${code}/res/${p2.id}-0`)).b > 0);
+  // Un portrait inconnu écrit dans la base (que tout joueur peut écrire) devient une boussole, jamais une autre image ou du code.
+  await fetch(`${BASE_EMU}/duels/${code}/joueurs/b/av.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: JSON.stringify('"><img src=x onerror="window.__pirate=1">') });
+  await a.waitForFunction(() => document.querySelector("#dl-av-lui .mc-sans"), null, { timeout: 5000 }).catch(() => {});
+  const pirate = await a.evaluate(() => ({ boussole: !!document.querySelector("#dl-av-lui .mc-sans"), img: !!document.querySelector("#dl-av-lui img"), pirate: !!window.__pirate }));
+  verifier("Duel : un portrait inconnu de l'adversaire s'affiche en boussole", pirate.boussole && !pirate.img && !pirate.pirate, pirate);
   // L'invité perd le réseau (téléphone en veille) : hors ligne chez l'hôte après 12 s sans signe, puis de retour.
   await B.ctx.setOffline(true);
   await a.waitForFunction(() => /Bruno est hors ligne/.test(document.querySelector("#dl-reseau").textContent), null, { timeout: 20000 });
