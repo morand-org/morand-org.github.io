@@ -119,7 +119,8 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 
 @media (max-width: 560px) {
   .cp-choix { grid-template-columns: 1fr; }
-  .cp-passer { width: 100%; }
+  #cp-form { flex-direction: row; }
+  #cp-form .cp-passer { width: auto; flex: none; }
   .cp-illus .cp-truc-img { max-height: 24vh; }
   .cp-fiche { grid-template-columns: 1fr; }
   .cp-fiche div:nth-child(odd) { border-right: 0; }
