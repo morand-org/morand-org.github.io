@@ -28,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/capitales/duel/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/capitales/duel/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -1270,6 +1270,89 @@ async function contraception(nav) {
   await ctx.close();
 }
 
+/* Bilan périodique : règles de outils/bilan/data.py (donnees.js); trois listes (à faire, à prévoir, non recommandé), note à copier au
+   dossier, source sur chaque ligne. Les cases propres à l'autre sexe sont masquées et ignorées. */
+const donneesBIL = () => JSON.parse(lire("bilan/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.BILAN = /, "").replace(/;\s*$/, ""));
+async function bilan(nav) {
+  const D = donneesBIL();
+  const { ctx, p, erreurs } = await ouvrir(nav, "/bilan/", { largeur: 390 });
+  const etat = () => p.evaluate(() => {
+    const liste = c => [...document.querySelectorAll(".bloc." + c + " .ti")].map(x => x.textContent);
+    return { faire: liste("faire"), non: liste("non"),
+      prevoir: [...document.querySelectorAll(".bloc.prevoir summary")].map(s => s.querySelector(".quand").textContent + " " + s.querySelector(".ti").textContent),
+      groupes: [...document.querySelectorAll(".bloc.faire .st-g")].map(h => h.textContent),
+      vide: (document.querySelector("#sortie .vide") || {}).textContent || "", note: (document.getElementById("note-texte") || {}).value || "",
+      sources: [...document.querySelectorAll(".item")].every(li => li.querySelectorAll(".src a[href^='https://']").length > 0),
+      deborde: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  const profil = async (age, sexe, ids = [], precisions = {}) => {
+    await p.click("button[type=reset]"); await p.waitForTimeout(50);
+    if (age != null) await p.fill("#age", String(age));
+    if (sexe) await p.check(`input[name="sexe"][value="${sexe}"]`);
+    for (const id of ids) await p.check(`input[name="c"][value="${id}"]`);
+    for (const [nom, v] of Object.entries(precisions)) {
+      if (nom === "ccr_age") await p.fill('input[name="ccr_age"]', String(v));
+      else await p.check(`input[name="${nom}"][value="${v}"]`);
+    }
+    await p.waitForTimeout(150); return etat();
+  };
+  const a = (e, t) => e.faire.includes(t), n = (e, t) => e.non.includes(t), pv = (e, t) => e.prevoir.includes(t);
+  let e = await etat();
+  verifier("Bilan : au départ, l'outil demande l'âge et le sexe", /âge et le sexe/.test(e.vide) && !e.faire.length, e.vide);
+  e = await profil(16, "F");
+  verifier("Bilan : moins de 18 ans → hors du cadre", /18 ans et plus/.test(e.vide), e.vide);
+  e = await profil(56, "F");
+  verifier("Bilan, femme de 56 ans : mammographie (PQDCS), RSOSi, test VPH, rappel dT et zona",
+    a(e, "Mammographie aux 2 ans (PQDCS)") && a(e, "RSOSi aux 2 ans") && a(e, "Test VPH aux 5 ans") && a(e, "Rappel dT unique à 50 ans (s'il n'a pas été reçu)") && a(e, "Zona : Shingrix, 2 doses"), e.faire);
+  verifier("Bilan, femme de 56 ans : FRAX à 65 ans à prévoir; ostéodensitométrie et TSH de dépistage non recommandées; ni AAA ni APS",
+    pv(e, "À 65 ans Risque de fracture (FRAX)") && n(e, "Ostéodensitométrie ou FRAX de dépistage à cet âge") && n(e, "TSH de dépistage chez l'adulte asymptomatique")
+    && !e.faire.some(t => /Échographie abdominale|APS/.test(t)), e);
+  verifier("Bilan : chaque ligne a au moins une source (lien https), sans défilement horizontal à 390 px", e.sources && !e.deborde, e);
+  e = await profil(72, "H", ["tabac_20"]);
+  verifier("Bilan, homme de 72 ans ayant fumé 20 ans : TDM du poumon, échographie de l'aorte, Pneu-C-21, zona; APS non recommandé; VRS à 75 ans",
+    a(e, "Tomodensitométrie à faible dose, chaque année") && a(e, "Échographie abdominale, une seule fois") && a(e, "Pneumocoque : Pneu-C-21, 1 dose")
+    && a(e, "Zona : Shingrix, 2 doses") && n(e, "APS pour dépister le cancer de la prostate") && pv(e, "À 75 ans VRS : 1 dose (gratuit)"), e);
+  e = await profil(36, "F", ["fam_ccr"], { ccr_niv: "modere" });
+  verifier("Bilan, CCR familial modéré à 36 ans, plus jeune cas non précisé : coloscopie à prévoir à 40 ans",
+    pv(e, "À 40 ans Coloscopie aux 5 ans (antécédent familial modéré)") && !a(e, "Coloscopie aux 5 ans"), e.prevoir);
+  e = await profil(36, "F", ["fam_ccr"], { ccr_niv: "modere", ccr_age: 44 });
+  verifier("Bilan, CCR familial modéré, plus jeune cas à 44 ans : coloscopie dès 34 ans, donc maintenant", a(e, "Coloscopie aux 5 ans"), e.faire);
+  e = await profil(36, "F", ["fam_ccr"]);
+  verifier("Bilan, CCR familial sans précision : l'outil demande de préciser", a(e, "Préciser l'antécédent familial de cancer colorectal"), e.faire);
+  e = await profil(58, "H", ["db2", "hta"], { db_metf: "metformine" });
+  verifier("Bilan, diabète et hypertension : suivi par maladie (HbA1c, RAC, rétine, B12); pas de FINDRISC ni de pression de dépistage; Pneu-C-21 dès 50 ans, sans rappel à 65 ans",
+    e.groupes.join("|") === "Dépistage|Vaccins (PIQ)|Suivi : diabète de type 2|Suivi : hypertension artérielle" && a(e, "HbA1c")
+    && a(e, "DFGe et RAC (rapport albumine/créatinine urinaire)") && a(e, "Examen de la rétine") && a(e, "Vitamine B12")
+    && !a(e, "Dépistage du diabète de type 2 (FINDRISC)") && !a(e, "Mesurer la pression artérielle") && a(e, "Pneumocoque : Pneu-C-21, 1 dose")
+    && !e.prevoir.some(t => /Pneumocoque/.test(t)), e);
+  e = await profil(30, "F", ["hysterectomie"]);
+  verifier("Bilan, hystérectomie totale : pas de dépistage du col, signalé comme non recommandé",
+    !e.faire.some(t => /VPH aux 5 ans|Pap/.test(t)) && n(e, "Dépistage du col après une hystérectomie totale pour une cause bénigne"), e);
+  e = await profil(24, "H", ["harsah"]);
+  await p.check('input[name="sexe"][value="F"]'); await p.waitForTimeout(150);
+  const cache = await p.evaluate(() => document.querySelector('input[value="harsah"]').closest(".crit").hidden);
+  e = await etat();
+  verifier("Bilan : une case propre à l'autre sexe (HARSAH chez une femme) est masquée et ignorée", cache && !/HARSAH/.test(e.note), { cache, note: e.note.slice(0, 200) });
+  e = await profil(56, "F", ["db2"]);
+  verifier("Bilan : la note au dossier reprend le profil et les listes", /^Bilan périodique : femme de 56 ans\nProfil : diabète de type 2/.test(e.note)
+    && /\nÀ faire ou à offrir \(si non à jour\)\nDépistage\n- /.test(e.note) && /\nSuivi : diabète de type 2\n- HbA1c/.test(e.note) && /\nÀ prévoir\n- À 65 ans/.test(e.note)
+    && !/\nNon recommandé\n/.test(e.note), e.note);
+  await p.click(".note-dossier > summary"); await p.check("#note-non"); await p.waitForTimeout(100);
+  e = await etat();
+  verifier("Bilan : l'option ajoute les éléments non recommandés à la note", /\nNon recommandé\n- /.test(e.note), e.note.slice(-400));
+  await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+  await p.click("#copier"); await p.waitForTimeout(200);
+  const copie = await p.evaluate(() => navigator.clipboard.readText());
+  verifier("Bilan : « Copier la note » copie la note dans le presse-papiers", copie === e.note && /copiée/.test(await p.locator("#copier").textContent()), copie.slice(0, 80));
+  verifier("Bilan, données : chaque source a un lien https et chaque règle cite au moins une source connue",
+    Object.values(D.sources).every(s => /^https:\/\//.test(s[1])) && D.regles.every(r => r.src.length && r.src.every(k => D.sources[k])));
+  const hub = lire("guides/aide-decision/index.html");
+  verifier("Bilan : carte dans l'aide à la décision, avec l'outil et le guide PDF",
+    hub.includes('href="/bilan/"') && hub.includes('href="/bilan/guide-bilan-2026.pdf"') && fs.existsSync(path.join(RACINE, "bilan/guide-bilan-2026.pdf")));
+  verifier("Bilan, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
 /* Migraine (outil de l'INESSS) : plan de traitement. Crise : AINS, acétaminophène, triptans et naproxène-sumatriptan classés selon les cotes
    (gépants seulement après l'échec de 2 triptans ou si tous les triptans sont écartés); prophylaxie de 1re ligne parmi les molécules favorables
    au type de migraine coché; 2e ligne après l'échec de 2 classes; produits de santé naturels à part; plan suggéré et interactions. */
@@ -1911,7 +1994,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
