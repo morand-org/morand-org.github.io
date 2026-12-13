@@ -176,6 +176,7 @@ def page():
 <link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<script src="/morand/info.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#profil">Aller aux caractéristiques du patient</a>
@@ -186,9 +187,7 @@ def page():
 <div class="intro">
 <p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
 <h1>Traiter un trouble <em>anxieux</em></h1>
-<p class="chapeau">Sans dépression majeure. Cochez le trouble, puis ce qui décrit le patient : le classement se refait à chaque case,
-selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Teboul M.D. Dépression majeure :
-<a href="/antidepresseurs/choix/">choisir un antidépresseur</a>.</p>
+<div class="chapeau"><span>Sans dépression majeure. Cochez le trouble, puis ce qui décrit le patient.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Seules les molécules favorables à chaque trouble coché (section I) entrent dans le top 5. Le classement se refait à chaque case, selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Teboul M.D. {n} caractéristiques en {ng} sections, et les essais antérieurs au besoin.</p><p>Dépression majeure : <a href="/antidepresseurs/choix/">choisir un antidépresseur</a>.</p></div></details></div>
 <p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
 <p class="liens-haut"><a href="/anxiete/">Tableau 2026</a><a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a></p>
 </div>
@@ -198,12 +197,9 @@ selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Tebou
 <h2 id="titre-profil">Le patient</h2>
 <button type="reset" class="effacer">Tout décocher</button>
 </div>
-<p class="consigne">Cochez d'abord le trouble anxieux (section I) : seules les molécules favorables à chaque trouble coché entrent dans
-le top 5. Puis tout ce qui s'applique : {n} caractéristiques en {ng} sections, et les essais antérieurs au besoin.</p>
 {formulaire()}
 <fieldset class="grp essais" id="essais"><legend><span class="no">{ROMAINS[ng]}.</span><span class="t">Essais antérieurs</span><span class="nb">facultatif</span></legend>
-<p class="aide">Pour chaque médicament déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
-Le classement en tient compte (voir la méthode au bas de la page).</p>
+<p class="aide">Molécule, issue et effets indésirables de chaque essai : le classement en tient compte.</p>
 <div id="liste-essais"></div>
 <button type="button" id="ajouter-essai" class="ajouter">+ Ajouter un essai antérieur</button>
 </fieldset>
@@ -222,7 +218,10 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
 <footer class="pied">
 <details class="methode">
-<summary><h2>Méthode</h2></summary>
+<summary><h2>Méthode et limites</h2></summary>
+<p>La psychothérapie (TCC; psychothérapie axée sur le trauma dans le TSPT; exposition avec prévention de la réponse dans le TOC) est un
+traitement de 1re intention. Le classement reflète le profil du patient (trouble, effets indésirables, comorbidités, interactions);
+les réponses antérieures, les préférences du patient et le jugement clinique priment.</p>
 <p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
 ou +3 pour un avantage majeur (1re intention qui traite aussi la comorbidité, avec une indication canadienne); <b>O</b> +1; case vide
 0; <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans contre-indication.
@@ -255,10 +254,6 @@ classes and compounds. Eur Psychiatry 2024;67(1):e20 · Yatham LN, Kennedy SH, P
 guidelines for the management of patients with bipolar disorder. Bipolar Disord 2018;20(2):97-170 · Autres références : voir le
 tableau.</p>
 </details>
-<p>La psychothérapie (TCC; psychothérapie axée sur le trauma dans le TSPT; exposition avec prévention de la réponse dans le TOC) est un
-traitement de 1re intention. Le classement reflète le profil du patient (trouble, effets indésirables, comorbidités, interactions);
-les réponses antérieures, les préférences du patient et le jugement clinique priment. Les cases cochées ne sont ni conservées ni
-transmises.</p>
 <p class="liens"><a href="/anxiete/">Tableau 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a> ·
 <a href="/antidepresseurs/choix/">Choisir un antidépresseur</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;

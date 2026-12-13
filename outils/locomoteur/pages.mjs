@@ -82,7 +82,7 @@ ${zones}
       <text class="lo-atlas-cote" x="190" y="840">D</text><text class="lo-atlas-cote" x="585" y="840">G</text><text class="lo-atlas-cote" x="690" y="840">G</text><text class="lo-atlas-cote" x="1065" y="840">D</text>
       <text class="lo-atlas-vue" x="120" y="60">Face</text><text class="lo-atlas-vue" x="1150" y="60">Dos</text>
     </svg>
-    <figcaption>La consultation s'ouvre avec cette plainte et son côté ; vous pourrez en ajouter d'autres. Rien n'est transmis : les réponses restent dans la page.</figcaption>
+    <figcaption>Rien n'est transmis : les réponses restent dans la page.</figcaption>
   </figure>
   <!-- /depart -->`;
 if (!hub.includes("<!-- depart -->")) throw new Error("Accueil : marqueurs <!-- depart --> absents");

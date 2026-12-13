@@ -47,8 +47,8 @@ def formulaire():
          '<label class="opt"><input type="radio" name="sexe" value="F"><span>Femme</span></label>'
          '<label class="opt"><input type="radio" name="sexe" value="H"><span>Homme</span></label></div>',
          '</div>',
-         '<p class="aide-sexe">Sexe assigné à la naissance. Personne trans ou non binaire : retenir les organes présents (seins, col, '
-         'prostate) pour les dépistages.</p>',
+         '<div class="aide-sexe">Sexe assigné à la naissance. '
+         '<details class="info"><summary aria-label="Personne trans ou non binaire">i</summary><div><span>Personne trans ou non binaire : retenir les organes présents (seins, col, prostate) pour les dépistages.</span></div></details></div>',
          '</fieldset>']
     for no, titre, items in data.PROFIL:
         h.append('<fieldset class="grp"><legend><span class="no">%s.</span><span class="t">%s</span>'
@@ -81,6 +81,7 @@ PAGE = """<!doctype html>
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
 <link rel="stylesheet" href="/bilan/bilan.css">
+<script src="/morand/info.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#profil">Aller au profil du patient</a>
@@ -91,9 +92,7 @@ PAGE = """<!doctype html>
 <div class="intro">
 <p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
 <h1>Le <em>bilan périodique</em> de l'adulte</h1>
-<p class="chapeau">Entrez l'âge et le sexe, puis cochez les antécédents familiaux, les habitudes et les maladies chroniques : l'outil liste
-les dépistages, les vaccins du PIQ et le suivi à faire aujourd'hui, à prévoir et à éviter, avec la source de chaque ligne. Fondé sur
-les fiches du Guide des bonnes pratiques en prévention clinique du MSSS, le PIQ et les lignes directrices canadiennes.</p>
+<div class="chapeau"><span>Entrez l'âge et le sexe, puis cochez ce qui s'applique : dépistages, vaccins et suivi.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>L'outil liste les dépistages, les vaccins du PIQ et le suivi à faire aujourd'hui, à prévoir et à éviter, avec la source de chaque ligne, d'après les fiches du Guide des bonnes pratiques en prévention clinique du MSSS, le PIQ et les lignes directrices canadiennes.</p><p>L'âge et le sexe suffisent pour un premier bilan; cochez ensuite les antécédents familiaux, les habitudes et les maladies chroniques ({nb} caractéristiques en 4 sections). Certaines demandent une précision, qui change le test ou l'âge de début.</p></div></details></div>
 <p class="signature">Philippe Teboul M.D. · {maj} · rien n'est transmis ni conservé</p>
 <p class="liens-haut"><a href="{pdf}" type="application/pdf">Guide détaillé (PDF)</a><a href="{gbppc}" rel="noopener">Fiches du MSSS (GBPPC)</a></p>
 </div>
@@ -103,8 +102,6 @@ les fiches du Guide des bonnes pratiques en prévention clinique du MSSS, le PIQ
 <h2 id="titre-profil">Le patient</h2>
 <button type="reset" class="effacer">Tout effacer</button>
 </div>
-<p class="consigne">L'âge et le sexe suffisent pour un premier bilan. Cochez ensuite ce qui s'applique ({nb} caractéristiques en
-4 sections); certaines demandent une précision, qui change le test ou l'âge de début.</p>
 {form}
 </form>
 <section id="resultats" class="resultats" aria-labelledby="titre-res">
@@ -121,7 +118,8 @@ les fiches du Guide des bonnes pratiques en prévention clinique du MSSS, le PIQ
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le bilan ↓</span></a>
 <footer class="pied">
 <details class="methode">
-<summary><h2>Méthode</h2></summary>
+<summary><h2>Méthode et limites</h2></summary>
+<p>Le bilan reflète le profil entré; la date des derniers tests, les préférences de la personne et le jugement clinique priment.</p>
 <p><b>Sources.</b> Le Guide d'exercice du Collège des médecins sur l'examen médical périodique de l'adulte date de 2014. La référence
 québécoise à jour est le <b>Guide des bonnes pratiques en prévention clinique</b> du MSSS (fiches mises à jour de 2023 à 2026, avec
 l'INESSS et l'INSPQ) : il fixe les populations cibles, les âges et les intervalles des dépistages. La vaccination suit le <b>Protocole
@@ -140,8 +138,6 @@ dépistages propres au travail ou aux voyages. Les antécédents personnels de c
 spécialité : l'outil le signale sans le détailler.</p>
 <p class="sources">Toutes les références, avec leur date de mise à jour : voir le guide détaillé (PDF).</p>
 </details>
-<p>Le bilan reflète le profil entré; la date des derniers tests, les préférences de la personne et le jugement clinique priment. Les
-données entrées ne sont ni conservées ni transmises.</p>
 <p class="liens"><a href="{pdf}" type="application/pdf">Guide détaillé (PDF)</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni les fiches du
 MSSS, ni le PIQ en vigueur.</p>

@@ -193,6 +193,14 @@ Firebase (Realtime Database → Règles).
 transmis. Dans CRDS Morand, les favoris et les recherches récentes restent dans le stockage de l'appareil
 (`morand.crds.favoris`, `morand.crds.recents`).
 
+## Textes courts et « i »
+
+Les descriptions restent courtes ; le détail se replie derrière un « i » : `<details class="info"><summary
+aria-label="…">i</summary><div><p>…</p></div></details>`. Styles : `crds/crds.css` (pages au style CRDS, MSK et
+Géographie), `antidepresseurs/choix/choix.css` (outils d'aide à la décision, `details.info` seulement : `p.info` y sert
+aux fiches), `guides/aide-decision/aide-decision.css`. `morand/info.js` (facultatif) garde un seul « i » ouvert et le
+referme par un toucher ailleurs ou par Échap.
+
 ## Tests
 
 ```

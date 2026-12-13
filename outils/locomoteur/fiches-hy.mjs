@@ -199,7 +199,7 @@ ${fiches.filter(f => f.serie === s.nom).map(carte).join("\n")}
   <section class="cr-intro hy-intro">
     <h1>${esc(R.nom)}</h1>
     <p class="cr-devise">Fiches résumées des pathologies</p>
-    <p class="cr-lead">${fiches.length} fiches d'une page : épidémiologie, présentation, examen, physiopathologie, différentiel, investigations, traitement et pronostic, avec leurs références.</p>
+    <p class="cr-lead">${fiches.length} fiches d'une page, de la présentation au pronostic, avec leurs références.</p>
     <p class="hy-actions"><a class="lo-bouton" href="/locomoteur/${region}/">Ouvrir le calcul pour ${esc(R.calcul)}</a></p>
   </section>
 ${listes}
@@ -218,7 +218,7 @@ ecrire("locomoteur/fiches/index.html", tete("Fiches résumées des pathologies",
   <section class="cr-intro hy-intro">
     <h1>Fiches résumées</h1>
     <p class="cr-devise">Des pathologies, par région</p>
-    <p class="cr-lead">${total} fiches d'une page : épidémiologie, présentation, examen, physiopathologie, différentiel, investigations, traitement et pronostic, avec leurs références.</p>
+    <p class="cr-lead">${total} fiches d'une page, de la présentation au pronostic, avec leurs références.</p>
   </section>
   <ol class="lo-regions cr-specs hy-regions">
 ${resume.map(r => `    <li><a class="cr-spec lo-hy-region" href="/locomoteur/${r.region}/fiches/"><span class="cr-spec-nom">${esc(r.nom)}</span><span class="cr-spec-sous">${r.n} fiches</span></a></li>`).join("\n")}

@@ -295,7 +295,7 @@ main { flex: 1 0 auto; }
 .info > summary:hover, .info[open] > summary { background: var(--or); color: var(--carte); }
 .info > summary:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
 .info > div { position: absolute; z-index: 30; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(340px, calc(100vw - 32px)); box-sizing: border-box;
-  padding: 12px 14px; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  padding: 12px 14px; border: 1px solid var(--or); border-radius: 12px; background: var(--carte); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
   font: 400 0.86rem/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--encre-2); white-space: normal; }
 .info > div p { margin: 0; }
 .info > div p + p { margin-top: 8px; }

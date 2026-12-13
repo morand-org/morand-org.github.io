@@ -73,7 +73,7 @@ fs.writeFileSync(path.join(dossier, "index.html"), tete + `  <nav class="hy-fil"
   <section class="cr-intro hy-intro">
     <h1>Infiltrations</h1>
     <p class="cr-devise">Fiches pour le médecin</p>
-    <p class="cr-lead">${FICHES.length - 1} infiltrations sous repère anatomique, une page chacune : indications et niveau de preuve (A à C), protocole (produit, dose, aiguille, fréquence), repères anatomiques et technique, précautions et suivi. Commencez par la vue d'ensemble.</p>
+    <p class="cr-lead">${FICHES.length - 1} infiltrations sous repère anatomique, une page chacune. Commencez par la vue d'ensemble.</p>
   </section>
 ${groupes.map(([r, l]) => `  <h2 class="lo-regions-titre hy-serie">${esc(NOMS[r])}</h2>
   <ol class="hy-patients">
