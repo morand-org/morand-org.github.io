@@ -135,7 +135,7 @@ node tests/duel.test.mjs
 
 ## Comptes des Capitales (facultatifs)
 
-`/capitales/compte/` et `/capitales/classement/` : connexion Google facultative, pseudo et portrait (14 portraits,
+`/capitales/compte/` et `/capitales/classement/` : connexion Google facultative, pseudo et portrait (15 portraits,
 `capitales/compte/avatars/`), progrès gardé d'un appareil à l'autre et classement public (contre-la-montre et séries
 avec tous les pays, duels). Toujours sans script de Google : la connexion passe par la page de Google (OpenID Connect,
 portée `openid` seulement : ni nom ni courriel), puis par l'API REST de Firebase Authentication ; les données vont

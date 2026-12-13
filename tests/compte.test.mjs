@@ -173,7 +173,7 @@ try {
   verifier("Accueil : bouton « Se connecter » et lien Classement", await a.isVisible(".mc-lien-classement") && /facultatif/.test(await a.textContent("[data-compte-pastille]")));
   await connecter(a, "alice");
   await a.waitForSelector("#mc-profil:not([hidden])");
-  verifier("Première connexion : on arrive au choix du pseudo et du portrait (14 portraits)", await a.locator(".mc-portrait").count() === 14);
+  verifier("Première connexion : on arrive au choix du pseudo et du portrait (15 portraits)", await a.locator(".mc-portrait").count() === 15);
   await a.fill("#mc-pseudo", "Alice"); await a.click("#mc-enregistrer");
   await a.waitForFunction(() => /portrait/.test(document.querySelector("#mc-message").textContent));
   verifier("Profil : un portrait est obligatoire", true);
