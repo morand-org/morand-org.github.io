@@ -157,7 +157,7 @@ def references():
 
 def page():
     titre = "Individualiser le traitement de la migraine (2026)"
-    feuilles = "\n".join(f'<div class="defile"><div class="feuille f-{t["id"]}">\n{table(t)}\n</div></div>' for t in TABLES)
+    feuilles = "\n".join(f'<div class="defile" tabindex="0" role="region" aria-label="{e(t["titre"].capitalize())}"><div class="feuille f-{t["id"]}">\n{table(t)}\n</div></div>' for t in TABLES)
     return f"""<!doctype html>
 <html lang="fr-CA">
 <head>
@@ -227,6 +227,7 @@ html, body {{ margin: 0; background: #fff; color: #000; }}
 body {{ font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }}
 .cadre {{ padding: 16px; }}
 .defile {{ overflow-x: auto; }}
+.defile:focus-visible {{ outline: 2px solid currentColor; outline-offset: 4px; }}
 .defile + .defile {{ margin-top: 22px; }}
 .feuille {{ margin: 0 auto; }}
 .bas {{ width: {LARGEUR}px; margin: 0 auto; }}

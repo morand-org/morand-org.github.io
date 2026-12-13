@@ -49,8 +49,6 @@
 @font-face { font-family: "Cormorant Garamond"; src: url("/morand/cormorant.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Cormorant Garamond"; src: url("/morand/cormorant-italique.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
 .dl-page { --atlas: "Cormorant Garamond", var(--serif); --cire: #9e2b25; --sable: #c9935b; }
-/* Sur le fond sable (--beige), l'or du site (#8a6b2a, 4,3:1) est un peu pâle pour les petits textes : 4,9:1. */
-@media not (prefers-color-scheme: dark) { .dl-page { --or-texte: #7f6125; } }
 .dl-en-jeu .cr-tete, .dl-en-jeu .ml-fil, .dl-en-jeu .cr-sources, .dl-en-jeu .cr-pied { display: none; }
 .dl-en-jeu .dl-page { padding-top: 0; padding-bottom: 10px; }
 .dl-en-jeu .dl-partie, .dl-en-jeu .dl-fin { margin-top: 10px; }

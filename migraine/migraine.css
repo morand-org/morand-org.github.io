@@ -5,6 +5,7 @@ html, body { margin: 0; background: #fff; color: #000; }
 body { font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }
 .cadre { padding: 16px; }
 .defile { overflow-x: auto; }
+.defile:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .defile + .defile { margin-top: 22px; }
 .feuille { margin: 0 auto; }
 .bas { width: 2016px; margin: 0 auto; }
