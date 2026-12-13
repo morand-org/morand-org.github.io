@@ -88,7 +88,8 @@
 .dl-gain-lui { right: 38%; color: var(--or-texte); }
 .dl-gain.dl-monte { animation: dl-monte 1.3s 0.5s both; }
 
-/* Points en jeu : 10 crans dorés qui s'éteignent un par seconde (10 points en moins d'une seconde, puis un de moins par seconde). */
+/* Points en jeu : 10 crans dorés qui s'éteignent un par demi-seconde (5 s par question : 10 points de vitesse en moins d'une
+   demi-seconde, puis un de moins par demi-seconde). */
 .dl-mise { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
 .dl-crans { flex: 1; display: flex; gap: 3px; }
 .dl-crans i { flex: 1; height: 8px; border-radius: 2px; background: var(--filet); transition: background-color 0.35s; }

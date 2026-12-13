@@ -107,8 +107,8 @@ Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil
 `/capitales/duel/` : deux appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
 capitales), en choix multiples, sur 10, 20 ou 30 questions. Un appareil crée la partie et reçoit un code de 4 lettres
 (lien `/capitales/duel/#CODE`) ; l'autre le rejoint. Chaque question s'affiche au même moment sur les deux, un seul
-essai par joueur, et chacun marque selon sa vitesse : une bonne réponse vaut 10 points, plus 1 point par seconde
-restante au compteur, soit de 20 à 11 points (une mauvaise, 0). Le temps est mesuré sur chaque
+essai par joueur, et chacun marque selon sa vitesse : 5 secondes par question, et une bonne réponse vaut 10 points,
+plus 1 point par demi-seconde restante au compteur, soit de 20 à 11 points (une mauvaise, 0). Le temps est mesuré sur chaque
 appareil depuis l'affichage (un réseau lent ne désavantage pas). Détails dans l'en-tête de `capitales/duel/duel.js`.
 Identité : un joueur connecté joue sous son pseudo et son portrait (à changer dans Mon compte) ; sans compte, un nom
 amusant et un portrait tirés au hasard, gardés le temps de la visite (« Un autre nom » en tire d'autres).
