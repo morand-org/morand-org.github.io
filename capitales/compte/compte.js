@@ -260,19 +260,47 @@
     const place = `<b>${r.rang === 1 ? "1<sup>er</sup>" : r.rang + "<sup>e</sup>"}</b> sur ${r.total}`;
     el.innerHTML = (score >= r.meilleur ? `${place} au classement · ` : `Votre meilleur (${r.meilleur}) : ${place} au classement · `) + lien;
   }
-  // Fin d'un duel (une seule fois par partie) : +1 victoire si gagné, points marqués ajoutés.
+  /* Fin d'un duel (une seule fois par partie, même après un rechargement) : +1 victoire si gagné, points marqués ajoutés.
+     Le résultat attend sur l'appareil (« morand-compte-duels-attente », par compte) jusqu'à ce que la base l'accepte : elle prend
+     au plus +1 victoire et +300 points par envoi (+600 dans les règles récentes), un envoi toutes les 20 s par classement.
+     Victoire et points partent séparément : des points refusés ne font plus perdre la victoire. Le reste repart 21 s plus tard
+     (page ouverte) ou à la prochaine visite. */
+  const CLE_ATTENTE = "morand-compte-duels-attente", PAS_POINTS = 300, ECART_DUELS = 21000;
   async function duel({ id, victoire, points }) {
     const s = session(); if (!disponible || !s || !s.profil || !id) return;
     const vus = lireJson(CLE_DUELS, []); if (vus.includes(id)) return;
     ecrireJson(CLE_DUELS, vus.concat(id).slice(-40));
-    try {
-      const [v, p] = await Promise.all(["duel-victoires", "duel-points"].map(e => base("GET", `classement/${e}/${s.uid}`)));
-      if (s.banni || !s.profil.avatar) return;
-      const maj = {}, entree = (e, val) => { maj[`classement/${e}/${s.uid}`] = { s: val, p: s.profil.pseudo, a: s.profil.avatar, t: SV }; maj[`joueurs/${s.uid}/scores/${e}`] = val; };
-      if (points > 0) entree("duel-points", (p ? p.s : 0) + Math.min(600, Math.round(points)));
-      if (victoire) entree("duel-victoires", (v ? v.s : 0) + 1);
-      if (Object.keys(maj).length) await base("PATCH", "", maj);
-    } catch (e) { /* le classement des duels attendra la prochaine partie */ }
+    const f = lireJson(CLE_ATTENTE, {}), a = f[s.uid] || { v: 0, p: 0 };
+    a.v = (a.v || 0) + (victoire ? 1 : 0); a.p = (a.p || 0) + Math.max(0, Math.min(600, Math.round(Number(points) || 0)));
+    if (a.v || a.p) { f[s.uid] = a; ecrireJson(CLE_ATTENTE, f); }
+    return envoyerDuels();
+  }
+  let envoiDuels = null, relanceDuels = null, echecsDuels = 0;
+  function envoyerDuels() {
+    if (envoiDuels) return envoiDuels;
+    clearTimeout(relanceDuels);
+    envoiDuels = (async () => {
+      const s = session(); if (!disponible || !s || !s.profil || !s.profil.avatar || s.banni) return;
+      const a = lireJson(CLE_ATTENTE, {})[s.uid]; if (!a || !(a.v > 0 || a.p > 0)) return;
+      let avance = false;
+      for (const [e, pas] of [["duel-victoires", Math.min(1, a.v || 0)], ["duel-points", Math.min(PAS_POINTS, a.p || 0)]]) {
+        if (!(pas > 0)) continue;
+        try {
+          const x = await base("GET", `classement/${e}/${s.uid}`), total = (x ? x.s : 0) + pas;
+          await base("PATCH", "", { [`classement/${e}/${s.uid}`]: { s: total, p: s.profil.pseudo, a: s.profil.avatar, t: SV }, [`joueurs/${s.uid}/scores/${e}`]: total });
+          const f = lireJson(CLE_ATTENTE, {}), b = f[s.uid] || { v: 0, p: 0 };
+          if (e === "duel-victoires") b.v = Math.max(0, (b.v || 0) - pas); else b.p = Math.max(0, (b.p || 0) - pas);
+          if (b.v || b.p) f[s.uid] = b; else delete f[s.uid];
+          ecrireJson(CLE_ATTENTE, f);
+          const n = session(); if (n && n.uid === s.uid && n.profil) { n.profil.scores = { ...(n.profil.scores || {}), [e]: total }; poserSession(n); }
+          avance = true;
+        } catch (err) { /* trop tôt (20 s), règles ou réseau : on réessaiera */ }
+      }
+      echecsDuels = avance ? 0 : echecsDuels + 1;
+      const reste = lireJson(CLE_ATTENTE, {})[s.uid];
+      if (reste && (reste.v > 0 || reste.p > 0) && echecsDuels < 20) relanceDuels = setTimeout(envoyerDuels, ECART_DUELS);
+    })().finally(() => { envoiDuels = null; });
+    return envoiDuels;
   }
   // Admin : retire un joueur de tout le classement et l'empêche d'y revenir.
   async function retirer(uid) {
@@ -334,6 +362,7 @@
     const t = await jeton();
     const r = await fetch(`${IDT}/accounts:delete?key=${encodeURIComponent(CLE_API)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: t }) });
     if (!r.ok) throw new Error(`Vos données sont effacées, mais le compte n'a pas pu être fermé (${r.status}). Réessayez.`);
+    const f = lireJson(CLE_ATTENTE, {}); delete f[s.uid]; ecrireJson(CLE_ATTENTE, f);   // résultats de duel en attente : oubliés
     deconnecter();
   }
 
@@ -356,11 +385,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pastilles); else pastilles();
 
   // À l'ouverture d'une page (connecté, hors page du compte qui s'en charge) : profil à jour et progrès synchronisé.
-  if (disponible && session() && location.pathname !== "/capitales/compte/") chargerProfil().catch(() => {}).then(() => synchroniser(false)).then(rattraper).catch(() => {});
+  if (disponible && session() && location.pathname !== "/capitales/compte/") chargerProfil().catch(() => {}).then(() => synchroniser(false)).then(rattraper).catch(() => {}).then(envoyerDuels);
 
   window.MorandCompte = {
     disponible, session, connecter, retourGoogle, deconnecter, chargerProfil, enregistrerProfil, supprimer, synchroniser,
-    soumettre, finDePartie, duel, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, affiche, decoderJour, DU_JOUR, EPREUVES, QUIZ, PORTRAITS,
+    soumettre, finDePartie, duel, envoyerDuels, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, affiche, decoderJour, DU_JOUR, EPREUVES, QUIZ, PORTRAITS,
     avatar, avatarValide, boutonGoogle, esc, get synchroFaite() { return synchroFaite; }
   };
 })();

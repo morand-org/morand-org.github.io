@@ -311,6 +311,29 @@ try {
   await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-1", victoire: true, points: 87 }));
   const dv = await lireBase("classement/duel-victoires/g-bob"), dp = await lireBase("classement/duel-points/g-bob");
   verifier("Duel : une victoire et 87 points au classement, comptés une seule fois", dv && dv.s === 1 && dp && dp.s === 87, { dv, dp });
+  // Une partie de 30 questions (569 points) : la victoire compte tout de suite ; les points partent par tranches de 300 au plus,
+  // le reste attend sur l'appareil (la base n'accepte qu'un envoi toutes les 20 s) et repart ensuite.
+  const vieillir = async (...e) => { for (const x of e) await proprio("PATCH", `classement/${x}/g-bob`, { t: Date.now() - 30000 }); };
+  const attente = () => b.evaluate(() => JSON.parse(localStorage.getItem("morand-compte-duels-attente") || "{}"));
+  await vieillir("duel-victoires", "duel-points");
+  await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-2", victoire: true, points: 569 }));
+  const d2 = { v: (await lireBase("classement/duel-victoires/g-bob")).s, p: (await lireBase("classement/duel-points/g-bob")).s, miroir: await lireBase("joueurs/g-bob/scores/duel-victoires"), attente: await attente() };
+  await b.evaluate(() => MorandCompte.envoyerDuels());   // moins de 20 s après : refusé, le reste attend toujours
+  d2.tropTot = (await lireBase("classement/duel-points/g-bob")).s;
+  await vieillir("duel-points");
+  await b.evaluate(() => MorandCompte.envoyerDuels());
+  d2.ensuite = { p: (await lireBase("classement/duel-points/g-bob")).s, attente: await attente() };
+  verifier("Duel de 569 points : victoire comptée tout de suite, points par tranches de 300 (387 puis 656), le reste gardé sur l'appareil jusqu'à son envoi",
+    d2.v === 2 && d2.miroir === 2 && d2.p === 387 && d2.attente["g-bob"] && d2.attente["g-bob"].p === 269 && !d2.attente["g-bob"].v && d2.tropTot === 387
+    && d2.ensuite.p === 656 && !d2.ensuite.attente["g-bob"], d2);
+  // Points refusés (envoi trop rapproché) : la victoire passe quand même ; les points suivent plus tard.
+  await vieillir("duel-victoires");
+  await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-3", victoire: true, points: 50 }));
+  const d3 = { v: (await lireBase("classement/duel-victoires/g-bob")).s, p: (await lireBase("classement/duel-points/g-bob")).s, attente: (await attente())["g-bob"] };
+  await vieillir("duel-points"); await b.evaluate(() => MorandCompte.envoyerDuels());
+  d3.ensuite = (await lireBase("classement/duel-points/g-bob")).s;
+  verifier("Duel : des points refusés ne font plus perdre la victoire (envoyés à part, puis plus tard)",
+    d3.v === 3 && d3.p === 656 && d3.attente && d3.attente.p === 50 && d3.ensuite === 706, d3);
 
   // Admin : Bob retire Alice.
   await proprio("PUT", "admins/g-bob", true);

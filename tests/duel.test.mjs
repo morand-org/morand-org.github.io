@@ -223,15 +223,15 @@ try {
   for (const k of Object.keys(vusA)) ecarts.push(Math.abs(vusA[k] - (vusB[k] ?? Infinity)));
   verifier("Duel : chaque question s'affiche en même temps sur les deux appareils (moins de 120 ms d'écart)", ecarts.length === 10 && Math.max(...ecarts) < 120, ecarts);
 
-  // Fin : bilan, revanche (hôte) ; l'invité attend.
+  // Fin : bilan ; les deux joueurs peuvent demander la revanche, seul l'hôte change le quiz.
   await Promise.all([a, b].map(p => p.waitForSelector("#dl-fin:not([hidden])", { timeout: 10000 })));
   await attendre(400); await capture(a, "6-fin");
-  const finA = await a.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, lignes: document.querySelectorAll("#dl-recap li").length, hote: !document.querySelector("#dl-fin-hote").hidden }));
-  const finB = await b.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, hote: !document.querySelector("#dl-fin-hote").hidden }));
+  const finA = await a.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, lignes: document.querySelectorAll("#dl-recap li").length, hote: !document.querySelector("#dl-fin-hote").hidden, reglages: !document.querySelector("#dl-reglages").hidden }));
+  const finB = await b.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, hote: !document.querySelector("#dl-fin-hote").hidden, reglages: !document.querySelector("#dl-reglages").hidden }));
   const titres = attendu.a > attendu.b ? ["Victoire !", "Alice gagne"] : attendu.a < attendu.b ? ["Bruno gagne", "Victoire !"] : ["Égalité !", "Égalité !"];
   verifier("Duel, fin : titre, score en points et récapitulatif des 10 questions", finA.score === `${attendu.a} à ${attendu.b}` && finB.score === `${attendu.b} à ${attendu.a}` && finA.lignes === 10
     && finA.titre === titres[0] && finB.titre === titres[1], { finA, finB, attendu });
-  verifier("Duel, fin : seul l'hôte lance la revanche", finA.hote && !finB.hote, { finA, finB });
+  verifier("Duel, fin : « Revanche » des deux côtés ; « Changer le quiz » pour l'hôte seulement", finA.hote && finB.hote && finA.reglages && !finB.reglages, { finA, finB });
   await Promise.all([a, b].map(p => p.waitForSelector("#dl-top-fin:not([hidden])", { timeout: 10000 })));
   verifier("Duel, fin : les meilleurs duellistes sous le récapitulatif", (await Promise.all([a, b].map(p => p.locator("#dl-top-fin .dl-top-ligne img.mc-avatar").count()))).every(n => n === 4));
   const finPortraits = await Promise.all([a, b].map(p => p.evaluate(() => [...document.querySelectorAll("#dl-fin-portraits img")].map(i => i.getAttribute("src")))));
@@ -240,8 +240,16 @@ try {
     && (k === 0 ? vainqueurs : vainqueurs.slice().reverse()).every((v, n) => l[n].includes(v))), { finPortraits, vainqueurs });
   verifier("Duel : pas de débordement horizontal", !(await a.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
 
-  // Revanche : nouvelle partie, score remis à zéro ; l'invité recharge la page en pleine partie et reprend sa place.
-  await a.click("#dl-revanche");
+  // Revanche : demandée par l'hôte seul, rien ne part ; l'invité la voit et l'accepte, puis elle part des deux côtés.
+  const etatRevanche = p => p.evaluate(() => ({ fin: !document.querySelector("#dl-fin").hidden, bouton: document.querySelector("#dl-revanche").textContent,
+    off: document.querySelector("#dl-revanche").disabled, offerte: document.querySelector("#dl-revanche").classList.contains("dl-revanche-offerte"), texte: document.querySelector("#dl-fin-invite").textContent }));
+  await a.click("#dl-revanche"); await attendre(1500);
+  const rv1 = { a: await etatRevanche(a), b: await etatRevanche(b), id: (await lireBase(`duels/${code}/partie`)).id };
+  verifier("Duel, revanche demandée par l'hôte seul : la partie ne repart pas ; l'hôte attend l'invité, qui voit la demande",
+    rv1.id === partie.id && rv1.a.fin && rv1.b.fin && rv1.a.off && rv1.a.bouton === "Revanche demandée" && rv1.a.texte === "En attente de Bruno…"
+    && !rv1.b.off && rv1.b.offerte && rv1.b.bouton === "Accepter la revanche" && rv1.b.texte === "Alice veut une revanche !", rv1);
+  // Nouvelle partie, score remis à zéro ; l'invité recharge la page en pleine partie et reprend sa place.
+  await b.click("#dl-revanche");
   await visible(a, 0);
   await b.reload();
   await b.waitForSelector("#dl-partie:not([hidden])", { timeout: 10000 });
