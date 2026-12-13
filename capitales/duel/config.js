@@ -7,5 +7,5 @@
    CAPITALES_GOOGLE : Authentication → Méthode de connexion → Google → « ID client Web ».
      Les deux vides : les comptes restent fermés (rien ne s'affiche, les jeux marchent sans compte). */
 window.DUEL_BASE = "https://morand-capitales-default-rtdb.firebaseio.com";
-window.CAPITALES_CLE = "";
-window.CAPITALES_GOOGLE = "";
+window.CAPITALES_CLE = "AIzaSyCVRDl2_RrajxQv2V_HmRXbxQcVswT_XD4";
+window.CAPITALES_GOOGLE = "933492366635-7jhv7egoldajmh3210tiiud3vf12bei7.apps.googleusercontent.com";

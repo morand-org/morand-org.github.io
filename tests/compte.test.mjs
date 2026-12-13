@@ -154,8 +154,9 @@ async function connecter(p, sub) {
 const RECORDS = { "chrono|choix|tous|120": 42, "drapeau|serie|tous|": 17, "chrono|choix|Europe|120": 30, "libre|choix|tous|": 12 };
 
 try {
-  // Comptes fermés (config.js vide) : rien ne s'affiche.
+  // Comptes fermés (clé et ID client vides dans config.js) : rien ne s'affiche.
   const Z = await appareil("fermé");
+  await Z.ctx.route("**/capitales/duel/config.js", r => r.fulfill({ contentType: "text/javascript", body: 'window.DUEL_BASE = ""; window.CAPITALES_CLE = ""; window.CAPITALES_GOOGLE = "";' }));
   await Z.p.goto(SITE + "/capitales/");
   await Z.p.waitForFunction(() => window.MorandCompte);
   verifier("Comptes fermés : pas de barre de compte sur l'accueil", await Z.p.evaluate(() => document.querySelector("[data-compte-zone]").hidden && !MorandCompte.disponible));
