@@ -44,6 +44,7 @@
   </section>
 
   <!-- Accueil : réglages et modes -->
+  <svg class="cp-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="cp-or-plein" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca3"/><stop offset=".45" stop-color="#d2ad62"/><stop offset="1" stop-color="#9c7631"/></linearGradient><linearGradient id="cp-or-sombre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39a4e"/><stop offset="1" stop-color="#7d5a22"/></linearGradient></defs></svg>
   <section class="ml-jeu cp-accueil" id="cp-accueil" aria-labelledby="cp-accueil-titre">
     <h2 class="ml-titre" id="cp-accueil-titre">Choisissez votre partie</h2>
     <div class="cp-reglages">
@@ -62,53 +63,58 @@
     </div>
     <div class="cp-planche">
     <div class="cp-mode cp-mode-large cp-mode-quiz cp-tuile-capitale">
-      <div class="cp-mode-haut"><span class="cp-mode-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 17h16l1.2-9.5-5 3.8L12 5l-4.2 6.3-5-3.8z"/><path d="M5 20.5h14"/></svg></span><p class="cp-mode-tag">Capitales</p><button type="button" class="cp-raz" data-raz="capitale" hidden>Remettre à zéro</button></div>
+      <button type="button" class="cp-raz" data-raz="capitale" hidden>Remettre à zéro</button>
+      <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-plein" d="M9 47h46l3-25-13 9.5L32 14 19 31.5 6 22z"/><path class="cp-e-sombre" d="M9 50h46v7H9z"/><circle class="cp-e-plein" cx="6" cy="20" r="3.6"/><circle class="cp-e-plein" cx="32" cy="11" r="3.8"/><circle class="cp-e-plein" cx="58" cy="20" r="3.6"/><path class="cp-e-clair" d="M28.5 39.5L32 34l3.5 5.5L32 45z"/><circle class="cp-e-clair" cx="18" cy="41" r="2.2"/><circle class="cp-e-clair" cx="46" cy="41" r="2.2"/></svg></span>
+      <p class="cp-mode-tag">Capitales</p>
       <h3 class="cp-mode-titre">Quelle est la capitale ?</h3>
+      <p class="cp-mode-desc">Un pays, quatre capitales : trouvez la bonne.</p>
       <div class="cp-jauge" data-jauge="capitale" aria-hidden="true"><i></i></div>
       <p class="cp-record" data-record="capitale"></p>
       <p class="cp-bilan" data-bilan="capitale" hidden>Capitales : <span></span></p>
       <p class="cp-durees" role="group" aria-label="Quiz des capitales"><button type="button" class="lo-bouton" data-mode="libre">Pratique</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="120">2 min</button><button type="button" class="lo-bouton" data-mode="serie">Série</button></p>
     </div>
     <div class="cp-mode cp-mode-large cp-mode-quiz cp-mode-drapeaux cp-tuile-drapeaux">
-      <div class="cp-mode-haut"><span class="cp-mode-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 21V3.5"/><path d="M5 4.5c3-1.6 5.2 1.6 8 0s5-1.4 6 0v9c-1-1.4-3.2-1.6-6 0s-5 1.6-8 0"/></svg></span><p class="cp-mode-tag">Drapeaux</p><button type="button" class="cp-raz" data-raz="drapeau" hidden>Remettre à zéro</button></div>
+      <button type="button" class="cp-raz" data-raz="drapeau" hidden>Remettre à zéro</button>
+      <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-sombre" d="M13 8h4.5v52H13z"/><circle class="cp-e-plein" cx="15.2" cy="7" r="3.6"/><path class="cp-e-plein" d="M17.5 11c8-4.5 14.5 4.5 23 0s13-3.5 17 0v26c-4-3.5-8.5-4.5-17 0s-15 4.5-23 0z"/><path class="cp-e-clair" d="M17.5 11c8-4.5 14.5 4.5 23 0v9c-8.5 4.5-15-4.5-23 0z" opacity=".45"/></svg></span>
+      <p class="cp-mode-tag">Drapeaux</p>
       <h3 class="cp-mode-titre">Quel est ce pays ?</h3>
+      <p class="cp-mode-desc">Un drapeau, quatre pays aux drapeaux semblables.</p>
       <div class="cp-jauge" data-jauge="drapeau" aria-hidden="true"><i></i></div>
       <p class="cp-record" data-record="drapeau"></p>
       <p class="cp-bilan" data-bilan="drapeau" hidden>Drapeaux : <span></span></p>
       <p class="cp-durees" role="group" aria-label="Quiz des drapeaux"><button type="button" class="lo-bouton" data-mode="libre" data-sujet="drapeau">Pratique</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="120" data-sujet="drapeau">2 min</button><button type="button" class="lo-bouton" data-mode="serie" data-sujet="drapeau">Série</button></p>
     </div>
     <div class="cp-mode cp-mode-large cp-mode-quiz cp-mode-drapcap cp-tuile-drapcap">
-      <div class="cp-mode-haut"><span class="cp-mode-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 21V3.5"/><path d="M5 4.5c3-1.6 5.2 1.6 8 0s5-1.4 6 0v9c-1-1.4-3.2-1.6-6 0s-5 1.6-8 0"/><path d="M9.6 11h5l.5-3.4-1.8 1.3L12 6.8l-1.3 2.1-1.8-1.3z"/></svg></span><p class="cp-mode-tag">Drapeaux et capitales</p><button type="button" class="cp-raz" data-raz="drapcap" hidden>Remettre à zéro</button></div>
+      <button type="button" class="cp-raz" data-raz="drapcap" hidden>Remettre à zéro</button>
+      <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-sombre" d="M13 8h4.5v52H13z"/><circle class="cp-e-plein" cx="15.2" cy="7" r="3.6"/><path class="cp-e-plein" d="M17.5 11c8-4.5 14.5 4.5 23 0s13-3.5 17 0v26c-4-3.5-8.5-4.5-17 0s-15 4.5-23 0z"/><path class="cp-e-clair" d="M28 30h17l1.6-10.5-5.3 3.8L36.5 16l-4.8 7.3-5.3-3.8z"/><path class="cp-e-clair" d="M28 32h17v3H28z"/></svg></span>
+      <p class="cp-mode-tag">Drapeaux et capitales</p>
       <h3 class="cp-mode-titre">Quelle capitale pour ce drapeau ?</h3>
+      <p class="cp-mode-desc">Le drapeau seul : nommez sa capitale.</p>
       <div class="cp-jauge" data-jauge="drapcap" aria-hidden="true"><i></i></div>
       <p class="cp-record" data-record="drapcap"></p>
       <p class="cp-bilan" data-bilan="drapcap" hidden>Drapeaux et capitales : <span></span></p>
       <p class="cp-durees" role="group" aria-label="Quiz des capitales d'après le drapeau"><button type="button" class="lo-bouton" data-mode="libre" data-sujet="drapcap">Pratique</button><button type="button" class="lo-bouton" data-mode="chrono" data-duree="120" data-sujet="drapcap">2 min</button><button type="button" class="lo-bouton" data-mode="serie" data-sujet="drapcap">Série</button></p>
     </div>
     <div class="cp-mode cp-mode-large cp-mode-carte cp-tuile-epingle">
-      <div class="cp-mode-haut"><span class="cp-mode-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.5s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.2-6.5 11.2z"/><circle cx="12" cy="10.2" r="2.4"/></svg></span><p class="cp-mode-tag">Carte · bêta</p></div>
+      <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><ellipse class="cp-e-sombre" cx="32" cy="58" rx="12" ry="3" opacity=".45"/><path class="cp-e-plein" fill-rule="evenodd" d="M32 4C20.4 4 11 13.2 11 24.6 11 40 32 58 32 58s21-18 21-33.4C53 13.2 43.6 4 32 4zm0 29a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17z"/><path class="cp-e-clair" d="M20 15c2.5-4 7-6.5 12-6.5" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".6"/></svg></span>
+      <p class="cp-mode-tag">Carte · bêta</p>
       <h3 class="cp-mode-titre">Épingle sur la carte</h3>
       <p class="cp-mode-desc">Épinglez la capitale, sans fin ou en 10 manches; en série, touchez le pays de chaque capitale jusqu'à la première erreur.</p>
       <p class="cp-record" id="cp-carte-record"></p>
       <p class="cp-durees" role="group" aria-label="Épingle sur la carte"><button type="button" class="lo-bouton" data-carte="libre">Pratique</button><button type="button" class="lo-bouton" data-carte="jouer">10 capitales</button><button type="button" class="lo-bouton" data-carte="serie">Série</button></p>
     </div>
-    <div class="cp-observatoire" aria-hidden="true"><svg class="cp-rose-svg" viewBox="-124 -124 248 248" aria-hidden="true" focusable="false"><circle class="cp-r-fond" r="110"/><circle class="cp-r-trait" r="110"/><circle class="cp-r-fin" r="106"/><path class="cp-r-fin" d="M0 -98L0 -106M8.8 -100.6L9.2 -105.6M17.5 -99.5L18.4 -104.4M26.1 -97.6L27.4 -102.4M34.5 -94.9L36.3 -99.6M42.7 -91.5L44.8 -96.1M49 -84.9L53 -91.8M57.9 -82.7L60.8 -86.8M64.9 -77.4L68.1 -81.2M71.4 -71.4L75 -75M77.4 -64.9L81.2 -68.1M82.7 -57.9L86.8 -60.8M84.9 -49L91.8 -53M91.5 -42.7L96.1 -44.8M94.9 -34.5L99.6 -36.3M97.6 -26.1L102.4 -27.4M99.5 -17.5L104.4 -18.4M100.6 -8.8L105.6 -9.2M98 -0L106 -0M100.6 8.8L105.6 9.2M99.5 17.5L104.4 18.4M97.6 26.1L102.4 27.4M94.9 34.5L99.6 36.3M91.5 42.7L96.1 44.8M84.9 49L91.8 53M82.7 57.9L86.8 60.8M77.4 64.9L81.2 68.1M71.4 71.4L75 75M64.9 77.4L68.1 81.2M57.9 82.7L60.8 86.8M49 84.9L53 91.8M42.7 91.5L44.8 96.1M34.5 94.9L36.3 99.6M26.1 97.6L27.4 102.4M17.5 99.5L18.4 104.4M8.8 100.6L9.2 105.6M0 98L0 106M-8.8 100.6L-9.2 105.6M-17.5 99.5L-18.4 104.4M-26.1 97.6L-27.4 102.4M-34.5 94.9L-36.3 99.6M-42.7 91.5L-44.8 96.1M-49 84.9L-53 91.8M-57.9 82.7L-60.8 86.8M-64.9 77.4L-68.1 81.2M-71.4 71.4L-75 75M-77.4 64.9L-81.2 68.1M-82.7 57.9L-86.8 60.8M-84.9 49L-91.8 53M-91.5 42.7L-96.1 44.8M-94.9 34.5L-99.6 36.3M-97.6 26.1L-102.4 27.4M-99.5 17.5L-104.4 18.4M-100.6 8.8L-105.6 9.2M-98 0L-106 0M-100.6 -8.8L-105.6 -9.2M-99.5 -17.5L-104.4 -18.4M-97.6 -26.1L-102.4 -27.4M-94.9 -34.5L-99.6 -36.3M-91.5 -42.7L-96.1 -44.8M-84.9 -49L-91.8 -53M-82.7 -57.9L-86.8 -60.8M-77.4 -64.9L-81.2 -68.1M-71.4 -71.4L-75 -75M-64.9 -77.4L-68.1 -81.2M-57.9 -82.7L-60.8 -86.8M-49 -84.9L-53 -91.8M-42.7 -91.5L-44.8 -96.1M-34.5 -94.9L-36.3 -99.6M-26.1 -97.6L-27.4 -102.4M-17.5 -99.5L-18.4 -104.4M-8.8 -100.6L-9.2 -105.6"/><circle class="cp-r-pointille" r="76"/><text class="cp-r-deg" x="63.6" y="-61.1">45°</text><text class="cp-r-deg" x="63.6" y="66.1">135°</text><text class="cp-r-deg" x="-63.6" y="66.1">225°</text><text class="cp-r-deg" x="-63.6" y="-61.1">315°</text><text class="cp-r-card" x="0" y="-113">N</text><text class="cp-r-card" x="117" y="4">E</text><text class="cp-r-card" x="0" y="121">S</text><text class="cp-r-card" x="-117" y="4">O</text><path class="cp-r-clair" d="M0 0L-0 -9.9L43.8 -43.8ZM0 0L9.9 -0L43.8 43.8ZM0 0L0 9.9L-43.8 43.8ZM0 0L-9.9 0L-43.8 -43.8ZM0 0L-11 -11L0 -92ZM0 0L11 -11L92 -0ZM0 0L11 11L0 92ZM0 0L-11 11L-92 0Z"/><path class="cp-r-fonce" d="M0 0L43.8 -43.8L9.9 -0ZM0 0L43.8 43.8L0 9.9ZM0 0L-43.8 43.8L-9.9 0ZM0 0L-43.8 -43.8L-0 -9.9ZM0 0L0 -92L11 -11ZM0 0L92 -0L11 11ZM0 0L0 92L-11 11ZM0 0L-92 0L-11 -11Z"/><g class="cp-r-globe"><circle r="25"/><ellipse rx="10" ry="25"/><path d="M0 -25V25M-25 0H25M-22 -11.5H22M-22 11.5H22"/></g></svg></div>
-    <div class="cp-mode cp-mode-large cp-mode-carte cp-bandeau cp-tuile-atlas">
-      <span class="cp-medaillon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg></span>
-      <div class="cp-bandeau-texte">
-        <p class="cp-mode-tag">Carte · pour apprendre</p>
-        <h3 class="cp-mode-titre">Atlas des capitales</h3>
-        <p class="cp-mode-desc">Explorez la carte du monde à votre rythme : touchez un pays ou sa capitale pour ouvrir sa fiche.</p>
-      </div>
+    <div class="cp-mode cp-mode-large cp-mode-carte cp-tuile-atlas">
+      <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle class="cp-e-trait" cx="32" cy="32" r="22" fill="none" stroke-width="1.6"/><circle class="cp-e-trait" cx="32" cy="32" r="18" fill="none" stroke-width="0.9" stroke-dasharray="1.6 2.4"/><path class="cp-e-sombre" d="M32 32l-4.5-4.5L32 4zM32 32l4.5 4.5L32 60zM32 32l-4.5 4.5L4 32zM32 32l4.5-4.5L60 32z"/><path class="cp-e-plein" d="M32 32l4.5-4.5L32 4zM32 32l-4.5 4.5L32 60zM32 32l-4.5-4.5L4 32zM32 32l4.5 4.5L60 32z"/><path class="cp-e-plein" d="M32 32l-1-5.5L15 15l11.5 16zM32 32l1 5.5L49 49 37.5 33zM32 32l5.5-1L49 15 33 26.5zM32 32l-5.5 1L15 49l16-11.5z" opacity=".8"/><circle class="cp-e-clair" cx="32" cy="32" r="3.2"/></svg></span>
+      <p class="cp-mode-tag">Carte · pour apprendre</p>
+      <h3 class="cp-mode-titre">Atlas des capitales</h3>
+      <p class="cp-mode-desc">Explorez la carte du monde à votre rythme : touchez un pays ou sa capitale pour ouvrir sa fiche.</p>
       <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cp-atlas-ouvrir">Explorer la carte</button></p>
     </div>
-    <div class="cp-mode cp-mode-large cp-mode-duel cp-bandeau cp-tuile-duel">
-      <span class="cp-medaillon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4l10 10M12 16l4-4M14 14l5.5 5.5M20 4L10 14M8 12l4 4M10 14l-5.5 5.5"/></svg></span>
-      <div class="cp-bandeau-texte">
-        <p class="cp-mode-tag">Duel · bêta</p>
-        <h3 class="cp-mode-titre">Plus vous êtes rapide, plus ça rapporte</h3>
-        <p class="cp-mode-desc">Les mêmes questions au même moment sur deux téléphones : capitales, drapeaux ou drapeaux et capitales, en 10, 20 ou 30 questions.</p>
-      </div>
+    <div class="cp-mode cp-mode-large cp-mode-duel cp-tuile-duel">
+      <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-plein" d="M9 6l4 1 26.5 26.5-3 3L10 10z"/><path class="cp-e-plein" d="M55 6l-4 1-26.5 26.5 3 3L54 10z"/><path class="cp-e-clair" d="M10 8.5l27.8 27.8" fill="none" stroke-width="1.2" opacity=".7"/><path class="cp-e-clair" d="M54 8.5L26.2 36.3" fill="none" stroke-width="1.2" opacity=".7"/><path class="cp-e-sombre" d="M33 30.5l7.5 7.5-3 3-7.5-7.5zM31 30.5l-7.5 7.5 3 3 7.5-7.5z"/><path class="cp-e-sombre" d="M38.6 41.4l3-3 10.6 10.6-3 3zM25.4 41.4l-3-3L11.8 49l3 3z"/><circle class="cp-e-plein" cx="53.2" cy="53.2" r="4"/><circle class="cp-e-plein" cx="10.8" cy="53.2" r="4"/></svg></span>
+      <p class="cp-mode-tag">Duel · bêta</p>
+      <h3 class="cp-mode-titre">Plus vous êtes rapide, plus ça rapporte</h3>
+      <p class="cp-mode-desc">Les mêmes questions au même moment sur deux téléphones, en 10, 20 ou 30 questions.</p>
       <p class="cp-carte-go"><a class="lo-bouton" href="/capitales/duel/">Jouer en duel</a></p>
     </div>
     </div>

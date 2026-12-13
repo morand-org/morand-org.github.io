@@ -792,10 +792,10 @@ async function capitales(nav) {
   const accueil = await p.evaluate(() => [...document.querySelectorAll(".cp-mode-quiz")].map(c => ({ tag: c.querySelector(".cp-mode-tag").textContent,
     boutons: [...c.querySelectorAll(".cp-durees button")].map(b => b.textContent + (b.dataset.duree ? "=" + b.dataset.duree : "")).join(),
     uneLigne: new Set([...c.querySelectorAll(".cp-durees button")].map(b => Math.round(b.getBoundingClientRect().top))).size === 1 })));
-  const planche = await p.evaluate(() => ({ tuiles: [...document.querySelectorAll(".cp-planche > *")].map(e => (e.className.match(/cp-tuile-\w+|cp-observatoire/) || ["?"])[0]).join(),
-    raz: [...document.querySelectorAll(".cp-mode-haut .cp-raz")].map(b => b.hidden).join(), jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length }));
-  verifier("Capitales, accueil : planche (les 3 quiz et l'Épingle autour de la rose des vents, puis l'Atlas et le Duel), une jauge par quiz, « Remettre à zéro » caché sans données",
-    planche.tuiles === "cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-epingle,cp-observatoire,cp-tuile-atlas,cp-tuile-duel" && planche.raz === "true,true,true" && planche.jauges === 3, planche);
+  const planche = await p.evaluate(() => ({ tuiles: [...document.querySelectorAll(".cp-planche > *")].map(e => (e.className.match(/cp-tuile-\w+/) || ["?"])[0]).join(),
+    raz: [...document.querySelectorAll(".cp-planche .cp-raz")].map(b => b.hidden).join(), jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length }));
+  verifier("Capitales, accueil : une carte par mode (3 quiz, Épingle, Atlas, Duel), une jauge par quiz, « Remettre à zéro » caché sans données",
+    planche.tuiles === "cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-epingle,cp-tuile-atlas,cp-tuile-duel" && planche.raz === "true,true,true" && planche.jauges === 3, planche);
   verifier("Capitales, accueil : une carte par quiz (capitales, drapeaux, drapeaux et capitales), Pratique · 2 min · Série sur une même ligne",
     accueil.map(c => c.tag).join() === "Capitales,Drapeaux,Drapeaux et capitales" && accueil.every(c => c.boutons === "Pratique,2 min=120,Série" && c.uneLigne), accueil);
   await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux):not(.cp-mode-drapcap) [data-mode=libre]"); await p.waitForTimeout(300);
