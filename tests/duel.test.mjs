@@ -42,10 +42,12 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const attendre = ms => new Promise(r => setTimeout(r, ms));
+// CAPTURES=dossier : captures d'écran aux moments clés (SOMBRE=1 pour le mode sombre).
+const capture = (p, nom) => process.env.CAPTURES ? p.screenshot({ path: path.join(process.env.CAPTURES, nom + ".png") }) : null;
 
 // La CSP de la page n'autorise que Firebase en ligne : l'émulateur local passe par bypassCSP.
 async function joueur(nav, hash = "") {
-  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, serviceWorkers: "block", hasTouch: true });
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, colorScheme: process.env.SOMBRE ? "dark" : "light", bypassCSP: true, serviceWorkers: "block", hasTouch: true });
   const p = await ctx.newPage(), erreurs = [];
   p.on("pageerror", e => erreurs.push(String(e)));
   // Les requêtes perdues pendant la coupure de réseau simulée ne sont pas des erreurs de la page.
@@ -102,6 +104,7 @@ try {
   await a.click("#dl-commencer");
   await Promise.all([a, b].map(p => p.waitForSelector("#dl-partie:not([hidden])")));
   const decompte = await b.evaluate(() => [document.querySelector("#dl-voile").textContent, !document.querySelector("#dl-decompte").hidden, document.querySelector("#dl-decompte-duel").textContent]);
+  await capture(b, "1-decompte");
   verifier("Duel : décompte 3, 2, 1 dans la rose des vents avant la première question", /^[123]$/.test(decompte[0].trim()) && decompte[1] && decompte[2] === "Vous contre Alice", decompte);
   const partie = (await lireBase(`duels/${code}/partie`));
   verifier("Duel : 10 questions de 4 choix différents, une seule bonne", partie.q.length === 10 && partie.q.every(q => q.o.length === 4 && new Set(q.o).size === 4 && q.b >= 0 && q.b < 4), partie.q.slice(0, 2));
@@ -134,6 +137,7 @@ try {
       await attendre(2100);
       const mise = await a.textContent("#dl-mise");
       const allumes = await a.evaluate(() => document.querySelectorAll("#dl-crans i.dl-on").length);
+      await capture(a, "2-question");
       verifier("Duel : les points en jeu baissent d'un par seconde (texte et crans)", /^vaut [1-8] pts?$/.test(mise) && allumes === Number(mise.match(/\d+/)[0]), { mise, allumes });
       await toucher(a, q.b); await toucher(b, q.b); }, r => r.a >= 1 && r.a <= 8 && r.b >= 1],
   ];
@@ -158,6 +162,7 @@ try {
       verifier("Duel : verdict de la manche et points de chacun sur la bonne réponse", /^Manche pour vous : \+10 contre \+[1-9]$/.test(v[0][0]) && /^Manche pour Alice : \+10 contre \+[1-9]$/.test(v[1][0])
         && v[0][1].length === 2 && v[0][1].some(t => /^Vous · \+10 · \d+,\d\d s$/.test(t)) && v[0][1].some(t => /^Bruno · \+[1-9] · \d+,\d\d s$/.test(t)), v);
       const ecr = await Promise.all([a, b].map(p => p.evaluate(() => { const e = document.querySelector("#dl-manche"); return [e.hidden, e.className, (e.querySelector(".dl-ecran-titre") || {}).textContent, (e.querySelector(".dl-sceau b") || {}).textContent]; })));
+      await attendre(500); await capture(a, "3-manche-gagnee"); await capture(b, "4-manche-perdue");
       verifier("Duel : écran de la manche, sceau « +10 » chez le gagnant, rafale « Alice passe devant vous » chez l'autre",
         !ecr[0][0] && /dl-gagne/.test(ecr[0][1]) && ecr[0][2] === "Manche gagnée" && ecr[0][3] === "+10" && !ecr[1][0] && /dl-perd/.test(ecr[1][1]) && ecr[1][2] === "Alice passe devant vous", ecr);
       await b.waitForFunction(() => !document.querySelector("#dl-intro").hidden && document.querySelector("#dl-intro-n").textContent === "2" && document.querySelector("#dl-manche").hidden, null, { timeout: 5000 });
@@ -170,6 +175,7 @@ try {
 
   // Fin : bilan, revanche (hôte) ; l'invité attend.
   await Promise.all([a, b].map(p => p.waitForSelector("#dl-fin:not([hidden])", { timeout: 10000 })));
+  await attendre(400); await capture(a, "6-fin");
   const finA = await a.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, lignes: document.querySelectorAll("#dl-recap li").length, hote: !document.querySelector("#dl-fin-hote").hidden }));
   const finB = await b.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, hote: !document.querySelector("#dl-fin-hote").hidden }));
   const titres = attendu.a > attendu.b ? ["Victoire !", "Alice gagne"] : attendu.a < attendu.b ? ["Bruno gagne", "Victoire !"] : ["Égalité !", "Égalité !"];

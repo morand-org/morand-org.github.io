@@ -158,12 +158,13 @@
     for (const x of melanger(PAYS)) { if (l.length >= 3) break; if (x.pays !== p.pays && !l.includes(x.pays) && !jum.includes(x.pays)) l.push(x.pays); }
     return l;
   }
-  // Capitales : 1 ou 2 grandes villes du pays, puis (d'après le drapeau) les capitales des drapeaux semblables, puis des capitales du même continent.
+  // Capitales : les leurres imposés, 1 ou 2 grandes villes du pays, puis (d'après le drapeau) les capitales des drapeaux semblables, puis des capitales du même continent.
   function leurresCapitale(p, sujet) {
     const bon = new Set(formes(p));
     const voisin = c => { const n = normaliser(c); return [...bon].some(f => f === n || f.includes(n) || n.includes(f)); };
     const prendre = l => melanger(l.filter(x => x !== p).map(x => x.capitales[0])).filter((c, k, a) => !voisin(c) && a.indexOf(c) === k);
-    let l = melanger((p.villes || []).filter(c => !voisin(c))).slice(0, Math.random() < 0.5 ? 1 : 2);
+    // Leurres imposés (Verchères pour le Canada) : toujours parmi les choix.
+    let l = (p.toujours || []).concat(melanger((p.villes || []).filter(c => !voisin(c))).slice(0, Math.random() < 0.5 ? 1 : 2));
     if (sujet === "drapcap") {
       const jum = p.jumeaux || [], semblables = (p.semblables || []).filter(n => !jum.includes(n)).slice(0, 6).map(parNom).filter(Boolean);
       l = l.concat(prendre(semblables).filter(c => !l.includes(c))).slice(0, 3);
