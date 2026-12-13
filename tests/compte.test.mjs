@@ -301,12 +301,12 @@ try {
   // Duel : victoires et points, une seule fois par partie.
   await b.goto(SITE + "/capitales/duel/" + EMU);
   await b.waitForFunction(() => window.MorandCompte && MorandCompte.session() && MorandCompte.session().profil);
-  verifier("Duel : le nom est rempli avec le pseudo", await b.inputValue("#dl-nom") === "Bob");
-  const avDuel = await b.evaluate(() => ({ profil: MorandCompte.session().profil.avatar, coche: (document.querySelector("#dl-portraits input:checked") || {}).value }));
-  verifier("Duel : le portrait du profil est choisi d'avance", avDuel.profil && avDuel.coche === avDuel.profil, avDuel);
-  await b.click("#dl-portraits label:has(input[value=cartographe])");
-  verifier("Duel : un autre portrait vaut pour la visite, sans changer le profil ni l'appareil", await b.evaluate(() => MorandCompte.session().profil.avatar !== "cartographe"
-    && !(JSON.parse(localStorage.getItem("morand-duel-v1") || "{}").av)));
+  // Avec un compte : le pseudo et le portrait du profil, fixes (ils se changent dans Mon compte) ; ni champ de nom ni choix de portrait.
+  const idDuel = await b.evaluate(() => ({ profil: MorandCompte.session().profil.avatar, nom: document.querySelector("#dl-moi-nom").textContent,
+    img: (document.querySelector("#dl-moi-portrait img") || { getAttribute: () => "" }).getAttribute("src"), bas: document.querySelector("#dl-moi-bas").textContent,
+    lien: (document.querySelector("#dl-moi-bas a") || {}).getAttribute?.("href"), champ: !!document.querySelector("#dl-nom, #dl-portraits, #dl-autre-nom") }));
+  verifier("Duel : avec un compte, le pseudo et le portrait du profil, sans champ de nom ni choix de portrait (à changer dans Mon compte)",
+    idDuel.nom === "Bob" && idDuel.profil && idDuel.img.endsWith(`/avatars/${idDuel.profil}.webp`) && idDuel.bas === "Modifier dans Mon compte" && idDuel.lien === "/capitales/compte/" && !idDuel.champ, idDuel);
   await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-1", victoire: true, points: 87 }));
   await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-1", victoire: true, points: 87 }));
   const dv = await lireBase("classement/duel-victoires/g-bob"), dp = await lireBase("classement/duel-points/g-bob");

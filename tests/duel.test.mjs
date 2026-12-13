@@ -69,8 +69,18 @@ async function joueur(nav, hash = "") {
 const nav = await chromium.launch();
 try {
   const A = await joueur(nav), a = A.p;
-  await a.fill("#dl-nom", "Alice");
-  // Portraits : les 14 du compte, aucun choisi sur un nouvel appareil ; le choix est gardé sur l'appareil.
+  // Sans compte : un nom amusant et un portrait tirés au hasard, gardés pour la visite ; « Un autre nom » en tire d'autres.
+  const ident = () => a.evaluate(() => ({ nom: document.querySelector("#dl-moi-nom").textContent, img: (document.querySelector("#dl-moi-portrait img") || { getAttribute: () => "" }).getAttribute("src"),
+    bas: document.querySelector("#dl-moi-bas").textContent, champ: !!document.querySelector("#dl-nom, #dl-portraits"), garde: JSON.parse(sessionStorage.getItem("morand-duel-invite") || "{}").nom }));
+  const id0 = await ident();
+  let id1 = id0;
+  for (let k = 0; k < 4 && id1.nom === id0.nom; k++) { await a.click("#dl-autre-nom"); id1 = await ident(); }
+  verifier("Duel, accueil sans compte : nom tiré au hasard (16 caractères au plus) et portrait au hasard, sans champ ni choix de portrait",
+    /^\S+ \S.{0,14}$/.test(id0.nom) && id0.nom.length <= 16 && /\/capitales\/compte\/avatars\/[a-z]+\.webp$/.test(id0.img) && !id0.champ && id0.garde === id0.nom && /^Un autre nom · Se connecter$/.test(id0.bas), id0);
+  verifier("Duel, accueil sans compte : « Un autre nom » en tire un autre, gardé pour la visite", id1.nom !== id0.nom && id1.garde === id1.nom && id1.nom.length <= 16, { id0, id1 });
+  // Pour la suite : Alice, portrait de l'aviatrice (identité d'invité posée dans l'onglet).
+  const poser = (p, nom, av) => p.evaluate(([nom, av]) => { sessionStorage.setItem("morand-duel-invite", JSON.stringify({ nom, av })); document.dispatchEvent(new CustomEvent("morand-compte")); }, [nom, av]);
+  await poser(a, "Alice", "aviatrice");
   await a.waitForSelector("#dl-top-accueil:not([hidden])", { timeout: 10000 });
   const top0 = await a.evaluate(() => { const e = document.querySelector("#dl-top-accueil"); return { lignes: [...e.querySelectorAll(".dl-top-ligne")].map(l => [l.querySelector(".mc-rang").textContent,
     l.querySelector(".dl-top-nom").textContent, l.querySelector(".dl-top-score").textContent, (l.querySelector("img.mc-avatar") || { getAttribute: () => "boussole" }).getAttribute("src")]),
@@ -79,11 +89,8 @@ try {
     && top0.lignes[0][1] === "Mira" && top0.lignes[0][2] === "7 victoires" && /explorateur/.test(top0.lignes[0][3]) && /aviatrice/.test(top0.lignes[1][3]) && /etudiante/.test(top0.lignes[3][3]), top0);
   verifier("Duel, accueil : portrait inconnu en boussole et pseudo affiché tel quel", top0.boussole && top0.lignes[4][1] === "<b>Tom</b>" && !top0.pirate, top0.lignes[4]);
   verifier("Duel, accueil : lien vers le classement complet et invitation à se connecter", top0.lien && top0.connexion, top0);
-  const choix0 = await a.evaluate(() => ({ visible: !document.querySelector("#dl-choix-portrait").hidden, n: document.querySelectorAll("#dl-portraits input[name=dl-av]").length,
-    coches: document.querySelectorAll("#dl-portraits input:checked").length, noms: [...document.querySelectorAll("#dl-portraits img")].every(i => i.alt && i.complete && i.naturalWidth > 0) }));
-  verifier("Duel, accueil : 14 portraits au choix sous « Votre nom », aucun choisi d'avance sans compte", choix0.visible && choix0.n === 14 && choix0.coches === 0 && choix0.noms, choix0);
-  await a.click("#dl-portraits label:has(input[value=aviatrice])");
-  verifier("Duel, accueil : le portrait choisi est gardé sur l'appareil", await a.evaluate(() => JSON.parse(localStorage.getItem("morand-duel-v1")).av === "aviatrice"));
+  const idA = await ident();
+  verifier("Duel, accueil : l'identité posée s'affiche (Alice, aviatrice)", idA.nom === "Alice" && /aviatrice\.webp$/.test(idA.img), idA);
   await a.click("#dl-creer");
   await a.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
   const code = (await a.textContent("#dl-code-affiche")).trim();
@@ -102,8 +109,7 @@ try {
   // Le lien partagé remplit le code ; l'invité rejoint.
   const B = await joueur(nav, "#" + code), b = B.p;
   verifier("Duel : le lien /capitales/duel/#CODE remplit le code", await b.inputValue("#dl-code") === code);
-  await b.fill("#dl-nom", "Bruno");
-  await b.click("#dl-portraits label:has(input[value=navigateur])");
+  await poser(b, "Bruno", "navigateur");
   await b.click("#dl-rejoindre");
   await b.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
   await a.waitForFunction(() => document.querySelectorAll("#dl-joueurs .dl-la").length === 2);

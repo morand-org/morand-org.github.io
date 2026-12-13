@@ -186,25 +186,45 @@
     return sujet === "drapeau" ? `${drap(p)} <b>${esc(p.pays)}</b> · capitale : ${esc(p.capitales.join(", "))}` : `${drap(p)} ${esc(p.pays)} : <b>${esc(p.capitales.join(", "))}</b>`; };
 
   /* ---------- Accueil ---------- */
-  const champNom = $("#dl-nom"), champCode = $("#dl-code");
-  const MC = window.MorandCompte, compte = MC && MC.session(), profil = compte && compte.profil;   // compte facultatif (compte/compte.js)
-  champNom.value = local.nom || (profil ? profil.pseudo : "");
-  // Portraits : les 14 du compte. Sans compte, le dernier choisi est gardé sur l'appareil ; avec un compte, celui du profil est
-  // présélectionné et un autre choix vaut pour cette visite. Le portrait de l'adversaire vient de la base (que tout joueur peut
-  // écrire) : il passe toujours par MC.avatar, qui n'accepte que les 14 noms connus (sinon, une boussole).
+  const champCode = $("#dl-code");
+  const MC = window.MorandCompte;   // compte facultatif (compte/compte.js)
+  // Portraits : les 14 du compte. Celui de l'adversaire vient de la base (que tout joueur peut écrire) : il passe toujours par
+  // MC.avatar, qui n'accepte que les 14 noms connus (sinon, une boussole).
   const valide = a => !!MC && MC.avatarValide(a);
   const av = (a, taille) => MC ? MC.avatar(valide(a) ? a : null, taille) : "";
-  let monPortrait = profil && valide(profil.avatar) ? profil.avatar : valide(local.av) ? local.av : null;
-  const portrait = () => monPortrait;
-  if (MC) {
-    $("#dl-portraits").innerHTML = Object.entries(MC.PORTRAITS).map(([id, nom]) => `<label class="dl-portrait" title="${esc(nom)}"><input type="radio" name="dl-av" value="${id}"${id === monPortrait ? " checked" : ""}><img src="/capitales/compte/avatars/${id}.webp" alt="${esc(nom)}" width="240" height="240" decoding="async"></label>`).join("");
-    $("#dl-choix-portrait").hidden = false;
-    $("#dl-portraits").addEventListener("change", e => {
-      if (!valide(e.target.value)) return;
-      monPortrait = e.target.value;
-      if (!profil) { local.av = monPortrait; ecrireLocal(); }
-    });
+  /* Identité. Avec un compte : le pseudo et le portrait du profil, qui se changent dans Mon compte (pas ici). Sans compte : un nom
+     amusant et un portrait tirés au hasard, gardés le temps de la visite (onglet) ; « Un autre nom » en tire d'autres. */
+  const BETES = ["Orignal", "Castor", "Caribou", "Huard", "Carcajou", "Ouaouaron", "Pingouin", "Lama", "Yéti", "Koala", "Toucan", "Morse",
+    "Panda", "Hibou", "Chameau", "Zèbre", "Tatou", "Wombat", "Lynx", "Yack", "Dahu", "Gnou", "Narval", "Capybara", "Pélican", "Flamant"];
+  const TRAITS = ["égaré", "pressé", "frileux", "rêveur", "distrait", "têtu", "curieux", "nomade", "intrépide", "voyageur", "perdu", "bavard",
+    "timide", "futé", "gourmand", "pensif", "polyglotte", "audacieux", "matinal", "endormi", "sans carte", "en vadrouille"];
+  const auHasard = l => l[Math.floor(Math.random() * l.length)];
+  const nomAuHasard = () => { for (;;) { const n = `${auHasard(BETES)} ${auHasard(TRAITS)}`; if (n.length <= 16) return n; } };
+  const CLE_INVITE = "morand-duel-invite";
+  function invite(neuf) {
+    let x = null;
+    try { x = JSON.parse(sessionStorage.getItem(CLE_INVITE)); } catch (e) { /* rien */ }
+    if (neuf || !x || typeof x.nom !== "string" || !x.nom) {
+      x = { nom: nomAuHasard(), av: MC ? auHasard(Object.keys(MC.PORTRAITS)) : null };
+      try { sessionStorage.setItem(CLE_INVITE, JSON.stringify(x)); } catch (e) { /* navigation privée */ }
+    }
+    return x;
   }
+  let monNom = "", monPortrait = null;
+  const portrait = () => monPortrait;
+  function identite() {
+    const s = MC && MC.session(), p = s && s.profil, x = p ? { nom: p.pseudo, av: p.avatar } : invite();
+    monNom = String(x.nom || "").trim().slice(0, 16) || "Joueur"; monPortrait = valide(x.av) ? x.av : null;
+    const e = $("#dl-moi-portrait"), k = monPortrait || "";
+    if (e.dataset.av !== k || !e.innerHTML) { e.dataset.av = k; e.innerHTML = av(monPortrait, "moyen"); }
+    $("#dl-moi-nom").textContent = monNom;
+    $("#dl-moi-bas").innerHTML = p ? '<a href="/capitales/compte/">Modifier dans Mon compte</a>'
+      : `<button type="button" class="dl-lien" id="dl-autre-nom">Un autre nom</button> · <a href="/capitales/compte/">${s ? "Choisir un pseudo" : "Se connecter"}</a>`;
+    const b = $("#dl-autre-nom"); if (b) b.addEventListener("click", () => { invite(true); identite(); $("#dl-autre-nom").focus(); });
+  }
+  identite();
+  document.addEventListener("morand-compte", identite);
+  if ("nom" in local || "av" in local) { delete local.nom; delete local.av; ecrireLocal(); }   // nom et portrait autrefois choisis à la main
   /* ---------- Meilleurs duellistes : les 5 premiers du classement des duels (victoires), avec leur portrait ----------
      Lu sans compte ; un joueur connecté se voit surligné, ou son rang s'il est plus loin. Sur l'accueil et à l'écran de fin. */
   const TOP = "duel-victoires";
@@ -232,10 +252,8 @@
 
   // Portrait d'un joueur dans un emplacement : remplacé seulement s'il change (pas de clignotement à chaque mise à jour).
   const poserPortrait = (sel, a, taille) => { const e = $(sel), k = valide(a) ? a : ""; if (e.dataset.av === k) return; e.dataset.av = k; e.innerHTML = av(k, taille); };
-  const nomOu = defaut => { const n = champNom.value.trim().replace(/\s+/g, " ").slice(0, 16); local.nom = n; ecrireLocal(); return n || defaut; };
   const erreur = t => { $("#dl-erreur").textContent = t; };
   const occupe = b => { $("#dl-creer").disabled = b; $("#dl-rejoindre").disabled = b; };
-  $("#dl-form-nom").addEventListener("submit", e => { e.preventDefault(); champNom.blur(); });
   champCode.addEventListener("input", () => { champCode.value = champCode.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4); });
   const duLien = decodeURIComponent(location.hash.slice(1)).toUpperCase();
   if (/^[A-Z]{4}$/.test(duLien)) champCode.value = duLien;
@@ -332,7 +350,7 @@
       }
       if (!c) throw new Error("aucun code libre");
       const reglages = { sujet: SUJETS[local.sujet] ? local.sujet : "drapcap", n: NOMBRES.includes(local.n) ? local.n : 10 };
-      await horodater("PUT", "duels/" + c, { cree: SV, etat: "salon", reglages, joueurs: { a: { id: MOI, nom: nomOu("Joueur 1"), av: portrait(), la: true, vu: SV } } }, "cree");
+      await horodater("PUT", "duels/" + c, { cree: SV, etat: "salon", reglages, joueurs: { a: { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV } } }, "cree");
       nettoyer();
       await entrer(c, "a");
     } catch (e) { erreur("La partie n'a pas pu être créée. Vérifiez la connexion et réessayez."); }
@@ -351,7 +369,7 @@
       else if (j.a.id === MOI) await entrer(c, "a");
       // L'autre place est prise si son joueur s'est montré depuis moins de HORS_LIGNE (comparé au dernier signe de l'hôte : même horloge).
       else if (j.b && j.b.id !== MOI && j.b.la !== false && Math.abs((j.a.vu || 0) - (j.b.vu || 0)) < HORS_LIGNE) erreur("Cette partie a déjà deux joueurs.");
-      else { await horodater("PUT", `duels/${c}/joueurs/b`, { id: MOI, nom: nomOu("Joueur 2"), av: portrait(), la: true, vu: SV }, "vu"); await entrer(c, "b"); }
+      else { await horodater("PUT", `duels/${c}/joueurs/b`, { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV }, "vu"); await entrer(c, "b"); }
     } catch (e) { erreur("Impossible de rejoindre la partie. Vérifiez la connexion et réessayez."); }
     occupe(false);
   });
