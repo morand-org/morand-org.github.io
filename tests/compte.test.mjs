@@ -245,8 +245,10 @@ try {
   for (let k = 0; k < 25 && !c300; k++) { c300 = await lireBase(`classement/chrono-capitale-tape-300/${uidA}`); if (!c300) await attendre(200); }
   verifier("Synchro : ce record entre aussi au classement", c300 && c300.s === 25, c300);
 
-  // Fin de partie : série des capitales, une bonne réponse puis une erreur.
-  await a.click(".cp-tuile-capitale [data-mode=serie]");
+  // Fin de partie : série des capitales, une bonne réponse puis une erreur (lancée depuis l'écran de réglages du quiz).
+  const serieCapitales = async pg => { await pg.click("[data-jeu=capitale]"); await pg.check("input[name=cp-mode][value=serie]", { force: true });
+    await pg.check("input[name=cp-reponse][value=choix]", { force: true }); await pg.selectOption("#cp-continent", ""); await pg.click("#cp-commencer"); };
+  await serieCapitales(a);
   await a.waitForSelector("#cp-choix .cp-option");
   const bonne = await a.evaluate(async () => (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent).capitales[0]);
   const pays1 = await a.textContent("#cp-pays");
@@ -260,10 +262,34 @@ try {
   await a.waitForFunction(() => /au classement/.test(document.querySelector("#cp-fin-classement").textContent), null, { timeout: 8000 });
   verifier("Fin de partie : rang au classement et lien", /1er sur 1 au classement/.test(await a.textContent("#cp-fin-classement")) && await a.locator("#cp-fin-classement a[href='/capitales/classement/#serie-capitale-choix']").count() === 1, await a.textContent("#cp-fin-classement"));
 
+  // Jeux du jour : une seule partie par jour au classement (Palette, Défi du jour); Silhouettes au contre-la-montre et en série.
+  const jourA = await a.evaluate(() => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date()).replace(/-/g, ""));
+  const du = await a.evaluate(async j => {
+    const C = MorandCompte, r = {};
+    r.palette = !!(await C.soumettre(`palette-${j}`, 4 * 100000 - 75));      // trouvé en 3 essais, en 1 min 15
+    r.palette2 = !!(await C.soumettre(`palette-${j}`, 5 * 100000 - 10));     // un autre essai le même jour : refusé
+    r.defi = !!(await C.soumettre(`defi-${j}`, 8 * 100000 - 64));            // 8 sur 10 en 1 min 04
+    r.defiTrop = !!(await C.soumettre("defi-20261201", 1000001));             // impossible : refusé
+    r.sil = !!(await C.soumettre("chrono-silhouette-120", 17));
+    r.silTrop = !!(await C.soumettre("chrono-silhouette-300", 301));          // plus de bonnes réponses que de secondes : refusé
+    r.silSerie = !!(await C.soumettre("serie-silhouette", 12));
+    r.affiche = [C.affiche(`palette-${j}`, 4 * 100000 - 75), C.affiche(`defi-${j}`, 8 * 100000 - 64)];
+    r.noms = [C.nomEpreuve(`palette-${j}`), C.nomEpreuve(`defi-${j}`), C.nomEpreuve("chrono-silhouette-120"), C.nomEpreuve("serie-silhouette")];
+    return r;
+  }, jourA);
+  const clJour = await lireBase("classement");
+  verifier("Jeux du jour : Palette et Défi du jour entrent au classement du jour, une seule fois par jour; scores impossibles refusés",
+    du.palette && !du.palette2 && du.defi && !du.defiTrop && clJour[`palette-${jourA}`]["g-alice"].s === 399925 && clJour[`defi-${jourA}`]["g-alice"].s === 799936 && !clJour["defi-20261201"], { du, cl: Object.keys(clJour) });
+  verifier("Jeux du jour : scores lisibles (3/6 essais · 1 min 15; 8/10 · 1 min 04) et noms des épreuves",
+    JSON.stringify(du.affiche) === JSON.stringify([{ v: "3/6", u: "essais · 1 min 15" }, { v: "8/10", u: "1 min 04" }])
+    && du.noms[0].startsWith("Palette · ") && du.noms[1].startsWith("Défi du jour · ") && du.noms[2] === "Silhouettes · 2 min" && du.noms[3] === "Silhouettes · série", du);
+  verifier("Silhouettes : contre-la-montre et série au classement (bornes respectées)", du.sil && !du.silTrop && du.silSerie && clJour["chrono-silhouette-120"]["g-alice"].s === 17 && clJour["serie-silhouette"]["g-alice"].s === 12, du);
+
   // Fin de partie sans compte : invitation à se connecter.
   const N = await appareil("anonyme"), n = N.p;
   await n.goto(SITE + "/capitales/" + EMU);
-  await n.click(".cp-tuile-capitale [data-mode=serie]");
+  await n.waitForSelector("[data-jeu=capitale]");
+  await serieCapitales(n);
   await n.waitForSelector("#cp-choix .cp-option");
   const faux = await n.evaluate(async () => { const p = (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent);
     return [...document.querySelectorAll("#cp-choix .cp-option")].map(o => o.dataset.c).find(c => !p.capitales.includes(c)); });
@@ -299,14 +325,15 @@ try {
   await a.waitForSelector("#mc-moi:not([hidden])");
   verifier("Joueur retiré : sa page le dit", /retiré du classement/.test(await a.textContent("#mc-moi-statut")));
 
-  // Modifier pseudo et portrait : le classement suit.
+  // Modifier pseudo et portrait : le classement suit (résultats du jour compris).
+  await b.evaluate(async j => { await MorandCompte.soumettre(`defi-${j}`, 3 * 100000 - 20); await MorandCompte.soumettre("palette-20260801", 200000 - 30); }, jourA);
   await b.goto(SITE + "/capitales/compte/");
   await b.waitForSelector("#mc-moi:not([hidden])");
   await b.click("#mc-modifier"); await b.fill("#mc-pseudo", "Bobby"); await b.click(".mc-portrait:has(input[value=navigateur])"); await b.click("#mc-enregistrer");
   await b.waitForFunction(() => document.querySelector("#mc-moi-pseudo").textContent === "Bobby");
   const bobby = await lireBase("");
   verifier("Profil modifié : pseudo libéré, classement à jour", !bobby.pseudos.bob && bobby.pseudos.bobby === "g-bob" && bobby.classement["chrono-capitale-choix-120"]["g-bob"].p === "Bobby"
-    && bobby.classement["duel-points"]["g-bob"].a === "navigateur", bobby.pseudos);
+    && bobby.classement["duel-points"]["g-bob"].a === "navigateur" && bobby.classement[`defi-${jourA}`]["g-bob"].p === "Bobby" && bobby.classement[`defi-${jourA}`]["g-bob"].s === 299980, bobby.pseudos);
 
   // Suppression du compte de Bob.
   await b.click(".mc-zone summary"); await b.click("#mc-supprimer");

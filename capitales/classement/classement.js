@@ -1,21 +1,28 @@
-/* Morand, Capitales : classement. Une épreuve à la fois (adresse : /capitales/classement/#épreuve), les 50 meilleurs joueurs,
-   votre rang si vous êtes plus loin ; un administrateur peut retirer un joueur. Données : compte/compte.js (MorandCompte). */
+/* Morand, Géographie : classement. Une épreuve à la fois (adresse : /capitales/classement/#épreuve), les 50 meilleurs joueurs,
+   votre rang si vous êtes plus loin ; un administrateur peut retirer un joueur. Données : compte/compte.js (MorandCompte).
+   « Du jour » : Palette et Défi du jour d'aujourd'hui ou d'hier (date de l'Est), une partie par joueur. */
 (function () {
   "use strict";
   const C = window.MorandCompte, $ = s => document.querySelector(s);
   const QUIZ = {
+    jour: { defi: "Défi du jour", palette: "Palette" },
     chrono: { "capitale-choix": "Capitales · choix multiples", "capitale-tape": "Capitales · réponse tapée", drapeau: "Drapeaux",
-      "drapcap-choix": "Drapeaux et capitales · choix multiples", "drapcap-tape": "Drapeaux et capitales · réponse tapée" },
+      "drapcap-choix": "Drapeaux et capitales · choix multiples", "drapcap-tape": "Drapeaux et capitales · réponse tapée", silhouette: "Silhouettes" },
     serie: { "capitale-choix": "Capitales · choix multiples", "capitale-tape": "Capitales · réponse tapée", drapeau: "Drapeaux",
-      "drapcap-choix": "Drapeaux et capitales · choix multiples", "drapcap-tape": "Drapeaux et capitales · réponse tapée", carte: "Épingle sur la carte" },
+      "drapcap-choix": "Drapeaux et capitales · choix multiples", "drapcap-tape": "Drapeaux et capitales · réponse tapée", silhouette: "Silhouettes", carte: "Épingle sur la carte" },
     duel: { victoires: "Victoires", points: "Points marqués" },
   };
+  // Date de l'Est (AAAAMMJJ) d'aujourd'hui (0) ou d'hier (1).
+  const dateEst = (recul = 0) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" })
+    .format(new Date(Date.now() - recul * 864e5)).replace(/-/g, "");
   const DEFAUT = "chrono-capitale-choix-120";
   const place = r => r === 1 ? "1<sup>er</sup>" : `${r}<sup>e</sup>`;
   let demande = 0;
 
   // Épreuve ↔ réglages
   function lireEpreuve(e) {
+    const j = C.DU_JOUR.exec(e);
+    if (j) return { e, type: "jour", quiz: j[1], duree: null, jour: e.slice(-8) === dateEst(1) ? "1" : e.slice(-8) === dateEst() ? "0" : null };
     if (!C.EPREUVES.includes(e)) e = DEFAUT;
     const p = e.split("-"), type = p[0];
     if (type === "chrono") return { e, type, quiz: p.slice(1, -1).join("-"), duree: p[p.length - 1] };
@@ -23,6 +30,7 @@
   }
   function epreuveChoisie() {
     const type = $("[name=mc-type]:checked").value, quiz = $("#mc-quiz").value;
+    if (type === "jour") return `${quiz}-${dateEst(Number($("[name=mc-jour]:checked").value))}`;
     return type === "chrono" ? `chrono-${quiz}-${$("[name=mc-duree]:checked").value}` : `${type}-${quiz}`;
   }
   function remplirQuiz(type, quiz) {
@@ -30,8 +38,10 @@
     $("#mc-quiz").innerHTML = Object.entries(o).map(([v, n]) => `<option value="${v}">${C.esc(n)}</option>`).join("");
     $("#mc-quiz").value = o[quiz] ? quiz : Object.keys(o)[0];
     $("#mc-duree").hidden = type !== "chrono";
+    $("#mc-jour").hidden = type !== "jour";
   }
   function regle(r) {
+    if (r.type === "jour") return r.quiz === "palette" ? "Moins d'essais d'abord, puis le temps." : "Bonnes réponses sur 10 d'abord, puis le temps.";
     if (r.type === "chrono") return `Bonnes réponses en ${Number(r.duree) / 60} minutes.`;
     if (r.type === "serie") return r.quiz === "carte" ? "Capitales épinglées de suite, sans faute." : "Bonnes réponses de suite, sans faute.";
     return r.quiz === "victoires" ? "Duels gagnés, au total." : "Points marqués en duel, au total.";
@@ -42,6 +52,7 @@
     $(`[name=mc-type][value=${r.type}]`).checked = true;
     remplirQuiz(r.type, r.quiz);
     if (r.duree) $(`[name=mc-duree][value="${r.duree}"]`).checked = true;
+    if (r.type === "jour") { for (const x of document.querySelectorAll("[name=mc-jour]")) x.checked = x.value === r.jour; }
     $("#mc-epreuve").textContent = C.nomEpreuve(r.e);
     $("#mc-regle").textContent = regle(r);
     const n = ++demande, s = C.session(), moi = s && s.uid, tab = $("#mc-tableau"), vous = $("#mc-vous"), msg = $("#mc-message");
@@ -53,9 +64,9 @@
     if (!liste.length) { tab.innerHTML = `<li class="mc-attente">Personne encore. Le premier score sera le vôtre ?</li>`; }
     else {
       tab.innerHTML = liste.map(j => {
-        const rang = 1 + liste.filter(x => x.s > j.s).length, cMoi = j.uid === moi;
+        const rang = 1 + liste.filter(x => x.s > j.s).length, cMoi = j.uid === moi, a = C.affiche(r.e, j.s);
         return `<li class="mc-ligne mc-r${rang}${cMoi ? " mc-c-moi" : ""}"><span class="mc-rang">${rang}</span>${C.avatar(j.a, "petit")}`
-          + `<span class="mc-nom">${C.esc(j.p || "?")}${cMoi ? " (vous)" : ""}</span><span class="mc-score">${j.s}<small>${C.esc(C.unite(r.e, j.s).replace(/^\d+\s*/, ""))}</small></span>`
+          + `<span class="mc-nom">${C.esc(j.p || "?")}${cMoi ? " (vous)" : ""}</span><span class="mc-score">${C.esc(a.v)}<small>${C.esc(a.u)}</small></span>`
           + (s && s.admin && !cMoi ? `<button type="button" class="mc-retirer" data-retirer="${C.esc(j.uid)}" data-nom="${C.esc(j.p || "?")}">Retirer du classement</button>` : "") + `</li>`;
       }).join("");
     }
@@ -69,7 +80,7 @@
   // Réglages → adresse → tableau
   const choisir = () => { const e = epreuveChoisie(); if (location.hash.slice(1) !== e) history.replaceState(null, "", "#" + e); charger(); };
   for (const x of document.querySelectorAll("[name=mc-type]")) x.addEventListener("change", () => { remplirQuiz(x.value, $("#mc-quiz").value); choisir(); });
-  for (const x of document.querySelectorAll("[name=mc-duree]")) x.addEventListener("change", choisir);
+  for (const x of document.querySelectorAll("[name=mc-duree], [name=mc-jour]")) x.addEventListener("change", choisir);
   $("#mc-quiz").addEventListener("change", choisir);
   addEventListener("hashchange", charger);
   // Admin : retirer un joueur (tout le classement, sans retour possible)

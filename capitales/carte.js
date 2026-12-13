@@ -64,16 +64,21 @@
       svg.appendChild(el("g", { id: "cp-calque" }));
     });
   }
-  // La liste de pays choisie à l'accueil (les listes personnelles, ★ et « à retravailler », ne s'appliquent pas à la carte).
-  function continentCarte() { const c = ($("#cp-continent") || {}).value || ""; return c.startsWith("__") ? "" : c; }
+  // Les pays choisis sur l'écran de réglages de la carte (gardés par capitales.js ; les listes personnelles ne s'y appliquent pas).
+  function continentCarte() {
+    let c = ""; try { c = ((JSON.parse(localStorage.getItem("morand-capitales-reglages")) || {}).carte || {}).continent || ""; } catch (e) { /* rien */ }
+    return c.startsWith("__") ? "" : c;
+  }
   const cleSerie = c => "carte-serie|" + (c || "tous");
   function recordTexte() {
     const r = lire().records, cont = continentCarte(), s = r[cleSerie(cont)];
     const t = [!cont && r.carte !== undefined ? `10 capitales : ${nombre(r.carte)} points` : "", s !== undefined ? `série : ${s} pays de suite` : ""].filter(Boolean);
-    $("#cp-carte-record").textContent = t.length ? "Records · " + t.join(" · ") : "";
+    const texte = t.length ? "Records · " + t.join(" · ") : "";
+    $("#cp-carte-record").textContent = texte;
+    return texte;
   }
   recordTexte();
-  if ($("#cp-continent")) $("#cp-continent").addEventListener("change", recordTexte);
+  window.MorandCarte = { recordTexte };   // l'écran de réglages de la carte (capitales.js) affiche les mêmes records
 
   /* ---------- Vue (viewBox), déplacement et zoom ---------- */
   function rapport() { const r = svg.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r.width / r.height : 2; }   // carte cachée : rapport par défaut
@@ -154,7 +159,7 @@
   window.addEventListener("resize", () => { if (vb && !$("#cp-carte-jeu").hidden) { hauteur(); appliquer(); } });
 
   /* ---------- Partie ---------- */
-  $$("[data-carte]").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.carte)));
+  document.addEventListener("cp-carte-demarrer", e => demarrer(e.detail));   // « Commencer » sur l'écran de réglages de la carte
   const AIDE_SERIE = "Touchez le pays de cette capitale, puis validez : une erreur et la série s'arrête. Glissez pour vous déplacer, pincez ou utilisez + et − pour zoomer.";
   function demarrer(mode) {   // jouer (10 capitales), libre (pratique sans fin) ou serie (le pays, jusqu'à la première erreur)
     const cont = continentCarte();
@@ -165,7 +170,7 @@
         i: -1, total: 0, manches: [], serie: 0 };
       const sec = $("#cp-carte-jeu"); sec.classList.toggle("cp-mode-serie", mode === "serie");
       $("#cp-carte-aide").textContent = mode === "serie" ? AIDE_SERIE : AIDE_JEU;
-      $("#cp-accueil").hidden = true; $("#cp-carte-fin").hidden = true; sec.hidden = false;
+      $("#cp-accueil").hidden = true; $("#cp-reglage").hidden = true; $("#cp-carte-fin").hidden = true; sec.hidden = false;
       document.body.classList.add("cp-en-jeu"); window.scrollTo(0, 0); hauteur();
       requestAnimationFrame(() => { toutVoir(); suivant(); });
     }).catch(() => { $("#cp-carte-record").textContent = "La carte n'a pas pu être chargée. Rechargez la page."; });
@@ -361,7 +366,9 @@
   }
   $("#cp-carte-rejouer").addEventListener("click", () => partie && demarrer(partie.mode));
   document.addEventListener("morand-compte-synchro", recordTexte);
-  $("#cp-carte-accueil").addEventListener("click", () => { document.body.classList.remove("cp-en-jeu"); $("#cp-carte-fin").hidden = true; $("#cp-carte-jeu").hidden = true; $("#cp-accueil").hidden = false; partie = null; recordTexte(); });
+  function fermerCarte() { $("#cp-carte-fin").hidden = true; $("#cp-carte-jeu").hidden = true; partie = null; recordTexte(); }
+  // « Changer les réglages » : l'écran de réglages de la carte (capitales.js).
+  $("#cp-carte-accueil").addEventListener("click", () => { fermerCarte(); document.dispatchEvent(new CustomEvent("cp-reglages", { detail: "carte" })); });
 
   /* ---------- Atlas : la carte à explorer ; chaque pays (et chaque capitale) ouvre sa fiche ---------- */
   const AIDE_JEU = $("#cp-carte-aide").textContent;
@@ -396,11 +403,13 @@
     if (versAccueil) { $("#cp-carte-jeu").hidden = true; $("#cp-accueil").hidden = false; document.body.classList.remove("cp-en-jeu"); }
   }
   $("#cp-atlas-quitter").addEventListener("click", () => quitterAtlas(true));
-  // Bouton « ‹ Capitales » en haut de l'écran : quitte l'atlas, ou termine la partie (records gardés) et revient à l'accueil.
+  // Bouton « ‹ Géographie » en haut de l'écran : quitte l'atlas, ou termine la partie (records gardés) et revient à l'accueil.
   $("#cp-vers-accueil").addEventListener("click", () => {
     if (atlas) quitterAtlas(true);
-    else if (!$("#cp-carte-jeu").hidden || !$("#cp-carte-fin").hidden) { if (partie && !partie.fini) terminer(); $("#cp-carte-accueil").click(); }
-    else return;
+    else if (!$("#cp-carte-jeu").hidden || !$("#cp-carte-fin").hidden) {
+      if (partie && !partie.fini) terminer();
+      fermerCarte(); document.body.classList.remove("cp-en-jeu"); $("#cp-accueil").hidden = false;
+    } else return;
     window.scrollTo({ top: 0, behavior: "instant" });
   });
   function toucherAtlas(cx, cy) {

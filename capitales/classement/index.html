@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<title>Classement | Capitales | Morand</title>
+<title>Classement | Géographie | Morand</title>
 <meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
@@ -36,10 +36,10 @@
   </nav>
 </header>
 <main class="ml-page cp-page mc-page">
-  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/capitales/">Capitales</a><span aria-hidden="true">›</span><span>Classement</span></nav>
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/capitales/">Géographie</a><span aria-hidden="true">›</span><span>Classement</span></nav>
 
   <section class="mc-carte" aria-labelledby="mc-titre">
-    <p class="mc-tag">Capitales du monde</p>
+    <p class="mc-tag">Géographie</p>
     <h1 class="mc-titre" id="mc-titre">Classement</h1>
     <div class="mc-barre mc-barre-classement" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
     <p class="mc-message" id="mc-ferme" hidden>Le classement n'est pas encore ouvert. Tous les jeux marchent sans compte.</p>
@@ -47,6 +47,7 @@
     <div class="mc-choix" id="mc-choix">
       <fieldset class="cp-segment" id="mc-type">
         <legend>Épreuve</legend>
+        <label><input type="radio" name="mc-type" value="jour"><span>Du jour</span></label>
         <label><input type="radio" name="mc-type" value="chrono" checked><span>Contre-la-montre</span></label>
         <label><input type="radio" name="mc-type" value="serie"><span>Série</span></label>
         <label><input type="radio" name="mc-type" value="duel"><span>Duels</span></label>
@@ -59,6 +60,11 @@
         <label><input type="radio" name="mc-duree" value="300"><span>5 min</span></label>
         <label><input type="radio" name="mc-duree" value="600"><span>10 min</span></label>
       </fieldset>
+      <fieldset class="cp-segment" id="mc-jour" hidden>
+        <legend>Jour</legend>
+        <label><input type="radio" name="mc-jour" value="0" checked><span>Aujourd'hui</span></label>
+        <label><input type="radio" name="mc-jour" value="1"><span>Hier</span></label>
+      </fieldset>
     </div>
 
     <h2 class="mc-epreuve" id="mc-epreuve" aria-live="polite"></h2>
@@ -66,7 +72,7 @@
     <p class="mc-message" id="mc-message" role="status" hidden></p>
     <ol class="mc-tableau" id="mc-tableau" aria-labelledby="mc-epreuve"></ol>
     <p class="mc-vous" id="mc-vous" hidden></p>
-    <p class="mc-petit-texte">Meilleur score de chaque joueur, parties avec tous les pays seulement. Les 50 premiers sont affichés. <a href="/capitales/compte/">Mon compte</a> · <a href="/confidentialite/#capitales">Confidentialité</a></p>
+    <p class="mc-petit-texte">Tous les pays seulement · 50 premiers · <a href="/capitales/compte/">Mon compte</a> · <a href="/confidentialite/#capitales">Confidentialité</a></p>
   </section>
 </main>
 </body>

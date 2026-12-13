@@ -33,29 +33,52 @@
   }
 
   /* ---------- Épreuves du classement ---------- */
-  const QUIZ = { capitale: "Capitales", drapeau: "Drapeaux", drapcap: "Drapeaux et capitales", carte: "Épingle sur la carte" };
+  const QUIZ = { capitale: "Capitales", drapeau: "Drapeaux", drapcap: "Drapeaux et capitales", silhouette: "Silhouettes", carte: "Épingle sur la carte" };
   const EPREUVES = [];
   for (const q of ["capitale", "drapcap"]) for (const r of ["choix", "tape"]) { for (const d of [120, 300, 600]) EPREUVES.push(`chrono-${q}-${r}-${d}`); EPREUVES.push(`serie-${q}-${r}`); }
-  for (const d of [120, 300, 600]) EPREUVES.push(`chrono-drapeau-${d}`);
-  EPREUVES.push("serie-drapeau", "serie-carte", "duel-victoires", "duel-points");
+  for (const q of ["drapeau", "silhouette"]) for (const d of [120, 300, 600]) EPREUVES.push(`chrono-${q}-${d}`);
+  EPREUVES.push("serie-drapeau", "serie-silhouette", "serie-carte", "duel-victoires", "duel-points");
+  // Épreuves du jour (une partie par jour) : « palette-AAAAMMJJ » et « defi-AAAAMMJJ » (date de l'Est).
+  // Score : (7 − essais) × 100 000 − secondes (Palette) ; bonnes réponses × 100 000 − secondes (Défi du jour).
+  const DU_JOUR = /^(palette|defi)-(20\d\d)(\d\d)(\d\d)$/;
+  const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  function decoderJour(e, s) { const n = Math.ceil(s / 100000), sec = n * 100000 - s; return e.startsWith("palette") ? { essais: 7 - n, sec } : { bonnes: n, sec }; }
+  const temps = s => s >= 3600 ? `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}` : s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")}` : `${s} s`;
+  // Jours récents (épreuves du jour à effacer quand on retire un joueur ou supprime un compte).
+  function joursRecents(n = 62) {
+    const l = new Set();
+    for (let k = -1; k < n; k++) { const c = new Date(Date.now() - k * 864e5).toISOString().slice(0, 10).replace(/-/g, ""); l.add(`palette-${c}`); l.add(`defi-${c}`); }
+    return [...l];
+  }
   // Clé de record des Capitales (capitales.js : cleRecord ; carte.js : cleSerie) → épreuve du classement (tous les pays seulement).
   function epreuve(k) {
     let m;
     if ((m = /^(chrono|serie)\|(choix|tape)\|tous\|(\d*)$/.exec(k))) return m[1] === "chrono" ? `chrono-capitale-${m[2]}-${m[3]}` : `serie-capitale-${m[2]}`;
-    if ((m = /^drapeau\|(chrono|serie)\|tous\|(\d*)$/.exec(k))) return m[1] === "chrono" ? `chrono-drapeau-${m[2]}` : "serie-drapeau";
+    if ((m = /^(drapeau|silhouette)\|(chrono|serie)\|tous\|(\d*)$/.exec(k))) return m[2] === "chrono" ? `chrono-${m[1]}-${m[3]}` : `serie-${m[1]}`;
     if ((m = /^drapcap\|(chrono|serie)\|(choix|tape)\|tous\|(\d*)$/.exec(k))) return m[1] === "chrono" ? `chrono-drapcap-${m[2]}-${m[3]}` : `serie-drapcap-${m[2]}`;
     if (k === "carte-serie|tous") return "serie-carte";
     return null;
   }
-  const valide = e => EPREUVES.includes(e) ? e : null;
+  const valide = e => EPREUVES.includes(e) || DU_JOUR.test(e) ? e : null;
   function nomEpreuve(e) {
+    const j = DU_JOUR.exec(e);
+    if (j) return `${j[1] === "palette" ? "Palette" : "Défi du jour"} · ${Number(j[4]) === 1 ? "1er" : Number(j[4])} ${MOIS[Number(j[3]) - 1]} ${j[2]}`;
     const p = e.split("-");
     if (p[0] === "duel") return p[1] === "victoires" ? "Duels : victoires" : "Duels : points marqués";
     const quiz = QUIZ[p[1]], rep = p[2] === "choix" ? " · choix multiples" : p[2] === "tape" ? " · réponse tapée" : "";
     return p[0] === "chrono" ? `${quiz}${rep} · ${Number(p[p.length - 1]) / 60} min` : `${quiz}${rep} · série`;
   }
-  const unite = (e, s) => e.startsWith("duel-victoires") ? `${s} victoire${s > 1 ? "s" : ""}` : e.startsWith("duel-points") ? `${s} point${s > 1 ? "s" : ""}`
-    : e === "serie-carte" ? `${s} pays de suite` : e.startsWith("serie") ? `${s} de suite` : `${s} bonne${s > 1 ? "s" : ""} réponse${s > 1 ? "s" : ""}`;
+  // Score lisible : v (en gros) et u (le reste) ; unite : les deux ensemble.
+  function affiche(e, s) {
+    if (DU_JOUR.test(e)) {
+      const d = decoderJour(e, s);
+      return e.startsWith("palette") ? { v: `${d.essais}/6`, u: `essai${d.essais > 1 ? "s" : ""} · ${temps(d.sec)}` } : { v: `${d.bonnes}/10`, u: temps(d.sec) };
+    }
+    const u = e.startsWith("duel-victoires") ? `victoire${s > 1 ? "s" : ""}` : e.startsWith("duel-points") ? `point${s > 1 ? "s" : ""}`
+      : e === "serie-carte" || e === "serie-silhouette" ? "pays de suite" : e.startsWith("serie") ? "de suite" : `bonne${s > 1 ? "s" : ""} réponse${s > 1 ? "s" : ""}`;
+    return { v: String(s), u };
+  }
+  const unite = (e, s) => { const a = affiche(e, s); return DU_JOUR.test(e) ? `${a.v} · ${a.u}` : `${a.v} ${a.u}`; };
 
   /* ---------- Configuration (et émulateurs pendant les tests) ---------- */
   const enLocal = /^(127\.0\.0\.1|localhost)$/.test(location.hostname), q = new URLSearchParams(location.search);
@@ -254,7 +277,7 @@
   // Admin : retire un joueur de tout le classement et l'empêche d'y revenir.
   async function retirer(uid) {
     const maj = { [`bannis/${uid}`]: true };
-    for (const e of EPREUVES) maj[`classement/${e}/${uid}`] = null;
+    for (const e of EPREUVES.concat(joursRecents())) maj[`classement/${e}/${uid}`] = null;
     await base("PATCH", "", maj);
   }
 
@@ -304,7 +327,8 @@
     const s = session(); if (!s) return;
     const maj = { [`joueurs/${s.uid}`]: null, [`progres/${s.uid}`]: null };
     if (s.profil) maj[`pseudos/${s.profil.pseudo.toLowerCase()}`] = null;
-    for (const e of EPREUVES) maj[`classement/${e}/${s.uid}`] = null;
+    const loin = await base("GET", `joueurs/${s.uid}/scores`).catch(() => null);
+    for (const e of new Set(EPREUVES.concat(joursRecents(), Object.keys(loin || {}), Object.keys((s.profil && s.profil.scores) || {})))) if (valide(e)) maj[`classement/${e}/${s.uid}`] = null;
     await base("PATCH", "", maj);
     const t = await jeton();
     const r = await fetch(`${IDT}/accounts:delete?key=${encodeURIComponent(CLE_API)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: t }) });
@@ -335,7 +359,7 @@
 
   window.MorandCompte = {
     disponible, session, connecter, retourGoogle, deconnecter, chargerProfil, enregistrerProfil, supprimer, synchroniser,
-    soumettre, finDePartie, duel, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, EPREUVES, QUIZ, PORTRAITS,
+    soumettre, finDePartie, duel, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, affiche, decoderJour, DU_JOUR, EPREUVES, QUIZ, PORTRAITS,
     avatar, avatarValide, boutonGoogle, esc, get synchroFaite() { return synchroFaite; }
   };
 })();

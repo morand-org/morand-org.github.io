@@ -789,16 +789,43 @@ async function anxiete(nav) {
    la réponse (en légende sous l'image); plus d'indice « truc mnémotechnique ». */
 async function capitales(nav) {
   const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 390 });
-  const accueil = await p.evaluate(() => [...document.querySelectorAll(".cp-mode-quiz")].map(c => ({ tag: c.querySelector(".cp-mode-tag").textContent,
-    boutons: [...c.querySelectorAll(".cp-durees button")].map(b => b.textContent + (b.dataset.duree ? "=" + b.dataset.duree : "")).join(),
-    uneLigne: new Set([...c.querySelectorAll(".cp-durees button")].map(b => Math.round(b.getBoundingClientRect().top))).size === 1 })));
-  const planche = await p.evaluate(() => ({ tuiles: [...document.querySelectorAll(".cp-planche > *")].map(e => (e.className.match(/cp-tuile-\w+/) || ["?"])[0]).join(),
-    raz: [...document.querySelectorAll(".cp-planche .cp-raz")].map(b => b.hidden).join(), jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length }));
-  verifier("Capitales, accueil : une carte par mode (3 quiz, Épingle, Atlas, Duel), une jauge par quiz, « Remettre à zéro » caché sans données",
-    planche.tuiles === "cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-epingle,cp-tuile-atlas,cp-tuile-duel" && planche.raz === "true,true,true" && planche.jauges === 3, planche);
-  verifier("Capitales, accueil : une carte par quiz (capitales, drapeaux, drapeaux et capitales), Pratique · 2 min · Série sur une même ligne",
-    accueil.map(c => c.tag).join() === "Capitales,Drapeaux,Drapeaux et capitales" && accueil.every(c => c.boutons === "Pratique,2 min=120,Série" && c.uneLigne), accueil);
-  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux):not(.cp-mode-drapcap) [data-mode=libre]"); await p.waitForTimeout(300);
+  const planche = await p.evaluate(() => ({ groupes: [...document.querySelectorAll("#cp-accueil .cp-groupe")].map(h => h.textContent.trim()).join(),
+    tuiles: [...document.querySelectorAll(".cp-planche > *")].map(e => (e.className.match(/cp-tuile-\w+/) || ["?"])[0]).join(),
+    jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length,
+    boutons: [...document.querySelectorAll("#cp-accueil .cp-carte-go .lo-bouton")].map(b => b.textContent.trim()).join(),
+    reglagesEnHaut: !!document.querySelector("#cp-accueil #cp-continent, #cp-accueil input[name=cp-duree], #cp-accueil input[name=cp-reponse]") }));
+  verifier("Géographie, accueil : les jeux par groupe (Chaque jour, Quiz, Cartes, À deux), une jauge par quiz, un seul bouton par jeu, aucun réglage en haut",
+    planche.groupes === "Chaque jour,Quiz,Cartes,À deux" && planche.jauges === 4 && !planche.reglagesEnHaut
+    && planche.tuiles === "cp-tuile-defi,cp-tuile-palette,cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-silhouette,cp-tuile-epingle,cp-tuile-atlas,cp-tuile-duel"
+    && planche.boutons === "Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Explorer,Jouer", planche);
+  // Réglages propres à chaque jeu, sur son écran à lui.
+  const ecran = async jeu => { await p.click(`[data-jeu=${jeu}]`); await p.waitForTimeout(250);
+    return p.evaluate(() => ({ titre: document.querySelector("#cp-reglage-titre").textContent, modes: [...document.querySelectorAll("#cp-r-mode label")].map(l => l.textContent.trim()).join(),
+      duree: !document.querySelector("#cp-r-duree").hidden, reponse: !document.querySelector("#cp-r-reponse").hidden, pays: document.querySelector("#cp-continent").options[0].textContent,
+      raz: !document.querySelector("#cp-raz").hidden })); };
+  const ec = { capitale: await ecran("capitale") };
+  await p.check("input[name=cp-mode][value=chrono]", { force: true }); await p.waitForTimeout(60);
+  ec.chronoDuree = !(await p.$eval("#cp-r-duree", e => e.hidden));
+  await p.check("input[name=cp-mode][value=libre]", { force: true });
+  await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
+  ec.drapeau = await ecran("drapeau"); await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
+  ec.silhouette = await ecran("silhouette"); await p.waitForTimeout(500); ec.silhouettePays = await p.$eval("#cp-continent", s => s.options[0].textContent);
+  await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
+  verifier("Géographie, réglages : chaque quiz a son écran (Pratique · Contre-la-montre · Série; la durée seulement en contre-la-montre; réponse tapée pour les capitales, pas pour les drapeaux ni les silhouettes)",
+    ec.capitale.titre === "Quelle est la capitale ?" && ec.capitale.modes === "Pratique,Contre-la-montre,Série" && !ec.capitale.duree && ec.chronoDuree && ec.capitale.reponse
+    && ec.capitale.pays === "Tous les pays (195)" && !ec.capitale.raz && ec.drapeau.titre === "Quel est ce pays ?" && !ec.drapeau.reponse
+    && ec.silhouette.titre === "Quel pays a cette forme ?" && !ec.silhouette.reponse && ec.silhouettePays === "Tous les pays (187)", ec);
+  // Lance un jeu depuis l'accueil, avec ses réglages.
+  const jouer = async (jeu, r = {}) => {
+    if (!(await p.isVisible("#cp-accueil"))) { await p.click("#cp-vers-accueil"); await p.waitForTimeout(150); }
+    await p.click(`[data-jeu=${jeu}]`); await p.waitForTimeout(200);
+    await p.check(`input[name=cp-mode][value=${r.mode || "libre"}]`, { force: true });
+    if (r.duree) await p.check(`input[name=cp-duree][value="${r.duree}"]`, { force: true });
+    if (r.reponse) await p.check(`input[name=cp-reponse][value=${r.reponse}]`, { force: true });
+    if (r.continent !== undefined) await p.selectOption("#cp-continent", r.continent);
+    await p.click("#cp-commencer"); await p.waitForTimeout(300);
+  };
+  await jouer("capitale", { mode: "libre", reponse: "choix", continent: "" });
   const q = await p.evaluate(() => ({ img: !!document.querySelector("#cp-illus:not([hidden]) img.cp-truc-img"), legende: !!document.querySelector(".cp-illus-texte"),
     memo: !!document.querySelector("[data-indice=memo]"), indices: [...document.querySelectorAll("[data-indice]")].filter(b => !b.hidden).map(b => b.textContent.trim()) }));
   verifier("Capitales, question : l'illustration du truc est affichée d'emblée, sans son texte; plus d'indice « truc mnémotechnique »",
@@ -811,16 +838,16 @@ async function capitales(nav) {
     r.legende === "Truc mnémotechnique : " + r.memo && r.retour && r.alt === "" && r.sens, r);
   await p.click("#cp-suivante"); await p.waitForTimeout(200);
   verifier("Capitales, question suivante : nouvelle illustration, sans légende", await p.evaluate(() => !!document.querySelector("#cp-illus img") && !document.querySelector(".cp-illus-texte")));
-  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn");
-  await p.check('input[name=cp-duree][value="600"]', { force: true }); await p.waitForTimeout(80);
-  const dix = await p.evaluate(() => [...document.querySelectorAll("[data-mode=chrono]")].map(b => b.textContent + "=" + b.dataset.duree).join());
-  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux):not(.cp-mode-drapcap) [data-mode=chrono]"); await p.waitForTimeout(300);
+  // Contre-la-montre : la durée vient de l'écran du quiz et reste propre à ce quiz.
+  await jouer("capitale", { mode: "chrono", duree: 600 });
   const chrono10 = await p.textContent("#cp-chrono"); await p.click("#cp-terminer"); await p.waitForTimeout(150);
-  const fin10 = await p.textContent("#cp-fin-score"); await p.click("#cp-accueil-btn");
-  verifier("Capitales, contre-la-montre : la durée se choisit dans les réglages (10 min); les trois quiz l'affichent et la prennent",
-    dix === "10 min=600,10 min=600,10 min=600" && /^(10:00|9:5\d)$/.test(chrono10) && / en 10 min$/.test(fin10), { dix, chrono10, fin10 });
-  await p.check('input[name=cp-duree][value="120"]', { force: true });
-  await p.click("[data-sujet=drapeau][data-mode=chrono]"); await p.waitForTimeout(300);
+  const fin10 = await p.textContent("#cp-fin-score");
+  await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
+  await p.click("[data-jeu=drapeau]"); await p.waitForTimeout(200); await p.check("input[name=cp-mode][value=chrono]", { force: true }); await p.waitForTimeout(60);
+  const dureeDrapeau = await p.$eval("input[name=cp-duree]:checked", i => i.value);
+  verifier("Capitales, contre-la-montre : la durée se choisit sur l'écran du quiz (10 min) et la partie la prend; les drapeaux gardent la leur (2 min)",
+    /^(10:00|9:5\d)$/.test(chrono10) && / en 10 min$/.test(fin10) && dureeDrapeau === "120", { chrono10, fin10, dureeDrapeau });
+  await p.click("#cp-commencer"); await p.waitForTimeout(300);
   verifier("Drapeaux : chrono de 2 min, sans illustration de truc; le sens du drapeau reste caché avant la réponse",
     await p.evaluate(() => document.querySelector("#cp-chrono").textContent === "2:00" && document.querySelector("#cp-illus").hidden && document.querySelector("#cp-sens").hidden));
   await p.click(".cp-option"); await p.waitForTimeout(150);
@@ -830,8 +857,7 @@ async function capitales(nav) {
   verifier("Drapeaux, réponse : sous le drapeau, une courte phrase sur ce qu'il montre et ce qu'il représente",
     sd.visible && sd.texte === sd.attendu && sd.texte.length > 30 && sd.dessous && !sd.deborde, sd);
   // Réponse tapée : propositions dès 2 lettres (capitales et grandes villes, sans le pays); toucher la bonne répond.
-  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="tape"]', { force: true });
-  await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux):not(.cp-mode-drapcap) [data-mode=libre]"); await p.waitForTimeout(300);
+  await jouer("capitale", { mode: "libre", reponse: "tape" });
   const cap = await p.evaluate(async () => (await (await fetch("/capitales/pays.json")).json()).find(x => x.pays === document.querySelector("#cp-pays").textContent).capitales[0]);
   await p.type("#cp-q", cap.slice(0, 1)); await p.waitForTimeout(80);
   const une = await p.$eval("#cp-liste", l => l.hidden);
@@ -846,9 +872,9 @@ async function capitales(nav) {
     await p.evaluate(() => document.querySelector("#cp-verdict").textContent.startsWith("Bonne réponse") && document.querySelector("#cp-liste").hidden));
 
   // La capitale d'un autre pays n'est jamais acceptée comme faute de frappe (Kingston, Jamaïque, pour Kingstown); une vraie faute, oui.
-  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn");
+  await p.click("#cp-terminer");
   await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1") || "{}"); m.etoiles = { ...(m.etoiles || {}), capitale: ["Saint-Vincent-et-les-Grenadines"] }; localStorage.setItem("morand-capitales-v1", JSON.stringify(m)); });
-  await p.selectOption("#cp-continent", "__etoiles"); await p.click(".cp-tuile-capitale [data-mode=libre]"); await p.waitForTimeout(200);
+  await jouer("capitale", { mode: "libre", reponse: "tape", continent: "__etoiles" });
   const voisine = { pays: await p.textContent("#cp-pays") };
   await p.fill("#cp-q", "Kingston"); await p.press("#cp-q", "Enter"); await p.waitForTimeout(100); voisine.kingston = await p.textContent("#cp-verdict");
   await p.click("#cp-suivante"); await p.waitForTimeout(100);
@@ -856,11 +882,9 @@ async function capitales(nav) {
   verifier("Capitales, réponse tapée : « Kingston » (Jamaïque) n'est pas accepté pour Kingstown, mais une faute de frappe (« Kingstwon ») l'est",
     voisine.pays.includes("Saint-Vincent") && !voisine.kingston.startsWith("Bonne réponse") && voisine.faute.startsWith("Bonne réponse"), voisine);
   await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); m.etoiles.capitale = []; localStorage.setItem("morand-capitales-v1", JSON.stringify(m)); });
-  await p.$eval("#cp-continent", s => { s.value = ""; s.dispatchEvent(new Event("change")); });
 
   // Drapeaux et capitales : le drapeau seul, on nomme la capitale.
-  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="choix"]', { force: true });
-  await p.click("[data-sujet=drapcap][data-mode=libre]"); await p.waitForTimeout(300);
+  await jouer("drapcap", { mode: "libre", reponse: "choix", continent: "" });
   const PAYS = JSON.parse(lire("capitales/pays.json")), parDrapeau = src => PAYS.find(x => src.endsWith(x.drapeau));
   const questions = [];
   for (let k = 0; k < 10; k++) {
@@ -886,8 +910,7 @@ async function capitales(nav) {
   }
   verifier("Capitales, drapeaux et capitales : le drapeau seul; 4 capitales dont une bonne et au moins un piège (drapeau semblable ou grande ville), jamais celle d'un jumeau; indice « Pays »; après la réponse, le sens du drapeau, le truc et le pays de chaque mauvais choix",
     questions.every(q => q.ok), questions.filter(q => !q.ok));
-  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="tape"]', { force: true });
-  await p.click("[data-sujet=drapcap][data-mode=libre]"); await p.waitForTimeout(300);
+  await jouer("drapcap", { mode: "libre", reponse: "tape" });
   const t = parDrapeau(await p.$eval("#cp-pays img.cp-drapeau", i => i.src));
   const tape = { form: await p.isVisible("#cp-form"), indices: await p.$$eval("[data-indice]", l => l.filter(b => !b.hidden).map(b => b.firstChild.textContent.trim()).join()) };
   await p.fill("#cp-q", t.capitales[0]); await p.press("#cp-q", "Enter"); await p.waitForTimeout(100);
@@ -896,26 +919,137 @@ async function capitales(nav) {
     tape.form && tape.indices === "Première lettre,Pays" && tape.verdict.startsWith("Bonne réponse"), { pays: t.pays, ...tape });
   await p.click("#cp-terminer"); await p.waitForTimeout(100);
   const recs = await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); return Object.keys(m.records).filter(k => k.startsWith("drapcap|")).concat(Object.keys(m.cotes.drapcap || {}).length ? ["cotes"] : []); });
-  // Bouton « ‹ Capitales » : seulement en jeu; ramène à l'accueil depuis la fin de partie, une question ou l'atlas.
+
+  // Silhouettes : la forme du pays; on retrouve le pays d'après le tracé.
+  await jouer("silhouette", { mode: "libre", continent: "" }); await p.waitForTimeout(400);
+  const SIL = JSON.parse(lire("capitales/silhouettes.json")).pays, sil = [];
+  for (let k = 0; k < 6; k++) {
+    const e = await p.evaluate(() => ({ q: document.querySelector("#cp-question").textContent, d: (document.querySelector("#cp-pays svg.cp-silhouette path") || { getAttribute: () => "" }).getAttribute("d"),
+      options: [...document.querySelectorAll("#cp-choix .cp-option")].map(b => b.dataset.c), indices: [...document.querySelectorAll("[data-indice]")].filter(b => !b.hidden).map(b => b.firstChild.textContent.trim()).join() }));
+    const nom = Object.keys(SIL).find(n => SIL[n].d === e.d);
+    if (nom) { await p.click(`#cp-choix .cp-option[data-c="${nom}"]`); await p.waitForTimeout(80); }
+    const v = { nom, q: e.q, options: e.options, indices: e.indices, verdict: await p.textContent("#cp-verdict"), bonne: await p.textContent("#cp-bonne b").catch(() => "") };
+    v.ok = !!nom && v.q === "Quel est ce pays ?" && v.options.length === 4 && new Set(v.options).size === 4 && v.options.includes(nom) && v.indices === "Retirer 2 choix,Capitale" && v.verdict === "Bonne réponse !" && v.bonne === nom;
+    sil.push(v);
+    await p.click("#cp-suivante"); await p.waitForTimeout(80);
+  }
+  verifier("Silhouettes : la forme d'un pays, 4 pays au choix dont le bon (sans doublon); indices « Retirer 2 choix » et « Capitale »", sil.every(x => x.ok), sil.filter(x => !x.ok));
+  await p.click("#cp-terminer"); await p.waitForTimeout(100);
+  // Bouton « ‹ Géographie » : seulement en jeu; ramène à l'accueil depuis la fin de partie, l'écran de réglages, une question ou l'atlas.
   const retour = async () => { await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
-    return p.evaluate(() => !document.querySelector("#cp-accueil").hidden && !document.body.classList.contains("cp-en-jeu") && ["#cp-partie", "#cp-fin", "#cp-carte-jeu", "#cp-carte-fin"].every(s => document.querySelector(s).hidden)); };
-  const vu = [await p.isVisible("#cp-vers-accueil"), await retour(), await p.isVisible("#cp-vers-accueil"), !(await p.$eval("[data-raz=drapcap]", b => b.hidden))];
-  await p.click(".cp-tuile-capitale [data-mode=serie]"); await p.waitForSelector("#cp-partie:not([hidden])"); vu.push(await retour());
+    return p.evaluate(() => !document.querySelector("#cp-accueil").hidden && !document.body.classList.contains("cp-en-jeu") && ["#cp-reglage", "#cp-partie", "#cp-fin", "#cp-carte-jeu", "#cp-carte-fin"].every(s => document.querySelector(s).hidden)); };
+  const vu = [await p.isVisible("#cp-vers-accueil"), await retour(), await p.isVisible("#cp-vers-accueil")];
+  await p.click("[data-jeu=drapcap]"); await p.waitForTimeout(200); vu.push(!(await p.$eval("#cp-raz", b => b.hidden))); vu.push(await retour());
+  await jouer("capitale", { mode: "serie", reponse: "choix", continent: "" }); vu.push(await retour());
   await p.click("#cp-atlas-ouvrir"); await p.waitForSelector("#cp-carte-jeu:not([hidden])"); vu.push(await retour());
-  verifier("Capitales : en jeu, « ‹ Capitales » ramène à l'accueil (fin de partie, question, atlas) et disparaît ensuite; « Remettre à zéro » apparaît une fois le quiz joué",
-    vu.join() === "true,true,false,true,true,true", vu);
+  verifier("Géographie : en jeu, « ‹ Géographie » ramène à l'accueil (fin de partie, réglages, question, atlas) et disparaît ensuite; « Remettre à zéro » apparaît sur l'écran d'un quiz déjà joué",
+    vu.join() === "true,true,false,true,true,true,true", vu);
   verifier("Capitales, drapeaux et capitales : records et maîtrise à part (drapcap)", recs.includes("drapcap|libre|choix|tous|") && recs.includes("drapcap|libre|tape|tous|") && recs.includes("cotes"), recs);
   verifier("Capitales : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
   await capitalesCarte(nav);
 }
 
+/* Défi du jour : 10 questions (capitales, drapeaux, capitales d'après le drapeau), les mêmes pour tous le même jour, un seul essai. */
+async function defi(nav) {
+  const horloge = "2026-12-20T15:00:00-05:00", PAYS = JSON.parse(lire("capitales/pays.json")), vus = [];
+  for (const largeur of [390, 1280]) {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur, horloge, sombre: largeur > 600 });
+    const avant = { bouton: await p.textContent("#cp-defi-go") };
+    await p.click("#cp-defi-go"); await p.waitForTimeout(200);
+    avant.intro = await p.evaluate(() => ({ titre: document.querySelector("#cp-reglage-titre").textContent, lignes: document.querySelector(".cp-lignes").hidden }));
+    await p.click("#cp-commencer"); await p.waitForTimeout(300);
+    const qs = [];
+    for (let k = 0; k < 10; k++) {
+      const e = await p.evaluate(() => ({ etat: document.querySelector("#cp-etat").textContent, q: document.querySelector("#cp-question").textContent, nom: document.querySelector("#cp-pays").textContent,
+        drapeau: (document.querySelector("#cp-pays img.cp-drapeau") || {}).src || "", options: [...document.querySelectorAll("#cp-choix .cp-option")].map(b => b.dataset.c),
+        indices: getComputedStyle(document.querySelector(".cp-indices-btns")).display }));
+      const pays = e.drapeau ? PAYS.find(x => e.drapeau.endsWith(x.drapeau)) : PAYS.find(x => x.pays === e.nom);
+      const bonne = !pays ? "" : e.q === "Quel est ce pays ?" ? pays.pays : pays.capitales[0];
+      const choix = k === 3 || k === 7 ? e.options.find(c => c !== bonne) : bonne;   // deux erreurs voulues
+      await p.click(`#cp-choix .cp-option[data-c="${choix}"]`); await p.waitForTimeout(80);
+      qs.push({ ...e, pays: pays && pays.pays, bonne, suite: await p.textContent("#cp-suivante") });
+      await p.click("#cp-suivante"); await p.waitForTimeout(100);
+    }
+    await p.waitForTimeout(200);
+    const fin = await p.evaluate(() => ({ titre: document.querySelector("#cp-fin-titre").textContent, score: document.querySelector("#cp-fin-score").textContent,
+      cases: [...document.querySelectorAll("#cp-defi-cases .cp-case")].map(c => c.className.replace("cp-case cp-case-", "")).join(),
+      rejouer: document.querySelector("#cp-rejouer").hidden, demain: document.querySelector("#cp-defi-demain").textContent }));
+    await p.evaluate(() => { navigator.clipboard.writeText = t => { window.__copie = t; return Promise.resolve(); }; });
+    await p.click("#cp-defi-partager"); await p.waitForTimeout(100);
+    fin.copie = await p.evaluate(() => window.__copie || "");
+    await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
+    fin.tuile = [await p.textContent("#cp-defi-go"), await p.textContent("#cp-defi-etat")];
+    await p.reload(); await p.waitForTimeout(700);
+    fin.apres = await p.textContent("#cp-defi-go");
+    await p.click("#cp-defi-go"); await p.waitForTimeout(200);
+    fin.rouvert = (await p.isVisible("#cp-fin")) ? await p.textContent("#cp-fin-score") : "";
+    fin.deborde = await deborde(p);
+    vus.push({ largeur, avant, qs, fin, erreurs });
+    await ctx.close();
+  }
+  const [a, b] = vus, sujets = new Set(a.qs.map(q => q.q + (q.drapeau ? " (drapeau)" : "")));
+  verifier("Défi du jour : un écran d'accueil sans réglages, puis 10 questions de trois sortes (capitale, drapeau, capitale d'après le drapeau), sans indice, la bonne réponse parmi 4 choix",
+    a.avant.bouton === "Jouer" && a.avant.intro.titre === "Défi du jour" && a.avant.intro.lignes && sujets.size === 3
+    && a.qs.every((q, k) => q.pays && q.options.length === 4 && new Set(q.options).size === 4 && q.options.includes(q.bonne) && q.indices === "none" && q.etat === `Défi du jour · question ${k + 1} sur 10`)
+    && a.qs[8].suite === "Question suivante" && a.qs[9].suite === "Voir le résultat", { avant: a.avant, sujets: [...sujets], qs: a.qs });
+  verifier("Défi du jour : les mêmes questions et les mêmes choix, dans le même ordre, sur un autre appareil le même jour",
+    JSON.stringify(a.qs.map(q => [q.pays, q.q, q.options])) === JSON.stringify(b.qs.map(q => [q.pays, q.q, q.options])), { a: a.qs.map(q => q.options.join("/")), b: b.qs.map(q => q.options.join("/")) });
+  verifier("Défi du jour : résultat 8/10, une case par question, partage en émojis; un seul essai (« Résultat » ensuite, même après rechargement)",
+    vus.every(({ fin }) => fin.titre === "Défi du jour" && /^8 \/ 10 · \d+ s$/.test(fin.score) && fin.cases === "bon,bon,bon,faux,bon,bon,bon,faux,bon,bon" && fin.rejouer
+      && fin.copie.split("\n")[2] === "🟩🟩🟩🟥🟩🟩🟩🟥🟩🟩" && fin.copie.includes("20 décembre 2026") && fin.copie.endsWith("https://www.morand.org/capitales/#defi")
+      && fin.tuile[0] === "Résultat" && fin.tuile[1].startsWith("Aujourd'hui : 8/10") && fin.apres === "Résultat" && /^8 \/ 10/.test(fin.rouvert)
+      && /^Prochain défi dans \d+ h \d\d$/.test(fin.demain) && !fin.deborde), vus.map(v => v.fin));
+  verifier("Défi du jour : aucune erreur de script", vus.every(v => !v.erreurs.length), vus.map(v => v.erreurs));
+}
+
+/* Palette : le drapeau du jour en couleurs (camembert), six essais, ressemblance en %, un indice après chaque essai manqué. */
+async function palette(nav) {
+  const D = JSON.parse(lire("capitales/couleurs/donnees.json")), horloge = "2026-12-20T15:00:00-05:00", n = 8;   // 13 décembre 2026 : n° 1
+  const cible = D.drapeaux[D.ordre[(n - 1) % D.ordre.length]];
+  const autres = D.drapeaux.filter(d => d.pays !== cible.pays && !cible.pareils.includes(d.pays) && !d.pareils.includes(cible.pays));
+  const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/couleurs/", { largeur: 390, horloge });
+  const etat = () => p.evaluate(() => ({ numero: document.querySelector("#pa-numero").textContent, compte: document.querySelector("#pa-compte").textContent,
+    parts: document.querySelectorAll("#pa-camembert .pa-part").length,
+    indices: [...document.querySelectorAll("#pa-indices li")].map(li => li.getAttribute("aria-label")), tete: !document.querySelector("#pa-tete-essais").hidden,
+    essais: [...document.querySelectorAll("#pa-essais li")].map(li => li.getAttribute("aria-label")), fin: !document.querySelector("#pa-fin").hidden }));
+  const deviner = async nom => { await p.fill("#pa-q", nom); await p.waitForTimeout(60); await p.press("#pa-q", "Enter"); await p.waitForTimeout(150); };
+  const e0 = await etat();
+  await deviner(autres[0].pays); const e1 = await etat();
+  await deviner(autres[1].pays); const e2 = await etat();
+  const pc = l => l.map(t => Number((t.match(/: (\d+) %/) || [])[1]));
+  verifier("Palette : le drapeau n° 8 le 20 décembre 2026, un camembert d'autant de parts que de couleurs; un essai manqué donne sa ressemblance (moins de 100 %) et un indice (continent, puis population)",
+    e0.numero.startsWith("Palette n° 8 · ") && e0.compte === "Essai 1 sur 6" && e0.parts === cible.couleurs.length && !e0.indices.length && !e0.tete && !e0.essais.length
+    && e1.essais.length === 1 && pc(e1.essais)[0] < 100 && e1.tete && e1.indices.length === 1 && e1.indices[0].startsWith("Continent : ")
+    && e2.indices.length === 2 && e2.indices[1].startsWith("Population : ") && e2.compte === "Essai 3 sur 6" && pc(e2.essais)[0] >= pc(e2.essais)[1], { cible: cible.pays, e0, e1, e2 });
+  await deviner(cible.pays);
+  const g = await p.evaluate(() => ({ verdict: document.querySelector("#pa-verdict").textContent, reponse: document.querySelector("#pa-reponse").textContent,
+    form: document.querySelector("#pa-form").hidden, stats: !document.querySelector("#pa-stats").hidden, indices: document.querySelectorAll("#pa-indices li").length,
+    haut: (document.querySelector("#pa-essais li") || {}).getAttribute?.("aria-label") || "" }));
+  await p.evaluate(() => { navigator.clipboard.writeText = t => { window.__copie = t; return Promise.resolve(); }; });
+  await p.click("#pa-partager"); await p.waitForTimeout(100);
+  g.copie = await p.evaluate(() => window.__copie || "");
+  await p.reload(); await p.waitForTimeout(700);
+  g.apres = await p.evaluate(() => !document.querySelector("#pa-fin").hidden && document.querySelector("#pa-verdict").textContent);
+  verifier("Palette : le bon pays donne 100 % et termine la partie (3 essais), le drapeau et sa capitale, toutes les indications, le partage en carrés; la partie reste finie après rechargement",
+    g.verdict === "Trouvé en 3 essais !" && g.reponse.startsWith(`${cible.pays} · capitale : `) && g.form && g.stats && g.indices === 4 && g.haut === `${cible.pays} : 100 %, bonne réponse`
+    && /^Palette n° 8 : 3\/6\n[🟩🟨🟧🟥]{2}🟩\nhttps:\/\/www\.morand\.org\/capitales\/couleurs\/$/u.test(g.copie) && g.apres === "Trouvé en 3 essais !", g);
+  // L'accueil de Géographie montre le résultat du jour sur la tuile Palette.
+  await p.goto(BASE + "/capitales/"); await p.waitForTimeout(700);
+  const tuile = await p.textContent("#cp-palette-etat");
+  verifier("Palette : la tuile de l'accueil montre le résultat du jour", tuile === "Aujourd'hui : trouvé en 3 essais ✓", tuile);
+  verifier("Palette : aucune erreur de script, rien ne déborde", erreurs.length === 0 && !(await deborde(p)), erreurs);
+  await ctx.close();
+}
+
 /* Capitales, carte : Pratique (sans fin, indices illimités) · 10 capitales · Série (toucher le pays de la capitale demandée, jusqu'à la première erreur). */
 async function capitalesCarte(nav) {
   const m = await ouvrir(nav, "/capitales/", { largeur: 390 });
-  const boutons = await m.p.evaluate(() => [...document.querySelectorAll(".cp-mode-carte .cp-durees button")].map(b => ({ t: b.textContent + "=" + b.dataset.carte, haut: Math.round(b.getBoundingClientRect().top) })));
-  verifier("Capitales, carte : Pratique · 10 capitales · Série sur une même ligne (téléphone)",
-    boutons.map(b => b.t).join() === "Pratique=libre,10 capitales=jouer,Série=serie" && new Set(boutons.map(b => b.haut)).size === 1, boutons);
+  await m.p.click("[data-jeu=carte]"); await m.p.waitForTimeout(200);
+  const ecranCarte = await m.p.evaluate(() => ({ modes: [...document.querySelectorAll("#cp-r-mode input")].map(i => i.value + "=" + i.parentElement.textContent.trim()).join(),
+    reponse: document.querySelector("#cp-r-reponse").hidden, haut: new Set([...document.querySelectorAll("#cp-r-mode label")].map(l => Math.round(l.getBoundingClientRect().top))).size }));
+  verifier("Géographie, carte : son écran de réglages offre Pratique · 10 capitales · Série, sur une même ligne (téléphone), sans réponse tapée",
+    ecranCarte.modes === "libre=Pratique,jouer=10 capitales,serie=Série" && ecranCarte.reponse && ecranCarte.haut === 1, ecranCarte);
   await m.ctx.close();
 
   const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 1280, hauteur: 800 });
@@ -951,7 +1085,10 @@ async function capitalesCarte(nav) {
     await p.mouse.click(s[0], s[1]); await p.click("#cp-carte-valider"); await p.waitForTimeout(150);
   };
 
-  await p.click("[data-carte=serie]"); await p.waitForTimeout(700);
+  // Lance le jeu de la carte depuis son écran de réglages (ouvert depuis l'accueil, ou par « Changer les réglages »).
+  const carte = async mode => { if (!(await p.isVisible("#cp-reglage"))) { await p.click("[data-jeu=carte]"); await p.waitForTimeout(200); }
+    await p.check(`input[name=cp-mode][value=${mode}]`, { force: true }); await p.click("#cp-commencer"); };
+  await carte("serie"); await p.waitForTimeout(700);
   const sansIndice = await p.evaluate(() => getComputedStyle(document.querySelector(".cp-carte-indices")).display === "none");
   const vus = [];
   for (let k = 0; k < 2; k++) {
@@ -970,11 +1107,11 @@ async function capitalesCarte(nav) {
   await p.click("#cp-carte-suivant"); await p.waitForTimeout(200);
   const fin = { titre: await txt("#cp-carte-fin-titre"), score: await txt("#cp-carte-fin-score"), record: await txt("#cp-carte-fin-record"), manque: await txt("#cp-carte-manches") };
   await p.click("#cp-carte-accueil"); await p.waitForTimeout(150);
-  fin.accueil = await txt("#cp-carte-record");
-  verifier("Capitales, carte, série : fin de la série, 2 pays de suite, record gardé et affiché à l'accueil",
-    fin.titre === "Fin de la série" && fin.score === "2 pays de suite" && fin.record === "Nouveau record !" && fin.manque.startsWith("La capitale manquée") && fin.manque.includes(`(${cible})`) && fin.accueil === "Records · série : 2 pays de suite", fin);
+  fin.reglages = await txt("#cp-reglage-record");
+  verifier("Capitales, carte, série : fin de la série, 2 pays de suite, record gardé et affiché sur l'écran de réglages",
+    fin.titre === "Fin de la série" && fin.score === "2 pays de suite" && fin.record === "Nouveau record !" && fin.manque.startsWith("La capitale manquée") && fin.manque.includes(`(${cible})`) && fin.reglages === "Records · série : 2 pays de suite", fin);
 
-  await p.click("[data-carte=libre]"); await p.waitForTimeout(600);
+  await carte("libre"); await p.waitForTimeout(600);
   const centre = await p.$eval("#cp-svg", e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 3]; });
   for (let k = 0; k < 11; k++) {
     if (k < 4) await p.click("#cp-indice-pays");
@@ -1712,6 +1849,20 @@ function fichiers() {
   verifier("Aide à la décision : sept outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique), aucun en préparation",
     (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 7 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
     && !lire("guides/aide-decision/index.html").includes("En préparation"));
+  {
+    // Cartes courtes : icône et domaine, titre et « Ouvrir l'outil » vers le même outil, but en une ligne, deux pastilles, révision ;
+    // le détail (description, auteur, tableau, guide PDF) replié derrière le « i ».
+    const aideHtml = lire("guides/aide-decision/index.html");
+    const cartes = aideHtml.split('<li class="carte">').slice(1).map(c => c.slice(0, c.indexOf("\n</li>")));
+    const lues = cartes.map(c => ({
+      outil: (c.match(/<h3><a href="([^"]+)">/) || [])[1], ouvrir: (c.match(/<a class="ouvrir" href="([^"]+)">Ouvrir l'outil/) || [])[1],
+      but: ((c.match(/<p class="but">([^<]+)<\/p>/) || [])[1] || ""), puces: (c.match(/<ul class="puces">((?:<li>[^<]+<\/li>)+)<\/ul>/) || ["", ""])[1].split("<li>").length - 1,
+      ico: /<span class="ico" aria-hidden="true"><svg /.test(c), domaine: /<span class="domaine">[^<]+<\/span>/.test(c), revision: c.includes('<span class="revision">Révision : décembre 2026</span>'),
+      info: /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="auteur">Philippe Teboul M\.D\.<\/p>\n<p class="liens">[\s\S]*\.pdf" type="application\/pdf">Guide détaillé \(PDF\)<\/a><\/p>/.test(c) }));
+    verifier("Aide à la décision : cartes courtes (icône, domaine, titre, but d'une ligne, 2 pastilles, révision, « Ouvrir l'outil »), le détail derrière le « i »",
+      lues.length === 7 && lues.every(l => l.outil && l.outil === l.ouvrir && l.but.length <= 75 && l.puces === 2 && l.ico && l.domaine && l.revision && l.info)
+      && aideHtml.includes('<script src="/morand/info.js" defer></script>') && !/class="(?:no|etat|chiffres|secondaire)"/.test(aideHtml), lues.filter(l => !(l.outil === l.ouvrir && l.info && l.puces === 2)));
+  }
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
@@ -2032,7 +2183,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, defi, palette, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
