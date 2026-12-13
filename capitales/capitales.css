@@ -345,14 +345,23 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-vers-accueil button:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
 .cp-en-jeu .cp-partie, .cp-en-jeu .cp-carte-jeu, .cp-en-jeu .cp-fin { margin-top: 10px; }
 
-/* Catégories de l'accueil (chaque jour, quiz, cartes, à deux ; plus tard, l'histoire) : un titre entre deux filets dorés */
-.cp-groupe { display: flex; align-items: center; gap: 14px; max-width: 940px; margin: 34px auto 14px; font: 600 12px/1.3 var(--sans); letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--cp-tag); }
-.cp-groupe::before, .cp-groupe::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--cp-bord)); }
-.cp-groupe::after { background: linear-gradient(90deg, var(--cp-bord), transparent); }
-.mc-barre + .cp-groupe, .cp-accueil > .cp-groupe:first-child { margin-top: 10px; }
-/* Une tuile seule sur sa rangée : centrée, à la largeur d'une colonne */
-@media (min-width: 600px) { .cp-planche > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); } }
+/* Sections de l'accueil (I. Chaque jour, II. À deux, III. En solo ; plus tard, l'histoire) : chacune sur sa planche crème bordée d'or,
+   titrée comme un chapitre du Guide : chiffre romain doré entre deux filets, puis le titre à empattements. */
+.cp-section { max-width: 980px; box-sizing: border-box; margin: 0 auto; padding: 22px 22px 24px; border: 1px solid var(--cp-bandeau-bord); border-radius: 22px;
+  background: var(--cp-bandeau); }
+.cp-section + .cp-section { margin-top: 22px; }
+.cp-groupe { display: grid; justify-items: center; gap: 6px; margin: 0 auto 18px; color: var(--cp-encre); text-align: center; }
+.cp-groupe-no { display: flex; align-items: center; gap: 14px; width: min(300px, 80%); font: italic 400 1.2rem/1 var(--serif); letter-spacing: 0.06em; color: var(--cp-tag);
+  font-variant-numeric: lining-nums; }
+.cp-groupe-no::before, .cp-groupe-no::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--cp-bord)); }
+.cp-groupe-no::after { background: linear-gradient(90deg, var(--cp-bord), transparent); }
+.cp-groupe-nom { font: 400 clamp(1.55rem, 3.2vw, 2rem)/1.1 var(--serif); letter-spacing: -0.005em; }
+@media (min-width: 600px) {
+  /* Une tuile seule dans sa section : toute la largeur (avec une 2e tuile, on revient à deux par rangée). */
+  .cp-planche > :only-child { grid-column: 1 / -1; }
+  /* La dernière tuile d'un nombre impair : centrée, à la largeur d'une colonne */
+  .cp-planche > :last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
+}
 .cp-planche .cp-carte-go .lo-bouton { min-width: 180px; }
 
 /* Écran de réglages d'un jeu : une grande carte, ses réglages en lignes (étiquette à gauche), puis « Commencer » */
@@ -393,7 +402,13 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
   .cp-planche .cp-record { grid-area: rec; text-align: left; font-size: 0.74rem; }
   .cp-planche .cp-carte-go { grid-area: go; margin: 0; padding: 0; }
   .cp-planche .cp-carte-go .lo-bouton { min-width: 0; min-height: 40px; padding: 6px 16px; }
-  .cp-groupe { margin: 26px auto 10px; }
+  /* Sur téléphone, chaque section devient une bande d'un bord à l'autre de l'écran : les cartes gardent toute leur largeur. */
+  .cp-section { --cp-bord-ecran: max(16px, env(safe-area-inset-left)); margin: 0 calc(-1 * var(--cp-bord-ecran)); padding: 16px var(--cp-bord-ecran) 16px;
+    border-width: 1px 0; border-radius: 0; }
+  .cp-section + .cp-section { margin-top: 14px; }
+  .cp-groupe { gap: 4px; margin-bottom: 12px; }
+  .cp-groupe-no { font-size: 1.05rem; }
+  .cp-groupe-nom { font-size: 1.45rem; }
 }
 
 /* Défi du jour : une case par question (vert : bonne réponse ; rouge : erreur ; vide : pas répondu), partage, classement du jour */

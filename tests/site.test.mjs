@@ -789,13 +789,14 @@ async function anxiete(nav) {
    la réponse (en légende sous l'image); plus d'indice « truc mnémotechnique ». */
 async function capitales(nav) {
   const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 390 });
-  const planche = await p.evaluate(() => ({ groupes: [...document.querySelectorAll("#cp-accueil .cp-groupe")].map(h => h.textContent.trim()).join(),
+  const planche = await p.evaluate(() => ({ groupes: [...document.querySelectorAll("#cp-accueil .cp-section > .cp-groupe")]
+      .map(h => (h.querySelector(".cp-groupe-no[aria-hidden=true]") || {}).textContent + " " + h.querySelector(".cp-groupe-nom").textContent).join(),
     tuiles: [...document.querySelectorAll(".cp-planche > *")].map(e => (e.className.match(/cp-tuile-\w+/) || ["?"])[0]).join(),
     jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length,
     boutons: [...document.querySelectorAll("#cp-accueil .cp-carte-go .lo-bouton")].map(b => b.textContent.trim()).join(),
     reglagesEnHaut: !!document.querySelector("#cp-accueil #cp-continent, #cp-accueil input[name=cp-duree], #cp-accueil input[name=cp-reponse]") }));
-  verifier("Géographie, accueil : les jeux par groupe (Chaque jour, À deux, Quiz, Cartes), une jauge par quiz, un seul bouton par jeu, aucun réglage en haut",
-    planche.groupes === "Chaque jour,À deux,Quiz,Cartes" && planche.jauges === 4 && !planche.reglagesEnHaut
+  verifier("Géographie, accueil : trois sections (I. Chaque jour, II. À deux, III. En solo), une jauge par quiz, un seul bouton par jeu, aucun réglage en haut",
+    planche.groupes === "I Chaque jour,II À deux,III En solo" && planche.jauges === 4 && !planche.reglagesEnHaut
     && planche.tuiles === "cp-tuile-defi,cp-tuile-palette,cp-tuile-duel,cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-silhouette,cp-tuile-epingle,cp-tuile-atlas"
     && planche.boutons === "Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Explorer", planche);
   // Réglages propres à chaque jeu, sur son écran à lui.
@@ -1136,6 +1137,10 @@ async function capitalesCarte(nav) {
   }
 
   const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 1280, hauteur: 800 });
+  const large = await p.evaluate(() => { const l = s => Math.round(document.querySelector(s).getBoundingClientRect().width);
+    return { duel: l(".cp-tuile-duel"), planche: l(".cp-section-deux .cp-planche"), quiz: l(".cp-tuile-capitale"), solo: l(".cp-section-solo .cp-planche") }; });
+  verifier("Géographie, accueil (1280 px) : la carte Duel, seule dans sa section, prend toute la largeur ; ailleurs, deux cartes par rangée",
+    large.duel === large.planche && large.quiz < large.solo / 2, large);
   const txt = s => p.evaluate(s => document.querySelector(s).textContent, s);
   const paysDemande = () => p.evaluate(async () => {   // la série nomme la capitale : on retrouve son pays
     const c = await (await fetch("/capitales/carte.json")).json(), cap = document.getElementById("cp-carte-pays").textContent.replace(/^Où se trouve (.*) \?$/, "$1");
