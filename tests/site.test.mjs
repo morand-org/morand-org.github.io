@@ -1850,18 +1850,19 @@ function fichiers() {
     (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 7 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
     && !lire("guides/aide-decision/index.html").includes("En préparation"));
   {
-    // Cartes courtes : icône et domaine, titre et « Ouvrir l'outil » vers le même outil, but en une ligne, deux pastilles, révision ;
-    // le détail (description, auteur, tableau, guide PDF) replié derrière le « i ».
+    // Cartes courtes : chiffre romain (I. à VII.) et domaine, sans icône ; titre et « Ouvrir l'outil » vers le même outil, but en une
+    // ligne, deux chiffres, révision ; le détail (description, auteur, tableau, guide PDF) replié derrière le « i ».
     const aideHtml = lire("guides/aide-decision/index.html");
     const cartes = aideHtml.split('<li class="carte">').slice(1).map(c => c.slice(0, c.indexOf("\n</li>")));
     const lues = cartes.map(c => ({
       outil: (c.match(/<h3><a href="([^"]+)">/) || [])[1], ouvrir: (c.match(/<a class="ouvrir" href="([^"]+)">Ouvrir l'outil/) || [])[1],
-      but: ((c.match(/<p class="but">([^<]+)<\/p>/) || [])[1] || ""), puces: (c.match(/<ul class="puces">((?:<li>[^<]+<\/li>)+)<\/ul>/) || ["", ""])[1].split("<li>").length - 1,
-      ico: /<span class="ico" aria-hidden="true"><svg /.test(c), domaine: /<span class="domaine">[^<]+<\/span>/.test(c), revision: c.includes('<span class="revision">Révision : décembre 2026</span>'),
+      but: ((c.match(/<p class="but">([^<]+)<\/p>/) || [])[1] || ""), chiffres: /<p class="chiffres">[^<·]+ · [^<·]+<\/p>/.test(c),
+      no: (c.match(/<div class="haut"><span class="no" aria-hidden="true">([IVX]+)\.<\/span>/) || [])[1], sansIcone: !/<svg|class="ico"/.test(c), domaine: /<span class="domaine">[^<]+<\/span>/.test(c), revision: c.includes('<span class="revision">Révision : décembre 2026</span>'),
       info: /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="auteur">Philippe Teboul M\.D\.<\/p>\n<p class="liens">[\s\S]*\.pdf" type="application\/pdf">Guide détaillé \(PDF\)<\/a><\/p>/.test(c) }));
-    verifier("Aide à la décision : cartes courtes (icône, domaine, titre, but d'une ligne, 2 pastilles, révision, « Ouvrir l'outil »), le détail derrière le « i »",
-      lues.length === 7 && lues.every(l => l.outil && l.outil === l.ouvrir && l.but.length <= 75 && l.puces === 2 && l.ico && l.domaine && l.revision && l.info)
-      && aideHtml.includes('<script src="/morand/info.js" defer></script>') && !/class="(?:no|etat|chiffres|secondaire)"/.test(aideHtml), lues.filter(l => !(l.outil === l.ouvrir && l.info && l.puces === 2)));
+    verifier("Aide à la décision : cartes courtes (chiffre romain I à VII sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
+      lues.length === 7 && lues.map(l => l.no).join() === "I,II,III,IV,V,VI,VII"
+      && lues.every(l => l.outil && l.outil === l.ouvrir && l.but.length <= 75 && l.chiffres && l.sansIcone && l.domaine && l.revision && l.info)
+      && aideHtml.includes('<script src="/morand/info.js" defer></script>') && !/class="(?:etat|secondaire|puces|ico)"/.test(aideHtml), lues.filter(l => !(l.outil === l.ouvrir && l.info && l.chiffres && l.sansIcone)));
   }
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
