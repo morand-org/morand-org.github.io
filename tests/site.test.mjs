@@ -1700,8 +1700,9 @@ function fichiers() {
   verifier("Comparateurs : la section « Méthode » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
     ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
-  verifier("Aide à la décision : six outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception), aucun en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 6 && !lire("guides/aide-decision/index.html").includes("En préparation"));
+  verifier("Aide à la décision : sept outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique), aucun en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 7 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
+    && !lire("guides/aide-decision/index.html").includes("En préparation"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
