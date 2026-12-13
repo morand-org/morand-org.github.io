@@ -171,7 +171,7 @@
       <image class="lo-atlas-fond" href="/locomoteur/atlas-corps.webp" x="0" y="0" width="1264" height="848"/>${zones}
       <text class="lo-atlas-cote" x="190" y="840">D</text><text class="lo-atlas-cote" x="585" y="840">G</text><text class="lo-atlas-cote" x="690" y="840">G</text><text class="lo-atlas-cote" x="1065" y="840">D</text>
       <text class="lo-atlas-vue" x="120" y="60">Face</text><text class="lo-atlas-vue" x="1150" y="60">Dos</text></svg>
-      <figcaption>Touchez une ou plusieurs zones douloureuses : chaque plainte s'ajoute avec son côté, et sa section s'ouvre plus bas. Touchez de nouveau pour décocher.</figcaption></figure>`;
+      <figcaption>Touchez les zones douloureuses ; touchez de nouveau pour décocher.</figcaption></figure>`;
   }
   function atlasActif() {
     for (const z of form.querySelectorAll(".lo-zone")) {
@@ -217,7 +217,7 @@
     const puces = ORDRE.map(r => prets.has(r)
       ? `<button type="button" class="lo-puce" data-region="${r}" aria-pressed="${etat.regions.includes(r) ? "true" : "false"}">${esc(NOMS[r])}</button>`
       : `<button type="button" class="lo-puce" disabled title="À venir">${esc(NOMS[r])}</button>`).join("");
-    return section("plaintes", "Plaintes", `<p class="lo-bloc-aide">Une ou plusieurs régions : chaque plainte a son anamnèse, son examen et son diagnostic différentiel ; l'identification, les antécédents et le plan sont communs.</p>${atlasSvg()}<div class="lo-puces lo-plaintes" role="group" aria-label="Régions de la plainte">${puces}</div>`);
+    return section("plaintes", "Plaintes", `${atlasSvg()}<div class="lo-puces lo-plaintes" role="group" aria-label="Régions de la plainte">${puces}</div>`);
   }
   function construire() {
     rendus = []; blocs.clear(); cles.clear();

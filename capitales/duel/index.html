@@ -23,6 +23,7 @@
 <script src="/capitales/duel/config.js" defer></script>
 <script src="/capitales/compte/compte.js" defer></script>
 <script src="/capitales/duel/duel.js" defer></script>
+<script src="/morand/info.js" defer></script>
 </head>
 <body>
 <header class="cr-tete">
@@ -43,7 +44,7 @@
   <!-- Accueil : nom, créer ou rejoindre -->
   <section class="ml-jeu dl-accueil" id="dl-accueil" aria-labelledby="dl-accueil-titre">
     <h1 class="ml-titre" id="dl-accueil-titre">Duel</h1>
-    <p class="dl-sous">Deux appareils, les mêmes questions au même moment. Une bonne réponse vaut 10 points en moins d'une seconde, puis un de moins à chaque seconde. Un seul essai par question.</p>
+    <div class="dl-sous">Deux appareils, les mêmes questions au même moment. <details class="info"><summary aria-label="Les points">i</summary><div><p>Une bonne réponse vaut 10 points en moins d'une seconde, puis un de moins à chaque seconde. Un seul essai par question.</p></div></details></div>
     <p class="ml-message" id="dl-config" role="status" hidden>Le duel n'est pas encore relié à sa base Firebase (capitales/duel/config.js).</p>
     <form class="dl-form" id="dl-form-nom" autocomplete="off">
       <label class="dl-etiquette" for="dl-nom">Votre nom</label>

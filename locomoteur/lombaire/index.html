@@ -26,6 +26,7 @@
 <script src="/locomoteur/fiches-infiltration.js" defer></script>
 <script src="/locomoteur/importer.js" defer></script>
 <script src="/locomoteur/interface.js" defer></script>
+<script src="/morand/info.js" defer></script>
 </head>
 <body class="lo-outil" data-articulation="lombaire" data-regions="cervical,epaule,coude,poignet,lombaire,hanche,genou,cheville,pied">
 <a class="saut" href="#lo-form">Aller au questionnaire</a>
@@ -45,16 +46,16 @@
     <a class="cr-logo" href="/locomoteur/" tabindex="-1" aria-hidden="true"><img class="lo-sceau" src="/locomoteur/sceau-msk.webp" alt="" width="480" height="480"></a>
     <h1><a class="cr-nom" href="/locomoteur/">MSK Morand</a><span class="cache"> : douleur lombaire</span></h1>
     <p class="cr-devise">Évaluation · Diagnostic · Conduite</p>
-    <p class="cr-lead">Lombalgie, avec ou sans irradiation au membre inférieur. Cochez l'anamnèse et l'examen : le diagnostic différentiel, la conduite et la note se mettent à jour à mesure.</p>
+    <p class="cr-lead">Lombalgie, avec ou sans irradiation au membre inférieur. Cochez l'anamnèse et l'examen : différentiel, conduite et note se mettent à jour.</p>
   </section>
   <nav class="cr-vues lo-regions-nav" aria-label="Régions">
     <a class="cr-vue" href="/locomoteur/">Toutes les régions</a>
     <a class="cr-vue" href="/locomoteur/lombaire/" aria-current="page">Lombaire</a>
   </nav>
-  <p class="lo-confidentialite">Rien n'est transmis : les réponses restent dans la page. « Patients » les garde dans ce navigateur seulement, sous une étiquette neutre (jamais de nom, d'initiales ni de numéro de dossier).</p>
+  <div class="lo-confidentialite">Rien n'est transmis. <details class="info"><summary aria-label="Confidentialité">i</summary><div><p>Les réponses restent dans la page. « Patients » les garde dans ce navigateur seulement, sous une étiquette neutre (jamais de nom, d'initiales ni de numéro de dossier).</p></div></details></div>
 
   <nav class="lo-nav" id="lo-nav" aria-label="Sections du questionnaire"></nav>
-  <p class="lo-legende"><span><strong>Trait doré</strong> : la réponse compte dans le calcul ; sans trait, elle sert seulement à la note.</span>
+  <p class="lo-legende"><span><strong>Trait doré</strong> : compte dans le calcul</span>
     <span class="lo-legende-statuts">Poids : <span class="lo-statut" data-statut="verifie" title="Tiré d'une étude publiée">Vérifié</span> <span class="lo-statut" data-statut="a_verifier" title="Source à confirmer">À vérifier</span> <span class="lo-statut" data-statut="provisoire" title="Estimation clinique">Provisoire</span></span></p>
 
   <div class="lo-grille">

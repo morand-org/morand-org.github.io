@@ -163,6 +163,7 @@ def page():
 <link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<script src="/morand/info.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#profil">Aller aux caractéristiques du patient</a>
@@ -173,9 +174,7 @@ def page():
 <div class="intro">
 <p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
 <h1>Traiter la <em>migraine</em></h1>
-<p class="chapeau">Adulte. Cochez ce qui décrit les crises, l'indication de prophylaxie s'il y a lieu, puis ce qui décrit le patient :
-l'outil propose un plan (traitement de la crise, Rx d'entretien, produits de santé naturels) selon les cotes des tableaux 2026, fondés
-sur l'outil de l'INESSS (septembre 2025, révisé le 29 janvier 2026). Statut RAMQ indiqué pour chaque molécule.</p>
+<div class="chapeau"><span>Adulte, hors grossesse et allaitement. Cochez les crises, puis ce qui décrit le patient : l'outil propose un plan.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Le plan réunit le traitement de la crise (toujours proposé), le Rx d'entretien et les produits de santé naturels, selon les cotes des tableaux 2026, fondés sur l'outil de l'INESSS (septembre 2025, révisé le 29 janvier 2026). Statut RAMQ indiqué pour chaque molécule.</p><p>Section III : cochez le type de migraine si un critère de prophylaxie est présent (4 jours ou plus de migraine par mois ne répondant pas au traitement de crise, impact important, traitement de crise inefficace ou pris souvent). {n} caractéristiques en {ng} sections, et les essais antérieurs au besoin.</p></div></details></div>
 <p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
 <p class="liens-haut"><a href="/migraine/">Tableaux 2026</a><a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a></p>
 </div>
@@ -185,14 +184,9 @@ sur l'outil de l'INESSS (septembre 2025, révisé le 29 janvier 2026). Statut RA
 <h2 id="titre-profil">Le patient</h2>
 <button type="reset" class="effacer">Tout décocher</button>
 </div>
-<p class="consigne">Sections I et II : les crises (un traitement de crise est toujours proposé). Section III : cochez le type de migraine
-si un critère de prophylaxie est présent (4 jours ou plus de migraine par mois ne répondant pas au traitement de crise, impact
-important, traitement de crise inefficace ou pris souvent). Puis tout ce qui s'applique : {n} caractéristiques en {ng} sections, et les
-essais antérieurs au besoin.</p>
 {formulaire()}
 <fieldset class="grp essais" id="essais"><legend><span class="no">{ROMAINS[ng]}.</span><span class="t">Essais antérieurs</span><span class="nb">facultatif</span></legend>
-<p class="aide">Pour chaque médicament déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
-Le classement en tient compte (voir la méthode au bas de la page).</p>
+<p class="aide">Molécule, issue et effets indésirables de chaque essai : le classement en tient compte.</p>
 <div id="liste-essais"></div>
 <button type="button" id="ajouter-essai" class="ajouter">+ Ajouter un essai antérieur</button>
 </fieldset>
@@ -211,7 +205,10 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le plan ↓</span></a>
 <footer class="pied">
 <details class="methode">
-<summary><h2>Méthode</h2></summary>
+<summary><h2>Méthode et limites</h2></summary>
+<p>Le calendrier de la migraine, l'éducation et les saines habitudes de vie font partie du traitement. Grossesse et allaitement : hors
+du cadre de l'outil. Le classement reflète le profil du patient; les réponses antérieures, les préférences du patient et le jugement
+clinique priment.</p>
 <p>Chaque caractéristique cochée attribue des points selon la cote des tableaux 2026, nuancée par une échelle fine : <b>OO</b> +2,
 ou +3 pour un avantage majeur (option de 1re ligne qui traite aussi la comorbidité, avec une indication canadienne pour celle-ci);
 <b>O</b> +1; case vide 0; <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans
@@ -245,9 +242,6 @@ migraine prevention guideline with systematic review and meta-analysis. Can J Ne
 International Headache Society global practice recommendations for the acute pharmacological treatment of migraine. Cephalalgia
 2024;44(8) · Autres références : voir les tableaux.</p>
 </details>
-<p>Le calendrier de la migraine, l'éducation et les saines habitudes de vie font partie du traitement. Grossesse et allaitement : hors
-du cadre de l'outil. Le classement reflète le profil du patient; les réponses antérieures, les préférences du patient et le jugement
-clinique priment. Les cases cochées ne sont ni conservées ni transmises.</p>
 <p class="liens"><a href="/migraine/">Tableaux 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a> ·
 <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni l'outil de

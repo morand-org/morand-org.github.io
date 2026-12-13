@@ -20,6 +20,7 @@
 <script src="/entrainement/jeu.js" defer></script>
 <script src="/entrainement/stockage.js" defer></script>
 <script src="/entrainement/ecrans.js" defer></script>
+<script src="/morand/info.js" defer></script>
 </head>
 <body class="en">
 <a class="saut" href="#en-principal">Aller au contenu</a>
@@ -43,8 +44,7 @@
       <p class="en-fil"><a href="/locomoteur/">MSK Morand</a><span aria-hidden="true">›</span><span>Entraînement</span></p>
       <p class="en-sur">Raisonnement clinique</p>
       <h1 class="en-titre" id="en-titre">Entraînement probabiliste</h1>
-      <p class="en-lead">Pour chaque trouvaille clinique, décidez vite si elle <strong>augmente</strong>, laisse <strong>neutre</strong> ou <strong>diminue</strong> la probabilité du diagnostic ciblé.</p>
-      <p class="en-avis" id="en-avis">Les cartes viennent de la base de données MSK du Dr Morand, références à l'appui ; leur relecture se poursuit. Elles ne remplacent pas le jugement clinique.</p>
+      <div class="en-lead">Pour chaque trouvaille clinique, décidez vite si elle <strong>augmente</strong>, laisse <strong>neutre</strong> ou <strong>diminue</strong> la probabilité du diagnostic ciblé. <details class="info info-d"><summary aria-label="Sources et réponses">i</summary><div><p>Les cartes viennent de la base de données MSK du Dr Morand, références à l'appui ; leur relecture se poursuit. Elles ne remplacent pas le jugement clinique.</p><p>↑ et ↓ quand l'élément change la probabilité, ↔ quand il ne la change pas de façon utile (rapport de vraisemblance proche de 1 ou donnée non discriminante). « Neutre » ne veut jamais dire « inconnu ». Vos résultats restent dans ce navigateur.</p></div></details></div>
 
       <div class="en-filtre">
         <label for="en-region">Région</label>
@@ -139,7 +139,6 @@
     </div>
   </section>
 
-  <p class="en-pied-note">Les réponses suivent la base de données MSK : ↑ et ↓ quand l'élément change la probabilité, ↔ quand il ne la change pas de façon utile (rapport de vraisemblance proche de 1 ou donnée non discriminante). « Neutre » ne veut jamais dire « inconnu ». Vos résultats restent dans ce navigateur.</p>
 </main>
 
 <footer class="cr-pied"><a href="/confidentialite/">Confidentialité</a><span>MMXXVI</span></footer>

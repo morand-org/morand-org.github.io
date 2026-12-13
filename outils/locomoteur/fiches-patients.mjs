@@ -104,7 +104,7 @@ for (const [region, R] of Object.entries(REGIONS)) {
   <section class="cr-intro hy-intro">
     <h1>${esc(R.nom)}</h1>
     <p class="cr-devise">Fiches patients</p>
-    <p class="cr-lead">${fiches.length} fiches à remettre au patient : ce qu'il a, ce qui aide, ce qu'il faut éviter pour l'instant, quand reconsulter, puis un programme d'exercices illustré. Chaque fiche s'ouvre en PDF, prête à imprimer recto verso.</p>
+    <p class="cr-lead">${fiches.length} fiches à remettre au patient, prêtes à imprimer recto verso (PDF).</p>
     <p class="hy-actions"><a class="lo-bouton" href="/locomoteur/${region}/">Ouvrir le calcul</a></p>
   </section>
   <ol class="hy-patients">
@@ -126,7 +126,7 @@ fs.writeFileSync(path.join(RACINE, "locomoteur/patients/index.html"), tete("Fich
   <section class="cr-intro hy-intro">
     <h1>Fiches patients</h1>
     <p class="cr-devise">À remettre au patient, par région</p>
-    <p class="cr-lead">${total} fiches : ce que le patient a, ce qui aide, ce qu'il faut éviter pour l'instant, quand reconsulter, puis un programme d'exercices illustré. Chaque fiche s'ouvre en PDF, prête à imprimer recto verso.</p>
+    <p class="cr-lead">${total} fiches à remettre au patient, prêtes à imprimer recto verso (PDF).</p>
   </section>
   <ol class="lo-regions cr-specs hy-regions">
 ${resume.map(r => `    <li><a class="cr-spec lo-hy-region" href="/locomoteur/${r.region}/patients/"><span class="cr-spec-nom">${esc(r.nom)}</span><span class="cr-spec-sous">${r.n} fiches</span></a></li>`).join("\n")}

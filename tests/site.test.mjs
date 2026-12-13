@@ -1843,8 +1843,8 @@ function fichiers() {
     && CON.molecules.filter(m => m.bloc === "coc").length === 7 && CON.molecules.filter(m => m.tev === 1).map(m => m.id).join() === "lng20,lng30,ngm");
   verifier("Contraception : seul le DIU au cuivre n'est pas remboursé par la RAMQ; toutes les méthodes hormonales sont inscrites",
     CON.molecules.filter(m => !m.ramq).map(m => m.id).join() === "cuivre" && /non remboursé|n'est pas/i.test(CON.molecules[0].fiche.ramq + CON.renvois.h));
-  verifier("Comparateurs : la section « Méthode » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
-    ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
+  verifier("Comparateurs : la section « Méthode et limites » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
+    ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode et limites</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
   verifier("Aide à la décision : sept outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique), aucun en préparation",
     (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 7 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
