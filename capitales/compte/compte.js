@@ -4,7 +4,7 @@
    nom ni courriel), retour sur /capitales/compte/ (état et nonce vérifiés), puis Firebase Authentication (accounts:signInWithIdp)
    donne un jeton d'une heure et un jeton de renouvellement, gardés dans ce navigateur (localStorage « morand-compte-v1 »).
    Base : la même que le duel (adresse dans /capitales/duel/config.js, règles dans /capitales/duel/regles.json) :
-     joueurs/{uid}      { pseudo, cle (pseudo en minuscules), avatar (un des 14 portraits), scores { épreuve : meilleur } }  privé
+     joueurs/{uid}      { pseudo, cle (pseudo en minuscules), avatar (un des 15 portraits), scores { épreuve : meilleur } }  privé
      pseudos/{cle}      uid (un pseudo appartient à un seul joueur)
      progres/{uid}      { d : le stockage local des Capitales (« morand-capitales-v1 », en JSON), t }               privé
      classement/{épreuve}/{uid}   { s : score, p : pseudo, a : avatar, t }      public ; bornes et hausses seulement (règles)
@@ -18,11 +18,11 @@
   const CLE = "morand-compte-v1", CLE_JEU = "morand-capitales-v1", CLE_DUELS = "morand-compte-duels", CLE_OAUTH = "morand-compte-oauth";
   const SV = { ".sv": "timestamp" };
 
-  /* ---------- Avatars : 14 portraits (avatars/{id}.webp, ronds de 240 px) ---------- */
+  /* ---------- Avatars : 15 portraits (avatars/{id}.webp, ronds de 240 px) ---------- */
   const PORTRAITS = { exploratrice: "L'exploratrice", erudit: "L'érudit", globetrotteur: "Le globe-trotteur", aviatrice: "L'aviatrice",
     navigateur: "Le navigateur", etudiante: "L'étudiante", guide: "Le guide", conservatrice: "La conservatrice", archeologue: "L'archéologue",
     aventuriere: "L'aventurière", athlete: "L'athlète voyageur", cartographe: "Le cartographe baroudeur", curieux: "L'aventurier curieux",
-    explorateur: "L'explorateur des terres" };
+    explorateur: "L'explorateur des terres", medecin: "Le médecin voyageur" };
   const avatarValide = a => typeof a === "string" && Object.prototype.hasOwnProperty.call(PORTRAITS, a);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Sans portrait (pas encore choisi) : une boussole dorée.

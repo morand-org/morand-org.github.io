@@ -200,8 +200,8 @@
   /* ---------- Accueil ---------- */
   const champCode = $("#dl-code");
   const MC = window.MorandCompte;   // compte facultatif (compte/compte.js)
-  // Portraits : les 14 du compte. Celui de l'adversaire vient de la base (que tout joueur peut écrire) : il passe toujours par
-  // MC.avatar, qui n'accepte que les 14 noms connus (sinon, une boussole).
+  // Portraits : les 15 du compte. Celui de l'adversaire vient de la base (que tout joueur peut écrire) : il passe toujours par
+  // MC.avatar, qui n'accepte que les 15 noms connus (sinon, une boussole).
   const valide = a => !!MC && MC.avatarValide(a);
   const av = (a, taille) => MC ? MC.avatar(valide(a) ? a : null, taille) : "";
   /* Identité. Avec un compte : le pseudo et le portrait du profil, qui se changent dans Mon compte (pas ici). Sans compte : un nom

@@ -12,7 +12,7 @@
   }
   const place = r => r === 1 ? "1<sup>er</sup>" : `${r}<sup>e</sup>`;
 
-  // Galerie des 14 portraits (boutons radio : clavier et lecteurs d'écran compris).
+  // Galerie des 15 portraits (boutons radio : clavier et lecteurs d'écran compris).
   $("#mc-portraits").innerHTML = Object.entries(C.PORTRAITS).map(([id, nom]) =>
     `<label class="mc-portrait" title="${C.esc(nom)}"><input type="radio" name="mc-avatar" value="${id}"><img src="/capitales/compte/avatars/${id}.webp" alt="${C.esc(nom)}" width="240" height="240" decoding="async"></label>`).join("");
 
