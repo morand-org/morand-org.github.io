@@ -130,6 +130,43 @@ npx firebase-tools setup:emulators:database   # une fois : télécharge l'émula
 node tests/duel.test.mjs
 ```
 
+## Comptes des Capitales (facultatifs)
+
+`/capitales/compte/` et `/capitales/classement/` : connexion Google facultative, pseudo et portrait (14 portraits,
+`capitales/compte/avatars/`), progrès gardé d'un appareil à l'autre et classement public (contre-la-montre et séries
+avec tous les pays, duels). Toujours sans script de Google : la connexion passe par la page de Google (OpenID Connect,
+portée `openid` seulement : ni nom ni courriel), puis par l'API REST de Firebase Authentication ; les données vont
+dans la même base que le duel. Détails et modèle des données dans l'en-tête de `capitales/compte/compte.js`.
+
+Les règles de la base (`capitales/duel/regles.json`) protègent le reste : chacun n'écrit que son profil et ses
+scores, un pseudo n'appartient qu'à un joueur, un score ne fait que monter et reste plausible (au plus une bonne
+réponse par seconde au contre-la-montre, 195 de suite en série, +1 victoire et +300 points par duel, au plus un duel
+toutes les 20 s). Un admin retire un joueur depuis le classement (bouton « Retirer du classement ») ; il ne peut plus
+y revenir.
+
+Ouvrir les comptes (une fois, après la base du duel) :
+
+1. Console Firebase → Authentication → Commencer → Méthode de connexion → Google : activer (nom public : « Morand »,
+   courriel d'assistance au choix), enregistrer. Noter l'« ID client Web » (configuration du SDK Web).
+2. Authentication → Paramètres → Domaines autorisés : ajouter `www.morand.org`.
+3. console.cloud.google.com, même projet → API et services → Identifiants → « Web client (auto created by Google
+   Service) » : origine JavaScript autorisée `https://www.morand.org`, URI de redirection autorisé
+   `https://www.morand.org/capitales/compte/`.
+4. Realtime Database → Règles : coller de nouveau `capitales/duel/regles.json`, publier.
+5. Paramètres du projet → Général : copier la « Clé API Web » dans `capitales/duel/config.js`
+   (`window.CAPITALES_CLE`), et l'ID client Web dans `window.CAPITALES_GOOGLE`.
+6. Se nommer admin : se connecter une fois, copier l'« Identifiant du compte » (Mon compte → Gérer mon compte), puis
+   dans Realtime Database → Données, ajouter `admins/<identifiant>` = `true`.
+
+Les deux valeurs vides, les comptes restent fermés : rien ne s'affiche et les jeux marchent sans compte.
+
+Test : règles de la base, puis plusieurs navigateurs connectés par un faux service d'authentification (profil,
+pseudo unique, classement, synchro, fin de partie, duel, retrait, suppression) :
+
+```
+node tests/compte.test.mjs
+```
+
 ## Recherche de l'accueil
 
 `morand/recherche.js` cherche dans les données déjà publiées des outils (`guides/donnees.json`,

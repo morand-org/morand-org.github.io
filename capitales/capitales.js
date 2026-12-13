@@ -24,7 +24,8 @@
   /* ---------- Records (stockage local, facultatif) ---------- */
   const CLE = "morand-capitales-v1";
   const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || { records: {} }; } catch (e) { return { records: {} }; } };
-  const ecrire = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
+  // maj et « morand-capitales-ecrit » : pour le compte facultatif (compte/compte.js), qui envoie le progrès à la base après une pause.
+  const ecrire = m => { m.maj = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } document.dispatchEvent(new CustomEvent("morand-capitales-ecrit")); };
 
   /* ---------- Comparaison des réponses tapées ---------- */
   const normaliser = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[ʻ’'`´]/g, "")
@@ -419,6 +420,8 @@
     if (!perso) ecrire(m);
     $("#cp-partie").hidden = true; $("#cp-fin").hidden = false; window.scrollTo({ top: 0, behavior: "instant" });
     $("#cp-fin-titre").textContent = titre; $("#cp-fin-score").textContent = score; $("#cp-fin-record").textContent = record;
+    // Classement (compte facultatif) : contre-la-montre et séries avec tous les pays.
+    if (window.MorandCompte) MorandCompte.finDePartie($("#cp-fin-classement"), perso ? "" : cle, partie.mode === "chrono" ? partie.bonnes : partie.serie);
     const err = partie.erreurs;
     $("#cp-erreurs").innerHTML = err.length ? `<h3>À revoir <small>touchez ☆ pour qu'un pays revienne plus souvent</small></h3><ul>${err.map(x => { const on = etoile(sujetQuiz(), x.pays);
       return `<li><span><button type="button" class="cp-etoile cp-etoile-mini${on ? " cp-etoile-on" : ""}" data-etoile="${esc(x.pays)}" aria-pressed="${on}" aria-label="${on ? "Retirer des étoiles" : "Ajouter aux étoiles"} : ${esc(x.pays)}">${on ? "★" : "☆"}</button>${drap(parNom(x.pays))} ${esc(x.pays)}</span><b>${esc(x.capitales.join(", "))}</b></li>`; }).join("")}</ul>` : "";
@@ -442,5 +445,7 @@
     if (partie && !partie.finie) terminer();
     $("#cp-accueil-btn").click(); window.scrollTo({ top: 0, behavior: "instant" });
   });
+  // Progrès arrivé d'un autre appareil (compte facultatif) : records et jauges à jour.
+  document.addEventListener("morand-compte-synchro", () => { if (!$("#cp-accueil").hidden) afficherRecords(); });
   $("#cp-accueil-btn").addEventListener("click", () => { partie = null; document.body.classList.remove("cp-en-jeu"); $("#cp-fin").hidden = true; $("#cp-partie").hidden = true; $("#cp-accueil").hidden = false; afficherRecords(); });
 })();
