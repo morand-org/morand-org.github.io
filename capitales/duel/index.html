@@ -41,19 +41,19 @@
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/capitales/">Géographie</a><span aria-hidden="true">›</span><span>Duel</span></nav>
   <p class="dl-reseau" id="dl-reseau" role="status" hidden></p>
 
-  <!-- Accueil : nom, créer ou rejoindre -->
+  <!-- Accueil : identité, créer ou rejoindre -->
   <section class="ml-jeu dl-accueil" id="dl-accueil" aria-labelledby="dl-accueil-titre">
     <h1 class="ml-titre" id="dl-accueil-titre">Duel</h1>
     <div class="dl-sous">Deux appareils, les mêmes questions au même moment. <details class="info"><summary aria-label="Les points">i</summary><div><p>Une bonne réponse vaut 10 points, plus 1 point par seconde qui reste au compteur : jusqu'à 20 points. Un seul essai par question.</p></div></details></div>
     <p class="ml-message" id="dl-config" role="status" hidden>Le duel n'est pas encore relié à sa base Firebase (capitales/duel/config.js).</p>
-    <form class="dl-form" id="dl-form-nom" autocomplete="off">
-      <label class="dl-etiquette" for="dl-nom">Votre nom</label>
-      <input class="dl-champ" id="dl-nom" type="text" maxlength="16" placeholder="Prénom" autocapitalize="words" spellcheck="false" enterkeyhint="done">
-      <fieldset class="dl-choix-portrait" id="dl-choix-portrait" hidden>
-        <legend class="dl-etiquette">Votre portrait</legend>
-        <div class="dl-portraits" id="dl-portraits"></div>
-      </fieldset>
-    </form>
+    <div class="dl-identite" id="dl-identite">
+      <span class="dl-identite-portrait" id="dl-moi-portrait"></span>
+      <div class="dl-identite-texte">
+        <p class="cp-mode-tag">Vous</p>
+        <p class="dl-identite-nom" id="dl-moi-nom"></p>
+        <p class="dl-identite-bas" id="dl-moi-bas"></p>
+      </div>
+    </div>
     <div class="dl-entrees">
       <div class="cp-mode dl-bloc">
         <p class="cp-mode-tag">Nouvelle partie</p>

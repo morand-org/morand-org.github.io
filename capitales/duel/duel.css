@@ -2,23 +2,19 @@
 
 /* Accueil */
 .dl-sous { max-width: 520px; margin: 0 auto 14px; text-align: center; font: 400 0.95rem/1.45 var(--sans); color: var(--encre-2); }
-.dl-form { display: grid; justify-items: center; gap: 6px; margin: 0 0 14px; }
-.dl-etiquette { font: 600 0.84rem var(--sans); color: var(--discret); }
+/* Identité : portrait et nom (pseudo du compte, ou nom tiré au hasard sans compte). */
+.dl-identite { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px auto 16px; max-width: 420px; }
+.dl-identite .mc-avatar { width: 64px; height: 64px; box-shadow: 0 0 0 2px var(--papier), 0 0 0 3.5px var(--or), 0 4px 10px rgba(138, 107, 42, 0.25); }
+.dl-identite-texte { min-width: 0; text-align: left; }
+.dl-identite-texte p { margin: 0; }
+.dl-identite-nom { font: 500 1.4rem/1.15 var(--serif); color: var(--encre); overflow-wrap: anywhere; }
+.dl-identite-bas { margin-top: 4px !important; font: 400 0.84rem/1.4 var(--sans); color: var(--discret); }
+.dl-identite-bas a, .dl-lien { color: var(--or-texte); text-decoration: underline; text-underline-offset: 2px; }
+.dl-lien { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.dl-lien:focus-visible, .dl-identite-bas a:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; border-radius: 2px; }
 .dl-champ { box-sizing: border-box; width: min(260px, 100%); min-height: 44px; padding: 8px 12px; border: 1px solid var(--filet); border-radius: 10px;
   background: var(--papier); color: var(--encre); font: 500 1.05rem var(--sans); text-align: center; }
 .dl-champ:focus { outline: 2px solid var(--or); outline-offset: 1px; }
-/* Choix du portrait : les 14 du compte, sur deux rangées. */
-.dl-choix-portrait { width: min(420px, 100%); min-width: 0; box-sizing: border-box; margin: 8px 0 0; padding: 0; border: 0; text-align: center; }
-.dl-choix-portrait legend { margin: 0 auto 8px; padding: 0; }
-.dl-portraits { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px 8px; }
-.dl-portrait { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.dl-portrait input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.dl-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 1px 4px rgba(90, 64, 20, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; }
-.dl-portrait:hover img { transform: translateY(-2px) scale(1.04); }
-.dl-portrait input:checked + img { transform: scale(1.08); box-shadow: 0 0 0 2px var(--papier), 0 0 0 4.5px var(--or), 0 5px 12px rgba(138, 107, 42, 0.35); }
-.dl-portrait input:focus-visible + img { outline: 2px solid var(--or); outline-offset: 5px; }
-.dl-portraits:has(input:checked) .dl-portrait input:not(:checked) + img { filter: saturate(0.7) opacity(0.8); }
 .dl-champ-code { width: 170px; font: 700 1.4rem var(--mono, var(--sans)); letter-spacing: 0.3em; text-transform: uppercase; }
 .dl-champ-code::placeholder { letter-spacing: 0.2em; font-weight: 500; }
 .dl-entrees { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -199,8 +195,6 @@
   .dl-rafales, .dl-etincelles { display: none; }
   .dl-voile.dl-pop, .dl-intro b, .dl-intro i, .dl-manche, .dl-sceau b, .dl-egal, .dl-ecran-titre, .dl-lignes, .dl-ecran-bonne, .dl-gain.dl-monte,
   .dl-face-moi, .dl-face-lui, .dl-passe, .dl-fin-portraits .mc-avatar { animation-duration: 0.01ms; animation-delay: 0s; }
-  .dl-portrait img { transition: none; }
-  .dl-portrait:hover img, .dl-portrait input:checked + img { transform: none; }
   .dl-crans i { transition: none; }
 }
 

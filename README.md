@@ -110,6 +110,8 @@ capitales), en choix multiples, sur 10, 20 ou 30 questions. Un appareil crée la
 essai par joueur, et chacun marque selon sa vitesse : une bonne réponse vaut 10 points, plus 1 point par seconde
 restante au compteur, soit de 20 à 11 points (une mauvaise, 0). Le temps est mesuré sur chaque
 appareil depuis l'affichage (un réseau lent ne désavantage pas). Détails dans l'en-tête de `capitales/duel/duel.js`.
+Identité : un joueur connecté joue sous son pseudo et son portrait (à changer dans Mon compte) ; sans compte, un nom
+amusant et un portrait tirés au hasard, gardés le temps de la visite (« Un autre nom » en tire d'autres).
 
 Les deux appareils passent par une base Firebase Realtime Database (Google, offre gratuite), sans aucun script de
 Google : la page lui parle par son API REST et son flux en direct (EventSource). Y transitent le code, les noms entrés,
