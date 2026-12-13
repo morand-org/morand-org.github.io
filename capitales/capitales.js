@@ -104,6 +104,9 @@
       const vus = Object.values(m.cotes[s]), maitrise = vus.filter(c => c >= 3).length, faibles = vus.filter(c => c <= 1).length;
       el.querySelector("span").textContent = vus.length || m.etoiles[s].length ? `${maitrise} maîtrisé${maitrise > 1 ? "s" : ""} · ${faibles} à retravailler · ${m.etoiles[s].length} ★` : "";
       el.hidden = !(vus.length || m.etoiles[s].length);
+      // « Remettre à zéro » (en-tête de la carte) seulement s'il y a quelque chose à effacer ; jauge : pays maîtrisés sur 195.
+      const raz = $(`[data-raz=${s}]`); if (raz) raz.hidden = el.hidden;
+      const jauge = $(`[data-jauge=${s}] i`); if (jauge) jauge.style.setProperty("--maitrise", `${Math.min(100, Math.round(maitrise / PAYS.length * 1000) / 10)}%`);
     }
     // Une ligne par quiz : contre-la-montre (de la durée choisie), série et total de la pratique (selon la réponse et la liste de pays choisies).
     const r = reglage(), rec = lire().records, d = dureeChrono();
@@ -432,5 +435,12 @@
     const m = memoire(); m.etoiles[s] = []; m.cotes[s] = {}; ecrire(m); afficherRecords();
   }));
   $("#cp-rejouer").addEventListener("click", () => partie && demarrer(partie.mode, partie.duree, partie.sujet));
+  // Bouton « ‹ Capitales » en haut de l'écran pendant une partie : la partie en cours se termine comme avec « Terminer »
+  // (records gardés), puis retour direct à l'accueil.
+  $("#cp-vers-accueil").addEventListener("click", () => {
+    if ($("#cp-partie").hidden && $("#cp-fin").hidden) return;
+    if (partie && !partie.finie) terminer();
+    $("#cp-accueil-btn").click(); window.scrollTo({ top: 0, behavior: "instant" });
+  });
   $("#cp-accueil-btn").addEventListener("click", () => { partie = null; document.body.classList.remove("cp-en-jeu"); $("#cp-fin").hidden = true; $("#cp-partie").hidden = true; $("#cp-accueil").hidden = false; afficherRecords(); });
 })();

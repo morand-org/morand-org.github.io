@@ -393,6 +393,13 @@
     if (versAccueil) { $("#cp-carte-jeu").hidden = true; $("#cp-accueil").hidden = false; document.body.classList.remove("cp-en-jeu"); }
   }
   $("#cp-atlas-quitter").addEventListener("click", () => quitterAtlas(true));
+  // Bouton « ‹ Capitales » en haut de l'écran : quitte l'atlas, ou termine la partie (records gardés) et revient à l'accueil.
+  $("#cp-vers-accueil").addEventListener("click", () => {
+    if (atlas) quitterAtlas(true);
+    else if (!$("#cp-carte-jeu").hidden || !$("#cp-carte-fin").hidden) { if (partie && !partie.fini) terminer(); $("#cp-carte-accueil").click(); }
+    else return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
   function toucherAtlas(cx, cy) {
     const cible = document.elementFromPoint(cx, cy), n = cible && cible.closest("[data-pays]");
     if (n) ouvrirFiche(n.dataset.pays); else fermerFiche();

@@ -792,6 +792,10 @@ async function capitales(nav) {
   const accueil = await p.evaluate(() => [...document.querySelectorAll(".cp-mode-quiz")].map(c => ({ tag: c.querySelector(".cp-mode-tag").textContent,
     boutons: [...c.querySelectorAll(".cp-durees button")].map(b => b.textContent + (b.dataset.duree ? "=" + b.dataset.duree : "")).join(),
     uneLigne: new Set([...c.querySelectorAll(".cp-durees button")].map(b => Math.round(b.getBoundingClientRect().top))).size === 1 })));
+  const planche = await p.evaluate(() => ({ tuiles: [...document.querySelectorAll(".cp-planche > *")].map(e => (e.className.match(/cp-tuile-\w+|cp-observatoire/) || ["?"])[0]).join(),
+    raz: [...document.querySelectorAll(".cp-mode-haut .cp-raz")].map(b => b.hidden).join(), jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length }));
+  verifier("Capitales, accueil : planche (les 3 quiz et l'Épingle autour de la rose des vents, puis l'Atlas et le Duel), une jauge par quiz, « Remettre à zéro » caché sans données",
+    planche.tuiles === "cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-epingle,cp-observatoire,cp-tuile-atlas,cp-tuile-duel" && planche.raz === "true,true,true" && planche.jauges === 3, planche);
   verifier("Capitales, accueil : une carte par quiz (capitales, drapeaux, drapeaux et capitales), Pratique · 2 min · Série sur une même ligne",
     accueil.map(c => c.tag).join() === "Capitales,Drapeaux,Drapeaux et capitales" && accueil.every(c => c.boutons === "Pratique,2 min=120,Série" && c.uneLigne), accueil);
   await p.click(".cp-mode-quiz:not(.cp-mode-drapeaux):not(.cp-mode-drapcap) [data-mode=libre]"); await p.waitForTimeout(300);
@@ -879,6 +883,14 @@ async function capitales(nav) {
     tape.form && tape.indices === "Première lettre,Pays" && tape.verdict.startsWith("Bonne réponse"), { pays: t.pays, ...tape });
   await p.click("#cp-terminer"); await p.waitForTimeout(100);
   const recs = await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); return Object.keys(m.records).filter(k => k.startsWith("drapcap|")).concat(Object.keys(m.cotes.drapcap || {}).length ? ["cotes"] : []); });
+  // Bouton « ‹ Capitales » : seulement en jeu; ramène à l'accueil depuis la fin de partie, une question ou l'atlas.
+  const retour = async () => { await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
+    return p.evaluate(() => !document.querySelector("#cp-accueil").hidden && !document.body.classList.contains("cp-en-jeu") && ["#cp-partie", "#cp-fin", "#cp-carte-jeu", "#cp-carte-fin"].every(s => document.querySelector(s).hidden)); };
+  const vu = [await p.isVisible("#cp-vers-accueil"), await retour(), await p.isVisible("#cp-vers-accueil"), !(await p.$eval("[data-raz=drapcap]", b => b.hidden))];
+  await p.click(".cp-tuile-capitale [data-mode=serie]"); await p.waitForSelector("#cp-partie:not([hidden])"); vu.push(await retour());
+  await p.click("#cp-atlas-ouvrir"); await p.waitForSelector("#cp-carte-jeu:not([hidden])"); vu.push(await retour());
+  verifier("Capitales : en jeu, « ‹ Capitales » ramène à l'accueil (fin de partie, question, atlas) et disparaît ensuite; « Remettre à zéro » apparaît une fois le quiz joué",
+    vu.join() === "true,true,false,true,true,true", vu);
   verifier("Capitales, drapeaux et capitales : records et maîtrise à part (drapcap)", recs.includes("drapcap|libre|choix|tous|") && recs.includes("drapcap|libre|tape|tous|") && recs.includes("cotes"), recs);
   verifier("Capitales : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
@@ -1691,6 +1703,9 @@ function fichiers() {
   verifier("Antidépresseurs, outil : une case par ligne du tableau (46), 19 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
     AD.lignes.length === 46 && AD.lignes.every(l => choix.includes(`value="${l.id}"`)) && AD.molecules.length === 19
     && AD.molecules.every(m => ["depart", "titration", "habituelle", "max"].every(k => m.fiche[k].length > 3) && m.page >= 20 && ["O", "X"].includes(m.ramq)));
+  verifier("Capitales : Verchères toujours parmi les choix pour la capitale du Canada (quiz et duel), jamais une capitale acceptée",
+    (pays.find(x => x.pays === "Canada").toujours || []).includes("Verchères") && !pays.some(x => x.capitales.includes("Verchères"))
+    && lire("capitales/capitales.js").includes("(p.toujours || []).concat(villes)") && lire("capitales/duel/duel.js").includes("(p.toujours || []).concat("));
   verifier("Capitales : 195 pays uniques, chacun avec capitale, truc et fait", pays.length === 195 && new Set(pays.map(p => p.pays)).size === 195 && pays.every(p => p.capitales.length && p.memo && p.fait && p.continent && Array.isArray(p.villes) && !p.villes.some(v => p.capitales.includes(v))));
   verifier("Capitales : chaque pays a un truc mnémotechnique et une fiche (population, langues, religion, indépendance, reconnu pour)",
     pays.every(p => p.memo && p.infos && p.infos.population > 0 && p.infos.langues && p.infos.religion && p.infos.independance && p.infos.reconnu));
