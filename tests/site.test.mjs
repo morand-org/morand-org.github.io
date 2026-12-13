@@ -845,6 +845,19 @@ async function capitales(nav) {
   verifier("Capitales, réponse tapée : toucher la bonne proposition répond (bonne réponse) et ferme la liste",
     await p.evaluate(() => document.querySelector("#cp-verdict").textContent.startsWith("Bonne réponse") && document.querySelector("#cp-liste").hidden));
 
+  // La capitale d'un autre pays n'est jamais acceptée comme faute de frappe (Kingston, Jamaïque, pour Kingstown); une vraie faute, oui.
+  await p.click("#cp-terminer"); await p.click("#cp-accueil-btn");
+  await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1") || "{}"); m.etoiles = { ...(m.etoiles || {}), capitale: ["Saint-Vincent-et-les-Grenadines"] }; localStorage.setItem("morand-capitales-v1", JSON.stringify(m)); });
+  await p.selectOption("#cp-continent", "__etoiles"); await p.click(".cp-tuile-capitale [data-mode=libre]"); await p.waitForTimeout(200);
+  const voisine = { pays: await p.textContent("#cp-pays") };
+  await p.fill("#cp-q", "Kingston"); await p.press("#cp-q", "Enter"); await p.waitForTimeout(100); voisine.kingston = await p.textContent("#cp-verdict");
+  await p.click("#cp-suivante"); await p.waitForTimeout(100);
+  await p.fill("#cp-q", "Kingstwon"); await p.press("#cp-q", "Enter"); await p.waitForTimeout(100); voisine.faute = await p.textContent("#cp-verdict");
+  verifier("Capitales, réponse tapée : « Kingston » (Jamaïque) n'est pas accepté pour Kingstown, mais une faute de frappe (« Kingstwon ») l'est",
+    voisine.pays.includes("Saint-Vincent") && !voisine.kingston.startsWith("Bonne réponse") && voisine.faute.startsWith("Bonne réponse"), voisine);
+  await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); m.etoiles.capitale = []; localStorage.setItem("morand-capitales-v1", JSON.stringify(m)); });
+  await p.$eval("#cp-continent", s => { s.value = ""; s.dispatchEvent(new Event("change")); });
+
   // Drapeaux et capitales : le drapeau seul, on nomme la capitale.
   await p.click("#cp-terminer"); await p.click("#cp-accueil-btn"); await p.check('input[value="choix"]', { force: true });
   await p.click("[data-sujet=drapcap][data-mode=libre]"); await p.waitForTimeout(300);
