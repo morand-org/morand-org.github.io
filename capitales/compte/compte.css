@@ -34,13 +34,13 @@
   background: var(--cp-sec, #faf7f0); color: var(--cp-sec-texte, #3d3528); font: 600 0.92rem/1.2 var(--sans); text-decoration: none; transition: all 0.2s ease; }
 .mc-barre-classement { justify-content: center; margin: 10px auto 4px; }
 .mc-lien-classement:hover { border-color: var(--cp-sec-bord, #b89146); background: var(--cp-sec-survol, #f0e6d0); }
-.mc-lien-classement svg { width: 18px; height: 18px; fill: none; stroke: var(--cp-tag, #8a6b2a); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mc-lien-classement svg { width: 18px; height: 18px; fill: none; stroke: var(--cp-tag, #7f6125); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Fin de partie : rang au classement ---------- */
 .mc-fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; margin: 6px 0 0; font: 500 0.92rem/1.4 var(--sans);
   color: var(--cp-encre-2, #6b6356); font-variant-numeric: tabular-nums; text-align: center; }
 .mc-fin b { color: var(--cp-encre, #1a1815); font-size: 1.05rem; }
-.mc-fin a { color: var(--cp-tag, #8a6b2a); text-underline-offset: 3px; }
+.mc-fin a { color: var(--cp-tag, #7f6125); text-underline-offset: 3px; }
 
 /* ---------- Pages Compte et Classement ---------- */
 .cp-corps main.mc-page { max-width: 760px; }

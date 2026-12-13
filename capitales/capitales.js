@@ -38,9 +38,17 @@
     return d[a.length][b.length];
   }
   const formes = p => [...p.capitales, ...p.aussi].map(normaliser);
+  // Capitale (ou autre graphie) de chaque pays : une réponse qui est exactement la capitale d'un autre pays n'est jamais
+  // « presque juste » (Kingston pour Kingstown, Praha pour Praia, Panama pour Manama).
+  let AILLEURS = null;
+  const capitaleAilleurs = (p, r) => {
+    if (!AILLEURS) { AILLEURS = new Map(); for (const q of PAYS) for (const f of formes(q)) AILLEURS.set(f, (AILLEURS.get(f) || []).concat(q.pays)); }
+    return (AILLEURS.get(r) || []).some(n => n !== p.pays);
+  };
   function juger(p, reponse) {
     const r = normaliser(reponse); if (!r) return { ok: false };
     for (const f of formes(p)) if (f === r) return { ok: true, exact: true };
+    if (capitaleAilleurs(p, r)) return { ok: false };
     for (const f of formes(p)) { const tol = f.length >= 9 ? 2 : f.length >= 5 ? 1 : 0; if (tol && distance(f, r) <= tol) return { ok: true, exact: false }; }
     return { ok: false };
   }
@@ -405,7 +413,7 @@
     const m = lire(), r = partie.reglage, cle = cleRecord(partie.mode, r, partie.duree, partie.sujet), perso = listeSpeciale(r.continent);
     let titre, score, record = "";
     if (partie.mode === "chrono") {
-      titre = "Temps écoulé !"; score = `${partie.bonnes} bonne${partie.bonnes > 1 ? "s" : ""} réponse${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues} en ${partie.duree / 60} min`;
+      titre = Date.now() >= partie.fin - 500 ? "Temps écoulé !" : "Partie arrêtée"; score = `${partie.bonnes} bonne${partie.bonnes > 1 ? "s" : ""} réponse${partie.bonnes > 1 ? "s" : ""} sur ${partie.repondues} en ${partie.duree / 60} min`;
       if (m.records[cle] === undefined || partie.bonnes > m.records[cle]) { if (m.records[cle] !== undefined || partie.bonnes) record = "Nouveau record !"; m.records[cle] = partie.bonnes; }
       else record = `Record : ${m.records[cle]}`;
     } else if (partie.mode === "serie") {

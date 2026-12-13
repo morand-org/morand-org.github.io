@@ -6,7 +6,7 @@ D = {
   "La Grande Barrière de corail et les kangourous."],
 "Fidji": ["Aux Fidji, sous le soleil, on sue, mais ça va : sue-va.",
   "Anglais, fidjien, hindi", "Christianisme ; hindouisme", "10 octobre 1970, du Royaume-Uni",
-  "Plus de 300 îles, et le rugby à sept, champion olympique."],
+  "Plus de 300 îles, et le rugby à sept, deux fois champion olympique (2016 et 2021)."],
 "Kiribati": ["Aux Kiribati, une tarte « wahou ! » servie au sud de l'atoll : tara-wa-sud.",
   "Gilbertin, anglais", "Christianisme", "12 juillet 1979, du Royaume-Uni",
   "Le seul pays présent dans les quatre hémisphères, et le premier à fêter le Nouvel An."],

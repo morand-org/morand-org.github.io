@@ -76,7 +76,8 @@
       else ctl = `<select class="lo-select" id="c-${dom}" data-q="${k}" aria-labelledby="${lid}"><option value="">—</option>${q.options.map(o =>
         `<option value="${esc(o.v)}">${esc(o.l)}</option>`).join("")}<option value="?">N/A</option></select>`;
     } else if (q.type === "case") {
-      ctl = `<button type="button" class="lo-puce lo-case" data-q="${k}" data-v="oui" aria-pressed="false" aria-labelledby="${lid}">${esc(q.n || q.libelle)}</button>`;
+      // Libellé court visible (q.n) : il reste le nom du bouton (commande vocale), et le libellé complet le décrit.
+      ctl = `<button type="button" class="lo-puce lo-case" data-q="${k}" data-v="oui" aria-pressed="false" ${q.n && q.n !== q.libelle ? `aria-describedby="${lid}"` : `aria-labelledby="${lid}"`}>${esc(q.n || q.libelle)}</button>`;
       return `<div class="lo-q lo-q-case" data-qid="${dom}"><span class="cache" id="${lid}">${esc(q.libelle)}</span>${ctl}</div>`;
     } else if (q.type === "multi") {
       large = true;

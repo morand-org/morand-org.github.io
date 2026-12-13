@@ -26,7 +26,7 @@ D = {
   "Anglais, français", "Christianisme (catholique et protestant)", "1er juillet 1867 (Confédération) ; pleine souveraineté face au Royaume-Uni en 1931",
   "Le sirop d'érable et le plus long littoral du monde."],
 "Chili": ["Au Chili, saint Jacques (« San Tiago » en espagnol) mange un chili beaucoup trop piquant.",
-  "Espagnol", "Christianisme (surtout catholique)", "18 septembre 1810, de l'Espagne",
+  "Espagnol", "Christianisme (surtout catholique)", "18 septembre 1810 (première junte) ; 12 février 1818, de l'Espagne",
   "Le désert d'Atacama, l'un des plus secs du monde, et l'île de Pâques."],
 "Colombie": ["En Colombie, un beau gars goûte son café : « Beau-goût-ta ! »",
   "Espagnol", "Christianisme (surtout catholique)", "20 juillet 1810, de l'Espagne",

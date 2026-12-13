@@ -259,7 +259,7 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 /* Accueil « Méridien d'or » : palette crème et or (version de nuit en mode sombre), réglages dans un bandeau, puis une grille de
    cartes à double filet doré, au contenu centré (grand emblème doré, titre, jauge, records, boutons) sur un fond gravé de méridiens. */
 .cp-corps { --cp-fond: #faf8f2; --cp-carte: #ffffff; --cp-carte-2: #fbf7ee; --cp-bord: #d4b475; --cp-double: rgba(212, 180, 117, 0.45);
-  --cp-encre: #1a1815; --cp-encre-2: #6b6356; --cp-or: #c5a059; --cp-or-survol: #b08b43; --cp-or-pale: #f5efe2; --cp-tag: #8a6b2a;
+  --cp-encre: #1a1815; --cp-encre-2: #6b6356; --cp-or: #c5a059; --cp-or-survol: #b08b43; --cp-or-pale: #f5efe2; --cp-tag: #7f6125;
   --cp-raz: #756c5c; --cp-bandeau: #f7f3e9; --cp-bandeau-bord: #e5d7b8; --cp-jauge: #efe8d8; --cp-sec: #faf7f0; --cp-sec-survol: #f0e6d0;
   --cp-sec-bord: #b89146; --cp-sec-texte: #3d3528; --cp-ombre: rgba(180, 145, 70, 0.07); --cp-ombre-survol: rgba(180, 145, 70, 0.16);
   --cp-gravure: 0.3; --cp-carto: 0.16; background: var(--cp-fond); }

@@ -152,7 +152,7 @@ def page():
 <body>
 <main class="cadre">
 <h1 class="cache">{titre} — Philippe Teboul M.D., décembre 2026</h1>
-<div class="defile"><div class="feuille">
+<div class="defile" tabindex="0" role="region" aria-label="{titre}"><div class="feuille">
 {table()}
 </div></div>
 <div class="bas">
@@ -197,6 +197,7 @@ html, body {{ margin: 0; background: #fff; color: #000; }}
 body {{ font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }}
 .cadre {{ padding: 16px; }}
 .defile {{ overflow-x: auto; }}
+.defile:focus-visible {{ outline: 2px solid currentColor; outline-offset: 4px; }}
 .feuille, .bas {{ width: {LARGEUR}px; margin: 0 auto; }}
 .cache {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
 
