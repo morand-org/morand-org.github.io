@@ -102,6 +102,34 @@ Les questions pour OpenEvidence (bouton de la section « Sources et limites ») 
 
 Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil et un cas complet de genou.
 
+## Duel des capitales (page cachée)
+
+`/capitales/duel/` : deux appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
+capitales), en choix multiples, sur 10, 20 ou 30 questions. Un appareil crée la partie et reçoit un code de 4 lettres
+(lien `/capitales/duel/#CODE`) ; l'autre le rejoint. Chaque question s'affiche au même moment sur les deux, un seul
+essai par joueur, et chacun marque selon sa vitesse : une bonne réponse vaut 10 points en moins d'une seconde, 9 en
+moins de 2 s, et ainsi de suite jusqu'à 1 point en moins de 10 s (une mauvaise, 0). Le temps est mesuré sur chaque
+appareil depuis l'affichage (un réseau lent ne désavantage pas). Détails dans l'en-tête de `capitales/duel/duel.js`.
+
+Les deux appareils passent par une base Firebase Realtime Database (Google, offre gratuite), sans aucun script de
+Google : la page lui parle par son API REST et son flux en direct (EventSource). Y transitent le code, les noms entrés,
+les questions et les réponses touchées ; une partie de plus d'un jour est effacée quand une autre est créée.
+
+Relier la base (une fois) :
+
+1. console.firebase.google.com → créer un projet (sans Google Analytics).
+2. Créer → Realtime Database → Créer une base de données (emplacement au choix), en mode verrouillé.
+3. Onglet Règles : coller `capitales/duel/regles.json`, publier. Une partie se lit et s'écrit par son code ; la liste
+   des parties ne se lit que pour le ménage.
+4. Copier l'adresse de la base (en haut de l'onglet Données) dans `capitales/duel/config.js` (`window.DUEL_BASE`).
+
+Test : deux navigateurs jouent une partie entière, reliés par l'émulateur Firebase (Java ; rien ne sort de la machine) :
+
+```
+npx firebase-tools setup:emulators:database   # une fois : télécharge l'émulateur
+node tests/duel.test.mjs
+```
+
 ## Recherche de l'accueil
 
 `morand/recherche.js` cherche dans les données déjà publiées des outils (`guides/donnees.json`,

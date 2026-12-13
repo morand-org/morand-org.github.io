@@ -1,0 +1,180 @@
+/* Morand, duel des capitales (page cachée). Chargé après capitales.css : reprend ses choix (.cp-option), ses segments et sa fin de partie. */
+
+/* Accueil */
+.dl-sous { max-width: 520px; margin: 0 auto 14px; text-align: center; font: 400 0.95rem/1.45 var(--sans); color: var(--encre-2); }
+.dl-form { display: grid; justify-items: center; gap: 6px; margin: 0 0 14px; }
+.dl-etiquette { font: 600 0.84rem var(--sans); color: var(--discret); }
+.dl-champ { box-sizing: border-box; width: min(260px, 100%); min-height: 44px; padding: 8px 12px; border: 1px solid var(--filet); border-radius: 10px;
+  background: var(--papier); color: var(--encre); font: 500 1.05rem var(--sans); text-align: center; }
+.dl-champ:focus { outline: 2px solid var(--or); outline-offset: 1px; }
+.dl-champ-code { width: 170px; font: 700 1.4rem var(--mono, var(--sans)); letter-spacing: 0.3em; text-transform: uppercase; }
+.dl-champ-code::placeholder { letter-spacing: 0.2em; font-weight: 500; }
+.dl-entrees { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dl-bloc { justify-items: center; gap: 8px; text-align: center; cursor: default; }
+.dl-bloc p { margin: 0; }
+.dl-erreur { min-height: 1.2em; }
+.lo-bouton:disabled { opacity: 0.5; cursor: default; }
+
+/* Salon */
+.dl-code-grand { font: 700 1em var(--mono, var(--sans)); letter-spacing: 0.15em; color: var(--or-texte); }
+.dl-partager { margin: 0 0 12px; text-align: center; }
+.dl-copie { font: 500 0.8rem var(--sans); color: var(--discret); word-break: break-all; }
+.dl-joueurs { max-width: 360px; margin: 0 auto 14px; padding: 0; list-style: none; }
+.dl-joueurs li { display: flex; align-items: center; gap: 8px; padding: 10px 4px; border-bottom: 1px solid var(--filet); font: 500 1rem var(--sans); }
+.dl-joueurs small { font-weight: 400; color: var(--discret); }
+.dl-vide { font-style: italic; color: var(--discret); }
+.dl-pastille { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--filet); }
+.dl-pastille.dl-la { background: var(--ok); }
+.dl-reglages { display: grid; justify-items: center; gap: 10px; margin: 0 0 12px; }
+.dl-reglages .cp-segment { flex-wrap: wrap; justify-content: center; border-radius: 20px; }
+.cp-segment input:disabled { cursor: default; }
+.cp-segment input:disabled:not(:checked) + span { opacity: 0.55; }
+.dl-attente { min-height: 1.2em; margin: 8px 0 0; text-align: center; font: 500 0.9rem/1.4 var(--sans); color: var(--discret); }
+
+/* Partie : tout tient sur un écran de téléphone (l'en-tête du site s'efface). Style « Atlas d'or » : parchemin, filets dorés,
+   rose des vents, sceau de cire ; un désert en bas de l'écran. Les écrans (décompte, manche, question suivante) couvrent la
+   carte au-dessus du désert et laissent passer les touchers. */
+@font-face { font-family: "Cormorant Garamond"; src: url("/morand/cormorant.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/morand/cormorant-italique.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+.dl-page { --atlas: "Cormorant Garamond", var(--serif); --cire: #9e2b25; --sable: #c9935b; }
+.dl-en-jeu .cr-tete, .dl-en-jeu .ml-fil, .dl-en-jeu .cr-sources, .dl-en-jeu .cr-pied { display: none; }
+.dl-en-jeu .dl-page { padding-top: 0; padding-bottom: 10px; }
+.dl-en-jeu .dl-partie, .dl-en-jeu .dl-fin { margin-top: 10px; }
+.dl-partie, .dl-fin { --dh: clamp(56px, 9vh, 100px); position: relative; overflow: hidden; padding: 16px 16px 0; border-color: var(--or); background: var(--beige); box-shadow: none; }
+.dl-partie::after, .dl-fin::after { content: ""; position: absolute; inset: 5px; z-index: 4; border: 1.5px solid var(--or); border-radius: 13px; pointer-events: none; }
+.dl-en-jeu .dl-partie { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100vh - 20px); min-height: calc(100svh - 20px); }
+.dl-desert { flex: none; height: var(--dh); margin: 14px -16px 0; background: url("/capitales/duel/desert.svg") center bottom / auto 100% no-repeat; }
+.dl-partie .dl-desert { margin-top: auto; }
+.dl-partie .cp-bas { margin: 10px 0 0; }
+.dl-reseau { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--alerte); border-radius: 10px; background: var(--alerte-fond); color: var(--alerte); text-align: center; font: 600 0.86rem var(--sans); }
+
+/* Haut : musique, numéro de la question, sons. */
+.dl-haut { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 8px; margin: 0 0 4px; }
+.dl-rang { margin: 0; text-align: center; font: 600 0.7rem/1.2 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--or-texte); white-space: nowrap; }
+.dl-icone { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--filet); border-radius: 50%; background: var(--papier); color: var(--or-texte); cursor: pointer; }
+.dl-icone:focus-visible, .dl-bascule:focus-visible { outline: 2px solid var(--or-texte); outline-offset: 2px; }
+.dl-icone[aria-pressed="false"] { color: var(--discret); opacity: 0.65; }
+.dl-icone[aria-pressed="false"] .dl-on, .dl-icone[aria-pressed="true"] .dl-off { display: none; }
+.dl-sons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
+.dl-bascule { min-height: 36px; padding: 6px 14px; border: 1px solid var(--filet); border-radius: 999px; background: var(--papier); color: var(--discret); font: 600 0.84rem var(--sans); cursor: pointer; }
+.dl-bascule::before { content: "○ "; }
+.dl-bascule[aria-pressed="true"] { border-color: var(--or); background: color-mix(in srgb, var(--or) 22%, var(--papier)); color: var(--encre); }
+.dl-bascule[aria-pressed="true"]::before { content: "● "; color: var(--or-texte); }
+
+/* Scores ; « a répondu » sous le nom de l'adversaire, dans une place réservée (rien ne bouge sous le doigt pendant la course). */
+.dl-tableau { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px; margin: 0 0 2px; padding-bottom: 14px; }
+.dl-camp { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; margin: 0; font: 600 0.9rem/1.2 var(--sans); }
+.dl-lui { justify-content: flex-end; text-align: right; }
+.dl-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-points { min-width: 1.1em; font: 700 2.6rem/1 var(--atlas); color: var(--or-texte); text-align: center; }
+.dl-a-clique { position: absolute; right: 0; bottom: 0; font: 600 0.68rem/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--or-texte); }
+.dl-gain { position: absolute; top: -4px; font: 700 1.5rem/1 var(--atlas); color: var(--cire); opacity: 0; pointer-events: none; }
+.dl-gain-moi { left: 38%; }
+.dl-gain-lui { right: 38%; color: var(--or-texte); }
+.dl-gain.dl-monte { animation: dl-monte 1.3s 0.5s both; }
+
+/* Points en jeu : 10 crans dorés qui s'éteignent un par seconde (10 points en moins d'une seconde, puis un de moins par seconde). */
+.dl-mise { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+.dl-crans { flex: 1; display: flex; gap: 3px; }
+.dl-crans i { flex: 1; height: 8px; border-radius: 2px; background: var(--filet); transition: background-color 0.35s; }
+.dl-crans i.dl-on { background: var(--or); }
+.dl-mise-txt { flex: none; min-width: 5.4em; text-align: right; font: 600 0.75rem/1.2 var(--sans); color: var(--or-texte); white-space: nowrap; }
+
+/* Question et choix */
+.dl-scene { position: relative; }
+.dl-scene.dl-cache { visibility: hidden; }
+.dl-question { margin-top: 2px; margin-bottom: 12px; font-family: var(--atlas); font-weight: 600; }
+.dl-drapeau { width: auto; max-width: min(280px, 70vw); height: min(180px, 20vh); object-fit: contain; }
+.dl-choix .cp-option { -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; background: var(--papier); font: 600 1.25rem/1.15 var(--atlas); }
+.dl-choix .cp-option:disabled { color: var(--encre); }
+.cp-option.dl-choisi { box-shadow: 0 0 0 2px var(--or) inset; }
+.dl-qui { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--filet); font: 600 0.7rem/1.5 var(--sans); color: var(--encre-2); white-space: nowrap; }
+.dl-qui-moi { background: var(--or); color: #17160f; }
+.dl-verdict { min-height: 1.25em; margin: 10px 0 0; text-align: center; font: 600 1.4rem/1.2 var(--atlas); }
+.dl-bonne { min-height: 1.3em; margin: 2px 0 0; text-align: center; font: 500 0.92rem/1.4 var(--sans); color: var(--encre-2); }
+.dl-bonne b { color: var(--or-texte); }
+
+/* Écrans */
+.dl-ecran { position: absolute; inset: 0 0 var(--dh); z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  box-sizing: border-box; padding: 24px 20px; overflow: hidden; background: var(--beige); text-align: center; pointer-events: none; }
+.dl-ecran[hidden] { display: none; }
+.dl-ecran p { margin: 0; }
+.dl-ecran-sur { font: 600 0.75rem/1.3 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--or-texte); }
+.dl-ecran-duel { font: italic 600 1.9rem/1.1 var(--atlas); }
+.dl-ecran-note { max-width: 290px; font: 500 0.9rem/1.5 var(--sans); color: var(--encre-2); }
+.dl-rose { position: relative; display: grid; place-items: center; width: 230px; height: 230px; }
+.dl-rose svg { position: absolute; inset: 0; animation: dl-tourne 7s linear infinite; }
+.dl-rose::before { content: ""; position: absolute; inset: 48px; border: 2px solid var(--or); border-radius: 50%; background: var(--papier); box-shadow: 0 6px 18px rgba(138, 107, 42, 0.25); }
+.dl-r-trait { stroke: var(--or); }
+.dl-r-ombre { fill: var(--or); opacity: 0.45; }
+.dl-r-etoile { fill: color-mix(in srgb, var(--or) 45%, var(--beige)); stroke: var(--or); }
+.dl-voile { position: relative; font: 700 6.4rem/1 var(--atlas); color: var(--or-texte); }
+.dl-voile.dl-va { font: italic 700 2.1rem/1 var(--atlas); color: var(--cire); }
+.dl-voile.dl-pop { animation: dl-medaille 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.dl-intro { gap: 10px; }
+.dl-intro p { font: 600 0.75rem var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--or-texte); }
+.dl-intro b { font: 700 6rem/1 var(--atlas); color: var(--or-texte); animation: dl-medaille 0.6s both; }
+.dl-intro i { display: block; height: 2px; background: var(--or); animation: dl-trait 0.7s ease both; }
+.dl-manche { background: color-mix(in srgb, var(--beige) 93%, transparent); animation: dl-apparait 0.25s ease both; }
+.dl-manche.dl-perd { background: linear-gradient(color-mix(in srgb, var(--sable) 30%, var(--beige)) 82%, var(--beige)); }
+.dl-ecran-titre { font: 600 2.3rem/1.1 var(--atlas); animation: dl-leve 0.45s 0.25s both; }
+.dl-perd .dl-ecran-titre { position: relative; max-width: 320px; font-style: italic; font-weight: 700; }
+.dl-lignes { position: relative; display: flex; flex-direction: column; gap: 5px; font: 600 0.86rem/1.3 var(--sans); color: var(--or-texte); animation: dl-leve 0.45s 0.35s both; }
+.dl-lignes span + span { color: var(--discret); }
+.dl-ecran-bonne { position: relative; max-width: 320px; font: 500 0.9rem/1.4 var(--sans); color: var(--encre-2); animation: dl-leve 0.45s 0.5s both; }
+.dl-ecran-bonne b { color: var(--or-texte); }
+/* Manche gagnée : sceau de cire et éclats d'or. */
+.dl-sceau { position: relative; width: 150px; height: 150px; }
+.dl-sceau b { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 47% 53% 51% 49% / 53% 47% 53% 47%; background: var(--cire); color: #f6edd5;
+  font: 700 3.9rem/1 var(--atlas); box-shadow: 0 6px 0 #7a1f1a, 0 16px 30px rgba(80, 20, 10, 0.35); animation: dl-sceau 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.dl-sceau b::before { content: ""; position: absolute; inset: 15px; border: 2px solid rgba(246, 237, 213, 0.45); border-radius: 50%; }
+.dl-etincelles i { position: absolute; left: 71px; top: 71px; width: 8px; height: 8px; }
+.dl-etincelles i::before { content: ""; display: block; width: 100%; height: 100%; background: var(--or); animation: dl-etincelle 0.7s 0.3s ease-out both; }
+.dl-etincelles i:nth-child(2) { transform: rotate(45deg); }
+.dl-etincelles i:nth-child(3) { transform: rotate(90deg); }
+.dl-etincelles i:nth-child(4) { transform: rotate(135deg); }
+.dl-etincelles i:nth-child(5) { transform: rotate(180deg); }
+.dl-etincelles i:nth-child(6) { transform: rotate(225deg); }
+.dl-etincelles i:nth-child(7) { transform: rotate(270deg); }
+.dl-etincelles i:nth-child(8) { transform: rotate(315deg); }
+/* Manche perdue : rafale de sable. */
+.dl-rafales i { position: absolute; left: 0; height: 3px; border-radius: 2px; background: var(--sable); animation: dl-rafale 0.7s linear 3 both; }
+.dl-rafales i:nth-child(1) { top: 18%; width: 140px; }
+.dl-rafales i:nth-child(2) { top: 30%; width: 90px; height: 2px; background: #9c6a3c; animation-duration: 0.55s; animation-delay: 0.1s; animation-iteration-count: 4; }
+.dl-rafales i:nth-child(3) { top: 41%; width: 170px; height: 4px; animation-duration: 0.8s; animation-delay: 0.05s; }
+.dl-rafales i:nth-child(4) { top: 53%; width: 110px; height: 2px; background: #9c6a3c; animation-duration: 0.6s; animation-delay: 0.2s; animation-iteration-count: 4; }
+.dl-rafales i:nth-child(5) { top: 64%; width: 150px; animation-duration: 0.75s; animation-delay: 0.12s; }
+.dl-rafales i:nth-child(6) { top: 76%; width: 80px; height: 2px; background: #9c6a3c; animation-duration: 0.5s; animation-delay: 0.3s; animation-iteration-count: 4; }
+.dl-rafales i:nth-child(7) { top: 87%; width: 130px; animation-delay: 0.25s; }
+/* Égalité */
+.dl-egal { display: grid; place-items: center; width: 120px; height: 120px; border: 2px solid var(--or); border-radius: 50%; box-shadow: inset 0 0 0 6px var(--beige), inset 0 0 0 7px var(--or);
+  font: 700 4rem/1 var(--atlas); color: var(--or-texte); animation: dl-medaille 0.6s both; }
+
+@keyframes dl-tourne { to { transform: rotate(360deg); } }
+@keyframes dl-medaille { 0% { transform: scale(0.4); opacity: 0; } 55% { transform: scale(1.12); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes dl-sceau { 0% { transform: scale(2.4) rotate(-24deg); opacity: 0; } 60% { transform: scale(0.9) rotate(-6deg); opacity: 1; } 100% { transform: rotate(-8deg); opacity: 1; } }
+@keyframes dl-etincelle { 0% { transform: translateY(0) rotate(45deg); opacity: 1; } 100% { transform: translateY(-120px) rotate(45deg); opacity: 0; } }
+@keyframes dl-rafale { from { transform: translateX(-200px); } to { transform: translateX(900px); } }
+@keyframes dl-monte { 0% { transform: translateY(6px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-26px); opacity: 0; } }
+@keyframes dl-leve { 0% { transform: translateY(14px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes dl-apparait { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dl-trait { from { width: 0; } to { width: 140px; } }
+@media (prefers-color-scheme: dark) { .dl-desert { filter: brightness(0.62) saturate(0.85); } }
+@media (prefers-reduced-motion: reduce) {
+  .dl-rose svg { animation: none; }
+  .dl-rafales, .dl-etincelles { display: none; }
+  .dl-voile.dl-pop, .dl-intro b, .dl-intro i, .dl-manche, .dl-sceau b, .dl-egal, .dl-ecran-titre, .dl-lignes, .dl-ecran-bonne, .dl-gain.dl-monte { animation-duration: 0.01ms; animation-delay: 0s; }
+  .dl-crans i { transition: none; }
+}
+
+/* Fin */
+.dl-fin-temps { margin: 4px 0 0; font: 500 0.86rem/1.4 var(--sans); color: var(--discret); }
+.dl-recap li > span:first-child { flex: 1; min-width: 0; }
+.dl-recap .dl-gagnant { flex: none; min-width: 4.5em; text-align: right; font: 600 0.78rem var(--sans); color: var(--discret); }
+.dl-recap .dl-gagnant.dl-moi-gagne { color: var(--ok); }
+
+@media (max-width: 560px) {
+  .dl-entrees { grid-template-columns: 1fr; }
+  .dl-choix .cp-option { min-height: 50px; padding: 8px 12px; }
+  .dl-voile { font-size: 5.6rem; }
+}

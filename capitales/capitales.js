@@ -6,7 +6,7 @@
    Quiz des drapeaux (même moteur, sujet « drapeau ») : un drapeau, quatre pays au choix parmi des drapeaux semblables
    (outils/capitales/drapeaux.mjs), jamais deux drapeaux jumeaux ensemble ; indices : retirer 2 choix, la capitale ; records à part.
    Quiz « Drapeaux et capitales » (sujet « drapcap ») : un drapeau, on nomme la capitale (choix multiples ou réponse tapée). Mauvais
-   choix : 1 ou 2 grandes villes du pays, puis les capitales des pays aux drapeaux semblables (jamais celle d'un drapeau jumeau);
+   choix : les leurres imposés (« toujours » : Verchères pour le Canada), 1 ou 2 grandes villes du pays, puis les capitales des pays aux drapeaux semblables (jamais celle d'un drapeau jumeau);
    indices : retirer 2 choix ou première lettre, le pays ; le truc mnémotechnique (et son illustration) vient avec la réponse. */
 (function () {
   "use strict";
@@ -219,7 +219,8 @@
     const prendre = l => melanger(l.filter(x => x !== p).map(x => x.capitales[0])).filter((c, k, a) => !voisin(c) && a.indexOf(c) === k);
     // Plus difficile : 1 ou 2 grandes villes du pays qui ne sont pas la capitale (Toronto, Montréal pour le Canada), puis des capitales voisines.
     const villes = melanger((p.villes || []).filter(c => !voisin(c))).slice(0, Math.random() < 0.5 ? 1 : 2);
-    let leurres = villes;
+    // Leurres imposés (Verchères pour le Canada) : toujours parmi les choix.
+    let leurres = (p.toujours || []).concat(villes);
     // D'après le drapeau : d'abord les capitales des drapeaux semblables (jamais celle d'un drapeau jumeau, impossible à départager).
     if (partie.sujet === "drapcap") {
       const jum = p.jumeaux || [], semblables = (p.semblables || []).filter(n => !jum.includes(n)).slice(0, 6).map(parNom).filter(Boolean);
@@ -229,7 +230,7 @@
     leurres = leurres.concat(prendre(PAYS.filter(x => x.continent === p.continent)).filter(c => !leurres.includes(c) && !jumelles.has(c)));
     if (leurres.length < 3) leurres = leurres.concat(prendre(PAYS).filter(c => !leurres.includes(c) && !jumelles.has(c)));
     const options = melanger([p.capitales[0], ...leurres.slice(0, 3)]);
-    const ou = c => c === p.capitales[0] ? p.pays : (PAYS.find(x => x.capitales[0] === c) || PAYS.find(x => (x.villes || []).includes(c)) || {}).pays || "";
+    const ou = c => c === p.capitales[0] ? p.pays : (PAYS.find(x => x.capitales[0] === c) || PAYS.find(x => [...(x.villes || []), ...(x.toujours || [])].includes(c)) || {}).pays || "";
     $("#cp-choix").innerHTML = options.map((c, k) => `<button type="button" class="cp-option" data-c="${esc(c)}" data-pays="${esc(ou(c))}"><span class="cp-touche" aria-hidden="true">${k + 1}</span><span class="cp-option-nom">${esc(c)}</span></button>`).join("");
     $$("#cp-choix .cp-option").forEach(b => b.addEventListener("click", () => repondre(b.dataset.c, b)));
   }
@@ -295,7 +296,7 @@
   let NOMS = [], propositions = [], actif = -1;
   function preparerNoms() {
     const m = new Map();
-    for (const p of PAYS) for (const n of [...p.capitales, ...(p.villes || [])]) if (!m.has(cle(n))) m.set(cle(n), { n, f: cle(n) });
+    for (const p of PAYS) for (const n of [...p.capitales, ...(p.villes || []), ...(p.toujours || [])]) if (!m.has(cle(n))) m.set(cle(n), { n, f: cle(n) });
     NOMS = [...m.values()];
   }
   const liste = $("#cp-liste"), champ = $("#cp-q");

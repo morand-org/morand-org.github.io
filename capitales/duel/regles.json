@@ -1,0 +1,15 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "duels": {
+      ".read": "query.orderByChild === 'cree' && query.limitToFirst <= 10",
+      ".indexOn": ["cree"],
+      "$code": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$code.matches(/^[A-HJ-NP-Z]{4}$/)"
+      }
+    }
+  }
+}

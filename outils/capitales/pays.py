@@ -275,6 +275,9 @@ VILLES = {
 "Tonga": ["Neiafu"], "Vanuatu": ["Luganville"],
 }
 
+# Leurres toujours proposés en choix multiples pour la capitale de ce pays (quiz des capitales, drapeaux et capitales, duel).
+TOUJOURS = {"Canada": ["Verchères"]}
+
 if __name__ == "__main__":
     assert len(P) == 195, len(P)
     noms = [p[0] for p in P]; assert len(set(noms)) == 195, "doublon"
@@ -283,6 +286,9 @@ if __name__ == "__main__":
     inconnus = set(VILLES) - set(noms); assert not inconnus, inconnus
     toutes = {x for p in P for x in p[2] + p[3]}
     for n, l in VILLES.items():
+        for v in l: assert v not in toutes, (n, v, "est une capitale acceptée")
+    assert set(TOUJOURS) <= set(noms), set(TOUJOURS) - set(noms)
+    for n, l in TOUJOURS.items():
         for v in l: assert v not in toutes, (n, v, "est une capitale acceptée")
     sans = [n for n in noms if not VILLES.get(n)]; print("pays sans grande ville autre que la capitale :", ", ".join(sans))
     # Truc mnémotechnique et fiche du pays (après la réponse) : fiches/<continent>.py (truc, langues, religion, indépendance,
@@ -322,7 +328,7 @@ if __name__ == "__main__":
     spec = importlib.util.spec_from_file_location("sens_drapeaux", os.path.join(ici, "sens_drapeaux.py"))
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); SENS = mod.D
     assert set(SENS) == set(noms), ("sens_drapeaux.py ne couvre pas exactement les 195 pays", set(noms) ^ set(SENS))
-    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "image": image(n), "drapeau": f"/capitales/drapeaux/{DRAP[n]['code']}.svg", "semblables": DRAP[n]["semblables"], "jumeaux": JUM[n], "sens": SENS[n], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
+    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), **({"toujours": TOUJOURS[n]} if n in TOUJOURS else {}), "note": note, "memo": FICHES[n][0], "image": image(n), "drapeau": f"/capitales/drapeaux/{DRAP[n]['code']}.svg", "semblables": DRAP[n]["semblables"], "jumeaux": JUM[n], "sens": SENS[n], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
     racine = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
     with open(os.path.join(racine, "capitales/pays.json"), "w", encoding="utf8") as fh:
         json.dump(sorted(sortie, key=lambda x: x["pays"]), fh, ensure_ascii=False, indent=0)

@@ -1,0 +1,229 @@
+/* Test du duel des capitales (/capitales/duel/) : deux navigateurs jouent l'un contre l'autre, reliés par l'émulateur
+   Firebase Realtime Database (rien ne sort de la machine). Demande Java et l'émulateur, téléchargé une fois par :
+     npx firebase-tools setup:emulators:database
+   puis :
+     node tests/duel.test.mjs
+   Sans l'émulateur, le test le dit et s'arrête sans échec. Les règles de la base sont celles du site (capitales/duel/regles.json). */
+import http from "node:http";
+import fs from "node:fs";
+import os from "node:os";
+import net from "node:net";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+
+const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const DOSSIER_EMU = path.join(os.homedir(), ".cache", "firebase", "emulators");
+const jar = fs.existsSync(DOSSIER_EMU) && fs.readdirSync(DOSSIER_EMU).filter(f => /^firebase-database-emulator-.*\.jar$/.test(f)).sort().pop();
+if (!jar) { console.log("Duel : émulateur Firebase absent (npx firebase-tools setup:emulators:database) : test sauté."); process.exit(0); }
+
+const portLibre = () => new Promise(ok => { const s = net.createServer(); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => ok(p)); }); });
+const PORT_EMU = await portLibre();
+const emu = spawn("java", ["-jar", path.join(DOSSIER_EMU, jar), "--host", "127.0.0.1", "--port", String(PORT_EMU)], { stdio: "ignore" });
+const BASE_EMU = `http://127.0.0.1:${PORT_EMU}`, NS = "?ns=demo-duel";
+for (let k = 0; k < 60; k++) { try { if ((await fetch(`${BASE_EMU}/.json${NS}`)).status) break; } catch (e) { /* pas encore prêt */ } await new Promise(r => setTimeout(r, 250)); }
+await fetch(`${BASE_EMU}/.settings/rules.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: fs.readFileSync(path.join(RACINE, "capitales/duel/regles.json")) });
+const lireBase = async chemin => (await fetch(`${BASE_EMU}/${chemin}.json${NS}`, { headers: { Authorization: "Bearer owner" } })).json();
+
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".mp3": "audio/mpeg" };
+const serveur = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
+  const f = path.join(RACINE, p);
+  if (!f.startsWith(RACINE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end("introuvable"); return; }
+  res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => serveur.listen(0, "127.0.0.1", r));
+const BASE = `http://127.0.0.1:${serveur.address().port}`, PAGE = `/capitales/duel/?emulateur=127.0.0.1:${PORT_EMU}`;
+
+let reussis = 0, echecs = 0;
+function verifier(nom, condition, detail) {
+  if (condition) reussis++;
+  else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
+}
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+// CAPTURES=dossier : captures d'écran aux moments clés (SOMBRE=1 pour le mode sombre).
+const capture = (p, nom) => process.env.CAPTURES ? p.screenshot({ path: path.join(process.env.CAPTURES, nom + ".png") }) : null;
+
+// La CSP de la page n'autorise que Firebase en ligne : l'émulateur local passe par bypassCSP.
+async function joueur(nav, hash = "") {
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, colorScheme: process.env.SOMBRE ? "dark" : "light", bypassCSP: true, serviceWorkers: "block", hasTouch: true });
+  const p = await ctx.newPage(), erreurs = [];
+  p.on("pageerror", e => erreurs.push(String(e)));
+  // Les requêtes perdues pendant la coupure de réseau simulée ne sont pas des erreurs de la page.
+  p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|net::ERR_/.test(m.text())) erreurs.push(m.text()); });
+  await p.goto(BASE + PAGE + hash);
+  // Heure d'affichage de chaque question (la scène perd la classe dl-cache), pour comparer les deux appareils.
+  await p.evaluate(() => {
+    window.__vus = {};
+    const s = document.querySelector(".dl-scene");
+    new MutationObserver(() => { if (!s.classList.contains("dl-cache")) window.__vus[document.querySelector("#dl-rang").textContent] = Date.now(); }).observe(s, { attributes: true, attributeFilter: ["class"] });
+  });
+  return { ctx, p, erreurs };
+}
+
+const nav = await chromium.launch();
+try {
+  const A = await joueur(nav), a = A.p;
+  await a.fill("#dl-nom", "Alice");
+  await a.click("#dl-creer");
+  await a.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
+  const code = (await a.textContent("#dl-code-affiche")).trim();
+  verifier("Duel : la partie créée a un code de 4 lettres sans I ni O, dans l'adresse", /^[A-HJ-NP-Z]{4}$/.test(code) && a.url().endsWith("#" + code), { code, url: a.url() });
+
+  // Le lien partagé remplit le code ; l'invité rejoint.
+  const B = await joueur(nav, "#" + code), b = B.p;
+  verifier("Duel : le lien /capitales/duel/#CODE remplit le code", await b.inputValue("#dl-code") === code);
+  await b.fill("#dl-nom", "Bruno");
+  await b.click("#dl-rejoindre");
+  await b.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
+  await a.waitForFunction(() => document.querySelectorAll("#dl-joueurs .dl-la").length === 2);
+  const salonA = await a.evaluate(() => ({ joueurs: document.querySelector("#dl-joueurs").textContent, commencer: !document.querySelector("#dl-commencer").disabled }));
+  const salonB = await b.evaluate(() => ({ joueurs: document.querySelector("#dl-joueurs").textContent, cache: document.querySelector("#dl-commencer").hidden,
+    figes: [...document.querySelectorAll("#dl-salon input")].every(x => x.disabled), attente: document.querySelector("#dl-attente").textContent }));
+  verifier("Duel, salon : les deux joueurs en ligne ; l'hôte peut commencer", /Alice/.test(salonA.joueurs) && /Bruno/.test(salonA.joueurs) && salonA.commencer, salonA);
+  verifier("Duel, salon : l'invité voit les réglages sans pouvoir les changer ni lancer", salonB.cache && salonB.figes && /Alice/.test(salonB.attente), salonB);
+
+  // Un troisième appareil ne peut pas entrer.
+  const C = await joueur(nav, "#" + code);
+  await C.p.click("#dl-rejoindre"); await C.p.waitForFunction(() => document.querySelector("#dl-erreur").textContent);
+  verifier("Duel : un troisième appareil est refusé", /déjà deux joueurs/.test(await C.p.textContent("#dl-erreur")));
+  await C.ctx.close();
+  // Un code inconnu.
+  const D = await joueur(nav, "#ZZZZ");
+  await D.p.click("#dl-rejoindre"); await D.p.waitForFunction(() => document.querySelector("#dl-erreur").textContent);
+  verifier("Duel : code inconnu", /Aucune partie/.test(await D.p.textContent("#dl-erreur")));
+  await D.ctx.close();
+
+  // Réglages : drapeaux et capitales, 10 questions ; l'invité les voit changer.
+  await a.click("#dl-sujet label:has(input[value=drapcap])");
+  await a.click("#dl-nombre label:has(input[value='10'])");
+  await b.waitForFunction(() => document.querySelector("input[name=dl-sujet][value=drapcap]").checked && document.querySelector("input[name=dl-n][value='10']").checked);
+  verifier("Duel, salon : les réglages de l'hôte arrivent chez l'invité", true);
+
+  await a.click("#dl-commencer");
+  await Promise.all([a, b].map(p => p.waitForSelector("#dl-partie:not([hidden])")));
+  const decompte = await b.evaluate(() => [document.querySelector("#dl-voile").textContent, !document.querySelector("#dl-decompte").hidden, document.querySelector("#dl-decompte-duel").textContent]);
+  await capture(b, "1-decompte");
+  verifier("Duel : décompte 3, 2, 1 dans la rose des vents avant la première question", /^[123]$/.test(decompte[0].trim()) && decompte[1] && decompte[2] === "Vous contre Alice", decompte);
+  const partie = (await lireBase(`duels/${code}/partie`));
+  verifier("Duel : 10 questions de 4 choix différents, une seule bonne", partie.q.length === 10 && partie.q.every(q => q.o.length === 4 && new Set(q.o).size === 4 && q.b >= 0 && q.b < 4), partie.q.slice(0, 2));
+
+  // Une question : attendre qu'elle soit affichée chez les deux, jouer, attendre le verdict.
+  const visible = (p, i) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && !document.querySelector(".dl-scene").classList.contains("dl-cache")
+    && [...document.querySelectorAll("#dl-choix .cp-option")].some(x => !x.disabled), i, { timeout: 15000 });
+  const toucher = (p, k) => p.locator("#dl-choix .cp-option").nth(k).click();
+  const faux = q => (q.b + 1) % 4;
+  const verdict = (p, i) => p.waitForFunction(i => document.querySelector("#dl-rang").textContent === `${i + 1} / 10` && document.querySelector("#dl-bonne").textContent, i, { timeout: 15000 });
+  const scores = async () => Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-pts-moi").textContent, document.querySelector("#dl-pts-lui").textContent].map(Number))));
+  // Barème : une bonne réponse vaut 10 points en moins d'une seconde, puis un de moins par seconde (1 en moins de 10 s) ; une mauvaise, 0.
+  const valeur = ms => ms < 10000 ? 10 - Math.floor(ms / 1000) : 0;
+  const plan = [
+    ["A tout de suite, B après 1,2 s : A marque plus", async q => { await toucher(a, q.b); await attendre(1200); await toucher(b, q.b); }, r => r.a === 10 && r.b >= 1 && r.b <= 9],
+    ["B d'abord, A ensuite : les deux marquent", async q => {
+      const haut = () => a.evaluate(() => [...document.querySelectorAll("#dl-choix .cp-option")].map(x => Math.round(x.getBoundingClientRect().top)).join());
+      const avant = await haut(); await toucher(b, q.b); await attendre(250);
+      const signal = await a.evaluate(() => !document.querySelector("#dl-a-clique").hidden), apres = await haut();
+      verifier("Duel : « a répondu » s'affiche chez l'autre sans déplacer les choix", signal && avant === apres, { signal, avant, apres });
+      await toucher(a, q.b); }, r => r.a > 0 && r.b > 0],
+    ["A se trompe (bloqué, 0 point), B trouve", async q => { await toucher(a, faux(q)); await attendre(150);
+      const bloque = await a.evaluate(() => [...document.querySelectorAll("#dl-choix .cp-option")].every(x => x.disabled));
+      verifier("Duel : après un mauvais choix, plus d'essai", bloque); await toucher(b, q.b); }, r => r.a === 0 && r.b > 0],
+    ["les deux se trompent : personne ne marque", async q => { await toucher(a, faux(q)); await toucher(b, (q.b + 2) % 4); }, r => r.a === 0 && r.b === 0],
+    ["A trouve, B ne touche rien : seul A marque", async q => { await toucher(a, q.b); }, r => r.a > 0 && r.b === 0],
+    ["personne ne touche : fin au bout de 10 s", async () => {}, r => r.a === 0 && r.b === 0],
+    ["B trouve, A se trompe ensuite", async q => { await toucher(b, q.b); await attendre(100); await toucher(a, faux(q)); }, r => r.a === 0 && r.b > 0],
+    ["A répond après 2,1 s : 8 points au plus", async q => {
+      await attendre(2100);
+      const mise = await a.textContent("#dl-mise");
+      const allumes = await a.evaluate(() => document.querySelectorAll("#dl-crans i.dl-on").length);
+      await capture(a, "2-question");
+      verifier("Duel : les points en jeu baissent d'un par seconde (texte et crans)", /^vaut [1-8] pts?$/.test(mise) && allumes === Number(mise.match(/\d+/)[0]), { mise, allumes });
+      await toucher(a, q.b); await toucher(b, q.b); }, r => r.a >= 1 && r.a <= 8 && r.b >= 1],
+  ];
+  const attendu = { a: 0, b: 0 }, ecarts = [];
+  for (let i = 0; i < 10; i++) {
+    await Promise.all([visible(a, i), visible(b, i)]);
+    const q = partie.q[i], [nom, jouer, prevu] = plan[i] || ["les deux trouvent vite", async q => { await toucher(a, q.b); await attendre(60); await toucher(b, q.b); }, r => r.a > 0 && r.b > 0];
+    if (i === 1) {   // même question, mêmes choix dans le même ordre chez les deux
+      const vus = await Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-question img")?.getAttribute("src"), [...document.querySelectorAll("#dl-choix .cp-option-nom")].map(x => x.textContent)])));
+      verifier("Duel : même drapeau et mêmes choix, dans le même ordre, sur les deux appareils", JSON.stringify(vus[0]) === JSON.stringify(vus[1]), vus);
+    }
+    await jouer(q);
+    await Promise.all([verdict(a, i), verdict(b, i)]);
+    const res = await lireBase(`duels/${code}/res/${partie.id}-${i}`), clics = (await lireBase(`duels/${code}/clics/${partie.id}-${i}`)) || {};
+    const selon = r => clics[r] && clics[r].c === q.b ? valeur(clics[r].ms) : 0;
+    verifier(`Duel, question ${i + 1} (${nom})`, res && prevu(res) && res.a === selon("a") && res.b === selon("b"), { res, clics });
+    if (res) { attendu.a += res.a; attendu.b += res.b; }
+    const [sa, sb] = await scores();
+    verifier(`Duel, question ${i + 1} : même score des deux côtés`, sa[0] === attendu.a && sa[1] === attendu.b && sb[0] === attendu.b && sb[1] === attendu.a, { sa, sb, attendu });
+    if (i === 0) {
+      const v = await Promise.all([a, b].map(p => p.evaluate(() => [document.querySelector("#dl-verdict").textContent, [...document.querySelectorAll(".dl-qui")].map(x => x.textContent)])));
+      verifier("Duel : verdict de la manche et points de chacun sur la bonne réponse", /^Manche pour vous : \+10 contre \+[1-9]$/.test(v[0][0]) && /^Manche pour Alice : \+10 contre \+[1-9]$/.test(v[1][0])
+        && v[0][1].length === 2 && v[0][1].some(t => /^Vous · \+10 · \d+,\d\d s$/.test(t)) && v[0][1].some(t => /^Bruno · \+[1-9] · \d+,\d\d s$/.test(t)), v);
+      const ecr = await Promise.all([a, b].map(p => p.evaluate(() => { const e = document.querySelector("#dl-manche"); return [e.hidden, e.className, (e.querySelector(".dl-ecran-titre") || {}).textContent, (e.querySelector(".dl-sceau b") || {}).textContent]; })));
+      await attendre(500); await capture(a, "3-manche-gagnee"); await capture(b, "4-manche-perdue");
+      verifier("Duel : écran de la manche, sceau « +10 » chez le gagnant, rafale « Alice passe devant vous » chez l'autre",
+        !ecr[0][0] && /dl-gagne/.test(ecr[0][1]) && ecr[0][2] === "Manche gagnée" && ecr[0][3] === "+10" && !ecr[1][0] && /dl-perd/.test(ecr[1][1]) && ecr[1][2] === "Alice passe devant vous", ecr);
+      await b.waitForFunction(() => !document.querySelector("#dl-intro").hidden && document.querySelector("#dl-intro-n").textContent === "2" && document.querySelector("#dl-manche").hidden, null, { timeout: 5000 });
+      verifier("Duel : « Question 2 » s'annonce avant la question suivante", true);
+    }
+  }
+  const vusA = await a.evaluate(() => window.__vus), vusB = await b.evaluate(() => window.__vus);
+  for (const k of Object.keys(vusA)) ecarts.push(Math.abs(vusA[k] - (vusB[k] ?? Infinity)));
+  verifier("Duel : chaque question s'affiche en même temps sur les deux appareils (moins de 120 ms d'écart)", ecarts.length === 10 && Math.max(...ecarts) < 120, ecarts);
+
+  // Fin : bilan, revanche (hôte) ; l'invité attend.
+  await Promise.all([a, b].map(p => p.waitForSelector("#dl-fin:not([hidden])", { timeout: 10000 })));
+  await attendre(400); await capture(a, "6-fin");
+  const finA = await a.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, lignes: document.querySelectorAll("#dl-recap li").length, hote: !document.querySelector("#dl-fin-hote").hidden }));
+  const finB = await b.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent, hote: !document.querySelector("#dl-fin-hote").hidden }));
+  const titres = attendu.a > attendu.b ? ["Victoire !", "Alice gagne"] : attendu.a < attendu.b ? ["Bruno gagne", "Victoire !"] : ["Égalité !", "Égalité !"];
+  verifier("Duel, fin : titre, score en points et récapitulatif des 10 questions", finA.score === `${attendu.a} à ${attendu.b}` && finB.score === `${attendu.b} à ${attendu.a}` && finA.lignes === 10
+    && finA.titre === titres[0] && finB.titre === titres[1], { finA, finB, attendu });
+  verifier("Duel, fin : seul l'hôte lance la revanche", finA.hote && !finB.hote, { finA, finB });
+  verifier("Duel : pas de débordement horizontal", !(await a.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
+
+  // Revanche : nouvelle partie, score remis à zéro ; l'invité recharge la page en pleine partie et reprend sa place.
+  await a.click("#dl-revanche");
+  await visible(a, 0);
+  await b.reload();
+  await b.waitForSelector("#dl-partie:not([hidden])", { timeout: 10000 });
+  const p2 = await lireBase(`duels/${code}/partie`);
+  verifier("Duel, revanche : nouvelle partie, score à 0", p2.id === partie.id + 1 && (await a.textContent("#dl-pts-moi")) === "0", p2.id);
+  await visible(b, 0);
+  await toucher(b, p2.q[0].b);
+  await verdict(a, 0);
+  verifier("Duel : après un rechargement, l'invité reprend la partie et marque", (await lireBase(`duels/${code}/res/${p2.id}-0`)).b > 0);
+  // L'invité perd le réseau (téléphone en veille) : hors ligne chez l'hôte après 12 s sans signe, puis de retour.
+  await B.ctx.setOffline(true);
+  await a.waitForFunction(() => /Bruno est hors ligne/.test(document.querySelector("#dl-reseau").textContent), null, { timeout: 20000 });
+  verifier("Duel : l'invité sans réseau passe hors ligne chez l'hôte", true);
+  await B.ctx.setOffline(false);
+  await a.waitForFunction(() => document.querySelector("#dl-reseau").hidden, null, { timeout: 15000 }).catch(() => {});
+  verifier("Duel : l'invité revient en ligne quand le réseau revient", await a.evaluate(() => document.querySelector("#dl-reseau").hidden));
+  // L'invité quitte : l'hôte le voit hors ligne.
+  b.once("dialog", d => d.accept());
+  await b.click("#dl-arreter");
+  await a.waitForFunction(() => !document.querySelector("#dl-reseau").hidden, null, { timeout: 5000 });
+  verifier("Duel : l'hôte voit que l'invité est parti", /Bruno est hors ligne/.test(await a.textContent("#dl-reseau")));
+  // L'hôte arrête : retour au salon.
+  a.once("dialog", d => d.accept());
+  await a.click("#dl-arreter");
+  await a.waitForSelector("#dl-salon:not([hidden])");
+  verifier("Duel : l'hôte arrête la partie, retour au salon (Commencer désactivé sans adversaire)", await a.isDisabled("#dl-commencer"));
+
+  for (const [n, x] of [["hôte", A], ["invité", B]]) verifier(`Duel : aucune erreur de script (${n})`, !x.erreurs.length, x.erreurs);
+  await A.ctx.close(); await B.ctx.close();
+
+  // Ménage : une partie de plus d'un jour est effacée quand on en crée une.
+  await fetch(`${BASE_EMU}/duels/QWER.json${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: JSON.stringify({ cree: Date.now() - 2 * 864e5, etat: "salon", joueurs: { a: { id: "x", nom: "Vieux", la: false } } }) });
+  const E = await joueur(nav);
+  await E.p.click("#dl-creer"); await E.p.waitForSelector("#dl-salon:not([hidden])"); await attendre(500);
+  verifier("Duel : les parties de plus d'un jour sont effacées", (await lireBase("duels/QWER")) === null);
+  await E.ctx.close();
+} finally {
+  await nav.close(); serveur.close(); emu.kill();
+}
+console.log(`Duel : ${reussis} vérifications réussies, ${echecs} échec${echecs > 1 ? "s" : ""}.`);
+process.exit(echecs ? 1 : 0);
