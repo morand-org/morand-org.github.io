@@ -1,0 +1,159 @@
+{
+ "sujet": {
+  "rang": 29,
+  "titre": "Douleur thoracique",
+  "pages_imprimees": [
+   108
+  ]
+ },
+ "source": "Les objectifs d’évaluation pour la certification en médecine de famille, 2e éd., CMFC, 2020 (PDF français, 257 p.)",
+ "verification": {
+  "methode": "extraction par colonnes (pdfplumber), puis lecture de l'image de chaque page",
+  "date": "2026-12-14",
+  "statut": "vérifié"
+ },
+ "notes_officielles": [
+  "Note : Voir les éléments clés du thème « cardiopathie ischémique »."
+ ],
+ "objectifs": [
+  {
+   "id": "KE-029-01",
+   "element": 1,
+   "texte_element": "Chez un patient qui consulte pour une douleur thoracique, procédez à une anamnèse systématique pour en arriver à un diagnostic précis (p. ex., déterminez les facteurs de risque et l’origine de la douleur ; est-elle pleurétique, aiguë, sous forme de pression, etc.).",
+   "page_imprimee": 108,
+   "page_pdf": 108,
+   "habiletes": [
+    {
+     "libelle": "Raisonnement clinique"
+    }
+   ],
+   "phases": [
+    {
+     "libelle": "Anamnèse"
+    }
+   ]
+  },
+  {
+   "id": "KE-029-02",
+   "element": 2,
+   "texte_element": "Dans un contexte clinique suggérant une situation qui met en danger la vie du patient (p. ex., embolie pulmonaire, tamponnade, dissection de l’aorte, pneumothorax), débutez le traitement rapidement (avant la confirmation du diagnostic tout en poursuivant une investigation appropriée).",
+   "page_imprimee": 108,
+   "page_pdf": 108,
+   "habiletes": [
+    {
+     "libelle": "Sélectivité"
+    }
+   ],
+   "phases": [
+    {
+     "libelle": "Diagnostic"
+    },
+    {
+     "libelle": "Traitement"
+    }
+   ]
+  },
+  {
+   "id": "KE-029-03",
+   "element": 3,
+   "texte_element": "Éliminez toute cardiopathie ischémique.*",
+   "page_imprimee": 108,
+   "page_pdf": 108,
+   "habiletes": [
+    {
+     "libelle": "Raisonnement clinique"
+    },
+    {
+     "libelle": "Sélectivité"
+    }
+   ],
+   "phases": [
+    {
+     "libelle": "Génération d’hypothèses"
+    },
+    {
+     "libelle": "Investigation"
+    }
+   ]
+  },
+  {
+   "id": "KE-029-04a",
+   "element": 4,
+   "texte_element": "Si l’anamnèse de la douleur thoracique suggère une infection par le virus de l’herpes zoster, une hernie hiatale, un reflux gastro œsophagien, un spasme de l’œsophage, une infection, ou un ulcère peptique,",
+   "page_imprimee": 108,
+   "page_pdf": 108,
+   "sous_element": "a",
+   "texte_sous_element": "Inclure l’hypothèse dans le diagnostic différentiel.",
+   "habiletes": [
+    {
+     "libelle": "Raisonnement clinique"
+    }
+   ],
+   "phases": [
+    {
+     "libelle": "Diagnostic"
+    }
+   ]
+  },
+  {
+   "id": "KE-029-04b",
+   "element": 4,
+   "texte_element": "Si l’anamnèse de la douleur thoracique suggère une infection par le virus de l’herpes zoster, une hernie hiatale, un reflux gastro œsophagien, un spasme de l’œsophage, une infection, ou un ulcère peptique,",
+   "page_imprimee": 108,
+   "page_pdf": 108,
+   "sous_element": "b",
+   "texte_sous_element": "Procédez à l’investigation et au suivi pour confirmer vos hypothèses diagnostiques.",
+   "habiletes": [
+    {
+     "libelle": "Raisonnement clinique"
+    }
+   ],
+   "phases": [
+    {
+     "libelle": "Investigation"
+    }
+   ]
+  },
+  {
+   "id": "KE-029-05a",
+   "element": 5,
+   "texte_element": "Lorsque vous soupçonnez un diagnostic d’embolie pulmonaire,",
+   "page_imprimee": 108,
+   "page_pdf": 108,
+   "sous_element": "a",
+   "texte_sous_element": "N’éliminez pas ce diagnostic sur la base d’un test dont la sensibilité et la spécificité sont faibles.",
+   "habiletes": [
+    {
+     "libelle": "Raisonnement clinique"
+    }
+   ],
+   "phases": [
+    {
+     "libelle": "Génération d’hypothèses"
+    },
+    {
+     "libelle": "Diagnostic"
+    }
+   ]
+  },
+  {
+   "id": "KE-029-05b",
+   "element": 5,
+   "texte_element": "Lorsque vous soupçonnez un diagnostic d’embolie pulmonaire,",
+   "page_imprimee": 108,
+   "page_pdf": 108,
+   "sous_element": "b",
+   "texte_sous_element": "Débutez immédiatement le traitement approprié.",
+   "habiletes": [
+    {
+     "libelle": "Sélectivité"
+    }
+   ],
+   "phases": [
+    {
+     "libelle": "Traitement"
+    }
+   ]
+  }
+ ]
+}
