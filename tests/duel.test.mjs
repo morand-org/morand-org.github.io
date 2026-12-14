@@ -410,9 +410,14 @@ try {
         vu.epingles.length === 2 && vu.epingles.some(([k, h]) => /dl-epingle-moi/.test(k) && /cartographe/.test(h)) && vu.epingles.some(([k, h]) => /dl-epingle-lui/.test(k) && /navigateur/.test(h))
         && vu.capitale === 1 && vu.traits === 2 && /^Manche pour vous : \+\d+ contre \+\d$/.test(vu.verdict), vu);
       await c.waitForFunction(() => !document.querySelector("#dl-manche").hidden, null, { timeout: 4000 }).catch(() => {});
-      const ecran = await c.evaluate(() => ({ cache: document.querySelector("#dl-manche").hidden, titre: (document.querySelector("#dl-manche .dl-ecran-titre") || {}).textContent, lignes: (document.querySelector("#dl-manche .dl-lignes") || {}).textContent }));
+      const ecran = await c.evaluate(() => { const k = document.querySelector("#dl-calque .cp-capitale");
+        return { cache: document.querySelector("#dl-manche").hidden, titre: (document.querySelector("#dl-manche .dl-ecran-titre") || {}).textContent, lignes: (document.querySelector("#dl-manche .dl-lignes") || {}).textContent,
+          capitale: !!k && k.classList.contains("cp-apparait") && !k.classList.contains("cp-cache"),
+          traits: [...document.querySelectorAll("#dl-calque .cp-trait")].map(t => !!k && Math.hypot(t.x2.baseVal.value - k.cx.baseVal.value, t.y2.baseVal.value - k.cy.baseVal.value) < 0.01) }; });
       await attendre(500); await capture(c, "9-carte-manche");
-      verifier("Duel sur la carte : puis l'écran de la manche, avec la distance de chaque épingle", !ecran.cache && ecran.titre === "Manche gagnée" && /Vous · [\d\s ]+ km · \+\d+ en/.test(ecran.lignes) && /Denis · [\d\s ]+ km · \+\d/.test(ecran.lignes), ecran);
+      verifier("Duel sur la carte : les traits ont filé jusqu'à la capitale, apparue au bout", ecran.capitale && ecran.traits.length === 2 && ecran.traits.every(Boolean), ecran);
+      verifier("Duel sur la carte : puis l'écran de la manche, avec la précision et la distance de chaque épingle", !ecran.cache && ecran.titre === "Manche gagnée"
+        && /Vous · (Dans le mille|Tout près|Proche|Loin) : [\d\s ]+ km · \+\d+ en/.test(ecran.lignes) && /Denis · (Dans le mille|Tout près|Proche|Loin) : [\d\s ]+ km · \+\d/.test(ecran.lignes), ecran);
     }
     const [sc, sd] = await Promise.all([c, d].map(p => p.evaluate(() => [document.querySelector("#dl-pts-moi").textContent, document.querySelector("#dl-pts-lui").textContent].map(Number))));
     verifier(`Duel sur la carte, question ${i + 1} : même score des deux côtés`, sc[0] === totalC.c && sc[1] === totalC.d && sd[0] === totalC.d && sd[1] === totalC.c, { sc, sd, totalC });

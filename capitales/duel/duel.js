@@ -252,14 +252,18 @@
     const cap = capitaleDe(q.p); if (!cap || !vue.calque) return;
     const [cx, cy] = vue.versXY(cap.la, cap.lo), pts = [[cx, cy]], calque = vue.calque;
     const t = $(`#dl-svg .cp-terre[data-pays="${CSS.escape(q.p)}"]`); if (t) t.classList.add("cp-revele");
+    const traits = [];
     for (const r of [autre(role), role]) {
       const c = clics[r]; if (!c || !llValide(c.c)) continue;
       const [x, y] = vue.versXY(c.c[0], c.c[1]); pts.push([x, y]);
-      calque.insertBefore(svgEl("line", { class: "cp-trait dl-trait-" + (r === role ? "moi" : "lui"), x1: x, y1: y, x2: cx, y2: cy, "data-trait": 2 }), calque.firstChild);
+      const t = svgEl("line", { class: "cp-trait dl-trait-" + (r === role ? "moi" : "lui"), x1: x, y1: y, x2: cx, y2: cy, "data-trait": 2 });
+      calque.insertBefore(t, calque.firstChild); traits.push(t);
       poserEpingle(r, c.c);
     }
-    calque.insertBefore(svgEl("circle", { class: "cp-capitale", cx, cy, "data-r": 7, r: 1, "data-trait": 2 }), calque.querySelector(".dl-epingle"));
+    const point = svgEl("circle", { class: "cp-capitale", cx, cy, "data-r": 7, r: 1, "data-trait": 2 });
+    calque.insertBefore(point, calque.querySelector(".dl-epingle"));
     vue.cadrer(pts, 0.5);
+    MorandCarteVue.reveler(traits, point);   // les traits filent des épingles à la capitale, qui apparaît au bout
   }
   $("#dl-zoom-plus").addEventListener("click", () => { if (vue && vue.vue) vue.zoomer(1.6); });
   $("#dl-zoom-moins").addEventListener("click", () => { if (vue && vue.vue) vue.zoomer(1 / 1.6); });
@@ -795,8 +799,9 @@
     poserEpingle(role, c);
     crans(Math.round(v / 2)); $("#dl-mise").textContent = `Vous +${v}`;
     audio.jouer(v >= BONNE ? "bon" : "faux");
-    $("#dl-verdict").textContent = d === null ? `Épinglé en ${secondes(ms)}` : `À ${kmTexte(d)}, en ${secondes(ms)} : +${v} point${pluriel(v)}`;
-    $("#dl-verdict").className = "dl-verdict " + (v >= BONNE ? "cp-ok" : v < 5 ? "cp-non" : "");
+    const pr = d === null ? null : MorandCarteVue.precision(d);
+    $("#dl-verdict").textContent = !pr ? `Épinglé en ${secondes(ms)}` : `${pr.mot} · ${kmTexte(d)}, en ${secondes(ms)} : +${v} point${pluriel(v)}`;
+    $("#dl-verdict").className = "dl-verdict " + (pr ? pr.classe : "");
     const clic = { [`clics/${tour.cle}/${role}`]: { c, ms } };
     modifierSalle(clic, () => setTimeout(() => modifierSalle(clic), 300));
   }
@@ -833,7 +838,7 @@
   function ecranManche(res, q, clics, sujet, moi, lui) {
     const e = $("#dl-manche"), nl = esc(nomDe(autre(role))), avMoi = (salle.joueurs[role] || {}).av, avLui = (salle.joueurs[autre(role)] || {}).av;
     const ligne = r => { const c = clics[r], d = sujet === "carte" ? distanceDe(c, q) : null;
-      return !c ? "pas de réponse" : sujet === "carte" ? `${d === null ? "" : kmTexte(d) + " · "}+${Number(res[r]) || 0} en ${secondes(c.ms)}`
+      return !c ? "pas de réponse" : sujet === "carte" ? `${d === null ? "" : `${MorandCarteVue.precision(d).mot} : ${kmTexte(d)} · `}+${Number(res[r]) || 0} en ${secondes(c.ms)}`
         : c.c === q.b ? `+${Number(res[r]) || 0} en ${secondes(c.ms)}` : "mauvaise réponse"; };
     const lm = `<span>Vous · ${ligne(role)}</span>`, ll = `<span>${nl} · ${ligne(autre(role))}</span>`;
     let html, genre;
