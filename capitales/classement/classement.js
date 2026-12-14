@@ -1,5 +1,6 @@
 /* Morand, Géographie : classement. Une épreuve à la fois (adresse : /capitales/classement/#épreuve), les 50 meilleurs joueurs,
-   votre rang si vous êtes plus loin ; un administrateur peut retirer un joueur. Données : compte/compte.js (MorandCompte).
+   votre rang si vous êtes plus loin (compte, ou invité du duel déjà au classement) ; un administrateur peut retirer un joueur.
+   Données : compte/compte.js (MorandCompte).
    « Du jour » : Palette et Défi du jour d'aujourd'hui ou d'hier (date de l'Est), une partie par joueur. */
 (function () {
   "use strict";
@@ -55,7 +56,7 @@
     if (r.type === "jour") { for (const x of document.querySelectorAll("[name=mc-jour]")) x.checked = x.value === r.jour; }
     $("#mc-epreuve").textContent = C.nomEpreuve(r.e);
     $("#mc-regle").textContent = regle(r);
-    const n = ++demande, s = C.session(), moi = s && s.uid, tab = $("#mc-tableau"), vous = $("#mc-vous"), msg = $("#mc-message");
+    const g = C.invite && C.invite(), n = ++demande, s = C.session() || (g && g.profil ? g : null), moi = s && s.uid, tab = $("#mc-tableau"), vous = $("#mc-vous"), msg = $("#mc-message");
     tab.innerHTML = `<li class="mc-attente">Chargement…</li>`; vous.hidden = true; msg.hidden = true;
     let liste;
     try { liste = await C.lireClassement(r.e, 50); }

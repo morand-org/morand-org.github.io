@@ -9,13 +9,16 @@
      progres/{uid}      { d : le stockage local des Capitales (« morand-capitales-v1 », en JSON), t }               privé
      classement/{épreuve}/{uid}   { s : score, p : pseudo, a : avatar, t }      public ; bornes et hausses seulement (règles)
      admins/{uid}, bannis/{uid}   un admin (ajouté à la main dans la console) retire un joueur du classement ; un banni n'y revient pas
+   Invité du duel (sans compte) : à la fin d'un premier duel, un compte anonyme de Firebase (accounts:signUp), gardé dans ce
+   navigateur (« morand-compte-invite »), réserve son nom au hasard comme un pseudo : ses victoires et ses points de duel entrent
+   au classement sous ce nom, comme ceux d'un compte. Il n'a ni progrès gardé ni autre classement.
    Synchro du progrès : à l'ouverture d'une page (connecté), le plus récent des deux gagne (champ « maj »), sauf les records,
    dont on garde le meilleur ; à la première connexion d'un appareil, on réunit tout (étoiles, maîtrise). Chaque écriture locale
    (événement « morand-capitales-ecrit », envoyé par capitales.js et carte.js) part vers la base après une courte pause.
    Tests : ?emulateur=hôte:port (base) et ?emulateur-auth=hôte:port (faux service d'authentification), gardés pour l'onglet. */
 (function () {
   "use strict";
-  const CLE = "morand-compte-v1", CLE_JEU = "morand-capitales-v1", CLE_DUELS = "morand-compte-duels", CLE_OAUTH = "morand-compte-oauth";
+  const CLE = "morand-compte-v1", CLE_INVITE = "morand-compte-invite", CLE_JEU = "morand-capitales-v1", CLE_DUELS = "morand-compte-duels", CLE_OAUTH = "morand-compte-oauth";
   const SV = { ".sv": "timestamp" };
 
   /* ---------- Avatars : 15 portraits (avatars/{id}.webp, ronds de 240 px) ---------- */
@@ -99,25 +102,29 @@
   /* ---------- Session (ce navigateur) ---------- */
   const lireJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const ecrireJson = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
-  const session = () => lireJson(CLE, null);
-  function poserSession(s) { ecrireJson(CLE, s); document.dispatchEvent(new CustomEvent("morand-compte")); }
+  // Deux sessions possibles : le compte Google et, sans compte, l'invité du duel (événements « morand-compte », « morand-invite »).
+  const COMPTE = { cle: CLE, evt: "morand-compte" }, INVITE = { cle: CLE_INVITE, evt: "morand-invite" };
+  const lireS = q => lireJson(q.cle, null);
+  function poserS(q, s) { ecrireJson(q.cle, s); document.dispatchEvent(new CustomEvent(q.evt)); }
+  const session = () => lireS(COMPTE), invite = () => lireS(INVITE);
+  function poserSession(s) { poserS(COMPTE, s); }
   const alea = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
   const charge = jwt => { try { return JSON.parse(decodeURIComponent(escape(atob(jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return null; } };
 
   // Jeton d'une heure, renouvelé une minute avant la fin (une seule demande à la fois).
-  let enCours = null;
-  async function jeton() {
-    const s = session(); if (!s) return null;
+  const enCours = new Map();
+  async function jeton(q = COMPTE) {
+    const s = lireS(q); if (!s) return null;
     if (s.expire - Date.now() > 60000) return s.jeton;
-    if (!enCours) enCours = (async () => {
+    if (!enCours.has(q)) enCours.set(q, (async () => {
       const r = await fetch(`${STK}/token?key=${encodeURIComponent(CLE_API)}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: s.renouv }) });
-      if (!r.ok) { if (r.status === 400 || r.status === 401 || r.status === 403) poserSession(null); throw new Error("Session expirée : reconnectez-vous."); }
-      const d = await r.json(), n = session(); if (!n) return null;
-      n.jeton = d.id_token; n.renouv = d.refresh_token; n.expire = Date.now() + Number(d.expires_in) * 1000; ecrireJson(CLE, n);
+      if (!r.ok) { if (r.status === 400 || r.status === 401 || r.status === 403) poserS(q, null); throw new Error("Session expirée : reconnectez-vous."); }
+      const d = await r.json(), n = lireS(q); if (!n) return null;
+      n.jeton = d.id_token; n.renouv = d.refresh_token; n.expire = Date.now() + Number(d.expires_in) * 1000; ecrireJson(q.cle, n);
       return n.jeton;
-    })().finally(() => { enCours = null; });
-    return enCours;
+    })().finally(() => { enCours.delete(q); }));
+    return enCours.get(q);
   }
 
   /* ---------- Base : API REST (POST simple + x-http-method-override, comme le duel : pas de requête préalable) ---------- */
@@ -127,9 +134,9 @@
     for (const [k, v] of Object.entries(params || {})) u.searchParams.set(k, v);
     return u.href;
   }
-  async function base(methode, chemin, corps, { params = {}, anonyme = false, garder = false } = {}) {
+  async function base(methode, chemin, corps, { params = {}, anonyme = false, garder = false, qui = COMPTE } = {}) {
     const p = { ...params };
-    if (!anonyme) { const t = await jeton(); if (t) p.auth = t; }
+    if (!anonyme) { const t = await jeton(qui); if (t) p.auth = t; }
     const r = methode === "GET" ? await fetch(adresse(chemin, p), { cache: "no-store" })
       : await fetch(adresse(chemin, { ...p, "x-http-method-override": methode }), { method: "POST", body: JSON.stringify(corps === undefined ? null : corps), cache: "no-store", keepalive: garder });
     if (!r.ok) { const e = new Error(r.status === 401 || r.status === 403 ? "refusé" : "réseau " + r.status); e.status = r.status; throw e; }
@@ -187,23 +194,49 @@
     n.admin = adm === true; n.banni = ban === true; poserSession(n);
     return n.profil;
   }
-  async function enregistrerProfil(pseudo, av) {
-    const s = session(); if (!s) throw new Error("Connectez-vous d'abord.");
+  const erreur = (code, texte) => Object.assign(new Error(texte), { code });
+  async function enregistrerProfil(pseudo, av, qui = COMPTE) {
+    const s = lireS(qui); if (!s) throw erreur("session", "Connectez-vous d'abord.");
     pseudo = String(pseudo || "").trim().replace(/\s+/g, " ");
-    if (!PSEUDO.test(pseudo)) throw new Error("Pseudo : 3 à 16 caractères (lettres, chiffres, espace, trait d'union ou _).");
-    if (!avatarValide(av)) throw new Error("Choisissez un portrait.");
+    if (!PSEUDO.test(pseudo)) throw erreur("invalide", "Pseudo : 3 à 16 caractères (lettres, chiffres, espace, trait d'union ou _).");
+    if (!avatarValide(av)) throw erreur("portrait", "Choisissez un portrait.");
     const cle = pseudo.toLowerCase(), ancien = s.profil, nouveau = !ancien;
-    const pris = await base("GET", "pseudos/" + cle);
-    if (pris && pris !== s.uid) throw new Error("Ce pseudo est déjà pris : choisissez-en un autre.");
+    let pris;
+    try { pris = await base("GET", "pseudos/" + cle, undefined, { qui }); } catch (e) { throw erreur("reseau", "Pas de réseau : réessayez."); }
+    if (pris && pris !== s.uid) throw erreur("pris", "Ce pseudo est déjà pris : choisissez-en un autre.");
     const maj = { [`pseudos/${cle}`]: s.uid, [`joueurs/${s.uid}/pseudo`]: pseudo, [`joueurs/${s.uid}/cle`]: cle, [`joueurs/${s.uid}/avatar`]: av };
     if (ancien && ancien.pseudo.toLowerCase() !== cle) maj[`pseudos/${ancien.pseudo.toLowerCase()}`] = null;
-    try { await base("PATCH", "", maj); } catch (e) { throw new Error(e.status ? "Ce pseudo n'a pas pu être enregistré : essayez-en un autre." : "Pas de réseau : réessayez."); }
-    const n = session(); n.profil = { pseudo, avatar: av, scores: (ancien && ancien.scores) || {} }; poserSession(n);
+    try { await base("PATCH", "", maj, { qui }); } catch (e) { throw e.status ? erreur("refus", "Ce pseudo n'a pas pu être enregistré : essayez-en un autre.") : erreur("reseau", "Pas de réseau : réessayez."); }
+    const n = lireS(qui); n.profil = { pseudo, avatar: av, scores: (ancien && ancien.scores) || {} }; poserS(qui, n);
     // Le classement garde pseudo et avatar avec chaque score : on les met à jour (une épreuve à la fois ; un score retiré reste retiré).
-    if (!nouveau && !n.banni) await Promise.all(Object.keys(n.profil.scores).filter(valide).map(e => base("PATCH", `classement/${e}/${s.uid}`, { p: pseudo, a: av }).catch(() => null)));
-    if (nouveau) await rattraper();
+    if (!nouveau && !n.banni) await Promise.all(Object.keys(n.profil.scores).filter(valide).map(e => base("PATCH", `classement/${e}/${s.uid}`, { p: pseudo, a: av }, { qui }).catch(() => null)));
+    if (nouveau && qui === COMPTE) await rattraper();
     return n.profil;
   }
+  /* Invité du duel : compte anonyme de Firebase, ouvert une fois dans ce navigateur, et son nom au hasard réservé comme un pseudo
+     (déjà pris : un autre, tiré par autreNom). Renvoie la session de l'invité avec son profil, ou null (connexion anonyme pas
+     activée dans Firebase, réseau). */
+  async function assurerInvite({ nom, av, autreNom } = {}) {
+    if (!disponible || (EMU.base && !EMU.auth)) return null;   // tests : une base d'essai sans faux service d'authentification n'appelle jamais Google
+    let g = invite();
+    if (g && g.profil && g.profil.avatar) return g;
+    if (!g) {
+      const r = await fetch(`${IDT}/accounts:signUp?key=${encodeURIComponent(CLE_API)}`, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ returnSecureToken: true }) });
+      if (!r.ok) return null;
+      const d = await r.json();
+      poserS(INVITE, { uid: d.localId, jeton: d.idToken, renouv: d.refreshToken, expire: Date.now() + Number(d.expiresIn) * 1000, profil: null });
+    }
+    const ids = Object.keys(PORTRAITS);
+    if (!avatarValide(av)) av = ids[Math.floor(Math.random() * ids.length)];
+    for (let i = 0, essai = nom; i < 6; i++, essai = typeof autreNom === "function" ? autreNom() : "") {
+      try { await enregistrerProfil(essai, av, INVITE); return invite(); }
+      catch (e) { if (!["invalide", "pris", "refus"].includes(e.code)) return null; }
+    }
+    return null;
+  }
+  // Invité : un autre nom (et portrait), que ses lignes du classement suivent.
+  const renommerInvite = (pseudo, av) => enregistrerProfil(pseudo, av, INVITE);
 
   /* ---------- Classement ---------- */
   async function lireClassement(e, n = 50) {
@@ -266,10 +299,13 @@
      Victoire et points partent séparément : des points refusés ne font plus perdre la victoire. Le reste repart 21 s plus tard
      (page ouverte) ou à la prochaine visite. */
   const CLE_ATTENTE = "morand-compte-duels-attente", PAS_POINTS = 300, ECART_DUELS = 21000;
-  async function duel({ id, victoire, points }) {
-    const s = session(); if (!disponible || !s || !s.profil || !id) return;
+  async function duel({ id, victoire, points, invite: inv }) {
+    if (!disponible || !id) return;
     const vus = lireJson(CLE_DUELS, []); if (vus.includes(id)) return;
     ecrireJson(CLE_DUELS, vus.concat(id).slice(-40));
+    let s = session();
+    if (!s && inv) s = await assurerInvite(inv).catch(() => null);   // sans compte : l'invité du duel, sous son nom au hasard
+    if (!s || !s.profil) return;
     const f = lireJson(CLE_ATTENTE, {}), a = f[s.uid] || { v: 0, p: 0 };
     a.v = (a.v || 0) + (victoire ? 1 : 0); a.p = (a.p || 0) + Math.max(0, Math.min(600, Math.round(Number(points) || 0)));
     if (a.v || a.p) { f[s.uid] = a; ecrireJson(CLE_ATTENTE, f); }
@@ -280,25 +316,28 @@
     if (envoiDuels) return envoiDuels;
     clearTimeout(relanceDuels);
     envoiDuels = (async () => {
-      const s = session(); if (!disponible || !s || !s.profil || !s.profil.avatar || s.banni) return;
-      const a = lireJson(CLE_ATTENTE, {})[s.uid]; if (!a || !(a.v > 0 || a.p > 0)) return;
-      let avance = false;
-      for (const [e, pas] of [["duel-victoires", Math.min(1, a.v || 0)], ["duel-points", Math.min(PAS_POINTS, a.p || 0)]]) {
-        if (!(pas > 0)) continue;
-        try {
-          const x = await base("GET", `classement/${e}/${s.uid}`), total = (x ? x.s : 0) + pas;
-          await base("PATCH", "", { [`classement/${e}/${s.uid}`]: { s: total, p: s.profil.pseudo, a: s.profil.avatar, t: SV }, [`joueurs/${s.uid}/scores/${e}`]: total });
-          const f = lireJson(CLE_ATTENTE, {}), b = f[s.uid] || { v: 0, p: 0 };
-          if (e === "duel-victoires") b.v = Math.max(0, (b.v || 0) - pas); else b.p = Math.max(0, (b.p || 0) - pas);
-          if (b.v || b.p) f[s.uid] = b; else delete f[s.uid];
-          ecrireJson(CLE_ATTENTE, f);
-          const n = session(); if (n && n.uid === s.uid && n.profil) { n.profil.scores = { ...(n.profil.scores || {}), [e]: total }; poserSession(n); }
-          avance = true;
-        } catch (err) { /* trop tôt (20 s), règles ou réseau : on réessaiera */ }
+      if (!disponible) return;
+      let avance = false, reste = false;
+      for (const qui of [COMPTE, INVITE]) {   // le compte, puis l'invité du duel (un résultat attend sous l'identifiant qui l'a gagné)
+        const s = lireS(qui); if (!s || !s.profil || !s.profil.avatar || s.banni) continue;
+        const a = lireJson(CLE_ATTENTE, {})[s.uid]; if (!a || !(a.v > 0 || a.p > 0)) continue;
+        for (const [e, pas] of [["duel-victoires", Math.min(1, a.v || 0)], ["duel-points", Math.min(PAS_POINTS, a.p || 0)]]) {
+          if (!(pas > 0)) continue;
+          try {
+            const x = await base("GET", `classement/${e}/${s.uid}`, undefined, { qui }), total = (x ? x.s : 0) + pas;
+            await base("PATCH", "", { [`classement/${e}/${s.uid}`]: { s: total, p: s.profil.pseudo, a: s.profil.avatar, t: SV }, [`joueurs/${s.uid}/scores/${e}`]: total }, { qui });
+            const f = lireJson(CLE_ATTENTE, {}), b = f[s.uid] || { v: 0, p: 0 };
+            if (e === "duel-victoires") b.v = Math.max(0, (b.v || 0) - pas); else b.p = Math.max(0, (b.p || 0) - pas);
+            if (b.v || b.p) f[s.uid] = b; else delete f[s.uid];
+            ecrireJson(CLE_ATTENTE, f);
+            const n = lireS(qui); if (n && n.uid === s.uid && n.profil) { n.profil.scores = { ...(n.profil.scores || {}), [e]: total }; poserS(qui, n); }
+            avance = true;
+          } catch (err) { /* trop tôt (20 s), règles ou réseau : on réessaiera */ }
+        }
+        const r = lireJson(CLE_ATTENTE, {})[s.uid]; if (r && (r.v > 0 || r.p > 0)) reste = true;
       }
       echecsDuels = avance ? 0 : echecsDuels + 1;
-      const reste = lireJson(CLE_ATTENTE, {})[s.uid];
-      if (reste && (reste.v > 0 || reste.p > 0) && echecsDuels < 20) relanceDuels = setTimeout(envoyerDuels, ECART_DUELS);
+      if (reste && echecsDuels < 20) relanceDuels = setTimeout(envoyerDuels, ECART_DUELS);
     })().finally(() => { envoiDuels = null; });
     return envoiDuels;
   }
@@ -386,9 +425,10 @@
 
   // À l'ouverture d'une page (connecté, hors page du compte qui s'en charge) : profil à jour et progrès synchronisé.
   if (disponible && session() && location.pathname !== "/capitales/compte/") chargerProfil().catch(() => {}).then(() => synchroniser(false)).then(rattraper).catch(() => {}).then(envoyerDuels);
+  else if (disponible && !session() && invite()) envoyerDuels();
 
   window.MorandCompte = {
-    disponible, session, connecter, retourGoogle, deconnecter, chargerProfil, enregistrerProfil, supprimer, synchroniser,
+    disponible, session, invite, assurerInvite, renommerInvite, connecter, retourGoogle, deconnecter, chargerProfil, enregistrerProfil, supprimer, synchroniser,
     soumettre, finDePartie, duel, envoyerDuels, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, affiche, decoderJour, DU_JOUR, EPREUVES, QUIZ, PORTRAITS,
     avatar, avatarValide, boutonGoogle, esc, get synchroFaite() { return synchroFaite; }
   };
