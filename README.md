@@ -149,8 +149,13 @@ Les règles de la base (`capitales/duel/regles.json`) protègent le reste : chac
 scores, un pseudo n'appartient qu'à un joueur, un score ne fait que monter et reste plausible (au plus une bonne
 réponse par seconde au contre-la-montre, 195 de suite en série, +1 victoire et +600 points par duel, au plus un duel
 toutes les 20 s). Un admin retire un joueur depuis le classement (bouton « Retirer du classement ») ; il ne peut plus
-y revenir. Fin d'un duel : la victoire et les points partent séparément (les points par tranches de 300) ; ce que la
-base refuse attend sur l'appareil et repart ensuite. La revanche part quand les deux joueurs l'ont demandée.
+y revenir. Fin d'un duel : le résultat (victoire, défaite ou nulle) et les points partent séparément (les points par
+tranches de 300) ; ce que la base refuse attend sur l'appareil et repart ensuite. La revanche part quand les deux joueurs
+l'ont demandée. Bilan public des duels (`duelistes/{uid}` : défaites, nulles, séries, meilleure partie) : une partie
+par écriture, et ses victoires doivent égaler celles du classement ; la première fois, les victoires d'avant comptent
+comme une série sans défaite. Toucher un joueur au classement ouvre son profil ; Mon compte montre « Mes duels ».
+Tant que les règles publiées n'ont pas `duelistes`, seules les victoires et les points partent (défaites et nulles
+attendent sur l'appareil).
 
 Ouvrir les comptes (une fois, après la base du duel) :
 

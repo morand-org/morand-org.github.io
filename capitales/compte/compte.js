@@ -8,6 +8,8 @@
      pseudos/{cle}      uid (un pseudo appartient à un seul joueur)
      progres/{uid}      { d : le stockage local des Capitales (« morand-capitales-v1 », en JSON), t }               privé
      classement/{épreuve}/{uid}   { s : score, p : pseudo, a : avatar, t }      public ; bornes et hausses seulement (règles)
+     duelistes/{uid}    bilan des duels, public : { v : victoires (celles du classement), d : défaites, n : nulles, sc : série de
+                        victoires en cours, sm : meilleure série, m : meilleure partie (points), t } ; une partie par écriture (règles)
      admins/{uid}, bannis/{uid}   un admin (ajouté à la main dans la console) retire un joueur du classement ; un banni n'y revient pas
    Invité du duel (sans compte) : à la fin d'un premier duel, un compte anonyme de Firebase (accounts:signUp), gardé dans ce
    navigateur (« morand-compte-invite »), réserve son nom au hasard comme un pseudo : ses victoires et ses points de duel entrent
@@ -293,24 +295,67 @@
     const place = `<b>${r.rang === 1 ? "1<sup>er</sup>" : r.rang + "<sup>e</sup>"}</b> sur ${r.total}`;
     el.innerHTML = (score >= r.meilleur ? `${place} au classement · ` : `Votre meilleur (${r.meilleur}) : ${place} au classement · `) + lien;
   }
-  /* Fin d'un duel (une seule fois par partie, même après un rechargement) : +1 victoire si gagné, points marqués ajoutés.
-     Le résultat attend sur l'appareil (« morand-compte-duels-attente », par compte) jusqu'à ce que la base l'accepte : elle prend
-     au plus +1 victoire et +300 points par envoi (+600 dans les règles récentes), un envoi toutes les 20 s par classement.
-     Victoire et points partent séparément : des points refusés ne font plus perdre la victoire. Le reste repart 21 s plus tard
-     (page ouverte) ou à la prochaine visite. */
+  /* Fin d'un duel (une seule fois par partie, même après un rechargement). Le résultat (victoire, défaite ou nulle) et les points
+     attendent sur l'appareil (« morand-compte-duels-attente », par compte : { r : [{ r : "v" | "d" | "n", pts }], p }) jusqu'à ce
+     que la base les accepte. Les résultats partent un à un, dans l'ordre, un envoi toutes les 20 s : une victoire monte au classement
+     et au bilan public (duelistes) dans la même écriture ; une défaite ou une nulle, au bilan seulement. Les points partent à part,
+     par tranches de 300 au plus (+600 dans les règles) : des points refusés ne font pas perdre le résultat. Le reste repart 21 s plus
+     tard (page ouverte) ou à la prochaine visite. Bilan : la première fois, les victoires d'avant comptent comme une série sans défaite. */
   const CLE_ATTENTE = "morand-compte-duels-attente", PAS_POINTS = 300, ECART_DUELS = 21000;
-  async function duel({ id, victoire, points, invite: inv }) {
+  // L'attente d'un joueur ; l'ancienne forme { v, p } (victoires seulement) devient une liste de victoires.
+  function attenteDe(uid) {
+    const a = lireJson(CLE_ATTENTE, {})[uid]; if (!a) return null;
+    const r = Array.isArray(a.r) ? a.r.filter(x => x && /^[vdn]$/.test(x.r)).map(x => ({ r: x.r, pts: Math.max(0, Math.min(600, Math.round(Number(x.pts) || 0))) })) : [];
+    for (let i = 0; i < (Number(a.v) || 0); i++) r.unshift({ r: "v", pts: 0 });
+    const p = Math.max(0, Math.round(Number(a.p) || 0));
+    return r.length || p ? { r, p } : null;
+  }
+  function poserAttente(uid, a) {
+    const f = lireJson(CLE_ATTENTE, {});
+    if (a && (a.r.length || a.p > 0)) f[uid] = { r: a.r, p: a.p }; else delete f[uid];
+    ecrireJson(CLE_ATTENTE, f);
+  }
+  async function duel({ id, victoire, nul, points, invite: inv }) {
     if (!disponible || !id) return;
     const vus = lireJson(CLE_DUELS, []); if (vus.includes(id)) return;
     ecrireJson(CLE_DUELS, vus.concat(id).slice(-40));
     let s = session();
     if (!s && inv) s = await assurerInvite(inv).catch(() => null);   // sans compte : l'invité du duel, sous son nom au hasard
     if (!s || !s.profil) return;
-    const f = lireJson(CLE_ATTENTE, {}), a = f[s.uid] || { v: 0, p: 0 };
-    a.v = (a.v || 0) + (victoire ? 1 : 0); a.p = (a.p || 0) + Math.max(0, Math.min(600, Math.round(Number(points) || 0)));
-    if (a.v || a.p) { f[s.uid] = a; ecrireJson(CLE_ATTENTE, f); }
+    const pts = Math.max(0, Math.min(600, Math.round(Number(points) || 0))), a = attenteDe(s.uid) || { r: [], p: 0 };
+    a.r.push({ r: victoire ? "v" : nul ? "n" : "d", pts }); a.p += pts;
+    poserAttente(s.uid, a);
     return envoyerDuels();
   }
+  // Le bilan public existe-t-il dans les règles publiées de la base ? Sinon, seules les victoires partent (comme avant).
+  let bilanOuvert = null;
+  function reglesBilan() {
+    if (!bilanOuvert) bilanOuvert = base("GET", "duelistes", undefined, { anonyme: true, params: { shallow: "true" } })
+      .then(() => true, e => { if (e.status === 401 || e.status === 403) return false; bilanOuvert = null; throw e; });
+    return bilanOuvert;
+  }
+  // Bilan du joueur juste avant une partie, d'après sa fiche (ou, la première fois, ses victoires d'avant, toutes d'affilée)
+  // et ses victoires au classement (V), qui font foi : celles ajoutées entre-temps prolongent la série.
+  const bilanAvant = (b, V) => b && typeof b.v === "number" ? { ...b, sc: b.sc + Math.max(0, V - b.v), sm: Math.max(b.sm, b.sc + Math.max(0, V - b.v)), v: V }
+    : { v: V, d: 0, n: 0, sc: V, sm: V, m: 0 };
+  // Un résultat : la victoire au classement et le bilan dans la même écriture (les règles vérifient l'un par l'autre).
+  async function envoyerResultat(qui, s, x, ouvert) {
+    const cv = await base("GET", `classement/duel-victoires/${s.uid}`, undefined, { qui }), V = cv ? cv.s : 0, maj = {};
+    if (x.r === "v") {
+      maj[`classement/duel-victoires/${s.uid}`] = { s: V + 1, p: s.profil.pseudo, a: s.profil.avatar, t: SV };
+      maj[`joueurs/${s.uid}/scores/duel-victoires`] = V + 1;
+    }
+    if (ouvert) {
+      const ancien = await base("GET", `duelistes/${s.uid}`, undefined, { qui }), b = bilanAvant(ancien, V);
+      const n = { v: V + (x.r === "v" ? 1 : 0), d: b.d + (x.r === "d" ? 1 : 0), n: b.n + (x.r === "n" ? 1 : 0), sc: x.r === "v" ? b.sc + 1 : 0, sm: 0,
+        m: Math.max(b.m || 0, x.pts || 0), t: SV };
+      n.sm = Math.max(b.sm, n.sc);   // b.sm compte déjà la série que cette partie termine
+      maj[`duelistes/${s.uid}`] = n;
+    }
+    await base("PATCH", "", maj, { qui });
+    return V + (x.r === "v" ? 1 : 0);
+  }
+  const majScore = (qui, uid, e, total) => { const n = lireS(qui); if (n && n.uid === uid && n.profil) { n.profil.scores = { ...(n.profil.scores || {}), [e]: total }; poserS(qui, n); } };
   let envoiDuels = null, relanceDuels = null, echecsDuels = 0;
   function envoyerDuels() {
     if (envoiDuels) return envoiDuels;
@@ -318,32 +363,88 @@
     envoiDuels = (async () => {
       if (!disponible) return;
       let avance = false, reste = false;
-      for (const qui of [COMPTE, INVITE]) {   // le compte, puis l'invité du duel (un résultat attend sous l'identifiant qui l'a gagné)
+      for (const qui of [COMPTE, INVITE]) {   // le compte, puis l'invité du duel (un résultat attend sous l'identifiant qui l'a joué)
         const s = lireS(qui); if (!s || !s.profil || !s.profil.avatar || s.banni) continue;
-        const a = lireJson(CLE_ATTENTE, {})[s.uid]; if (!a || !(a.v > 0 || a.p > 0)) continue;
-        for (const [e, pas] of [["duel-victoires", Math.min(1, a.v || 0)], ["duel-points", Math.min(PAS_POINTS, a.p || 0)]]) {
-          if (!(pas > 0)) continue;
+        let a = attenteDe(s.uid); if (!a) continue;
+        // 1) Le plus ancien résultat. Règles d'avant le bilan public : la plus ancienne victoire seulement (défaites et nulles attendent).
+        if (a.r.length) {
           try {
-            const x = await base("GET", `classement/${e}/${s.uid}`, undefined, { qui }), total = (x ? x.s : 0) + pas;
-            await base("PATCH", "", { [`classement/${e}/${s.uid}`]: { s: total, p: s.profil.pseudo, a: s.profil.avatar, t: SV }, [`joueurs/${s.uid}/scores/${e}`]: total }, { qui });
-            const f = lireJson(CLE_ATTENTE, {}), b = f[s.uid] || { v: 0, p: 0 };
-            if (e === "duel-victoires") b.v = Math.max(0, (b.v || 0) - pas); else b.p = Math.max(0, (b.p || 0) - pas);
-            if (b.v || b.p) f[s.uid] = b; else delete f[s.uid];
-            ecrireJson(CLE_ATTENTE, f);
-            const n = lireS(qui); if (n && n.uid === s.uid && n.profil) { n.profil.scores = { ...(n.profil.scores || {}), [e]: total }; poserS(qui, n); }
-            avance = true;
+            const ouvert = await reglesBilan(), i = ouvert ? 0 : a.r.findIndex(x => x.r === "v");
+            if (i >= 0) {
+              const x = a.r[i], V = await envoyerResultat(qui, s, x, ouvert), b = attenteDe(s.uid);
+              if (b && b.r[i] && b.r[i].r === x.r) { b.r.splice(i, 1); poserAttente(s.uid, b); }
+              if (x.r === "v") majScore(qui, s.uid, "duel-victoires", V);
+              avance = true;
+            }
           } catch (err) { /* trop tôt (20 s), règles ou réseau : on réessaiera */ }
         }
-        const r = lireJson(CLE_ATTENTE, {})[s.uid]; if (r && (r.v > 0 || r.p > 0)) reste = true;
+        // 2) Les points, par tranches.
+        a = attenteDe(s.uid);
+        if (a && a.p > 0) {
+          const pas = Math.min(PAS_POINTS, a.p);
+          try {
+            const x = await base("GET", `classement/duel-points/${s.uid}`, undefined, { qui }), total = (x ? x.s : 0) + pas;
+            await base("PATCH", "", { [`classement/duel-points/${s.uid}`]: { s: total, p: s.profil.pseudo, a: s.profil.avatar, t: SV }, [`joueurs/${s.uid}/scores/duel-points`]: total }, { qui });
+            const b = attenteDe(s.uid); if (b) { b.p = Math.max(0, b.p - pas); poserAttente(s.uid, b); }
+            majScore(qui, s.uid, "duel-points", total);
+            avance = true;
+          } catch (err) { /* idem */ }
+        }
+        if (attenteDe(s.uid)) reste = true;
       }
       echecsDuels = avance ? 0 : echecsDuels + 1;
       if (reste && echecsDuels < 20) relanceDuels = setTimeout(envoyerDuels, ECART_DUELS);
     })().finally(() => { envoiDuels = null; });
     return envoiDuels;
   }
+  // Première visite après l'arrivée du bilan public : un joueur qui a des victoires mais pas encore de fiche reçoit la sienne
+  // (ses victoires d'avant, toutes d'affilée), sans attendre son prochain duel.
+  async function amorcerBilan() {
+    for (const qui of [COMPTE, INVITE]) {
+      const s = lireS(qui); if (!disponible || !s || !s.profil || !s.profil.avatar || s.banni || attenteDe(s.uid)) continue;
+      try {
+        if (!(await reglesBilan())) return;
+        if (await base("GET", `duelistes/${s.uid}`, undefined, { qui })) continue;
+        const cv = await base("GET", `classement/duel-victoires/${s.uid}`, undefined, { qui }), V = cv ? cv.s : 0;
+        if (V > 0) await base("PUT", `duelistes/${s.uid}`, { v: V, d: 0, n: 0, sc: V, sm: V, m: 0, t: SV }, { qui });
+      } catch (err) { /* plus tard */ }
+    }
+  }
+  /* ---------- Profil public : bilan des duels ---------- */
+  // Bilan lisible d'un joueur, d'après sa fiche et ses victoires et points au classement (sans fiche : victoires d'avant, d'affilée).
+  function bilanDe(fiche, V, P) {
+    const b = bilanAvant(fiche, V || 0), parties = b.v + b.d + b.n;
+    return { parties, v: b.v, d: b.d, n: b.n, pct: parties ? Math.round(100 * b.v / parties) : 0, points: P || 0,
+      parPartie: parties ? Math.round((P || 0) / parties) : 0, m: b.m || 0, sc: b.sc, sm: b.sm };
+  }
+  async function bilan(uid) {
+    const lire = c => base("GET", c, undefined, { anonyme: true }).catch(e => { if (e.status === 401 || e.status === 403) return null; throw e; });
+    const [fiche, cv, cp] = await Promise.all([lire(`duelistes/${uid}`), lire(`classement/duel-victoires/${uid}`), lire(`classement/duel-points/${uid}`)]);
+    return { ...bilanDe(fiche, cv ? cv.s : 0, cp ? cp.s : 0), p: (cv && cv.p) || (cp && cp.p) || null, a: (cv && cv.a) || (cp && cp.a) || null };
+  }
+  // Toutes les fiches d'un coup (classement des duels) : { uid : fiche } ; {} si la base ne les a pas encore.
+  const fiches = () => base("GET", "duelistes", undefined, { anonyme: true }).then(d => d || {}, e => { if (e.status === 401 || e.status === 403) return {}; throw e; });
+  const nombre = n => new Intl.NumberFormat("fr-CA").format(n);
+  const pluriel = (n, mot) => `${nombre(n)} ${mot}${n > 1 ? "s" : ""}`;
+  const texteBilan = b => b.parties ? `${pluriel(b.parties, "partie")} · ${b.pct} %` : "";
+  // Fiche de statistiques (profil d'un joueur, Mon compte) dans el. Le cercle du % : variable CSS posée par le script (pas de style en ligne).
+  function afficherBilan(el, b) {
+    if (!el) return;
+    if (!b || !b.parties) { el.innerHTML = `<p class="mc-bilan-vide">Aucun duel joué pour l'instant.</p>`; return; }
+    const c = (titre, valeur, sous = "") => `<div class="mc-stat"><dt>${titre}</dt><dd>${valeur}${sous ? `<small>${sous}</small>` : ""}</dd></div>`;
+    el.innerHTML = `<div class="mc-pourcent" role="img" aria-label="${b.pct} % de victoires"><b>${b.pct}<small> %</small></b><span>de victoires</span></div>`
+      + `<dl class="mc-stats">`
+      + c("Parties", nombre(b.parties)) + c("Victoires", nombre(b.v)) + c("Défaites", nombre(b.d)) + c("Nulles", nombre(b.n))
+      + c("Points", nombre(b.points), `${nombre(b.parPartie)} par partie`)
+      + c("Meilleure partie", b.m ? nombre(b.m) : "—", b.m ? "points" : "")
+      + c("Série en cours", nombre(b.sc), b.sc > 1 ? "victoires" : b.sc === 1 ? "victoire" : "")
+      + c("Meilleure série", nombre(b.sm), b.sm > 1 ? "victoires" : b.sm === 1 ? "victoire" : "")
+      + `</dl>`;
+    el.querySelector(".mc-pourcent").style.setProperty("--pct", String(b.pct));
+  }
   // Admin : retire un joueur de tout le classement et l'empêche d'y revenir.
   async function retirer(uid) {
-    const maj = { [`bannis/${uid}`]: true };
+    const maj = { [`bannis/${uid}`]: true, [`duelistes/${uid}`]: null };
     for (const e of EPREUVES.concat(joursRecents())) maj[`classement/${e}/${uid}`] = null;
     await base("PATCH", "", maj);
   }
@@ -395,7 +496,7 @@
   /* ---------- Suppression du compte ---------- */
   async function supprimer() {
     const s = session(); if (!s) return;
-    const maj = { [`joueurs/${s.uid}`]: null, [`progres/${s.uid}`]: null };
+    const maj = { [`joueurs/${s.uid}`]: null, [`progres/${s.uid}`]: null, [`duelistes/${s.uid}`]: null };
     if (s.profil) maj[`pseudos/${s.profil.pseudo.toLowerCase()}`] = null;
     const loin = await base("GET", `joueurs/${s.uid}/scores`).catch(() => null);
     for (const e of new Set(EPREUVES.concat(joursRecents(), Object.keys(loin || {}), Object.keys((s.profil && s.profil.scores) || {})))) if (valide(e)) maj[`classement/${e}/${s.uid}`] = null;
@@ -403,7 +504,7 @@
     const t = await jeton();
     const r = await fetch(`${IDT}/accounts:delete?key=${encodeURIComponent(CLE_API)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: t }) });
     if (!r.ok) throw new Error(`Vos données sont effacées, mais le compte n'a pas pu être fermé (${r.status}). Réessayez.`);
-    const f = lireJson(CLE_ATTENTE, {}); delete f[s.uid]; ecrireJson(CLE_ATTENTE, f);   // résultats de duel en attente : oubliés
+    poserAttente(s.uid, null);   // résultats de duel en attente : oubliés
     deconnecter();
   }
 
@@ -426,12 +527,12 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pastilles); else pastilles();
 
   // À l'ouverture d'une page (connecté, hors page du compte qui s'en charge) : profil à jour et progrès synchronisé.
-  if (disponible && session() && location.pathname !== "/capitales/compte/") chargerProfil().catch(() => {}).then(() => synchroniser(false)).then(rattraper).catch(() => {}).then(envoyerDuels);
-  else if (disponible && !session() && invite()) envoyerDuels();
+  if (disponible && session() && location.pathname !== "/capitales/compte/") chargerProfil().catch(() => {}).then(() => synchroniser(false)).then(rattraper).catch(() => {}).then(amorcerBilan).then(envoyerDuels);
+  else if (disponible && !session() && invite()) amorcerBilan().then(envoyerDuels);
 
   window.MorandCompte = {
     disponible, session, invite, assurerInvite, renommerInvite, connecter, retourGoogle, deconnecter, chargerProfil, enregistrerProfil, supprimer, synchroniser,
-    soumettre, finDePartie, duel, envoyerDuels, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, affiche, decoderJour, DU_JOUR, EPREUVES, QUIZ, PORTRAITS,
+    soumettre, finDePartie, duel, envoyerDuels, amorcerBilan, bilan, bilanDe, fiches, texteBilan, afficherBilan, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, affiche, decoderJour, DU_JOUR, EPREUVES, QUIZ, PORTRAITS,
     avatar, avatarValide, boutonGoogle, esc, get synchroFaite() { return synchroFaite; }
   };
 })();

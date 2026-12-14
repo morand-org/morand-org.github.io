@@ -128,15 +128,46 @@ await regle("duel : deux victoires d'un coup", false, req("PATCH", "", score("du
 await regle("duel : plus de 600 points d'un coup", false, req("PATCH", "", score("duel-points", "u1", 721, "Alicia"), "u1"));
 await regle("duel : partie suivante", true, req("PATCH", "", { ...score("duel-victoires", "u1", 2, "Alicia"), ...score("duel-points", "u1", 400, "Alicia") }, "u1"));
 await regle("duel : deux victoires d'entrée", false, req("PATCH", "", score("duel-victoires", "u2", 2, "Alice", "guide"), "u2"));
+// Bilan public des duels (duelistes) : une partie par écriture, 20 s d'écart ; ses victoires suivent celles du classement.
+const fiche = (v, d, n, sc, sm, m) => ({ v, d, n, sc, sm, m, t: SV });
+const vieillirBilan = uid => proprio("PATCH", `duelistes/${uid}`, { t: Date.now() - 30000 });
+const bilanU1 = (nom, accepte, f) => regle(`bilan : ${nom}`, accepte, req("PUT", "duelistes/u1", f, "u1"));
+await bilanU1("victoires différentes du classement", false, fiche(3, 0, 0, 3, 3, 0));
+await bilanU1("série inventée au départ", false, fiche(2, 0, 0, 5, 5, 0));
+await bilanU1("fiche de départ (les victoires d'avant, d'affilée)", true, fiche(2, 0, 0, 2, 2, 0));
+await regle("bilan : lisible sans compte", true, fetch(`${BASE_EMU}/duelistes.json?${NS}`).then(r => r.status));
+await regle("bilan : écrire celui d'un autre", false, req("PUT", "duelistes/u1", fiche(2, 1, 0, 0, 2, 0), "u2"));
+await regle("bilan : sans profil", false, req("PUT", "duelistes/u9", fiche(0, 1, 0, 0, 0, 0), "u9"));
+await bilanU1("défaite moins de 20 s après", false, fiche(2, 1, 0, 0, 2, 0));
+await vieillirBilan("u1");
+await bilanU1("deux défaites d'un coup", false, fiche(2, 2, 0, 0, 2, 0));
+await bilanU1("défaite et nulle d'un coup", false, fiche(2, 1, 1, 0, 2, 0));
+await bilanU1("défaite qui garde la série", false, fiche(2, 1, 0, 2, 2, 0));
+await bilanU1("meilleure série effacée", false, fiche(2, 1, 0, 0, 1, 0));
+await bilanU1("meilleure partie de plus de 600 points", false, fiche(2, 1, 0, 0, 2, 601));
+await bilanU1("champ en trop", false, { ...fiche(2, 1, 0, 0, 2, 0), x: 1 });
+await bilanU1("défaite", true, fiche(2, 1, 0, 0, 2, 350));
+await vieillirBilan("u1");
+await bilanU1("meilleure partie en baisse", false, fiche(2, 1, 1, 0, 2, 300));
+await bilanU1("victoire sans le classement", false, fiche(3, 1, 0, 1, 2, 350));
+await proprio("PATCH", "classement/duel-victoires/u1", { t: Date.now() - 30000 });
+await regle("bilan : victoire et classement dans la même écriture", true, req("PATCH", "", { ...score("duel-victoires", "u1", 3, "Alicia"), "duelistes/u1": fiche(3, 1, 0, 1, 2, 420) }, "u1"));
+await vieillirBilan("u1");
+await bilanU1("nulle", true, fiche(3, 1, 1, 0, 2, 420));
+// Victoires ajoutées à la main au classement (console) : elles prolongent la série en cours.
+await proprio("PATCH", "", { "classement/duel-victoires/u1/s": 6, "classement/duel-victoires/u1/t": Date.now() - 30000, "joueurs/u1/scores/duel-victoires": 6 }); await vieillirBilan("u1");
+await regle("bilan : victoires ajoutées à la main, série gonflée", false, req("PATCH", "", { ...score("duel-victoires", "u1", 7, "Alicia"), "duelistes/u1": fiche(7, 1, 1, 5, 5, 420) }, "u1"));
+await regle("bilan : victoires ajoutées à la main, la série les compte", true, req("PATCH", "", { ...score("duel-victoires", "u1", 7, "Alicia"), "duelistes/u1": fiche(7, 1, 1, 4, 4, 420) }, "u1"));
 await proprio("PUT", "admins/u2", true);
 await regle("lire son statut d'admin", true, req("GET", "admins/u2", undefined, "u2"));
 await regle("lire le statut d'admin d'un autre", false, req("GET", "admins/u2", undefined, "u1"));
 await regle("se nommer admin", false, req("PUT", "admins/u1", true, "u1"));
 await regle("un joueur ne peut pas bannir", false, req("PUT", "bannis/u2", true, "u1"));
-await regle("l'admin retire un joueur", true, req("PATCH", "", { "bannis/u1": true, "classement/chrono-capitale-choix-120/u1": null, "classement/serie-carte/u1": null }, "u2"));
+await regle("l'admin retire un joueur", true, req("PATCH", "", { "bannis/u1": true, "classement/chrono-capitale-choix-120/u1": null, "classement/serie-carte/u1": null, "duelistes/u1": null }, "u2"));
+await regle("bilan : un joueur retiré ne le réécrit pas", false, req("PUT", "duelistes/u1", fiche(7, 2, 1, 0, 4, 420), "u1"));
 await regle("l'admin ne peut pas écrire un score à la place d'un autre", false, req("PUT", "classement/serie-drapeau/u1", { s: 1, p: "Alicia", a: "curieux", t: SV }, "u2"));
 await regle("un joueur retiré ne revient pas au classement", false, req("PATCH", "", score("serie-carte", "u1", 10, "Alicia"), "u1"));
-const toutU1 = { "joueurs/u1": null, "progres/u1": null, "pseudos/alicia": null };
+const toutU1 = { "joueurs/u1": null, "progres/u1": null, "pseudos/alicia": null, "duelistes/u1": null };
 for (const e of ["chrono-capitale-choix-120", "chrono-drapeau-300", "serie-carte", "serie-drapeau", "duel-victoires", "duel-points"]) toutU1[`classement/${e}/u1`] = null;
 await regle("supprimer tout son compte d'un coup (même retiré)", true, req("PATCH", "", toutU1, "u1"));
 await proprio("PUT", "", null);   // base vide pour la suite
@@ -318,9 +349,13 @@ try {
   await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-1", victoire: true, points: 87 }));
   const dv = await lireBase("classement/duel-victoires/g-bob"), dp = await lireBase("classement/duel-points/g-bob");
   verifier("Duel : une victoire et 87 points au classement, comptés une seule fois", dv && dv.s === 1 && dp && dp.s === 87, { dv, dp });
+  const f1 = await lireBase("duelistes/g-bob");
+  verifier("Bilan : ouvert avec la première victoire (1 partie, série de 1, meilleure partie 87)", f1 && f1.v === 1 && f1.d === 0 && f1.n === 0 && f1.sc === 1 && f1.sm === 1 && f1.m === 87, f1);
   // Une partie de 30 questions (569 points) : la victoire compte tout de suite ; les points partent par tranches de 300 au plus,
   // le reste attend sur l'appareil (la base n'accepte qu'un envoi toutes les 20 s) et repart ensuite.
-  const vieillir = async (...e) => { for (const x of e) await proprio("PATCH", `classement/${x}/g-bob`, { t: Date.now() - 30000 }); };
+  // Plus de 20 s après le dernier envoi (le bilan public aussi, quand une partie y entre).
+  const vieillir = async (...e) => { for (const x of e) await proprio("PATCH", `classement/${x}/g-bob`, { t: Date.now() - 30000 });
+    if (e.includes("duel-victoires") && await lireBase("duelistes/g-bob")) await proprio("PATCH", "duelistes/g-bob", { t: Date.now() - 30000 }); };
   const attente = () => b.evaluate(() => JSON.parse(localStorage.getItem("morand-compte-duels-attente") || "{}"));
   await vieillir("duel-victoires", "duel-points");
   await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-2", victoire: true, points: 569 }));
@@ -384,15 +419,58 @@ try {
     { nomNeuf, profil: inv2.profil, v: iv2.classement["duel-victoires"][u] });
   // Partie suivante (plus de 20 s après) : les points s'ajoutent, sans nouveau compte.
   await proprio("PATCH", `classement/duel-victoires/${u}`, { t: Date.now() - 30000 }); await proprio("PATCH", `classement/duel-points/${u}`, { t: Date.now() - 30000 });
+  await proprio("PATCH", `duelistes/${u}`, { t: Date.now() - 30000 });
   await g.evaluate(nom => MorandCompte.duel({ id: "INV-2", victoire: false, points: 80, invite: { nom, av: "guide" } }), nomNeuf);
   verifier("Invité : partie suivante ajoutée au même nom", (await lireBase(`classement/duel-points/${u}`)).s === 200
     && (await lireBase(`classement/duel-victoires/${u}`)).s === 1 && anonymes === 1, { anonymes });
+  const fInv = await lireBase(`duelistes/${u}`);
+  verifier("Invité : sa défaite entre dans son bilan (1 victoire, 1 défaite)", fInv && fInv.v === 1 && fInv.d === 1 && fInv.sc === 0 && fInv.sm === 1, fInv);
   await g.goto(SITE + "/capitales/classement/#duel-points");
   await g.waitForSelector(".mc-c-moi");
   verifier("Invité : sa ligne surlignée dans le classement", (await g.textContent(".mc-c-moi .mc-nom")) === `${nomNeuf} (vous)`);
   // Avec un compte, la fin d'un duel crédite le compte, jamais un invité.
+  await vieillir("duel-victoires");
   await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-4", victoire: false, points: 0, invite: { nom: "Pirate", av: "guide" } }));
   verifier("Duel avec un compte : pas d'invité créé", (await b.evaluate(() => MorandCompte.invite())) === null && !(await lireBase("pseudos/pirate")) && anonymes === 1);
+  // Une défaite, puis une nulle : le bilan de Bob (3 victoires d'affilée, puis la série coupée).
+  const f4 = await lireBase("duelistes/g-bob");
+  await vieillir("duel-victoires", "duel-points");
+  await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-5", victoire: false, nul: true, points: 200 }));
+  const f5 = await lireBase("duelistes/g-bob"), p5 = (await lireBase("classement/duel-points/g-bob")).s;
+  verifier("Bilan : une défaite puis une nulle (3 victoires, 1 défaite, 1 nulle ; série en cours 0, meilleure 3, meilleure partie 569)",
+    f4 && f4.d === 1 && f4.sc === 0 && f4.sm === 3 && f5 && f5.v === 3 && f5.d === 1 && f5.n === 1 && f5.sc === 0 && f5.sm === 3 && f5.m === 569 && p5 === 906, { f4, f5, p5 });
+  // Classement des duels : « N parties · X % » sous chaque joueur ; toucher une ligne ouvre son profil.
+  await b.goto(SITE + "/capitales/classement/#duel-victoires");
+  await b.waitForFunction(() => document.querySelectorAll(".mc-ligne .mc-bilan-ligne").length >= 2);
+  const lignesDuel = await b.evaluate(() => [...document.querySelectorAll(".mc-ligne")].map(l => [l.querySelector(".mc-nom").textContent, (l.querySelector(".mc-bilan-ligne") || {}).textContent || ""]));
+  verifier("Classement des duels : « 5 parties · 60 % » sous Bob, « 2 parties · 50 % » sous l'invité",
+    lignesDuel.some(([n, t]) => n === "Bob (vous)" && t === "5 parties · 60 %") && lignesDuel.some(([n, t]) => n === nomNeuf && t === "2 parties · 50 %"), lignesDuel);
+  if (process.env.CAPTURES) await b.screenshot({ path: path.join(process.env.CAPTURES, "classement-duels.png"), fullPage: true });
+  await b.click(".mc-c-moi .mc-score");
+  await b.waitForSelector("#mc-profil-dlg[open] .mc-pourcent");
+  const pro = await b.evaluate(() => ({ nom: document.querySelector("#mc-profil-nom").textContent, img: !!document.querySelector("#mc-profil-av img"),
+    pct: document.querySelector("#mc-profil-bilan .mc-pourcent").getAttribute("aria-label"),
+    stats: Object.fromEntries([...document.querySelectorAll("#mc-profil-bilan .mc-stat")].map(x => [x.querySelector("dt").textContent, x.querySelector("dd").textContent])) }));
+  verifier("Profil d'un joueur : portrait, pseudo et bilan complet des duels", pro.nom === "Bob" && pro.img && pro.pct === "60 % de victoires" && pro.stats.Parties === "5"
+    && pro.stats.Victoires === "3" && pro.stats["Défaites"] === "1" && pro.stats.Nulles === "1" && pro.stats.Points === "906181 par partie"
+    && pro.stats["Meilleure partie"] === "569points" && pro.stats["Série en cours"] === "0" && pro.stats["Meilleure série"] === "3victoires", pro);
+  if (process.env.CAPTURES) await b.screenshot({ path: path.join(process.env.CAPTURES, "profil-duel.png") });
+  await b.keyboard.press("Escape");
+  await b.waitForFunction(() => !document.querySelector("#mc-profil-dlg").open);
+  await b.goto(SITE + "/capitales/classement/#duel-points");
+  await b.waitForFunction(() => document.querySelectorAll(".mc-ligne .mc-bilan-ligne").length >= 2);
+  await b.click(`.mc-nom[data-nom="${nomNeuf}"]`);
+  await b.waitForSelector("#mc-profil-dlg[open] .mc-pourcent");
+  const proInv = { nom: await b.textContent("#mc-profil-nom"), pct: await b.getAttribute("#mc-profil-bilan .mc-pourcent", "aria-label"),
+    ligne: await b.evaluate(() => document.querySelector(".mc-c-moi .mc-bilan-ligne").textContent) };
+  await b.mouse.click(4, 4);   // hors de la fiche : elle se ferme
+  await b.waitForFunction(() => !document.querySelector("#mc-profil-dlg").open);
+  verifier("Profil de l'invité depuis l'onglet des points (50 %), fermé en touchant à côté", proInv.nom === nomNeuf && proInv.pct === "50 % de victoires" && proInv.ligne === "5 parties · 60 %", proInv);
+  await b.goto(SITE + "/capitales/compte/");
+  await b.waitForSelector("#mc-bilan .mc-pourcent");
+  verifier("Mon compte : « Mes duels » avec le bilan", (await b.getAttribute("#mc-bilan .mc-pourcent", "aria-label")) === "60 % de victoires"
+    && (await b.locator("#mc-bilan .mc-stat").count()) === 8);
+  if (process.env.CAPTURES) await b.screenshot({ path: path.join(process.env.CAPTURES, "compte-duels.png"), fullPage: true });
   await G.ctx.close();
 
   // Admin : Bob retire Alice.
@@ -423,7 +501,7 @@ try {
   await b.waitForSelector("#mc-dehors:not([hidden])");
   const fin = await lireBase("");
   verifier("Suppression : profil, pseudo, scores et progrès effacés ; compte fermé", !(fin.joueurs || {})["g-bob"] && !(fin.pseudos || {}).bobby && !(fin.progres || {})["g-bob"]
-    && Object.values(fin.classement || {}).every(x => !x["g-bob"]) && supprimes.includes("g-bob"), { supprimes });
+    && Object.values(fin.classement || {}).every(x => !x["g-bob"]) && !(fin.duelistes || {})["g-bob"] && supprimes.includes("g-bob"), { supprimes });
   verifier("Suppression : le progrès reste sur l'appareil", (await b.evaluate(() => JSON.parse(localStorage.getItem("morand-capitales-v1")).records["chrono|choix|tous|120"])) === 50);
 
   // Déconnexion
@@ -432,6 +510,33 @@ try {
   await a2.click(".mc-zone summary"); await a2.click("#mc-deconnecter");
   await a2.waitForSelector("#mc-dehors:not([hidden])");
   verifier("Déconnexion : plus de session dans ce navigateur", await a2.evaluate(() => localStorage.getItem("morand-compte-v1") === null));
+
+  // Règles d'avant le bilan public (pas encore republiées) : la victoire compte, la défaite attend ; une fois publiées, elle part.
+  const regles = fs.readFileSync(path.join(RACINE, "capitales/duel/regles.json"), "utf8"), anciennes = JSON.parse(regles); delete anciennes.rules.duelistes;
+  const poserRegles = corps => fetch(`${BASE_EMU}/.settings/rules.json?${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: corps });
+  await poserRegles(JSON.stringify(anciennes));
+  const D = await appareil("Dora"), dd = D.p;
+  await dd.goto(SITE + "/capitales/compte/" + EMU); await dd.waitForSelector("[data-compte=connecter]"); await connecter(dd, "dora");
+  await dd.waitForSelector("#mc-profil:not([hidden])"); await dd.fill("#mc-pseudo", "Dora"); await dd.click(".mc-portrait:has(input[value=guide])"); await dd.click("#mc-enregistrer");
+  await dd.waitForSelector("#mc-moi:not([hidden])");
+  await dd.evaluate(() => MorandCompte.duel({ id: "D-1", victoire: true, points: 100 }));
+  await proprio("PATCH", "classement/duel-victoires/g-dora", { t: Date.now() - 30000 });
+  await dd.evaluate(() => MorandCompte.duel({ id: "D-2", victoire: false, points: 0 }));
+  const vieux = { v: await lireBase("classement/duel-victoires/g-dora"), f: await lireBase("duelistes/g-dora"),
+    attente: (await dd.evaluate(() => JSON.parse(localStorage.getItem("morand-compte-duels-attente") || "{}")))["g-dora"] };
+  verifier("Règles d'avant le bilan : la victoire compte, la défaite attend sur l'appareil",
+    vieux.v && vieux.v.s === 1 && vieux.f === null && vieux.attente && vieux.attente.r.length === 1 && vieux.attente.r[0].r === "d", vieux);
+  await poserRegles(regles);
+  await dd.reload();
+  let fD = null; for (let k = 0; k < 40 && !fD; k++) { await attendre(250); fD = await lireBase("duelistes/g-dora"); }
+  verifier("Règles publiées : la défaite en attente part et ouvre le bilan (la victoire d'avant comprise)",
+    fD && fD.v === 1 && fD.d === 1 && fD.n === 0 && fD.sc === 0 && fD.sm === 1 && fD.m === 0, fD);
+  // Sans fiche et sans rien en attente : la première visite ouvre le bilan avec les victoires d'avant, d'affilée.
+  await proprio("DELETE", "duelistes/g-dora");
+  await dd.reload();
+  let fA = null; for (let k = 0; k < 40 && !fA; k++) { await attendre(250); fA = await lireBase("duelistes/g-dora"); }
+  verifier("Bilan amorcé à la visite : 1 victoire, série de 1", fA && fA.v === 1 && fA.d === 0 && fA.n === 0 && fA.sc === 1 && fA.sm === 1, fA);
+  await D.ctx.close();
 
   verifier("Pages : aucune erreur dans la console", erreurs.length === 0, erreurs);
   if (process.env.CAPTURES) {
