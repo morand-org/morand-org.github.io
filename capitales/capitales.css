@@ -435,17 +435,19 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 /* Sur téléphone, chaque tuile tient sur une rangée : emblème à gauche, titre au centre, « Jouer » à droite */
 @media (max-width: 599px) {
   .cp-planche { gap: 10px; }
-  .cp-planche .cp-mode { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; grid-template-areas: "e tag go" "e titre go" "e jauge go" "e rec go";
+  .cp-planche .cp-mode { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; grid-template-areas: "e tag go" "e titre go" "e jauge go" "e rec go" "e serie go";
     align-items: center; column-gap: 14px; row-gap: 2px; padding: 16px 14px 16px 16px; text-align: left; }
   .cp-planche .cp-mode::after { left: 30%; right: 4%; height: 90%; }
   .cp-planche .cp-embleme { grid-area: e; margin: 0; }
   .cp-planche .cp-embleme svg { width: 50px; height: 50px; }
-  .cp-planche .cp-mode-tag { grid-area: tag; font-size: 10px; }
+  .cp-planche .cp-mode-tag { grid-area: tag; font-size: 10px; letter-spacing: 0.12em; }
   .cp-planche .cp-mode-titre { grid-area: titre; font-size: 19px; text-wrap: pretty; }
   .cp-planche .cp-jauge { grid-area: jauge; width: 100%; margin: 6px 0 2px; }
   .cp-planche .cp-record { grid-area: rec; text-align: left; font-size: 0.74rem; }
+  .cp-planche .cp-serie { grid-area: serie; justify-content: flex-start; margin-top: 3px; font-size: 0.76rem; }
+  .cp-planche .cp-serie .cp-flamme { width: 15px; height: 15px; margin-left: -1px; }
   .cp-planche .cp-carte-go { grid-area: go; margin: 0; padding: 0; }
-  .cp-planche .cp-carte-go .lo-bouton { min-width: 0; min-height: 40px; padding: 6px 16px; }
+  .cp-planche .cp-carte-go .lo-bouton { min-width: 88px; min-height: 40px; padding: 6px 10px; }   /* même largeur partout : « Jouer » et « Explorer » s'alignent */
   /* Sur téléphone, chaque section devient une bande d'un bord à l'autre de l'écran : les cartes gardent toute leur largeur. */
   .cp-section { --cp-bord-ecran: max(16px, env(safe-area-inset-left)); margin: 0 calc(-1 * var(--cp-bord-ecran)); padding: 16px var(--cp-bord-ecran) 16px;
     border-width: 1px 0; border-radius: 0; }
