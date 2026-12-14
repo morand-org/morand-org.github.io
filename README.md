@@ -180,7 +180,9 @@ node tests/compte.test.mjs
 L'accueil `/capitales/` range les jeux en trois sections, chacune sur sa planche titrée d'un chiffre romain (I. Chaque
 jour, II. À deux, III. En solo ; une section Histoire pourra s'ajouter). Une carte seule dans sa section prend toute la
 largeur sur ordinateur ; avec une 2e carte, on revient à deux par rangée. Chaque jeu a son écran de réglages (durée,
-type de réponse, pays) avant de commencer.
+type de réponse, pays) avant de commencer. Le choix des pays offre tous les pays, un continent, « Les 50 plus
+difficiles » (les 50 moins peuplés hors d'Europe, la même liste que le duel peut retirer ; records gardés sur l'appareil,
+sans classement) et, pour les quiz, les listes personnelles (étoiles, à retravailler).
 
 - **Palette** (`/capitales/couleurs/`) : un drapeau par jour, montré par ses couleurs en camembert ; on nomme le pays
   en 6 essais. Chaque essai donne la ressemblance de son drapeau (en %) et chaque essai manqué ajoute un indice

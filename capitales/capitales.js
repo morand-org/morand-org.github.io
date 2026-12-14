@@ -87,12 +87,22 @@
   }
   // Une étoile garde son effet même quand le pays est maîtrisé : au moins ×4.
   const poids = (s, n, m) => { const c = m.cotes[s][n], base = c === undefined ? 1 : c <= 1 ? 3 : c === 2 ? 2 : 0.5; return m.etoiles[s].includes(n) ? 4 * Math.max(1, base) : base; };
-  const ETOILES = "__etoiles", FAIBLES = "__faibles";
+  const ETOILES = "__etoiles", FAIBLES = "__faibles", DIFFICILES = "__difficiles";
   const listeSpeciale = v => v === ETOILES || v === FAIBLES;
+  // Les 50 plus difficiles : les 50 pays les moins peuplés hors d'Europe, la même liste que le duel peut retirer.
+  // Une liste fixe : ses records restent sur l'appareil, comme ceux d'un continent (pas de classement).
+  let difficiles = null;
+  function lesDifficiles() {
+    const pop = p => (p.infos || {}).population || 0;
+    if (!difficiles && PAYS.length) difficiles = new Set(PAYS.filter(p => p.continent !== "Europe")
+      .sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50).map(p => p.pays));
+    return difficiles || new Set();
+  }
   function paysDeListe(v, s) {
     const m = memoire();
     if (v === ETOILES) return PAYS.filter(p => m.etoiles[s].includes(p.pays));
     if (v === FAIBLES) return PAYS.filter(p => m.cotes[s][p.pays] !== undefined && m.cotes[s][p.pays] <= 1 && jouable(p, s));
+    if (v === DIFFICILES) { const d = lesDifficiles(); return PAYS.filter(p => d.has(p.pays) && jouable(p, s)); }
     return PAYS.filter(p => (!v || p.continent === v) && jouable(p, s));
   }
   // Silhouettes : seulement les pays qui en ont une (chargées à la première partie).
@@ -166,7 +176,9 @@
   }
   function remplirPays(j, valeur) {
     const n = {}, base = PAYS.filter(p => jouable(p, j)); for (const p of base) n[p.continent] = (n[p.continent] || 0) + 1;
-    let h = `<option value="">Tous les pays (${base.length || 195})</option>` + Object.keys(n).sort((a, b) => a.localeCompare(b, "fr")).map(c => `<option value="${esc(c)}">${esc(c)} (${n[c]})</option>`).join("");
+    const nd = paysDeListe(DIFFICILES, j).length;
+    let h = `<option value="">Tous les pays (${base.length || 195})</option>` + Object.keys(n).sort((a, b) => a.localeCompare(b, "fr")).map(c => `<option value="${esc(c)}">${esc(c)} (${n[c]})</option>`).join("")
+      + `<option value="${DIFFICILES}">${nd === 50 ? "Les 50 plus difficiles" : `Les plus difficiles (${nd})`}</option>`;
     if (j !== "carte") h += `<option value="${ETOILES}">★ Mes étoiles (${paysDeListe(ETOILES, j).length})</option><option value="${FAIBLES}">À retravailler (${paysDeListe(FAIBLES, j).length})</option>`;
     const sel = $("#cp-continent"); sel.innerHTML = h;
     sel.value = [...sel.options].some(o => o.value === valeur) ? valeur : "";
