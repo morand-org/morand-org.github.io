@@ -360,6 +360,8 @@
       for (const [s, l] of Object.entries(autre.etoiles || {})) m.etoiles[s] = [...new Set([...(m.etoiles[s] || []), ...l])];
       for (const [s, c] of Object.entries(autre.cotes || {})) m.cotes[s] = { ...c, ...(m.cotes[s] || {}) };
     }
+    // Jours du défi joués (série de jours) : ceux des deux côtés.
+    m.jours = [...new Set([...(ici.jours || []), ...(loin.jours || [])].filter(d => /^\d{8}$/.test(d)))].sort().slice(-400);
     m.maj = Math.max(ici.maj || 0, loin.maj || 0);
     return m;
   }

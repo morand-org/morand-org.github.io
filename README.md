@@ -190,7 +190,8 @@ sans classement) et, pour les quiz, les listes personnelles (étoiles, à retrav
   `capitales/couleurs/donnees.json` à partir des drapeaux du quiz).
 - **Défi du jour** (dans `capitales/capitales.js`) : les mêmes 10 questions pour tous chaque jour (capitales, drapeaux,
   drapeaux et capitales, du plus connu au moins connu), tirées d'une graine faite de la date de Montréal ; un seul essai,
-  résultat à partager en émojis.
+  résultat à partager en émojis. Série de jours : une flamme compte les jours d'affilée où le défi a été joué (« jours » du
+  progrès, donc gardés sur le compte) ; elle tient jusqu'à minuit tant que le défi du jour reste à jouer (flamme éteinte).
 - **Silhouettes** : quel pays a cette forme ? Contours de Natural Earth (domaine public) : voir l'en-tête de
   `outils/capitales/silhouettes.mjs`, qui refait `capitales/silhouettes.json`.
 - **Épingle sur la carte** et **Atlas des capitales** (`capitales/carte.js`) : la carte (`capitales/carte.json`), son
