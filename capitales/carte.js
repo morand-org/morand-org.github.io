@@ -33,10 +33,18 @@
     if (CARTE) return Promise.resolve();
     return Promise.all([V.charger(), fetch("/capitales/pays.json").then(r => r.json())]).then(([c, p]) => { CARTE = c; PAYS = p; });
   }
-  // Les pays choisis sur l'écran de réglages de la carte (gardés par capitales.js ; les listes personnelles ne s'y appliquent pas).
+  // Les pays choisis sur l'écran de réglages de la carte (gardés par capitales.js) : un continent ou les 50 plus difficiles.
+  // Les listes personnelles (étoiles, à retravailler) ne s'y appliquent pas.
+  const DIFFICILES = "__difficiles";
   function continentCarte() {
     let c = ""; try { c = ((JSON.parse(localStorage.getItem("morand-capitales-reglages")) || {}).carte || {}).continent || ""; } catch (e) { /* rien */ }
-    return c.startsWith("__") ? "" : c;
+    return c.startsWith("__") && c !== DIFFICILES ? "" : c;
+  }
+  // Les 50 pays les moins peuplés hors d'Europe : la même liste que les quiz et le duel.
+  function paysCarte(cont) {
+    if (cont !== DIFFICILES) return PAYS.filter(p => !cont || p.continent === cont);
+    const pop = p => (p.infos || {}).population || 0;
+    return PAYS.filter(p => p.continent !== "Europe").sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50);
   }
   const cleSerie = c => "carte-serie|" + (c || "tous");
   function recordTexte() {
@@ -67,7 +75,7 @@
   function demarrer(mode) {   // jouer (10 capitales), libre (pratique sans fin) ou serie (le pays, jusqu'à la première erreur)
     const cont = continentCarte();
     charger().then(() => {
-      const liste = PAYS.filter(p => !cont || p.continent === cont), paquet = melanger(liste), sans = mode === "libre" ? Infinity : INDICES;
+      const liste = paysCarte(cont), paquet = melanger(liste), sans = mode === "libre" ? Infinity : INDICES;
       quitterAtlas(false);
       partie = { mode, continent: cont, liste, indices: { pays: sans, or: sans }, paquet: mode === "jouer" ? paquet.slice(0, Math.min(MANCHES, liste.length)) : paquet,
         i: -1, total: 0, manches: [], serie: 0 };

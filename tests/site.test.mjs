@@ -28,6 +28,10 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
+// Les 50 plus difficiles : les 50 pays les moins peuplés hors d'Europe (quiz, Épingle et duel).
+const DIFFICILES = (() => { const pop = x => (x.infos || {}).population || 0;
+  return new Set(JSON.parse(lire("capitales/pays.json")).filter(x => x.continent !== "Europe")
+    .sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50).map(x => x.pays)); })();
 const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
@@ -886,6 +890,25 @@ async function capitales(nav) {
     voisine.pays.includes("Saint-Vincent") && !voisine.kingston.startsWith("Bonne réponse") && voisine.faute.startsWith("Bonne réponse"), voisine);
   await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1")); m.etoiles.capitale = []; localStorage.setItem("morand-capitales-v1", JSON.stringify(m)); });
 
+  // Les 50 plus difficiles (les moins peuplés hors d'Europe, comme dans le duel) : une liste du choix des pays de chaque jeu.
+  const dif = { options: {}, vus: [] };
+  for (const j of ["capitale", "drapeau", "drapcap", "silhouette", "carte"]) {
+    if (await p.isVisible("#cp-partie")) { await p.click("#cp-terminer"); await p.waitForTimeout(150); }
+    if (!(await p.isVisible("#cp-accueil"))) { await p.click("#cp-vers-accueil"); await p.waitForTimeout(150); }
+    await p.click(`[data-jeu=${j}]`); await p.waitForTimeout(j === "silhouette" ? 600 : 200);
+    dif.options[j] = await p.$eval("#cp-continent", s => (s.querySelector("option[value=__difficiles]") || {}).textContent || "");
+  }
+  await jouer("capitale", { mode: "libre", reponse: "choix", continent: "__difficiles" });
+  for (let k = 0; k < 6; k++) {
+    dif.vus.push(await p.textContent("#cp-pays"));
+    await p.click(".cp-option"); await p.waitForTimeout(150);
+    if (await p.isVisible("#cp-suivante")) { await p.click("#cp-suivante"); await p.waitForTimeout(150); }
+  }
+  await p.click("#cp-terminer"); await p.waitForTimeout(150);
+  verifier("Géographie, « Les 50 plus difficiles » : une liste du choix des pays de chaque quiz et de l'Épingle; une partie ne demande que ces pays",
+    ["capitale", "drapeau", "drapcap", "carte"].every(j => dif.options[j] === "Les 50 plus difficiles") && /^Les (50 )?plus difficiles/.test(dif.options.silhouette)
+    && dif.vus.length === 6 && dif.vus.every(n => DIFFICILES.has(n)), dif);
+
   // Drapeaux et capitales : le drapeau seul, on nomme la capitale.
   await jouer("drapcap", { mode: "libre", reponse: "choix", continent: "" });
   const PAYS = JSON.parse(lire("capitales/pays.json")), parDrapeau = src => PAYS.find(x => src.endsWith(x.drapeau));
@@ -1215,6 +1238,18 @@ async function capitalesCarte(nav) {
   verifier("Capitales, carte, pratique : au-delà de 10 capitales, indices illimités, sans record",
     /^Pratique libre · 11 épingles · moyenne [\d\s]+ points$/.test(pr.etat) && pr.suite === "Capitale suivante" && pr.indice12 === "Nom du pays"
     && pr.titre === "Pratique terminée" && /^11 épingles · [\d\s]+ points en moyenne$/.test(pr.score) && pr.record === "", pr);
+  await p.click("#cp-carte-accueil"); await p.waitForTimeout(200);
+  await p.selectOption("#cp-continent", "__difficiles");
+  await carte("libre"); await p.waitForTimeout(600);
+  const difCarte = [];
+  for (let k = 0; k < 4; k++) {
+    difCarte.push(await paysDemande());
+    await p.mouse.click(centre[0], centre[1]); await p.click("#cp-carte-valider"); await p.waitForTimeout(60);
+    await p.click("#cp-carte-suivant"); await p.waitForTimeout(60);
+  }
+  await p.click("#cp-carte-terminer"); await p.waitForTimeout(150);
+  verifier("Capitales, carte : avec « Les 50 plus difficiles », seulement les capitales de ces pays",
+    difCarte.length === 4 && difCarte.every(n => DIFFICILES.has(n)), difCarte);
   verifier("Capitales, carte : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
 }
