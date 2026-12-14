@@ -1,0 +1,990 @@
+{
+  "sujet": {
+    "rang": 49,
+    "titre": "Hypertension"
+  },
+  "note": "Lot pilote. Réponses selon la norme canadienne (Hypertension Canada 2025 ; 2020 seulement pour ce que 2025 ne couvre pas).",
+  "questions": [
+    {
+      "id": "Q-049-001",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-02"
+      ],
+      "enonce": "Vous mesurez au bureau la pression artérielle d'un homme de 58 ans avec un appareil oscillométrique automatisé validé. Quelle façon de faire est conforme à la technique recommandée ?",
+      "choix": [
+        "Patient assis, dos appuyé, bras nu et soutenu, milieu du brassard au niveau du cœur ; trois mesures à 1 minute d'intervalle, puis la moyenne de toutes les valeurs.",
+        "Patient assis, bras pendant le long du corps ; une seule mesure, répétée seulement si elle est élevée.",
+        "Patient assis, jambes croisées s'il est plus confortable ; trois mesures, en ne gardant que la plus basse.",
+        "Mesures prises pendant que le patient décrit ses symptômes, pour profiter du temps de la visite.",
+        "Brassard de taille standard pour tous les adultes, placé par-dessus une manche mince."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Hypertension Canada recommande un appareil automatisé validé et une méthode standardisée : patient assis, dos appuyé, bras nu et soutenu, brassard de taille adaptée au bras, milieu du brassard au niveau du cœur, jambes décroisées, pieds à plat, sans parler ni bouger. Pas de caféine, de tabac ni d'exercice dans les 30 minutes précédentes. Trois mesures à 1 minute d'intervalle, puis la moyenne de toutes les valeurs. Une mesure non standardisée donne en moyenne 5 à 10 mm Hg de plus.",
+      "pourquoi_pas": {
+        "1": "Le bras doit être soutenu, le milieu du brassard au niveau du cœur, et plusieurs mesures moyennées réduisent la variabilité.",
+        "2": "Les jambes doivent être décroisées, et on fait la moyenne de toutes les valeurs, pas la plus basse.",
+        "3": "Le patient ne doit ni parler ni bouger pendant le repos et entre les mesures.",
+        "4": "Le bras doit être nu et la taille du brassard adaptée au bras."
+      },
+      "perle": "Une mesure mal faite surestime la pression de 5 à 10 mm Hg en moyenne : de quoi poser un faux diagnostic.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-F1",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R1-moyenne",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-002",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-02"
+      ],
+      "enonce": "Chez lequel de ces patients la mesure manuelle (auscultatoire) de la pression artérielle est-elle préférable à l'appareil automatisé ?",
+      "choix": [
+        "Femme de 70 ans en fibrillation auriculaire permanente.",
+        "Homme de 45 ans obèse, avec qui on utilise un grand brassard.",
+        "Homme de 66 ans qui a une hypertension blouse blanche connue.",
+        "Femme de 52 ans diabétique de type 2.",
+        "Homme de 30 ans anxieux lors des visites médicales."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les appareils automatisés sont imprécis en présence d'une arythmie persistante ou fréquente : la mesure manuelle est alors préférée. Elle l'est aussi dans les populations où aucun appareil automatisé n'a été validé (enfants, grossesse), que la ligne directrice ne couvre pas.",
+      "pourquoi_pas": {
+        "1": "Un brassard de taille adaptée au bras suffit ; l'appareil automatisé reste préféré.",
+        "2": "L'effet blouse blanche se confirme par une mesure hors clinique (MAPA ou automesure), pas par une mesure manuelle.",
+        "3": "Le diabète ne rend pas l'appareil automatisé imprécis.",
+        "4": "Le repos, les mesures répétées et, au besoin, la mesure hors clinique répondent à l'anxiété ; l'appareil automatisé reste préféré."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R1-manuel",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R1",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-003",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-03"
+      ],
+      "enonce": "Un homme de 49 ans sans antécédent a une pression artérielle standardisée de 146/92 mm Hg au bureau (moyenne de trois mesures). Quelle est la prochaine étape ?",
+      "choix": [
+        "Confirmer par une mesure hors clinique : MAPA de jour ou automesure à domicile.",
+        "Poser le diagnostic d'hypertension et commencer un traitement aujourd'hui.",
+        "Remesurer la pression dans un an.",
+        "Demander une échocardiographie pour rechercher une hypertrophie ventriculaire gauche.",
+        "Rassurer le patient : il n'est pas hypertendu tant que la diastolique reste sous 95 mm Hg."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une pression de bureau standardisée de 130/80 mm Hg ou plus doit être confirmée hors clinique (MAPA de jour ou automesure) : une moyenne de 130/80 mm Hg ou plus confirme l'hypertension. Si la mesure hors clinique est impossible, on répète la mesure standardisée au bureau lors d'une autre visite.",
+      "pourquoi_pas": {
+        "1": "Le diagnostic se pose après confirmation hors clinique (ou à une autre visite), pas sur une seule visite.",
+        "2": "La remesure annuelle s'applique quand la pression de bureau est sous 130/80 mm Hg.",
+        "3": "L'échocardiographie n'est pas recommandée de routine chez tous les hypertendus.",
+        "4": "Le seuil de l'hypertension chez l'adulte est de 130/80 mm Hg."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R3",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-F2",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R2-repli",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2020-III6",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-004",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-03"
+      ],
+      "enonce": "Une femme de 56 ans a une pression standardisée de 148/90 mm Hg au bureau. Son automesure, faite selon le protocole recommandé, donne une moyenne de 124/76 mm Hg. Quelle est l'interprétation et la conduite ?",
+      "choix": [
+        "Hypertension blouse blanche : poursuivre la surveillance de la pression au moins une fois par an ou à l'occasion des visites.",
+        "Hypertension masquée : commencer un traitement.",
+        "Hypertension confirmée : la mesure de bureau a préséance sur l'automesure.",
+        "Résultat ininterprétable : refaire l'automesure chaque jour pendant un mois avant de conclure.",
+        "Hypertension blouse blanche : commencer un traitement pour prévenir l'évolution."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypertension blouse blanche, c'est une pression élevée au bureau mais pas hors clinique ; elle touche 15 à 30 % des personnes dont la pression de bureau est élevée. L'algorithme d'Hypertension Canada recommande alors de poursuivre la surveillance annuelle ou opportuniste. Le protocole d'automesure : deux mesures, deux fois par jour, pendant une semaine.",
+      "pourquoi_pas": {
+        "1": "L'hypertension masquée est l'inverse : normale au bureau, élevée hors clinique.",
+        "2": "Ce sont les mesures hors clinique qui confirment le diagnostic.",
+        "3": "Le protocole standard d'automesure dure une semaine.",
+        "4": "L'algorithme ne prévoit pas de traitement pour l'hypertension blouse blanche, seulement la surveillance."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R2-phenotypes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-F2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R2-protocole",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-005",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-01",
+        "KE-049-03"
+      ],
+      "enonce": "Un homme de 60 ans a une pression standardisée normale au bureau (124/76 mm Hg), mais il rapporte des systoliques de 140 à 150 mm Hg prises à la pharmacie. Quelle est la conduite la plus appropriée ?",
+      "choix": [
+        "Faire une évaluation hors clinique standardisée (MAPA de jour ou automesure selon le protocole) pour rechercher une hypertension masquée.",
+        "Le rassurer : sa pression standardisée au bureau est normale, il n'est donc pas hypertendu.",
+        "Commencer un traitement sur la foi des valeurs de la pharmacie.",
+        "Remesurer sa pression au bureau dans cinq ans."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypertension masquée (élevée hors clinique, normale au bureau) touche 10 à 15 % des gens. Quand on la soupçonne, Hypertension Canada recommande une évaluation hors clinique, avec un appareil validé et une méthode standardisée.",
+      "pourquoi_pas": {
+        "1": "Une pression de bureau normale n'exclut pas une hypertension masquée.",
+        "2": "Le diagnostic repose sur des mesures standardisées avec un appareil validé ; les valeurs ponctuelles de pharmacie ne suffisent pas.",
+        "3": "On poursuit au moins une surveillance annuelle, et on fait une mesure hors clinique dès qu'on soupçonne une hypertension masquée."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-F2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R2-phenotypes",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R2",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-006",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-01"
+      ],
+      "enonce": "Une femme de 42 ans en bonne santé a une pression standardisée de 118/74 mm Hg lors de son bilan. À quelle fréquence devriez-vous reprendre la mesure ?",
+      "choix": [
+        "Au moins une fois par an, ou à l'occasion d'une autre visite.",
+        "Tous les cinq ans.",
+        "Seulement à partir de 65 ans.",
+        "Tous les trois mois.",
+        "Seulement si des symptômes apparaissent."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sous 130/80 mm Hg, l'algorithme d'Hypertension Canada recommande de poursuivre la surveillance de la pression chaque année ou à l'occasion des visites, et de faire une mesure hors clinique si on soupçonne une hypertension masquée.",
+      "pourquoi_pas": {
+        "1": "L'intervalle recommandé est annuel ou opportuniste.",
+        "2": "Le dépistage ne dépend pas de l'âge chez l'adulte.",
+        "3": "Un intervalle aussi court n'est pas recommandé chez une personne dont la pression est normale.",
+        "4": "Le dépistage se fait sans attendre de symptômes."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-F2",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-007",
+      "format": "menu",
+      "objectifs": [
+        "KE-049-04c"
+      ],
+      "enonce": "Un homme de 54 ans vient de recevoir un diagnostic d'hypertension confirmé par MAPA. Choisissez les 5 examens de base suggérés au moment du diagnostic.",
+      "choix": [
+        "Électrolytes (potassium, sodium) et créatinine",
+        "Analyse d'urine et excrétion urinaire d'albumine",
+        "Hémoglobine glyquée ou glycémie à jeun",
+        "Bilan lipidique",
+        "ECG à 12 dérivations",
+        "Échocardiographie",
+        "Aldostérone et rénine",
+        "Échographie Doppler des artères rénales",
+        "TSH",
+        "Radiographie pulmonaire",
+        "Formule sanguine complète",
+        "Métanéphrines plasmatiques"
+      ],
+      "bonnes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "a_choisir": 5,
+      "explication": "Une fois l'hypertension confirmée, Hypertension Canada suggère des examens de base pour évaluer le risque cardiovasculaire et rechercher une atteinte des organes cibles : électrolytes et créatinine, analyse d'urine et albuminurie, HbA1c ou glycémie à jeun, bilan lipidique, ECG à 12 dérivations.",
+      "pourquoi_pas": {
+        "5": "L'échocardiographie n'est pas recommandée de routine chez tous les hypertendus.",
+        "6": "L'aldostérone et la rénine se dosent devant un indice d'hypertension secondaire (hypokaliémie, hypertension résistante, nodule surrénalien), pas de routine.",
+        "7": "Examen réservé à la recherche d'une cause rénovasculaire soupçonnée.",
+        "8": "Ne fait pas partie des examens de base suggérés.",
+        "9": "Ne fait pas partie des examens de base suggérés.",
+        "10": "Ne fait pas partie des examens de base suggérés.",
+        "11": "Examen réservé au phéochromocytome soupçonné."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-A1-T1",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R3-bilan",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2020-III6",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R9-resistante",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2020-renovasculaire",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2020-pheo",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-008",
+      "format": "menu",
+      "objectifs": [
+        "KE-049-04a",
+        "KE-049-04b"
+      ],
+      "enonce": "Chez une patiente hypertendue, choisissez les 4 éléments qui constituent une atteinte des organes cibles.",
+      "choix": [
+        "Rétinopathie hypertensive",
+        "Hypertrophie ventriculaire gauche",
+        "Albuminurie",
+        "Claudication intermittente",
+        "Hypokaliémie",
+        "Souffle abdominal",
+        "Céphalée occipitale matinale",
+        "Épistaxis",
+        "Nodule surrénalien",
+        "Tachycardie sinusale"
+      ],
+      "bonnes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "a_choisir": 4,
+      "explication": "Le tableau d'Hypertension Canada donne comme exemples d'atteinte des organes cibles : maladie vasculaire cérébrale (AVC, ICT, démence vasculaire), rétinopathie hypertensive, dysfonction ou hypertrophie ventriculaire gauche, insuffisance cardiaque, maladie coronarienne, maladie rénale (DFG sous 60, albuminurie) et maladie artérielle périphérique (claudication intermittente). L'anamnèse et l'examen physique les recherchent.",
+      "pourquoi_pas": {
+        "4": "L'hypokaliémie est un indice d'hypertension secondaire, pas une atteinte d'organe cible.",
+        "5": "Le souffle abdominal est un indice d'hypertension secondaire (rénovasculaire).",
+        "6": "Ne figure pas parmi les atteintes des organes cibles.",
+        "7": "Ne figure pas parmi les atteintes des organes cibles.",
+        "8": "Le nodule surrénalien est un indice d'hypertension secondaire.",
+        "9": "Ne figure pas parmi les atteintes des organes cibles."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2020-T2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2020-II3",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-F3-secondaire",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-009",
+      "format": "menu",
+      "objectifs": [
+        "KE-049-05a"
+      ],
+      "enonce": "Choisissez les 4 situations qui doivent faire soupçonner une hypertension secondaire.",
+      "choix": [
+        "Hypokaliémie chez un patient qui ne prend pas de diurétique",
+        "Souffle abdominal",
+        "Hypertension chez une personne jeune",
+        "Insuffisance rénale aiguë après le début d'un traitement antihypertenseur",
+        "Hypertension blouse blanche",
+        "Antécédents familiaux d'hypertension",
+        "Hypertension de stade 1 bien maîtrisée par un seul médicament",
+        "Toux sous IECA",
+        "Âge de 75 ans ou plus"
+      ],
+      "bonnes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "a_choisir": 4,
+      "explication": "Hypertension Canada énumère les indices d'hypertension secondaire qui justifient une consultation spécialisée : aggravation soudaine et inexpliquée, hypokaliémie, nodule surrénalien, souffle abdominal, insuffisance rénale aiguë après le début du traitement, hypertension sévère ou maligne, hypertension chez une personne jeune et hypertension résistante.",
+      "pourquoi_pas": {
+        "4": "Ne figure pas parmi les indices d'hypertension secondaire.",
+        "5": "Ne figure pas parmi les indices d'hypertension secondaire.",
+        "6": "Au contraire, une hypertension facile à maîtriser n'évoque pas une cause secondaire.",
+        "7": "Effet indésirable de l'IECA, sans lien avec une cause secondaire.",
+        "8": "L'âge de 75 ans ou plus est une condition à risque cardiovasculaire élevé, pas un indice d'hypertension secondaire."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-F3-secondaire",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R5-risque",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-010",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-05b"
+      ],
+      "enonce": "Une femme de 46 ans a une pression de 148/92 mm Hg malgré un IECA, de l'hydrochlorothiazide et de l'amlodipine aux doses maximales tolérées, qu'elle prend fidèlement. Son potassium est de 3,2 mmol/L. Quelle est la meilleure prochaine étape ?",
+      "choix": [
+        "Doser l'aldostérone et la rénine, idéalement avant d'ajouter la spironolactone, et envisager une consultation spécialisée.",
+        "Ajouter un ARA à l'IECA.",
+        "Ajouter un bêtabloquant.",
+        "Conclure à une mauvaise observance et ne rien changer.",
+        "Réévaluer dans un an sans autre examen."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C'est une hypertension résistante : cible non atteinte malgré une trithérapie IECA ou ARA, diurétique thiazidique et BCC à doses maximales tolérées, bien prise. On envisage alors la recherche d'une cause secondaire et une consultation spécialisée. L'hyperaldostéronisme primaire est fréquent dans ce contexte : on dose l'aldostérone et la rénine, idéalement avant la spironolactone. L'hypokaliémie est un indice de plus.",
+      "pourquoi_pas": {
+        "1": "IECA et ARA ne doivent pas être associés : plus d'hyperkaliémie, d'insuffisance rénale aiguë, d'hypotension et de syncope, sans bénéfice.",
+        "2": "Les bêtabloquants ne sont pas un premier choix sans indication précise, et la recherche d'une cause secondaire passe d'abord.",
+        "3": "L'énoncé précise une bonne observance ; la cible n'est pas atteinte.",
+        "4": "Les indices d'hypertension secondaire justifient une démarche sans attendre."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R9-resistante",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-F3-secondaire",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R8-double-blocage",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R7-bb",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-011",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-06"
+      ],
+      "enonce": "Un homme hypertendu de 52 ans, sédentaire, a un IMC de 32, boit 4 consommations d'alcool par jour et fume. Lequel de ces conseils est conforme à la ligne directrice canadienne ?",
+      "choix": [
+        "Viser 150 à 300 minutes d'activité aérobique d'intensité modérée par semaine.",
+        "Réduire l'alcool ne changera pas sa pression : l'effet n'apparaît qu'au-delà de 6 consommations par jour.",
+        "Limiter le sodium à moins de 5 g par jour.",
+        "Éviter les fruits et légumes riches en potassium.",
+        "Arrêter de fumer est inutile pour sa pression, puisque le tabac l'influence peu."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les changements des habitudes de vie sont recommandés à tous les hypertendus : activité aérobique modérée de 150 à 300 minutes par semaine, sodium sous 2 g par jour, alimentation riche en potassium (plus de 3,5 g par jour), perte de poids en cas d'obésité, réduction de l'alcool et arrêt du tabac. Les conseils s'adaptent au patient.",
+      "pourquoi_pas": {
+        "1": "Réduire l'alcool abaisse la systolique dès 3 consommations par jour (environ 3 mm Hg à 4 ou 5 consommations).",
+        "2": "La cible est de moins de 2 g de sodium par jour.",
+        "3": "Un apport élevé en potassium abaisse la pression ; on surveille le potassium seulement en cas d'insuffisance rénale chronique ou de médicaments qui l'augmentent.",
+        "4": "Tout hypertendu qui fume doit être conseillé d'arrêter, pour réduire son risque cardiovasculaire."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R4",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R4-details",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R4-alcool-poids",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R4-potassium",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-012",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-07"
+      ],
+      "enonce": "Une femme de 63 ans, diabétique de type 2, a une hypertension confirmée par automesure (moyenne de 134/82 mm Hg). Quelle est la conduite recommandée ?",
+      "choix": [
+        "Habitudes de vie et pharmacothérapie, avec une cible systolique sous 130 mm Hg.",
+        "Habitudes de vie seules et réévaluation dans 3 à 6 mois.",
+        "Aucune intervention : la pression est sous 140/90 mm Hg.",
+        "Pharmacothérapie seule : les habitudes de vie n'ajoutent rien chez la personne diabétique.",
+        "Habitudes de vie et pharmacothérapie, avec une cible diastolique sous 70 mm Hg."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La pharmacothérapie est recommandée à 140/90 mm Hg ou plus, et dès une systolique de 130 à 139 mm Hg en présence d'un risque cardiovasculaire élevé : maladie cardiovasculaire établie, diabète de type 1 ou 2, insuffisance rénale chronique, score de Framingham de 20 % ou plus, ou 75 ans ou plus. La cible est une systolique sous 130 mm Hg si le traitement est bien toléré.",
+      "pourquoi_pas": {
+        "1": "Cette conduite vaut pour une systolique de 130 à 139 mm Hg sans risque cardiovasculaire élevé.",
+        "2": "Le diabète abaisse le seuil de traitement à une systolique de 130 mm Hg.",
+        "3": "La pharmacothérapie s'ajoute aux habitudes de vie, elle ne les remplace pas.",
+        "4": "La ligne directrice ne fixe aucune cible diastolique."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R5",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R5-risque",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R6",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R5-faible",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R6-diastolique",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-013",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-07"
+      ],
+      "enonce": "Un homme de 58 ans sans autre maladie a une hypertension confirmée à 152/94 mm Hg. Vous commencez un traitement. Quel est le choix initial recommandé ?",
+      "choix": [
+        "Une combinaison à faible dose de deux classes parmi IECA ou ARA, diurétique thiazidique ou apparenté, et BCC dihydropyridinique à longue action, idéalement en un seul comprimé.",
+        "Un bêtabloquant en monothérapie.",
+        "Un IECA associé à un ARA.",
+        "De la spironolactone seule.",
+        "Un IECA seul à pleine dose, puis une deuxième classe dans un an au besoin."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Hypertension Canada recommande d'emblée une combinaison à faible dose de deux des trois classes complémentaires, idéalement en un seul comprimé. L'algorithme propose un demi-comprimé d'irbésartan/hydrochlorothiazide 300/25 mg (150/12,5 mg) par jour, puis un comprimé entier, puis l'ajout d'amlodipine, puis de la spironolactone.",
+      "pourquoi_pas": {
+        "1": "Les bêtabloquants ne sont pas un premier choix sans indication précise (insuffisance cardiaque, angine, post-infarctus, contrôle de la fréquence ou du rythme).",
+        "2": "IECA et ARA ne doivent jamais être associés.",
+        "3": "La spironolactone vient en quatrième étape, après une trithérapie aux doses maximales tolérées.",
+        "4": "La combinaison d'emblée est recommandée ; commencer par un seul médicament est raisonnable seulement si le risque d'hypotension symptomatique est élevé."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R7",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-F3-etapes",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R7-bb",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R8-double-blocage",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-F3-monotherapie",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R9",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-014",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-07"
+      ],
+      "enonce": "Une femme de 31 ans a une hypertension confirmée et souhaite devenir enceinte au cours de la prochaine année. Selon Hypertension Canada, quelle classe faut-il éviter ou cesser chez une personne qui essaie de devenir enceinte ?",
+      "choix": [
+        "Les IECA et les ARA",
+        "Les bloqueurs des canaux calciques dihydropyridiniques",
+        "Les diurétiques thiazidiques",
+        "Aucune : la ligne directrice ne fait aucune mise en garde avant la grossesse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les IECA et les ARA sont tératogènes, surtout aux 2e et 3e trimestres : on les évite ou on les cesse chez toute personne enceinte ou qui essaie de le devenir, et on informe de ce risque toute personne en âge de procréer. La ligne directrice de 2025 ne traite pas l'hypertension pendant la grossesse : le choix du médicament relève des lignes directrices propres à la grossesse.",
+      "pourquoi_pas": {
+        "1": "La ligne directrice ne demande pas de cesser cette classe ; le choix pendant la grossesse relève des lignes directrices de grossesse.",
+        "2": "La ligne directrice ne demande pas de cesser cette classe ; le choix pendant la grossesse relève des lignes directrices de grossesse.",
+        "3": "La ligne directrice met explicitement en garde contre les IECA et les ARA."
+      },
+      "perle": "Parlez du risque tératogène des IECA et des ARA à toute personne en âge de procréer, pas seulement à celle qui annonce un projet de grossesse.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R7-grossesse",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-portee",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-015",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-09"
+      ],
+      "enonce": "Vous commencez une combinaison irbésartan/hydrochlorothiazide chez un homme hypertendu de 61 ans. À quel rythme devriez-vous le revoir ?",
+      "choix": [
+        "Tous les 1 à 3 mois jusqu'à ce que la cible soit atteinte, puis tous les 6 à 12 mois.",
+        "Dans 12 mois.",
+        "Chaque semaine pendant un an.",
+        "Seulement s'il a des effets indésirables.",
+        "Dans 3 à 6 mois, puis tous les 6 à 12 mois même si la cible n'est pas atteinte."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'algorithme de traitement d'Hypertension Canada prévoit une évaluation tous les 1 à 3 mois jusqu'à l'atteinte de la cible, puis tous les 6 à 12 mois. À chaque visite : réponse au traitement, observance et effets indésirables.",
+      "pourquoi_pas": {
+        "1": "Trop long : on ajuste le traitement tous les 1 à 3 mois jusqu'à la cible.",
+        "2": "Aucune recommandation ne justifie ce rythme.",
+        "3": "Le suivi sert aussi à vérifier la réponse et à ajuster les doses.",
+        "4": "La réévaluation dans 3 à 6 mois vaut pour les habitudes de vie seules, sans médicament."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-F3-suivi",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R5-faible",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-016",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-09"
+      ],
+      "enonce": "Un homme de 67 ans traité par irbésartan/hydrochlorothiazide 300/25 mg a une moyenne de 142/86 mm Hg à l'automesure. Que devez-vous faire avant d'ajouter un troisième médicament ?",
+      "choix": [
+        "Revoir l'observance au traitement et aux habitudes de vie, ainsi que les effets indésirables.",
+        "Ajouter d'emblée la spironolactone.",
+        "Ajouter un IECA.",
+        "Cesser le traitement et recommencer avec une autre combinaison.",
+        "L'orienter d'emblée en néphrologie."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez un hypertendu qui n'atteint pas sa cible, Hypertension Canada recommande de revoir l'observance (médicaments et habitudes de vie) avant d'ajuster le traitement. Si la cible n'est toujours pas atteinte, l'étape suivante est l'ajout d'un BCC dihydropyridinique à longue action (amlodipine 5 mg, puis 10 mg).",
+      "pourquoi_pas": {
+        "1": "La spironolactone vient après une trithérapie aux doses maximales tolérées.",
+        "2": "L'irbésartan est un ARA : ajouter un IECA ferait un double blocage, à proscrire.",
+        "3": "La combinaison en cours est un premier choix ; on vérifie l'observance, puis on ajoute la troisième classe.",
+        "4": "La consultation spécialisée vise l'hypertension résistante ou les indices d'hypertension secondaire."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2020-observance",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R8",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-F3-etapes",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R8-double-blocage",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-F3-secondaire",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-017",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-09"
+      ],
+      "enonce": "Vous ajoutez 12,5 mg de spironolactone chez une femme de 70 ans dont la pression reste au-dessus de la cible malgré une trithérapie bien prise, aux doses maximales tolérées. Quel suivi biologique est recommandé ?",
+      "choix": [
+        "Le potassium sérique 2 à 4 semaines après le début, et après chaque changement de dose.",
+        "Aucun : à faible dose, la spironolactone n'élève pas le potassium.",
+        "Le potassium dans un an.",
+        "La TSH dans 6 semaines."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Hypertension Canada conseille de mesurer le potassium 2 à 4 semaines après le début de la spironolactone et après chaque ajustement. Le risque d'hyperkaliémie est plus élevé en cas d'insuffisance rénale chronique et avec les médicaments qui élèvent le potassium, comme les IECA et les ARA.",
+      "pourquoi_pas": {
+        "1": "La spironolactone augmente le risque d'hyperkaliémie, surtout avec un IECA ou un ARA.",
+        "2": "Le contrôle se fait 2 à 4 semaines après le début.",
+        "3": "Ce n'est pas le suivi recommandé pour la spironolactone."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R9-resistante",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R4-potassium",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-018",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-08"
+      ],
+      "enonce": "Lequel de ces patients présente une urgence hypertensive qui exige une prise en charge immédiate ?",
+      "choix": [
+        "Homme de 64 ans, pression de 210/118 mm Hg, confus, avec une céphalée importante d'apparition récente.",
+        "Femme de 59 ans, pression de 186/108 mm Hg, asymptomatique, qui a oublié ses médicaments depuis une semaine.",
+        "Homme de 48 ans, pression de 164/98 mm Hg à sa première visite, sans symptôme.",
+        "Femme de 72 ans, systolique de 178 mm Hg à l'automesure, sans symptôme."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une pression très élevée accompagnée d'une atteinte aiguë d'un organe (encéphalopathie hypertensive, dissection aortique, insuffisance ventriculaire gauche aiguë, syndrome coronarien aigu, insuffisance rénale aiguë, hémorragie intracrânienne, AVC ischémique, prééclampsie) exige une prise en charge immédiate. Des symptômes aigus comme une douleur thoracique ou une confusion commandent un traitement intraveineux immédiat.",
+      "pourquoi_pas": {
+        "1": "Asymptomatique, sans atteinte d'organe : la reprise ou l'ajout d'antihypertenseurs oraux et un suivi rapproché en externe sont raisonnables.",
+        "2": "Pression élevée sans symptôme : on confirme le diagnostic selon l'algorithme habituel.",
+        "3": "Sans symptôme ni atteinte d'organe, ce n'est pas une urgence hypertensive."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2020-S2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2020-II1",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CFP-2017-URGENCE-atteinte",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-CFP-2017-URGENCE-conclusion",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-019",
+      "format": "qcm",
+      "objectifs": [
+        "KE-049-08"
+      ],
+      "enonce": "Une femme hypertendue de 66 ans a une pression de 192/112 mm Hg au bureau (moyenne de trois mesures standardisées). Elle n'a aucun symptôme, et l'examen ne montre aucun signe d'atteinte aiguë d'un organe. Elle a cessé ses médicaments il y a deux semaines. Quelle est la conduite la plus raisonnable ?",
+      "choix": [
+        "Reprendre ou ajouter des antihypertenseurs oraux, viser une baisse graduelle (environ 160/100 mm Hg au début) et la revoir rapidement.",
+        "La transférer à l'urgence pour un traitement intraveineux.",
+        "Viser une pression normale en moins d'une heure avec un médicament à action rapide.",
+        "Ne rien changer et la revoir dans 3 mois."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez la plupart des patients asymptomatiques dont la pression dépasse 180/110 mm Hg, l'ajout ou la reprise d'antihypertenseurs oraux avec un suivi en externe est raisonnable. Une baisse rapide est déconseillée : viser environ 160/100 mm Hg au début, revoir rapidement pour vérifier la tolérance et l'observance, puis continuer à abaisser graduellement. Ces patients ont souvent besoin de plus d'un médicament.",
+      "pourquoi_pas": {
+        "1": "Le traitement intraveineux est réservé à l'atteinte aiguë d'un organe (douleur thoracique, confusion, etc.).",
+        "2": "Une baisse rapide est déconseillée.",
+        "3": "Une pression aussi élevée exige un traitement et un suivi rapproché."
+      },
+      "perle": "Avant de parler d'urgence hypertensive, vérifiez la technique de mesure : parler, un brassard mal choisi ou un bras sous le niveau du cœur élèvent faussement la pression.",
+      "sources": [
+        {
+          "extrait": "SRC-CFP-2017-URGENCE-conclusion",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CFP-2017-URGENCE-conduite",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CFP-2017-URGENCE-atteinte",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-049-020",
+      "format": "menu",
+      "objectifs": [
+        "KE-049-04a"
+      ],
+      "enonce": "À l'anamnèse d'un patient hypertendu, choisissez les 4 substances qui peuvent causer ou aggraver l'hypertension.",
+      "choix": [
+        "Anti-inflammatoires non stéroïdiens, y compris les coxibs",
+        "Décongestionnant sympathomimétique (pseudoéphédrine)",
+        "Réglisse",
+        "Cocaïne",
+        "Loratadine",
+        "Polyéthylèneglycol 3350",
+        "Oméprazole",
+        "Acide folique"
+      ],
+      "bonnes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "a_choisir": 4,
+      "explication": "Hypertension Canada recommande de rechercher et, si possible, de retirer les substances qui causent ou aggravent l'hypertension : AINS (y compris les coxibs), corticostéroïdes, contraceptifs oraux et hormones sexuelles, décongestionnants sympathomimétiques, réglisse, stimulants comme la cocaïne et consommation excessive d'alcool, entre autres.",
+      "pourquoi_pas": {
+        "4": "Ne figure pas parmi les exemples d'Hypertension Canada.",
+        "5": "Ne figure pas parmi les exemples d'Hypertension Canada.",
+        "6": "Ne figure pas parmi les exemples d'Hypertension Canada.",
+        "7": "Ne figure pas parmi les exemples d'Hypertension Canada."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-HC-2020-S3",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2020-II3",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

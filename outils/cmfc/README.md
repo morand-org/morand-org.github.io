@@ -21,6 +21,41 @@ Source : Crichton T, et al. *Les objectifs d'évaluation pour la certification e
 Collège des médecins de famille du Canada, 2020. Reproduction permise à des fins éducatives, personnelles et non
 commerciales, avec attribution.
 
+## Sources (`sources/sources.json`)
+
+- Une fiche par document : titre, organisme, référence, DOI, liens, rang (1 à 6, voir plus bas), statut (actuel,
+  réaffirmé, remplacé en partie…), portée (population visée et exclusions), langue, date et méthode de vérification.
+- Chaque fiche porte des **extraits** : citations mot pour mot du document, avec leur lieu (recommandation, tableau,
+  figure) et les objectifs du registre qu'elles soutiennent (`SRC-BC-TEV-T3`…). Une question ne renvoie qu'à des extraits.
+- Vérification : le fichier est produit par `sources/construire_sources.py`, qui lit le texte téléchargé du document, le normalise
+  (Unicode, guillemets, espaces) et refuse toute citation absente du texte. Les figures sont lues dans le PDF.
+- `a_verifier` : documents repérés mais dont le texte intégral n'a pas pu être lu. Aucune question ne s'y appuie.
+- Rang des sources : 1 recommandation canadienne officielle (INESSS, GÉCSSP), 2 société médicale canadienne,
+  3 organisme national ou professionnel, 4 recommandation provinciale ou institutionnelle, 5 synthèse, 6 étude primaire.
+  Une recommandation provinciale (Québec, C.-B.) sert pour la nuance québécoise ou à défaut d'une source nationale lisible.
+
+## Questions (`questions/`)
+
+- Un fichier par sujet, même rang que le registre. Identifiant `Q-<rang>-<numéro>`.
+- `format` : `qcm` (4 ou 5 choix, une bonne réponse) ou `menu` (au moins 6 choix, `a_choisir` = nombre de bonnes
+  réponses), les deux formats du SAMP.
+- `explication` (affichée après la réponse), `pourquoi_pas` (une raison pour chaque choix faux), `perle` et
+  `nuance_qc` (facultatifs). La bonne réponse suit la norme canadienne ; la particularité québécoise va dans `nuance_qc`.
+- `sources` : extraits cités, rôle `principale` (soutient la réponse) ou `complementaire` (précise un cas, une exception).
+- `statut` : deux étapes distinctes. `source_verifiee` (chaque affirmation comparée aux extraits cités) et `relue`
+  (relecture clinique par un médecin, `null` tant qu'elle n'est pas faite). Une question non relue n'est pas validée.
+
+Vérification de cohérence (registre, sources, questions, couverture) :
+
+```bash
+node outils/cmfc/verifier-banque.mjs
+```
+
+État au 14 déc. 2026 : 41 questions (hypertension 20, suicide 10, méningite 6, douleur thoracique 5), aucune relue.
+Objectifs sans source vérifiée : douleur thoracique (syndrome aortique aigu, syndrome coronarien, causes digestives et
+autres : KE-029-01, 03, 04a, 04b), suicide (KE-093-06 dépistage de l'acétaminophène et de l'AAS, KE-093-07 patient
+traumatisé), grossesse (les 20 objectifs). Méningite : questions limitées à l'enfant de plus de 2 mois et aux contacts.
+
 ## Direction artistique (`direction-artistique/`)
 
 « Sceau de cèdre », approuvée le 14 déc. 2026 : composants de Géographie, accent vert cèdre, fond guilloché (généré par

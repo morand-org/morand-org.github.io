@@ -1,0 +1,314 @@
+{
+  "sujet": {
+    "rang": 68,
+    "titre": "Méningite"
+  },
+  "note": "Lot pilote. Aucune ligne directrice canadienne pour l'adulte trouvée le 14 décembre 2026 : les questions portent sur l'enfant de plus de 2 mois (Société canadienne de pédiatrie) et sur la santé publique.",
+  "questions": [
+    {
+      "id": "Q-068-001",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-01",
+        "KE-068-04"
+      ],
+      "enonce": "Un garçon de 5 ans traité par chimiothérapie pour une leucémie arrive avec de la fièvre, une céphalée et une raideur de nuque. Vous soupçonnez une méningite bactérienne. Quel traitement empirique choisir ?",
+      "choix": [
+        "Ceftriaxone (ou céfotaxime) et vancomycine, plus ampicilline pour couvrir Listeria.",
+        "Ceftriaxone seule.",
+        "Ampicilline seule.",
+        "Ceftriaxone et vancomycine, sans ampicilline : Listeria ne touche que les nouveau-nés.",
+        "Attendre le résultat de la ponction lombaire avant de choisir l'antibiotique."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez l'enfant de plus de 2 mois, le traitement empirique d'une méningite bactérienne soupçonnée associe une céphalosporine de 3e génération (ceftriaxone ou céfotaxime) et la vancomycine, en attendant les cultures. On ajoute l'ampicilline pour couvrir Listeria quand l'enfant est immunodéprimé.",
+      "pourquoi_pas": {
+        "1": "La vancomycine protège contre un pneumocoque résistant aux céphalosporines, et l'immunodépression exige en plus l'ampicilline.",
+        "2": "H. influenzae produit de plus en plus de bêta-lactamases (4 % à 42 % des souches), ce qui le rend résistant à l'ampicilline.",
+        "3": "L'immunodépression est un facteur de risque de Listeria à tout âge.",
+        "4": "Les antibiotiques ne doivent pas être retardés quand on soupçonne une méningite."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-SCP-MEN-T1",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-haemophilus",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-traitement",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-vanco",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-002",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-02",
+        "KE-068-04"
+      ],
+      "enonce": "Une fillette de 6 ans a de la fièvre, une céphalée et une baisse de l'état de conscience ; elle a fait une première convulsion il y a une heure. Vous soupçonnez une méningite bactérienne. Quelle séquence est appropriée ?",
+      "choix": [
+        "Hémocultures, antibiotiques empiriques sans délai, puis imagerie cérébrale avant la ponction lombaire.",
+        "Ponction lombaire immédiate, puis antibiotiques selon la coloration de Gram.",
+        "Imagerie cérébrale, puis ponction lombaire, puis antibiotiques une fois le LCR prélevé.",
+        "Antibiotiques oraux et réévaluation dans 24 heures."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une nouvelle convulsion, une baisse de l'état de conscience, un œdème papillaire ou un déficit focal font reporter la ponction lombaire après l'imagerie. Mais les antibiotiques ne doivent jamais attendre l'imagerie ni la ponction : on prélève les hémocultures, puis on donne les antibiotiques sans délai.",
+      "pourquoi_pas": {
+        "1": "La convulsion récente et la baisse de l'état de conscience imposent l'imagerie avant la ponction lombaire.",
+        "2": "Attendre l'imagerie et la ponction retarde les antibiotiques ; le délai de traitement aggrave le pronostic.",
+        "3": "Le traitement d'une méningite bactérienne soupçonnée est intraveineux et immédiat."
+      },
+      "perle": "Ni la ponction lombaire ni l'imagerie ne doivent retarder la première dose d'antibiotique.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-MEN-PL",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-sans-delai",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-traitement",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-pronostic",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-003",
+      "format": "menu",
+      "objectifs": [
+        "KE-068-02"
+      ],
+      "enonce": "Chez un enfant chez qui vous soupçonnez une méningite, choisissez les 4 situations qui contre-indiquent la ponction lombaire ou obligent à la reporter.",
+      "choix": [
+        "Coagulopathie",
+        "Lésion cutanée au site de ponction prévu",
+        "État de choc",
+        "Œdème papillaire",
+        "Fièvre de plus de 40 °C",
+        "Vaccination incomplète",
+        "Vomissements",
+        "Âge de moins de 1 an",
+        "Acétaminophène reçu il y a 2 heures"
+      ],
+      "bonnes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "a_choisir": 4,
+      "explication": "La ponction lombaire est indispensable au diagnostic et devrait toujours être tentée, sauf contre-indication : coagulopathie, lésion cutanée au site, signes d'engagement cérébral ou état instable comme un choc. Un œdème papillaire, une nouvelle convulsion, un déficit focal ou une baisse de l'état de conscience la font reporter après l'imagerie.",
+      "pourquoi_pas": {
+        "4": "Ne figure pas parmi les contre-indications.",
+        "5": "Ne figure pas parmi les contre-indications ; elle oriente plutôt vers H. influenzae.",
+        "6": "Ne figure pas parmi les contre-indications.",
+        "7": "Ne figure pas parmi les contre-indications.",
+        "8": "Ne figure pas parmi les contre-indications."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-SCP-MEN-PL",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-PL-indispensable",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-hib-vaccination",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-004",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-03"
+      ],
+      "enonce": "Un garçon de 3 ans reçoit de l'amoxicilline depuis deux jours pour une otite. Il revient fébrile et irritable, avec une raideur de nuque. Le LCR montre une pléiocytose à prédominance de neutrophiles, une glycorachie basse et une protéinorachie élevée ; la culture est négative à 48 heures. Quelle est la conduite ?",
+      "choix": [
+        "Poursuivre le traitement d'une méningite bactérienne (céphalosporine de 3e génération) et demander une PCR multiplex sur le LCR.",
+        "Conclure à une méningite virale puisque la culture est négative, et cesser les antibiotiques.",
+        "Refaire une ponction lombaire chaque jour jusqu'à obtenir une culture positive.",
+        "Continuer seulement l'amoxicilline orale."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Quand les cultures sont négatives mais que l'évolution clinique et les analyses appuient une méningite bactérienne, la Société canadienne de pédiatrie recommande de traiter comme une méningite bactérienne (ceftriaxone ou céfotaxime). La PCR multiplex aide souvent quand les cultures du sang ou du LCR sont négatives. Un antibiotique reçu avant les prélèvements est un contexte à garder en tête pour interpréter une culture négative.",
+      "pourquoi_pas": {
+        "1": "Un LCR compatible avec une méningite bactérienne justifie le traitement malgré une culture négative.",
+        "2": "Une nouvelle ponction n'est pas requise de routine ; la PCR est l'examen utile quand les cultures sont négatives.",
+        "3": "Le traitement d'une méningite bactérienne est intraveineux."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-SCP-MEN-T1-cultures-negatives",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-cultures-negatives",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-sans-delai",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-MSSS-IIM-antibio",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude",
+          "note": "Le lien entre un antibiotique récent et une culture négative n'est écrit qu'implicitement dans les sources (hémocultures avant les antibiotiques, cas diagnostiqués après des antibiotiques). À confirmer à la relecture."
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-005",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-04"
+      ],
+      "enonce": "Chez un enfant de 2 ans atteint d'une méningite, la coloration de Gram du LCR montre des coccobacilles Gram négatif. Quand faut-il donner la dexaméthasone ?",
+      "choix": [
+        "Juste avant la première dose d'antibiotique, en même temps, ou dans les 4 heures qui suivent.",
+        "Seulement après 48 heures d'antibiotiques, si la fièvre persiste.",
+        "Jamais chez l'enfant.",
+        "Seulement une fois l'agent identifié par culture."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dexaméthasone est à envisager quand la coloration de Gram montre des coccobacilles Gram négatif compatibles avec H. influenzae. Dose : 0,6 mg/kg/jour en quatre doses (toutes les 6 heures), juste avant, en même temps ou dans les 4 heures suivant la première dose d'antibiotique ; le bénéfice est probablement plus grand si elle est donnée tôt dans cette fenêtre.",
+      "pourquoi_pas": {
+        "1": "Le bénéfice suppose une administration dans les 4 heures suivant la première dose d'antibiotique.",
+        "2": "Elle est recommandée chez l'enfant dans cette situation.",
+        "3": "On n'attend pas la culture : on la cesse si Hib n'est pas identifié dans les 48 heures."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-SCP-MEN-dexa",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-dexa-indication",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-dexa-arret",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-006",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-05"
+      ],
+      "enonce": "Une fillette de 4 ans qui fréquente une garderie a une infection invasive à méningocoque confirmée. Quelle est la conduite à l'égard de ses contacts ?",
+      "choix": [
+        "Aviser la santé publique, qui identifie les contacts étroits et leur recommande une chimioprophylaxie, quel que soit leur statut vaccinal.",
+        "Faire une culture de gorge aux contacts et traiter seulement ceux qui sont porteurs.",
+        "Offrir la chimioprophylaxie seulement aux contacts non vaccinés.",
+        "Ne rien faire tant qu'un contact n'a pas de symptômes.",
+        "Prescrire la chimioprophylaxie aux contacts et leur dire qu'ils n'auront plus à consulter s'ils font de la fièvre."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les contacts étroits d'un cas de méningococcie doivent recevoir une chimioprophylaxie, et on consulte la santé publique pour les contacts en garderie et à l'école. La chimioprophylaxie est la mesure la plus efficace pour prévenir les cas secondaires.",
+      "pourquoi_pas": {
+        "1": "La culture rhinopharyngée n'a aucune utilité dans la prise en charge des contacts étroits.",
+        "2": "La chimioprophylaxie est recommandée à tous les contacts étroits, indépendamment de leur statut vaccinal.",
+        "3": "La chimioprophylaxie vise à prévenir les cas secondaires ; elle se donne sans attendre de symptômes.",
+        "4": "La chimioprophylaxie ne traite pas l'infection : un contact qui fait de la fièvre doit consulter immédiatement."
+      },
+      "nuance_qc": "Au Québec, l'infection invasive à méningocoque est à déclaration obligatoire. La chimioprophylaxie doit commencer le plus tôt possible, de préférence dans les 24 heures suivant le diagnostic, et reste recommandée jusqu'à 10 jours après la dernière exposition. Sont des contacts étroits : les personnes sous le même toit, les contacts sexuels, les enfants et le personnel de la même garderie ou classe de prématernelle, et les personnes exposées aux sécrétions respiratoires (bouche-à-bouche, intubation sans masque). Partager un verre ou embrasser sur la joue ne suffit pas d'emblée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-MEN-contacts",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-MSSS-IIM-chimio",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-MSSS-IIM-info",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-MSSS-IIM-contacts",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-MSSS-IIM-declaration",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-14",
+          "par": "Claude",
+          "note": "Les précisions sur la culture rhinopharyngée et le statut vaccinal viennent du guide québécois ; la Société canadienne de pédiatrie dit seulement que les contacts étroits doivent recevoir une chimioprophylaxie et qu'on consulte la santé publique."
+        },
+        "relue": null
+      }
+    }
+  ]
+}
