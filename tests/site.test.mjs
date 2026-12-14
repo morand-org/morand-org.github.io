@@ -983,9 +983,12 @@ async function capitales(nav) {
 /* Défi du jour : 10 questions (capitales, drapeaux, capitales d'après le drapeau), les mêmes pour tous le même jour, un seul essai. */
 async function defi(nav) {
   const horloge = "2026-12-20T15:00:00-05:00", PAYS = JSON.parse(lire("capitales/pays.json")), FORMES = JSON.parse(lire("capitales/silhouettes.json")).pays, vus = [];
+  const serieDe = (p, s) => p.evaluate(s => { const e = document.querySelector(s); return { cache: e.hidden, texte: e.textContent, garder: e.classList.contains("cp-serie-a-garder") }; }, s);
   for (const largeur of [390, 1280]) {
-    const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur, horloge, sombre: largeur > 600 });
-    const avant = { bouton: await p.textContent("#cp-defi-go") };
+    // Sur le 2e appareil, le défi d'hier et d'avant-hier a été joué : une série de 2 jours, à garder aujourd'hui.
+    const stockage = largeur > 600 ? { "morand-capitales-v1": JSON.stringify({ records: {}, jours: ["20261218", "20261219"] }) } : null;
+    const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur, horloge, sombre: largeur > 600, stockage });
+    const avant = { bouton: await p.textContent("#cp-defi-go"), serie: await serieDe(p, "#cp-defi-serie") };
     await p.click("#cp-defi-go"); await p.waitForTimeout(200);
     avant.intro = await p.evaluate(() => ({ titre: document.querySelector("#cp-reglage-titre").textContent, lignes: document.querySelector(".cp-lignes").hidden }));
     await p.click("#cp-commencer"); await p.waitForTimeout(300);
@@ -1006,11 +1009,13 @@ async function defi(nav) {
     const fin = await p.evaluate(() => ({ titre: document.querySelector("#cp-fin-titre").textContent, score: document.querySelector("#cp-fin-score").textContent,
       cases: [...document.querySelectorAll("#cp-defi-cases .cp-case")].map(c => c.className.replace("cp-case cp-case-", "")).join(),
       rejouer: document.querySelector("#cp-rejouer").hidden, demain: document.querySelector("#cp-defi-demain").textContent }));
+    fin.serie = await serieDe(p, "#cp-defi-serie-fin");
     await p.evaluate(() => { navigator.clipboard.writeText = t => { window.__copie = t; return Promise.resolve(); }; });
     await p.click("#cp-defi-partager"); await p.waitForTimeout(100);
     fin.copie = await p.evaluate(() => window.__copie || "");
     await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
     fin.tuile = [await p.textContent("#cp-defi-go"), await p.textContent("#cp-defi-etat")];
+    fin.serieTuile = await serieDe(p, "#cp-defi-serie");
     await p.reload(); await p.waitForTimeout(700);
     fin.apres = await p.textContent("#cp-defi-go");
     await p.click("#cp-defi-go"); await p.waitForTimeout(200);
@@ -1031,6 +1036,11 @@ async function defi(nav) {
       && fin.copie.split("\n")[2] === "🟩🟩🟩🟥🟩🟩🟩🟥🟩🟩" && fin.copie.includes("20 décembre 2026") && fin.copie.endsWith("https://www.morand.org/capitales/#defi")
       && fin.tuile[0] === "Résultat" && fin.tuile[1].startsWith("Aujourd'hui : 8/10") && fin.apres === "Résultat" && /^8 \/ 10/.test(fin.rouvert)
       && /^Prochain défi dans \d+ h \d\d$/.test(fin.demain) && !fin.deborde), vus.map(v => v.fin));
+  verifier("Défi du jour : série de jours (flamme) ; un premier défi, 1 jour ; avec hier et avant-hier joués, « 2 jours de suite » éteinte avant, puis « 3 jours de suite », aussi dans le partage",
+    a.avant.serie.cache && a.fin.serie.texte === "1 jour de suite" && !a.fin.serie.garder && !a.fin.copie.includes("🔥") && a.fin.serieTuile.texte === "1 jour de suite"
+    && !b.avant.serie.cache && b.avant.serie.texte.startsWith("2 jours de suite") && b.avant.serie.garder
+    && b.fin.serie.texte === "3 jours de suite" && !b.fin.serie.garder && b.fin.copie.split("\n")[3] === "🔥 3 jours de suite" && b.fin.serieTuile.texte === "3 jours de suite",
+    vus.map(v => ({ avant: v.avant.serie, fin: v.fin.serie, tuile: v.fin.serieTuile, copie: v.fin.copie })));
   verifier("Défi du jour : aucune erreur de script", vus.every(v => !v.erreurs.length), vus.map(v => v.erreurs));
 }
 

@@ -627,6 +627,33 @@
   }
   // Un défi laissé en cours (page fermée ou rechargée) est terminé tel quel.
   { const d = lireDefis(); if (Object.values(d).some(e => !e.fini)) { for (const e of Object.values(d)) e.fini = true; try { localStorage.setItem(CLE_DEFI, JSON.stringify(d)); } catch (e) { /* rien */ } } }
+  /* Série de jours : les jours où le défi a été joué (« jours » du progrès, AAAAMMJJ, les 400 derniers, donc gardés sur le compte
+     avec le reste). Elle compte les jours d'affilée jusqu'à aujourd'hui ; tant que le défi du jour n'est pas joué, celle d'hier
+     tient (flamme éteinte) jusqu'à minuit, heure de Montréal. */
+  const veille = d => new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6) - 1)).toISOString().slice(0, 10).replace(/-/g, "");
+  function marquerJours(dates) {
+    const m = lire(), j = new Set(m.jours || []), n = j.size;
+    for (const d of dates) if (/^\d{8}$/.test(d)) j.add(d);
+    if (j.size === n) return;
+    m.jours = [...j].sort().slice(-400); ecrire(m);
+  }
+  marquerJours(Object.keys(lireDefis()));   // les défis joués avant l'arrivée de la série
+  function serieJours() {
+    const j = new Set(lire().jours || []), auj = dateEst(); let d = j.has(auj) ? auj : veille(auj), n = 0;
+    while (j.has(d)) { n++; d = veille(d); }
+    return { n, faite: j.has(auj) };
+  }
+  const FLAMME = '<svg class="cp-flamme" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    + '<path class="cp-flamme-dehors" d="M12 2c.8 3.2-.8 5.1-2.4 6.9C7.8 10.9 6 12.9 6 15.8 6 19.2 8.7 22 12 22s6-2.6 6-6c0-2.7-1.3-4.7-2.7-6.2-.3 1.5-1 2.6-2.1 3.2.4-3.6 0-7.8-1.2-11z"/>'
+    + '<path class="cp-flamme-dedans" d="M12.2 13.6c-.2 1.5-1.2 2.3-1.9 3.2-.5.6-.7 1.2-.7 1.9 0 1.3 1.1 2.3 2.4 2.3 1.4 0 2.4-1 2.4-2.4 0-1.3-.6-2.2-1.3-2.9-.2.7-.5 1.1-1 1.4.3-1.2.4-2.3.1-3.5z"/></svg>';
+  function afficherSerie(el, vive) {
+    if (!el) return;
+    const { n, faite } = serieJours();
+    el.hidden = !n; if (!n) return;
+    el.classList.toggle("cp-serie-a-garder", !faite); el.classList.toggle("cp-serie-vive", !!vive);
+    el.innerHTML = `${FLAMME}<span><b>${n}</b> jour${n > 1 ? "s" : ""} de suite</span>` + (faite ? "" : `<span class="cp-lecteur"> : jouez le défi aujourd'hui pour la garder</span>`);
+    el.title = faite ? "" : "Jouez le défi aujourd'hui pour garder la série";
+  }
   const secondes = ms => Math.min(99999, Math.max(0, Math.round(ms / 1000)));
   const tempsLong = s => s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s` : `${s} s`;
   const bonnesDe = e => (e.reps || []).filter(x => x === 1).length;
@@ -635,6 +662,7 @@
     const el = $("#cp-defi-etat"), b = $("#cp-defi-go"); if (!el) return;
     const e = lireDefis()[dateEst()];
     el.textContent = e ? `Aujourd'hui : ${bonnesDe(e)}/${N_DEFI} · ${tempsLong(e.sec || 0)}` : "";
+    afficherSerie($("#cp-defi-serie"));
     b.textContent = e ? "Résultat" : "Jouer";
     b.setAttribute("aria-label", e ? "Voir le résultat du défi du jour" : "Jouer : défi du jour");
   }
@@ -650,7 +678,7 @@
     const go = () => {
       if (lireDefis()[date]) return resultatDefi();
       const questions = questionsDuJour(date);
-      garderDefi(date, { reps: [], sec: 0, fini: false });
+      garderDefi(date, { reps: [], sec: 0, fini: false }); marquerJours([date]);
       demarrer("defi", 0, questions[0].sujet, { reponse: "choix", continent: "" }, { date, questions });
     };
     if (!avecSilhouettes(date)) return go();
@@ -673,6 +701,7 @@
     const e = lireDefis()[date] || {}, b = bonnesDe(e);
     $("#cp-defi-cases").innerHTML = casesDe(e).map(c => `<span class="cp-case cp-case-${c}"></span>`).join("");
     $("#cp-defi-cases").setAttribute("aria-label", `${b} bonne${b > 1 ? "s" : ""} réponse${b > 1 ? "s" : ""} sur ${N_DEFI}`);
+    afficherSerie($("#cp-defi-serie-fin"), true);
     $("#cp-defi-copie").textContent = "";
     clearInterval(demainId);
     const demain = () => {
@@ -687,7 +716,8 @@
   }
   function texteDefi(date) {
     const e = lireDefis()[date] || {}, cases = casesDe(e).map(c => c === "bon" ? "🟩" : c === "faux" ? "🟥" : "⬜").join("");
-    return `Défi du jour · Morand · ${dateLongue(date)}\n${bonnesDe(e)}/${N_DEFI} · ${tempsLong(e.sec || 0)}\n${cases}\nhttps://www.morand.org/capitales/#defi`;
+    const { n } = serieJours(), serie = date === dateEst() && n >= 2 ? `\n🔥 ${n} jours de suite` : "";
+    return `Défi du jour · Morand · ${dateLongue(date)}\n${bonnesDe(e)}/${N_DEFI} · ${tempsLong(e.sec || 0)}\n${cases}${serie}\nhttps://www.morand.org/capitales/#defi`;
   }
   // Partager : la feuille de partage du téléphone, sinon le presse-papiers.
   $("#cp-defi-partager").addEventListener("click", async () => {
@@ -797,7 +827,7 @@
     versAccueil();
   });
   // Progrès arrivé d'un autre appareil (compte facultatif) : records et jauges à jour.
-  document.addEventListener("morand-compte-synchro", () => { if (!$("#cp-accueil").hidden || !$("#cp-reglage").hidden) afficherRecords(); });
+  document.addEventListener("morand-compte-synchro", () => { if (!$("#cp-accueil").hidden || !$("#cp-reglage").hidden) afficherRecords(); afficherDefi(); });
   // « Changer les réglages » (fin de partie) : l'écran de réglages du même quiz.
   $("#cp-accueil-btn").addEventListener("click", () => { const s = partie ? partie.sujet : jeu; if (s) ouvrirReglages(s); else versAccueil(); });
 })();
