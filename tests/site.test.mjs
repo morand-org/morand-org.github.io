@@ -964,6 +964,33 @@ async function capitales(nav) {
   }
   verifier("Silhouettes : la forme d'un pays, 4 pays au choix dont le bon (sans doublon); indices « Retirer 2 choix » et « Capitale »", sil.every(x => x.ok), sil.filter(x => !x.ok));
   await p.click("#cp-terminer"); await p.waitForTimeout(100);
+  // Carte de maîtrise : depuis l'écran d'un quiz, chaque pays selon sa cote ; la fiche dit son état ; « Retour au quiz ».
+  await p.evaluate(() => { const m = JSON.parse(localStorage.getItem("morand-capitales-v1") || "{}"); m.cotes = { ...(m.cotes || {}), capitale: { Canada: 4, France: 2, "Brésil": 0 } };
+    localStorage.setItem("morand-capitales-v1", JSON.stringify(m)); });
+  if (!(await p.isVisible("#cp-accueil"))) { await p.click("#cp-vers-accueil"); await p.waitForTimeout(150); }
+  await p.click("[data-jeu=capitale]"); await p.waitForTimeout(200);
+  const mt = { bouton: await p.isVisible("#cp-maitrise-voir") };
+  await p.click("#cp-maitrise-voir"); await p.waitForSelector("#cp-carte-jeu:not([hidden])"); await p.waitForTimeout(400);
+  Object.assign(mt, await p.evaluate(() => ({ titre: document.querySelector("#cp-carte-pays").textContent, etat: document.querySelector("#cp-carte-etat").textContent,
+    legende: document.querySelector("#cp-maitrise-legende").textContent, legendeVue: !!document.querySelector("#cp-maitrise-legende").offsetParent,
+    classes: ["Canada", "France", "Brésil", "Japon"].map(n => (document.querySelector(`#cp-svg .cp-terre[data-pays="${n}"]`) || { getAttribute: () => "?" }).getAttribute("class")),
+    point: (document.querySelector('#cp-svg .cp-point[data-pays="Canada"]') || { getAttribute: () => "?" }).getAttribute("class") })));
+  await p.selectOption("#cp-atlas-choix", "Brésil"); await p.waitForTimeout(250);
+  mt.fiche = await p.textContent("#cp-atlas-contenu .cp-atlas-maitrise").catch(() => "");
+  await p.click("#cp-atlas-quitter"); await p.waitForTimeout(250);
+  mt.retour = await p.evaluate(() => ({ reglage: !document.querySelector("#cp-reglage").hidden, titre: document.querySelector("#cp-reglage-titre").textContent,
+    carte: document.querySelector("#cp-carte-jeu").hidden, restes: document.querySelectorAll("#cp-svg .cp-m-or, #cp-svg .cp-m-pale, #cp-svg .cp-m-rouille").length }));
+  await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
+  await p.click("#cp-atlas-ouvrir"); await p.waitForSelector("#cp-carte-jeu:not([hidden])"); await p.waitForTimeout(300);
+  mt.atlas = await p.evaluate(() => ({ titre: document.querySelector("#cp-carte-pays").textContent, legende: !!document.querySelector("#cp-maitrise-legende").offsetParent,
+    restes: document.querySelectorAll("#cp-svg .cp-m-or, #cp-svg .cp-m-pale, #cp-svg .cp-m-rouille").length, quitter: document.querySelector("#cp-atlas-quitter").textContent }));
+  await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
+  await p.click("[data-jeu=capitale]"); await p.waitForTimeout(200);
+  verifier("Géographie, carte de maîtrise : depuis l'écran d'un quiz, chaque pays selon sa cote (or, or pâle, rouille, crème), une légende chiffrée, l'état dans la fiche ; « Retour au quiz » ; l'atlas reste sans couleurs",
+    mt.bouton && mt.titre === "Carte de maîtrise" && mt.etat === "Quiz des capitales" && mt.legendeVue && mt.legende === "Maîtrisés · 1En cours · 1À retravailler · 1Jamais vus · 192"
+    && /cp-m-or/.test(mt.classes[0]) && /cp-m-pale/.test(mt.classes[1]) && /cp-m-rouille/.test(mt.classes[2]) && !/cp-m-/.test(mt.classes[3]) && /cp-m-or/.test(mt.point)
+    && mt.fiche === "À retravailler · quiz des capitales" && mt.retour.reglage && mt.retour.titre === "Quelle est la capitale ?" && mt.retour.carte && mt.retour.restes === 0
+    && mt.atlas.titre === "Atlas des capitales" && !mt.atlas.legende && mt.atlas.restes === 0 && mt.atlas.quitter === "Retour à l'accueil", mt);
   // Bouton « ‹ Géographie » : seulement en jeu; ramène à l'accueil depuis la fin de partie, l'écran de réglages, une question ou l'atlas.
   const retour = async () => { await p.click("#cp-vers-accueil"); await p.waitForTimeout(150);
     return p.evaluate(() => !document.querySelector("#cp-accueil").hidden && !document.body.classList.contains("cp-en-jeu") && ["#cp-reglage", "#cp-partie", "#cp-fin", "#cp-carte-jeu", "#cp-carte-fin"].every(s => document.querySelector(s).hidden)); };
