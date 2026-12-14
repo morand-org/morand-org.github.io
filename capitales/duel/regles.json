@@ -52,6 +52,21 @@
         }
       }
     },
+    "duelistes": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && ((auth.uid === $uid && (!newData.exists() || !root.child('bannis').child($uid).exists())) || (!newData.exists() && root.child('admins').child(auth.uid).val() === true))",
+        ".validate": "newData.hasChildren(['v', 'd', 'n', 'sc', 'sm', 'm', 't']) && newData.parent().parent().child('joueurs').child($uid).exists() && newData.child('v').val() === (newData.parent().parent().child('classement').child('duel-victoires').child($uid).child('s').exists() ? newData.parent().parent().child('classement').child('duel-victoires').child($uid).child('s').val() : 0) && newData.child('t').val() <= now && newData.child('m').val() <= 600 && (!data.exists() ? ((newData.child('d').val() + newData.child('n').val() === 0 && newData.child('sc').val() === newData.child('v').val() && newData.child('sm').val() === newData.child('v').val()) || (newData.child('d').val() + newData.child('n').val() === 1 && newData.child('sc').val() === 0 && newData.child('sm').val() === newData.child('v').val())) : (now - data.child('t').val() >= 20000 && newData.child('v').val() >= data.child('v').val() && newData.child('m').val() >= data.child('m').val() && ((newData.child('d').val() === data.child('d').val() && newData.child('n').val() === data.child('n').val() && newData.child('sc').val() === data.child('sc').val() + (newData.child('v').val() - data.child('v').val()) && newData.child('sm').val() === (newData.child('sc').val() > data.child('sm').val() ? newData.child('sc').val() : data.child('sm').val())) || (((newData.child('d').val() === data.child('d').val() + 1 && newData.child('n').val() === data.child('n').val()) || (newData.child('d').val() === data.child('d').val() && newData.child('n').val() === data.child('n').val() + 1)) && newData.child('sc').val() === 0 && newData.child('sm').val() === ((data.child('sc').val() + (newData.child('v').val() - data.child('v').val())) > data.child('sm').val() ? (data.child('sc').val() + (newData.child('v').val() - data.child('v').val())) : data.child('sm').val())))))",
+        "v": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0" },
+        "d": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0" },
+        "n": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0" },
+        "sc": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0" },
+        "sm": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0" },
+        "m": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0" },
+        "t": { ".validate": "newData.isNumber()" },
+        "$autre": { ".validate": false }
+      }
+    },
     "admins": {
       "$uid": { ".read": "auth != null && auth.uid === $uid" }
     },

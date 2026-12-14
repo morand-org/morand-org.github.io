@@ -917,7 +917,7 @@
       vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(moi > lui ? "victoire" : moi < lui ? "defaite" : "egal");
       // Classement des duels (compte facultatif) : une fois par partie, même après un rechargement.
       // Puis les meilleurs duellistes, une fois ce duel compté.
-      Promise.resolve(MC && MC.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, points: moi, invite: { nom: monNom, av: monPortrait, autreNom: nomAuHasard } }))
+      Promise.resolve(MC && MC.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, nul: moi === lui, points: moi, invite: { nom: monNom, av: monPortrait, autreNom: nomAuHasard } }))
         .catch(() => {}).then(() => afficherTop("#dl-top-fin"));
     }
     // Les deux ont demandé la revanche : l'hôte la lance (une seule fois), après avoir compté ce duel.

@@ -27,6 +27,7 @@
     if (!modifier) $("#mc-pseudo").focus();
   }
 
+  let demandeBilan = 0;
   async function profil() {
     const s = C.session(), p = s.profil;
     montrer("mc-moi");
@@ -36,6 +37,10 @@
       : s.admin ? "Progrès gardé d'un appareil à l'autre · administrateur : vous pouvez retirer un joueur depuis le classement."
       : "Progrès gardé d'un appareil à l'autre.";
     $("#mc-uid").textContent = `Identifiant du compte : ${s.uid}`;
+    const zone = $("#mc-bilan"), n = ++demandeBilan;
+    if (!zone.firstChild) zone.innerHTML = `<p class="mc-bilan-vide">Chargement…</p>`;
+    C.bilan(s.uid).then(b => { if (n === demandeBilan) C.afficherBilan(zone, b); },
+      () => { if (n === demandeBilan) zone.innerHTML = `<p class="mc-bilan-vide">Le bilan n'a pas pu être joint. Réessayez dans un moment.</p>`; });
     const liste = $("#mc-scores"), scores = Object.entries(p.scores || {}).filter(([e, v]) => C.EPREUVES.includes(e) && v > 0)
       .sort((a, b) => C.EPREUVES.indexOf(a[0]) - C.EPREUVES.indexOf(b[0]));
     if (!scores.length) {
@@ -104,5 +109,7 @@
       }
     } catch (err) { message(err.message || "La connexion a échoué : réessayez.", true); }
     afficher();
+    // Bilan des duels : la fiche de départ (victoires d'avant), puis les résultats qui attendent sur l'appareil.
+    if (C.session() || C.invite()) C.amorcerBilan().then(() => C.envoyerDuels()).catch(() => {});
   })();
 })();

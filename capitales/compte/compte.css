@@ -146,6 +146,48 @@
   text-align: center; font-variant-numeric: tabular-nums; }
 .mc-vous[hidden] { display: none; }
 .mc-attente { padding: 24px 0; text-align: center; color: var(--cp-encre-2); font: 400 0.95rem/1.4 var(--sans); }
+/* Nom (bouton : ouvre le profil) et bilan des duels sous le nom */
+.mc-ligne:has([data-profil]) { cursor: pointer; }
+.mc-ligne:has([data-profil]):hover { border-radius: 10px; background: color-mix(in srgb, var(--cp-or-pale) 70%, transparent); }
+.mc-qui { display: grid; min-width: 0; }
+button.mc-nom { display: block; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+button.mc-nom:hover { color: var(--cp-tag); text-decoration: underline; text-underline-offset: 3px; }
+button.mc-nom:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; border-radius: 4px; }
+.mc-bilan-ligne { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 0.76rem/1.3 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- Bilan des duels : profil d'un joueur et Mon compte ---------- */
+.mc-bilan { container-type: inline-size; display: grid; justify-items: center; gap: 16px; margin: 6px 0 4px; }
+.mc-bilan-vide { justify-self: stretch; margin: 0; padding: 12px 4px; color: var(--cp-encre-2); font: 400 0.92rem/1.5 var(--sans); text-align: center; }
+.mc-pourcent { --pct: 0; position: relative; display: grid; place-content: center; justify-items: center; width: 116px; height: 116px; border-radius: 50%;
+  background: conic-gradient(var(--cp-or) calc(var(--pct) * 1%), var(--cp-bandeau-bord) 0); }
+.mc-pourcent::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--cp-carte); box-shadow: inset 0 0 0 1px var(--cp-bandeau-bord); }
+.mc-pourcent b, .mc-pourcent span { position: relative; }
+.mc-pourcent b { font: 400 2rem/1 var(--serif); color: var(--cp-encre); font-variant-numeric: tabular-nums; }
+.mc-pourcent b small { font-size: 0.5em; }
+.mc-pourcent span { margin-top: 4px; font: 600 9.5px/1.2 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-tag); }
+.mc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; width: 100%; margin: 0; }
+@container (min-width: 500px) { .mc-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mc-stat { min-width: 0; padding: 10px 2px; border-top: 1px solid var(--cp-bandeau-bord); text-align: center; }
+.mc-stat dt { font: 600 10px/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cp-tag); }
+.mc-stat dd { margin: 4px 0 0; font: 600 1.2rem/1.2 var(--sans); color: var(--cp-encre); font-variant-numeric: tabular-nums; }
+.mc-stat dd small { display: block; margin-top: 1px; font: 400 0.74rem/1.3 var(--sans); color: var(--cp-encre-2); }
+
+/* Fiche d'un joueur (classement) */
+.mc-profil { width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 0; border: 1px solid var(--cp-bord);
+  border-radius: 18px; background: var(--cp-carte); color: var(--cp-encre); box-shadow: 0 18px 60px rgba(40, 28, 8, 0.35); }
+.mc-profil::backdrop { background: rgba(26, 24, 21, 0.55); }
+.mc-profil-corps { position: relative; padding: 26px 20px 18px; }
+.mc-profil-corps::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(212, 180, 117, 0.35); border-radius: 13px; pointer-events: none; }
+.mc-profil-tete { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 14px; text-align: center; }
+.mc-profil-tete .mc-avatar { width: 88px; height: 88px; }
+.mc-profil-tete .mc-tag { margin: 6px 0 0; }
+.mc-profil-nom { margin: 0; font: 400 1.5rem/1.2 var(--serif); color: var(--cp-encre); overflow-wrap: anywhere; }
+.mc-profil-fermer { position: absolute; z-index: 1; top: 12px; right: 12px; display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border: 1px solid var(--cp-bord); border-radius: 50%; background: var(--cp-carte); color: var(--cp-encre); cursor: pointer; transition: all 0.2s ease; }
+.mc-profil-fermer:hover { border-color: var(--cp-or); background: var(--cp-or-pale); }
+.mc-profil-fermer:focus { outline: none; }
+.mc-profil-fermer:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+.mc-profil-fermer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 @media (max-width: 420px) {
   .mc-carte { padding: 22px 14px 20px; }
   .mc-ligne { grid-template-columns: 2.1em 34px minmax(0, 1fr) auto; gap: 8px; padding: 8px 4px; }
@@ -154,6 +196,6 @@
   .mc-portrait img { width: 64px; height: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mc-portrait img, .mc-moi, .mc-lien-classement, .mc-google { transition: none; }
+  .mc-portrait img, .mc-moi, .mc-lien-classement, .mc-google, .mc-profil-fermer { transition: none; }
   .mc-portrait:hover img, .mc-portrait input:checked + img { transform: none; }
 }
