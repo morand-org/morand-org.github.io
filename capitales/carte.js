@@ -20,7 +20,7 @@
   // maj et « morand-capitales-ecrit » : pour le compte facultatif (compte/compte.js), qui envoie le progrès à la base après une pause.
   const ecrire = m => { m.maj = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } document.dispatchEvent(new CustomEvent("morand-capitales-ecrit")); };
 
-  let CARTE = null, PAYS = null, partie = null, punaise = null, atlas = false;
+  let CARTE = null, PAYS = null, partie = null, punaise = null, atlas = false, maitrise = null;
   const svg = $("#cp-svg");
   if (!svg || !window.MorandCarteVue) return;
   // La carte et ses gestes (carte-vue.js) : un simple toucher plante l'épingle, ou ouvre la fiche du pays (atlas).
@@ -288,15 +288,18 @@
   const AIDE_JEU = $("#cp-carte-aide").textContent;
   const habitants = (n, an) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("fr-CA", { maximumFractionDigits: n >= 1e8 ? 0 : 1 })} millions`
     : n >= 1e4 ? `${Math.round(n / 1e3).toLocaleString("fr-CA")} 000` : n.toLocaleString("fr-CA")) + ` (${an})`;
-  $("#cp-atlas-ouvrir").addEventListener("click", ouvrirAtlas);
-  function ouvrirAtlas() {
+  $("#cp-atlas-ouvrir").addEventListener("click", () => ouvrirAtlas());
+  // Carte de maîtrise d'un quiz (depuis son écran de réglages, capitales.js) : l'atlas, chaque pays coloré selon sa cote.
+  document.addEventListener("cp-maitrise", e => ouvrirAtlas(e.detail));
+  function ouvrirAtlas(m) {
     charger().then(() => {
-      partie = null; atlas = true;
-      const sec = $("#cp-carte-jeu"); sec.classList.add("cp-mode-atlas"); sec.classList.remove("cp-mode-serie");
-      $("#cp-accueil").hidden = true; $("#cp-carte-fin").hidden = true; sec.hidden = false;
-      $("#cp-carte-pays").textContent = "Atlas des capitales";
-      $("#cp-carte-etat").textContent = "195 pays";
+      partie = null; atlas = true; maitrise = m && m.sujet ? m : null;
+      const sec = $("#cp-carte-jeu"); sec.classList.add("cp-mode-atlas"); sec.classList.remove("cp-mode-serie"); sec.classList.toggle("cp-mode-maitrise", !!maitrise);
+      $("#cp-accueil").hidden = true; $("#cp-reglage").hidden = true; $("#cp-carte-fin").hidden = true; sec.hidden = false;
+      $("#cp-carte-pays").textContent = maitrise ? "Carte de maîtrise" : "Atlas des capitales";
+      $("#cp-carte-etat").textContent = maitrise ? `Quiz des ${maitrise.nom}` : "195 pays";
       $("#cp-carte-aide").textContent = "Touchez un pays ou sa capitale pour ouvrir sa fiche.";
+      $("#cp-atlas-quitter").textContent = maitrise ? "Retour au quiz" : "Retour à l'accueil";
       const choix = $("#cp-atlas-choix");
       if (choix.options.length < 2) choix.insertAdjacentHTML("beforeend", PAYS.map(p => `<option value="${esc(p.pays)}">${esc(p.pays)}</option>`).join(""));
       // Un point par capitale : les petits pays (Vatican, îles du Pacifique) restent faciles à toucher.
@@ -306,17 +309,40 @@
         const [x, y] = versXY(caps[0][1], caps[0][2]);
         calque.appendChild(el("circle", { class: "cp-point", cx: x, cy: y, "data-r": 3.2, r: 1, "data-trait": 1, "data-pays": pays }));
       }
+      colorerMaitrise();
       document.body.classList.add("cp-en-jeu"); window.scrollTo(0, 0); hauteur();
       requestAnimationFrame(() => { toutVoir(); $("#cp-carte-pays").focus({ preventScroll: true }); });
     }).catch(() => { $("#cp-carte-record").textContent = "La carte n'a pas pu être chargée. Rechargez la page."; });
   }
   function quitterAtlas(versAccueil) {
     if (!atlas) return;
-    atlas = false; fermerFiche();
-    $("#cp-carte-jeu").classList.remove("cp-mode-atlas"); $("#cp-carte-aide").textContent = AIDE_JEU; $("#cp-calque").innerHTML = "";
+    atlas = false; maitrise = null; fermerFiche(); colorerMaitrise();
+    $("#cp-carte-jeu").classList.remove("cp-mode-atlas", "cp-mode-maitrise"); $("#cp-carte-aide").textContent = AIDE_JEU; $("#cp-calque").innerHTML = "";
     if (versAccueil) { $("#cp-carte-jeu").hidden = true; $("#cp-accueil").hidden = false; document.body.classList.remove("cp-en-jeu"); }
   }
-  $("#cp-atlas-quitter").addEventListener("click", () => quitterAtlas(true));
+  // « Retour à l'accueil » ; depuis une carte de maîtrise, « Retour au quiz » (son écran de réglages).
+  $("#cp-atlas-quitter").addEventListener("click", () => {
+    const m = maitrise; quitterAtlas(!m);
+    if (m) { $("#cp-carte-jeu").hidden = true; document.dispatchEvent(new CustomEvent("cp-reglages", { detail: m.sujet })); }
+  });
+  /* Carte de maîtrise : chaque pays (et le point de sa capitale) selon sa cote dans le quiz (capitales.js : 0 à 4) : or,
+     maîtrisé (3-4) ; or pâle, en cours (2) ; rouille, à retravailler (0-1) ; crème, jamais vu. Légende chiffrée au-dessus. */
+  const CLASSES_M = ["cp-m-or", "cp-m-pale", "cp-m-rouille"];
+  const classeM = c => typeof c !== "number" ? "" : c >= 3 ? "cp-m-or" : c === 2 ? "cp-m-pale" : "cp-m-rouille";
+  const ETATS_M = { "cp-m-or": "Maîtrisé", "cp-m-pale": "En cours", "cp-m-rouille": "À retravailler", "": "Jamais vu" };
+  const cotesMaitrise = () => (maitrise && (lire().cotes || {})[maitrise.sujet]) || {};
+  function colorerMaitrise() {
+    $$("#cp-svg .cp-m-or, #cp-svg .cp-m-pale, #cp-svg .cp-m-rouille").forEach(e => e.classList.remove(...CLASSES_M));
+    if (!maitrise) return;
+    const n = { "cp-m-or": 0, "cp-m-pale": 0, "cp-m-rouille": 0 };
+    for (const [pays, c] of Object.entries(cotesMaitrise())) {
+      const k = classeM(c); if (!k || !CARTE.capitales[pays]) continue;
+      n[k]++; $$(`#cp-svg [data-pays="${CSS.escape(pays)}"]`).forEach(e => e.classList.add(k));
+    }
+    const vus = n["cp-m-or"] + n["cp-m-pale"] + n["cp-m-rouille"];
+    $("#cp-maitrise-legende").innerHTML = [["cp-m-or", "Maîtrisés"], ["cp-m-pale", "En cours"], ["cp-m-rouille", "À retravailler"], ["", "Jamais vus"]]
+      .map(([k, t]) => `<span class="cp-l ${k || "cp-m-creme"}"><i></i>${t} · <b>${k ? n[k] : Math.max(0, (maitrise.total || PAYS.length) - vus)}</b></span>`).join("");
+  }
   // Bouton « ‹ Géographie » en haut de l'écran : quitte l'atlas, ou termine la partie (records gardés) et revient à l'accueil.
   $("#cp-vers-accueil").addEventListener("click", () => {
     if (atlas) quitterAtlas(true);
@@ -344,7 +370,9 @@
     const i = p.infos || {}, caps = CARTE.capitales[nom] || [];
     const lignes = [["Population", i.population ? habitants(i.population, i.annee) : ""], ["Langues", i.langues], ["Religion", i.religion],
       ["Indépendance", i.independance], ["Reconnu pour", i.reconnu]].filter(([, v]) => v);
+    const km = maitrise ? classeM(cotesMaitrise()[nom]) : null;   // carte de maîtrise : l'état du pays dans ce quiz
     $("#cp-atlas-contenu").innerHTML = `<h3>${p.drapeau ? `<img class="cp-atlas-drapeau" src="${esc(p.drapeau)}" alt="" width="40" height="30">` : ""}${esc(nom)}</h3>`
+      + (km !== null ? `<p class="cp-atlas-maitrise ${km || "cp-m-creme"}"><i></i>${ETATS_M[km]} · quiz des ${esc(maitrise.nom)}</p>` : "")
       + `<p class="cp-atlas-cap">${caps.length > 1 ? "Capitales" : "Capitale"} : <b>${caps.map(c => esc(c[0])).join("</b>, <b>")}</b></p>`
       + (p.note ? `<p class="cp-note">${esc(p.note)}</p>` : "")
       + `<div class="cp-truc">${p.image ? `<img class="cp-truc-img" src="${esc(p.image)}" alt="" width="960" height="644" decoding="async">` : ""}<p><b>Truc mnémotechnique :</b> ${esc(p.memo)}</p></div>`

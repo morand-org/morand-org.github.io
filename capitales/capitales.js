@@ -209,7 +209,7 @@
     const J = JEUX[jeu], mode = valeurDe("cp-mode") || "libre";
     $(".cp-lignes").hidden = !!J.defi;
     if (J.defi) {
-      $("#cp-reglage-jauge").hidden = true; $("#cp-reglage-bilan").hidden = true; $("#cp-raz").hidden = true; $("#cp-reglage-message").textContent = "";
+      $("#cp-reglage-jauge").hidden = true; $("#cp-reglage-bilan").hidden = true; $("#cp-raz").hidden = true; $("#cp-maitrise-p").hidden = true; $("#cp-reglage-message").textContent = "";
       $("#cp-reglage-record").textContent = `${N_DEFI} questions · un seul essai · seul le temps de réflexion compte`; return;
     }
     const r = { mode, duree: Number(valeurDe("cp-duree")) || 120, reponse: J.reponse ? valeurDe("cp-reponse") || "choix" : "choix", continent: $("#cp-continent").value };
@@ -220,15 +220,19 @@
     $("#cp-reglage-jauge").hidden = carte;
     if (carte) {
       $("#cp-reglage-record").textContent = window.MorandCarte ? MorandCarte.recordTexte() : "";
-      $("#cp-reglage-bilan").hidden = true; $("#cp-raz").hidden = true; return;
+      $("#cp-reglage-bilan").hidden = true; $("#cp-raz").hidden = true; $("#cp-maitrise-p").hidden = true; return;
     }
     const m = memoire(), vus = Object.values(m.cotes[jeu]), maitrise = vus.filter(c => c >= 3).length, faibles = vus.filter(c => c <= 1).length, et = m.etoiles[jeu].length;
     $("#cp-reglage-jauge i").style.setProperty("--maitrise", pc(maitrise, totalDe(jeu)));
     $("#cp-reglage-record").textContent = texteRecords(jeu, r);
     const bilan = vus.length || et;
     $("#cp-reglage-bilan").textContent = bilan ? `${maitrise} maîtrisé${maitrise > 1 ? "s" : ""} · ${faibles} à retravailler · ${et} ★` : "";
-    $("#cp-reglage-bilan").hidden = !bilan; $("#cp-raz").hidden = !bilan;
+    $("#cp-reglage-bilan").hidden = !bilan; $("#cp-raz").hidden = !bilan; $("#cp-maitrise-p").hidden = !vus.length;
   }
+  // Carte de maîtrise du quiz (carte.js) : chaque pays selon sa cote ; « Retour au quiz » rouvre cet écran.
+  $("#cp-maitrise-voir").addEventListener("click", () => {
+    if (SUJETS.includes(jeu)) document.dispatchEvent(new CustomEvent("cp-maitrise", { detail: { sujet: jeu, nom: NOMS_QUIZ[jeu], total: totalDe(jeu) } }));
+  });
   $$("input[name=cp-duree], input[name=cp-reponse]").forEach(x => x.addEventListener("change", majReglage));
   $("#cp-continent").addEventListener("change", majReglage);
   $("#cp-commencer").addEventListener("click", () => {

@@ -227,7 +227,29 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-atlas-outils { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 0 10px; font: italic 500 0.95rem var(--serif); color: var(--encre-2); }
 .cp-atlas-outils select { min-height: 38px; max-width: 60vw; padding: 4px 10px; border: 1px solid #b39463; border-radius: 6px; background: linear-gradient(#fbf4e1, #efe2c2); color: var(--encre); font: 500 0.92rem var(--serif); }
 .cp-mode-atlas .cp-terre[data-pays] { cursor: pointer; }
-.cp-mode-atlas .cp-terre[data-pays]:hover { fill: #f0dfb4; }
+.cp-mode-atlas:not(.cp-mode-maitrise) .cp-terre[data-pays]:hover { fill: #f0dfb4; }
+/* Carte de maîtrise (l'atlas en mode cp-mode-maitrise) : chaque pays selon sa cote dans un quiz ; crème : jamais vu. */
+.cp-carte-jeu:not(.cp-mode-maitrise) .cp-maitrise-seul { display: none !important; }
+.cp-terre.cp-m-or { fill: #d9b45f; }
+.cp-terre.cp-m-pale { fill: #efe0b4; }
+.cp-terre.cp-m-rouille { fill: #c0613f; }
+.cp-point.cp-m-or { fill: #a77a24; }
+.cp-point.cp-m-pale { fill: #c7a65a; }
+.cp-point.cp-m-rouille { fill: #8f3a27; }
+.cp-mode-maitrise .cp-terre[data-pays]:hover { stroke-width: 1.8px; }
+.cp-mode-maitrise .cp-terre.cp-or { fill: #f7efd9; stroke: #3b2a1a; stroke-width: 2.4px; }
+.cp-mode-maitrise .cp-terre.cp-or.cp-m-or { fill: #d9b45f; }
+.cp-mode-maitrise .cp-terre.cp-or.cp-m-pale { fill: #efe0b4; }
+.cp-mode-maitrise .cp-terre.cp-or.cp-m-rouille { fill: #c0613f; }
+.cp-maitrise-legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 2px 0 6px; font: 500 0.78rem/1.3 var(--sans); color: var(--discret); font-variant-numeric: tabular-nums; }
+.cp-l { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.cp-l b { color: var(--encre); }
+.cp-l i, .cp-atlas-maitrise i { width: 11px; height: 11px; flex: none; border: 1px solid #6b4a2b; border-radius: 3px; background: #f7efd9; }
+.cp-m-or > i { background: #d9b45f; }
+.cp-m-pale > i { background: #efe0b4; }
+.cp-m-rouille > i { background: #c0613f; }
+.cp-atlas-maitrise { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 600 0.82rem/1.3 var(--sans); }
+.cp-maitrise-voir { margin: 6px 0 0; text-align: center; }
 .cp-point { fill: #7d521b; stroke: #f7efd9; cursor: pointer; }
 .cp-point.cp-actif { fill: #a8432f; }
 .cp-atlas-fiche { position: absolute; top: 10px; right: 58px; bottom: 10px; width: min(380px, 46%); box-sizing: border-box; overflow-y: auto; padding: 14px 16px 16px;
@@ -484,6 +506,11 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
   .cp-en-jeu #cp-carte-terminer { position: absolute; top: -43px; right: 0; min-height: 34px; padding: 4px 14px; border: 1px solid var(--cp-bord); border-radius: 999px;
     background: var(--cp-carte); color: var(--cp-encre); font: 600 0.84rem var(--sans); box-shadow: none; }
   .cp-en-jeu .cp-mode-atlas .cp-carte-actions { display: none; }
+  /* Carte de maîtrise : « Retour au quiz » en pastille, en face de « ‹ Géographie » (comme « Terminer » à l'Épingle) */
+  .cp-en-jeu .cp-mode-maitrise .cp-carte-actions { display: block; height: 0; margin: 0; }
+  .cp-en-jeu .cp-mode-maitrise #cp-atlas-quitter { position: absolute; top: -43px; right: 0; min-width: 0; min-height: 34px; padding: 4px 14px; border: 1px solid var(--cp-bord);
+    border-radius: 999px; background: var(--cp-carte); color: var(--cp-encre); font: 600 0.84rem var(--sans); letter-spacing: 0; box-shadow: none; }
+  .cp-en-jeu .cp-mode-maitrise #cp-atlas-quitter:hover { background: var(--cp-or-pale); border-color: var(--cp-or); }
   .cp-en-jeu .cp-carte-indices { margin-bottom: 8px; }
   .cp-en-jeu .cp-carte-indices .ml-btn-sec { min-height: 34px; padding: 4px 12px; }
   .cp-en-jeu .cp-fleuron { width: 120px; margin: 2px auto 6px; }
