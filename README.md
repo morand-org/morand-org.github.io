@@ -114,7 +114,9 @@ appareil depuis l'affichage (un réseau lent ne désavantage pas). Sur la carte 
 `capitales/carte-vue.js`) : 10 secondes pour planter l'épingle, qui vaut (10 + 1 par seconde restante) × e^(−d / 1 492,7 km),
 la moitié à 1 000 km environ ; chaque épingle porte le portrait du joueur. Détails dans l'en-tête de `capitales/duel/duel.js`.
 Identité : un joueur connecté joue sous son pseudo et son portrait (à changer dans Mon compte) ; sans compte, un nom
-amusant et un portrait tirés au hasard, gardés le temps de la visite (« Un autre nom » en tire d'autres).
+amusant et un portrait tirés au hasard, gardés sur l'appareil (« Un autre nom » en tire d'autres). À la fin d'un premier
+duel, ce nom entre au classement des duels : un compte anonyme de Firebase (connexion « Anonyme » à activer dans la
+console) le réserve comme un pseudo, et « Un autre nom » renomme ensuite aussi ses lignes du classement.
 
 Les deux appareils passent par une base Firebase Realtime Database (Google, offre gratuite), sans aucun script de
 Google : la page lui parle par son API REST et son flux en direct (EventSource). Y transitent le code, les noms entrés,

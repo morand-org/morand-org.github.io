@@ -274,7 +274,8 @@
   const valide = a => !!MC && MC.avatarValide(a);
   const av = (a, taille) => MC ? MC.avatar(valide(a) ? a : null, taille) : "";
   /* Identité. Avec un compte : le pseudo et le portrait du profil, qui se changent dans Mon compte (pas ici). Sans compte : un nom
-     amusant et un portrait tirés au hasard, gardés le temps de la visite (onglet) ; « Un autre nom » en tire d'autres. */
+     amusant et un portrait tirés au hasard, gardés sur l'appareil ; « Un autre nom » en tire d'autres. À la fin d'un premier duel,
+     ce nom entre au classement des duels (MC.assurerInvite : compte anonyme) ; « Un autre nom » renomme alors aussi ses lignes. */
   const BETES = ["Orignal", "Castor", "Caribou", "Huard", "Carcajou", "Ouaouaron", "Pingouin", "Lama", "Yéti", "Koala", "Toucan", "Morse",
     "Panda", "Hibou", "Chameau", "Zèbre", "Tatou", "Wombat", "Lynx", "Yack", "Dahu", "Gnou", "Narval", "Capybara", "Pélican", "Flamant"];
   const TRAITS = ["égaré", "pressé", "frileux", "rêveur", "distrait", "têtu", "curieux", "nomade", "intrépide", "voyageur", "perdu", "bavard",
@@ -282,14 +283,28 @@
   const auHasard = l => l[Math.floor(Math.random() * l.length)];
   const nomAuHasard = () => { for (;;) { const n = `${auHasard(BETES)} ${auHasard(TRAITS)}`; if (n.length <= 16) return n; } };
   const CLE_INVITE = "morand-duel-invite";
+  const auClassement = () => { const g = MC && MC.invite && MC.invite(); return g && g.profil ? g : null; };
   function invite(neuf) {
-    let x = null;
-    try { x = JSON.parse(sessionStorage.getItem(CLE_INVITE)); } catch (e) { /* rien */ }
-    if (neuf || !x || typeof x.nom !== "string" || !x.nom) {
-      x = { nom: nomAuHasard(), av: MC ? auHasard(Object.keys(MC.PORTRAITS)) : null };
-      try { sessionStorage.setItem(CLE_INVITE, JSON.stringify(x)); } catch (e) { /* navigation privée */ }
+    const g = auClassement();
+    if (g && !neuf) {   // déjà au classement : son nom y est réservé (gardé aussi ici, au cas où ce compte anonyme se perdrait)
+      const x = { nom: g.profil.pseudo, av: g.profil.avatar };
+      try { localStorage.setItem(CLE_INVITE, JSON.stringify(x)); } catch (e) { /* navigation privée */ }
+      return x;
     }
+    let x = null;
+    try { x = JSON.parse(localStorage.getItem(CLE_INVITE) || sessionStorage.getItem(CLE_INVITE)); } catch (e) { /* rien */ }
+    if (neuf || !x || typeof x.nom !== "string" || !x.nom) x = { nom: nomAuHasard(), av: MC ? auHasard(Object.keys(MC.PORTRAITS)) : null };
+    try { localStorage.setItem(CLE_INVITE, JSON.stringify(x)); } catch (e) { /* navigation privée */ }
     return x;
+  }
+  // « Un autre nom » : au classement, le nouveau nom y est réservé (pris par un autre joueur : on en tire un autre).
+  async function autreNom() {
+    if (auClassement()) {
+      for (let i = 0; i < 5; i++) {
+        const x = { nom: nomAuHasard(), av: auHasard(Object.keys(MC.PORTRAITS)) };
+        try { await MC.renommerInvite(x.nom, x.av); break; } catch (e) { if (e.code !== "pris" && e.code !== "refus") break; }
+      }
+    } else invite(true);
   }
   let monNom = "", monPortrait = null;
   const portrait = () => monPortrait;
@@ -301,20 +316,26 @@
     $("#dl-moi-nom").textContent = monNom;
     $("#dl-moi-bas").innerHTML = p ? '<a href="/capitales/compte/">Modifier dans Mon compte</a>'
       : `<button type="button" class="dl-lien" id="dl-autre-nom">Un autre nom</button> · <a href="/capitales/compte/">${s ? "Choisir un pseudo" : "Se connecter"}</a>`;
-    const b = $("#dl-autre-nom"); if (b) b.addEventListener("click", () => { invite(true); identite(); $("#dl-autre-nom").focus(); });
+    const b = $("#dl-autre-nom");
+    if (b) b.addEventListener("click", async () => {
+      b.disabled = true;
+      try { await autreNom(); } finally { identite(); const n = $("#dl-autre-nom"); if (n) n.focus(); }
+    });
   }
   identite();
   document.addEventListener("morand-compte", identite);
+  document.addEventListener("morand-invite", identite);
   if ("nom" in local || "av" in local) { delete local.nom; delete local.av; ecrireLocal(); }   // nom et portrait autrefois choisis à la main
   /* ---------- Meilleurs duellistes : les 5 premiers du classement des duels (victoires), avec leur portrait ----------
-     Lu sans compte ; un joueur connecté se voit surligné, ou son rang s'il est plus loin. Sur l'accueil et à l'écran de fin. */
+     Lu sans compte ; le joueur (compte, ou invité déjà au classement) se voit surligné, ou son rang s'il est plus loin. Sur l'accueil
+     et à l'écran de fin. */
   const TOP = "duel-victoires";
   async function afficherTop(sel) {
     const el = $(sel); if (!MC || !MC.disponible) return;
     const n = String(Math.random()); el.dataset.n = n;
     let liste, vous = "";
     try { liste = await MC.lireClassement(TOP, 5); } catch (e) { return; }
-    const s = MC.session(), moi = s && s.uid, mien = s && s.profil && s.profil.scores && s.profil.scores[TOP];
+    const s = MC.session() || auClassement(), moi = s && s.uid, mien = s && s.profil && s.profil.scores && s.profil.scores[TOP];
     if (mien > 0 && !s.banni && !liste.some(x => x.uid === moi)) {
       try { const x = await MC.rang(TOP, mien); vous = `<p class="dl-top-vous">Vous : ${x.rang}<sup>e</sup> sur ${x.total} · ${esc(MC.unite(TOP, mien))}</p>`; } catch (e) { /* sans rang */ }
     }
@@ -323,8 +344,8 @@
       const rang = 1 + liste.filter(y => y.s > x.s).length, cMoi = x.uid === moi;
       return `<li class="dl-top-ligne mc-r${rang}${cMoi ? " dl-top-moi" : ""}"><span class="mc-rang">${rang}</span>${MC.avatar(x.a, "petit")}`
         + `<span class="dl-top-nom">${esc(x.p || "?")}${cMoi ? " <small>(vous)</small>" : ""}</span><span class="dl-top-score">${esc(MC.unite(TOP, x.s))}</span></li>`;
-    }).join("") : `<li class="dl-top-vide">Personne encore : le premier duel gagné par un joueur connecté ouvrira le classement.</li>`;
-    const entrer = s && s.profil ? "" : ` · <a href="/capitales/compte/">${s ? "Choisir un pseudo pour y entrer" : "Se connecter pour y entrer"}</a>`;
+    }).join("") : `<li class="dl-top-vide">Personne encore : le premier duel gagné ouvrira le classement.</li>`;
+    const entrer = s && s.profil ? "" : MC.session() ? ' · <a href="/capitales/compte/">Choisir un pseudo pour y entrer</a>' : "";
     el.innerHTML = `<p class="cp-mode-tag">Meilleurs duellistes</p><ol class="dl-top-liste">${lignes}</ol>${vous}`
       + `<p class="dl-top-bas"><a href="/capitales/classement/#${TOP}">Classement complet</a>${entrer}</p>`;
     el.hidden = false;
@@ -891,7 +912,8 @@
       vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(moi > lui ? "victoire" : moi < lui ? "defaite" : "egal");
       // Classement des duels (compte facultatif) : une fois par partie, même après un rechargement.
       // Puis les meilleurs duellistes, une fois ce duel compté.
-      Promise.resolve(MC && MC.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, points: moi })).catch(() => {}).then(() => afficherTop("#dl-top-fin"));
+      Promise.resolve(MC && MC.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, points: moi, invite: { nom: monNom, av: monPortrait, autreNom: nomAuHasard } }))
+        .catch(() => {}).then(() => afficherTop("#dl-top-fin"));
     }
     // Les deux ont demandé la revanche : l'hôte la lance (une seule fois), après avoir compté ce duel.
     if (role === "a" && moiOk && luiOk && revancheLancee !== code + P.id) { revancheLancee = code + P.id; commencer(); }

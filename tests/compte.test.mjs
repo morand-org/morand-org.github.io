@@ -29,11 +29,13 @@ const lireBase = async chemin => (await proprio("GET", chemin)).json();
 
 // Jetons non signés : l'émulateur les accepte (auth.uid = sub), comme le ferait Firebase avec de vrais jetons.
 const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url");
-const jetonDe = uid => `${b64({ alg: "none", typ: "JWT" })}.${b64({ sub: uid, user_id: uid, aud: "demo-duel", iss: "https://securetoken.google.com/demo-duel",
-  iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 3600, firebase: { sign_in_provider: "google.com" } })}.`;
+const jetonDe = (uid, fournisseur = "google.com") => `${b64({ alg: "none", typ: "JWT" })}.${b64({ sub: uid, user_id: uid, aud: "demo-duel", iss: "https://securetoken.google.com/demo-duel",
+  iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 3600, firebase: { sign_in_provider: fournisseur } })}.`;
 
-// Faux service d'authentification : signInWithIdp, renouvellement, suppression.
+// Faux service d'authentification : signInWithIdp, compte anonyme (signUp ; « anonymeFerme » : pas encore activé dans la console),
+// renouvellement, suppression.
 const supprimes = [];
+let anonymes = 0, anonymeFerme = false;
 const auth = http.createServer((req, res) => {
   const entete = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
   if (req.method === "OPTIONS") { res.writeHead(204, entete); res.end(); return; }
@@ -43,6 +45,11 @@ const auth = http.createServer((req, res) => {
     if (u.pathname.endsWith("/accounts:signInWithIdp")) {
       const b = JSON.parse(corps), idt = JSON.parse(new URLSearchParams(b.postBody).get("id_token")), uid = "g-" + idt.sub;
       return json(200, { localId: uid, idToken: jetonDe(uid), refreshToken: "r-" + uid, expiresIn: "3600" });
+    }
+    if (u.pathname.endsWith("/accounts:signUp")) {
+      if (anonymeFerme) return json(400, { error: { message: "ADMIN_ONLY_OPERATION" } });
+      const uid = "a-" + (++anonymes);
+      return json(200, { localId: uid, idToken: jetonDe(uid, "anonymous"), refreshToken: "r-" + uid, expiresIn: "3600" });
     }
     if (u.pathname.endsWith("/token")) { const uid = new URLSearchParams(corps).get("refresh_token").slice(2); return json(200, { id_token: jetonDe(uid), refresh_token: "r-" + uid, expires_in: "3600" }); }
     if (u.pathname.endsWith("/accounts:delete")) { const t = JSON.parse(corps).idToken; supprimes.push(JSON.parse(Buffer.from(t.split(".")[1], "base64url")).user_id); return json(200, {}); }
@@ -334,6 +341,59 @@ try {
   d3.ensuite = (await lireBase("classement/duel-points/g-bob")).s;
   verifier("Duel : des points refusés ne font plus perdre la victoire (envoyés à part, puis plus tard)",
     d3.v === 3 && d3.p === 656 && d3.attente && d3.attente.p === 50 && d3.ensuite === 706, d3);
+
+  // Invité du duel (sans compte) : à la fin d'un premier duel, un compte anonyme réserve son nom au hasard et l'inscrit au classement.
+  const G = await appareil("invité"), g = G.p;
+  await proprio("PATCH", "", profil("u-autre", "Gnou matinal"));   // le nom de l'invité est déjà pris par un autre joueur
+  await g.goto(SITE + "/capitales/duel/" + EMU);
+  await g.evaluate(() => localStorage.setItem("morand-duel-invite", JSON.stringify({ nom: "Gnou matinal", av: "guide" })));
+  await g.reload();
+  await g.waitForFunction(() => document.querySelector("#dl-moi-nom").textContent === "Gnou matinal");
+  verifier("Invité : son nom au hasard, gardé sur l'appareil", (await g.textContent("#dl-moi-bas")) === "Un autre nom · Se connecter");
+  const invDuel = (id, victoire, points) => g.evaluate(([id, victoire, points]) =>
+    MorandCompte.duel({ id, victoire, points, invite: { nom: "Gnou matinal", av: "guide", autreNom: () => "Lynx futé" } }), [id, victoire, points]);
+  anonymeFerme = true;
+  await invDuel("INV-0", true, 50);
+  const ferme = { session: await g.evaluate(() => MorandCompte.invite()), v: await lireBase("classement/duel-victoires"), anonymes };
+  verifier("Invité : connexion anonyme pas encore activée, rien ne casse et rien n'entre au classement",
+    ferme.session === null && !Object.keys(ferme.v || {}).some(u => u.startsWith("a-")) && (await g.textContent("#dl-moi-nom")) === "Gnou matinal", ferme);
+  anonymeFerme = false;
+  await invDuel("INV-1", true, 120);
+  await invDuel("INV-1", true, 120);   // la même partie : comptée une seule fois
+  const inv = await g.evaluate(() => MorandCompte.invite()), u = inv && inv.uid;
+  const iv = await lireBase(""), cv = (iv.classement["duel-victoires"] || {})[u], cp = (iv.classement["duel-points"] || {})[u];
+  verifier("Invité : compte anonyme et nom réservé (pris : un autre nom)", /^a-\d+$/.test(u || "") && inv.profil.pseudo === "Lynx futé" && iv.pseudos["lynx futé"] === u
+    && iv.pseudos["gnou matinal"] === "u-autre" && iv.joueurs[u].avatar === "guide", { inv, pseudos: iv.pseudos });
+  verifier("Invité : victoire et points au classement sous ce nom, une seule fois par partie",
+    cv && cv.s === 1 && cv.p === "Lynx futé" && cv.a === "guide" && cp && cp.s === 120, { cv, cp });
+  await g.waitForFunction(() => document.querySelector("#dl-moi-nom").textContent === "Lynx futé");
+  verifier("Invité : la page du duel montre le nom réservé, gardé sur l'appareil",
+    (await g.evaluate(() => JSON.parse(localStorage.getItem("morand-duel-invite")).nom)) === "Lynx futé");
+  await g.reload();
+  await g.waitForSelector("#dl-top-accueil:not([hidden])");
+  const topInv = await g.evaluate(() => { const e = document.querySelector("#dl-top-accueil"), m = e.querySelector(".dl-top-moi");
+    return { moi: m ? m.textContent : "", vous: (e.querySelector(".dl-top-vous") || {}).textContent || "" }; });
+  verifier("Invité : surligné parmi les meilleurs duellistes (ou son rang)", /Lynx futé \(vous\)/.test(topInv.moi) || /^Vous : /.test(topInv.vous), topInv);
+  // « Un autre nom » : le nouveau nom est réservé, l'ancien libéré, et les lignes du classement le suivent.
+  await g.click("#dl-autre-nom");
+  await g.waitForFunction(() => document.querySelector("#dl-moi-nom").textContent !== "Lynx futé" && !document.querySelector("#dl-autre-nom").disabled);
+  const nomNeuf = await g.textContent("#dl-moi-nom"), inv2 = await g.evaluate(() => MorandCompte.invite()), iv2 = await lireBase("");
+  verifier("Invité : « Un autre nom » renomme ses lignes du classement",
+    inv2.uid === u && inv2.profil.pseudo === nomNeuf && iv2.pseudos[nomNeuf.toLowerCase()] === u && !iv2.pseudos["lynx futé"]
+    && iv2.classement["duel-victoires"][u].p === nomNeuf && iv2.classement["duel-points"][u].a === inv2.profil.avatar && iv2.classement["duel-points"][u].s === 120,
+    { nomNeuf, profil: inv2.profil, v: iv2.classement["duel-victoires"][u] });
+  // Partie suivante (plus de 20 s après) : les points s'ajoutent, sans nouveau compte.
+  await proprio("PATCH", `classement/duel-victoires/${u}`, { t: Date.now() - 30000 }); await proprio("PATCH", `classement/duel-points/${u}`, { t: Date.now() - 30000 });
+  await g.evaluate(nom => MorandCompte.duel({ id: "INV-2", victoire: false, points: 80, invite: { nom, av: "guide" } }), nomNeuf);
+  verifier("Invité : partie suivante ajoutée au même nom", (await lireBase(`classement/duel-points/${u}`)).s === 200
+    && (await lireBase(`classement/duel-victoires/${u}`)).s === 1 && anonymes === 1, { anonymes });
+  await g.goto(SITE + "/capitales/classement/#duel-points");
+  await g.waitForSelector(".mc-c-moi");
+  verifier("Invité : sa ligne surlignée dans le classement", (await g.textContent(".mc-c-moi .mc-nom")) === `${nomNeuf} (vous)`);
+  // Avec un compte, la fin d'un duel crédite le compte, jamais un invité.
+  await b.evaluate(() => MorandCompte.duel({ id: "TEST-1-4", victoire: false, points: 0, invite: { nom: "Pirate", av: "guide" } }));
+  verifier("Duel avec un compte : pas d'invité créé", (await b.evaluate(() => MorandCompte.invite())) === null && !(await lireBase("pseudos/pirate")) && anonymes === 1);
+  await G.ctx.close();
 
   // Admin : Bob retire Alice.
   await proprio("PUT", "admins/g-bob", true);
