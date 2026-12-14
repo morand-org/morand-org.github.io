@@ -1225,11 +1225,24 @@ async function capitalesCarte(nav) {
 
   await carte("libre"); await p.waitForTimeout(600);
   const centre = await p.$eval("#cp-svg", e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 3]; });
+  let revele = null;
   for (let k = 0; k < 11; k++) {
     if (k < 4) await p.click("#cp-indice-pays");
     await p.mouse.click(centre[0], centre[1]); await p.click("#cp-carte-valider"); await p.waitForTimeout(60);
+    if (k === 0) {   // juste après : le trait part de l'épingle ; ensuite, il touche la capitale, qui apparaît
+      const etape = () => p.evaluate(() => { const t = document.querySelector("#cp-calque .cp-trait"), c = document.querySelector("#cp-calque .cp-capitale");
+        return { verdict: document.querySelector("#cp-carte-verdict").textContent, bonne: document.querySelector("#cp-carte-bonne").textContent,
+          arrive: !!t && !!c && Math.hypot(t.x2.baseVal.value - c.cx.baseVal.value, t.y2.baseVal.value - c.cy.baseVal.value) < 0.01,
+          cache: !!c && c.classList.contains("cp-cache"), apparait: !!c && c.classList.contains("cp-apparait") }; });
+      revele = { avant: await etape() }; await p.waitForTimeout(900); revele.apres = await etape();
+    }
     if (k < 10) { await p.click("#cp-carte-suivant"); await p.waitForTimeout(60); }
   }
+  const motAttendu = d => d <= 50 ? "Dans le mille" : d <= 300 ? "Tout près" : d <= 1000 ? "Proche" : "Loin";
+  const kmVu = Number((/est à ([\d\s\u202f\u00a0]+) km/.exec(revele.apres.bonne) || [, ""])[1].replace(/\D/g, ""));
+  verifier("Capitales, carte : un mot selon la distance (Dans le mille, Tout près, Proche, Loin) avec les points ; le trait file de l'épingle à la capitale, qui apparaît au bout",
+    revele.apres.verdict === `${motAttendu(kmVu)} · ${(/· (.*)$/.exec(revele.apres.verdict) || [])[1]}` && /^(Dans le mille|Tout près|Proche|Loin) · [\d\s\u202f\u00a0]+ points$/.test(revele.apres.verdict)
+    && !revele.avant.arrive && revele.avant.cache && revele.apres.arrive && !revele.apres.cache && revele.apres.apparait, { kmVu, revele });
   const pr = { etat: await txt("#cp-carte-etat"), suite: await txt("#cp-carte-suivant"), indice: await p.$eval("#cp-indice-pays", b => b.disabled ? "désactivé" : b.textContent.trim()) };
   await p.click("#cp-carte-suivant"); await p.waitForTimeout(100);
   pr.indice12 = await p.$eval("#cp-indice-pays", b => b.disabled ? "désactivé" : b.textContent.trim());

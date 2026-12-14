@@ -160,4 +160,31 @@
     };
   };
   window.MorandCarteVue.km = km;
+
+  // Précision d'une épingle, selon sa distance (km) à la capitale : le mot et sa couleur (Épingle et duel sur la carte).
+  window.MorandCarteVue.precision = d => d <= 50 ? { mot: "Dans le mille", classe: "cp-ok" } : d <= 300 ? { mot: "Tout près", classe: "cp-ok" }
+    : d <= 1000 ? { mot: "Proche", classe: "" } : { mot: "Loin", classe: "cp-non" };
+
+  // Révélation : chaque trait part de son épingle et file vers la capitale (traits : des <line> dont x2, y2 est la capitale) ;
+  // à l'arrivée, le point de la capitale apparaît, avec une onde. Mouvement réduit demandé : tout apparaît d'un coup.
+  window.MorandCarteVue.reveler = function (traits, capitale, ms = 650) {
+    const onde = () => {
+      if (!capitale || !capitale.parentNode) return;
+      capitale.classList.remove("cp-cache"); capitale.classList.add("cp-apparait");
+      const o = capitale.cloneNode(false); o.setAttribute("class", "cp-onde");   // même rayon (data-r), suit le zoom
+      o.addEventListener("animationend", () => o.remove());
+      capitale.parentNode.insertBefore(o, capitale);
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !traits.length) return onde();
+    const fins = traits.map(t => ["x1", "y1", "x2", "y2"].map(k => Number(t.getAttribute(k))));
+    traits.forEach((t, i) => { t.setAttribute("x2", fins[i][0]); t.setAttribute("y2", fins[i][1]); });
+    if (capitale) capitale.classList.add("cp-cache");
+    const t0 = performance.now();
+    const pas = maintenant => {
+      const k = Math.min(1, (maintenant - t0) / ms), e = 1 - (1 - k) ** 3;   // part vite, ralentit à l'arrivée
+      traits.forEach((t, i) => { const [x1, y1, x2, y2] = fins[i]; t.setAttribute("x2", x1 + (x2 - x1) * e); t.setAttribute("y2", y1 + (y2 - y1) * e); });
+      if (k < 1) requestAnimationFrame(pas); else onde();
+    };
+    requestAnimationFrame(pas);
+  };
 })();

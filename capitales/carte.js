@@ -163,12 +163,16 @@
     const pts = points(c.d); partie.total += pts;
     partie.manches.push({ pays: p.pays, capitale: c.nom, d: c.d, pts, indices: p.vu.pays + p.vu.or });
     const [cx, cy] = versXY(c.la, c.lo), calque = $("#cp-calque");
-    calque.insertBefore(el("line", { class: "cp-trait", x1: punaise[0], y1: punaise[1], x2: cx, y2: cy, "data-trait": 2 }), calque.firstChild);
+    const trait = el("line", { class: "cp-trait", x1: punaise[0], y1: punaise[1], x2: cx, y2: cy, "data-trait": 2 });
+    calque.insertBefore(trait, calque.firstChild);
     $(`.cp-terre[data-pays="${CSS.escape(p.pays)}"]`)?.classList.add("cp-revele");
-    calque.appendChild(el("circle", { class: "cp-capitale", cx, cy, "data-r": 7, r: 1, "data-trait": 2 }));
+    const point = el("circle", { class: "cp-capitale", cx, cy, "data-r": 7, r: 1, "data-trait": 2 });
+    calque.appendChild(point);
     cadrer([punaise, [cx, cy]]);
-    $("#cp-carte-verdict").textContent = `${nombre(pts)} points`;
-    $("#cp-carte-verdict").className = "cp-verdict " + (pts >= 4000 ? "cp-ok" : pts < 1500 ? "cp-non" : "");
+    MorandCarteVue.reveler([trait], point);   // le trait file de l'épingle à la capitale, qui apparaît au bout
+    const pr = MorandCarteVue.precision(c.d);
+    $("#cp-carte-verdict").textContent = `${pr.mot} · ${nombre(pts)} points`;
+    $("#cp-carte-verdict").className = "cp-verdict " + pr.classe;
     const autres = CARTE.capitales[p.pays].slice(1).map(k => k[0]);
     $("#cp-carte-bonne").innerHTML = `<b>${esc(c.nom)}</b> (${esc(p.pays)}) · votre épingle est à ${nombre(c.d)} km`;
     $("#cp-carte-note").textContent = autres.length ? `${p.pays} a aussi ${autres.length > 1 ? "d'autres capitales" : "une autre capitale"} : ${autres.join(", ")}.` : "";

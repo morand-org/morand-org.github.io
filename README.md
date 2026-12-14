@@ -195,6 +195,8 @@ sans classement) et, pour les quiz, les listes personnelles (étoiles, à retrav
   `outils/capitales/silhouettes.mjs`, qui refait `capitales/silhouettes.json`.
 - **Épingle sur la carte** et **Atlas des capitales** (`capitales/carte.js`) : la carte (`capitales/carte.json`), son
   dessin et ses gestes (déplacement, zoom aux doigts) sont dans `capitales/carte-vue.js`, que le duel sur la carte reprend.
+  Après chaque épingle (solo et duel), un mot selon la distance (Dans le mille ≤ 50 km, Tout près ≤ 300 km, Proche
+  ≤ 1 000 km, Loin) ; le trait file de l'épingle à la capitale, qui apparaît au bout (`precision` et `reveler`).
 
 Les joueurs connectés entrent au classement du jour (`palette-AAAAMMJJ`, `defi-AAAAMMJJ` : un seul résultat par jour)
 et au classement des Silhouettes. Après un changement de `capitales/duel/regles.json`, le republier dans la console
