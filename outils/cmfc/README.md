@@ -62,6 +62,24 @@ nationale (choix du propriétaire, 15 déc. 2026). Le guide réserve la dexamét
 soupçonné : les questions n'en dépendent pas. Grossesse : chapitres 2 à 6 des lignes
 directrices nationales de l'ASPC (PDF de publications.gc.ca), Diabète Canada (chapitre 36) et GÉCSSP (2022).
 
+## Page `/cmfc/` (prototype caché)
+
+Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site, aucun lien vers elle ; progrès gardés sur
+l'appareil (`localStorage` « morand-cmfc-v1 »), sans compte ni classement pour l'instant (les comptes de Géographie et les règles
+de la base ne sont pas touchés).
+
+- `cmfc/banque.json` : construite par `node outils/cmfc/construire-banque.mjs` (registre, sources et questions) ; à refaire après
+  chaque changement de la banque. Les tests (`SCENARIOS=fichiers`) refusent une banque incohérente ou pas à jour.
+- Défi du jour : 10 questions, les mêmes pour tous le même jour (heure de l'Est), deux par sujet ; correction après chaque question.
+- Révision espacée : manquée (ou réussie en partie), retour le lendemain ; réussie, dans 3, 7, 14, puis 30 jours, ensuite
+  maîtrisée ; 10 questions jamais vues par jour ; sujet facultatif.
+- Menus : points partiels (part des bonnes réponses choisies).
+- Choix mêlés à l'affichage (dans la banque, la bonne réponse est souvent la première) ; au défi, le même ordre pour tous.
+- Toutes les questions s'affichent, avec « non relue » tant qu'un médecin ne les a pas relues (`statut.relue`).
+- En-tête provisoire : le cèdre de Morand (`morand/ouverture-cedre.svg`) sur le guilloché (`cmfc/guilloche.svg`, généré par
+  `direction-artistique/guilloche.cjs`), en attendant l'illustration « buste et cèdre ».
+- Tests : scénario `cmfc` de `tests/site.test.mjs`.
+
 ## Direction artistique (`direction-artistique/`)
 
 « Sceau de cèdre », approuvée le 14 déc. 2026 : composants de Géographie, accent vert cèdre, fond guilloché (généré par
