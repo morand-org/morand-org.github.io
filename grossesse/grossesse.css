@@ -1,0 +1,112 @@
+/* Suivi de grossesse : complète le style des outils d'aide à la décision (/antidepresseurs/choix/choix.css). */
+
+/* ---------------------------------------------------------------- formulaire */
+[hidden] { display: none !important; }
+.sous-t { clear: both; margin: 12px 0 6px; font: 500 10px/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--or-texte); }
+.sous-t .fac { margin-left: 6px; letter-spacing: .06em; text-transform: none; font: italic 400 .86rem/1 var(--serif); color: var(--discret); }
+.choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.choix .opt { min-height: 40px; padding: 0 16px; font-size: .92rem; }
+.champs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; padding: 4px 0 2px; }
+.champ { display: inline-flex; flex-direction: column; gap: 5px; font: 500 10px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--discret); }
+.champ input { width: 118px; min-height: 40px; padding: 0 10px; border: 1px solid var(--filet); border-radius: 10px; background: var(--carte);
+  color: var(--encre); font: 400 1.1rem/1 var(--serif); letter-spacing: 0; text-transform: none; }
+.champ.court input { width: 82px; }
+.champ.mini input { width: 58px; }
+.champ input[type="date"] { width: 170px; font-size: 1rem; }
+.champ input:focus { border-color: var(--or); outline: none; box-shadow: 0 0 0 2px var(--or); }
+.champ.ta { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+.champ.ta > span:first-child { flex-basis: 100%; }
+.champ.ta input { width: 70px; }
+.champ.ta .sl { font: 400 1.2rem/1 var(--serif); color: var(--discret); }
+.pas-pp { display: contents; }
+.ag-calc { min-height: 1.4em; margin: 6px 0 0; font: italic 400 .95rem/1.4 var(--serif); color: var(--encre-2); }
+.ag-calc.err { color: var(--alerte); font-style: normal; }
+
+.normal-l { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 0 4px; }
+.normal { min-height: 36px; padding: 0 16px; border: 1px solid var(--ok); border-radius: 999px; background: var(--ok-fond); color: var(--ok); cursor: pointer;
+  font: 500 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.normal:hover { background: var(--ok); color: var(--papier); }
+.normal-l .aide { font: italic 400 .88rem/1.35 var(--serif); color: var(--discret); }
+.q { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 9px 0; border-bottom: 1px solid var(--filet); }
+.q-lib { flex: 1 1 210px; min-width: 0; font-size: .94rem; line-height: 1.3; }
+.q:has(input:checked) .q-lib { font-weight: 600; }
+.q-opts { display: flex; flex-wrap: wrap; gap: 5px; }
+.q .opt { min-height: 34px; padding: 0 12px; font-size: .84rem; }
+.q .opt.anormal:has(input:checked) { background: var(--alerte); border-color: var(--alerte); color: var(--papier); }
+.q:has(.anormal input:checked) .q-lib { color: var(--alerte); }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.puces .opt { min-height: 34px; padding: 4px 12px; font-size: .84rem; line-height: 1.25; text-align: left; }
+.pres .choix .opt { min-height: 36px; }
+.detail-crit .opt { text-align: left; line-height: 1.3; padding-top: 6px; padding-bottom: 6px; }
+
+/* ---------------------------------------------------------------- résultats */
+.resume { margin: 10px 0 0; font: italic 400 1rem/1.45 var(--serif); color: var(--encre-2); }
+.barre-bilan { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.copier, .tout { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  font: 500 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.copier { border: 1px solid var(--encre); background: var(--encre); color: var(--papier); }
+.copier:hover { background: var(--or-texte); border-color: var(--or-texte); }
+.tout { border: 1px solid var(--filet); background: var(--carte); color: var(--encre-2); }
+.tout:hover, .tout[aria-pressed="true"] { border-color: var(--or); color: var(--encre); }
+
+.bloc { margin: 22px 0 0; }
+.bloc > h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; padding-top: 10px; border-top: 1px solid var(--encre); font: 400 1.4rem/1.2 var(--serif); }
+.nb-b { font: 500 10.5px/1 var(--sans); letter-spacing: .16em; color: var(--or-texte); }
+.bloc.conduite > h3, .bloc.conduite .nb-b { color: var(--alerte); }
+.intro-b { margin: 4px 0 8px; font: italic 400 .95rem/1.45 var(--serif); color: var(--encre-2); }
+.st-g { margin: 16px 0 6px; font: 500 10px/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--or-texte); }
+
+/* Conduites (réponses et mesures anormales) et plaintes */
+.alertes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.alerte { margin: 0; padding: 11px 14px 10px; border: 1px solid var(--filet); border-left: 4px solid var(--or); border-radius: 4px 14px 14px 4px;
+  background: var(--carte); color: var(--encre); font-size: .9rem; font-weight: 400; }
+.alerte p { margin: 0 0 5px; }
+.alerte .niv { font: 600 9.5px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.alerte .quoi { font: 400 1.06rem/1.3 var(--serif); color: var(--encre); }
+.alerte .txt { color: var(--encre-2); }
+.alerte .src { margin: 6px 0 0; font-size: .78rem; color: var(--discret); }
+.n-urgence { border-left-color: var(--alerte); background: var(--alerte-fond); }
+.n-urgence .niv { color: var(--alerte); }
+.n-jour { border-left-color: var(--alerte); }
+.n-jour .niv { color: var(--alerte); }
+.n-48h { border-left-color: var(--jaune); }
+.n-48h .niv { color: var(--jaune); }
+.n-traiter .niv, .n-note .niv { color: var(--or-texte); }
+.n-plainte { border-left-color: var(--filet); }
+
+/* Checklist */
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.item { border: 1px solid var(--filet); border-radius: 14px; background: var(--carte); box-shadow: var(--ombre); font-size: .9rem; }
+.item.chk { display: grid; grid-template-columns: 46px minmax(0, 1fr); }
+.coche { display: grid; place-items: center; border-right: 1px solid var(--filet); cursor: pointer; }
+.coche input { width: 22px; height: 22px; margin: 0; accent-color: var(--ok); cursor: pointer; }
+.item.fait { background: var(--ok-fond); box-shadow: none; }
+.item.fait .ti { color: var(--encre-2); }
+.item.fait .coche { border-right-color: transparent; }
+.item details { min-width: 0; margin: 0; }
+.item summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 11px 14px; list-style: none; cursor: pointer; font: inherit; color: inherit; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: "▾"; grid-column: 2; grid-row: 1 / span 3; align-self: center; color: var(--or-texte); font-size: .9rem; }
+.item details[open] > summary::after { content: "▴"; }
+.item summary:hover .ti { color: var(--or-texte); }
+.it-tete { grid-column: 1; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.quand { font: 600 9.5px/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--or-texte); }
+.ti { grid-column: 1; font: 400 1.06rem/1.3 var(--serif); color: var(--encre); }
+.meta { grid-column: 1; margin-top: 3px; font-size: .8rem; color: var(--discret); }
+.det { margin: 0 14px 12px; padding-top: 8px; border-top: 1px solid var(--filet); color: var(--encre-2); }
+.det p { margin: 0 0 6px; }
+.src { margin-top: 8px; font-size: .78rem; color: var(--discret); }
+.src-t { margin-right: 8px; font: 500 9.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--or-texte); }
+.src a { color: var(--discret); }
+.src a:hover { color: var(--or-texte); }
+.src a.outil-lien { color: var(--or-texte); font-weight: 600; text-decoration: none; }
+
+/* Note au dossier */
+.note-bloc .note-texte { display: block; width: 100%; margin: 10px 0 8px; padding: 10px 12px; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte);
+  color: var(--encre); font: 400 .84rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; resize: vertical; }
+
+@media print {
+  .barre-bilan, .note-bloc .copier, .profil, .voir { display: none !important; }
+  .item { box-shadow: none; break-inside: avoid; }
+  .item summary::after { content: none; }
+}

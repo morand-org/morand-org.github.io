@@ -28,7 +28,7 @@ function verifier(nom, condition, detail) {
   else { echecs++; console.error(`ÉCHEC : ${nom}${detail !== undefined ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`); }
 }
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -1353,6 +1353,102 @@ async function bilan(nav) {
   await ctx.close();
 }
 
+/* Suivi de grossesse : checklist par âge gestationnel (outils/grossesse/data.py → donnees.js), conduite des réponses anormales selon
+   l'âge gestationnel, note très brève (BBBB, pas de PL…). Les éléments du profil (Rh négatif, risque de prééclampsie) s'ajoutent. */
+const donneesGRO = () => JSON.parse(lire("grossesse/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.GROSSESSE = /, "").replace(/;\s*$/, ""));
+async function grossesse(nav) {
+  const D = donneesGRO();
+  const { ctx, p, erreurs } = await ouvrir(nav, "/grossesse/", { largeur: 390 });
+  const etat = () => p.evaluate(() => {
+    const liste = c => [...document.querySelectorAll(".bloc." + c + " .ti")].map(x => x.textContent);
+    return { faire: liste("faire"), prevoir: liste("prevoir"), sur: document.getElementById("sur").textContent,
+      conduites: [...document.querySelectorAll(".bloc.conduite .alerte")].map(a => a.querySelector(".niv").textContent + " | " + a.querySelector(".quoi").textContent + " | " + a.querySelector(".txt").textContent),
+      questions: [...document.querySelectorAll(".q:not([hidden])")].map(q => q.dataset.q),
+      vide: (document.querySelector("#sortie .vide") || {}).textContent || "", note: (document.getElementById("note-texte") || {}).value || "",
+      sources: [...document.querySelectorAll(".item, .alerte")].every(li => li.querySelectorAll(".src a[href^='https://']").length > 0),
+      deborde: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  const visite = async (sem, jours, { type, ids = [], age, g, pp, imc } = {}) => {
+    await p.click("button[type=reset]"); await p.waitForTimeout(50);
+    if (type) await p.check(`input[name="type"][value="${type}"]`);
+    if (sem != null) await p.fill("#sem", String(sem));
+    if (jours != null) await p.fill("#jours", String(jours));
+    for (const [id, v] of [["age", age], ["g", g], ["p", pp], ["imc", imc]]) if (v != null) await p.fill("#" + id, String(v));
+    for (const id of ids) await p.check(`input[name="c"][value="${id}"]`);
+    await p.waitForTimeout(120); return etat();
+  };
+  const a = (e, t) => e.faire.includes(t);
+  let e = await etat();
+  verifier("Grossesse : au départ, l'outil demande l'âge gestationnel", /âge gestationnel/.test(e.vide) && !e.faire.length, e.vide);
+  e = await visite(9, 2);
+  verifier("Grossesse, 9 2/7 sem : 1re visite choisie d'office; bilan prénatal, TAAN, dépistage prénatal, acide folique 0,4-1 mg; pas de mouvements fœtaux ni de contractions",
+    e.sur === "9 2/7 sem · 1re visite" && a(e, "Bilan prénatal sanguin (entre 10 et 14 sem)") && a(e, "Chlamydia et gonorrhée (TAAN)")
+    && a(e, "Dépistage prénatal des trisomies : informer, test entre 10 et 13 6/7 sem") && a(e, "Acide folique : multivitamine 0,4 à 1 mg/j")
+    && !e.questions.includes("mf") && !e.questions.includes("cu") && e.questions.includes("ps") && e.questions.includes("novo"), e);
+  verifier("Grossesse : chaque ligne a au moins une source (lien https), sans défilement horizontal à 390 px", e.sources && !e.deborde, e);
+  e = await visite(12, 0, { type: "init", age: 37, g: 1, imc: 32, ids: ["atn"] });
+  verifier("Grossesse, 12 sem, nullipare de 37 ans avec IMC 32 : AAS 162 mg (risque de prééclampsie), HbA1c, acide folique 4 mg, gain visé 5 à 9 kg",
+    a(e, "AAS 162 mg au coucher, de 12-16 sem à 36 sem") && a(e, "HbA1c (dépistage précoce du diabète)")
+    && a(e, "Acide folique : 4 mg/j jusqu'à 12 sem (risque élevé)") && a(e, "Gain de poids visé : 5 à 9 kg"), e.faire);
+  e = await visite(12, 0, { type: "init", age: 30, g: 2, pp: 1 });
+  verifier("Grossesse, 12 sem, multipare de 30 ans sans facteur : ni AAS ni HbA1c", !a(e, "AAS 162 mg au coucher, de 12-16 sem à 36 sem") && !a(e, "HbA1c (dépistage précoce du diabète)"), e.faire);
+  e = await visite(27, 4, { ids: ["rh_neg"] });
+  verifier("Grossesse, 27 4/7 sem, Rh négatif : suivi choisi d'office; HGO 50 g, FSC et anticorps, dcaT, WinRho; SGB pas encore",
+    e.sur === "27 4/7 sem · Suivi" && a(e, "HGO 50 g (1 h, non à jeun)") && a(e, "FSC, groupe Rh et recherche d'anticorps") && a(e, "Vaccin dcaT (coqueluche)")
+    && a(e, "WinRho 300 µg IM à 28 sem") && !a(e, "Culture du streptocoque du groupe B (35 à 37 sem)") && e.questions.includes("mf") && e.questions.includes("cu"), e);
+  e = await visite(27, 4, { ids: ["db_pre"] });
+  verifier("Grossesse : pas d'HGO 50 g en cas de diabète préexistant", !a(e, "HGO 50 g (1 h, non à jeun)"), e.faire);
+  e = await visite(30, 0);
+  await p.click("#normal");
+  await p.check('input[name="q_mf"][value="bas"]'); await p.check('input[name="q_novo"][value="leg"]');
+  await p.fill("#tas", "118"); await p.fill("#tad", "72"); await p.fill("#hu", "30"); await p.fill("#bcf", "145");
+  await p.check('input[name="inc"][value="reflux"]');
+  await p.check('.item.chk input[data-id="dcat"]'); await p.waitForTimeout(120);
+  e = await etat();
+  verifier("Grossesse, 30 sem, mouvements diminués : unité des naissances sans délai; nausées légères : traiter (doxylamine-pyridoxine)",
+    e.conduites[0].startsWith("Unité des naissances ou urgence, sans délai | Mouvements fœtaux : diminués") && e.conduites.some(c => /^Traiter et suivre \| Nausées/.test(c) && /Doxylamine-pyridoxine/.test(c)), e.conduites);
+  verifier("Grossesse : la note est très brève (AG, symptômes abrégés, examen, fait, RV)",
+    /^Suivi de grossesse : 30 sem \(DPA \d{4}-\d\d-\d\d\)\.\nMF diminués, pas de PL, pas de PS, pas de CU, NoVo légers, pas de sx PE, pas de dlr abdo, pas de sx urinaires, pas de prurit, afébrile, pas de leucorrhée anormale, humeur OK\. Reflux\.\nTA 118\/72, HU 30 cm, BCF 145\.\nFait : dcaT\.\nRV 2 sem\.$/.test(e.note), e.note);
+  await p.check('input[name="q_mf"][value="ok"]'); await p.waitForTimeout(80);
+  e = await etat();
+  verifier("Grossesse : « bougent bien » s'écrit BBBB dans la note", /^Suivi de grossesse[^\n]*\nBBBB, pas de PL, pas de PS, pas de CU/.test(e.note), e.note);
+  e = await visite(14, 0, { type: "suivi" });
+  await p.check('input[name="q_ps"][value="oui"]'); await p.waitForTimeout(80);
+  const ps14 = (await etat()).conduites;
+  e = await visite(24, 0);
+  await p.check('input[name="q_ps"][value="oui"]'); await p.waitForTimeout(80);
+  const ps24 = (await etat()).conduites;
+  verifier("Grossesse, pertes sanguines : évaluation le jour même avant 20 sem; unité des naissances sans délai à 20 sem ou plus",
+    /^Évaluation le jour même \| Pertes sanguines/.test(ps14[0] || "") && /^Unité des naissances ou urgence, sans délai \| Pertes sanguines/.test(ps24[0] || ""), { ps14, ps24 });
+  e = await visite(32, 0);
+  await p.fill("#tas", "164"); await p.fill("#tad", "100"); await p.waitForTimeout(80);
+  e = await etat();
+  verifier("Grossesse : TA ≥ 160/110 → HTA sévère, sans délai", /^Unité des naissances ou urgence, sans délai \| TA 164\/100 \| TA ≥ 160\/110/.test(e.conduites[0] || ""), e.conduites);
+  await p.check('input[name="mode"][value="dpa"]');
+  const dpa = new Date(); dpa.setDate(dpa.getDate() + 280 - (33 * 7 + 2));
+  await p.fill("#dpa", dpa.getFullYear() + "-" + String(dpa.getMonth() + 1).padStart(2, "0") + "-" + String(dpa.getDate()).padStart(2, "0"));
+  await p.waitForTimeout(80);
+  e = await etat();
+  verifier("Grossesse : l'âge gestationnel se calcule à partir de la DPA", e.sur.startsWith("33 2/7 sem"), e.sur);
+  e = await visite(null, null, { type: "pp", ids: ["pp_dg", "pp_allait"] });
+  verifier("Grossesse, post-partum après un diabète gestationnel : HGOP 75 g, contraception, acide folique pendant l'allaitement; questions du post-partum",
+    e.sur === "Post-partum" && a(e, "HGOP 75 g entre 6 sem et 6 mois post-partum") && a(e, "Contraception") && a(e, "Acide folique 0,4 mg et multivitamine pendant l'allaitement")
+    && e.questions.join(",") === "humeur,pp_saign,pp_allait_q" && /^Visite post-partum\./.test(e.note), e);
+  await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+  await p.click("#copier"); await p.waitForTimeout(200);
+  const copie = await p.evaluate(() => navigator.clipboard.readText());
+  verifier("Grossesse : « Copier la note » copie la note dans le presse-papiers", copie === (await etat()).note && /copiée/.test(await p.locator("#copier").textContent()), copie.slice(0, 80));
+  verifier("Grossesse, données : chaque source a un lien https; chaque élément, conduite et plainte cite au moins une source connue",
+    Object.values(D.sources).every(s => /^https:\/\//.test(s[1])) && D.items.every(i => i.src.length && i.src.every(k => D.sources[k]))
+    && D.questions.every(q => Object.values(q.conduites).flat().every(c => c.src.every(k => D.sources[k])))
+    && [...D.inconforts, ...D.expositions].every(x => x[4].every(k => D.sources[k])));
+  const hub = lire("guides/aide-decision/index.html");
+  verifier("Grossesse : carte dans l'aide à la décision, avec l'outil et le guide PDF",
+    hub.includes('href="/grossesse/"') && hub.includes('href="/grossesse/guide-grossesse-2026.pdf"') && fs.existsSync(path.join(RACINE, "grossesse/guide-grossesse-2026.pdf")));
+  verifier("Grossesse, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
 /* Migraine (outil de l'INESSS) : plan de traitement. Crise : AINS, acétaminophène, triptans et naproxène-sumatriptan classés selon les cotes
    (gépants seulement après l'échec de 2 triptans ou si tous les triptans sont écartés); prophylaxie de 1re ligne parmi les molécules favorables
    au type de migraine coché; 2e ligne après l'échec de 2 classes; produits de santé naturels à part; plan suggéré et interactions. */
@@ -1675,8 +1771,8 @@ function fichiers() {
   verifier("Comparateurs : la section « Méthode » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
     ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
-  verifier("Aide à la décision : six outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception), aucun en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 6 && !lire("guides/aide-decision/index.html").includes("En préparation"));
+  verifier("Aide à la décision : huit outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique, suivi de grossesse), aucun en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 8 && !lire("guides/aide-decision/index.html").includes("En préparation"));
   // Guide Morand, 3e onglet « Aide à la décision » : page cachée (non indexée, absente du plan du site), atteinte par l'onglet des deux catalogues.
   const aide = lire("guides/aide-decision/index.html"), swGuides = lire("guides/sw.js");
   verifier("Aide à la décision : page cachée (non indexée, absente du plan du site), onglet courant, liée par le 3e onglet des guides et des ressources",
@@ -1994,7 +2090,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
