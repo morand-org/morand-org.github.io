@@ -148,6 +148,7 @@ PAGE = """<!doctype html>
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
 <link rel="stylesheet" href="/grossesse/grossesse.css">
+<script src="/morand/info.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#profil">Aller à la visite</a>
@@ -158,10 +159,7 @@ PAGE = """<!doctype html>
 <div class="intro">
 <p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
 <h1>Le <em>suivi de grossesse</em></h1>
-<p class="chapeau">Pour le suivi de grossesse à faible risque en médecine familiale. Entrez l'âge gestationnel : l'outil dresse la
-checklist de la visite, donne la conduite quand une réponse aux questions courantes est anormale et rédige une note très brève
-à copier au dossier. Fondé sur les protocoles québécois de suivi de grossesse, les fiches Périnatalité du MSSS, le PIQ et les
-directives de la SOGC.</p>
+<div class="chapeau"><span>Entrez l'âge gestationnel : la checklist de la visite, les conduites et une note très brève.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Pour le suivi de grossesse à faible risque en médecine familiale, en particulier par les résidents. L'outil dresse la checklist de la visite selon l'âge gestationnel, donne la conduite quand une réponse aux questions courantes ou une mesure de l'examen est anormale et rédige une note très brève à copier au dossier, d'après les protocoles québécois de suivi de grossesse, les fiches Périnatalité du MSSS, le PIQ et les directives de la SOGC.</p><p>L'âge gestationnel suffit pour la checklist. Répondez ensuite aux questions et entrez l'examen; les antécédents ({nb} cases, plus bas) ajoutent les éléments propres à la patiente, comme le WinRho ou l'AAS.</p></div></details></div>
 <p class="signature">Philippe Teboul M.D. · {maj} · rien n'est transmis ni conservé</p>
 <p class="liens-haut"><a href="{pdf}" type="application/pdf">Guide détaillé (PDF)</a><a href="{gbppc}" rel="noopener">Fiches Périnatalité du MSSS</a></p>
 </div>
@@ -171,8 +169,6 @@ directives de la SOGC.</p>
 <h2 id="titre-profil">La visite</h2>
 <button type="reset" class="effacer">Tout effacer</button>
 </div>
-<p class="consigne">L'âge gestationnel suffit pour la checklist. Répondez ensuite aux questions et entrez l'examen; les
-antécédents ({nb} cases, plus bas) ajoutent les éléments propres à la patiente, comme le WinRho ou l'AAS.</p>
 {form}
 </form>
 <section id="resultats" class="resultats" aria-labelledby="titre-res">
@@ -189,7 +185,8 @@ antécédents ({nb} cases, plus bas) ajoutent les éléments propres à la patie
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir la checklist ↓</span></a>
 <footer class="pied">
 <details class="methode">
-<summary><h2>Méthode</h2></summary>
+<summary><h2>Méthode et limites</h2></summary>
+<p>La checklist reflète l'âge gestationnel et le profil entrés; le jugement clinique et le protocole de votre milieu priment.</p>
 <p><b>Sources.</b> D'abord les documents québécois : protocole médical et ordonnances collectives de suivi conjoint de la grossesse
 à faible risque du CISSS des Laurentides (révisés en mars 2026), fiches Périnatalité du Guide des bonnes pratiques en prévention
 clinique du MSSS, Programme québécois de dépistage prénatal, Protocole d'immunisation du Québec et Québec.ca. Puis les directives
@@ -206,8 +203,6 @@ réponses vont dans la note sous leur forme abrégée (BBBB, pas de PL, pas de P
 des Laurentides). Médicaments : statut RAMQ indiqué quand il a pu être vérifié.</p>
 <p class="sources">Toutes les références, avec leur date : voir le guide détaillé (PDF).</p>
 </details>
-<p>La checklist reflète l'âge gestationnel et le profil entrés; le jugement clinique et le protocole de votre milieu priment. Les
-données entrées ne sont ni conservées ni transmises.</p>
 <p class="liens"><a href="{pdf}" type="application/pdf">Guide détaillé (PDF)</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé, en particulier aux résidents en médecine
 familiale. Il ne remplace ni le jugement clinique, ni la supervision, ni les ordonnances et protocoles en vigueur.</p>
