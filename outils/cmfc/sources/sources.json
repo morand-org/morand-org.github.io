@@ -1896,6 +1896,101 @@
           ]
         }
       ]
+    },
+    {
+      "id": "SRC-LANAUDIERE-SNC-2024",
+      "titre": "Guide d'antibiothérapie du CSSSNL : système nerveux central",
+      "organisme": "CISSS de Lanaudière, territoire Nord (microbiologistes-infectiologues du Centre hospitalier régional de Lanaudière)",
+      "reference": "Chapitre « Système nerveux central » du guide d'antibiothérapie, version du 26 mars 2024 (2 p.)",
+      "annee": 2024,
+      "rang": 4,
+      "type": "Guide institutionnel régional (Québec)",
+      "source_regionale": true,
+      "liens": {
+        "fr": "https://www.cisss-lanaudiere.gouv.qc.ca/fileadmin/internet/cisss_lanaudiere/Professionnels/Antibiotherapie/2_systeme_nerveux_central__26_mars_2024_.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Version en ligne le 15 décembre 2026. Guide local : l'introduction précise que les choix tiennent compte de l'épidémiologie du milieu. Ses références datent de 1995 à 2009. Retenu pour l'adulte faute de ligne directrice canadienne nationale (choix du propriétaire, 15 décembre 2026) ; à remplacer si une ligne directrice nationale paraît.",
+      "portee": "Méningite aiguë, traitement empirique initial, adulte et enfant. Source régionale de rang 4. Le guide réserve la dexaméthasone de l'adulte au pneumocoque soupçonné : les questions sont écrites pour ne pas dépendre de ce critère.",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-15",
+        "acces": "PDF du chapitre sur le site du CISSS de Lanaudière, et introduction du guide",
+        "methode": "Citations comparées automatiquement au texte du PDF ; lignes du tableau confirmées sur l'image du PDF (le signe ⊕ du tableau veut dire « plus »)"
+      },
+      "extraits": [
+        {
+          "id": "SRC-LAN-SNC-adulte",
+          "lieu": "Tableau « Méningite aiguë », ligne « >1 mois à 50 ans »",
+          "citation": [
+            ">1 mois à 50 ans",
+            "S. pneumoniae N. meningitidis",
+            "Ceftriaxone 2g IV q 12h ⊕ Vancomycine 15mg/kg IV q 8h"
+          ],
+          "objectifs": [
+            "KE-068-04"
+          ]
+        },
+        {
+          "id": "SRC-LAN-SNC-urgent",
+          "lieu": "Tableau « Méningite aiguë », commentaires",
+          "citation": [
+            "Débuter l’antibiothérapie par la ceftriaxone (urgent ++)",
+            "Hémocultures P. lombaire +/-CT cérébral"
+          ],
+          "objectifs": [
+            "KE-068-02",
+            "KE-068-04"
+          ]
+        },
+        {
+          "id": "SRC-LAN-SNC-dexa",
+          "lieu": "Tableau « Méningite aiguë », ligne « >1 mois à 50 ans »",
+          "citation": [
+            "Chez l’adulte, considérer la dexaméthasone lorsque pneumocoque suspecté (LCR purulent ou avec cocci + ou foyer clinique ORL/pulmonaire associé et PL retardée) : 10 mg (0,15 mg/kg) IV q 6h X 4 jours à débuter ≤ 15 min. avant la ceftriaxone"
+          ],
+          "objectifs": [
+            "KE-068-04"
+          ]
+        },
+        {
+          "id": "SRC-LAN-SNC-listeria",
+          "lieu": "Tableau « Méningite aiguë », ligne « >50 ans ou immunocompromis »",
+          "citation": [
+            ">50 ans ou immunocompromis de tout âge ou alcoolisme",
+            "Comme 1 à 50 ans ⊕ Listeria monocytogenes",
+            "Régime ci-haut ⊕ Ampicilline 2g IV q 4h"
+          ],
+          "objectifs": [
+            "KE-068-01",
+            "KE-068-04"
+          ]
+        },
+        {
+          "id": "SRC-LAN-SNC-nouveau-ne",
+          "lieu": "Tableau « Méningite aiguë », ligne « < 1 mois »",
+          "citation": [
+            "Streptocoque B Entérocoque Entérobactéries Listeria monocytogenes",
+            "Ampicilline (1) ⊕ Gentamicine (2)"
+          ],
+          "objectifs": [
+            "KE-068-04"
+          ]
+        },
+        {
+          "id": "SRC-LAN-SNC-neurochirurgie",
+          "lieu": "Tableau « Méningite aiguë », ligne « Post-neurochirurgie »",
+          "citation": [
+            "porteur shunt ventriculaire ou trauma crânien pénétrant",
+            "Staph epidermidis Staph aureus Bacilles Gram neg",
+            "Vancomycine 15mg/kg IV q 8h ⊕ Ceftazidime 2g IV q 8h"
+          ],
+          "objectifs": [
+            "KE-068-01",
+            "KE-068-04"
+          ]
+        }
+      ]
     }
   ],
   "a_verifier": [

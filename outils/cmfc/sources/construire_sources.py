@@ -12,6 +12,8 @@ def norm(s):
     s = unicodedata.normalize("NFKC", s)
     s = s.replace("­", "").replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = s.replace("‑", "-")
+    # Police Symbol de Word : caractères d'usage privé que pdftotext ne traduit pas (vérifiés sur l'image du PDF).
+    s = s.replace("\uf0c5", "⊕").replace("\uf0a3", "≤")
     return re.sub(r"\s+", " ", s).strip()
 
 _cache = {}
@@ -450,6 +452,30 @@ SOURCES = [
     "verification": {"date": D2, "acces": "Texte intégral (PMC9328462, NCBI)", "methode": "Citations comparées automatiquement au texte téléchargé"},
     "extraits": [
       E("SRC-GECSSP-PERINAT-recommandation", "Points clés et recommandation", ["The Canadian Task Force on Preventive Health Care recommends against screening all individuals for depression during pregnancy and the postpartum period (up to 1 year after childbirth), using questionnaires (conditional recommendation, very low–certainty evidence).", "Usual clinical care during pregnancy and the postpartum period should include discussion with pregnant or postpartum people about their history of mental illness, current symptoms and well-being.", "This recommendation does not apply to usual care where the provider asks questions about and discusses a patient's mental health and proceeds based on their clinical judgment", "Nine provinces and territories provide guidance documents that suggest primary care providers (e.g., public health nurses, family physicians, midwives) screen patients with instruments such as the EPDS during pregnancy or the postpartum period"], ["KE-045-11"], "grossesse/gecssp-perinat.txt"),
+    ],
+  },
+  {
+    "id": "SRC-LANAUDIERE-SNC-2024",
+    "titre": "Guide d'antibiothérapie du CSSSNL : système nerveux central",
+    "organisme": "CISSS de Lanaudière, territoire Nord (microbiologistes-infectiologues du Centre hospitalier régional de Lanaudière)",
+    "reference": "Chapitre « Système nerveux central » du guide d'antibiothérapie, version du 26 mars 2024 (2 p.)",
+    "annee": 2024,
+    "rang": 4,
+    "type": "Guide institutionnel régional (Québec)",
+    "source_regionale": True,
+    "liens": {"fr": "https://www.cisss-lanaudiere.gouv.qc.ca/fileadmin/internet/cisss_lanaudiere/Professionnels/Antibiotherapie/2_systeme_nerveux_central__26_mars_2024_.pdf"},
+    "statut": "actuel",
+    "statut_note": "Version en ligne le 15 décembre 2026. Guide local : l'introduction précise que les choix tiennent compte de l'épidémiologie du milieu. Ses références datent de 1995 à 2009. Retenu pour l'adulte faute de ligne directrice canadienne nationale (choix du propriétaire, 15 décembre 2026) ; à remplacer si une ligne directrice nationale paraît.",
+    "portee": "Méningite aiguë, traitement empirique initial, adulte et enfant. Source régionale de rang 4. Le guide réserve la dexaméthasone de l'adulte au pneumocoque soupçonné : les questions sont écrites pour ne pas dépendre de ce critère.",
+    "langue": "français",
+    "verification": {"date": D2, "acces": "PDF du chapitre sur le site du CISSS de Lanaudière, et introduction du guide", "methode": "Citations comparées automatiquement au texte du PDF ; lignes du tableau confirmées sur l'image du PDF (le signe ⊕ du tableau veut dire « plus »)"},
+    "extraits": [
+      E("SRC-LAN-SNC-adulte", "Tableau « Méningite aiguë », ligne « >1 mois à 50 ans »", [">1 mois à 50 ans", "S. pneumoniae N. meningitidis", "Ceftriaxone 2g IV q 12h ⊕ Vancomycine 15mg/kg IV q 8h"], ["KE-068-04"], "lanaudiere/snc-brut.txt"),
+      E("SRC-LAN-SNC-urgent", "Tableau « Méningite aiguë », commentaires", ["Débuter l’antibiothérapie par la ceftriaxone (urgent ++)", "Hémocultures P. lombaire +/-CT cérébral"], ["KE-068-02", "KE-068-04"], "lanaudiere/snc-brut.txt"),
+      E("SRC-LAN-SNC-dexa", "Tableau « Méningite aiguë », ligne « >1 mois à 50 ans »", ["Chez l’adulte, considérer la dexaméthasone lorsque pneumocoque suspecté (LCR purulent ou avec cocci + ou foyer clinique ORL/pulmonaire associé et PL retardée) : 10 mg (0,15 mg/kg) IV q 6h X 4 jours à débuter ≤ 15 min. avant la ceftriaxone"], ["KE-068-04"], "lanaudiere/snc-brut.txt"),
+      E("SRC-LAN-SNC-listeria", "Tableau « Méningite aiguë », ligne « >50 ans ou immunocompromis »", [">50 ans ou immunocompromis de tout âge ou alcoolisme", "Comme 1 à 50 ans ⊕ Listeria monocytogenes", "Régime ci-haut ⊕ Ampicilline 2g IV q 4h"], ["KE-068-01", "KE-068-04"], "lanaudiere/snc-brut.txt"),
+      E("SRC-LAN-SNC-nouveau-ne", "Tableau « Méningite aiguë », ligne « < 1 mois »", ["Streptocoque B Entérocoque Entérobactéries Listeria monocytogenes", "Ampicilline (1) ⊕ Gentamicine (2)"], ["KE-068-04"], "lanaudiere/snc-brut.txt"),
+      E("SRC-LAN-SNC-neurochirurgie", "Tableau « Méningite aiguë », ligne « Post-neurochirurgie »", ["porteur shunt ventriculaire ou trauma crânien pénétrant", "Staph epidermidis Staph aureus Bacilles Gram neg", "Vancomycine 15mg/kg IV q 8h ⊕ Ceftazidime 2g IV q 8h"], ["KE-068-01", "KE-068-04"], "lanaudiere/snc-brut.txt"),
     ],
   },
 ]

@@ -3,7 +3,7 @@
     "rang": 68,
     "titre": "Méningite"
   },
-  "note": "Lot pilote. Aucune ligne directrice canadienne pour l'adulte trouvée le 14 décembre 2026 : les questions portent sur l'enfant de plus de 2 mois (Société canadienne de pédiatrie) et sur la santé publique.",
+  "note": "Lot pilote. Enfant de plus de 2 mois et contacts : Société canadienne de pédiatrie et santé publique. Adulte : aucune ligne directrice canadienne nationale trouvée ; guide régional du CISSS de Lanaudière (rang 4), retenu par le propriétaire le 15 décembre 2026.",
   "questions": [
     {
       "id": "Q-068-001",
@@ -306,6 +306,274 @@
           "date": "2026-12-14",
           "par": "Claude",
           "note": "Les précisions sur la culture rhinopharyngée et le statut vaccinal viennent du guide québécois ; la Société canadienne de pédiatrie dit seulement que les contacts étroits doivent recevoir une chimioprophylaxie et qu'on consulte la santé publique."
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-007",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-01",
+        "KE-068-04"
+      ],
+      "enonce": "Un homme de 44 ans qui a un trouble lié à l'usage de l'alcool arrive à l'urgence avec de la fièvre, une céphalée intense et une raideur de nuque. Vous soupçonnez une méningite bactérienne. Quel traitement empirique choisir ?",
+      "choix": [
+        "Ceftriaxone et vancomycine, plus ampicilline pour couvrir Listeria.",
+        "Ceftriaxone et vancomycine seulement, puisqu'il a moins de 50 ans.",
+        "Ampicilline et gentamicine.",
+        "Vancomycine et ceftazidime.",
+        "Ceftriaxone seule."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez l'adulte de moins de 50 ans, le traitement empirique d'une méningite bactérienne soupçonnée associe la ceftriaxone (2 g IV aux 12 h) et la vancomycine (15 mg/kg IV aux 8 h), contre S. pneumoniae et N. meningitidis. L'alcoolisme expose en plus à Listeria monocytogenes, comme l'âge de plus de 50 ans et l'immunodépression à tout âge : on ajoute l'ampicilline 2 g IV aux 4 h.",
+      "pourquoi_pas": {
+        "1": "L'alcoolisme expose à Listeria quel que soit l'âge : l'ampicilline s'ajoute même avant 50 ans.",
+        "2": "L'ampicilline et la gentamicine forment le traitement empirique du nourrisson de moins d'un mois, pas celui de l'adulte.",
+        "3": "La vancomycine et la ceftazidime visent les staphylocoques et les bacilles Gram négatif d'une méningite après une neurochirurgie, avec une dérivation ventriculaire ou après un traumatisme crânien pénétrant.",
+        "4": "Il manque la vancomycine, ajoutée contre un pneumocoque résistant aux céphalosporines, et l'ampicilline, ajoutée contre Listeria."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-LAN-SNC-listeria",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-adulte",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-nouveau-ne",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-neurochirurgie",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-vanco",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-15",
+          "par": "Claude",
+          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-008",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-04"
+      ],
+      "enonce": "Une femme de 38 ans a une otite moyenne depuis trois jours. Elle arrive avec de la fièvre, une céphalée et une raideur de nuque. La ponction lombaire, faite sans délai, ramène un LCR trouble et purulent. Vous allez donner la ceftriaxone et la vancomycine. Que faire pour la dexaméthasone ?",
+      "choix": [
+        "Donner 10 mg IV au plus 15 minutes avant la première dose de ceftriaxone, puis aux 6 heures pendant 4 jours.",
+        "Attendre la culture du LCR et ne la donner que si le pneumocoque est confirmé.",
+        "La réserver aux coccobacilles Gram négatif à la coloration de Gram, comme chez l'enfant.",
+        "La commencer après 48 heures d'antibiotiques si l'état ne s'améliore pas.",
+        "Ne pas en donner chez l'adulte."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez l'adulte, on considère la dexaméthasone quand un pneumocoque est soupçonné : LCR purulent, cocci Gram positif, ou foyer ORL ou pulmonaire quand la ponction lombaire est retardée. Ici, l'otite et le LCR purulent la justifient. La dose est de 10 mg (0,15 mg/kg) IV aux 6 heures pendant 4 jours, en commençant au plus 15 minutes avant la ceftriaxone.",
+      "pourquoi_pas": {
+        "1": "La dexaméthasone se commence au plus 15 minutes avant la première dose de ceftriaxone, donc bien avant le résultat de la culture.",
+        "2": "C'est le critère de la Société canadienne de pédiatrie chez l'enfant (H. influenzae). Chez l'adulte, on la considère quand un pneumocoque est soupçonné.",
+        "3": "Après 48 heures, elle n'est plus donnée au bon moment : elle doit précéder de peu la première dose de ceftriaxone.",
+        "4": "Chez l'adulte, on la considère justement quand un pneumocoque est soupçonné, comme ici."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-LAN-SNC-dexa",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-dexa-indication",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-adulte",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-15",
+          "par": "Claude",
+          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-009",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-02",
+        "KE-068-04"
+      ],
+      "enonce": "Un homme de 30 ans a de la fièvre, une céphalée et une raideur de nuque depuis quelques heures. Il est confus. Vous soupçonnez une méningite bactérienne et vous jugez qu'une tomodensitométrie doit précéder la ponction lombaire ; l'appareil ne sera libre que dans 2 heures. Que faire maintenant ?",
+      "choix": [
+        "Prélever les hémocultures, puis commencer tout de suite l'antibiothérapie empirique ; la ponction lombaire suivra l'imagerie.",
+        "Attendre l'imagerie, faire la ponction lombaire, puis commencer les antibiotiques pour ne pas fausser la culture du LCR.",
+        "Donner une première dose d'antibiotique par la bouche en attendant l'imagerie.",
+        "Commencer les antibiotiques seulement si l'imagerie montre une contre-indication à la ponction lombaire.",
+        "Faire la ponction lombaire tout de suite, sans imagerie."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Quand on soupçonne une méningite bactérienne, l'antibiothérapie est urgente : elle n'attend ni l'imagerie ni la ponction lombaire. On prélève d'abord les hémocultures, qui font partie du bilan initial, puis on commence la ceftriaxone et la vancomycine par voie intraveineuse. La ponction lombaire, indispensable au diagnostic, se fait dès que l'imagerie le permet.",
+      "pourquoi_pas": {
+        "1": "Le traitement est urgent et ne doit pas attendre la ponction lombaire ; les hémocultures sont prélevées avant la première dose.",
+        "2": "Le traitement empirique d'une méningite bactérienne soupçonnée est intraveineux (ceftriaxone et vancomycine IV).",
+        "3": "L'antibiothérapie ne doit pas attendre l'imagerie, quel qu'en soit le résultat.",
+        "4": "Vous avez jugé que l'imagerie doit précéder la ponction lombaire, par exemple devant une baisse de l'état de conscience. C'est l'antibiotique, pas la ponction, qui ne doit pas attendre."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-LAN-SNC-urgent",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-sans-delai",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-PL",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-SCP-MEN-PL-indispensable",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-adulte",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-15",
+          "par": "Claude",
+          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-010",
+      "format": "menu",
+      "objectifs": [
+        "KE-068-01",
+        "KE-068-04"
+      ],
+      "enonce": "Chez un adulte qui a une méningite bactérienne soupçonnée, choisissez les 3 situations où le traitement empirique doit aussi couvrir Listeria monocytogenes (ajout d'ampicilline).",
+      "choix": [
+        "Homme de 67 ans en bonne santé.",
+        "Femme de 35 ans qui reçoit un traitement immunosuppresseur après une greffe rénale.",
+        "Homme de 42 ans qui a un trouble lié à l'usage de l'alcool.",
+        "Étudiant de 19 ans qui vit en résidence.",
+        "Homme de 45 ans porteur d'une dérivation ventriculopéritonéale.",
+        "Femme de 30 ans en bonne santé, avec une sinusite.",
+        "Homme de 28 ans, une semaine après une craniotomie."
+      ],
+      "bonnes": [
+        0,
+        1,
+        2
+      ],
+      "a_choisir": 3,
+      "explication": "On ajoute l'ampicilline (2 g IV aux 4 h) à la ceftriaxone et à la vancomycine quand Listeria monocytogenes s'ajoute aux germes habituels : après 50 ans, chez une personne immunodéprimée de tout âge et en cas d'alcoolisme. Après une neurochirurgie, avec une dérivation ventriculaire ou après un traumatisme crânien pénétrant, les germes visés sont les staphylocoques et les bacilles Gram négatif.",
+      "pourquoi_pas": {
+        "3": "À 19 ans, sans immunodépression ni alcoolisme, le traitement empirique est la ceftriaxone et la vancomycine, sans ampicilline.",
+        "4": "Avec une dérivation ventriculaire, on vise les staphylocoques et les bacilles Gram négatif : vancomycine et ceftazidime.",
+        "5": "À 30 ans et en bonne santé, sans immunodépression ni alcoolisme, on donne la ceftriaxone et la vancomycine, sans ampicilline.",
+        "6": "Après une neurochirurgie, on vise les staphylocoques et les bacilles Gram négatif : vancomycine et ceftazidime."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-LAN-SNC-listeria",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-adulte",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-neurochirurgie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-15",
+          "par": "Claude",
+          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "Q-068-011",
+      "format": "qcm",
+      "objectifs": [
+        "KE-068-01",
+        "KE-068-04"
+      ],
+      "enonce": "Un homme de 42 ans a subi une craniotomie il y a 10 jours. Il fait de la fièvre, a une céphalée et est somnolent. Vous soupçonnez une méningite. Quel traitement empirique choisir ?",
+      "choix": [
+        "Vancomycine et ceftazidime.",
+        "Ceftriaxone et vancomycine.",
+        "Ceftriaxone, vancomycine et ampicilline.",
+        "Ampicilline et gentamicine.",
+        "Attendre la tomodensitométrie et la ponction lombaire avant de choisir."
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Après une neurochirurgie, chez un porteur de dérivation ventriculaire ou après un traumatisme crânien pénétrant, les germes habituels sont Staphylococcus epidermidis, S. aureus et les bacilles Gram négatif. Le traitement empirique associe la vancomycine (15 mg/kg IV aux 8 h) et la ceftazidime (2 g IV aux 8 h).",
+      "pourquoi_pas": {
+        "1": "La ceftriaxone et la vancomycine conviennent à la méningite communautaire (pneumocoque, méningocoque). Après une neurochirurgie, on vise les staphylocoques et les bacilles Gram négatif.",
+        "2": "L'ampicilline couvre Listeria (après 50 ans, immunodépression, alcoolisme), qui n'est pas le germe visé après une neurochirurgie.",
+        "3": "L'ampicilline et la gentamicine forment le traitement empirique du nourrisson de moins d'un mois.",
+        "4": "Le traitement d'une méningite soupçonnée est urgent et ne doit pas attendre les investigations."
+      },
+      "sources": [
+        {
+          "extrait": "SRC-LAN-SNC-neurochirurgie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-adulte",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-listeria",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-nouveau-ne",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-urgent",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-15",
+          "par": "Claude",
+          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
         },
         "relue": null
       }
