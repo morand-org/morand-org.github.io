@@ -1,12 +1,14 @@
 /* Examen CMFC (Morand) : défi du jour et révision espacée. Banque : /cmfc/banque.json (outils/cmfc/construire-banque.mjs).
-   Progrès gardés sur l'appareil seulement (localStorage « morand-cmfc-v1 ») ; aucun compte pour l'instant. */
+   Questions en cas cliniques, comme les SAMP : une vignette, puis 2 à 5 questions. Pointage du CMFC : 1 point par bonne réponse
+   choisie (un menu « choisissez-en trois » vaut 3 points).
+   Progrès gardés sur l'appareil seulement (localStorage « morand-cmfc-v2 ») ; aucun compte pour l'instant. */
 (() => {
   "use strict";
-  const CLE = "morand-cmfc-v1";
+  const CLE = "morand-cmfc-v2";   // v1 : questions isolées, numérotées autrement
   const INTERVALLES = [1, 3, 7, 14, 30];   // jours avant le retour, selon la boîte (0 : manquée ; 1 à 4 : réussie 1 à 4 fois de suite)
   const MAITRISEE = 5;                     // réussie au retour de 30 jours : maîtrisée, ne revient plus d'elle-même
   const NOUVELLES_PAR_JOUR = 10;
-  const TAILLE_DEFI = 10;
+  const TAILLE_DEFI = 10;                  // questions, en cas entiers de sujets différents
   const RANGS = { 1: "recommandation canadienne officielle", 2: "société médicale canadienne", 3: "organisme national", 4: "guide provincial, régional ou institutionnel", 5: "synthèse", 6: "étude" };
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."];
 
@@ -16,7 +18,8 @@
   const icone = (id, cls) => { const s = document.createElementNS(SVG, "svg"); s.setAttribute("viewBox", id.startsWith("cm-e-") ? "0 0 64 64" : "0 0 24 24");
     s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false"); if (cls) s.setAttribute("class", cls);
     const u = document.createElementNS(SVG, "use"); u.setAttribute("href", "#" + id); s.append(u); return s; };
-  const nombre = x => (Math.round(x * 100) / 100).toLocaleString("fr-CA", { maximumFractionDigits: 2 });
+  const pourcent = (pts, max) => `${Math.round(pts / max * 100)}\u00a0%`;
+  const points = (pts, max) => `${pts} / ${max} point${max > 1 ? "s" : ""}`;
   const dateLisible = j => { const [a, m, d] = j.split("-").map(Number); return `${d} ${MOIS[m - 1]} ${a}`; };
 
   // Jour de l'Est (comme le défi de Géographie), et calendrier en jours entiers.
@@ -37,30 +40,47 @@
   /* ---------- Calendrier de révision ---------- */
   // Réussie quand elle était due (ou nouvelle) : elle monte d'une boîte. Réussie avant son retour : rien ne change.
   // Manquée (ou réussie en partie) : retour le lendemain, boîte 0.
-  function noter(m, q, score) {
+  function noter(m, q, pts) {
     const jour = aujourdhui(), r = m.rep[q.id] || { n: 0, ok: 0, boite: 0, due: null };
     const nouvelle = !m.rep[q.id], due = nouvelle || (r.due && r.due <= jour);
-    r.n++; r.vu = jour; r.dernier = score;
-    if (score === 1) { r.ok++; if (due) { r.boite = Math.min(MAITRISEE, r.boite + 1); r.due = r.boite >= MAITRISEE ? null : plusJours(jour, INTERVALLES[r.boite]); } }
+    r.n++; r.vu = jour; r.dernier = pts;
+    if (pts === maxDe(q)) { r.ok++; if (due) { r.boite = Math.min(MAITRISEE, r.boite + 1); r.due = r.boite >= MAITRISEE ? null : plusJours(jour, INTERVALLES[r.boite]); } }
     else { r.boite = 0; r.due = plusJours(jour, INTERVALLES[0]); }
     m.rep[q.id] = r;
   }
+  // Les questions dues reviennent une à une, chacune avec sa vignette ; celles d'un même cas gardent leur ordre.
+  // Les nouvelles arrivent par cas entiers, dans l'ordre du cas, jusqu'à 10 par jour (le dernier cas peut être coupé : la suite viendra).
   function aReviser(m, sujet) {
     const jour = aujourdhui(), qs = B.questions.filter(q => !sujet || q.sujet === sujet);
-    const dues = melanger(qs.filter(q => m.rep[q.id] && m.rep[q.id].due && m.rep[q.id].due <= jour)).sort((a, b) => m.rep[a.id].due.localeCompare(m.rep[b.id].due));
-    const deja = m.nouvelles.jour === jour ? m.nouvelles.n : 0;
-    const nouvelles = melanger(qs.filter(q => !m.rep[q.id])).slice(0, Math.max(0, NOUVELLES_PAR_JOUR - deja));
+    const rangCas = new Map(melanger(Object.keys(B.cas)).map((c, i) => [c, i]));
+    const dues = qs.filter(q => m.rep[q.id] && m.rep[q.id].due && m.rep[q.id].due <= jour)
+      .sort((a, b) => m.rep[a.id].due.localeCompare(m.rep[b.id].due) || rangCas.get(a.cas) - rangCas.get(b.cas) || a.id.localeCompare(b.id));
+    const deja = m.nouvelles.jour === jour ? m.nouvelles.n : 0, place = Math.max(0, NOUVELLES_PAR_JOUR - deja);
+    const neuves = new Set(qs.filter(q => !m.rep[q.id]).map(q => q.id));
+    const parCas = [...rangCas.keys()].map(c => B.cas[c].questions.filter(id => neuves.has(id))).filter(l => l.length);
+    const prises = [];
+    for (const l of parCas) if (prises.length + l.length <= place) prises.push(...l);
+    for (const l of parCas) for (const id of l) if (prises.length < place && !prises.includes(id)) prises.push(id);
+    const nouvelles = parCas.flat().filter(id => prises.includes(id)).map(id => Q.get(id));
     return { dues, nouvelles };
   }
 
   /* ---------- Défi du jour ---------- */
-  // Deux questions par sujet (tant qu'il y a des sujets), tirées au hasard du jour, puis mêlées.
+  // Des cas entiers, de sujets différents, tirés au hasard du jour, qui font 10 questions en tout (à défaut, le total le plus proche).
+  // Les questions d'un cas gardent leur ordre, comme à l'examen.
   function questionsDuDefi(jour) {
-    const r = hasard(graine("cmfc-defi-" + jour)), parSujet = B.sujets.map(s => melanger(B.questions.filter(q => q.sujet === s.id).map(q => q.id), r));
-    const choisies = [];
-    for (let tour = 0; choisies.length < TAILLE_DEFI && parSujet.some(l => l.length > tour); tour++)
-      for (const l of melanger(parSujet, r)) if (l[tour] && choisies.length < TAILLE_DEFI) choisies.push(l[tour]);
-    return melanger(choisies, r);
+    const r = hasard(graine("cmfc-defi-" + jour)), taille = c => B.cas[c].questions.length;
+    const parSujet = melanger(B.sujets.map(s => melanger(Object.keys(B.cas).filter(c => B.cas[c].sujet === s.id), r)), r);
+    const ecart = l => Math.abs(TAILLE_DEFI - l.reduce((a, c) => a + taille(c), 0));
+    let proche = [];
+    const chercher = (i, pris, n) => {
+      if (n === TAILLE_DEFI) return pris;
+      if (ecart(pris) < ecart(proche)) proche = pris;
+      if (i >= parSujet.length || n > TAILLE_DEFI) return null;
+      for (const c of parSujet[i]) { const t = chercher(i + 1, [...pris, c], n + taille(c)); if (t) return t; }
+      return chercher(i + 1, pris, n);
+    };
+    return (chercher(0, [], 0) || proche).flatMap(c => B.cas[c].questions);
   }
   function serieDefi(m) {
     let j = aujourdhui(), n = 0; const faitAuj = !!(m.defi[j] && m.defi[j].fini);
@@ -68,12 +88,14 @@
     while (m.defi[j] && m.defi[j].fini) { n++; j = plusJours(j, -1); }
     return { n, faitAuj };
   }
-  const total = scores => scores.reduce((a, s) => a + (s || 0), 0);
+  const maxDe = q => q.format === "menu" ? q.a_choisir : 1;
+  const somme = t => t.reduce((a, x) => a + (x || 0), 0);
+  const maxDes = ids => somme(ids.map(id => maxDe(Q.get(id))));
 
   /* ---------- Accueil ---------- */
   function majAccueil() {
     const m = lire(), jour = aujourdhui(), d = m.defi[jour];
-    $("#cm-defi-etat").textContent = d && d.fini ? `Fait aujourd'hui : ${nombre(total(d.scores))} / ${d.ids.length}` : d ? `En cours : ${d.scores.filter(s => s !== null).length} / ${d.ids.length}` : "Nouveau défi aujourd'hui";
+    $("#cm-defi-etat").textContent = d && d.fini ? `Fait aujourd'hui : ${points(somme(d.scores), maxDes(d.ids))}` : d ? `En cours : ${d.scores.filter(s => s !== null).length} / ${d.ids.length} questions` : "Nouveau défi aujourd'hui";
     $("#cm-defi-go").textContent = d && d.fini ? "Voir" : d ? "Reprendre" : "Jouer";
     const se = serieDefi(m), p = $("#cm-defi-serie");
     p.hidden = !se.n; p.replaceChildren();
@@ -124,7 +146,7 @@
     if (!m.defi[jour]) { const ids = questionsDuDefi(jour); m.defi[jour] = { ids, scores: ids.map(() => null), fini: false }; ecrire(m); }
     const d = m.defi[jour];
     if (d.fini) return finDefi(jour);
-    partie = { mode: "defi", jour, ids: d.ids, i: d.scores.findIndex(s => s === null), scores: d.scores.slice(), choisi: [] };
+    partie = { mode: "defi", jour, ids: d.ids, cas: [...new Set(d.ids.map(id => Q.get(id).cas))], i: d.scores.findIndex(s => s === null), scores: d.scores.slice(), choisi: [] };
     poser();
   }
   function demarrerRevision() {
@@ -146,6 +168,15 @@
     $("#cm-progres").style.setProperty("--avance", Math.round(partie.i / n * 100) + "%");
     const st = $("#cm-statut-q"); st.textContent = q.relue ? "Relue" : "Non relue"; st.classList.toggle("cm-relue", !!q.relue);
     const s = S.get(q.sujet), suj = $("#cm-sujet-q"); suj.replaceChildren(icone("cm-i-" + s.domaine, "cm-ico"), el("span", "", s.titre));
+    // Le cas : sa vignette et ce que les questions précédentes du cas ont appris (utile quand une question revient seule).
+    const c = B.cas[q.cas], rang = c.questions.indexOf(q.id), precedente = partie.i > 0 ? Q.get(partie.ids[partie.i - 1]) : null;
+    const memeCas = !!precedente && precedente.cas === q.cas;
+    $("#cm-cas").dataset.cas = q.cas;
+    $("#cm-cas-tete").textContent = [partie.mode === "defi" ? `Cas ${partie.cas.indexOf(q.cas) + 1} sur ${partie.cas.length}` : "Cas clinique",
+      B.milieux[c.milieu].nom, `question ${rang + 1} sur ${c.questions.length}`].join(" · ");
+    $("#cm-vignette").textContent = c.vignette;
+    const infos = c.questions.slice(0, rang).map(id => Q.get(id).info).filter(Boolean), ul = $("#cm-cas-suite-liste");
+    ul.replaceChildren(...infos.map(t => el("li", "", t))); $("#cm-cas-suite").hidden = !infos.length;
     $("#cm-enonce").textContent = q.enonce;
     const menu = q.format === "menu", ol = $("#cm-choix");
     ol.classList.toggle("cm-menu", menu); ol.replaceChildren();
@@ -160,11 +191,14 @@
     $("#cm-valider-p").hidden = !menu; $("#cm-valider").disabled = true;
     $("#cm-corr").hidden = true; $("#cm-terminer").hidden = false;
     montrer("#cm-partie"); $("#cm-enonce").focus({ preventScroll: true });
+    // Même cas que la question précédente : on amène l'énoncé dans l'écran (téléphone), la vignette reste juste au-dessus.
+    if (memeCas) { const haut = $("#cm-enonce").getBoundingClientRect().top; if (haut > innerHeight * 0.55) window.scrollBy({ top: haut - innerHeight * 0.25, behavior: "instant" }); }
   }
+  // L'énoncé porte déjà la consigne (« Choisissez-en TROIS. ») : ici, seulement le compte des choix.
   function majConsigne(q) {
     const c = $("#cm-consigne"); c.replaceChildren();
     if (q.format !== "menu") return;
-    c.append(document.createTextNode(`Choisissez ${q.a_choisir} réponses.`), el("span", "", `${partie.choisi.length} / ${q.a_choisir} choisies`));
+    c.append(document.createTextNode("Vos choix"), el("span", "", `${partie.choisi.length} / ${q.a_choisir}`));
   }
   function basculer(b, q) {
     if (partie.repondu) return;
@@ -176,22 +210,21 @@
     majConsigne(q); $("#cm-valider").disabled = partie.choisi.length !== q.a_choisir;
   }
 
-  // QCM : 1 ou 0. Menu : la part des bonnes réponses choisies (points partiels).
+  // Pointage du CMFC : 1 point par bonne réponse choisie, 0 par mauvaise. QCM : 1 ou 0 ; menu de trois : 0 à 3.
   function repondre(q, choisis) {
     if (partie.repondu) return;
     partie.repondu = true; partie.choisi = choisis;
-    const bons = choisis.filter(k => q.bonnes.includes(k)).length;
-    const score = q.format === "menu" ? bons / q.a_choisir : bons === 1 ? 1 : 0;
-    partie.scores[partie.i] = score;
-    const m = lire(); noter(m, q, score);
-    if (partie.mode === "defi") { const d = m.defi[partie.jour]; d.scores[partie.i] = score; d.fini = d.scores.every(s => s !== null); }
+    const pts = choisis.filter(k => q.bonnes.includes(k)).length;
+    partie.scores[partie.i] = pts;
+    const m = lire(); noter(m, q, pts);
+    if (partie.mode === "defi") { const d = m.defi[partie.jour]; d.scores[partie.i] = pts; d.fini = d.scores.every(s => s !== null); }
     else if (partie.nouvelles.has(q.id)) { const jour = aujourdhui(); m.nouvelles = { jour, n: (m.nouvelles.jour === jour ? m.nouvelles.n : 0) + 1 }; }
     ecrire(m);
-    corriger(q, score);
+    corriger(q, pts);
   }
 
-  function corriger(q, score) {
-    const menu = q.format === "menu", pos = k => partie.ordre.indexOf(k) + 1;
+  function corriger(q, pts) {
+    const menu = q.format === "menu", pos = k => partie.ordre.indexOf(k) + 1, max = maxDe(q), tout = pts === max;
     for (const b of document.querySelectorAll("#cm-choix .cm-option")) {
       const k = Number(b.dataset.k), bonne = q.bonnes.includes(k), pris = partie.choisi.includes(k);
       b.disabled = true;
@@ -200,19 +233,21 @@
       else if (pris) { b.classList.add("cm-mauvaise"); b.append(marque("cm-i-non", "Votre choix")); }
     }
     $("#cm-valider-p").hidden = true;
-    const v = $("#cm-verdict"); v.className = "cm-verdict " + (score === 1 ? "cm-v-ok" : score > 0 ? "cm-v-partiel" : "cm-v-non");
-    v.replaceChildren(icone(score === 1 ? "cm-i-ok" : "cm-i-non"), el("span", "", menu ? `${nombre(score * q.a_choisir)} sur ${q.a_choisir}${score === 1 ? ". Bravo." : "."}` : score === 1 ? "Bonne réponse." : "Pas tout à fait."));
+    const v = $("#cm-verdict"); v.className = "cm-verdict " + (tout ? "cm-v-ok" : pts > 0 ? "cm-v-partiel" : "cm-v-non");
+    v.replaceChildren(icone(tout ? "cm-i-ok" : "cm-i-non"), el("span", "", menu ? `${pts} point${pts > 1 ? "s" : ""} sur ${max}${tout ? ". Bravo." : "."}` : tout ? "Bonne réponse." : "Pas tout à fait."));
     const c = $("#cm-corr-corps"); c.replaceChildren();
-    if (score < 1) {
+    if (!tout) {
       const rep = el("p", "cm-rep", q.bonnes.length > 1 ? "Bonnes réponses : " : "Bonne réponse : ");
       rep.append(el("b", "", q.bonnes.slice().sort((a, b) => pos(a) - pos(b)).map(k => `${pos(k)}. ${q.choix[k]}`).join(" ; ")));
       c.append(rep);
     }
     c.append(el("h3", "", "Explication"), el("p", "", q.explication));
-    const autres = Object.keys(q.pourquoi_pas).map(Number).sort((a, b) => pos(a) - pos(b));
-    if (autres.length) {
+    // Une ligne par raison : les choix qui ont la même raison sont regroupés (fréquent aux menus).
+    const autres = Object.keys(q.pourquoi_pas).map(Number).sort((a, b) => pos(a) - pos(b)), raisons = new Map();
+    for (const k of autres) { const t = q.pourquoi_pas[k]; if (!raisons.has(t)) raisons.set(t, []); raisons.get(t).push(k); }
+    if (raisons.size) {
       const ul = el("ul", "cm-pourquoi");
-      for (const k of autres) { const li = el("li"); li.append(el("span", "cm-n", String(pos(k))), el("span", "", q.pourquoi_pas[k])); ul.append(li); }
+      for (const [t, ks] of raisons) { const li = el("li"), ns = el("span", "cm-ns"); ns.append(...ks.map(k => el("span", "cm-n", String(pos(k))))); li.append(ns, el("span", "", t)); ul.append(li); }
       c.append(el("h3", "", "Pourquoi pas les autres"), ul);
     }
     if (q.perle) { const d = el("div", "cm-boite"), t = el("div"); t.append(el("b", "", "Perle de sécurité. "), document.createTextNode(q.perle)); d.append(icone("cm-i-perle"), t); c.append(d); }
@@ -267,23 +302,31 @@
   }
 
   /* ---------- Fin ---------- */
-  function cases(scores) {
-    const p = $("#cm-fin-cases"); p.replaceChildren(); p.hidden = false;
-    for (const s of scores) p.append(el("span", "cp-case " + (s === 1 ? "cp-case-bon" : s > 0 ? "cp-case-partiel" : "cp-case-faux")));
-    p.setAttribute("aria-label", scores.map((s, i) => `Question ${i + 1} : ${s === 1 ? "réussie" : s > 0 ? "en partie" : "manquée"}`).join(", "));
+  const etat = (pts, max) => pts === max ? "ok" : pts > 0 ? "partiel" : "non";
+  function cases(ids, scores) {
+    const p = $("#cm-fin-cases"), faites = ids.map((id, i) => [Q.get(id), scores[i]]).filter(([, s]) => s !== undefined && s !== null);
+    p.replaceChildren(); p.hidden = !faites.length;
+    for (const [q, s] of faites) p.append(el("span", "cp-case " + { ok: "cp-case-bon", partiel: "cp-case-partiel", non: "cp-case-faux" }[etat(s, maxDe(q))]));
+    p.setAttribute("aria-label", faites.map(([q, s], i) => `Question ${i + 1} : ${{ ok: "réussie", partiel: "en partie", non: "manquée" }[etat(s, maxDe(q))]}`).join(", "));
   }
+  // Une ligne par cas (sujet, milieu, début de la vignette), puis une par question (sa question, sans la consigne) avec ses points.
+  const question = q => q.enonce.replace(/\s*Choisissez-en [A-ZÉ]+\.\s*$/u, "").replace(/^.*[.!]\s+(?=[A-ZÀ-ÖØ-Þ][^.!]*\?$)/u, "");
+  const debut = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, "").replace(/[\s,;:]+$/u, "") + "…";
   function listeFin(ids, scores) {
-    const ol = $("#cm-fin-liste"); ol.replaceChildren();
+    const ol = $("#cm-fin-liste"); ol.replaceChildren(); let cas = null;
     ids.forEach((id, i) => { const q = Q.get(id), s = scores[i]; if (s === undefined || s === null) return;
-      const li = el("li", s === 1 ? "cm-f-ok" : s > 0 ? "cm-f-partiel" : "cm-f-non");
-      li.append(icone(s === 1 ? "cm-i-ok" : "cm-i-non"), el("span", "", S.get(q.sujet).titre + " · " + q.enonce.slice(0, 70).replace(/\s+\S*$/, "") + "…"), el("small", "", q.format === "menu" ? `${nombre(s * q.a_choisir)} / ${q.a_choisir}` : s === 1 ? "1" : "0"));
+      if (q.cas !== cas) { cas = q.cas; const c = B.cas[cas], li = el("li", "cm-f-cas");
+        li.append(el("b", "", `${S.get(q.sujet).titre} · ${B.milieux[c.milieu].nom}`), el("span", "", debut(c.vignette, 90))); ol.append(li); }
+      const e = etat(s, maxDe(q)), li = el("li", "cm-f-q cm-f-" + e);
+      li.append(icone(e === "ok" ? "cm-i-ok" : "cm-i-non"), el("span", "", debut(question(q), 90)), el("small", "", `${s} / ${maxDe(q)}`));
       ol.append(li); });
   }
   function finDefi(jour) {
     const m = lire(), d = m.defi[jour], se = serieDefi(m);
     $("#cm-fin-titre").textContent = "Défi du jour terminé";
-    $("#cm-fin-score").textContent = `${nombre(total(d.scores))} / ${d.ids.length}`;
-    cases(d.scores);
+    const pts = somme(d.scores), max = maxDes(d.ids);
+    $("#cm-fin-score").textContent = `${points(pts, max)} · ${pourcent(pts, max)}`;
+    cases(d.ids, d.scores);
     const p = $("#cm-fin-serie"); p.replaceChildren(); p.hidden = !se.n;
     if (se.n) p.append(flamme(), el("span", "", "Série : "), el("b", "", `${se.n} jour${se.n > 1 ? "s" : ""}`));
     $("#cm-fin-suite").textContent = "Prochain défi demain";
@@ -291,10 +334,11 @@
     partie = null; montrer("#cm-fin"); $("#cm-fin-titre").focus();
   }
   function finRevision() {
-    const faites = partie.scores.filter(s => s !== undefined), r = aReviser(lire(), partie.sujet);
+    const faites = partie.ids.filter((_, i) => partie.scores[i] !== undefined), r = aReviser(lire(), partie.sujet);
+    const pts = somme(partie.scores), max = maxDes(faites), reussies = faites.filter(id => partie.scores[partie.ids.indexOf(id)] === maxDe(Q.get(id))).length;
     $("#cm-fin-titre").textContent = faites.length ? "Révision terminée" : "Révision interrompue";
-    $("#cm-fin-score").textContent = faites.length ? `${nombre(total(faites))} / ${faites.length}` : "";
-    if (faites.length) cases(faites); else $("#cm-fin-cases").hidden = true;
+    $("#cm-fin-score").textContent = faites.length ? `${points(pts, max)} · ${reussies} question${reussies > 1 ? "s" : ""} réussie${reussies > 1 ? "s" : ""} sur ${faites.length}` : "";
+    cases(partie.ids, partie.scores);
     $("#cm-fin-serie").hidden = true;
     $("#cm-fin-suite").textContent = r.dues.length + r.nouvelles.length ? `Encore aujourd'hui : ${r.dues.length + r.nouvelles.length} question${r.dues.length + r.nouvelles.length > 1 ? "s" : ""}` : "Les questions manquées reviendront demain";
     listeFin(partie.ids, partie.scores);
@@ -323,7 +367,7 @@
   fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => {
     B = b; Q = new Map(b.questions.map(q => [q.id, q])); S = new Map(b.sujets.map(s => [s.id, s]));
     $("#cm-avis-sujets").textContent = `${b.sujets.length} sujets`;
-    $("#cm-avis-questions").textContent = `${b.questions.length} questions`;
+    $("#cm-avis-questions").textContent = `${Object.keys(b.cas).length} cas cliniques, ${b.questions.length} questions`;
     $("#cm-chargement").textContent = "";
     $("#cm-defi-go").disabled = false; $("#cm-revision-go").disabled = false;
     majAccueil();

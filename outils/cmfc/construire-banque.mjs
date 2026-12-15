@@ -36,13 +36,34 @@ const toutesSources = new Map(pages.sources.map(s => [s.id, s]));
 const extraitVers = new Map();
 for (const s of pages.sources) for (const e of s.extraits) extraitVers.set(e.id, { source: s.id, lieu: e.lieu, citation: e.citation });
 
-const questions = [], sujets = [];
+// Plan directeur des SAMP du CMFC (juin 2026) : milieux de soins et phases de la rencontre clinique, avec leur poids.
+const MILIEUX = { bureau: { nom: "Bureau ou clinique", poids: 55 }, hopital: { nom: "Hôpital", poids: 15 },
+  urgence: { nom: "Urgence", poids: 15 }, domicile: { nom: "Domicile ou soins de longue durée", poids: 15 } };
+const PHASES = { anamnese: { nom: "Anamnèse et examen", poids: 20 }, diagnostic: { nom: "Diagnostic et investigation", poids: 35 },
+  prise_en_charge: { nom: "Prise en charge et suivi", poids: 30 }, prevention: { nom: "Prévention et promotion", poids: 15 } };
+
+// Chaque fichier de questions contient des cas (vignette suivie de 2 à 5 questions).
+// Ce qu'un énoncé apprend de nouveau sur le cas (tout sauf la question finale et la consigne) : la page le rappelle sous la vignette
+// aux questions suivantes du cas, surtout quand une question revient seule en révision.
+const infoDe = enonce => {
+  const phrases = enonce.replace(/\s*Choisissez-en [A-ZÉ]+\.\s*$/u, "").split(/(?<=[.?!])\s+(?=[A-ZÀ-ÖØ-Þ])/u);
+  if (!/\?$/.test(phrases[phrases.length - 1])) throw new Error(`Énoncé sans question finale : ${enonce}`);
+  return phrases.slice(0, -1).join(" ");
+};
+const questions = [], sujets = [], cas = {};
 for (const f of fs.readdirSync(path.join(ICI, "questions")).filter(f => f.endsWith(".json")).sort()) {
   const d = lireJSON(path.join(ICI, "questions", f)), id = f.slice(0, 3);
   if (!DOMAINES[id]) throw new Error(`Domaine manquant pour le sujet ${id} (DOMAINES)`);
   if (!titreDe(Number(id))) throw new Error(`Sujet ${id} absent du registre`);
-  sujets.push({ id, titre: titreDe(Number(id)), domaine: DOMAINES[id], questions: d.questions.length, ...(notes[id] ? { notes: notes[id] } : {}) });
-  for (const q of d.questions) {
+  if (!Array.isArray(d.cas)) throw new Error(`${f} : la banque est en cas (clé « cas »)`);
+  const qs = d.cas.flatMap(c => c.questions.map(q => ({ ...q, cas: c.id })));
+  sujets.push({ id, titre: titreDe(Number(id)), domaine: DOMAINES[id], cas: d.cas.length, questions: qs.length, ...(notes[id] ? { notes: notes[id] } : {}) });
+  for (const c of d.cas) {
+    if (!MILIEUX[c.milieu]) throw new Error(`${c.id} : milieu inconnu ${c.milieu}`);
+    cas[c.id] = { sujet: id, milieu: c.milieu, vignette: c.vignette, questions: c.questions.map(q => q.id) };
+  }
+  for (const q of qs) {
+    if (!PHASES[q.phase]) throw new Error(`${q.id} : phase inconnue ${q.phase}`);
     for (const o of q.objectifs) if (!objectifs[o]) throw new Error(`${q.id} : objectif inconnu ${o}`);
     for (const s of q.sources) {
       const e = extraitVers.get(s.extrait);
@@ -55,7 +76,8 @@ for (const f of fs.readdirSync(path.join(ICI, "questions")).filter(f => f.endsWi
           type: src.type, ...(src.source_regionale ? { regionale: true } : {}), statut: src.statut, lien: liens[cle] };
       }
     }
-    questions.push({ id: q.id, sujet: id, format: q.format, enonce: q.enonce, choix: q.choix, bonnes: q.bonnes,
+    const info = infoDe(q.enonce);
+    questions.push({ id: q.id, sujet: id, cas: q.cas, phase: q.phase, format: q.format, enonce: q.enonce, ...(info ? { info } : {}), choix: q.choix, bonnes: q.bonnes,
       ...(q.a_choisir ? { a_choisir: q.a_choisir } : {}), explication: q.explication, pourquoi_pas: q.pourquoi_pas || {},
       ...(q.perle ? { perle: q.perle } : {}), ...(q.nuance_qc ? { nuance_qc: q.nuance_qc } : {}),
       objectifs: q.objectifs, sources: q.sources, verifiee: q.statut.source_verifiee ? q.statut.source_verifiee.date : null,
@@ -65,7 +87,7 @@ for (const f of fs.readdirSync(path.join(ICI, "questions")).filter(f => f.endsWi
 
 const objectifsCites = Object.fromEntries(Object.entries(objectifs).filter(([k]) => questions.some(q => q.objectifs.includes(k))));
 const contenu = { attribution: "Les objectifs d'évaluation pour la certification en médecine de famille, 2e éd., Collège des médecins de famille du Canada, 2020. Texte reproduit à des fins éducatives.",
-  total_sujets: sujetsOfficiels.length, sujets, objectifs: objectifsCites, sources, extraits, questions };
+  total_sujets: sujetsOfficiels.length, milieux: MILIEUX, phases: PHASES, sujets, objectifs: objectifsCites, sources, extraits, cas, questions };
 const corps = JSON.stringify(contenu);
 const banque = JSON.stringify({ version: crypto.createHash("sha256").update(corps).digest("hex").slice(0, 12), ...contenu }) + "\n";
 
@@ -76,5 +98,5 @@ if (process.argv.includes("--verifier")) {
 } else {
   fs.mkdirSync(path.dirname(SORTIE), { recursive: true });
   fs.writeFileSync(SORTIE, banque);
-  console.log(`cmfc/banque.json : ${questions.length} questions, ${sujets.length} sujets, ${Object.keys(sources).length} sources, ${Math.round(banque.length / 1024)} Ko`);
+  console.log(`cmfc/banque.json : ${Object.keys(cas).length} cas, ${questions.length} questions, ${sujets.length} sujets, ${Object.keys(sources).length} sources, ${Math.round(banque.length / 1024)} Ko`);
 }

@@ -36,23 +36,40 @@ commerciales, avec attribution.
 
 ## Questions (`questions/`)
 
-- Un fichier par sujet, même rang que le registre. Identifiant `Q-<rang>-<numéro>`.
-- `format` : `qcm` (4 ou 5 choix, une bonne réponse) ou `menu` (au moins 6 choix, `a_choisir` = nombre de bonnes
-  réponses), les deux formats du SAMP.
+Règles du CMFC : *Lignes directrices pour la rédaction des Simulations écrites de prise en charge clinique (SAMP) du CMFC*
+(août 2026) et *Plan directeur et spécifications du contenu du volet des SAMP* (juin 2026). Banque réécrite selon ces documents
+le 15 déc. 2026 (choix du propriétaire).
+
+- Un fichier par sujet, même rang que le registre : `{ sujet, note, cas: [...] }`.
+- **Cas** (`C-<rang>-<numéro>`) : une vignette de 300 mots au plus, puis 2 à 5 questions (5 à 10 réponses attendues par cas),
+  et son `milieu` : `bureau`, `hopital`, `urgence` ou `domicile` (domicile ou soins de longue durée). Les renseignements
+  nouveaux d'une question vont au début de son énoncé (« Le LCR montre… ») ; une question ne doit pas trahir la réponse d'une
+  question précédente du cas.
+- **Question** (`Q-<rang>-<numéro>`, numérotée à la suite dans le sujet) : sa `phase` (`anamnese`, `diagnostic`,
+  `prise_en_charge`, `prevention`) ; l'énoncé finit par la question puis la consigne du CMFC (« Choisissez-en UNE. »,
+  « Choisissez-en TROIS. »). Le constructeur tire de l'énoncé ce qu'il apprend de nouveau (`info`), que la page rappelle sous
+  la vignette aux questions suivantes du cas.
+- `format` : `qcm` (4 ou 5 choix, une bonne réponse) ou `menu` (`a_choisir` de 2 à 5 bonnes réponses, au moins 2 distracteurs
+  par bonne réponse), les deux formats du SAMP. Choix sans point final, de longueur semblable (la bonne réponse ne doit pas se
+  deviner à sa longueur : au plus 35 % des QCM où elle est la plus longue, autant la plus courte), sans absolus ni mots vagues
+  (toujours, jamais, aucun, souvent…), énoncés sans négation, noms génériques, sigles écrits en toutes lettres.
 - `explication` (affichée après la réponse), `pourquoi_pas` (une raison pour chaque choix faux), `perle` et
   `nuance_qc` (facultatifs). La bonne réponse suit la norme canadienne ; la particularité québécoise va dans `nuance_qc`.
 - `sources` : extraits cités, rôle `principale` (soutient la réponse) ou `complementaire` (précise un cas, une exception).
 - `statut` : deux étapes distinctes. `source_verifiee` (chaque affirmation comparée aux extraits cités) et `relue`
   (relecture clinique par un médecin, `null` tant qu'elle n'est pas faite). Une question non relue n'est pas validée.
 
-Vérification de cohérence (registre, sources, questions, couverture) :
+Vérification de cohérence (registre, sources, cas et questions, règles du guide, couverture, répartition par milieu et par phase) :
 
 ```bash
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 15 déc. 2026 : 72 questions (grossesse 26, hypertension 20, méningite 11, suicide 10, douleur thoracique 5),
-aucune relue ; 17 sources, 126 extraits vérifiés. Objectifs sans source vérifiée : douleur thoracique (syndrome aortique
+État au 15 déc. 2026 : 35 cas et 111 questions (grossesse 12 cas et 37 questions, hypertension 8 et 27, méningite 7 et 23,
+suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ; 17 sources, 126 extraits vérifiés. Répartition encore loin du plan
+directeur : milieux bureau 51 %, hôpital 17 %, urgence 23 %, domicile 9 % (plan 55, 15, 15, 15) ; phases anamnèse 13 %,
+diagnostic 32 %, prise en charge 42 %, prévention 13 % (plan 20, 35, 30, 15). Les prochains lots visent plus de cas à domicile
+et en soins de longue durée, et plus de questions d'anamnèse. Objectifs sans source vérifiée : douleur thoracique (syndrome aortique
 aigu, syndrome coronarien, causes digestives et autres : KE-029-01, 03, 04a, 04b), suicide (KE-093-06 dépistage de
 l'acétaminophène et de l'AAS, KE-093-07 patient traumatisé), grossesse (KE-045-09a et 09b, complications pendant le
 travail ; la prééclampsie, la rupture des membranes et les saignements de la grossesse attendent aussi la SOGC).
@@ -65,15 +82,22 @@ directrices nationales de l'ASPC (PDF de publications.gc.ca), Diabète Canada (c
 ## Page `/cmfc/` (prototype caché)
 
 Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site, aucun lien vers elle ; progrès gardés sur
-l'appareil (`localStorage` « morand-cmfc-v1 »), sans compte ni classement pour l'instant (les comptes de Géographie et les règles
-de la base ne sont pas touchés).
+l'appareil (`localStorage` « morand-cmfc-v2 » ; la v1, en questions isolées numérotées autrement, est abandonnée), sans compte ni
+classement pour l'instant (les comptes de Géographie et les règles de la base ne sont pas touchés).
 
 - `cmfc/banque.json` : construite par `node outils/cmfc/construire-banque.mjs` (registre, sources et questions) ; à refaire après
   chaque changement de la banque. Les tests (`SCENARIOS=fichiers`) refusent une banque incohérente ou pas à jour.
-- Défi du jour : 10 questions, les mêmes pour tous le même jour (heure de l'Est), deux par sujet ; correction après chaque question.
-- Révision espacée : manquée (ou réussie en partie), retour le lendemain ; réussie, dans 3, 7, 14, puis 30 jours, ensuite
-  maîtrisée ; 10 questions jamais vues par jour ; sujet facultatif.
-- Menus : points partiels (part des bonnes réponses choisies).
+- Chaque question s'affiche sous la vignette de son cas (milieu, rang de la question dans le cas) et, au besoin, la « suite du
+  cas » : ce que les questions précédentes du cas ont appris.
+- Défi du jour : des cas entiers, de sujets différents, qui font 10 questions (3 ou 4 cas), les mêmes pour tous le même jour
+  (heure de l'Est) ; les questions d'un cas gardent leur ordre ; correction après chaque question.
+- Révision espacée, par question : une question manquée (ou réussie en partie) revient seule le lendemain, sous sa vignette ;
+  réussie, dans 3, 7, 14, puis 30 jours, ensuite maîtrisée. Les questions jamais vues arrivent par cas, dans l'ordre du cas,
+  10 par jour (le dernier cas peut être coupé : la suite vient le lendemain) ; sujet facultatif.
+- Pointage du CMFC : 1 point par bonne réponse choisie, 0 par mauvaise ; un menu « choisissez-en trois » vaut 3 points. Score en
+  points et en pourcentage. Une question n'est réussie (pour la révision) qu'avec tous ses points.
+- À venir : l'examen blanc, qui suivra les proportions du plan directeur (milieux et phases) et donnera le bilan par phase et par
+  milieu (choix du propriétaire, 15 déc. 2026).
 - Choix mêlés à l'affichage (dans la banque, la bonne réponse est souvent la première) ; au défi, le même ordre pour tous.
 - Toutes les questions s'affichent, avec « non relue » tant qu'un médecin ne les a pas relues (`statut.relue`).
 - En-tête provisoire : le cèdre de Morand (`morand/ouverture-cedre.svg`) sur le guilloché (`cmfc/guilloche.svg`, généré par

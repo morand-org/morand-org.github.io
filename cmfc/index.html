@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Examen CMFC | Morand</title>
-<meta name="description" content="Préparation à l'examen de certification en médecine de famille du CMFC : défi du jour et révision espacée.">
+<meta name="description" content="Préparation à l'examen de certification en médecine de famille du CMFC : cas cliniques, défi du jour et révision espacée.">
 <meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
@@ -62,14 +62,14 @@
 
   <!-- Accueil : I. Chaque jour (défi, révision), II. Les sujets (maîtrise) -->
   <section class="ml-jeu cp-accueil" id="cm-accueil" aria-label="Examen CMFC">
-    <p class="cm-avis" id="cm-avis"><b>Prototype.</b> Lot pilote : <span id="cm-avis-sujets">5 sujets</span> sur 105, <span id="cm-avis-questions">72 questions</span>. Chaque question est vérifiée contre ses sources ; la mention « non relue » reste tant qu'un médecin ne l'a pas relue.</p>
+    <p class="cm-avis" id="cm-avis"><b>Prototype.</b> Lot pilote : <span id="cm-avis-sujets">5 sujets</span> sur 105, <span id="cm-avis-questions">35 cas cliniques, 111 questions</span>. Chaque question est vérifiée contre ses sources ; la mention « non relue » reste tant qu'un médecin ne l'a pas relue.</p>
 
     <section class="cp-section" aria-labelledby="cm-g-jour">
       <h2 class="cp-groupe" id="cm-g-jour"><span class="cp-groupe-no" aria-hidden="true">I</span> <span class="cp-groupe-nom">Chaque jour</span></h2>
       <div class="cp-planche">
         <div class="cp-mode cp-mode-large cm-tuile">
           <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-defi"/></svg></span>
-          <p class="cp-mode-tag">10 questions · les mêmes pour tous</p>
+          <p class="cp-mode-tag">10 questions en cas · les mêmes pour tous</p>
           <h3 class="cp-mode-titre">Défi du jour</h3>
           <p class="cp-record" id="cm-defi-etat"></p>
           <p class="cp-serie" id="cm-defi-serie" hidden></p>
@@ -103,7 +103,7 @@
       <div class="cp-ligne"><label class="cp-ligne-t" for="cm-sujet">Sujet</label><select id="cm-sujet"><option value="">Tous les sujets</option></select></div>
     </div>
     <p class="cp-record" id="cm-reglage-compte"></p>
-    <p class="cp-bilan">Une question manquée revient le lendemain. Réussie, elle revient dans 3, 7, 14, puis 30 jours ; ensuite, elle est maîtrisée. Les questions jamais vues s'ajoutent par 10 par jour.</p>
+    <p class="cp-bilan">Une question manquée revient le lendemain, seule, avec la vignette de son cas. Réussie, elle revient dans 3, 7, 14, puis 30 jours ; ensuite, elle est maîtrisée. Une question à menu n'est réussie que si toutes les réponses choisies sont bonnes. Les questions jamais vues s'ajoutent par 10 par jour, cas par cas.</p>
     <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cm-commencer">Commencer</button></p>
   </section>
 
@@ -112,6 +112,14 @@
     <p class="ml-sur cm-sur"><span id="cm-etat"></span><span class="cm-statut-q" id="cm-statut-q"></span></p>
     <div class="cm-progres" aria-hidden="true"><i id="cm-progres"></i></div>
     <p class="cm-sujet" id="cm-sujet-q"></p>
+    <div class="cm-cas" id="cm-cas">
+      <p class="cm-cas-tete" id="cm-cas-tete"></p>
+      <p class="cm-vignette" id="cm-vignette"></p>
+      <div class="cm-cas-suite" id="cm-cas-suite" hidden>
+        <p class="cm-cas-suite-titre">Suite du cas</p>
+        <ul class="cm-cas-suite-liste" id="cm-cas-suite-liste"></ul>
+      </div>
+    </div>
     <p class="cm-enonce" id="cm-enonce" tabindex="-1"></p>
     <p class="cm-consigne" id="cm-consigne" aria-live="polite"></p>
     <ol class="cm-choix" id="cm-choix"></ol>

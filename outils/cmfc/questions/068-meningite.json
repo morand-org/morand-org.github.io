@@ -3,580 +3,1106 @@
     "rang": 68,
     "titre": "Méningite"
   },
-  "note": "Lot pilote. Enfant de plus de 2 mois et contacts : Société canadienne de pédiatrie et santé publique. Adulte : aucune ligne directrice canadienne nationale trouvée ; guide régional du CISSS de Lanaudière (rang 4), retenu par le propriétaire le 15 décembre 2026.",
-  "questions": [
+  "note": "Lot pilote, en cas selon le guide de rédaction des SAMP du CMFC. Enfant de plus de 2 mois et contacts : Société canadienne de pédiatrie et santé publique. Adulte : aucune ligne directrice canadienne nationale trouvée ; guide régional du CISSS de Lanaudière (rang 4), retenu par le propriétaire le 15 décembre 2026. Définition des contacts étroits et délais de la chimioprophylaxie : guide québécois (rang 4), sans écart connu avec la norme canadienne pour les éléments retenus.",
+  "cas": [
     {
-      "id": "Q-068-001",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-01",
-        "KE-068-04"
-      ],
-      "enonce": "Un garçon de 5 ans traité par chimiothérapie pour une leucémie arrive avec de la fièvre, une céphalée et une raideur de nuque. Vous soupçonnez une méningite bactérienne. Quel traitement empirique choisir ?",
-      "choix": [
-        "Ceftriaxone (ou céfotaxime) et vancomycine, plus ampicilline pour couvrir Listeria.",
-        "Ceftriaxone seule.",
-        "Ampicilline seule.",
-        "Ceftriaxone et vancomycine, sans ampicilline : Listeria ne touche que les nouveau-nés.",
-        "Attendre le résultat de la ponction lombaire avant de choisir l'antibiotique."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Chez l'enfant de plus de 2 mois, le traitement empirique d'une méningite bactérienne soupçonnée associe une céphalosporine de 3e génération (ceftriaxone ou céfotaxime) et la vancomycine, en attendant les cultures. On ajoute l'ampicilline pour couvrir Listeria quand l'enfant est immunodéprimé.",
-      "pourquoi_pas": {
-        "1": "La vancomycine protège contre un pneumocoque résistant aux céphalosporines, et l'immunodépression exige en plus l'ampicilline.",
-        "2": "H. influenzae produit de plus en plus de bêta-lactamases (4 % à 42 % des souches), ce qui le rend résistant à l'ampicilline.",
-        "3": "L'immunodépression est un facteur de risque de Listeria à tout âge.",
-        "4": "Les antibiotiques ne doivent pas être retardés quand on soupçonne une méningite."
-      },
-      "sources": [
+      "id": "C-068-01",
+      "milieu": "urgence",
+      "vignette": "Une fillette de 6 ans, traitée par chimiothérapie pour une leucémie, est amenée à l'urgence pour de la fièvre et une céphalée depuis ce matin. Elle a fait une première convulsion il y a une heure et elle est maintenant somnolente. Température : 39,4 °C ; fréquence cardiaque : 128/min ; tension artérielle : 98/60 mm Hg. Elle a une raideur de nuque. Vous soupçonnez une méningite bactérienne.",
+      "questions": [
         {
-          "extrait": "SRC-SCP-MEN-T1",
-          "role": "principale"
+          "id": "Q-068-001",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-068-02"
+          ],
+          "enonce": "Vous passez en revue les situations qui contre-indiquent la ponction lombaire ou obligent à la reporter. Lesquelles des situations suivantes en font partie ? Choisissez-en QUATRE.",
+          "choix": [
+            "Coagulopathie",
+            "Lésion cutanée au site de ponction",
+            "État de choc",
+            "Œdème papillaire",
+            "Fièvre de plus de 40 °C",
+            "Vaccination incomplète",
+            "Vomissements répétés",
+            "Âge de moins de 1 an",
+            "Acétaminophène reçu il y a 2 heures",
+            "Raideur de nuque marquée",
+            "Photophobie",
+            "Otite moyenne associée"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "a_choisir": 4,
+          "explication": "La ponction lombaire est indispensable au diagnostic et devrait être tentée, sauf contre-indication : coagulopathie, lésion cutanée au site de ponction, signes d'engagement cérébral ou état instable comme un choc. Un œdème papillaire, une nouvelle convulsion, un déficit focal ou une baisse de l'état de conscience la font reporter après l'imagerie.",
+          "pourquoi_pas": {
+            "4": "Ne figure pas parmi les contre-indications.",
+            "5": "Ne figure pas parmi les contre-indications ; elle oriente plutôt vers H. influenzae.",
+            "6": "Ne figure pas parmi les contre-indications.",
+            "7": "Ne figure pas parmi les contre-indications.",
+            "8": "Ne figure pas parmi les contre-indications.",
+            "9": "C'est un signe de méningite, pas une contre-indication à la ponction.",
+            "10": "C'est un signe de méningite, pas une contre-indication à la ponction.",
+            "11": "Ne figure pas parmi les contre-indications."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-PL",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-PL-indispensable",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-hib-vaccination",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-haemophilus",
-          "role": "complementaire"
+          "id": "Q-068-002",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-02",
+            "KE-068-04"
+          ],
+          "enonce": "Laquelle des séquences suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Hémocultures, antibiotiques IV sans délai, puis imagerie avant la ponction",
+            "Ponction lombaire immédiate, puis antibiotiques selon la coloration de Gram",
+            "Imagerie, puis ponction lombaire, puis antibiotiques une fois le LCR prélevé",
+            "Antibiotiques oraux, puis réévaluation clinique dans 24 heures"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une nouvelle convulsion, une baisse de l'état de conscience, un œdème papillaire ou un déficit focal font reporter la ponction lombaire après l'imagerie. Mais les antibiotiques n'attendent ni l'imagerie ni la ponction : on prélève les hémocultures, puis on donne les antibiotiques sans délai. Le pronostic dépend d'un traitement donné avant que la maladie devienne grave.",
+          "pourquoi_pas": {
+            "1": "La convulsion récente et la baisse de l'état de conscience imposent l'imagerie avant la ponction lombaire.",
+            "2": "Attendre l'imagerie et la ponction retarde les antibiotiques ; le délai de traitement aggrave le pronostic.",
+            "3": "Le traitement d'une méningite bactérienne soupçonnée est intraveineux et immédiat."
+          },
+          "perle": "Ni la ponction lombaire ni l'imagerie ne doivent retarder la première dose d'antibiotique.",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-PL",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-sans-delai",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-pronostic",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-traitement",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-SCP-MEN-vanco",
-          "role": "complementaire"
+          "id": "Q-068-003",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-01",
+            "KE-068-04"
+          ],
+          "enonce": "Lequel des traitements empiriques suivants est le plus approprié ? Choisissez-en UN.",
+          "choix": [
+            "Ceftriaxone, vancomycine et ampicilline",
+            "Ceftriaxone et vancomycine",
+            "Ceftriaxone et ampicilline",
+            "Ampicilline, gentamicine et vancomycine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez l'enfant de plus de 2 mois, le traitement empirique associe une céphalosporine de 3e génération (ceftriaxone ou céfotaxime) et la vancomycine. On ajoute l'ampicilline pour couvrir Listeria quand l'enfant est immunodéprimé, comme cette fillette sous chimiothérapie.",
+          "pourquoi_pas": {
+            "1": "L'immunodépression expose à Listeria : on ajoute l'ampicilline.",
+            "2": "La vancomycine s'ajoute contre un pneumocoque résistant aux céphalosporines.",
+            "3": "Il manque la céphalosporine de 3e génération, base du traitement après l'âge de 2 mois."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-T1",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-vanco",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-14",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-068-002",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-02",
-        "KE-068-04"
-      ],
-      "enonce": "Une fillette de 6 ans a de la fièvre, une céphalée et une baisse de l'état de conscience ; elle a fait une première convulsion il y a une heure. Vous soupçonnez une méningite bactérienne. Quelle séquence est appropriée ?",
-      "choix": [
-        "Hémocultures, antibiotiques empiriques sans délai, puis imagerie cérébrale avant la ponction lombaire.",
-        "Ponction lombaire immédiate, puis antibiotiques selon la coloration de Gram.",
-        "Imagerie cérébrale, puis ponction lombaire, puis antibiotiques une fois le LCR prélevé.",
-        "Antibiotiques oraux et réévaluation dans 24 heures."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Une nouvelle convulsion, une baisse de l'état de conscience, un œdème papillaire ou un déficit focal font reporter la ponction lombaire après l'imagerie. Mais les antibiotiques ne doivent jamais attendre l'imagerie ni la ponction : on prélève les hémocultures, puis on donne les antibiotiques sans délai.",
-      "pourquoi_pas": {
-        "1": "La convulsion récente et la baisse de l'état de conscience imposent l'imagerie avant la ponction lombaire.",
-        "2": "Attendre l'imagerie et la ponction retarde les antibiotiques ; le délai de traitement aggrave le pronostic.",
-        "3": "Le traitement d'une méningite bactérienne soupçonnée est intraveineux et immédiat."
-      },
-      "perle": "Ni la ponction lombaire ni l'imagerie ne doivent retarder la première dose d'antibiotique.",
-      "sources": [
+      "id": "C-068-02",
+      "milieu": "urgence",
+      "vignette": "Un garçon de 2 ans est amené à l'urgence pour de la fièvre depuis hier, une irritabilité et des vomissements. Ses parents ont refusé ses vaccins. Température : 39,6 °C. Il a une raideur de nuque et il est difficile à consoler. Vous soupçonnez une méningite bactérienne. La ponction lombaire est faite sans délai, après les hémocultures.",
+      "questions": [
         {
-          "extrait": "SRC-SCP-MEN-PL",
-          "role": "principale"
+          "id": "Q-068-004",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-068-01"
+          ],
+          "enonce": "Lesquels des éléments suivants vous feraient soupçonner Haemophilus influenzae ? Choisissez-en DEUX.",
+          "choix": [
+            "Coccobacilles Gram négatif au Gram du LCR",
+            "Absence de vaccination",
+            "Diplocoques Gram négatif au Gram du LCR",
+            "Bacilles Gram positif au Gram du LCR",
+            "Fièvre de plus de 39 °C",
+            "Vomissements répétés"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "H. influenzae est à envisager chez l'enfant dont la vaccination est incomplète ou absente. Des coccobacilles Gram négatif à la coloration de Gram du LCR sont compatibles avec H. influenzae.",
+          "pourquoi_pas": {
+            "2": "Des diplocoques Gram négatif orientent plutôt vers le méningocoque.",
+            "3": "Des bacilles Gram positif orientent plutôt vers Listeria.",
+            "4": "La fièvre n'oriente vers aucun germe en particulier.",
+            "5": "Les vomissements n'orientent vers aucun germe en particulier."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-hib-vaccination",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-dexa-indication",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-sans-delai",
-          "role": "principale"
+          "id": "Q-068-005",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-04"
+          ],
+          "enonce": "Lequel des traitements empiriques suivants est le plus approprié en attendant l'antibiogramme ? Choisissez-en UN.",
+          "choix": [
+            "Ceftriaxone (ou céfotaxime) et vancomycine",
+            "Ampicilline seule, à forte dose",
+            "Ceftriaxone (ou céfotaxime), vancomycine et ampicilline",
+            "Ampicilline et gentamicine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez l'enfant de plus de 2 mois, le traitement empirique associe la ceftriaxone (ou le céfotaxime) et la vancomycine. Les souches de H. influenzae produisent de plus en plus de bêta-lactamases (de 4 % à 42 %), ce qui les rend résistantes à l'ampicilline : la ceftriaxone ou le céfotaxime sont donc utilisés en attendant l'antibiogramme.",
+          "pourquoi_pas": {
+            "1": "H. influenzae produit de plus en plus de bêta-lactamases, ce qui le rend résistant à l'ampicilline.",
+            "2": "L'ampicilline, contre Listeria, s'ajoute chez l'enfant immunodéprimé ; il ne l'est pas.",
+            "3": "Ce schéma ne couvre pas un H. influenzae résistant à l'ampicilline ni un pneumocoque résistant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-haemophilus",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-T1",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-vanco",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-traitement",
-          "role": "complementaire"
+          "id": "Q-068-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-04"
+          ],
+          "enonce": "La coloration de Gram du LCR est compatible avec H. influenzae. Vous envisagez la dexaméthasone. Lequel des moments suivants convient pour la donner ? Choisissez-en UN.",
+          "choix": [
+            "Juste avant, avec ou dans les 4 heures suivant la 1re dose d'antibiotique",
+            "Après 48 heures d'antibiotiques, si la fièvre persiste encore",
+            "Une fois l'agent confirmé par la culture du liquide céphalorachidien",
+            "Dans les 24 heures suivant la première dose d'antibiotique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La dexaméthasone est à envisager quand la coloration de Gram montre des coccobacilles Gram négatif compatibles avec H. influenzae. Dose : 0,6 mg/kg/jour en quatre doses (toutes les 6 heures), juste avant, en même temps ou dans les 4 heures suivant la première dose d'antibiotique. Le bénéfice est probablement plus grand si elle est donnée tôt dans cette fenêtre.",
+          "pourquoi_pas": {
+            "1": "Le bénéfice suppose une administration dans les 4 heures suivant la première dose d'antibiotique.",
+            "2": "On n'attend pas la culture : on cesse la dexaméthasone si Hib n'est pas identifié dans les 48 heures.",
+            "3": "La fenêtre est de 4 heures après la première dose d'antibiotique, pas de 24 heures."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-dexa",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-dexa-indication",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-pronostic",
-          "role": "complementaire"
+          "id": "Q-068-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-04"
+          ],
+          "enonce": "Après 48 heures, les cultures n'ont pas permis d'identifier H. influenzae de type b (Hib). Laquelle des conduites suivantes est la plus appropriée pour la dexaméthasone ? Choisissez-en UNE.",
+          "choix": [
+            "Cesser la dexaméthasone dès maintenant",
+            "Poursuivre la dexaméthasone pendant dix jours",
+            "Doubler la dose de dexaméthasone",
+            "Poursuivre jusqu'à la disparition de la fièvre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Quand Hib n'a pas été identifié dans les 48 heures, la Société canadienne de pédiatrie recommande de cesser les corticostéroïdes.",
+          "pourquoi_pas": {
+            "1": "Sans Hib identifié dans les 48 heures, les corticostéroïdes sont cessés.",
+            "2": "Sans Hib identifié dans les 48 heures, les corticostéroïdes sont cessés, pas augmentés.",
+            "3": "La fièvre ne guide pas la durée de la dexaméthasone : sans Hib à 48 heures, on la cesse."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-dexa-arret",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-14",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-068-003",
-      "format": "menu",
-      "objectifs": [
-        "KE-068-02"
-      ],
-      "enonce": "Chez un enfant chez qui vous soupçonnez une méningite, choisissez les 4 situations qui contre-indiquent la ponction lombaire ou obligent à la reporter.",
-      "choix": [
-        "Coagulopathie",
-        "Lésion cutanée au site de ponction prévu",
-        "État de choc",
-        "Œdème papillaire",
-        "Fièvre de plus de 40 °C",
-        "Vaccination incomplète",
-        "Vomissements",
-        "Âge de moins de 1 an",
-        "Acétaminophène reçu il y a 2 heures"
-      ],
-      "bonnes": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "a_choisir": 4,
-      "explication": "La ponction lombaire est indispensable au diagnostic et devrait toujours être tentée, sauf contre-indication : coagulopathie, lésion cutanée au site, signes d'engagement cérébral ou état instable comme un choc. Un œdème papillaire, une nouvelle convulsion, un déficit focal ou une baisse de l'état de conscience la font reporter après l'imagerie.",
-      "pourquoi_pas": {
-        "4": "Ne figure pas parmi les contre-indications.",
-        "5": "Ne figure pas parmi les contre-indications ; elle oriente plutôt vers H. influenzae.",
-        "6": "Ne figure pas parmi les contre-indications.",
-        "7": "Ne figure pas parmi les contre-indications.",
-        "8": "Ne figure pas parmi les contre-indications."
-      },
-      "sources": [
+      "id": "C-068-03",
+      "milieu": "hopital",
+      "vignette": "Un garçon de 3 ans reçoit de l'amoxicilline par la bouche depuis deux jours pour une otite moyenne. Ses parents le ramènent : il est fébrile, irritable et a une raideur de nuque. Ses vaccins sont à jour. Vous soupçonnez une méningite bactérienne et vous l'hospitalisez.",
+      "questions": [
         {
-          "extrait": "SRC-SCP-MEN-PL",
-          "role": "principale"
+          "id": "Q-068-008",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-068-02"
+          ],
+          "enonce": "Lequel des examens suivants est indispensable pour confirmer le diagnostic de méningite ? Choisissez-en UN.",
+          "choix": [
+            "Ponction lombaire",
+            "Hémocultures",
+            "Tomodensitométrie cérébrale",
+            "Culture de gorge",
+            "Formule sanguine complète"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La ponction lombaire est indispensable au diagnostic définitif de méningite ; elle devrait être tentée, sauf contre-indication. Les hémocultures sont prélevées avant les antibiotiques, qui ne doivent pas attendre la ponction.",
+          "pourquoi_pas": {
+            "1": "Les hémocultures se prélèvent avant les antibiotiques, mais seule la ponction lombaire confirme une méningite.",
+            "2": "L'imagerie précède parfois la ponction (convulsion, baisse de l'état de conscience, œdème papillaire), mais ne confirme pas une méningite.",
+            "3": "Ne confirme pas une méningite.",
+            "4": "Ne confirme pas une méningite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-PL-indispensable",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-PL",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-sans-delai",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-PL-indispensable",
-          "role": "complementaire"
+          "id": "Q-068-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-068-03"
+          ],
+          "enonce": "Le LCR montre une pléiocytose à prédominance de neutrophiles, une glycorachie basse et une protéinorachie élevée. La culture du LCR est négative à 48 heures. Laquelle des interprétations suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "L'amoxicilline reçue peut expliquer la culture négative",
+            "La culture négative confirme une méningite virale",
+            "Le profil du LCR écarte une méningite bactérienne",
+            "La culture négative indique un prélèvement contaminé"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Un antibiotique reçu avant les prélèvements peut rendre les cultures négatives. Quand les paramètres du LCR sont compatibles avec une méningite, malgré des cultures négatives, la Société canadienne de pédiatrie recommande de traiter comme une méningite bactérienne.",
+          "pourquoi_pas": {
+            "1": "Un LCR compatible avec une méningite bactérienne se traite comme tel, malgré une culture négative.",
+            "2": "Ce profil est compatible avec une méningite bactérienne.",
+            "3": "Une culture négative s'explique d'abord ici par l'antibiotique reçu avant le prélèvement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-cultures-negatives",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-MSSS-IIM-antibio",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-hib-vaccination",
-          "role": "complementaire"
+          "id": "Q-068-010",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-03"
+          ],
+          "enonce": "Lesquelles des conduites suivantes sont appropriées maintenant ? Choisissez-en DEUX.",
+          "choix": [
+            "Traiter comme une méningite bactérienne",
+            "Demander une PCR multiplex sur le LCR",
+            "Cesser les antibiotiques",
+            "Refaire une ponction lombaire chaque jour",
+            "Passer à l'amoxicilline par la bouche",
+            "Commencer la dexaméthasone maintenant"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Quand les paramètres du LCR sont compatibles avec une méningite malgré des cultures négatives, on traite comme une méningite bactérienne. La PCR multiplex aide souvent quand les cultures du sang ou du LCR sont négatives.",
+          "pourquoi_pas": {
+            "2": "Un LCR compatible avec une méningite bactérienne justifie le traitement malgré une culture négative.",
+            "3": "Répéter la ponction n'est pas la démarche proposée ; la PCR multiplex aide quand les cultures sont négatives.",
+            "4": "Le traitement d'une méningite bactérienne est intraveineux.",
+            "5": "La dexaméthasone se donne au plus tard 4 heures après la première dose d'antibiotique, devant des coccobacilles Gram négatif."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-cultures-negatives",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-dexa",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-068-011",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-03"
+          ],
+          "enonce": "Les cultures restent négatives, mais l'évolution clinique et les analyses appuient le diagnostic. Lequel des traitements suivants est recommandé ? Choisissez-en UN.",
+          "choix": [
+            "Ceftriaxone (ou céfotaxime), sans vancomycine",
+            "Ceftriaxone (ou céfotaxime) avec vancomycine",
+            "Vancomycine et ceftazidime par voie IV",
+            "Ampicilline et gentamicine par voie IV"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Quand les cultures du sang et du LCR sont négatives (ou n'ont pas été faites) mais que l'évolution clinique et les analyses appuient une méningite bactérienne, le tableau de la Société canadienne de pédiatrie recommande la ceftriaxone ou le céfotaxime, sans vancomycine.",
+          "pourquoi_pas": {
+            "1": "La vancomycine vise un pneumocoque résistant ; elle n'est pas retenue quand les cultures sont négatives.",
+            "2": "Ce schéma vise les germes d'une méningite après une neurochirurgie.",
+            "3": "Ce schéma vise les germes du nourrisson de moins d'un mois."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-T1-cultures-negatives",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-14",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-068-004",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-03"
-      ],
-      "enonce": "Un garçon de 3 ans reçoit de l'amoxicilline depuis deux jours pour une otite. Il revient fébrile et irritable, avec une raideur de nuque. Le LCR montre une pléiocytose à prédominance de neutrophiles, une glycorachie basse et une protéinorachie élevée ; la culture est négative à 48 heures. Quelle est la conduite ?",
-      "choix": [
-        "Poursuivre le traitement d'une méningite bactérienne (céphalosporine de 3e génération) et demander une PCR multiplex sur le LCR.",
-        "Conclure à une méningite virale puisque la culture est négative, et cesser les antibiotiques.",
-        "Refaire une ponction lombaire chaque jour jusqu'à obtenir une culture positive.",
-        "Continuer seulement l'amoxicilline orale."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Quand les cultures sont négatives mais que l'évolution clinique et les analyses appuient une méningite bactérienne, la Société canadienne de pédiatrie recommande de traiter comme une méningite bactérienne (ceftriaxone ou céfotaxime). La PCR multiplex aide souvent quand les cultures du sang ou du LCR sont négatives. Un antibiotique reçu avant les prélèvements est un contexte à garder en tête pour interpréter une culture négative.",
-      "pourquoi_pas": {
-        "1": "Un LCR compatible avec une méningite bactérienne justifie le traitement malgré une culture négative.",
-        "2": "Une nouvelle ponction n'est pas requise de routine ; la PCR est l'examen utile quand les cultures sont négatives.",
-        "3": "Le traitement d'une méningite bactérienne est intraveineux."
-      },
-      "sources": [
+      "id": "C-068-04",
+      "milieu": "urgence",
+      "vignette": "Un homme de 44 ans qui a un trouble lié à l'usage de l'alcool est amené à l'urgence pour de la fièvre, une céphalée intense et une raideur de nuque depuis quelques heures. Il est confus. Tension artérielle : 118/72 mm Hg ; fréquence cardiaque : 112/min ; température : 39,8 °C. Vous soupçonnez une méningite bactérienne et vous jugez qu'une tomodensitométrie (TDM) doit précéder la ponction lombaire. L'appareil ne sera libre que dans 2 heures.",
+      "questions": [
         {
-          "extrait": "SRC-SCP-MEN-T1-cultures-negatives",
-          "role": "principale"
+          "id": "Q-068-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-02",
+            "KE-068-04"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée maintenant ? Choisissez-en UNE.",
+          "choix": [
+            "Hémocultures, puis antibiotiques IV tout de suite ; ponction après la TDM",
+            "TDM, puis ponction lombaire, puis antibiotiques pour ne pas fausser la culture",
+            "Première dose d'antibiotique par la bouche en attendant la TDM",
+            "Antibiotiques seulement si la TDM contre-indique la ponction"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Quand on soupçonne une méningite bactérienne, l'antibiothérapie est urgente : elle n'attend ni l'imagerie ni la ponction lombaire. On prélève d'abord les hémocultures, qui font partie du bilan initial, puis on commence l'antibiothérapie intraveineuse. La ponction lombaire, indispensable au diagnostic, se fait dès que l'imagerie le permet.",
+          "pourquoi_pas": {
+            "1": "Le traitement est urgent et ne doit pas attendre la ponction lombaire ; les hémocultures sont prélevées avant la première dose.",
+            "2": "Le traitement empirique d'une méningite bactérienne soupçonnée est intraveineux.",
+            "3": "L'antibiothérapie ne doit pas attendre l'imagerie, quel qu'en soit le résultat."
+          },
+          "perle": "Ni la ponction lombaire ni l'imagerie ne doivent retarder la première dose d'antibiotique.",
+          "sources": [
+            {
+              "extrait": "SRC-LAN-SNC-urgent",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-sans-delai",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-PL-indispensable",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-cultures-negatives",
-          "role": "principale"
+          "id": "Q-068-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-01",
+            "KE-068-04"
+          ],
+          "enonce": "Lequel des traitements empiriques suivants est le plus approprié ? Choisissez-en UN.",
+          "choix": [
+            "Ceftriaxone, vancomycine et ampicilline",
+            "Ceftriaxone et vancomycine",
+            "Ceftriaxone, vancomycine et gentamicine",
+            "Vancomycine et ceftazidime"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez l'adulte de moins de 50 ans, le traitement empirique associe la ceftriaxone (2 g IV aux 12 h) et la vancomycine (15 mg/kg IV aux 8 h), contre S. pneumoniae et N. meningitidis. L'alcoolisme expose en plus à Listeria monocytogenes, comme l'âge de plus de 50 ans et l'immunodépression à tout âge : on ajoute l'ampicilline (2 g IV aux 4 h).",
+          "pourquoi_pas": {
+            "1": "L'alcoolisme expose à Listeria quel que soit l'âge : l'ampicilline s'ajoute même avant 50 ans.",
+            "2": "C'est l'ampicilline, pas la gentamicine, qui couvre Listeria chez l'adulte.",
+            "3": "La vancomycine et la ceftazidime visent les germes d'une méningite après une neurochirurgie, avec une dérivation ventriculaire ou après un traumatisme crânien pénétrant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-LAN-SNC-listeria",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-adulte",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-neurochirurgie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-sans-delai",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-MSSS-IIM-antibio",
-          "role": "complementaire"
+          "id": "Q-068-014",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-01",
+            "KE-068-04"
+          ],
+          "enonce": "Votre résidente vous demande dans quelles autres situations il faut ajouter l'ampicilline. Lesquelles des situations suivantes le justifient ? Choisissez-en TROIS.",
+          "choix": [
+            "Âge de 67 ans, sans autre maladie",
+            "Greffe rénale sous immunosuppresseurs",
+            "Chimiothérapie en cours pour un cancer",
+            "Étudiant de 19 ans qui vit en résidence",
+            "Porteur d'une dérivation ventriculopéritonéale",
+            "Femme de 30 ans en bonne santé avec une sinusite",
+            "Craniotomie il y a une semaine",
+            "Traumatisme crânien pénétrant récent",
+            "Homme de 40 ans en bonne santé avec une otite"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "On ajoute l'ampicilline (2 g IV aux 4 h) à la ceftriaxone et à la vancomycine quand Listeria monocytogenes s'ajoute aux germes habituels : après 50 ans, chez une personne immunodéprimée de tout âge et en cas d'alcoolisme. Après une neurochirurgie, avec une dérivation ventriculaire ou après un traumatisme crânien pénétrant, les germes visés sont les staphylocoques et les bacilles Gram négatif.",
+          "pourquoi_pas": {
+            "3": "À 19 ans, sans immunodépression ni alcoolisme, on donne la ceftriaxone et la vancomycine, sans ampicilline.",
+            "4": "Avec une dérivation ventriculaire, on vise les staphylocoques et les bacilles Gram négatif : vancomycine et ceftazidime.",
+            "5": "À 30 ans et en bonne santé, on donne la ceftriaxone et la vancomycine, sans ampicilline.",
+            "6": "Après une neurochirurgie, on vise les staphylocoques et les bacilles Gram négatif : vancomycine et ceftazidime.",
+            "7": "Après un traumatisme crânien pénétrant, on vise les staphylocoques et les bacilles Gram négatif : vancomycine et ceftazidime.",
+            "8": "À 40 ans et en bonne santé, on donne la ceftriaxone et la vancomycine, sans ampicilline."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-LAN-SNC-listeria",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-adulte",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-neurochirurgie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-14",
-          "par": "Claude",
-          "note": "Le lien entre un antibiotique récent et une culture négative n'est écrit qu'implicitement dans les sources (hémocultures avant les antibiotiques, cas diagnostiqués après des antibiotiques). À confirmer à la relecture."
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-068-005",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-04"
-      ],
-      "enonce": "Chez un enfant de 2 ans atteint d'une méningite, la coloration de Gram du LCR montre des coccobacilles Gram négatif. Quand faut-il donner la dexaméthasone ?",
-      "choix": [
-        "Juste avant la première dose d'antibiotique, en même temps, ou dans les 4 heures qui suivent.",
-        "Seulement après 48 heures d'antibiotiques, si la fièvre persiste.",
-        "Jamais chez l'enfant.",
-        "Seulement une fois l'agent identifié par culture."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "La dexaméthasone est à envisager quand la coloration de Gram montre des coccobacilles Gram négatif compatibles avec H. influenzae. Dose : 0,6 mg/kg/jour en quatre doses (toutes les 6 heures), juste avant, en même temps ou dans les 4 heures suivant la première dose d'antibiotique ; le bénéfice est probablement plus grand si elle est donnée tôt dans cette fenêtre.",
-      "pourquoi_pas": {
-        "1": "Le bénéfice suppose une administration dans les 4 heures suivant la première dose d'antibiotique.",
-        "2": "Elle est recommandée chez l'enfant dans cette situation.",
-        "3": "On n'attend pas la culture : on la cesse si Hib n'est pas identifié dans les 48 heures."
-      },
-      "sources": [
+      "id": "C-068-05",
+      "milieu": "urgence",
+      "vignette": "Une femme de 38 ans en bonne santé a une otite moyenne depuis trois jours. Elle arrive à l'urgence avec de la fièvre, une céphalée intense et une raideur de nuque. Elle est alerte, sans déficit neurologique. Vous soupçonnez une méningite bactérienne. La ponction lombaire est faite sans délai, après les hémocultures.",
+      "questions": [
         {
-          "extrait": "SRC-SCP-MEN-dexa",
-          "role": "principale"
+          "id": "Q-068-015",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-068-04"
+          ],
+          "enonce": "Lesquels des résultats suivants vous feraient soupçonner un pneumocoque chez elle ? Choisissez-en DEUX.",
+          "choix": [
+            "LCR purulent",
+            "Cocci Gram positif au Gram du LCR",
+            "Coccobacilles Gram négatif au Gram",
+            "Bacilles Gram positif au Gram",
+            "LCR clair à lymphocytes",
+            "Glycorachie normale"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Chez l'adulte, le guide considère qu'un pneumocoque est soupçonné devant un LCR purulent, des cocci Gram positif, ou un foyer clinique ORL ou pulmonaire associé quand la ponction lombaire est retardée. Ce soupçon justifie la dexaméthasone.",
+          "pourquoi_pas": {
+            "2": "Des coccobacilles Gram négatif orientent vers H. influenzae ; c'est le critère de la dexaméthasone chez l'enfant.",
+            "3": "Des bacilles Gram positif orientent plutôt vers Listeria.",
+            "4": "Un LCR clair à lymphocytes n'évoque pas un pneumocoque.",
+            "5": "Une glycorachie normale n'oriente pas vers un pneumocoque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-LAN-SNC-dexa",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-dexa-indication",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-dexa-indication",
-          "role": "principale"
+          "id": "Q-068-016",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-04"
+          ],
+          "enonce": "Lesquels des antibiotiques suivants composent son traitement empirique ? Choisissez-en DEUX.",
+          "choix": [
+            "Ceftriaxone",
+            "Vancomycine",
+            "Ampicilline",
+            "Gentamicine",
+            "Ceftazidime",
+            "Amoxicilline"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Chez l'adulte de 1 mois à 50 ans, les germes visés sont S. pneumoniae et N. meningitidis : on donne la ceftriaxone (2 g IV aux 12 h) et la vancomycine (15 mg/kg IV aux 8 h).",
+          "pourquoi_pas": {
+            "2": "L'ampicilline, contre Listeria, s'ajoute après 50 ans, en cas d'immunodépression ou d'alcoolisme ; elle n'a aucun de ces facteurs.",
+            "3": "Fait partie du traitement empirique du nourrisson de moins d'un mois.",
+            "4": "Associée à la vancomycine après une neurochirurgie, avec une dérivation ventriculaire ou après un traumatisme crânien pénétrant.",
+            "5": "Ne fait pas partie du traitement empirique d'une méningite bactérienne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-LAN-SNC-adulte",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-listeria",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-nouveau-ne",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-neurochirurgie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-SCP-MEN-dexa-arret",
-          "role": "complementaire"
+          "id": "Q-068-017",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-04"
+          ],
+          "enonce": "Vous décidez de donner de la dexaméthasone. Lequel des schémas suivants est le plus approprié ? Choisissez-en UN.",
+          "choix": [
+            "10 mg IV au plus 15 min avant la ceftriaxone, puis aux 6 h pendant 4 jours",
+            "10 mg IV après 48 heures d'antibiotiques si l'état ne s'améliore pas",
+            "0,6 mg/kg/jour en 4 doses, seulement si la culture confirme le pneumocoque",
+            "Une dose unique de 10 mg IV, 24 heures après la ceftriaxone"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez l'adulte, on considère la dexaméthasone quand un pneumocoque est soupçonné : LCR purulent, cocci Gram positif, ou foyer clinique ORL ou pulmonaire associé quand la ponction lombaire est retardée. La dose est de 10 mg (0,15 mg/kg) IV aux 6 heures pendant 4 jours, en commençant au plus 15 minutes avant la ceftriaxone.",
+          "pourquoi_pas": {
+            "1": "Après 48 heures, elle n'est plus donnée au bon moment : elle doit précéder de peu la première dose de ceftriaxone.",
+            "2": "On n'attend pas la culture ; 0,6 mg/kg/jour est la dose de l'enfant.",
+            "3": "Elle se commence au plus 15 minutes avant la ceftriaxone et se poursuit 4 jours."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-LAN-SNC-dexa",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-MEN-dexa",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-14",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-068-006",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-05"
-      ],
-      "enonce": "Une fillette de 4 ans qui fréquente une garderie a une infection invasive à méningocoque confirmée. Quelle est la conduite à l'égard de ses contacts ?",
-      "choix": [
-        "Aviser la santé publique, qui identifie les contacts étroits et leur recommande une chimioprophylaxie, quel que soit leur statut vaccinal.",
-        "Faire une culture de gorge aux contacts et traiter seulement ceux qui sont porteurs.",
-        "Offrir la chimioprophylaxie seulement aux contacts non vaccinés.",
-        "Ne rien faire tant qu'un contact n'a pas de symptômes.",
-        "Prescrire la chimioprophylaxie aux contacts et leur dire qu'ils n'auront plus à consulter s'ils font de la fièvre."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Les contacts étroits d'un cas de méningococcie doivent recevoir une chimioprophylaxie, et on consulte la santé publique pour les contacts en garderie et à l'école. La chimioprophylaxie est la mesure la plus efficace pour prévenir les cas secondaires.",
-      "pourquoi_pas": {
-        "1": "La culture rhinopharyngée n'a aucune utilité dans la prise en charge des contacts étroits.",
-        "2": "La chimioprophylaxie est recommandée à tous les contacts étroits, indépendamment de leur statut vaccinal.",
-        "3": "La chimioprophylaxie vise à prévenir les cas secondaires ; elle se donne sans attendre de symptômes.",
-        "4": "La chimioprophylaxie ne traite pas l'infection : un contact qui fait de la fièvre doit consulter immédiatement."
-      },
-      "nuance_qc": "Au Québec, l'infection invasive à méningocoque est à déclaration obligatoire. La chimioprophylaxie doit commencer le plus tôt possible, de préférence dans les 24 heures suivant le diagnostic, et reste recommandée jusqu'à 10 jours après la dernière exposition. Sont des contacts étroits : les personnes sous le même toit, les contacts sexuels, les enfants et le personnel de la même garderie ou classe de prématernelle, et les personnes exposées aux sécrétions respiratoires (bouche-à-bouche, intubation sans masque). Partager un verre ou embrasser sur la joue ne suffit pas d'emblée.",
-      "sources": [
+      "id": "C-068-06",
+      "milieu": "hopital",
+      "vignette": "Un homme de 42 ans est hospitalisé depuis une craniotomie faite il y a 10 jours pour une tumeur bénigne. Depuis ce matin, il fait de la fièvre, a une céphalée et est somnolent. Tension artérielle : 124/78 mm Hg ; température : 38,9 °C. Vous soupçonnez une méningite.",
+      "questions": [
         {
-          "extrait": "SRC-SCP-MEN-contacts",
-          "role": "principale"
+          "id": "Q-068-018",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-068-01"
+          ],
+          "enonce": "Lesquels des germes suivants faut-il surtout viser chez lui ? Choisissez-en TROIS.",
+          "choix": [
+            "Staphylococcus epidermidis",
+            "Staphylococcus aureus",
+            "Bacilles Gram négatif",
+            "Streptococcus pneumoniae",
+            "Neisseria meningitidis",
+            "Listeria monocytogenes",
+            "Streptocoque du groupe B",
+            "Haemophilus influenzae",
+            "Entérocoque"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Après une neurochirurgie, chez un porteur de dérivation ventriculaire ou après un traumatisme crânien pénétrant, les germes habituels sont Staphylococcus epidermidis, S. aureus et les bacilles Gram négatif.",
+          "pourquoi_pas": {
+            "3": "Germe de la méningite communautaire de l'adulte, visé par la ceftriaxone et la vancomycine.",
+            "4": "Germe de la méningite communautaire de l'adulte, visé par la ceftriaxone et la vancomycine.",
+            "5": "Visé après 50 ans, en cas d'immunodépression ou d'alcoolisme.",
+            "6": "Visé chez le nourrisson de moins d'un mois.",
+            "7": "Germe de la méningite de l'enfant non vacciné.",
+            "8": "Visé chez le nourrisson de moins d'un mois."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-LAN-SNC-neurochirurgie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-adulte",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-nouveau-ne",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-MSSS-IIM-chimio",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-MSSS-IIM-info",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-MSSS-IIM-contacts",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-MSSS-IIM-declaration",
-          "role": "complementaire"
+          "id": "Q-068-019",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-04"
+          ],
+          "enonce": "Lesquels des antibiotiques suivants composent son traitement empirique ? Choisissez-en DEUX.",
+          "choix": [
+            "Vancomycine",
+            "Ceftazidime",
+            "Ceftriaxone",
+            "Ampicilline",
+            "Gentamicine",
+            "Amoxicilline"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "explication": "Après une neurochirurgie, chez un porteur de dérivation ventriculaire ou après un traumatisme crânien pénétrant, le traitement empirique associe la vancomycine (15 mg/kg IV aux 8 h) et la ceftazidime (2 g IV aux 8 h), contre les staphylocoques et les bacilles Gram négatif.",
+          "pourquoi_pas": {
+            "2": "Avec la vancomycine, elle vise la méningite communautaire (pneumocoque, méningocoque), pas les germes d'après une neurochirurgie.",
+            "3": "L'ampicilline couvre Listeria (après 50 ans, immunodépression, alcoolisme), qui n'est pas le germe visé ici.",
+            "4": "Associée à l'ampicilline, elle vise les germes du nourrisson de moins d'un mois.",
+            "5": "Ne fait pas partie du traitement empirique d'une méningite bactérienne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-LAN-SNC-neurochirurgie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-adulte",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-LAN-SNC-listeria",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          },
+          "a_choisir": 2
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-14",
-          "par": "Claude",
-          "note": "Les précisions sur la culture rhinopharyngée et le statut vaccinal viennent du guide québécois ; la Société canadienne de pédiatrie dit seulement que les contacts étroits doivent recevoir une chimioprophylaxie et qu'on consulte la santé publique."
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-068-007",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-01",
-        "KE-068-04"
-      ],
-      "enonce": "Un homme de 44 ans qui a un trouble lié à l'usage de l'alcool arrive à l'urgence avec de la fièvre, une céphalée intense et une raideur de nuque. Vous soupçonnez une méningite bactérienne. Quel traitement empirique choisir ?",
-      "choix": [
-        "Ceftriaxone et vancomycine, plus ampicilline pour couvrir Listeria.",
-        "Ceftriaxone et vancomycine seulement, puisqu'il a moins de 50 ans.",
-        "Ampicilline et gentamicine.",
-        "Vancomycine et ceftazidime.",
-        "Ceftriaxone seule."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Chez l'adulte de moins de 50 ans, le traitement empirique d'une méningite bactérienne soupçonnée associe la ceftriaxone (2 g IV aux 12 h) et la vancomycine (15 mg/kg IV aux 8 h), contre S. pneumoniae et N. meningitidis. L'alcoolisme expose en plus à Listeria monocytogenes, comme l'âge de plus de 50 ans et l'immunodépression à tout âge : on ajoute l'ampicilline 2 g IV aux 4 h.",
-      "pourquoi_pas": {
-        "1": "L'alcoolisme expose à Listeria quel que soit l'âge : l'ampicilline s'ajoute même avant 50 ans.",
-        "2": "L'ampicilline et la gentamicine forment le traitement empirique du nourrisson de moins d'un mois, pas celui de l'adulte.",
-        "3": "La vancomycine et la ceftazidime visent les staphylocoques et les bacilles Gram négatif d'une méningite après une neurochirurgie, avec une dérivation ventriculaire ou après un traumatisme crânien pénétrant.",
-        "4": "Il manque la vancomycine, ajoutée contre un pneumocoque résistant aux céphalosporines, et l'ampicilline, ajoutée contre Listeria."
-      },
-      "sources": [
+      "id": "C-068-07",
+      "milieu": "hopital",
+      "vignette": "Une étudiante de 19 ans qui vit en résidence universitaire est hospitalisée pour une infection invasive à méningocoque confirmée. Elle partage sa chambre avec une colocataire et elle a un partenaire sexuel régulier. Elle a suivi ses cours la semaine dernière et mangé à la cafétéria.",
+      "questions": [
         {
-          "extrait": "SRC-LAN-SNC-listeria",
-          "role": "principale"
+          "id": "Q-068-020",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-068-05"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée pour ses contacts ? Choisissez-en UNE.",
+          "choix": [
+            "Aviser la santé publique, qui organise la prophylaxie des contacts étroits",
+            "Faire une culture de gorge à chacun des contacts, puis traiter les porteurs",
+            "Offrir la chimioprophylaxie seulement aux contacts non vaccinés",
+            "Attendre qu'un contact présente des symptômes avant de le traiter"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les contacts étroits d'un cas de méningococcie doivent recevoir une chimioprophylaxie, et on consulte la santé publique. La chimioprophylaxie est la mesure la plus efficace pour prévenir les cas secondaires ; elle est recommandée à tous les contacts étroits, quel que soit leur statut vaccinal.",
+          "pourquoi_pas": {
+            "1": "La culture de gorge ne sert pas à décider de la prophylaxie : tous les contacts étroits la reçoivent.",
+            "2": "La chimioprophylaxie est recommandée à tous les contacts étroits, indépendamment de leur statut vaccinal.",
+            "3": "La chimioprophylaxie vise à prévenir les cas secondaires ; elle se donne sans attendre de symptômes."
+          },
+          "nuance_qc": "Au Québec, l'infection invasive à méningocoque est à déclaration obligatoire.",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-MEN-contacts",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-MSSS-IIM-chimio",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-MSSS-IIM-declaration",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-LAN-SNC-adulte",
-          "role": "complementaire"
+          "id": "Q-068-021",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-068-05"
+          ],
+          "enonce": "Lesquelles des personnes suivantes sont des contacts étroits ? Choisissez-en DEUX.",
+          "choix": [
+            "Sa colocataire de chambre",
+            "Son partenaire sexuel",
+            "Un étudiant de son cours magistral",
+            "Une amie qui a bu à sa bouteille d'eau",
+            "Une voisine d'étage croisée au couloir",
+            "Le caissier de la cafétéria"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Sont notamment des contacts étroits les personnes qui vivent sous le même toit que la personne malade, y compris celles qui ont partagé sa chambre ou son dortoir, et les contacts sexuels.",
+          "pourquoi_pas": {
+            "2": "Un contact en classe n'en fait pas un contact étroit.",
+            "3": "Partager une bouteille avec le cas ne fait pas d'emblée d'une personne un contact étroit.",
+            "4": "Un contact bref n'en fait pas un contact étroit.",
+            "5": "Un contact bref n'en fait pas un contact étroit."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-MSSS-IIM-contacts",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-LAN-SNC-nouveau-ne",
-          "role": "complementaire"
+          "id": "Q-068-022",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-068-05"
+          ],
+          "enonce": "Lequel des délais suivants est visé pour commencer la chimioprophylaxie des contacts étroits ? Choisissez-en UN.",
+          "choix": [
+            "Le plus tôt possible, de préférence dans les 24 heures",
+            "Dans les 7 jours, après les résultats des cultures",
+            "Après 10 jours d'observation, si personne n'est malade",
+            "Dans les 72 heures, une fois le sérogroupe connu"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La chimioprophylaxie doit commencer le plus tôt possible, de préférence dans les 24 heures qui suivent le diagnostic du cas. Elle reste recommandée jusqu'à 10 jours après la dernière exposition à un cas contagieux.",
+          "pourquoi_pas": {
+            "1": "La chimioprophylaxie n'attend pas de cultures : elle commence le plus tôt possible.",
+            "2": "Dix jours après la dernière exposition est la limite au-delà de laquelle elle n'est plus recommandée, pas un délai d'attente.",
+            "3": "Elle n'attend pas le sérogroupe : elle commence le plus tôt possible."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-MSSS-IIM-chimio",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-LAN-SNC-neurochirurgie",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-SCP-MEN-vanco",
-          "role": "complementaire"
+          "id": "Q-068-023",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-068-05"
+          ],
+          "enonce": "Trois jours après avoir reçu la chimioprophylaxie, sa colocataire fait de la fièvre et a une céphalée. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Consulter immédiatement, car la prophylaxie ne traite pas l'infection",
+            "Attendre 48 heures, puisque la prophylaxie la protège de l'infection",
+            "Reprendre la même chimioprophylaxie une deuxième fois à la maison",
+            "Prendre de l'acétaminophène et consulter si la fièvre dure 3 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les contacts doivent être informés de consulter rapidement s'ils ont des symptômes, même après avoir reçu la chimioprophylaxie : celle-ci n'est pas efficace pour traiter l'infection.",
+          "pourquoi_pas": {
+            "1": "La chimioprophylaxie n'est pas efficace pour traiter l'infection : des symptômes imposent de consulter sans attendre.",
+            "2": "Une nouvelle prophylaxie ne traite pas une infection en cours.",
+            "3": "Des symptômes chez un contact imposent de consulter sans attendre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-MSSS-IIM-info",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude",
-          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-068-008",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-04"
-      ],
-      "enonce": "Une femme de 38 ans a une otite moyenne depuis trois jours. Elle arrive avec de la fièvre, une céphalée et une raideur de nuque. La ponction lombaire, faite sans délai, ramène un LCR trouble et purulent. Vous allez donner la ceftriaxone et la vancomycine. Que faire pour la dexaméthasone ?",
-      "choix": [
-        "Donner 10 mg IV au plus 15 minutes avant la première dose de ceftriaxone, puis aux 6 heures pendant 4 jours.",
-        "Attendre la culture du LCR et ne la donner que si le pneumocoque est confirmé.",
-        "La réserver aux coccobacilles Gram négatif à la coloration de Gram, comme chez l'enfant.",
-        "La commencer après 48 heures d'antibiotiques si l'état ne s'améliore pas.",
-        "Ne pas en donner chez l'adulte."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Chez l'adulte, on considère la dexaméthasone quand un pneumocoque est soupçonné : LCR purulent, cocci Gram positif, ou foyer ORL ou pulmonaire quand la ponction lombaire est retardée. Ici, l'otite et le LCR purulent la justifient. La dose est de 10 mg (0,15 mg/kg) IV aux 6 heures pendant 4 jours, en commençant au plus 15 minutes avant la ceftriaxone.",
-      "pourquoi_pas": {
-        "1": "La dexaméthasone se commence au plus 15 minutes avant la première dose de ceftriaxone, donc bien avant le résultat de la culture.",
-        "2": "C'est le critère de la Société canadienne de pédiatrie chez l'enfant (H. influenzae). Chez l'adulte, on la considère quand un pneumocoque est soupçonné.",
-        "3": "Après 48 heures, elle n'est plus donnée au bon moment : elle doit précéder de peu la première dose de ceftriaxone.",
-        "4": "Chez l'adulte, on la considère justement quand un pneumocoque est soupçonné, comme ici."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-LAN-SNC-dexa",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-SCP-MEN-dexa-indication",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-LAN-SNC-adulte",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude",
-          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-068-009",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-02",
-        "KE-068-04"
-      ],
-      "enonce": "Un homme de 30 ans a de la fièvre, une céphalée et une raideur de nuque depuis quelques heures. Il est confus. Vous soupçonnez une méningite bactérienne et vous jugez qu'une tomodensitométrie doit précéder la ponction lombaire ; l'appareil ne sera libre que dans 2 heures. Que faire maintenant ?",
-      "choix": [
-        "Prélever les hémocultures, puis commencer tout de suite l'antibiothérapie empirique ; la ponction lombaire suivra l'imagerie.",
-        "Attendre l'imagerie, faire la ponction lombaire, puis commencer les antibiotiques pour ne pas fausser la culture du LCR.",
-        "Donner une première dose d'antibiotique par la bouche en attendant l'imagerie.",
-        "Commencer les antibiotiques seulement si l'imagerie montre une contre-indication à la ponction lombaire.",
-        "Faire la ponction lombaire tout de suite, sans imagerie."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Quand on soupçonne une méningite bactérienne, l'antibiothérapie est urgente : elle n'attend ni l'imagerie ni la ponction lombaire. On prélève d'abord les hémocultures, qui font partie du bilan initial, puis on commence la ceftriaxone et la vancomycine par voie intraveineuse. La ponction lombaire, indispensable au diagnostic, se fait dès que l'imagerie le permet.",
-      "pourquoi_pas": {
-        "1": "Le traitement est urgent et ne doit pas attendre la ponction lombaire ; les hémocultures sont prélevées avant la première dose.",
-        "2": "Le traitement empirique d'une méningite bactérienne soupçonnée est intraveineux (ceftriaxone et vancomycine IV).",
-        "3": "L'antibiothérapie ne doit pas attendre l'imagerie, quel qu'en soit le résultat.",
-        "4": "Vous avez jugé que l'imagerie doit précéder la ponction lombaire, par exemple devant une baisse de l'état de conscience. C'est l'antibiotique, pas la ponction, qui ne doit pas attendre."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-LAN-SNC-urgent",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-SCP-MEN-sans-delai",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-SCP-MEN-PL",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-SCP-MEN-PL-indispensable",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-LAN-SNC-adulte",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude",
-          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-068-010",
-      "format": "menu",
-      "objectifs": [
-        "KE-068-01",
-        "KE-068-04"
-      ],
-      "enonce": "Chez un adulte qui a une méningite bactérienne soupçonnée, choisissez les 3 situations où le traitement empirique doit aussi couvrir Listeria monocytogenes (ajout d'ampicilline).",
-      "choix": [
-        "Homme de 67 ans en bonne santé.",
-        "Femme de 35 ans qui reçoit un traitement immunosuppresseur après une greffe rénale.",
-        "Homme de 42 ans qui a un trouble lié à l'usage de l'alcool.",
-        "Étudiant de 19 ans qui vit en résidence.",
-        "Homme de 45 ans porteur d'une dérivation ventriculopéritonéale.",
-        "Femme de 30 ans en bonne santé, avec une sinusite.",
-        "Homme de 28 ans, une semaine après une craniotomie."
-      ],
-      "bonnes": [
-        0,
-        1,
-        2
-      ],
-      "a_choisir": 3,
-      "explication": "On ajoute l'ampicilline (2 g IV aux 4 h) à la ceftriaxone et à la vancomycine quand Listeria monocytogenes s'ajoute aux germes habituels : après 50 ans, chez une personne immunodéprimée de tout âge et en cas d'alcoolisme. Après une neurochirurgie, avec une dérivation ventriculaire ou après un traumatisme crânien pénétrant, les germes visés sont les staphylocoques et les bacilles Gram négatif.",
-      "pourquoi_pas": {
-        "3": "À 19 ans, sans immunodépression ni alcoolisme, le traitement empirique est la ceftriaxone et la vancomycine, sans ampicilline.",
-        "4": "Avec une dérivation ventriculaire, on vise les staphylocoques et les bacilles Gram négatif : vancomycine et ceftazidime.",
-        "5": "À 30 ans et en bonne santé, sans immunodépression ni alcoolisme, on donne la ceftriaxone et la vancomycine, sans ampicilline.",
-        "6": "Après une neurochirurgie, on vise les staphylocoques et les bacilles Gram négatif : vancomycine et ceftazidime."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-LAN-SNC-listeria",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-LAN-SNC-adulte",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-LAN-SNC-neurochirurgie",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude",
-          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-068-011",
-      "format": "qcm",
-      "objectifs": [
-        "KE-068-01",
-        "KE-068-04"
-      ],
-      "enonce": "Un homme de 42 ans a subi une craniotomie il y a 10 jours. Il fait de la fièvre, a une céphalée et est somnolent. Vous soupçonnez une méningite. Quel traitement empirique choisir ?",
-      "choix": [
-        "Vancomycine et ceftazidime.",
-        "Ceftriaxone et vancomycine.",
-        "Ceftriaxone, vancomycine et ampicilline.",
-        "Ampicilline et gentamicine.",
-        "Attendre la tomodensitométrie et la ponction lombaire avant de choisir."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Après une neurochirurgie, chez un porteur de dérivation ventriculaire ou après un traumatisme crânien pénétrant, les germes habituels sont Staphylococcus epidermidis, S. aureus et les bacilles Gram négatif. Le traitement empirique associe la vancomycine (15 mg/kg IV aux 8 h) et la ceftazidime (2 g IV aux 8 h).",
-      "pourquoi_pas": {
-        "1": "La ceftriaxone et la vancomycine conviennent à la méningite communautaire (pneumocoque, méningocoque). Après une neurochirurgie, on vise les staphylocoques et les bacilles Gram négatif.",
-        "2": "L'ampicilline couvre Listeria (après 50 ans, immunodépression, alcoolisme), qui n'est pas le germe visé après une neurochirurgie.",
-        "3": "L'ampicilline et la gentamicine forment le traitement empirique du nourrisson de moins d'un mois.",
-        "4": "Le traitement d'une méningite soupçonnée est urgent et ne doit pas attendre les investigations."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-LAN-SNC-neurochirurgie",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-LAN-SNC-adulte",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-LAN-SNC-listeria",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-LAN-SNC-nouveau-ne",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-LAN-SNC-urgent",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude",
-          "note": "Adulte : source régionale (CISSS de Lanaudière, rang 4), faute de ligne directrice canadienne nationale."
-        },
-        "relue": null
-      }
+      ]
     }
   ]
 }

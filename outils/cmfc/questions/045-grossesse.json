@@ -3,1085 +3,1715 @@
     "rang": 45,
     "titre": "Grossesse"
   },
-  "note": "Lot pilote. Sources : lignes directrices nationales de l'ASPC (chapitres 2 à 6, qui reprennent souvent les directives de la SOGC), Diabète Canada et GÉCSSP. KE-045-09a et KE-045-09b (complications pendant le travail) attendent les directives de la SOGC ; la prééclampsie, la rupture des membranes et les saignements de la grossesse aussi.",
-  "questions": [
+  "note": "Lot pilote, en cas selon le guide de rédaction des SAMP du CMFC. Sources : lignes directrices nationales de l'ASPC (chapitres 2 à 6, qui reprennent souvent les directives de la SOGC), Diabète Canada et GÉCSSP. KE-045-09a et KE-045-09b (complications pendant le travail) attendent les directives de la SOGC ; la prééclampsie, la rupture des membranes et les saignements de la grossesse aussi.",
+  "cas": [
     {
-      "id": "Q-045-001",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-01b"
-      ],
-      "enonce": "Une femme de 29 ans en bonne santé, sans antécédent particulier, envisage une grossesse dans les prochains mois. Que lui recommander au sujet de l'acide folique ?",
-      "choix": [
-        "Un complexe multivitaminé contenant 0,4 mg d'acide folique chaque jour, commencé au moins 3 mois avant la conception.",
-        "4 mg d'acide folique par jour, commencés dès le test de grossesse positif.",
-        "Aucun supplément : l'enrichissement de la farine suffit.",
-        "Un complexe multivitaminé contenant 0,4 mg d'acide folique, commencé au premier rendez-vous de grossesse."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "L'ASPC recommande que toutes les femmes qui pourraient devenir enceintes envisagent de prendre chaque jour un complexe multivitaminé contenant 0,4 mg d'acide folique, et commencent au moins 3 mois avant la conception. Le tube neural se ferme au cours des 3 à 4 premières semaines de la grossesse, souvent avant que la femme sache qu'elle est enceinte.",
-      "pourquoi_pas": {
-        "1": "La dose de 4 mg vise les femmes à risque élevé d'anomalie du tube neural, et le supplément doit commencer avant la conception.",
-        "2": "Le supplément reste recommandé ; les femmes qui excluent les produits céréaliers enrichis (p. ex., régime sans gluten) ne profitent pas de l'enrichissement.",
-        "3": "Commencer au premier rendez-vous est trop tard : le tube neural se ferme souvent avant que la grossesse soit connue."
-      },
-      "sources": [
+      "id": "C-045-01",
+      "milieu": "bureau",
+      "vignette": "Une femme de 29 ans en bonne santé vient renouveler sa contraception orale. Elle aimerait devenir enceinte dans les prochains mois et vous demande comment s'y préparer. Elle fume 8 cigarettes par jour et boit 2 ou 3 verres de vin la fin de semaine. Elle ne prend aucun autre médicament.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH2-acide-folique",
-          "role": "principale"
+          "id": "Q-045-001",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-01b"
+          ],
+          "enonce": "Laquelle des supplémentations suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Multivitamine à 0,4 mg d'acide folique, au moins 3 mois avant la conception",
+            "Acide folique 4 mg par jour, à commencer dès le test de grossesse positif",
+            "Multivitamine avec 0,4 mg d'acide folique, dès la première visite de grossesse",
+            "Pas de supplément, puisque l'enrichissement de la farine suffit chez elle"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'ASPC recommande que toutes les femmes qui pourraient devenir enceintes envisagent de prendre chaque jour un complexe multivitaminé contenant 0,4 mg d'acide folique, en commençant au moins 3 mois avant la conception. Le tube neural se ferme au cours des 3 à 4 premières semaines de la grossesse, souvent avant que la femme sache qu'elle est enceinte.",
+          "pourquoi_pas": {
+            "1": "La dose de 4 mg vise les femmes à risque accru d'anomalie du tube neural, et le supplément commence avant la conception.",
+            "2": "Trop tard : le tube neural se ferme souvent avant que la grossesse soit connue.",
+            "3": "Le supplément reste recommandé ; les femmes qui excluent les céréales enrichies, comme dans un régime sans gluten, ne profitent pas de l'enrichissement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH2-acide-folique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH2-acide-folique-4mg",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-ASPC-CH2-acide-folique-4mg",
-          "role": "complementaire"
+          "id": "Q-045-002",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-01b"
+          ],
+          "enonce": "Lesquels des conseils suivants sont appropriés pour préparer sa grossesse ? Choisissez-en TROIS.",
+          "choix": [
+            "Cesser de fumer avant la conception",
+            "S'abstenir d'alcool pendant la grossesse",
+            "Faire revoir ses médicaments avant la conception",
+            "Attendre le test positif pour cesser de fumer",
+            "Réduire le tabac de moitié pendant la grossesse",
+            "Limiter l'alcool à un verre par jour en grossesse",
+            "Réserver l'abstinence d'alcool au premier trimestre",
+            "Attendre le test positif pour revoir ses médicaments",
+            "Réserver la revue des médicaments au premier trimestre"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'ASPC recommande d'examiner tous les médicaments pour leur potentiel tératogène, peu importe les projets de conception, et de conseiller la femme en conséquence. La période qui précède la grossesse est le moment idéal pour arrêter de fumer. L'alcool n'est jugé sécuritaire en aucune quantité et à aucun moment de la grossesse.",
+          "pourquoi_pas": {
+            "3": "La période qui précède la grossesse est le moment idéal pour arrêter de fumer.",
+            "4": "La période qui précède la grossesse est le moment idéal pour arrêter de fumer, pas seulement pour réduire.",
+            "5": "L'alcool n'est jugé sécuritaire en aucune quantité pendant la grossesse.",
+            "6": "L'alcool n'est jugé sécuritaire à aucun moment de la grossesse.",
+            "7": "Les médicaments se revoient avant la grossesse, peu importe les projets de conception.",
+            "8": "Les médicaments se revoient avant la grossesse, peu importe les projets de conception."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH2-points-cles",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-003",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-01a",
+            "KE-045-01b"
+          ],
+          "enonce": "Elle revient le mois suivant. Elle a appris que son conjoint est né avec un spina-bifida. Laquelle des supplémentations suivantes est maintenant la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "4 mg par jour, de 3 mois avant la grossesse à la fin du 1er trimestre",
+            "1 mg par jour, de 3 mois avant la grossesse à la fin du 1er trimestre",
+            "0,4 mg par jour, puisqu'elle-même n'a pas d'antécédent personnel",
+            "4 mg par jour, à partir du deuxième trimestre de la grossesse"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Quand le conjoint masculin a des antécédents d'anomalie du tube neural, la directive reprise par l'ASPC recommande 4 mg d'acide folique par jour pendant 3 mois avant la grossesse et jusqu'à la fin du premier trimestre, puis un complexe multivitaminé contenant 0,4 mg par jour pour le reste de la grossesse. La dose de 1 mg vise le diabète préexistant.",
+          "pourquoi_pas": {
+            "1": "La dose de 1 mg est celle du diabète préexistant.",
+            "2": "Les antécédents du conjoint masculin justifient une dose plus élevée.",
+            "3": "Le tube neural se ferme au début de la grossesse : la supplémentation commence avant la conception."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH2-acide-folique-4mg",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH3-acide-folique-dose",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-ASPC-CH2-acide-folique-diabete",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-045-002",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-01a",
-        "KE-045-01b"
-      ],
-      "enonce": "Une femme de 33 ans planifie une grossesse. Sa première grossesse a été interrompue pour un spina-bifida. Quelle supplémentation d'acide folique recommander ?",
-      "choix": [
-        "4 mg par jour pendant 3 mois avant la grossesse et jusqu'à la fin du premier trimestre, puis un complexe multivitaminé contenant 0,4 mg par jour pour le reste de la grossesse.",
-        "0,4 mg par jour, comme pour toutes les femmes.",
-        "1 mg par jour pendant toute la grossesse.",
-        "4 mg par jour, commencés seulement au deuxième trimestre."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "En présence d'antécédents de grossesse affectée par une anomalie du tube neural (chez l'un ou l'autre conjoint) ou d'un risque accru, la directive de la SOGC reprise par l'ASPC recommande 4 mg d'acide folique par jour pendant 3 mois avant la grossesse et jusqu'à la fin du premier trimestre, puis un complexe multivitaminé contenant 0,4 mg par jour pour le reste de la grossesse.",
-      "pourquoi_pas": {
-        "1": "Une grossesse antérieure éprouvée par une anomalie du tube neural justifie une dose plus élevée.",
-        "2": "La dose de 1 mg est celle recommandée pour le diabète préexistant, pas pour un antécédent d'anomalie du tube neural.",
-        "3": "Le tube neural se ferme au premier trimestre : la supplémentation doit commencer avant la conception."
-      },
-      "sources": [
+      "id": "C-045-02",
+      "milieu": "bureau",
+      "vignette": "Une femme de 31 ans qui a un diabète de type 2 traité par metformine aimerait devenir enceinte d'ici un an. Son hémoglobine glyquée est de 8,4 %. Elle utilise le condom de façon irrégulière.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH2-acide-folique-4mg",
-          "role": "principale"
+          "id": "Q-045-004",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-01b",
+            "KE-045-06"
+          ],
+          "enonce": "Lesquelles des recommandations suivantes sont appropriées ? Choisissez-en QUATRE.",
+          "choix": [
+            "Viser une HbA1c de 7,0 % ou moins avant la conception",
+            "Prendre 1,0 mg d'acide folique par jour",
+            "Revoir ses médicaments et rechercher les complications",
+            "Utiliser une contraception efficace d'ici là",
+            "Viser une HbA1c de 8,5 % ou moins avant la conception",
+            "Prendre 0,4 mg d'acide folique par jour",
+            "Cesser la contraception dès maintenant",
+            "Attendre la grossesse pour améliorer sa glycémie",
+            "Commencer l'acide folique au test positif",
+            "Prévoir un dépistage du diabète gestationnel à 24 semaines",
+            "Reporter la recherche des complications après l'accouchement",
+            "Remettre la revue des médicaments au deuxième trimestre"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "a_choisir": 4,
+          "explication": "Diabète Canada recommande des soins préconception à toutes les femmes atteintes de diabète de type 1 ou 2 : optimiser la glycémie, rechercher les complications, revoir les médicaments et commencer l'acide folique (1,0 mg par jour). La cible d'HbA1c est de 7,0 % ou moins (idéalement 6,5 % ou moins) avant la grossesse, et de 6,5 % ou moins (idéalement 6,1 % ou moins) pendant la grossesse. Une contraception efficace est maintenue jusqu'à ce que la femme soit prête.",
+          "pourquoi_pas": {
+            "4": "La cible avant la conception est de 7,0 % ou moins, idéalement 6,5 % ou moins.",
+            "5": "Le diabète préexistant justifie 1,0 mg par jour.",
+            "6": "Une contraception efficace est recommandée jusqu'à ce qu'elle soit prête pour la grossesse.",
+            "7": "L'hyperglycémie est tératogène : un mauvais contrôle dans les premières semaines augmente le risque d'anomalies congénitales.",
+            "8": "L'acide folique commence avant la conception, dans le cadre des soins préconception.",
+            "9": "Ce dépistage vise les femmes sans diabète préexistant connu.",
+            "10": "La recherche des complications fait partie des soins préconception.",
+            "11": "La revue des médicaments fait partie des soins préconception."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-GROSSESSE-preconception",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH2-acide-folique-diabete",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-GROSSESSE-dsg",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-ASPC-CH3-acide-folique-dose",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-ASPC-CH2-acide-folique-diabete",
-          "role": "complementaire"
+          "id": "Q-045-005",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-01a"
+          ],
+          "enonce": "Elle vous demande pourquoi elle ne pourrait pas attendre d'être enceinte pour améliorer sa glycémie. Laquelle des réponses suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "L'hyperglycémie des premières semaines augmente le risque de malformations",
+            "L'hyperglycémie augmente surtout les nausées et les vomissements du début",
+            "La metformine ne pourra plus être utilisée une fois la grossesse confirmée",
+            "L'HbA1c ne peut plus être interprétée une fois la grossesse commencée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'hyperglycémie est tératogène : si le contrôle glycémique est mauvais dans les premières semaines suivant la conception, le risque d'anomalies congénitales augmente. C'est pourquoi Diabète Canada vise une HbA1c de 7,0 % ou moins avant la conception.",
+          "pourquoi_pas": {
+            "1": "Le risque qui motive l'optimisation avant la conception est celui des anomalies congénitales.",
+            "2": "La metformine peut être utilisée pendant la grossesse, par exemple dans le diabète gestationnel.",
+            "3": "Des cibles d'HbA1c sont fixées aussi pendant la grossesse."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-GROSSESSE-preconception",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-GROSSESSE-dsg-traitement",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-045-003",
-      "format": "menu",
-      "objectifs": [
-        "KE-045-01a",
-        "KE-045-06"
-      ],
-      "enonce": "Selon l'ASPC, certaines femmes ont besoin d'une dose d'acide folique plus élevée que 0,4 mg. Choisissez les 4 situations qui la justifient.",
-      "choix": [
-        "Diabète de type 1 ou 2 avant la grossesse",
-        "Prise d'un antiépileptique",
-        "Maladie cœliaque ou pontage gastrique",
-        "Dialyse rénale",
-        "Hypothyroïdie traitée",
-        "Asthme léger",
-        "Grossesse gémellaire antérieure",
-        "Âge de 35 ans"
-      ],
-      "bonnes": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "a_choisir": 4,
-      "explication": "L'ASPC énumère les facteurs qui exigent une dose plus élevée : grossesse antérieure éprouvée par une anomalie du tube neural, antécédents familiaux d'anomalie du tube neural, diabète avant la grossesse (type 1 ou 2), dialyse rénale, troubles de malabsorption (maladie inflammatoire intestinale, maladie cœliaque, pontage gastrique), antiépileptiques ou autres médicaments inhibiteurs du folate, maladie hépatique avancée et abus d'alcool.",
-      "pourquoi_pas": {
-        "4": "Ne fait pas partie des facteurs énumérés par l'ASPC.",
-        "5": "Ne fait pas partie des facteurs énumérés par l'ASPC.",
-        "6": "Ne fait pas partie des facteurs énumérés par l'ASPC.",
-        "7": "Ne fait pas partie des facteurs énumérés par l'ASPC."
-      },
-      "sources": [
+      "id": "C-045-03",
+      "milieu": "bureau",
+      "vignette": "Une femme de 27 ans épileptique, traitée par acide valproïque, vient pour le renouvellement de sa contraception. Elle dit qu'elle aimerait avoir un enfant « dans un an ou deux ». Ses crises sont bien maîtrisées.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH3-acide-folique-dose",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
+          "id": "Q-045-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-01b",
+            "KE-045-06"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée maintenant ? Choisissez-en UNE.",
+          "choix": [
+            "Revoir dès maintenant son antiépileptique, en raison du risque tératogène",
+            "Attendre qu'elle soit enceinte pour revoir son traitement antiépileptique",
+            "Poursuivre l'acide valproïque, puisque ses crises sont bien maîtrisées",
+            "Poursuivre l'acide valproïque, aussi sûr que les autres antiépileptiques"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'ASPC recommande d'examiner tous les médicaments pour leur potentiel tératogène et de conseiller les femmes, peu importe leurs projets de conception. L'acide valproïque au premier trimestre est associé à un risque d'anomalies du tube neural, d'anomalies génito-urinaires et musculosquelettiques, de fente labiale ou palatine et de cardiopathie congénitale 2 à 7 fois plus élevé qu'avec les autres antiépileptiques.",
+          "pourquoi_pas": {
+            "1": "Les médicaments se revoient avant la grossesse, peu importe les projets de conception.",
+            "2": "Le potentiel tératogène se revoit avant la grossesse, même quand les crises sont bien maîtrisées.",
+            "3": "Le risque de l'acide valproïque est de 2 à 7 fois celui des autres antiépileptiques."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-valproate",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH2-points-cles",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
-        "relue": null
-      }
+        {
+          "id": "Q-045-007",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-01a",
+            "KE-045-06"
+          ],
+          "enonce": "Comme elle prend un antiépileptique, elle aura besoin d'une dose d'acide folique plus élevée que 0,4 mg. Lesquelles des situations suivantes justifient aussi une dose plus élevée ? Choisissez-en TROIS.",
+          "choix": [
+            "Diabète de type 1 avant la grossesse",
+            "Maladie cœliaque",
+            "Dialyse rénale",
+            "Hypothyroïdie traitée",
+            "Asthme léger",
+            "Grossesse gémellaire antérieure",
+            "Âge de 35 ans",
+            "Hypertension chronique",
+            "Migraine sans aura"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'ASPC énumère les facteurs qui exigent une dose d'acide folique plus élevée : grossesse antérieure éprouvée par une anomalie du tube neural, antécédents familiaux d'anomalie du tube neural (personnels ou du conjoint), diabète avant la grossesse (type 1 ou 2), dialyse rénale, malabsorption (maladie inflammatoire intestinale, maladie cœliaque, pontage gastrique), antiépileptiques ou autres médicaments inhibiteurs du folate, maladie hépatique avancée et abus d'alcool.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des facteurs énumérés par l'ASPC.",
+            "4": "Ne fait pas partie des facteurs énumérés par l'ASPC.",
+            "5": "Ne fait pas partie des facteurs énumérés par l'ASPC.",
+            "6": "Ne fait pas partie des facteurs énumérés par l'ASPC.",
+            "7": "Ne fait pas partie des facteurs énumérés par l'ASPC.",
+            "8": "Ne fait pas partie des facteurs énumérés par l'ASPC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-acide-folique-dose",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH3-valproate",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-008",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-02"
+          ],
+          "enonce": "Son conjoint de 30 ans vous consulte la semaine suivante pour une entorse de la cheville. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Profiter de la visite pour aborder son propre plan de procréation",
+            "Laisser à sa conjointe les discussions sur leur projet de grossesse",
+            "Réserver ce sujet à un examen médical périodique, sur rendez-vous",
+            "S'en tenir à l'entorse, puisque c'est le motif de la consultation"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Près de la moitié des grossesses ne sont pas prévues. L'ASPC recommande de profiter des consultations épisodiques pour déterminer les risques et encourager les comportements favorables avant la conception, et d'encourager toutes les femmes et tous les hommes en âge de procréer à élaborer un plan de procréation, qu'ils souhaitent avoir des enfants ou non.",
+          "pourquoi_pas": {
+            "1": "La recommandation vise aussi les hommes en âge de procréer.",
+            "2": "Les consultations épisodiques sont justement une occasion à saisir.",
+            "3": "Les consultations épisodiques sont justement une occasion à saisir."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH2-occasion",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     },
     {
-      "id": "Q-045-004",
-      "format": "menu",
-      "objectifs": [
-        "KE-045-01a",
-        "KE-045-01b",
-        "KE-045-06"
-      ],
-      "enonce": "Une femme de 31 ans atteinte de diabète de type 2 veut devenir enceinte d'ici un an. Choisissez les 4 recommandations de Diabète Canada.",
-      "choix": [
-        "Viser une HbA1c de 7,0 % ou moins (idéalement 6,5 % ou moins) avant la conception",
-        "Prendre 1,0 mg d'acide folique par jour",
-        "Revoir ses médicaments et rechercher les complications du diabète",
-        "Utiliser une contraception efficace jusqu'à ce qu'elle soit prête pour la grossesse",
-        "Viser une HbA1c de 8,5 % ou moins avant la conception",
-        "Se contenter de 0,4 mg d'acide folique par jour",
-        "Cesser la contraception dès maintenant pour ne pas retarder la grossesse",
-        "Attendre la grossesse pour optimiser la glycémie"
-      ],
-      "bonnes": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "a_choisir": 4,
-      "explication": "Diabète Canada recommande des soins préconception à toutes les femmes atteintes de diabète de type 1 ou 2 : optimiser la glycémie, rechercher les complications, revoir les médicaments et commencer l'acide folique (1,0 mg par jour). La cible d'HbA1c est de 7,0 % ou moins (idéalement 6,5 % ou moins) avant la grossesse, et de 6,5 % ou moins (idéalement 6,1 % ou moins) pendant la grossesse. Une contraception efficace est maintenue jusqu'à ce que la femme soit prête. La directive de la SOGC reprise par l'ASPC propose la même dose de 1 mg, pendant 3 mois avant la grossesse et jusqu'à la fin du premier trimestre.",
-      "pourquoi_pas": {
-        "4": "La cible avant la conception est de 7,0 % ou moins.",
-        "5": "Le diabète avant la grossesse justifie une dose plus élevée (1,0 mg par jour).",
-        "6": "Une contraception efficace est recommandée jusqu'à ce que la femme soit prête pour la grossesse.",
-        "7": "L'hyperglycémie est tératogène : un mauvais contrôle dans les premières semaines augmente le risque d'anomalies congénitales."
-      },
-      "sources": [
+      "id": "C-045-04",
+      "milieu": "bureau",
+      "vignette": "Une femme de 30 ans, enceinte pour la deuxième fois, vient pour sa première visite prénatale. Son test de grossesse est positif depuis une semaine. Ses cycles sont irréguliers et elle ne se souvient pas de la date de ses dernières menstruations. Elle pense être enceinte d'environ 9 semaines.",
+      "questions": [
         {
-          "extrait": "SRC-DC-GROSSESSE-preconception",
-          "role": "principale"
+          "id": "Q-045-009",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-045-03",
+            "KE-045-04a"
+          ],
+          "enonce": "Lesquels des éléments suivants font partie de l'anamnèse recommandée à cette visite ? Choisissez-en TROIS.",
+          "choix": [
+            "Si la grossesse était souhaitée",
+            "Violence actuelle ou antérieure",
+            "Consommation de tabac, d'alcool et de drogues",
+            "Hyperglycémie provoquée de 75 g",
+            "Mesure de la hauteur utérine",
+            "Échographie morphologique",
+            "Dosage systématique de l'HbA1c",
+            "Auscultation du cœur fœtal",
+            "Groupe sanguin et anticorps"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'anamnèse de la première visite prénatale comprend notamment les antécédents menstruels, pour estimer la date d'accouchement à confirmer par échographie, les antécédents pharmaceutiques, médicaux et obstétricaux, les problèmes émotionnels (p. ex., si la grossesse était souhaitée), le mode de vie (tabac, alcool et autres substances) et les mauvais traitements actuels ou antérieurs, y compris la violence physique, psychologique ou sexuelle.",
+          "pourquoi_pas": {
+            "3": "C'est un test, pas un élément de l'anamnèse ; le dépistage du diabète gestationnel se fait entre 24 et 28 semaines.",
+            "4": "C'est un élément de l'examen physique, pas de l'anamnèse.",
+            "5": "C'est un examen d'imagerie, pas un élément de l'anamnèse.",
+            "6": "C'est un test, pas un élément de l'anamnèse ; l'HbA1c précoce vise les femmes à risque élevé de diabète de type 2 non diagnostiqué.",
+            "7": "C'est un élément de l'examen physique, pas de l'anamnèse.",
+            "8": "C'est un test de laboratoire, pas un élément de l'anamnèse."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-antecedents",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-GROSSESSE-dsg",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-ASPC-CH2-acide-folique-diabete",
-          "role": "complementaire"
+          "id": "Q-045-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-04b"
+          ],
+          "enonce": "Laquelle des méthodes suivantes est la plus appropriée pour établir la date prévue de l'accouchement ? Choisissez-en UNE.",
+          "choix": [
+            "Longueur vertex-coccyx à l'échographie du premier trimestre",
+            "Règle de Naegele à partir de la date estimée des menstruations",
+            "Échographie au troisième trimestre, à partir des biométries",
+            "Dosage quantitatif de la β-hCG sérique à cette visite"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Pour évaluer l'âge gestationnel et la date prévue d'accouchement, la longueur vertex-coccyx mesurée entre la 7e et la 12e semaine est préférable aux dates des menstruations. La SOGC recommande une échographie de datation au premier trimestre chez toutes les femmes enceintes.",
+          "pourquoi_pas": {
+            "1": "Les dates des menstruations donnent une estimation initiale, à confirmer par échographie ; ici, elles sont inconnues.",
+            "2": "La datation recommandée se fait au premier trimestre.",
+            "3": "La méthode recommandée est la longueur vertex-coccyx à l'échographie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-datation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH3-antecedents",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-011",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-04c",
+            "KE-045-07a"
+          ],
+          "enonce": "Vous lui expliquez quels symptômes l'obligent à communiquer IMMÉDIATEMENT avec vous ou avec l'urgence. Lesquels des suivants en font partie ? Choisissez-en TROIS.",
+          "choix": [
+            "Saignements vaginaux, même légers",
+            "Maux de tête intenses et prolongés",
+            "Fièvre accompagnée de frissons",
+            "Enflure des pieds",
+            "Bouffissure du visage",
+            "Nausées persistant toute la journée",
+            "Brûlure mictionnelle sans fièvre",
+            "Fièvre de faible grade",
+            "Éruption après un épisode de fièvre"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'ASPC distingue deux niveaux. Communiquer immédiatement avec son professionnel ou l'urgence : saignements vaginaux abondants ou légers, pertes vaginales avant le début du travail, maux de tête intenses et prolongés, douleur abdominale ou thoracique, fièvre avec frissons, troubles visuels, diminution des mouvements du bébé. Communiquer sans retard avec son professionnel : enflure ou bouffissure du visage, des mains ou des pieds, brûlure mictionnelle sans fièvre ni douleur lombaire, nausées ou vomissements toute la journée, fièvre de faible grade ou éruption après une fièvre.",
+          "pourquoi_pas": {
+            "3": "Demande de communiquer sans retard avec son professionnel, pas immédiatement.",
+            "4": "Demande de communiquer sans retard avec son professionnel, pas immédiatement.",
+            "5": "Demande de communiquer sans retard avec son professionnel, pas immédiatement.",
+            "6": "Demande de communiquer sans retard avec son professionnel, pas immédiatement.",
+            "7": "Demande de communiquer sans retard avec son professionnel, pas immédiatement.",
+            "8": "Demande de communiquer sans retard avec son professionnel, pas immédiatement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-signes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-045-005",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-01a",
-        "KE-045-01b",
-        "KE-045-06"
-      ],
-      "enonce": "Une femme de 27 ans épileptique, traitée par acide valproïque, vous dit qu'elle aimerait avoir un enfant « dans un an ou deux ». Quelle est la meilleure conduite ?",
-      "choix": [
-        "Revoir dès maintenant son traitement, l'acide valproïque étant associé à un risque de malformations 2 à 7 fois plus élevé que les autres antiépileptiques, et prévoir une dose plus élevée d'acide folique.",
-        "Attendre qu'elle soit enceinte pour revoir ses médicaments.",
-        "Poursuivre le même traitement : tous les antiépileptiques présentent le même risque.",
-        "Lui recommander 0,4 mg d'acide folique, comme pour toutes les femmes."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "L'ASPC recommande d'examiner tous les médicaments pour leur potentiel tératogène et de conseiller les femmes, peu importe leurs plans en matière de conception. L'acide valproïque au premier trimestre est associé à un risque d'anomalies du tube neural, d'anomalies génito-urinaires et musculosquelettiques, de fente labiale ou palatine et de cardiopathie congénitale 2 à 7 fois plus élevé qu'avec les autres antiépileptiques. Les antiépileptiques justifient une dose plus élevée d'acide folique.",
-      "pourquoi_pas": {
-        "1": "Les médicaments se revoient peu importe les plans de conception, avant la grossesse.",
-        "2": "Le risque de l'acide valproïque est de 2 à 7 fois celui des autres antiépileptiques.",
-        "3": "Les antiépileptiques justifient une dose d'acide folique plus élevée."
-      },
-      "sources": [
+      "id": "C-045-05",
+      "milieu": "bureau",
+      "vignette": "Une adolescente de 16 ans enceinte de 10 semaines vient seule à son rendez-vous. C'est sa première grossesse et elle souhaite la poursuivre. Elle vit avec son copain de 22 ans, n'a pas de revenu stable et n'a plus de contact avec sa famille. Vous remarquez des ecchymoses sur ses avant-bras, qu'elle explique mal.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH3-valproate",
-          "role": "principale"
+          "id": "Q-045-012",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-045-05a"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée au sujet des ecchymoses ? Choisissez-en UNE.",
+          "choix": [
+            "Lui demander avec tact si quelqu'un lui fait du mal",
+            "Attendre qu'elle aborde elle-même le sujet de la violence",
+            "Noter les ecchymoses au dossier sans lui poser de questions",
+            "Reporter la question à la visite qui suivra l'accouchement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "On estime que 6 à 8 % des femmes enceintes sont victimes de violence, et la grossesse n'en protège pas. Les professionnels doivent savoir en reconnaître les signes et offrir des soins qui tiennent compte des traumatismes, qu'il y ait eu déclaration ou non. Beaucoup de femmes qui n'en parlent pas spontanément le font quand on le leur demande.",
+          "pourquoi_pas": {
+            "1": "Beaucoup de femmes ne rapportent pas spontanément la violence, mais en parlent quand on le leur demande.",
+            "2": "Les signes de violence doivent être reconnus et abordés.",
+            "3": "La grossesse ne protège pas de la violence : le sujet s'aborde sans attendre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-violence",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-ASPC-CH2-points-cles",
-          "role": "principale"
+          "id": "Q-045-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-05b"
+          ],
+          "enonce": "En plus de son suivi médical, laquelle des ressources suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Un programme prénatal communautaire de son milieu",
+            "Une consultation en génétique médicale",
+            "Une consultation en nutrition après l'accouchement",
+            "Un cours prénatal privé au troisième trimestre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les programmes prénataux communautaires sont souvent conçus pour répondre aux besoins des populations vulnérables : femmes autochtones, femmes vivant dans la pauvreté, adolescentes enceintes et femmes isolées sur le plan géographique, social ou culturel. L'ASPC invite les professionnels à connaître ces programmes dans leur milieu.",
+          "pourquoi_pas": {
+            "1": "Rien dans sa situation n'oriente vers la génétique ; ses besoins sont sociaux.",
+            "2": "Le soutien commence pendant la grossesse.",
+            "3": "Le soutien commence dès le début de la grossesse ; les programmes communautaires sont conçus pour les populations vulnérables."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-programmes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-ASPC-CH3-acide-folique-dose",
-          "role": "complementaire"
+          "id": "Q-045-014",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-045-05a"
+          ],
+          "enonce": "Lesquels des éléments de sa situation correspondent aux populations que visent ces programmes ? Choisissez-en TROIS.",
+          "choix": [
+            "Grossesse à l'adolescence",
+            "Faible revenu",
+            "Isolement social",
+            "Première grossesse",
+            "Grossesse de 10 semaines",
+            "Désir de poursuivre la grossesse",
+            "Venue seule au rendez-vous",
+            "Copain plus âgé qu'elle",
+            "Âge gestationnel connu"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Les programmes prénataux communautaires visent les populations vulnérables : femmes autochtones, femmes vivant dans la pauvreté, adolescentes enceintes et femmes enceintes isolées sur le plan géographique, social ou culturel.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des populations visées par ces programmes.",
+            "4": "Ne fait pas partie des populations visées par ces programmes.",
+            "5": "Ne fait pas partie des populations visées par ces programmes.",
+            "6": "Ne fait pas partie, à lui seul, des populations visées par ces programmes.",
+            "7": "Ne fait pas partie des populations visées par ces programmes.",
+            "8": "Ne fait pas partie des populations visées par ces programmes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-programmes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-045-006",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-02"
-      ],
-      "enonce": "Un homme de 30 ans et une femme de 26 ans consultent chacun pour une entorse et une infection urinaire. Ni l'un ni l'autre ne parle d'un projet de grossesse. Que recommande l'ASPC ?",
-      "choix": [
-        "Profiter de ces consultations pour aborder leur plan de procréation, chez l'homme comme chez la femme, qu'ils veuillent des enfants ou non.",
-        "N'en parler que si la patiente annonce un projet de grossesse.",
-        "N'aborder le sujet qu'avec la femme.",
-        "Réserver le sujet à un examen périodique planifié."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Près de la moitié des grossesses ne sont pas prévues. L'ASPC recommande d'utiliser les consultations épisodiques comme une occasion de déterminer les risques et d'encourager les comportements favorables avant la conception, et d'encourager toutes les femmes et tous les hommes en âge de procréer à élaborer un plan de procréation, qu'ils aient l'intention d'avoir des enfants ou non. Les visites liées à la contraception sont une occasion idéale d'en parler.",
-      "pourquoi_pas": {
-        "1": "Près de la moitié des grossesses ne sont pas prévues : attendre l'annonce d'un projet fait manquer l'occasion.",
-        "2": "La recommandation vise les hommes et les femmes en âge de procréer.",
-        "3": "Les consultations épisodiques sont justement une occasion à saisir."
-      },
-      "sources": [
+      "id": "C-045-06",
+      "milieu": "bureau",
+      "vignette": "Une femme de 28 ans, enceinte de 25 semaines, vient pour son suivi prénatal. Elle n'a pas de diabète connu ni de facteur de risque particulier. Sa grossesse évolue normalement.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH2-occasion",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
+          "id": "Q-045-015",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-06",
+            "KE-045-07a"
+          ],
+          "enonce": "Laquelle des approches suivantes est la plus appropriée pour dépister le diabète gestationnel ? Choisissez-en UNE.",
+          "choix": [
+            "Test de charge de 50 g, puis hyperglycémie provoquée de 75 g au besoin",
+            "Recherche de glucose dans l'urine, à chacune des visites prénatales",
+            "Hémoglobine glyquée au début du troisième trimestre de grossesse",
+            "Glycémie aléatoire à la prochaine visite, puis selon le résultat"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Toutes les femmes enceintes sans diabète préexistant connu doivent être dépistées entre 24 et 28 semaines. L'approche privilégiée est un test de provocation avec 50 g de glucose suivi, s'il est anormal, d'une hyperglycémie provoquée avec 75 g. L'approche de rechange est une hyperglycémie provoquée avec 75 g d'emblée. Les autres méthodes, sans charge de glucose, n'ont pas été retenues à cause de leur moins bonne performance.",
+          "pourquoi_pas": {
+            "1": "La glycosurie n'a pas été retenue, à cause de sa moins bonne performance.",
+            "2": "L'HbA1c n'a pas été retenue pour le dépistage à 24 à 28 semaines ; elle sert au dépistage précoce des femmes à risque élevé.",
+            "3": "Seules les méthodes avec une charge de glucose ont été retenues."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-GROSSESSE-dsg",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
-        "relue": null
-      }
+        {
+          "id": "Q-045-016",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-07b"
+          ],
+          "enonce": "L'hyperglycémie provoquée confirme un diabète gestationnel à 27 semaines. Lequel des traitements suivants est le plus approprié en première intention ? Choisissez-en UN.",
+          "choix": [
+            "Alimentation et activité physique, puis insuline ou metformine au besoin",
+            "Insuline d'emblée, avec ajustement selon les glycémies capillaires",
+            "Metformine d'emblée, avec ajustement selon les glycémies capillaires",
+            "Surveillance seule, puisque le diabète disparaît après l'accouchement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Diabète Canada, le traitement de première ligne repose sur l'alimentation et l'activité physique. Si les cibles glycémiques ne sont pas atteintes, on peut ajouter l'insuline ou la metformine. Le diabète gestationnel non traité augmente la morbidité maternelle et périnatale, et le traitement la réduit.",
+          "pourquoi_pas": {
+            "1": "Les médicaments s'ajoutent si les cibles ne sont pas atteintes avec l'alimentation et l'activité physique.",
+            "2": "Les médicaments s'ajoutent si les cibles ne sont pas atteintes avec l'alimentation et l'activité physique.",
+            "3": "Le diabète gestationnel non traité augmente la morbidité maternelle et périnatale ; le traitement la réduit."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-GROSSESSE-dsg-traitement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-GROSSESSE-dsg",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-017",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-07a",
+            "KE-045-07b"
+          ],
+          "enonce": "Elle vous demande à quoi l'expose son diabète gestationnel. Lesquelles des complications suivantes sont plus fréquentes ? Choisissez-en TROIS.",
+          "choix": [
+            "Prééclampsie",
+            "Dystocie des épaules",
+            "Diabète de type 2 plus tard dans sa vie",
+            "Placenta prævia",
+            "Hyperémèse gravidique",
+            "Anémie ferriprive",
+            "Cholestase gravidique",
+            "Retard de croissance du bébé",
+            "Hypothyroïdie maternelle"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le diabète gestationnel augmente le risque de prééclampsie, de dystocie des épaules, de nourrisson gros pour l'âge gestationnel et de césarienne. Il augmente aussi le risque de diabète de type 2 chez la mère plus tard dans sa vie.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des risques associés au diabète gestationnel.",
+            "4": "Ne fait pas partie des risques associés au diabète gestationnel.",
+            "5": "Ne fait pas partie des risques associés au diabète gestationnel.",
+            "6": "Ne fait pas partie des risques associés au diabète gestationnel.",
+            "7": "Le diabète gestationnel expose plutôt à un bébé gros pour l'âge gestationnel.",
+            "8": "Ne fait pas partie des risques associés au diabète gestationnel."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH3-dsg",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-018",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-07b"
+          ],
+          "enonce": "Son diabète a été traité par l'alimentation seule. Elle a accouché il y a 3 semaines et ses glycémies sont normales. Lequel des suivis suivants est recommandé ? Choisissez-en UN.",
+          "choix": [
+            "Hyperglycémie provoquée de 75 g, de 6 semaines à 6 mois post-partum",
+            "Hémoglobine glyquée 1 semaine après l'accouchement, puis au besoin",
+            "Dépistage du diabète seulement au moment d'une prochaine grossesse",
+            "Glycémie à jeun annuelle, à partir de 5 ans après l'accouchement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Diabète Canada recommande de dépister le diabète entre 6 semaines et 6 mois après l'accouchement par une hyperglycémie provoquée avec 75 g de glucose, et d'encourager l'allaitement dès la naissance et pendant au moins 4 mois. Le diabète gestationnel augmente le risque de diabète de type 2 plus tard dans la vie.",
+          "pourquoi_pas": {
+            "1": "Le test recommandé est l'hyperglycémie provoquée de 75 g, entre 6 semaines et 6 mois.",
+            "2": "Le dépistage se fait entre 6 semaines et 6 mois après l'accouchement.",
+            "3": "Le dépistage se fait entre 6 semaines et 6 mois après l'accouchement, par une hyperglycémie provoquée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-GROSSESSE-dsg-traitement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH3-dsg",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     },
     {
-      "id": "Q-045-007",
-      "format": "menu",
-      "objectifs": [
-        "KE-045-03",
-        "KE-045-04a",
-        "KE-045-04b"
-      ],
-      "enonce": "Lors de la première visite prénatale, choisissez les 4 éléments que l'ASPC inclut dans l'anamnèse.",
-      "choix": [
-        "Si la grossesse était souhaitée",
-        "Les antécédents menstruels, pour estimer la date d'accouchement",
-        "Les mauvais traitements actuels ou antérieurs (violence physique, psychologique ou sexuelle)",
-        "La consommation actuelle ou antérieure de tabac, d'alcool et d'autres substances",
-        "Le test de tolérance au glucose de 75 g",
-        "La mesure de la hauteur utérine",
-        "L'échographie morphologique du deuxième trimestre",
-        "Le dosage de l'HbA1c chez toutes les femmes"
-      ],
-      "bonnes": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "a_choisir": 4,
-      "explication": "L'anamnèse de la première visite comprend notamment : les antécédents menstruels pour estimer la date d'accouchement (à confirmer par échographie), les antécédents de grossesse et les problèmes émotionnels (p. ex., si la grossesse était souhaitée), les antécédents obstétricaux, médicaux et pharmaceutiques, le mode de vie (tabac, alcool, autres substances) et les mauvais traitements actuels ou antérieurs.",
-      "pourquoi_pas": {
-        "4": "C'est un test, pas un élément de l'anamnèse ; le dépistage du diabète gestationnel se fait entre 24 et 28 semaines.",
-        "5": "C'est un élément de l'examen physique, pas de l'anamnèse.",
-        "6": "C'est un examen, pas un élément de l'anamnèse.",
-        "7": "C'est un test, pas un élément de l'anamnèse ; l'HbA1c précoce vise les femmes à risque élevé de diabète de type 2 non diagnostiqué."
-      },
-      "sources": [
+      "id": "C-045-07",
+      "milieu": "hopital",
+      "vignette": "Une nullipare de 25 ans, à 40 semaines, est admise à l'unité des naissances pour des contractions irrégulières depuis 10 heures. Le col est à 2 cm et n'a pas changé en 3 heures. Les membranes sont intactes et le cœur fœtal est normal.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH3-antecedents",
-          "role": "principale"
+          "id": "Q-045-019",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-08a"
+          ],
+          "enonce": "Laquelle des interprétations suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "Pas de diagnostic de dystocie avant le travail actif",
+            "Dystocie, puisque le col n'a pas changé en plus de 2 heures",
+            "Dystocie, puisque le travail dure depuis plus de 8 heures",
+            "Dystocie, qui justifie une césarienne dans l'heure"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SOGC recommande de ne pas diagnostiquer la dystocie avant le travail actif ou avant une dilatation de 4 cm. Les critères de dystocie, soit une dilatation de moins de 0,5 cm par heure sur 4 heures ou une absence de dilatation sur 2 heures, s'appliquent pendant le travail actif.",
+          "pourquoi_pas": {
+            "1": "Le critère de 2 heures sans dilatation s'applique pendant le travail actif, pas avant.",
+            "2": "La définition repose sur la dilatation et la descente en travail actif, pas sur la durée totale.",
+            "3": "On ne pose pas le diagnostic de dystocie avant le travail actif."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH4-dystocie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-DC-GROSSESSE-dsg",
-          "role": "complementaire"
+          "id": "Q-045-020",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-08a",
+            "KE-045-08b"
+          ],
+          "enonce": "Huit heures plus tard, elle est en travail actif. Le col est à 6 cm depuis 2 heures, sans changement. Les contractions sont faibles et espacées, les membranes intactes et le cœur fœtal normal. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Amniotomie, avec de l'ocytocine si les contractions restent faibles",
+            "Césarienne pour dystocie, sans tenter d'accélérer le travail",
+            "Attente de 2 heures de plus avant de conclure à une dystocie",
+            "Attente du deuxième stade avant d'évaluer la progression"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une absence de dilatation sur 2 heures pendant le travail actif définit la dystocie. Elle peut venir des contractions (puissance), du fœtus (passager), du bassin et des tissus mous (passage) ou de la douleur et de l'anxiété de la mère (psyché), et ses causes peuvent souvent être évitées ou résolues. Pour accélérer le travail, l'amniotomie peut être utilisée seule ou avec de l'ocytocine lorsque les contractions sont insuffisantes.",
+          "pourquoi_pas": {
+            "1": "Les problèmes qui mènent à la dystocie peuvent souvent être résolus ; on cherche la cause et on accélère d'abord le travail.",
+            "2": "L'absence de dilatation sur 2 heures en travail actif suffit à définir la dystocie.",
+            "3": "La dystocie se diagnostique aussi au premier stade, en travail actif."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH4-dystocie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH4-acceleration",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-021",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-08a",
+            "KE-045-08b"
+          ],
+          "enonce": "Vous expliquez à l'équipe pourquoi surveiller de près la suite du travail. Lesquels des risques suivants la dystocie augmente-t-elle ? Choisissez-en TROIS.",
+          "choix": [
+            "Infection",
+            "Hémorragie post-partum",
+            "Césarienne",
+            "Diabète gestationnel",
+            "Placenta prævia",
+            "Prééclampsie",
+            "Cholestase gravidique",
+            "Thrombopénie gestationnelle",
+            "Hyperémèse gravidique"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "La dystocie est associée à un risque accru d'infection, de stress chez la mère et d'hémorragie post-partum, et elle est l'indication la plus fréquente de césarienne primaire.",
+          "pourquoi_pas": {
+            "3": "Affection de la grossesse, sans lien avec la dystocie.",
+            "4": "Affection de la grossesse, sans lien avec la dystocie.",
+            "5": "Affection de la grossesse, sans lien avec la dystocie.",
+            "6": "Affection de la grossesse, sans lien avec la dystocie.",
+            "7": "Affection de la grossesse, sans lien avec la dystocie.",
+            "8": "Affection de la grossesse, sans lien avec la dystocie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH4-dystocie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-022",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-08a"
+          ],
+          "enonce": "Elle atteint la dilatation complète. Après une heure de poussée active, la tête fœtale n'est pas descendue. Laquelle des interprétations suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "Dystocie du deuxième stade, par absence de descente",
+            "Progression normale, puisque la dilatation est complète",
+            "Dystocie seulement après 4 heures de poussée active",
+            "Dystocie du premier stade, par arrêt de la dilatation"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'absence de descente fœtale après une heure de poussée active pendant le deuxième stade du travail est un critère de dystocie.",
+          "pourquoi_pas": {
+            "1": "L'absence de descente après une heure de poussée active est un critère de dystocie.",
+            "2": "Une heure de poussée active sans descente suffit.",
+            "3": "La dilatation est complète : c'est la descente qui fait défaut, au deuxième stade."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH4-dystocie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-045-008",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-04b"
-      ],
-      "enonce": "Une femme de 30 ans enceinte, aux cycles irréguliers, ne se souvient pas bien de ses dernières menstruations. Elle serait à environ 9 semaines. Comment établir la date prévue de l'accouchement ?",
-      "choix": [
-        "Par une échographie de datation au premier trimestre, en mesurant la longueur vertex-coccyx (idéalement entre 7 et 12 semaines).",
-        "Par la règle de Naegele, à partir de la date approximative des dernières menstruations.",
-        "Par une échographie au troisième trimestre.",
-        "Par le taux de β-hCG sérique."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Pour évaluer l'âge gestationnel et la date prévue d'accouchement, la longueur vertex-coccyx mesurée entre la 7e et la 12e semaine est préférable aux dates des menstruations. La SOGC recommande une échographie de datation au premier trimestre chez toutes les femmes enceintes.",
-      "pourquoi_pas": {
-        "1": "Les dates des menstruations donnent une estimation initiale, qui doit être confirmée par échographie ; la longueur vertex-coccyx est préférable.",
-        "2": "La datation recommandée se fait au premier trimestre.",
-        "3": "La méthode recommandée est la longueur vertex-coccyx à l'échographie."
-      },
-      "sources": [
+      "id": "C-045-08",
+      "milieu": "hopital",
+      "vignette": "Une femme de 34 ans vient d'accoucher par voie vaginale de jumeaux à 37 semaines. Le placenta est sorti il y a 10 minutes. Elle a perdu environ 700 mL de sang et continue de saigner. À la palpation, l'utérus est mou et mal contracté.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH3-datation",
-          "role": "principale"
+          "id": "Q-045-023",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-10a"
+          ],
+          "enonce": "Lequel des diagnostics suivants est le plus probable ? Choisissez-en UN.",
+          "choix": [
+            "Hémorragie post-partum par atonie utérine",
+            "Saignement normal, sous le seuil de 1000 mL",
+            "Hémorragie post-partum par coagulopathie",
+            "Hémorragie tardive du post-partum"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'hémorragie post-partum se définit par une perte de plus de 500 mL pendant un accouchement vaginal, ou de plus de 1000 mL pendant une césarienne. Sa principale cause immédiate est l'atonie utérine, ici évoquée par l'utérus mou. La grossesse multiple y prédispose.",
+          "pourquoi_pas": {
+            "1": "Le seuil de 1000 mL s'applique à la césarienne ; après un accouchement vaginal, c'est 500 mL.",
+            "2": "La coagulation est une cause possible, mais l'utérus mou oriente vers l'atonie, la principale cause.",
+            "3": "L'hémorragie tardive survient de 24 heures à 12 semaines après l'accouchement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH4-hpp",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH5-hpp-tardive",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-ASPC-CH3-antecedents",
-          "role": "complementaire"
+          "id": "Q-045-024",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-10a"
+          ],
+          "enonce": "L'utérus se contracte mieux, mais le saignement continue. Lesquelles des autres causes devez-vous rechercher ? Choisissez-en TROIS.",
+          "choix": [
+            "Fragments de placenta restants",
+            "Lacération des voies génitales",
+            "Trouble de la coagulation",
+            "Allaitement précoce",
+            "Contact peau à peau",
+            "Hypothyroïdie traitée",
+            "Groupe sanguin O positif",
+            "Âge maternel de 34 ans",
+            "Vaccination contre la coqueluche"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'hémorragie post-partum peut être causée par un trouble du tonus utérin, un placenta restant, un trouble de la coagulation ou un traumatisme des voies génitales. Quand l'utérus se contracte mieux mais que le saignement persiste, on recherche les autres causes.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des causes de l'hémorragie post-partum.",
+            "4": "Ne fait pas partie des causes de l'hémorragie post-partum.",
+            "5": "Ne fait pas partie des causes de l'hémorragie post-partum.",
+            "6": "Ne fait pas partie des causes de l'hémorragie post-partum.",
+            "7": "Ne fait pas partie des causes de l'hémorragie post-partum.",
+            "8": "Ne fait pas partie des causes de l'hémorragie post-partum."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH4-hpp",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-025",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-045-10a"
+          ],
+          "enonce": "En plus de la grossesse multiple, lesquels des facteurs suivants prédisposent à l'hémorragie post-partum ? Choisissez-en DEUX.",
+          "choix": [
+            "Fibromes utérins",
+            "Antécédent d'hémorragie post-partum",
+            "Accouchement à 39 semaines",
+            "Allaitement prévu",
+            "Groupe sanguin Rh négatif",
+            "Bébé de 3,2 kg à la naissance"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Une grossesse multiple, des fibromes utérins, une coagulopathie connue et des antécédents d'hémorragie post-partum prédisposent à l'hémorragie post-partum.",
+          "pourquoi_pas": {
+            "2": "Ne fait pas partie des facteurs prédisposants énumérés.",
+            "3": "Ne fait pas partie des facteurs prédisposants énumérés.",
+            "4": "Ne fait pas partie des facteurs prédisposants énumérés.",
+            "5": "Ne fait pas partie des facteurs prédisposants énumérés."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH4-hpp",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-045-009",
-      "format": "menu",
-      "objectifs": [
-        "KE-045-04c",
-        "KE-045-07a"
-      ],
-      "enonce": "Vous informez une femme enceinte de 20 semaines des symptômes qui l'obligent à communiquer IMMÉDIATEMENT avec vous ou à se rendre à l'urgence. Choisissez les 4 symptômes.",
-      "choix": [
-        "Saignements vaginaux, même légers",
-        "Maux de tête intenses et prolongés",
-        "Troubles visuels (vision trouble, mouches volantes)",
-        "Diminution des mouvements du bébé",
-        "Enflure des pieds",
-        "Nausées ou vomissements persistant toute la journée",
-        "Brûlure mictionnelle sans fièvre ni douleur lombaire",
-        "Fièvre de faible grade"
-      ],
-      "bonnes": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "a_choisir": 4,
-      "explication": "L'ASPC distingue deux niveaux. Communiquer immédiatement avec son professionnel ou l'urgence : saignements vaginaux abondants ou légers, pertes vaginales avant le travail, maux de tête intenses et prolongés, troubles visuels, douleur abdominale ou thoracique, fièvre avec frissons, diminution des mouvements du bébé, entre autres. Communiquer sans retard avec son professionnel : enflure du visage, des mains ou des pieds, brûlure mictionnelle sans fièvre ni douleur lombaire, nausées ou vomissements toute la journée, fièvre de faible grade.",
-      "pourquoi_pas": {
-        "4": "Demande de communiquer sans retard avec son professionnel, pas immédiatement.",
-        "5": "Demande de communiquer sans retard avec son professionnel, pas immédiatement.",
-        "6": "Demande de communiquer sans retard avec son professionnel, pas immédiatement.",
-        "7": "Demande de communiquer sans retard avec son professionnel, pas immédiatement."
-      },
-      "sources": [
+      "id": "C-045-09",
+      "milieu": "bureau",
+      "vignette": "Une femme de 32 ans a accouché par césarienne il y a cinq jours. Elle consulte à la clinique pour de la fièvre et des frissons depuis hier. Ses lochies sont nauséabondes et l'utérus est sensible à la palpation. Ses seins sont souples, sans rougeur. Elle allaite son bébé.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH3-signes",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
+          "id": "Q-045-026",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-10a",
+            "KE-045-10b"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Traiter une endométrite par des antibiotiques",
+            "La rassurer : ses lochies sont normales",
+            "Traiter une mastite et poursuivre l'allaitement",
+            "Donner de l'ocytocine pour une hémorragie tardive"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'endométrite peut survenir entre l'accouchement et la 6e semaine ; elle suit 1 à 3 % des accouchements vaginaux et jusqu'à 27 % des césariennes. Dans les cas plus graves, elle s'accompagne de fièvre, de frissons, de douleurs au bas-ventre ou d'une sensibilité de l'utérus, et de pertes sanguinolentes et nauséabondes. Le traitement comprend des antibiotiques.",
+          "pourquoi_pas": {
+            "1": "La fièvre, les frissons, l'utérus sensible et les pertes nauséabondes évoquent une endométrite.",
+            "2": "La mastite donne une sensibilité, une rougeur et une chaleur localisées au sein ; ses seins sont normaux.",
+            "3": "Elle ne saigne pas : le tableau est infectieux et se traite par des antibiotiques."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH5-endometrite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH5-mastite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
-        "relue": null
-      }
+        {
+          "id": "Q-045-027",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-10a"
+          ],
+          "enonce": "Neuf jours plus tard, elle revient pour des saignements vaginaux abondants. Lesquelles des causes suivantes peuvent expliquer une hémorragie tardive du post-partum ? Choisissez-en TROIS.",
+          "choix": [
+            "Fragments de placenta restants",
+            "Subinvolution du site placentaire",
+            "Anomalie de la coagulation",
+            "Allaitement exclusif",
+            "Contraception par progestatif seul",
+            "Mastite",
+            "Reprise des relations sexuelles",
+            "Constipation",
+            "Reprise de l'activité physique"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'hémorragie tardive du post-partum survient de 24 heures à 12 semaines après l'accouchement. Ses causes possibles sont les fragments de placenta ou de membranes restants, la subinvolution du site placentaire, l'infection utérine et les anomalies de la coagulation. Le traitement vise à contrôler le saignement par des médicaments ou des interventions : ocytocine, transfusion, chirurgie.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des causes énumérées.",
+            "4": "Ne fait pas partie des causes énumérées.",
+            "5": "Infection du sein, sans lien avec un saignement utérin.",
+            "6": "Ne fait pas partie des causes énumérées.",
+            "7": "Ne fait pas partie des causes énumérées.",
+            "8": "Ne fait pas partie des causes énumérées."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH5-hpp-tardive",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-028",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-10b"
+          ],
+          "enonce": "Elle doit être réadmise à l'hôpital. Laquelle des conduites suivantes est la plus appropriée pour son bébé allaité ? Choisissez-en UNE.",
+          "choix": [
+            "Le garder avec elle et soutenir l'allaitement",
+            "Le confier à sa famille pendant l'hospitalisation",
+            "Suspendre l'allaitement pendant l'hospitalisation",
+            "Passer aux préparations commerciales pour la reposer"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Si une mère doit être réadmise à l'hôpital en raison d'une hémorragie tardive du post-partum, il est très important de ne pas la séparer de son bébé et de soutenir l'allaitement.",
+          "pourquoi_pas": {
+            "1": "Il est très important de ne pas séparer la mère de son bébé.",
+            "2": "L'allaitement doit être soutenu pendant la réadmission.",
+            "3": "L'allaitement doit être soutenu pendant la réadmission."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH5-hpp-tardive",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     },
     {
-      "id": "Q-045-010",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-05a",
-        "KE-045-05b"
-      ],
-      "enonce": "Au sujet de la violence conjugale pendant la grossesse, quel énoncé est juste selon l'ASPC ?",
-      "choix": [
-        "Le professionnel doit savoir en reconnaître les signes et offrir des soins qui tiennent compte des traumatismes, qu'il y ait eu dévoilement ou non ; beaucoup de femmes en parlent quand on le leur demande.",
-        "Le GÉCSSP recommande de dépister la violence conjugale chez toutes les femmes en âge de procréer.",
-        "La grossesse protège contre la violence conjugale.",
-        "La violence conjugale touche surtout les femmes de faible statut socioéconomique."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "On estime que 6 à 8 % des femmes enceintes sont victimes de violence, et toutes les femmes peuvent l'être, quel que soit leur statut socioéconomique. Le GÉCSSP ne recommande pas le dépistage de toutes les femmes en âge de procréer. Les professionnels doivent reconnaître les signes de violence et offrir des soins qui tiennent compte des traumatismes, qu'il y ait eu déclaration ou non. Beaucoup de femmes qui n'en parlent pas spontanément le font quand on le leur demande.",
-      "pourquoi_pas": {
-        "1": "Le GÉCSSP ne recommande pas d'appliquer la recommandation américaine de dépistage chez toutes les femmes en âge de procréer.",
-        "2": "Ce n'est pas parce que la femme est enceinte qu'elle ne sera pas victime de violence conjugale.",
-        "3": "Toutes les femmes peuvent en être victimes, peu importe leur statut socioéconomique."
-      },
-      "sources": [
+      "id": "C-045-10",
+      "milieu": "domicile",
+      "vignette": "Vous faites une visite à domicile chez une femme de 29 ans qui a accouché de son premier enfant il y a quatre jours. Elle pleure souvent, se sent irritable et fatiguée, et son humeur change d'heure en heure. Elle dort quand le bébé dort. Elle n'a ni sentiment de culpabilité ou d'inutilité, ni idée suicidaire.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH3-violence",
-          "role": "principale"
+          "id": "Q-045-029",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-11"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "La rassurer, la soutenir et la revoir si les symptômes persistent",
+            "Commencer un antidépresseur et la revoir dans quatre semaines",
+            "La diriger vers l'urgence psychiatrique dès aujourd'hui",
+            "Conclure à une dépression du post-partum et l'adresser en psychothérapie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le syndrome du troisième jour (baby blues) est la variation de l'humeur post-partum la plus courante : troubles de l'humeur, labilité émotionnelle, pleurs, fatigue, irritabilité. Les symptômes commencent peu après l'accouchement et se résorbent d'eux-mêmes au cours des premières semaines. L'absence de symptômes graves (insomnie persistante, culpabilité ou sentiment d'inutilité, idées suicidaires) aide à le distinguer d'un épisode dépressif majeur. Il ne demande que réconfort et soutien ; un syndrome précoce, grave ou prolongé est associé à la dépression du post-partum et exige des soins médicaux.",
+          "pourquoi_pas": {
+            "1": "Le baby blues ne demande aucun traitement autre que le réconfort et le soutien.",
+            "2": "C'est la psychose du post-partum qui est une urgence ; rien ici ne l'évoque.",
+            "3": "Le début peu après l'accouchement et l'absence de symptômes graves orientent vers le baby blues."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH5-blues",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH5-psychose",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
         {
-          "extrait": "SRC-ASPC-CH3-antecedents",
-          "role": "complementaire"
+          "id": "Q-045-030",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-045-11"
+          ],
+          "enonce": "Vous recherchez les facteurs de risque de dépression du post-partum. Lesquels des suivants en font partie ? Choisissez-en TROIS.",
+          "choix": [
+            "Antécédents de dépression",
+            "Soutien social inadéquat",
+            "Problèmes de santé du bébé",
+            "Accouchement par voie vaginale",
+            "Allaitement exclusif",
+            "Grossesse planifiée",
+            "Bébé de sexe féminin",
+            "Âge maternel de 29 ans",
+            "Naissance à 39 semaines"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Les facteurs de risque biologiques comprennent les antécédents de dépression et la dépression non traitée pendant la grossesse ; les facteurs psychosociaux, un soutien social inadéquat et des événements stressants, dont des problèmes de santé du bébé. Devant des symptômes, on s'assure aussi qu'une anémie, une anomalie de la thyroïde ou une consommation de substances n'en sont pas la cause.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des facteurs de risque cités par l'ASPC.",
+            "4": "Ne fait pas partie des facteurs de risque cités par l'ASPC.",
+            "5": "Ne fait pas partie des facteurs de risque cités par l'ASPC.",
+            "6": "Ne fait pas partie des facteurs de risque cités par l'ASPC.",
+            "7": "Ne fait pas partie des facteurs de risque cités par l'ASPC.",
+            "8": "Ne fait pas partie des facteurs de risque cités par l'ASPC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH5-depression",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-031",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-11"
+          ],
+          "enonce": "À la visite de 6 semaines, l'infirmière propose de faire remplir un questionnaire de dépistage de la dépression à chaque accouchée. Laquelle des approches suivantes est conforme à la recommandation du Groupe d'étude canadien sur les soins de santé préventifs ? Choisissez-en UNE.",
+          "choix": [
+            "Discuter de sa santé mentale dans les soins habituels, selon votre jugement",
+            "Faire remplir l'échelle d'Édimbourg à chacune des visites postnatales",
+            "Attendre qu'elle se plaigne de symptômes pour aborder sa santé mentale",
+            "Faire remplir le questionnaire uniquement à la visite de 6 semaines"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP recommande de ne pas dépister la dépression chez toutes les personnes enceintes ou jusqu'à 1 an après l'accouchement au moyen de questionnaires (recommandation conditionnelle, données de très faible certitude). Les soins habituels doivent toutefois comprendre une discussion sur les antécédents de santé mentale, les symptômes et le bien-être, suivie du jugement clinique. Neuf provinces et territoires proposent toutefois un dépistage par questionnaire, comme l'échelle d'Édimbourg : les pratiques varient d'un milieu à l'autre.",
+          "pourquoi_pas": {
+            "1": "Le GÉCSSP recommande de ne pas faire de dépistage systématique par questionnaire.",
+            "2": "Les soins habituels doivent comprendre une discussion sur la santé mentale, même sans plainte.",
+            "3": "Le dépistage systématique par questionnaire n'est pas recommandé, à aucune visite en particulier."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-PERINAT-recommandation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     },
     {
-      "id": "Q-045-011",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-05a",
-        "KE-045-05b"
-      ],
-      "enonce": "Une adolescente de 16 ans enceinte de 10 semaines vit seule avec un revenu très faible. Elle souhaite poursuivre sa grossesse. En plus du suivi médical, que faire ?",
-      "choix": [
-        "La diriger vers les programmes prénataux communautaires de son milieu, conçus pour les populations vulnérables comme les adolescentes enceintes et les femmes vivant dans la pauvreté.",
-        "Attendre l'accouchement pour proposer des ressources.",
-        "Lui offrir les mêmes soins qu'aux autres patientes, sans autre ressource.",
-        "Les programmes prénataux communautaires s'adressent seulement aux femmes autochtones : ne pas l'y diriger."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Les programmes de nutrition prénatale (p. ex., le Programme canadien de nutrition prénatale) visent les populations vulnérables : femmes autochtones, femmes vivant dans la pauvreté, adolescentes enceintes et femmes isolées sur le plan géographique, social ou culturel. L'ASPC invite les professionnels à connaître ces programmes dans leur milieu.",
-      "pourquoi_pas": {
-        "1": "Les programmes s'adressent aux femmes enceintes : le soutien commence pendant la grossesse.",
-        "2": "Sa situation correspond aux populations visées par ces programmes.",
-        "3": "Ils visent plusieurs populations vulnérables, dont les adolescentes enceintes et les femmes vivant dans la pauvreté."
-      },
-      "sources": [
+      "id": "C-045-11",
+      "milieu": "urgence",
+      "vignette": "Une femme de 30 ans a accouché il y a six jours. Son conjoint l'amène à l'urgence : depuis hier, elle dort peu, semble confuse et dit que leur bébé est possédé. Il a dû l'empêcher de sortir avec le bébé en pleine nuit.",
+      "questions": [
         {
-          "extrait": "SRC-ASPC-CH3-programmes",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
+          "id": "Q-045-032",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-045-11"
+          ],
+          "enonce": "Lesquels des éléments suivants de son histoire augmenteraient le risque de ce trouble ? Choisissez-en DEUX.",
+          "choix": [
+            "Antécédent de trouble bipolaire",
+            "Arrêt de son traitement en grossesse",
+            "Accouchement par voie vaginale",
+            "Allaitement exclusif au sein",
+            "Grossesse planifiée et désirée",
+            "Bébé de sexe masculin"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "La psychose du post-partum, le trouble psychiatrique post-partum le plus grave, est une urgence médicale. La confusion est un symptôme classique, avec parfois des délires à propos d'elle-même ou de son bébé. Les femmes qui ont des antécédents de trouble bipolaire ou psychotique ont un risque élevé, surtout si elles ont cessé leurs médicaments pendant la grossesse ou au début du post-partum.",
+          "pourquoi_pas": {
+            "2": "Ne fait pas partie des facteurs de risque de psychose du post-partum cités par l'ASPC.",
+            "3": "Ne fait pas partie des facteurs de risque de psychose du post-partum cités par l'ASPC.",
+            "4": "Ne fait pas partie des facteurs de risque de psychose du post-partum cités par l'ASPC.",
+            "5": "Ne fait pas partie des facteurs de risque de psychose du post-partum cités par l'ASPC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH5-psychose",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         },
-        "relue": null
-      }
+        {
+          "id": "Q-045-033",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-11"
+          ],
+          "enonce": "Lesquelles des conduites suivantes sont appropriées ? Choisissez-en TROIS.",
+          "choix": [
+            "Consultation psychiatrique d'urgence",
+            "Hospitalisation pour traitement et soutien",
+            "Ne pas la laisser seule avec le bébé",
+            "Réconfort seul : c'est un syndrome du troisième jour",
+            "Échelle d'Édimbourg dans deux semaines",
+            "Antidépresseur et nouvelle visite dans un mois",
+            "Rendez-vous en psychiatrie dans un mois",
+            "Attente de la résolution spontanée",
+            "Psychothérapie de groupe en externe"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "La psychose du post-partum est une urgence médicale. La femme doit consulter un psychiatre d'urgence, recevoir un traitement pharmacologique et du soutien ; elle est habituellement hospitalisée. Il ne faut pas la laisser seule s'occuper de son bébé avant la fin de la psychose.",
+          "pourquoi_pas": {
+            "3": "La confusion et le délire évoquent une psychose, pas un baby blues.",
+            "4": "C'est une urgence médicale.",
+            "5": "C'est une urgence médicale qui exige une consultation psychiatrique immédiate.",
+            "6": "La consultation psychiatrique doit être immédiate.",
+            "7": "C'est une urgence médicale.",
+            "8": "C'est une urgence médicale qui exige une consultation psychiatrique immédiate."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH5-psychose",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     },
     {
-      "id": "Q-045-012",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-06",
-        "KE-045-07a"
-      ],
-      "enonce": "Une femme de 28 ans sans diabète connu ni facteur de risque est enceinte de 25 semaines. Quel dépistage du diabète gestationnel Diabète Canada privilégie-t-il ?",
-      "choix": [
-        "Un test de provocation avec 50 g de glucose, suivi, s'il est anormal, d'une hyperglycémie provoquée avec 75 g de glucose.",
-        "Aucun dépistage en l'absence de facteur de risque.",
-        "Une recherche de glucose dans l'urine à chaque visite.",
-        "Une HbA1c au troisième trimestre."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Toutes les femmes enceintes sans diabète préexistant connu doivent être dépistées entre 24 et 28 semaines. L'approche privilégiée est un test de provocation avec 50 g de glucose suivi, s'il est anormal, d'une hyperglycémie provoquée avec 75 g. Les autres méthodes (glycosurie, HbA1c, glycémie à jeun ou aléatoire) n'ont pas été retenues à cause de leur moins bonne performance. Le diabète gestationnel non traité augmente la morbidité maternelle et périnatale, et le traitement la réduit. Diabète Canada reconnaît aussi une approche « de rechange » en une étape : une hyperglycémie provoquée avec 75 g d'emblée.",
-      "pourquoi_pas": {
-        "1": "Le dépistage est universel entre 24 et 28 semaines.",
-        "2": "La glycosurie n'a pas été retenue comme méthode de dépistage.",
-        "3": "L'HbA1c n'a pas été retenue pour le dépistage à 24 à 28 semaines ; elle sert au dépistage précoce chez les femmes à risque élevé."
-      },
-      "sources": [
+      "id": "C-045-12",
+      "milieu": "domicile",
+      "vignette": "Vous faites une visite à domicile chez une mère de 27 ans qui allaite son premier bébé, né à terme il y a trois jours. Elle a les mamelons douloureux, sans crevasse ni signe d'infection. Le bébé tète 9 fois par 24 heures.",
+      "questions": [
         {
-          "extrait": "SRC-DC-GROSSESSE-dsg",
-          "role": "principale"
+          "id": "Q-045-034",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-12"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "L'aider à améliorer la prise du sein par le bébé",
+            "Passer aux préparations commerciales quelques jours",
+            "Espacer les tétées aux 6 heures pour reposer les seins",
+            "Commencer un antibiotique contre une mastite débutante"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La plupart des mères ont les mamelons douloureux pendant la première semaine. Les stratégies qui aident le nourrisson à prendre le sein et à mieux téter soulagent généralement les douleurs plus graves.",
+          "pourquoi_pas": {
+            "1": "Les mamelons douloureux sont un problème courant, qui se règle souvent en améliorant la prise du sein.",
+            "2": "Les nouveau-nés tètent en général au moins 8 fois par 24 heures, et les seins ont besoin d'être stimulés et vidés.",
+            "3": "La mastite donne une sensibilité, une rougeur et une chaleur localisées avec de la fièvre et un malaise, absents ici."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH6-mamelons",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH6-evaluation",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-ASPC-CH6-problemes",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-ASPC-CH5-mastite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-035",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-12"
+          ],
+          "enonce": "Lesquels des signes suivants indiquent un bon transfert du lait ? Choisissez-en TROIS.",
+          "choix": [
+            "Bruits de déglutition pendant la tétée",
+            "Satiété après les tétées",
+            "Urine et selles appropriées",
+            "Tétées de moins de 5 minutes",
+            "Pleurs dès la fin de chaque tétée",
+            "Seins durs et tendus après la tétée",
+            "Perte de poids qui se poursuit au 6e jour",
+            "Bébé qui dort 6 heures entre les tétées",
+            "Tétées 4 fois par 24 heures"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Les signes de transfert du lait comprennent les bruits de déglutition, la satiété après les tétées, une urine et des selles appropriées, et l'évolution du poids. Les nouveau-nés tètent en général au moins 8 fois par 24 heures après les 24 premières heures.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des signes de transfert du lait.",
+            "4": "La satiété après les tétées est un signe de bon transfert ; des pleurs aussitôt la tétée finie n'en sont pas un.",
+            "5": "Des seins qui restent pleins après la tétée évoquent plutôt une évacuation insuffisante du lait.",
+            "6": "L'évolution du poids fait partie des signes de transfert ; une perte qui se poursuit demande une évaluation.",
+            "7": "Les nouveau-nés tètent en général au moins 8 fois par 24 heures.",
+            "8": "Les nouveau-nés tètent en général au moins 8 fois par 24 heures."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH6-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH6-problemes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-036",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-12"
+          ],
+          "enonce": "Le lendemain, le bébé a perdu 11 % de son poids de naissance. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Le faire examiner par un professionnel expérimenté en allaitement",
+            "La rassurer, puisqu'une perte allant jusqu'à 15 % est attendue",
+            "Le revoir à 1 mois, pour la pesée habituelle du nourrisson",
+            "Remplacer l'allaitement par des préparations commerciales"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Un nourrisson exclusivement allaité peut perdre 6 à 8 % de son poids de naissance dans les 3 jours suivant l'accouchement. Une perte de plus de 7 à 10 % dans les 4 premiers jours demande une évaluation attentive et une intervention possible. La Société canadienne de pédiatrie recommande qu'un nourrisson qui perd plus de 10 % de son poids de naissance soit examiné soigneusement par un professionnel expérimenté dans le soutien à l'allaitement.",
+          "pourquoi_pas": {
+            "1": "Une perte de plus de 7 à 10 % dans les 4 premiers jours demande une évaluation.",
+            "2": "Une perte de plus de 10 % demande un examen attentif sans attendre.",
+            "3": "La conduite recommandée est d'évaluer l'allaitement ; avec du temps et du soutien, la plupart des bébés se nourrissent bien au sein."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH6-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ASPC-CH6-problemes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-037",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-12",
+            "KE-045-10b"
+          ],
+          "enonce": "Trois semaines plus tard, elle a une zone rouge, chaude et sensible au sein droit, de la fièvre et un malaise. Vous prescrivez un antibiotique. Laquelle des conduites suivantes est la plus appropriée pour l'allaitement ? Choisissez-en UNE.",
+          "choix": [
+            "Continuer d'allaiter, son lait restant sûr pour le bébé",
+            "Suspendre l'allaitement jusqu'à la fin des antibiotiques",
+            "Allaiter du côté sain et jeter le lait du sein atteint",
+            "Cesser l'allaitement et passer aux préparations"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La mastite se caractérise par une sensibilité, une rougeur et une chaleur localisées, avec de la fièvre et un malaise. Il faut encourager la mère à continuer d'allaiter : son lait est sécuritaire pour le bébé, même si elle prend des antibiotiques. Un sein congestionné ou engorgé se traite surtout en le vidant de son lait.",
+          "pourquoi_pas": {
+            "1": "L'allaitement se poursuit ; le lait est sécuritaire même sous antibiotiques.",
+            "2": "Le lait est sécuritaire, et vider le sein fait partie du traitement.",
+            "3": "Il faut encourager la mère à continuer d'allaiter."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ASPC-CH5-mastite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
         }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-013",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-07b"
-      ],
-      "enonce": "Un diabète gestationnel est diagnostiqué chez une femme de 34 ans à 27 semaines. Quel est le traitement de première ligne ?",
-      "choix": [
-        "L'alimentation et l'activité physique ; l'insuline ou la metformine si les cibles glycémiques ne sont pas atteintes.",
-        "L'insuline d'emblée chez toutes les femmes.",
-        "La metformine d'emblée chez toutes les femmes.",
-        "Aucun traitement : le diabète gestationnel disparaît après l'accouchement."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Selon Diabète Canada, le traitement de première ligne repose sur l'alimentation et l'activité physique. Si les cibles glycémiques ne sont pas atteintes, on peut ajouter l'insuline ou la metformine. Le diabète gestationnel non traité augmente la morbidité maternelle et périnatale, et le traitement la réduit.",
-      "pourquoi_pas": {
-        "1": "Les médicaments viennent si les cibles ne sont pas atteintes avec l'alimentation et l'activité physique.",
-        "2": "Les médicaments viennent si les cibles ne sont pas atteintes avec l'alimentation et l'activité physique.",
-        "3": "Le traitement réduit les complications de la grossesse."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-DC-GROSSESSE-dsg-traitement",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-DC-GROSSESSE-dsg",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-014",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-07b"
-      ],
-      "enonce": "Une femme a eu un diabète gestationnel traité par l'alimentation. Elle a accouché il y a 3 semaines et ses glycémies sont normales. Quel suivi recommander ?",
-      "choix": [
-        "Une hyperglycémie provoquée avec 75 g de glucose entre 6 semaines et 6 mois après l'accouchement, et l'allaitement pendant au moins 4 mois.",
-        "Aucun suivi : ses glycémies sont normales.",
-        "Une HbA1c à 1 semaine après l'accouchement.",
-        "Un dépistage seulement lors d'une prochaine grossesse."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Diabète Canada recommande de dépister le diabète entre 6 semaines et 6 mois après l'accouchement par une hyperglycémie provoquée avec 75 g de glucose, et d'encourager l'allaitement dès la naissance et pendant au moins 4 mois. Le diabète gestationnel augmente aussi le risque de diabète de type 2 plus tard dans la vie.",
-      "pourquoi_pas": {
-        "1": "Le dépistage après l'accouchement est recommandé même si les glycémies sont normales.",
-        "2": "Le test recommandé est l'hyperglycémie provoquée de 75 g, entre 6 semaines et 6 mois.",
-        "3": "Le dépistage se fait entre 6 semaines et 6 mois après l'accouchement."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-DC-GROSSESSE-dsg-traitement",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-ASPC-CH3-dsg",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-015",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-08a",
-        "KE-045-08b"
-      ],
-      "enonce": "Une nullipare de 25 ans en travail actif est à 6 cm depuis 2 heures, sans changement. Les contractions sont faibles et espacées, les membranes intactes et le cœur fœtal normal. Quelle est la conduite ?",
-      "choix": [
-        "Conclure à une dystocie, en chercher la cause (contractions, fœtus, bassin, état de la mère) et accélérer le travail par une amniotomie, avec de l'ocytocine si les contractions restent insuffisantes.",
-        "Attendre 4 heures sans dilatation avant de parler de dystocie.",
-        "Faire une césarienne d'emblée.",
-        "Il ne peut pas s'agir d'une dystocie avant la poussée."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "La dystocie se définit par une dilatation de moins de 0,5 cm par heure sur 4 heures, ou par une absence de dilatation sur 2 heures pendant le travail actif, ou encore par une absence de descente après une heure de poussée active. Elle peut venir des contractions, du fœtus, du bassin ou de l'état de la mère (les « 4 P »), et ses causes peuvent souvent être évitées ou résolues. Pour accélérer le travail, l'amniotomie peut être utilisée seule ou avec de l'ocytocine lorsque les contractions sont insuffisantes.",
-      "pourquoi_pas": {
-        "1": "L'absence de dilatation sur 2 heures en travail actif suffit à définir la dystocie.",
-        "2": "Les problèmes qui mènent à la dystocie peuvent souvent être résolus ; on cherche la cause et on accélère d'abord le travail.",
-        "3": "La dystocie se diagnostique aussi au premier stade, en travail actif."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH4-dystocie",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-ASPC-CH4-acceleration",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-016",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-08a"
-      ],
-      "enonce": "Une nullipare de 24 ans a des contractions irrégulières depuis 10 heures. Le col est à 2 cm, inchangé depuis 3 heures. Que retenir ?",
-      "choix": [
-        "On ne pose pas le diagnostic de dystocie : la SOGC recommande de ne pas le faire avant le travail actif ou une dilatation de 4 cm.",
-        "Il s'agit d'une dystocie : il n'y a eu aucune dilatation depuis plus de 2 heures.",
-        "Il faut faire une césarienne pour dystocie.",
-        "Il s'agit d'une dystocie, car le travail dure plus de 8 heures."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "La SOGC recommande de ne pas diagnostiquer la dystocie avant le travail actif ou avant une dilatation de 4 cm. Les critères de dystocie (moins de 0,5 cm par heure sur 4 heures, aucune dilatation sur 2 heures) s'appliquent pendant le travail actif.",
-      "pourquoi_pas": {
-        "1": "Le critère de 2 heures sans dilatation s'applique en travail actif, pas en phase latente.",
-        "2": "On ne pose pas le diagnostic de dystocie en phase latente.",
-        "3": "La définition de la dystocie repose sur la dilatation et la descente en travail actif, pas sur la durée totale du travail."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH4-dystocie",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-017",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-10a"
-      ],
-      "enonce": "Après un accouchement vaginal de jumeaux, une femme perd environ 700 mL de sang. L'utérus est mou à la palpation. Quel est le diagnostic le plus probable ?",
-      "choix": [
-        "Une hémorragie post-partum, le plus probablement par atonie utérine.",
-        "Un saignement normal : on parle d'hémorragie après 1000 mL.",
-        "Une hémorragie post-partum, le plus probablement par trouble de la coagulation.",
-        "Une hémorragie tardive du post-partum."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "L'hémorragie post-partum se définit par une perte de plus de 500 mL après un accouchement vaginal, ou de plus de 1000 mL après une césarienne. Sa principale cause immédiate est l'atonie utérine. Les causes regroupent le tonus utérin, le placenta restant, la coagulation et les traumatismes des voies génitales. La grossesse multiple et les antécédents d'hémorragie post-partum y prédisposent.",
-      "pourquoi_pas": {
-        "1": "Le seuil de 1000 mL s'applique à la césarienne ; après un accouchement vaginal, c'est 500 mL.",
-        "2": "La principale cause d'hémorragie post-partum immédiate est l'atonie utérine.",
-        "3": "L'hémorragie tardive survient de 24 heures à 12 semaines après l'accouchement."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH4-hpp",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-ASPC-CH5-hpp-tardive",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-018",
-      "format": "menu",
-      "objectifs": [
-        "KE-045-10a",
-        "KE-045-10b"
-      ],
-      "enonce": "Deux semaines après l'accouchement, une femme consulte pour des saignements vaginaux abondants. Choisissez les 4 causes possibles d'une hémorragie tardive du post-partum.",
-      "choix": [
-        "Fragments de placenta ou de membranes restants",
-        "Subinvolution du site placentaire",
-        "Infection utérine",
-        "Anomalie de la coagulation",
-        "Allaitement exclusif",
-        "Contraception par progestatif seul",
-        "Mastite",
-        "Reprise des relations sexuelles"
-      ],
-      "bonnes": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "a_choisir": 4,
-      "explication": "L'hémorragie tardive du post-partum survient de 24 heures à 12 semaines après l'accouchement. Ses causes possibles sont les fragments de placenta ou de membranes restants, la subinvolution du site placentaire, l'infection utérine et les anomalies de la coagulation. Le traitement consiste à contrôler le saignement par des médicaments ou des interventions (ocytocine, transfusion, chirurgie). Si la mère est réadmise, il faut éviter de la séparer de son bébé et soutenir l'allaitement.",
-      "pourquoi_pas": {
-        "4": "Ne fait pas partie des causes énumérées.",
-        "5": "Ne fait pas partie des causes énumérées.",
-        "6": "Ne fait pas partie des causes énumérées ; la mastite est une infection du sein.",
-        "7": "Ne fait pas partie des causes énumérées."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH5-hpp-tardive",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-019",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-10a",
-        "KE-045-10b"
-      ],
-      "enonce": "Cinq jours après une césarienne, une femme fait de la fièvre et des frissons. Ses lochies sont nauséabondes et l'utérus est sensible. Les seins sont souples, sans rougeur. Quelle est la conduite ?",
-      "choix": [
-        "Traiter une endométrite par des antibiotiques.",
-        "La rassurer : ce sont des lochies normales.",
-        "Traiter une mastite et poursuivre l'allaitement.",
-        "Évoquer une hémorragie tardive et donner de l'ocytocine seulement."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "L'endométrite peut survenir entre l'accouchement et la 6e semaine. Elle suit 1 à 3 % des accouchements vaginaux et jusqu'à 27 % des césariennes. Les cas plus graves s'accompagnent de fièvre, de frissons, de douleurs au bas-ventre ou d'une sensibilité de l'utérus, et de pertes sanguinolentes et nauséabondes. Le traitement comprend des antibiotiques.",
-      "pourquoi_pas": {
-        "1": "La fièvre, les frissons, l'utérus sensible et les pertes nauséabondes évoquent une endométrite.",
-        "2": "La mastite donne une sensibilité, une rougeur et une chaleur localisées au sein ; ici, les seins sont normaux.",
-        "3": "Le tableau est infectieux ; le traitement de l'endométrite comprend des antibiotiques."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH5-endometrite",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-ASPC-CH5-mastite",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-020",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-11"
-      ],
-      "enonce": "Quatre jours après l'accouchement, une femme pleure souvent, se sent irritable et fatiguée, et son humeur change d'heure en heure. Elle n'a ni insomnie persistante, ni sentiment de culpabilité ou d'inutilité, ni idée suicidaire. Quelle est la conduite ?",
-      "choix": [
-        "La rassurer et la soutenir : c'est un syndrome du troisième jour (baby blues), qui se résorbe au cours des premières semaines ; la revoir s'il dure ou s'aggrave.",
-        "Commencer un antidépresseur.",
-        "Diriger d'urgence vers la psychiatrie.",
-        "Conclure à une dépression du post-partum et la diriger vers une psychothérapie."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Le syndrome du troisième jour (baby blues) est la variation de l'humeur post-partum la plus courante : troubles de l'humeur, labilité émotionnelle, pleurs, fatigue, irritabilité. Les symptômes commencent peu après l'accouchement et se résorbent d'eux-mêmes au cours des premières semaines. L'absence de symptômes graves (insomnie persistante, culpabilité ou sentiment d'inutilité, idées suicidaires) aide à le distinguer d'un épisode dépressif majeur. Il ne demande que réconfort et soutien ; un syndrome précoce, grave ou prolongé est associé à la dépression du post-partum et exige des soins médicaux.",
-      "pourquoi_pas": {
-        "1": "Le baby blues ne demande aucun traitement autre que le réconfort et le soutien.",
-        "2": "C'est la psychose du post-partum qui est une urgence ; rien ici n'évoque une psychose.",
-        "3": "L'absence de symptômes graves et le début peu après l'accouchement orientent vers le baby blues."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH5-blues",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-ASPC-CH5-psychose",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-021",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-11"
-      ],
-      "enonce": "Une femme de 30 ans atteinte de trouble bipolaire a cessé son traitement pendant la grossesse. Six jours après l'accouchement, elle est confuse et croit que son bébé est possédé. Quelle est la conduite ?",
-      "choix": [
-        "La diriger d'urgence en psychiatrie (le plus souvent une hospitalisation) et ne pas la laisser seule avec son bébé.",
-        "La rassurer : c'est un baby blues.",
-        "La revoir dans deux semaines avec un questionnaire de dépistage.",
-        "Commencer un antidépresseur et la revoir dans un mois."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "La psychose du post-partum, le trouble psychiatrique post-partum le plus grave, est une urgence médicale. La confusion est un symptôme classique, avec parfois des délires à propos d'elle-même ou de son bébé. Les antécédents de trouble bipolaire ou psychotique en augmentent le risque, surtout si le traitement a été cessé pendant la grossesse. La femme doit consulter un psychiatre d'urgence, recevoir un traitement et du soutien ; elle est habituellement hospitalisée. Il ne faut pas la laisser seule s'occuper de son bébé avant la fin de la psychose.",
-      "pourquoi_pas": {
-        "1": "La confusion et le délire évoquent une psychose, pas un baby blues.",
-        "2": "C'est une urgence médicale.",
-        "3": "C'est une urgence médicale qui exige une consultation psychiatrique immédiate."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH5-psychose",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-022",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-11"
-      ],
-      "enonce": "Selon le Groupe d'étude canadien sur les soins de santé préventifs (2022), comment aborder la dépression chez une femme enceinte ou qui a accouché depuis moins d'un an, sans antécédent psychiatrique ?",
-      "choix": [
-        "Discuter de ses antécédents de santé mentale, de ses symptômes et de son bien-être dans le cadre des soins habituels, et agir selon le jugement clinique, sans questionnaire systématique pour toutes.",
-        "Faire remplir l'échelle d'Édimbourg à toutes les patientes à chaque visite.",
-        "N'aborder la santé mentale que si la patiente se plaint de symptômes.",
-        "Faire un questionnaire de dépistage seulement à la visite de 6 semaines après l'accouchement."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Le GÉCSSP recommande de ne pas dépister la dépression chez toutes les personnes enceintes ou jusqu'à 1 an après l'accouchement au moyen de questionnaires (recommandation conditionnelle, données de très faible certitude). Les soins habituels doivent toutefois comprendre une discussion sur les antécédents de santé mentale, les symptômes et le bien-être. La recommandation ne s'applique pas aux questions posées dans le cadre des soins habituels, suivies du jugement clinique. Neuf provinces et territoires proposent toutefois, dans leurs documents, un dépistage par questionnaire (p. ex., l'échelle d'Édimbourg) : les pratiques varient d'un milieu à l'autre.",
-      "pourquoi_pas": {
-        "1": "Le GÉCSSP recommande de ne pas faire de dépistage systématique par questionnaire.",
-        "2": "Les soins habituels doivent comprendre une discussion sur la santé mentale, même sans plainte.",
-        "3": "Le dépistage systématique par questionnaire n'est pas recommandé, à aucune visite en particulier."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-GECSSP-PERINAT-recommandation",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-023",
-      "format": "menu",
-      "objectifs": [
-        "KE-045-11"
-      ],
-      "enonce": "Choisissez les 4 facteurs de risque de dépression du post-partum que cite l'ASPC.",
-      "choix": [
-        "Antécédents de dépression",
-        "Dépression non traitée pendant la grossesse",
-        "Soutien social inadéquat",
-        "Événements stressants, dont des problèmes de santé du bébé",
-        "Accouchement par voie vaginale",
-        "Allaitement exclusif",
-        "Grossesse planifiée",
-        "Multiparité"
-      ],
-      "bonnes": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "a_choisir": 4,
-      "explication": "Les facteurs de risque biologiques comprennent les antécédents de dépression et la dépression non traitée pendant la grossesse ; les facteurs psychosociaux, un soutien social inadéquat et des événements stressants, dont des problèmes de santé du bébé. Devant des symptômes, on s'assure aussi qu'une anémie, une anomalie thyroïdienne ou une consommation de substances n'en sont pas la cause.",
-      "pourquoi_pas": {
-        "4": "Ne fait pas partie des facteurs de risque cités.",
-        "5": "Ne fait pas partie des facteurs de risque cités.",
-        "6": "Ne fait pas partie des facteurs de risque cités.",
-        "7": "Ne fait pas partie des facteurs de risque cités."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH5-depression",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-024",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-12"
-      ],
-      "enonce": "Au troisième jour, une mère qui allaite a les mamelons douloureux, sans crevasse ni signe d'infection. Le bébé tète 9 fois par 24 heures et mouille ses couches. Que lui conseiller ?",
-      "choix": [
-        "Ces douleurs sont fréquentes la première semaine ; l'aider à améliorer la prise du sein soulage généralement les douleurs plus fortes.",
-        "Cesser l'allaitement et passer aux préparations commerciales.",
-        "Espacer les tétées à toutes les 6 heures pour reposer les mamelons.",
-        "Commencer un antibiotique pour une mastite."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "La plupart des mères ont les mamelons douloureux pendant la première semaine. Les stratégies qui aident le nourrisson à prendre le sein et à mieux téter soulagent généralement les douleurs plus graves. Les nouveau-nés tètent en général au moins 8 fois par 24 heures après les 24 premières heures ; les signes de transfert du lait comprennent les bruits de déglutition, la satiété, l'urine et les selles.",
-      "pourquoi_pas": {
-        "1": "Les mamelons douloureux sont un problème courant, qui se règle souvent en améliorant la prise du sein.",
-        "2": "Les nouveau-nés tètent en général au moins 8 fois par 24 heures.",
-        "3": "La mastite donne une sensibilité, une rougeur, une chaleur locales et des symptômes généraux, absents ici."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH6-mamelons",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-ASPC-CH6-evaluation",
-          "role": "complementaire"
-        },
-        {
-          "extrait": "SRC-ASPC-CH5-mastite",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-025",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-12"
-      ],
-      "enonce": "Un nouveau-né exclusivement allaité a perdu 11 % de son poids de naissance au quatrième jour. Quelle est la conduite ?",
-      "choix": [
-        "Le faire examiner attentivement par un professionnel expérimenté en allaitement, et évaluer la tétée et le transfert du lait.",
-        "Rassurer : une perte jusqu'à 15 % est normale.",
-        "Le revoir à 1 mois pour la pesée habituelle.",
-        "Cesser l'allaitement au profit des préparations commerciales."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "Un nourrisson exclusivement allaité peut perdre 6 à 8 % de son poids de naissance dans les 3 jours suivant l'accouchement. Une perte de plus de 7 à 10 % dans les 4 premiers jours demande une évaluation attentive et une intervention possible. La Société canadienne de pédiatrie recommande qu'un nourrisson qui perd plus de 10 % de son poids de naissance soit examiné attentivement par un professionnel expérimenté dans le soutien à l'allaitement.",
-      "pourquoi_pas": {
-        "1": "Une perte de plus de 7 à 10 % dans les 4 premiers jours demande une évaluation.",
-        "2": "Une perte de plus de 10 % demande un examen attentif sans attendre.",
-        "3": "La conduite recommandée est d'évaluer l'allaitement ; la plupart des difficultés se règlent avec du temps et du soutien."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH6-evaluation",
-          "role": "principale"
-        },
-        {
-          "extrait": "SRC-ASPC-CH6-problemes",
-          "role": "complementaire"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
-    },
-    {
-      "id": "Q-045-026",
-      "format": "qcm",
-      "objectifs": [
-        "KE-045-12",
-        "KE-045-10b"
-      ],
-      "enonce": "Trois semaines après l'accouchement, une mère qui allaite a une zone rouge, chaude et sensible au sein droit, de la fièvre et un malaise. Vous prescrivez un antibiotique. Que lui dire au sujet de l'allaitement ?",
-      "choix": [
-        "Continuer d'allaiter : son lait reste sécuritaire pour le bébé, même pendant la prise d'antibiotiques.",
-        "Cesser d'allaiter jusqu'à la fin des antibiotiques.",
-        "Cesser d'allaiter du côté atteint et jeter ce lait.",
-        "Cesser définitivement l'allaitement."
-      ],
-      "bonnes": [
-        0
-      ],
-      "explication": "La mastite se caractérise par une sensibilité, une rougeur et une chaleur localisées, avec fièvre et malaise. Il faut encourager la mère à continuer d'allaiter : son lait est sécuritaire pour le bébé, même si elle prend des antibiotiques. Un sein congestionné ou engorgé se traite surtout en le vidant de son lait.",
-      "pourquoi_pas": {
-        "1": "L'allaitement se poursuit ; le lait est sécuritaire même sous antibiotiques.",
-        "2": "Le lait est sécuritaire, et vider le sein fait partie du traitement.",
-        "3": "Il faut encourager la mère à continuer d'allaiter."
-      },
-      "sources": [
-        {
-          "extrait": "SRC-ASPC-CH5-mastite",
-          "role": "principale"
-        }
-      ],
-      "statut": {
-        "source_verifiee": {
-          "date": "2026-12-15",
-          "par": "Claude"
-        },
-        "relue": null
-      }
+      ]
     }
   ]
 }

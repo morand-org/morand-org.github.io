@@ -1,142 +1,546 @@
 {
-  "sujet": {"rang": 29, "titre": "Douleur thoracique"},
-  "note": "Lot pilote. Seule l'embolie pulmonaire a une source vérifiée pour l'instant (guide de la Colombie-Britannique fondé sur Thrombosis Canada). KE-029-01, KE-029-03 et KE-029-04 attendent leurs sources (syndrome aortique aigu, cardiopathie ischémique, causes digestives et autres).",
-  "questions": [
+  "sujet": {
+    "rang": 29,
+    "titre": "Douleur thoracique"
+  },
+  "note": "Lot pilote, en cas selon le guide de rédaction des SAMP du CMFC. Seule l'embolie pulmonaire a une source vérifiée pour l'instant (guide de la Colombie-Britannique fondé sur Thrombosis Canada). KE-029-01, KE-029-03 et KE-029-04 attendent leurs sources (syndrome aortique aigu, cardiopathie ischémique, causes digestives et autres).",
+  "cas": [
     {
-      "id": "Q-029-001",
-      "format": "qcm",
-      "objectifs": ["KE-029-02", "KE-029-05a", "KE-029-05b"],
-      "enonce": "Une femme de 44 ans consulte en clinique pour une douleur thoracique pleurétique et une dyspnée apparues hier. Sa jambe gauche est enflée et douloureuse depuis une semaine. FC 104/min, SpO2 95 %, PA 128/80 mm Hg. Aucun autre diagnostic n'est plus probable que l'embolie pulmonaire. Quelle est la conduite ?",
-      "choix": [
-        "Commencer une anticoagulation empirique dès maintenant et obtenir un angio-TDM pulmonaire dans les 24 heures.",
-        "Doser les D-dimères et ne demander l'imagerie que s'ils sont élevés.",
-        "Appliquer la règle PERC, puis doser les D-dimères si un critère est présent.",
-        "Attendre le résultat de l'angio-TDM avant toute anticoagulation."
-      ],
-      "bonnes": [0],
-      "explication": "Score de Wells : signes de TVP (3), FC de plus de 100 (1,5), aucun diagnostic plus probable (3), soit 7,5 : EP probable (4,5 ou plus). On ne dose pas les D-dimères ; on passe directement à l'imagerie. Chez la patiente stable, on commence l'anticoagulation empirique le plus tôt possible et on obtient l'angio-TDM (ou la scintigraphie V/Q) dans les 24 heures.",
-      "pourquoi_pas": {
-        "1": "Quand l'EP est probable, on ne dose pas les D-dimères : on passe directement à l'imagerie.",
-        "2": "La règle PERC ne s'applique pas quand l'EP est probable.",
-        "3": "En attendant l'imagerie, on commence l'anticoagulation empirique si l'EP est probable."
-      },
-      "perle": "Une EP probable se traite avant d'être confirmée : l'anticoagulation n'attend pas l'imagerie.",
-      "sources": [
-        {"extrait": "SRC-BC-TEV-wells", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-empirique", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-F2", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-T3", "role": "complementaire"},
-        {"extrait": "SRC-BC-TEV-PERC", "role": "complementaire"}
-      ],
-      "statut": {"source_verifiee": {"date": "2026-12-14", "par": "Claude"}, "relue": null}
+      "id": "C-029-01",
+      "milieu": "bureau",
+      "vignette": "Vous recevez à votre clinique une femme de 44 ans pour une douleur thoracique gauche qui augmente à l'inspiration, apparue hier avec un essoufflement. Sa jambe gauche est enflée et douloureuse depuis une semaine. Elle n'a pas d'antécédent de thrombose ni de cancer et ne prend aucun médicament. Fréquence cardiaque : 104/min ; saturation : 95 % à l'air ambiant ; tension artérielle : 128/80 mm Hg. Le mollet gauche est œdématié et sensible. Aucun autre diagnostic ne vous semble plus probable qu'une embolie pulmonaire (EP).",
+      "questions": [
+        {
+          "id": "Q-029-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-05a"
+          ],
+          "enonce": "Laquelle des évaluations suivantes correspond à son score de Wells pour l'EP ? Choisissez-en UNE.",
+          "choix": [
+            "7,5 : EP probable",
+            "6 : EP probable",
+            "4,5 : EP probable",
+            "3 : EP peu probable",
+            "1,5 : EP peu probable"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Score de Wells : signes cliniques de TVP (3), fréquence cardiaque de plus de 100/min (1,5) et aucun diagnostic plus probable que l'EP (3), soit 7,5. Un score de 4,5 ou plus rend l'EP probable.",
+          "pourquoi_pas": {
+            "1": "Ce total omet la fréquence cardiaque de plus de 100/min (1,5).",
+            "2": "Ce total omet les signes cliniques de TVP (3).",
+            "3": "Ce total ne compte que l'absence de diagnostic plus probable ; les signes de TVP (3) et la fréquence cardiaque (1,5) s'y ajoutent.",
+            "4": "Ce total ne compte que la fréquence cardiaque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-T3",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-wells",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-05a"
+          ],
+          "enonce": "Laquelle des démarches suivantes est la plus appropriée pour confirmer le diagnostic ? Choisissez-en UNE.",
+          "choix": [
+            "Demander un angio-TDM pulmonaire (ou une scintigraphie V/Q)",
+            "Doser les D-dimères et demander l'imagerie s'ils sont élevés",
+            "Appliquer la règle PERC, puis doser les D-dimères au besoin",
+            "Demander une radiographie pulmonaire et réévaluer selon le résultat"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Quand l'EP est probable (score de Wells de 4,5 ou plus), on ne dose pas les D-dimères : on passe directement à l'imagerie. L'algorithme prévoit l'angio-TDM pulmonaire, ou la scintigraphie V/Q.",
+          "pourquoi_pas": {
+            "1": "Quand l'EP est probable, on ne dose pas les D-dimères : on passe directement à l'imagerie.",
+            "2": "La règle PERC ne s'applique pas quand l'EP est probable.",
+            "3": "Une radiographie ne confirme pas l'EP ; quand elle est probable, l'algorithme prévoit l'angio-TDM ou la scintigraphie V/Q."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-wells",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-F2",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-TEV-PERC",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-003",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-05b",
+            "KE-029-02"
+          ],
+          "enonce": "La patiente est stable. L'angio-TDM ne peut être fait que demain matin. Laquelle des conduites suivantes est la plus appropriée d'ici là ? Choisissez-en UNE.",
+          "choix": [
+            "Commencer une anticoagulation empirique dès maintenant",
+            "Attendre le résultat de l'imagerie avant d'anticoaguler",
+            "Doser les D-dimères pour décider s'il faut anticoaguler",
+            "Prescrire de l'acide acétylsalicylique jusqu'à l'imagerie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez le patient stable chez qui l'EP est probable, l'algorithme prévoit de commencer l'anticoagulation empirique le plus tôt possible et d'obtenir l'angio-TDM (ou la scintigraphie V/Q) dans les 24 heures.",
+          "pourquoi_pas": {
+            "1": "En attendant l'imagerie, on commence l'anticoagulation empirique quand l'EP est probable.",
+            "2": "Quand l'EP est probable, on ne dose pas les D-dimères : ils ne changent pas la conduite.",
+            "3": "L'algorithme prévoit une anticoagulation empirique, pas un antiplaquettaire."
+          },
+          "perle": "Une EP probable se traite avant d'être confirmée : l'anticoagulation n'attend pas l'imagerie.",
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-empirique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-F2",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-004",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-05a"
+          ],
+          "enonce": "Lesquels des éléments suivants, s'ils étaient présents chez elle, augmenteraient son score de Wells ? Choisissez-en TROIS.",
+          "choix": [
+            "Hémoptysie",
+            "Cancer actif",
+            "Antécédent de TVP ou d'EP",
+            "Âge de plus de 50 ans",
+            "Saturation de moins de 94 %",
+            "Prise d'œstrogènes",
+            "Tabagisme actif",
+            "Fièvre",
+            "Douleur reproduite à la palpation"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le score de Wells pour l'EP compte : signes cliniques de TVP (3), antécédent de TVP ou d'EP (1,5), immobilisation de plus de 3 jours ou chirurgie dans les 4 dernières semaines (1,5), fréquence cardiaque de plus de 100/min (1,5), hémoptysie (1), cancer (1) et aucun diagnostic plus probable que l'EP (3).",
+          "pourquoi_pas": {
+            "3": "Critère de la règle PERC, pas du score de Wells.",
+            "4": "Critère de la règle PERC, pas du score de Wells.",
+            "5": "Critère de la règle PERC, pas du score de Wells.",
+            "6": "Ne fait pas partie du score de Wells.",
+            "7": "Ne fait pas partie du score de Wells.",
+            "8": "Ne fait pas partie du score de Wells."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-T3",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     },
     {
-      "id": "Q-029-002",
-      "format": "qcm",
-      "objectifs": ["KE-029-05a"],
-      "enonce": "Un homme de 32 ans consulte en clinique pour une douleur thoracique pleurétique. Son score de Wells est inférieur à 4,5 (EP peu probable). Il n'a aucun critère PERC : moins de 50 ans, FC 82/min, SpO2 98 %, pas d'œdème d'une jambe, pas d'hémoptysie, ni chirurgie ni traumatisme récents, pas d'antécédent de TEV, pas d'œstrogènes. Quelle est la conduite pour l'EP ?",
-      "choix": [
-        "Aucun autre examen pour l'EP n'est nécessaire : la probabilité est de moins de 2 %.",
-        "Doser les D-dimères, toujours obligatoires avant d'écarter l'EP.",
-        "Demander un angio-TDM pulmonaire.",
-        "Commencer une anticoagulation empirique en attendant l'imagerie."
-      ],
-      "bonnes": [0],
-      "explication": "Quand l'EP est peu probable (Wells sous 4,5) et qu'aucun critère PERC n'est présent, la probabilité d'EP est de moins de 2 % : d'autres examens peuvent ne pas être nécessaires. La règle sert surtout en clinique externe, et seulement quand l'EP est peu probable.",
-      "pourquoi_pas": {
-        "1": "Avec un Wells sous 4,5 et aucun critère PERC, les D-dimères peuvent être évités.",
-        "2": "L'imagerie n'est pas indiquée quand la probabilité est de moins de 2 %.",
-        "3": "L'anticoagulation empirique vise les patients chez qui l'EP est probable."
-      },
-      "sources": [
-        {"extrait": "SRC-BC-TEV-PERC", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-T3", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-ddimeres-faux-positifs", "role": "complementaire"},
-        {"extrait": "SRC-BC-TEV-empirique", "role": "complementaire"}
-      ],
-      "statut": {"source_verifiee": {"date": "2026-12-14", "par": "Claude"}, "relue": null}
+      "id": "C-029-02",
+      "milieu": "bureau",
+      "vignette": "Vous recevez à votre clinique un homme de 32 ans pour une douleur thoracique droite qui augmente à l'inspiration depuis deux jours, apparue après une semaine de toux. Il n'a aucun antécédent et ne prend aucun médicament. Fréquence cardiaque : 82/min ; saturation : 98 % à l'air ambiant ; tension artérielle : 124/78 mm Hg ; température : 37,2 °C. L'examen des jambes est normal. Il n'a ni hémoptysie, ni chirurgie ou traumatisme récents, ni antécédent de thrombose. Une autre cause vous semble plus probable qu'une embolie pulmonaire (EP) : son score de Wells est de 0.",
+      "questions": [
+        {
+          "id": "Q-029-005",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-05a"
+          ],
+          "enonce": "Vous voulez appliquer la règle PERC (critères d'exclusion de l'EP). Lesquels des éléments suivants en font partie ? Choisissez-en QUATRE.",
+          "choix": [
+            "Âge de plus de 50 ans",
+            "Fréquence cardiaque de plus de 100/min",
+            "Saturation de moins de 94 % à l'air ambiant",
+            "Prise d'œstrogènes",
+            "Tabagisme actif",
+            "Fièvre",
+            "Douleur reproduite à la palpation",
+            "Sexe féminin",
+            "Cancer actif",
+            "Alitement de plus de 3 jours",
+            "Douleur qui augmente à l'inspiration",
+            "Fréquence respiratoire de plus de 20/min"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "a_choisir": 4,
+          "explication": "La règle PERC compte huit critères : âge de plus de 50 ans, fréquence cardiaque initiale de plus de 100/min, saturation initiale de moins de 94 % à l'air ambiant, œdème unilatéral d'une jambe, hémoptysie, chirurgie ou traumatisme dans les 4 dernières semaines, antécédent de TEV et prise d'œstrogènes.",
+          "pourquoi_pas": {
+            "4": "Ne fait pas partie de la règle PERC.",
+            "5": "Ne fait pas partie de la règle PERC.",
+            "6": "Ne fait pas partie de la règle PERC.",
+            "7": "Ne fait pas partie de la règle PERC.",
+            "8": "Le cancer compte dans le score de Wells, pas dans la règle PERC.",
+            "9": "L'immobilisation compte dans le score de Wells ; la règle PERC retient plutôt la chirurgie ou le traumatisme récents.",
+            "10": "Ne fait pas partie de la règle PERC.",
+            "11": "Ne fait pas partie de la règle PERC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-T3",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-PERC",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-05a"
+          ],
+          "enonce": "Aucun critère PERC n'est présent. Laquelle des conduites suivantes est la plus appropriée pour l'EP ? Choisissez-en UNE.",
+          "choix": [
+            "Ne pas poursuivre l'investigation de l'EP",
+            "Doser les D-dimères avant d'écarter le diagnostic d'EP",
+            "Demander un angio-TDM pulmonaire",
+            "Commencer une anticoagulation empirique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Quand l'EP est peu probable (score de Wells sous 4,5) et qu'aucun critère PERC n'est présent, la probabilité d'EP est de moins de 2 % : d'autres examens peuvent ne pas être nécessaires. La règle sert en clinique externe, et seulement quand l'EP est peu probable.",
+          "pourquoi_pas": {
+            "1": "Avec un score de Wells sous 4,5 et aucun critère PERC, la probabilité d'EP est de moins de 2 % : les D-dimères peuvent être évités.",
+            "2": "L'imagerie n'est pas indiquée quand la probabilité d'EP est de moins de 2 %.",
+            "3": "L'anticoagulation empirique vise les patients chez qui l'EP est probable."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-PERC",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-T3",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     },
     {
-      "id": "Q-029-003",
-      "format": "qcm",
-      "objectifs": ["KE-029-05a"],
-      "enonce": "Une femme de 70 ans hospitalisée depuis cinq jours pour une pneumonie a une nouvelle douleur thoracique et une dyspnée. Vous soupçonnez une embolie pulmonaire. Quelle est la démarche ?",
-      "choix": [
-        "Passer directement à l'imagerie : la stratification avec les D-dimères n'est pas validée chez les patients hospitalisés.",
-        "Doser les D-dimères : s'ils sont élevés, l'EP est confirmée.",
-        "Appliquer la règle PERC pour éviter l'imagerie.",
-        "Doser les D-dimères : s'ils sont normaux, l'EP est écartée, même chez une patiente hospitalisée."
-      ],
-      "bonnes": [0],
-      "explication": "Chez le patient hospitalisé, on passe directement à l'imagerie, car la stratification avec les D-dimères n'y est pas validée. Les D-dimères s'élèvent aussi avec une infection, un infarctus, une inflammation, une chirurgie ou un traumatisme, un cancer ou une grossesse : un résultat élevé ne confirme jamais une EP.",
-      "pourquoi_pas": {
-        "1": "Des D-dimères élevés ne confirment pas une EP ; la pneumonie suffit à les élever.",
-        "2": "La règle PERC sert en clinique externe, pas chez la patiente hospitalisée.",
-        "3": "La valeur des D-dimères n'est pas validée chez les patients hospitalisés."
-      },
-      "sources": [
-        {"extrait": "SRC-BC-TEV-hospitalises", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-ddimeres", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-ddimeres-faux-positifs", "role": "complementaire"}
-      ],
-      "statut": {"source_verifiee": {"date": "2026-12-14", "par": "Claude"}, "relue": null}
+      "id": "C-029-03",
+      "milieu": "hopital",
+      "vignette": "Une femme de 70 ans est hospitalisée depuis cinq jours dans votre unité pour une pneumonie traitée par antibiotiques. Ce matin, elle a une nouvelle douleur thoracique et un essoufflement plus marqué. Fréquence cardiaque : 98/min ; saturation : 93 % à l'air ambiant ; tension artérielle : 132/76 mm Hg. Vous soupçonnez une embolie pulmonaire (EP).",
+      "questions": [
+        {
+          "id": "Q-029-007",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-05a"
+          ],
+          "enonce": "Laquelle des démarches suivantes est la plus appropriée pour confirmer ou écarter l'EP ? Choisissez-en UNE.",
+          "choix": [
+            "Demander d'emblée un angio-TDM pulmonaire (ou une V/Q)",
+            "Doser les D-dimères et demander l'imagerie s'ils sont élevés",
+            "Doser les D-dimères et écarter l'EP s'ils sont normaux",
+            "Appliquer la règle PERC pour éviter l'imagerie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez le patient hospitalisé, on passe directement à l'imagerie, car la stratification du risque avec les D-dimères n'y est pas validée.",
+          "pourquoi_pas": {
+            "1": "La stratification avec les D-dimères n'est pas validée chez les patients hospitalisés : on passe directement à l'imagerie.",
+            "2": "Un résultat normal n'écarte pas l'EP chez une patiente hospitalisée : la stratification avec les D-dimères n'y est pas validée.",
+            "3": "La règle PERC sert en clinique externe, et seulement quand l'EP est peu probable."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-hospitalises",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-PERC",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-008",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-05a"
+          ],
+          "enonce": "Avant votre arrivée, un collègue a fait doser les D-dimères : ils sont élevés. Laquelle des interprétations suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "Ce résultat ne confirme pas l'EP : la pneumonie peut l'expliquer",
+            "Ce résultat confirme l'EP : l'imagerie devient inutile",
+            "Ce résultat indique une pneumonie compliquée d'un abcès",
+            "Ce résultat est plus fiable chez elle, car elle est hospitalisée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Des D-dimères élevés ne confirment pas une TVP ou une EP : ils s'élèvent aussi avec une infection, un infarctus, une inflammation, une chirurgie ou un traumatisme, un cancer et la grossesse. Un résultat négatif n'écarte l'EP que chez le patient dont la probabilité clinique est faible.",
+          "pourquoi_pas": {
+            "1": "Un résultat élevé ne confirme pas une EP ; la pneumonie suffit à élever les D-dimères.",
+            "2": "Les D-dimères ne désignent aucune cause en particulier.",
+            "3": "La stratification avec les D-dimères n'est pas validée chez les patients hospitalisés."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-ddimeres",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-ddimeres-faux-positifs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-hospitalises",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-009",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-05a"
+          ],
+          "enonce": "Lesquelles des affections suivantes peuvent, elles aussi, élever les D-dimères ? Choisissez-en TROIS.",
+          "choix": [
+            "Cancer",
+            "Grossesse",
+            "Chirurgie récente",
+            "Hypothyroïdie",
+            "Asthme bien maîtrisé",
+            "Migraine",
+            "Reflux gastro-œsophagien",
+            "Hypercholestérolémie",
+            "Glaucome"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Les D-dimères s'élèvent dans la TVP et l'EP aiguës, mais aussi avec une infection, un infarctus, une inflammation, une chirurgie ou un traumatisme, un cancer et la grossesse. Un résultat élevé ne confirme donc jamais une EP.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des causes d'élévation des D-dimères citées par le guide.",
+            "4": "Ne fait pas partie des causes d'élévation des D-dimères citées par le guide.",
+            "5": "Ne fait pas partie des causes d'élévation des D-dimères citées par le guide.",
+            "6": "Ne fait pas partie des causes d'élévation des D-dimères citées par le guide.",
+            "7": "Ne fait pas partie des causes d'élévation des D-dimères citées par le guide.",
+            "8": "Ne fait pas partie des causes d'élévation des D-dimères citées par le guide."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-ddimeres-faux-positifs",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     },
     {
-      "id": "Q-029-004",
-      "format": "menu",
-      "objectifs": ["KE-029-05a"],
-      "enonce": "Chez un patient vu en clinique pour une douleur thoracique, chez qui l'EP est peu probable selon le score de Wells, choisissez les 4 critères qui font partie de la règle PERC.",
-      "choix": [
-        "Âge de plus de 50 ans",
-        "Fréquence cardiaque initiale de plus de 100/min",
-        "Saturation initiale de moins de 94 % à l'air ambiant",
-        "Prise d'œstrogènes",
-        "Tabagisme",
-        "Fièvre",
-        "Douleur reproduite à la palpation",
-        "Sexe féminin"
-      ],
-      "bonnes": [0, 1, 2, 3],
-      "a_choisir": 4,
-      "explication": "La règle PERC compte huit critères : âge de plus de 50 ans, FC initiale de plus de 100/min, saturation initiale de moins de 94 % à l'air ambiant, œdème unilatéral d'une jambe, hémoptysie, chirurgie ou traumatisme dans les 4 dernières semaines, antécédent de TEV et prise d'œstrogènes. Si aucun n'est présent et que le score de Wells est sous 4,5, la probabilité d'EP est de moins de 2 %.",
-      "pourquoi_pas": {
-        "4": "Ne fait pas partie de la règle PERC.",
-        "5": "Ne fait pas partie de la règle PERC.",
-        "6": "Ne fait pas partie de la règle PERC.",
-        "7": "Ne fait pas partie de la règle PERC."
-      },
-      "sources": [
-        {"extrait": "SRC-BC-TEV-T3", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-PERC", "role": "complementaire"}
-      ],
-      "statut": {"source_verifiee": {"date": "2026-12-14", "par": "Claude"}, "relue": null}
-    },
-    {
-      "id": "Q-029-005",
-      "format": "qcm",
-      "objectifs": ["KE-029-02", "KE-029-05b"],
-      "enonce": "Un homme de 58 ans, opéré pour une prothèse de hanche il y a 10 jours et rentré chez lui, consulte pour une douleur thoracique et une dyspnée soudaines. PA 82/50 mm Hg, FC 124/min. Aucun autre diagnostic n'est plus probable que l'embolie pulmonaire. Que faire ?",
-      "choix": [
-        "Amorcer la réanimation (ACLS), demander une consultation urgente, commencer l'anticoagulation empirique immédiatement et obtenir un angio-TDM dès que possible.",
-        "Doser les D-dimères avant toute autre mesure.",
-        "Attendre la confirmation par angio-TDM avant d'anticoaguler.",
-        "Appliquer la règle PERC."
-      ],
-      "bonnes": [0],
-      "explication": "Score de Wells : chirurgie dans les 4 dernières semaines (1,5), FC de plus de 100 (1,5), aucun diagnostic plus probable (3), soit 6 : EP probable. La PA systolique sous 90 mm Hg avec une FC de plus de 100 est un exemple d'instabilité hémodynamique donné par le guide. Quand l'EP est probable et que le patient est instable sur le plan hémodynamique, l'algorithme prévoit d'amorcer l'ACLS et de demander une consultation urgente, d'intensifier les soins et d'obtenir un angio-TDM sans délai, et de commencer l'anticoagulation empirique immédiatement.",
-      "pourquoi_pas": {
-        "1": "Quand l'EP est probable, on ne dose pas les D-dimères.",
-        "2": "Une situation qui menace la vie se traite avant la confirmation du diagnostic.",
-        "3": "La règle PERC ne s'applique pas quand l'EP est probable."
-      },
-      "sources": [
-        {"extrait": "SRC-BC-TEV-F2", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-T3", "role": "principale"},
-        {"extrait": "SRC-BC-TEV-F4-instabilite", "role": "complementaire"},
-        {"extrait": "SRC-BC-TEV-wells", "role": "complementaire"},
-        {"extrait": "SRC-BC-TEV-PERC", "role": "complementaire"}
-      ],
-      "statut": {"source_verifiee": {"date": "2026-12-14", "par": "Claude"}, "relue": null}
+      "id": "C-029-04",
+      "milieu": "urgence",
+      "vignette": "Un homme de 58 ans est amené à l'urgence pour une douleur thoracique et un essoufflement apparus brusquement il y a une heure. Il a reçu une prothèse totale de la hanche il y a 10 jours et il est rentré chez lui il y a quatre jours. Tension artérielle : 82/50 mm Hg ; fréquence cardiaque : 124/min ; saturation : 89 % à l'air ambiant. Il est pâle et en sueur. Aucun autre diagnostic ne vous semble plus probable qu'une embolie pulmonaire (EP) : son score de Wells est de 6.",
+      "questions": [
+        {
+          "id": "Q-029-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Lequel des éléments suivants témoigne le mieux de son instabilité hémodynamique ? Choisissez-en UN.",
+          "choix": [
+            "Tension systolique sous 90 mm Hg et pouls de plus de 100/min",
+            "Saturation de moins de 90 % à l'air ambiant",
+            "Douleur thoracique et essoufflement apparus brusquement il y a une heure",
+            "Prothèse de la hanche posée il y a moins de 4 semaines"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le guide donne comme exemple d'instabilité hémodynamique une tension systolique de moins de 90 mm Hg avec une fréquence cardiaque de plus de 100/min. Elle change la conduite : réanimation, consultation urgente, anticoagulation immédiate et imagerie sans délai.",
+          "pourquoi_pas": {
+            "1": "L'hypoxémie traduit l'atteinte respiratoire ; l'instabilité hémodynamique se juge sur la tension et le pouls.",
+            "2": "Le mode d'apparition oriente le diagnostic, mais ne mesure pas l'état hémodynamique.",
+            "3": "La chirurgie récente compte dans le score de Wells, mais ne mesure pas l'état hémodynamique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-F4-instabilite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-011",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-02",
+            "KE-029-05b"
+          ],
+          "enonce": "Lesquelles des mesures suivantes sont indiquées maintenant ? Choisissez-en QUATRE.",
+          "choix": [
+            "Amorcer la réanimation (ACLS)",
+            "Demander une consultation urgente",
+            "Commencer l'anticoagulation sans délai",
+            "Obtenir un angio-TDM pulmonaire d'urgence",
+            "Doser les D-dimères",
+            "Appliquer la règle PERC",
+            "Prescrire de l'acide acétylsalicylique",
+            "Obtenir une scintigraphie V/Q dans les 24 heures",
+            "Attendre l'imagerie pour anticoaguler",
+            "Faire d'abord une échographie Doppler des jambes",
+            "Répéter les signes vitaux dans une heure",
+            "Administrer un diurétique intraveineux"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "a_choisir": 4,
+          "explication": "Quand l'EP est probable et que le patient est instable sur le plan hémodynamique, l'algorithme prévoit d'amorcer la réanimation (ACLS) et de demander une consultation urgente, d'intensifier les soins et d'obtenir un angio-TDM sans délai, et de commencer l'anticoagulation immédiatement.",
+          "pourquoi_pas": {
+            "4": "Quand l'EP est probable, on ne dose pas les D-dimères.",
+            "5": "La règle PERC ne s'applique pas quand l'EP est probable.",
+            "6": "L'algorithme prévoit une anticoagulation, pas un antiplaquettaire.",
+            "7": "Le délai de 24 heures vaut pour le patient stable ; chez le patient instable, l'imagerie se fait sans délai.",
+            "8": "Chez le patient instable, l'anticoagulation commence immédiatement, avant l'imagerie.",
+            "9": "Chez le patient instable, rien ne doit retarder la réanimation, l'anticoagulation et l'imagerie.",
+            "10": "L'instabilité hémodynamique demande une intervention immédiate.",
+            "11": "Un diurétique aggraverait l'hypotension ; l'algorithme prévoit la réanimation et l'anticoagulation."
+          },
+          "perle": "Une situation qui menace la vie se traite avant que le diagnostic soit confirmé.",
+          "sources": [
+            {
+              "extrait": "SRC-BC-TEV-F2",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TEV-empirique",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     }
   ]
 }

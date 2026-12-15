@@ -1798,55 +1798,76 @@ async function migraine(nav) {
   await ctx.close();
 }
 
-/* Examen CMFC (prototype caché) : défi du jour (10 questions, les mêmes pour tous, deux par sujet, choix mêlés, correction à chaque
-   question, points partiels aux menus), révision espacée (1, 3, 7, 14, 30 jours ; 10 nouvelles par jour ; sujet facultatif). */
+/* Examen CMFC (prototype caché) : questions en cas cliniques (vignette, puis 2 à 5 questions), pointage du CMFC (1 point par bonne
+   réponse choisie). Défi du jour (cas entiers de sujets différents, 10 questions, les mêmes pour tous, choix mêlés, correction à
+   chaque question), révision espacée (1, 3, 7, 14, 30 jours ; 10 nouvelles par jour, cas par cas ; sujet facultatif ; une question
+   manquée revient seule, avec sa vignette et ce que les questions précédentes du cas ont appris). */
 async function cmfc(nav) {
-  const B = JSON.parse(lire("cmfc/banque.json")), Q = new Map(B.questions.map(q => [q.id, q]));
+  const B = JSON.parse(lire("cmfc/banque.json")), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
   const JOUR = "2026-12-15T15:00:00Z", DEMAIN = "2026-12-16T15:00:00Z";
+  const maxDe = q => q.format === "menu" ? q.a_choisir : 1, nbCas = Object.keys(B.cas).length;
+  const infosAvant = q => { const c = B.cas[q.cas]; return c.questions.slice(0, c.questions.indexOf(q.id)).map(id => Q.get(id).info).filter(Boolean); };
+  // Le cas affiché au-dessus de la question : vignette, milieu, rang dans le cas, et ce que les questions précédentes ont appris.
+  const casAffiche = async (p, q) => { const v = await p.evaluate(() => ({ cas: document.querySelector("#cm-cas").dataset.cas, tete: document.querySelector("#cm-cas-tete").textContent,
+      vignette: document.querySelector("#cm-vignette").textContent, suiteCachee: document.querySelector("#cm-cas-suite").hidden,
+      suite: [...document.querySelectorAll("#cm-cas-suite-liste li")].map(li => li.textContent) }));
+    const c = B.cas[q.cas], attendues = infosAvant(q);
+    return v.cas === q.cas && v.vignette === c.vignette && v.tete.includes(B.milieux[c.milieu].nom) && v.tete.includes(`question ${c.questions.indexOf(q.id) + 1} sur ${c.questions.length}`)
+      && v.suite.join("|") === attendues.join("|") && v.suiteCachee === !attendues.length; };
+
   const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: JOUR });
   const a = await p.evaluate(() => ({ cartes: document.querySelectorAll("#cm-accueil .cp-mode").length, sujets: [...document.querySelectorAll("#cm-sujets h3")].map(h => h.textContent),
     avis: document.querySelector("#cm-avis").textContent, defi: document.querySelector("#cm-defi-etat").textContent, revision: document.querySelector("#cm-revision-etat").textContent,
     robots: document.querySelector('meta[name="robots"]').content }));
-  verifier("CMFC, accueil : défi du jour et révision ; les sujets de la banque ; avis « prototype » avec le nombre de questions ; page non indexée",
-    a.cartes === 2 && a.sujets.join() === B.sujets.map(s => s.titre).join() && a.avis.includes(`${B.questions.length} questions`) && a.avis.includes("non relue")
+  verifier("CMFC, accueil : défi du jour et révision ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
+    a.cartes === 2 && a.sujets.join() === B.sujets.map(s => s.titre).join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
     && a.defi === "Nouveau défi aujourd'hui" && a.revision === "10 nouvelles" && a.robots === "noindex, nofollow" && !erreurs.length, { ...a, erreurs });
 
-  // Défi : 10 questions, deux par sujet ; bonne réponse aux questions paires, mauvaise aux impaires ; menus : une bonne et le reste faux.
+  // Défi : bonne réponse aux QCM pairs, mauvaise aux impairs ; menus : une seule bonne réponse choisie (1 point sur 2 à 5).
   await p.click("#cm-defi-go"); await p.waitForTimeout(150);
-  const vues = [], attendu = []; let mele = false, corrOk = true;
+  const vues = [], attendu = [], maxi = []; let mele = false, corrOk = true, casOk = true;
   for (let i = 0; i < 10; i++) {
     const id = await p.getAttribute("#cm-partie", "data-question"), q = Q.get(id);
     const ordre = await p.$$eval("#cm-choix .cm-option", bs => bs.map(b => Number(b.dataset.k)));
     if (q.format === "qcm" && ordre[0] !== q.bonnes[0]) mele = true;
-    vues.push(id);
+    if (!(await casAffiche(p, q))) { casOk = false; console.error("  cas affiché :", id); }
+    vues.push(id); maxi.push(maxDe(q));
     if (q.format === "qcm") { const k = i % 2 === 0 ? q.bonnes[0] : q.choix.findIndex((_, j) => !q.bonnes.includes(j)); attendu.push(i % 2 === 0 ? 1 : 0);
       await p.click(`#cm-choix .cm-option[data-k="${k}"]`); }
     else { const faux = q.choix.map((_, j) => j).filter(j => !q.bonnes.includes(j)).slice(0, q.a_choisir - 1);
-      const pris = [...q.bonnes.slice(0, q.a_choisir - faux.length), ...faux];
-      for (const k of pris) await p.click(`#cm-choix .cm-option[data-k="${k}"]`);
-      attendu.push((q.a_choisir - faux.length) / q.a_choisir); await p.click("#cm-valider"); }
+      const consigne0 = await p.textContent("#cm-consigne");
+      for (const k of [q.bonnes[0], ...faux]) await p.click(`#cm-choix .cm-option[data-k="${k}"]`);
+      const consigne = await p.textContent("#cm-consigne");
+      if (consigne0 !== `Vos choix0 / ${q.a_choisir}` || consigne !== `Vos choix${q.a_choisir} / ${q.a_choisir}`) { corrOk = false; console.error("  consigne :", id, consigne0, consigne); }
+      attendu.push(1); await p.click("#cm-valider"); }
     await p.waitForTimeout(80);
     const c = await p.evaluate(() => ({ verdict: document.querySelector("#cm-verdict").textContent, corps: document.querySelector("#cm-corr-corps").textContent,
       bonnes: document.querySelectorAll("#cm-choix .cm-bonne, #cm-choix .cm-oubliee").length, statut: document.querySelector("#cm-statut-q").textContent }));
     const obj = B.objectifs[q.objectifs[0]], src = B.sources[B.extraits[q.sources[0].extrait].source];
     if (!(c.corps.includes(q.explication) && c.corps.includes(obj.element) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin : pas encore")
-      && c.bonnes === q.bonnes.length && c.statut === "Non relue" && (q.format === "menu" ? c.verdict.startsWith(`${Math.round(attendu[i] * q.a_choisir)} sur ${q.a_choisir}`) : c.verdict === (attendu[i] ? "Bonne réponse." : "Pas tout à fait."))))
+      && c.bonnes === q.bonnes.length && c.statut === "Non relue" && (q.format === "menu" ? c.verdict === `1 point sur ${q.a_choisir}.` : c.verdict === (attendu[i] ? "Bonne réponse." : "Pas tout à fait."))))
       { corrOk = false; console.error("  correction :", id, c.verdict); }
     await p.click("#cm-suivante"); await p.waitForTimeout(80);
   }
-  const parSujet = vues.reduce((t, id) => (t[Q.get(id).sujet] = (t[Q.get(id).sujet] || 0) + 1, t), {});
-  verifier("CMFC, défi : 10 questions différentes, deux par sujet, choix mêlés (la bonne réponse n'est pas toujours la première)",
-    new Set(vues).size === 10 && Object.values(parSujet).every(n => n === 2) && Object.keys(parSujet).length === 5 && mele, { vues, parSujet, mele });
-  verifier("CMFC, défi : correction à chaque question (verdict, bonne réponse, explication, élément clé du CMFC, source, « non relue »)", corrOk);
+  // Cas entiers, dans leur ordre, de sujets tous différents.
+  const groupes = []; for (const id of vues) { const c = Q.get(id).cas; if (!groupes.length || groupes[groupes.length - 1].c !== c) groupes.push({ c, ids: [] }); groupes[groupes.length - 1].ids.push(id); }
+  const sujetsDefi = groupes.map(g => B.cas[g.c].sujet);
+  verifier("CMFC, défi : 10 questions en cas entiers (dans l'ordre du cas), de sujets tous différents ; choix mêlés",
+    new Set(vues).size === 10 && groupes.every(g => g.ids.join() === B.cas[g.c].questions.join()) && new Set(sujetsDefi).size === groupes.length && groupes.length >= 2 && mele,
+    { groupes, mele });
+  verifier("CMFC, défi : au-dessus de chaque question, la vignette du cas (milieu, rang de la question) et ce que les questions précédentes du cas ont appris", casOk);
+  verifier("CMFC, défi : correction à chaque question (verdict en points aux menus, bonne réponse, explication, élément clé du CMFC, source, « non relue ») ; compte des choix", corrOk);
   const fin = await p.evaluate(() => ({ titre: document.querySelector("#cm-fin-titre").textContent, score: document.querySelector("#cm-fin-score").textContent,
-    cases: document.querySelectorAll("#cm-fin-cases .cp-case").length, liste: document.querySelectorAll("#cm-fin-liste li").length }));
-  const total = attendu.reduce((x, y) => x + y, 0), totalTexte = (Math.round(total * 100) / 100).toLocaleString("fr-CA", { maximumFractionDigits: 2 });
-  verifier("CMFC, défi : fin avec le score (points partiels aux menus), une case et une ligne par question", fin.titre === "Défi du jour terminé" && fin.score === `${totalTexte} / 10`
-    && fin.cases === 10 && fin.liste === 10, { ...fin, attendu: totalTexte });
+    cases: document.querySelectorAll("#cm-fin-cases .cp-case").length, partielles: document.querySelectorAll("#cm-fin-cases .cp-case-partiel").length,
+    questions: document.querySelectorAll("#cm-fin-liste li.cm-f-q").length, cas: document.querySelectorAll("#cm-fin-liste li.cm-f-cas").length }));
+  const total = attendu.reduce((x, y) => x + y, 0), totalMax = maxi.reduce((x, y) => x + y, 0), menus = vues.filter(id => Q.get(id).format === "menu").length;
+  const scoreTexte = `${total} / ${totalMax} points · ${Math.round(total / totalMax * 100)} %`;
+  verifier("CMFC, défi : fin avec le score en points du CMFC (un menu de trois vaut 3 points) et en pourcentage ; une case par question ; la liste par cas",
+    fin.titre === "Défi du jour terminé" && fin.score === scoreTexte && fin.cases === 10 && fin.partielles === menus && fin.questions === 10 && fin.cas === groupes.length, { ...fin, attendu: scoreTexte });
 
-  // Calendrier : réussie (nouvelle) dans 3 jours, boîte 1 ; manquée ou réussie en partie demain, boîte 0.
-  const m = await p.evaluate(() => JSON.parse(localStorage.getItem("morand-cmfc-v1")));
-  const calOk = vues.every((id, i) => { const r = m.rep[id]; return attendu[i] === 1 ? r.boite === 1 && r.due === "2026-12-18" : r.boite === 0 && r.due === "2026-12-16"; });
+  // Calendrier : réussie (tous les points) dans 3 jours, boîte 1 ; manquée ou réussie en partie demain, boîte 0.
+  const m = await p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE);
+  const calOk = vues.every((id, i) => { const r = m.rep[id]; return attendu[i] === maxi[i] ? r.boite === 1 && r.due === "2026-12-18" : r.boite === 0 && r.due === "2026-12-16"; });
   verifier("CMFC, révision espacée : réussie, la question revient dans 3 jours ; manquée ou en partie, le lendemain", calOk, Object.fromEntries(vues.map(id => [id, m.rep[id]])));
 
   // Même jour, autre appareil : le même défi, dans le même ordre, avec les choix dans le même ordre.
@@ -1864,33 +1885,54 @@ async function cmfc(nav) {
     serie: document.querySelector("#cm-defi-serie").textContent, vues: [...document.querySelectorAll(".cm-sujet-etat")].map(e => e.textContent) }));
   await p.click("#cm-defi-go"); await p.waitForTimeout(80);
   const revoir = await p.evaluate(() => !document.querySelector("#cm-fin").hidden && document.querySelector("#cm-partie").hidden);
-  verifier("CMFC, défi fait : score et série à l'accueil, « Voir » montre le résultat sans rejouer ; chaque sujet compte ses questions vues",
-    ac.etat === `Fait aujourd'hui : ${totalTexte} / 10` && ac.bouton === "Voir" && ac.serie.includes("1 jour") && revoir && ac.vues.every(v => v.startsWith("2 / ")), ac);
+  const vuesParSujet = B.sujets.map(s => vues.filter(id => Q.get(id).sujet === s.id).length);
+  verifier("CMFC, défi fait : score en points et série à l'accueil, « Voir » montre le résultat sans rejouer ; chaque sujet compte ses questions vues",
+    ac.etat === `Fait aujourd'hui : ${total} / ${totalMax} points` && ac.bouton === "Voir" && ac.serie.includes("1 jour") && revoir
+    && ac.vues.every((v, i) => v.startsWith(`${vuesParSujet[i]} / `)), { ...ac, vuesParSujet });
 
-  // Révision, sujet Méningite : seulement ce sujet, au plus 10 nouvelles (les questions du défi ne sont pas encore dues).
+  // Révision, sujet Méningite : seulement ce sujet, 10 nouvelles, cas par cas dans l'ordre (les questions du défi ne sont pas encore dues).
   await p.click("#cm-fin-accueil"); await p.click("#cm-revision-go"); await p.selectOption("#cm-sujet", "068"); await p.waitForTimeout(50);
-  const compte = await p.textContent("#cm-reglage-compte"), nMen = B.questions.filter(q => q.sujet === "068").length;
+  const compte = await p.textContent("#cm-reglage-compte"), nMen = B.questions.filter(q => q.sujet === "068" && !vues.includes(q.id)).length, attenduRev = Math.min(10, nMen);
   await p.click("#cm-commencer"); await p.waitForTimeout(80);
-  const sujetsRev = new Set(); let n = 0;
-  while (!(await p.isHidden("#cm-partie")) && n < 20) {
-    const q = Q.get(await p.getAttribute("#cm-partie", "data-question")); sujetsRev.add(q.sujet); n++;
+  const sujetsRev = new Set(), rev = []; let n = 0, casRevOk = true;
+  while (!(await p.isHidden("#cm-partie")) && n < 30) {
+    const q = Q.get(await p.getAttribute("#cm-partie", "data-question")); sujetsRev.add(q.sujet); n++; rev.push(q.id);
+    if (!(await casAffiche(p, q))) casRevOk = false;
     if (q.format === "qcm") await p.click(`#cm-choix .cm-option[data-k="${q.bonnes[0]}"]`);
     else { for (const k of q.bonnes) await p.click(`#cm-choix .cm-option[data-k="${k}"]`); await p.click("#cm-valider"); }
     await p.waitForTimeout(50); await p.click("#cm-suivante"); await p.waitForTimeout(50);
   }
   const finRev = await p.textContent("#cm-fin-titre");
-  verifier("CMFC, révision par sujet : seulement les questions du sujet choisi, nouvelles seulement (les questions du défi reviennent plus tard)",
-    compte === `Aujourd'hui : 0 à revoir, ${nMen - 2} nouvelles` && n === nMen - 2 && sujetsRev.size === 1 && sujetsRev.has("068") && finRev === "Révision terminée", { compte, n, sujets: [...sujetsRev], finRev });
-  const apres = await p.evaluate(() => localStorage.getItem("morand-cmfc-v1"));
+  const parCas = rev.reduce((t, id) => { const c = Q.get(id).cas; if (!t.length || t[t.length - 1].c !== c) t.push({ c, ids: [] }); t[t.length - 1].ids.push(id); return t; }, []);
+  const enOrdre = parCas.every(g => { const l = B.cas[g.c].questions.filter(id => !vues.includes(id)); return g.ids.join() === l.slice(0, g.ids.length).join(); })
+    && new Set(parCas.map(g => g.c)).size === parCas.length;
+  verifier("CMFC, révision par sujet : seulement le sujet choisi, 10 nouvelles par cas entiers et dans l'ordre du cas, chacune sous sa vignette",
+    compte === `Aujourd'hui : 0 à revoir, ${attenduRev} nouvelles` && n === attenduRev && sujetsRev.size === 1 && sujetsRev.has("068") && enOrdre && casRevOk && finRev === "Révision terminée",
+    { compte, n, sujets: [...sujetsRev], parCas, casRevOk, finRev });
+  const apres = await p.evaluate(c => localStorage.getItem(c), CLE);
   await ctx.close();
 
   // Le lendemain : les questions manquées au défi sont dues ; la limite de 10 nouvelles repart ; nouveau défi.
-  const lend = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: DEMAIN, stockage: { "morand-cmfc-v1": apres } });
-  const manquees = attendu.filter(x => x < 1).length;
+  // Une question manquée revient seule, sous la vignette de son cas, avec ce que les questions précédentes du cas avaient appris.
+  const lend = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: DEMAIN, stockage: { [CLE]: apres } });
+  const manquees = vues.filter((_, i) => attendu[i] < maxi[i]);
   const l = await lend.p.evaluate(() => ({ rev: document.querySelector("#cm-revision-etat").textContent, defi: document.querySelector("#cm-defi-etat").textContent,
     serie: document.querySelector("#cm-defi-serie").textContent, garder: document.querySelector("#cm-defi-serie").classList.contains("cp-serie-a-garder") }));
   verifier("CMFC, le lendemain : les questions manquées sont à revoir, 10 nouvelles, nouveau défi ; la série attend le défi du jour",
-    l.rev === `${manquees} à revoir · 10 nouvelles` && l.defi === "Nouveau défi aujourd'hui" && l.serie.includes("1 jour") && l.garder && !lend.erreurs.length, { ...l, manquees, erreurs: lend.erreurs });
+    l.rev === `${manquees.length} à revoir · 10 nouvelles` && l.defi === "Nouveau défi aujourd'hui" && l.serie.includes("1 jour") && l.garder && !lend.erreurs.length,
+    { ...l, manquees: manquees.length, erreurs: lend.erreurs });
+  await lend.p.click("#cm-revision-go"); await lend.p.click("#cm-commencer"); await lend.p.waitForTimeout(80);
+  const dues = []; let duesOk = true;
+  for (let i = 0; i < manquees.length; i++) {
+    const q = Q.get(await lend.p.getAttribute("#cm-partie", "data-question")); dues.push(q.id);
+    if (!(await casAffiche(lend.p, q))) duesOk = false;
+    if (q.format === "qcm") await lend.p.click(`#cm-choix .cm-option[data-k="${q.bonnes[0]}"]`);
+    else { for (const k of q.bonnes) await lend.p.click(`#cm-choix .cm-option[data-k="${k}"]`); await lend.p.click("#cm-valider"); }
+    await lend.p.waitForTimeout(50); await lend.p.click("#cm-suivante"); await lend.p.waitForTimeout(50);
+  }
+  const avecSuite = manquees.filter(id => infosAvant(Q.get(id)).length).length;
+  verifier("CMFC, révision du lendemain : d'abord les questions manquées, une à une, sous leur vignette, avec la suite du cas déjà apprise",
+    dues.slice().sort().join() === manquees.slice().sort().join() && duesOk && !lend.erreurs.length, { dues, manquees, avecSuite, erreurs: lend.erreurs });
   await lend.ctx.close();
 }
 
