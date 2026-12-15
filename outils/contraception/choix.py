@@ -155,6 +155,7 @@ def page():
 <link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<script src="/morand/info.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#profil">Aller aux caractéristiques de la patiente</a>
@@ -165,9 +166,7 @@ def page():
 <div class="intro">
 <p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
 <h1>Choisir une <em>contraception</em></h1>
-<p class="chapeau">Cochez les préférences et les antécédents de la patiente : le classement des méthodes se refait à chaque case,
-selon les critères d'admissibilité médicale et les monographies canadiennes (tableau 2026, méthode du tableau d'Eric Teboul M.D.).
-Puis, s'il y a lieu, la pilule combinée précise et son schéma. Statut RAMQ indiqué pour chaque méthode.</p>
+<div class="chapeau"><span>Cochez les préférences et les antécédents de la patiente : le classement se refait à chaque case.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Selon les critères d'admissibilité médicale et les monographies canadiennes (tableau 2026, méthode du tableau d'Eric Teboul M.D.). Puis, s'il y a lieu, la pilule combinée précise et son schéma. Statut RAMQ indiqué pour chaque méthode.</p><p>Aucune case n'est obligatoire : sans case cochée, les méthodes sont classées selon leur efficacité. {n} caractéristiques en {ng} sections, et les méthodes déjà essayées au besoin.</p></div></details></div>
 <p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
 <p class="liens-haut"><a href="/contraception/">Tableau 2026</a><a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a></p>
 </div>
@@ -177,12 +176,9 @@ Puis, s'il y a lieu, la pilule combinée précise et son schéma. Statut RAMQ in
 <h2 id="titre-profil">La patiente</h2>
 <button type="reset" class="effacer">Tout décocher</button>
 </div>
-<p class="consigne">Aucune case n'est obligatoire : sans case cochée, les méthodes sont classées selon leur efficacité. Cochez ce qui
-s'applique ({n} caractéristiques en {ng} sections), et les méthodes déjà essayées au besoin.</p>
 {formulaire()}
 <fieldset class="grp essais" id="essais"><legend><span class="no">{ROMAINS[ng]}.</span><span class="t">Méthodes déjà essayées</span><span class="nb">facultatif</span></legend>
-<p class="aide">Pour chaque méthode déjà essayée : la méthode, l'expérience et, s'il y a lieu, les effets indésirables.
-Le classement en tient compte (voir la méthode au bas de la page).</p>
+<p class="aide">Méthode, expérience et effets indésirables de chaque essai : le classement en tient compte.</p>
 <div id="liste-essais"></div>
 <button type="button" id="ajouter-essai" class="ajouter">+ Ajouter une méthode essayée</button>
 </fieldset>
@@ -201,7 +197,10 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
 <footer class="pied">
 <details class="methode">
-<summary><h2>Méthode</h2></summary>
+<summary><h2>Méthode et limites</h2></summary>
+<p>Le choix revient à la patiente : partir de ce qui compte pour elle (efficacité, règles, hormones, fréquence, retour de la
+fertilité). Les méthodes de longue durée (DIU, implant) sont les plus efficaces et conviennent aussi aux adolescentes et aux nullipares.
+La contraception d'urgence, les méthodes barrières et la stérilisation ne sont pas couvertes.</p>
 <p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
 ou +3 pour un bénéfice recherché avec une indication canadienne (p. ex. DIU au lévonorgestrel 52 mg et règles abondantes); <b>O</b> +1;
 case vide 0; <b>X</b> −2, ou −1 pour une catégorie 2 des critères d'admissibilité médicale (avantages généralement supérieurs aux
@@ -233,10 +232,6 @@ Curtis KM, Tepper NK, et al. U.S. Medical Eligibility Criteria for Contraceptive
 Black A, Guilbert E, Costescu D, et al. Canadian Contraception Consensus. J Obstet Gynaecol Can 2015-2017 · Trussell J.
 Contraceptive failure in the United States. Contraception 2011;83(5):397-404 · Autres références : voir le tableau.</p>
 </details>
-<p>Le choix revient à la patiente : partir de ce qui compte pour elle (efficacité, règles, hormones, fréquence, retour de la
-fertilité). Les méthodes de longue durée (DIU, implant) sont les plus efficaces et conviennent aussi aux adolescentes et aux nullipares.
-La contraception d'urgence, les méthodes barrières et la stérilisation ne sont pas couvertes. Les cases cochées ne sont ni conservées ni
-transmises.</p>
 <p class="liens"><a href="/contraception/">Tableau 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a> ·
 <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;

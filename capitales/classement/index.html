@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Classement | Géographie | Morand</title>
+<meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/crds/crds.css">
+<link rel="stylesheet" href="/locomoteur/locomoteur.css">
+<link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
+<link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/compte/compte.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/compte/compte.js" defer></script>
+<script src="/capitales/classement/classement.js" defer></script>
+</head>
+<body class="cp-corps">
+<header class="cr-tete">
+  <a class="cr-marque" href="/">Morand</a>
+  <nav class="cr-onglets" aria-label="Outils Morand">
+    <a href="/wealth/">Wealth</a>
+    <a href="/guides/">Guide</a>
+    <a href="/map/">Map</a>
+    <a href="/crds/">CRDS</a>
+    <a href="/codes/">Codes</a>
+    <a href="/locomoteur/">MSK</a>
+  </nav>
+</header>
+<main class="ml-page cp-page mc-page">
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/capitales/">Géographie</a><span aria-hidden="true">›</span><span>Classement</span></nav>
+
+  <section class="mc-carte" aria-labelledby="mc-titre">
+    <p class="mc-tag">Géographie</p>
+    <h1 class="mc-titre" id="mc-titre">Classement</h1>
+    <div class="mc-barre mc-barre-classement" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
+    <p class="mc-message" id="mc-ferme" hidden>Le classement n'est pas encore ouvert. Tous les jeux marchent sans compte.</p>
+
+    <div class="mc-choix" id="mc-choix">
+      <fieldset class="cp-segment" id="mc-type">
+        <legend>Épreuve</legend>
+        <label><input type="radio" name="mc-type" value="jour"><span>Du jour</span></label>
+        <label><input type="radio" name="mc-type" value="chrono" checked><span>Contre-la-montre</span></label>
+        <label><input type="radio" name="mc-type" value="serie"><span>Série</span></label>
+        <label><input type="radio" name="mc-type" value="duel"><span>Duels</span></label>
+      </fieldset>
+      <label class="cache" for="mc-quiz">Quiz</label>
+      <select id="mc-quiz"></select>
+      <fieldset class="cp-segment" id="mc-duree">
+        <legend>Durée</legend>
+        <label><input type="radio" name="mc-duree" value="120" checked><span>2 min</span></label>
+        <label><input type="radio" name="mc-duree" value="300"><span>5 min</span></label>
+        <label><input type="radio" name="mc-duree" value="600"><span>10 min</span></label>
+      </fieldset>
+      <fieldset class="cp-segment" id="mc-jour" hidden>
+        <legend>Jour</legend>
+        <label><input type="radio" name="mc-jour" value="0" checked><span>Aujourd'hui</span></label>
+        <label><input type="radio" name="mc-jour" value="1"><span>Hier</span></label>
+      </fieldset>
+    </div>
+
+    <h2 class="mc-epreuve" id="mc-epreuve" aria-live="polite"></h2>
+    <p class="mc-regle" id="mc-regle"></p>
+    <p class="mc-message" id="mc-message" role="status" hidden></p>
+    <ol class="mc-tableau" id="mc-tableau" aria-labelledby="mc-epreuve"></ol>
+    <p class="mc-vous" id="mc-vous" hidden></p>
+    <p class="mc-petit-texte">Tous les pays seulement · 50 premiers · <a href="/capitales/compte/">Mon compte</a> · <a href="/confidentialite/#capitales">Confidentialité</a></p>
+  </section>
+
+  <dialog class="mc-profil" id="mc-profil-dlg" aria-labelledby="mc-profil-nom">
+    <div class="mc-profil-corps">
+      <button type="button" class="mc-profil-fermer" id="mc-profil-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="mc-profil-tete">
+        <span id="mc-profil-av"></span>
+        <p class="mc-tag">Duels</p>
+        <h2 class="mc-profil-nom" id="mc-profil-nom"></h2>
+      </div>
+      <div class="mc-bilan" id="mc-profil-bilan"></div>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>

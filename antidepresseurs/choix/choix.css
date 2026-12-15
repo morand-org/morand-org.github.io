@@ -5,7 +5,7 @@
 @font-face { font-family: "Newsreader"; src: url("/morand/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
   --papier: #fdfcf8; --carte: #ffffff; --beige: #f6edd5; --encre: #17160f; --encre-2: #55524a; --discret: #6f6b61; --filet: #e2dccd;
-  --or: #d9be7c; --or-texte: #8a6b2a; --alerte: #a2401f; --alerte-fond: #f8ebe4; --ok: #3f6b3a; --ok-fond: #eaf2e6; --jaune: #7a6100; --jaune-fond: #fbf3d4;
+  --or: #d9be7c; --or-texte: #7f6125; --alerte: #a2401f; --alerte-fond: #f8ebe4; --ok: #3f6b3a; --ok-fond: #eaf2e6; --jaune: #7a6100; --jaune-fond: #fbf3d4;
   --serif: "Newsreader", ui-serif, "New York", Georgia, serif; --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --largeur: 1400px; --ombre: 0 10px 28px -20px rgba(60, 45, 20, .35);
   color-scheme: light;
@@ -85,7 +85,7 @@ a { color: inherit; }
 .crit .prec { display: block; margin-top: 3px; font-style: italic; }
 .crit .prec[hidden] { display: none; }
 /* « i » : ouvre le mémo de la caractéristique sans la cocher. */
-.info-i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; padding: 0; vertical-align: 1px; border: 1px solid var(--or);
+.info-i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; box-sizing: border-box; padding: .26em .12em 0 0; vertical-align: 1px; border: 1px solid var(--or);
   border-radius: 50%; background: none; color: var(--or-texte); font: italic 600 11px/1 var(--serif); cursor: pointer; }
 .info-i:hover, .info-i[aria-expanded="true"] { background: var(--or); color: var(--encre); }
 @media (pointer: coarse) { .info-i { width: 22px; height: 22px; font-size: 12px; } }
@@ -264,11 +264,28 @@ details p b { color: var(--encre); }
 }
 
 /* ---------------------------------------------------------------- impression : le profil retenu et le classement */
+/* « i » repliables (<details class="info">, morand/info.js) : chapeau et aide. La bulle s'ouvre sous la ligne, dans la largeur
+   du bloc qui la contient. (À ne pas confondre avec p.info des fiches de résultats.) */
+.chapeau, .aide-sexe { position: relative; }
+details.info { display: inline-block; margin: 0; font-size: inherit; vertical-align: 1px; }
+details.info > summary { list-style: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--or); border-radius: 50%;
+  box-sizing: border-box; padding: .21em .12em 0 0; color: var(--or-texte); font: italic 600 12px/1 var(--serif); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) { details.info > summary { width: 26px; height: 26px; font-size: 13px; } }
+details.info > summary::-webkit-details-marker { display: none; }
+details.info > summary::marker { content: ""; }
+details.info > summary:hover, details.info[open] > summary { background: var(--or); color: #17160f; }
+details.info > summary:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+details.info > div { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 8px); max-width: 640px; padding: 12px 14px; border: 1px solid var(--or);
+  border-radius: 12px; background: var(--carte); box-shadow: 0 16px 32px -14px rgba(0, 0, 0, .3); font: 400 .9rem/1.5 var(--sans); color: var(--encre-2); }
+details.info > div p { margin: 0; }
+details.info > div p + p { margin-top: 8px; }
+details.info > div a { color: var(--or-texte); }
+
 @media print {
   @page { size: letter; margin: 12mm; }
   :root { --papier: #fff; --carte: #fff; --encre: #000; color-scheme: light; }
   body { font-size: 11px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .tete, .liens-haut, .profil, .voir, .modifier, .complet, .pied h2, .pied details.methode, .pied p:not(.avis), .saut { display: none !important; }
+  .tete, .liens-haut, .profil, .voir, .modifier, .complet, .pied h2, .pied details.methode, .pied p:not(.avis), .saut, details.info { display: none !important; }
   .raisons details.r > summary .pt::after { content: none; }
   .outil { display: block; padding: 0; }
   .resultats { position: static; max-height: none; overflow: visible; }

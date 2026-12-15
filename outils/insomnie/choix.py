@@ -149,6 +149,7 @@ def page():
 <link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<script src="/morand/info.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#profil">Aller aux caractéristiques du patient</a>
@@ -159,8 +160,7 @@ def page():
 <div class="intro">
 <p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
 <h1>Traiter l'<em>insomnie</em></h1>
-<p class="chapeau">Adulte. Cochez le type d'insomnie, puis ce qui décrit le patient : le classement des médicaments se refait à chaque
-case, selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Teboul M.D. Statut RAMQ indiqué pour chaque molécule.</p>
+<div class="chapeau"><span>Adulte. Cochez le type d'insomnie, puis ce qui décrit le patient.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Seuls les médicaments favorables à chaque type coché (section I) entrent dans le top 5. Le classement se refait à chaque case, selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Teboul M.D. Statut RAMQ indiqué pour chaque molécule. {n} caractéristiques en {ng} sections, et les essais antérieurs au besoin.</p></div></details></div>
 <p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
 <p class="liens-haut"><a href="/insomnie/">Tableau 2026</a><a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a></p>
 </div>
@@ -170,12 +170,9 @@ case, selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric
 <h2 id="titre-profil">Le patient</h2>
 <button type="reset" class="effacer">Tout décocher</button>
 </div>
-<p class="consigne">Cochez d'abord le type d'insomnie (section I) : seuls les médicaments favorables à chaque type coché entrent
-dans le top 5. Puis tout ce qui s'applique : {n} caractéristiques en {ng} sections, et les essais antérieurs au besoin.</p>
 {formulaire()}
 <fieldset class="grp essais" id="essais"><legend><span class="no">{ROMAINS[ng]}.</span><span class="t">Essais antérieurs</span><span class="nb">facultatif</span></legend>
-<p class="aide">Pour chaque médicament déjà essayé : la molécule, l'issue et, s'il y a lieu, les effets indésirables.
-Le classement en tient compte (voir la méthode au bas de la page).</p>
+<p class="aide">Molécule, issue et effets indésirables de chaque essai : le classement en tient compte.</p>
 <div id="liste-essais"></div>
 <button type="button" id="ajouter-essai" class="ajouter">+ Ajouter un essai antérieur</button>
 </fieldset>
@@ -194,7 +191,11 @@ Le classement en tient compte (voir la méthode au bas de la page).</p>
 <a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir le classement ↓</span></a>
 <footer class="pied">
 <details class="methode">
-<summary><h2>Méthode</h2></summary>
+<summary><h2>Méthode et limites</h2></summary>
+<p>La thérapie cognitivo-comportementale de l'insomnie (TCC-I), en personne, en groupe ou en ligne, est le traitement de 1re intention
+de l'insomnie chronique; rechercher et traiter d'abord une cause (douleur, dépression, apnée du sommeil, substances). Le classement
+reflète le profil du patient (type d'insomnie, durée, comorbidités, interactions, couverture); les réponses antérieures, les préférences
+du patient et le jugement clinique priment.</p>
 <p>Chaque caractéristique cochée attribue des points selon la cote du tableau 2026, nuancée par une échelle fine : <b>OO</b> +2,
 ou +3 pour un avantage majeur (traite aussi la comorbidité, avec une indication canadienne pour celle-ci); <b>O</b> +1; case vide 0;
 <b>X</b> −2, ou −1 pour une simple prudence ou un ajustement de dose, ou −3 pour un désavantage majeur sans contre-indication (p. ex.
@@ -221,10 +222,6 @@ pharmacologic treatment of chronic insomnia in adults. J Clin Sleep Med 2017;13(
 pourquoi et comment ? Le Médecin du Québec 2024;59(9):29-33 · Pottie K, Thompson W, Davies S, et al. Deprescribing benzodiazepine
 receptor agonists. Can Fam Physician 2018;64(5):339-351 · Autres références : voir le tableau.</p>
 </details>
-<p>La thérapie cognitivo-comportementale de l'insomnie (TCC-I), en personne, en groupe ou en ligne, est le traitement de 1re intention
-de l'insomnie chronique; rechercher et traiter d'abord une cause (douleur, dépression, apnée du sommeil, substances). Le classement
-reflète le profil du patient (type d'insomnie, durée, comorbidités, interactions, couverture); les réponses antérieures, les préférences
-du patient et le jugement clinique priment. Les cases cochées ne sont ni conservées ni transmises.</p>
 <p class="liens"><a href="/insomnie/">Tableau 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a> ·
 <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;

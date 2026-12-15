@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Palette : le drapeau du jour en couleurs | Morand</title>
+<meta name="description" content="Un drapeau chaque jour, réduit à ses couleurs : trouvez le pays en six essais.">
+<meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/crds/crds.css">
+<link rel="stylesheet" href="/locomoteur/locomoteur.css">
+<link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
+<link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/compte/compte.css">
+<link rel="stylesheet" href="/capitales/couleurs/couleurs.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/compte/compte.js" defer></script>
+<script src="/capitales/couleurs/couleurs.js" defer></script>
+</head>
+<body class="cp-corps pa-corps">
+<header class="cr-tete">
+  <a class="cr-marque" href="/">Morand</a>
+  <nav class="cr-onglets" aria-label="Outils Morand">
+    <a href="/wealth/">Wealth</a>
+    <a href="/guides/">Guide</a>
+    <a href="/map/">Map</a>
+    <a href="/crds/">CRDS</a>
+    <a href="/codes/">Codes</a>
+    <a href="/locomoteur/">MSK</a>
+  </nav>
+</header>
+<main class="ml-page pa-page">
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/capitales/">Géographie</a><span aria-hidden="true">›</span><span>Palette</span></nav>
+  <section class="cr-intro ml-intro pa-intro">
+    <h1>Palette <details class="info"><summary aria-label="Comment jouer">i</summary><div><p>Le camembert montre les couleurs d'un drapeau, selon la place que chacune y prend.</p><p>Nommez le pays : chaque essai donne la ressemblance de ses couleurs. 100 % : c'est le bon. Chaque essai manqué ajoute un indice.</p></div></details></h1>
+    <p class="cr-devise">Un drapeau par jour · six essais</p>
+  </section>
+
+  <p class="pa-onglets" role="group" aria-label="Partie"><button type="button" class="pa-onglet" id="pa-onglet-jour" aria-pressed="true">Drapeau du jour</button><button type="button" class="pa-onglet" id="pa-onglet-libre" aria-pressed="false">Partie libre</button></p>
+
+  <section class="ml-jeu pa-jeu" id="pa-jeu" aria-labelledby="pa-titre">
+    <p class="ml-sur pa-sur"><span id="pa-numero">Chargement…</span><span id="pa-compte"></span></p>
+    <p class="pa-libre-choix" id="pa-libre-choix" hidden><label for="pa-continent">Drapeaux</label> <select id="pa-continent"><option value="">Tous les pays (195)</option></select></p>
+    <h2 class="cache" id="pa-titre">Quel drapeau a ces couleurs ?</h2>
+    <figure class="pa-camembert" id="pa-camembert" role="img" aria-label="Camembert des couleurs du drapeau"></figure>
+
+    <form class="ml-form pa-form" id="pa-form" autocomplete="off">
+      <label class="cache" for="pa-q">Votre pays</label>
+      <div class="ml-champ">
+        <input id="pa-q" type="text" placeholder="Pays…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pa-liste" spellcheck="false" autocapitalize="words" enterkeyhint="done">
+        <ul class="ml-liste" id="pa-liste" role="listbox" aria-label="Pays" hidden></ul>
+      </div>
+      <button type="submit" class="lo-bouton ml-bouton" id="pa-valider">Valider</button>
+    </form>
+    <p class="ml-message" id="pa-message" role="status" aria-live="polite"></p>
+
+    <ol class="pa-indices" id="pa-indices" aria-label="Indices" aria-live="polite" hidden></ol>
+
+    <div class="pa-tete-essais" id="pa-tete-essais" hidden><h3>Ressemblance</h3><span>100 % = le bon drapeau</span></div>
+    <ol class="pa-essais" id="pa-essais" aria-label="Vos essais, du plus ressemblant au moins ressemblant"></ol>
+
+    <section class="ml-fin pa-fin" id="pa-fin" hidden aria-labelledby="pa-verdict">
+      <h2 class="ml-verdict" id="pa-verdict"></h2>
+      <figure class="pa-drapeau-fin"><img id="pa-drapeau" src="data:," alt="" width="320" height="240"></figure>
+      <p class="ml-reponse" id="pa-reponse"></p>
+      <p class="pa-pareils" id="pa-pareils" hidden></p>
+      <p class="ml-carres" id="pa-carres" aria-hidden="true"></p>
+      <p class="ml-actions"><button type="button" class="lo-bouton" id="pa-partager">Partager mon résultat</button><button type="button" class="lo-bouton pa-encore" id="pa-encore" hidden>Nouveau drapeau</button><span class="ml-copie" id="pa-copie" role="status" aria-live="polite"></span></p>
+      <p class="pa-classement-fin" id="pa-classement-fin" hidden></p>
+      <p class="ml-demain" id="pa-demain"></p>
+      <p class="ml-aussi" id="pa-aussi">En attendant demain, essayez une <button type="button" class="pa-lien" id="pa-vers-libre">partie libre</button> ou les <a href="/capitales/">autres jeux de géographie</a>.</p>
+    </section>
+  </section>
+
+  <section class="ml-stats pa-classement" id="pa-classement" hidden aria-labelledby="pa-classement-titre">
+    <h2 id="pa-classement-titre">Classement du jour <details class="info"><summary aria-label="Comment se fait le classement">i</summary><div><p>Moins d'essais d'abord, puis le temps le plus court. Pour y entrer : se connecter (facultatif) et trouver le drapeau du jour.</p></div></details></h2>
+    <div class="mc-barre" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
+    <ol class="pa-top" id="pa-top"></ol>
+  </section>
+
+  <section class="ml-stats" id="pa-stats" hidden aria-labelledby="pa-stats-titre">
+    <h2 id="pa-stats-titre">Vos statistiques</h2>
+    <dl class="ml-chiffres" id="pa-chiffres"></dl>
+    <h3>Essais pour trouver le drapeau du jour</h3>
+    <ol class="ml-distribution" id="pa-distribution"></ol>
+  </section>
+
+  <details class="cr-sources ml-archives" id="pa-archives">
+    <summary><h2>Drapeaux précédents</h2></summary>
+    <ul class="ml-archives-liste" id="pa-archives-liste"></ul>
+  </details>
+
+  <details class="cr-sources">
+    <summary><h2>À propos</h2></summary>
+    <p class="cr-petit">Les parts de chaque couleur sont mesurées sur les drapeaux du site (flag-icons, licence MIT), dessinés en format 4:3. Les teintes très proches sont réunies, et une couleur qui couvre moins de 1,5 % du drapeau (un contour, un détail de blason) compte avec la couleur la plus proche. Les parts sont arrondies au pour cent.</p>
+    <p class="cr-petit">La ressemblance compare les couleurs des deux drapeaux et la place qu'elles y prennent : chaque teinte à changer et chaque part qui ne correspond pas retirent des points. Seul le bon pays donne 100 %. Quelques drapeaux font exactement le même camembert (l'Irlande et la Côte d'Ivoire, la Russie et le Paraguay…) : nommer l'un ou l'autre compte comme la bonne réponse.</p>
+    <p class="cr-petit">Indices, dans l'ordre : le continent, la population, la première lettre, puis la capitale. Un nouveau drapeau paraît chaque jour à minuit (heure de l'Est), le même pour tout le monde ; les drapeaux précédents restent jouables. Vos parties restent sur cet appareil ; seul votre résultat du jour part au classement, si vous êtes connecté.</p>
+  </details>
+</main>
+<footer class="cr-pied"><a href="/confidentialite/">Confidentialité</a><span>MMXXVI</span></footer>
+</body>
+</html>

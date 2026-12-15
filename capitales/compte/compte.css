@@ -1,0 +1,201 @@
+/* Morand, Capitales : comptes facultatifs (pastille, portraits, page du compte, classement). Couleurs « Méridien d'or » de
+   capitales.css (body.cp-corps), avec des valeurs de repli pour les pages qui n'ont pas cette palette (duel). */
+
+/* ---------- Portraits ---------- */
+.mc-avatar { display: inline-block; flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; vertical-align: middle;
+  box-shadow: 0 1px 3px rgba(90, 64, 20, 0.25); }
+.mc-petit { width: 32px; height: 32px; }
+.mc-grand { width: 112px; height: 112px; box-shadow: 0 4px 16px rgba(120, 88, 30, 0.25); }
+.mc-sans { display: inline-grid; place-items: center; box-sizing: border-box; border: 1.5px solid var(--cp-bord, #d4b475);
+  background: radial-gradient(circle at 50% 40%, var(--cp-carte, #fff) 0%, var(--cp-or-pale, #f5efe2) 100%); }
+.mc-sans svg { width: 62%; height: 62%; fill: none; stroke: var(--cp-or, #c5a059); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Bouton Google (couleurs et proportions de Google) ---------- */
+.mc-google { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px 0 12px; border: 1px solid #747775; border-radius: 20px;
+  background: #fff; color: #1f1f1f; font: 500 14px/20px var(--sans); letter-spacing: 0.01em; cursor: pointer; transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+.mc-google:hover { background: #f7f8f8; box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15); }
+.mc-google:focus-visible { outline: 2px solid var(--cp-or, #c5a059); outline-offset: 2px; }
+.mc-g { width: 18px; height: 18px; flex: none; }
+@media (prefers-color-scheme: dark) {
+  .mc-google { border-color: #8e918f; background: #131314; color: #e3e3e3; }
+  .mc-google:hover { background: #1d1e20; }
+}
+
+/* ---------- Pastille : accueil et classement ---------- */
+.mc-pastille { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.mc-pastille[hidden], .mc-barre[hidden], .mc-fin[hidden] { display: none; }
+.mc-facultatif { font: 400 0.78rem/1.3 var(--sans); color: var(--cp-encre-2, #6b6356); }
+.mc-moi { display: inline-flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border: 1px solid var(--cp-bord, #d4b475); border-radius: 999px;
+  background: var(--cp-carte, #fff); color: var(--cp-encre, #1a1815); font: 600 0.92rem/1.2 var(--sans); text-decoration: none; transition: all 0.2s ease; }
+.mc-moi:hover { border-color: var(--cp-or, #c5a059); background: var(--cp-or-pale, #f5efe2); }
+.mc-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; max-width: 940px; box-sizing: border-box;
+  margin: 0 auto 18px; }
+.mc-lien-classement { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--cp-bord, #d4b475); border-radius: 999px;
+  background: var(--cp-sec, #faf7f0); color: var(--cp-sec-texte, #3d3528); font: 600 0.92rem/1.2 var(--sans); text-decoration: none; transition: all 0.2s ease; }
+.mc-barre-classement { justify-content: center; margin: 10px auto 4px; }
+/* Sur téléphone, la barre passe sur deux rangées : centrées sous le titre centré de la page */
+@media (max-width: 599px) { .mc-barre, .mc-pastille { justify-content: center; } }
+.mc-lien-classement:hover { border-color: var(--cp-sec-bord, #b89146); background: var(--cp-sec-survol, #f0e6d0); }
+.mc-lien-classement svg { width: 18px; height: 18px; fill: none; stroke: var(--cp-tag, #7f6125); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Fin de partie : rang au classement ---------- */
+.mc-fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; margin: 6px 0 0; font: 500 0.92rem/1.4 var(--sans);
+  color: var(--cp-encre-2, #6b6356); font-variant-numeric: tabular-nums; text-align: center; }
+.mc-fin b { color: var(--cp-encre, #1a1815); font-size: 1.05rem; }
+.mc-fin a { color: var(--cp-tag, #7f6125); text-underline-offset: 3px; }
+
+/* ---------- Pages Compte et Classement ---------- */
+.cp-corps main.mc-page { max-width: 760px; }
+.mc-carte { position: relative; margin: 14px 0 28px; padding: 28px 24px 26px; border: 1px solid var(--cp-bord); border-radius: 16px; outline: 1px solid var(--cp-double);
+  outline-offset: -6px; background: radial-gradient(120% 90% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); color: var(--cp-encre);
+  box-shadow: 0 4px 20px var(--cp-ombre); }
+.mc-carte > [hidden] { display: none; }
+.mc-titre { margin: 0 0 6px; font: 400 clamp(1.7rem, 5vw, 2.2rem)/1.15 var(--serif); text-align: center; color: var(--cp-encre); }
+.mc-tag { margin: 0 0 4px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-tag); text-align: center; }
+.mc-carte h2 { margin: 26px 0 10px; font: 400 1.3rem/1.2 var(--serif); color: var(--cp-encre); }
+.mc-intro { max-width: 52ch; margin: 8px auto 16px; font: 400 1rem/1.55 var(--sans); color: var(--cp-encre-2); text-align: center; text-wrap: pretty; }
+.mc-liste { max-width: 46ch; margin: 0 auto 20px; padding: 0; list-style: none; font: 400 0.92rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.mc-liste li { position: relative; padding: 4px 0 4px 26px; }
+.mc-liste li::before { content: ""; position: absolute; left: 4px; top: 0.72em; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--cp-or); }
+.mc-centre { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0 0; text-align: center; }
+.mc-petit-texte { margin: 10px 0 0; font: 400 0.8rem/1.5 var(--sans); color: var(--cp-encre-2); text-align: center; }
+.mc-petit-texte a, .mc-intro a { color: var(--cp-tag); text-underline-offset: 3px; }
+.mc-message { margin: 10px auto 14px; max-width: 52ch; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--cp-bandeau-bord); background: var(--cp-bandeau);
+  font: 500 0.92rem/1.45 var(--sans); color: var(--cp-encre); text-align: center; }
+.mc-message.mc-erreur { border-color: #c98a7a; background: color-mix(in srgb, #c0533e 10%, var(--cp-carte)); }
+
+/* Boutons des pages : or (principal) et papier filé d'or (secondaire) */
+.mc-bouton, .mc-bouton-sec { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 18px; box-sizing: border-box;
+  border: 1px solid var(--cp-or-survol); border-radius: 10px; font: 600 0.95rem/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: all 0.2s ease; }
+.mc-bouton { color: #1a1815; background: linear-gradient(135deg, #d4b475 0%, #c5a059 55%, #b89146 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 2px 8px rgba(176, 139, 67, 0.22); }
+.mc-bouton:hover { background: #b08b43; color: #1a1815; }
+.mc-bouton:disabled { opacity: 0.6; cursor: progress; }
+.mc-bouton-sec { border-color: var(--cp-bord); background: var(--cp-sec); color: var(--cp-sec-texte); font-weight: 500; }
+.mc-bouton-sec:hover { border-color: var(--cp-sec-bord); background: var(--cp-sec-survol); }
+.mc-bouton:focus-visible, .mc-bouton-sec:focus-visible, .mc-lien-classement:focus-visible, .mc-moi:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+.mc-danger { border-color: #b8644f; background: transparent; color: #a1402c; }
+.mc-danger:hover { border-color: #a1402c; background: color-mix(in srgb, #c0533e 10%, transparent); color: #a1402c; }
+@media (prefers-color-scheme: dark) { .mc-danger, .mc-danger:hover { color: #f0a08c; border-color: #b8644f; } }
+
+/* Formulaire : pseudo et galerie de portraits */
+.mc-form { margin: 6px 0 0; }
+.mc-etiquette { display: block; margin: 0 0 6px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-tag); }
+.mc-champ { width: 100%; max-width: 360px; box-sizing: border-box; min-height: 46px; padding: 8px 14px; border: 1px solid var(--cp-bord); border-radius: 10px;
+  background: var(--cp-carte); color: var(--cp-encre); font: 500 1.05rem/1.3 var(--sans); }
+.mc-champ:focus { outline: 2px solid var(--cp-or); outline-offset: 1px; border-color: var(--cp-or); }
+.mc-aide { margin: 6px 0 0; font: 400 0.8rem/1.4 var(--sans); color: var(--cp-encre-2); }
+.mc-galerie { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+.mc-galerie legend { padding: 0; }
+.mc-portraits { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; margin-top: 8px; }
+.mc-portrait { position: relative; display: grid; justify-items: center; cursor: pointer; }
+.mc-portrait input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mc-portrait img { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; box-shadow: 0 1px 4px rgba(90, 64, 20, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; }
+.mc-portrait:hover img { transform: translateY(-2px) scale(1.03); }
+.mc-portrait input:checked + img { transform: scale(1.06); box-shadow: 0 0 0 3px var(--cp-carte), 0 0 0 6px var(--cp-or), 0 6px 16px rgba(176, 139, 67, 0.35); }
+.mc-portrait input:focus-visible + img { outline: 2px solid var(--cp-or); outline-offset: 6px; }
+.mc-portraits:has(input:checked) .mc-portrait input:not(:checked) + img { filter: saturate(0.75) opacity(0.85); }
+.mc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+
+/* Profil */
+.mc-entete { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 8px 0 4px; text-align: center; }
+.mc-pseudo { margin: 0; font: 400 1.7rem/1.2 var(--serif); color: var(--cp-encre); overflow-wrap: anywhere; }
+.mc-statut { margin: 0; font: 400 0.84rem/1.45 var(--sans); color: var(--cp-encre-2); }
+.mc-scores { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--cp-bandeau-bord); }
+.mc-scores li { border-bottom: 1px solid var(--cp-bandeau-bord); }
+.mc-scores a, .mc-scores .mc-vide { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 4px; color: inherit; text-decoration: none; }
+.mc-scores a:hover { background: var(--cp-or-pale); }
+.mc-scores .mc-vide { display: block; color: var(--cp-encre-2); font: 400 0.92rem/1.5 var(--sans); }
+.mc-ep { font: 500 0.95rem/1.35 var(--sans); color: var(--cp-encre); }
+.mc-val { grid-row: span 2; align-self: center; font: 600 1rem/1.2 var(--sans); color: var(--cp-tag); font-variant-numeric: tabular-nums; text-align: right; }
+.mc-sous { font: 400 0.82rem/1.35 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+.mc-zone { margin: 28px 0 0; padding: 14px 16px; border: 1px solid var(--cp-bandeau-bord); border-radius: 12px; background: var(--cp-bandeau); }
+.mc-zone summary { font: 600 0.92rem/1.3 var(--sans); color: var(--cp-encre); cursor: pointer; }
+.mc-zone .mc-actions { margin-top: 14px; }
+.mc-zone p { margin: 10px 0 0; font: 400 0.82rem/1.5 var(--sans); color: var(--cp-encre-2); overflow-wrap: anywhere; }
+
+/* ---------- Classement ---------- */
+.mc-choix { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin: 16px 0 6px; padding: 12px 16px;
+  border: 1px solid var(--cp-bandeau-bord); border-radius: 14px; background: var(--cp-bandeau); }
+.mc-choix .cp-segment { margin: 0; }
+/* Sur téléphone, les quatre épreuves en grille 2 × 2 : aucun libellé coupé dans sa pastille */
+@media (max-width: 480px) { #mc-type { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border-radius: 18px; }
+  #mc-type span { text-align: center; white-space: nowrap; border-radius: 14px; } }
+.mc-choix select { min-height: 38px; padding: 6px 14px; border: 1px solid var(--cp-bord); border-radius: 999px; background: var(--cp-carte); color: var(--cp-encre);
+  font: 500 0.92rem/1.2 var(--sans); max-width: 100%; }
+.mc-choix [hidden] { display: none; }
+.mc-epreuve { margin: 18px 0 4px; font: 400 1.25rem/1.25 var(--serif); text-align: center; color: var(--cp-encre); }
+.mc-regle { margin: 0 0 14px; font: 400 0.8rem/1.4 var(--sans); color: var(--cp-encre-2); text-align: center; }
+.mc-tableau { margin: 0; padding: 0; list-style: none; }
+.mc-ligne { display: grid; grid-template-columns: 2.4em 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 10px; border-bottom: 1px solid var(--cp-bandeau-bord); }
+.mc-ligne:last-child { border-bottom: 0; }
+.mc-ligne .mc-avatar { width: 40px; height: 40px; }
+.mc-rang { display: inline-grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; font: 700 0.9rem/1 var(--sans); color: var(--cp-encre-2);
+  font-variant-numeric: tabular-nums; }
+.mc-r1 .mc-rang { background: linear-gradient(135deg, #f1dca3, #c5a059 60%, #9c7631); color: #1a1815; }
+.mc-r2 .mc-rang { background: linear-gradient(135deg, #f3f3f0, #c4c6c8 60%, #8e9295); color: #1a1815; }
+.mc-r3 .mc-rang { background: linear-gradient(135deg, #f0c9a0, #c08552 60%, #8a5a2f); color: #1a1815; }
+.mc-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 0.98rem/1.3 var(--sans); color: var(--cp-encre); }
+.mc-score { font: 600 1rem/1.2 var(--sans); color: var(--cp-encre); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.mc-score small { display: block; font: 400 0.74rem/1.3 var(--sans); color: var(--cp-encre-2); }
+.mc-ligne.mc-c-moi { border-radius: 10px; background: var(--cp-or-pale); box-shadow: inset 0 0 0 1px var(--cp-bord); }
+.mc-retirer { grid-column: 3 / -1; justify-self: end; margin: -4px 0 0; padding: 2px 0; border: 0; background: none; color: #a1402c; font: 500 0.78rem/1.2 var(--sans);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mc-vous { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--cp-or-pale); font: 500 0.92rem/1.45 var(--sans); color: var(--cp-encre);
+  text-align: center; font-variant-numeric: tabular-nums; }
+.mc-vous[hidden] { display: none; }
+.mc-attente { padding: 24px 0; text-align: center; color: var(--cp-encre-2); font: 400 0.95rem/1.4 var(--sans); }
+/* Nom (bouton : ouvre le profil) et bilan des duels sous le nom */
+.mc-ligne:has([data-profil]) { cursor: pointer; }
+.mc-ligne:has([data-profil]):hover { border-radius: 10px; background: color-mix(in srgb, var(--cp-or-pale) 70%, transparent); }
+.mc-qui { display: grid; min-width: 0; }
+button.mc-nom { display: block; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+button.mc-nom:hover { color: var(--cp-tag); text-decoration: underline; text-underline-offset: 3px; }
+button.mc-nom:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; border-radius: 4px; }
+.mc-bilan-ligne { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 0.76rem/1.3 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- Bilan des duels : profil d'un joueur et Mon compte ---------- */
+.mc-bilan { container-type: inline-size; display: grid; justify-items: center; gap: 16px; margin: 6px 0 4px; }
+.mc-bilan-vide { justify-self: stretch; margin: 0; padding: 12px 4px; color: var(--cp-encre-2); font: 400 0.92rem/1.5 var(--sans); text-align: center; }
+.mc-pourcent { --pct: 0; position: relative; display: grid; place-content: center; justify-items: center; width: 116px; height: 116px; border-radius: 50%;
+  background: conic-gradient(var(--cp-or) calc(var(--pct) * 1%), var(--cp-bandeau-bord) 0); }
+.mc-pourcent::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--cp-carte); box-shadow: inset 0 0 0 1px var(--cp-bandeau-bord); }
+.mc-pourcent b, .mc-pourcent span { position: relative; }
+.mc-pourcent b { font: 400 2rem/1 var(--serif); color: var(--cp-encre); font-variant-numeric: tabular-nums; }
+.mc-pourcent b small { font-size: 0.5em; }
+.mc-pourcent span { margin-top: 4px; font: 600 9.5px/1.2 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-tag); }
+.mc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; width: 100%; margin: 0; }
+@container (min-width: 500px) { .mc-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mc-stat { min-width: 0; padding: 10px 2px; border-top: 1px solid var(--cp-bandeau-bord); text-align: center; }
+.mc-stat dt { font: 600 10px/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cp-tag); }
+.mc-stat dd { margin: 4px 0 0; font: 600 1.2rem/1.2 var(--sans); color: var(--cp-encre); font-variant-numeric: tabular-nums; }
+.mc-stat dd small { display: block; margin-top: 1px; font: 400 0.74rem/1.3 var(--sans); color: var(--cp-encre-2); }
+
+/* Fiche d'un joueur (classement) */
+.mc-profil { width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 0; border: 1px solid var(--cp-bord);
+  border-radius: 18px; background: var(--cp-carte); color: var(--cp-encre); box-shadow: 0 18px 60px rgba(40, 28, 8, 0.35); }
+.mc-profil::backdrop { background: rgba(26, 24, 21, 0.55); }
+.mc-profil-corps { position: relative; padding: 26px 20px 18px; }
+.mc-profil-corps::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(212, 180, 117, 0.35); border-radius: 13px; pointer-events: none; }
+.mc-profil-tete { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 14px; text-align: center; }
+.mc-profil-tete .mc-avatar { width: 88px; height: 88px; }
+.mc-profil-tete .mc-tag { margin: 6px 0 0; }
+.mc-profil-nom { margin: 0; font: 400 1.5rem/1.2 var(--serif); color: var(--cp-encre); overflow-wrap: anywhere; }
+.mc-profil-fermer { position: absolute; z-index: 1; top: 12px; right: 12px; display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border: 1px solid var(--cp-bord); border-radius: 50%; background: var(--cp-carte); color: var(--cp-encre); cursor: pointer; transition: all 0.2s ease; }
+.mc-profil-fermer:hover { border-color: var(--cp-or); background: var(--cp-or-pale); }
+.mc-profil-fermer:focus { outline: none; }
+.mc-profil-fermer:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+.mc-profil-fermer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 420px) {
+  .mc-carte { padding: 22px 14px 20px; }
+  .mc-ligne { grid-template-columns: 2.1em 34px minmax(0, 1fr) auto; gap: 8px; padding: 8px 4px; }
+  .mc-ligne .mc-avatar { width: 34px; height: 34px; }
+  .mc-portraits { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 6px; }
+  .mc-portrait img { width: 64px; height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-portrait img, .mc-moi, .mc-lien-classement, .mc-google, .mc-profil-fermer { transition: none; }
+  .mc-portrait:hover img, .mc-portrait input:checked + img { transform: none; }
+}

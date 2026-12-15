@@ -1,4 +1,5 @@
-/* Morand : quiz des capitales (page cachée). Chargé après crds.css, locomoteur.css et morandle.css : reprend le design du Morandle. */
+/* Morand : quiz des capitales (page cachée). Chargé après crds.css, locomoteur.css et morandle.css : reprend le design du Morandle.
+   L'accueil (« Méridien d'or » : cartes crème et or au fond gravé de méridiens) et le bouton « ‹ Capitales » en jeu sont à la fin du fichier. */
 [hidden] { display: none !important; }
 
 /* Page large : mêmes marges que l'en-tête du site, le jeu prend toute la place. */
@@ -14,13 +15,12 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-entete { display: block; width: 100%; height: auto; border-radius: 15px; outline: 1px solid color-mix(in srgb, var(--or) 70%, transparent); outline-offset: 3px; }
 
 /* Accueil : réglages et modes */
-.cp-reglages { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 18px; margin: 0 0 18px; }
 .cp-segment { display: inline-flex; margin: 0; padding: 3px; border: 1px solid var(--filet); border-radius: 999px; background: var(--papier); }
 .cp-segment legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .cp-segment label { position: relative; }
 .cp-segment input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .cp-segment span { display: block; padding: 8px 14px; border-radius: 999px; font: 600 0.84rem var(--sans); color: var(--discret); }
-.cp-segment input:checked + span { background: var(--or); color: var(--carte); }
+.cp-segment input:checked + span { background: var(--or); color: #1a1815; }
 .cp-segment input:focus-visible + span { outline: 2px solid var(--or); outline-offset: 2px; }
 .cp-continent { display: inline-flex; align-items: center; gap: 8px; font: 600 0.84rem var(--sans); color: var(--discret); }
 .cp-continent { max-width: 100%; }
@@ -33,8 +33,6 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-mode-tag { margin: 0; font: 600 0.68rem/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--or-texte); }
 .cp-mode-titre { margin: 0; font: 400 1.25rem/1.2 var(--serif); }
 .cp-mode-desc { margin: 0; font: 400 0.86rem/1.4 var(--sans); color: var(--encre-2); }
-.cp-durees { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; }
-.cp-durees .lo-bouton { width: 100%; min-width: 0; padding-left: 6px; padding-right: 6px; white-space: normal; }
 .cp-record { margin: 2px 0 0; min-height: 1em; font: 500 0.76rem/1.3 var(--sans); color: var(--discret); }
 .cp-regle { margin: 14px 0 0; text-align: center; font: 400 0.8rem/1.4 var(--sans); color: var(--discret); }
 
@@ -121,7 +119,8 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 
 @media (max-width: 560px) {
   .cp-choix { grid-template-columns: 1fr; }
-  .cp-passer { width: 100%; }
+  #cp-form { flex-direction: row; }
+  #cp-form .cp-passer { width: auto; flex: none; }
   .cp-illus .cp-truc-img { max-height: 24vh; }
   .cp-fiche { grid-template-columns: 1fr; }
   .cp-fiche div:nth-child(odd) { border-right: 0; }
@@ -132,6 +131,10 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-mode-carte { margin: 10px 0 0; border-style: dashed; }
 /* Quiz des drapeaux : le drapeau prend la place du nom du pays */
 .cp-drapeau { display: block; width: min(280px, 62vw); height: auto; margin: 4px auto 0; border: 1px solid var(--filet); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
+/* Quiz des silhouettes : la forme du pays, en or, avec un contour qui garde les petites îles visibles */
+.cp-silhouette { display: block; width: min(320px, 78vw); height: auto; aspect-ratio: 4 / 3; margin: 4px auto 0; overflow: visible; }
+.cp-silhouette path { fill: url(#cp-or-plein); stroke: #9c7631; stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 3px 6px rgba(125, 90, 34, 0.25)); }
 /* Après la réponse : ce que montre le drapeau et ce qu'il représente, en une phrase, sous le drapeau */
 .cp-sens { max-width: min(340px, 86vw); margin: 10px auto 8px; font: italic 400 0.92rem/1.45 var(--serif); color: var(--encre-2); text-align: center; }
 .cp-sens[hidden] { display: none; }
@@ -186,6 +189,14 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-capitale { fill: #2f6b3a; stroke: #f7efd9; }
 .cp-capitale.cp-autre { fill: rgba(47, 107, 58, 0.55); }
 .cp-trait { stroke: #5a3a1e; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+/* Révélation de la capitale (carte-vue.js, reveler) : le point surgit au bout du trait, une onde s'en éloigne. */
+.cp-capitale.cp-cache { opacity: 0; }
+.cp-capitale.cp-apparait { transform-box: fill-box; transform-origin: center; animation: cp-surgit 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.cp-onde { fill: none; stroke: #2f6b3a; stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none;
+  transform-box: fill-box; transform-origin: center; animation: cp-onde 0.9s ease-out both; }
+@keyframes cp-surgit { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes cp-onde { from { transform: scale(1); opacity: 0.9; } to { transform: scale(4.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cp-capitale.cp-apparait { animation: none; } .cp-onde { display: none; } }
 .cp-rose { position: absolute; left: 10px; bottom: 8px; width: clamp(64px, 9vw, 118px); height: auto; pointer-events: none; opacity: 0.9; }
 .cp-zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; margin: 0; }
 .cp-zoom button { width: 38px; height: 38px; border: 1px solid #8a6a3e; border-radius: 6px; background: linear-gradient(#fbf4e1, #ecdcb8); color: #3b2a1a; font: 600 1.15rem/1 var(--sans); cursor: pointer; box-shadow: 0 2px 5px rgba(60, 40, 15, 0.25); }
@@ -216,7 +227,29 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 .cp-atlas-outils { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 0 10px; font: italic 500 0.95rem var(--serif); color: var(--encre-2); }
 .cp-atlas-outils select { min-height: 38px; max-width: 60vw; padding: 4px 10px; border: 1px solid #b39463; border-radius: 6px; background: linear-gradient(#fbf4e1, #efe2c2); color: var(--encre); font: 500 0.92rem var(--serif); }
 .cp-mode-atlas .cp-terre[data-pays] { cursor: pointer; }
-.cp-mode-atlas .cp-terre[data-pays]:hover { fill: #f0dfb4; }
+.cp-mode-atlas:not(.cp-mode-maitrise) .cp-terre[data-pays]:hover { fill: #f0dfb4; }
+/* Carte de maîtrise (l'atlas en mode cp-mode-maitrise) : chaque pays selon sa cote dans un quiz ; crème : jamais vu. */
+.cp-carte-jeu:not(.cp-mode-maitrise) .cp-maitrise-seul { display: none !important; }
+.cp-terre.cp-m-or { fill: #d9b45f; }
+.cp-terre.cp-m-pale { fill: #efe0b4; }
+.cp-terre.cp-m-rouille { fill: #c0613f; }
+.cp-point.cp-m-or { fill: #a77a24; }
+.cp-point.cp-m-pale { fill: #c7a65a; }
+.cp-point.cp-m-rouille { fill: #8f3a27; }
+.cp-mode-maitrise .cp-terre[data-pays]:hover { stroke-width: 1.8px; }
+.cp-mode-maitrise .cp-terre.cp-or { fill: #f7efd9; stroke: #3b2a1a; stroke-width: 2.4px; }
+.cp-mode-maitrise .cp-terre.cp-or.cp-m-or { fill: #d9b45f; }
+.cp-mode-maitrise .cp-terre.cp-or.cp-m-pale { fill: #efe0b4; }
+.cp-mode-maitrise .cp-terre.cp-or.cp-m-rouille { fill: #c0613f; }
+.cp-maitrise-legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 2px 0 6px; font: 500 0.78rem/1.3 var(--sans); color: var(--discret); font-variant-numeric: tabular-nums; }
+.cp-l { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.cp-l b { color: var(--encre); }
+.cp-l i, .cp-atlas-maitrise i { width: 11px; height: 11px; flex: none; border: 1px solid #6b4a2b; border-radius: 3px; background: #f7efd9; }
+.cp-m-or > i { background: #d9b45f; }
+.cp-m-pale > i { background: #efe0b4; }
+.cp-m-rouille > i { background: #c0613f; }
+.cp-atlas-maitrise { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 600 0.82rem/1.3 var(--sans); }
+.cp-maitrise-voir { margin: 6px 0 0; text-align: center; }
 .cp-point { fill: #7d521b; stroke: #f7efd9; cursor: pointer; }
 .cp-point.cp-actif { fill: #a8432f; }
 .cp-atlas-fiche { position: absolute; top: 10px; right: 58px; bottom: 10px; width: min(380px, 46%); box-sizing: border-box; overflow-y: auto; padding: 14px 16px 16px;
@@ -235,15 +268,13 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
 
 @media (max-width: 560px) {
   .cp-zoom button { width: 34px; height: 34px; }
-  .cp-mode-atlas #cp-svg { aspect-ratio: auto; height: 68svh; }
   .cp-atlas-fiche { top: auto; left: 6px; right: 6px; bottom: 6px; width: auto; max-height: 62%; }
   .cp-page .ml-jeu { padding: 14px 10px 12px; border-radius: 14px; }
   .cp-page .cp-parchemin { border-radius: 4px; }
   .cp-carte-tete { grid-template-columns: 1fr auto; }
   .cp-carte-question { grid-column: 1 / -1; grid-row: 2; }
-  .cp-en-jeu .cp-carte-jeu { height: auto; padding: 10px 8px 10px; }
-  .cp-carte { flex: none; }
-  #cp-svg, .cp-en-jeu #cp-svg { height: auto; aspect-ratio: 1.05; }
+  .cp-en-jeu .cp-carte-jeu { padding: 10px 8px 10px; }
+  .cp-carte { min-height: 180px; }
   .cp-carte-retour { bottom: 8px; padding: 8px 10px 10px; width: calc(100% - 16px); }
   .cp-carte-retour .cp-fait { display: none; }
   .cp-carte-actions .lo-bouton { min-width: 0; flex: 1; }
@@ -254,3 +285,247 @@ main.ml-page.cp-page { width: calc(100% - 2 * max(16px, env(safe-area-inset-left
   .cp-choix { grid-template-columns: repeat(4, 1fr); }
   .cp-pays { font-size: clamp(2rem, 3.4vw, 2.8rem); }
 }
+
+/* Accueil « Méridien d'or » : palette crème et or (version de nuit en mode sombre) ; les jeux par catégorie, en grilles de
+   cartes à double filet doré, au contenu centré (grand emblème doré, titre, jauge, records, boutons) sur un fond gravé de méridiens. */
+.cp-corps { --cp-fond: #faf8f2; --cp-carte: #ffffff; --cp-carte-2: #fbf7ee; --cp-bord: #d4b475; --cp-double: rgba(212, 180, 117, 0.45);
+  --cp-encre: #1a1815; --cp-encre-2: #6b6356; --cp-or: #c5a059; --cp-or-survol: #b08b43; --cp-or-pale: #f5efe2; --cp-tag: #7f6125;
+  --cp-raz: #756c5c; --cp-bandeau: #f7f3e9; --cp-bandeau-bord: #e5d7b8; --cp-jauge: #efe8d8; --cp-sec: #faf7f0; --cp-sec-survol: #f0e6d0;
+  --cp-sec-bord: #b89146; --cp-sec-texte: #3d3528; --cp-ombre: rgba(180, 145, 70, 0.07); --cp-ombre-survol: rgba(180, 145, 70, 0.16);
+  --cp-gravure: 0.3; --cp-carto: 0.16; background: var(--cp-fond); }
+@media (prefers-color-scheme: dark) {
+  .cp-corps { --cp-fond: #12110d; --cp-carte: #1d1b15; --cp-carte-2: #16140f; --cp-bord: #74603a; --cp-double: rgba(212, 180, 117, 0.2);
+    --cp-encre: #efe9dc; --cp-encre-2: #b9b09d; --cp-or: #c5a059; --cp-or-survol: #d4b475; --cp-or-pale: #2a2419; --cp-tag: #dcc285;
+    --cp-raz: #aaa18f; --cp-bandeau: #1a1813; --cp-bandeau-bord: #3b3325; --cp-jauge: #322c21; --cp-sec: #211e17; --cp-sec-survol: #2c261b;
+    --cp-sec-bord: #c5a059; --cp-sec-texte: #ebe3cf; --cp-ombre: rgba(0, 0, 0, 0.25); --cp-ombre-survol: rgba(0, 0, 0, 0.4); --cp-gravure: 0.2; --cp-carto: 0.1; }
+}
+.cp-corps main.ml-page.cp-page { max-width: 1120px; }
+.cp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* En-tête : globe doré dans son cadre à double filet doré */
+.cp-cadre { border-radius: 16px; }
+.cp-entete { border-radius: 10px; }
+
+/* L'accueil n'est plus une carte : les cartes des modes posent directement sur le papier. */
+.cp-accueil.ml-jeu { margin-top: 18px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.cp-accueil .ml-titre { color: var(--cp-encre); }
+
+/* Valeurs de repli : le salon du duel (sans .cp-corps) utilise aussi ces boutons. */
+.cp-segment { border-color: var(--cp-bandeau-bord, var(--filet)); background: var(--cp-carte, var(--carte)); }
+.cp-segment span { padding: 7px 14px; color: var(--cp-encre-2, var(--encre-2)); font-variant-numeric: tabular-nums; transition: background-color 0.2s ease, color 0.2s ease; }
+.cp-segment input:checked + span { background: var(--cp-or, var(--or)); color: #1a1815; }
+.cp-segment label:hover input:not(:checked):not(:disabled) + span { background: var(--cp-or-pale, var(--jaune-fond)); color: var(--cp-encre, var(--encre)); }
+.cp-continent { color: var(--cp-encre-2, var(--discret)); }
+.cp-continent select { border-color: var(--cp-bord, var(--filet)); border-radius: 999px; padding: 6px 14px; background: var(--cp-carte, var(--papier)); color: var(--cp-encre, var(--encre)); }
+
+/* La grille : une colonne sur téléphone, deux ailleurs */
+.cp-planche { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 940px; margin: 0 auto; }
+@media (min-width: 600px) { .cp-planche { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+.cp-planche .cp-mode { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0;
+  padding: 26px 22px 22px; border: 1px solid var(--cp-bord); border-radius: 14px; outline: 1px solid var(--cp-double); outline-offset: -6px;
+  background: radial-gradient(120% 90% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); color: var(--cp-encre); text-align: center; cursor: default;
+  box-shadow: 0 4px 20px var(--cp-ombre); transition: all 0.2s ease; }
+/* Gravure : méridiens d'un globe et, plus pâle, le planisphère */
+.cp-planche .cp-mode::before, .cp-planche .cp-mode::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.cp-planche .cp-mode::before { inset: 0; background: url("/capitales/meridiens.svg") center / cover no-repeat; opacity: var(--cp-gravure);
+  -webkit-mask-image: radial-gradient(farthest-side at 50% 45%, #000 40%, transparent 100%); mask-image: radial-gradient(farthest-side at 50% 45%, #000 40%, transparent 100%); }
+.cp-planche .cp-mode::after { left: 6%; right: 6%; bottom: 4%; height: 55%; background: url("/capitales/planisphere.svg") center bottom / contain no-repeat; opacity: var(--cp-carto); }
+@media (hover: hover) { .cp-planche .cp-mode:hover { transform: translateY(-2px); border-color: var(--cp-or); box-shadow: 0 10px 28px var(--cp-ombre-survol); } }
+
+.cp-embleme { display: block; margin: 2px 0 4px; }
+.cp-embleme svg { display: block; width: 68px; height: 68px; filter: drop-shadow(0 2px 2px rgba(125, 90, 34, 0.25)); }
+.cp-e-plein { fill: url(#cp-or-plein); }
+.cp-e-sombre { fill: url(#cp-or-sombre); }
+.cp-e-clair { fill: #fff6dc; }
+.cp-e-clair[fill="none"] { stroke: #fff6dc; }
+.cp-e-trait { stroke: url(#cp-or-sombre); }
+.cp-mode-tag { font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; color: var(--cp-tag); }
+.cp-mode-titre { margin: 0; font: 400 22px/1.2 var(--serif); color: var(--cp-encre); text-wrap: balance; }
+.cp-mode-desc { max-width: 36ch; margin: 0; font: 400 0.86rem/1.45 var(--sans); color: var(--cp-encre-2); text-wrap: pretty; }
+.cp-planche .cp-raz { position: absolute; top: 14px; right: 16px; margin: 0; padding: 4px 0; border: 0; border-radius: 0; background: none;
+  color: var(--cp-raz); font: 500 12px/1.2 var(--sans); text-underline-offset: 3px; cursor: pointer; }
+.cp-planche .cp-raz:hover, .cp-planche .cp-raz:focus-visible { text-decoration: underline; color: var(--cp-encre); }
+.cp-jauge { width: min(240px, 80%); height: 4px; margin: 8px 0 2px; border-radius: 2px; background: var(--cp-jauge); overflow: hidden; }
+.cp-jauge i { display: block; width: var(--maitrise, 0%); height: 100%; border-radius: inherit; background: var(--cp-or); transition: width 0.6s ease; }
+.cp-planche .cp-record, .cp-planche .cp-bilan { margin: 0; min-height: 0; font: 500 0.78rem/1.45 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; text-align: center; }
+.cp-planche .cp-record:empty { display: none; }
+/* Série de jours du défi : une flamme et le nombre de jours d'affilée (éteinte tant que le défi du jour reste à jouer). */
+.cp-serie { display: flex; justify-content: center; align-items: center; gap: 5px; margin: 0; font: 600 0.8rem/1.3 var(--sans); color: var(--cp-encre-2, var(--discret)); font-variant-numeric: tabular-nums; }
+.cp-serie[hidden] { display: none; }
+.cp-serie b { color: var(--cp-encre, var(--encre)); }
+.cp-flamme { width: 18px; height: 18px; flex: none; }
+.cp-flamme-dehors { fill: #d9822b; }
+.cp-flamme-dedans { fill: #f6cf62; }
+.cp-serie-a-garder .cp-flamme { filter: grayscale(1); opacity: 0.5; }
+.cp-serie-fin { margin: 10px 0 0; font-size: 0.95rem; }
+.cp-serie-fin .cp-flamme { width: 26px; height: 26px; }
+.cp-serie-vive .cp-flamme { transform-origin: 50% 90%; animation: cp-flamme 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes cp-flamme { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cp-serie-vive .cp-flamme { animation: none; } }
+.cp-lecteur { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Boutons : « Jouer » en or (texte foncé) ; les autres en papier filé d'or */
+.cp-planche .lo-bouton { min-height: 42px; padding: 6px 8px; border: 1px solid var(--cp-bord); border-radius: 10px; background: var(--cp-sec); color: var(--cp-sec-texte);
+  font: 500 0.92rem/1.2 var(--sans); box-shadow: none; transition: all 0.2s ease; }
+.cp-planche .lo-bouton:hover { border-color: var(--cp-sec-bord); background: var(--cp-sec-survol); color: var(--cp-sec-texte); }
+.cp-planche .cp-carte-go .lo-bouton, .cp-reglage .cp-carte-go .lo-bouton { border-color: var(--cp-or-survol); color: #1a1815; font-weight: 600;
+  background: linear-gradient(135deg, #d4b475 0%, #c5a059 55%, #b89146 100%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 2px 8px rgba(176, 139, 67, 0.22); }
+.cp-planche .cp-carte-go .lo-bouton:hover, .cp-reglage .cp-carte-go .lo-bouton:hover { border-color: #b08b43; background: #b08b43; color: #1a1815; }
+.cp-planche .lo-bouton:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+.cp-planche .cp-carte-go { margin: auto 0 0; padding-top: 14px; }
+.cp-planche .cp-carte-go .lo-bouton { width: auto; min-width: 200px; padding: 8px 22px; }
+@media (max-width: 420px) {
+  .cp-planche .cp-mode { padding: 24px 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .cp-planche .cp-mode, .cp-planche .lo-bouton, .cp-jauge i { transition: none; } .cp-planche .cp-mode:hover { transform: none; } }
+
+/* Pendant une partie : retour à l'accueil des Capitales (le fil d'Ariane est caché) */
+.cp-vers-accueil { display: none; margin: 12px 0 0; }
+.cp-en-jeu .cp-vers-accueil { display: block; }
+.cp-vers-accueil button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 14px 4px 10px; border: 1px solid var(--cp-bord);
+  border-radius: 999px; background: var(--cp-carte); color: var(--cp-encre); font: 600 0.84rem var(--sans); cursor: pointer; }
+.cp-vers-accueil button span { font-size: 1.15rem; line-height: 1; color: var(--cp-or-survol); }
+.cp-vers-accueil button:hover { background: var(--cp-or-pale); border-color: var(--cp-or); }
+.cp-vers-accueil button:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+.cp-en-jeu .cp-partie, .cp-en-jeu .cp-carte-jeu, .cp-en-jeu .cp-fin { margin-top: 10px; }
+
+/* Sections de l'accueil (I. Chaque jour, II. À deux, III. En solo ; plus tard, l'histoire) : chacune sur sa planche crème bordée d'or,
+   titrée comme un chapitre du Guide : chiffre romain doré entre deux filets, puis le titre à empattements. */
+.cp-section { max-width: 980px; box-sizing: border-box; margin: 0 auto; padding: 22px 22px 24px; border: 1px solid var(--cp-bandeau-bord); border-radius: 22px;
+  background: var(--cp-bandeau); }
+.cp-section + .cp-section { margin-top: 22px; }
+.cp-groupe { display: grid; justify-items: center; gap: 6px; margin: 0 auto 18px; color: var(--cp-encre); text-align: center; }
+.cp-groupe-no { display: flex; align-items: center; gap: 14px; width: min(300px, 80%); font: italic 400 1.2rem/1 var(--serif); letter-spacing: 0.06em; color: var(--cp-tag);
+  font-variant-numeric: lining-nums; }
+.cp-groupe-no::before, .cp-groupe-no::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--cp-bord)); }
+.cp-groupe-no::after { background: linear-gradient(90deg, var(--cp-bord), transparent); }
+.cp-groupe-nom { font: 400 clamp(1.55rem, 3.2vw, 2rem)/1.1 var(--serif); letter-spacing: -0.005em; }
+@media (min-width: 600px) {
+  /* Une tuile seule dans sa section : toute la largeur (avec une 2e tuile, on revient à deux par rangée). */
+  .cp-planche > :only-child { grid-column: 1 / -1; }
+  /* La dernière tuile d'un nombre impair : centrée, à la largeur d'une colonne */
+  .cp-planche > :last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
+}
+.cp-planche .cp-carte-go .lo-bouton { min-width: 180px; }
+
+/* Écran de réglages d'un jeu : une grande carte, ses réglages en lignes (étiquette à gauche), puis « Commencer » */
+.cp-reglage.ml-jeu { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 620px; box-sizing: border-box; margin: 14px auto 0;
+  padding: 28px 22px 24px; border: 1px solid var(--cp-bord); border-radius: 16px; outline: 1px solid var(--cp-double); outline-offset: -6px;
+  background: radial-gradient(120% 90% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); color: var(--cp-encre); text-align: center; box-shadow: 0 4px 20px var(--cp-ombre); }
+.cp-reglage .cp-mode-titre { font-size: clamp(22px, 5vw, 28px); }
+.cp-reglage .cp-mode-titre:focus { outline: none; }
+.cp-reglage .cp-raz { position: absolute; top: 14px; right: 16px; margin: 0; padding: 4px 0; border: 0; border-radius: 0; background: none; color: var(--cp-raz);
+  font: 500 12px/1.2 var(--sans); text-underline-offset: 3px; cursor: pointer; }
+.cp-reglage .cp-raz:hover, .cp-reglage .cp-raz:focus-visible { text-decoration: underline; color: var(--cp-encre); }
+.cp-lignes { display: grid; gap: 12px; width: 100%; max-width: 470px; margin: 16px 0 8px; }
+.cp-ligne { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); align-items: center; gap: 12px; text-align: left; }
+.cp-ligne[hidden] { display: none; }
+.cp-ligne-t { display: inline-flex; align-items: center; gap: 8px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-tag); }
+.cp-ligne .cp-segment { justify-self: start; max-width: 100%; }
+.cp-ligne select { justify-self: start; max-width: 100%; min-height: 40px; padding: 6px 14px; border: 1px solid var(--cp-bord); border-radius: 999px; background: var(--cp-carte);
+  color: var(--cp-encre); font: 500 0.9rem var(--sans); text-overflow: ellipsis; }
+.cp-ligne select:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+@media (max-width: 480px) { .cp-ligne { grid-template-columns: minmax(0, 1fr); gap: 6px; } .cp-segment span { padding: 7px 11px; } }
+.cp-reglage .cp-record, .cp-reglage .cp-bilan { margin: 0; min-height: 0; font: 500 0.8rem/1.45 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+.cp-reglage .cp-record:empty, .cp-reglage .ml-message:empty { display: none; }
+.cp-reglage .cp-carte-go { margin: 12px 0 0; }
+.cp-reglage .cp-carte-go .lo-bouton { min-width: 220px; min-height: 46px; padding: 8px 26px; border: 1px solid var(--cp-or-survol); border-radius: 10px; font: 600 1rem var(--sans); }
+.cp-reglage .cp-carte-go .lo-bouton:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+
+/* Sur téléphone, chaque tuile tient sur une rangée : emblème à gauche, titre au centre, « Jouer » à droite */
+@media (max-width: 599px) {
+  .cp-planche { gap: 10px; }
+  .cp-planche .cp-mode { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; grid-template-areas: "e tag go" "e titre go" "e jauge go" "e rec go" "e serie go";
+    align-items: center; column-gap: 14px; row-gap: 2px; padding: 16px 14px 16px 16px; text-align: left; }
+  .cp-planche .cp-mode::after { left: 30%; right: 4%; height: 90%; }
+  .cp-planche .cp-embleme { grid-area: e; margin: 0; }
+  .cp-planche .cp-embleme svg { width: 50px; height: 50px; }
+  .cp-planche .cp-mode-tag { grid-area: tag; font-size: 10px; letter-spacing: 0.12em; }
+  .cp-planche .cp-mode-titre { grid-area: titre; font-size: 19px; text-wrap: pretty; }
+  .cp-planche .cp-jauge { grid-area: jauge; width: 100%; margin: 6px 0 2px; }
+  .cp-planche .cp-record { grid-area: rec; text-align: left; font-size: 0.74rem; }
+  .cp-planche .cp-serie { grid-area: serie; justify-content: flex-start; margin-top: 3px; font-size: 0.76rem; }
+  .cp-planche .cp-serie .cp-flamme { width: 15px; height: 15px; margin-left: -1px; }
+  .cp-planche .cp-carte-go { grid-area: go; margin: 0; padding: 0; }
+  .cp-planche .cp-carte-go .lo-bouton { min-width: 88px; min-height: 40px; padding: 6px 10px; }   /* même largeur partout : « Jouer » et « Explorer » s'alignent */
+  /* Sur téléphone, chaque section devient une bande d'un bord à l'autre de l'écran : les cartes gardent toute leur largeur. */
+  .cp-section { --cp-bord-ecran: max(16px, env(safe-area-inset-left)); margin: 0 calc(-1 * var(--cp-bord-ecran)); padding: 16px var(--cp-bord-ecran) 16px;
+    border-width: 1px 0; border-radius: 0; }
+  .cp-section + .cp-section { margin-top: 14px; }
+  .cp-groupe { gap: 4px; margin-bottom: 12px; }
+  .cp-groupe-no { font-size: 1.05rem; }
+  .cp-groupe-nom { font-size: 1.45rem; }
+}
+
+/* Défi du jour : une case par question (vert : bonne réponse ; rouge : erreur ; vide : pas répondu), partage, classement du jour */
+.cp-defi-fin { display: grid; justify-items: center; gap: 4px; margin: 6px 0 10px; }
+.cp-defi-cases { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 6px; }
+.cp-case { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--filet); background: var(--cp-jauge); }
+.cp-case-bon { border-color: var(--ok); background: var(--ok); }
+.cp-case-faux { border-color: var(--alerte); background: var(--alerte); }
+.cp-defi-fin .ml-actions { margin: 4px 0 0; }
+.cp-defi-copie { min-height: 1.2em; margin: 0; font: 400 0.86rem/1.4 var(--sans); color: var(--cp-encre-2); white-space: pre-line; text-align: center; }
+.cp-defi-demain { margin: 0; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-tag); }
+.cp-defi-classement { width: min(100%, 520px); margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--cp-bandeau-bord, var(--filet)); border-radius: 14px; }
+.cp-defi-classement h3 { margin: 0 0 6px; font: 400 1.15rem/1.3 var(--serif); text-align: center; color: var(--cp-encre); }
+.cp-defi-classement .mc-fin { text-align: center; }
+.cp-defi-voir { margin: 8px 0 0; text-align: center; font: 400 0.86rem/1.4 var(--sans); }
+
+/* Téléphone : pendant une partie, plein écran. L'en-tête du site s'efface ; « ‹ Géographie » et « Terminer » partagent une barre
+   en haut ; l'image de la question (illustration, drapeau ou silhouette) rétrécit juste assez pour que tout tienne sans défiler
+   (--cp-media, calculée par ajuster() dans capitales.js) ; après la réponse, le verdict et « Question suivante » montent du bas
+   de l'écran, toujours à portée de pouce. */
+@media (max-width: 560px) {
+  .cp-en-jeu .cr-tete { display: none; }
+  .cp-en-jeu main.ml-page.cp-page { padding-top: calc(8px + env(safe-area-inset-top)); }
+  .cp-en-jeu .cp-vers-accueil { display: flex; margin: 0; }
+  .cp-en-jeu .cp-vers-accueil button { min-height: 34px; }
+  .cp-en-jeu .cp-partie, .cp-en-jeu .cp-carte-jeu, .cp-en-jeu .cp-fin { margin-top: 8px; }
+  .cp-en-jeu .cp-partie { position: relative; padding: 10px 10px 10px; }
+  .cp-en-jeu .cp-partie .cp-bas { position: absolute; top: -43px; right: 0; display: flex; margin: 0; }
+  .cp-en-jeu .cp-partie .cp-bas .ml-btn-sec { min-height: 34px; padding: 4px 14px; }
+  .cp-en-jeu .cp-partie .ml-sur { flex-wrap: nowrap; gap: 8px; margin: 0; text-align: left; }
+  .cp-en-jeu .cp-partie #cp-etat { flex: 1 1 auto; min-width: 0; font-size: 0.66rem; letter-spacing: 0.06em; }
+  .cp-en-jeu .cp-partie .cp-sur-droite { flex: none; gap: 6px; }
+  .cp-en-jeu .cp-partie .cp-chrono { padding: 2px 8px; font-size: 0.84rem; }
+  .cp-en-jeu #cp-retour .cp-sens { margin: 8px auto 0; }
+  .cp-en-jeu .cp-partie .cp-etoile { min-width: 34px; min-height: 34px; font-size: 1.1rem; }
+  .cp-en-jeu .cp-partie .cp-question { margin: 2px 0 0; }
+  .cp-en-jeu .cp-partie .cp-pays { margin-bottom: 10px; }
+  .cp-en-jeu .cp-partie .cp-pays::after { margin-top: 6px; }
+  .cp-en-jeu .cp-partie .cp-illus { margin: 0 0 8px; }
+  .cp-en-jeu .cp-partie .cp-illus .cp-truc-img { width: auto; height: min(26svh, var(--cp-media, 100svh)); max-height: none; margin-top: 0; }   /* hauteur connue avant le chargement */
+  .cp-en-jeu .cp-partie .cp-drapeau { width: min(280px, 62vw, calc(var(--cp-media, 999px) * 4 / 3)); margin-top: 2px; }
+  .cp-en-jeu .cp-partie .cp-silhouette { width: min(320px, 78vw, calc(var(--cp-media, 999px) * 4 / 3)); margin-top: 2px; }
+  .cp-en-jeu .cp-partie .cp-indices-btns { margin-bottom: 8px; }
+  .cp-en-jeu .cp-partie .cp-indices-btns { gap: 6px; }
+  .cp-en-jeu .cp-partie .cp-indices-btns .ml-btn-sec { min-height: 32px; padding: 4px 10px; font-size: 0.76rem; }
+  .cp-en-jeu .cp-partie .cp-indices:empty { margin: 0; }
+  .cp-en-jeu .cp-partie .cp-indices { margin-bottom: 8px; }
+  .cp-en-jeu .cp-partie .cp-choix { gap: 6px; }
+  .cp-en-jeu .cp-partie .cp-option { min-height: 48px; padding: 8px 12px; }
+  .cp-en-jeu .cp-carte-jeu { position: relative; }
+  .cp-en-jeu #cp-carte-terminer { position: absolute; top: -43px; right: 0; min-height: 34px; padding: 4px 14px; border: 1px solid var(--cp-bord); border-radius: 999px;
+    background: var(--cp-carte); color: var(--cp-encre); font: 600 0.84rem var(--sans); box-shadow: none; }
+  .cp-en-jeu .cp-mode-atlas .cp-carte-actions { display: none; }
+  /* Carte de maîtrise : « Retour au quiz » en pastille, en face de « ‹ Géographie » (comme « Terminer » à l'Épingle) */
+  .cp-en-jeu .cp-mode-maitrise .cp-carte-actions { display: block; height: 0; margin: 0; }
+  .cp-en-jeu .cp-mode-maitrise #cp-atlas-quitter { position: absolute; top: -43px; right: 0; min-width: 0; min-height: 34px; padding: 4px 14px; border: 1px solid var(--cp-bord);
+    border-radius: 999px; background: var(--cp-carte); color: var(--cp-encre); font: 600 0.84rem var(--sans); letter-spacing: 0; box-shadow: none; }
+  .cp-en-jeu .cp-mode-maitrise #cp-atlas-quitter:hover { background: var(--cp-or-pale); border-color: var(--cp-or); }
+  .cp-en-jeu .cp-carte-indices { margin-bottom: 8px; }
+  .cp-en-jeu .cp-carte-indices .ml-btn-sec { min-height: 34px; padding: 4px 12px; }
+  .cp-en-jeu .cp-fleuron { width: 120px; margin: 2px auto 6px; }
+  .cp-en-jeu .cp-carte-aide { margin-top: 6px; font-size: 0.76rem; }
+  .cp-en-jeu .cp-carte-actions { margin-top: 6px; }
+  .cp-en-jeu .cp-carte-actions .lo-bouton { min-height: 42px; }
+  .cp-en-jeu #cp-retour { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 58svh; overflow-y: auto; overscroll-behavior: contain;
+    margin: 0; padding: 16px 18px 0; border: 0; border-top: 1px solid var(--filet); border-radius: 18px 18px 0 0;
+    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.2); animation: cp-monte 0.2s ease-out; }
+  .cp-en-jeu #cp-retour .cp-suite { margin: 12px -18px 0; padding: 10px 18px calc(12px + env(safe-area-inset-bottom)); border-radius: 0; }
+  /* Contre-la-montre : la question suivante vient toute seule ; le verdict reste court (bonne réponse), sans fiche ni bouton */
+  .cp-en-jeu .cp-partie[data-mode="chrono"] #cp-retour { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .cp-en-jeu .cp-partie[data-mode="chrono"] #cp-retour :is(.cp-note, .cp-fait, .cp-truc, .cp-fiche, .cp-suite) { display: none; }
+}
+@keyframes cp-monte { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cp-en-jeu #cp-retour { animation: none; } }

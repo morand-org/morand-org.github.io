@@ -30,7 +30,7 @@
 - Gambie — Banjul — En Gambie, on joue du banjo jusqu'en juillet : ban-jul.
 - Ghana — Accra — Au Ghana, un gars nage et s'accroche à une pirogue : accro !
 - Guinée — Conakry — En Guinée, le marchand crie ses prix dans un cône : cône-à-cri !
-- Guinée équatoriale — Malabo — Sous la chaleur de l'équateur, on a mal au bobo : mal-à-bo.
+- Guinée équatoriale — Ciudad de la Paz — Sous la chaleur de l'équateur, on avait mal au bobo sur l'île (mal-à-bo) : la capitale est partie chercher la paix sur le continent, à Ciudad de la Paz.
 
 ## Groupe 6
 - Guinée-Bissau — Bissau — La capitale est déjà dans le nom du pays : c'est la deuxième moitié, après le trait d'union.
@@ -65,7 +65,7 @@
 ## Groupe 11
 - Sierra Leone — Freetown — Comme au Liberia voisin, des esclaves libérés y ont trouvé refuge : leur « ville libre » porte un nom anglais.
 - Somalie — Mogadiscio — En Somalie, on boit un moka en écoutant un disque : moka-disque-io.
-- Soudan — Khartoum, Port-Soudan — Au Soudan, le Nil Blanc et le Nil Bleu se rejoignent après un quart de tour : quart-toum. Pendant la guerre, le gouvernement siège au grand port du pays.
+- Soudan — Khartoum — Au Soudan, le Nil Blanc et le Nil Bleu se rejoignent après un quart de tour : quart-toum.
 - Soudan du Sud — Djouba — Au Soudan du Sud, le plus jeune pays du monde, on joue au bal : joue-ba.
 
 ## Groupe 12
@@ -226,7 +226,7 @@
 
 ## Groupe 38
 - Inde — New Delhi — En Inde, un nouveau (« new ») délice au curry : new-délice.
-- Indonésie — Jakarta, Nusantara — En Indonésie, Jack a un jeu de tarot : Jack-a-tarot. La future capitale veut dire « l'archipel » (Nusa-ntara).
+- Indonésie — Jakarta — En Indonésie, Jack a un jeu de tarot : Jack-a-tarot. La future capitale veut dire « l'archipel » (Nusa-ntara).
 - Irak — Bagdad — En Irak, une bague tombe dans la main de papa (« dad ») : bague-dad.
 - Iran — Téhéran — En Iran, on sert le thé en rang : thé-et-rang.
 

@@ -102,12 +102,134 @@ Les questions pour OpenEvidence (bouton de la section « Sources et limites ») 
 
 Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil et un cas complet de genou.
 
+## Duel des capitales (page cachée)
+
+`/capitales/duel/` : deux appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
+capitales, en choix multiples ; ou l'épingle sur la carte), sur 10, 20 ou 30 questions, avec tous les pays ou sans les 50 plus difficiles (les
+50 moins peuplés hors d'Europe ; les leurres peuvent encore en venir). Un appareil crée la partie et reçoit un code de 4 lettres
+(lien `/capitales/duel/#CODE`) ; l'autre le rejoint. Chaque question s'affiche au même moment sur les deux, un seul
+essai par joueur, et chacun marque selon sa vitesse : 5 secondes par question, et une bonne réponse vaut 10 points,
+plus 1 point par demi-seconde restante au compteur, soit de 20 à 11 points (une mauvaise, 0). Le temps est mesuré sur chaque
+appareil depuis l'affichage (un réseau lent ne désavantage pas). Sur la carte (la vue d'Épingle sur la carte,
+`capitales/carte-vue.js`) : 10 secondes pour planter l'épingle, qui vaut (10 + 1 par seconde restante) × e^(−d / 1 492,7 km),
+la moitié à 1 000 km environ ; chaque épingle porte le portrait du joueur. Détails dans l'en-tête de `capitales/duel/duel.js`.
+Identité : un joueur connecté joue sous son pseudo et son portrait (à changer dans Mon compte) ; sans compte, un nom
+amusant et un portrait tirés au hasard, gardés sur l'appareil (« Un autre nom » en tire d'autres). À la fin d'un premier
+duel, ce nom entre au classement des duels : un compte anonyme de Firebase (connexion « Anonyme » à activer dans la
+console) le réserve comme un pseudo, et « Un autre nom » renomme ensuite aussi ses lignes du classement.
+
+Les deux appareils passent par une base Firebase Realtime Database (Google, offre gratuite), sans aucun script de
+Google : la page lui parle par son API REST et son flux en direct (EventSource). Y transitent le code, les noms entrés,
+les questions et les réponses touchées ; une partie de plus d'un jour est effacée quand une autre est créée.
+
+Relier la base (une fois) :
+
+1. console.firebase.google.com → créer un projet (sans Google Analytics).
+2. Créer → Realtime Database → Créer une base de données (emplacement au choix), en mode verrouillé.
+3. Onglet Règles : coller `capitales/duel/regles.json`, publier. Une partie se lit et s'écrit par son code ; la liste
+   des parties ne se lit que pour le ménage.
+4. Copier l'adresse de la base (en haut de l'onglet Données) dans `capitales/duel/config.js` (`window.DUEL_BASE`).
+
+Test : deux navigateurs jouent une partie entière, reliés par l'émulateur Firebase (Java ; rien ne sort de la machine) :
+
+```
+npx firebase-tools setup:emulators:database   # une fois : télécharge l'émulateur
+node tests/duel.test.mjs
+```
+
+## Comptes des Capitales (facultatifs)
+
+`/capitales/compte/` et `/capitales/classement/` : connexion Google facultative, pseudo et portrait (15 portraits,
+`capitales/compte/avatars/`), progrès gardé d'un appareil à l'autre et classement public (contre-la-montre et séries
+avec tous les pays, duels). Toujours sans script de Google : la connexion passe par la page de Google (OpenID Connect,
+portée `openid` seulement : ni nom ni courriel), puis par l'API REST de Firebase Authentication ; les données vont
+dans la même base que le duel. Détails et modèle des données dans l'en-tête de `capitales/compte/compte.js`.
+
+Les règles de la base (`capitales/duel/regles.json`) protègent le reste : chacun n'écrit que son profil et ses
+scores, un pseudo n'appartient qu'à un joueur, un score ne fait que monter et reste plausible (au plus une bonne
+réponse par seconde au contre-la-montre, 195 de suite en série, +1 victoire et +600 points par duel, au plus un duel
+toutes les 20 s). Un admin retire un joueur depuis le classement (bouton « Retirer du classement ») ; il ne peut plus
+y revenir. Fin d'un duel : le résultat (victoire, défaite ou nulle) et les points partent séparément (les points par
+tranches de 300) ; ce que la base refuse attend sur l'appareil et repart ensuite. La revanche part quand les deux joueurs
+l'ont demandée. Bilan public des duels (`duelistes/{uid}` : défaites, nulles, séries, meilleure partie) : une partie
+par écriture, et ses victoires doivent égaler celles du classement ; la première fois, les victoires d'avant comptent
+comme une série sans défaite. Toucher un joueur au classement ouvre son profil ; Mon compte montre « Mes duels ».
+Tant que les règles publiées n'ont pas `duelistes`, seules les victoires et les points partent (défaites et nulles
+attendent sur l'appareil).
+
+Ouvrir les comptes (une fois, après la base du duel) :
+
+1. Console Firebase → Authentication → Commencer → Méthode de connexion → Google : activer (nom public : « Morand »,
+   courriel d'assistance au choix), enregistrer. Noter l'« ID client Web » (configuration du SDK Web).
+2. Authentication → Paramètres → Domaines autorisés : ajouter `www.morand.org`.
+3. console.cloud.google.com, même projet → API et services → Identifiants → « Web client (auto created by Google
+   Service) » : origine JavaScript autorisée `https://www.morand.org`, URI de redirection autorisé
+   `https://www.morand.org/capitales/compte/`.
+4. Realtime Database → Règles : coller de nouveau `capitales/duel/regles.json`, publier.
+5. Paramètres du projet → Général : copier la « Clé API Web » dans `capitales/duel/config.js`
+   (`window.CAPITALES_CLE`), et l'ID client Web dans `window.CAPITALES_GOOGLE`.
+6. Se nommer admin : se connecter une fois, copier l'« Identifiant du compte » (Mon compte → Gérer mon compte), puis
+   dans Realtime Database → Données, ajouter `admins/<identifiant>` = `true`.
+
+Les deux valeurs vides, les comptes restent fermés : rien ne s'affiche et les jeux marchent sans compte.
+
+Test : règles de la base, puis plusieurs navigateurs connectés par un faux service d'authentification (profil,
+pseudo unique, classement, synchro, fin de partie, duel, retrait, suppression) :
+
+```
+node tests/compte.test.mjs
+```
+
+## Jeux de géographie : Palette, Défi du jour, Silhouettes
+
+L'accueil `/capitales/` range les jeux en trois sections, chacune sur sa planche titrée d'un chiffre romain (I. Chaque
+jour, II. À deux, III. En solo ; une section Histoire pourra s'ajouter). Une carte seule dans sa section prend toute la
+largeur sur ordinateur ; avec une 2e carte, on revient à deux par rangée. Chaque jeu a son écran de réglages (durée,
+type de réponse, pays) avant de commencer. Le choix des pays offre tous les pays, un continent, « Les 50 plus
+difficiles » (les 50 moins peuplés hors d'Europe, la même liste que le duel peut retirer ; records gardés sur l'appareil,
+sans classement) et, pour les quiz, les listes personnelles (étoiles, à retravailler).
+
+- **Palette** (`/capitales/couleurs/`) : un drapeau par jour, montré par ses couleurs en camembert ; on nomme le pays
+  en 6 essais. Chaque essai donne la ressemblance de son drapeau (en %) et chaque essai manqué ajoute un indice
+  (continent, population, première lettre, capitale). Données : `node outils/capitales/couleurs.mjs` (refait
+  `capitales/couleurs/donnees.json` à partir des drapeaux du quiz).
+- **Défi du jour** (dans `capitales/capitales.js`) : les mêmes 10 questions pour tous chaque jour (capitales, drapeaux,
+  drapeaux et capitales, du plus connu au moins connu), tirées d'une graine faite de la date de Montréal ; un seul essai,
+  résultat à partager en émojis. Série de jours : une flamme compte les jours d'affilée où le défi a été joué (« jours » du
+  progrès, donc gardés sur le compte) ; elle tient jusqu'à minuit tant que le défi du jour reste à jouer (flamme éteinte).
+- **Silhouettes** : quel pays a cette forme ? Contours de Natural Earth (domaine public) : voir l'en-tête de
+  `outils/capitales/silhouettes.mjs`, qui refait `capitales/silhouettes.json`.
+- **Épingle sur la carte** et **Atlas des capitales** (`capitales/carte.js`) : la carte (`capitales/carte.json`), son
+  dessin et ses gestes (déplacement, zoom aux doigts) sont dans `capitales/carte-vue.js`, que le duel sur la carte reprend.
+  Après chaque épingle (solo et duel), un mot selon la distance (Dans le mille ≤ 50 km, Tout près ≤ 300 km, Proche
+  ≤ 1 000 km, Loin) ; le trait file de l'épingle à la capitale, qui apparaît au bout (`precision` et `reveler`).
+- **Carte de maîtrise** : depuis l'écran d'un quiz déjà joué, l'atlas avec chaque pays selon sa cote dans ce quiz (or :
+  maîtrisé ; or pâle : en cours ; rouille : à retravailler ; crème : jamais vu), une légende chiffrée et l'état dans la
+  fiche du pays ; « Retour au quiz » rouvre son écran.
+
+Les joueurs connectés entrent au classement du jour (`palette-AAAAMMJJ`, `defi-AAAAMMJJ` : un seul résultat par jour)
+et au classement des Silhouettes. Après un changement de `capitales/duel/regles.json`, le republier dans la console
+Firebase (Realtime Database → Règles).
+
 ## Recherche de l'accueil
 
 `morand/recherche.js` cherche dans les données déjà publiées des outils (`guides/donnees.json`,
 `crds/crds_data.json`, `codes/codes_data.json`, `map/data.json`), chargées au premier usage du champ. Rien n'est
 transmis. Dans CRDS Morand, les favoris et les recherches récentes restent dans le stockage de l'appareil
 (`morand.crds.favoris`, `morand.crds.recents`).
+
+## Textes courts et « i »
+
+Les descriptions restent courtes ; le détail se replie derrière un « i » : `<details class="info"><summary
+aria-label="…">i</summary><div><p>…</p></div></details>`. Styles : `crds/crds.css` (pages au style CRDS, MSK et
+Géographie), `antidepresseurs/choix/choix.css` (outils d'aide à la décision, `details.info` seulement : `p.info` y sert
+aux fiches), `guides/aide-decision/aide-decision.css`. `morand/info.js` (facultatif) garde un seul « i » ouvert et le
+referme par un toucher ailleurs ou par Échap.
+
+Tableaux 2026 (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception) : sous le tableau, une légende
+courte (les cotes) reste visible; la légende complète et les renvois se replient derrière « Légende et renvois »
+(`outils/<tableau>/page.py`). `morand/impression.js` les ouvre à l'impression; le guide PDF les reçoit ouverts
+(`outils/<tableau>/tableau.py`).
 
 ## Tests
 

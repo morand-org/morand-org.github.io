@@ -37,7 +37,8 @@ P = [
 ("Ghana", AF, ["Accra"], [], "", "Au Ghana, on s'« accroche » à Accra.", "Le Ghana a été en 1957 le premier pays d'Afrique subsaharienne à obtenir son indépendance."),
 ("Guinée", AF, ["Conakry"], [], "", "En Guinée, on crie « Conakry ! » depuis la presqu'île.", "Le centre de Conakry est sur la presqu'île de Kaloum, qui s'avance dans l'océan."),
 ("Guinée-Bissau", AF, ["Bissau"], [], "", "Guinée-Bissau : la capitale est déjà dans le nom.", "Le pays compte aussi l'archipel des Bijagos, une réserve de biosphère."),
-("Guinée équatoriale", AF, ["Malabo"], [], "", "Malabo : la capitale « mal à bord » du continent, sur une île.", "Malabo est sur l'île de Bioko, et non sur le continent."),
+("Guinée équatoriale", AF, ["Ciudad de la Paz"], ["Ciudad de La Paz", "Oyala", "Malabo"], "Ciudad de la Paz, sur le continent, est la capitale depuis janvier 2026. Malabo, sur l'île de Bioko, l'était depuis 1968 ; les ministères la quittent peu à peu.",
+ "Malabo était « mal à bord », sur son île : la capitale est partie chercher la paix sur le continent, à Ciudad de la Paz.", "Ciudad de la Paz a été bâtie en pleine forêt à partir de 2008, sous le nom d'Oyala."),
 ("Kenya", AF, ["Nairobi"], [], "", "Nairobi, la « ville de l'eau fraîche » en langue maasaï.", "Le parc national de Nairobi, avec ses girafes et ses lions, touche la ville."),
 ("Lesotho", AF, ["Maseru"], [], "", "Lesotho : Maseru, la ville des montagnes.", "Le Lesotho est entièrement entouré par l'Afrique du Sud."),
 ("Liberia", AF, ["Monrovia"], [], "", "Le Liberia, pays « libre », et sa capitale, la ville de Monroe.", "La ville porte le nom du président américain James Monroe."),
@@ -59,7 +60,7 @@ P = [
 ("Seychelles", AF, ["Victoria"], [], "", "Victoria, comme la reine : l'une des plus petites capitales du monde.", "Victoria est sur l'île de Mahé."),
 ("Sierra Leone", AF, ["Freetown"], [], "", "Freetown, la « ville libre ».", "Elle a été fondée en 1792 pour accueillir des esclaves libérés."),
 ("Somalie", AF, ["Mogadiscio"], ["Mogadishu", "Mogadicio"], "", "Mogadiscio, sur la côte de l'océan Indien : « mo-ga-dis-cio ».", "C'est l'une des plus anciennes villes portuaires de la côte est de l'Afrique."),
-("Soudan", AF, ["Khartoum", "Port-Soudan"], ["Khartum", "Port Soudan", "Port Sudan"], "Khartoum est la capitale ; pendant la guerre commencée en 2023, le gouvernement s'est replié à Port-Soudan.",
+("Soudan", AF, ["Khartoum"], ["Khartum"], "Pendant la guerre commencée en 2023, le gouvernement s'est replié à Port-Soudan ; il est revenu à Khartoum en janvier 2026.",
  "Khartoum, là où les deux Nils se rejoignent.", "Le Nil blanc et le Nil bleu s'y rejoignent."),
 ("Soudan du Sud", AF, ["Djouba"], ["Juba", "Djuba"], "", "Le Soudan du Sud, le plus jeune pays : Djouba.", "Indépendant depuis 2011, le Soudan du Sud est le plus jeune pays du monde."),
 ("Tanzanie", AF, ["Dodoma"], [], "Dodoma est la capitale officielle ; Dar es Salaam reste la plus grande ville et le centre économique.",
@@ -161,7 +162,7 @@ P = [
 ("Bahreïn", AS, ["Manama"], [], "", "Bahreïn : Manama, « le lieu du repos ».", "Bahreïn est un archipel relié à l'Arabie saoudite par un long pont."),
 ("Bangladesh", AS, ["Dacca"], ["Dhaka"], "", "Bangladesh : Dacca (Dhaka), la ville des pousse-pousse.", "Dacca est surnommée la « capitale mondiale du rickshaw »."),
 ("Bhoutan", AS, ["Thimphou"], ["Thimphu"], "", "Bhoutan : Thimphou, la capitale sans feux de circulation.", "Il n'y a pas de feux de circulation : des policiers dirigent la circulation à la main."),
-("Birmanie (Myanmar)", AS, ["Naypyidaw"], ["Naypyitaw", "Nay Pyi Taw", "Naypyitaw"], "Naypyidaw a remplacé Rangoun comme capitale en 2005.",
+("Birmanie (Myanmar)", AS, ["Naypyidaw"], ["Naypyitaw", "Nay Pyi Taw"], "Naypyidaw a remplacé Rangoun comme capitale en 2005.",
  "Birmanie : Naypyidaw, la « demeure des rois », bâtie de toutes pièces.", "La ville est connue pour ses autoroutes immenses et presque vides."),
 ("Brunei", AS, ["Bandar Seri Begawan"], [], "", "Brunei : Bandar Seri Begawan, un long nom pour un petit pays.", "On y trouve un grand village sur pilotis, Kampong Ayer."),
 ("Cambodge", AS, ["Phnom Penh"], ["Phnom-Penh"], "", "Cambodge : Phnom Penh, la « colline de grand-mère Penh ».", "La ville est là où le Mékong rejoint le Tonlé Sap."),
@@ -171,7 +172,7 @@ P = [
 ("Émirats arabes unis", AS, ["Abou Dabi"], ["Abu Dhabi", "Abou Dhabi", "Abu Dabi"], "", "Émirats : pas Dubaï ! Abou Dabi.", "La grande mosquée Cheikh-Zayed est l'une des plus grandes du monde."),
 ("Géorgie", AS, ["Tbilissi"], ["Tbilisi"], "", "Géorgie : Tbilissi, la ville des sources chaudes.", "Son nom vient d'un mot géorgien qui veut dire « chaud », à cause de ses sources."),
 ("Inde", AS, ["New Delhi"], ["Delhi", "Nouvelle-Delhi", "New-Delhi"], "", "Inde : New Delhi, et non Bombay.", "New Delhi a été construite par les Britanniques et inaugurée en 1931."),
-("Indonésie", AS, ["Jakarta", "Nusantara"], ["Djakarta"], "Jakarta est la capitale ; le déménagement vers Nusantara, sur l'île de Bornéo, est en cours.",
+("Indonésie", AS, ["Jakarta"], ["Djakarta", "Nusantara"], "Jakarta est la capitale ; le déménagement vers Nusantara, sur l'île de Bornéo, est en cours.",
  "Indonésie : Jakarta, sur l'île de Java.", "Jakarta s'enfonce de plusieurs centimètres par année : c'est une des raisons du projet de nouvelle capitale."),
 ("Irak", AS, ["Bagdad"], ["Baghdad"], "", "Irak : Bagdad, la ville des Mille et Une Nuits.", "La ville est traversée par le Tigre."),
 ("Iran", AS, ["Téhéran"], ["Teheran", "Tehran"], "", "Iran : Téhéran, au pied des montagnes de l'Elbourz.", "Par temps clair, on voit de la ville le mont Damavand, le plus haut sommet du pays."),
@@ -182,7 +183,7 @@ P = [
 ("Kazakhstan", AS, ["Astana"], ["Nour-Soultan", "Nur-Sultan"], "", "Kazakhstan : Astana, un nom qui veut dire « capitale ».", "La ville s'est appelée Nour-Soultan de 2019 à 2022."),
 ("Kirghizistan", AS, ["Bichkek"], ["Bishkek"], "", "Kirghizistan : Bichkek, au pied des montagnes.", "Son nom viendrait d'une baratte servant à faire le koumis, le lait de jument fermenté."),
 ("Koweït", AS, ["Koweït"], ["Koweit", "Koweït City", "Kuwait", "Kuwait City"], "", "Facile : au Koweït, la capitale s'appelle Koweït.", "Ses tours d'eau en forme de bulbes sont le symbole de la ville."),
-("Laos", AS, ["Vientiane"], ["Vientiane"], "", "Laos : Vientiane, la ville du bois de santal.", "La ville est au bord du Mékong, face à la Thaïlande."),
+("Laos", AS, ["Vientiane"], ["Viangchan"], "", "Laos : Vientiane, la ville du bois de santal.", "La ville est au bord du Mékong, face à la Thaïlande."),
 ("Liban", AS, ["Beyrouth"], ["Beirut"], "", "Liban : Beyrouth, au bord de la Méditerranée.", "On l'a longtemps surnommée le « Paris du Moyen-Orient »."),
 ("Malaisie", AS, ["Kuala Lumpur", "Putrajaya"], ["KL", "Kuala-Lumpur"], "Kuala Lumpur est la capitale officielle ; le gouvernement siège à Putrajaya.",
  "Malaisie : Kuala Lumpur, « KL », la ville des tours jumelles.", "Les tours Petronas ont été les plus hautes du monde de 1998 à 2004."),
@@ -275,6 +276,9 @@ VILLES = {
 "Tonga": ["Neiafu"], "Vanuatu": ["Luganville"],
 }
 
+# Leurres toujours proposés en choix multiples pour la capitale de ce pays (quiz des capitales, drapeaux et capitales, duel).
+TOUJOURS = {"Canada": ["Verchères"]}
+
 if __name__ == "__main__":
     assert len(P) == 195, len(P)
     noms = [p[0] for p in P]; assert len(set(noms)) == 195, "doublon"
@@ -283,6 +287,9 @@ if __name__ == "__main__":
     inconnus = set(VILLES) - set(noms); assert not inconnus, inconnus
     toutes = {x for p in P for x in p[2] + p[3]}
     for n, l in VILLES.items():
+        for v in l: assert v not in toutes, (n, v, "est une capitale acceptée")
+    assert set(TOUJOURS) <= set(noms), set(TOUJOURS) - set(noms)
+    for n, l in TOUJOURS.items():
         for v in l: assert v not in toutes, (n, v, "est une capitale acceptée")
     sans = [n for n in noms if not VILLES.get(n)]; print("pays sans grande ville autre que la capitale :", ", ".join(sans))
     # Truc mnémotechnique et fiche du pays (après la réponse) : fiches/<continent>.py (truc, langues, religion, indépendance,
@@ -322,7 +329,7 @@ if __name__ == "__main__":
     spec = importlib.util.spec_from_file_location("sens_drapeaux", os.path.join(ici, "sens_drapeaux.py"))
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); SENS = mod.D
     assert set(SENS) == set(noms), ("sens_drapeaux.py ne couvre pas exactement les 195 pays", set(noms) ^ set(SENS))
-    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), "note": note, "memo": FICHES[n][0], "image": image(n), "drapeau": f"/capitales/drapeaux/{DRAP[n]['code']}.svg", "semblables": DRAP[n]["semblables"], "jumeaux": JUM[n], "sens": SENS[n], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
+    sortie = [{"pays": n, "continent": c, "capitales": r, "aussi": a, "villes": VILLES.get(n, []), **({"toujours": TOUJOURS[n]} if n in TOUJOURS else {}), "note": note, "memo": FICHES[n][0], "image": image(n), "drapeau": f"/capitales/drapeaux/{DRAP[n]['code']}.svg", "semblables": DRAP[n]["semblables"], "jumeaux": JUM[n], "sens": SENS[n], "fait": f, "infos": infos(n)} for n, c, r, a, note, m, f in P]
     racine = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
     with open(os.path.join(racine, "capitales/pays.json"), "w", encoding="utf8") as fh:
         json.dump(sorted(sortie, key=lambda x: x["pays"]), fh, ensure_ascii=False, indent=0)

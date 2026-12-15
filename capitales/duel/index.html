@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Duel des capitales | Morand</title>
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/crds/crds.css">
+<link rel="stylesheet" href="/locomoteur/locomoteur.css">
+<link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
+<link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/duel/duel.css">
+<link rel="stylesheet" href="/capitales/compte/compte.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/compte/compte.js" defer></script>
+<script src="/capitales/carte-vue.js" defer></script>
+<script src="/capitales/duel/duel.js" defer></script>
+<script src="/morand/info.js" defer></script>
+</head>
+<body>
+<header class="cr-tete">
+  <a class="cr-marque" href="/">Morand</a>
+  <nav class="cr-onglets" aria-label="Outils Morand">
+    <a href="/wealth/">Wealth</a>
+    <a href="/guides/">Guide</a>
+    <a href="/map/">Map</a>
+    <a href="/crds/">CRDS</a>
+    <a href="/codes/">Codes</a>
+    <a href="/locomoteur/">MSK</a>
+  </nav>
+</header>
+<main class="ml-page cp-page dl-page">
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/capitales/">Géographie</a><span aria-hidden="true">›</span><span>Duel</span></nav>
+  <p class="dl-reseau" id="dl-reseau" role="status" hidden></p>
+
+  <!-- Accueil : identité, créer ou rejoindre -->
+  <section class="ml-jeu dl-accueil" id="dl-accueil" aria-labelledby="dl-accueil-titre">
+    <h1 class="ml-titre" id="dl-accueil-titre">Duel</h1>
+    <div class="dl-sous">Deux appareils, les mêmes questions au même moment. <details class="info"><summary aria-label="Les points">i</summary><div><p>5 secondes par question. Une bonne réponse vaut 10 points, plus 1 point par demi-seconde qui reste au compteur : jusqu'à 20 points. Un seul essai par question.</p><p>Sur la carte : 10 secondes pour planter l'épingle. Plus elle est près de la capitale et rapide, plus elle rapporte (20 points au plus, la moitié à 1 000 km).</p></div></details></div>
+    <p class="ml-message" id="dl-config" role="status" hidden>Le duel n'est pas encore relié à sa base Firebase (capitales/duel/config.js).</p>
+    <div class="dl-identite" id="dl-identite">
+      <span class="dl-identite-portrait" id="dl-moi-portrait"></span>
+      <div class="dl-identite-texte">
+        <p class="cp-mode-tag">Vous</p>
+        <p class="dl-identite-nom" id="dl-moi-nom"></p>
+        <p class="dl-identite-bas" id="dl-moi-bas"></p>
+      </div>
+    </div>
+    <div class="dl-entrees">
+      <div class="cp-mode dl-bloc">
+        <p class="cp-mode-tag">Nouvelle partie</p>
+        <p class="cp-mode-desc">Vous choisissez le quiz et le nombre de questions ; l'autre appareil entre le code.</p>
+        <p><button type="button" class="lo-bouton" id="dl-creer">Créer une partie</button></p>
+      </div>
+      <form class="cp-mode dl-bloc" id="dl-form-code" autocomplete="off">
+        <p class="cp-mode-tag">Rejoindre</p>
+        <label class="cache" for="dl-code">Code de la partie</label>
+        <input class="dl-champ dl-champ-code" id="dl-code" type="text" maxlength="4" placeholder="CODE" autocapitalize="characters" spellcheck="false" enterkeyhint="go" inputmode="text">
+        <p><button type="submit" class="lo-bouton" id="dl-rejoindre">Rejoindre</button></p>
+      </form>
+    </div>
+    <p class="ml-message dl-erreur" id="dl-erreur" role="alert"></p>
+    <div class="dl-top" id="dl-top-accueil" hidden></div>
+  </section>
+
+  <!-- Salon : code, joueurs, réglages -->
+  <section class="ml-jeu dl-salon" id="dl-salon" hidden aria-labelledby="dl-salon-titre">
+    <h2 class="ml-titre" id="dl-salon-titre">Partie <span class="dl-code-grand" id="dl-code-affiche"></span></h2>
+    <p class="dl-partager"><button type="button" class="ml-btn-sec" id="dl-partager">Partager le lien</button> <span class="dl-copie" id="dl-copie" role="status"></span></p>
+    <ul class="dl-joueurs" id="dl-joueurs"></ul>
+    <div class="dl-reglages">
+      <fieldset class="cp-segment" id="dl-sujet">
+        <legend>Quiz</legend>
+        <label><input type="radio" name="dl-sujet" value="capitale"><span>Capitales</span></label>
+        <label><input type="radio" name="dl-sujet" value="drapeau"><span>Drapeaux</span></label>
+        <label><input type="radio" name="dl-sujet" value="drapcap"><span>Drapeaux et capitales</span></label>
+        <label><input type="radio" name="dl-sujet" value="carte"><span>Carte</span></label>
+      </fieldset>
+      <fieldset class="cp-segment" id="dl-nombre">
+        <legend>Questions</legend>
+        <label><input type="radio" name="dl-n" value="10"><span>10</span></label>
+        <label><input type="radio" name="dl-n" value="20"><span>20</span></label>
+        <label><input type="radio" name="dl-n" value="30"><span>30</span></label>
+      </fieldset>
+      <div class="dl-ligne">
+        <fieldset class="cp-segment" id="dl-pays">
+          <legend>Pays</legend>
+          <label><input type="radio" name="dl-pays" value="tous"><span>Tous les pays</span></label>
+          <label><input type="radio" name="dl-pays" value="facile"><span>Sans les 50 plus difficiles</span></label>
+        </fieldset>
+        <details class="info"><summary aria-label="Les 50 pays retirés">i</summary><div><p>Les 50 pays les moins peuplés hors d'Europe : <span id="dl-difficiles"></span>.</p></div></details>
+      </div>
+    </div>
+    <p class="dl-sons"><button type="button" class="dl-bascule" data-son="musique" aria-pressed="true">Musique</button><button type="button" class="dl-bascule" data-son="effets" aria-pressed="true">Sons et vibrations</button></p>
+    <p class="dl-attente" id="dl-attente" role="status"></p>
+    <p class="ml-actions"><button type="button" class="lo-bouton" id="dl-commencer" disabled>Commencer</button><button type="button" class="ml-btn-sec" id="dl-quitter-salon">Quitter</button></p>
+  </section>
+
+  <!-- Partie -->
+  <section class="ml-jeu dl-partie" id="dl-partie" hidden aria-labelledby="dl-question">
+    <div class="dl-haut">
+      <button type="button" class="dl-icone" data-son="musique" aria-pressed="true" aria-label="Musique"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="dl-off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <p class="dl-rang">Question <span id="dl-rang"></span></p>
+      <button type="button" class="dl-icone" data-son="effets" aria-pressed="true" aria-label="Sons et vibrations"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="dl-on" d="M15.5 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="dl-off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dl-tableau" aria-live="off">
+      <p class="dl-camp dl-moi"><span class="dl-av" id="dl-av-moi" aria-hidden="true"></span><span class="dl-nom" id="dl-nom-moi">Vous</span><b class="dl-points" id="dl-pts-moi">0</b></p>
+      <p class="dl-camp dl-lui"><b class="dl-points" id="dl-pts-lui">0</b><span class="dl-nom" id="dl-nom-lui"></span><span class="dl-av" id="dl-av-lui" aria-hidden="true"></span><span class="dl-a-clique" id="dl-a-clique" hidden>a répondu</span></p>
+      <span class="dl-gain dl-gain-moi" id="dl-gain-moi" aria-hidden="true"></span><span class="dl-gain dl-gain-lui" id="dl-gain-lui" aria-hidden="true"></span>
+    </div>
+    <div class="dl-mise" aria-hidden="true"><span class="dl-crans" id="dl-crans"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="dl-mise-txt" id="dl-mise"></span></div>
+    <div class="dl-scene">
+      <p class="cp-question" id="dl-consigne"></p>
+      <h2 class="ml-titre cp-pays dl-question" id="dl-question" tabindex="-1"></h2>
+      <div class="cp-choix dl-choix" id="dl-choix" role="group" aria-label="Choix de réponse"></div>
+      <div class="cp-carte dl-carte" id="dl-carte" hidden>
+        <svg id="dl-svg" role="img" aria-label="Carte du monde : touchez pour planter l’épingle" xmlns="http://www.w3.org/2000/svg"></svg>
+        <p class="cp-zoom" role="group" aria-label="Zoom"><button type="button" id="dl-zoom-plus" aria-label="Zoomer">+</button><button type="button" id="dl-zoom-moins" aria-label="Dézoomer">−</button><button type="button" id="dl-zoom-tout" aria-label="Voir le monde entier">⤢</button></p>
+      </div>
+    </div>
+    <p class="dl-verdict" id="dl-verdict" aria-live="polite"></p>
+    <p class="dl-bonne" id="dl-bonne"></p>
+    <p class="cp-bas"><button type="button" class="ml-btn-sec" id="dl-arreter">Quitter la partie</button></p>
+    <div class="dl-desert" aria-hidden="true"></div>
+    <!-- Écrans par-dessus la question : décompte (rose des vents), résultat de la manche, numéro de la question suivante. -->
+    <div class="dl-ecran dl-decompte" id="dl-decompte" hidden>
+      <p class="dl-ecran-sur" id="dl-decompte-sur"></p>
+      <p class="dl-ecran-duel" id="dl-decompte-duel"></p>
+      <div class="dl-rose">
+        <svg viewBox="0 0 220 220" width="230" height="230" aria-hidden="true" focusable="false">
+          <circle class="dl-r-trait" cx="110" cy="110" r="104" fill="none" stroke-width="1.5"/>
+          <circle class="dl-r-trait" cx="110" cy="110" r="95" fill="none" stroke-width="0.8" stroke-dasharray="2 5"/>
+          <polygon class="dl-r-ombre" points="110,40 116,104 180,110 116,116 110,180 104,116 40,110 104,104" transform="rotate(45 110 110)"/>
+          <polygon class="dl-r-etoile" points="110,4 121,99 216,110 121,121 110,216 99,121 4,110 99,99" stroke-width="1"/>
+        </svg>
+        <p class="dl-voile" id="dl-voile" aria-live="assertive"></p>
+      </div>
+      <p class="dl-ecran-note" id="dl-decompte-note">10 points par bonne réponse,<br>plus 1 par demi-seconde qui reste</p>
+    </div>
+    <div class="dl-ecran dl-manche" id="dl-manche" hidden aria-hidden="true"></div>
+    <div class="dl-ecran dl-intro" id="dl-intro" hidden aria-hidden="true"><p>Question</p><b id="dl-intro-n"></b><i></i></div>
+  </section>
+
+  <!-- Fin -->
+  <section class="ml-jeu cp-fin dl-fin" id="dl-fin" hidden aria-labelledby="dl-fin-titre">
+    <div class="dl-fin-portraits" id="dl-fin-portraits" aria-hidden="true"></div>
+    <h2 class="ml-verdict" id="dl-fin-titre" tabindex="-1"></h2>
+    <p class="ml-reponse" id="dl-fin-score"></p>
+    <p class="dl-fin-temps" id="dl-fin-temps"></p>
+    <div class="cp-erreurs dl-recap" id="dl-recap"></div>
+    <p class="ml-actions" id="dl-fin-hote"><button type="button" class="lo-bouton" id="dl-revanche">Revanche</button><button type="button" class="ml-btn-sec" id="dl-reglages">Changer le quiz</button></p>
+    <p class="dl-attente" id="dl-fin-invite"></p>
+    <div class="dl-top" id="dl-top-fin" hidden></div>
+    <p class="cp-bas"><button type="button" class="ml-btn-sec" id="dl-quitter-fin">Quitter</button></p>
+    <div class="dl-desert" aria-hidden="true"></div>
+  </section>
+
+  <details class="cr-sources">
+    <summary><h2>À propos</h2></summary>
+    <p class="cr-petit">Les deux appareils passent par une base Firebase (Google) : le code de la partie, les noms entrés, les questions et les réponses touchées y transitent. Une partie de plus d'un jour est effacée quand une nouvelle est créée.</p>
+    <p class="cr-petit">Une bonne réponse vaut 10 points, plus 1 point par demi-seconde qui reste au compteur : 20 points en moins d'une demi-seconde, 11 dans la dernière ; une mauvaise réponse ne rapporte rien. Le temps est compté sur chaque appareil à partir du moment où la question s'y affiche : un réseau plus lent ne désavantage pas. Chaque question dure au plus 5 secondes.</p>
+    <p class="cr-petit">Sur la carte, un toucher plante l'épingle (on peut d'abord déplacer la carte et zoomer) ; on a 10 secondes. Elle vaut 10 points, plus 1 par seconde qui reste, multipliés par sa précision : 1 sur la capitale, la moitié à 1 000 km, presque rien à l'autre bout du monde. Le même barème qu'Épingle sur la carte.</p>
+    <p class="cr-petit">Musique, sons et vibrations se coupent avec les boutons du salon ou du haut de la partie ; le choix reste sur l'appareil. L'iPhone ne permet pas aux pages web de vibrer.</p>
+  </details>
+</main>
+<footer class="cr-pied"><a href="/confidentialite/">Confidentialité</a><span>MMXXVI</span></footer>
+</body>
+</html>
