@@ -51,10 +51,13 @@ Vérification de cohérence (registre, sources, questions, couverture) :
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 14 déc. 2026 : 41 questions (hypertension 20, suicide 10, méningite 6, douleur thoracique 5), aucune relue.
-Objectifs sans source vérifiée : douleur thoracique (syndrome aortique aigu, syndrome coronarien, causes digestives et
-autres : KE-029-01, 03, 04a, 04b), suicide (KE-093-06 dépistage de l'acétaminophène et de l'AAS, KE-093-07 patient
-traumatisé), grossesse (les 20 objectifs). Méningite : questions limitées à l'enfant de plus de 2 mois et aux contacts.
+État au 15 déc. 2026 : 67 questions (grossesse 26, hypertension 20, suicide 10, méningite 6, douleur thoracique 5),
+aucune relue ; 16 sources, 120 extraits vérifiés. Objectifs sans source vérifiée : douleur thoracique (syndrome aortique
+aigu, syndrome coronarien, causes digestives et autres : KE-029-01, 03, 04a, 04b), suicide (KE-093-06 dépistage de
+l'acétaminophène et de l'AAS, KE-093-07 patient traumatisé), grossesse (KE-045-09a et 09b, complications pendant le
+travail ; la prééclampsie, la rupture des membranes et les saignements de la grossesse attendent aussi la SOGC).
+Méningite : questions limitées à l'enfant de plus de 2 mois et aux contacts. Grossesse : chapitres 2 à 6 des lignes
+directrices nationales de l'ASPC (PDF de publications.gc.ca), Diabète Canada (chapitre 36) et GÉCSSP (2022).
 
 ## Direction artistique (`direction-artistique/`)
 
