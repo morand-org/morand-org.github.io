@@ -1,0 +1,111 @@
+# CMFC Morand (en préparation, rien n'est publié)
+
+Section d'étude pour l'examen de certification du CMFC (printemps 2027) : QCM et questions à menu, au style de
+Géographie, avec les mêmes comptes. Page prévue : `/cmfc/`, cachée (non indexée, sans lien) jusqu'à la fin du lot pilote.
+
+## Registre des objectifs (`registre/`)
+
+- `sujets.json` : les 105 sujets prioritaires, titres exacts de la table des matières française. Le rang est la position
+  dans cette liste, pas un numéro du CMFC.
+- Un fichier par sujet (`029-douleur-thoracique.json`…) : chaque élément clé et chaque sous-élément (a, b, c) est un
+  objectif, avec son texte recopié mot pour mot, ses habiletés, ses phases et sa page. Identifiant stable :
+  `KE-<rang>-<élément><lettre>` (ex. `KE-045-05b`).
+- Habiletés et phases : libellé canonique de la Partie I ; quand le tableau imprime une autre forme (« Référer en
+  consultation » pour Orientation, « Habileté technique »), elle est gardée dans `imprime`.
+- Extraction : `python3 outils/cmfc/extraire_partie3.py <PDF> <sortie.json>` (colonnes lues par position, pages de
+  suite comprises), puis lecture de l'image de chaque page avant de passer un sujet à « vérifié ».
+
+Lot pilote vérifié le 14 déc. 2026 : douleur thoracique, grossesse, hypertension, méningite, suicide (54 objectifs).
+
+Source : Crichton T, et al. *Les objectifs d'évaluation pour la certification en médecine de famille*, 2e éd.,
+Collège des médecins de famille du Canada, 2020. Reproduction permise à des fins éducatives, personnelles et non
+commerciales, avec attribution.
+
+## Sources (`sources/sources.json`)
+
+- Une fiche par document : titre, organisme, référence, DOI, liens, rang (1 à 6, voir plus bas), statut (actuel,
+  réaffirmé, remplacé en partie…), portée (population visée et exclusions), langue, date et méthode de vérification.
+- Chaque fiche porte des **extraits** : citations mot pour mot du document, avec leur lieu (recommandation, tableau,
+  figure) et les objectifs du registre qu'elles soutiennent (`SRC-BC-TEV-T3`…). Une question ne renvoie qu'à des extraits.
+- Vérification : le fichier est produit par `sources/construire_sources.py`, qui lit le texte téléchargé du document, le normalise
+  (Unicode, guillemets, espaces) et refuse toute citation absente du texte. Les figures sont lues dans le PDF.
+- `a_verifier` : documents repérés mais dont le texte intégral n'a pas pu être lu. Aucune question ne s'y appuie.
+- Rang des sources : 1 recommandation canadienne officielle (INESSS, GÉCSSP), 2 société médicale canadienne,
+  3 organisme national ou professionnel, 4 recommandation provinciale ou institutionnelle, 5 synthèse, 6 étude primaire.
+  Une recommandation provinciale (Québec, C.-B.) sert pour la nuance québécoise ou à défaut d'une source nationale lisible.
+
+## Questions (`questions/`)
+
+Règles du CMFC : *Lignes directrices pour la rédaction des Simulations écrites de prise en charge clinique (SAMP) du CMFC*
+(août 2026) et *Plan directeur et spécifications du contenu du volet des SAMP* (juin 2026). Banque réécrite selon ces documents
+le 15 déc. 2026 (choix du propriétaire).
+
+- Un fichier par sujet, même rang que le registre : `{ sujet, note, cas: [...] }`.
+- **Cas** (`C-<rang>-<numéro>`) : une vignette de 300 mots au plus, puis 2 à 5 questions (5 à 10 réponses attendues par cas),
+  et son `milieu` : `bureau`, `hopital`, `urgence` ou `domicile` (domicile ou soins de longue durée). Les renseignements
+  nouveaux d'une question vont au début de son énoncé (« Le LCR montre… ») ; une question ne doit pas trahir la réponse d'une
+  question précédente du cas.
+- **Question** (`Q-<rang>-<numéro>`, numérotée à la suite dans le sujet) : sa `phase` (`anamnese`, `diagnostic`,
+  `prise_en_charge`, `prevention`) ; l'énoncé finit par la question puis la consigne du CMFC (« Choisissez-en UNE. »,
+  « Choisissez-en TROIS. »). Le constructeur tire de l'énoncé ce qu'il apprend de nouveau (`info`), que la page rappelle sous
+  la vignette aux questions suivantes du cas.
+- `format` : `qcm` (4 ou 5 choix, une bonne réponse) ou `menu` (`a_choisir` de 2 à 5 bonnes réponses, au moins 2 distracteurs
+  par bonne réponse), les deux formats du SAMP. Choix sans point final, de longueur semblable (la bonne réponse ne doit pas se
+  deviner à sa longueur : au plus 35 % des QCM où elle est la plus longue, autant la plus courte), sans absolus ni mots vagues
+  (toujours, jamais, aucun, souvent…), énoncés sans négation, noms génériques, sigles écrits en toutes lettres.
+- `explication` (affichée après la réponse), `pourquoi_pas` (une raison pour chaque choix faux), `perle` et
+  `nuance_qc` (facultatifs). La bonne réponse suit la norme canadienne ; la particularité québécoise va dans `nuance_qc`.
+- `sources` : extraits cités, rôle `principale` (soutient la réponse) ou `complementaire` (précise un cas, une exception).
+- `statut` : deux étapes distinctes. `source_verifiee` (chaque affirmation comparée aux extraits cités) et `relue`
+  (relecture clinique par un médecin, `null` tant qu'elle n'est pas faite). Une question non relue n'est pas validée.
+
+Vérification de cohérence (registre, sources, cas et questions, règles du guide, couverture, répartition par milieu et par phase) :
+
+```bash
+node outils/cmfc/verifier-banque.mjs
+```
+
+État au 15 déc. 2026 : 35 cas et 111 questions (grossesse 12 cas et 37 questions, hypertension 8 et 27, méningite 7 et 23,
+suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ; 17 sources, 126 extraits vérifiés. Répartition encore loin du plan
+directeur : milieux bureau 51 %, hôpital 17 %, urgence 23 %, domicile 9 % (plan 55, 15, 15, 15) ; phases anamnèse 13 %,
+diagnostic 32 %, prise en charge 42 %, prévention 13 % (plan 20, 35, 30, 15). Les prochains lots visent plus de cas à domicile
+et en soins de longue durée, et plus de questions d'anamnèse. Objectifs sans source vérifiée : douleur thoracique (syndrome aortique
+aigu, syndrome coronarien, causes digestives et autres : KE-029-01, 03, 04a, 04b), suicide (KE-093-06 dépistage de
+l'acétaminophène et de l'AAS, KE-093-07 patient traumatisé), grossesse (KE-045-09a et 09b, complications pendant le
+travail ; la prééclampsie, la rupture des membranes et les saignements de la grossesse attendent aussi la SOGC).
+Méningite : enfant de plus de 2 mois et contacts (Société canadienne de pédiatrie, MSSS) ; adulte d'après le guide
+d'antibiothérapie régional du CISSS de Lanaudière (rang 4, `source_regionale`), faute de ligne directrice canadienne
+nationale (choix du propriétaire, 15 déc. 2026). Le guide réserve la dexaméthasone de l'adulte au pneumocoque
+soupçonné : les questions n'en dépendent pas. Grossesse : chapitres 2 à 6 des lignes
+directrices nationales de l'ASPC (PDF de publications.gc.ca), Diabète Canada (chapitre 36) et GÉCSSP (2022).
+
+## Page `/cmfc/` (prototype caché)
+
+Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site, aucun lien vers elle ; progrès gardés sur
+l'appareil (`localStorage` « morand-cmfc-v2 » ; la v1, en questions isolées numérotées autrement, est abandonnée), sans compte ni
+classement pour l'instant (les comptes de Géographie et les règles de la base ne sont pas touchés).
+
+- `cmfc/banque.json` : construite par `node outils/cmfc/construire-banque.mjs` (registre, sources et questions) ; à refaire après
+  chaque changement de la banque. Les tests (`SCENARIOS=fichiers`) refusent une banque incohérente ou pas à jour.
+- Chaque question s'affiche sous la vignette de son cas (milieu, rang de la question dans le cas) et, au besoin, la « suite du
+  cas » : ce que les questions précédentes du cas ont appris.
+- Défi du jour : des cas entiers, de sujets différents, qui font 10 questions (3 ou 4 cas), les mêmes pour tous le même jour
+  (heure de l'Est) ; les questions d'un cas gardent leur ordre ; correction après chaque question.
+- Révision espacée, par question : une question manquée (ou réussie en partie) revient seule le lendemain, sous sa vignette ;
+  réussie, dans 3, 7, 14, puis 30 jours, ensuite maîtrisée. Les questions jamais vues arrivent par cas, dans l'ordre du cas,
+  10 par jour (le dernier cas peut être coupé : la suite vient le lendemain) ; sujet facultatif.
+- Pointage du CMFC : 1 point par bonne réponse choisie, 0 par mauvaise ; un menu « choisissez-en trois » vaut 3 points. Score en
+  points et en pourcentage. Une question n'est réussie (pour la révision) qu'avec tous ses points.
+- À venir : l'examen blanc, qui suivra les proportions du plan directeur (milieux et phases) et donnera le bilan par phase et par
+  milieu (choix du propriétaire, 15 déc. 2026).
+- Choix mêlés à l'affichage (dans la banque, la bonne réponse est souvent la première) ; au défi, le même ordre pour tous.
+- Toutes les questions s'affichent, avec « non relue » tant qu'un médecin ne les a pas relues (`statut.relue`).
+- En-tête provisoire : le cèdre de Morand (`morand/ouverture-cedre.svg`) sur le guilloché (`cmfc/guilloche.svg`, généré par
+  `direction-artistique/guilloche.cjs`), en attendant l'illustration « buste et cèdre ».
+- Tests : scénario `cmfc` de `tests/site.test.mjs`.
+
+## Direction artistique (`direction-artistique/`)
+
+« Sceau de cèdre », approuvée le 14 déc. 2026 : composants de Géographie, accent vert cèdre, fond guilloché (généré par
+`guilloche.cjs`), en-tête « buste et cèdre » (à produire), titre « Examen CMFC ». Maquette :
+`construire-planche.cjs` (voir l'en-tête du script).

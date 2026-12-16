@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="fr-CA" data-accent="cedre" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMFC Morand : proposition de direction artistique (v1)</title>
+<style>
+@font-face { font-family: "Inter"; src: url(data:font/woff2;base64,{{INTER}}) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(data:font/woff2;base64,{{NEWSREADER}}) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+/* ---------- Jetons : mêmes bases que Géographie (« Méridien d'or »), accent propre au CMFC ---------- */
+:root {
+  --serif: "Newsreader", ui-serif, Georgia, serif; --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fond: #faf8f2; --carte: #ffffff; --carte-2: #fbf7ee; --bord: #d4b475; --double: rgba(212, 180, 117, 0.45);
+  --encre: #1a1815; --encre-2: #6b6356; --or: #c5a059; --or-survol: #b08b43; --or-pale: #f5efe2; --tag: #7f6125;
+  --bandeau: #f7f3e9; --bandeau-bord: #e5d7b8; --jauge: #efe8d8; --sec: #faf7f0; --sec-bord: #b89146; --sec-texte: #3d3528;
+  --ombre: rgba(180, 145, 70, 0.07); --ombre-survol: rgba(180, 145, 70, 0.16); --gravure: 0.34;
+  --erreur: #a8432f; --erreur-fond: #f6e1da;
+  --accent: #1f4a3a; --accent-2: #2f6b52; --accent-pale: #e4eee8; --ok: #1f6b45; --ok-fond: #e1efe6;
+  color-scheme: light;
+}
+:root[data-accent="prusse"] { --accent: #1f3b5c; --accent-2: #2e5580; --accent-pale: #e5ecf4; --ok: #2f6b3a; --ok-fond: #e3efe3; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] { --fond: #12110d; --carte: #1d1b15; --carte-2: #16140f; --bord: #74603a; --double: rgba(212, 180, 117, 0.2);
+    --encre: #efe9dc; --encre-2: #b9b09d; --or-survol: #d4b475; --or-pale: #2a2419; --tag: #dcc285; --bandeau: #1a1813; --bandeau-bord: #3b3325;
+    --jauge: #322c21; --sec: #211e17; --sec-bord: #c5a059; --sec-texte: #ebe3cf; --ombre: rgba(0,0,0,.25); --ombre-survol: rgba(0,0,0,.4); --gravure: 0.2;
+    --erreur: #e39a85; --erreur-fond: #3a231d; --accent: #8cc7a8; --accent-2: #6fae8d; --accent-pale: #1b2a22; --ok: #8fd3ad; --ok-fond: #1a2c22; color-scheme: dark; }
+  :root[data-theme="auto"][data-accent="prusse"] { --accent: #93b7e0; --accent-2: #7aa1cf; --accent-pale: #1b2533; --ok: #9bd09b; --ok-fond: #1d2b1d; }
+}
+:root[data-theme="sombre"] { --fond: #12110d; --carte: #1d1b15; --carte-2: #16140f; --bord: #74603a; --double: rgba(212, 180, 117, 0.2);
+  --encre: #efe9dc; --encre-2: #b9b09d; --or-survol: #d4b475; --or-pale: #2a2419; --tag: #dcc285; --bandeau: #1a1813; --bandeau-bord: #3b3325;
+  --jauge: #322c21; --sec: #211e17; --sec-bord: #c5a059; --sec-texte: #ebe3cf; --ombre: rgba(0,0,0,.25); --ombre-survol: rgba(0,0,0,.4); --gravure: 0.2;
+  --erreur: #e39a85; --erreur-fond: #3a231d; --accent: #8cc7a8; --accent-2: #6fae8d; --accent-pale: #1b2a22; --ok: #8fd3ad; --ok-fond: #1a2c22; color-scheme: dark; }
+:root[data-theme="sombre"][data-accent="prusse"] { --accent: #93b7e0; --accent-2: #7aa1cf; --accent-pale: #1b2533; --ok: #9bd09b; --ok-fond: #1d2b1d; }
+
+* { box-sizing: border-box; }
+html { background: var(--fond); }
+body { margin: 0; color: var(--encre); background: var(--fond); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.page { max-width: 1120px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* Barre de la planche (hors maquette) */
+.outil { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between;
+  padding: 10px 20px; background: color-mix(in srgb, var(--fond) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--bandeau-bord); }
+.outil-titre { margin: 0; font: 600 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tag); }
+.outil-reglages { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 700px) { .outil { position: static; } }
+.capture .outil { display: none; }
+
+/* En-tête Morand (copie de l'existant) */
+.tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 30px 0 10px; border-bottom: 1px solid var(--encre); }
+.marque { font: 500 19px/1 var(--serif); letter-spacing: .32em; color: var(--encre); text-decoration: none; }
+.onglets { display: flex; flex-wrap: wrap; gap: 4px 28px; font: 500 12.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.onglets span { color: var(--encre-2); }
+.onglets .actif { color: var(--encre); box-shadow: inset 0 -2px 0 var(--or); padding-bottom: 6px; }
+
+/* Sections de la planche */
+.chap { margin: 64px 0 0; }
+.chap-no { margin: 0; font: italic 400 20px/1 var(--serif); color: var(--or); text-align: center; }
+.chap-titre { margin: 4px 0 6px; font: 400 clamp(1.7rem, 3vw, 2.2rem)/1.15 var(--serif); text-align: center; }
+.chap-lead { max-width: 720px; margin: 0 auto 26px; text-align: center; color: var(--encre-2); }
+.note { margin: 10px 0 0; font: 500 12px/1.5 var(--sans); color: var(--encre-2); }
+.note b { color: var(--encre); }
+.maquette { position: relative; }
+.maquette::after { content: attr(data-etiquette); position: absolute; top: -11px; left: 18px; padding: 2px 8px; border-radius: 999px; background: var(--fond);
+  border: 1px solid var(--bandeau-bord); font: 600 10px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); }
+
+/* ---------- Composants communs (repris de Géographie) ---------- */
+.double { border: 1px solid var(--bord); border-radius: 16px; padding: 5px; background: var(--carte); box-shadow: 0 8px 24px var(--ombre); }
+.double > .int { border: 1px solid var(--double); border-radius: 12px; background: linear-gradient(180deg, var(--carte), var(--carte-2)); }
+.pilule { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 16px; border: 1px solid var(--bord); border-radius: 999px;
+  background: var(--carte); color: var(--encre); font: 600 14px/1 var(--sans); cursor: pointer; }
+.pilule.discrete { border-color: var(--bandeau-bord); font-weight: 500; color: var(--encre-2); }
+.pilule[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: #1a1815; }
+.bouton-or { display: inline-flex; justify-content: center; align-items: center; min-width: 180px; min-height: 42px; padding: 8px 22px; border: 1px solid #a98443;
+  border-radius: 10px; background: linear-gradient(135deg, #dcbf83, #c5a059 55%, #b08b43); color: #1a1815; font: 700 15px/1 var(--sans);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 6px rgba(120, 90, 30, .18); cursor: pointer; }
+.bouton-noir { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 8px 26px; border: 0; border-radius: 999px;
+  background: var(--encre); color: var(--fond); font: 600 15px/1 var(--sans); cursor: pointer; }
+.tag { margin: 0; font: 600 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tag); }
+.tag-accent { color: var(--accent); }
+.segment { display: inline-flex; padding: 3px; border: 1px solid var(--bandeau-bord); border-radius: 999px; background: var(--carte); }
+.segment span { padding: 7px 14px; border-radius: 999px; font: 600 13.5px/1 var(--sans); color: var(--encre-2); }
+.segment .on { background: var(--or); color: #1a1815; }
+
+/* Emblèmes dorés (mêmes dégradés que Géographie) */
+.svgdefs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.emb { display: block; width: 58px; height: 58px; }
+.emb .p { fill: url(#cm-or-plein); } .emb .s { fill: url(#cm-or-sombre); } .emb .c { fill: #fbf1d3; }
+.emb .tp { fill: none; stroke: url(#cm-or-plein); } .emb .ts { fill: none; stroke: url(#cm-or-sombre); } .emb .tc { fill: none; stroke: #fbf1d3; }
+
+/* ---------- I. Palette et typographie ---------- */
+.nuancier { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.nuance { border: 1px solid var(--bandeau-bord); border-radius: 12px; overflow: hidden; background: var(--carte); }
+.nuance i { display: block; height: 58px; }
+.nuance p { margin: 0; padding: 8px 10px 10px; font: 500 12px/1.4 var(--sans); color: var(--encre-2); }
+.nuance b { display: block; color: var(--encre); font-weight: 600; }
+.typo { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+.typo .double .int { padding: 18px 20px; }
+.t-serif { font: 400 2.6rem/1.1 var(--serif); margin: 4px 0; }
+.t-sans { font: 600 1.6rem/1.2 var(--sans); margin: 4px 0; }
+
+/* ---------- II. Accueil ---------- */
+.entete { text-align: center; }
+.cadre { width: min(360px, 100%); margin: 0 auto 12px; padding: 7px; border-radius: 16px; background: linear-gradient(135deg, #e9d39c, #c5a059 50%, #a98443); box-shadow: 0 10px 26px var(--ombre-survol); }
+.cadre .img { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; outline: 1px solid rgba(255,255,255,.7); outline-offset: -5px; overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #fffdf6, #efe9da 70%); display: grid; place-items: center; }
+.cadre .img::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml;base64,{{GUILLOCHE}}") center / cover no-repeat; opacity: .55; }
+.cadre .img span { position: relative; max-width: 78%; padding: 6px 10px; border-radius: 8px; background: rgba(255,253,246,.86); font: 500 12px/1.4 var(--sans); color: #6b6356; }
+.h1 { margin: 6px 0 0; font: 400 clamp(2.2rem, 4vw, 2.9rem)/1.05 var(--serif); }
+.sous { margin: 8px 0 16px; font: 600 11px/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--tag); }
+.compte { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; max-width: 940px; margin: 0 auto 14px; }
+.compte small { color: var(--encre-2); font-size: 13px; }
+.g { width: 18px; height: 18px; }
+.section-j { max-width: 980px; margin: 0 auto 22px; padding: 18px 22px 24px; border: 1px solid var(--bandeau-bord); border-radius: 18px; background: var(--bandeau); }
+.groupe { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 0 14px; font-weight: 400; }
+.groupe-no { display: flex; align-items: center; gap: 14px; font: italic 400 18px/1 var(--serif); color: var(--or); }
+.groupe-no::before, .groupe-no::after { content: ""; width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--bord)); }
+.groupe-no::after { transform: scaleX(-1); }
+.groupe-nom { font: 400 clamp(1.5rem, 2.6vw, 1.85rem)/1.2 var(--serif); }
+.planche { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 640px) { .planche { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .planche .seule { grid-column: 1 / -1; } }
+.mode { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 18px 20px;
+  border: 1px solid var(--bord); border-radius: 14px; background: var(--carte); box-shadow: 0 6px 18px var(--ombre); text-align: center; }
+.mode::before { content: ""; position: absolute; inset: 5px; z-index: -1; border: 1px solid var(--double); border-radius: 10px;
+  background: url("data:image/svg+xml;base64,{{GUILLOCHE}}") center 42% / 540px auto no-repeat; opacity: var(--gravure); }
+.mode-titre { margin: 0; font: 400 1.38rem/1.25 var(--serif); }
+.mode-desc { margin: 0; max-width: 34ch; font-size: 13.5px; color: var(--encre-2); }
+.record { margin: 2px 0 6px; font: 500 12.5px/1.4 var(--sans); color: var(--encre-2); font-variant-numeric: tabular-nums; }
+.record b { color: var(--accent); }
+.mode .bouton-or { width: min(100%, 200px); margin-top: 4px; }
+.mode .sujets { margin: 0 0 4px; font: 500 12.5px/1.4 var(--sans); color: var(--encre-2); }
+.compteur { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--accent-pale); color: var(--accent); font: 600 12px/1.4 var(--sans); }
+@media (max-width: 639px) {
+  .mode { flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; gap: 4px 14px; padding: 16px; }
+  .mode .emb { width: 44px; height: 44px; }
+  .mode .txt { flex: 1 1 0; min-width: 0; }
+  .mode .mode-desc, .mode .sujets { display: none; }
+  .mode .record { margin: 0; }
+  .mode .bouton-or { width: auto; min-width: 0; margin: 0; padding: 8px 13px; font-size: 14px; flex: none; }
+  .mode .tag { font-size: 10px; letter-spacing: .1em; }
+  .mode-titre { font-size: 1.2rem; }
+}
+
+/* ---------- III. Question ---------- */
+.ecrans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+@media (min-width: 980px) { .ecrans { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
+.q .int { padding: 18px 22px 22px; }
+.q-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.q-etat { margin: 0; font: 600 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); }
+.q-actions { display: flex; gap: 8px; }
+.rond { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--bandeau-bord); border-radius: 50%; background: var(--carte); color: var(--encre-2); }
+.rond svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.progres { height: 4px; margin: 12px 0 16px; border-radius: 99px; background: var(--jauge); overflow: hidden; }
+.progres i { display: block; width: 30%; height: 100%; background: linear-gradient(90deg, var(--or), var(--or-survol)); }
+.sujet { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 4px 12px 4px 6px; border: 1px solid var(--bandeau-bord); border-radius: 999px;
+  background: var(--bandeau); font: 600 12.5px/1.3 var(--sans); color: var(--encre); }
+.sujet .no { display: grid; place-items: center; min-width: 34px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: var(--fond);
+  font: 700 11px/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.sujet svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vignette { margin: 0 0 12px; font: 400 1.12rem/1.62 var(--serif); }
+.vignette .val { font: 500 .94rem/1 var(--sans); font-variant-numeric: tabular-nums; padding: 1px 5px; border-radius: 5px; background: var(--or-pale); }
+.question { margin: 0 0 16px; font: 600 1.02rem/1.45 var(--sans); }
+.choix { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.choix button { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--bandeau-bord); border-radius: 12px;
+  background: var(--sec); color: var(--encre); font: 400 15px/1.45 var(--sans); text-align: left; cursor: pointer; }
+.choix .t { flex: 1 1 0; min-width: 0; }
+.choix .n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: -1px; border-radius: 50%; background: var(--jauge); color: var(--encre-2); font: 700 12px/1 var(--sans); }
+.choix .bonne { border-color: var(--ok); background: var(--ok-fond); }
+.choix .bonne .n { background: var(--ok); color: var(--fond); }
+.choix .mauvaise { border-color: var(--erreur); background: var(--erreur-fond); }
+.choix .mauvaise .n { background: var(--erreur); color: var(--fond); }
+.choix .verdict { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; font: 600 12px/1.4 var(--sans); }
+.choix .bonne .verdict { color: var(--ok); } .choix .mauvaise .verdict { color: var(--erreur); }
+.choix svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.q-bas { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+@media (max-width: 560px) {
+  .choix button { flex-wrap: wrap; row-gap: 4px; }
+  .choix .verdict { order: 3; flex-basis: 100%; margin-left: 36px; }
+  .section-j { padding: 14px 12px 16px; }
+  .q .int, .menu .int, .corr .int, .bord .int { padding: 16px 14px 18px; }
+}
+
+/* Question à menu */
+.menu .int { padding: 18px 22px 22px; }
+.menu-consigne { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin: 0 0 10px; font: 600 13px/1.4 var(--sans); }
+.menu-consigne span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.choisis { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; margin: 0 0 10px; }
+.choisis span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 5px 12px; border-radius: 999px; background: var(--accent); color: var(--fond); font: 600 13px/1.2 var(--sans); }
+.choisis span::after { content: "×"; font-size: 15px; opacity: .8; }
+.filtre { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); color: var(--encre-2); font-size: 14.5px; }
+.filtre svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.liste { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 4px; border: 1px solid var(--bandeau-bord); border-radius: 12px; list-style: none; background: var(--sec); }
+.liste li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; font-size: 14.5px; }
+.liste li + li { border-top: 1px solid var(--bandeau-bord); }
+.liste .case { flex: none; width: 18px; height: 18px; border: 1.5px solid var(--bord); border-radius: 5px; background: var(--carte); }
+.liste .pris .case { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--carte); }
+.liste .pris { font-weight: 600; }
+
+/* ---------- IV. Correction ---------- */
+.corr .int { padding: 20px 22px 22px; }
+.corr-verdict { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font: 400 1.6rem/1.2 var(--serif); color: var(--erreur); }
+.corr-verdict svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.corr-rep { margin: 0 0 12px; font: 400 15px/1.5 var(--sans); }
+.corr-rep b { color: var(--ok); }
+.corr h3 { margin: 16px 0 6px; font: 600 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tag); }
+.corr p { margin: 0 0 8px; }
+.pourquoi { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pourquoi li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-size: 14.5px; }
+.pourquoi .n { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--jauge); color: var(--encre-2); font: 700 11px/1 var(--sans); }
+.perle { display: grid; grid-template-columns: 26px 1fr; gap: 10px; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--or-pale); border: 1px solid var(--bandeau-bord); font-size: 14.5px; }
+.perle svg { width: 22px; height: 22px; fill: none; stroke: var(--or-survol); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.cle { margin: 14px 0 0; padding: 12px 14px 12px 16px; border-left: 3px solid var(--accent); border-radius: 4px 12px 12px 4px; background: var(--accent-pale); }
+.cle p.tag { margin: 0; font: 600 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.cle p:not(.tag) { margin: 4px 0 6px; font: 400 15px/1.55 var(--serif); }
+.cle small { display: block; font-size: 11.5px; color: var(--encre-2); }
+.source { display: grid; grid-template-columns: 26px 1fr; gap: 10px; margin: 12px 0 0; padding: 12px 14px; border: 1px solid var(--bandeau-bord); border-radius: 12px; background: var(--carte); font-size: 13.5px; }
+.source svg { width: 22px; height: 22px; fill: none; stroke: var(--encre-2); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.source b { display: block; font-size: 14px; color: var(--encre); }
+.statuts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.statut { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font: 600 11.5px/1.5 var(--sans); }
+.statut.oui { background: var(--ok-fond); color: var(--ok); } .statut.non { background: var(--jauge); color: var(--encre-2); }
+.corr .q-bas { margin-top: 18px; }
+
+/* ---------- V. Tableau de bord ---------- */
+.bord .int { padding: 20px 22px 24px; }
+.tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 20px; }
+.tuile { padding: 12px 14px; border: 1px solid var(--bandeau-bord); border-radius: 12px; background: var(--sec); }
+.tuile .tag { font-size: 10.5px; }
+.tuile b { display: block; margin-top: 4px; font: 400 2rem/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.tuile small { color: var(--encre-2); font-size: 12.5px; }
+.tuile.due b { color: var(--accent); }
+.grille-t { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 10px; }
+.grille-t h3 { margin: 0; font: 400 1.3rem/1.2 var(--serif); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--encre-2); }
+.legende li { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 14px; height: 14px; border-radius: 4px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
+.grille span { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; font: 600 10px/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--encre-2); }
+.n0 { background: var(--jauge); }
+.n1 { background: color-mix(in srgb, var(--accent) 22%, var(--carte)); }
+.n2 { background: color-mix(in srgb, var(--accent) 45%, var(--carte)); color: var(--encre) !important; }
+.n3 { background: color-mix(in srgb, var(--accent) 70%, var(--carte)); color: var(--fond) !important; }
+.n4 { background: var(--accent); color: var(--fond) !important; }
+.grille .du::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 1.5px var(--carte); }
+.barres { display: grid; gap: 7px; margin: 18px 0 0; }
+.barre { display: grid; grid-template-columns: 170px 1fr 44px; gap: 10px; align-items: center; font-size: 13px; }
+.barre .rail { height: 8px; border-radius: 99px; background: var(--jauge); overflow: hidden; }
+.barre .rail i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.barre b { font: 600 12.5px/1 var(--sans); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .barre { grid-template-columns: 1fr 44px; } .barre .rail { grid-column: 1 / -1; grid-row: 2; } }
+
+/* ---------- VI. Emblèmes et icônes ---------- */
+.rangee { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.case-emb { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px 14px; border: 1px solid var(--bandeau-bord); border-radius: 14px; background: var(--carte); text-align: center; }
+.case-emb .emb { width: 72px; height: 72px; }
+.case-emb p { margin: 0; font: 600 12.5px/1.35 var(--sans); }
+.case-emb small { color: var(--encre-2); font-size: 11.5px; }
+.tailles { display: flex; align-items: end; gap: 10px; }
+.tailles .emb:nth-child(1) { width: 72px; height: 72px; } .tailles .emb:nth-child(2) { width: 44px; height: 44px; } .tailles .emb:nth-child(3) { width: 28px; height: 28px; }
+.icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+.icone { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px; border: 1px solid var(--bandeau-bord); border-radius: 12px; background: var(--carte); text-align: center; font: 500 12px/1.35 var(--sans); color: var(--encre-2); }
+.icone svg { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- VII. Concepts et inventaire ---------- */
+.concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.concept .int { padding: 16px 18px; height: 100%; }
+.concept h3 { margin: 4px 0 6px; font: 400 1.25rem/1.25 var(--serif); }
+.concept p { margin: 0 0 6px; font-size: 14px; }
+.reco { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--fond); font: 700 10.5px/1.6 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.inventaire { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--carte); border: 1px solid var(--bandeau-bord); border-radius: 12px; overflow: hidden; }
+.inventaire th, .inventaire td { padding: 9px 10px; border-bottom: 1px solid var(--bandeau-bord); text-align: left; vertical-align: top; }
+.inventaire thead th { position: sticky; top: 52px; background: var(--bandeau); font: 600 10.5px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--tag); }
+.inventaire .cat td { padding-top: 16px; background: var(--sec); font: 400 1.1rem/1.2 var(--serif); color: var(--encre); }
+.inventaire td:first-child { font-weight: 600; min-width: 150px; }
+.prod { display: inline-block; padding: 1px 8px; border-radius: 999px; font: 600 11px/1.6 var(--sans); white-space: nowrap; }
+.prod.svg { background: var(--accent-pale); color: var(--accent); } .prod.gem { background: var(--or-pale); color: var(--tag); border: 1px solid var(--bandeau-bord); }
+.prod.css { background: var(--jauge); color: var(--encre-2); } .prod.exist { background: transparent; color: var(--encre-2); border: 1px dashed var(--bandeau-bord); }
+.tableau-defile { overflow-x: auto; }
+.pied { margin-top: 70px; padding-top: 14px; border-top: 1px solid var(--bandeau-bord); display: flex; justify-content: space-between; font: 600 11px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); }
+</style>
+</head>
+<body>
+
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="cm-or-plein" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca3"/><stop offset=".45" stop-color="#d2ad62"/><stop offset="1" stop-color="#9c7631"/></linearGradient>
+  <linearGradient id="cm-or-sombre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39a4e"/><stop offset="1" stop-color="#7d5a22"/></linearGradient>
+  <!-- Emblèmes des modes (64 × 64) -->
+  <symbol id="e-defi" viewBox="0 0 64 64">
+    <path fill="url(#cm-or-sombre)" d="M21 37 14.5 58l7.2-3.6L26 61l5.5-21z"/><path fill="url(#cm-or-sombre)" d="M43 37l6.5 21-7.2-3.6L38 61l-5.5-21z"/>
+    <circle fill="url(#cm-or-plein)" cx="32" cy="26" r="20"/><circle fill="none" stroke="#fbf1d3" cx="32" cy="26" r="15" stroke-width="1.3" opacity=".8"/>
+    <path fill="#fbf1d3" d="M32 15.5l3 6.2 6.8 1-4.9 4.7 1.2 6.7L32 30.9l-6.1 3.2 1.2-6.7-4.9-4.7 6.8-1z"/>
+  </symbol>
+  <symbol id="e-revision" viewBox="0 0 64 64">
+    <rect fill="url(#cm-or-sombre)" x="9" y="12" width="31" height="40" rx="4" transform="rotate(-9 24.5 32)"/>
+    <rect fill="url(#cm-or-plein)" x="22" y="13" width="32" height="41" rx="4" transform="rotate(5 38 33.5)"/>
+    <path fill="none" stroke="#94702f" d="M45.5 35.5a8 8 0 1 1-2.6-6.6" stroke-width="2.6" stroke-linecap="round"/>
+    <path fill="url(#cm-or-sombre)" d="M46.6 25.3l-.4 7.6-7.2-2.4z"/>
+    <path fill="none" stroke="#94702f" d="M30 21h12M30 46h9" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="e-examen" viewBox="0 0 64 64">
+    <rect fill="url(#cm-or-sombre)" x="14" y="5" width="36" height="7" rx="2.5"/><rect fill="url(#cm-or-sombre)" x="14" y="52" width="36" height="7" rx="2.5"/>
+    <path fill="url(#cm-or-plein)" d="M19 12h26c0 10-6.5 14.5-10 19v2c3.5 4.5 10 9 10 19H19c0-10 6.5-14.5 10-19v-2c-3.5-4.5-10-9-10-19z"/>
+    <path fill="#fbf1d3" d="M24 17h16c-1.6 4.2-4.6 6.9-8 9.4-3.4-2.5-6.4-5.2-8-9.4z" opacity=".95"/>
+    <path fill="#fbf1d3" d="M23.2 49.5c1-4.6 4.8-7.2 8.8-8.6 4 1.4 7.8 4 8.8 8.6z" opacity=".95"/>
+    <rect fill="#fbf1d3" x="31.3" y="31" width="1.4" height="10" rx=".7"/>
+  </symbol>
+  <symbol id="e-chrono" viewBox="0 0 64 64">
+    <rect fill="url(#cm-or-sombre)" x="26.5" y="4" width="11" height="6" rx="2"/><rect fill="url(#cm-or-sombre)" x="29.5" y="9" width="5" height="6"/>
+    <path fill="url(#cm-or-sombre)" d="M47.8 12.2l5 5-3.4 3.4-5-5z"/>
+    <circle fill="url(#cm-or-plein)" cx="32" cy="38" r="22"/><circle fill="#fbf1d3" cx="32" cy="38" r="16.5"/>
+    <path fill="none" stroke="#94702f" d="M32 24v3.5M46 38h-3.5M32 52v-3.5M18 38h3.5" stroke-width="2.2" stroke-linecap="round"/>
+    <path fill="none" stroke="#94702f" d="M32 38l7.5-8.5" stroke-width="2.8" stroke-linecap="round"/><circle fill="url(#cm-or-sombre)" cx="32" cy="38" r="2.8"/>
+  </symbol>
+  <symbol id="e-serie" viewBox="0 0 64 64">
+    <rect fill="none" stroke="#94702f" x="3" y="36" width="25" height="14" rx="7" stroke-width="5" transform="rotate(-38 15.5 43)"/>
+    <rect fill="none" stroke="#cfa95e" x="19.5" y="25" width="25" height="14" rx="7" stroke-width="5" transform="rotate(-38 32 32)"/>
+    <rect fill="none" stroke="#94702f" x="36" y="14" width="25" height="14" rx="7" stroke-width="5" transform="rotate(-38 48.5 21)"/>
+    <path fill="none" stroke="#cfa95e" d="M22.6 41.4l3.4-2.6" stroke-width="5" stroke-linecap="round"/>
+    <path fill="none" stroke="#cfa95e" d="M38 25.2l3.4-2.6" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <!-- Icônes de domaines (24 × 24, trait) -->
+  <symbol id="i-cardio" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M2.5 13h5l1.6-3 2.2 6 1.7-3h8.5"/></symbol>
+  <symbol id="i-respi" viewBox="0 0 24 24"><path d="M12 3.5v8m0 0-3.2 2.2M12 11.5l3.2 2.2"/><path d="M9.2 7.8C6 7.6 3.8 11.6 3.8 16c0 2.6 1.6 3.7 3.6 3.2 2-.5 2.6-2 2.6-4.2V10"/><path d="M14.8 7.8c3.2-.2 5.4 3.8 5.4 8.2 0 2.6-1.6 3.7-3.6 3.2-2-.5-2.6-2-2.6-4.2V10"/></symbol>
+  <symbol id="i-neuro" viewBox="0 0 24 24"><path d="M10.5 4.2A3 3 0 0 0 6 6.6a3.2 3.2 0 0 0-1.9 5.2A3.2 3.2 0 0 0 6.3 17a3 3 0 0 0 4.2 2.6z"/><path d="M13.5 4.2A3 3 0 0 1 18 6.6a3.2 3.2 0 0 1 1.9 5.2 3.2 3.2 0 0 1-2.2 5.2 3 3 0 0 1-4.2 2.6z"/><path d="M10.5 4.2v15.4M13.5 4.2v15.4M7 11h3.5M13.5 13H17"/></symbol>
+  <symbol id="i-mentale" viewBox="0 0 24 24"><path d="M4 4.5h11a2 2 0 0 1 2 2V12a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M19.5 9h.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3.5"/></symbol>
+  <symbol id="i-pedia" viewBox="0 0 24 24"><path d="M10.2 2.5h3.6l-.5 3h-2.6z"/><path d="M8.8 5.5h6.4"/><path d="M9.6 5.5C8 6.3 7 7.8 7 9.6V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9.6c0-1.8-1-3.3-2.6-4.1"/><path d="M7 12h3M7 15h3M7 18h3"/></symbol>
+  <symbol id="i-perinat" viewBox="0 0 24 24"><circle cx="11" cy="4.3" r="2.1"/><path d="M10.2 7.4c-1.6.9-2.3 3-1.8 5.1l.9 3.6V21"/><path d="M12.6 8.6c3.4.9 5.2 3.6 4.1 6.3-.7 1.6-2.4 2.1-4.2 1.7"/><path d="M12.4 16.6l.4 4.4"/></symbol>
+  <symbol id="i-msk" viewBox="0 0 24 24"><path d="M7.4 9.9 14 16.5m-6.6-6.6a2.5 2.5 0 1 1-3.2-3.2 2.5 2.5 0 1 1 3.2-3.2 2.5 2.5 0 1 1 3.2 3.2L17.3 13.7m-3.3 2.8a2.5 2.5 0 1 0 3.2 3.2 2.5 2.5 0 1 0 3.2-3.2 2.5 2.5 0 1 0-3.2-3.2"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M12 3 5 6v5.2c0 4.4 3 7.9 7 9.8 4-1.9 7-5.4 7-9.8V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-infect" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><circle cx="10.5" cy="11" r="1"/><circle cx="13.6" cy="13.4" r=".8"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-urgence" viewBox="0 0 24 24"><path d="M12 3v3M5.2 5.6l2.1 2.1M18.8 5.6l-2.1 2.1"/><path d="M6.5 19.5V14a5.5 5.5 0 0 1 11 0v5.5"/><path d="M4 19.5h16M12 11.5V15"/></symbol>
+  <!-- Icônes d'interface -->
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-signaler" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-livre" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+  <symbol id="i-perle" viewBox="0 0 24 24"><path d="M12 2.8 20 7v5.4c0 4.2-3.3 7.6-8 8.8-4.7-1.2-8-4.6-8-8.8V7z"/><path d="M12 8v5M12 16.2v.1"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-non" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+</defs></svg>
+
+<div class="outil">
+  <p class="outil-titre">CMFC Morand · Direction artistique v1 · approuvée le 14 déc. 2026 · maquette, rien n'est publié</p>
+  <div class="outil-reglages">
+    <span class="segment" role="group" aria-label="Accent"><button type="button" class="pilule discrete" data-accent="cedre" aria-pressed="true">Accent A : cèdre</button><button type="button" class="pilule discrete" data-accent="prusse" aria-pressed="false">Accent B : bleu de Prusse</button></span>
+    <span class="segment" role="group" aria-label="Thème"><button type="button" class="pilule discrete" data-theme="auto" aria-pressed="true">Auto</button><button type="button" class="pilule discrete" data-theme="clair" aria-pressed="false">Clair</button><button type="button" class="pilule discrete" data-theme="sombre" aria-pressed="false">Sombre</button></span>
+  </div>
+</div>
+
+<div class="page">
+  <header class="tete"><span class="marque">MORAND</span><nav class="onglets" aria-label="Outils (copie de l'en-tête)"><span>Wealth</span><span>Guide</span><span>Map</span><span>CRDS</span><span>Codes</span><span>MSK</span></nav></header>
+
+  <!-- Intention -->
+  <section class="chap">
+    <p class="chap-no">✦</p>
+    <h2 class="chap-titre">« Sceau de cèdre »</h2>
+    <p class="chap-lead"><b>Décisions du 14 déc. 2026 :</b> accent vert cèdre, fond guilloché, en-tête « buste et cèdre », titre « Examen CMFC ».</p>
+    <p class="chap-lead">Géographie s'appelle « Méridien d'or » : crème, or, cartes à double filet sur un fond gravé de méridiens. La section CMFC garde exactement cette ossature (mêmes polices, mêmes cartes, mêmes boutons, mêmes planches en chiffres romains) et change trois choses : le motif gravé devient un <b>guilloché</b> de diplôme (la certification), les emblèmes deviennent ceux de l'étude, et un <b>accent</b> propre marque la maîtrise et les éléments clés. Le cèdre rappelle le sceau de Morand et le vert clinique de l'Entraînement.</p>
+  </section>
+
+  <!-- I. Palette et typographie -->
+  <section class="chap" id="palette">
+    <p class="chap-no">I</p>
+    <h2 class="chap-titre">Palette et typographie</h2>
+    <p class="chap-lead">Les teintes du haut sont celles de Géographie, sans changement. Seul l'accent est nouveau : il sert à la maîtrise, aux numéros de sujets, aux éléments clés du CMFC et aux liens, jamais aux boutons (qui restent dorés). Basculez A ou B dans la barre du haut.</p>
+    <div class="nuancier">
+      <div class="nuance"><i style="background:var(--fond)"></i><p><b>Papier</b>#faf8f2 · fond</p></div>
+      <div class="nuance"><i style="background:var(--carte-2)"></i><p><b>Carte</b>#fbf7ee · surfaces</p></div>
+      <div class="nuance"><i style="background:linear-gradient(135deg,#f1dca3,#d2ad62 45%,#9c7631)"></i><p><b>Or</b>#c5a059 · boutons, emblèmes</p></div>
+      <div class="nuance"><i style="background:var(--tag)"></i><p><b>Or texte</b>#7f6125 · étiquettes</p></div>
+      <div class="nuance"><i style="background:var(--encre)"></i><p><b>Encre</b>#1a1815 · texte</p></div>
+      <div class="nuance"><i style="background:var(--accent)"></i><p><b>Accent</b><span class="code-accent">cèdre #1f4a3a</span> · maîtrise</p></div>
+      <div class="nuance"><i style="background:var(--ok)"></i><p><b>Bonne réponse</b>toujours avec ✓ et le mot</p></div>
+      <div class="nuance"><i style="background:var(--erreur)"></i><p><b>Erreur</b>#a8432f · avec ✕ et le mot</p></div>
+    </div>
+    <div class="typo">
+      <div class="double"><div class="int"><p class="tag">Titres, vignettes cliniques</p><p class="t-serif">Newsreader</p><p class="note">Déjà sur Morand. Vignettes en 18 px, interligne 1,6 : lecture longue confortable, ton « dossier ».</p></div></div>
+      <div class="double"><div class="int"><p class="tag">Interface, choix de réponse, valeurs</p><p class="t-sans">Inter</p><p class="note">Déjà sur Morand. Choix en 15 px pour balayer vite ; chiffres tabulaires pour les valeurs de labo.</p></div></div>
+    </div>
+  </section>
+
+  <!-- II. Accueil -->
+  <section class="chap" id="accueil">
+    <p class="chap-no">II</p>
+    <h2 class="chap-titre">Accueil de la section</h2>
+    <p class="chap-lead">Même composition que Géographie. L'illustration d'en-tête reste à produire (Gemini) : concepts au chapitre VII. Sur cellulaire (moins de 640 px), les cartes passent en rangées compactes, comme dans Géographie.</p>
+    <div class="maquette" data-etiquette="Maquette">
+      <div class="entete">
+        <div class="cadre"><div class="img"><span>Illustration d'en-tête à produire · 640 × 360</span></div></div>
+        <h3 class="h1">Examen CMFC</h3>
+        <p class="sous">105 sujets prioritaires</p>
+      </div>
+      <div class="compte">
+        <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button type="button" class="pilule"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.4-.2-2H12v3.9h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-7.9z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.2a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Se connecter</button><small>facultatif · pour le classement et la synchro</small></span>
+        <button type="button" class="pilule">🏆 Classement</button>
+      </div>
+
+      <div class="section-j">
+        <h3 class="groupe"><span class="groupe-no">I</span><span class="groupe-nom">Chaque jour</span></h3>
+        <div class="planche">
+          <article class="mode"><svg class="emb" aria-hidden="true"><use href="#e-defi"/></svg><div class="txt"><p class="tag">10 questions · les mêmes pour tous</p><h4 class="mode-titre">Défi du jour</h4><p class="mode-desc">Un essai, un classement du jour, un résultat à partager.</p><p class="record">Série : <b>4 jours</b></p></div><button type="button" class="bouton-or">Jouer</button></article>
+          <article class="mode"><svg class="emb" aria-hidden="true"><use href="#e-revision"/></svg><div class="txt"><p class="tag">Répétition espacée</p><h4 class="mode-titre">Révision du jour</h4><p class="mode-desc">Les questions manquées reviennent au bon moment.</p><p class="record"><span class="compteur">23 à revoir</span></p></div><button type="button" class="bouton-or">Réviser</button></article>
+        </div>
+      </div>
+
+      <div class="section-j">
+        <h3 class="groupe"><span class="groupe-no">II</span><span class="groupe-nom">Examen blanc</span></h3>
+        <div class="planche">
+          <article class="mode seule"><svg class="emb" aria-hidden="true"><use href="#e-examen"/></svg><div class="txt"><p class="tag">Format SAMP · QCM et menus</p><h4 class="mode-titre">Comme le jour de l'examen</h4><p class="mode-desc">Chronométré, sans correction avant la fin. Bilan par sujet, par phase de la rencontre et par habileté.</p><p class="record">Dernier : <b>71 %</b> · 12 déc.</p></div><button type="button" class="bouton-or">Commencer</button></article>
+        </div>
+      </div>
+
+      <div class="section-j">
+        <h3 class="groupe"><span class="groupe-no">III</span><span class="groupe-nom">En solo</span></h3>
+        <div class="planche">
+          <article class="mode"><svg class="emb" aria-hidden="true"><use href="#e-chrono"/></svg><div class="txt"><p class="tag">2, 5 ou 10 minutes</p><h4 class="mode-titre">Contre-la-montre</h4><p class="mode-desc">Le plus de bonnes réponses dans le temps donné.</p><p class="record">Record : <b>18</b> en 5 min</p></div><button type="button" class="bouton-or">Jouer</button></article>
+          <article class="mode"><svg class="emb" aria-hidden="true"><use href="#e-serie"/></svg><div class="txt"><p class="tag">Sans faute</p><h4 class="mode-titre">Série</h4><p class="mode-desc">Une erreur et la série s'arrête.</p><p class="record">Record : <b>27</b> de suite</p></div><button type="button" class="bouton-or">Jouer</button></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- III. Question -->
+  <section class="chap" id="question">
+    <p class="chap-no">III</p>
+    <h2 class="chap-titre">Écrans de question</h2>
+    <p class="chap-lead">Le sujet CMFC est toujours visible (nom et icône de domaine ; le numéro de la maquette est le rang du sujet dans la liste française du CMFC, pas un numéro officiel, et la page n'en affiche pas). Le contenu clinique est un exemple de maquette, non validé : il sert à juger la mise en page.</p>
+    <div class="ecrans">
+      <article class="double q maquette" data-etiquette="QCM"><div class="int">
+        <div class="q-haut"><p class="q-etat">Défi du jour · 3 / 10</p><div class="q-actions"><span class="rond" title="Signaler une erreur"><svg><use href="#i-signaler"/></svg></span><span class="rond" title="Garder"><svg><use href="#i-etoile"/></svg></span></div></div>
+        <div class="progres"><i></i></div>
+        <p class="sujet"><span class="no">029</span><svg aria-hidden="true"><use href="#i-cardio"/></svg>Douleur thoracique</p>
+        <p class="vignette">Homme de 62 ans, douleur rétrosternale constrictive depuis 50 minutes, avec diaphorèse. PA <span class="val">138/84</span>, FC <span class="val">92</span>. L'ECG montre un sus-décalage du segment ST de <span class="val">3 mm</span> en DII, DIII et aVF. Le centre d'hémodynamie est à 40 minutes.</p>
+        <p class="question">Quelle est la conduite la plus appropriée ?</p>
+        <ol class="choix">
+          <li><button type="button"><span class="n">1</span><span class="t">Thrombolyse sur place, puis transfert</span></button></li>
+          <li><button type="button"><span class="n">2</span><span class="t">AAS 160 mg à croquer et transfert immédiat pour une ICP primaire</span></button></li>
+          <li><button type="button"><span class="n">3</span><span class="t">Troponine et nouvel ECG dans 3 heures</span></button></li>
+          <li><button type="button"><span class="n">4</span><span class="t">Nitroglycérine, puis congé si la douleur disparaît</span></button></li>
+        </ol>
+        <div class="q-bas"><button type="button" class="pilule discrete">Terminer</button></div>
+      </div></article>
+
+      <article class="double menu maquette" data-etiquette="Question à menu"><div class="int">
+        <div class="q-haut"><p class="q-etat">Examen blanc · 14 / 40 · 31:12</p><div class="q-actions"><span class="rond" title="Garder"><svg><use href="#i-etoile"/></svg></span></div></div>
+        <div class="progres"><i style="width:35%"></i></div>
+        <p class="sujet"><span class="no">043</span><svg aria-hidden="true"><use href="#i-infect"/></svg>Fièvre</p>
+        <p class="vignette" style="font-size:1.04rem">Nourrisson de 4 mois, fièvre à <span class="val">39,2 °C</span> depuis 12 heures, sans foyer à l'examen.</p>
+        <p class="menu-consigne">Quels examens demandez-vous maintenant ? <span>2 / 4 choisis</span></p>
+        <div class="choisis"><span>Hémoculture</span><span>FSC</span></div>
+        <div class="filtre"><svg aria-hidden="true"><use href="#i-loupe"/></svg>Tapez pour filtrer la liste…</div>
+        <ul class="liste">
+          <li><span class="case"></span>Analyse d'urine par cathétérisme</li>
+          <li class="pris"><span class="case"></span>Hémoculture</li>
+          <li class="pris"><span class="case"></span>FSC</li>
+          <li><span class="case"></span>Ponction lombaire</li>
+          <li><span class="case"></span>Radiographie pulmonaire</li>
+          <li><span class="case"></span>Protéine C réactive</li>
+          <li><span class="case"></span>Ionogramme</li>
+        </ul>
+        <p class="note">Le nombre de réponses permis et la longueur des listes suivront le format officiel 2027.</p>
+      </div></article>
+    </div>
+  </section>
+
+  <!-- IV. Correction -->
+  <section class="chap" id="correction">
+    <p class="chap-no">IV</p>
+    <h2 class="chap-titre">Correction</h2>
+    <p class="chap-lead">Toujours dans le même ordre : verdict, bonne réponse, explication, pourquoi pas les autres, perle de sécurité, élément clé du CMFC, source. Sur cellulaire, la correction monte en feuille du bas, comme dans Géographie.</p>
+    <div class="ecrans">
+      <article class="double q maquette" data-etiquette="Après la réponse"><div class="int">
+        <p class="sujet"><span class="no">029</span><svg aria-hidden="true"><use href="#i-cardio"/></svg>Douleur thoracique</p>
+        <ol class="choix">
+          <li><button type="button" class="mauvaise"><span class="n">1</span><span class="t">Thrombolyse sur place, puis transfert</span><span class="verdict"><svg><use href="#i-non"/></svg>Votre choix</span></button></li>
+          <li><button type="button" class="bonne"><span class="n">2</span><span class="t">AAS 160 mg à croquer et transfert immédiat pour une ICP primaire</span><span class="verdict"><svg><use href="#i-ok"/></svg>Bonne réponse</span></button></li>
+          <li><button type="button"><span class="n">3</span><span class="t">Troponine et nouvel ECG dans 3 heures</span></button></li>
+          <li><button type="button"><span class="n">4</span><span class="t">Nitroglycérine, puis congé si la douleur disparaît</span></button></li>
+        </ol>
+      </div></article>
+
+      <article class="double corr maquette" data-etiquette="Feuille de correction"><div class="int">
+        <p class="corr-verdict"><svg aria-hidden="true"><use href="#i-non"/></svg>Pas tout à fait.</p>
+        <p class="corr-rep">Bonne réponse : <b>2. AAS et transfert pour une ICP primaire</b></p>
+        <h3>Explication</h3>
+        <p>Infarctus avec sus-décalage du ST : quand l'ICP primaire peut se faire dans les délais recommandés, elle est préférable à la thrombolyse.</p>
+        <h3>Pourquoi pas les autres</h3>
+        <ul class="pourquoi"><li><span class="n">1</span>La thrombolyse se réserve aux cas où l'ICP ne peut pas se faire à temps.</li><li><span class="n">3</span>Attendre retarde la reperfusion : le diagnostic est déjà posé.</li><li><span class="n">4</span>Le soulagement ne change pas le diagnostic d'IAMEST.</li></ul>
+        <div class="perle"><svg aria-hidden="true"><use href="#i-perle"/></svg><div><b>Perle de sécurité.</b> Chaque minute compte : le transfert ne doit pas attendre un résultat de laboratoire.</div></div>
+        <div class="cle"><p class="tag">Élément clé du CMFC · sujet 029</p><p>[Texte exact de l'élément clé, transcrit du PDF du CMFC. Aucun texte inventé.]</p><small>Les objectifs d'évaluation pour la certification en médecine de famille, 2e éd., CMFC, 2020. Reproduit à des fins éducatives.</small></div>
+        <div class="source"><svg aria-hidden="true"><use href="#i-livre"/></svg><div><b>Société canadienne de cardiologie et ACCI, IAMEST, mise à jour 2019</b>Recommandation précise citée, avec lien vers le passage. <a href="#correction">Ouvrir la source</a>
+          <div class="statuts"><span class="statut oui">✓ Vérifiée contre la source · 14 déc. 2026</span><span class="statut non">Relue par toi : pas encore</span></div></div></div>
+        <div class="q-bas"><button type="button" class="bouton-noir">Question suivante</button></div>
+      </div></article>
+    </div>
+  </section>
+
+  <!-- V. Tableau de bord -->
+  <section class="chap" id="bord">
+    <p class="chap-no">V</p>
+    <h2 class="chap-titre">Progression</h2>
+    <p class="chap-lead">Un seul coup d'œil sur les 105 sujets : chaque case est un sujet, sa teinte est la maîtrise, le point doré signale une révision due. Les graphiques sont du HTML et du SVG, pas des images. Données fictives.</p>
+    <article class="double bord maquette" data-etiquette="Tableau de bord"><div class="int">
+      <div class="tuiles">
+        <div class="tuile"><p class="tag">Questions faites</p><b>412</b><small>sur 1 500 prévues</small></div>
+        <div class="tuile"><p class="tag">Réussite</p><b>68 %</b><small>30 derniers jours</small></div>
+        <div class="tuile due"><p class="tag">À revoir aujourd'hui</p><b>23</b><small>dans 9 sujets</small></div>
+        <div class="tuile"><p class="tag">Sujets maîtrisés</p><b>17</b><small>sur 105</small></div>
+      </div>
+      <div class="grille-t"><h3>Maîtrise par sujet</h3>
+        <ul class="legende"><li><i class="n0"></i>Pas vu</li><li><i class="n1"></i>Découvert</li><li><i class="n2"></i>En cours</li><li><i class="n3"></i>Solide</li><li><i class="n4"></i>Maîtrisé</li><li><i style="background:var(--or);border-radius:50%;width:9px;height:9px"></i>À revoir</li></ul></div>
+      <div class="grille" id="grille" aria-label="Maîtrise des 105 sujets (données fictives)"></div>
+      <div class="barres">
+        <p class="tag" style="margin-top:6px">Par phase de la rencontre clinique</p>
+        <div class="barre"><span>Génération d'hypothèses</span><span class="rail"><i style="width:74%"></i></span><b>74 %</b></div>
+        <div class="barre"><span>Investigation</span><span class="rail"><i style="width:61%"></i></span><b>61 %</b></div>
+        <div class="barre"><span>Traitement</span><span class="rail"><i style="width:58%"></i></span><b>58 %</b></div>
+        <div class="barre"><span>Suivi</span><span class="rail"><i style="width:49%"></i></span><b>49 %</b></div>
+      </div>
+    </div></article>
+  </section>
+
+  <!-- VI. Emblèmes et icônes -->
+  <section class="chap" id="emblemes">
+    <p class="chap-no">VI</p>
+    <h2 class="chap-titre">Emblèmes et icônes : premiers jets</h2>
+    <p class="chap-lead">Emblèmes des modes : SVG dessinés à la main, mêmes dégradés d'or que Géographie, trois tons (plein, sombre, clair). Icônes de domaines : un trait de 1,6 à 24 px, dans la couleur d'accent. À raffiner après ton choix de direction.</p>
+    <div class="rangee">
+      <div class="case-emb"><div class="tailles"><svg class="emb"><use href="#e-defi"/></svg><svg class="emb"><use href="#e-defi"/></svg><svg class="emb"><use href="#e-defi"/></svg></div><p>Défi du jour</p><small>Rosette à rubans</small></div>
+      <div class="case-emb"><div class="tailles"><svg class="emb"><use href="#e-revision"/></svg><svg class="emb"><use href="#e-revision"/></svg><svg class="emb"><use href="#e-revision"/></svg></div><p>Révision espacée</p><small>Fiches et retour</small></div>
+      <div class="case-emb"><div class="tailles"><svg class="emb"><use href="#e-examen"/></svg><svg class="emb"><use href="#e-examen"/></svg><svg class="emb"><use href="#e-examen"/></svg></div><p>Examen blanc</p><small>Sablier</small></div>
+      <div class="case-emb"><div class="tailles"><svg class="emb"><use href="#e-chrono"/></svg><svg class="emb"><use href="#e-chrono"/></svg><svg class="emb"><use href="#e-chrono"/></svg></div><p>Contre-la-montre</p><small>Chronomètre</small></div>
+      <div class="case-emb"><div class="tailles"><svg class="emb"><use href="#e-serie"/></svg><svg class="emb"><use href="#e-serie"/></svg><svg class="emb"><use href="#e-serie"/></svg></div><p>Série</p><small>Maillons</small></div>
+    </div>
+    <div class="icones">
+      <div class="icone"><svg><use href="#i-cardio"/></svg>Cardiovasculaire</div>
+      <div class="icone"><svg><use href="#i-respi"/></svg>Respiratoire</div>
+      <div class="icone"><svg><use href="#i-neuro"/></svg>Neurologie</div>
+      <div class="icone"><svg><use href="#i-mentale"/></svg>Santé mentale et communication</div>
+      <div class="icone"><svg><use href="#i-pedia"/></svg>Enfants et nourrissons</div>
+      <div class="icone"><svg><use href="#i-perinat"/></svg>Grossesse et périnatalité</div>
+      <div class="icone"><svg><use href="#i-msk"/></svg>Locomoteur et traumatisme</div>
+      <div class="icone"><svg><use href="#i-infect"/></svg>Infections</div>
+      <div class="icone"><svg><use href="#i-prev"/></svg>Prévention et dépistage</div>
+      <div class="icone"><svg><use href="#i-urgence"/></svg>Urgences</div>
+    </div>
+  </section>
+
+  <!-- VII. Concepts à produire avec Gemini -->
+  <section class="chap" id="concepts">
+    <p class="chap-no">VII</p>
+    <h2 class="chap-titre">Illustration d'en-tête et sceau : concepts</h2>
+    <p class="chap-lead">Rien n'est généré pour l'instant. Ces concepts seront produits avec Gemini quand ton ordinateur sera relié, un à la fois, puis évalués et corrigés.</p>
+    <div class="concepts">
+      <article class="double concept"><div class="int"><span class="reco">Retenu</span><h3>A. Le buste et le cèdre</h3><p>Buste doré d'une médecin, de profil, dont l'épaule se prolonge en branches de cèdre. Même lumière, même fond crème et même rendu « sculpture dorée » que le buste au globe de Géographie : les deux en-têtes forment une série.</p><p class="note">Aucun stéthoscope, caducée ni cœur : on évite les clichés.</p></div></article>
+      <article class="double concept"><div class="int"><h3>B. Le sablier sur le livre</h3><p>Sablier doré posé sur un grand livre ouvert, quelques aiguilles de cèdre dorées sur les pages. Dit « examen » et « étude » sans iconographie médicale.</p></div></article>
+      <article class="double concept"><div class="int"><h3>C. La lampe d'étude</h3><p>Lampe à huile antique en or, flamme douce, posée sur des feuillets. Évoque les soirées d'étude ; plus sobre, moins lié à Géographie.</p></div></article>
+      <article class="double concept"><div class="int"><span class="reco">Sceau</span><h3>Sceau « CMFC ✦ MORAND »</h3><p>Même gabarit que les six sceaux de l'accueil : « 20 · 26 » de chaque côté, gravure dorée au centre (proposition : une lampe à huile, ou un sablier), trois mots au pourtour : « Savoir · Jugement · Certification ».</p><p class="note">Le texte du pourtour sera posé en SVG, jamais généré dans l'image.</p></div></article>
+    </div>
+  </section>
+
+  <!-- VIII. Inventaire -->
+  <section class="chap" id="inventaire">
+    <p class="chap-no">VIII</p>
+    <h2 class="chap-titre">Inventaire des visuels</h2>
+    <p class="chap-lead">Tout ce qui peut être du HTML, du CSS ou du SVG l'est : net à toutes les tailles, léger, modifiable, et sans texte figé dans une image. Gemini sert seulement là où il faut une vraie illustration.</p>
+    <div class="tableau-defile">
+    <table class="inventaire">
+      <thead><tr><th>Élément</th><th>Utilité</th><th>Format et dimensions</th><th>Style</th><th>Production</th><th>Contraintes et cohérence</th></tr></thead>
+      <tbody>
+        <tr class="cat"><td colspan="6">Identité visuelle</td></tr>
+        <tr><td>Illustration d'en-tête</td><td>Haut de l'accueil CMFC</td><td>WebP 640 × 360 (et 1280 × 720 pour écrans denses), moins de 60 Ko ; version animée facultative</td><td>Sculpture dorée sur fond crème</td><td><span class="prod gem">Gemini</span></td><td>Aucun texte ; même cadre doré que Géographie ; fond uni qui se fond dans le cadre</td></tr>
+        <tr><td>Sceau CMFC ✦ MORAND</td><td>Image de partage, futur 7e sceau, bilans</td><td>SVG vectorisé ; affiché de 56 à 240 px</td><td>Gravure dorée</td><td><span class="prod gem">Gemini</span> puis vectorisation</td><td>Calqué sur les six sceaux ; texte du pourtour en SVG ; lisible à 56 px</td></tr>
+        <tr><td>Image de partage</td><td>Aperçu des liens (Messenger, courriel)</td><td>PNG 1200 × 630</td><td>Papier, sceau, titre</td><td><span class="prod css">HTML rendu en PNG</span></td><td>Le titre est du vrai texte, rendu depuis une page</td></tr>
+        <tr><td>Motif guilloché</td><td>Fond gravé des cartes de modes</td><td>SVG, environ 20 Ko compressé ; opacité 0,12 à 0,3</td><td>Rosettes et vagues de diplôme</td><td><span class="prod svg">Script</span></td><td>Remplace méridiens et planisphère ; ne gêne jamais la lecture</td></tr>
+        <tr><td>Fleuron de section</td><td>Séparateurs, fin de bilan</td><td>SVG 24 × 24</td><td>Trait doré</td><td><span class="prod exist">Existant</span> ou <span class="prod svg">SVG</span></td><td>Réutiliser le fleuron de Géographie si possible</td></tr>
+        <tr class="cat"><td colspan="6">Tableau de bord</td></tr>
+        <tr><td>Grille de maîtrise des 105 sujets</td><td>Voir d'un coup d'œil ce qui manque</td><td>Composant HTML ; cases de 34 px et plus</td><td>Échelle d'accent, 5 niveaux</td><td><span class="prod css">HTML/CSS</span></td><td>Numéro dans chaque case ; nom du sujet au toucher ; jamais la couleur seule</td></tr>
+        <tr><td>Tuiles de chiffres</td><td>Questions faites, réussite, à revoir</td><td>Composant</td><td>Comme les records de Géographie</td><td><span class="prod css">HTML/CSS</span></td><td>Chiffres tabulaires</td></tr>
+        <tr><td>Barres par phase et par habileté</td><td>Repérer les faiblesses (8 phases, 6 habiletés)</td><td>SVG ou CSS généré</td><td>Rail beige, barre d'accent</td><td><span class="prod css">HTML/CSS</span></td><td>Valeur écrite à côté de chaque barre</td></tr>
+        <tr><td>État vide</td><td>« Rien à revoir aujourd'hui »</td><td>SVG 120 px</td><td>Emblème doré au repos</td><td><span class="prod svg">SVG</span></td><td>Pas d'illustration bavarde</td></tr>
+        <tr class="cat"><td colspan="6">Interface de quiz</td></tr>
+        <tr><td>Emblèmes des modes (5)</td><td>Cartes de l'accueil, écrans de réglages</td><td>SVG 64 × 64, lisibles de 28 à 72 px</td><td>Or en trois tons</td><td><span class="prod svg">SVG à la main</span></td><td>Mêmes dégradés que Géographie (chapitre VI)</td></tr>
+        <tr><td>Pastille de sujet</td><td>Situer chaque question dans le référentiel</td><td>Composant</td><td>Numéro sur fond d'accent</td><td><span class="prod css">HTML/CSS</span></td><td>Numéro et nom officiels du CMFC</td></tr>
+        <tr><td>Choix QCM et liste à menu</td><td>Répondre</td><td>Composants ; cibles de 48 px et plus</td><td>Cartes beiges numérotées</td><td><span class="prod css">HTML/CSS</span></td><td>Clavier : chiffres 1 à 9 ; format du menu selon l'examen 2027</td></tr>
+        <tr><td>Icônes d'action</td><td>Garder, signaler, filtrer, chrono</td><td>SVG 20 à 24 px, trait 1,6 à 1,8</td><td>Trait</td><td><span class="prod svg">SVG</span></td><td>Toujours avec une étiquette accessible</td></tr>
+        <tr class="cat"><td colspan="6">Interface de correction</td></tr>
+        <tr><td>Pictos de verdict</td><td>Bonne, mauvaise, partielle</td><td>SVG 20 px</td><td>Trait épais</td><td><span class="prod svg">SVG</span></td><td>Toujours avec le mot (daltonisme)</td></tr>
+        <tr><td>Encadré « Élément clé du CMFC »</td><td>Montrer l'objectif officiel évalué</td><td>Composant</td><td>Filet d'accent</td><td><span class="prod css">HTML/CSS</span></td><td>Texte exact et attribution, jamais reformulé</td></tr>
+        <tr><td>Encadré « Source »</td><td>Traçabilité de la réponse</td><td>Composant et picto livre</td><td>Carte sobre</td><td><span class="prod css">HTML/CSS</span></td><td>Organisme, document, année, date de vérification, statut de relecture</td></tr>
+        <tr><td>Perle de sécurité</td><td>Le geste qui évite un tort</td><td>Composant et picto bouclier</td><td>Fond or pâle</td><td><span class="prod css">HTML/CSS</span></td><td>Une phrase, pas plus</td></tr>
+        <tr class="cat"><td colspan="6">Gamification</td></tr>
+        <tr><td>Médailles de série</td><td>10, 25 et 50 bonnes réponses de suite</td><td>SVG 64 × 64</td><td>Or, trois degrés</td><td><span class="prod svg">SVG</span></td><td>Même famille que les emblèmes</td></tr>
+        <tr><td>Sceaux de jalons</td><td>10, 25, 50 et 105 sujets maîtrisés</td><td>SVG 96 × 96</td><td>Petits sceaux gravés</td><td><span class="prod gem">Gemini</span> ou <span class="prod svg">SVG</span></td><td>Déclinaison du sceau CMFC</td></tr>
+        <tr><td>Résultat à partager</td><td>Défi du jour</td><td>Texte et émojis</td><td>Comme Géographie</td><td><span class="prod exist">Existant</span></td><td>Aucune image</td></tr>
+        <tr><td>Portraits</td><td>Comptes et classements</td><td>WebP 240 px</td><td>Les 14 explorateurs</td><td><span class="prod exist">Existant</span></td><td>Ta décision : aucun nouveau portrait</td></tr>
+        <tr class="cat"><td colspan="6">Catégories et domaines médicaux</td></tr>
+        <tr><td>Icônes de domaines (16 environ)</td><td>Regrouper les 105 sujets, filtrer, pastilles</td><td>SVG 24 × 24, trait 1,6</td><td>Trait, couleur d'accent</td><td><span class="prod svg">SVG à la main</span></td><td>Une icône par domaine, pas par sujet ; pas d'anatomie réaliste</td></tr>
+        <tr class="cat"><td colspan="6">Illustrations</td></tr>
+        <tr><td>Fin d'examen blanc</td><td>Bilan, moment de récompense</td><td>WebP 480 × 270</td><td>Même série que l'en-tête</td><td><span class="prod gem">Gemini</span></td><td>Facultatif ; une seule image</td></tr>
+        <tr><td>Illustration par question</td><td>(Les « trucs » de Géographie)</td><td>Non prévu</td><td></td><td></td><td>Je déconseille : des centaines d'images, risque de clichés, et la vignette clinique suffit</td></tr>
+        <tr class="cat"><td colspan="6">Éléments mobiles</td></tr>
+        <tr><td>Feuille de correction</td><td>Correction sans quitter la question</td><td>Composant, 85 % de la hauteur au plus</td><td>Comme Géographie</td><td><span class="prod exist">Existant</span>, adapté</td><td>Bouton « Question suivante » fixe en bas</td></tr>
+        <tr><td>Barre d'examen blanc</td><td>Temps et progression</td><td>Composant fixe en haut</td><td>Rail doré</td><td><span class="prod css">HTML/CSS</span></td><td>Le temps reste lisible sans faire peur (pas de rouge avant les 5 dernières minutes)</td></tr>
+        <tr><td>Icône d'application</td><td>Écran d'accueil du téléphone</td><td>Existante</td><td></td><td><span class="prod exist">Existant</span></td><td>Une seule app Morand ; rien à créer</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <footer class="pied"><span>Maquette · ne pas publier</span><span>MMXXVI</span></footer>
+</div>
+
+<script>
+// Bascules de la planche (accent, thème)
+document.querySelectorAll('[data-accent]').forEach(b => b.tagName === 'BUTTON' && b.addEventListener('click', () => {
+  document.documentElement.dataset.accent = b.dataset.accent;
+  document.querySelectorAll('button[data-accent]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.code-accent').forEach(s => s.textContent = b.dataset.accent === 'cedre' ? 'cèdre #1f4a3a' : 'bleu de Prusse #1f3b5c');
+}));
+document.querySelectorAll('button[data-theme]').forEach(b => b.addEventListener('click', () => {
+  document.documentElement.dataset.theme = b.dataset.theme;
+  document.querySelectorAll('button[data-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
+// Grille fictive des 105 sujets
+const SUJETS = {{SUJETS}};
+const g = document.getElementById('grille');
+let s = 7; const alea = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+SUJETS.forEach((nom, i) => {
+  const n = Math.min(4, Math.floor(alea() * (i < 40 ? 5 : 2.2)));
+  const c = document.createElement('span'); c.className = 'n' + n + (n && alea() < 0.22 ? ' du' : '');
+  c.textContent = String(i + 1).padStart(3, '0'); c.title = String(i + 1).padStart(3, '0') + ' · ' + nom; g.appendChild(c);
+});
+</script>
+</body>
+</html>

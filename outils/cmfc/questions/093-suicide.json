@@ -1,0 +1,643 @@
+{
+  "sujet": {
+    "rang": 93,
+    "titre": "Suicide"
+  },
+  "note": "Lot pilote, en cas selon le guide de rédaction des SAMP du CMFC. KE-093-06 (dépistage de l'acétaminophène et de l'AAS) et KE-093-07 (tentative de suicide chez le patient traumatisé) attendent une source canadienne vérifiée.",
+  "cas": [
+    {
+      "id": "C-093-01",
+      "milieu": "bureau",
+      "vignette": "Une adolescente de 16 ans vient seule à votre clinique pour des maux de tête. En fin de visite, elle vous confie qu'elle pense parfois à mourir depuis quelques semaines. Elle a de la difficulté à dormir et s'est éloignée de ses amies depuis la rentrée. Elle vit avec sa mère et son frère.",
+      "questions": [
+        {
+          "id": "Q-093-001",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-093-05"
+          ],
+          "enonce": "Vous voulez l'informer des limites de la confidentialité. Lequel des moments suivants est le plus approprié ? Choisissez-en UN.",
+          "choix": [
+            "Le plus tôt possible dans l'évaluation",
+            "Seulement si elle révèle un plan précis",
+            "À la fin de l'entrevue, avant de conclure",
+            "Lorsque sa mère se joint à la rencontre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La Société canadienne de pédiatrie recommande d'informer l'adolescent des limites de la confidentialité le plus tôt possible dans l'évaluation. La confidentialité n'est pas absolue : le clinicien juge si le risque pour la vie de l'adolescent justifie de la rompre pour obtenir les renseignements nécessaires. On rencontre l'adolescent seul, puis on recueille aussi l'information des parents et des personnes qui le connaissent bien.",
+          "pourquoi_pas": {
+            "1": "L'adolescente doit connaître les règles avant de se confier, et non après avoir révélé un plan.",
+            "2": "L'informer après coup nuit au lien de confiance ; la recommandation vise le début de l'évaluation.",
+            "3": "Elle doit connaître les limites de la confidentialité pendant qu'elle est rencontrée seule, dès le début."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SUI-confidentialite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-002",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-093-01",
+            "KE-093-02"
+          ],
+          "enonce": "Lesquels des éléments suivants devez-vous préciser pour évaluer son risque suicidaire ? Choisissez-en QUATRE.",
+          "choix": [
+            "Fréquence et intensité des idées suicidaires",
+            "Présence d'une intention de passer à l'acte",
+            "Présence d'un plan et ses détails",
+            "Accès à des moyens (médicaments, armes à feu)",
+            "Accord pour signer un contrat de non-suicide",
+            "Score à une échelle de dépistage, sans entrevue",
+            "Indice de masse corporelle",
+            "Statut vaccinal à jour",
+            "Âge des premières règles",
+            "Couverture d'assurance médicaments",
+            "Antécédents familiaux de diabète",
+            "Allergies médicamenteuses connues"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "a_choisir": 4,
+          "explication": "La Société canadienne de pédiatrie recommande de préciser la fréquence, l'intensité et la nature des idées suicidaires, de rechercher une intention, de demander s'il y a un plan et d'en préciser les détails, puis de vérifier l'accès aux moyens de le réaliser (armes à feu, médicaments). Un désespoir important signale un risque accru.",
+          "pourquoi_pas": {
+            "4": "Ne fait pas partie des éléments d'évaluation recommandés et ne renseigne pas sur le risque.",
+            "5": "Les échelles peuvent aider au dépistage, mais ne remplacent pas l'évaluation clinique.",
+            "6": "Utile au suivi de santé général, mais ne renseigne pas sur le risque suicidaire.",
+            "7": "Utile au suivi de santé général, mais ne renseigne pas sur le risque suicidaire.",
+            "8": "Utile au suivi de santé général, mais ne renseigne pas sur le risque suicidaire.",
+            "9": "Ne renseigne pas sur le risque suicidaire.",
+            "10": "Ne renseigne pas sur le risque suicidaire.",
+            "11": "Ne renseigne pas sur le risque suicidaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SUI-ideation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SUI-plan",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SUI-echelles",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-003",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-093-04a",
+            "KE-093-04b"
+          ],
+          "enonce": "Elle a des idées suicidaires passives, sans intention ni plan, et n'a pas accès à des moyens. Vous jugez qu'elle peut être suivie en externe. Laquelle des instructions suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "En parler à des adultes de confiance et connaître les lignes de crise",
+            "Garder ses idées pour elle afin de ne pas inquiéter sa famille",
+            "Attendre le prochain rendez-vous de routine, prévu dans environ six mois",
+            "Ne reconsulter que si les idées persistent plus d'un mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La Société canadienne de pédiatrie recommande de donner des instructions claires à l'adolescent suivi en externe : communiquer ses idées ou comportements suicidaires à des adultes de confiance désignés, poursuivre un suivi en santé mentale, connaître les services et lignes de crise, et aller à l'urgence au besoin. Au Canada, la ligne de crise est le 9-8-8.",
+          "pourquoi_pas": {
+            "1": "On l'encourage au contraire à parler de ses idées à des adultes de confiance.",
+            "2": "Le suivi en santé mentale doit être assuré, et les ressources de crise connues d'avance.",
+            "3": "Elle doit savoir où obtenir de l'aide sans attendre si ses idées augmentent."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SUI-externe",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-T23",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-093-02",
+      "milieu": "bureau",
+      "vignette": "Vous recevez à votre clinique un homme de 34 ans chez qui vous avez diagnostiqué un trouble dépressif majeur il y a deux semaines. Il vit seul depuis une séparation récente et vient de perdre son emploi. Il boit de six à huit bières par soir. Son père s'est suicidé il y a dix ans. Aujourd'hui, il vous dit avoir pensé à se tuer ces derniers jours.",
+      "questions": [
+        {
+          "id": "Q-093-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-093-02"
+          ],
+          "enonce": "Laquelle des démarches suivantes est la plus appropriée pour évaluer son risque suicidaire ? Choisissez-en UNE.",
+          "choix": [
+            "Rechercher les facteurs de risque modifiables en entrevue",
+            "Écarter le risque si son score à une échelle validée est faible",
+            "Fonder l'évaluation sur son sexe, son âge et ses antécédents",
+            "Éviter les questions directes, pour ne pas faire naître l'idée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "CANMAT recommande d'évaluer de routine le risque suicidaire et de rechercher les facteurs de risque potentiellement modifiables. Les facteurs historiques et démographiques (sexe masculin, âge avancé, antécédents familiaux de suicide), associés aux décès par suicide, n'aident pas à évaluer le risque d'un patient. Les échelles validées ont une faible sensibilité et une faible valeur prédictive : on ne les utilise qu'avec le jugement clinique.",
+          "pourquoi_pas": {
+            "1": "La faible sensibilité des échelles empêche de s'y fier pour écarter le risque.",
+            "2": "Selon CANMAT, ces facteurs historiques et démographiques n'aident pas à évaluer le risque d'un patient.",
+            "3": "CANMAT recommande d'évaluer le risque suicidaire de routine ; la Société canadienne de pédiatrie, de poser directement les questions sur les idées, l'intention et le plan."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-risque",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-routine",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-SUI-ideation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-005",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-093-01",
+            "KE-093-02"
+          ],
+          "enonce": "Lesquels des facteurs suivants, s'ils étaient présents chez lui, seraient des facteurs de risque potentiellement modifiables ? Choisissez-en TROIS.",
+          "choix": [
+            "Désespoir",
+            "Impulsivité",
+            "Symptômes psychotiques",
+            "Sexe masculin",
+            "Âge avancé",
+            "Antécédents familiaux de suicide",
+            "Activité physique régulière",
+            "Bon soutien familial",
+            "Diplôme universitaire"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le tableau 2.2 de CANMAT énumère des facteurs de risque potentiellement modifiables : idées suicidaires avec un plan ou une intention, désespoir, anxiété, impulsivité, symptômes psychotiques, événements stressants, et comorbidités (TSPT, troubles liés à l'usage de substances, surtout l'alcool, troubles de la personnalité, troubles du sommeil, douleur chronique). L'évaluation vise ces facteurs plutôt que les facteurs historiques et démographiques.",
+          "pourquoi_pas": {
+            "3": "Facteur démographique : associé aux décès par suicide, mais non modifiable et peu utile pour évaluer le risque d'un patient.",
+            "4": "Facteur démographique : associé aux décès par suicide, mais non modifiable et peu utile pour évaluer le risque d'un patient.",
+            "5": "Facteur historique : associé aux décès par suicide, mais non modifiable et peu utile pour évaluer le risque d'un patient.",
+            "6": "Ce n'est pas un facteur de risque.",
+            "7": "Ce n'est pas un facteur de risque.",
+            "8": "Ce n'est pas un facteur de risque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-T22",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-093-02",
+            "KE-093-04b"
+          ],
+          "enonce": "Il n'a ni plan ni intention, et il accepte un suivi rapproché. Vous commencez un antidépresseur. Laquelle des périodes suivantes exige une surveillance et une planification de la sécurité accrues ? Choisissez-en UNE.",
+          "choix": [
+            "Le mois qui suit le début du traitement et celui qui suit son arrêt",
+            "La période qui suit six mois de traitement bien toléré",
+            "Le mois qui suit l'arrêt du traitement, mais pas le mois qui suit son début",
+            "La semaine qui suit chaque augmentation de la dose"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon CANMAT, le mois qui suit le début d'un antidépresseur et le mois qui suit son arrêt sont des périodes de risque suicidaire accru, qui exigent une surveillance et une planification de la sécurité renforcées.",
+          "pourquoi_pas": {
+            "1": "Le risque accru se situe au début et à l'arrêt du traitement.",
+            "2": "Le début du traitement est aussi une période à risque.",
+            "3": "CANMAT désigne le mois qui suit le début et le mois qui suit l'arrêt du traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-prise-en-charge",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-007",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-093-04b",
+            "KE-093-03c"
+          ],
+          "enonce": "Vous bâtissez avec lui un plan de sécurité. Lesquels des éléments suivants en font partie ? Choisissez-en QUATRE.",
+          "choix": [
+            "Reconnaître ses signes avant-coureurs",
+            "Recourir à ses stratégies d'adaptation",
+            "Connaître les ressources de crise, dont le 9-8-8",
+            "Retirer de chez lui les médicaments en excès",
+            "Signer un contrat de non-suicide",
+            "Éviter d'en parler à ses proches",
+            "Cesser l'antidépresseur dès qu'il se sent mieux",
+            "Boire pour trouver le sommeil quand les idées reviennent",
+            "S'isoler quand les idées suicidaires reviennent",
+            "Attendre le prochain rendez-vous pour signaler une hausse",
+            "Garder une réserve de médicaments à la maison",
+            "Remplacer le suivi médical par une application"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "a_choisir": 4,
+          "explication": "Le plan de sécurité présenté par CANMAT compte six étapes : reconnaître les signes avant-coureurs, recourir à des stratégies d'adaptation, se distraire et voir des gens, mobiliser l'entourage et la communauté, connaître les contacts professionnels (9-8-8 au Canada, intervenants, urgence) et rendre l'environnement sécuritaire (retirer les médicaments en excès, les armes à feu, les objets tranchants).",
+          "pourquoi_pas": {
+            "4": "Ne fait pas partie des étapes du plan de sécurité.",
+            "5": "Le plan prévoit au contraire de mobiliser l'entourage.",
+            "6": "Le mois qui suit l'arrêt d'un antidépresseur est une période de risque suicidaire accru.",
+            "7": "Le plan mise sur des stratégies d'adaptation ; l'alcool est un facteur de risque modifiable.",
+            "8": "Le plan prévoit au contraire de se distraire et de voir des gens.",
+            "9": "Le plan prévoit de joindre sans attendre les ressources professionnelles et de crise.",
+            "10": "Le plan prévoit de retirer les médicaments en excès de son environnement.",
+            "11": "Le plan s'appuie sur des contacts professionnels et un suivi régulier."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-T23",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-prise-en-charge",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-093-03",
+      "milieu": "urgence",
+      "vignette": "Une adolescente de 15 ans est amenée à l'urgence par ses parents à 23 h. Elle a bu de l'alcool à une fête, et ses parents ont découvert des coupures superficielles récentes sur ses avant-bras. Elle a écrit à une amie qu'elle « voulait en finir ». Elle est somnolente, son haleine sent l'alcool et elle répond lentement aux questions. Ses signes vitaux sont normaux.",
+      "questions": [
+        {
+          "id": "Q-093-008",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-093-02"
+          ],
+          "enonce": "Lequel des moments suivants est le plus approprié pour évaluer son état mental et son risque suicidaire ? Choisissez-en UN.",
+          "choix": [
+            "Une fois l'alcool éliminé, avant son congé",
+            "Tout de suite, malgré son intoxication",
+            "Le lendemain, en externe, après son congé",
+            "Seulement si elle répète ses propos une fois sobre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La Société canadienne de pédiatrie recommande d'évaluer l'adolescent intoxiqué qui a des idées ou des comportements suicidaires une fois les substances psychoactives éliminées, car elles peuvent fausser l'examen de l'état mental.",
+          "pourquoi_pas": {
+            "1": "Les substances psychoactives peuvent fausser l'examen de l'état mental.",
+            "2": "L'évaluation se fait dès que les substances sont éliminées, avant de décider de la suite.",
+            "3": "Ses propos suffisent à exiger une évaluation du risque, qu'elle les répète ou non."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SUI-intoxication",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-009",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-093-03a",
+            "KE-093-03b"
+          ],
+          "enonce": "Le lendemain matin, elle est sobre et accepte de vous parler de ses coupures. Laquelle des interprétations suivantes de ses coupures est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "Elles peuvent avoir ou non un but suicidaire",
+            "Elles confirment une tentative de suicide",
+            "Elles écartent un risque suicidaire",
+            "Elles visent surtout à attirer l'attention de ses parents"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'automutilation (coupures, brûlures) est associée à un risque suicidaire accru, mais elle peut avoir lieu avec ou sans intention suicidaire. La Société canadienne de pédiatrie recommande de demander à l'adolescent si ses gestes servent à composer avec une souffrance émotionnelle ou s'ils ont une intention suicidaire, et de rechercher les antécédents d'automutilation et de comportements suicidaires.",
+          "pourquoi_pas": {
+            "1": "L'automutilation n'a pas toujours une intention suicidaire : on évalue l'intention avant de conclure.",
+            "2": "L'automutilation est associée à un risque suicidaire accru : il faut l'évaluer.",
+            "3": "Ce jugement n'aide pas ; on explore plutôt la souffrance émotionnelle et l'intention du geste."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SUI-automutilation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-010",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-093-03c"
+          ],
+          "enonce": "Elle dit se couper pour soulager une souffrance émotionnelle, sans vouloir mourir. Lesquelles des stratégies suivantes pouvez-vous lui proposer quand l'envie de se couper revient ? Choisissez-en TROIS.",
+          "choix": [
+            "Se distraire en sortant marcher avec une amie",
+            "Joindre une personne de confiance de son entourage",
+            "Appeler une ligne de crise comme le 9-8-8",
+            "Boire un peu d'alcool pour se calmer",
+            "S'isoler dans sa chambre jusqu'à ce que ça passe",
+            "Garder ses émotions pour elle",
+            "Cesser de voir ses amies pour un temps",
+            "Attendre le prochain rendez-vous pour en parler",
+            "Remplacer les coupures par des brûlures légères"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "On explore la détresse sous-jacente et on propose d'autres stratégies d'adaptation. Le plan de sécurité présenté par CANMAT prévoit des stratégies d'adaptation personnelles, la distraction et le contact avec d'autres personnes (marcher avec une amie, groupes de soutien), le recours à l'entourage et à la communauté, puis aux contacts professionnels (9-8-8 au Canada, urgence).",
+          "pourquoi_pas": {
+            "3": "L'alcool est un facteur de risque suicidaire, pas une stratégie d'adaptation.",
+            "4": "On l'encourage au contraire à se distraire et à voir des gens.",
+            "5": "On l'encourage au contraire à parler à des personnes de confiance.",
+            "6": "On l'encourage au contraire à s'appuyer sur son entourage.",
+            "7": "Elle doit savoir où obtenir de l'aide sans attendre.",
+            "8": "Les brûlures sont aussi de l'automutilation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-T23",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SUI-automutilation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-093-04",
+      "milieu": "bureau",
+      "vignette": "Vous suivez à votre clinique un homme de 52 ans pour un trouble anxieux. Pendant la consultation, il vous dit, calmement et de façon crédible, qu'il va tuer ce soir son ancien associé, qu'il nomme. Il ajoute qu'il garde une arme à feu chez lui. Il refuse que vous en parliez à quiconque.",
+      "questions": [
+        {
+          "id": "Q-093-011",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-093-05"
+          ],
+          "enonce": "Lesquels des éléments suivants permettent à un médecin de divulguer cette menace sans le consentement du patient ? Choisissez-en TROIS.",
+          "choix": [
+            "Danger grave et imminent",
+            "Personne visée identifiable",
+            "Menaces précises",
+            "Antécédents de dépression",
+            "Consommation d'alcool aujourd'hui",
+            "Casier judiciaire du patient",
+            "Refus de prendre ses médicaments",
+            "Colère passée contre l'associé",
+            "Demande d'un membre de la famille"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "La Cour suprême du Canada a reconnu qu'un médecin peut prévenir la police devant un danger grave et imminent qu'un patient fait courir à une personne ou à un groupe identifiable, visé par des menaces précises. Les lois sur la protection des renseignements permettent en général la divulgation sans consentement pour écarter un risque grave.",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des conditions reconnues pour divulguer sans consentement.",
+            "4": "Ne fait pas partie des conditions reconnues pour divulguer sans consentement.",
+            "5": "Ne fait pas partie des conditions reconnues pour divulguer sans consentement.",
+            "6": "Ne fait pas partie des conditions reconnues pour divulguer sans consentement.",
+            "7": "Une colère passée ne constitue pas un danger grave et imminent.",
+            "8": "Ne fait pas partie des conditions reconnues pour divulguer sans consentement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ACPM-avertir",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-093-05"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Prévenir la police, puis consigner les faits et la divulgation",
+            "Garder le secret professionnel, qui prime sur le danger",
+            "Prévenir la police seulement si le patient y consent",
+            "Prévenir vous-même l'associé, comme la loi canadienne vous y oblige"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Devant un danger grave et imminent pour une personne identifiable, le médecin peut prévenir la police. Les tribunaux canadiens n'ont pas imposé d'obligation de prévenir : il s'agit d'une permission. L'ACPM conseille de consigner au dossier la discussion, les renseignements divulgués et les faits qui fondent la décision.",
+          "pourquoi_pas": {
+            "1": "Le secret professionnel n'est pas absolu devant un danger grave et imminent pour une personne identifiable.",
+            "2": "La divulgation sans consentement est permise pour écarter un risque grave.",
+            "3": "Les tribunaux canadiens n'ont pas imposé d'obligation de prévenir ; il s'agit d'une permission."
+          },
+          "nuance_qc": "Au Québec, la loi permet aussi au médecin d'aviser la police s'il a des motifs raisonnables de croire qu'une personne a un comportement qui compromet sa sécurité ou celle d'autrui par l'usage d'une arme à feu.",
+          "sources": [
+            {
+              "extrait": "SRC-ACPM-avertir",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACPM-documenter",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-ACPM-quebec",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-093-013",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-093-05"
+          ],
+          "enonce": "Vous avez prévenu la police. Lesquels des éléments suivants devez-vous consigner au dossier ? Choisissez-en TROIS.",
+          "choix": [
+            "La discussion avec le patient",
+            "Les renseignements communiqués à la police",
+            "Les faits qui fondent votre décision",
+            "Votre opinion sur la moralité du patient",
+            "Le consentement écrit du patient",
+            "Les rumeurs rapportées par son entourage",
+            "Une promesse du patient de ne pas agir",
+            "La liste complète de ses antécédents",
+            "Le diagnostic présumé de l'associé"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'ACPM conseille de consigner au dossier la discussion avec le patient, les renseignements divulgués au tiers et les faits qui fondent l'obligation de signaler ou la conviction qu'il existe un risque grave de blessure ou de mort pour une personne ou un groupe.",
+          "pourquoi_pas": {
+            "3": "On consigne des faits, pas une opinion sur la personne.",
+            "4": "La divulgation sans consentement est permise pour écarter un risque grave : aucun consentement n'est à obtenir.",
+            "5": "On consigne les faits qui fondent la décision, pas des rumeurs.",
+            "6": "Une promesse ne change pas le risque et n'est pas exigée.",
+            "7": "On consigne ce qui touche la décision de divulguer, pas tout le dossier.",
+            "8": "On consigne les faits qui fondent la décision de divulguer."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ACPM-documenter",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-15",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

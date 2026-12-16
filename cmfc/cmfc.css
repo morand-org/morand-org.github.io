@@ -1,0 +1,174 @@
+/* Examen CMFC (Morand) : composants de Géographie (capitales.css), accent vert cèdre, fond guilloché.
+   Direction artistique « Sceau de cèdre », approuvée le 14 déc. 2026 (outils/cmfc/direction-artistique/). */
+.cm-corps { --cm-accent: #1f4a3a; --cm-accent-2: #2f6b52; --cm-accent-pale: #e4eee8; --cm-ok: #1f6b45; --cm-ok-fond: #e1efe6;
+  --cm-erreur: #a8432f; --cm-erreur-fond: #f6e1da; --cm-partiel: #9a6b14; --cm-partiel-fond: #f6ecd3; }
+@media (prefers-color-scheme: dark) {
+  .cm-corps { --cm-accent: #8cc7a8; --cm-accent-2: #6fae8d; --cm-accent-pale: #1b2a22; --cm-ok: #8fd3ad; --cm-ok-fond: #1a2c22;
+    --cm-erreur: #e39a85; --cm-erreur-fond: #3a231d; --cm-partiel: #e2bd6b; --cm-partiel-fond: #2f2716; }
+}
+
+/* En-tête : le cèdre de Morand sur le guilloché, dans le cadre doré de Géographie */
+.cm-entete { position: relative; isolation: isolate; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px;
+  outline: 1px solid color-mix(in srgb, var(--cp-or) 70%, transparent); outline-offset: 3px;
+  background: radial-gradient(circle at 50% 45%, #fffdf6, #efe9da 72%); }
+.cm-entete::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/cmfc/guilloche.svg") center / cover no-repeat; opacity: 0.5; }
+/* Sceau : double filet doré autour du cèdre (centré, à la hauteur du cadre) */
+.cm-entete::after, .cm-entete img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.cm-entete::after { content: ""; z-index: -1; height: 84%; aspect-ratio: 1; box-sizing: border-box; border: 1.5px solid #b08b43; border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(255, 253, 246, 0.6), 0 0 0 6px rgba(176, 139, 67, 0.55); }
+.cm-entete img { display: block; width: auto; height: 92%; filter: drop-shadow(0 2px 2px rgba(125, 90, 34, 0.18)); }
+@media (prefers-color-scheme: dark) { .cm-entete { background: radial-gradient(circle at 50% 45%, #2a251b, #16140f 75%); } .cm-entete::before { opacity: 0.35; }
+  .cm-entete::after { box-shadow: 0 0 0 5px rgba(22, 20, 15, 0.6), 0 0 0 6px rgba(197, 160, 89, 0.5); } }
+
+/* Gravure des cartes : guilloché au lieu des méridiens, sans planisphère */
+.cm-corps .cp-planche .cp-mode::before { background-image: url("/cmfc/guilloche.svg"); }
+.cm-corps .cp-planche .cp-mode::after { content: none; }
+
+.cm-avis { max-width: 940px; box-sizing: border-box; margin: 0 auto 18px; padding: 10px 14px; border: 1px solid var(--cp-bandeau-bord); border-left: 3px solid var(--cm-accent);
+  border-radius: 6px 12px 12px 6px; background: var(--cm-accent-pale); color: var(--cp-encre); font: 400 0.84rem/1.5 var(--sans); }
+.cm-avis b { color: var(--cm-accent); }
+
+/* II. Les sujets : une rangée par sujet (icône, nom, jauge de maîtrise, état) */
+.cm-sujets { display: grid; gap: 10px; max-width: 760px; margin: 0 auto; padding: 0; list-style: none; }
+.cm-sujet-l { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "i nom etat" "i jauge jauge"; align-items: center; column-gap: 12px; row-gap: 6px;
+  padding: 12px 14px; border: 1px solid var(--cp-bord); border-radius: 12px; background: radial-gradient(120% 90% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
+.cm-sujet-l .cm-ico { grid-area: i; width: 30px; height: 30px; }
+.cm-sujet-l h3 { grid-area: nom; margin: 0; font: 400 1.12rem/1.25 var(--serif); color: var(--cp-encre); }
+.cm-sujet-l .cm-sujet-etat { grid-area: etat; margin: 0; font: 500 0.76rem/1.3 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; text-align: right; }
+.cm-sujet-l .cp-jauge { grid-area: jauge; width: 100%; margin: 0; }
+.cm-sujet-l .cp-jauge i { background: linear-gradient(90deg, var(--cm-accent-2), var(--cm-accent)); }
+.cm-sujets-note { margin: 12px 0 0; text-align: center; font: 500 0.78rem/1.4 var(--sans); color: var(--cp-encre-2); }
+.cm-ico { fill: none; stroke: var(--cm-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Question */
+.cm-partie.ml-jeu { max-width: 760px; box-sizing: border-box; margin-left: auto; margin-right: auto; padding: 18px 20px 20px; border-color: var(--cp-bord);
+  background: radial-gradient(120% 60% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
+.cm-sur { justify-content: space-between; align-items: center; text-align: left; }
+.cm-statut-q { padding: 2px 9px; border-radius: 999px; background: var(--cp-jauge); color: var(--cp-encre-2); font: 600 0.66rem/1.5 var(--sans); letter-spacing: 0.04em; text-transform: none; }
+.cm-statut-q.cm-relue { background: var(--cm-ok-fond); color: var(--cm-ok); }
+.cm-progres { height: 4px; margin: 10px 0 14px; border-radius: 99px; background: var(--cp-jauge); overflow: hidden; }
+.cm-progres i { display: block; width: var(--avance, 0%); height: 100%; background: linear-gradient(90deg, var(--cp-or), var(--cp-or-survol)); transition: width 0.3s ease; }
+.cm-sujet { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 4px 12px 4px 8px; border: 1px solid var(--cp-bandeau-bord); border-radius: 999px;
+  background: var(--cp-bandeau); font: 600 0.78rem/1.3 var(--sans); color: var(--cp-encre); }
+.cm-sujet .cm-ico { width: 16px; height: 16px; }
+/* Cas : vignette (comme une fiche de dossier, filet vert à gauche) et ce que les questions précédentes du cas ont appris */
+.cm-cas { margin: 0 0 16px; padding: 12px 14px 12px 16px; border: 1px solid var(--cp-bandeau-bord); border-left: 3px solid var(--cm-accent); border-radius: 6px 12px 12px 6px;
+  background: var(--cp-bandeau); }
+.cm-cas-tete { margin: 0 0 6px; font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-accent); }
+.cm-vignette { margin: 0; font: 400 1rem/1.6 var(--serif); color: var(--cp-encre); text-wrap: pretty; }
+.cm-cas-suite { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--cp-bandeau-bord); }
+.cm-cas-suite-titre { margin: 0 0 4px; font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cp-encre-2); }
+.cm-cas-suite-liste { display: grid; gap: 4px; margin: 0; padding: 0 0 0 18px; font: 400 0.94rem/1.5 var(--serif); color: var(--cp-encre); }
+.cm-cas-suite-liste li::marker { color: var(--cm-accent); }
+.cm-enonce { margin: 0 0 14px; font: 400 1.12rem/1.6 var(--serif); color: var(--cp-encre); text-wrap: pretty; }
+.cm-enonce:focus { outline: none; }
+.cm-consigne { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin: 0 0 10px; font: 600 0.84rem/1.4 var(--sans); color: var(--cp-encre); }
+.cm-consigne:empty { display: none; }
+.cm-consigne span { color: var(--cm-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cm-choix { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cm-option { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--cp-bandeau-bord); border-radius: 12px;
+  background: var(--cp-sec); color: var(--cp-encre); font: 400 0.96rem/1.45 var(--sans); text-align: left; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.cm-option:hover:not(:disabled), .cm-option:focus-visible { border-color: var(--cp-or); outline: none; }
+.cm-option:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cp-or) 45%, transparent); }
+.cm-option:disabled { cursor: default; }
+.cm-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: -1px; border-radius: 50%; background: var(--cp-jauge); color: var(--cp-encre-2);
+  font: 700 0.75rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.cm-t { flex: 1 1 0; min-width: 0; }
+.cm-marque { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; font: 600 0.75rem/1.5 var(--sans); }
+.cm-marque svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Menu : case à cocher */
+.cm-menu .cm-n { border-radius: 5px; }
+.cm-option[aria-pressed="true"] { border-color: var(--cm-accent); background: var(--cm-accent-pale); font-weight: 600; }
+.cm-option[aria-pressed="true"] .cm-n { background: var(--cm-accent); color: var(--cp-fond); }
+/* Après la réponse */
+.cm-option.cm-bonne { border-color: var(--cm-ok); background: var(--cm-ok-fond); }
+.cm-option.cm-bonne .cm-n { background: var(--cm-ok); color: var(--cp-fond); }
+.cm-option.cm-bonne .cm-marque { color: var(--cm-ok); }
+.cm-option.cm-mauvaise { border-color: var(--cm-erreur); background: var(--cm-erreur-fond); }
+.cm-option.cm-mauvaise .cm-n { background: var(--cm-erreur); color: var(--cp-fond); }
+.cm-option.cm-mauvaise .cm-marque { color: var(--cm-erreur); }
+.cm-option.cm-oubliee { border-style: dashed; border-color: var(--cm-ok); }
+.cm-option.cm-oubliee .cm-marque { color: var(--cm-ok); }
+.cm-valider { margin: 14px 0 0; text-align: center; }
+.cm-partie .lo-bouton.cm-or, .cm-fin .lo-bouton { min-width: 200px; min-height: 44px; padding: 8px 24px; border: 1px solid var(--cp-or-survol); border-radius: 10px; color: #1a1815;
+  font: 600 0.98rem var(--sans); background: linear-gradient(135deg, #d4b475 0%, #c5a059 55%, #b89146 100%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 2px 8px rgba(176, 139, 67, 0.22); }
+.cm-partie .lo-bouton.cm-or:hover:not(:disabled), .cm-fin .lo-bouton:hover { border-color: #b08b43; background: #b08b43; color: #1a1815; }
+.cm-partie .lo-bouton.cm-or:disabled { opacity: 0.45; cursor: default; }
+.cm-partie .cp-bas { margin: 16px 0 0; text-align: center; }
+
+/* Correction : verdict, explication, pourquoi pas, perle, nuance québécoise, élément clé du CMFC, sources, statuts */
+.cm-corr { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--cp-bandeau-bord); }
+.cm-corr .cm-verdict { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font: 400 1.55rem/1.2 var(--serif); }
+.cm-verdict:focus { outline: none; }
+.cm-verdict svg { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cm-verdict.cm-v-ok { color: var(--cm-ok); }
+.cm-verdict.cm-v-non { color: var(--cm-erreur); }
+.cm-verdict.cm-v-partiel { color: var(--cm-partiel); }
+.cm-corr .cm-rep { margin: 0 0 6px; font: 400 0.95rem/1.5 var(--sans); }
+.cm-rep b { color: var(--cm-ok); }
+.cm-corr h3 { margin: 18px 0 6px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-tag); }
+.cm-corr p { margin: 0 0 8px; font: 400 0.96rem/1.6 var(--sans); color: var(--cp-encre); }
+.cm-pourquoi { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cm-pourquoi li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; font: 400 0.92rem/1.5 var(--sans); color: var(--cp-encre); }
+.cm-pourquoi .cm-n { width: 22px; height: 22px; font-size: 0.7rem; }
+.cm-pourquoi .cm-ns { display: flex; flex-wrap: wrap; gap: 4px; }
+.cm-pourquoi li:has(.cm-ns > :nth-child(2)) { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.cm-boite { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--cp-bandeau-bord); border-radius: 12px;
+  background: var(--cp-or-pale); font: 400 0.92rem/1.55 var(--sans); color: var(--cp-encre); }
+.cm-boite svg { width: 22px; height: 22px; fill: none; stroke: var(--cp-or-survol); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cm-boite b { color: var(--cp-encre); }
+.cm-boite.cm-qc { grid-template-columns: minmax(0, 1fr); background: var(--cp-bandeau); }
+.cm-cle { margin: 14px 0 0; padding: 12px 14px 12px 16px; border-left: 3px solid var(--cm-accent); border-radius: 4px 12px 12px 4px; background: var(--cm-accent-pale); }
+.cm-cle .cm-cle-tag { margin: 0; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cm-accent); }
+.cm-cle .cm-cle-texte { margin: 4px 0 4px; font: 400 1rem/1.55 var(--serif); color: var(--cp-encre); }
+.cm-cle .cm-cle-sous { margin: 0 0 4px 14px; font: 400 1rem/1.55 var(--serif); color: var(--cp-encre); }
+.cm-cle small { display: block; margin-top: 6px; font: 400 0.72rem/1.4 var(--sans); color: var(--cp-encre-2); }
+.cm-sources { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cm-source { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border: 1px solid var(--cp-bandeau-bord); border-radius: 12px;
+  background: var(--cp-carte); font: 400 0.84rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.cm-source > svg { width: 22px; height: 22px; fill: none; stroke: var(--cp-encre-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cm-source .cm-source-role { margin: 0; font: 600 10.5px/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-tag); }
+.cm-source-titre { display: block; margin: 2px 0 0; font: 600 0.9rem/1.4 var(--sans); color: var(--cp-encre); }
+.cm-source p { margin: 2px 0 0; font: 400 0.82rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.cm-rang { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 999px; background: var(--cp-jauge); color: var(--cp-encre); font: 600 0.7rem/1.6 var(--sans); }
+.cm-rang.cm-regionale { background: var(--cm-partiel-fond); color: var(--cm-partiel); }
+.cm-source details { margin-top: 6px; }
+.cm-source summary { cursor: pointer; font: 600 0.8rem/1.6 var(--sans); color: var(--cm-accent); }
+.cm-source blockquote { margin: 6px 0 0; padding: 0 0 0 10px; border-left: 2px solid var(--cp-bandeau-bord); font: italic 400 0.88rem/1.55 var(--serif); color: var(--cp-encre); }
+.cm-source blockquote + blockquote { margin-top: 6px; }
+.cm-source a { color: var(--cm-accent); font-weight: 600; text-underline-offset: 3px; }
+.cm-corr .cm-statuts { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.cm-statut { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font: 600 0.72rem/1.6 var(--sans); }
+.cm-statut.cm-oui { background: var(--cm-ok-fond); color: var(--cm-ok); }
+.cm-statut.cm-non { background: var(--cp-jauge); color: var(--cp-encre-2); }
+/* « Question suivante » reste à portée de main pendant la lecture de la correction */
+.cm-suite { position: sticky; bottom: 0; z-index: 2; margin: 18px -20px -20px; padding: 10px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--cp-bandeau-bord);
+  border-radius: 0 0 18px 18px; background: var(--cp-carte-2); text-align: center; box-shadow: 0 -6px 14px color-mix(in srgb, var(--cp-encre) 8%, transparent); }
+
+/* Fin */
+.cm-fin.ml-jeu { max-width: 620px; box-sizing: border-box; margin-left: auto; margin-right: auto; border-color: var(--cp-bord); background: radial-gradient(120% 90% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
+.cm-corps .cp-case-bon { border-color: var(--cm-ok); background: var(--cm-ok); }
+.cm-corps .cp-case-faux { border-color: var(--cm-erreur); background: var(--cm-erreur); }
+.cm-corps .cp-case-partiel { border-color: var(--cm-partiel); background: linear-gradient(135deg, var(--cm-partiel) 50%, var(--cp-jauge) 50%); }
+.cm-fin-liste { display: grid; gap: 6px; max-width: 520px; margin: 14px auto 0; padding: 0; list-style: none; text-align: left; }
+.cm-fin-liste:empty { display: none; }
+.cm-fin-liste li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--cp-bandeau-bord); border-radius: 10px;
+  background: var(--cp-carte); font: 400 0.84rem/1.4 var(--sans); color: var(--cp-encre); }
+.cm-fin-liste svg { width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cm-fin-liste .cm-f-ok svg { stroke: var(--cm-ok); } .cm-fin-liste .cm-f-non svg { stroke: var(--cm-erreur); } .cm-fin-liste .cm-f-partiel svg { stroke: var(--cm-partiel); }
+.cm-fin-liste .cm-f-cas { display: block; margin-top: 8px; padding: 2px 2px 0; border: 0; background: none; font: 400 0.82rem/1.45 var(--sans); color: var(--cp-encre-2); }
+.cm-fin-liste .cm-f-cas:first-child { margin-top: 0; }
+.cm-fin-liste .cm-f-cas b { display: block; font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-accent); }
+.cm-fin-liste small { font: 600 0.74rem/1.3 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .cm-partie.ml-jeu { padding: 14px 14px 16px; }
+  .cm-enonce { font-size: 1.06rem; }
+  .cm-cas { padding: 10px 12px 10px 13px; }
+  .cm-vignette { font-size: 0.97rem; }
+  .cm-option { flex-wrap: wrap; row-gap: 4px; padding: 11px 12px; }
+  .cm-marque { order: 3; flex-basis: 100%; margin-left: 36px; }
+  .cm-suite { margin: 16px -14px -16px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .cm-sujet-l { padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .cm-progres i, .cm-option { transition: none; } }
