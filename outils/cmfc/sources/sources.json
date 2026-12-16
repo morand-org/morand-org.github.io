@@ -1,6 +1,6 @@
 {
-  "note": "Sources canadiennes vérifiées pour le lot pilote. Les citations sont recopiées mot pour mot dans la langue de la source ; chaque citation a été comparée automatiquement au texte téléchargé le jour de la vérification. Rang : hiérarchie documentaire du README.",
-  "date_verification": "2026-12-14",
+  "note": "Sources canadiennes vérifiées pour le lot pilote et le lot 2. Les citations sont recopiées mot pour mot dans la langue de la source ; chaque citation a été comparée automatiquement au texte téléchargé le jour de la vérification. Rang : hiérarchie documentaire du README.",
+  "date_verification": "2026-12-16",
   "sources": [
     {
       "id": "SRC-HC-2025",
@@ -1988,6 +1988,973 @@
           "objectifs": [
             "KE-068-01",
             "KE-068-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-DIAGNOSTIC-2018",
+      "titre": "Definition, Classification and Diagnosis of Diabetes, Prediabetes and Metabolic Syndrome (Chapter 3, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Punthakee Z, Goldenberg R, Katz P",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S10-S15",
+      "doi": "10.1016/j.jcjd.2017.10.003",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-3"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Adultes ; critères diagnostiques du diabète et du prédiabète.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-DIAG-criteres",
+          "lieu": "Recommandations",
+          "citation": [
+            "Diabetes should be diagnosed by any of the following criteria: FPG ≥7.0 mmol/L",
+            "A1C ≥6.5% (for use in adults in the absence of factors that affect the accuracy of A1C and not for use in those with suspected type 1 diabetes)",
+            "2hPG in a 75 g OGTT ≥11.1 mmol/L",
+            "Random PG ≥11.1 mmol/L"
+          ],
+          "objectifs": [
+            "KE-023-01"
+          ]
+        },
+        {
+          "id": "SRC-DC-DIAG-confirmation",
+          "lieu": "Recommandations",
+          "citation": [
+            "In the presence of symptoms of hyperglycemia, a single test result in the diabetes range is sufficient to make the diagnosis of diabetes.",
+            "In the absence of symptoms of hyperglycemia, if a single laboratory test result is in the diabetes range, a repeat confirmatory laboratory test (FPG, A1C, 2hPG in a 75 g OGTT) must be done on another day."
+          ],
+          "objectifs": [
+            "KE-023-01"
+          ]
+        },
+        {
+          "id": "SRC-DC-DIAG-aleatoire",
+          "lieu": "Texte, critères diagnostiques",
+          "citation": [
+            "It is preferable that the same test be repeated (in a timely fashion) for confirmation, but a random PG in the diabetes range in an asymptomatic individual should be confirmed with an alternate test.",
+            "If results of 2 different tests are available and both are above the diagnostic thresholds, the diagnosis of diabetes is confirmed."
+          ],
+          "objectifs": [
+            "KE-023-01"
+          ]
+        },
+        {
+          "id": "SRC-DC-DIAG-a1c-limites",
+          "lieu": "Texte, A1C",
+          "citation": [
+            "It is important to note that A1C may be misleading in individuals with various hemoglobinopathies, hemolytic or iron deficiency anemias, iron deficiency without anemia, Graves' disease and severe hepatic and renal disease"
+          ],
+          "objectifs": [
+            "KE-023-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-DEPISTAGE-2018",
+      "titre": "Screening for Diabetes in Adults (Chapter 4, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Ekoe JM, Goldenberg R, Katz P",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S16-S19",
+      "doi": "10.1016/j.jcjd.2017.10.004",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-4"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Adultes sans diabète connu (dépistage du diabète de type 2).",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-DEP-recos",
+          "lieu": "Recommandations",
+          "citation": [
+            "All individuals should be evaluated annually for type 2 diabetes risk on the basis of demographic and clinical criteria [Grade D, Consensus].",
+            "Screening for diabetes using FPG and/or A1C should be performed every 3 years in individuals ≥40 years of age or at high risk using a risk calculator [Grade D, Consensus].",
+            "Earlier testing and/or more frequent follow up (every 6 to 12 months) with either FPG and/or A1C should be considered in those at very high risk using a risk calculator or in people with additional risk factors for diabetes [Grade D, Consensus]"
+          ],
+          "objectifs": [
+            "KE-023-01"
+          ]
+        },
+        {
+          "id": "SRC-DC-DEP-facteurs",
+          "lieu": "Tableau 1, facteurs de risque du diabète de type 2",
+          "citation": [
+            "Age ≥40 years",
+            "First-degree relative with type 2 diabetes",
+            "Member of high-risk population (e.g. African, Arab, Asian, Hispanic, Indigenous or South Asian descent, low socioeconomic status)",
+            "History of prediabetes (lGT, lFG or A1C 6.0%–6.4%)",
+            "History of GDM",
+            "History of delivery of a macrosomic infant",
+            "Polycystic ovary syndrome",
+            "Psychiatric disorders (bipolar disorder, depression, schizophrenia"
+          ],
+          "objectifs": [
+            "KE-023-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-EDUCATION-2018",
+      "titre": "Self-Management Education and Support (Chapter 7, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Sherifali D, Berard LD, Gucciardi E, MacDonald B, MacNeill G",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S36-S41",
+      "doi": "10.1016/j.jcjd.2017.10.006",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-7"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Personnes atteintes de diabète de type 1 ou 2.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-EDU-recos",
+          "lieu": "Recommandations",
+          "citation": [
+            "People with diabetes should be offered timely SME that is tailored to enhance self-care practices and behaviours",
+            "SME that incorporates cognitive-behavioural educational interventions, such as problem solving, goal setting, self-monitoring of health parameters and dietary modifications and physical activity, should be implemented for all able individuals with diabetes",
+            "Interventions that increase participation and collaboration of the person with diabetes in health-care decision-making should be used by health-care providers"
+          ],
+          "objectifs": [
+            "KE-023-04"
+          ]
+        },
+        {
+          "id": "SRC-DC-EDU-soutien",
+          "lieu": "Recommandations",
+          "citation": [
+            "Support for self-management should be offered to assist individuals in implementing and maintaining diabetes self-management",
+            "Peer-led support or community support workers",
+            "Diabetes coaching",
+            "Telephone follow up",
+            "Adding literacy- and numeracy-sensitive materials to comprehensive diabetes management education and support programs may improve knowledge, self-efficacy and A1C outcomes for people with low literacy"
+          ],
+          "objectifs": [
+            "KE-023-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-CIBLES-2018",
+      "titre": "Targets for Glycemic Control (Chapter 8, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Imran SA, Agarwal G, Bajaj HS, Ross S",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S42-S46",
+      "doi": "10.1016/j.jcjd.2017.10.030",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-8"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Personnes atteintes de diabète de type 1 ou 2 (hors grossesse).",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-CIB-a1c",
+          "lieu": "Recommandations",
+          "citation": [
+            "Glycemic targets should be individualized [Grade D, Consensus].",
+            "In most people with type 1 or type 2 diabetes, an A1C ≤7.0% should be targeted to reduce the risk of microvascular"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-CIB-plus-haute",
+          "lieu": "Recommandations",
+          "citation": [
+            "A higher A1C target may be considered in people with diabetes with the goals of avoiding hypoglycemia and over-treatment related to antihyperglycemic therapy, with any of the following",
+            "Functionally dependent: 7.1%–8.0%",
+            "History of recurrent severe hypoglycemia, especially if accompanied by hypoglycemia unawareness: 7.1%–8.5%",
+            "Limited life expectancy: 7.1%–8.5%",
+            "Frail elderly and/or with dementia: 7.1%–8.5%",
+            "End of life: A1C measurement not recommended. Avoid symptomatic hyperglycemia and any hypoglycemia."
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-CIB-glycemies",
+          "lieu": "Recommandations",
+          "citation": [
+            "FPG or preprandial PG target of 4.0 to 7.0 mmol/L and a 2-hour PPG target of 5.0–10.0 mmol/L"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-PHARMACO-2024",
+      "titre": "Pharmacologic Glycemic Management of Type 2 Diabetes in Adults: 2024 Update (Chapter 13, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Shah BR, Bajaj HS, Butalia S, Dasgupta K, Eurich DT, Jain R, Leung K, Mansell K, Simpson S",
+      "reference": "Can J Diabetes 2024;48:415-424",
+      "doi": "10.1016/j.jcjd.2024.08.002",
+      "annee": 2024,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-13-2024-update"
+      },
+      "statut": "actuel",
+      "statut_note": "Mise à jour de 2024, présentée comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026 ; elle remplace la mise à jour de 2020.",
+      "portee": "Adultes atteints de diabète de type 2.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-PH-metformine",
+          "lieu": "Recommandations, traitement initial",
+          "citation": [
+            "Physical activity, nutrition therapy, self-management education and support, and weight management are important components of glycemic management for type 2 diabetes",
+            "Once the decision to initiate pharmacotherapy is made, metformin is recommended as the initial antihyperglycemic medication",
+            "Initial dose should be low (250 mg or 500 mg twice daily with meals) to minimize risk of gastrointestinal side effects, with gradual increase to maximum dose"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-PH-insuline-initiale",
+          "lieu": "Recommandations, traitement initial",
+          "citation": [
+            "Insulin, with or without metformin, is recommended as initial pharmacologic therapy for individuals with metabolic decompensation (e.g. marked hyperglycemia, ketosis, hyperosmolar state, or unintentional weight loss related to hyperglycemia) and/or severe symptomatic hyperglycemia (polyuria, polydipsia, visual blurring)."
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-PH-initial-cardiorenal",
+          "lieu": "Recommandations, traitement initial",
+          "citation": [
+            "For individuals with cardiovascular or renal comorbidities at the time of diabetes diagnosis, specific GLP1-RAs and/or SGLT2 inhibitors should also be used as initial pharmacotherapy for cardiorenal protection"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-PH-combinaison",
+          "lieu": "Recommandations, traitement initial",
+          "citation": [
+            "Even in the absence of metabolic decompensation, combination therapy is recommended as initial pharmacologic therapy for people with marked hyperglycemia (e.g. A1C more than 1.5% above target)"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-PH-suivi",
+          "lieu": "Recommandations, réévaluation",
+          "citation": [
+            "Dose adjustments, substitutions, and/or addition of other antihyperglycemic medications should be made in order to reach the target A1C within 3 to 6 months [Grade D, Consensus].",
+            "Before intensifying pharmacologic therapy, assess for potential precipitants of increasing A1C, such as infection, ischemia, concomitant medications, or changes in eating or physical activity. Explore medication adherence and barriers to adherence, such as adverse drug effects, costs, beliefs, and preferences"
+          ],
+          "objectifs": [
+            "KE-023-02",
+            "KE-023-04"
+          ]
+        },
+        {
+          "id": "SRC-DC-PH-cardiorenal",
+          "lieu": "Recommandations, intensification",
+          "citation": [
+            "Priority should be given to medications with specific cardiorenal benefits for certain subgroups of individuals, regardless of the A1C level.",
+            "A GLP1-RA and/or SGLT2 inhibitor with demonstrated evidence of benefit is recommended for individuals at high CV risk",
+            "An SGLT2 inhibitor with demonstrated evidence of benefit is recommended for individuals with HF with reduced ejection fraction",
+            "An SGLT2 inhibitor with demonstrated evidence of benefit is recommended for individuals with CKD"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-PH-insuline",
+          "lieu": "Recommandations, ajout d'insuline",
+          "citation": [
+            "All individuals starting insulin should receive education on the prevention and management of hypoglycemia [Grade D, Consensus].",
+            "A single daily injection of a basal insulin is recommended as the initial insulin regimen when adding to current antihyperglycemic therapy",
+            "with dosing titrated to reach the fasting glucose target",
+            "Insulin secretagogues (sulfonylureas and meglitinides) should be discontinued to reduce the risk of hypoglycemia [Grade D, Consensus]."
+          ],
+          "objectifs": [
+            "KE-023-02",
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-PH-insuline-suite",
+          "lieu": "Recommandations, ajout d'insuline",
+          "citation": [
+            "Long-acting insulin analogues should be considered over NPH insulin to reduce the risk of hypoglycemia",
+            "An incretin and/or SGLT2 inhibitor should be continued or initiated when introducing basal insulin",
+            "If bolus insulin is required, it should be initiated using a stepwise approach",
+            "starting with 1 injection at the largest meal and then introducing additional mealtime injections later if needed"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-HYPO-2023",
+      "titre": "Hypoglycemia in Adults (Chapter 14, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Lega IC, Yale JF, Chadha A, Paty B, Roscoe R, Snider M, Steier J",
+      "reference": "Can J Diabetes 2023;47:548-559",
+      "doi": "10.1016/j.jcjd.2023.08.003",
+      "annee": 2023,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-14-2023-update"
+      },
+      "statut": "actuel",
+      "statut_note": "Mise à jour de 2023, présentée comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Adultes atteints de diabète.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-HY-conseil",
+          "lieu": "Recommandations, counseling",
+          "citation": [
+            "All individuals with diabetes currently using or starting therapy with insulin or insulin secretagogues, and their support persons, should be counselled about the risk, prevention, recognition, and treatment of hypoglycemia."
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-HY-revue",
+          "lieu": "Recommandations, counseling",
+          "citation": [
+            "At every visit, for all individuals with diabetes, the diabetes health-care team should review the recent history of hypoglycemic episodes, including, but not limited to, identification of contributing factors, frequency, symptoms, recognition, severity, and treatment approach"
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-HY-facteurs",
+          "lieu": "Tableau 3, facteurs de risque d'hypoglycémie sous sulfonylurée ou insuline",
+          "citation": [
+            "Prior episode of severe hypoglycemia",
+            "Current low A1C (<7.0%)",
+            "Hypoglycemia unawareness",
+            "Long duration of insulin therapy",
+            "Autonomic neuropathy",
+            "CKD",
+            "Low economic status, food insecurity",
+            "Low health literacy",
+            "Frailty and advanced age",
+            "Cognitive impairment"
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-HY-niveaux",
+          "lieu": "Tableau 2, classification de l'hypoglycémie",
+          "citation": [
+            "The severity of hypoglycemia is not strictly defined by glucose levels, but is characterized by the severity of the associated symptoms of hypoglycemia and risks",
+            "Glucose level below normal (often between 3.0 and 3.9 mmol/L)",
+            "Associated with autonomic symptoms",
+            "Without neuroglycopenic symptoms or changes to mental status",
+            "Glucose level below normal (often <3.0 mmol/L)",
+            "Without significant impact on mental status",
+            "Associated with neuroglycopenic symptoms resulting in significantly altered mental/physical status",
+            "Requires assistance to treat"
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-HY-symptomes",
+          "lieu": "Tableau 1, symptômes de l'hypoglycémie",
+          "citation": [
+            "Trembling • Palpitations • Sweating • Anxiety • Hunger • Nausea • Tingling • Difficulty concentrating • Confusion, weakness, drowsiness, vision changes • Slurred speech, headache, dizziness"
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-HY-traitement",
+          "lieu": "Recommandations, traitement",
+          "citation": [
+            "Individuals with diabetes experiencing level 1 and 2 hypoglycemia should ingest 15 g of fast-acting carbohydrate, preferably as glucose or sucrose (i.e. tablets or solution)",
+            "BG should be retested after 15 minutes and retreated with 15 g of carbohydrate if BG remains <3.9 mmol/L [Grade D, Consensus]."
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-HY-lait",
+          "lieu": "Texte, traitement",
+          "citation": [
+            "Other choices, such as milk and orange juice, are slower to increase glucose levels and provide symptom relief"
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-HY-niveau3",
+          "lieu": "Recommandations, traitement",
+          "citation": [
+            "should be treated by oral ingestion of 20 g carbohydrate, preferably as glucose tablets or equivalent; ii) 3 mg glucagon IN or glucagon 1 mg SC/IM can also be used.",
+            "no intravenous access: can be treated with glucagon 1 mg SC/IM or 3 mg IN. Caregivers or support persons should call for emergency services",
+            "For individuals with diabetes at risk of level 3 hypoglycemia, support persons should be taught how to administer SC/IM or IN glucagon [Grade D, Consensus]."
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-HY-collation",
+          "lieu": "Recommandations, traitement",
+          "citation": [
+            "Once any level of hypoglycemia has been treated, the individual should have the usual meal or snack that is due at that time of the day to prevent repeated hypoglycemia. If a meal is >1 hour away, a snack (including 15 g of carbohydrate and a protein source) should be consumed"
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-URGENCES-2018",
+      "titre": "Hyperglycemic Emergencies in Adults (Chapter 15, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Goguen J, Gilbert J",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S109-S114",
+      "doi": "10.1016/j.jcjd.2017.10.013",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-15"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Adultes en acidocétose diabétique ou en état hyperosmolaire hyperglycémique.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-URG-messages",
+          "lieu": "Messages clés",
+          "citation": [
+            "Diabetic ketoacidosis and hyperosmolar hyperglycemic state should be suspected in people who have diabetes and are ill.",
+            "If either diabetic ketoacidosis or hyperosmolar hyperglycemic state is diagnosed, precipitating factors must be sought and treated.",
+            "A normal or mildly elevated blood glucose level does not rule out diabetic ketoacidosis in certain conditions, such as pregnancy or with SGLT2 inhibitor use.",
+            "Bicarbonate therapy may be considered only for extreme acidosis (pH ≤7.0)."
+          ],
+          "objectifs": [
+            "KE-023-06",
+            "KE-023-07"
+          ]
+        },
+        {
+          "id": "SRC-DC-URG-jours-maladie",
+          "lieu": "Messages clés pour les personnes atteintes de diabète",
+          "citation": [
+            "During these times, it is a good idea to check your blood glucose levels more often than usual (for example, every 2 to 4 hours).",
+            "Drink plenty of sugar-free fluids or water.",
+            "Blood ketone testing is preferred over urine testing.",
+            "If you have type 1 diabetes with blood glucose levels remaining over 14 mmol/L before meals, or if you have symptoms of diabetic ketoacidosis",
+            "check for ketones by performing a urine ketone test or blood ketone test.",
+            "Develop a sick-day plan with your diabetes health-care team.",
+            "Which diabetes medications you should continue and which ones you should temporarily stop",
+            "Guidelines for insulin adjustment if you are on insulin",
+            "Advice on when to contact your health-care provider or go to the emergency room."
+          ],
+          "objectifs": [
+            "KE-023-03",
+            "KE-023-07"
+          ]
+        },
+        {
+          "id": "SRC-DC-URG-facteurs",
+          "lieu": "Texte, introduction",
+          "citation": [
+            "Risk factors for DKA include new diagnosis of diabetes mellitus, insulin omission, infection, myocardial infarction (MI), abdominal crisis, trauma"
+          ],
+          "objectifs": [
+            "KE-023-06"
+          ]
+        },
+        {
+          "id": "SRC-DC-URG-presentation",
+          "lieu": "Tableau 1, présentation clinique de l'acidocétose",
+          "citation": [
+            "Hyperglycemia Polyuria, polydipsia, weakness ECFV contraction Acidosis Air hunger, nausea, vomiting and abdominal pain Altered sensorium"
+          ],
+          "objectifs": [
+            "KE-023-06"
+          ]
+        },
+        {
+          "id": "SRC-DC-URG-isglt2",
+          "lieu": "Texte, inhibiteurs du SGLT2",
+          "citation": [
+            "The presentation of the DKA is similar to those who develop DKA without SGLT2 inhibitor exposure, except that the blood glucose (BG) levels on presentation may not be as elevated as expected.",
+            "In most cases, there is usually a known precipitant as a contributing factor, such as insulin dose reduction or omission, bariatric surgery or other surgery, alcohol, exercise, or low carbohydrate or reduced food intake"
+          ],
+          "objectifs": [
+            "KE-023-06"
+          ]
+        },
+        {
+          "id": "SRC-DC-URG-bilan",
+          "lieu": "Texte, diagnostic",
+          "citation": [
+            "to make the diagnosis and determine the severity of DKA or HHS, the following should be assessed: plasma levels of electrolytes (and anion gap), plasma glucose (PG), creatinine, osmolality and beta-hydroxybutyric acid (beta-OHB) (if available), blood gases, serum and urine ketones, fluid balance, level of consciousness, precipitating factors and complications"
+          ],
+          "objectifs": [
+            "KE-023-06"
+          ]
+        },
+        {
+          "id": "SRC-DC-URG-cetones",
+          "lieu": "Recommandations",
+          "citation": [
+            "Individuals treated with SGLT2 inhibitors with symptoms of DKA should be assessed for this condition even if BG is not elevated [Grade D, Consensus].",
+            "Negative urine ketones should not be used to rule out DKA"
+          ],
+          "objectifs": [
+            "KE-023-06"
+          ]
+        },
+        {
+          "id": "SRC-DC-URG-traitement",
+          "lieu": "Recommandations",
+          "citation": [
+            "In adults with DKA, intravenous 0.9% sodium chloride should be administered initially at 500 mL/h for 4 hours, then 250 mL/h for 4 hours",
+            "with consideration of a higher initial rate (1–2 L/h) in the presence of shock",
+            "In adults with DKA, an infusion of short-acting intravenous insulin of 0.10 units/kg/h should be used",
+            "The insulin infusion rate should be maintained until the resolution of ketosis",
+            "as measured by the normalization of the plasma anion gap [Grade D, Consensus].",
+            "Once the PG concentration falls to 14.0 mmol/L, intravenous dextrose should be started to avoid hypoglycemia [Grade D, Consensus]."
+          ],
+          "objectifs": [
+            "KE-023-07"
+          ]
+        },
+        {
+          "id": "SRC-DC-URG-potassium",
+          "lieu": "Texte, potassium",
+          "citation": [
+            "In the case of frank hypokalemia (serum potassium <3.3 mmol/L), insulin should be withheld until potassium replacement at 40 mmol/h has restored plasma potassium to ≥3.3 mmol/L"
+          ],
+          "objectifs": [
+            "KE-023-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-REIN-2025",
+      "titre": "Chronic Kidney Disease in Diabetes: A Clinical Practice Guideline (Chapter 29, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Tobe SW, Bajaj HS, Tangri N, Jain R, Pham T, Beaudin V, McFarlane P",
+      "reference": "Can J Diabetes 2025;49:73-86.e14",
+      "doi": "10.1016/j.jcjd.2025.01.004",
+      "annee": 2025,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-29-2025-update"
+      },
+      "statut": "actuel",
+      "statut_note": "Mise à jour de 2025 (article spécial), présentée comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026 ; elle remplace le chapitre de 2018.",
+      "portee": "Adultes atteints de diabète de type 1 ou 2.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-REIN-depistage",
+          "lieu": "Recommandations",
+          "citation": [
+            "Individuals with diabetes and no history of kidney disease should be screened annually with both eGFR and random urine ACR to identify individuals with CKD.",
+            "For type 2 diabetes, CKD screening should begin at diagnosis and annually thereafter",
+            "For individuals with diabetes, the ACR threshold for diagnosing A2 albuminuria is 2.0 mg/mmol"
+          ],
+          "objectifs": [
+            "KE-023-05a"
+          ]
+        },
+        {
+          "id": "SRC-DC-REIN-confirmation",
+          "lieu": "Texte, dépistage de l'albuminurie",
+          "citation": [
+            "at least 2 of 3 abnormal ACRs over at least 3 months are required before diabetic nephropathy is diagnosed",
+            "Screening for the presence of CKD is done in the stable outpatient setting because acute illnesses can transiently raise ACR and reduce eGFR.",
+            "Potential causes for transient albuminuria Recent major exercise Urinary tract infection Severe febrile illness Decompensated heart failure Menstruation Acute severe elevation in blood glucose Acute severe elevation in BP"
+          ],
+          "objectifs": [
+            "KE-023-05a"
+          ]
+        },
+        {
+          "id": "SRC-DC-REIN-traitement",
+          "lieu": "Recommandations",
+          "citation": [
+            "Individuals with diabetes should be treated to meet a target systolic BP of <130 mmHg and a diastolic BP of <80 mmHg.",
+            "Adults with diabetes and CKD with either hypertension or albuminuria should be recommended a RAASi (an ACEi or ARB) to delay progression of CKD"
+          ],
+          "objectifs": [
+            "KE-023-05a",
+            "KE-023-05b"
+          ]
+        },
+        {
+          "id": "SRC-DC-REIN-hyperkaliemie",
+          "lieu": "Recommandations",
+          "citation": [
+            "For severe hyperkalemia (defined by potassium ≥6.0 mmol/L), it is suggested to hold RAASi and nsMRA medications and refer to an emergency room for management"
+          ],
+          "objectifs": [
+            "KE-023-05b"
+          ]
+        },
+        {
+          "id": "SRC-DC-REIN-reference",
+          "lieu": "Texte, orientation en néphrologie",
+          "citation": [
+            "If levels of albuminuria persist at 60 mg/mmol or above after adding 2 or more of these classes, we suggest referral to a nephrologist for assessment of need for kidney biopsy or specialized management.",
+            "Other indications for referral include a rapid deterioration in kidney function with eGFR <45 mL/min per 1.73 m² in the absence of self-limited illness or suspected glomerulonephritis or other immune/inherited kidney disease, resistant hypertension (BP uncontrolled despite therapy with 3 antihypertensive agents, 1 of which is a diuretic)."
+          ],
+          "objectifs": [
+            "KE-023-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-RETINE-2018",
+      "titre": "Retinopathy (Chapter 30, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Altomare F, Kherani A, Lovshin J",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S210-S216",
+      "doi": "10.1016/j.jcjd.2017.10.027",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-30"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Personnes atteintes de diabète de type 1 ou 2 (hors enfants et grossesse).",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-RET-depistage",
+          "lieu": "Recommandations",
+          "citation": [
+            "In individuals with type 2 diabetes, screening and evaluation for diabetic retinopathy should be performed by an experienced vision care professional (optometrist or ophthalmologist) at the time of diagnosis of diabetes",
+            "The interval for follow-up assessments should be tailored to the severity of the retinopathy [Grade D, Consensus]. In those with no or minimal retinopathy, the recommended interval is 1–2 years"
+          ],
+          "objectifs": [
+            "KE-023-05a"
+          ]
+        },
+        {
+          "id": "SRC-DC-RET-reference",
+          "lieu": "Recommandations",
+          "citation": [
+            "Individuals with sight-threatening diabetic retinopathy should be assessed by a qualified ophthalmologist and/or retina specialist"
+          ],
+          "objectifs": [
+            "KE-023-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-NEUROPATHIE-2018",
+      "titre": "Neuropathy (Chapter 31, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Bril V, Breiner A, Perkins BA, Zochodne D",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S217-S221",
+      "doi": "10.1016/j.jcjd.2017.10.028",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-31"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Personnes atteintes de diabète de type 1 ou 2.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-NEU-depistage",
+          "lieu": "Recommandations",
+          "citation": [
+            "In people with type 2 diabetes, screening for peripheral neuropathy should begin at diagnosis of diabetes and occur annually thereafter",
+            "Screening for peripheral neuropathy should be conducted by assessing loss of sensitivity to the 10 g monofilament or loss of sensitivity to vibration at the dorsum of the great toe"
+          ],
+          "objectifs": [
+            "KE-023-05a"
+          ]
+        },
+        {
+          "id": "SRC-DC-NEU-douleur",
+          "lieu": "Recommandations",
+          "citation": [
+            "The following agents may be used alone or in combination for relief of painful peripheral neuropathy: Anticonvulsants (pregabalin"
+          ],
+          "objectifs": [
+            "KE-023-05a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-PIEDS-2018",
+      "titre": "Foot Care (Chapter 32, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Embil JM, Albalawi Z, Bowering K, Trepman E",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S222-S227",
+      "doi": "10.1016/j.jcjd.2017.10.020",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-32"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Personnes atteintes de diabète.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-PIE-examen",
+          "lieu": "Recommandations",
+          "citation": [
+            "Health-care providers should perform foot examinations to identify people with diabetes at risk for ulcers and lower-extremity amputation",
+            "at least annually and at more frequent intervals in high-risk people",
+            "The examination should include assessment for neuropathy, skin changes (e.g. calluses, ulcers, infection), peripheral arterial disease (e.g. pedal pulses and skin temperature) and structural abnormalities (e.g. range of motion of ankles and toe joints, bony deformities)"
+          ],
+          "objectifs": [
+            "KE-023-05a"
+          ]
+        },
+        {
+          "id": "SRC-DC-PIE-reference",
+          "lieu": "Recommandations",
+          "citation": [
+            "People with diabetes who are at high risk of developing foot ulcers should receive foot care education (including counseling to avoid foot trauma) and professionally fitted footwear [Grade D, Consensus].",
+            "When foot complications occur, early referral to a health-care professional trained in foot care is recommended",
+            "People with diabetes who develop a foot ulcer or show signs of infection even in the absence of pain should be treated promptly by an interprofessional health-care team"
+          ],
+          "objectifs": [
+            "KE-023-05b"
+          ]
+        },
+        {
+          "id": "SRC-DC-PIE-plaie",
+          "lieu": "Recommandations, soins de l'ulcère",
+          "citation": [
+            "Debridement of nonviable tissue",
+            "general principles of wound care include the provision of a physiologically moist wound environment, and off-loading the ulcer",
+            "There is insufficient evidence to recommend the routine use of adjunctive wound-healing therapies (e.g. topical growth factors, granulocyte colony-stimulating factors or dermal substitutes) for typical diabetic foot ulcers."
+          ],
+          "objectifs": [
+            "KE-023-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-AINES-2018",
+      "titre": "Diabetes in Older People (Chapter 37, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Meneilly GS, Knip A, Miller DB, Sherifali D, Tessier D, Zahedi A",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S283-S295",
+      "doi": "10.1016/j.jcjd.2017.10.021",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-37"
+      },
+      "statut": "actuel",
+      "statut_note": "Présenté comme le chapitre en vigueur (« CURRENT ») sur le site de Diabète Canada le 16 décembre 2026.",
+      "portee": "Personnes âgées atteintes de diabète, y compris en soins de longue durée.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-AIN-cibles",
+          "lieu": "Recommandations",
+          "citation": [
+            "Functionally independent older people with diabetes who have a life expectancy of greater than 10 years should be treated to achieve the same glycemic, BP and lipid targets as younger people with diabetes",
+            "In the older person with diabetes and multiple comorbidities and/or frailty, strategies should be used to strictly prevent hypoglycemia, which include the choice of antihyperglycemic therapy and less stringent A1C target",
+            "Antihyperglycemic agents that increase the risk of hypoglycemia or have other side effects should be discontinued in these people"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-AIN-medicaments",
+          "lieu": "Recommandations",
+          "citation": [
+            "In older people with type 2 diabetes, sulphonylureas should be used with caution because the risk of hypoglycemia increases substantially with age",
+            "DPP-4 inhibitors should be used over sulfonylureas as second-line therapy to metformin because of a lower risk of hypoglycemia",
+            "In general, initial doses of sulphonylureas in the older person should be half of those used for younger people, and doses should be increased more slowly",
+            "should be used instead of glyburide, as they are associated with a reduced frequency of hypoglycemic events"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-AIN-cssld",
+          "lieu": "Recommandations, soins de longue durée",
+          "citation": [
+            "In older LTC residents, regular diets may be used instead of “diabetic diets” or nutritional formulas",
+            "Sliding scale (reactive) and correction (supplemental) insulin protocols should be avoided in elderly LTC residents with diabetes to prevent worsening glycemic control"
+          ],
+          "objectifs": [
+            "KE-023-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DC-JOURS-MALADIE-2018",
+      "titre": "Sick-Day Medication List (Appendix 8, Diabetes Canada Clinical Practice Guidelines)",
+      "organisme": "Diabète Canada",
+      "auteurs": "Comité d'experts des lignes directrices de Diabète Canada",
+      "reference": "Can J Diabetes 2018;42(Suppl 1):S316",
+      "doi": "10.1016/j.jcjd.2017.10.045",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://www.diabetes.ca/for-professionals/appendices/appendix-8"
+      },
+      "statut": "actuel",
+      "statut_note": "Annexe en vigueur du site de Diabète Canada (page consultée le 16 décembre 2026).",
+      "portee": "Adultes atteints de diabète malades et incapables de bien s'hydrater.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte complet sur le site de Diabète Canada ; référence et DOI confirmés dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-JM-liste",
+          "lieu": "Annexe 8, directives aux professionnels",
+          "citation": [
+            "If patients become ill and are unable to maintain adequate fluid intake, or have an acute decline in renal function (e.g. due to gastrointestinal upset or dehydration), they should be instructed to hold medications which will:",
+            "Increase risk for a decline in kidney function: • Angiotensin-converting enzyme inhibitors • Angiotensin receptor blockers • Direct renin inhibitors • Nonsteroidal anti-inflammatory drugs • Diuretics • SGLT2 inhibitors",
+            "Have reduced clearance and increase risk for adverse effects: • Metformin • Sulfonylureas (gliclazide, glimepiride, glyburide)"
+          ],
+          "objectifs": [
+            "KE-023-03"
+          ]
+        },
+        {
+          "id": "SRC-DC-JM-glycemie",
+          "lieu": "Annexe 8, directives aux professionnels",
+          "citation": [
+            "People with diabetes should be instructed that increased frequency of self blood glucose monitoring will be required, and adjustments to their doses of insulin or noninsulin antihyperglycemic agents may be necessary."
+          ],
+          "objectifs": [
+            "KE-023-03"
           ]
         }
       ]
