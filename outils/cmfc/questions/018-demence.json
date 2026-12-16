@@ -1,0 +1,1407 @@
+{
+  "sujet": {
+    "rang": 18,
+    "titre": "Démence"
+  },
+  "note": "Lot 2, en cas selon le guide de rédaction des SAMP du CMFC. Réponses selon les conférences canadiennes de consensus sur le diagnostic et le traitement de la démence (3e, 4e et 5e) et le Groupe d'étude canadien sur les soins de santé préventifs ; conduite automobile selon l'ACPM, avec la nuance québécoise de la SAAQ.",
+  "cas": [
+    {
+      "id": "C-018-01",
+      "milieu": "bureau",
+      "vignette": "Une femme de 77 ans consulte pour renouveler son médicament contre l'hypertension. Sa fille, qui l'accompagne, demande à vous parler. Depuis un an, sa mère a manqué deux rendez-vous, a oublié de payer des factures et a récemment envoyé 2 000 $ à un inconnu qui se faisait passer pour son petit-fils. La patiente trouve que sa fille s'inquiète pour rien : selon elle, sa mémoire est normale pour son âge. Elle vit seule et conduit encore.",
+      "questions": [
+        {
+          "id": "Q-018-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-018-01a"
+          ],
+          "enonce": "Quels autres changements devriez-vous rechercher auprès de sa fille, parce qu'ils évoquent eux aussi un trouble cognitif ? Choisissez-en TROIS.",
+          "choix": [
+            "Difficulté à prendre ses médicaments comme prescrit",
+            "Négligence récente de son hygiène personnelle",
+            "Anxiété ou humeur dépressive apparue récemment",
+            "Besoin de lunettes pour lire les petits caractères",
+            "Oubli d'un nom, retrouvé un peu plus tard",
+            "Réveil plus matinal qu'il y a quelques années",
+            "Raideur matinale des genoux en se levant",
+            "Préférence pour conduire le jour plutôt que le soir",
+            "Constipation plus fréquente depuis l'été"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "La 5e Conférence canadienne de consensus demande aux cliniciens de première ligne d'être attentifs aux signes d'un trouble cognitif chez les personnes âgées : plaintes cognitives de la personne ou d'un proche, déclin inexpliqué dans les activités de la vie domestique, rendez-vous manqués, difficulté à suivre des consignes ou à prendre ses médicaments, négligence de soi, fraude financière, changement de comportement tardif comme une dépression ou une anxiété nouvelles. La personne peut ne pas partager l'inquiétude de ses proches (anosognosie).",
+          "pourquoi_pas": {
+            "3": "Changement courant avec l'âge ou sans lien avec la cognition : ne fait pas partie des signes d'alerte retenus par la 5e conférence.",
+            "4": "Changement courant avec l'âge ou sans lien avec la cognition : ne fait pas partie des signes d'alerte retenus par la 5e conférence.",
+            "5": "Changement courant avec l'âge ou sans lien avec la cognition : ne fait pas partie des signes d'alerte retenus par la 5e conférence.",
+            "6": "Changement courant avec l'âge ou sans lien avec la cognition : ne fait pas partie des signes d'alerte retenus par la 5e conférence.",
+            "7": "Changement courant avec l'âge ou sans lien avec la cognition : ne fait pas partie des signes d'alerte retenus par la 5e conférence.",
+            "8": "Changement courant avec l'âge ou sans lien avec la cognition : ne fait pas partie des signes d'alerte retenus par la 5e conférence."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-signes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-01b"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée à ce stade ? Choisissez-en UNE.",
+          "choix": [
+            "Test cognitif validé et autonomie évaluée avec sa fille",
+            "Attendre qu'elle se plaigne elle-même de sa mémoire",
+            "Doser l'amyloïde et la tau dans le liquide céphalorachidien",
+            "L'orienter en neurologie avant toute évaluation",
+            "Refaire le point à son prochain examen annuel"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Devant une inquiétude clinique, même si la patiente ne la partage pas, la 5e conférence recommande une évaluation validée de la cognition, des activités de la vie quotidienne et des symptômes neuropsychiatriques. Le témoignage d'un proche fiable est un élément essentiel de l'évaluation. Le diagnostic reste clinique : anamnèse, histoire collatérale, examen physique et évaluation cognitive.",
+          "pourquoi_pas": {
+            "1": "L'anosognosie est fréquente : on évalue dès qu'un proche ou le clinicien s'inquiète.",
+            "2": "La mesure de l'amyloïde et de la tau dans le liquide céphalorachidien n'est pas recommandée en pratique clinique.",
+            "3": "Le médecin de famille fait d'abord l'évaluation clinique ; on oriente selon les résultats ou en cas de doute.",
+            "4": "Les signes rapportés justifient une évaluation dès maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-signes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC5-informant",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-DIAG-clinique",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC4-biomarqueurs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-003",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-018-01a"
+          ],
+          "enonce": "Son frère de 79 ans, venu avec elles, n'a aucune plainte cognitive et ses proches n'ont rien remarqué. Il vous demande de lui faire passer le même test, « par prévention ». Laquelle des réponses suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Lui expliquer que ce dépistage n'est pas recommandé",
+            "Lui faire passer un MoCA, puis le répéter chaque année",
+            "Faire un Mini-Cog chaque année à partir de 65 ans",
+            "Demander une IRM cérébrale de dépistage",
+            "Demander le génotypage de l'apolipoprotéine E"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le Groupe d'étude canadien sur les soins de santé préventifs recommande de ne pas dépister les troubles cognitifs à l'aide d'un instrument chez les adultes de 65 ans et plus sans symptôme (recommandation forte, données de faible certitude), une position réaffirmée en 2024. Elle ne vise pas les personnes qui s'inquiètent de leur cognition ni celles chez qui un proche ou un clinicien soupçonne un trouble. La 5e conférence ne recommande pas non plus ce dépistage, même en présence de facteurs de risque.",
+          "pourquoi_pas": {
+            "1": "Le dépistage par instrument d'un adulte sans symptôme n'est pas recommandé.",
+            "2": "Le dépistage par instrument d'un adulte sans symptôme n'est pas recommandé, quel que soit l'outil.",
+            "3": "L'imagerie n'est pas un outil de dépistage chez une personne sans symptôme.",
+            "4": "Le génotypage de l'apolipoprotéine E n'est pas recommandé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-COG-recommandation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC5-depistage",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC3-DIAG-labo",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-01b"
+          ],
+          "enonce": "La patiente obtient 27 sur 30 au Mini-Mental State Examination (MMSE). Sa fille décrit pourtant un net déclin depuis un an. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Lui faire passer le Montreal Cognitive Assessment",
+            "La rassurer, puisqu'un score de 27 exclut une démence",
+            "Refaire le même MMSE dans deux ans",
+            "Demander une tomographie par émission de positons",
+            "Attribuer les oublis à l'anxiété de sa fille"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le MMSE distingue bien une démence modérée d'une cognition normale, mais il manque de sensibilité pour une démence légère ou un trouble cognitif léger. Le MoCA y est plus sensible : la 5e conférence le recommande quand on soupçonne un trouble cognitif et que le MMSE est dans les valeurs « normales » (24 sur 30 ou plus). Le témoignage du proche reste essentiel.",
+          "pourquoi_pas": {
+            "1": "Le MMSE manque de sensibilité pour une démence légère ; un score normal ne l'exclut pas.",
+            "2": "Le déclin rapporté justifie un outil plus sensible dès maintenant.",
+            "3": "Cet examen relève des milieux spécialisés ; le MoCA vient d'abord.",
+            "4": "Le témoignage d'un proche fiable est essentiel : on poursuit l'évaluation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-outils",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC5-informant",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-005",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-018-01b"
+          ],
+          "enonce": "Lequel des éléments suivants devriez-vous aussi rechercher chez elle, parce qu'il est associé au déclin cognitif ? Choisissez-en UN.",
+          "choix": [
+            "Une difficulté à entendre dans la vie quotidienne",
+            "Une myopie corrigée par des lunettes depuis l'enfance",
+            "Une arthrose douloureuse des mains et des genoux",
+            "Une rhinite allergique saisonnière au pollen",
+            "Un antécédent de zona thoracique l'an dernier"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La 5e conférence recommande de questionner les personnes qui ont une plainte cognitive, un trouble cognitif léger ou une démence sur leurs symptômes de perte auditive, pour améliorer leur cognition et réduire le risque. On leur demande si elles ont de la difficulté à entendre dans la vie de tous les jours, plutôt que si elles ont une perte auditive, puis on confirme par une audiométrie. Les données ne justifient pas d'évaluer la vision pour le risque de démence, même si corriger la vue reste utile.",
+          "pourquoi_pas": {
+            "1": "Les données ne justifient pas d'évaluer la vision pour le risque de démence.",
+            "2": "Ne fait pas partie des facteurs associés au déclin cognitif retenus par la 5e conférence.",
+            "3": "Ne fait pas partie des facteurs associés au déclin cognitif retenus par la 5e conférence.",
+            "4": "Ne fait pas partie des facteurs associés au déclin cognitif retenus par la 5e conférence."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-audition",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-018-02",
+      "milieu": "bureau",
+      "vignette": "Un homme de 74 ans, enseignant à la retraite, est amené par sa conjointe. Depuis environ 18 mois, il répète les mêmes questions, a de la peine à trouver ses mots et s'est perdu deux fois en voiture dans un quartier qu'il connaît bien. Sa conjointe gère maintenant les comptes du ménage. Il s'habille et se lave seul. Il a une hypertension et une dyslipidémie traitées. L'examen physique et l'examen neurologique sont normaux. Il obtient 19 sur 30 au MoCA.",
+      "questions": [
+        {
+          "id": "Q-018-006",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-018-02a"
+          ],
+          "enonce": "Avant de conclure à une démence, lequel des éléments suivants de l'anamnèse aide le plus à écarter un délirium ? Choisissez-en UN.",
+          "choix": [
+            "Des fluctuations de l'attention et de la vigilance",
+            "L'âge auquel sont apparus ses premiers oublis",
+            "La présence de cas de démence dans sa famille",
+            "Le nombre d'années de scolarité qu'il a faites",
+            "La façon dont il gérait ses finances il y a cinq ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Il faut exclure un délirium avant de poser un diagnostic de démence dégénérative. Le délirium est un état confusionnel aigu, transitoire et habituellement réversible ; ses signes cardinaux sont l'atteinte de l'attention et la fluctuation de l'état de conscience. C'est une urgence médicale. On ne pose pas un premier diagnostic de démence pendant un délirium.",
+          "pourquoi_pas": {
+            "1": "L'âge du début ne distingue pas une démence d'un délirium.",
+            "2": "Les antécédents familiaux ne distinguent pas une démence d'un délirium.",
+            "3": "La scolarité influence l'interprétation des tests cognitifs, mais ne distingue pas une démence d'un délirium.",
+            "4": "Le fonctionnement antérieur sert à mesurer le déclin, mais ne distingue pas une démence d'un délirium."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-DIAG-delirium",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-007",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-018-02b"
+          ],
+          "enonce": "Lesquels des éléments suivants de l'anamnèse faut-il aussi préciser pour chercher une cause ou un trouble associé ? Choisissez-en DEUX.",
+          "choix": [
+            "Sa consommation d'alcool et d'autres substances",
+            "Son sommeil, son appétit et son plaisir à ses activités",
+            "Ses antécédents de fracture de fragilité au poignet",
+            "Son statut vaccinal contre le zona et la grippe",
+            "Ses allergies saisonnières aux pollens d'arbres",
+            "Ses voyages récents à l'étranger avec sa conjointe"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "L'anamnèse doit chercher des causes de démence comme un abus d'alcool ou une insuffisance rénale. Pour la dépression, on interroge le patient ou un proche sur les symptômes neurovégétatifs (sommeil, appétit, poids), la culpabilité, la perte de plaisir, la vision de l'avenir et les idées suicidaires. Des symptômes dépressifs, anxieux ou une apathie sont fréquents au début de la maladie d'Alzheimer : il faut les reconnaître et les traiter.",
+          "pourquoi_pas": {
+            "2": "Sans lien avec les causes ou les troubles à distinguer d'une démence.",
+            "3": "Sans lien avec les causes ou les troubles à distinguer d'une démence.",
+            "4": "Sans lien avec les causes ou les troubles à distinguer d'une démence.",
+            "5": "Sans lien avec les causes ou les troubles à distinguer d'une démence."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-DIAG-histoire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-DIAG-depression",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-008",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-02a"
+          ],
+          "enonce": "Lesquelles des analyses suivantes devriez-vous demander d'emblée ? Choisissez-en TROIS.",
+          "choix": [
+            "Formule sanguine complète",
+            "Thyréostimuline (TSH)",
+            "Vitamine B12 sérique",
+            "Génotypage de l'apolipoprotéine E",
+            "Homocystéine sérique",
+            "Folates érythrocytaires",
+            "Amyloïde et tau du liquide céphalorachidien",
+            "Sérologie du VIH",
+            "Sérologie de la syphilis"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Les analyses de base pour tous sont la formule sanguine complète, la TSH, le calcium, les électrolytes et la glycémie à jeun. La vitamine B12 est maintenant recommandée chez toute personne âgée chez qui on soupçonne une démence ou un trouble cognitif. Les sérologies de la syphilis et du VIH et les folates se demandent de façon sélective, selon l'anamnèse et l'examen.",
+          "pourquoi_pas": {
+            "3": "Le génotypage de l'apolipoprotéine E n'est pas recommandé.",
+            "4": "Les données ne justifient pas de doser l'homocystéine.",
+            "5": "Seulement en cas d'alimentation insuffisante, de maladie cœliaque ou d'autre affection empêchant de consommer des produits céréaliers.",
+            "6": "La mesure de l'amyloïde et de la tau dans le liquide céphalorachidien n'est pas recommandée en pratique clinique.",
+            "7": "Analyse sélective, selon l'anamnèse et l'examen ; rien ici ne la justifie.",
+            "8": "Analyse sélective, selon l'anamnèse et l'examen ; rien ici ne la justifie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-DIAG-labo",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC4-biomarqueurs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-02a"
+          ],
+          "enonce": "Les analyses sont normales. Laquelle des conduites suivantes est la plus appropriée pour la neuro-imagerie ? Choisissez-en UNE.",
+          "choix": [
+            "Imagerie structurale, de préférence une IRM",
+            "Imagerie seulement si un déficit focal apparaît",
+            "Tomographie par émission de positons au FDG",
+            "Imagerie seulement si le MoCA baisse encore",
+            "Électroencéphalogramme plutôt qu'une imagerie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la 5e conférence, l'imagerie anatomique est recommandée dans la plupart des situations, même chez les personnes âgées. Parmi les indications : début des symptômes cognitifs depuis moins de 2 ans, quel que soit le rythme d'évolution, comme ici (18 mois). L'IRM est préférée à la tomodensitométrie, parce qu'elle est plus sensible aux lésions vasculaires et à certains types de démence.",
+          "pourquoi_pas": {
+            "1": "Un début des symptômes depuis moins de 2 ans suffit à justifier l'imagerie, même sans déficit focal.",
+            "2": "L'imagerie fonctionnelle relève des milieux spécialisés ; on commence par l'imagerie structurale.",
+            "3": "L'indication tient déjà au début récent des symptômes ; attendre retarde le bilan.",
+            "4": "L'imagerie structurale sert à exclure une cause traitable et à repérer une maladie vasculaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-imagerie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-018-03",
+      "milieu": "bureau",
+      "vignette": "Une femme de 57 ans, comptable, est amenée par son conjoint. Depuis un an, elle fait des remarques déplacées en public, a dépensé des milliers de dollars en achats impulsifs et semble indifférente à la maladie de sa sœur. Elle a perdu son emploi le mois dernier. Elle ne se plaint de rien et trouve que son conjoint exagère. Sa mémoire des événements récents paraît assez bien conservée. Son père est mort à 61 ans, atteint d'une « démence » dont on ignore la cause. L'examen neurologique et les analyses de base sont normaux.",
+      "questions": [
+        {
+          "id": "Q-018-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-03"
+          ],
+          "enonce": "Lequel des diagnostics suivants est le plus probable ? Choisissez-en UN.",
+          "choix": [
+            "Démence frontotemporale, variante comportementale",
+            "Maladie d'Alzheimer de forme amnésique typique",
+            "Démence vasculaire évoluant par paliers",
+            "Trouble de l'humeur avec pseudo-démence",
+            "Démence à corps de Lewy avec hallucinations visuelles"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La démence frontotemporale se caractérise par des changements précoces de la personnalité que la personne ne remarque presque jamais elle-même. La maladie d'Alzheimer typique commence plutôt par une atteinte de la mémoire, d'installation graduelle et insidieuse ; la démence vasculaire évolue par paliers, en lien avec des événements vasculaires. Distinguer le type de démence change le traitement : les inhibiteurs de la cholinestérase sont recommandés dans la maladie d'Alzheimer, mais doivent être cessés s'ils ont été prescrits pour une démence frontotemporale.",
+          "pourquoi_pas": {
+            "1": "La mémoire récente est assez bien conservée ; les changements de personnalité dominent.",
+            "2": "Rien n'évoque une évolution par paliers ni un événement vasculaire.",
+            "3": "La désinhibition et l'indifférence, sans plainte de la patiente, orientent vers une démence frontotemporale ; on cherche quand même un trouble de l'humeur.",
+            "4": "Rien n'évoque des hallucinations ni un parkinsonisme."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-DIAG-dft",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-DIAG-histoire",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC5-dft",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC4-iche",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-011",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-10",
+            "KE-018-03"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Clinique de mémoire ayant accès au conseil génétique",
+            "Donépézil, puis réévaluation dans trois mois",
+            "Génotypage de l'apolipoprotéine E au bureau",
+            "Dosage de l'amyloïde et de la tau dans le LCR",
+            "Nouvelle évaluation dans un an pour juger de l'évolution"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une démence qui commence avant 65 ans est une démence précoce. La 4e Conférence canadienne de consensus recommande d'orienter toute personne atteinte vers une clinique de mémoire, de préférence avec accès au conseil et aux tests génétiques. Dans la maladie d'Alzheimer précoce, des mutations autosomiques dominantes (préséniline 1 et 2, précurseur de la protéine amyloïde) peuvent être en cause, et la démence de son père à 61 ans le fait craindre.",
+          "pourquoi_pas": {
+            "1": "Les inhibiteurs de la cholinestérase doivent être cessés s'ils ont été prescrits pour une démence frontotemporale.",
+            "2": "Le génotypage de l'apolipoprotéine E n'est pas recommandé ; le conseil génétique se fait en milieu spécialisé.",
+            "3": "La mesure de l'amyloïde et de la tau dans le liquide céphalorachidien n'est pas recommandée en pratique clinique.",
+            "4": "Une démence précoce justifie une orientation sans attendre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC4-precoce",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC5-dft",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC3-DIAG-labo",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC4-biomarqueurs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-012",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-018-10"
+          ],
+          "enonce": "En attendant la consultation, lesquels des renseignements suivants devriez-vous recueillir auprès du couple ? Choisissez-en TROIS.",
+          "choix": [
+            "Âge au début de la démence chez son père et ses proches",
+            "Effets de sa perte d'emploi sur ses revenus et assurances",
+            "Services de soutien adaptés à l'âge du couple",
+            "Âge de ses premières menstruations et de sa ménopause",
+            "Antécédents de varicelle ou de rougeole dans l'enfance",
+            "Date et résultat de sa dernière mammographie de dépistage",
+            "Vaccination antigrippale reçue l'automne dernier",
+            "Nombre de grossesses et d'accouchements antérieurs",
+            "Habitudes d'exposition au soleil pendant l'été"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Dans une démence précoce, l'histoire familiale (âge au début chez les parents atteints) oriente la discussion sur le conseil et les tests génétiques. Le début pendant la vie active soulève des enjeux d'emploi, de soins par les proches, d'assurances, de prestations d'invalidité et de régime de retraite. Le médecin de famille doit être sensible à la perte d'emploi et à l'accès à des services adaptés à ce groupe d'âge.",
+          "pourquoi_pas": {
+            "3": "Utile ailleurs en médecine familiale, mais sans lien avec les enjeux d'une démence précoce.",
+            "4": "Utile ailleurs en médecine familiale, mais sans lien avec les enjeux d'une démence précoce.",
+            "5": "Utile ailleurs en médecine familiale, mais sans lien avec les enjeux d'une démence précoce.",
+            "6": "Utile ailleurs en médecine familiale, mais sans lien avec les enjeux d'une démence précoce.",
+            "7": "Utile ailleurs en médecine familiale, mais sans lien avec les enjeux d'une démence précoce.",
+            "8": "Utile ailleurs en médecine familiale, mais sans lien avec les enjeux d'une démence précoce."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC4-precoce",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-018-04",
+      "milieu": "domicile",
+      "vignette": "Vous faites une visite à domicile chez un homme de 82 ans atteint d'une maladie d'Alzheimer modérée, qui vit avec sa conjointe. Il a besoin d'aide pour ses médicaments et ses repas, mais il se lavait seul jusqu'à la semaine dernière. Depuis quatre jours, il est plus confus, somnole le jour, s'agite la nuit et a des pertes urinaires. Sa conjointe pense que « la maladie avance ». Sa température est de 37,8 °C, sa fréquence cardiaque de 98 battements par minute et sa tension artérielle de 128/74 mm Hg.",
+      "questions": [
+        {
+          "id": "Q-018-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-04"
+          ],
+          "enonce": "Laquelle des hypothèses suivantes devriez-vous envisager d'abord ? Choisissez-en UNE.",
+          "choix": [
+            "Délirium causé par une affection intercurrente",
+            "Progression attendue de sa maladie d'Alzheimer modérée",
+            "Démence à corps de Lewy jusque-là méconnue",
+            "Dépression majeure d'apparition tardive",
+            "Trouble du sommeil lié au vieillissement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Un changement brusque de la cognition, du fonctionnement ou du comportement chez une personne atteinte de démence peut être un délirium. On en cherche la cause, on la traite et on offre des soins de soutien. Les causes fréquentes sont une affection intercurrente (infection, événement vasculaire, douleur) ou un nouveau médicament. Il ne faut pas tenir pour acquis que la démence s'aggrave.",
+          "pourquoi_pas": {
+            "1": "Un changement de quelques jours n'est pas l'évolution habituelle d'une maladie d'Alzheimer ; on cherche d'abord un délirium.",
+            "2": "Le changement est brusque et s'accompagne de fièvre : un délirium est plus probable.",
+            "3": "Le début brusque, la somnolence et la fièvre orientent vers un délirium.",
+            "4": "La fluctuation de la vigilance et la fièvre orientent vers un délirium."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-PEC-delirium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-SEV-cause",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-014",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-018-04"
+          ],
+          "enonce": "Lesquels des renseignements suivants devriez-vous chercher en priorité auprès de sa conjointe ? Choisissez-en TROIS.",
+          "choix": [
+            "Nouveau médicament ou changement de dose récent",
+            "Chute, douleur ou blessure ces derniers jours",
+            "Toux, brûlure mictionnelle ou autre signe d'infection",
+            "Âge auquel sont apparus ses premiers oublis",
+            "Score obtenu au MMSE il y a trois ans",
+            "Nombre d'années de scolarité qu'il a faites",
+            "Âge au diagnostic d'Alzheimer chez sa mère",
+            "Profession exercée avant sa retraite",
+            "Date de son dernier examen de la vue"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Quand l'agitation ou la confusion apparaît ou s'aggrave, il faut en chercher la cause. Elle peut tenir à l'évolution de la maladie, mais aussi à un délirium causé par une affection intercurrente (infection, événement vasculaire, douleur) ou par un nouveau médicament. On fait un examen physique et une revue des médicaments.",
+          "pourquoi_pas": {
+            "3": "Sans lien avec la cause d'un changement de quelques jours.",
+            "4": "Sans lien avec la cause d'un changement de quelques jours.",
+            "5": "Sans lien avec la cause d'un changement de quelques jours.",
+            "6": "Sans lien avec la cause d'un changement de quelques jours.",
+            "7": "Sans lien avec la cause d'un changement de quelques jours.",
+            "8": "Sans lien avec la cause d'un changement de quelques jours."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-SEV-cause",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-delirium",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-015",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-04",
+            "KE-018-02a"
+          ],
+          "enonce": "Lequel des groupes d'examens suivants est le plus approprié pour commencer ? Choisissez-en UN.",
+          "choix": [
+            "FSC, électrolytes, calcium, glycémie et analyse d'urine",
+            "IRM cérébrale et électroencéphalogramme d'emblée",
+            "Ponction lombaire avec dosage de l'amyloïde et de la tau",
+            "Génotypage de l'APOE et dosage de l'homocystéine",
+            "TEP cérébrale et dosage des folates érythrocytaires"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Après l'examen physique et la revue des médicaments, les analyses qui écartent les causes courantes de délirium sont la formule sanguine complète, les électrolytes, le calcium, la glycémie à jeun et l'analyse d'urine. L'imagerie se justifie si le déclin d'une personne atteinte de démence reste inattendu et inexpliqué.",
+          "pourquoi_pas": {
+            "1": "L'imagerie vise un déclin qui reste inexpliqué ; on cherche d'abord les causes courantes de délirium.",
+            "2": "La mesure de l'amyloïde et de la tau dans le liquide céphalorachidien n'est pas recommandée en pratique clinique.",
+            "3": "Ces analyses ne sont pas recommandées et n'expliquent pas un changement aigu.",
+            "4": "Ces examens n'expliquent pas un changement aigu ; on cherche d'abord les causes courantes de délirium."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-SEV-cause",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC5-imagerie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-016",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-07a"
+          ],
+          "enonce": "Une infection urinaire est traitée et il revient à son état antérieur. À quel rythme devriez-vous réévaluer sa démence par la suite ? Choisissez-en UN.",
+          "choix": [
+            "Aux 6 à 12 mois : cognition, autonomie, comportement, aidante",
+            "Seulement lorsque sa conjointe signale un changement",
+            "Une fois l'an, avec un Mini-Mental comme seul outil",
+            "Chaque mois, par une batterie neuropsychologique",
+            "Tous les 3 ans, au renouvellement de ses ordonnances"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le suivi doit être individualisé et multidimensionnel, avec l'aide d'un proche : cognition, autonomie fonctionnelle, comportement et fardeau de l'aidant. Les visites ont lieu habituellement tous les 6 à 12 mois, plus souvent en présence de symptômes comportementaux ; tous les domaines doivent être évalués au moins une fois par année. Une baisse de 3 points ou plus au MMSE en 6 mois doit faire chercher une comorbidité et revoir les médicaments.",
+          "pourquoi_pas": {
+            "1": "Le suivi est planifié ; on n'attend pas qu'un changement soit signalé.",
+            "2": "Le suivi ne repose pas sur un seul outil : il inclut l'autonomie, le comportement et l'aidante.",
+            "3": "Les visites ont lieu habituellement tous les 6 à 12 mois, avec des outils simples.",
+            "4": "Un intervalle de 3 ans est trop long : les visites ont lieu tous les 6 à 12 mois."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-suivi",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC4-declin",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-018-05",
+      "milieu": "domicile",
+      "vignette": "Une femme de 85 ans atteinte d'une maladie d'Alzheimer modérée à grave vit chez sa fille de 58 ans, qui travaille à temps partiel. Depuis deux mois, la patiente s'agite en fin de journée, crie quand on l'aide à se laver et a poussé sa fille à deux reprises. Elle ne fait pas de fièvre, ses médicaments n'ont pas changé et son examen est sans particularité. Lors de votre visite à domicile, la fille pleure : elle dort peu, a cessé de voir ses amies et se dit « au bout du rouleau ».",
+      "questions": [
+        {
+          "id": "Q-018-017",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-018-08"
+          ],
+          "enonce": "Laquelle des démarches suivantes est la plus appropriée auprès de la fille ? Choisissez-en UNE.",
+          "choix": [
+            "Évaluer son épuisement, son humeur et le soutien dont elle dispose",
+            "La rassurer : ces réactions sont normales chez une aidante",
+            "Lui conseiller de consulter seulement si elle tombe malade",
+            "Lui recommander de prendre congé pour s'occuper davantage de sa mère",
+            "Limiter l'entretien aux besoins de sa mère, votre patiente"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le médecin doit évaluer régulièrement le stress de l'aidant : conséquences psychologiques (dépression, désespoir, anxiété), physiques (sommeil, appétit, énergie), sociales (isolement) et financières. La dépression touche de 30 % à 50 % des aidants. Le fardeau de l'aidant est un déterminant majeur de l'hospitalisation et de l'hébergement ; on peut le mesurer avec l'entrevue de Zarit.",
+          "pourquoi_pas": {
+            "1": "Ses symptômes doivent être évalués, pas banalisés : la dépression est fréquente chez les aidants.",
+            "2": "Le fardeau de l'aidant s'évalue de façon régulière, sans attendre qu'elle tombe malade.",
+            "3": "Augmenter sa charge aggraverait son épuisement.",
+            "4": "Le soutien de l'aidante fait partie des soins de la personne atteinte de démence."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-SEV-aidants",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC5-fardeau",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-aidants",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-018",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-07b"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée pour l'agitation de la patiente ? Choisissez-en UNE.",
+          "choix": [
+            "Repérer les déclencheurs et adapter les soins d'hygiène",
+            "Commencer la rispéridone 0,5 mg au coucher",
+            "Prescrire du divalproex pour réduire ses accès d'agressivité",
+            "Ajouter de la trazodone 25 mg au coucher",
+            "Commencer la quétiapine 25 mg en soirée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les approches non pharmacologiques passent avant les médicaments. Elles comprennent la reconnaissance et la correction des facteurs qui favorisent l'agitation : médicaux, psychiatriques, médicamenteux et environnementaux (ici, les soins d'hygiène et la fin de journée). Les antipsychotiques sont réservés à l'agitation grave, à l'agressivité ou à la psychose avec risque de blessure, en pesant le risque d'accident vasculaire cérébral et de décès.",
+          "pourquoi_pas": {
+            "1": "Les antipsychotiques sont réservés aux situations graves avec risque de blessure, après les mesures non pharmacologiques.",
+            "2": "Le valproate ne doit pas être utilisé pour l'agitation et l'agressivité dans la maladie d'Alzheimer (recommandation forte).",
+            "3": "Les données sont insuffisantes pour recommander la trazodone ; on commence par les mesures non pharmacologiques.",
+            "4": "Les données sont insuffisantes pour recommander la quétiapine dans cette indication."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC4-comportement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-SEV-non-pharmaco",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-SEV-cause",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-019",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-08"
+          ],
+          "enonce": "Lesquelles des mesures suivantes devriez-vous proposer à la fille ? Choisissez-en DEUX.",
+          "choix": [
+            "Répit et services de soutien à domicile",
+            "Intervention psychoéducative pour les aidants",
+            "Hébergement d'urgence de sa mère dès ce soir",
+            "Somnifère pour la fille, sans autre suivi",
+            "Quitter son emploi pour être présente le jour",
+            "Contention de sa mère pendant les soins"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Si l'évaluation de l'aidante soulève des inquiétudes, on la dirige vers les services de soutien de la communauté : Société Alzheimer, centres de jour, répit et soutien à domicile. L'éducation, le counseling, le soutien et le répit profitent à l'aidante comme à la personne atteinte. La 5e conférence recommande d'envisager des interventions psychosociales et psychoéducatives pour les aidants.",
+          "pourquoi_pas": {
+            "2": "Rien n'impose un hébergement d'urgence ; l'hébergement se discute avec la famille, en tenant compte des volontés exprimées par la patiente lorsqu'elle était apte.",
+            "3": "Ne répond pas à son épuisement ; on vise le soutien, le répit et l'évaluation de son humeur.",
+            "4": "Augmenterait son isolement et sa charge ; on cherche plutôt du soutien et du répit.",
+            "5": "L'agitation se prend en charge d'abord par des approches non pharmacologiques adaptées aux déclencheurs."
+          },
+          "nuance_qc": "Au Québec, le soutien à domicile et le répit passent par le CLSC du territoire ; la Société Alzheimer de la région offre aussi du soutien aux proches aidants.",
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-SEV-aidants",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC5-psychosocial",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-aidants",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC3-SEV-hebergement",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-020",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-07b"
+          ],
+          "enonce": "Trois mois plus tard, malgré ces mesures, la patiente frappe sa fille et menace de la blesser avec un couteau. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Rispéridone à faible dose, après discussion des risques",
+            "Divalproex à dose progressive pour l'agressivité",
+            "Quétiapine, plus sûre que les autres antipsychotiques",
+            "Donépézil ajouté pour traiter l'agressivité",
+            "Trazodone au coucher pour traiter l'agressivité"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La rispéridone, l'olanzapine et l'aripiprazole devraient être envisagés pour une agitation grave, une agressivité ou une psychose liées à la démence quand il y a un risque de blessure pour la personne ou les autres. Le bienfait doit être pesé contre les risques importants : accidents vasculaires cérébraux et mortalité. Tout traitement pharmacologique exige une surveillance attentive et une réévaluation périodique de la nécessité de le poursuivre.",
+          "pourquoi_pas": {
+            "1": "Le valproate ne doit pas être utilisé pour l'agitation et l'agressivité dans la maladie d'Alzheimer (recommandation forte).",
+            "2": "Les données sont insuffisantes pour recommander la quétiapine dans cette indication.",
+            "3": "Les données ne permettent pas de recommander les inhibiteurs de la cholinestérase pour les symptômes neuropsychiatriques.",
+            "4": "Les données sont insuffisantes pour recommander la trazodone chez les patients agités."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC4-comportement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-SEV-antipsychotiques",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-018-06",
+      "milieu": "bureau",
+      "vignette": "Un homme de 72 ans, ingénieur retraité, revient avec sa conjointe pour les résultats de son évaluation. Ses analyses sont normales et l'IRM montre une atrophie des hippocampes sans lésion vasculaire importante. Vous concluez à une maladie d'Alzheimer légère. Il gère encore ses médicaments avec un pilulier, mais sa conjointe s'occupe maintenant des finances. Il conduit chaque jour. Avant la rencontre, sa conjointe vous a téléphoné pour vous demander de ne pas lui annoncer le diagnostic, de peur qu'il « déprime ».",
+      "questions": [
+        {
+          "id": "Q-018-021",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-05a",
+            "KE-018-05b"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Lui annoncer le diagnostic avec tact, selon ses préférences",
+            "Taire le diagnostic, comme le demande sa conjointe",
+            "Annoncer le diagnostic à sa conjointe seulement",
+            "Attendre que la démence soit plus avancée avant de l'annoncer",
+            "Remettre une brochure sans nommer la maladie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le principe d'autonomie, le diagnostic de démence doit être annoncé au patient et à sa famille, en tenant compte du point de vue du patient et de ses volontés exprimées. La question n'est pas de savoir « si » on annonce le diagnostic, mais « comment » et « quand ». On associe les proches appropriés, en évitant toute collusion avec la famille, et on donne l'information avec empathie et respect.",
+          "pourquoi_pas": {
+            "1": "L'autonomie du patient prime : on évite la collusion avec la famille.",
+            "2": "Le diagnostic est annoncé au patient, dans le respect de son autonomie et de la confidentialité.",
+            "3": "L'annonce précoce permet de planifier pendant qu'il est apte à exprimer ses volontés.",
+            "4": "On nomme explicitement la maladie, en adaptant l'information à ses préférences."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-PEC-annonce",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-022",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-06",
+            "KE-018-07b"
+          ],
+          "enonce": "Il comprend bien l'information et pose des questions pertinentes. Lequel des conseils suivants est le plus approprié à ce moment-ci ? Choisissez-en UN.",
+          "choix": [
+            "Planifier dès maintenant testament, directives et mandataire",
+            "Attendre la phase modérée pour aborder ces questions",
+            "Demander l'ouverture d'un régime de protection",
+            "Confier dès maintenant ses décisions médicales à sa conjointe",
+            "Le considérer inapte à consentir, vu le diagnostic"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'annonce du diagnostic est un bon moment pour suggérer au patient de mettre à jour son testament et de préparer des directives anticipées et une procuration durable, s'il est apte à le faire. L'essentiel est que ces discussions aient lieu avant qu'il perde l'aptitude à exprimer ses volontés. Un diagnostic de démence ne signifie pas, à lui seul, que le patient est inapte à prendre ses décisions de traitement.",
+          "pourquoi_pas": {
+            "1": "Ces discussions doivent avoir lieu pendant qu'il est apte à exprimer ses volontés.",
+            "2": "Il est apte : un régime de protection ne se justifie pas.",
+            "3": "Il est apte et participe aux décisions qui le concernent.",
+            "4": "Le diagnostic de démence ne rend pas, à lui seul, une personne inapte."
+          },
+          "nuance_qc": "Au Québec, la procuration durable correspond au mandat de protection (fait devant notaire ou devant témoins, homologué par le tribunal en cas d'inaptitude) ; les directives médicales anticipées peuvent être versées au registre tenu par la RAMQ.",
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-PEC-aptitude",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-023",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-018-09",
+            "KE-018-07b"
+          ],
+          "enonce": "Il souhaite continuer à conduire. Lesquels des renseignements suivants vous aident le plus à juger de sa sécurité au volant ? Choisissez-en DEUX.",
+          "choix": [
+            "Incidents, accrochages ou infractions rapportés par sa conjointe",
+            "Son autonomie pour les activités de la vie domestique",
+            "Son score au MoCA, utilisé comme seul critère",
+            "Le nombre d'années depuis l'obtention de son permis",
+            "L'âge et l'état mécanique de son véhicule",
+            "Sa propre évaluation de ses capacités de conduite"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "La conduite est contre-indiquée chez une personne qui, pour des raisons cognitives, ne peut accomplir seule plusieurs activités de la vie domestique ou l'une des activités de base. Les personnes atteintes d'une démence évolutive jugent souvent mal leur aptitude à conduire : on interroge aussi les proches sur les incidents, les accidents et les infractions. Aucun test cognitif bref ne suffit à lui seul à déterminer l'aptitude à conduire ; dans une démence légère, l'évaluation est individuelle, idéalement par un examen en salle et sur route.",
+          "pourquoi_pas": {
+            "2": "Aucun test cognitif bref ne peut servir de seul critère de l'aptitude à conduire.",
+            "3": "L'expérience de conduite ne renseigne pas sur l'effet de la démence.",
+            "4": "L'état du véhicule ne renseigne pas sur l'aptitude du conducteur.",
+            "5": "Les personnes atteintes d'une démence évolutive jugent souvent mal leur propre aptitude."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-PEC-conduite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SAAQ-demence",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-024",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-09"
+          ],
+          "enonce": "Six mois plus tard, il ne peut plus préparer ses repas ni gérer seul ses médicaments. Sa conjointe rapporte deux accrochages. Malgré votre avis, il continue de conduire. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Signaler son inaptitude à l'organisme qui délivre les permis",
+            "Lui conseiller d'éviter de conduire la nuit et par mauvais temps",
+            "Lui proposer de conduire avec un copilote à ses côtés",
+            "Refaire un MoCA et décider selon le score obtenu",
+            "Respecter son choix, qui relève de son autonomie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Il ne peut plus accomplir seul plusieurs activités de la vie domestique pour des raisons cognitives : la conduite est contre-indiquée. Les stratégies compensatoires (copilote, permis restreint) ne conviennent pas à une personne jugée dangereuse au volant. Dans la plupart des provinces et territoires, le médecin doit signaler un patient dont l'état de santé peut rendre la conduite dangereuse. On en informe le patient.",
+          "pourquoi_pas": {
+            "1": "Les stratégies compensatoires, comme un permis restreint, ne conviennent pas à une personne jugée dangereuse au volant.",
+            "2": "Un copilote est une stratégie compensatoire qui ne convient pas à une personne jugée dangereuse au volant.",
+            "3": "Aucun test cognitif bref ne peut servir de seul critère de l'aptitude à conduire ; sa perte d'autonomie suffit ici.",
+            "4": "La sécurité du patient et du public justifie le signalement."
+          },
+          "nuance_qc": "Au Québec, la déclaration à la SAAQ est permise sans être obligatoire (article 603 du Code de la sécurité routière), et l'article 605 protège le professionnel qui déclare de bonne foi. Le Collège des médecins précise toutefois que la déclaration s'impose si le patient continue de conduire contre l'avis médical et représente un risque grave pour la sécurité du public, comme ici. La SAAQ souhaite que le professionnel en informe son patient.",
+          "sources": [
+            {
+              "extrait": "SRC-ACPM-COND-provinces",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-conduite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SAAQ-603",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-025",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-018-07b"
+          ],
+          "enonce": "Au moment du diagnostic, il vous demandait ce qu'il pouvait faire lui-même pour sa santé. Lequel des conseils suivants est le plus approprié ? Choisissez-en UN.",
+          "choix": [
+            "Faire de l'exercice physique régulier, seul ou en groupe",
+            "Commencer l'AAS à faible dose pour ralentir la maladie",
+            "Limiter l'effort physique pour prévenir les chutes",
+            "Réduire ses sorties sociales pour éviter la fatigue",
+            "Remplacer ses activités par des jeux de mémoire sur tablette"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La 5e conférence recommande l'exercice physique, en groupe ou seul, pour les personnes qui vivent avec une démence, et propose d'envisager la stimulation cognitive en groupe dans la démence légère à modérée. L'AAS à faible dose n'apporte aucun bienfait dans la maladie d'Alzheimer sans autre indication et augmente le risque de saignement grave.",
+          "pourquoi_pas": {
+            "1": "Sans autre indication, l'AAS à faible dose n'apporte aucun bienfait dans la maladie d'Alzheimer et augmente le risque de saignement grave.",
+            "2": "L'exercice physique est recommandé aux personnes qui vivent avec une démence.",
+            "3": "Les activités sociales et la stimulation cognitive en groupe sont plutôt encouragées.",
+            "4": "L'effet de l'entraînement cognitif reste à démontrer ; il ne remplace pas l'exercice ni les activités sociales."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-psychosocial",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-aas",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-lacunes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-018-07",
+      "milieu": "domicile",
+      "vignette": "Vous voyez en CHSLD une femme de 88 ans atteinte d'une maladie d'Alzheimer grave. Elle dépend du personnel pour ses activités de base, ne reconnaît plus ses enfants et ne prononce que quelques mots. Elle prend du donépézil 10 mg par jour depuis six ans, de l'oxybutynine 5 mg deux fois par jour, de la vitamine D, du polyéthylèneglycol et de l'acétaminophène au besoin ; on applique une crème barrière après chaque change. Depuis trois mois, elle mange moins, a perdu 4 kg et a fait deux chutes. Sa fille est sa mandataire.",
+      "questions": [
+        {
+          "id": "Q-018-026",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-018-07c",
+            "KE-018-07b"
+          ],
+          "enonce": "Lequel des éléments suivants devrait guider d'abord son plan de soins ? Choisissez-en UN.",
+          "choix": [
+            "Les volontés qu'elle exprimait lorsqu'elle était apte",
+            "Les préférences du personnel soignant de l'unité",
+            "Les cibles de traitement habituelles de l'adulte en bonne santé",
+            "Le résultat de son plus récent Mini-Mental",
+            "Les protocoles standards de l'établissement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Il est essentiel de tenir compte des volontés que la personne exprimait lorsqu'elle était apte. Les décisions de déprescription tiennent compte de ses préférences, de ses volontés antérieures et se prennent avec la famille ou le mandataire quand elle ne peut plus consentir. La prise en charge des comorbidités s'adapte à la démence plutôt que de suivre les cibles habituelles.",
+          "pourquoi_pas": {
+            "1": "Le plan de soins repose sur les volontés de la patiente, exprimées par son mandataire.",
+            "2": "La prise en charge des comorbidités doit être adaptée à la démence et aux objectifs de soins.",
+            "3": "Le plan de soins repose d'abord sur ses volontés et ses objectifs, pas sur un score.",
+            "4": "Le plan de soins est individualisé selon ses volontés."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-SEV-hebergement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC5-deprescription",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-comorbidites",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-027",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-07d"
+          ],
+          "enonce": "Lesquels des médicaments suivants devriez-vous envisager de cesser ? Choisissez-en DEUX.",
+          "choix": [
+            "Donépézil 10 mg par jour",
+            "Oxybutynine 5 mg deux fois par jour",
+            "Acétaminophène 650 mg au besoin",
+            "Vitamine D 1 000 UI par jour",
+            "Polyéthylèneglycol 17 g au besoin",
+            "Crème barrière après chaque change"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la 5e conférence, on envisage de cesser un inhibiteur de la cholinestérase pris depuis plus de 12 mois en présence d'une démence grave (dépendance pour la plupart des activités de base) ou d'effets indésirables intolérables comme les nausées, la perte de poids, l'anorexie ou les chutes. Les médicaments anticholinergiques, comme l'oxybutynine, aggravent la cognition et peuvent contrer l'effet des inhibiteurs de la cholinestérase : on en réduit l'usage.",
+          "pourquoi_pas": {
+            "2": "La douleur est fréquente et sous-traitée dans la démence ; l'analgésique au besoin reste utile.",
+            "3": "Ne nuit pas à son confort ; rien ne justifie de la cesser en priorité.",
+            "4": "Laxatif utile au confort ; rien ne justifie de le cesser en priorité.",
+            "5": "Soin de confort utile pour protéger la peau."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-deprescription",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-medicaments",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC4-arret",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCC3-SEV-surveillance",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-028",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-018-07d"
+          ],
+          "enonce": "Sa fille accepte l'arrêt du donépézil. Laquelle des façons de procéder suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Réduire par paliers de 4 semaines, puis cesser",
+            "Cesser d'un coup, puisqu'il ne sert plus",
+            "Remplacer par la rivastigmine en timbre",
+            "Remplacer par la mémantine à pleine dose",
+            "Le poursuivre, car l'arrêt est trop risqué"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La déprescription d'un inhibiteur de la cholinestérase se fait graduellement : on réduit la dose de moitié toutes les 4 semaines jusqu'à la dose de départ, puis on cesse après 4 semaines à cette dose. On reprend le traitement si une aggravation nette de la cognition, du fonctionnement ou du comportement paraît liée à l'arrêt.",
+          "pourquoi_pas": {
+            "1": "On diminue la dose graduellement avant de cesser.",
+            "2": "Changer d'inhibiteur de la cholinestérase ne répond pas aux raisons de l'arrêt (démence grave, effets indésirables).",
+            "3": "Ajouter un autre médicament contre la démence ne répond pas aux raisons de l'arrêt (démence grave, effets indésirables).",
+            "4": "Sa démence grave et ses effets indésirables justifient l'arrêt, fait graduellement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-deprescription",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC4-arret",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-018-029",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-018-07c",
+            "KE-018-04"
+          ],
+          "enonce": "Deux semaines plus tard, le personnel note qu'elle grimace et repousse les mains pendant les soins. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Chercher une source de douleur et la soulager",
+            "Commencer un antipsychotique à faible dose",
+            "Reprendre le donépézil à la dose antérieure",
+            "Prescrire une benzodiazépine avant les soins",
+            "Attribuer ces gestes à l'évolution de la démence"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La douleur est reconnue comme un problème important, souvent sous-traité chez les personnes atteintes de démence. Quand un comportement apparaît, on en cherche la cause : douleur, infection, nouveau médicament ou autre affection intercurrente. Les approches non pharmacologiques et le traitement de la cause passent avant les psychotropes.",
+          "pourquoi_pas": {
+            "1": "Les antipsychotiques sont réservés aux situations graves, après la recherche d'une cause et les mesures non pharmacologiques.",
+            "2": "Ces gestes pendant les soins évoquent d'abord une douleur ; la reprise se discute seulement devant une aggravation nette liée à l'arrêt.",
+            "3": "Un sédatif masquerait la douleur sans la traiter ; on cherche d'abord la cause.",
+            "4": "Un nouveau comportement doit faire chercher une cause avant de l'attribuer à la démence."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-SEV-surveillance",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-SEV-cause",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC4-comportement",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
