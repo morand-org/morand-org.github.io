@@ -1,7 +1,8 @@
-# CMFC Morand (en préparation, rien n'est publié)
+# CMFC Morand (prototype en ligne, page cachée)
 
-Section d'étude pour l'examen de certification du CMFC (printemps 2027) : QCM et questions à menu, au style de
-Géographie, avec les mêmes comptes. Page prévue : `/cmfc/`, cachée (non indexée, sans lien) jusqu'à la fin du lot pilote.
+Section d'étude pour l'examen de certification du CMFC (printemps 2027) : cas au style des SAMP (QCM et questions à menu) et
+questions éclair, au style de Géographie, avec les mêmes comptes à venir. Page `/cmfc/` en ligne mais cachée (non indexée, sans
+lien) jusqu'à la décision du propriétaire.
 
 ## Registre des objectifs (`registre/`)
 
@@ -59,13 +60,26 @@ le 15 déc. 2026 (choix du propriétaire).
 - `statut` : deux étapes distinctes. `source_verifiee` (chaque affirmation comparée aux extraits cités) et `relue`
   (relecture clinique par un médecin, `null` tant qu'elle n'est pas faite). Une question non relue n'est pas validée.
 
-Vérification de cohérence (registre, sources, cas et questions, règles du guide, couverture, répartition par milieu et par phase) :
+## Questions éclair (`eclair/`)
+
+Deuxième format, demandé par le propriétaire le 17 déc. 2026 : des questions courtes, en plus des cas au style du CMFC, pour réviser
+vite tous les sujets. Mêmes sources vérifiées, mêmes objectifs du registre, même statut (`source_verifiee`, `relue`).
+
+- Un fichier par sujet, même nom que dans `questions/` : `{ sujet, note, questions: [...] }`.
+- Question (`E-<rang>-<numéro>`, `format: "eclair"`) : une seule phrase interrogative de 30 mots au plus, sans négation ni
+  consigne ; exactement 4 choix de 1 à 6 mots, une seule bonne réponse, de longueur semblable (au plus 35 % des questions éclair
+  où elle est la plus longue, autant la plus courte), sans absolus ; une `explication` d'au plus 2 phrases et 60 mots ; `phase`,
+  `objectifs`, `sources` et `nuance_qc` facultative comme pour les cas. Pas de `pourquoi_pas` ni de vignette.
+- Environ 15 à 20 questions par sujet, tirées seulement des extraits déjà vérifiés ; chaque nouveau lot reçoit les deux formats.
+
+Vérification de cohérence (registre, sources, cas et questions, questions éclair, règles du guide, couverture, répartition par milieu et par phase) :
 
 ```bash
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 17 déc. 2026 : 68 cas et 240 questions (grossesse 12 cas et 37 questions, démence 7 et 29, dépression 7 et 28,
+État au 17 déc. 2026 : 68 cas et 240 questions, plus 179 questions éclair (démence 20, dépression 20, diabète 21, douleur
+thoracique 15, grossesse 20, hypertension 19, méningite 15, personnes âgées 19, soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, démence 7 et 29, dépression 7 et 28,
 personnes âgées 6 et 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ;
 49 sources, 311 extraits vérifiés. Répartition par rapport au plan directeur : milieux bureau 53 %, hôpital 15 %, urgence 15 %,
 domicile 18 % (plan 55, 15, 15, 15) ; phases anamnèse 20 %, diagnostic 30 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15). Le lot 2 (diabète, démence,
@@ -103,11 +117,19 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
   chaque changement de la banque. Les tests (`SCENARIOS=fichiers`) refusent une banque incohérente ou pas à jour.
 - Chaque question s'affiche sous la vignette de son cas (milieu, rang de la question dans le cas) et, au besoin, la « suite du
   cas » : ce que les questions précédentes du cas ont appris.
-- Défi du jour : des cas entiers, de sujets différents, qui font 10 questions (3 ou 4 cas), les mêmes pour tous le même jour
+- Sélecteur de format en haut de la page (« Vignettes CMFC » ou « Questions éclair »), gardé sur l'appareil. Défi du jour et
+  révision existent dans les deux formats, chacun avec son propre défi et sa propre limite de nouvelles questions ; la maîtrise d'un
+  sujet compte les deux formats.
+- Défi du jour (vignettes) : des cas entiers, de sujets différents, qui font 10 questions (3 ou 4 cas), les mêmes pour tous le même jour
   (heure de l'Est) ; les questions d'un cas gardent leur ordre ; correction après chaque question.
 - Révision espacée, par question : une question manquée (ou réussie en partie) revient seule le lendemain, sous sa vignette ;
   réussie, dans 3, 7, 14, puis 30 jours, ensuite maîtrisée. Les questions jamais vues arrivent par cas, dans l'ordre du cas,
   10 par jour (le dernier cas peut être coupé : la suite vient le lendemain) ; sujet facultatif.
+- Questions éclair : défi de 10 questions, un sujet après l'autre, les mêmes pour tous le même jour ; révision espacée au même
+  rythme, 20 nouvelles par jour. Deux modes propres au format éclair, comme dans Géographie : contre-la-montre (2 ou 5 minutes,
+  la bonne réponse s'affiche un instant, les questions manquées sont reprises à la fin avec leur correction) et série sans faute
+  (la première erreur est corrigée en entier). Ces deux modes gardent un record par réglage (durée, sujet) sur l'appareil et ne
+  changent pas le calendrier de révision.
 - Pointage du CMFC : 1 point par bonne réponse choisie, 0 par mauvaise ; un menu « choisissez-en trois » vaut 3 points. Score en
   points et en pourcentage. Une question n'est réussie (pour la révision) qu'avec tous ses points.
 - À venir : l'examen blanc, qui suivra les proportions du plan directeur (milieux et phases) et donnera le bilan par phase et par
@@ -116,7 +138,7 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
 - Toutes les questions s'affichent, avec « non relue » tant qu'un médecin ne les a pas relues (`statut.relue`).
 - En-tête provisoire : le cèdre de Morand (`morand/ouverture-cedre.svg`) sur le guilloché (`cmfc/guilloche.svg`, généré par
   `direction-artistique/guilloche.cjs`), en attendant l'illustration « buste et cèdre ».
-- Tests : scénario `cmfc` de `tests/site.test.mjs`.
+- Tests : scénarios `cmfc` (vignettes) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.
 
 ## Direction artistique (`direction-artistique/`)
 

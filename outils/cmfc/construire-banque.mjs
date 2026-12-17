@@ -50,7 +50,21 @@ const infoDe = enonce => {
   if (!/\?$/.test(phrases[phrases.length - 1])) throw new Error(`Énoncé sans question finale : ${enonce}`);
   return phrases.slice(0, -1).join(" ");
 };
-const questions = [], sujets = [], cas = {};
+const questions = [], sujets = [], cas = {}, eclair = [];
+// Sources et extraits cités par une question (cas ou éclair) : seuls ceux-là vont dans la banque.
+function citer(q) {
+  for (const s of q.sources) {
+    const e = extraitVers.get(s.extrait);
+    if (!e) throw new Error(`${q.id} : extrait inconnu ${s.extrait}`);
+    extraits[s.extrait] = e;
+    if (!sources[e.source]) {
+      const src = toutesSources.get(e.source), liens = src.liens || {};
+      const cle = ORDRE_LIENS.find(k => liens[k]) || Object.keys(liens)[0];
+      sources[e.source] = { titre: src.titre_fr || src.titre, organisme: src.organisme, reference: src.reference, annee: src.annee, rang: src.rang,
+        type: src.type, ...(src.source_regionale ? { regionale: true } : {}), statut: src.statut, lien: liens[cle] };
+    }
+  }
+}
 for (const f of fs.readdirSync(path.join(ICI, "questions")).filter(f => f.endsWith(".json")).sort()) {
   const d = lireJSON(path.join(ICI, "questions", f)), id = f.slice(0, 3);
   if (!DOMAINES[id]) throw new Error(`Domaine manquant pour le sujet ${id} (DOMAINES)`);
@@ -65,17 +79,7 @@ for (const f of fs.readdirSync(path.join(ICI, "questions")).filter(f => f.endsWi
   for (const q of qs) {
     if (!PHASES[q.phase]) throw new Error(`${q.id} : phase inconnue ${q.phase}`);
     for (const o of q.objectifs) if (!objectifs[o]) throw new Error(`${q.id} : objectif inconnu ${o}`);
-    for (const s of q.sources) {
-      const e = extraitVers.get(s.extrait);
-      if (!e) throw new Error(`${q.id} : extrait inconnu ${s.extrait}`);
-      extraits[s.extrait] = e;
-      if (!sources[e.source]) {
-        const src = toutesSources.get(e.source), liens = src.liens || {};
-        const cle = ORDRE_LIENS.find(k => liens[k]) || Object.keys(liens)[0];
-        sources[e.source] = { titre: src.titre_fr || src.titre, organisme: src.organisme, reference: src.reference, annee: src.annee, rang: src.rang,
-          type: src.type, ...(src.source_regionale ? { regionale: true } : {}), statut: src.statut, lien: liens[cle] };
-      }
-    }
+    citer(q);
     const info = infoDe(q.enonce);
     questions.push({ id: q.id, sujet: id, cas: q.cas, phase: q.phase, format: q.format, enonce: q.enonce, ...(info ? { info } : {}), choix: q.choix, bonnes: q.bonnes,
       ...(q.a_choisir ? { a_choisir: q.a_choisir } : {}), explication: q.explication, pourquoi_pas: q.pourquoi_pas || {},
@@ -85,9 +89,29 @@ for (const f of fs.readdirSync(path.join(ICI, "questions")).filter(f => f.endsWi
   }
 }
 
-const objectifsCites = Object.fromEntries(Object.entries(objectifs).filter(([k]) => questions.some(q => q.objectifs.includes(k))));
+// Questions éclair (eclair/NNN-sujet.json) : une phrase, quatre choix courts, une correction brève. Un sujet peut n'avoir que des questions éclair.
+const dossierEclair = path.join(ICI, "eclair");
+for (const f of fs.existsSync(dossierEclair) ? fs.readdirSync(dossierEclair).filter(f => f.endsWith(".json")).sort() : []) {
+  const d = lireJSON(path.join(dossierEclair, f)), id = f.slice(0, 3);
+  if (!DOMAINES[id]) throw new Error(`Domaine manquant pour le sujet ${id} (DOMAINES)`);
+  if (!titreDe(Number(id))) throw new Error(`Sujet ${id} absent du registre`);
+  let s = sujets.find(x => x.id === id);
+  if (!s) { s = { id, titre: titreDe(Number(id)), domaine: DOMAINES[id], cas: 0, questions: 0, ...(notes[id] ? { notes: notes[id] } : {}) }; sujets.push(s); }
+  s.eclair = d.questions.length;
+  for (const q of d.questions) {
+    if (!PHASES[q.phase]) throw new Error(`${q.id} : phase inconnue ${q.phase}`);
+    for (const o of q.objectifs) if (!objectifs[o]) throw new Error(`${q.id} : objectif inconnu ${o}`);
+    citer(q);
+    eclair.push({ id: q.id, sujet: id, phase: q.phase, format: "eclair", enonce: q.enonce, choix: q.choix, bonnes: q.bonnes, explication: q.explication,
+      ...(q.nuance_qc ? { nuance_qc: q.nuance_qc } : {}), objectifs: q.objectifs, sources: q.sources,
+      verifiee: q.statut.source_verifiee ? q.statut.source_verifiee.date : null, relue: q.statut.relue ? q.statut.relue.date || true : null });
+  }
+}
+sujets.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
+
+const objectifsCites = Object.fromEntries(Object.entries(objectifs).filter(([k]) => [...questions, ...eclair].some(q => q.objectifs.includes(k))));
 const contenu = { attribution: "Les objectifs d'évaluation pour la certification en médecine de famille, 2e éd., Collège des médecins de famille du Canada, 2020. Texte reproduit à des fins éducatives.",
-  total_sujets: sujetsOfficiels.length, milieux: MILIEUX, phases: PHASES, sujets, objectifs: objectifsCites, sources, extraits, cas, questions };
+  total_sujets: sujetsOfficiels.length, milieux: MILIEUX, phases: PHASES, sujets, objectifs: objectifsCites, sources, extraits, cas, questions, eclair };
 const corps = JSON.stringify(contenu);
 const banque = JSON.stringify({ version: crypto.createHash("sha256").update(corps).digest("hex").slice(0, 12), ...contenu }) + "\n";
 
@@ -98,5 +122,5 @@ if (process.argv.includes("--verifier")) {
 } else {
   fs.mkdirSync(path.dirname(SORTIE), { recursive: true });
   fs.writeFileSync(SORTIE, banque);
-  console.log(`cmfc/banque.json : ${Object.keys(cas).length} cas, ${questions.length} questions, ${sujets.length} sujets, ${Object.keys(sources).length} sources, ${Math.round(banque.length / 1024)} Ko`);
+  console.log(`cmfc/banque.json : ${Object.keys(cas).length} cas, ${questions.length} questions, ${eclair.length} questions éclair, ${sujets.length} sujets, ${Object.keys(sources).length} sources, ${Math.round(banque.length / 1024)} Ko`);
 }

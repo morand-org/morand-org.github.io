@@ -1,0 +1,673 @@
+{
+  "sujet": {
+    "rang": 49,
+    "titre": "Hypertension"
+  },
+  "note": "Questions éclair : Hypertension Canada (2025 et 2020) et Tools for Practice (Can Fam Physician, 2017).",
+  "questions": [
+    {
+      "id": "E-049-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-049-03"
+      ],
+      "enonce": "Selon Hypertension Canada (2025), à partir de quelle tension artérielle parle-t-on d'hypertension chez l'adulte ?",
+      "choix": [
+        "130/80 mm Hg ou plus",
+        "140/90 mm Hg ou plus",
+        "120/80 mm Hg ou plus",
+        "160/100 mm Hg ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Hypertension Canada définit l'hypertension de l'adulte par une tension de 130/80 mm Hg ou plus, mesurée avec un appareil validé dans des conditions optimales.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R3",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-049-03"
+      ],
+      "enonce": "Quel examen est recommandé pour confirmer une hypertension après une tension élevée au bureau ?",
+      "choix": [
+        "Une mesure hors du bureau",
+        "Un électrocardiogramme",
+        "Une échographie cardiaque",
+        "Un dosage de la rénine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La mesure de la tension hors du bureau, à domicile ou en ambulatoire, est recommandée pour confirmer le diagnostic et pour repérer l'hypertension du sarrau blanc ou masquée. À défaut, on répète la mesure standardisée au bureau.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R2-repli",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-049-03"
+      ],
+      "enonce": "Pendant combien de jours mesure-t-on la tension à domicile, en double, matin et soir, pour confirmer une hypertension ?",
+      "choix": [
+        "7 jours",
+        "3 jours",
+        "14 jours",
+        "30 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le protocole habituel de mesure à domicile comprend deux mesures, deux fois par jour, pendant une semaine.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R2-protocole",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-049-03"
+      ],
+      "enonce": "Comment appelle-t-on une tension élevée au bureau mais normale hors du bureau ?",
+      "choix": [
+        "Hypertension du sarrau blanc",
+        "Hypertension masquée",
+        "Hypertension résistante",
+        "Hypotension orthostatique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C'est l'hypertension du sarrau blanc, présente chez 15 % à 30 % des personnes dont la tension est élevée au bureau. L'hypertension masquée est l'inverse : élevée hors du bureau, normale au bureau.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R2-phenotypes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-049-02"
+      ],
+      "enonce": "Lors d'une mesure standardisée au bureau, combien de mesures de la tension prend-on, à une minute d'intervalle ?",
+      "choix": [
+        "Trois",
+        "Une",
+        "Deux",
+        "Cinq"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On mesure la tension trois fois à une minute d'intervalle, puis on fait la moyenne et on note toutes les valeurs, assis, dos appuyé, bras nu et soutenu, brassard au niveau du cœur.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-F1",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R1-moyenne",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-049-02"
+      ],
+      "enonce": "Quelle situation fait préférer une mesure manuelle de la tension à un appareil automatisé ?",
+      "choix": [
+        "Une arythmie fréquente",
+        "Une obésité abdominale",
+        "Un âge de 80 ans",
+        "Un diabète de type 2"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les appareils automatisés validés sont recommandés, sauf quand ils sont imprécis, notamment en présence d'arythmies persistantes ou fréquentes : on préfère alors la mesure manuelle.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R1-manuel",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R1",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-049-04c"
+      ],
+      "enonce": "Lequel de ces examens fait partie du bilan de base suggéré au diagnostic d'hypertension ?",
+      "choix": [
+        "Électrocardiogramme à 12 dérivations",
+        "Échocardiographie de routine",
+        "Dosage de la rénine plasmatique",
+        "Radiographie pulmonaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le bilan de base comprend potassium, sodium et créatinine, analyse d'urine et albuminurie, HbA1c ou glycémie à jeun, bilan lipidique et électrocardiogramme à 12 dérivations. L'échocardiographie de routine n'est pas recommandée.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-A1-T1",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2020-III6",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-049-04a"
+      ],
+      "enonce": "Lequel de ces médicaments peut causer ou aggraver une hypertension ?",
+      "choix": [
+        "L'ibuprofène",
+        "L'acétaminophène",
+        "La metformine",
+        "La lévothyroxine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les anti-inflammatoires non stéroïdiens, coxibs compris, figurent parmi les substances qui peuvent induire ou aggraver l'hypertension, avec les corticostéroïdes, les contraceptifs oraux, les décongestionnants, la réglisse, la cocaïne et l'excès d'alcool. On les recherche et on les retire si possible.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2020-S3",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2020-II3",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-049-05a"
+      ],
+      "enonce": "Lequel de ces éléments doit faire soupçonner une hypertension secondaire ?",
+      "choix": [
+        "Une hypokaliémie inexpliquée",
+        "Une hypercholestérolémie",
+        "Un surpoids modéré",
+        "Une hypertension après 65 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Font soupçonner une cause secondaire : une aggravation soudaine inexpliquée, une hypokaliémie, un nodule surrénalien, un souffle abdominal, une insuffisance rénale aiguë après le traitement, une hypertension sévère ou maligne, chez une personne jeune ou résistante.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-F3-secondaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-049-07"
+      ],
+      "enonce": "Quel traitement initial est recommandé chez l'adulte hypertendu qui a besoin d'un médicament ?",
+      "choix": [
+        "Une bithérapie à faible dose",
+        "Un bêtabloquant seul",
+        "Un diurétique seul à pleine dose",
+        "Un IECA et un ARA associés"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On recommande une association à faible dose, idéalement en un seul comprimé, de deux de ces trois classes : IECA ou ARA, diurétique thiazidique ou apparenté, et bloqueur calcique dihydropyridinique à longue action.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R7",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R7-bb",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R8-double-blocage",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-049-07"
+      ],
+      "enonce": "Quelle cible de tension systolique Hypertension Canada recommande-t-elle chez l'adulte hypertendu, si le traitement est bien toléré ?",
+      "choix": [
+        "Moins de 130 mm Hg",
+        "Moins de 140 mm Hg",
+        "Moins de 150 mm Hg",
+        "Moins de 120 mm Hg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La cible est une systolique de moins de 130 mm Hg si le traitement est bien toléré, sans cible diastolique précise. Les objectifs de soins, la fragilité, le risque de chute et l'hypotension orthostatique peuvent justifier une exception.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R6",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R6-exceptions",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-HC-2025-R6-diastolique",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-049-07"
+      ],
+      "enonce": "À partir de quelle tension commence-t-on un médicament chez l'adulte hypertendu sans risque cardiovasculaire élevé ?",
+      "choix": [
+        "140/90 mm Hg ou plus",
+        "130/80 mm Hg ou plus",
+        "160/100 mm Hg ou plus",
+        "180/110 mm Hg ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On commence un médicament à 140/90 mm Hg ou plus. Entre 130 et 139 de systolique sans risque élevé, on mise sur les habitudes de vie et on réévalue dans 3 à 6 mois.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R5",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R5-faible",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-049-07"
+      ],
+      "enonce": "Quelle association d'antihypertenseurs faut-il éviter ?",
+      "choix": [
+        "IECA et ARA",
+        "IECA et thiazidique",
+        "ARA et amlodipine",
+        "Thiazidique et amlodipine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'association d'un IECA et d'un ARA augmente le risque d'hyperkaliémie, d'insuffisance rénale aiguë, d'hypotension et de syncope, sans bienfait clinique de plus.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R8-double-blocage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-049-09"
+      ],
+      "enonce": "Que faut-il revoir avant d'intensifier le traitement d'un hypertendu qui n'atteint pas sa cible ?",
+      "choix": [
+        "L'observance du traitement",
+        "La fonction thyroïdienne",
+        "Le taux de rénine",
+        "La vitamine D"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'observance doit être évaluée régulièrement ; si la cible n'est pas atteinte, on revoit l'observance des médicaments et des habitudes de vie avant d'ajuster le traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2020-observance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-049-07"
+      ],
+      "enonce": "Quels antihypertenseurs faut-il éviter chez une femme qui essaie de devenir enceinte ?",
+      "choix": [
+        "Les IECA et les ARA",
+        "Les inhibiteurs calciques",
+        "Le labétalol",
+        "La méthyldopa"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les IECA et les ARA sont tératogènes, surtout aux 2e et 3e trimestres : on les évite ou on les cesse chez la personne enceinte ou qui essaie de le devenir, et on en informe toute personne en âge de procréer.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R7-grossesse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-049-06"
+      ],
+      "enonce": "Selon les conseils de l'OMS repris par Hypertension Canada, quel est l'apport quotidien maximal en sodium ?",
+      "choix": [
+        "2 g",
+        "5 g",
+        "1 g",
+        "3,5 g"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'OMS conseille moins de 2 g de sodium et plus de 3,5 g de potassium par jour, et de 150 à 300 minutes d'activité aérobique modérée par semaine.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R4-details",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R4",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-049-06"
+      ],
+      "enonce": "Chez qui la réduction de l'alcool abaisse-t-elle la tension, selon les données citées par Hypertension Canada ?",
+      "choix": [
+        "Trois consommations ou plus par jour",
+        "Deux consommations ou moins par jour",
+        "Une consommation par semaine",
+        "Seulement les buveurs occasionnels"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Réduire l'alcool abaisse la systolique de 1,2, 3,0 et 5,5 mm Hg chez ceux qui boivent 3, 4 ou 5, et 6 consommations ou plus par jour ; à 2 consommations ou moins, il n'y a pas d'effet sur la tension.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R4-alcool-poids",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2025-R4-details",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-049-08"
+      ],
+      "enonce": "Quelle conduite convient chez la plupart des patients asymptomatiques dont la tension dépasse 180/110 mm Hg ?",
+      "choix": [
+        "Médicament oral et suivi rapproché",
+        "Traitement intraveineux à l'urgence",
+        "Baisse rapide en une heure",
+        "Contrôle dans six mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Après avoir vérifié la mesure, commencer ou ajouter un médicament oral avec un suivi rapide en externe est raisonnable ; on évite une baisse rapide et on vise environ 160/100 mm Hg, puis une baisse graduelle.",
+      "sources": [
+        {
+          "extrait": "SRC-CFP-2017-URGENCE-conclusion",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CFP-2017-URGENCE-conduite",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-049-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-049-08"
+      ],
+      "enonce": "Quel symptôme, avec une tension très élevée, impose un traitement intraveineux immédiat ?",
+      "choix": [
+        "Une confusion",
+        "Une céphalée légère",
+        "Une anxiété passagère",
+        "Des bouffées de chaleur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une hypertension accompagnée de symptômes aigus d'atteinte d'un organe cible, comme une douleur thoracique ou une confusion, demande un traitement intraveineux immédiat.",
+      "sources": [
+        {
+          "extrait": "SRC-CFP-2017-URGENCE-atteinte",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HC-2020-S2",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

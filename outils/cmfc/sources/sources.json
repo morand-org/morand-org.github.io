@@ -917,9 +917,9 @@
           "id": "SRC-BC-TEV-wells",
           "lieu": "Recommandations clés",
           "citation": [
-            "When DVT/PE is suspected, first calculate the Wells Score to determine the likelihood of DVT/PE as",
-            "Do not order D-dimer if DVT/PE is deemed",
-            "Proceed directly to imaging."
+            "When DVT/PE is suspected, first calculate the Wells Score to determine the likelihood of DVT/PE as \"likely\" or \"unlikely\" before ordering any testing.",
+            "Do not order D-dimer if DVT/PE is deemed \"likely\" per Wells Score. Proceed directly to imaging.",
+            "Order D-dimer when deemed 'unlikely' per Wells Score because a negative test indicates imaging is not necessary and DVT/PE is excluded."
           ],
           "objectifs": [
             "KE-029-05a"
@@ -929,7 +929,7 @@
           "id": "SRC-BC-TEV-empirique",
           "lieu": "Recommandations clés",
           "citation": [
-            "While awaiting objective imaging to diagnose VTE, start empiric anticoagulant therapy in patients"
+            "While awaiting objective imaging to diagnose VTE, start empiric anticoagulant therapy in patients with higher likelihood (\"likely\") of DVT/PE."
           ],
           "objectifs": [
             "KE-029-02",
@@ -950,8 +950,8 @@
           "id": "SRC-BC-TEV-PERC",
           "lieu": "Diagnostic de l'EP",
           "citation": [
-            "further testing may not be necessary if NONE of the Pulmonary",
-            "The PERC rule should not be applied in patients in the"
+            "Note that in patients categorized as \"PE unlikely\", further testing may not be necessary if NONE of the Pulmonary Embolism Rule-out Criteria (PERC) clinical features are true because the likelihood of PE is <2%.",
+            "The PERC rule should not be applied in patients in the \"PE likely\" category."
           ],
           "objectifs": [
             "KE-029-05a"

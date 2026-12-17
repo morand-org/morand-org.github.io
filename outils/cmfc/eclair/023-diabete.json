@@ -1,0 +1,702 @@
+{
+  "sujet": {
+    "rang": 23,
+    "titre": "Diabète"
+  },
+  "note": "Questions éclair tirées des lignes directrices de Diabète Canada (chapitres 3, 4, 8, 13, 14, 15, 29 à 31, 37 et annexe 8).",
+  "questions": [
+    {
+      "id": "E-023-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-023-01"
+      ],
+      "enonce": "À partir de quelle A1C pose-t-on le diagnostic de diabète chez l'adulte ?",
+      "choix": [
+        "6,5 %",
+        "5,7 %",
+        "6,0 %",
+        "7,0 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le diabète se diagnostique par une A1C de 6,5 % ou plus, une glycémie à jeun de 7,0 mmol/L ou plus, ou une glycémie de 11,1 mmol/L ou plus 2 heures après 75 g de glucose ou au hasard.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-DIAG-criteres",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-023-01"
+      ],
+      "enonce": "Sans symptôme d'hyperglycémie, que fait-on après un seul résultat de laboratoire dans la zone diabétique ?",
+      "choix": [
+        "Le répéter un autre jour",
+        "Poser le diagnostic",
+        "Commencer la metformine",
+        "Le refaire dans un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sans symptôme, un résultat dans la zone diabétique doit être confirmé par un deuxième test un autre jour ; avec des symptômes, un seul résultat suffit.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-DIAG-confirmation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-003",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-023-01"
+      ],
+      "enonce": "À quelle fréquence dépiste-t-on le diabète chez une personne de 40 ans et plus sans risque très élevé ?",
+      "choix": [
+        "Aux 3 ans",
+        "Chaque année",
+        "Aux 5 ans",
+        "Aux 10 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On dépiste par glycémie à jeun ou A1C aux 3 ans à partir de 40 ans ou en cas de risque élevé, et plus souvent, aux 6 à 12 mois, en cas de risque très élevé.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-DEP-recos",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-023-01"
+      ],
+      "enonce": "Dans laquelle de ces situations l'A1C peut-elle mal refléter la glycémie ?",
+      "choix": [
+        "Une anémie ferriprive",
+        "Une hypertension",
+        "Une dyslipidémie",
+        "Une obésité"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'A1C peut être trompeuse dans les hémoglobinopathies, les anémies hémolytiques ou ferriprives, la carence en fer sans anémie, la maladie de Graves et les maladies hépatiques ou rénales graves.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-DIAG-a1c-limites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-02"
+      ],
+      "enonce": "Quelle cible d'A1C Diabète Canada vise-t-il chez la plupart des personnes diabétiques ?",
+      "choix": [
+        "7,0 % ou moins",
+        "6,0 % ou moins",
+        "8,0 % ou moins",
+        "8,5 % ou moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez la plupart des personnes atteintes de diabète de type 1 ou 2, on vise une A1C de 7,0 % ou moins pour réduire les complications microvasculaires, en individualisant la cible.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-CIB-a1c",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-02"
+      ],
+      "enonce": "Quelle cible d'A1C peut-on viser chez une personne âgée fragile ou atteinte de démence ?",
+      "choix": [
+        "De 7,1 % à 8,5 %",
+        "De 6,0 % à 6,5 %",
+        "De 6,5 % à 7,0 %",
+        "De 9,0 % à 10 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez la personne âgée fragile ou atteinte de démence, on peut viser de 7,1 % à 8,5 % pour éviter l'hypoglycémie et le surtraitement.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-CIB-plus-haute",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-DC-AIN-cibles",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-02"
+      ],
+      "enonce": "Sans comorbidité cardiorénale, quel est le premier médicament recommandé dans le diabète de type 2 ?",
+      "choix": [
+        "La metformine",
+        "Le glyburide",
+        "L'insuline NPH",
+        "La sitagliptine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une fois la pharmacothérapie décidée, la metformine est le premier antihyperglycémiant, à faible dose (250 ou 500 mg deux fois par jour aux repas), augmentée graduellement.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-PH-metformine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-02"
+      ],
+      "enonce": "Quel traitement initial convient à un diabète de type 2 avec décompensation métabolique, comme une cétose ?",
+      "choix": [
+        "Une insulinothérapie",
+        "La metformine seule",
+        "Un inhibiteur de la DPP-4",
+        "Un sulfonylurée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'insuline, avec ou sans metformine, est recommandée d'emblée en cas de décompensation métabolique (hyperglycémie marquée, cétose, état hyperosmolaire, perte de poids) ou d'hyperglycémie symptomatique grave.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-PH-insuline-initiale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-02"
+      ],
+      "enonce": "Quelle classe recommande-t-on à une personne diabétique atteinte d'insuffisance cardiaque à fraction d'éjection réduite ?",
+      "choix": [
+        "Un inhibiteur du SGLT2",
+        "Un sulfonylurée",
+        "Un inhibiteur de la DPP-4",
+        "Une insuline prandiale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un inhibiteur du SGLT2 ayant fait ses preuves est recommandé en cas d'insuffisance cardiaque à fraction d'éjection réduite ou de maladie rénale chronique, quelle que soit l'A1C.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-PH-cardiorenal",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-02"
+      ],
+      "enonce": "Quel médicament cesse-t-on en commençant une insuline basale, pour réduire le risque d'hypoglycémie ?",
+      "choix": [
+        "Le sulfonylurée",
+        "La metformine",
+        "L'inhibiteur du SGLT2",
+        "L'agoniste du GLP-1"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On cesse les sécrétagogues de l'insuline (sulfonylurées et méglitinides) ; on poursuit ou commence une incrétine ou un inhibiteur du SGLT2 avec l'insuline basale.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-PH-insuline",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-DC-PH-insuline-suite",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-05b",
+        "KE-023-05a"
+      ],
+      "enonce": "Quelle cible de tension Diabète Canada vise-t-il chez la personne diabétique ?",
+      "choix": [
+        "Moins de 130/80 mm Hg",
+        "Moins de 140/90 mm Hg",
+        "Moins de 150/90 mm Hg",
+        "Moins de 120/70 mm Hg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On vise une tension systolique de moins de 130 mm Hg et diastolique de moins de 80 mm Hg ; avec une maladie rénale et de l'hypertension ou de l'albuminurie, on donne un IECA ou un ARA.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-REIN-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-03"
+      ],
+      "enonce": "Combien de glucides rapides donne-t-on pour traiter une hypoglycémie légère ou modérée ?",
+      "choix": [
+        "15 g",
+        "5 g",
+        "30 g",
+        "50 g"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On donne 15 g de glucides rapides, de préférence en comprimés ou en solution de glucose, et on refait la glycémie après 15 minutes. Le lait et le jus d'orange agissent plus lentement.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-HY-traitement",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-DC-HY-lait",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-03"
+      ],
+      "enonce": "Sans accès intraveineux, que donne-t-on à une personne en hypoglycémie grave qui ne peut avaler ?",
+      "choix": [
+        "Du glucagon",
+        "Du jus par la bouche",
+        "De l'insuline rapide",
+        "Du sucre sous la langue"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sans accès intraveineux, l'hypoglycémie grave se traite par glucagon 1 mg sous-cutané ou intramusculaire ou 3 mg intranasal ; les proches apprennent à le donner et appellent les secours.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-HY-niveau3",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-023-03"
+      ],
+      "enonce": "Après avoir corrigé une hypoglycémie, que fait-on si le prochain repas est dans plus d'une heure ?",
+      "choix": [
+        "On prend une collation",
+        "On saute le repas suivant",
+        "On double l'insuline suivante",
+        "On boit beaucoup d'eau"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Pour éviter une récidive, on prend le repas prévu ou, s'il est dans plus d'une heure, une collation de 15 g de glucides avec une source de protéines.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-HY-collation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-023-03"
+      ],
+      "enonce": "Lequel de ces médicaments cesse-t-on temporairement pendant une gastro-entérite avec déshydratation ?",
+      "choix": [
+        "Un inhibiteur du SGLT2",
+        "Une statine",
+        "L'acide acétylsalicylique",
+        "La lévothyroxine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Si la personne ne peut boire assez ou que sa fonction rénale baisse, elle suspend les IECA, les ARA, les AINS, les diurétiques, les inhibiteurs du SGLT2, la metformine et les sulfonylurées.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-JM-liste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-023-06"
+      ],
+      "enonce": "Quelle particularité a souvent l'acidocétose diabétique sous inhibiteur du SGLT2 ?",
+      "choix": [
+        "Une glycémie peu élevée",
+        "Une absence d'acidose",
+        "Une kaliémie très basse",
+        "Une hypothermie marquée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'acidocétose sous inhibiteur du SGLT2 se présente de la même façon, mais la glycémie peut être moins élevée que prévu : on la recherche même si la glycémie est normale.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-isglt2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-DC-URG-cetones",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-07"
+      ],
+      "enonce": "À quelle glycémie ajoute-t-on du dextrose IV pendant le traitement d'une acidocétose diabétique ?",
+      "choix": [
+        "14,0 mmol/L",
+        "4,0 mmol/L",
+        "7,0 mmol/L",
+        "20,0 mmol/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Quand la glycémie descend à 14,0 mmol/L, on ajoute du dextrose IV pour éviter l'hypoglycémie, et on maintient l'insuline jusqu'à la normalisation du trou anionique.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-023-07"
+      ],
+      "enonce": "Sous quelle kaliémie retarde-t-on l'insuline dans une acidocétose, le temps de corriger le potassium ?",
+      "choix": [
+        "3,3 mmol/L",
+        "4,0 mmol/L",
+        "4,5 mmol/L",
+        "5,0 mmol/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Si le potassium est sous 3,3 mmol/L, on retarde l'insuline jusqu'à ce qu'un remplacement de 40 mmol/h l'ait ramené à 3,3 mmol/L ou plus.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-potassium",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-023-05a"
+      ],
+      "enonce": "Quels examens font le dépistage annuel de la néphropathie chez la personne diabétique ?",
+      "choix": [
+        "DFGe et RAC urinaire",
+        "Créatinine sérique seule",
+        "Échographie rénale",
+        "Bâtonnet urinaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On dépiste chaque année avec le DFGe et le rapport albumine-créatinine sur une urine au hasard, dès le diagnostic dans le diabète de type 2 ; il faut 2 RAC anormaux sur 3 en 3 mois pour conclure.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-REIN-depistage",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-DC-REIN-confirmation",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-023-05a"
+      ],
+      "enonce": "Quand fait-on le premier examen de la rétine dans le diabète de type 2 ?",
+      "choix": [
+        "Dès le diagnostic",
+        "Après 5 ans",
+        "À l'âge de 50 ans",
+        "Quand la vue baisse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dans le diabète de type 2, un professionnel de la vue examine la rétine dès le diagnostic, puis aux 1 à 2 ans en l'absence de rétinopathie ou si elle est minime.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-RET-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-023-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-023-05a"
+      ],
+      "enonce": "Quel outil sert au dépistage annuel de la neuropathie périphérique diabétique ?",
+      "choix": [
+        "Le monofilament de 10 g",
+        "Le réflexe rotulien",
+        "L'électromyogramme",
+        "Le test de Romberg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On dépiste la neuropathie dès le diagnostic puis chaque année, par la perte de sensibilité au monofilament de 10 g ou à la vibration sur le dos du gros orteil.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-NEU-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
