@@ -65,15 +65,18 @@ Vérification de cohérence (registre, sources, cas et questions, règles du gui
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 16 déc. 2026 : 49 cas et 168 questions (grossesse 12 cas et 37 questions, démence 7 et 29, hypertension 8 et 27,
-diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ; 38 sources, 226 extraits
-vérifiés. Répartition encore loin du plan directeur : milieux bureau 51 %, hôpital 14 %, urgence 18 %, domicile 16 % (plan 55,
-15, 15, 15) ; phases anamnèse 17 %, diagnostic 32 %, prise en charge 39 %, prévention 13 % (plan 20, 35, 30, 15). Le lot 2 (diabète, démence,
+État au 16 déc. 2026 : 56 cas et 196 questions (grossesse 12 cas et 37 questions, démence 7 et 29, dépression 7 et 28,
+hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ;
+40 sources, 263 extraits vérifiés. Répartition encore loin du plan directeur : milieux bureau 54 %, hôpital 14 %, urgence 16 %,
+domicile 16 % (plan 55, 15, 15, 15) ; phases anamnèse 18 %, diagnostic 32 %, prise en charge 38 %, prévention 13 % (plan 20, 35, 30, 15). Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
 du JAMC 2008, articles 2, 4 et 6), 4e (résumé pour les médecins de famille, 2014) et 5e (2020), GÉCSSP (2015, réaffirmée en
-2024) ; conduite automobile selon l'ACPM (révisé en janvier 2026), avec la nuance québécoise du guide de la SAAQ (rang 4). Objectifs sans source vérifiée : douleur thoracique (syndrome aortique
+2024) ; conduite automobile selon l'ACPM (révisé en janvier 2026), avec la nuance québécoise du guide de la SAAQ (rang 4). Dépression : CANMAT 2023, GÉCSSP (2025 : pas de dépistage par
+questionnaire chez l'adulte, même à risque élevé, mais vigilance clinique) et Coalition canadienne pour la santé mentale des
+personnes âgées (2021 ; seules les recommandations de 2021 ou marquées « Unchanged » sont citées). Objectifs sans source vérifiée :
+dépression (KE-019-12a et 12b, plan de retour au travail : politique de l'AMC refusée au téléchargement), douleur thoracique (syndrome aortique
 aigu, syndrome coronarien, causes digestives et autres : KE-029-01, 03, 04a, 04b), suicide (KE-093-06 dépistage de
 l'acétaminophène et de l'AAS, KE-093-07 patient traumatisé), grossesse (KE-045-09a et 09b, complications pendant le
 travail ; la prééclampsie, la rupture des membranes et les saignements de la grossesse attendent aussi la SOGC).

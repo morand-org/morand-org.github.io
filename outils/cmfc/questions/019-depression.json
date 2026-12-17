@@ -1,0 +1,1363 @@
+{
+  "sujet": {
+    "rang": 19,
+    "titre": "Dépression"
+  },
+  "note": "Lot 2, en cas selon le guide de rédaction des SAMP du CMFC. Réponses selon CANMAT 2023, le Groupe d'étude canadien sur les soins de santé préventifs (2025) et la Coalition canadienne pour la santé mentale des personnes âgées (2021). Le plan de retour au travail (KE-019-05d, 12a, 12b) attend une source canadienne lisible.",
+  "cas": [
+    {
+      "id": "C-019-01",
+      "milieu": "bureau",
+      "vignette": "Un homme de 46 ans, mécanicien, consulte pour une fatigue qui dure depuis quatre mois. Il décrit aussi des maux de tête, des douleurs abdominales diffuses et une lombalgie chronique qui l'oblige parfois à quitter le travail plus tôt. Depuis un an, il a eu une échographie abdominale, une gastroscopie et plusieurs prises de sang, dont les résultats étaient normaux. Il se réveille à 4 h chaque nuit et dit « ne plus avoir le goût de rien ». Sa conjointe l'a convaincu de venir.",
+      "questions": [
+        {
+          "id": "Q-019-001",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-019-03",
+            "KE-019-02"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée à cette visite ? Choisissez-en UNE.",
+          "choix": [
+            "Rechercher activement une dépression à l'anamnèse",
+            "Demander une tomodensitométrie de l'abdomen",
+            "L'orienter en gastroentérologie pour un 2e avis",
+            "Lui prescrire un somnifère pour quelques semaines",
+            "Le rassurer, puisque ses examens sont normaux"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Ses symptômes physiques inexpliqués, son réveil précoce et sa perte d'intérêt doivent faire penser à une dépression. CANMAT demande une évaluation qui couvre les symptômes émotionnels, cognitifs et somatiques, et rappelle que la douleur chronique est associée à un risque accru de dépression, dans une relation à double sens. Le Groupe d'étude canadien sur les soins de santé préventifs insiste sur des soins attentifs, où le clinicien reste vigilant aux symptômes et aux signes de dépression ; sa recommandation contre le dépistage par questionnaire ne vise pas les personnes chez qui une dépression est soupçonnée.",
+          "pourquoi_pas": {
+            "1": "Ses symptômes ont déjà été explorés sans résultat ; un nouvel examen ne répond pas à la piste de la dépression.",
+            "2": "Une deuxième opinion spécialisée retarde l'évaluation de l'hypothèse la plus probable.",
+            "3": "Traiter l'insomnie seule laisse de côté une dépression probable.",
+            "4": "Des examens normaux ne règlent pas ses symptômes : il faut chercher une dépression."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-facteurs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-DEP-recommandation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-002",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-019-07"
+          ],
+          "enonce": "Quels éléments de son histoire devriez-vous explorer, parce qu'ils sont associés à la dépression ? Choisissez-en TROIS.",
+          "choix": [
+            "Sa consommation d'alcool ou de drogues",
+            "Des mauvais traitements subis dans l'enfance",
+            "Des troubles de l'humeur dans sa famille",
+            "Son groupe sanguin et son facteur Rhésus",
+            "La date de son dernier vaccin contre le tétanos",
+            "Une appendicectomie faite pendant l'enfance",
+            "Une allergie saisonnière au pollen",
+            "Le résultat de sa dernière coloscopie",
+            "Des varices dans la famille de sa mère"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon CANMAT, des antécédents familiaux de troubles de l'humeur augmentent nettement le risque de dépression, tout comme les mauvais traitements subis dans l'enfance et les troubles liés à l'alcool ou aux autres substances. Les mauvais traitements et les expériences traumatiques ne sont pas toujours mentionnés spontanément : on les explore avec tact. On s'informe aussi de la violence actuelle et des stress de vie (difficultés financières, victimisation), qui figurent parmi les facteurs de risque modifiables.",
+          "pourquoi_pas": {
+            "3": "Élément sans lien démontré avec le risque de dépression : il n'oriente pas l'évaluation.",
+            "4": "Élément sans lien démontré avec le risque de dépression : il n'oriente pas l'évaluation.",
+            "5": "Élément sans lien démontré avec le risque de dépression : il n'oriente pas l'évaluation.",
+            "6": "Élément sans lien démontré avec le risque de dépression : il n'oriente pas l'évaluation.",
+            "7": "Élément sans lien démontré avec le risque de dépression : il n'oriente pas l'évaluation.",
+            "8": "Élément sans lien démontré avec le risque de dépression : il n'oriente pas l'évaluation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-facteurs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-T22",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-03"
+          ],
+          "enonce": "Son score au questionnaire PHQ-9 est de 18. Sa conjointe vous demande si ce score confirme une dépression. Laquelle des réponses suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "Il oriente, mais l'entrevue pose le diagnostic",
+            "Un score de 18 confirme une dépression majeure",
+            "Le score est faussé par sa douleur chronique",
+            "Un score de 10 ou plus impose un antidépresseur",
+            "Il faudra refaire le questionnaire dans 6 mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Un questionnaire comme le PHQ-9 aide à repérer des symptômes dépressifs importants, mais il ne pose pas de diagnostic : un résultat positif doit être suivi d'une évaluation diagnostique complète (critères, gravité, risque suicidaire, diagnostic différentiel).",
+          "pourquoi_pas": {
+            "1": "Le questionnaire n'est pas diagnostique ; il faut une entrevue clinique.",
+            "2": "La douleur ne rend pas le questionnaire inutile ; il oriente, et l'entrevue tranche.",
+            "3": "Le choix du traitement dépend de l'évaluation complète, de la gravité et des préférences, pas d'un seuil.",
+            "4": "Le score justifie une évaluation maintenant, pas une simple reprise plus tard."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-questionnaires",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-evaluation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-06"
+          ],
+          "enonce": "L'entrevue confirme un épisode dépressif majeur et son examen physique est normal. Lequel des bilans suivants est le plus approprié ? Choisissez-en UNE.",
+          "choix": [
+            "Formule sanguine complète et dosage de la TSH",
+            "Électrocardiogramme et électroencéphalogramme",
+            "Tomodensitométrie cérébrale sans contraste",
+            "Testostérone, vitamine D et vitamine B12",
+            "Bilan de pharmacogénétique avant de traiter"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Après une anamnèse détaillée et un examen physique ciblé, CANMAT juge utiles une formule sanguine complète et une TSH, deux analyses peu coûteuses qui écartent une anémie ou une dysthyroïdie traitables. Les autres analyses ne se font que si l'anamnèse ou l'examen évoquent une autre affection. L'ECG, l'EEG et l'imagerie cérébrale ne sont pas systématiques : l'imagerie se discute devant des signes neurologiques, un trouble cognitif, un changement soudain de la personnalité ou une dépression apparue tard dans la vie.",
+          "pourquoi_pas": {
+            "1": "Ces examens ne sont pas indiqués d'emblée dans une dépression sans indication clinique.",
+            "2": "L'imagerie se discute devant des signes neurologiques, un trouble cognitif ou une dépression d'apparition tardive.",
+            "3": "Ces dosages ne se font que si l'anamnèse ou l'examen évoquent une carence.",
+            "4": "La pharmacogénétique n'est pas un examen de départ."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-bilan",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-019-02",
+      "milieu": "bureau",
+      "vignette": "Une femme de 68 ans consulte six semaines après le décès de son conjoint, mort d'un cancer après 42 ans de vie commune. Elle pleure en regardant ses photos, s'ennuie de lui chaque jour et dort moins bien. Elle continue de voir ses amies, s'occupe de son jardin et mange normalement. Elle ne se sent pas coupable, ne pense pas à mourir et dit avoir hâte de voir ses petits-enfants à Noël. Elle vit seule depuis le décès et vous demande « quelque chose pour dormir ».",
+      "questions": [
+        {
+          "id": "Q-019-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-08"
+          ],
+          "enonce": "Laquelle des interprétations suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "Un deuil normal, sans signe de dépression majeure",
+            "Un trouble dépressif persistant (dysthymie)",
+            "Un épisode dépressif majeur avec détresse anxieuse",
+            "Un trouble neurocognitif léger qui débute",
+            "Une dépression avec caractéristiques psychotiques"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le deuil est un processus normal, même si un deuil grave ou prolongé augmente le risque de dépression. La Coalition canadienne pour la santé mentale des personnes âgées énumère les signes inhabituels qui doivent faire rechercher une dépression chez une personne endeuillée : idées suicidaires actives, culpabilité sans lien avec le défunt, ralentissement psychomoteur, idées délirantes congruentes à l'humeur, atteinte fonctionnelle marquée plus de 2 mois après le décès, réaction disproportionnée. Cette patiente n'en présente pas.",
+          "pourquoi_pas": {
+            "1": "Le trouble dépressif persistant demande des symptômes depuis plus de 2 ans.",
+            "2": "Elle garde son fonctionnement, sans culpabilité ni idée de mort : le tableau ne remplit pas les critères.",
+            "3": "Rien dans le tableau n'évoque un déclin cognitif.",
+            "4": "Elle n'a ni idée délirante ni autre symptôme psychotique."
+          },
+          "perle": "Depuis le DSM-5, le deuil n'exclut plus le diagnostic de dépression majeure, même dans les 2 mois suivant le décès : si les critères sont remplis, on pose le diagnostic.",
+          "sources": [
+            {
+              "extrait": "SRC-CCSMH-DEP-cibles",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-facteurs",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-chronique",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-08",
+            "KE-019-05e"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Soutien, groupe d'entraide et suivi dans un mois",
+            "Sertraline à faible dose pour prévenir une dépression",
+            "Lorazépam au coucher pendant quelques semaines",
+            "Orientation en psychiatrie pour évaluer son deuil",
+            "Pas de suivi prévu, puisque le deuil évolue bien"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La Coalition recommande d'offrir des interventions psychosociales ou une psychothérapie aux personnes qui vivent une réaction de deuil normale avec des symptômes dépressifs. Chez la personne âgée isolée ou seule, l'orientation vers des ressources communautaires (prescription sociale) peut réduire les symptômes dépressifs. Les benzodiazépines sont à éviter pour traiter des symptômes dépressifs chez la personne âgée. Un suivi permet de repérer les signes inhabituels qui feraient soupçonner une dépression.",
+          "pourquoi_pas": {
+            "1": "Un deuil normal relève du soutien psychosocial ; il n'y a pas de trouble dépressif à traiter.",
+            "2": "La Coalition recommande d'éviter les benzodiazépines pour des symptômes dépressifs chez la personne âgée.",
+            "3": "Un deuil qui évolue normalement se suit en première ligne ; l'orientation vise la dépression psychotique, bipolaire ou avec idées suicidaires.",
+            "4": "Le suivi permet de reconnaître une évolution vers la dépression et d'offrir du soutien."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCSMH-DEP-adaptation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-social",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-comorbidite",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-orientation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-007",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-019-08"
+          ],
+          "enonce": "Au suivi, quels éléments vous feraient soupçonner une dépression plutôt qu'un deuil normal ? Choisissez-en TROIS.",
+          "choix": [
+            "Une culpabilité sans lien avec son conjoint",
+            "Des idées suicidaires actives",
+            "Un net ralentissement psychomoteur",
+            "Des pleurs en revoyant les photos du couple",
+            "L'envie de garder ses vêtements dans la penderie",
+            "Des visites au cimetière chaque semaine",
+            "Des rêves où son conjoint lui apparaît",
+            "Une colère passagère contre l'oncologue",
+            "Des souvenirs heureux qui la font sourire"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Chez une personne endeuillée, la Coalition recommande de rechercher une dépression devant des symptômes inhabituels : idées suicidaires actives, culpabilité sans lien avec le défunt, ralentissement psychomoteur, idées délirantes congruentes à l'humeur, atteinte fonctionnelle marquée plus de 2 mois après le décès ou réaction disproportionnée.",
+          "pourquoi_pas": {
+            "3": "Manifestation attendue d'un deuil normal : elle ne fait pas partie des signes inhabituels retenus par la Coalition.",
+            "4": "Manifestation attendue d'un deuil normal : elle ne fait pas partie des signes inhabituels retenus par la Coalition.",
+            "5": "Manifestation attendue d'un deuil normal : elle ne fait pas partie des signes inhabituels retenus par la Coalition.",
+            "6": "Manifestation attendue d'un deuil normal : elle ne fait pas partie des signes inhabituels retenus par la Coalition.",
+            "7": "Manifestation attendue d'un deuil normal : elle ne fait pas partie des signes inhabituels retenus par la Coalition.",
+            "8": "Manifestation attendue d'un deuil normal : elle ne fait pas partie des signes inhabituels retenus par la Coalition."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCSMH-DEP-cibles",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-019-03",
+      "milieu": "bureau",
+      "vignette": "Un étudiant en génie de 22 ans consulte avec sa copine. Depuis deux mois, il a perdu intérêt pour ses cours, dort 11 heures par nuit, mange peu et a de la difficulté à se concentrer. Il a abandonné deux cours et ne voit plus ses amis. Son score au PHQ-9 est de 17. Il boit 4 ou 5 bières les fins de semaine et dit ne pas consommer de drogue. Il n'a pas d'antécédent médical.",
+      "questions": [
+        {
+          "id": "Q-019-008",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-019-04"
+          ],
+          "enonce": "Quels troubles devriez-vous rechercher, parce qu'ils accompagnent souvent la dépression ou en modifient le traitement ? Choisissez-en TROIS.",
+          "choix": [
+            "Un trouble anxieux",
+            "Un trouble lié à l'usage de substances",
+            "Un trouble bipolaire",
+            "Un mutisme sélectif",
+            "Une kleptomanie",
+            "Une trichotillomanie",
+            "Un trouble de l'identité dissociative",
+            "Une énurésie nocturne",
+            "Un trouble factice imposé à autrui"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon CANMAT, 40 à 60 % des personnes déprimées ont un trouble anxieux, et 10 à 30 % un TDAH, un trouble lié aux substances ou un trouble de la personnalité. Il faut aussi chercher des épisodes d'hypomanie ou de manie : un trouble bipolaire méconnu est une cause d'échec du traitement, et des symptômes mixtes se prennent en charge avec un psychiatre.",
+          "pourquoi_pas": {
+            "3": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
+            "4": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
+            "5": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
+            "6": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
+            "7": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
+            "8": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-comorbidite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-mixte",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-echec",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-009",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-019-01a"
+          ],
+          "enonce": "Il dit qu'il « serait mieux de ne pas se réveiller certains matins ». Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Questionner directement son intention et son plan",
+            "Changer de sujet pour ne pas lui suggérer l'idée",
+            "Lui faire remplir une échelle de risque suicidaire",
+            "Demander son hospitalisation sur-le-champ",
+            "Lui remettre le 9-8-8 et le revoir dans un mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "On évalue le risque suicidaire de toute personne chez qui on soupçonne une dépression, en l'interrogeant directement sur ses idées, son intention et son plan, et sur l'accès aux moyens. CANMAT recommande de chercher les facteurs de risque modifiables (plan, désespoir, anxiété, impulsivité, symptômes psychotiques, alcool) et les facteurs de protection. Les échelles de risque ont une faible sensibilité : elles ne s'utilisent qu'avec le jugement clinique.",
+          "pourquoi_pas": {
+            "1": "On pose la question directement : c'est ce qui permet d'évaluer le risque.",
+            "2": "Les échelles prédisent mal le suicide et ne remplacent pas l'entrevue.",
+            "3": "Le milieu de soins se décide après l'évaluation du risque, pas avant.",
+            "4": "La ligne 9-8-8 fait partie du plan de sécurité, après l'évaluation du risque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCSMH-DEP-suicide",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-routine",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-risque",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-T22",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-01b"
+          ],
+          "enonce": "Il n'a ni plan ni intention, n'a jamais fait de tentative, n'a pas de symptôme psychotique et sa copine habite avec lui. Laquelle des prises en charge suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Suivi en clinique et plan de sécurité écrit avec lui",
+            "Hospitalisation en psychiatrie pour le protéger",
+            "Électroconvulsivothérapie après avis psychiatrique",
+            "Congé sans suivi, puisque son risque est faible",
+            "Benzodiazépine et revue dans trois mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le milieu de soins (hospitalisation ou suivi externe) se décide à la phase aiguë selon la gravité et le risque. L'hospitalisation est souvent justifiée en cas de risque élevé, par exemple des idées suicidaires avec intention d'agir ou des symptômes psychotiques. Sans ces éléments, on le suit en externe, avec un plan de sécurité (signes d'alerte, stratégies, personnes et ressources à joindre, dont le 9-8-8, environnement sécuritaire) et un suivi régulier.",
+          "pourquoi_pas": {
+            "1": "Sans intention, plan ni symptôme psychotique, son risque ne justifie pas l'hospitalisation.",
+            "2": "L'électroconvulsivothérapie vise les dépressions les plus graves ou une situation qui menace la vie.",
+            "3": "Un suivi régulier fait partie de la prise en charge du risque suicidaire.",
+            "4": "Le suivi doit être rapproché au début ; une benzodiazépine ne traite pas la dépression."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-milieu",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-prise-en-charge",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-T23",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-initial",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-011",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-019-05c"
+          ],
+          "enonce": "La psychothérapie demande six mois d'attente et il choisit un antidépresseur. Laquelle des informations suivantes est la plus importante à lui donner au départ ? Choisissez-en UNE.",
+          "choix": [
+            "Ses idées suicidaires peuvent augmenter au début",
+            "L'effet complet apparaît dès la première semaine",
+            "Il pourra cesser le médicament dès qu'il ira mieux",
+            "Les ISRS ne causent pas d'effets sexuels",
+            "Le premier suivi pourra attendre trois mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez les adultes de moins de 25 ans, un antidépresseur est associé à un risque accru de comportements suicidaires au début du traitement. CANMAT recommande une surveillance accrue pendant les 4 premières semaines et après l'arrêt. Le patient doit savoir qu'une hausse des idées suicidaires est un effet indésirable qui demande d'agir vite : appliquer son plan de sécurité et joindre son médecin, le 9-8-8 ou l'urgence. On s'informe des effets indésirables dans les 2 semaines suivant le début.",
+          "pourquoi_pas": {
+            "1": "L'amélioration précoce se juge à 2 à 4 semaines ; la réponse prend plus de temps.",
+            "2": "On poursuit l'antidépresseur de 6 à 12 mois après la rémission.",
+            "3": "Les troubles sexuels sont fréquents avec les antidépresseurs sérotoninergiques ; on évalue la fonction sexuelle avant de commencer.",
+            "4": "On s'informe des effets indésirables dans les 2 semaines, et le risque suicidaire demande une surveillance rapprochée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-suicide-ad",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-antidepresseur",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-suivi",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-maintien",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-05d"
+          ],
+          "enonce": "Il vous demande quel est le but du traitement. Laquelle des réponses suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "La rémission et un retour à son fonctionnement",
+            "Une baisse de moitié de son score au PHQ-9",
+            "La disparition de sa tristesse en deux semaines",
+            "Un meilleur sommeil, le reste suivra de lui-même",
+            "Prendre un antidépresseur pour le reste de sa vie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le traitement vise la rémission des symptômes, le retour au fonctionnement habituel, la qualité de vie et la prévention des récidives. Les objectifs précis s'établissent avec le patient selon ses buts et ses besoins (ici, reprendre ses cours et revoir ses amis) : beaucoup accordent plus d'importance au fonctionnement qu'à l'absence de symptômes. Une baisse de 50 % du score définit la réponse ; la rémission correspond à un PHQ-9 de 4 ou moins.",
+          "pourquoi_pas": {
+            "1": "Une baisse de 50 % définit la réponse ; la cible est la rémission.",
+            "2": "L'amélioration se juge sur plusieurs semaines ; la phase aiguë dure environ 8 à 16 semaines.",
+            "3": "Le traitement vise l'ensemble des symptômes et le fonctionnement.",
+            "4": "Après un premier épisode, l'antidépresseur se poursuit de 6 à 12 mois après la rémission."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-objectifs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-suivi",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-maintien",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-019-04",
+      "milieu": "bureau",
+      "vignette": "Une comptable de 52 ans est suivie pour un premier épisode de dépression majeure d'intensité modérée. Il y a quatre semaines, vous avez commencé la sertraline à 50 mg par jour. Elle la tolère bien, sans effet indésirable. Son score au PHQ-9 était de 19 au départ ; il est de 17 aujourd'hui. Elle dit prendre son comprimé chaque matin.",
+      "questions": [
+        {
+          "id": "Q-019-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-05b"
+          ],
+          "enonce": "Laquelle des interprétations suivantes est la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "Pas d'amélioration précoce : réponse peu probable",
+            "Une réponse au traitement, puisque le score a baissé",
+            "Une rémission partielle à consolider",
+            "Trop tôt pour juger, l'effet se voit à 12 semaines",
+            "Une dépression résistante au traitement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'amélioration précoce correspond à une baisse d'au moins 20 % du score dans les 2 à 4 semaines ; ici, le score passe de 19 à 17 (11 %). Sans amélioration précoce à 4 semaines, la probabilité de réponse ou de rémission à 8 à 12 semaines est faible : il faut alors augmenter la dose, ou changer d'antidépresseur s'il est mal toléré.",
+          "pourquoi_pas": {
+            "1": "La réponse demande une baisse d'au moins 50 % du score.",
+            "2": "La rémission correspond à un PHQ-9 de 4 ou moins.",
+            "3": "L'absence d'amélioration à 4 semaines est un signal pour agir, pas pour attendre.",
+            "4": "La résistance se définit le plus souvent par l'échec de 2 essais d'antidépresseur à dose et durée adéquates."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-echec",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-05b"
+          ],
+          "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Augmenter graduellement la dose de sertraline",
+            "Ajouter de l'aripiprazole à la sertraline",
+            "Remplacer la sertraline par l'amitriptyline",
+            "Garder 50 mg et réévaluer dans huit semaines",
+            "Cesser la sertraline en attendant une thérapie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Elle prend bien son médicament et le tolère : sans amélioration précoce à 4 semaines, CANMAT recommande d'abord d'optimiser la dose. Le changement d'antidépresseur se discute s'il est mal toléré ou sans effet après l'optimisation, et l'ajout d'un médicament d'appoint en cas de réponse partielle.",
+          "pourquoi_pas": {
+            "1": "Un médicament d'appoint se discute après une réponse partielle à une dose optimisée.",
+            "2": "Les tricycliques sont de 2e intention et plus dangereux en surdose ; on optimise d'abord la dose.",
+            "3": "Sans amélioration précoce à 4 semaines, attendre sans changer la dose rend la réponse peu probable.",
+            "4": "Cesser sans relais laisse sa dépression modérée sans traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-echec",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-securite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-015",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-019-09"
+          ],
+          "enonce": "Huit semaines plus tard, à la dose maximale, son score est de 12 : elle se sent un peu mieux, sans plus. Quels éléments devriez-vous réévaluer avant de modifier le traitement ? Choisissez-en TROIS.",
+          "choix": [
+            "La prise réelle de son médicament chaque jour",
+            "Un épisode d'hypomanie passé inaperçu",
+            "Sa consommation d'alcool ou de cannabis",
+            "Le résultat de sa dernière mammographie",
+            "La date de son dernier vaccin antigrippal",
+            "Ses antécédents familiaux de cancer du côlon",
+            "Le moment de la journée où elle mange le plus",
+            "Sa préférence pour un comprimé blanc ou bleu",
+            "Le nombre d'heures passées au volant"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Devant une réponse insuffisante, CANMAT demande d'abord de revoir le diagnostic (un trouble bipolaire méconnu, par exemple), les comorbidités et l'adhésion au traitement. La Coalition ajoute l'alcool, les drogues et les médicaments qui peuvent aggraver les symptômes dépressifs. Une apnée du sommeil non diagnostiquée peut aussi expliquer une insomnie, une fatigue ou un manque de motivation qui persistent.",
+          "pourquoi_pas": {
+            "3": "Élément sans lien avec une réponse insuffisante à l'antidépresseur.",
+            "4": "Élément sans lien avec une réponse insuffisante à l'antidépresseur.",
+            "5": "Élément sans lien avec une réponse insuffisante à l'antidépresseur.",
+            "6": "Élément sans lien avec une réponse insuffisante à l'antidépresseur.",
+            "7": "Élément sans lien avec une réponse insuffisante à l'antidépresseur.",
+            "8": "Élément sans lien avec une réponse insuffisante à l'antidépresseur."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-echec",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-echec",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-016",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-09",
+            "KE-019-05b"
+          ],
+          "enonce": "Elle prend bien son médicament, n'a jamais eu d'hypomanie et ne boit pas. Elle tolère bien la sertraline. Laquelle des stratégies suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Garder la sertraline et ajouter un appoint",
+            "Remplacer la sertraline par un autre ISRS",
+            "Cesser la sertraline et attendre deux semaines",
+            "Ajouter du lorazépam pour plusieurs mois",
+            "Dépasser la dose maximale de sertraline"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon CANMAT, une réponse partielle à un antidépresseur bien toléré oriente d'abord vers une stratégie d'appoint, qui garde les gains obtenus. Les antipsychotiques atypiques à faible dose ont les données les plus constantes ; une psychothérapie de première intention (TCC, thérapie interpersonnelle, activation comportementale) est aussi à envisager tôt. Le changement d'antidépresseur vient d'abord en l'absence de réponse ou d'effets indésirables gênants.",
+          "pourquoi_pas": {
+            "1": "Changer d'antidépresseur convient mieux à une absence de réponse ou à des effets indésirables ; elle répond en partie.",
+            "2": "L'arrêt fait perdre la réponse partielle obtenue.",
+            "3": "Une benzodiazépine ne fait pas partie des stratégies d'appoint recommandées pour la dépression.",
+            "4": "La dose est déjà optimisée ; on ne dépasse pas la dose maximale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-echec",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-psychotherapie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-019-05",
+      "milieu": "domicile",
+      "vignette": "Vous faites une visite à domicile chez un homme de 81 ans, trois mois après un accident vasculaire cérébral ischémique qui lui a laissé une faiblesse du bras droit. Sa conjointe vous a appelé : depuis un mois, il refuse souvent de manger, ne se lave plus si elle n'insiste pas, se plaint de douleurs partout et dit qu'il « perd la mémoire ». Il nie être triste. Il prend notamment de l'hydrochlorothiazide. Son score au MoCA est de 14 sur 30, contre 24 il y a un an.",
+      "questions": [
+        {
+          "id": "Q-019-017",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-10"
+          ],
+          "enonce": "Lequel des diagnostics suivants devriez-vous envisager en priorité ? Choisissez-en UNE.",
+          "choix": [
+            "Une dépression consécutive à l'AVC",
+            "Le vieillissement normal après un AVC",
+            "Une démence frontotemporale",
+            "Un manque de volonté à faire sa réadaptation",
+            "Une douleur centrale isolée après l'AVC"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez la personne âgée, la dépression peut se présenter sans tristesse exprimée. La Coalition recommande de surveiller de près l'apparition d'une dépression après un AVC, même chez ceux qui ne rapportent pas d'humeur dépressive. Le refus de manger, la négligence des soins personnels, les plaintes somatiques, les plaintes de mémoire et un diagnostic d'AVC font partie des situations où l'on recherche activement une dépression.",
+          "pourquoi_pas": {
+            "1": "Ces changements de comportement ne relèvent pas du vieillissement normal.",
+            "2": "Le tableau récent après un AVC évoque d'abord une dépression, une complication fréquente.",
+            "3": "Le refus de manger et la négligence de soi peuvent traduire une dépression ; on ne les attribue pas à un manque de volonté.",
+            "4": "La douleur n'explique pas le refus de manger, la négligence de soi et les plaintes de mémoire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCSMH-DEP-avc",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-cibles",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-018",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-10"
+          ],
+          "enonce": "Lequel des outils suivants est le plus approprié pour évaluer ses symptômes dépressifs ? Choisissez-en UNE.",
+          "choix": [
+            "Échelle de Cornell, avec l'aide de sa conjointe",
+            "Échelle de dépression gériatrique qu'il remplit seul",
+            "PHQ-9 qu'il remplit seul pendant la visite",
+            "Mini-Mental State Examination (MMSE)",
+            "Inventaire de Beck qu'il remplit seul"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez la personne âgée sans atteinte cognitive importante, la Coalition recommande l'échelle de dépression gériatrique (GDS) ou le PHQ-9. En présence d'une atteinte cognitive modérée à grave, comme ici (MoCA de 14), on utilise plutôt un instrument rempli par un observateur, comme l'échelle de Cornell pour la dépression dans la démence.",
+          "pourquoi_pas": {
+            "1": "Avec une atteinte cognitive modérée, un questionnaire rempli seul est peu fiable ; la Coalition recommande l'échelle de Cornell.",
+            "2": "Avec une atteinte cognitive modérée, un questionnaire rempli seul est peu fiable.",
+            "3": "Le MMSE évalue la cognition, pas les symptômes dépressifs.",
+            "4": "Avec une atteinte cognitive modérée, un questionnaire rempli seul est peu fiable."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCSMH-DEP-outils",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-019",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-06"
+          ],
+          "enonce": "Quelles analyses sont les plus appropriées à ce stade ? Choisissez-en TROIS.",
+          "choix": [
+            "Formule sanguine complète",
+            "Dosage de la TSH",
+            "Électrolytes, dont le sodium",
+            "Électroencéphalogramme",
+            "Test de pharmacogénétique",
+            "Ponction lombaire",
+            "Électromyogramme",
+            "Dosage de l'antigène prostatique",
+            "Anticorps antinucléaires"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "On cherche les affections qui peuvent causer ou imiter des symptômes dépressifs. La formule sanguine complète et la TSH écartent une anémie et une dysthyroïdie. CANMAT élargit le bilan chez la personne âgée et chez celle qui se néglige : ici, son refus de manger et l'hydrochlorothiazide justifient les électrolytes, car une hyponatrémie peut causer fatigue et confusion.",
+          "pourquoi_pas": {
+            "3": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
+            "4": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
+            "5": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
+            "6": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
+            "7": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
+            "8": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-bilan",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-evaluation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-020",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-11"
+          ],
+          "enonce": "Les analyses sont normales et l'évaluation confirme une dépression majeure. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Sertraline à demi-dose, sodium dans 2 à 4 semaines",
+            "Paroxétine, sans analyse de contrôle",
+            "Amitriptyline au coucher pour ses douleurs",
+            "Fluoxétine à pleine dose dès le premier jour",
+            "Lorazépam en attendant l'effet d'un ISRS"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La Coalition recommande la duloxétine ou la sertraline en première intention chez la personne âgée, et les ISRS en première intention après un AVC. On commence à la moitié de la dose de l'adulte plus jeune et on vise une dose moyenne en un mois si elle est bien tolérée. Avec un ISRS ou un IRSN, on mesure la natrémie dans les 2 à 4 semaines ; on peut la mesurer dès 2 semaines chez un patient qui prend un diurétique.",
+          "pourquoi_pas": {
+            "1": "La paroxétine est déconseillée chez la personne âgée à cause de ses effets anticholinergiques.",
+            "2": "Les tricycliques sont de 3e intention chez la personne âgée, à cause de leurs effets indésirables graves.",
+            "3": "Chez la personne âgée, on commence à la moitié de la dose habituelle.",
+            "4": "La Coalition recommande d'éviter les benzodiazépines pour traiter des symptômes dépressifs chez la personne âgée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCSMH-DEP-choix",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-sodium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-avc",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-comorbidite",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-securite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-019-06",
+      "milieu": "hopital",
+      "vignette": "Une femme de 63 ans est hospitalisée en médecine après une chute. Sa fille rapporte que, depuis deux mois, elle a perdu 6 kg, dort peu et passe ses journées au lit. Elle répète qu'elle a ruiné sa famille et qu'elle mérite d'être punie, alors que ses finances sont saines. Elle dit avoir pensé à prendre ses comprimés pour « en finir » et qu'elle le ferait si elle rentrait chez elle. Elle mange la moitié de ses repas et boit suffisamment. Le bilan de la chute est normal.",
+      "questions": [
+        {
+          "id": "Q-019-021",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-01b",
+            "KE-019-01a"
+          ],
+          "enonce": "Quels éléments de son tableau justifient une prise en charge psychiatrique en milieu hospitalier ? Choisissez-en DEUX.",
+          "choix": [
+            "Ses idées délirantes de ruine et de culpabilité",
+            "Ses idées suicidaires avec intention d'agir",
+            "Sa perte de poids de 6 kg en deux mois",
+            "Son âge de plus de 60 ans",
+            "Son insomnie et sa fatigue au réveil",
+            "Sa chute, dont le bilan est normal"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon CANMAT, le traitement en milieu hospitalier est souvent justifié chez les patients à risque élevé, par exemple en présence d'idées suicidaires avec intention d'agir ou de symptômes psychotiques. Ses idées délirantes de ruine et de culpabilité sont des caractéristiques psychotiques. La Coalition recommande aussi d'orienter en psychiatrie la dépression psychotique et la dépression avec idées suicidaires.",
+          "pourquoi_pas": {
+            "2": "Élément qui témoigne de la gravité de l'épisode ou du contexte, mais qui ne justifie pas à lui seul l'hospitalisation en psychiatrie.",
+            "3": "Élément qui témoigne de la gravité de l'épisode ou du contexte, mais qui ne justifie pas à lui seul l'hospitalisation en psychiatrie.",
+            "4": "Élément qui témoigne de la gravité de l'épisode ou du contexte, mais qui ne justifie pas à lui seul l'hospitalisation en psychiatrie.",
+            "5": "Élément qui témoigne de la gravité de l'épisode ou du contexte, mais qui ne justifie pas à lui seul l'hospitalisation en psychiatrie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-prise-en-charge",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CANMAT-initial",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-orientation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-022",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-01b",
+            "KE-019-05a"
+          ],
+          "enonce": "Elle est transférée en psychiatrie. Laquelle des prises en charge suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Antidépresseur et antipsychotique atypique",
+            "Thérapie cognitivo-comportementale seule",
+            "ISRS seul, puis congé avec suivi en clinique",
+            "Antipsychotique seul jusqu'à la fin du délire",
+            "Benzodiazépine et congé dès que possible"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Pour une dépression grave avec symptômes psychotiques, CANMAT recommande d'associer un antidépresseur et un antipsychotique atypique. La psychothérapie structurée attend la disparition des symptômes psychotiques. Dans les épisodes les plus graves ou quand la vie est menacée, l'électroconvulsivothérapie est à considérer en premier choix.",
+          "pourquoi_pas": {
+            "1": "La psychothérapie structurée attend la disparition des symptômes psychotiques.",
+            "2": "Un antidépresseur seul ne traite pas les symptômes psychotiques, et son risque suicidaire demande l'hospitalisation.",
+            "3": "On associe l'antidépresseur à l'antipsychotique ; l'antipsychotique seul ne traite pas la dépression.",
+            "4": "Une benzodiazépine ne traite ni la dépression ni les symptômes psychotiques, et son risque est élevé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-initial",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-orientation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-023",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-01b"
+          ],
+          "enonce": "Trois jours plus tard, elle refuse de boire et de manger, et sa créatinine augmente. Laquelle des options suivantes devient la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Électroconvulsivothérapie dès que possible",
+            "Doubler la dose de l'antidépresseur et attendre",
+            "Ajouter une benzodiazépine pour l'anxiété",
+            "Psychothérapie intensive deux fois par semaine",
+            "Remplacer l'antipsychotique par un autre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Dans les épisodes dépressifs les plus graves ou en situation qui menace la vie, comme un risque suicidaire grave ou une détérioration physique, CANMAT recommande de considérer l'électroconvulsivothérapie comme premier choix. Son refus de boire et de manger, avec une créatinine qui augmente, en est un exemple.",
+          "pourquoi_pas": {
+            "1": "Les médicaments agissent trop lentement devant une détérioration physique qui menace la vie.",
+            "2": "Une benzodiazépine ne règle pas la détérioration physique liée à la dépression.",
+            "3": "La psychothérapie attend la disparition des symptômes psychotiques et agit trop lentement ici.",
+            "4": "Changer d'antipsychotique ne répond pas à l'urgence physique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-initial",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-024",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-019-05b"
+          ],
+          "enonce": "Après une rémission complète, elle prépare son congé. Laquelle des recommandations suivantes est la plus appropriée pour prévenir une récidive ? Choisissez-en UNE.",
+          "choix": [
+            "Poursuivre l'antidépresseur 2 ans ou plus",
+            "Cesser l'antidépresseur dès le congé",
+            "Le poursuivre 3 mois, puis le cesser",
+            "Le poursuivre 6 mois, puis le cesser",
+            "Cesser dès que son score au PHQ-9 est normal"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "CANMAT recommande de poursuivre l'antidépresseur de 6 à 12 mois après la rémission chez tous les patients, et 2 ans ou plus chez ceux qui ont des facteurs de risque de récidive. Pour une personne âgée dont la dépression était particulièrement grave ou a demandé une électroconvulsivothérapie, la Coalition recommande un traitement d'entretien d'une durée indéterminée.",
+          "pourquoi_pas": {
+            "1": "L'arrêt précoce expose à une récidive, et le mois suivant l'arrêt est une période de risque suicidaire accru.",
+            "2": "Même sans facteur de risque, on poursuit de 6 à 12 mois après la rémission.",
+            "3": "Six mois est un minimum sans facteur de risque ; son épisode grave et psychotique demande plus longtemps.",
+            "4": "La rémission marque le début du traitement d'entretien, pas sa fin."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-maintien",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-duree",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CANMAT-prise-en-charge",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-019-07",
+      "milieu": "bureau",
+      "vignette": "Un enseignant de 44 ans a eu un premier épisode de dépression majeure d'intensité modérée, sans idées suicidaires. Il prend de l'escitalopram depuis dix mois. Il est en rémission depuis quatre mois : son score au PHQ-9 est de 3 et il a repris son travail et ses activités. Il n'a pas d'antécédent de mauvais traitements et ne garde pas de symptôme résiduel. Il aimerait cesser son médicament.",
+      "questions": [
+        {
+          "id": "Q-019-025",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-019-05b"
+          ],
+          "enonce": "Laquelle des recommandations suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Le poursuivre de 6 à 12 mois après la rémission",
+            "Le cesser maintenant, puisqu'il va bien",
+            "Le poursuivre pendant au moins cinq ans",
+            "Réduire de moitié aujourd'hui, cesser en 1 semaine",
+            "Le remplacer par une benzodiazépine au besoin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "CANMAT recommande de poursuivre l'antidépresseur de 6 à 12 mois après la rémission ; un traitement de 2 ans ou plus est réservé aux patients qui ont des facteurs de risque de récidive, comme des symptômes résiduels ou des mauvais traitements dans l'enfance. Il n'en a pas : à 4 mois de rémission, il lui reste de 2 à 8 mois de traitement.",
+          "pourquoi_pas": {
+            "1": "Quatre mois de rémission, c'est moins que les 6 à 12 mois recommandés.",
+            "2": "Sans facteur de risque de récidive, un traitement aussi long n'est pas nécessaire.",
+            "3": "L'arrêt se fait graduellement, au moment indiqué, sur plusieurs semaines.",
+            "4": "Une benzodiazépine ne prévient pas la récidive dépressive."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-maintien",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-026",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-11"
+          ],
+          "enonce": "Huit mois plus tard, il est toujours en rémission et vous convenez d'arrêter l'escitalopram. Laquelle des façons de faire suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Réduire graduellement sur plusieurs semaines",
+            "Le cesser d'un coup, puisqu'il va bien",
+            "Passer à la paroxétine, puis la cesser",
+            "Le prendre un jour sur deux pendant un an",
+            "Le cesser et prendre du lorazépam au besoin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Sauf raison d'arrêter vite (effets indésirables graves, syndrome sérotoninergique), CANMAT recommande de réduire l'antidépresseur graduellement sur plusieurs semaines ou mois, en espaçant les réductions vers la fin. Si les symptômes d'arrêt sont importants, on revient à la dose précédente et on ralentit la diminution, ou on passe à la fluoxétine, qui se cesse sans diminution grâce à sa longue demi-vie.",
+          "pourquoi_pas": {
+            "1": "L'arrêt brusque cause plus souvent des symptômes d'arrêt, et plus intenses.",
+            "2": "La paroxétine est l'un des antidépresseurs les plus à risque de symptômes d'arrêt ; le relais possible se fait vers la fluoxétine.",
+            "3": "Prendre le médicament un jour sur deux n'est pas une façon reconnue de le diminuer.",
+            "4": "Une benzodiazépine ne prévient pas les symptômes d'arrêt et ajoute ses propres risques."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-arret",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-027",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-019-11"
+          ],
+          "enonce": "Trois jours après une baisse de dose, il a des étourdissements, des sensations de décharge électrique, des nausées et de l'irritabilité. Laquelle des interprétations suivantes est la plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Des symptômes d'arrêt de l'antidépresseur",
+            "Une rechute de son épisode dépressif",
+            "Un syndrome sérotoninergique débutant",
+            "Un vertige positionnel paroxystique bénin",
+            "Une gastroentérite virale débutante"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les symptômes d'arrêt (aide-mémoire anglais FINISH : symptômes grippaux, insomnie, nausées, déséquilibre, troubles sensoriels, hyperéveil) apparaissent en quelques jours après une baisse de dose. Ils sont surtout physiques, différents de l'épisode dépressif initial, et s'améliorent vite si l'on revient à la dose précédente. Une récidive apparaît plutôt en quelques semaines, avec les symptômes de l'épisode initial.",
+          "pourquoi_pas": {
+            "1": "Une récidive se développe en semaines et ressemble à l'épisode initial ; les décharges électriques évoquent l'arrêt.",
+            "2": "Le syndrome sérotoninergique survient avec une hausse de la stimulation sérotoninergique, pas après une baisse de dose.",
+            "3": "Le lien avec la baisse de dose et les décharges électriques orientent vers des symptômes d'arrêt.",
+            "4": "Le lien avec la baisse de dose et les décharges électriques orientent vers des symptômes d'arrêt."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-arret",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-028",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-019-05a"
+          ],
+          "enonce": "Quelles mesures l'aideront le plus à garder sa rémission ? Choisissez-en DEUX.",
+          "choix": [
+            "Faire de l'exercice et garder un bon sommeil",
+            "Reconnaître tôt les signes d'une récidive",
+            "Prendre des probiotiques chaque jour",
+            "Se priver de sommeil une nuit par semaine",
+            "Manger plus de sucres raffinés et de gras",
+            "Passer ses soirées devant un écran"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon CANMAT, l'exercice régulier, l'évitement des substances, une alimentation saine et un sommeil de qualité jouent un rôle important dans la prévention de la dépression. En phase d'entretien, la psychoéducation sert à reconnaître tôt les premiers symptômes pour intervenir vite.",
+          "pourquoi_pas": {
+            "2": "Les données sont insuffisantes pour recommander les probiotiques dans la dépression.",
+            "3": "La privation de sommeil n'est qu'un traitement de 3e intention à effet passager, et peut déclencher une hypomanie.",
+            "4": "Une alimentation riche en sucres raffinés et en gras saturés est associée à plus de symptômes dépressifs.",
+            "5": "Le temps d'écran et la sédentarité sont associés à un risque accru de dépression."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CANMAT-prevention-recidive",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
