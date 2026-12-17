@@ -3831,7 +3831,8 @@
           ],
           "objectifs": [
             "KE-018-01b",
-            "KE-018-07c"
+            "KE-018-07c",
+            "KE-077-03"
           ]
         },
         {
@@ -4059,7 +4060,8 @@
             "KE-019-02",
             "KE-019-03",
             "KE-019-08",
-            "KE-019-10"
+            "KE-019-10",
+            "KE-077-05"
           ]
         },
         {
@@ -4216,9 +4218,432 @@
           ]
         }
       ]
+    },
+    {
+      "id": "SRC-DEPRESCRIPTION-BZRA-2018",
+      "titre": "Deprescribing benzodiazepine receptor agonists: Evidence-based clinical practice guideline",
+      "organisme": "Équipe canadienne des guides de déprescription (Institut de recherche Bruyère, deprescribing.org)",
+      "auteurs": "Pottie K, Thompson W, Davies S, Grenier J, et al.",
+      "reference": "Can Fam Physician 2018;64(5):339-351 (PMID 29760253)",
+      "annee": 2018,
+      "rang": 2,
+      "type": "Ligne directrice canadienne fondée sur les données probantes (GRADE)",
+      "liens": {
+        "en": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5951648/"
+      },
+      "statut": "actuel",
+      "statut_note": "Aucune mise à jour publiée trouvée en décembre 2026 ; la ligne directrice reste celle que diffuse deprescribing.org.",
+      "portee": "Adultes qui prennent un agoniste des récepteurs des benzodiazépines pour une insomnie primaire, ou une insomnie comorbide dont les causes sont bien traitées ; ne s'applique pas aux autres troubles du sommeil ni à l'anxiété ou à la dépression non traitées.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte intégral (PMC5951648, NCBI) ; référence et DOI confirmés dans PubMed",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-BZRA-recommandation",
+          "lieu": "Recommandations (encadré 3)",
+          "citation": [
+            "For elderly adults (≥ 65 y) who use BZRAs, we recommend the following: Taper the BZRA dose slowly (strong recommendation, low-quality evidence)",
+            "These recommendations apply to patients who use BZRAs to treat insomnia on its own (primary insomnia) or comorbid insomnia where potential underlying comorbidities are effectively managed. This guideline does not apply to those with other sleep disorders or untreated anxiety, depression, or other physical or mental health conditions that might be causing or aggravating insomnia."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-mefaits",
+          "lieu": "Introduction et justification",
+          "citation": [
+            "New evidence has emerged suggesting that the efficacy of BZRAs for insomnia can diminish in 4 weeks, but adverse effects might persist.",
+            "This is problematic considering the potential for adverse effects (eg, falls, fractures, cognitive problems), especially in older persons."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-entretien",
+          "lieu": "Engagement du patient",
+          "citation": [
+            "risks of ongoing BZRA use (eg, falls, memory impairment, motor vehicle accidents) and potential benefits of discontinuation (eg, reduced fall risk, less daytime sedation, improvement in thinking and memory)",
+            "and mild, short-term (a few days to weeks) adverse drug withdrawal effects can be expected during tapering."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-sevrage",
+          "lieu": "Comment diminuer la dose",
+          "citation": [
+            "Very gradual dose reductions to lowest available doses (eg, 25% reduction every 2 weeks and a slower taper of 12.5% every 2 weeks near the end of stopping), followed by periodic drug-free days were used successfully in clinical trials",
+            "Switching to long-acting BZRAs (eg, diazepam) has not been shown to reduce incidence of withdrawal symptoms or improve cessation rates more than tapering shorter-acting BZRAs does."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-suivi",
+          "lieu": "Surveillance pendant la diminution",
+          "citation": [
+            "Tapering will reduce, but might not eliminate, withdrawal symptoms.",
+            "At each step in the taper (approximately every 1 to 2 weeks for the duration) monitor for severity and frequency of adverse drug withdrawal symptoms (anxiety, irritability, sweating, gastrointestinal symptoms, insomnia), potential benefits (eg, less daytime sedation, improved cognition, fewer falls), and mood, sleep quality, and changes in sleep.",
+            "This can be done at a scheduled appointment or through a telephone call",
+            "In many cases, when withdrawal symptoms occur they are mild and short term (lasting a few days and up to approximately 4 weeks).",
+            "While common, resulting insomnia is typically mild, and patients should be assured that there is no difference in insomnia compared with usual care or continuation of BZRAs at 12 months."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-tcc",
+          "lieu": "Thérapie cognitivo-comportementale et insomnie",
+          "citation": [
+            "Adding CBT to the tapering intervention improves cessation rates versus tapering alone, but this improvement is not maintained in the long term.",
+            "While CBT might be difficult to access for many patients owing to cost and availability, online and self-help options are available.",
+            "Behavioural management education for insomnia ( Figure 1 and patient pamphlet at CFPlus ) * should be offered to patients to address insomnia during tapering."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-DEPRESCRIPTION-STATINES-2026",
+      "titre": "Deprescribing statins for adults 65 years of age and older: Evidence-based clinical practice guideline",
+      "organisme": "Équipe canadienne des guides de déprescription (deprescribing.org)",
+      "auteurs": "Thompson W, Barry AR, McCarthy LM, Pan J, et al.",
+      "reference": "Can Fam Physician 2026;72(9):534-545 (PMID 42728062)",
+      "doi": "10.46747/cfp.7209534",
+      "annee": 2026,
+      "rang": 2,
+      "type": "Ligne directrice canadienne fondée sur les données probantes (GRADE)",
+      "liens": {
+        "en": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13566657/"
+      },
+      "statut": "actuel",
+      "statut_note": "Publiée en septembre 2026.",
+      "portee": "Personnes de 65 ans et plus qui prennent et tolèrent une statine ; la déprescription y désigne l'arrêt.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Texte intégral (PMC13566657, NCBI) ; référence et DOI confirmés dans PubMed",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-STATINES-recommandations",
+          "lieu": "Recommandations (encadré 1)",
+          "citation": [
+            "Recommendations for persons ≥65 years currently tolerating statins",
+            "We suggest deprescribing statins in older adults at end of life (conditional recommendation, low-certainty evidence)",
+            "End of life means a clinician would not be surprised if the person died in the next year",
+            "We suggest continuing statins for primary prevention in older adults who are not at the end of life (conditional recommendation, very low–certainty evidence)",
+            "We suggest continuing statins for secondary prevention in older adults who are not at the end of life",
+            "We did not identify evidence that permitted us to make recommendations about reducing the dose of a statin."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-STATINES-decision",
+          "lieu": "Décision partagée",
+          "citation": [
+            "All decisions should be tailored to the individual and include a conversation with patients and carers. Decisions may be informed by consideration of function, mobility, cognition, level of frailty, social circumstances, life expectancy, pill burden, and patient values, preferences, and health care goals.",
+            "Possible triggers for discussion include medication reviews, changes in care setting, or changes in health or functional status."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-STATINES-fragilite",
+          "lieu": "Fragilité et espérance de vie",
+          "citation": [
+            "While the presence of frailty alone should not warrant statin deprescribing, it may be a reason for bringing up the option to stop a statin."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-STATINES-definition",
+          "lieu": "Introduction",
+          "citation": [
+            "Deprescribing is defined as the planned and supervised stopping or dose reduction of a medication.",
+            "Deprescribing can be considered if a medication is no longer necessary, the harms outweigh the benefits, or if the medication does not align with the patient’s health care goals and treatment preferences."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CHOISIR-GERIATRIE-2025",
+      "titre": "Geriatrics: Twelve Tests and Treatments to Question",
+      "organisme": "Choisir avec soin (Choosing Wisely Canada) et Société canadienne de gériatrie",
+      "reference": "Recommandations de la Société canadienne de gériatrie, dernière mise à jour en avril 2025",
+      "annee": 2025,
+      "rang": 2,
+      "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/geriatrics/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page indiquant « Last updated: April 2025 », consultée le 16 décembre 2026.",
+      "portee": "Personnes âgées, tous milieux de soins.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Page des recommandations sur le site de Choisir avec soin",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CHOISIR-GER-revision",
+          "lieu": "Recommandation 8, bilan comparatif et déprescription",
+          "citation": [
+            "Don’t prescribe a medication without conducting a medication reconciliation review, and consider opportunities for deprescribing at interfaces of care.",
+            "Older patients disproportionately use more prescription and non-prescription drugs than other populations, increasing the risk for side effects and inappropriate prescribing.",
+            "Polypharmacy may lead to diminished adherence, adverse drug reactions and increased risk of cognitive impairment, falls and functional decline.",
+            "Medication review identifies high-risk medications, drug interactions and those continued beyond their indication."
+          ],
+          "objectifs": [
+            "KE-077-01",
+            "KE-077-02"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-GER-sedatifs",
+          "lieu": "Recommandation 2, benzodiazépines et sédatifs-hypnotiques",
+          "citation": [
+            "Don’t use benzodiazepines or other sedative-hypnotics in older adults as first choice for insomnia, agitation or delirium.",
+            "Large scale studies consistently show that the risk of motor vehicle accidents, falls and hip fractures leading to hospitalization and death can more than double in older adults taking benzodiazepines and other sedative-hypnotics."
+          ],
+          "objectifs": [
+            "KE-077-01"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-GER-contentions",
+          "lieu": "Recommandation 6, contentions physiques",
+          "citation": [
+            "Avoid the use of physical restraints to manage behavioural symptoms of delirium and dementia (BPSD).",
+            "Restraints in seniors who are hospitalized with delirium are associated with complications associated with immobilization, such as decubitus ulcer, aspiration pneumonia and injuries which can cause death.",
+            "Restraints can increase agitation, limit access to food and water",
+            "Provision of support from family members, volunteers, sitters is advised instead."
+          ],
+          "objectifs": [
+            "KE-018-04"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-GER-bacteriurie",
+          "lieu": "Recommandation 1, bactériurie",
+          "citation": [
+            "Don’t use antimicrobials to treat bacteriuria in older adults unless specific urinary tract symptoms are present.",
+            "Cohort studies have found no adverse outcomes for older men or women associated with asymptomatic bacteriuria. Antimicrobial treatment studies for asymptomatic bacteriuria in older adults demonstrate no benefits and show increased adverse antimicrobial effects.",
+            "Consensus criteria has been developed to characterize the specific clinical symptoms that, when associated with bacteriuria, define urinary tract infection."
+          ],
+          "objectifs": [
+            "KE-077-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-GECSSP-VISION-2018",
+      "titre": "Screening for impaired vision in community-dwelling adults aged 65 years and older in primary care settings",
+      "organisme": "Groupe d'étude canadien sur les soins de santé préventifs",
+      "reference": "CMAJ 2018;190(19):E588-E594",
+      "doi": "10.1503/cmaj.171430",
+      "annee": 2018,
+      "rang": 1,
+      "type": "Recommandation canadienne officielle de prévention (GRADE)",
+      "liens": {
+        "en": "https://canadiantaskforce.ca/guidelines/published-guidelines/impaired-vision/"
+      },
+      "statut": "actuel",
+      "statut_note": "Toujours publiée parmi les lignes directrices du Groupe d'étude (page consultée le 16 décembre 2026).",
+      "portee": "Adultes de 65 ans et plus vivant dans la communauté, sans suivi en ophtalmologie ; ne s'applique pas au glaucome, au diabète, aux personnes en hébergement ni aux personnes atteintes de démence. Elle porte sur le dépistage des personnes sans plainte, pas sur l'évaluation d'une difficulté visuelle signalée.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "Page de la ligne directrice sur le site du Groupe d'étude ; référence confirmée dans Crossref",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GECSSP-VISION-recommandation",
+          "lieu": "Recommandation et portée",
+          "citation": [
+            "For community-dwelling adults aged 65 years and over we recommend against screening for impaired vision in primary care settings (Weak recommendation, low quality evidence).",
+            "This recommendation applies to community dwelling adults aged 65 years and over who are not already under the care of a specialist ophthalmologist. It does not apply to those known to have a condition predisposed to vision impairment such as glaucoma or diabetes; who live in full-time residential care; or, who have a diagnosis of dementia."
+          ],
+          "objectifs": [
+            "KE-077-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MSSS-AAPA-2011",
+      "titre": "Approche adaptée à la personne âgée en milieu hospitalier : cadre de référence",
+      "organisme": "Ministère de la Santé et des Services sociaux du Québec",
+      "reference": "MSSS, 2011, 205 p. (ISBN 978-2-550-60945-2, version PDF)",
+      "annee": 2011,
+      "rang": 4,
+      "type": "Cadre de référence provincial (Québec)",
+      "source_regionale": true,
+      "liens": {
+        "fr": "https://publications.msss.gouv.qc.ca/msss/fichiers/2010/10-830-03.pdf"
+      },
+      "statut": "incertain",
+      "statut_note": "Cadre de 2011, toujours diffusé par le MSSS en décembre 2026 ; aucune version plus récente trouvée, mais son actualité n'est pas confirmée. Retenu faute de ligne directrice canadienne nationale lisible sur l'évaluation de la personne âgée (règle du lot pilote).",
+      "portee": "Personnes âgées hospitalisées ; plusieurs constats (présentation des maladies, médicaments, évaluation fonctionnelle) valent hors de l'hôpital.",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-16",
+        "acces": "PDF du cadre de référence sur le site des publications du MSSS",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-AAPA-presentation",
+          "lieu": "Section 2.3, caractéristiques de la personne âgée hospitalisée",
+          "citation": [
+            "Une sous-déclaration des problèmes de santé faussement assimilés par elles-mêmes, leurs proches et les professionnels en général, au phénomène du vieillissement normal.",
+            "Une présentation clinique de leur maladie très souvent syndromique (delirium, immobilisme, chute, incontinence, douleur, perte de poids, etc.) avec risque de retard diagnostique et mise en péril de la réversibilité des problèmes par manque ou délai d’intervention.",
+            "Une prévalence plus marquée de maladies cognitives et d’atteintes sensorielles, affectant la communication, la sécurité et les capacités d’adaptation."
+          ],
+          "objectifs": [
+            "KE-077-05",
+            "KE-077-03"
+          ]
+        },
+        {
+          "id": "SRC-AAPA-delirium",
+          "lieu": "Section 3.1, le delirium",
+          "citation": [
+            "C’est un mode de présentation d’une maladie aiguë, d’un post-opératoire chirurgical, d’une intoxication, de l’effet secondaire d’un médicament ou d’un ensemble d’événements combinés suffisamment intenses pour perturber l’état mental d’une personne âgée fragile.",
+            "Le delirium hypo-actif est moins reconnu par le personnel soignant, incluant les médecins"
+          ],
+          "objectifs": [
+            "KE-077-05"
+          ]
+        },
+        {
+          "id": "SRC-AAPA-medicaments",
+          "lieu": "Section 3.3, la médication",
+          "citation": [
+            "L’utilisation de 2 médicaments révèle un risque de 13 % d’évènements indésirables. Ce risque augmente à 58 % avec l’utilisation de 5 médicaments et il grimpe à 82 % si 7 médicaments ou plus sont utilisés",
+            "De plus, les médicaments en vente libre (sans ordonnance, tels que les produits naturels et homéopathiques qui représentent des thérapies dites alternatives), souvent oubliés, peuvent interagir avec les médicaments prescrits ou avec les maladies présentes.",
+            "les médicaments ayant des propriétés anticholinergiques ont été fréquemment cités dans la littérature92 comme causant une augmentation des événements indésirables. Des taux plus élevés de perturbation ou de dysfonctionnement cognitif et de delirium sont identifiés chez les patients qui subissent une charge anticholinergique plus élevée."
+          ],
+          "objectifs": [
+            "KE-077-01",
+            "KE-077-02"
+          ],
+          "note": "Les chiffres de 13, 58 et 82 % viennent d'une étude citée par le cadre (référence 88)."
+        },
+        {
+          "id": "SRC-AAPA-histoire",
+          "lieu": "Section 4.4, réduire les erreurs médicamenteuses",
+          "citation": [
+            "Étape 2 : S’efforcer d’obtenir une histoire médicamenteuse87 (médicaments prescrits et en vente libre) le plus tôt possible lors de l’admission par :",
+            "Une entrevue avec le patient ou le proche aidant",
+            "Revue de la liste personnalisée des médicaments;",
+            "Inspection visuelle des fioles de médicaments;",
+            "Discussion avec le pharmacien communautaire.",
+            "Les constituants de la nourriture (ex. : jus de pamplemousse) et les produits naturels (ex. : millepertuis) peuvent inhiber, aussi bien qu’induire, le métabolisme des médicaments."
+          ],
+          "objectifs": [
+            "KE-077-02"
+          ]
+        },
+        {
+          "id": "SRC-AAPA-evaluation",
+          "lieu": "Section 4.3.1, questionner à l'arrivée",
+          "citation": [
+            "QUESTIONNER À L’ARRIVÉE SUR LES POINTS SUIVANTS :",
+            "Usage de prothèses auditives, visuelles et dentaires.",
+            "État cognitif, psychologique et fonctionnel (AVQ-AVD) et mobilité de base.",
+            "Changement récent du niveau d’autonomie fonctionnelle. Milieu de vie. Réseau social. Profil médicamenteux exact, dont l’usage de sédatifs-hypnotiques à domicile. Chute durant les 6 derniers mois. Perte de poids durant les 6 derniers mois. Confirmation de la validité des renseignements recueillis à l’entrevue, auprès d’un proche aidant.",
+            "perte d’autonomie et confusion ne constituent pas des diagnostics cliniques, mais bien des symptômes."
+          ],
+          "objectifs": [
+            "KE-077-04",
+            "KE-077-03",
+            "KE-077-05"
+          ]
+        },
+        {
+          "id": "SRC-AAPA-sens",
+          "lieu": "Section 4.3.1, maintien de l'état cognitif",
+          "citation": [
+            "Assurer le port des lunettes et des prothèses auditives ou utiliser des aides auditives ou visuelles pour communiquer avec le patient (amplificateurs, loupes, pictogrammes, etc.)."
+          ],
+          "objectifs": [
+            "KE-077-03"
+          ]
+        },
+        {
+          "id": "SRC-AAPA-alitement",
+          "lieu": "Sections 2.3 et 2.4, risques de l'hospitalisation",
+          "citation": [
+            "L’association entre le déclin fonctionnel et l’hospitalisation chez la personne âgée est un phénomène iatrogène reconnu. En effet, on évalue que près du tiers des patients âgés hospitalisés en soins aigus subissent un déclin fonctionnel",
+            "L’alitement ou la réduction de la mobilisation entraînent des conséquences directes sur l’indépendance fonctionnelle de la personne âgée",
+            "Ces conséquences peuvent engendrer d’autres complications chez la personne âgée à risque : delirium, déconditionnement, chutes, incontinence, perte d’autonomie fonctionnelle, constipation, déshydratation et syndrome d’immobilisation. Bien que l’alitement soit pratique courante dans nos hôpitaux, rarement la mobilisation est-elle contre-indiquée."
+          ],
+          "objectifs": [
+            "KE-077-04"
+          ]
+        },
+        {
+          "id": "SRC-AAPA-inappropries",
+          "lieu": "Annexe C, médicaments potentiellement inappropriés en gériatrie",
+          "citation": [
+            "MÉDICAMENTS POTENTIELLEMENT INAPPROPRIÉS EN GÉRIATRIE : INDÉPENDAMMENT DES DIAGNOSTICS OU DES CONDITIONS MÉDICALES",
+            "Diphenhydramine (Bénadryl®).",
+            "Les antihistaminiques peuvent avoir de puissantes propriétés anticholinergiques.",
+            "Peut causer confusion et sédation. Ne devrait pas être utilisé comme hypnotique"
+          ],
+          "objectifs": [
+            "KE-077-01",
+            "KE-077-02"
+          ]
+        },
+        {
+          "id": "SRC-AAPA-depart",
+          "lieu": "Section 4.3.1, départ",
+          "citation": [
+            "Le départ vers un autre lieu (changement de lit, de chambre, vers une autre unité de soins, ressource intermédiaire, relogement, etc.) est une transition qui rend la personne âgée particulièrement vulnérable",
+            "Cette étape doit être planifiée et bien encadrée avec des interventions favorisant la continuité des soins, le maintien ou l’amélioration de l’autonomie et un plan de service de soutien à domicile. Ceci doit être fait avec la collaboration du personnel de l’unité de soins d’arrivée ou du CSSS et celle des proches aidants."
+          ],
+          "objectifs": [
+            "KE-077-04"
+          ]
+        }
+      ]
     }
   ],
   "a_verifier": [
+    {
+      "id": "SRC-DEPRESCRIPTION-IPP-ANTIPSYCHOTIQUES",
+      "titre": "Guides canadiens de déprescription des inhibiteurs de la pompe à protons (Can Fam Physician 2017) et des antipsychotiques (Can Fam Physician 2018)",
+      "rang": 2,
+      "objectifs_vises": [
+        "KE-077-01"
+      ],
+      "raison": "PMC a refusé le téléchargement automatique de ces deux articles. Les questions sur la polypharmacie s'appuient sur les guides des benzodiazépines et des statines, sur Choisir avec soin et sur le cadre du MSSS."
+    },
     {
       "id": "SRC-AMC-RETOUR-TRAVAIL",
       "titre": "The treating physician's role in helping patients return to work after an illness or injury (politique de l'AMC, mise à jour 2013)",
