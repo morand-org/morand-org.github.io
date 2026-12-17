@@ -1,0 +1,1054 @@
+{
+  "sujet": {
+    "rang": 90,
+    "titre": "Soins palliatifs"
+  },
+  "note": "Lot 2. Sources : Choisir avec soin (Société canadienne des médecins de soins palliatifs, 2024), modèle de l'Association canadienne de soins palliatifs (2013), ligne directrice albertaine sur la douleur cancéreuse (source provinciale, 2018) ; nuance québécoise tirée de l'INESSS (niveaux de soins, 2016).",
+  "cas": [
+    {
+      "id": "C-090-01",
+      "milieu": "bureau",
+      "vignette": "M. Côté, 78 ans, consulte avec sa fille pour le suivi de son insuffisance cardiaque avancée, avec une fraction d'éjection de 20 %. Il a été hospitalisé trois fois cette année pour une décompensation. Il est essoufflé au moindre effort, dort mal et dit se sentir « au bout du rouleau ». Son cardiologue a optimisé son traitement. Au repos, sa saturation est de 95 % à l'air ambiant. Sa fille vous demande si son père pourrait recevoir des soins palliatifs, même s'il n'a pas de cancer.",
+      "questions": [
+        {
+          "id": "Q-090-001",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-090-01"
+          ],
+          "enonce": "Quelle est la réponse la plus appropriée à la question de sa fille ? Choisissez-en UNE.",
+          "choix": [
+            "Intégrer dès maintenant une approche palliative à ses soins cardiaques",
+            "Attendre que les traitements cardiaques ne soient plus efficaces",
+            "Réserver l'approche palliative aux derniers jours de sa vie",
+            "Cesser ses traitements cardiaques avant de commencer les soins palliatifs",
+            "Attendre que son pronostic soit estimé à moins de six mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Choisir avec soin (Société canadienne des médecins de soins palliatifs) recommande de ne pas retarder les soins palliatifs chez un patient atteint d'une maladie grave qui a une détresse physique, psychologique, sociale ou spirituelle, parce qu'il poursuit un traitement de sa maladie. Les patients symptomatiques peuvent en bénéficier quel que soit leur diagnostic, leur pronostic ou leur traitement, et intégrer les soins palliatifs aux traitements de la maladie améliore le contrôle de la douleur et des symptômes, la qualité de vie et la satisfaction des familles. Le modèle de l'Association canadienne de soins palliatifs (ACSP) les destine aux personnes atteintes de toute maladie, quel que soit le pronostic : ils peuvent compléter le traitement de la maladie.",
+          "pourquoi_pas": {
+            "1": "Les soins palliatifs s'intègrent au traitement de la maladie ; on n'attend pas son échec.",
+            "2": "Ils conviennent dès qu'il y a une détresse, et pas seulement en fin de vie.",
+            "3": "L'approche palliative peut compléter le traitement de la maladie ; il n'y a pas lieu de le cesser.",
+            "4": "Les patients symptomatiques peuvent en bénéficier quel que soit leur pronostic."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-precoce",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACSP-portee",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-002",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-090-05"
+          ],
+          "enonce": "À quel moment est-il le plus approprié d'aborder avec lui la planification préalable des soins ? Choisissez-en UNE.",
+          "choix": [
+            "Dès maintenant, puis de nouveau à chaque changement de son état",
+            "Lors de sa prochaine hospitalisation pour une décompensation",
+            "Quand il ne sera plus apte à prendre ses décisions lui-même",
+            "Quand son cardiologue jugera que la fin de vie est proche",
+            "Une seule fois, puisque ses volontés devraient rester stables"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Choisir avec soin recommande de ne pas retarder les conversations sur la planification préalable des soins. Ce processus comprend le choix d'un mandataire ou d'un autre décideur et la communication de ses valeurs et de ses volontés pour les soins médicaux. Il convient tôt, de façon répétée et à mesure que la situation change, même chez l'adulte en bonne santé. Le modèle de l'ACSP demande aussi de réévaluer régulièrement le plan de soins et les objectifs de soins tout au long de la maladie.",
+          "pourquoi_pas": {
+            "1": "Attendre une crise retarde la discussion ; elle se fait tôt.",
+            "2": "Une fois inapte, il ne pourra plus exprimer ses volontés ; la planification sert justement à les connaître avant.",
+            "3": "La planification ne dépend pas d'un pronostic de fin de vie ; elle convient même à l'adulte en bonne santé.",
+            "4": "Les volontés peuvent changer : la planification se reprend à mesure que la situation change."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-planification",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACSP-aidants",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-003",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-090-05"
+          ],
+          "enonce": "Pour cette planification, quelles sont les deux questions les plus utiles à lui poser ? Choisissez-en DEUX.",
+          "choix": [
+            "Ce qu'il souhaiterait si une intubation devenait nécessaire",
+            "Qui il souhaite désigner pour décider à sa place au besoin",
+            "S'il souhaite obtenir un deuxième avis en cardiologie",
+            "S'il conduit encore sa voiture malgré son essoufflement",
+            "Ce qu'il sait des effets indésirables de ses diurétiques",
+            "S'il a les moyens de payer ses médicaments chaque mois"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "La planification préalable des soins comprend le choix d'un mandataire, qui décidera à sa place s'il devient inapte, et la communication de ses valeurs et de ses volontés pour ses soins (Choisir avec soin). Selon le modèle de l'ACSP, la personne a le droit de désigner un mandataire et de participer à la planification préalable de ses soins : ses volontés, discutées et consignées, guideront ce mandataire s'il devient inapte. Le CMFC cite parmi ces volontés l'intubation, le traitement d'une infection et le décès à domicile.",
+          "pourquoi_pas": {
+            "2": "Un deuxième avis peut être utile, mais il ne précise ni ses volontés ni son mandataire.",
+            "3": "La conduite automobile est à aborder, mais elle ne précise pas ses volontés de soins.",
+            "4": "Ce qu'il sait de ses diurétiques ne précise ni ses volontés ni son mandataire.",
+            "5": "Les questions financières comptent, mais elles ne précisent pas ses volontés de soins."
+          },
+          "nuance_qc": "Au Québec, on discute aussi des niveaux de soins. L'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue de son état, les options de soins appropriées et leurs conséquences. Ils s'articulent avec les directives médicales anticipées (DMA) prévues par la Loi concernant les soins de fin de vie, et ils ne remplacent pas le consentement éclairé aux soins proposés.",
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-planification",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACSP-decision",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-NIV-definition",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-NIV-dma",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-090-01"
+          ],
+          "enonce": "Sa fille demande de l'oxygène à domicile pour soulager son essoufflement. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Ne pas prescrire d'oxygène, puisqu'il n'est pas hypoxémique",
+            "Prescrire de l'oxygène à 2 L/min la nuit seulement",
+            "Prescrire de l'oxygène au besoin lors de ses efforts",
+            "Prescrire de l'oxygène en continu à 2 L/min",
+            "Faire un essai d'oxygène à domicile pendant deux semaines"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Choisir avec soin recommande de ne pas utiliser l'oxygène pour traiter une dyspnée sans hypoxémie : l'oxygène d'appoint n'aide pas les patients essoufflés qui ne sont pas hypoxémiques, et un débit d'air s'est montré aussi efficace que l'oxygène dans ce contexte. Sa saturation est de 95 % à l'air ambiant.",
+          "pourquoi_pas": {
+            "1": "L'oxygène d'appoint n'aide pas un patient essoufflé qui n'est pas hypoxémique ; un débit d'air s'est montré aussi efficace.",
+            "2": "L'oxygène d'appoint n'aide pas un patient essoufflé qui n'est pas hypoxémique ; un débit d'air s'est montré aussi efficace.",
+            "3": "L'oxygène d'appoint n'aide pas un patient essoufflé qui n'est pas hypoxémique ; un débit d'air s'est montré aussi efficace.",
+            "4": "L'oxygène d'appoint n'aide pas un patient essoufflé qui n'est pas hypoxémique ; un débit d'air s'est montré aussi efficace."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-oxygene",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-090-02",
+      "milieu": "bureau",
+      "vignette": "Mme Fortin, 67 ans, a un cancer du pancréas avec des métastases hépatiques. Elle consulte avec son mari pour sa douleur abdominale. Depuis une semaine, elle prend de la morphine à libération immédiate, 10 mg aux 4 heures de façon régulière, et 5 mg au besoin pour la douleur de percée. Depuis quelques jours, elle prend plus de doses au besoin et cote sa douleur à 7 sur 10. Elle a des nausées depuis le début de la morphine. Pour prévenir la constipation, elle prend seulement du docusate. Sa fonction rénale est normale.",
+      "questions": [
+        {
+          "id": "Q-090-005",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-090-04"
+          ],
+          "enonce": "Avant d'ajuster son traitement, quels sont les deux renseignements les plus utiles à obtenir ? Choisissez-en DEUX.",
+          "choix": [
+            "Le nombre de doses au besoin prises dans les dernières 24 heures",
+            "Les effets indésirables de la morphine, comme la somnolence",
+            "Un dosage sanguin de la morphine pour vérifier son absorption",
+            "Le résultat de sa dernière tomodensitométrie de l'abdomen",
+            "Le taux de son marqueur tumoral CA 19-9 le plus récent",
+            "La date de son prochain rendez-vous en oncologie médicale"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Avant d'ajuster la dose, la ligne directrice albertaine demande d'évaluer le soulagement de la douleur, les effets indésirables des opioïdes et la quantité d'opioïdes prise au cours des 24 dernières heures, y compris les doses pour la douleur de percée. La douleur est réévaluée régulièrement, chaque jour si possible quand elle est instable, et l'autoévaluation de la patiente en est un élément clé. On tient compte aussi des aspects psychologiques, sociaux et spirituels de sa douleur.",
+          "pourquoi_pas": {
+            "2": "Un dosage sanguin de la morphine ne guide pas l'ajustement ; on se fie à la douleur, aux effets indésirables et aux doses prises.",
+            "3": "Une nouvelle imagerie ne guide pas l'ajustement de la dose d'opioïde.",
+            "4": "Le marqueur tumoral ne guide pas l'ajustement de la dose d'opioïde.",
+            "5": "Le rendez-vous en oncologie ne dispense pas d'ajuster sa douleur maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-titration",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-evaluation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-090-04"
+          ],
+          "enonce": "Elle a pris six doses au besoin hier, et autant les deux jours précédents. Que suggère cette consommation ? Choisissez-en UNE.",
+          "choix": [
+            "Sa dose régulière ne suffit plus à soulager sa douleur de fond",
+            "Un début de dépendance aux opioïdes qu'il faut encadrer",
+            "Une tolérance aux doses au besoin, qu'il vaut mieux cesser",
+            "Une douleur neuropathique qui ne répond plus aux opioïdes",
+            "Un mauvais usage des doses au besoin par son entourage"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice albertaine, si plus de quatre doses pour la douleur de percée sont utilisées chaque jour de façon constante, il faut réévaluer le traitement de la douleur de fond. Une douleur continue se traite par des analgésiques réguliers, avec une dose pour la douleur de percée d'environ 10 % de la dose quotidienne totale, qu'on peut donner aussi souvent qu'à toutes les heures au besoin.",
+          "pourquoi_pas": {
+            "1": "Plus de quatre doses au besoin par jour orientent d'abord vers une dose de fond insuffisante.",
+            "2": "La dose pour la douleur de percée doit rester prescrite ; on réévalue plutôt la dose régulière.",
+            "3": "Le tableau n'oriente pas vers une douleur neuropathique ; il oriente vers une dose de fond insuffisante.",
+            "4": "Rien ne suggère un mauvais usage ; plus de quatre doses par jour imposent de réévaluer la dose de fond."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-percees",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-principes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-090-04"
+          ],
+          "enonce": "Quelle est la conduite la plus appropriée pour sa douleur ? Choisissez-en UNE.",
+          "choix": [
+            "Augmenter la dose régulière en tenant compte des doses au besoin",
+            "Remplacer la morphine par un timbre de fentanyl dès aujourd'hui",
+            "Ajouter de la codéine aux 4 heures à sa morphine régulière",
+            "Limiter les doses au besoin à quatre par jour pour l'instant",
+            "Passer à une morphine à longue action, à la même dose quotidienne totale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Avant d'augmenter la dose, on évalue la douleur, les effets indésirables et les opioïdes pris dans les 24 dernières heures, doses au besoin comprises ; les formes à libération immédiate permettent un soulagement et un ajustement plus rapides. Les formes à libération prolongée agissent plus lentement : elles sont plus difficiles à ajuster en situation aiguë et sont réservées aux cas où la douleur de fond est stable. La morphine, l'hydromorphone et l'oxycodone par la bouche sont les options de première intention pour une douleur modérée à intense.",
+          "pourquoi_pas": {
+            "1": "Le timbre de fentanyl est une option pour une douleur intense mais stable ; la sienne n'est pas maîtrisée.",
+            "2": "La codéine a une utilité limitée : elle doit être transformée en morphine par le CYP2D6 pour soulager.",
+            "3": "Limiter les doses au besoin laisse la douleur sans soulagement ; c'est la dose de fond qu'on réévalue.",
+            "4": "La forme à longue action est difficile à ajuster en situation aiguë ; on la réserve à une douleur de fond stable."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-titration",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-opioides",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-AHS-percees",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-008",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-090-04"
+          ],
+          "enonce": "Quelle est la prévention la plus appropriée de la constipation ? Choisissez-en UNE.",
+          "choix": [
+            "Ajouter un laxatif stimulant, comme le séné, au coucher",
+            "Doubler la dose de docusate qu'elle prend déjà",
+            "Ajouter des fibres de psyllium à son alimentation",
+            "Attendre qu'une tolérance à cet effet s'installe",
+            "Réduire la morphine de moitié pour limiter cet effet"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La constipation est un effet indésirable persistant des opioïdes : la tolérance s'y installe peu ou pas avec le temps. Choisir avec soin recommande de ne pas utiliser un émollient fécal seul pour la prévenir : le docusate n'est pas plus efficace qu'un placebo. Les laxatifs stimulants, comme le séné, et les laxatifs osmotiques, comme le polyéthylèneglycol 3350, sont proposés en prévention ; les fibres médicinales comme le psyllium peuvent au contraire aggraver la constipation. La ligne directrice albertaine demande de prescrire un laxatif à la grande majorité des patients qui prennent un opioïde.",
+          "pourquoi_pas": {
+            "1": "Le docusate n'est pas plus efficace qu'un placebo pour prévenir la constipation due aux opioïdes.",
+            "2": "Le psyllium peut aggraver la constipation chez une patiente sous opioïdes.",
+            "3": "La tolérance à la constipation s'installe peu ou pas avec le temps.",
+            "4": "Réduire la morphine laisserait sa douleur sans soulagement ; on prévient plutôt la constipation par un laxatif."
+          },
+          "perle": "Doses de séné citées par la ligne directrice albertaine : 2 comprimés au coucher au départ, jusqu'à 8 comprimés (34,4 mg) par jour.",
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-constipation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-constipation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-principes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-090-04"
+          ],
+          "enonce": "Son mari demande si les nausées vont durer. Quelle est la réponse la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Elles diminuent en général après 5 à 10 jours de morphine",
+            "Elles dureront tant que la morphine sera poursuivie",
+            "Elles révèlent une allergie qui impose de cesser la morphine",
+            "Elles imposent de remplacer la morphine par le fentanyl",
+            "Elles sont le signe d'une dose de morphine trop élevée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Beaucoup de patients qui commencent un opioïde ont des nausées ou des vomissements ; chez la plupart, la tolérance survient en 5 à 10 jours. Le patient qui commence un opioïde pour une douleur modérée à intense devrait avoir accès à un antiémétique préventif, à prendre au besoin. Elle a commencé la morphine il y a une semaine : on lui offre un antiémétique au besoin en attendant cette tolérance.",
+          "pourquoi_pas": {
+            "1": "Une tolérance aux nausées survient chez la plupart des patients en 5 à 10 jours.",
+            "2": "Les nausées du début sont un effet indésirable attendu, et non une allergie.",
+            "3": "Les nausées du début s'atténuent en général ; elles n'imposent pas de changer d'opioïde.",
+            "4": "Beaucoup de patients qui commencent un opioïde ont des nausées, même à dose adaptée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-nausees",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-090-03",
+      "milieu": "domicile",
+      "vignette": "Vous faites une visite à domicile chez M. Lachance, 72 ans, atteint d'un cancer de la prostate avec des métastases osseuses. Pour des douleurs osseuses, sa dose d'hydromorphone a été augmentée deux fois cette semaine. Sa femme raconte qu'il fait des rêves très vifs, qu'il a des secousses brèves des bras et qu'il voit des ombres bouger en bordure de son champ de vision. Il boit peu depuis quelques jours. Il est orienté, mais somnolent. Sa créatinine, mesurée hier, a augmenté depuis le mois dernier.",
+      "questions": [
+        {
+          "id": "Q-090-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-090-04"
+          ],
+          "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Une neurotoxicité de l'hydromorphone",
+            "Une démence à corps de Lewy débutante",
+            "Des crises d'épilepsie partielles",
+            "Un épisode psychotique aigu",
+            "Un sevrage aux opioïdes"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les effets neurotoxiques des opioïdes comprennent le délirium, les hallucinations, les rêves très vifs, les myoclonies, la sédation et l'hyperalgésie. La déshydratation et l'insuffisance rénale augmentent le risque de toxicité des opioïdes. Les signes précoces de toxicité sont une agitation subtile, des rêves très vifs, des pseudo-hallucinations, en général en périphérie du champ visuel, et des myoclonies. Il en a plusieurs, après deux hausses de dose, alors qu'il boit peu et que sa créatinine a augmenté.",
+          "pourquoi_pas": {
+            "1": "Le tableau est apparu avec les hausses de dose et la déshydratation ; il évoque d'abord une toxicité des opioïdes.",
+            "2": "Les secousses brèves sont des myoclonies, un signe précoce de toxicité des opioïdes.",
+            "3": "Les ombres en périphérie du champ visuel sont des pseudo-hallucinations typiques de la toxicité des opioïdes.",
+            "4": "Sa dose vient d'être augmentée, et non diminuée ; le tableau évoque une toxicité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-neurotoxicite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-rein",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-011",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-090-04"
+          ],
+          "enonce": "Quelles sont les deux mesures les plus appropriées ? Choisissez-en DEUX.",
+          "choix": [
+            "Réduire la dose d'hydromorphone ou changer d'opioïde",
+            "Augmenter son apport en liquides",
+            "Ajouter une benzodiazépine pour les myoclonies",
+            "Augmenter l'hydromorphone pour mieux le soulager",
+            "Passer à la morphine à longue action",
+            "Ajouter un anticonvulsivant pour les secousses"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Devant des effets neurotoxiques, on envisage de réduire la dose de l'opioïde, d'essayer une rotation vers un autre opioïde, d'augmenter l'hydratation ou d'ajouter des analgésiques non opioïdes pour permettre une dose d'opioïde plus faible. Pour les myoclonies, il n'existe pas d'autre recommandation que la réduction de la dose ou la rotation de l'opioïde. Quand la fonction rénale est réduite, on envisage de réduire la dose ou d'allonger l'intervalle, on évite les formes à longue action, et l'avis d'une équipe spécialisée en soins palliatifs est recommandé pour le choix, la dose et la voie de l'opioïde.",
+          "pourquoi_pas": {
+            "2": "Il n'existe pas de recommandation pour traiter les myoclonies autrement que par la réduction de la dose ou la rotation de l'opioïde.",
+            "3": "Hausser la dose aggraverait la toxicité.",
+            "4": "Les formes à longue action sont à éviter quand la fonction rénale est réduite, et la morphine s'élimine alors moins bien.",
+            "5": "Il n'existe pas de recommandation pour traiter les myoclonies autrement que par la réduction de la dose ou la rotation de l'opioïde."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-neurotoxicite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-rein",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-012",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-090-04"
+          ],
+          "enonce": "Trois jours plus tard, malgré ces mesures, sa somnolence persiste. Quelles sont les deux causes à rechercher en premier ? Choisissez-en DEUX.",
+          "choix": [
+            "Une infection",
+            "Une hypercalcémie",
+            "Une carence en vitamine B12",
+            "Une hypothyroïdie",
+            "Une maladie d'Alzheimer",
+            "Une dépression"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Si la sédation persiste au moins 2 à 3 jours, la ligne directrice albertaine demande de rechercher d'autres causes : une atteinte du système nerveux central, une déshydratation, une infection ou une hypercalcémie. Devant un délirium, on recherche aussi une infection, un trouble électrolytique et une progression de la maladie. Chez lui, les métastases osseuses rendent l'hypercalcémie plausible.",
+          "pourquoi_pas": {
+            "2": "Ce n'est pas une des causes de sédation persistante que la ligne directrice demande de rechercher : elle cite l'atteinte du système nerveux central, la déshydratation, l'infection et l'hypercalcémie.",
+            "3": "Ce n'est pas une des causes de sédation persistante que la ligne directrice demande de rechercher : elle cite l'atteinte du système nerveux central, la déshydratation, l'infection et l'hypercalcémie.",
+            "4": "Ce n'est pas une des causes de sédation persistante que la ligne directrice demande de rechercher : elle cite l'atteinte du système nerveux central, la déshydratation, l'infection et l'hypercalcémie.",
+            "5": "Ce n'est pas une des causes de sédation persistante que la ligne directrice demande de rechercher : elle cite l'atteinte du système nerveux central, la déshydratation, l'infection et l'hypercalcémie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-neurotoxicite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-090-04",
+      "milieu": "bureau",
+      "vignette": "Mme Bergeron, 58 ans, a un cancer du sein avec des métastases osseuses et hépatiques. Elle reçoit une chimiothérapie palliative, et sa douleur est bien soulagée. Elle vit seule avec sa fille de 15 ans ; le père de l'adolescente ne fait pas partie de leur vie. Elle a dû cesser de travailler il y a trois mois. Elle consulte pour son suivi, semble fatiguée et dit d'emblée : « Je ne sais plus par où commencer. »",
+      "questions": [
+        {
+          "id": "Q-090-013",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-090-03a"
+          ],
+          "enonce": "En plus de ses symptômes physiques, quelles sont les trois dimensions les plus importantes à explorer aujourd'hui ? Choisissez-en TROIS.",
+          "choix": [
+            "Ses émotions et ses craintes",
+            "Sa situation sociale et financière, dont l'avenir de sa fille",
+            "Ses besoins spirituels et ce qui donne un sens à sa vie",
+            "Son dernier dépistage du cancer du col de l'utérus",
+            "Son bilan lipidique de l'an dernier",
+            "Son dépistage du cancer colorectal",
+            "Sa densité minérale osseuse",
+            "Son dernier examen de la vue",
+            "Son dépistage du diabète de type 2"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le modèle de l'ACSP demande de traiter les questions physiques, psychologiques, sociales, spirituelles et pratiques, ainsi que les attentes, les besoins, les espoirs et les craintes qui s'y rattachent. Ces questions se répartissent en huit domaines d'égale importance ; si l'une d'elles est oubliée, elles peuvent s'aggraver les unes les autres et causer de la détresse. Le CMFC cite les questions sociales comme la tutelle, le testament et les finances : chez elle, l'avenir de sa fille est au premier plan.",
+          "pourquoi_pas": {
+            "3": "Ce dépistage n'est pas la priorité dans sa situation ; on explore d'abord les questions psychologiques, sociales et spirituelles.",
+            "4": "Ce dépistage n'est pas la priorité dans sa situation ; on explore d'abord les questions psychologiques, sociales et spirituelles.",
+            "5": "Ce dépistage n'est pas la priorité dans sa situation ; on explore d'abord les questions psychologiques, sociales et spirituelles.",
+            "6": "Ce dépistage n'est pas la priorité dans sa situation ; on explore d'abord les questions psychologiques, sociales et spirituelles.",
+            "7": "Ce dépistage n'est pas la priorité dans sa situation ; on explore d'abord les questions psychologiques, sociales et spirituelles.",
+            "8": "Ce dépistage n'est pas la priorité dans sa situation ; on explore d'abord les questions psychologiques, sociales et spirituelles."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ACSP-domaines",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-evaluation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-014",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-090-03b"
+          ],
+          "enonce": "Pour connaître ses priorités, quelle question est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Qu'est-ce qui vous préoccupe le plus en ce moment ?",
+            "Voulez-vous savoir combien de temps il vous reste ?",
+            "Prenez-vous vos médicaments comme on vous l'a prescrit ?",
+            "Votre douleur est-elle plus forte le matin ou le soir ?",
+            "Avez-vous pensé à une maison de soins palliatifs ?"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le modèle de l'ACSP place la personne au centre de ses soins : elle a le droit de déterminer ses objectifs de soins et d'établir ses priorités pour les soins présents et futurs. Chaque question qu'elle soulève s'accompagne d'attentes, de besoins, d'espoirs et de craintes. Une question ouverte sur ce qui la préoccupe le plus lui permet de nommer elle-même ce qui compte pour elle, ce que le CMFC demande de rechercher.",
+          "pourquoi_pas": {
+            "1": "Le pronostic peut être abordé selon ce qu'elle souhaite savoir, mais cette question fermée ne fait pas ressortir ses priorités.",
+            "2": "Cette question fermée porte sur l'observance, et non sur ce qui compte pour elle.",
+            "3": "Sa douleur est bien soulagée ; cette question fermée ne fait pas ressortir ses priorités.",
+            "4": "Cette question oriente vers un lieu de soins avant de connaître ses priorités."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ACSP-decision",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACSP-domaines",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-090-02"
+          ],
+          "enonce": "Elle s'inquiète surtout de l'avenir de sa fille et de ses finances. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "L'orienter vers une travailleuse sociale de l'équipe de soins",
+            "Lui conseiller d'attendre la fin de la chimiothérapie",
+            "Lui prescrire un anxiolytique pour apaiser ses inquiétudes",
+            "Lui suggérer d'en parler plutôt à son oncologue",
+            "Lui recommander de confier ces questions à sa fille"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le modèle de l'ACSP, les soins palliatifs sont donnés le plus efficacement par une équipe interprofessionnelle ; les professionnels forment avec la famille et les proches un cercle de soins autour de la personne. L'équipe peut comprendre notamment des intervenants en soins spirituels, des diététistes, des infirmières, des pharmaciens, des médecins, des psychologues et des travailleurs sociaux. Le CMFC demande d'offrir l'expertise des autres disciplines et l'accès aux ressources du milieu selon les besoins de la patiente.",
+          "pourquoi_pas": {
+            "1": "Ses inquiétudes causent une détresse maintenant ; Choisir avec soin recommande de ne pas retarder les soins palliatifs parce qu'un traitement se poursuit.",
+            "2": "Un anxiolytique ne règle ni l'avenir de sa fille ni ses finances.",
+            "3": "Ces questions relèvent de l'équipe interprofessionnelle, dont le travail social.",
+            "4": "Sa fille a 15 ans ; c'est à l'équipe de soutenir la mère dans ces démarches."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ACSP-equipe",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-PAL-precoce",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-090-05",
+      "milieu": "hopital",
+      "vignette": "Mme Leblanc, 84 ans, est hospitalisée pour un cancer du poumon avancé. Elle a perdu 12 kg en quatre mois, mange très peu et passe la plupart de la journée au lit. Elle est apte à prendre ses décisions. Ses médicaments comprennent l'atorvastatine, le ramipril, le gliclazide, la morphine à libération immédiate et le séné. Sa tension artérielle est de 102/60. Son dossier contient un formulaire d'objectifs de soins rempli il y a deux ans, avant son diagnostic, qui prévoit tous les traitements possibles. Sa famille demande qu'on lui installe une sonde d'alimentation.",
+      "questions": [
+        {
+          "id": "Q-090-016",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-090-05",
+            "KE-090-03b"
+          ],
+          "enonce": "Avant de répondre à la demande de sonde, quels sont les deux points les plus importants à préciser avec la patiente et sa famille ? Choisissez-en DEUX.",
+          "choix": [
+            "Leur compréhension du pronostic de sa maladie",
+            "Les objectifs de soins que la patiente se donne",
+            "Le type de sonde qu'elle tolérerait le mieux",
+            "Le nombre de calories qu'il lui faudrait par jour",
+            "La date à laquelle la sonde pourrait être installée",
+            "Le service qui installerait la sonde à l'hôpital"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Choisir avec soin recommande de ne pas offrir en fin de vie des interventions lourdes qui ne concordent pas avec les objectifs de soins du patient. On rencontre le patient et sa famille pour s'assurer qu'ils sont informés du pronostic, puis on considère les objectifs de soins et la concordance de l'intervention avec ceux-ci. L'alimentation par sonde et l'hydratation intraveineuse peuvent ne pas soulager d'autres symptômes, comme la bouche sèche ou la faim, et exposer à une surcharge liquidienne et à de l'inconfort ; en maladie avancée avec cachexie, il est peu probable qu'elles améliorent la qualité de vie. Le modèle de l'ACSP rappelle que la personne apte est la gardienne de ses propres soins.",
+          "pourquoi_pas": {
+            "2": "Les détails de la sonde viennent après ; il faut d'abord savoir si l'intervention concorde avec ses objectifs de soins.",
+            "3": "Les détails de la sonde viennent après ; il faut d'abord savoir si l'intervention concorde avec ses objectifs de soins.",
+            "4": "Les détails de la sonde viennent après ; il faut d'abord savoir si l'intervention concorde avec ses objectifs de soins.",
+            "5": "Les détails de la sonde viennent après ; il faut d'abord savoir si l'intervention concorde avec ses objectifs de soins."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-interventions",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACSP-decision",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-017",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-090-01"
+          ],
+          "enonce": "Quelle est la conduite la plus appropriée pour ses médicaments ? Choisissez-en UNE.",
+          "choix": [
+            "Réévaluer la statine, le ramipril et le gliclazide, et garder le séné",
+            "Garder ses médicaments, puisqu'elle les tolère bien depuis des années",
+            "Cesser le séné, puisqu'elle mange très peu depuis quelques semaines",
+            "Augmenter le gliclazide pour garder une glycémie dans les cibles",
+            "Cesser la morphine et le séné pour alléger sa liste de médicaments"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Choisir avec soin recommande de ne pas utiliser un médicament de réduction du risque à long terme si l'espérance de vie est plus courte que le délai avant son bienfait. On réévalue les statines, les antihypertenseurs et les hypoglycémiants oraux ; un contrôle serré de la tension et de la glycémie augmente le risque d'hypotension et d'hypoglycémie, ce qui peut nuire à la qualité de vie. On ne cesse pas les médicaments qui préviennent un effet indésirable, comme les laxatifs avec les opioïdes, car ils évitent de l'inconfort.",
+          "pourquoi_pas": {
+            "1": "La tolérance ne suffit pas : le bienfait à long terme de ces médicaments est peu probable dans sa situation, et sa tension est basse.",
+            "2": "La constipation due aux opioïdes persiste même si elle mange peu ; on garde le laxatif.",
+            "3": "Un contrôle serré de la glycémie augmente le risque d'hypoglycémie et peut nuire à sa qualité de vie.",
+            "4": "La morphine la soulage, et le séné prévient la constipation : on garde ces médicaments de confort."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-medicaments",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-constipation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-018",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-090-01",
+            "KE-090-05"
+          ],
+          "enonce": "Elle souhaite rentrer chez elle, et son état décline. Avant son congé, quelle mesure est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Planifier avec sa famille la voie sous-cutanée pour ses médicaments",
+            "Lui remettre une trousse standard de fin de vie, sans autre suivi prévu",
+            "Attendre qu'elle ne puisse plus avaler pour en discuter avec sa famille",
+            "Prévoir l'installation d'une voie intraveineuse à domicile",
+            "Lui prescrire ses médicaments en suppositoires dès maintenant"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez la personne dont l'état fonctionnel décline, prévoir la perte de la voie orale et la voie qui la remplacera évite un événement traumatisant et chaotique pour ceux qui la soignent à domicile. Choisir avec soin suggère d'en discuter tôt, d'enseigner l'administration sous-cutanée et de la prescrire à l'avance. Il recommande aussi de ne pas remettre d'office des médicaments de fin de vie à la place d'une réévaluation des besoins de chaque patient au fil de la maladie.",
+          "pourquoi_pas": {
+            "1": "Une trousse standard ne remplace pas la réévaluation régulière de ses besoins.",
+            "2": "Attendre la perte de la voie orale expose sa famille à une situation chaotique à domicile.",
+            "3": "Choisir avec soin propose plutôt de planifier l'administration sous-cutanée, avec un enseignement à la famille.",
+            "4": "Elle peut encore avaler ; on planifie plutôt avec sa famille la voie de remplacement, sous-cutanée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-trousse",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-019",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-090-05"
+          ],
+          "enonce": "Quelle est la conduite la plus appropriée à l'égard du formulaire d'objectifs de soins rempli il y a deux ans ? Choisissez-en UNE.",
+          "choix": [
+            "Revoir avec elle ses objectifs de soins, puisque son état a changé",
+            "L'appliquer tel quel, puisqu'elle l'a rempli quand elle était apte",
+            "Demander à sa famille de confirmer les choix inscrits au formulaire",
+            "Le revoir à la date de révision annuelle prévue au dossier",
+            "Le revoir seulement si elle devient inapte durant son séjour"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le modèle de l'ACSP, le plan de soins, les objectifs de soins et le lieu de soins sont réévalués régulièrement tout au long de la maladie, selon une approche centrée sur la personne. Choisir avec soin rappelle que la planification préalable des soins se fait tôt, de façon répétée et à mesure que la situation change. Son formulaire précède son diagnostic : son état a changé, et elle est apte à exprimer ses volontés actuelles.",
+          "pourquoi_pas": {
+            "1": "Ses volontés peuvent avoir changé depuis son diagnostic ; on les réévalue avec elle.",
+            "2": "Elle est apte : c'est avec elle qu'on revoit ses objectifs de soins.",
+            "3": "Un changement de l'état de santé justifie de revoir les objectifs sans attendre la date prévue.",
+            "4": "Elle est apte maintenant ; on revoit ses objectifs avec elle pendant qu'elle peut les exprimer."
+          },
+          "nuance_qc": "Au Québec, l'INESSS précise qu'un niveau de soins doit être révisé à tout changement de l'état de santé, à la demande de la personne ou de son représentant, même pendant un épisode de soins, ou périodiquement, par exemple chaque année, quand l'état est stable.",
+          "sources": [
+            {
+              "extrait": "SRC-ACSP-aidants",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-PAL-planification",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-ACSP-decision",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-NIV-revision",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-090-06",
+      "milieu": "bureau",
+      "vignette": "M. Morin, 81 ans, a une insuffisance rénale terminale. Après plusieurs discussions avec son néphrologue, il a refusé la dialyse. Il consulte avec sa femme, 79 ans, qui s'occupe seule de lui. Une arthrose de la hanche le réveille la nuit malgré l'acétaminophène régulier ; il cote sa douleur à 6 sur 10. Il n'a jamais pris d'opioïde. Il souhaite mourir chez lui. Sa femme, les yeux cernés, dit qu'elle ne dort plus et qu'elle a peur de ne pas y arriver.",
+      "questions": [
+        {
+          "id": "Q-090-020",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-090-04",
+            "KE-090-01"
+          ],
+          "enonce": "Vous envisagez d'ajouter un opioïde. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Obtenir l'avis des soins palliatifs sur l'opioïde, la dose et la voie",
+            "Prescrire de la codéine aux 4 heures, un opioïde plus faible",
+            "Commencer la morphine à longue action une fois par jour, au coucher",
+            "Installer un timbre de fentanyl à la plus faible dose",
+            "Ajouter de l'ibuprofène régulier, à pleine dose, aux 8 heures"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La déshydratation et l'insuffisance rénale augmentent le risque de toxicité des opioïdes : l'élimination rénale de la codéine, de la morphine, de l'oxycodone et de leurs métabolites est alors réduite. La ligne directrice albertaine recommande de demander l'avis d'une équipe spécialisée en soins palliatifs pour le choix, la dose et la voie de l'opioïde quand la fonction rénale est réduite. On envisage une dose réduite ou un intervalle allongé, et on évite les formes à longue action ; le fentanyl ne doit pas être commencé chez un patient qui n'a jamais pris d'opioïde, et les AINS demandent de la prudence à cause de leur toxicité rénale, digestive et cardiaque. Les principes des soins palliatifs valent pour l'insuffisance rénale terminale comme pour le cancer.",
+          "pourquoi_pas": {
+            "1": "L'élimination de la codéine est réduite en insuffisance rénale, et son effet dépend de sa transformation en morphine.",
+            "2": "Les formes à longue action sont à éviter quand la fonction rénale est réduite.",
+            "3": "Le fentanyl ne doit pas être commencé chez un patient qui n'a jamais pris d'opioïde.",
+            "4": "Les AINS demandent de la prudence à cause de leur toxicité rénale, digestive et cardiaque."
+          },
+          "perle": "Quand la fonction d'un organe est réduite, l'intervalle peut être allongé, par exemple aux 6 heures pour la dose régulière et aux 2 heures pour la dose au besoin.",
+          "sources": [
+            {
+              "extrait": "SRC-AHS-rein",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AHS-titration",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-AHS-opioides",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-ACSP-portee",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-021",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-090-05"
+          ],
+          "enonce": "Il souhaite mourir chez lui. Quelles sont les deux démarches les plus utiles ? Choisissez-en DEUX.",
+          "choix": [
+            "Préciser avec eux l'aide dont ils disposent à domicile",
+            "Lui demander ce qu'il souhaite si son état se détériore",
+            "Lui conseiller de reprendre la dialyse pour rester chez lui",
+            "Prévoir d'emblée son admission en soins de longue durée",
+            "Reporter la discussion à sa prochaine hospitalisation",
+            "Laisser sa femme décider seule du lieu de son décès"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le modèle de l'ACSP, la personne et, à sa demande, sa famille sont aidées à choisir un lieu de soins approprié ; le plan de soins, les objectifs et le lieu de soins sont réévalués régulièrement. La personne apte détermine ses objectifs de soins et participe à la planification préalable de ses soins ; ses volontés consignées guideront son mandataire s'il devient inapte. Le CMFC cite le décès à domicile parmi les volontés à préciser régulièrement.",
+          "pourquoi_pas": {
+            "2": "Il a refusé la dialyse après plusieurs discussions ; on respecte sa décision.",
+            "3": "Il souhaite rester chez lui ; on l'aide d'abord à préciser ce choix et l'aide disponible.",
+            "4": "Choisir avec soin recommande de ne pas retarder ces conversations.",
+            "5": "Il est apte : c'est lui qui détermine ses objectifs, avec sa famille s'il le souhaite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ACSP-aidants",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACSP-decision",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-PAL-planification",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-090-022",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-090-02"
+          ],
+          "enonce": "Pour soutenir sa femme, quelles sont les deux mesures les plus appropriées ? Choisissez-en DEUX.",
+          "choix": [
+            "Lui offrir du répit grâce aux ressources du milieu",
+            "Prévoir pour elle un soutien face à la perte et au deuil",
+            "Lui prescrire un somnifère pour l'aider à dormir",
+            "Attendre qu'elle demande elle-même de l'aide",
+            "Limiter ce qu'on lui dit de l'état de son mari",
+            "Lui proposer d'en parler seulement après le décès"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le modèle de l'ACSP demande d'offrir du répit aux proches aidants et des soins liés au deuil, à la perte et au chagrin. Les soins palliatifs s'adressent à la personne et à sa famille, et les professionnels forment avec les proches un cercle de soins. Le CMFC demande d'offrir un soutien personnel, l'expertise des autres disciplines et l'accès aux ressources du milieu.",
+          "pourquoi_pas": {
+            "2": "Le modèle de l'ACSP demande d'offrir du répit aux proches aidants ; un somnifère ne réduit pas sa charge de soins.",
+            "3": "Elle est épuisée et inquiète : on lui offre de l'aide sans attendre.",
+            "4": "Elle fait partie du cercle de soins ; on la tient informée, avec l'accord de son mari.",
+            "5": "La perte et le chagrin se vivent déjà avant le décès ; le soutien commence maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ACSP-aidants",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACSP-equipe",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

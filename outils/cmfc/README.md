@@ -65,10 +65,10 @@ Vérification de cohérence (registre, sources, cas et questions, règles du gui
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 17 déc. 2026 : 62 cas et 218 questions (grossesse 12 cas et 37 questions, démence 7 et 29, dépression 7 et 28,
-personnes âgées 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ;
-45 sources, 287 extraits vérifiés. Répartition encore loin du plan directeur : milieux bureau 52 %, hôpital 15 %, urgence 16 %,
-domicile 18 % (plan 55, 15, 15, 15) ; phases anamnèse 19 %, diagnostic 32 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15). Le lot 2 (diabète, démence,
+État au 17 déc. 2026 : 68 cas et 240 questions (grossesse 12 cas et 37 questions, démence 7 et 29, dépression 7 et 28,
+personnes âgées 6 et 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ;
+49 sources, 311 extraits vérifiés. Répartition par rapport au plan directeur : milieux bureau 53 %, hôpital 15 %, urgence 15 %,
+domicile 18 % (plan 55, 15, 15, 15) ; phases anamnèse 20 %, diagnostic 30 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15). Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -79,7 +79,10 @@ personnes âgées (2021 ; seules les recommandations de 2021 ou marquées « Unc
 déprescription des benzodiazépines (2018) et des statines (2026), Société canadienne de gériatrie (Choisir avec soin, 2025),
 GÉCSSP (vision, 2018) et, comme source provinciale signalée, le cadre « Approche adaptée à la personne âgée en milieu
 hospitalier » (MSSS, 2011, actualité non confirmée) ; guides de déprescription des IPP et des antipsychotiques non lus
-(PMC refuse le téléchargement). Objectifs sans source vérifiée :
+(PMC refuse le téléchargement). Soins palliatifs : Société canadienne des médecins de soins palliatifs (Choisir avec soin,
+mise à jour de décembre 2024), modèle de l'Association canadienne de soins palliatifs (2013) et, comme source provinciale
+signalée, la ligne directrice albertaine sur la douleur cancéreuse (SUPP-012, 2018) ; nuance québécoise des niveaux de soins
+d'après l'INESSS (2016) ; guide de la Colombie-Britannique non lu (refus du site). Objectifs sans source vérifiée :
 dépression (KE-019-12a et 12b, plan de retour au travail : politique de l'AMC refusée au téléchargement), douleur thoracique (syndrome aortique
 aigu, syndrome coronarien, causes digestives et autres : KE-029-01, 03, 04a, 04b), suicide (KE-093-06 dépistage de
 l'acétaminophène et de l'AAS, KE-093-07 patient traumatisé), grossesse (KE-045-09a et 09b, complications pendant le

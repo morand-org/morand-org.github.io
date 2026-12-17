@@ -8,6 +8,7 @@ DOSSIER, SORTIE = sys.argv[1], sys.argv[2]
 DATE = "2026-12-14"
 D2 = "2026-12-15"  # sources de la grossesse
 D3 = "2026-12-16"  # lot 2
+D4 = "2026-12-17"  # lot 2 (personnes âgées, soins palliatifs)
 
 def norm(s):
     s = unicodedata.normalize("NFKC", s)
@@ -1007,7 +1008,106 @@ SOURCES += [
   },
 ]
 
+# --- Lot 2 : soins palliatifs (Choisir avec soin, ACSP ; source provinciale : guide albertain ; nuance québécoise : INESSS) ---
+PA = "palliatifs/"
+SOURCES += [
+  {
+    "id": "SRC-CHOISIR-PALLIATIF-2024",
+    "titre": "Palliative Care: Eight Tests and Treatments to Question",
+    "organisme": "Choisir avec soin (Choosing Wisely Canada) et Société canadienne des médecins de soins palliatifs",
+    "reference": "Recommandations de la Société canadienne des médecins de soins palliatifs, dernière mise à jour en décembre 2024",
+    "annee": 2024, "rang": 2,
+    "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+    "liens": {"en": "https://choosingwiselycanada.org/recommendation/palliative-care/"},
+    "statut": "actuel",
+    "statut_note": "Page indiquant « Last updated: December 2024 », consultée le 17 décembre 2026.",
+    "portee": "Patients atteints d'une maladie grave ou limitant l'espérance de vie, quel que soit le diagnostic.",
+    "langue": "anglais",
+    "verification": {"date": D4, "acces": "Page des recommandations sur le site de Choisir avec soin", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-CHOISIR-PAL-precoce", "Recommandation 1, soins palliatifs précoces", ["Don’t delay palliative care for a patient with serious illness who has physical, psychological, social or spiritual distress because they are pursuing disease-directed treatment.", "Palliative care provides an added layer of support to patients with life-limiting disease and their families. Symptomatic patients can benefit regardless of their diagnosis, prognosis or disease treatment regimen.", "Studies show that integrating palliative care with disease-modifying therapies improves pain and symptom control, as well as patient quality of life and family satisfaction."], ["KE-090-01", "KE-090-02", "KE-090-03a"], PA + "cw-palliatif.txt"),
+      E("SRC-CHOISIR-PAL-planification", "Recommandation 2, planification préalable des soins", ["Don’t delay advance care planning conversations.", "Advance care planning is a process, which includes choosing a surrogate or alternate decision-maker and communicating values or wishes for medical care.", "Advance care planning is appropriate for healthy adults and patients with their family and healthcare providers, early, recurrently, and as circumstances change."], ["KE-090-05"], PA + "cw-palliatif.txt"),
+      E("SRC-CHOISIR-PAL-oxygene", "Recommandation 3, oxygène et dyspnée", ["Don’t use oxygen therapy to treat non-hypoxic dyspnea.", "supplemental oxygen does not benefit patients who are breathless but not hypoxic. Supplemental flow of air has been found equally effective to oxygen in this context."], ["KE-090-01"], PA + "cw-palliatif.txt"),
+      E("SRC-CHOISIR-PAL-constipation", "Recommandation 4, constipation causée par les opioïdes", ["Don’t use stool softeners alone to prevent opioid induced constipation.", "A review of the evidence found that docusate is no more effective than placebo in the prevention or management of constipation and suggests that the drug has very little utility when given alone for opioid-induced constipation."], ["KE-090-04"], PA + "cw-palliatif.txt"),
+      E("SRC-CHOISIR-PAL-interventions", "Recommandation 6, interventions lourdes en fin de vie", ["Do not offer burdensome interventions at end of life that are incongruent with the patient’s goals of care.", "Meet with patient and family to ensure they have adequate information to be aware of the prognosis of the life-limiting illness and then consider their goals of care and whether the intervention is consistent with these.", "These may not address other symptoms such as dry mouth or hunger while carrying risks of consequences such as fluid overload and discomfort. For those with advanced illness and cachexia, these interventions are unlikely to improve quality of life."], ["KE-090-05", "KE-090-03b"], PA + "cw-palliatif.txt"),
+      E("SRC-CHOISIR-PAL-medicaments", "Recommandation 7, médicaments de prévention à long terme", ["Don’t use a medication for long-term risk reduction if life expectancy is shorter than the time to benefit of the medication.", "Consider re-evaluating medications such as statins, antihypertensives, and oral hypoglycemics, which offer the potential of life-prolongation in patients not otherwise facing an intervening life-limiting illness.", "Tight control of blood pressure and blood sugar can increase the risk of hypotension and hypoglycemia which can worsen quality of life. Do not stop prescribing medications targeting side effects (e.g. laxatives with opioids) that may offer improved quality of life by preventing discomfort."], ["KE-090-01"], PA + "cw-palliatif.txt"),
+      E("SRC-CHOISIR-PAL-trousse", "Recommandation 8, médicaments de fin de vie", ["Don’t routinely dispense end-of-life medications in place of reassessment of individual symptom needs through the course of illness.", "For individuals with declining performance status or with a significant possibility of catastrophic, events such as airway compromise or end-of-life bleeding, anticipating the loss of PO route for medication and its replacement route prevents a traumatic and chaotic event for those trying to manage at home.", "In this setting, planning for subcutaneous administration of medications by earlier discussion, teaching and prescribing may be most helpful."], ["KE-090-01", "KE-090-05"], PA + "cw-palliatif.txt"),
+    ],
+  },
+  {
+    "id": "SRC-ACSP-MODELE-2013",
+    "titre": "A Model to Guide Hospice Palliative Care: Based on National Principles and Norms of Practice (édition révisée et condensée)",
+    "organisme": "Association canadienne de soins palliatifs (ACSP)",
+    "reference": "ACSP, Ottawa, 2013, 30 p.",
+    "annee": 2013, "rang": 3,
+    "type": "Modèle national de normes de pratique (organisme national)",
+    "liens": {"en": "https://chpca.ca/wp-content/uploads/2024/07/norms-of-practice-eng-web.pdf"},
+    "statut": "actuel",
+    "statut_note": "Édition de 2013, toujours diffusée par l'ACSP (fichier déposé sur son site en 2024) ; aussi offerte en français.",
+    "portee": "Soins palliatifs pour toute personne atteinte d'une maladie menaçant la vie, et sa famille, quel que soit le diagnostic, le pronostic ou l'âge.",
+    "langue": "anglais",
+    "verification": {"date": D4, "acces": "PDF du modèle sur le site de l'ACSP", "methode": "Citations comparées automatiquement au texte du PDF"},
+    "extraits": [
+      E("SRC-ACSP-portee", "Qu'est-ce que les soins palliatifs ?", ["due to any diagnosis, with any prognosis, regardless of age, and at any time they have unmet expectations and/or needs, and are prepared to accept care.", "Hospice palliative care may complement and enhance disease-modifying therapy or it may become the total focus of care."], ["KE-090-01"], PA + "chpca-norms.txt"),
+      E("SRC-ACSP-domaines", "Buts des soins palliatifs", ["address physical, psychological, social, spiritual and practical issues, and their associated expectations, needs, hopes and fears", "caregivers must be able to identify and respond to all the complex issues individuals and families may face, which can be categorized into eight equally important domains.", "If one or more issues are missed, they can compound one another, leading to distress. Each issue identified by the person and family also comes with expectations, needs, hopes and fears."], ["KE-090-03a", "KE-090-03b"], PA + "chpca-norms.txt"),
+      E("SRC-ACSP-equipe", "Valeurs et principes, équipe et cercle de soins", ["Hospice palliative care is most effectively delivered by an interprofessional team of health care providers who are both knowledgeable and skilled in all aspects of care within their discipline of practice. The professional team comes together with family members, friends and other caregivers to form a circle of care around the person and family.", "Formal caregivers on the team may include, but are not limited to: chaplains, dieticians, nurses, pharmacists, physicians, psychologists, social workers"], ["KE-090-02"], PA + "chpca-norms.txt"),
+      E("SRC-ACSP-aidants", "Principes de planification des soins", ["provide respite for family caregivers", "provide bereavement, loss and grief care.", "The person and, at the person’s request, the family are assisted to select an appropriate setting of care.", "care plan, goals of care and setting are reassessed regularly throughout the illness trajectory, using a person-centred approach."], ["KE-090-02", "KE-090-05"], PA + "chpca-norms.txt"),
+      E("SRC-ACSP-decision", "Principes de prise de décision", ["The person is the custodian of his or her own care.", "has the right to make informed decisions based on available appropriate therapeutic options, determine goals of care and establish priorities for present and future care", "designate a Substitute Decision Maker to make care decisions in the event he/she is unable to do so", "participate in advance care planning, which includes discussions about their wishes, which are documented to guide the Substitute Decision Maker in the event the person becomes incapable."], ["KE-090-05", "KE-090-03b"], PA + "chpca-norms.txt"),
+    ],
+  },
+  {
+    "id": "SRC-AHS-DOULEUR-2018",
+    "titre": "Cancer Pain (Clinical Practice Guideline SUPP-012, version 1)",
+    "organisme": "Alberta Health Services, CancerControl Alberta (équipe provinciale de soins palliatifs)",
+    "reference": "Ligne directrice SUPP-012, en vigueur depuis septembre 2018, 25 p.",
+    "annee": 2018, "rang": 4,
+    "type": "Ligne directrice provinciale",
+    "source_regionale": True,
+    "liens": {"en": "https://www.albertahealthservices.ca/assets/info/hp/cancer/if-hp-cancer-guide-supp012-cancer-pain.pdf"},
+    "statut": "actuel",
+    "statut_note": "Version 1 de septembre 2018, seule version trouvée en ligne le 17 décembre 2026. Retenue faute de ligne directrice canadienne nationale lisible sur la douleur en soins palliatifs (le guide de C.-B. refuse le téléchargement automatique, celui de l'Ontario date de 2010).",
+    "portee": "Douleur liée au cancer chez l'adulte. Les principes d'ajustement des opioïdes et de prévention de leurs effets indésirables servent aussi hors du cancer.",
+    "langue": "anglais",
+    "verification": {"date": D4, "acces": "PDF de la ligne directrice sur le site d'Alberta Health Services", "methode": "Citations comparées automatiquement au texte du PDF"},
+    "extraits": [
+      E("SRC-AHS-evaluation", "Recommandation 1, dépistage et évaluation", ["To fully assess and manage cancer pain, the physical, psychological, social and spiritual aspects of the patient’s pain experience must be considered.", "Throughout treatment, pain assessments should be performed regularly. Daily assessments are recommended for inpatients, and for outpatients with unstable pain (if feasible).", "Functional effects of pain on the patient, including malnutrition screening", "Patient beliefs about the meaning of pain, effectiveness of treatments, consequences of drug therapies, and their personalized goals of care", "Patient self-report of pain is a key part of the assessment."], ["KE-090-04", "KE-090-03a"], PA + "ahs-douleur.txt"),
+      E("SRC-AHS-principes", "Section 2.1, principes de traitement", ["Analgesics should be prescribed regularly for continuous pain.", "Medication for breakthrough pain must also be prescribed.", "Laxatives should be prescribed for the vast majority of patients on opioid analgesics."], ["KE-090-04"], PA + "ahs-douleur.txt"),
+      E("SRC-AHS-percees", "Section 2.4, douleur de percée", ["Breakthrough analgesics should be dosed as approximately 10% of the total daily dose and given as often as every one hour if needed.", "If more than four doses of breakthrough analgesic are used per day on a consistent basis, the patient’s baseline pain management should be reassessed."], ["KE-090-04"], PA + "ahs-douleur.txt"),
+      E("SRC-AHS-opioides", "Section 2.4, choix de l'opioïde", ["For moderate to severe pain, oral morphine, hydromorphone or oxycodone are recommended as first-line options for therapy.", "However, its utility is limited, as it is metabolized by CYP 2D6 into morphine in order to produce analgesia.", "Transdermal fentanyl patches may be a convenient option in patients with severe but stable pain"], ["KE-090-04"], PA + "ahs-douleur.txt"),
+      E("SRC-AHS-titration", "Section 2.4, ajustement des opioïdes", ["Prior to dose titration, an individual assessment of pain control, opioid-induced adverse effects, and current opioid usage (including breakthrough doses) in the previous 24 hours must be made. Immediate release formulations allow for more rapid pain control and dose titration.", "Modified-release formulations have a slower onset and later peak effect; thus, they are harder to titrate in acute situations and best reserved for situations where stable background pain control has been achieved.", "Fentanyl should not be started in opioid-naïve patients"], ["KE-090-04"], PA + "ahs-douleur.txt"),
+      E("SRC-AHS-nausees", "Section 2.4, nausées", ["Many opioid-naïve patients will develop nausea and/or vomiting when started on opioids. Tolerance in most patients usually occurs within 5-10 days. Patients starting an opioid for moderate to severe pain should have access to a prophylactic antiemetic to be taken if needed."], ["KE-090-04"], PA + "ahs-douleur.txt"),
+      E("SRC-AHS-constipation", "Section 2.4, constipation", ["Constipation is a persistent adverse effect of opioids as little or no tolerance develops over time.", "Stimulant laxatives (e.g. senna, typically at an initial dose of 2 tablets at bedtime to a maximum of eight tablets (34.4 mg) per day) and osmotic laxatives (e.g. polyethylene glycol 3350, 17 grams once or twice daily) have been suggested as prophylactic measures", "Conversely, supplemental medicinal fiber (e.g. psyllium) may worsen constipation."], ["KE-090-04"], PA + "ahs-douleur.txt"),
+      E("SRC-AHS-neurotoxicite", "Section 2.4, effets neurotoxiques", ["Neurotoxic adverse effects of opioids include delirium, hallucinations, vivid dreams, myoclonus, sedation and hyperalgesia.", "Reducing opioid doses, trialing an opioid rotation, increasing hydration, and/or using non-opioid analgesics to allow for reduced opioid dosing should be considered.", "Delirium: Other potential causes, including infection, electrolyte disturbances and disease progression, should be investigated if symptoms of delirium arise.", "No recommendations are available to manage myoclonus or hyperalgesia at this time, beyond opioid dose reduction and/or rotation.", "Sedation: If sedation persists for ≥2-3 days, other causes should be assessed (e.g. CNS pathology, dehydration, infection, hypercalcemia)."], ["KE-090-04"], PA + "ahs-douleur.txt"),
+      E("SRC-AHS-rein", "Section 2.5, insuffisance rénale", ["Dehydration and renal impairment increase the potential for opioid toxicity. In this setting, the renal clearance of codeine, morphine and oxycodone and their metabolites is reduced", "Early signs of opioid toxicity include subtle agitation, vivid dreams, pseudo-hallucinations (usually at the periphery of the visual field) and myoclonus.", "Consideration of dose reduction and/or increase in dosage interval", "Dosing intervals may be extended in patients with compromised organ function (e.g. q6h around-theclock and q2h breakthrough dosing). Long-acting formulations should also be avoided in this population", "NSAIDs should be used with caution in cancer patients due to risk of renal, GI and cardiac toxicities", "Specialist palliative care advice should be sought for the appropriate choice, dosage and route of opioid in patients with reduced kidney function."], ["KE-090-04", "KE-090-01"], PA + "ahs-douleur.txt"),
+    ],
+  },
+  {
+    "id": "SRC-INESSS-NIVEAUX-2016",
+    "titre": "Les niveaux de soins : normes et standards de qualité",
+    "organisme": "Institut national d'excellence en santé et en services sociaux (INESSS)",
+    "auteurs": "Rossignol M, Boothroyd L",
+    "reference": "Guide de l'INESSS, Québec, 2016 (ISBN 978-2-550-74886-1)",
+    "annee": 2016, "rang": 1,
+    "type": "Guide d'un organisme gouvernemental québécois",
+    "source_regionale": True,
+    "liens": {"fr": "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/OrganisationsSoins/INESSS_Guide_NiveaudeSoin.pdf"},
+    "statut": "actuel",
+    "statut_note": "Guide de janvier 2016 (fichier mis à jour en janvier 2021), toujours en ligne sur le site de l'INESSS le 17 décembre 2026.",
+    "portee": "Pratique des niveaux de soins au Québec, pour tous les patients adultes et pédiatriques, en établissement et à domicile. Sert ici à la nuance québécoise.",
+    "langue": "français",
+    "verification": {"date": D4, "acces": "PDF du guide sur le site de l'INESSS", "methode": "Citations comparées automatiquement au texte du PDF"},
+    "extraits": [
+      E("SRC-INESSS-NIV-definition", "Résumé, définition des niveaux de soins", ["L’INESSS définit les niveaux de soins comme l’expression des valeurs et volontés du patient sous la forme d’objectifs de soins, qui résulte d’une discussion entre le patient ou son représentant et le médecin concernant l’évolution anticipée de l’état de santé, les options de soins médicalement appropriés et leurs conséquences, afin d’orienter les soins et de guider le choix des interventions diagnostiques et thérapeutiques."], ["KE-090-05"], PA + "inesss-niveaux.txt"),
+      E("SRC-INESSS-NIV-revision", "Partie 3B, révision du niveau de soins", ["Un niveau de soins doit être révisé à l’occasion de tout changement de l’état de santé, ou à la demande de la personne ou de son représentant (même pendant un épisode de soins), ou périodiquement (annuellement ou autre) lorsque la condition est stable."], ["KE-090-05"], PA + "inesss-niveaux.txt"),
+      E("SRC-INESSS-NIV-dma", "Contextes d'application, DMA et consentement", ["Il existe des enjeux de complémentarité avec, notamment, l’application de la Loi concernant les soins de fin de vie et les directives médicales anticipées (DMA).", "Il est important que la politique rappelle que les niveaux de soins ne sont pas un substitut à un consentement éclairé aux soins proposés."], ["KE-090-05"], PA + "inesss-niveaux.txt"),
+    ],
+  },
+]
+
 A_VERIFIER = [
+  {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
+   "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
+   "raison": "Le site du BC Centre for Palliative Care refuse le téléchargement automatique (403). La douleur et ses effets indésirables s'appuient sur la ligne directrice albertaine ; la dyspnée, sur Choisir avec soin seulement."},
   {"id": "SRC-DEPRESCRIPTION-IPP-ANTIPSYCHOTIQUES", "titre": "Guides canadiens de déprescription des inhibiteurs de la pompe à protons (Can Fam Physician 2017) et des antipsychotiques (Can Fam Physician 2018)",
    "rang": 2, "objectifs_vises": ["KE-077-01"],
    "raison": "PMC a refusé le téléchargement automatique de ces deux articles. Les questions sur la polypharmacie s'appuient sur les guides des benzodiazépines et des statines, sur Choisir avec soin et sur le cadre du MSSS."},
