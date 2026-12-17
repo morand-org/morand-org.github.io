@@ -1,0 +1,1440 @@
+{
+  "sujet": {
+    "rang": 23,
+    "titre": "Diabète"
+  },
+  "note": "Lot 2, en cas selon le guide de rédaction des SAMP du CMFC. Réponses selon les lignes directrices de Diabète Canada (chapitres en vigueur le 16 décembre 2026, dont les mises à jour de 2023, 2024 et 2025).",
+  "cas": [
+    {
+      "id": "C-023-01",
+      "milieu": "bureau",
+      "vignette": "Une femme de 44 ans, d'origine sud-asiatique, consulte pour renouveler sa contraception orale. Elle a eu un diabète gestationnel il y a six ans. Sa mère a un diabète de type 2. Son indice de masse corporelle est de 31 kg/m². Elle n'a aucun symptôme. Vous voulez évaluer son risque de diabète de type 2.",
+      "questions": [
+        {
+          "id": "Q-023-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-023-01"
+          ],
+          "enonce": "En plus de ce que vous savez déjà, lesquels des antécédents suivants augmentent son risque de diabète de type 2 ? Choisissez-en TROIS.",
+          "choix": [
+            "Syndrome des ovaires polykystiques",
+            "Accouchement d'un bébé macrosomique",
+            "Épisode dépressif traité",
+            "Hypothyroïdie traitée",
+            "Varices des membres inférieurs",
+            "Migraine sans aura",
+            "Lombalgie mécanique chronique",
+            "Rhinite allergique saisonnière",
+            "Arthrose des genoux"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Diabète Canada recommande d'évaluer chaque année le risque de diabète de type 2 à partir de critères démographiques et cliniques. Parmi les facteurs de risque : âge de 40 ans ou plus, parent du premier degré atteint, population à risque élevé (dont les personnes d'origine sud-asiatique), antécédent de prédiabète, de diabète gestationnel ou d'accouchement d'un bébé macrosomique, syndrome des ovaires polykystiques et troubles psychiatriques (trouble bipolaire, dépression, schizophrénie).",
+          "pourquoi_pas": {
+            "3": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
+            "4": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
+            "5": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
+            "6": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
+            "7": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
+            "8": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-DEP-facteurs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-DEP-recos",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-002",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-023-01"
+          ],
+          "enonce": "Son A1C est de 6,3 % et sa glycémie à jeun, de 5,9 mmol/L. Quand devriez-vous refaire le dépistage ? Choisissez-en UNE.",
+          "choix": [
+            "Dans 6 à 12 mois, par A1C ou glycémie à jeun",
+            "Dans 3 ans, comme pour la population générale",
+            "Dans 5 ans, si son poids reste stable",
+            "Seulement si des symptômes apparaissent"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une A1C de 6,0 % à 6,4 % est un prédiabète, qui s'ajoute à ses autres facteurs de risque. Diabète Canada recommande alors un dépistage plus précoce ou un suivi plus fréquent, aux 6 à 12 mois, par glycémie à jeun ou A1C. Le dépistage aux 3 ans vise les personnes de 40 ans ou plus, ou à risque élevé selon un calculateur de risque.",
+          "pourquoi_pas": {
+            "1": "L'intervalle de 3 ans vaut pour le dépistage de base ; un prédiabète et d'autres facteurs de risque justifient un suivi aux 6 à 12 mois.",
+            "2": "Son risque très élevé justifie un suivi aux 6 à 12 mois, et non un intervalle de 5 ans.",
+            "3": "Le dépistage vise justement les personnes sans symptômes ; chez elle, un suivi aux 6 à 12 mois est recommandé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-DEP-recos",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-DEP-facteurs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-023-01"
+          ],
+          "enonce": "Un an plus tard, son A1C est de 6,8 %. Elle n'a toujours aucun symptôme d'hyperglycémie. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Répéter le test diagnostique un autre jour",
+            "Poser le diagnostic et prescrire la metformine",
+            "Refaire le dépistage par A1C dans trois ans",
+            "Doser les anticorps anti-GAD et le peptide C"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Sans symptômes d'hyperglycémie, un seul résultat dans la zone diabétique doit être confirmé par un deuxième test (glycémie à jeun, A1C ou HGPO de 75 g) un autre jour ; il est préférable de répéter le même test sans tarder. Le diagnostic est aussi confirmé si deux tests différents dépassent tous deux le seuil. Seuils : glycémie à jeun de 7,0 mmol/L ou plus, A1C de 6,5 % ou plus, glycémie de 11,1 mmol/L ou plus 2 heures après une HGPO de 75 g ou au hasard.",
+          "pourquoi_pas": {
+            "1": "Sans symptômes, un seul résultat ne suffit pas : il faut un test de confirmation un autre jour.",
+            "2": "Une A1C de 6,8 % est dans la zone diabétique ; elle doit être confirmée sans attendre.",
+            "3": "Rien n'évoque un diabète de type 1, et ces dosages ne confirment pas le diagnostic de diabète."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-DIAG-confirmation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-DIAG-criteres",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-DIAG-aleatoire",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-023-01"
+          ],
+          "enonce": "Lequel des problèmes suivants rendrait son A1C peu fiable pour confirmer le diagnostic ? Choisissez-en UN.",
+          "choix": [
+            "Anémie ferriprive due à des ménorragies",
+            "Prise d'un contraceptif oral combiné",
+            "Hypothyroïdie bien traitée",
+            "Indice de masse corporelle de 31 kg/m²",
+            "Antécédent de diabète gestationnel"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'A1C peut être trompeuse en présence de certaines hémoglobinopathies, d'une anémie hémolytique ou ferriprive, d'une carence en fer sans anémie, d'une maladie de Graves ou d'une maladie hépatique ou rénale grave. Le critère de l'A1C ne s'applique qu'en l'absence de ces facteurs ; on confirme alors par une glycémie à jeun ou une HGPO.",
+          "pourquoi_pas": {
+            "1": "Ne fait pas partie des facteurs qui faussent l'A1C selon Diabète Canada.",
+            "2": "Ne fait pas partie des facteurs qui faussent l'A1C selon Diabète Canada.",
+            "3": "C'est un facteur de risque de diabète, pas un facteur qui fausse l'A1C.",
+            "4": "C'est un facteur de risque de diabète, pas un facteur qui fausse l'A1C."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-DIAG-a1c-limites",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-DIAG-criteres",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-023-02",
+      "milieu": "bureau",
+      "vignette": "Un homme de 61 ans revient pour ses résultats. Son A1C est de 7,6 % et, un autre jour, de 7,8 %. Vous lui annoncez un diabète de type 2. Il fume un demi-paquet par jour et marche peu. Vous voulez choisir avec lui son premier traitement.",
+      "questions": [
+        {
+          "id": "Q-023-005",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-023-02"
+          ],
+          "enonce": "Lesquels des antécédents suivants cherchez-vous parce qu'ils orientent le choix de ses médicaments ? Choisissez-en TROIS.",
+          "choix": [
+            "Maladie coronarienne ou AVC",
+            "Insuffisance cardiaque",
+            "Maladie rénale chronique",
+            "Hyperplasie bénigne de la prostate",
+            "Reflux gastro-œsophagien",
+            "Arthrose de la hanche",
+            "Glaucome à angle ouvert",
+            "Psoriasis en plaques",
+            "Migraine avec aura"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Les atteintes cardiovasculaires et rénales changent le choix du traitement, quelle que soit l'A1C : un AR GLP-1 ou un iSGLT2 ayant fait ses preuves en cas de risque cardiovasculaire élevé, un iSGLT2 ayant fait ses preuves en cas d'insuffisance cardiaque (fraction d'éjection réduite ou préservée) ou de maladie rénale chronique. Si ces atteintes sont présentes au diagnostic, ces médicaments font partie du traitement initial.",
+          "pourquoi_pas": {
+            "3": "Cet antécédent ne change pas le choix des antihyperglycémiants selon Diabète Canada.",
+            "4": "Cet antécédent ne change pas le choix des antihyperglycémiants selon Diabète Canada.",
+            "5": "Cet antécédent ne change pas le choix des antihyperglycémiants selon Diabète Canada.",
+            "6": "Cet antécédent ne change pas le choix des antihyperglycémiants selon Diabète Canada.",
+            "7": "Cet antécédent ne change pas le choix des antihyperglycémiants selon Diabète Canada.",
+            "8": "Cet antécédent ne change pas le choix des antihyperglycémiants selon Diabète Canada."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-PH-cardiorenal",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-PH-initial-cardiorenal",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-HC-2025-R5-risque",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-006",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-02"
+          ],
+          "enonce": "Il a fait un infarctus il y a deux ans. Son DFGe est de 75 mL/min/1,73 m² et son RAC est normal. Lesquels des traitements suivants recommandez-vous d'emblée, en plus des habitudes de vie ? Choisissez-en DEUX.",
+          "choix": [
+            "Metformine 500 mg deux fois par jour, aux repas",
+            "AR GLP-1 ou iSGLT2 ayant un bienfait cardiovasculaire",
+            "Insuline basale au coucher, ajustée selon la glycémie",
+            "Gliclazide en première intention, à dose maximale",
+            "Metformine 1000 mg deux fois par jour dès le début",
+            "Inhibiteur de la DPP-4 en monothérapie, sans metformine"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Une fois le traitement pharmacologique décidé, la metformine est le premier choix ; on la commence à faible dose (250 mg ou 500 mg deux fois par jour aux repas) pour limiter les effets digestifs, puis on l'augmente graduellement. Son infarctus est une maladie cardiovasculaire établie : on ajoute d'emblée un AR GLP-1 ou un iSGLT2 ayant démontré un bienfait cardiorénal. L'activité physique, l'alimentation, l'éducation à l'autogestion et la gestion du poids font partie du plan de chaque personne.",
+          "pourquoi_pas": {
+            "2": "L'insuline d'emblée est réservée à la décompensation métabolique ou à une hyperglycémie symptomatique grave.",
+            "3": "La metformine reste le premier choix, et son infarctus appelle un AR GLP-1 ou un iSGLT2 ayant fait ses preuves.",
+            "4": "On commence la metformine à faible dose pour limiter les effets digestifs, puis on l'augmente graduellement.",
+            "5": "La metformine est le premier choix ; son infarctus appelle plutôt un AR GLP-1 ou un iSGLT2 ayant fait ses preuves."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-PH-metformine",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-PH-initial-cardiorenal",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-PH-cardiorenal",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-PH-insuline-initiale",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-HC-2025-R5-risque",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-007",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-023-02",
+            "KE-023-04"
+          ],
+          "enonce": "Six mois plus tard, sous metformine 1000 mg deux fois par jour et empagliflozine, son A1C est de 8,1 %. Lesquelles des démarches suivantes faites-vous avant d'intensifier son traitement ? Choisissez-en DEUX.",
+          "choix": [
+            "Explorer sa prise réelle des médicaments et ses obstacles",
+            "Chercher un facteur précipitant, comme une infection",
+            "Ajouter de l'insuline rapide aux trois repas",
+            "Remplacer la metformine par une sulfonylurée",
+            "Doser le peptide C et les anticorps anti-GAD",
+            "Relever sa cible d'A1C à 8,5 % pour l'instant"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Avant d'intensifier, Diabète Canada recommande de chercher ce qui a pu faire monter l'A1C (infection, ischémie, médicaments concomitants, changements de l'alimentation ou de l'activité physique) et d'explorer l'observance et ses obstacles : effets indésirables, coûts, croyances et préférences. Les ajustements visent la cible d'A1C en 3 à 6 mois.",
+          "pourquoi_pas": {
+            "2": "Si une insuline devient nécessaire, on commence par une insuline basale une fois par jour.",
+            "3": "On cherche d'abord la cause de la hausse de l'A1C avant de modifier le traitement.",
+            "4": "Rien n'évoque un diabète de type 1 ; on cherche d'abord un facteur précipitant et des obstacles à l'observance.",
+            "5": "Sa cible reste de 7,0 % ou moins ; une cible plus haute vise les personnes dépendantes, fragiles ou à espérance de vie limitée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-PH-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-CIB-a1c",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-CIB-plus-haute",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-PH-insuline",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-008",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-02",
+            "KE-023-03"
+          ],
+          "enonce": "Il prend bien ses médicaments et aucun facteur précipitant n'est trouvé. Vous décidez d'ajouter une insuline. Laquelle des façons de faire suivantes est recommandée ? Choisissez-en UNE.",
+          "choix": [
+            "Insuline basale une fois par jour, selon la glycémie à jeun",
+            "Insuline rapide aux trois repas, selon une échelle fixe",
+            "Insuline prémélangée deux fois par jour, en remplaçant tout",
+            "Insuline NPH au coucher, sans enseignement sur l'hypoglycémie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Pour ajouter une insuline au traitement en cours, on recommande une seule injection quotidienne d'insuline basale, ajustée pour atteindre la cible de glycémie à jeun ; un analogue à action prolongée est préférable à la NPH pour réduire l'hypoglycémie. On poursuit l'AR GLP-1 ou l'iSGLT2. Toute personne qui commence l'insuline reçoit un enseignement sur la prévention et le traitement de l'hypoglycémie.",
+          "pourquoi_pas": {
+            "1": "L'insuline prandiale s'ajoute plus tard, au besoin, une injection à la fois en commençant par le plus gros repas.",
+            "2": "On ajoute l'insuline basale au traitement en cours, en gardant l'iSGLT2.",
+            "3": "Un analogue à action prolongée est préférable à la NPH, et l'enseignement sur l'hypoglycémie est essentiel."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-PH-insuline",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-PH-insuline-suite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-023-03",
+      "milieu": "domicile",
+      "vignette": "Une femme de 86 ans atteinte d'une démence modérée vit en CHSLD. Elle a un diabète de type 2 traité par metformine et glyburide. L'infirmière vous appelle : ce matin, la patiente est confuse et en sueur, et elle a besoin d'aide pour boire. Sa glycémie capillaire est de 2,6 mmol/L. Elle est capable d'avaler.",
+      "questions": [
+        {
+          "id": "Q-023-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-023-03"
+          ],
+          "enonce": "Quel est le niveau de gravité de cette hypoglycémie ? Choisissez-en UN.",
+          "choix": [
+            "Niveau 3, car elle a besoin d'aide pour se traiter",
+            "Niveau 2, car sa glycémie est sous 3,0 mmol/L",
+            "Niveau 1, car elle a des symptômes adrénergiques",
+            "Niveau 1, puisqu'elle est encore capable d'avaler"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La gravité de l'hypoglycémie se définit par les symptômes et non par la seule glycémie. Niveau 1 : glycémie souvent entre 3,0 et 3,9 mmol/L, symptômes autonomes, sans symptômes neuroglycopéniques. Niveau 2 : glycémie souvent sous 3,0 mmol/L, symptômes neuroglycopéniques sans atteinte importante de l'état mental. Niveau 3 : symptômes neuroglycopéniques avec altération importante de l'état mental ou physique et besoin d'aide pour se traiter, quelle que soit la glycémie.",
+          "pourquoi_pas": {
+            "1": "Sa glycémie évoque le niveau 2, mais la confusion et le besoin d'aide en font un niveau 3.",
+            "2": "Elle a des symptômes neuroglycopéniques (confusion) et a besoin d'aide : c'est un niveau 3.",
+            "3": "Pouvoir avaler oriente la voie du traitement, pas le niveau de gravité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-HY-niveaux",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-HY-symptomes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-03"
+          ],
+          "enonce": "Lequel des traitements suivants recommandez-vous à l'infirmière ? Choisissez-en UN.",
+          "choix": [
+            "20 g de glucides par la bouche, en comprimés de glucose",
+            "Un verre de lait, puis le déjeuner prévu dans une heure",
+            "Transfert en ambulance à l'urgence avant tout traitement",
+            "Glycémie de contrôle dans une heure, sans la traiter"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une hypoglycémie de niveau 3 chez une personne consciente capable d'avaler se traite par 20 g de glucides par la bouche, de préférence en comprimés de glucose ; le glucagon (3 mg par voie intranasale ou 1 mg SC ou IM) peut aussi être utilisé. On revérifie la glycémie après 15 minutes et on redonne 15 g de glucose si elle reste sous 3,9 mmol/L. Ensuite, elle prend le repas ou la collation prévus ; si le repas est à plus d'une heure, une collation de 15 g de glucides avec une protéine.",
+          "pourquoi_pas": {
+            "1": "Le lait remonte la glycémie plus lentement ; on traite tout de suite avec 20 g de glucose, puis on revérifie après 15 minutes.",
+            "2": "Elle peut avaler : on la traite sur place, sans délai, par la bouche.",
+            "3": "Une hypoglycémie se traite immédiatement, puis on revérifie la glycémie après 15 minutes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-HY-niveau3",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-HY-collation",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-HY-lait",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-011",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-023-03"
+          ],
+          "enonce": "Sa glycémie est remontée à 6,2 mmol/L et elle va mieux. Lesquels des renseignements suivants cherchez-vous dans son dossier pour comprendre cet épisode ? Choisissez-en TROIS.",
+          "choix": [
+            "Fréquence et circonstances des épisodes antérieurs",
+            "Baisse récente de sa fonction rénale",
+            "Dernière A1C inférieure à 7,0 %",
+            "Antécédent de cholécystectomie",
+            "Vaccination antigrippale de l'automne",
+            "Résultat de sa dernière densitométrie",
+            "Constipation depuis quelques semaines",
+            "Cataracte opérée l'an dernier",
+            "Bilan lipidique de l'an dernier"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Après un épisode, on revoit les hypoglycémies récentes : facteurs contributifs, fréquence, symptômes, reconnaissance, gravité et traitement. Sous sulfonylurée ou insuline, les facteurs de risque d'hypoglycémie comprennent un épisode grave antérieur, une A1C basse (sous 7,0 %), une hypoglycémie non ressentie, une maladie rénale chronique, la fragilité et l'âge avancé, et les troubles cognitifs. Une baisse de la fonction rénale réduit aussi l'élimination des sulfonylurées.",
+          "pourquoi_pas": {
+            "3": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
+            "4": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
+            "5": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
+            "6": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
+            "7": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
+            "8": "Ce renseignement n'aide pas à expliquer une hypoglycémie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-HY-revue",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-HY-facteurs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-JM-liste",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-012",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-02"
+          ],
+          "enonce": "Sa dernière A1C était de 6,4 % et son DFGe a baissé. Lesquelles des modifications suivantes recommandez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Cesser le glyburide, qui expose à l'hypoglycémie",
+            "Viser une A1C de 7,1 % à 8,5 %",
+            "Insuline rapide selon une échelle mobile aux repas",
+            "Diète diabétique stricte au lieu des menus réguliers",
+            "Viser une A1C de 7,0 % ou moins, comme avant",
+            "Garder le glyburide, à demi-dose, le soir"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Chez une personne âgée fragile ou atteinte de démence, on prévient strictement l'hypoglycémie par le choix des médicaments et une cible d'A1C moins stricte (7,1 % à 8,5 %). Les antihyperglycémiants qui augmentent le risque d'hypoglycémie devraient être cessés ; chez la personne âgée, on préfère d'ailleurs le gliclazide ou le glimépiride au glyburide. En soins de longue durée, on évite les protocoles d'insuline selon une échelle mobile et on peut servir les menus réguliers plutôt que des « diètes diabétiques ».",
+          "pourquoi_pas": {
+            "2": "Les protocoles d'insuline selon une échelle mobile sont à éviter en soins de longue durée.",
+            "3": "En soins de longue durée, les menus réguliers peuvent remplacer les « diètes diabétiques ».",
+            "4": "Chez une personne fragile ou atteinte de démence, une cible de 7,1 % à 8,5 % réduit le risque d'hypoglycémie.",
+            "5": "Après une hypoglycémie grave chez une personne fragile, on cesse le médicament en cause ; le glyburide est à éviter chez la personne âgée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-AIN-cibles",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-CIB-plus-haute",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-AIN-medicaments",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-AIN-cssld",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-023-04",
+      "milieu": "domicile",
+      "vignette": "Vous voyez à domicile un homme de 74 ans en perte d'autonomie. Il a un diabète de type 2 et une hypertension. Ses médicaments : metformine, empagliflozine, ramipril, atorvastatine, AAS à faible dose, lévothyroxine, tamsulosine, pantoprazole et vitamine D. Depuis hier, il vomit et a de la diarrhée. Sa fille, qui vit avec lui, vous accueille.",
+      "questions": [
+        {
+          "id": "Q-023-013",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-023-06"
+          ],
+          "enonce": "Lesquels des renseignements suivants cherchez-vous en priorité auprès de lui et de sa fille ? Choisissez-en TROIS.",
+          "choix": [
+            "Capacité à boire et à garder les liquides",
+            "Nausées, douleur abdominale ou souffle rapide",
+            "Glycémies capillaires des dernières heures",
+            "Date de son dernier vaccin contre le zona",
+            "Antécédents familiaux de cancer du côlon",
+            "Résultat de son dernier dépistage auditif",
+            "Qualité de son sommeil le mois dernier",
+            "Date de sa dernière visite chez le dentiste",
+            "Nombre de marches à l'entrée du domicile"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Chez une personne diabétique malade, on pense à l'acidocétose et à l'état hyperosmolaire. Les symptômes d'acidocétose comprennent la polyurie, la polydipsie, la faiblesse, la faim d'air, les nausées, les vomissements et la douleur abdominale. La capacité à boire décide des médicaments à cesser temporairement, et la glycémie se mesure plus souvent les jours de maladie (par exemple aux 2 à 4 heures).",
+          "pourquoi_pas": {
+            "3": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
+            "4": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
+            "5": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
+            "6": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
+            "7": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
+            "8": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-URG-messages",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-URG-presentation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-JM-liste",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-URG-jours-maladie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-014",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-03"
+          ],
+          "enonce": "Il boit peu et garde mal les liquides. Il n'a ni confusion ni souffle rapide. Lesquels de ses médicaments lui demandez-vous de cesser temporairement ? Choisissez-en TROIS.",
+          "choix": [
+            "Metformine",
+            "Empagliflozine",
+            "Ramipril",
+            "Atorvastatine",
+            "AAS à faible dose",
+            "Lévothyroxine",
+            "Tamsulosine",
+            "Pantoprazole",
+            "Vitamine D"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Quand une personne diabétique malade ne peut pas boire suffisamment, on lui demande de cesser temporairement les médicaments qui augmentent le risque d'atteinte rénale (IECA, ARA, inhibiteurs directs de la rénine, AINS, diurétiques, iSGLT2) et ceux dont l'élimination diminue (metformine, sulfonylurées). On lui remet une carte de jours de maladie. La glycémie doit être mesurée plus souvent, et les doses d'antihyperglycémiants peuvent devoir être ajustées.",
+          "pourquoi_pas": {
+            "3": "Ce médicament ne figure pas sur la liste des médicaments à cesser les jours de maladie.",
+            "4": "Ce médicament ne figure pas sur la liste des médicaments à cesser les jours de maladie.",
+            "5": "Ce médicament ne figure pas sur la liste des médicaments à cesser les jours de maladie.",
+            "6": "Ce médicament ne figure pas sur la liste des médicaments à cesser les jours de maladie.",
+            "7": "Ce médicament ne figure pas sur la liste des médicaments à cesser les jours de maladie.",
+            "8": "Ce médicament ne figure pas sur la liste des médicaments à cesser les jours de maladie."
+          },
+          "perle": "Jours de maladie, en anglais SADMANS : sulfonylurées, IECA, diurétiques, metformine, ARA, AINS, iSGLT2.",
+          "sources": [
+            {
+              "extrait": "SRC-DC-JM-liste",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-JM-glycemie",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-URG-jours-maladie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-015",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-023-03"
+          ],
+          "enonce": "Lesquels des conseils suivants donnez-vous à sa fille pour les prochains jours ? Choisissez-en DEUX.",
+          "choix": [
+            "Mesurer sa glycémie aux 2 à 4 heures",
+            "Lui faire boire de l'eau ou des liquides sans sucre",
+            "Limiter les liquides pour réduire les vomissements",
+            "Mesurer sa glycémie une fois par jour, au réveil",
+            "Lui donner de l'ibuprofène contre les crampes",
+            "Reprendre l'empagliflozine s'il mange un peu"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Les jours de maladie, la glycémie fluctue : on la mesure plus souvent que d'habitude, par exemple aux 2 à 4 heures, et on boit beaucoup d'eau ou de liquides sans sucre. Un plan de jours de maladie précise les médicaments à poursuivre ou à cesser temporairement et quand consulter ou se rendre à l'urgence. Les AINS font partie des médicaments à éviter.",
+          "pourquoi_pas": {
+            "2": "Au contraire, il faut boire beaucoup de liquides sans sucre pour éviter la déshydratation.",
+            "3": "Les jours de maladie, la glycémie se mesure plus souvent, par exemple aux 2 à 4 heures.",
+            "4": "Les AINS augmentent le risque d'atteinte rénale quand on s'hydrate mal ; ils sont à éviter.",
+            "5": "L'empagliflozine reste cessée tant qu'il ne boit pas assez pour bien s'hydrater."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-URG-jours-maladie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-JM-liste",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-016",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-023-06"
+          ],
+          "enonce": "Le lendemain, sa fille vous rappelle : il est somnolent et respire vite. Sa glycémie capillaire est de 11,8 mmol/L. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Transfert à l'urgence pour chercher une acidocétose",
+            "Rassurer : sous 14 mmol/L, l'acidocétose est exclue",
+            "Rassurer si la bandelette urinaire est négative",
+            "Reprendre l'empagliflozine pour baisser la glycémie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une personne diabétique malade, somnolente et qui respire vite doit être évaluée pour une acidocétose. Il prenait un iSGLT2 jusqu'à hier : une glycémie normale ou peu élevée n'exclut pas l'acidocétose, et on l'évalue même si la glycémie n'est pas élevée. Des cétones urinaires négatives ne permettent pas de l'exclure. Le bilan comprend les électrolytes et le trou anionique, la glycémie, la créatinine, l'osmolalité, le bêta-hydroxybutyrate et les gaz sanguins.",
+          "pourquoi_pas": {
+            "1": "Sous iSGLT2, l'acidocétose peut survenir sans glycémie élevée.",
+            "2": "Des cétones urinaires négatives ne permettent pas d'exclure une acidocétose.",
+            "3": "Les iSGLT2 peuvent favoriser l'acidocétose ; il reste cessé pendant la maladie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-URG-cetones",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-URG-messages",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-URG-isglt2",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-URG-bilan",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-023-05",
+      "milieu": "bureau",
+      "vignette": "Une femme de 57 ans a un diabète de type 2 depuis huit ans, traité par metformine. Elle vient pour son suivi annuel. Sa pression artérielle est de 138/84 mm Hg. Elle ne fume pas. Elle n'a ni symptôme urinaire ni fièvre, et elle n'a pas fait d'exercice intense récemment.",
+      "questions": [
+        {
+          "id": "Q-023-017",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-023-05a"
+          ],
+          "enonce": "Lesquels des examens suivants faites-vous ou demandez-vous pour dépister ses complications cette année ? Choisissez-en TROIS.",
+          "choix": [
+            "DFGe et rapport albumine/créatinine urinaire",
+            "Sensibilité au monofilament de 10 g au gros orteil",
+            "Examen des pieds : peau, pouls, déformations",
+            "Électromyogramme des membres inférieurs",
+            "Collecte urinaire de 24 heures pour l'albumine",
+            "Échographie rénale avec doppler",
+            "Doppler artériel des membres inférieurs",
+            "Test d'effort sur tapis roulant",
+            "Bandelette urinaire pour la protéinurie"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le dépistage annuel comprend le DFGe et le RAC sur un échantillon d'urine aléatoire (dès le diagnostic de diabète de type 2), la recherche de neuropathie au monofilament de 10 g ou au diapason au dos du gros orteil (dès le diagnostic, puis chaque année) et l'examen des pieds au moins une fois par année (neuropathie, peau, maladie artérielle périphérique, déformations). La rétine s'examine au diagnostic, puis aux 1 à 2 ans s'il n'y a pas ou peu de rétinopathie.",
+          "pourquoi_pas": {
+            "3": "La neuropathie se dépiste au monofilament ou au diapason, pas par électromyogramme.",
+            "4": "L'albuminurie se dépiste par le RAC sur un échantillon d'urine aléatoire.",
+            "5": "Le dépistage de l'atteinte rénale se fait par le DFGe et le RAC.",
+            "6": "La maladie artérielle se recherche à l'examen des pieds (pouls, température de la peau).",
+            "7": "Ne fait pas partie du dépistage annuel des complications du diabète.",
+            "8": "L'albuminurie se dépiste par le RAC sur un échantillon d'urine aléatoire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-REIN-depistage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-NEU-depistage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-PIE-examen",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-RET-depistage",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-018",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-023-05a"
+          ],
+          "enonce": "Son DFGe est de 78 mL/min/1,73 m² et son RAC, de 4,1 mg/mmol. Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Répéter le RAC à deux reprises en trois mois",
+            "L'orienter en néphrologie pour une biopsie rénale",
+            "Rassurer : seul un RAC de 30 mg/mmol compte",
+            "Collecte urinaire de 24 heures cette semaine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez une personne diabétique, le seuil d'albuminurie A2 est un RAC de 2,0 mg/mmol. Comme plusieurs situations causent une albuminurie transitoire (exercice intense récent, infection urinaire, maladie fébrile, insuffisance cardiaque décompensée, menstruations, hausse aiguë et grave de la glycémie ou de la pression), il faut 2 RAC anormaux sur 3 en au moins 3 mois avant de poser le diagnostic de néphropathie diabétique.",
+          "pourquoi_pas": {
+            "1": "Le diagnostic n'est pas encore confirmé ; l'orientation vise d'autres situations, comme une albuminurie qui reste à 60 mg/mmol ou plus malgré le traitement.",
+            "2": "Chez la personne diabétique, le seuil d'albuminurie A2 est de 2,0 mg/mmol.",
+            "3": "On dépiste et on confirme par le RAC sur un échantillon d'urine aléatoire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-REIN-confirmation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-REIN-depistage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-REIN-reference",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-019",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-05a"
+          ],
+          "enonce": "Deux autres RAC, à un mois d'intervalle, sont de 5,0 et 6,2 mg/mmol. Sa pression reste à 138/84 mm Hg. Lesquelles des mesures suivantes recommandez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Commencer un IECA ou un ARA",
+            "Viser une pression inférieure à 130/80 mm Hg",
+            "Viser une pression inférieure à 140/90 mm Hg",
+            "Associer d'emblée un IECA et un ARA",
+            "Attendre que son DFGe passe sous 60",
+            "Ajouter un diurétique seul, sans IECA ni ARA"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Chez une personne diabétique atteinte de maladie rénale chronique avec hypertension ou albuminurie, on recommande un inhibiteur du système rénine-angiotensine (un IECA ou un ARA) pour ralentir la progression. La cible de pression est inférieure à 130/80 mm Hg. Sous IECA ou ARA, on surveille le potassium.",
+          "pourquoi_pas": {
+            "2": "Chez la personne diabétique, la cible est inférieure à 130/80 mm Hg.",
+            "3": "On recommande un IECA ou un ARA, pas l'association des deux.",
+            "4": "L'albuminurie confirmée justifie le traitement dès maintenant, quel que soit le DFGe.",
+            "5": "Avec une albuminurie, c'est un IECA ou un ARA qui ralentit la maladie rénale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-REIN-traitement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-HC-2025-R4-potassium",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-020",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-023-05a"
+          ],
+          "enonce": "Son examen de la rétine, il y a un an, ne montrait aucune rétinopathie. Quand devrait-elle avoir son prochain examen ? Choisissez-en UNE.",
+          "choix": [
+            "Dans 1 à 2 ans, chez l'optométriste ou l'ophtalmologiste",
+            "Seulement si elle remarque une baisse de vision",
+            "Dans 5 ans, puisque le dernier examen était normal",
+            "Dans 3 mois, avec une angiographie à la fluorescéine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Dans le diabète de type 2, la rétine est examinée par un optométriste ou un ophtalmologiste dès le diagnostic. L'intervalle de suivi dépend de la gravité : 1 à 2 ans s'il n'y a pas de rétinopathie ou qu'elle est minime. Une rétinopathie qui menace la vision exige l'évaluation par un ophtalmologiste ou un spécialiste de la rétine.",
+          "pourquoi_pas": {
+            "1": "Le dépistage vise justement une rétinopathie avant toute baisse de vision.",
+            "2": "Sans rétinopathie, l'intervalle recommandé est de 1 à 2 ans.",
+            "3": "Sans rétinopathie, un examen de dépistage aux 1 à 2 ans suffit."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-RET-depistage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-RET-reference",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-023-06",
+      "milieu": "urgence",
+      "vignette": "Un homme de 24 ans atteint de diabète de type 1 arrive à l'urgence. Il vomit et a mal au ventre depuis 24 heures. Il a réduit ses doses d'insuline parce qu'il ne mangeait plus. Il respire vite et profondément, et ses muqueuses sont sèches. Sa glycémie capillaire est de 26 mmol/L.",
+      "questions": [
+        {
+          "id": "Q-023-021",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-023-06"
+          ],
+          "enonce": "Lesquels des éléments suivants cherchez-vous à l'anamnèse comme facteur déclenchant ? Choisissez-en TROIS.",
+          "choix": [
+            "Fièvre, toux ou brûlure mictionnelle",
+            "Douleur thoracique dans les derniers jours",
+            "Chute ou autre traumatisme récent",
+            "Insomnie depuis une semaine",
+            "Arrêt du tabac il y a un mois",
+            "Prise d'acétaminophène au besoin",
+            "Voyage récent en avion",
+            "Nouvel emploi de bureau",
+            "Usage d'un nouveau glucomètre"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Devant une acidocétose, on cherche et on traite le facteur déclenchant. Les facteurs de risque comprennent un nouveau diagnostic de diabète, l'omission de l'insuline (ici, la réduction des doses), une infection, un infarctus, une crise abdominale et un traumatisme.",
+          "pourquoi_pas": {
+            "3": "Cet élément ne fait pas partie des facteurs déclenchants de l'acidocétose.",
+            "4": "Cet élément ne fait pas partie des facteurs déclenchants de l'acidocétose.",
+            "5": "Cet élément ne fait pas partie des facteurs déclenchants de l'acidocétose.",
+            "6": "Cet élément ne fait pas partie des facteurs déclenchants de l'acidocétose.",
+            "7": "Cet élément ne fait pas partie des facteurs déclenchants de l'acidocétose.",
+            "8": "Cet élément ne fait pas partie des facteurs déclenchants de l'acidocétose."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-URG-facteurs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-URG-messages",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-022",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-023-06"
+          ],
+          "enonce": "Lesquels des examens suivants demandez-vous d'emblée pour confirmer le diagnostic et en évaluer la gravité ? Choisissez-en TROIS.",
+          "choix": [
+            "Électrolytes avec trou anionique",
+            "Gaz sanguin veineux ou artériel",
+            "Bêta-hydroxybutyrate sérique",
+            "Tomodensitométrie abdominale",
+            "Hémoglobine glyquée (A1C)",
+            "Bilan lipidique à jeun",
+            "Peptide C et anticorps anti-GAD",
+            "TSH et thyroxine libre",
+            "Radiographie simple de l'abdomen"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Pour poser le diagnostic d'acidocétose et en évaluer la gravité, on mesure les électrolytes et le trou anionique, la glycémie, la créatinine, l'osmolalité, le bêta-hydroxybutyrate (si disponible), les gaz sanguins et les cétones sériques et urinaires. On évalue aussi le bilan liquidien, l'état de conscience, le facteur déclenchant et les complications.",
+          "pourquoi_pas": {
+            "3": "Cet examen ne sert pas à confirmer l'acidocétose ni à en évaluer la gravité.",
+            "4": "Cet examen ne sert pas à confirmer l'acidocétose ni à en évaluer la gravité.",
+            "5": "Cet examen ne sert pas à confirmer l'acidocétose ni à en évaluer la gravité.",
+            "6": "Cet examen ne sert pas à confirmer l'acidocétose ni à en évaluer la gravité.",
+            "7": "Cet examen ne sert pas à confirmer l'acidocétose ni à en évaluer la gravité.",
+            "8": "Cet examen ne sert pas à confirmer l'acidocétose ni à en évaluer la gravité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-URG-bilan",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-023",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-07"
+          ],
+          "enonce": "Le pH est de 7,12, le trou anionique de 24 mmol/L et le potassium de 4,8 mmol/L. Lesquels des éléments suivants font partie du traitement initial ? Choisissez-en TROIS.",
+          "choix": [
+            "NaCl 0,9 % à 500 mL/h pendant 4 heures",
+            "Insuline IV à 0,1 unité/kg/h",
+            "Dextrose IV quand la glycémie atteint 14 mmol/L",
+            "Bicarbonate IV pour corriger un pH de 7,12",
+            "Arrêt de l'insuline quand la glycémie atteint 14",
+            "Soluté de dextrose 5 % seul dès l'arrivée",
+            "Insuline rapide sous-cutanée selon une échelle",
+            "Liquides IV limités à 100 mL/h",
+            "Furosémide IV pour accélérer la diurèse"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "On suit un protocole : réanimation liquidienne, prévention de l'hypokaliémie, insuline, baisse graduelle de l'osmolalité et recherche du facteur déclenchant. NaCl 0,9 % à 500 mL/h pendant 4 heures, puis 250 mL/h pendant 4 heures (1 à 2 L/h en cas de choc). Insuline IV à action courte à 0,1 unité/kg/h, maintenue jusqu'à la normalisation du trou anionique ; on ajoute du dextrose IV quand la glycémie atteint 14,0 mmol/L. Si le potassium est inférieur à 3,3 mmol/L, on attend sa correction avant de donner l'insuline. Le bicarbonate ne se considère que si le pH est de 7,0 ou moins.",
+          "pourquoi_pas": {
+            "3": "Le bicarbonate ne se considère que pour une acidose extrême (pH de 7,0 ou moins).",
+            "4": "L'insuline se poursuit jusqu'à la disparition de la cétose (trou anionique normalisé) ; on ajoute plutôt du dextrose.",
+            "5": "On commence par du NaCl 0,9 % ; le dextrose s'ajoute quand la glycémie atteint 14 mmol/L.",
+            "6": "L'acidocétose se traite par une perfusion IV d'insuline à action courte.",
+            "7": "Il est déshydraté : on donne 500 mL/h pendant 4 heures, puis 250 mL/h.",
+            "8": "Il a besoin de liquides ; un diurétique aggraverait la déshydratation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-URG-traitement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-URG-potassium",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-DC-URG-messages",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-024",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-023-07"
+          ],
+          "enonce": "Son acidocétose est résolue et il retourne à domicile demain. Lequel des conseils suivants l'aidera le plus à prévenir une récidive ? Choisissez-en UN.",
+          "choix": [
+            "Faire un plan de jours de maladie avec son équipe",
+            "Cesser l'insuline les jours où il ne mange pas",
+            "Mesurer sa glycémie une seule fois par jour",
+            "Préférer les cétones urinaires aux sanguines"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Un plan de jours de maladie, préparé avec l'équipe de diabète, précise les médicaments à poursuivre ou à cesser temporairement, l'ajustement de l'insuline et quand consulter ou se rendre à l'urgence. Malade, il mesure sa glycémie plus souvent (aux 2 à 4 heures) et boit beaucoup de liquides sans sucre. Si sa glycémie reste au-dessus de 14 mmol/L avant les repas ou s'il a des symptômes d'acidocétose, il mesure ses cétones, de préférence dans le sang.",
+          "pourquoi_pas": {
+            "1": "L'omission de l'insuline est un facteur de risque d'acidocétose ; le plan prévoit plutôt l'ajustement des doses.",
+            "2": "Les jours de maladie, il mesure sa glycémie plus souvent, par exemple aux 2 à 4 heures.",
+            "3": "La mesure des cétones dans le sang est préférable à la mesure urinaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-URG-jours-maladie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-URG-facteurs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-023-07",
+      "milieu": "hopital",
+      "vignette": "Un homme de 63 ans est hospitalisé à l'unité de médecine pour une cellulite du pied droit, autour d'un ulcère plantaire indolore. Il a un diabète de type 2 depuis 12 ans, traité par metformine et sitagliptine. Son A1C est de 9,8 %. Il vous dit qu'il oublie souvent sa metformine.",
+      "questions": [
+        {
+          "id": "Q-023-025",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-023-04"
+          ],
+          "enonce": "Lesquels des renseignements suivants explorez-vous pour comprendre ses difficultés avec son traitement ? Choisissez-en TROIS.",
+          "choix": [
+            "Effets indésirables ressentis avec la metformine",
+            "Coût de ses médicaments et couverture d'assurance",
+            "Ses croyances et préférences au sujet du traitement",
+            "Antécédents familiaux de cancer du côlon",
+            "Statut vaccinal contre le zona et la grippe",
+            "Antécédent de varicelle pendant l'enfance",
+            "Exposition professionnelle à l'amiante",
+            "Résultats de sa dernière coloscopie",
+            "Groupe sanguin et facteur rhésus"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Avant d'intensifier le traitement, Diabète Canada recommande d'explorer l'observance et ses obstacles : effets indésirables, coûts, croyances et préférences. On cherche aussi ce qui a pu faire monter l'A1C, comme une infection (ici, sa cellulite).",
+          "pourquoi_pas": {
+            "3": "Ce renseignement n'aide pas à comprendre ses difficultés avec son traitement.",
+            "4": "Ce renseignement n'aide pas à comprendre ses difficultés avec son traitement.",
+            "5": "Ce renseignement n'aide pas à comprendre ses difficultés avec son traitement.",
+            "6": "Ce renseignement n'aide pas à comprendre ses difficultés avec son traitement.",
+            "7": "Ce renseignement n'aide pas à comprendre ses difficultés avec son traitement.",
+            "8": "Ce renseignement n'aide pas à comprendre ses difficultés avec son traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-PH-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-026",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-023-05a"
+          ],
+          "enonce": "Lesquels des éléments suivants évaluez-vous à l'examen de son pied gauche, qui n'a pas d'ulcère ? Choisissez-en TROIS.",
+          "choix": [
+            "Sensibilité au monofilament de 10 g",
+            "Pouls pédieux et température de la peau",
+            "Callosités, déformations, mobilité des orteils",
+            "Test de Lachman au genou",
+            "Signe de Homans au mollet",
+            "Réflexe cutané plantaire",
+            "Test de Thompson au tendon d'Achille",
+            "Manœuvre de Phalen aux poignets",
+            "Mesure de la longueur des jambes"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'examen des pieds, au moins une fois par année et plus souvent chez les personnes à risque élevé, recherche la neuropathie (monofilament de 10 g ou diapason au gros orteil), les changements de la peau (callosités, ulcères, infection), la maladie artérielle périphérique (pouls pédieux, température de la peau) et les anomalies structurales (mobilité des chevilles et des orteils, déformations osseuses).",
+          "pourquoi_pas": {
+            "3": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
+            "4": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
+            "5": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
+            "6": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
+            "7": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
+            "8": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-PIE-examen",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-NEU-depistage",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-027",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-04"
+          ],
+          "enonce": "Avant son congé, vous préparez avec lui un plan pour mieux équilibrer son diabète. Lesquelles des approches suivantes recommandez-vous ? Choisissez-en TROIS.",
+          "choix": [
+            "Fixer avec lui des objectifs précis et réalistes",
+            "Chercher avec lui des solutions à ses obstacles",
+            "Lui offrir du coaching ou un suivi téléphonique",
+            "Remettre une brochure détaillée, sans en discuter",
+            "Décrire les amputations pour le motiver par la peur",
+            "Décider seul du plan pour simplifier son suivi",
+            "Attendre sa guérison complète pour l'enseignement",
+            "Insister sur l'observance sans explorer ses raisons",
+            "Employer un vocabulaire médical précis et détaillé"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "L'éducation à l'autogestion devrait être offerte sans tarder et adaptée à la personne. Elle intègre des interventions cognitivo-comportementales (résolution de problèmes, fixation d'objectifs, autosurveillance, alimentation et activité physique) et favorise la participation de la personne aux décisions. Le soutien à l'autogestion peut passer par des pairs ou des intervenants communautaires, du coaching ou un suivi téléphonique. Pour une personne peu à l'aise avec l'écrit ou les chiffres, on adapte les documents.",
+          "pourquoi_pas": {
+            "3": "Une brochure sans échange ne remplace pas une éducation interactive adaptée à la personne.",
+            "4": "L'éducation efficace mise sur la résolution de problèmes et la collaboration, pas sur la peur.",
+            "5": "On favorise sa participation aux décisions qui le concernent.",
+            "6": "L'éducation à l'autogestion devrait être offerte sans tarder.",
+            "7": "On explore avec lui ses obstacles pour trouver des solutions.",
+            "8": "On adapte l'information à son niveau de littératie et de numératie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-EDU-recos",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-EDU-soutien",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-023-028",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-023-05b"
+          ],
+          "enonce": "Laquelle des conduites suivantes recommandez-vous pour son ulcère plantaire ? Choisissez-en UNE.",
+          "choix": [
+            "Équipe interprofessionnelle en soins des plaies, sans délai",
+            "Pansement simple à domicile, sans suivi spécialisé",
+            "Attendre qu'il devienne douloureux avant de l'orienter",
+            "Facteurs de croissance topiques d'emblée sur l'ulcère"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une personne diabétique qui a un ulcère du pied ou des signes d'infection, même sans douleur, devrait être traitée rapidement par une équipe interprofessionnelle ayant une expertise en ulcères du pied, pour prévenir les récidives et l'amputation. Le soin de la plaie comprend le débridement des tissus non viables, un milieu humide et la mise en décharge de l'ulcère. Les thérapies d'appoint, comme les facteurs de croissance topiques, ne sont pas recommandées de routine.",
+          "pourquoi_pas": {
+            "1": "Un ulcère du pied diabétique demande une prise en charge rapide par une équipe spécialisée.",
+            "2": "L'ulcère doit être traité rapidement, même en l'absence de douleur.",
+            "3": "Les données ne justifient pas l'usage de routine des thérapies d'appoint comme les facteurs de croissance."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-PIE-reference",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-PIE-plaie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

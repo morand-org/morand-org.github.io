@@ -1,0 +1,1107 @@
+{
+  "sujet": {
+    "rang": 77,
+    "titre": "Personnes âgées"
+  },
+  "note": "Lot 2. Sources : lignes directrices canadiennes de déprescription (benzodiazépines 2018, statines 2026), Société canadienne de gériatrie (Choisir avec soin, 2025), Groupe d'étude canadien (vision, 2018), 5e et 3e Conférences canadiennes de consensus sur la démence, Coalition canadienne pour la santé mentale des personnes âgées. Le cadre de référence québécois « Approche adaptée à la personne âgée en milieu hospitalier » (MSSS, 2011) est utilisé comme source provinciale, faute de ligne directrice nationale lisible sur l'évaluation de la personne âgée. Les guides canadiens de déprescription des inhibiteurs de la pompe à protons et des antipsychotiques n'ont pas pu être lus (téléchargement refusé) : aucune question ne s'y appuie.",
+  "cas": [
+    {
+      "id": "C-077-01",
+      "milieu": "domicile",
+      "vignette": "Vous faites une visite à domicile chez Mme Gagnon, 84 ans, qui vit seule dans un appartement au deuxième étage. L'infirmière du soutien à domicile vous signale deux chutes depuis six mois, sans blessure. Mme Gagnon a une hypertension, de l'arthrose des genoux et une fibrillation auriculaire traitée par apixaban. La liste de sa pharmacie compte huit médicaments, dont le lorazépam 1 mg au coucher depuis neuf ans, pour dormir. Sur le comptoir de la cuisine, vous remarquez un flacon de millepertuis et une boîte de comprimés pour dormir vendus sans ordonnance.",
+      "questions": [
+        {
+          "id": "Q-077-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-077-02"
+          ],
+          "enonce": "Pour obtenir une histoire médicamenteuse complète, quelles sont les deux démarches les plus utiles ? Choisissez-en DEUX.",
+          "choix": [
+            "Passer en revue avec elle chacun de ses flacons, y compris les produits sans ordonnance",
+            "Joindre son pharmacien communautaire pour comparer les listes",
+            "Se fier à la liste de médicaments de sa dernière hospitalisation",
+            "Lui demander de nommer ses médicaments de mémoire",
+            "Faire mesurer le taux sanguin de chacun de ses médicaments",
+            "Limiter la revue aux médicaments prescrits par ses médecins"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le cadre de référence du MSSS demande d'obtenir une histoire médicamenteuse qui comprend les médicaments prescrits et ceux en vente libre, par une entrevue avec la personne ou son proche aidant, et par au moins une autre démarche : la revue de la liste personnalisée, l'inspection des fioles ou une discussion avec le pharmacien communautaire. Les produits vendus sans ordonnance, dont les produits naturels, sont souvent oubliés et peuvent interagir avec les médicaments prescrits ; le millepertuis, par exemple, peut inhiber ou induire le métabolisme des médicaments. Choisir avec soin rappelle que les personnes âgées prennent plus de médicaments prescrits et non prescrits que le reste de la population.",
+          "pourquoi_pas": {
+            "2": "Une liste ancienne peut être incomplète ; on la vérifie avec elle et avec sa pharmacie.",
+            "3": "La mémoire seule laisse passer des produits, surtout ceux qui sont vendus sans ordonnance.",
+            "4": "Un dosage sanguin ne dit pas quels produits elle prend réellement.",
+            "5": "Les produits sans ordonnance, souvent oubliés, peuvent interagir avec ses médicaments."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-histoire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-medicaments",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-revision",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-002",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-077-02",
+            "KE-077-01"
+          ],
+          "enonce": "Les comprimés pour dormir vendus sans ordonnance contiennent de la diphenhydramine. Quel est le principal risque de ce produit chez elle ? Choisissez-en UNE.",
+          "choix": [
+            "De la confusion et de la sédation",
+            "Une hausse de la tension artérielle",
+            "Une baisse du taux de sodium sanguin",
+            "Un saignement digestif sous apixaban",
+            "Une hypoglycémie pendant la nuit"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La diphenhydramine figure parmi les médicaments potentiellement inappropriés en gériatrie du cadre du MSSS : les antihistaminiques peuvent avoir de puissantes propriétés anticholinergiques, ils peuvent causer de la confusion et de la sédation et ne devraient pas servir d'hypnotiques. Une charge anticholinergique plus élevée s'accompagne de plus de troubles cognitifs et de delirium. Chez elle, cette sédation s'ajoute à celle du lorazépam, alors qu'elle a déjà fait deux chutes.",
+          "pourquoi_pas": {
+            "1": "Ce n'est pas le risque que le cadre du MSSS retient pour la diphenhydramine : il en retient la confusion et la sédation, liées à ses propriétés anticholinergiques.",
+            "2": "Ce n'est pas le risque que le cadre du MSSS retient pour la diphenhydramine : il en retient la confusion et la sédation, liées à ses propriétés anticholinergiques.",
+            "3": "Ce n'est pas le risque que le cadre du MSSS retient pour la diphenhydramine : il en retient la confusion et la sédation, liées à ses propriétés anticholinergiques.",
+            "4": "Ce n'est pas le risque que le cadre du MSSS retient pour la diphenhydramine : il en retient la confusion et la sédation, liées à ses propriétés anticholinergiques."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-inappropries",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-medicaments",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-003",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-077-01"
+          ],
+          "enonce": "Concernant le lorazépam, quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Lui proposer de diminuer graduellement la dose jusqu'à l'arrêt",
+            "Le poursuivre, puisqu'elle le prend depuis des années sans problème",
+            "Le remplacer par du diazépam, une benzodiazépine à action plus longue",
+            "Le cesser dès ce soir pour réduire au plus vite le risque de chute",
+            "Le garder, mais seulement les soirs où elle a du mal à s'endormir"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La ligne directrice canadienne de déprescription recommande fortement de diminuer lentement la dose des agonistes des récepteurs des benzodiazépines chez les 65 ans et plus, quelle que soit la durée d'utilisation. Ces médicaments exposent à des chutes, à des fractures et à des troubles cognitifs, surtout chez la personne âgée, alors que leur efficacité sur l'insomnie peut diminuer en 4 semaines. La Société canadienne de gériatrie (Choisir avec soin) rappelle que le risque d'accidents de la route, de chutes et de fractures de la hanche peut plus que doubler chez la personne âgée qui prend un sédatif-hypnotique.",
+          "pourquoi_pas": {
+            "1": "La recommandation vaut quelle que soit la durée d'utilisation : le risque de chutes et de fractures persiste.",
+            "2": "Passer à une benzodiazépine à longue action n'a pas montré moins de symptômes de sevrage ni un meilleur taux d'arrêt.",
+            "3": "La ligne directrice recommande une diminution lente de la dose, et non un arrêt brusque.",
+            "4": "La recommandation est de diminuer lentement jusqu'à l'arrêt ; une prise au besoin maintient l'exposition au médicament."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BZRA-recommandation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BZRA-mefaits",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BZRA-sevrage",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-077-01"
+          ],
+          "enonce": "Mme Gagnon accepte de diminuer le lorazépam. Quel plan est le plus approprié ? Choisissez-en UNE.",
+          "choix": [
+            "Baisser d'environ 25 % aux 2 semaines et la suivre à chaque palier",
+            "Baisser de 25 % chaque jour et la revoir une fois l'arrêt atteint",
+            "Cesser d'emblée et la revoir dans trois mois pour faire le point",
+            "Baisser aux 2 semaines, mais ne la revoir qu'en cas de chute",
+            "Remplacer le lorazépam par la diphenhydramine durant le sevrage"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les essais ont utilisé des diminutions très graduelles, par exemple de 25 % toutes les 2 semaines, puis de 12,5 % toutes les 2 semaines vers la fin, suivies de jours sans médicament. À chaque palier, soit environ toutes les 1 à 2 semaines, on surveille les symptômes de sevrage (anxiété, irritabilité, sudation, symptômes digestifs, insomnie), les bienfaits (moins de somnolence le jour, meilleure cognition, moins de chutes), l'humeur et le sommeil ; le suivi peut se faire par rendez-vous ou par téléphone. On peut lui dire que l'insomnie du sevrage est en général légère et qu'à 12 mois, elle ne dort pas moins bien que si elle avait continué.",
+          "pourquoi_pas": {
+            "1": "Une baisse quotidienne est trop rapide ; les essais diminuaient la dose toutes les 1 à 2 semaines.",
+            "2": "Un arrêt d'emblée ne correspond pas à la diminution lente recommandée, et le suivi doit accompagner chaque palier.",
+            "3": "On la suit à chaque palier, environ toutes les 1 à 2 semaines, pour les symptômes de sevrage, le sommeil et l'humeur.",
+            "4": "La diphenhydramine cause de la confusion et de la sédation et ne devrait pas servir d'hypnotique chez la personne âgée."
+          },
+          "perle": "Les symptômes de sevrage, quand ils surviennent, sont légers et brefs dans bien des cas : de quelques jours à environ 4 semaines.",
+          "sources": [
+            {
+              "extrait": "SRC-BZRA-sevrage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BZRA-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BZRA-entretien",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-AAPA-inappropries",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-077-02",
+      "milieu": "bureau",
+      "vignette": "M. Tremblay, 79 ans, vient pour son suivi annuel avec sa fille. Il a fait un infarctus il y a six ans et prend sept médicaments, dont l'atorvastatine 40 mg. Il marche avec une canne depuis une fracture de la hanche l'an dernier, mais il fait encore ses courses et cuisine seul. Il trouve qu'il prend « trop de pilules » et vous demande s'il peut en cesser quelques-unes. Sa fille ajoute qu'il a l'air plus fatigué et qu'il a perdu 4 kg depuis l'été.",
+      "questions": [
+        {
+          "id": "Q-077-005",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-077-01"
+          ],
+          "enonce": "Concernant l'atorvastatine, quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Discuter des bénéfices avec lui et proposer de la poursuivre",
+            "La cesser, puisque sa fragilité en annule le bénéfice",
+            "La cesser, puisqu'il a dépassé l'âge de la plupart des études",
+            "Réduire la dose de moitié pour alléger son traitement",
+            "La suspendre trois mois, puis la reprendre si son LDL monte"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La ligne directrice canadienne de déprescription des statines (2026) suggère de poursuivre la statine en prévention secondaire chez la personne âgée qui n'est pas en fin de vie. M. Tremblay est autonome pour ses courses et ses repas : rien n'indique une fin de vie. Toute décision se prend avec le patient et ses proches, en tenant compte de son état fonctionnel, de sa mobilité, de sa cognition, de sa fragilité, de son espérance de vie, du nombre de comprimés et de ses objectifs de soins. La fragilité seule ne justifie pas l'arrêt, mais elle peut amener à en discuter.",
+          "pourquoi_pas": {
+            "1": "La fragilité seule ne justifie pas l'arrêt d'une statine ; elle peut seulement amener à en discuter.",
+            "2": "La ligne directrice vise les 65 ans et plus et suggère de poursuivre en prévention secondaire hors fin de vie.",
+            "3": "Aucune donnée n'a permis de recommander une réduction de la dose d'une statine.",
+            "4": "La ligne directrice suggère de poursuivre la statine ; elle ne propose pas de pause d'essai guidée par le LDL."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-STATINES-recommandations",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-STATINES-decision",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-STATINES-fragilite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-077-01"
+          ],
+          "enonce": "Pour répondre à sa demande de prendre moins de médicaments, quelle démarche est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Revoir l'indication, la dose et les interactions de chacun",
+            "Cesser d'abord le médicament qu'il a commencé le plus récemment",
+            "Cesser en une fois l'ensemble de ses médicaments préventifs",
+            "Attendre un effet indésirable avant de revoir sa liste",
+            "Lui demander lesquels il préfère cesser et suivre son choix"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez la personne âgée qui prend plusieurs médicaments, on révise périodiquement chacun d'eux : est-il toujours indiqué, la dose est-elle appropriée, y a-t-il des interactions ? Choisir avec soin rappelle que la polypharmacie peut nuire à l'observance et augmenter les effets indésirables, le risque de troubles cognitifs, de chutes et de déclin fonctionnel ; la révision repère les médicaments à risque, les interactions et ceux poursuivis au-delà de leur indication. La déprescription est un arrêt ou une réduction de dose planifié et supervisé, envisagé quand un médicament n'est plus nécessaire, que ses méfaits dépassent ses bienfaits ou qu'il ne correspond plus aux objectifs du patient.",
+          "pourquoi_pas": {
+            "1": "L'ordre de début des médicaments ne dit pas lesquels sont encore utiles ; chacun doit être révisé.",
+            "2": "La déprescription est planifiée et supervisée, médicament par médicament ; sa statine, par exemple, devrait être poursuivie.",
+            "3": "La révision périodique sert justement à prévenir les effets indésirables, pas à attendre qu'ils surviennent.",
+            "4": "Ses préférences comptent, mais la décision se prend après la révision de chaque médicament, dans une démarche planifiée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-GER-revision",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-STATINES-definition",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-AAPA-medicaments",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-007",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-077-05"
+          ],
+          "enonce": "Que faire de la fatigue et de la perte de poids que rapporte sa fille ? Choisissez-en UNE.",
+          "choix": [
+            "Les évaluer, sans écarter une dépression ou une autre maladie",
+            "Les attribuer au vieillissement et rassurer sa fille",
+            "Les attribuer à l'atorvastatine et cesser ce médicament",
+            "Lui conseiller un supplément et le revoir dans un an",
+            "Attendre qu'il se plaigne lui-même de ces symptômes"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez la personne âgée, une maladie peut se présenter de façon atypique : on ne l'écarte pas sans une évaluation minutieuse. Le cadre du MSSS décrit une sous-déclaration des problèmes de santé, faussement attribués au vieillissement normal, et des présentations souvent syndromiques (chute, perte de poids, etc.) qui exposent à un retard de diagnostic. La Coalition canadienne pour la santé mentale des personnes âgées recommande de rechercher une dépression chez la personne âgée qui a des plaintes somatiques importantes, refuse de manger ou néglige ses soins.",
+          "pourquoi_pas": {
+            "1": "Attribuer ces symptômes au vieillissement normal est justement l'erreur qui retarde le diagnostic.",
+            "2": "Conclure à un effet de la statine sans évaluation est prématuré et ferait manquer une autre cause.",
+            "3": "Un supplément sans évaluation retarde le diagnostic d'une maladie, comme une dépression.",
+            "4": "Les personnes âgées sous-déclarent leurs problèmes de santé ; l'information de sa fille doit être évaluée maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-presentation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCSMH-DEP-cibles",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-008",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-077-01"
+          ],
+          "enonce": "Dans quelles situations serait-il le plus pertinent de rediscuter de sa statine ? Choisissez-en DEUX.",
+          "choix": [
+            "Un déménagement en résidence ou en CHSLD",
+            "Un déclin marqué de sa santé ou de son autonomie",
+            "Son 85e anniversaire, s'il reste en forme",
+            "Un LDL-cholestérol sous la cible au bilan",
+            "Un renouvellement de son ordonnance",
+            "Un bilan hépatique normal au suivi"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "La ligne directrice de déprescription des statines nomme comme occasions d'en discuter les révisions de la médication, les changements de milieu de soins et les changements de l'état de santé ou de l'état fonctionnel. Elle suggère d'arrêter la statine en fin de vie, c'est-à-dire quand le clinicien ne serait pas surpris que la personne meure dans l'année.",
+          "pourquoi_pas": {
+            "2": "L'âge seul n'est pas un motif de revoir la statine ; ce sont les changements de santé, d'autonomie ou de milieu qui comptent.",
+            "3": "Un LDL à la cible montre que le traitement agit ; ce n'est pas une raison de le revoir.",
+            "4": "Un renouvellement de routine n'est pas un des moments que nomme la ligne directrice.",
+            "5": "Un bilan hépatique normal ne change pas la décision de poursuivre ou d'arrêter la statine."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-STATINES-decision",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-STATINES-recommandations",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-077-03",
+      "milieu": "domicile",
+      "vignette": "Mme Bouchard, 88 ans, vit en CHSLD. Elle a une démence modérée et se promène d'habitude dans l'unité en saluant le personnel. L'infirmière vous appelle : depuis hier, Mme Bouchard reste au lit, somnole pendant les repas et mange peu. Elle ne se plaint de rien. Sa température est de 37,8 °C, sa fréquence respiratoire de 24/min et sa saturation de 91 % à l'air ambiant. Une bandelette urinaire faite ce matin montre des nitrites et des leucocytes.",
+      "questions": [
+        {
+          "id": "Q-077-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-077-05"
+          ],
+          "enonce": "Quelle est l'interprétation la plus probable de ce changement ? Choisissez-en UNE.",
+          "choix": [
+            "Un delirium hypoactif révélant une maladie aiguë",
+            "Une progression attendue de sa démence",
+            "Une dépression, puisqu'elle mange moins",
+            "Une fatigue liée à l'âge, sans maladie aiguë",
+            "Une infection urinaire, d'après la bandelette"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez une personne atteinte de démence, un changement brusque de la cognition, du fonctionnement ou du comportement peut être un delirium ; s'il se confirme, on en cherche la cause et on la traite. Le delirium est un mode de présentation d'une maladie aiguë, d'une intoxication ou de l'effet indésirable d'un médicament. Sa forme hypoactive, faite de léthargie et de ralentissement, est moins reconnue, y compris par les médecins. Ses signes vitaux anormaux renforcent l'hypothèse d'une maladie aiguë.",
+          "pourquoi_pas": {
+            "1": "Un changement apparu en un jour ne correspond pas à l'évolution d'une démence ; il faut chercher un delirium.",
+            "2": "La dépression peut causer un déclin, mais un changement brusque avec des signes vitaux anormaux oriente d'abord vers un delirium.",
+            "3": "Attribuer ce changement à l'âge retarde le diagnostic d'une maladie aiguë.",
+            "4": "Sans symptômes urinaires précis, une bandelette positive ne suffit pas à conclure à une infection urinaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC3-PEC-delirium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-delirium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-presentation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-077-05"
+          ],
+          "enonce": "Comment interpréter la bandelette urinaire ? Choisissez-en UNE.",
+          "choix": [
+            "Sans symptômes urinaires précis, elle ne confirme pas d'infection",
+            "Elle confirme une infection urinaire à traiter dès maintenant",
+            "Elle explique à elle seule sa somnolence et sa baisse d'appétit",
+            "Elle justifie un antibiotique préventif pour le reste de l'hiver",
+            "Elle permet d'écarter les autres causes de son changement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La Société canadienne de gériatrie (Choisir avec soin) recommande de ne pas traiter par antibiotique une bactériurie chez la personne âgée en l'absence de symptômes urinaires précis. La bactériurie asymptomatique ne s'accompagne pas de complications, et son traitement n'apporte aucun bienfait tout en causant plus d'effets indésirables. Ce sont des symptômes cliniques précis, associés à la bactériurie, qui définissent une infection urinaire. Il faut donc chercher une autre cause à son changement.",
+          "pourquoi_pas": {
+            "1": "Une bactériurie sans symptômes urinaires précis ne se traite pas chez la personne âgée.",
+            "2": "Une bactériurie sans symptômes urinaires n'explique pas à elle seule un changement brusque ; il faut en chercher la cause.",
+            "3": "Un antibiotique pour une bactériurie asymptomatique n'apporte aucun bienfait et cause plus d'effets indésirables.",
+            "4": "La bandelette ne permet d'écarter aucune cause ; l'évaluation doit se poursuivre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-GER-bacteriurie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-011",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-077-05",
+            "KE-077-04"
+          ],
+          "enonce": "Quelles informations faut-il obtenir de l'équipe pour orienter l'évaluation ? Choisissez-en DEUX.",
+          "choix": [
+            "Les médicaments ajoutés ou modifiés récemment",
+            "Son état mental et fonctionnel habituel",
+            "La date de sa dernière densité osseuse",
+            "Son résultat au dernier dépistage du cancer du côlon",
+            "La date de son dernier vaccin contre le zona",
+            "Le résultat de son dernier bilan lipidique"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le delirium peut être causé par l'effet indésirable d'un médicament : les changements récents de médication font partie de l'évaluation. Comparer son état actuel à son état mental et fonctionnel habituel permet de reconnaître un changement brusque, qui évoque un delirium plutôt qu'une évolution de la démence. Le cadre du MSSS rappelle que la perte d'autonomie et la confusion sont des symptômes, et non des diagnostics, et recommande de confirmer les renseignements auprès d'un proche aidant.",
+          "pourquoi_pas": {
+            "2": "Cette information n'aide pas à trouver la cause d'un changement brusque de son état.",
+            "3": "Cette information n'aide pas à trouver la cause d'un changement brusque de son état.",
+            "4": "Cette information n'aide pas à trouver la cause d'un changement brusque de son état.",
+            "5": "Cette information n'aide pas à trouver la cause d'un changement brusque de son état."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-delirium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCC3-PEC-delirium",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-012",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-077-03"
+          ],
+          "enonce": "Pendant l'évaluation, quelle mesure aide le mieux à limiter sa confusion ? Choisissez-en UNE.",
+          "choix": [
+            "Veiller au port de ses lunettes et de ses appareils auditifs",
+            "La garder au lit jusqu'à ce que l'épisode aigu soit terminé",
+            "Installer des contentions au lit pour prévenir les chutes",
+            "Lui donner un sédatif au coucher pour qu'elle dorme mieux",
+            "Limiter les visites de sa famille pour qu'elle se repose"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Parmi les interventions préventives systématiques, le cadre du MSSS demande d'assurer le port des lunettes et des appareils auditifs pour maintenir l'état cognitif. L'alitement entraîne du delirium, du déconditionnement, des chutes et une perte d'autonomie, et la mobilisation est rarement contre-indiquée. Choisir avec soin déconseille les contentions physiques pour les symptômes du delirium et recommande plutôt la présence de la famille, de bénévoles ou d'accompagnateurs ; il déconseille aussi les sédatifs-hypnotiques comme premier choix pour le delirium.",
+          "pourquoi_pas": {
+            "1": "L'alitement favorise le delirium, le déconditionnement, les chutes et la perte d'autonomie.",
+            "2": "Les contentions augmentent l'agitation et causent des complications ; elles sont à éviter.",
+            "3": "Les sédatifs-hypnotiques ne sont pas un premier choix pour le delirium chez la personne âgée.",
+            "4": "La présence de la famille est recommandée ; elle aide plutôt qu'elle ne nuit."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-sens",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-alitement",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-contentions",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-077-04",
+      "milieu": "hopital",
+      "vignette": "M. Lefebvre, 82 ans, est hospitalisé depuis dix jours pour une insuffisance cardiaque décompensée, maintenant stabilisée. Il vit avec sa conjointe de 80 ans dans un logement au deuxième étage, sans ascenseur. Avant l'admission, il faisait l'épicerie et s'occupait des comptes du couple. Depuis, il marche avec une marchette et a besoin d'aide pour se laver. Son congé est prévu dans trois jours.",
+      "questions": [
+        {
+          "id": "Q-077-013",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-077-04"
+          ],
+          "enonce": "Pour planifier son retour à domicile, quelles sont les informations les plus utiles à recueillir ? Choisissez-en TROIS.",
+          "choix": [
+            "Son autonomie pour les AVQ et les AVD avant l'admission",
+            "L'aide que sa conjointe et ses proches peuvent lui offrir",
+            "Les chutes survenues au cours des six derniers mois",
+            "Son résultat au dernier dépistage du cancer colorectal",
+            "La date de son dernier bilan lipidique complet",
+            "Le résultat de sa dernière densité osseuse",
+            "La date de son dernier vaccin contre le zona",
+            "Le métier qu'il a exercé avant de prendre sa retraite",
+            "Le groupe sanguin inscrit à son dossier médical"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Chez la personne âgée, on évalue l'état fonctionnel pour anticiper les changements à apporter à son environnement et s'assurer que le soutien social est suffisant. Le cadre du MSSS énumère les points à vérifier : l'état fonctionnel (activités de la vie quotidienne et domestique, AVQ-AVD) et la mobilité, les changements récents d'autonomie, le milieu de vie, le réseau social, les médicaments, les chutes et la perte de poids des six derniers mois, en confirmant les renseignements auprès d'un proche aidant. Près du tiers des personnes âgées hospitalisées en soins aigus subissent un déclin fonctionnel.",
+          "pourquoi_pas": {
+            "3": "Cette information ne sert pas à planifier son retour à domicile ni l'aide dont il aura besoin.",
+            "4": "Cette information ne sert pas à planifier son retour à domicile ni l'aide dont il aura besoin.",
+            "5": "Cette information ne sert pas à planifier son retour à domicile ni l'aide dont il aura besoin.",
+            "6": "Cette information ne sert pas à planifier son retour à domicile ni l'aide dont il aura besoin.",
+            "7": "Cette information ne sert pas à planifier son retour à domicile ni l'aide dont il aura besoin.",
+            "8": "Cette information ne sert pas à planifier son retour à domicile ni l'aide dont il aura besoin."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-alitement",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-077-04"
+          ],
+          "enonce": "Quelle est la conduite la plus appropriée pour préparer son congé ? Choisissez-en UNE.",
+          "choix": [
+            "Planifier le congé avec sa conjointe et les services de soutien à domicile",
+            "Le retourner chez lui comme prévu, puisque son cœur est stabilisé",
+            "L'orienter d'emblée vers un CHSLD en raison de sa perte d'autonomie",
+            "Le garder au lit jusqu'au congé pour éviter une chute à l'hôpital",
+            "Laisser sa conjointe organiser seule l'aide dont il aura besoin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le départ de l'hôpital est une transition qui rend la personne âgée particulièrement vulnérable. Selon le cadre du MSSS, il doit être planifié, avec des interventions qui favorisent la continuité des soins, le maintien ou l'amélioration de l'autonomie et un plan de service de soutien à domicile, en collaboration avec l'équipe qui prendra le relais et avec les proches aidants. L'alitement accélère la perte d'autonomie, et la mobilisation est rarement contre-indiquée.",
+          "pourquoi_pas": {
+            "1": "Sa perte d'autonomie récente et son logement sans ascenseur exigent un plan de soutien avant le retour.",
+            "2": "Rien n'indique que le soutien à domicile ne suffira pas ; le plan vise d'abord le maintien et l'amélioration de son autonomie.",
+            "3": "L'alitement aggrave le déconditionnement et le risque de chute ; la mobilisation est rarement contre-indiquée.",
+            "4": "Le plan se fait en collaboration avec les proches aidants et les services de soutien à domicile, pas par la conjointe seule."
+          },
+          "nuance_qc": "Au Québec, le soutien à domicile relève du CLSC de son CISSS ou CIUSSS ; le cadre de 2011 parle encore des CSSS.",
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-depart",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-alitement",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-015",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-077-03"
+          ],
+          "enonce": "Sa conjointe dit qu'il la fait répéter et qu'il a buté deux fois sur le tapis du corridor la nuit. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Évaluer sa vision et son audition avant le congé",
+            "Attribuer ces difficultés au vieillissement normal",
+            "Lui prescrire un somnifère pour qu'il ne se lève plus la nuit",
+            "Lui conseiller de rester au lit la nuit jusqu'au matin",
+            "Attendre une première chute avant de faire une évaluation"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez la personne âgée, on recherche les facteurs de risque modifiables, comme un trouble visuel ou une atteinte auditive, pour promouvoir la sécurité et l'autonomie. Le cadre du MSSS rappelle que les atteintes sensorielles nuisent à la communication, à la sécurité et à l'adaptation, et que les problèmes de santé sont souvent attribués à tort au vieillissement normal. Le Groupe d'étude canadien recommande de ne pas dépister un trouble visuel chez les 65 ans et plus sans plainte ; ici, des difficultés sont rapportées, et on les évalue.",
+          "pourquoi_pas": {
+            "1": "Attribuer ces difficultés au vieillissement normal retarde la correction de facteurs de risque de chute.",
+            "2": "Les sédatifs-hypnotiques augmentent le risque de chutes et de fractures chez la personne âgée.",
+            "3": "Rester au lit favorise le déconditionnement et les chutes, sans corriger la cause.",
+            "4": "Il a déjà buté deux fois : on évalue les facteurs de risque modifiables sans attendre une chute."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-presentation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-evaluation",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-GECSSP-VISION-recommandation",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-077-05",
+      "milieu": "bureau",
+      "vignette": "Mme Pelletier, 76 ans, consulte avec son fils, qui la trouve « moins présente ». Elle a oublié deux rendez-vous ce printemps et participe moins aux soupers de famille, où elle dit « ne plus suivre la conversation ». Elle vit seule, conduit et gère ses médicaments avec un pilulier. Sa liste de pharmacie comprend le ramipril et l'atorvastatine.",
+      "questions": [
+        {
+          "id": "Q-077-016",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-077-03"
+          ],
+          "enonce": "Pour rechercher une atteinte auditive, quelle question est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "« Avez-vous de la difficulté à entendre au quotidien ? »",
+            "« Croyez-vous avoir une perte auditive ? »",
+            "« Avez-vous des bourdonnements d'oreilles ? »",
+            "« Avez-vous déjà fait une otite dans le passé ? »",
+            "« Vos parents sont-ils devenus sourds en vieillissant ? »"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La 5e Conférence canadienne de consensus sur la démence recommande d'interroger la personne qui a des plaintes cognitives, et son proche, sur les symptômes d'atteinte auditive : on lui demande si elle a de la difficulté à entendre dans la vie de tous les jours, plutôt que si elle a une perte auditive. L'atteinte auditive est un facteur de risque modifiable à rechercher chez la personne âgée.",
+          "pourquoi_pas": {
+            "1": "La conférence de consensus recommande de demander les difficultés au quotidien plutôt que l'existence d'une perte auditive.",
+            "2": "Les bourdonnements ne disent pas si elle a de la difficulté à entendre dans la vie de tous les jours.",
+            "3": "Un antécédent d'otite ne renseigne pas sur une difficulté actuelle à entendre.",
+            "4": "Les antécédents familiaux ne remplacent pas la question sur ses propres difficultés au quotidien."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-audition",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-presentation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-017",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-077-03"
+          ],
+          "enonce": "Elle répond avoir de la difficulté à entendre au restaurant et en groupe. Quelle est la prochaine étape ? Choisissez-en UNE.",
+          "choix": [
+            "Confirmer l'atteinte auditive par une audiométrie",
+            "La rassurer, puisque c'est normal à son âge",
+            "Lui conseiller d'éviter les sorties en groupe",
+            "Commencer un inhibiteur de la cholinestérase",
+            "Attendre que son fils remarque une aggravation"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Si une personne rapporte des symptômes d'atteinte auditive, l'atteinte doit être confirmée par une audiométrie, selon la 5e Conférence canadienne de consensus. Une atteinte auditive non corrigée nuit à la communication et à la sécurité, et elle est souvent attribuée à tort au vieillissement normal.",
+          "pourquoi_pas": {
+            "1": "Les problèmes de santé de la personne âgée sont souvent attribués à tort au vieillissement normal ; il faut confirmer l'atteinte.",
+            "2": "Éviter les sorties l'isole sans corriger la cause ; on confirme d'abord l'atteinte auditive.",
+            "3": "Aucun diagnostic de démence n'est posé ; l'atteinte auditive rapportée doit d'abord être confirmée.",
+            "4": "Des symptômes rapportés justifient une audiométrie maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCC5-audition",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-presentation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-018",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-077-02"
+          ],
+          "enonce": "Quelles questions sont les plus utiles pour compléter sa liste de médicaments ? Choisissez-en DEUX.",
+          "choix": [
+            "« Prenez-vous des produits naturels ou des vitamines ? »",
+            "« Achetez-vous des médicaments sans ordonnance ? »",
+            "« Avez-vous déjà fait une allergie à un médicament ? »",
+            "« Prenez-vous vos comprimés le matin ou le soir ? »",
+            "« Depuis combien de temps prenez-vous le ramipril ? »",
+            "« Avez-vous déjà eu des effets secondaires ? »"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Chez la personne âgée, on s'informe de l'utilisation de produits sans ordonnance : plantes médicinales, pastilles, médicaments en vente libre, vitamines. Ces produits sont souvent oubliés, peuvent interagir avec les médicaments prescrits ou avec les maladies, et peuvent manquer à la liste de la pharmacie. L'histoire médicamenteuse comprend les médicaments prescrits et ceux en vente libre.",
+          "pourquoi_pas": {
+            "2": "Cette question est utile ailleurs dans l'anamnèse, mais elle ne repère pas les produits qui manquent à sa liste de pharmacie.",
+            "3": "Cette question est utile ailleurs dans l'anamnèse, mais elle ne repère pas les produits qui manquent à sa liste de pharmacie.",
+            "4": "Cette question est utile ailleurs dans l'anamnèse, mais elle ne repère pas les produits qui manquent à sa liste de pharmacie.",
+            "5": "Cette question est utile ailleurs dans l'anamnèse, mais elle ne repère pas les produits qui manquent à sa liste de pharmacie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-medicaments",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-histoire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-revision",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-019",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-077-01",
+            "KE-077-02"
+          ],
+          "enonce": "Elle prend chaque soir de la diphenhydramine pour dormir et du ginkgo pour sa mémoire. Quelle est la conduite la plus appropriée pour la diphenhydramine ? Choisissez-en UNE.",
+          "choix": [
+            "Lui proposer de la cesser, puisqu'elle peut causer de la confusion",
+            "La remplacer par du lorazépam au coucher pour mieux dormir",
+            "La poursuivre, puisqu'elle est vendue sans ordonnance",
+            "Ajouter un second antihistaminique le jour, au besoin",
+            "La garder et en reparler seulement si elle fait une chute"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La diphenhydramine fait partie des médicaments potentiellement inappropriés en gériatrie : ses propriétés anticholinergiques peuvent causer de la confusion et de la sédation, et elle ne devrait pas servir d'hypnotique. Chez une patiente qui rapporte des oublis, une charge anticholinergique plus élevée s'accompagne de plus de troubles cognitifs et de delirium. Les benzodiazépines et autres sédatifs-hypnotiques ne sont pas un premier choix pour l'insomnie chez la personne âgée.",
+          "pourquoi_pas": {
+            "1": "Les benzodiazépines ne sont pas un premier choix pour l'insomnie chez la personne âgée ; elles augmentent le risque de chutes et de fractures.",
+            "2": "Être vendu sans ordonnance ne rend pas un produit sans risque ; la diphenhydramine figure parmi les médicaments inappropriés en gériatrie.",
+            "3": "Un second antihistaminique ajouterait à la charge anticholinergique et au risque de confusion.",
+            "4": "On n'attend pas une chute : ses oublis et le risque de confusion justifient d'en parler maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-inappropries",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-medicaments",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-077-06",
+      "milieu": "urgence",
+      "vignette": "Mme Lavoie, 85 ans, est amenée à l'urgence par son fils après deux chutes depuis hier. Elle vit seule et gère d'habitude ses affaires, mais son fils la trouve « mêlée » depuis deux jours. Elle ne se plaint ni de toux ni de douleur. Sa température est de 37,4 °C, sa fréquence cardiaque de 104/min, sa fréquence respiratoire de 26/min et sa saturation de 90 % à l'air ambiant. L'examen ne montre aucune fracture.",
+      "questions": [
+        {
+          "id": "Q-077-020",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-077-05",
+            "KE-077-04"
+          ],
+          "enonce": "Quelles sont les conduites les plus appropriées à cette étape ? Choisissez-en DEUX.",
+          "choix": [
+            "Chercher une maladie aiguë qui expliquerait les chutes et la confusion",
+            "Faire préciser par son fils son état mental et fonctionnel habituel",
+            "Conclure à des chutes mécaniques et organiser son retour",
+            "Attribuer la confusion à une démence débutante non diagnostiquée",
+            "La diriger vers une clinique de mémoire sans autre examen",
+            "Attendre une fièvre franche avant de chercher une infection"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Chez la personne âgée, une maladie aiguë se présente souvent par un syndrome (delirium, chute, immobilisme, incontinence, perte de poids) qui expose à un retard de diagnostic. Le delirium est un mode de présentation d'une maladie aiguë ; la confusion et la perte d'autonomie sont des symptômes, et non des diagnostics. Un proche permet de confirmer l'état habituel et de mesurer le changement récent. Ses signes vitaux anormaux renforcent l'hypothèse d'une maladie aiguë.",
+          "pourquoi_pas": {
+            "2": "Des chutes accompagnées de confusion récente et de signes vitaux anormaux évoquent une maladie aiguë, pas une simple chute mécanique.",
+            "3": "Une confusion apparue en deux jours évoque un delirium, pas une démence.",
+            "4": "Une confusion récente impose de chercher une maladie aiguë avant toute évaluation de la mémoire.",
+            "5": "Chez la personne âgée, la présentation peut être atypique ; attendre un signe classique retarde le diagnostic."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-presentation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-delirium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-evaluation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-021",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-077-05"
+          ],
+          "enonce": "Comment interpréter l'absence de toux et de fièvre franche chez elle ? Choisissez-en UNE.",
+          "choix": [
+            "Elle n'écarte pas une pneumonie, vu sa présentation",
+            "Elle écarte une infection pulmonaire chez elle",
+            "Elle oriente plutôt vers une cause psychiatrique",
+            "Elle montre que ses chutes sont d'origine mécanique",
+            "Elle permet de la renvoyer sans autre examen"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'élément clé du CMFC le rappelle : chez la personne âgée, le mode de présentation des maladies peut être atypique, par exemple celui de la pneumonie, et on ne l'écarte pas sans une évaluation minutieuse. Le cadre du MSSS décrit des présentations souvent syndromiques, comme la chute ou le delirium, avec un risque de retard de diagnostic. Sa tachypnée et sa saturation basse doivent faire chercher une cause pulmonaire.",
+          "pourquoi_pas": {
+            "1": "Chez la personne âgée, la présentation d'une pneumonie peut être atypique ; l'absence de toux ou de fièvre franche ne l'écarte pas.",
+            "2": "Une confusion récente avec des signes vitaux anormaux évoque d'abord une maladie aiguë.",
+            "3": "Ses signes vitaux anormaux et sa confusion récente évoquent une cause médicale, pas une chute mécanique.",
+            "4": "Une présentation atypique impose une évaluation minutieuse avant tout congé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-presentation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-delirium",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-077-022",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-077-03",
+            "KE-077-01"
+          ],
+          "enonce": "Au congé, son fils demande comment éviter d'autres chutes. Elle dit mal voir depuis quelques mois et prend chaque soir de la diphenhydramine pour dormir. Quelles mesures sont les plus appropriées ? Choisissez-en DEUX.",
+          "choix": [
+            "Faire évaluer sa vision par un professionnel",
+            "Lui proposer de cesser la diphenhydramine",
+            "Lui conseiller de rester au lit le plus possible",
+            "Remplacer la diphenhydramine par du lorazépam",
+            "Attendre une troisième chute avant d'intervenir",
+            "Lui demander de limiter ses sorties à pied"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "On recherche les facteurs de risque modifiables, comme un trouble visuel, pour promouvoir la sécurité et l'autonomie ; ici, elle rapporte une baisse de vision, ce qui justifie une évaluation, contrairement au dépistage systématique des personnes sans plainte, que le Groupe d'étude canadien déconseille. La diphenhydramine peut causer de la confusion et de la sédation et ne devrait pas servir d'hypnotique chez la personne âgée. La réduction de la mobilisation entraîne du déconditionnement, des chutes et une perte d'autonomie.",
+          "pourquoi_pas": {
+            "2": "L'alitement entraîne du déconditionnement, des chutes et une perte d'autonomie.",
+            "3": "Les benzodiazépines augmentent le risque de chutes et de fractures de la hanche chez la personne âgée.",
+            "4": "Deux chutes suffisent à rechercher et corriger les facteurs de risque modifiables.",
+            "5": "Réduire sa mobilité favorise le déconditionnement et les chutes, sans corriger les causes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AAPA-inappropries",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AAPA-presentation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-VISION-recommandation",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-AAPA-alitement",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-16",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
