@@ -1,0 +1,511 @@
+{
+  "sujet": {
+    "rang": 90,
+    "titre": "Soins palliatifs"
+  },
+  "note": "Questions éclair tirées de Choisir avec soin (soins palliatifs, 2024), du modèle de l'ACSP (2013), de l'INESSS (niveaux de soins, 2016) et, pour la douleur cancéreuse, du guide d'Alberta Health Services (2018).",
+  "questions": [
+    {
+      "id": "E-090-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-01",
+        "KE-090-02"
+      ],
+      "enonce": "Quand Choisir avec soin recommande-t-il d'offrir des soins palliatifs à une personne gravement malade en détresse ?",
+      "choix": [
+        "Même pendant un traitement actif",
+        "Après l'arrêt des traitements",
+        "Au dernier mois de vie",
+        "Seulement en cas de cancer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ne retarde pas les soins palliatifs parce que la personne poursuit un traitement de la maladie : quel que soit le diagnostic ou le pronostic, leur intégration améliore les symptômes et la qualité de vie.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-PAL-precoce",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ACSP-portee",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-01"
+      ],
+      "enonce": "Quelle mesure est aussi efficace que l'oxygène contre la dyspnée sans hypoxémie ?",
+      "choix": [
+        "Un débit d'air",
+        "Une perfusion IV",
+        "Un bronchodilatateur",
+        "Un diurétique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'oxygène n'aide pas la personne essoufflée qui n'est pas hypoxémique ; un débit d'air s'est montré aussi efficace. On ne donne donc pas d'oxygène pour une dyspnée sans hypoxémie.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-PAL-oxygene",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-04"
+      ],
+      "enonce": "Quel laxatif, donné seul, est inefficace pour prévenir la constipation causée par les opioïdes ?",
+      "choix": [
+        "Le docusate",
+        "Le séné",
+        "Le polyéthylèneglycol",
+        "Le lactulose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le docusate n'est pas plus efficace qu'un placebo contre la constipation ; on prévient plutôt la constipation des opioïdes avec un laxatif stimulant, comme le séné, ou osmotique, comme le polyéthylèneglycol.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-PAL-constipation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-AHS-constipation",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-04"
+      ],
+      "enonce": "Quel effet indésirable des opioïdes persiste, parce que la tolérance s'y développe peu ?",
+      "choix": [
+        "La constipation",
+        "Les nausées",
+        "La sédation initiale",
+        "Les vomissements"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La constipation persiste, car il ne s'y développe que peu ou pas de tolérance ; un laxatif accompagne presque toujours l'opioïde. La tolérance aux nausées survient habituellement en 5 à 10 jours.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-constipation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-AHS-nausees",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-04"
+      ],
+      "enonce": "Quel produit peut aggraver la constipation d'une personne qui prend des opioïdes ?",
+      "choix": [
+        "Le psyllium",
+        "Le séné",
+        "Le polyéthylèneglycol",
+        "Le bisacodyl"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les suppléments de fibres médicinales, comme le psyllium, peuvent aggraver la constipation ; le séné et le polyéthylèneglycol sont suggérés en prévention.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-constipation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-04"
+      ],
+      "enonce": "Quelle dose d'entredose d'opioïde prescrit-on contre la douleur cancéreuse ?",
+      "choix": [
+        "10 % de la dose totale",
+        "1 % de la dose totale",
+        "50 % de la dose totale",
+        "100 % de la dose totale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'entredose correspond à environ 10 % de la dose quotidienne totale et peut se donner jusqu'à toutes les heures au besoin.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-percees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-04"
+      ],
+      "enonce": "Au-delà de combien d'entredoses par jour, de façon régulière, réévalue-t-on l'analgésie de base ?",
+      "choix": [
+        "Plus de 4",
+        "Plus de 1",
+        "Plus de 10",
+        "Plus de 20"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Si la personne prend régulièrement plus de 4 entredoses par jour, on réévalue la dose de base de l'analgésie.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-percees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-04"
+      ],
+      "enonce": "Quel opioïde a une utilité limitée parce qu'il doit être transformé en morphine par le CYP 2D6 ?",
+      "choix": [
+        "La codéine",
+        "L'hydromorphone",
+        "L'oxycodone",
+        "Le fentanyl"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La morphine, l'hydromorphone ou l'oxycodone orales sont de première intention pour la douleur modérée à grave ; la codéine est limitée, car elle doit être transformée en morphine par le CYP 2D6.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-opioides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-04"
+      ],
+      "enonce": "Quelle condition doit être remplie avant de commencer un timbre de fentanyl contre la douleur cancéreuse ?",
+      "choix": [
+        "Une tolérance aux opioïdes",
+        "Une douleur aiguë instable",
+        "Un premier opioïde",
+        "Une titration rapide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le fentanyl ne se commence pas chez la personne qui n'a jamais pris d'opioïde ; le timbre convient à une douleur grave mais stable.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-titration",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-AHS-opioides",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-090-04"
+      ],
+      "enonce": "Lequel de ces signes est un signe précoce de toxicité des opioïdes ?",
+      "choix": [
+        "Des myoclonies",
+        "Une diarrhée",
+        "Une hypertension",
+        "Une toux sèche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les signes précoces de toxicité comprennent une agitation subtile, des rêves saisissants, des pseudo-hallucinations et des myoclonies ; la déshydratation et l'insuffisance rénale augmentent ce risque.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-rein",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-AHS-neurotoxicite",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-04",
+        "KE-090-01"
+      ],
+      "enonce": "Chez une personne en insuffisance rénale sous opioïdes, quelle formulation évite-t-on ?",
+      "choix": [
+        "Les formulations à longue action",
+        "Les comprimés à action rapide",
+        "Les solutions orales",
+        "Les injections sous-cutanées"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'insuffisance rénale réduit l'élimination de la codéine, de la morphine et de l'oxycodone : on réduit la dose ou espace les prises et on évite les formulations à longue action.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-rein",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-01"
+      ],
+      "enonce": "Quel médicament réévalue-t-on quand l'espérance de vie est plus courte que le délai de son bienfait ?",
+      "choix": [
+        "La statine",
+        "Le laxatif sous opioïde",
+        "L'antiémétique",
+        "L'analgésique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On réévalue les médicaments de réduction du risque à long terme, comme les statines, les antihypertenseurs et les hypoglycémiants oraux, mais on garde ceux qui préviennent l'inconfort, comme les laxatifs avec les opioïdes.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-PAL-medicaments",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-090-05"
+      ],
+      "enonce": "Quand Choisir avec soin recommande-t-il d'amorcer la planification préalable des soins ?",
+      "choix": [
+        "Tôt, puis régulièrement",
+        "Au diagnostic de démence",
+        "À l'admission en CHSLD",
+        "Aux derniers jours de vie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La planification préalable des soins convient même aux adultes en bonne santé : on l'amorce tôt et on la reprend régulièrement et quand la situation change. Elle comprend le choix d'un mandataire.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-PAL-planification",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-090-02"
+      ],
+      "enonce": "Selon l'ACSP, comment les soins palliatifs sont-ils offerts le plus efficacement ?",
+      "choix": [
+        "Par une équipe interprofessionnelle",
+        "Par le médecin traitant seul",
+        "Par les proches seulement",
+        "Par un centre spécialisé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les soins palliatifs sont offerts le plus efficacement par une équipe interprofessionnelle qui, avec les proches, forme un cercle de soins autour de la personne et de sa famille.",
+      "sources": [
+        {
+          "extrait": "SRC-ACSP-equipe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-090-015",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-090-05"
+      ],
+      "enonce": "Selon l'INESSS, lequel de ces événements doit faire réviser le niveau de soins d'une personne ?",
+      "choix": [
+        "Un changement d'état de santé",
+        "Un changement d'assurance",
+        "Un changement de pharmacie",
+        "Un changement d'adresse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le niveau de soins se révise à tout changement de l'état de santé, à la demande de la personne ou de son représentant, et périodiquement, par exemple chaque année, si l'état est stable.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-NIV-revision",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

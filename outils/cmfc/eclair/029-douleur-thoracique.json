@@ -1,0 +1,517 @@
+{
+  "sujet": {
+    "rang": 29,
+    "titre": "Douleur thoracique"
+  },
+  "note": "Questions éclair tirées du guide de la Colombie-Britannique sur la thromboembolie veineuse (2024), seule source vérifiée de ce sujet pour l'instant : elles portent sur l'embolie pulmonaire.",
+  "questions": [
+    {
+      "id": "E-029-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Devant une embolie pulmonaire soupçonnée en externe, quelle est la première étape avant tout examen ?",
+      "choix": [
+        "Calculer le score de Wells",
+        "Doser les D-dimères",
+        "Demander une radiographie pulmonaire",
+        "Faire un électrocardiogramme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On calcule d'abord le score de Wells pour classer l'embolie pulmonaire comme probable ou improbable, avant de demander quelque examen que ce soit.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-wells",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "À partir de quel score de Wells l'embolie pulmonaire est-elle jugée probable ?",
+      "choix": [
+        "4,5 ou plus",
+        "2 ou plus",
+        "6 ou plus",
+        "7,5 ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un score de Wells de 4,5 ou plus rend l'embolie pulmonaire probable ; sous 4,5, elle est improbable.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-T3",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Quel élément vaut 3 points dans le score de Wells pour l'embolie pulmonaire ?",
+      "choix": [
+        "Des signes cliniques de TVP",
+        "Une hémoptysie",
+        "Un cancer actif",
+        "Un pouls de plus de 100"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les signes cliniques de thrombose veineuse profonde et l'absence d'un diagnostic plus probable que l'embolie valent chacun 3 points. Le pouls de plus de 100 vaut 1,5 point ; l'hémoptysie et le cancer, 1 point.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-T3",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Chez une personne en externe dont l'embolie pulmonaire est probable selon Wells, quel est l'examen suivant ?",
+      "choix": [
+        "Une imagerie d'emblée",
+        "Un dosage des D-dimères",
+        "La règle PERC",
+        "Une troponine sérique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Quand l'embolie est probable, on ne dose pas les D-dimères : on passe directement à l'imagerie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-wells",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Chez une personne à faible probabilité clinique d'embolie pulmonaire, que permet un dosage négatif des D-dimères ?",
+      "choix": [
+        "Écarter une embolie aiguë",
+        "Confirmer une embolie aiguë",
+        "Choisir l'anticoagulant",
+        "Situer le caillot"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un résultat négatif écarte sans danger une embolie pulmonaire aiguë quand la probabilité clinique est faible ou improbable ; l'imagerie est alors inutile.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-ddimeres",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TEV-wells",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Que conclut-on d'un dosage élevé des D-dimères chez une personne dont l'embolie pulmonaire est improbable ?",
+      "choix": [
+        "L'embolie reste à démontrer",
+        "L'embolie est confirmée",
+        "L'embolie est écartée",
+        "L'anticoagulation est inutile"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un résultat élevé ne confirme pas l'embolie : les D-dimères montent aussi avec l'infection, l'infarctus, l'inflammation, la chirurgie, le cancer et la grossesse. On poursuit l'investigation par l'imagerie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-ddimeres",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TEV-ddimeres-faux-positifs",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Laquelle de ces situations peut élever les D-dimères en l'absence de thromboembolie ?",
+      "choix": [
+        "La grossesse",
+        "L'hypothyroïdie",
+        "La carence en fer",
+        "La migraine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les D-dimères s'élèvent dans la thromboembolie aiguë, mais aussi avec l'infection, l'infarctus, l'inflammation, la chirurgie ou un traumatisme, le cancer et la grossesse.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-ddimeres-faux-positifs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Chez une personne hospitalisée chez qui on soupçonne une embolie pulmonaire, quelle est la conduite recommandée ?",
+      "choix": [
+        "Passer directement à l'imagerie",
+        "Doser d'abord les D-dimères",
+        "Appliquer la règle PERC",
+        "Répéter le score demain"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez la personne hospitalisée, on passe directement à l'imagerie, car la stratification du risque par les D-dimères n'y a pas été validée.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-hospitalises",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Lequel de ces éléments fait partie de la règle PERC pour écarter une embolie pulmonaire ?",
+      "choix": [
+        "Une prise d'œstrogènes",
+        "Un tabagisme actif",
+        "Une toux sèche",
+        "Une fièvre légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La règle PERC comprend l'âge de plus de 50 ans, un pouls de plus de 100, une saturation sous 94 %, un œdème unilatéral de la jambe, une chirurgie ou un traumatisme récents, un antécédent de thromboembolie et la prise d'œstrogènes.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-T3",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "Si l'embolie est improbable selon Wells et qu'aucun critère PERC n'est présent, sous quel seuil est sa probabilité ?",
+      "choix": [
+        "2 %",
+        "10 %",
+        "15 %",
+        "25 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Avec un score de Wells sous 4,5 et aucun critère PERC, la probabilité d'embolie pulmonaire est inférieure à 2 % : d'autres examens peuvent être inutiles.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-PERC",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TEV-T3",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05a"
+      ],
+      "enonce": "À quels patients la règle PERC est-elle destinée ?",
+      "choix": [
+        "Embolie improbable selon Wells",
+        "Embolie probable selon Wells",
+        "Patients hospitalisés",
+        "Patients instables"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La règle PERC sert aux patients vus en externe dont l'embolie est improbable selon Wells. Elle ne s'applique pas quand l'embolie est probable, et la personne hospitalisée passe directement à l'imagerie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-PERC",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TEV-hospitalises",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-029-02",
+        "KE-029-05b"
+      ],
+      "enonce": "Chez une personne stable dont l'embolie pulmonaire est probable, quand commence-t-on l'anticoagulation ?",
+      "choix": [
+        "Avant l'imagerie, sans attendre",
+        "Après le résultat du scanner",
+        "Après l'avis d'un interniste",
+        "Après 24 heures d'observation"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "En attendant l'imagerie, on commence une anticoagulation empirique dès que possible quand l'embolie est probable ; l'angioscanner (ou la scintigraphie) suit dans les 24 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-empirique",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TEV-F2",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-05b",
+        "KE-029-02"
+      ],
+      "enonce": "Dans l'algorithme de l'embolie pulmonaire en externe, dans quel délai fait-on l'imagerie d'une personne stable ?",
+      "choix": [
+        "Dans les 24 heures",
+        "Dans l'heure",
+        "Dans les 72 heures",
+        "Dans la semaine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez la personne stable, on commence l'anticoagulation dès que possible et on obtient l'angioscanner pulmonaire, ou la scintigraphie, dans les 24 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-F2",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-02",
+        "KE-029-05b"
+      ],
+      "enonce": "Quelle tension systolique, avec un pouls de plus de 100, signe une instabilité hémodynamique dans l'embolie pulmonaire ?",
+      "choix": [
+        "Moins de 90 mm Hg",
+        "Moins de 100 mm Hg",
+        "Moins de 110 mm Hg",
+        "Moins de 120 mm Hg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le guide donne comme exemple d'instabilité hémodynamique une tension systolique de moins de 90 mm Hg avec un pouls de plus de 100.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-F4-instabilite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-029-02",
+        "KE-029-05b"
+      ],
+      "enonce": "Devant une embolie pulmonaire soupçonnée avec instabilité hémodynamique, quelle mesure prend-on sans délai ?",
+      "choix": [
+        "Anticoaguler immédiatement",
+        "Doser les D-dimères",
+        "Calculer la règle PERC",
+        "Attendre le scanner"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "En cas d'instabilité, on amorce la réanimation avancée et on demande une consultation urgente, on donne l'anticoagulant immédiatement et on obtient un angioscanner urgent.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TEV-F2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TEV-F4-instabilite",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

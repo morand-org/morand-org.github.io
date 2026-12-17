@@ -28,6 +28,11 @@
   border-radius: 6px 12px 12px 6px; background: var(--cm-accent-pale); color: var(--cp-encre); font: 400 0.84rem/1.5 var(--sans); }
 .cm-avis b { color: var(--cm-accent); }
 
+/* Format des questions : vignettes CMFC ou questions éclair (segment de Géographie) */
+.cm-format { display: grid; justify-items: center; gap: 6px; margin: 0 auto 22px; text-align: center; }
+.cm-format .cp-segment span { padding: 8px 16px; font-size: 0.88rem; }
+.cm-format-aide { margin: 0; font: 400 0.84rem/1.45 var(--sans); color: var(--cp-encre-2); }
+
 /* II. Les sujets : une rangée par sujet (icône, nom, jauge de maîtrise, état) */
 .cm-sujets { display: grid; gap: 10px; max-width: 760px; margin: 0 auto; padding: 0; list-style: none; }
 .cm-sujet-l { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "i nom etat" "i jauge jauge"; align-items: center; column-gap: 12px; row-gap: 6px;
@@ -44,6 +49,10 @@
 .cm-partie.ml-jeu { max-width: 760px; box-sizing: border-box; margin-left: auto; margin-right: auto; padding: 18px 20px 20px; border-color: var(--cp-bord);
   background: radial-gradient(120% 60% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
 .cm-sur { justify-content: space-between; align-items: center; text-align: left; }
+.cm-sur-droite { display: inline-flex; align-items: center; gap: 8px; }
+.cm-chrono { padding: 2px 10px; border: 1px solid var(--cp-bandeau-bord); border-radius: 999px; font: 700 0.9rem/1.3 var(--sans); font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em; color: var(--cp-encre); }
+.cm-chrono.cm-urgent { border-color: var(--cm-erreur); color: var(--cm-erreur); }
 .cm-statut-q { padding: 2px 9px; border-radius: 999px; background: var(--cp-jauge); color: var(--cp-encre-2); font: 600 0.66rem/1.5 var(--sans); letter-spacing: 0.04em; text-transform: none; }
 .cm-statut-q.cm-relue { background: var(--cm-ok-fond); color: var(--cm-ok); }
 .cm-progres { height: 4px; margin: 10px 0 14px; border-radius: 99px; background: var(--cp-jauge); overflow: hidden; }
@@ -62,6 +71,8 @@
 .cm-cas-suite-liste li::marker { color: var(--cm-accent); }
 .cm-enonce { margin: 0 0 14px; font: 400 1.12rem/1.6 var(--serif); color: var(--cp-encre); text-wrap: pretty; }
 .cm-enonce:focus { outline: none; }
+/* Question éclair : pas de vignette ; l'énoncé, plus court, est un peu plus grand */
+.cm-p-eclair .cm-enonce { margin: 4px 0 16px; font-size: 1.24rem; line-height: 1.5; }
 .cm-consigne { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin: 0 0 10px; font: 600 0.84rem/1.4 var(--sans); color: var(--cp-encre); }
 .cm-consigne:empty { display: none; }
 .cm-consigne span { color: var(--cm-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -152,13 +163,27 @@
 .cm-corps .cp-case-partiel { border-color: var(--cm-partiel); background: linear-gradient(135deg, var(--cm-partiel) 50%, var(--cp-jauge) 50%); }
 .cm-fin-liste { display: grid; gap: 6px; max-width: 520px; margin: 14px auto 0; padding: 0; list-style: none; text-align: left; }
 .cm-fin-liste:empty { display: none; }
-.cm-fin-liste li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--cp-bandeau-bord); border-radius: 10px;
+.cm-fin-liste > li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--cp-bandeau-bord); border-radius: 10px;
   background: var(--cp-carte); font: 400 0.84rem/1.4 var(--sans); color: var(--cp-encre); }
-.cm-fin-liste svg { width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cm-fin-liste > li > svg { width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .cm-fin-liste .cm-f-ok svg { stroke: var(--cm-ok); } .cm-fin-liste .cm-f-non svg { stroke: var(--cm-erreur); } .cm-fin-liste .cm-f-partiel svg { stroke: var(--cm-partiel); }
 .cm-fin-liste .cm-f-cas { display: block; margin-top: 8px; padding: 2px 2px 0; border: 0; background: none; font: 400 0.82rem/1.45 var(--sans); color: var(--cp-encre-2); }
 .cm-fin-liste .cm-f-cas:first-child { margin-top: 0; }
 .cm-fin-liste .cm-f-cas b { display: block; font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-accent); }
+.cm-fin-liste .cm-f-sujet { display: block; font: 600 0.68rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-accent); }
+/* Contre-la-montre : questions manquées, avec la bonne réponse et la correction repliée */
+.cm-fin-reprise { margin: 18px 0 0; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-tag); }
+.cm-fin-liste > .cm-f-reprise { display: block; padding: 0; }
+.cm-f-reprise > details > summary { display: grid; gap: 2px; padding: 10px 12px; cursor: pointer; list-style: none; }
+.cm-f-reprise > details > summary::-webkit-details-marker { display: none; }
+.cm-f-reprise > details > summary > span:not(.cm-f-rep) { font: 400 0.92rem/1.45 var(--serif); color: var(--cp-encre); }
+.cm-f-reprise .cm-f-rep { font: 600 0.8rem/1.4 var(--sans); color: var(--cm-ok); }
+.cm-f-reprise > details[open] { padding-bottom: 10px; }
+.cm-f-reprise > details > summary::after { content: "Voir la correction"; margin-top: 4px; font: 600 0.78rem/1.4 var(--sans); color: var(--cp-tag); text-decoration: underline; text-underline-offset: 3px; }
+.cm-f-reprise > details[open] > summary::after { content: "Masquer la correction"; }
+.cm-f-reprise > details > :not(summary) { margin-left: 12px; margin-right: 12px; }
+.cm-f-reprise h3 { margin: 12px 12px 4px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-tag); }
+.cm-f-reprise p { margin-top: 0; margin-bottom: 6px; font: 400 0.88rem/1.55 var(--sans); color: var(--cp-encre); }
 .cm-fin-liste small { font: 600 0.74rem/1.3 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 560px) {
@@ -170,5 +195,7 @@
   .cm-marque { order: 3; flex-basis: 100%; margin-left: 36px; }
   .cm-suite { margin: 16px -14px -16px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
   .cm-sujet-l { padding: 10px 12px; }
+  .cm-p-eclair .cm-enonce { font-size: 1.14rem; }
+  .cm-format .cp-segment span { padding: 8px 12px; font-size: 0.84rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cm-progres i, .cm-option { transition: none; } }

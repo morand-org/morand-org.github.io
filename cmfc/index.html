@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Examen CMFC | Morand</title>
-<meta name="description" content="Préparation à l'examen de certification en médecine de famille du CMFC : cas cliniques, défi du jour et révision espacée.">
+<meta name="description" content="Préparation à l'examen de certification en médecine de famille du CMFC : cas cliniques au format des SAMP et questions éclair, défi du jour, révision espacée, contre-la-montre.">
 <meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
@@ -50,6 +50,8 @@
     <linearGradient id="cp-or-sombre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39a4e"/><stop offset="1" stop-color="#7d5a22"/></linearGradient>
     <symbol id="cm-e-defi" viewBox="0 0 64 64"><path fill="url(#cp-or-sombre)" d="M21 37 14.5 58l7.2-3.6L26 61l5.5-21z"/><path fill="url(#cp-or-sombre)" d="M43 37l6.5 21-7.2-3.6L38 61l-5.5-21z"/><circle fill="url(#cp-or-plein)" cx="32" cy="26" r="20"/><circle fill="none" stroke="#fbf1d3" cx="32" cy="26" r="15" stroke-width="1.3" opacity=".8"/><path fill="#fbf1d3" d="M32 15.5l3 6.2 6.8 1-4.9 4.7 1.2 6.7L32 30.9l-6.1 3.2 1.2-6.7-4.9-4.7 6.8-1z"/></symbol>
     <symbol id="cm-e-revision" viewBox="0 0 64 64"><rect fill="url(#cp-or-sombre)" x="9" y="12" width="31" height="40" rx="4" transform="rotate(-9 24.5 32)"/><rect fill="url(#cp-or-plein)" x="22" y="13" width="32" height="41" rx="4" transform="rotate(5 38 33.5)"/><path fill="none" stroke="#94702f" d="M45.5 35.5a8 8 0 1 1-2.6-6.6" stroke-width="2.6" stroke-linecap="round"/><path fill="url(#cp-or-sombre)" d="M46.6 25.3l-.4 7.6-7.2-2.4z"/><path fill="none" stroke="#94702f" d="M30 21h12M30 46h9" stroke-width="2" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="cm-e-chrono" viewBox="0 0 64 64"><rect fill="url(#cp-or-sombre)" x="26" y="4" width="12" height="6" rx="2"/><path fill="url(#cp-or-sombre)" d="M29.5 9h5v6h-5z"/><path fill="url(#cp-or-sombre)" d="M45.6 13.2l3.6-3.6 4.3 4.3-3.6 3.6z"/><circle fill="url(#cp-or-plein)" cx="32" cy="37" r="22"/><circle fill="#fbf1d3" cx="32" cy="37" r="16.5" opacity=".9"/><path fill="none" stroke="#c39a4e" stroke-width="1.6" stroke-linecap="round" d="M32 22.5v2.4M46.5 37h-2.4M32 51.5v-2.4M17.5 37h2.4"/><path fill="none" stroke="#94702f" stroke-width="2.6" stroke-linecap="round" d="M32 37V26.5M32 37l7.5 4.3"/><circle fill="#94702f" cx="32" cy="37" r="2.3"/></symbol>
+    <symbol id="cm-e-serie" viewBox="0 0 64 64"><path fill="url(#cp-or-plein)" d="M32 4c2.7 10.7 16 17.3 16 32a16 16 0 0 1-32 0c0-8 4.3-13.3 8-17.3.8 5.3 3.2 8.5 6.7 10.1C29.3 21.3 28 13.3 32 4z"/><path fill="#fbf1d3" opacity=".9" d="M32 32c1.6 5.3 8 8 8 15a8 8 0 0 1-16 0c0-4.3 2.1-6.9 4.3-9.1.5 2.7 1.9 4.3 3.7 5.1-.8-4-1.1-7.5 0-11z"/><path fill="url(#cp-or-sombre)" d="M14 58h36v3H14z"/></symbol>
     <symbol id="cm-i-cardio" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M2.5 13h5l1.6-3 2.2 6 1.7-3h8.5"/></symbol>
     <symbol id="cm-i-mentale" viewBox="0 0 24 24"><path d="M4 4.5h11a2 2 0 0 1 2 2V12a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M19.5 9h.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3.5"/></symbol>
     <symbol id="cm-i-perinat" viewBox="0 0 24 24"><circle cx="11" cy="4.3" r="2.1"/><path d="M10.2 7.4c-1.6.9-2.3 3-1.8 5.1l.9 3.6V21"/><path d="M12.6 8.6c3.4.9 5.2 3.6 4.1 6.3-.7 1.6-2.4 2.1-4.2 1.7"/><path d="M12.4 16.6l.4 4.4"/></symbol>
@@ -64,14 +66,22 @@
 
   <!-- Accueil : I. Chaque jour (défi, révision), II. Les sujets (maîtrise) -->
   <section class="ml-jeu cp-accueil" id="cm-accueil" aria-label="Examen CMFC">
-    <p class="cm-avis" id="cm-avis"><b>Prototype.</b> Banque en construction : <span id="cm-avis-sujets">10 sujets</span> sur 105, <span id="cm-avis-questions">68 cas cliniques, 240 questions</span>. Chaque question est vérifiée contre ses sources ; la mention « non relue » reste tant qu'un médecin ne l'a pas relue.</p>
+    <p class="cm-avis" id="cm-avis"><b>Prototype.</b> Banque en construction : <span id="cm-avis-sujets">10 sujets</span> sur 105, <span id="cm-avis-questions">68 cas cliniques, 240 questions et 179 questions éclair</span>. Chaque question est vérifiée contre ses sources ; la mention « non relue » reste tant qu'un médecin ne l'a pas relue.</p>
+
+    <div class="cm-format">
+      <fieldset class="cp-segment" id="cm-format"><legend>Format des questions</legend>
+        <label><input type="radio" name="cm-format" value="cas" checked><span>Vignettes CMFC</span></label>
+        <label><input type="radio" name="cm-format" value="eclair"><span>Questions éclair</span></label>
+      </fieldset>
+      <p class="cm-format-aide" id="cm-format-aide">Cas cliniques au format des SAMP : une vignette, puis de deux à cinq questions.</p>
+    </div>
 
     <section class="cp-section" aria-labelledby="cm-g-jour">
       <h2 class="cp-groupe" id="cm-g-jour"><span class="cp-groupe-no" aria-hidden="true">I</span> <span class="cp-groupe-nom">Chaque jour</span></h2>
       <div class="cp-planche">
         <div class="cp-mode cp-mode-large cm-tuile">
           <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-defi"/></svg></span>
-          <p class="cp-mode-tag">10 questions en cas · les mêmes pour tous</p>
+          <p class="cp-mode-tag" id="cm-defi-tag">10 questions en cas · les mêmes pour tous</p>
           <h3 class="cp-mode-titre">Défi du jour</h3>
           <p class="cp-record" id="cm-defi-etat"></p>
           <p class="cp-serie" id="cm-defi-serie" hidden></p>
@@ -79,7 +89,7 @@
         </div>
         <div class="cp-mode cp-mode-large cm-tuile">
           <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-revision"/></svg></span>
-          <p class="cp-mode-tag">Répétition espacée</p>
+          <p class="cp-mode-tag" id="cm-revision-tag">Répétition espacée</p>
           <h3 class="cp-mode-titre">Révision du jour</h3>
           <p class="cp-record" id="cm-revision-etat"></p>
           <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cm-revision-go" aria-label="Réviser : révision du jour" disabled>Réviser</button></p>
@@ -87,8 +97,28 @@
       </div>
     </section>
 
+    <section class="cp-section" id="cm-section-montre" aria-labelledby="cm-g-montre" hidden>
+      <h2 class="cp-groupe" id="cm-g-montre"><span class="cp-groupe-no" aria-hidden="true">II</span> <span class="cp-groupe-nom">Contre la montre</span></h2>
+      <div class="cp-planche">
+        <div class="cp-mode cp-mode-large cm-tuile">
+          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-chrono"/></svg></span>
+          <p class="cp-mode-tag">Questions éclair · 2 ou 5 minutes</p>
+          <h3 class="cp-mode-titre">Contre-la-montre</h3>
+          <p class="cp-record" id="cm-chrono-etat"></p>
+          <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cm-chrono-go" aria-label="Jouer : contre-la-montre" disabled>Jouer</button></p>
+        </div>
+        <div class="cp-mode cp-mode-large cm-tuile">
+          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-serie"/></svg></span>
+          <p class="cp-mode-tag">Questions éclair · sans faute</p>
+          <h3 class="cp-mode-titre">Série sans faute</h3>
+          <p class="cp-record" id="cm-serie-etat"></p>
+          <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cm-serie-go" aria-label="Jouer : série sans faute" disabled>Jouer</button></p>
+        </div>
+      </div>
+    </section>
+
     <section class="cp-section" aria-labelledby="cm-g-sujets">
-      <h2 class="cp-groupe" id="cm-g-sujets"><span class="cp-groupe-no" aria-hidden="true">II</span> <span class="cp-groupe-nom">Les sujets</span></h2>
+      <h2 class="cp-groupe" id="cm-g-sujets"><span class="cp-groupe-no" id="cm-g-sujets-no" aria-hidden="true">II</span> <span class="cp-groupe-nom">Les sujets</span></h2>
       <ul class="cm-sujets" id="cm-sujets"></ul>
       <p class="cm-sujets-note" id="cm-sujets-note"></p>
     </section>
@@ -96,22 +126,27 @@
     <p class="ml-message" id="cm-chargement" role="status">Chargement des questions…</p>
   </section>
 
-  <!-- Réglage de la révision : sujet facultatif -->
+  <!-- Réglage de la révision, du contre-la-montre (durée) ou de la série : sujet facultatif -->
   <section class="ml-jeu cp-reglage" id="cm-reglage" hidden aria-labelledby="cm-reglage-titre">
-    <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-revision"/></svg></span>
-    <p class="cp-mode-tag">Répétition espacée</p>
+    <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use id="cm-reglage-embleme" href="#cm-e-revision"/></svg></span>
+    <p class="cp-mode-tag" id="cm-reglage-tag">Répétition espacée</p>
     <h2 class="cp-mode-titre" id="cm-reglage-titre" tabindex="-1">Révision du jour</h2>
     <div class="cp-lignes">
+      <div class="cp-ligne" id="cm-r-duree" hidden><span class="cp-ligne-t" aria-hidden="true">Durée</span><fieldset class="cp-segment">
+        <legend>Durée du contre-la-montre</legend>
+        <label><input type="radio" name="cm-duree" value="120" checked><span>2 min</span></label>
+        <label><input type="radio" name="cm-duree" value="300"><span>5 min</span></label>
+      </fieldset></div>
       <div class="cp-ligne"><label class="cp-ligne-t" for="cm-sujet">Sujet</label><select id="cm-sujet"><option value="">Tous les sujets</option></select></div>
     </div>
     <p class="cp-record" id="cm-reglage-compte"></p>
-    <p class="cp-bilan">Une question manquée revient le lendemain, seule, avec la vignette de son cas. Réussie, elle revient dans 3, 7, 14, puis 30 jours ; ensuite, elle est maîtrisée. Une question à menu n'est réussie que si toutes les réponses choisies sont bonnes. Les questions jamais vues s'ajoutent par 10 par jour, cas par cas.</p>
+    <p class="cp-bilan" id="cm-reglage-bilan"></p>
     <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cm-commencer">Commencer</button></p>
   </section>
 
   <!-- Question et correction -->
   <section class="ml-jeu cm-partie" id="cm-partie" hidden aria-labelledby="cm-enonce">
-    <p class="ml-sur cm-sur"><span id="cm-etat"></span><span class="cm-statut-q" id="cm-statut-q"></span></p>
+    <p class="ml-sur cm-sur"><span id="cm-etat"></span><span class="cm-sur-droite"><span class="cm-chrono" id="cm-chrono" role="timer" hidden></span><span class="cm-statut-q" id="cm-statut-q"></span></span></p>
     <div class="cm-progres" aria-hidden="true"><i id="cm-progres"></i></div>
     <p class="cm-sujet" id="cm-sujet-q"></p>
     <div class="cm-cas" id="cm-cas">
@@ -134,13 +169,14 @@
     <p class="cp-bas"><button type="button" class="ml-btn-sec" id="cm-terminer">Terminer</button></p>
   </section>
 
-  <!-- Fin du défi ou de la révision -->
+  <!-- Fin du défi, de la révision, du contre-la-montre ou de la série -->
   <section class="ml-jeu cp-fin cm-fin" id="cm-fin" hidden aria-labelledby="cm-fin-titre">
     <h2 class="ml-verdict" id="cm-fin-titre" tabindex="-1"></h2>
     <p class="ml-reponse" id="cm-fin-score"></p>
     <p class="cp-defi-cases" id="cm-fin-cases" role="img" hidden></p>
     <p class="cp-serie cp-serie-fin" id="cm-fin-serie" hidden></p>
     <p class="cp-defi-demain" id="cm-fin-suite"></p>
+    <h3 class="cm-fin-reprise" id="cm-fin-reprise" hidden>Questions manquées</h3>
     <ol class="cm-fin-liste" id="cm-fin-liste"></ol>
     <p class="ml-actions"><button type="button" class="lo-bouton" id="cm-fin-accueil">Retour à l'accueil</button></p>
   </section>
@@ -148,6 +184,7 @@
   <details class="cr-sources">
     <summary><h2>À propos</h2></summary>
     <p class="cr-petit">Objectifs : <i>Les objectifs d'évaluation pour la certification en médecine de famille</i>, 2e éd., Collège des médecins de famille du Canada, 2020. Le texte des éléments clés est reproduit tel quel, à des fins éducatives. Morand n'est pas affilié au CMFC.</p>
+    <p class="cr-petit">Deux formats : les vignettes suivent les Lignes directrices pour la rédaction des SAMP du CMFC (une vignette, de deux à cinq questions, QCM ou menus) ; les questions éclair tiennent en une phrase, avec quatre choix courts et une correction brève. Les deux reposent sur les mêmes sources vérifiées.</p>
     <p class="cr-petit">Les questions sont rédigées pour Morand à partir de lignes directrices canadiennes. Chaque affirmation de l'explication est comparée aux passages cités, montrés sous chaque correction avec le lien vers le document. La bonne réponse suit la norme canadienne ; une particularité québécoise est signalée dans l'explication. Rang des sources : 1, recommandation canadienne officielle ; 2, société médicale canadienne ; 3, organisme national ; 4, guide provincial, régional ou institutionnel ; 5, synthèse ; 6, étude.</p>
     <p class="cr-petit">Outil d'étude : il ne remplace pas le jugement clinique ni les documents officiels. Vos résultats restent sur cet appareil.</p>
   </details>

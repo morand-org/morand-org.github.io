@@ -37,12 +37,13 @@ const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
-async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = false, stockage = null, userAgent, horloge = null } = {}) {
+async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = false, stockage = null, userAgent, horloge = null, installer = false } = {}) {
   const ctx = await nav.newContext({ viewport: { width: largeur, height: hauteur }, serviceWorkers: "block", colorScheme: sombre ? "dark" : "light", ...(userAgent ? { userAgent, isMobile: true, hasTouch: true } : {}) });
   await ctx.addInitScript(s => { try { sessionStorage.setItem("morand.ouverture", "1"); if (s) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } }, stockage);
   await ctx.route("**/*", r => r.request().url().startsWith(BASE) ? r.continue() : r.abort());
   const p = await ctx.newPage(), erreurs = [];
-  if (horloge) await p.clock.setFixedTime(new Date(horloge));   // heure figée (Date seulement ; les minuteries tournent)
+  if (horloge && installer) await p.clock.install({ time: new Date(horloge) });   // horloge factice : Date, performance.now et minuteries (runFor, fastForward)
+  else if (horloge) await p.clock.setFixedTime(new Date(horloge));   // heure figée (Date seulement ; les minuteries tournent)
   // Les appels bloqués vers d'autres sites (fond de carte) ne comptent pas comme des erreurs de la page.
   const dehors = t => /Failed to fetch|Failed to load resource|ERR_FAILED|net::|AJAXError/.test(t);
   p.on("pageerror", e => { if (!dehors(String(e))) erreurs.push(String(e)); });
@@ -1912,10 +1913,10 @@ async function cmfc(nav) {
       && v.suite.join("|") === attendues.join("|") && v.suiteCachee === !attendues.length; };
 
   const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: JOUR });
-  const a = await p.evaluate(() => ({ cartes: document.querySelectorAll("#cm-accueil .cp-mode").length, sujets: [...document.querySelectorAll("#cm-sujets h3")].map(h => h.textContent),
+  const a = await p.evaluate(() => ({ cartes: [...document.querySelectorAll("#cm-accueil .cp-mode")].filter(e => e.offsetParent !== null).length, sujets: [...document.querySelectorAll("#cm-sujets h3")].map(h => h.textContent),
     avis: document.querySelector("#cm-avis").textContent, defi: document.querySelector("#cm-defi-etat").textContent, revision: document.querySelector("#cm-revision-etat").textContent,
     robots: document.querySelector('meta[name="robots"]').content }));
-  verifier("CMFC, accueil : défi du jour et révision ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
+  verifier("CMFC, accueil (vignettes) : défi du jour et révision seulement ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
     a.cartes === 2 && a.sujets.join() === B.sujets.map(s => s.titre).join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
     && a.defi === "Nouveau défi aujourd'hui" && a.revision === "10 nouvelles" && a.robots === "noindex, nofollow" && !erreurs.length, { ...a, erreurs });
 
@@ -2030,6 +2031,152 @@ async function cmfc(nav) {
   verifier("CMFC, révision du lendemain : d'abord les questions manquées, une à une, sous leur vignette, avec la suite du cas déjà apprise",
     dues.slice().sort().join() === manquees.slice().sort().join() && duesOk && !lend.erreurs.length, { dues, manquees, avecSuite, erreurs: lend.erreurs });
   await lend.ctx.close();
+}
+
+/* Examen CMFC, questions éclair (une phrase, quatre choix courts). Sélecteur de format, gardé d'une visite à l'autre ; défi éclair
+   (10 questions, un sujet après l'autre, les mêmes pour tous, correction brève à chaque question, distinct du défi en cas) ;
+   révision éclair (20 nouvelles par jour) ; contre-la-montre (2 ou 5 min, questions manquées reprises à la fin) et série sans faute
+   (la première erreur est corrigée en entier) : ces deux modes gardent un record et ne touchent pas au calendrier de révision. */
+async function cmfcEclair(nav) {
+  const B = JSON.parse(lire("cmfc/banque.json")), E = new Map(B.eclair.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
+  const JOUR = "2026-12-15T15:00:00Z", nSujetsE = new Set(B.eclair.map(q => q.sujet)).size;
+  const versEclair = p => p.click('#cm-format label:has(input[value="eclair"])').then(() => p.waitForTimeout(60));
+  const fausse = q => q.choix.findIndex((_, j) => !q.bonnes.includes(j));
+  verifier("CMFC éclair : la banque contient des questions éclair de format attendu (4 choix, une bonne réponse, sources)",
+    B.eclair.length > 0 && B.eclair.every(q => q.format === "eclair" && q.choix.length === 4 && q.bonnes.length === 1 && q.sources.length && q.objectifs.length && !q.cas),
+    B.eclair.length);
+
+  const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: JOUR });
+  await versEclair(p);
+  const a = await p.evaluate(c => ({ aide: document.querySelector("#cm-format-aide").textContent, tag: document.querySelector("#cm-defi-tag").textContent,
+    cartes: [...document.querySelectorAll("#cm-accueil .cp-mode")].filter(e => e.offsetParent !== null).length, no: document.querySelector("#cm-g-sujets-no").textContent,
+    chrono: document.querySelector("#cm-chrono-etat").textContent, serie: document.querySelector("#cm-serie-etat").textContent,
+    format: JSON.parse(localStorage.getItem(c)).format, hyp: [...document.querySelectorAll(".cm-sujet-l")].find(li => li.querySelector("h3").textContent === "Hypertension").querySelector(".cm-sujet-etat").textContent }), CLE);
+  const nHyp = B.questions.filter(q => q.sujet === "049").length, nHypE = B.eclair.filter(q => q.sujet === "049").length;
+  verifier("CMFC éclair, accueil : quatre modes (défi, révision, contre-la-montre, série), aide du format, choix gardé ; chaque sujet compte ses questions en cas et éclair",
+    a.cartes === 4 && a.aide.startsWith("Une phrase, quatre choix courts") && a.tag.startsWith("10 questions éclair") && a.no === "III" && a.chrono === "2 ou 5 minutes"
+    && a.serie === "Jusqu'à la première erreur" && a.format === "eclair" && a.hyp === `0 / ${nHyp} en cas · 0 / ${nHypE} éclair`, a);
+
+  // Défi éclair : bonne réponse aux questions paires, mauvaise aux impaires.
+  await p.click("#cm-defi-go"); await p.waitForTimeout(120);
+  const vues = [], attendu = []; let corrOk = true, mele = false;
+  for (let i = 0; i < 10; i++) {
+    const id = await p.getAttribute("#cm-partie", "data-question"), q = E.get(id);
+    const v = await p.evaluate(() => ({ etat: document.querySelector("#cm-etat").textContent, cas: document.querySelector("#cm-cas").hidden,
+      ordre: [...document.querySelectorAll("#cm-choix .cm-option")].map(b => Number(b.dataset.k)), enonce: document.querySelector("#cm-enonce").textContent }));
+    if (!q || v.etat !== `Défi éclair · ${i + 1} / 10` || !v.cas || v.ordre.length !== 4 || v.enonce !== q.enonce) { corrOk = false; console.error("  question :", id, v); }
+    if (q && v.ordre[0] !== q.bonnes[0]) mele = true;
+    vues.push(id); attendu.push(i % 2 === 0 ? 1 : 0);
+    await p.click(`#cm-choix .cm-option[data-k="${i % 2 === 0 ? q.bonnes[0] : fausse(q)}"]`); await p.waitForTimeout(80);
+    const c = await p.evaluate(() => ({ verdict: document.querySelector("#cm-verdict").textContent, corps: document.querySelector("#cm-corr-corps").textContent,
+      bonnes: document.querySelectorAll("#cm-choix .cm-bonne").length }));
+    const obj = B.objectifs[q.objectifs[0]], src = B.sources[B.extraits[q.sources[0].extrait].source];
+    if (!(c.corps.includes(q.explication) && c.corps.includes(obj.element) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin : pas encore")
+      && c.bonnes === 1 && c.verdict === (attendu[i] ? "Bonne réponse." : "Pas tout à fait.") && (attendu[i] || c.corps.includes(`Bonne réponse : ${q.choix[q.bonnes[0]]} (choix `))))
+      { corrOk = false; console.error("  correction :", id, c.verdict); }
+    await p.click("#cm-suivante"); await p.waitForTimeout(80);
+  }
+  const sujets = vues.map(id => E.get(id).sujet);
+  verifier("CMFC éclair, défi : 10 questions éclair différentes, sans vignette, un sujet après l'autre ; choix mêlés",
+    new Set(vues).size === 10 && new Set(sujets).size === Math.min(10, nSujetsE) && (nSujetsE < 2 || sujets.every((s, i) => !i || s !== sujets[i - 1])) && mele, { sujets, mele });
+  verifier("CMFC éclair, défi : correction à chaque question (verdict, bonne réponse et son numéro, explication, élément clé du CMFC, source, « non relue »)", corrOk);
+  const fin = await p.evaluate(() => ({ titre: document.querySelector("#cm-fin-titre").textContent, score: document.querySelector("#cm-fin-score").textContent,
+    cases: document.querySelectorAll("#cm-fin-cases .cp-case").length, questions: document.querySelectorAll("#cm-fin-liste li.cm-f-q").length, cas: document.querySelectorAll("#cm-fin-liste li.cm-f-cas").length }));
+  verifier("CMFC éclair, défi : fin « Défi éclair terminé », score en points et en pourcentage, une case et une ligne par question, sans cas",
+    fin.titre === "Défi éclair terminé" && fin.score === "5 / 10 points · 50\u00a0%" && fin.cases === 10 && fin.questions === 10 && fin.cas === 0, fin);
+  const m = await p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE);
+  verifier("CMFC éclair, révision espacée : réussie au défi, la question revient dans 3 jours ; manquée, le lendemain",
+    vues.every((id, i) => { const r = m.rep[id]; return attendu[i] ? r.boite === 1 && r.due === "2026-12-18" : r.boite === 0 && r.due === "2026-12-16"; }), Object.fromEntries(vues.map(id => [id, m.rep[id]])));
+
+  // Le défi éclair et le défi en cas sont distincts ; le format choisi revient à la visite suivante.
+  await p.click("#cm-fin-accueil"); await p.waitForTimeout(60);
+  const etatE = await p.textContent("#cm-defi-etat");
+  await p.click('#cm-format label:has(input[value="cas"])'); await p.waitForTimeout(60);
+  const etatCas = await p.evaluate(() => ({ defi: document.querySelector("#cm-defi-etat").textContent, montre: document.querySelector("#cm-section-montre").hidden }));
+  await versEclair(p);
+  const garde = JSON.stringify(await p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE));
+  const r2 = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: JOUR, stockage: { [CLE]: garde } });
+  const visite = await r2.p.evaluate(() => ({ coche: document.querySelector('input[name="cm-format"]:checked').value, montre: document.querySelector("#cm-section-montre").hidden,
+    defi: document.querySelector("#cm-defi-etat").textContent }));
+  await r2.ctx.close();
+  verifier("CMFC éclair : défi éclair fait (score à l'accueil), défi en cas encore à faire ; le format choisi revient à la visite suivante",
+    etatE === "Fait aujourd'hui : 5 / 10 points" && etatCas.defi === "Nouveau défi aujourd'hui" && etatCas.montre && visite.coche === "eclair" && !visite.montre && visite.defi === etatE,
+    { etatE, etatCas, visite });
+
+  // Même jour, autre appareil : le même défi éclair, avec les choix dans le même ordre.
+  const autre = await ouvrir(nav, "/cmfc/", { largeur: 1280, horloge: JOUR });
+  await versEclair(autre.p); await autre.p.click("#cm-defi-go"); await autre.p.waitForTimeout(100);
+  const premier = await autre.p.evaluate(() => ({ id: document.querySelector("#cm-partie").dataset.question, ordre: [...document.querySelectorAll("#cm-choix .cm-option")].map(b => b.dataset.k).join() }));
+  await autre.ctx.close();
+  const encore = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: JOUR });
+  await versEclair(encore.p); await encore.p.click("#cm-defi-go"); await encore.p.waitForTimeout(100);
+  const ordre2 = await encore.p.$$eval("#cm-choix .cm-option", bs => bs.map(b => b.dataset.k).join()); await encore.ctx.close();
+  verifier("CMFC éclair, défi : le même pour tous le même jour (questions et ordre des choix)", premier.id === vues[0] && premier.ordre === ordre2, premier);
+
+  // Révision éclair : les questions du défi ne sont pas dues ; les autres arrivent, jusqu'à 20 nouvelles par jour.
+  await p.click("#cm-revision-go"); await p.waitForTimeout(60);
+  const nNouv = Math.min(20, B.eclair.length - vues.length), compte = await p.textContent("#cm-reglage-compte"), tagRev = await p.textContent("#cm-reglage-tag");
+  await p.click("#cm-commencer"); await p.waitForTimeout(80);
+  const rev = []; let revOk = true;
+  while (!(await p.isHidden("#cm-partie")) && rev.length < 30) {
+    const q = E.get(await p.getAttribute("#cm-partie", "data-question"));
+    if (!q || vues.includes(q.id) || !(await p.isHidden("#cm-cas"))) revOk = false;
+    rev.push(q && q.id); await p.click(`#cm-choix .cm-option[data-k="${q.bonnes[0]}"]`); await p.waitForTimeout(50); await p.click("#cm-suivante"); await p.waitForTimeout(50);
+  }
+  const m2 = await p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE);
+  verifier("CMFC éclair, révision : seulement des questions éclair nouvelles (20 par jour au plus), sans vignette ; compte à part de la révision en cas",
+    compte === `Aujourd'hui : 0 à revoir, ${nNouv} nouvelle${nNouv > 1 ? "s" : ""}` && tagRev === "Répétition espacée · éclair" && rev.length === nNouv && new Set(rev).size === nNouv && revOk
+    && (await p.textContent("#cm-fin-titre")) === "Révision terminée" && m2.nouvellesE.n === nNouv && m2.nouvellesE.jour === "2026-12-15" && m2.nouvelles.n === 0 && !erreurs.length,
+    { compte, tagRev, n: rev.length, nNouv, nouvellesE: m2.nouvellesE, erreurs });
+  await ctx.close();
+
+  // Contre-la-montre de 2 minutes, horloge factice : bonne, mauvaise, bonne, puis le temps s'écoule.
+  const ch = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: JOUR, installer: true });
+  await versEclair(ch.p); await ch.p.click("#cm-chrono-go"); await ch.p.waitForTimeout(60);
+  const reg = await ch.p.evaluate(() => ({ titre: document.querySelector("#cm-reglage-titre").textContent, duree: !document.querySelector("#cm-r-duree").hidden,
+    compte: document.querySelector("#cm-reglage-compte").textContent, coche: document.querySelector('input[name="cm-duree"]:checked').value }));
+  await ch.p.click("#cm-commencer"); await ch.p.waitForTimeout(60);
+  const jouees = [];
+  for (const [bonne, pause] of [[true, 600], [false, 1700], [true, 600]]) {
+    const q = E.get(await ch.p.getAttribute("#cm-partie", "data-question")); jouees.push(q.id);
+    await ch.p.click(`#cm-choix .cm-option[data-k="${bonne ? q.bonnes[0] : fausse(q)}"]`); await ch.p.clock.runFor(pause);
+  }
+  const enJeu = await ch.p.evaluate(() => ({ etat: document.querySelector("#cm-etat").textContent, chrono: document.querySelector("#cm-chrono").textContent,
+    visible: !document.querySelector("#cm-chrono").hidden, corr: document.querySelector("#cm-corr").hidden, bouton: document.querySelector("#cm-terminer").textContent }));
+  await ch.p.clock.fastForward("02:01"); await ch.p.waitForTimeout(60);
+  const finCh = await ch.p.evaluate(() => ({ titre: document.querySelector("#cm-fin-titre").textContent, score: document.querySelector("#cm-fin-score").textContent,
+    record: document.querySelector("#cm-fin-serie").textContent, reprise: !document.querySelector("#cm-fin-reprise").hidden,
+    manquees: [...document.querySelectorAll("#cm-fin-liste li.cm-f-reprise")].map(li => li.textContent) }));
+  const qm = E.get(jouees[1]);
+  verifier("CMFC éclair, contre-la-montre : réglage (2 min par défaut, sans record), chronomètre et compte en jeu, pas de correction entre les questions",
+    reg.titre === "Contre-la-montre" && reg.duree && reg.compte === "Aucun record pour ce choix" && reg.coche === "120"
+    && enJeu.etat === "Contre-la-montre · 2 bonnes réponses" && enJeu.visible && /^1:5\d$/.test(enJeu.chrono) && enJeu.corr && enJeu.bouton === "Arrêter", { reg, enJeu });
+  verifier("CMFC éclair, contre-la-montre : « Temps écoulé », score sur les questions répondues, nouveau record, question manquée reprise avec sa bonne réponse et sa correction",
+    finCh.titre === "Temps écoulé" && finCh.score === "2 bonnes réponses sur 3 en 2:00" && finCh.record === "Nouveau record" && finCh.reprise && finCh.manquees.length === 1
+    && finCh.manquees[0].includes(qm.enonce) && finCh.manquees[0].includes(`Bonne réponse : ${qm.choix[qm.bonnes[0]]}`) && finCh.manquees[0].includes(qm.explication), finCh);
+  await ch.p.click("#cm-fin-accueil"); await ch.p.waitForTimeout(60);
+  const recCh = await ch.p.textContent("#cm-chrono-etat");
+
+  // Série sans faute : deux bonnes réponses, puis une erreur, corrigée en entier.
+  await ch.p.click("#cm-serie-go"); await ch.p.waitForTimeout(60);
+  const regSerie = await ch.p.evaluate(() => ({ titre: document.querySelector("#cm-reglage-titre").textContent, duree: document.querySelector("#cm-r-duree").hidden }));
+  await ch.p.click("#cm-commencer"); await ch.p.waitForTimeout(60);
+  for (let i = 0; i < 2; i++) { const q = E.get(await ch.p.getAttribute("#cm-partie", "data-question")); jouees.push(q.id); await ch.p.click(`#cm-choix .cm-option[data-k="${q.bonnes[0]}"]`); await ch.p.clock.runFor(600); }
+  const qs = E.get(await ch.p.getAttribute("#cm-partie", "data-question")); jouees.push(qs.id);
+  await ch.p.click(`#cm-choix .cm-option[data-k="${fausse(qs)}"]`); await ch.p.clock.runFor(2000);
+  const err = await ch.p.evaluate(() => ({ corr: !document.querySelector("#cm-corr").hidden, verdict: document.querySelector("#cm-verdict").textContent,
+    corps: document.querySelector("#cm-corr-corps").textContent, suivante: document.querySelector("#cm-suivante").textContent, etat: document.querySelector("#cm-etat").textContent }));
+  await ch.p.click("#cm-suivante"); await ch.p.waitForTimeout(60);
+  const finSe = await ch.p.evaluate(() => ({ titre: document.querySelector("#cm-fin-titre").textContent, score: document.querySelector("#cm-fin-score").textContent, record: document.querySelector("#cm-fin-serie").textContent }));
+  await ch.p.click("#cm-fin-accueil"); await ch.p.waitForTimeout(60);
+  const recSe = await ch.p.textContent("#cm-serie-etat"), m3 = await ch.p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE);
+  verifier("CMFC éclair, série : sans durée ; on continue tant que c'est juste, la première erreur est corrigée en entier, puis « Série terminée » et le record",
+    regSerie.titre === "Série sans faute" && regSerie.duree && err.corr && err.verdict === "Pas tout à fait." && err.corps.includes(qs.explication) && err.suivante === "Voir le résultat"
+    && err.etat === "Série sans faute · 2" && finSe.titre === "Série terminée" && finSe.score === "2 bonnes réponses de suite" && finSe.record === "Nouveau record", { regSerie, err, finSe });
+  verifier("CMFC éclair : records à l'accueil ; contre-la-montre et série ne touchent pas au calendrier de révision",
+    recCh === "Records : 2 en 2 min" && recSe === "Record : 2 bonnes réponses de suite" && jouees.every(id => !m3.rep[id]) && Object.keys(m3.rep).length === 0 && !ch.erreurs.length,
+    { recCh, recSe, rep: m3.rep, erreurs: ch.erreurs });
+  await ch.ctx.close();
 }
 
 async function sombre(nav) {
@@ -2614,7 +2761,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcEclair, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

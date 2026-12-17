@@ -1,0 +1,661 @@
+{
+  "sujet": {
+    "rang": 19,
+    "titre": "Dépression"
+  },
+  "note": "Questions éclair tirées de CANMAT (2023), des lignes directrices de la CCSMH sur la dépression chez l'aîné (2021) et du Groupe d'étude canadien (2025).",
+  "questions": [
+    {
+      "id": "E-019-001",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-019-02"
+      ],
+      "enonce": "Que recommande le Groupe d'étude canadien (2025) sur le dépistage de la dépression par questionnaire chez tous les adultes ?",
+      "choix": [
+        "De ne pas le faire",
+        "Un PHQ-9 chaque année",
+        "Un PHQ-2 à chaque visite",
+        "Un PHQ-9 aux trois ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le Groupe d'étude recommande de ne pas dépister tous les adultes par questionnaire avec un seuil (recommandation forte), même à risque élevé. Le clinicien reste attentif aux symptômes et s'informe du bien-être de ses patients.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-DEP-recommandation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-019-10",
+        "KE-019-02"
+      ],
+      "enonce": "Lequel de ces aînés devrait faire l'objet d'un dépistage ciblé de la dépression selon la CCSMH ?",
+      "choix": [
+        "Un aîné récemment hébergé en CHSLD",
+        "Un aîné qui voyage beaucoup",
+        "Un aîné bénévole à la paroisse",
+        "Un aîné qui marche chaque jour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La CCSMH cible notamment les aînés récemment hébergés en soins de longue durée, ceux qui se plaignent de mémoire, refusent de manger ou négligent leurs soins, et ceux atteints de démence, de Parkinson ou d'un AVC.",
+      "sources": [
+        {
+          "extrait": "SRC-CCSMH-DEP-cibles",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-019-10"
+      ],
+      "enonce": "Quel outil évalue la dépression chez une personne atteinte de troubles cognitifs modérés à graves ?",
+      "choix": [
+        "L'échelle de Cornell",
+        "L'échelle GDS à 15 items",
+        "Le questionnaire PHQ-9",
+        "Le test MoCA"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On utilise la GDS ou le PHQ-9 chez l'aîné, mais, en présence de troubles cognitifs modérés à graves, une échelle remplie par un observateur, comme l'échelle de Cornell pour la dépression dans la démence.",
+      "sources": [
+        {
+          "extrait": "SRC-CCSMH-DEP-outils",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-019-06"
+      ],
+      "enonce": "Quels tests sanguins à faible coût CANMAT suggère-t-il pour écarter une cause traitable d'humeur basse ?",
+      "choix": [
+        "FSC et TSH",
+        "Testostérone et vitamine D",
+        "Cortisol et ACTH",
+        "Lipides et A1C"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La formule sanguine et la TSH, peu coûteuses, aident à écarter l'anémie et la dysfonction thyroïdienne. Les autres tests se font seulement si l'anamnèse et l'examen le suggèrent.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-bilan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-019-08"
+      ],
+      "enonce": "Depuis combien de temps des symptômes dépressifs doivent-ils durer pour parler de trouble dépressif persistant ?",
+      "choix": [
+        "Plus de 2 ans",
+        "Plus de 2 semaines",
+        "Plus de 6 mois",
+        "Plus de 10 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le trouble dépressif persistant se définit par au moins deux symptômes dépressifs présents depuis plus de 2 ans ; la dysthymie en est la forme sous le seuil de l'épisode dépressif majeur.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-chronique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-05a",
+        "KE-019-01b"
+      ],
+      "enonce": "Quel traitement CANMAT préfère-t-il pour un épisode dépressif léger à faible risque, quand il est accessible ?",
+      "choix": [
+        "Une psychothérapie",
+        "Un ISRS d'emblée",
+        "Un antipsychotique atypique",
+        "Un antidépresseur tricyclique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Pour un épisode léger à faible risque, psychothérapie et médicament ont une efficacité semblable, mais le rapport bienfaits-risques favorise une psychothérapie fondée sur les données probantes, si elle est accessible.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-initial",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-05a",
+        "KE-019-01b"
+      ],
+      "enonce": "Quel traitement CANMAT recommande-t-il pour un épisode dépressif majeur grave avec symptômes psychotiques ?",
+      "choix": [
+        "Antidépresseur et antipsychotique",
+        "Antidépresseur seul à forte dose",
+        "Psychothérapie structurée seule",
+        "Benzodiazépine et lithium"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Pour l'épisode grave avec symptômes psychotiques, on associe un antidépresseur et un antipsychotique atypique. Sans psychose, l'épisode grave à risque élevé se traite par antidépresseur et psychothérapie.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-initial",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-05a"
+      ],
+      "enonce": "Combien de séances forment la dose optimale d'une psychothérapie de première intention pour la plupart des patients déprimés ?",
+      "choix": [
+        "De 12 à 16",
+        "De 2 à 4",
+        "De 30 à 40",
+        "De 50 à 60"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La thérapie cognitivo-comportementale, la thérapie interpersonnelle et l'activation comportementale sont de première intention ; la dose optimale est de 12 à 16 séances pour la plupart des patients.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-psychotherapie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-05a"
+      ],
+      "enonce": "Quelle place CANMAT donne-t-il à l'exercice supervisé dans une dépression légère ?",
+      "choix": [
+        "Monothérapie de première intention",
+        "Traitement de troisième intention",
+        "Ajout à un antidépresseur",
+        "Prévention de la rechute seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'exercice supervisé, de faible à moyenne intensité, 30 à 40 minutes, 3 à 4 fois par semaine pendant au moins 9 semaines, est une monothérapie de première intention de la dépression légère.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-exercice",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-05a"
+      ],
+      "enonce": "Quel traitement est de première intention, en monothérapie, pour la dépression saisonnière hivernale ?",
+      "choix": [
+        "La luminothérapie",
+        "Le lithium",
+        "La vitamine D",
+        "La mélatonine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La luminothérapie reste recommandée en monothérapie de première intention pour la dépression saisonnière d'hiver.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-exercice",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-11"
+      ],
+      "enonce": "Dans quel délai CANMAT recommande-t-il de s'informer activement des effets indésirables après le début d'un antidépresseur ?",
+      "choix": [
+        "2 semaines",
+        "2 jours",
+        "8 semaines",
+        "6 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On informe le patient des effets indésirables possibles avant la prescription, puis on s'en informe activement dans les 2 semaines suivant le début de l'antidépresseur.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-antidepresseur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-11"
+      ],
+      "enonce": "Lequel de ces antidépresseurs cause le moins de dysfonction sexuelle ?",
+      "choix": [
+        "Le bupropion",
+        "La paroxétine",
+        "La sertraline",
+        "Le citalopram"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dysfonction sexuelle est fréquente avec les antidépresseurs sérotoninergiques ; la desvenlafaxine, le bupropion, la mirtazapine, la vortioxétine et d'autres en causent moins.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-antidepresseur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-05b"
+      ],
+      "enonce": "Après combien de semaines sans amélioration précoce envisage-t-on d'augmenter la dose ou de changer d'antidépresseur ?",
+      "choix": [
+        "4 semaines",
+        "1 semaine",
+        "12 semaines",
+        "6 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sans amélioration précoce, soit une baisse d'au moins 20 % du score, après 4 semaines, la réponse à 8 à 12 semaines est peu probable : on augmente la dose ou on change d'antidépresseur.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-05b"
+      ],
+      "enonce": "Combien de temps poursuit-on l'antidépresseur après la rémission chez un adulte sans facteur de risque de récidive ?",
+      "choix": [
+        "De 6 à 12 mois",
+        "De 2 à 4 semaines",
+        "De 2 à 3 mois",
+        "De 3 à 5 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On maintient l'antidépresseur de 6 à 12 mois après la rémission, et 2 ans ou plus en présence de facteurs de risque de récidive, comme des symptômes résiduels.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-maintien",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-05c",
+        "KE-019-11"
+      ],
+      "enonce": "Chez quels patients un antidépresseur est-il associé, par rapport au placebo, à un risque suicidaire accru ?",
+      "choix": [
+        "Les moins de 25 ans",
+        "Les 25 à 40 ans",
+        "Les 40 à 64 ans",
+        "Les 65 ans et plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le risque augmente chez les jeunes adultes de moins de 25 ans et diminue après 65 ans. On surveille le risque suicidaire chez tous, surtout dans les 4 semaines suivant le début et après l'arrêt.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-suicide-ad",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-11"
+      ],
+      "enonce": "Quel risque augmente quand on associe un ISRS à un anti-inflammatoire non stéroïdien ?",
+      "choix": [
+        "Saignement digestif",
+        "Syndrome sérotoninergique",
+        "Allongement du QT",
+        "Hyperkaliémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'association d'un ISRS et d'un AINS augmente le risque de saignement digestif, risque atténué par un inhibiteur de la pompe à protons.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-securite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-11"
+      ],
+      "enonce": "Quand dose-t-on le sodium après le début d'un ISRS ou d'un IRSN chez une personne âgée ?",
+      "choix": [
+        "Dans les 2 à 4 semaines",
+        "Le lendemain du début",
+        "Après 6 mois",
+        "Après un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez l'aîné, on dose le sodium dans les 2 à 4 semaines suivant le début, dès 2 semaines sous diurétique ou après une hyponatrémie.",
+      "sources": [
+        {
+          "extrait": "SRC-CCSMH-DEP-sodium",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CANMAT-labo-suivi",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-11"
+      ],
+      "enonce": "Quel antidépresseur peut être cessé sans diminution progressive de la dose ?",
+      "choix": [
+        "La fluoxétine",
+        "La paroxétine",
+        "La venlafaxine",
+        "La sertraline"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On diminue graduellement les antidépresseurs sur des semaines ou des mois, sauf la fluoxétine. La paroxétine et la venlafaxine, à courte demi-vie, causent davantage de symptômes de sevrage.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-arret",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-019-11"
+      ],
+      "enonce": "Quel antidépresseur la CCSMH déconseille-t-elle chez la personne âgée en raison de ses effets anticholinergiques ?",
+      "choix": [
+        "La paroxétine",
+        "La sertraline",
+        "La duloxétine",
+        "Le bupropion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La duloxétine ou la sertraline sont de première intention chez l'aîné ; la paroxétine est déconseillée à cause de ses effets anticholinergiques.",
+      "sources": [
+        {
+          "extrait": "SRC-CCSMH-DEP-choix",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-019-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-019-09"
+      ],
+      "enonce": "Quelle est la première étape devant une mauvaise réponse à un antidépresseur ?",
+      "choix": [
+        "Revoir diagnostic et observance",
+        "Ajouter un antipsychotique",
+        "Orienter vers les électrochocs",
+        "Ajouter une benzodiazépine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On réévalue d'abord le diagnostic, par exemple un trouble bipolaire manqué, les comorbidités et l'observance ; l'apnée du sommeil peut expliquer des symptômes résiduels.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-echec",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CCSMH-DEP-echec",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
