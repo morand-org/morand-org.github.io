@@ -1,0 +1,795 @@
+{
+  "sujet": {
+    "rang": 9,
+    "titre": "Asthme"
+  },
+  "note": "Lot 3. Sources : Société canadienne de thoracologie (asthme 2021, enfant d'âge préscolaire 2015 avec la SCP, spirométrie 2013, Choisir avec soin 2017) et Société canadienne de pédiatrie (exacerbation aiguë 2021, croup 2026, bronchiolite 2021).",
+  "questions": [
+    {
+      "id": "E-009-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-009-06b"
+      ],
+      "enonce": "Quelle part des asthmes apparus à l'âge adulte serait liée au travail ?",
+      "choix": [
+        "Environ 36 %",
+        "Environ 5 %",
+        "Environ 75 %",
+        "Environ 90 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Environ 36 % des asthmes apparus à l'âge adulte sont probablement ou possiblement liés au travail. L'anamnèse recherche donc les déclencheurs, y compris au travail.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-environnement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-009-06a"
+      ],
+      "enonce": "Quelle comorbidité fait partie des causes de mauvaise maîtrise de l'asthme à rechercher ?",
+      "choix": [
+        "Le reflux gastro-œsophagien",
+        "L'hypothyroïdie primaire",
+        "L'ostéoporose post-ménopausique",
+        "La goutte chronique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Avant d'intensifier le traitement, on vérifie l'observance, la technique, les expositions et les comorbidités : rhinosinusite, reflux gastro-œsophagien, dysfonction des cordes vocales, anxiété et dépression.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-mauvaise-maitrise",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-009-03"
+      ],
+      "enonce": "Quel antécédent signale un risque d'admission aux soins intensifs chez l'enfant en crise d'asthme ?",
+      "choix": [
+        "Une intubation pour asthme",
+        "Une otite récente",
+        "Une fracture du poignet",
+        "Un vaccin récent"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'anamnèse ciblée recherche les facteurs de risque d'admission aux soins intensifs et de décès : événements mettant la vie en danger, admissions aux soins intensifs ou intubation antérieures.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-anamnese",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-009-03"
+      ],
+      "enonce": "Quel antécédent lié aux corticostéroïdes systémiques est un facteur de risque grave chez l'enfant en crise ?",
+      "choix": [
+        "Une aggravation malgré eux",
+        "Une hausse d'appétit",
+        "Une insomnie passagère",
+        "Une amélioration rapide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une détérioration pendant la prise de corticostéroïdes systémiques, ou peu après leur arrêt, figure parmi les facteurs de risque d'admission aux soins intensifs et de décès.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-anamnese",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-009-02"
+      ],
+      "enonce": "Quel antécédent oriente vers un corps étranger chez un enfant qui tousse et siffle soudainement ?",
+      "choix": [
+        "Un étouffement en mangeant",
+        "Une rhinorrhée de deux jours",
+        "Une fièvre à 38,5 °C",
+        "Une toux aboyante nocturne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un corps étranger se présente par une toux, des sifflements ou un stridor de début brutal pendant un repas ou un jeu, avec une histoire d'étouffement ; des pneumonies récidivantes au même endroit l'évoquent aussi.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-PRESCO-corps-etranger",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-CROUP-differentiel",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-009-02"
+      ],
+      "enonce": "Quels symptômes précèdent habituellement l'apparition du croup chez l'enfant ?",
+      "choix": [
+        "Une infection respiratoire haute",
+        "Des vomissements répétés",
+        "Une éruption cutanée",
+        "Des douleurs abdominales"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des symptômes non spécifiques d'infection des voies respiratoires supérieures précèdent habituellement le croup, qui s'aggrave souvent la nuit.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CROUP-tableau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-01b"
+      ],
+      "enonce": "Quel examen est à privilégier pour confirmer un asthme chez l'adulte ?",
+      "choix": [
+        "La spirométrie",
+        "La radiographie pulmonaire",
+        "Le débit de pointe isolé",
+        "Le dosage des IgE"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le diagnostic repose sur une anamnèse compatible et une preuve objective d'obstruction réversible ; la spirométrie qui la démontre est la méthode à privilégier.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-01b"
+      ],
+      "enonce": "Quelle hausse minimale après bronchodilatateur rend la réponse significative à la spirométrie ?",
+      "choix": [
+        "12 % et 200 mL",
+        "5 % et 100 mL",
+        "20 % et 500 mL",
+        "30 % et 1 L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une hausse d'au moins 12 % et d'au moins 200 mL est nécessaire pour que la réponse au bronchodilatateur soit significative. Une variation plus faible peut suffire chez l'enfant.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-SPIRO-reponse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-01b"
+      ],
+      "enonce": "Une spirométrie normale permet-elle d'exclure un asthme ?",
+      "choix": [
+        "Non, sa sensibilité est limitée",
+        "Oui, si faite au repos",
+        "Oui, chez le non-fumeur",
+        "Oui, si VEMS normal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La spirométrie est plus spécifique que sensible pour diagnostiquer l'asthme : une spirométrie normale ne l'exclut pas.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-03",
+        "KE-009-06a"
+      ],
+      "enonce": "Combien d'inhalateurs de BACA par année signalent un usage excessif ?",
+      "choix": [
+        "Plus de 2",
+        "Plus de 6",
+        "Plus de 10",
+        "Plus de 12"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Utiliser plus de deux inhalateurs de BACA par année (environ 200 doses chacun) est un facteur de risque d'exacerbation et doit faire réévaluer la maîtrise de l'asthme.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-BACA",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCT-ASTH-risque",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-03"
+      ],
+      "enonce": "Quelle saturation à l'arrivée s'associe à plus de morbidité chez l'enfant en crise d'asthme ?",
+      "choix": [
+        "92 % ou moins",
+        "94 % ou moins",
+        "96 % ou moins",
+        "98 % ou moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La saturométrie est recommandée chez tous les patients ; une saturation de 92 % ou moins à l'arrivée est associée à une morbidité plus élevée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-saturation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-03"
+      ],
+      "enonce": "Quel signe chez l'enfant en crise d'asthme annonce une insuffisance respiratoire imminente ?",
+      "choix": [
+        "La somnolence",
+        "La toux sèche",
+        "La fébricule",
+        "La rhinorrhée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La baisse de vigilance, l'agitation, la somnolence ou la confusion traduisent une hypoxémie cérébrale : ce sont des signes d'insuffisance respiratoire imminente.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-PRAM",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-02"
+      ],
+      "enonce": "Avant quel âge un premier épisode de sifflements évoque-t-il typiquement une bronchiolite ?",
+      "choix": [
+        "12 mois",
+        "3 mois",
+        "36 mois",
+        "6 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La bronchiolite se présente typiquement par un premier épisode de sifflements avant 12 mois ; c'est un diagnostic clinique, sans examen dans les cas typiques.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BRONCHIO-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-02"
+      ],
+      "enonce": "Quel signe évoque une affection plus grave qu'un croup chez l'enfant qui a un stridor ?",
+      "choix": [
+        "L'hypersalivation",
+        "La voix rauque",
+        "La toux aboyante",
+        "Le stridor inspiratoire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'aspect toxique, l'hypersalivation et la dysphagie sont des signaux d'alarme d'une affection plus grave ; la toux aboyante, la voix rauque et le stridor inspiratoire forment le tableau classique du croup.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CROUP-differentiel",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-CROUP-tableau",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-009-04b"
+      ],
+      "enonce": "Dans quel cas la radiographie pulmonaire est-elle utile lors d'une crise d'asthme de l'enfant ?",
+      "choix": [
+        "Soupçon de complication",
+        "Toute crise modérée",
+        "Fièvre à 38 °C",
+        "Toute première crise"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La radiographie est rarement indiquée dans une crise typique ; elle sert à exclure une complication (pneumothorax, pneumonie) ou une autre affection (corps étranger, insuffisance cardiaque).",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-radiographie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-009-04a"
+      ],
+      "enonce": "Quel mode d'administration du salbutamol privilégier chez l'enfant en crise d'asthme ?",
+      "choix": [
+        "Aérosol-doseur avec chambre",
+        "Nébuliseur au masque",
+        "Comprimé par voie orale",
+        "Perfusion intraveineuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'aérosol-doseur avec chambre d'espacement est le mode à privilégier : il délivre le bronchodilatateur plus efficacement que le nébuliseur.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-oxygene-salbutamol",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-009-04a"
+      ],
+      "enonce": "Quand donner le corticostéroïde systémique à l'enfant en crise d'asthme modérée à grave ?",
+      "choix": [
+        "Dans la première heure",
+        "Dans les 6 heures",
+        "Après 24 heures",
+        "Au congé seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'enfant en crise modérée à grave reçoit un corticostéroïde systémique dans le traitement initial, idéalement par la bouche et dans la première heure suivant son arrivée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-corticosteroides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-009-04a"
+      ],
+      "enonce": "Quel traitement envisager chez l'enfant en crise dont la réponse reste incomplète après 1 à 2 heures ?",
+      "choix": [
+        "Magnésium intraveineux",
+        "Amoxicilline orale",
+        "Montélukast oral",
+        "Furosémide intraveineux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le sulfate de magnésium intraveineux est à envisager quand la réponse au traitement habituel reste incomplète pendant les une à deux premières heures.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-magnesium",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-009-04c"
+      ],
+      "enonce": "Quel score PRAM, maintenu une à deux heures après le dernier bronchodilatateur, permet le congé ?",
+      "choix": [
+        "3 ou moins",
+        "5 ou moins",
+        "7 ou moins",
+        "9 ou moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le congé convient avec peu ou pas de détresse, un PRAM de 3 ou moins maintenu une à deux heures après le dernier bronchodilatateur et un besoin de salbutamol pas plus fréquent qu'aux quatre heures.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-conge",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-009-05"
+      ],
+      "enonce": "Quel traitement de fond proposer à 12 ans et plus si l'observance du CSI quotidien reste mauvaise ?",
+      "choix": [
+        "Budésonide-formotérol au besoin",
+        "Montélukast chaque soir seul",
+        "Salbutamol au besoin seul",
+        "Formotérol deux fois par jour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le CSI quotidien avec un BACA au besoin reste le traitement recommandé, sauf à 12 ans et plus quand l'observance reste mauvaise malgré l'enseignement : on préfère alors le budésonide-formotérol au besoin.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-CSI-quotidien",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCT-ASTH-securite",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-009-05"
+      ],
+      "enonce": "Que recommande la SCT au sujet de doubler la dose du CSI lors d'une perte de maîtrise ?",
+      "choix": [
+        "Ne pas le faire",
+        "Le faire 7 jours",
+        "Le faire chez l'enfant",
+        "Le faire la nuit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Doubler la dose du CSI lors d'une perte aiguë de maîtrise n'est pas recommandé, faute de bénéfice, chez l'enfant comme chez l'adulte.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-zone-jaune",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-009-04c",
+        "KE-009-05"
+      ],
+      "enonce": "Dans quel délai revoir l'enfant après son congé de l'urgence pour une crise d'asthme ?",
+      "choix": [
+        "D'ici quatre semaines",
+        "D'ici six mois",
+        "D'ici un an",
+        "À la prochaine crise"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On encourage un suivi avec le médecin de famille ou un éducateur en asthme dans les quatre semaines suivant le congé, pour revoir la maîtrise, l'environnement et la reconnaissance des symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-AIGU-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-023",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-009-06b"
+      ],
+      "enonce": "Quelle exposition, active ou passive, est un facteur de risque d'exacerbation à aborder chez l'asthmatique ?",
+      "choix": [
+        "La fumée de tabac",
+        "La lumière du soleil",
+        "L'eau du robinet",
+        "Le bruit ambiant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'exposition active ou passive à la fumée de tabac est un facteur de risque d'exacerbation ; il faut offrir du counseling pour l'arrêt tabagique.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-environnement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-009-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-009-04a"
+      ],
+      "enonce": "Dans quelle situation un antibiotique est-il indiqué lors d'une exacerbation d'asthme ?",
+      "choix": [
+        "Infection bactérienne évidente",
+        "Toute exacerbation modérée",
+        "Expectorations claires",
+        "Toux de plus de 3 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Choisir avec soin recommande de ne pas utiliser d'antibiotiques pour une exacerbation aiguë d'asthme sans signe clair d'infection bactérienne.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-SCT-antibiotiques",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

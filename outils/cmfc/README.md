@@ -78,11 +78,11 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 17 déc. 2026 : 68 cas et 240 questions, plus 179 questions éclair (démence 20, dépression 20, diabète 21, douleur
-thoracique 15, grossesse 20, hypertension 19, méningite 15, personnes âgées 19, soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, démence 7 et 29, dépression 7 et 28,
+État au 17 déc. 2026 : 75 cas et 266 questions, plus 203 questions éclair (asthme 24, démence 20, dépression 20, diabète 21, douleur
+thoracique 15, grossesse 20, hypertension 19, méningite 15, personnes âgées 19, soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, démence 7 et 29, dépression 7 et 28,
 personnes âgées 6 et 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ;
-49 sources, 311 extraits vérifiés. Répartition par rapport au plan directeur : milieux bureau 53 %, hôpital 15 %, urgence 15 %,
-domicile 18 % (plan 55, 15, 15, 15) ; phases anamnèse 20 %, diagnostic 30 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15). Le lot 2 (diabète, démence,
+60 sources, 364 extraits vérifiés. Répartition par rapport au plan directeur : milieux bureau 53 %, hôpital 13 %, urgence 17 %,
+domicile 16 % (plan 55, 15, 15, 15) ; phases anamnèse 20 %, diagnostic 30 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15). Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -106,6 +106,9 @@ d'antibiothérapie régional du CISSS de Lanaudière (rang 4, `source_regionale`
 nationale (choix du propriétaire, 15 déc. 2026). Le guide réserve la dexaméthasone de l'adulte au pneumocoque
 soupçonné : les questions n'en dépendent pas. Grossesse : chapitres 2 à 6 des lignes
 directrices nationales de l'ASPC (PDF de publications.gc.ca), Diabète Canada (chapitre 36) et GÉCSSP (2022).
+Lot 3 (cardio-respiratoire, en cours ; les cas et les questions éclair visent plus d'anamnèse et de diagnostic, choix du
+propriétaire) : asthme d'après la SCT (2021 ; enfant d'âge préscolaire, 2015, avec la SCP ; spirométrie, 2013 ; Choisir avec
+soin, 2017) et la SCP (exacerbation aiguë, 2021, réaffirmée en novembre 2026 ; croup, 2026 ; bronchiolite, 2021).
 
 ## Page `/cmfc/` (prototype caché)
 

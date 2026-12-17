@@ -1,0 +1,1248 @@
+{
+  "sujet": {
+    "rang": 9,
+    "titre": "Asthme"
+  },
+  "note": "Lot 3. Sources : Société canadienne de thoracologie (asthme 2021, enfant d'âge préscolaire 2015 avec la SCP, spirométrie 2013, Choisir avec soin 2017) et Société canadienne de pédiatrie (exacerbation aiguë 2021, croup 2026, bronchiolite 2021).",
+  "cas": [
+    {
+      "id": "C-009-01",
+      "milieu": "bureau",
+      "vignette": "M. Tremblay, 32 ans, boulanger, consulte pour une toux sèche et des sifflements qui durent depuis quatre mois. Ses symptômes surviennent surtout à la fin de ses quarts de travail et le réveillent parfois la nuit. Il n'a ni fièvre ni perte de poids. Il fume un demi-paquet de cigarettes par jour depuis l'âge de 18 ans. Son examen pulmonaire est normal aujourd'hui. Il n'a jamais reçu de diagnostic d'asthme.",
+      "questions": [
+        {
+          "id": "Q-009-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-009-01b",
+            "KE-009-06b"
+          ],
+          "enonce": "Quels sont les deux renseignements de l'anamnèse les plus utiles à obtenir maintenant ? Choisissez-en DEUX.",
+          "choix": [
+            "L'évolution de ses symptômes pendant ses congés",
+            "Les facteurs qui déclenchent ses symptômes",
+            "Ses antécédents familiaux de diabète de type 2",
+            "Le nombre de tasses de café qu'il boit par jour",
+            "Ses fractures survenues pendant l'enfance",
+            "Ses voyages à l'étranger depuis dix ans"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le diagnostic d'asthme repose sur une anamnèse compatible et sur une preuve objective d'obstruction réversible. La Société canadienne de thoracologie (SCT, 2021) demande de rechercher à l'anamnèse les facteurs environnementaux qui déclenchent l'asthme, pour les éviter si possible. Environ 36 % des asthmes apparus à l'âge adulte sont probablement ou possiblement liés au travail, ce qui justifie de vérifier le lien entre ses symptômes et son travail.",
+          "pourquoi_pas": {
+            "2": "Les antécédents familiaux de diabète n'aident pas à préciser un asthme ni ses déclencheurs.",
+            "3": "Sa consommation de café n'aide pas à préciser ses déclencheurs.",
+            "4": "Des fractures anciennes n'ont pas de lien avec ses symptômes respiratoires.",
+            "5": "Des voyages anciens n'aident pas à préciser ses déclencheurs."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-environnement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-diagnostic",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-009-01a",
+            "KE-009-01b"
+          ],
+          "enonce": "Quel examen est à privilégier pour confirmer le diagnostic ? Choisissez-en UN.",
+          "choix": [
+            "Spirométrie avant et après bronchodilatateur",
+            "Radiographie pulmonaire de face et de profil",
+            "Mesure unique du débit de pointe au bureau",
+            "Tomodensitométrie thoracique à faible dose",
+            "Dosage des immunoglobulines E sériques"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2021), le diagnostic d'asthme repose sur une anamnèse compatible et une preuve objective d'obstruction réversible des voies aériennes. La spirométrie qui montre une obstruction réversible est la méthode à privilégier pour le confirmer.",
+          "pourquoi_pas": {
+            "1": "La radiographie ne démontre pas l'obstruction réversible qui confirme l'asthme.",
+            "2": "La SCT privilégie la spirométrie pour démontrer l'obstruction réversible.",
+            "3": "La tomodensitométrie ne démontre pas l'obstruction réversible qui confirme l'asthme.",
+            "4": "Le dosage des IgE ne démontre pas d'obstruction réversible des voies aériennes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-diagnostic",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-009-01b"
+          ],
+          "enonce": "Quel résultat après le bronchodilatateur indique une réponse significative ? Choisissez-en UN.",
+          "choix": [
+            "Hausse du VEMS d'au moins 12 % et 200 mL",
+            "Hausse du VEMS d'au moins 5 % et 100 mL",
+            "Hausse du VEMS d'au moins 20 % et 500 mL",
+            "Hausse de la CVF d'au moins 5 % seulement",
+            "Rapport VEMS/CVF inférieur à 0,70"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (spirométrie en première ligne, 2013), une hausse d'au moins 200 mL et d'au moins 12 % est nécessaire pour que la réponse au bronchodilatateur soit significative. Une variation plus faible peut être acceptable chez l'enfant ou la personne aux petits volumes pulmonaires.",
+          "pourquoi_pas": {
+            "1": "Ce seuil est trop bas : il faut au moins 12 % et 200 mL.",
+            "2": "Ce seuil est trop élevé : 12 % et 200 mL suffisent.",
+            "3": "Le critère porte sur une hausse d'au moins 12 % et 200 mL.",
+            "4": "Un rapport VEMS/CVF inférieur à 0,70 après bronchodilatateur confirme une obstruction persistante, critère de la MPOC ; il ne mesure pas la réponse au bronchodilatateur."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-SPIRO-reponse",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-spirometrie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-06a",
+            "KE-009-06b"
+          ],
+          "enonce": "La spirométrie confirme l'asthme, et ses symptômes diminuent nettement pendant ses vacances. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Orienter vers un spécialiste de l'asthme",
+            "Prescrire un antihistaminique et le revoir dans un an",
+            "Lui remettre un arrêt de travail permanent",
+            "Prescrire un antibiotique pour sa toux",
+            "Attendre une première exacerbation sévère"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SCT (2021) recommande d'orienter vers un spécialiste de l'asthme, pour une consultation ou un suivi conjoint, en cas d'asthme lié au travail confirmé ou soupçonné. Elle demande aussi de reconnaître et d'éviter, si possible, les facteurs environnementaux qui déclenchent l'asthme.",
+          "pourquoi_pas": {
+            "1": "Un asthme lié au travail soupçonné justifie une orientation vers un spécialiste, et non un délai d'un an.",
+            "2": "La SCT recommande d'abord d'orienter vers un spécialiste quand l'asthme lié au travail est soupçonné.",
+            "3": "Rien n'indique une infection bactérienne ; l'asthme lié au travail soupçonné justifie une orientation.",
+            "4": "L'asthme lié au travail soupçonné est en soi une raison d'orienter vers un spécialiste."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-orientation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-environnement",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-009-02",
+      "milieu": "bureau",
+      "vignette": "Mme Gagnon, 35 ans, asthmatique depuis l'enfance, consulte parce qu'elle s'essouffle davantage depuis l'automne. Elle prend du fluticasone à faible dose, une inhalation deux fois par jour, et du salbutamol au besoin. Elle utilise son salbutamol quatre à cinq jours par semaine et s'est réveillée deux nuits ce mois-ci à cause de la toux. Selon la pharmacie, elle a acheté trois inhalateurs de salbutamol cette année. Elle n'a jamais été hospitalisée pour son asthme.",
+      "questions": [
+        {
+          "id": "Q-009-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-009-03",
+            "KE-009-06a"
+          ],
+          "enonce": "Comment qualifiez-vous la maîtrise de son asthme ? Choisissez-en UNE.",
+          "choix": [
+            "Asthme mal maîtrisé",
+            "Asthme bien maîtrisé",
+            "Asthme sévère réfractaire",
+            "Asthme intermittent léger"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SCT (2021) demande d'évaluer la maîtrise de l'asthme et le risque d'exacerbation à chaque rencontre. Un asthme bien maîtrisé donne des symptômes de jour au plus deux jours par semaine et un besoin de médicament de secours d'au plus deux doses par semaine. Elle utilise son salbutamol quatre à cinq jours par semaine et a des réveils nocturnes : son asthme est mal maîtrisé. L'achat de plus de deux inhalateurs de salbutamol en un an doit aussi faire réévaluer la maîtrise.",
+          "pourquoi_pas": {
+            "1": "Ses symptômes et son besoin de salbutamol dépassent deux jours par semaine.",
+            "2": "Avant de parler d'asthme sévère, il faut chercher et corriger les causes de la mauvaise maîtrise (observance, technique, expositions).",
+            "3": "Son besoin de salbutamol plus de deux fois par semaine indique un asthme mal maîtrisé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-maitrise",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-BACA",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-mauvaise-maitrise",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-006",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-009-06a"
+          ],
+          "enonce": "Avant de modifier son traitement, quels sont les trois éléments à vérifier en priorité ? Choisissez-en TROIS.",
+          "choix": [
+            "La prise régulière de son fluticasone",
+            "Sa technique d'inhalation devant vous",
+            "Ses expositions à la maison et au travail",
+            "Son taux d'immunoglobulines E totales",
+            "Sa densité osseuse à l'ostéodensitométrie",
+            "Son bilan thyroïdien complet",
+            "Son électrocardiogramme au repos",
+            "Son dosage de vitamine B12",
+            "Sa formule sanguine complète"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "La SCT (2021) demande, devant un asthme mal maîtrisé, de chercher et de corriger les causes possibles avant d'intensifier le traitement ou en même temps. Il faut vérifier l'observance, la technique d'inhalation (et si l'inhalateur utilisé était vide), les expositions environnementales, y compris au travail, et les principales comorbidités, comme la rhinosinusite, le reflux gastro-œsophagien, l'anxiété et la dépression.",
+          "pourquoi_pas": {
+            "3": "Cet examen ne fait pas partie des causes de mauvaise maîtrise à vérifier avant d'intensifier le traitement : observance, technique, expositions et comorbidités.",
+            "4": "Cet examen ne fait pas partie des causes de mauvaise maîtrise à vérifier avant d'intensifier le traitement : observance, technique, expositions et comorbidités.",
+            "5": "Cet examen ne fait pas partie des causes de mauvaise maîtrise à vérifier avant d'intensifier le traitement : observance, technique, expositions et comorbidités.",
+            "6": "Cet examen ne fait pas partie des causes de mauvaise maîtrise à vérifier avant d'intensifier le traitement : observance, technique, expositions et comorbidités.",
+            "7": "Cet examen ne fait pas partie des causes de mauvaise maîtrise à vérifier avant d'intensifier le traitement : observance, technique, expositions et comorbidités.",
+            "8": "Cet examen ne fait pas partie des causes de mauvaise maîtrise à vérifier avant d'intensifier le traitement : observance, technique, expositions et comorbidités."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-mauvaise-maitrise",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-05",
+            "KE-009-06a"
+          ],
+          "enonce": "Elle prend son fluticasone chaque jour, sa technique est bonne et elle n'a pas d'exposition en cause. Quelle est la meilleure modification ? Choisissez-en UNE.",
+          "choix": [
+            "Passer à une association quotidienne de CSI et de BALA",
+            "Ajouter un bronchodilatateur à longue action seul",
+            "Remplacer le fluticasone par le montélukast",
+            "Ajouter de la prednisone orale chaque jour",
+            "Ajouter un antibiotique pendant dix jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2021), l'adolescent de 12 ans et plus et l'adulte dont l'asthme reste mal maîtrisé malgré une bonne observance d'un corticostéroïde inhalé (CSI) à faible dose devraient commencer une association quotidienne de CSI et de bêta-2 agoniste à longue durée d'action (BALA). Les antagonistes des récepteurs des leucotriènes sont un traitement de deuxième ligne après le CSI quotidien, et les BALA ne doivent pas être utilisés seuls.",
+          "pourquoi_pas": {
+            "1": "Un BALA ne doit pas être utilisé seul : il s'associe au CSI.",
+            "2": "Les antagonistes des leucotriènes sont un traitement de deuxième ligne par rapport au CSI quotidien.",
+            "3": "L'étape suivante est l'association de CSI et de BALA, pas un corticostéroïde oral quotidien.",
+            "4": "Rien n'indique une infection bactérienne ; il faut intensifier le traitement de fond."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-palier",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-securite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-008",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-009-05"
+          ],
+          "enonce": "Elle demande quoi faire au prochain rhume qui aggrave son asthme. Quelle consigne est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Suivre son plan d'action écrit pour ajuster son traitement",
+            "Doubler sa dose de corticostéroïde inhalé pendant une semaine",
+            "Commencer la prednisone dès le premier symptôme",
+            "Commencer un antibiotique dès que la toux apparaît",
+            "Cesser son corticostéroïde inhalé pendant le rhume"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2021), tout asthmatique devrait avoir un plan d'action écrit. Il précise le traitement quotidien, quand et comment ajuster le médicament de secours (et le traitement de fond chez l'adulte sujet aux exacerbations) lors d'une perte de maîtrise, et quand consulter d'urgence. Doubler la dose du CSI lors d'une perte de maîtrise n'est pas recommandé, faute de bénéfice.",
+          "pourquoi_pas": {
+            "1": "Doubler la dose du CSI lors d'une perte de maîtrise n'est pas recommandé, faute de bénéfice.",
+            "2": "La SCT ne recommande pas d'ajouter d'emblée un corticostéroïde oral au plan d'action, sauf après une exacerbation sévère récente sans réponse au BACA.",
+            "3": "Un rhume est le plus souvent viral ; les antibiotiques ne servent pas à traiter une exacerbation sans signe clair d'infection bactérienne.",
+            "4": "Le plan d'action maintient le traitement quotidien qui garde l'asthme maîtrisé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-plan-action",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-zone-jaune",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-SCT-antibiotiques",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-009-03",
+      "milieu": "urgence",
+      "vignette": "Léa, 5 ans, asthmatique connue, arrive à l'urgence avec sa mère pour une difficulté respiratoire qui s'aggrave depuis la nuit, après trois jours de rhume. Elle a reçu son salbutamol quatre fois depuis minuit sans amélioration. Elle parle par mots isolés et semble plus somnolente que d'habitude. Elle a des tirages sus-sternaux, une entrée d'air diminuée aux deux bases et des sibilances expiratoires. Sa saturation est de 89 % à l'air ambiant, sa fréquence respiratoire de 44/min et sa température de 37,9 °C.",
+      "questions": [
+        {
+          "id": "Q-009-009",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-009-03"
+          ],
+          "enonce": "Quels sont les deux éléments qui indiquent le plus la gravité de sa crise ? Choisissez-en DEUX.",
+          "choix": [
+            "Sa saturation de 89 % à l'air ambiant",
+            "Sa somnolence inhabituelle",
+            "Sa température de 37,9 °C",
+            "Son rhume depuis trois jours",
+            "Le début de la crise pendant la nuit",
+            "Son âge de cinq ans"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "La Société canadienne de pédiatrie (SCP, 2021) recommande la saturométrie chez tous les patients : une saturation de 92 % ou moins à l'arrivée est associée à une morbidité plus élevée. Une diminution de la vigilance, l'agitation, la somnolence ou la confusion traduisent une hypoxémie cérébrale et doivent être considérées comme des signes d'insuffisance respiratoire imminente. Le score PRAM évalue la gravité par la saturation, le tirage des muscles accessoires, l'entrée d'air et les sibilances.",
+          "pourquoi_pas": {
+            "2": "Une fébricule ne fait pas partie des éléments qui mesurent la gravité de la crise.",
+            "3": "Le rhume est un déclencheur fréquent, mais il n'indique pas la gravité.",
+            "4": "Le moment du début n'est pas un critère de gravité.",
+            "5": "L'âge n'est pas un critère de gravité de la crise."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-AIGU-saturation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-AIGU-PRAM",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-04a"
+          ],
+          "enonce": "En plus de l'oxygène, comment est-il préférable de lui donner le salbutamol ? Choisissez-en UNE.",
+          "choix": [
+            "Aérosol-doseur avec chambre d'espacement",
+            "Nébuliseur au masque, toutes les 4 heures",
+            "Sirop de salbutamol par voie orale",
+            "Inhalateur de poudre sèche sans chambre",
+            "Perfusion intraveineuse continue"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2021), l'enfant hypoxémique doit recevoir rapidement de l'oxygène au masque ou par lunette nasale. Le salbutamol est le bronchodilatateur de choix, et l'aérosol-doseur avec chambre d'espacement est le mode d'administration à privilégier, plus efficace que le nébuliseur pour délivrer le bronchodilatateur.",
+          "pourquoi_pas": {
+            "1": "L'aérosol-doseur avec chambre d'espacement est plus efficace que le nébuliseur pour délivrer le bronchodilatateur.",
+            "2": "La SCP recommande le salbutamol inhalé, par aérosol-doseur avec chambre.",
+            "3": "La SCP recommande le salbutamol inhalé, par aérosol-doseur avec chambre d'espacement.",
+            "4": "La SCP recommande le salbutamol inhalé, par aérosol-doseur avec chambre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-AIGU-oxygene-salbutamol",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-011",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-009-04b",
+            "KE-009-03"
+          ],
+          "enonce": "Quelle est la place de la radiographie pulmonaire chez elle ? Choisissez-en UNE.",
+          "choix": [
+            "La réserver au soupçon d'une complication",
+            "La faire pour toute crise modérée ou grave",
+            "La faire avant de donner les corticostéroïdes",
+            "La faire si sa température dépasse 37,5 °C",
+            "La répéter avant son départ de l'urgence"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2021), les examens complémentaires ne sont pas recommandés d'emblée. La radiographie pulmonaire est rarement indiquée dans une exacerbation typique, mais elle peut servir à exclure une complication (pneumothorax, pneumonie) ou une autre affection (corps étranger, insuffisance cardiaque).",
+          "pourquoi_pas": {
+            "1": "La radiographie n'est pas faite d'emblée : elle sert à exclure une complication ou une autre affection soupçonnée.",
+            "2": "La radiographie n'est pas faite d'emblée : elle sert à exclure une complication ou une autre affection soupçonnée.",
+            "3": "La radiographie n'est pas faite d'emblée : elle sert à exclure une complication ou une autre affection soupçonnée.",
+            "4": "La radiographie n'est pas faite d'emblée : elle sert à exclure une complication ou une autre affection soupçonnée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-AIGU-radiographie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-04a"
+          ],
+          "enonce": "Après deux heures de salbutamol, d'ipratropium et de corticostéroïde oral, la réponse reste incomplète. Quel traitement faut-il envisager ? Choisissez-en UN.",
+          "choix": [
+            "Sulfate de magnésium par voie intraveineuse",
+            "Amoxicilline par voie orale pendant 7 jours",
+            "Montélukast par voie orale chaque soir",
+            "Fluticasone inhalé à forte dose, deux fois par jour",
+            "Furosémide par voie intraveineuse"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SCP (2021) recommande l'ipratropium en appoint au bêta-2 agoniste dans une crise modérée à grave, et des corticostéroïdes systémiques dans le traitement initial, de préférence par la bouche et dans la première heure. Le sulfate de magnésium par voie intraveineuse doit être envisagé quand la réponse au traitement habituel reste incomplète pendant les une à deux premières heures.",
+          "pourquoi_pas": {
+            "1": "Rien n'indique une infection bactérienne ; une réponse incomplète fait envisager le magnésium IV.",
+            "2": "Le montélukast n'est pas un traitement de la crise ; la SCP recommande d'envisager le magnésium IV.",
+            "3": "Un CSI ne traite pas la crise ; la SCP recommande d'envisager le magnésium IV.",
+            "4": "Rien n'indique une surcharge liquidienne ; la SCP recommande d'envisager le magnésium IV."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-AIGU-magnesium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-AIGU-ipratropium",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-AIGU-corticosteroides",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-009-04",
+      "milieu": "urgence",
+      "vignette": "Nathan, 8 ans, est à l'urgence depuis six heures pour une exacerbation modérée de son asthme. Il a reçu du salbutamol, de l'ipratropium et de la dexaméthasone orale à son arrivée. Son score PRAM est de 2 depuis deux heures, et il a eu besoin de salbutamol une seule fois en quatre heures. Il ne prend que du salbutamol au besoin. Il a reçu un corticostéroïde oral pour une autre crise il y a six mois et il est venu à l'urgence deux fois cette année pour son asthme.",
+      "questions": [
+        {
+          "id": "Q-009-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-04c"
+          ],
+          "enonce": "Quelle est la conduite la plus appropriée maintenant ? Choisissez-en UNE.",
+          "choix": [
+            "Lui donner son congé avec un plan de suivi",
+            "L'hospitaliser pour observation jusqu'à demain",
+            "Le garder à l'urgence quatre heures de plus",
+            "L'hospitaliser pour du magnésium intraveineux",
+            "Le transférer aux soins intensifs pédiatriques"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2021), le congé convient quand les signes de détresse respiratoire sont minimes ou absents, avec un score PRAM de 3 ou moins maintenu une à deux heures après le dernier bronchodilatateur, et qu'on ne prévoit pas de besoin de salbutamol plus souvent qu'aux quatre heures. On envisage plutôt l'hospitalisation en cas de besoin persistant d'oxygène, de PRAM de 4 ou plus de quatre à six heures après les corticostéroïdes, ou de besoin de bêta-2 agoniste plus souvent qu'aux quatre heures.",
+          "pourquoi_pas": {
+            "1": "Il remplit les critères de congé : PRAM de 3 ou moins depuis plus d'une heure et salbutamol pas plus souvent qu'aux quatre heures.",
+            "2": "Il remplit les critères de congé : PRAM de 3 ou moins depuis plus d'une heure et salbutamol pas plus souvent qu'aux quatre heures.",
+            "3": "Il remplit les critères de congé : PRAM de 3 ou moins depuis plus d'une heure et salbutamol pas plus souvent qu'aux quatre heures.",
+            "4": "Il remplit les critères de congé : PRAM de 3 ou moins depuis plus d'une heure et salbutamol pas plus souvent qu'aux quatre heures."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-AIGU-conge",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-AIGU-hospitalisation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-014",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-009-04c",
+            "KE-009-05"
+          ],
+          "enonce": "Quel changement à son traitement de fond est le plus approprié au congé ? Choisissez-en UN.",
+          "choix": [
+            "Commencer un corticostéroïde inhalé quotidien",
+            "Poursuivre le salbutamol au besoin seulement",
+            "Commencer le montélukast seul, chaque soir",
+            "Ajouter un bronchodilatateur à longue action seul",
+            "Prescrire un corticostéroïde oral à garder chez lui"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2021), l'enfant qui consulte pour une exacerbation modérée ou grave et qui a eu besoin de corticostéroïdes oraux dans les 12 derniers mois devrait recevoir un corticostéroïde inhalé (CSI) quotidien. La SCT (2021) ajoute que toute exacerbation sévère est une indication de commencer un traitement de fond chez le patient qui ne prend qu'un BACA au besoin.",
+          "pourquoi_pas": {
+            "1": "Une exacerbation sévère chez un patient sous BACA seul est une indication de commencer un traitement de fond.",
+            "2": "Les antagonistes des leucotriènes sont un traitement de deuxième ligne par rapport au CSI quotidien.",
+            "3": "Un BALA ne doit pas être utilisé seul.",
+            "4": "La SCT ne recommande pas d'ajouter d'emblée un corticostéroïde oral au plan d'action."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-AIGU-CSI-conge",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-prednisone",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-palier",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-securite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-015",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-009-04c",
+            "KE-009-05"
+          ],
+          "enonce": "Quelles sont les deux consignes de congé les plus appropriées ? Choisissez-en DEUX.",
+          "choix": [
+            "Terminer une courte cure de corticostéroïde oral",
+            "Revoir son médecin ou un éducateur d'ici quatre semaines",
+            "Doubler la dose de son nouveau CSI pendant deux semaines",
+            "Prendre de l'amoxicilline pendant sept jours",
+            "Revenir pour une radiographie pulmonaire de contrôle",
+            "Prendre de la prednisone orale pendant un mois"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "La SCP (2021) recommande de terminer une courte cure de corticostéroïde oral (en général de un à cinq jours, selon la gravité initiale et le produit) et de revoir le médecin de famille ou un éducateur en asthme dans les quatre semaines suivant le congé, pour revoir la maîtrise, l'environnement et la reconnaissance des symptômes. Augmenter temporairement la dose du CSI n'est pas recommandé, ni au congé ni à la maison au début d'une exacerbation.",
+          "pourquoi_pas": {
+            "2": "Augmenter temporairement la dose du CSI au congé n'est pas recommandé.",
+            "3": "Rien n'indique une infection bactérienne.",
+            "4": "La radiographie est réservée au soupçon d'une complication ; un contrôle n'est pas indiqué.",
+            "5": "La cure de corticostéroïde oral est courte, en général de un à cinq jours."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-AIGU-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-AIGU-CSI-conge",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-AIGU-radiographie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-016",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-04c",
+            "KE-009-06a"
+          ],
+          "enonce": "Compte tenu de ses deux visites à l'urgence cette année, quelle orientation est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Consultation auprès d'un spécialiste de l'asthme",
+            "Consultation en oto-rhino-laryngologie",
+            "Consultation en gastroentérologie",
+            "Consultation en psychologie scolaire",
+            "Consultation en allergie alimentaire"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SCT (2021) recommande d'orienter vers un spécialiste de l'asthme, pour une consultation ou un suivi conjoint, après toute hospitalisation pour asthme, au moins deux visites à l'urgence ou, chez l'enfant, au moins deux cures de corticostéroïdes systémiques.",
+          "pourquoi_pas": {
+            "1": "Deux visites à l'urgence pour l'asthme justifient une orientation vers un spécialiste de l'asthme.",
+            "2": "Deux visites à l'urgence pour l'asthme justifient une orientation vers un spécialiste de l'asthme.",
+            "3": "Deux visites à l'urgence pour l'asthme justifient une orientation vers un spécialiste de l'asthme.",
+            "4": "Deux visites à l'urgence pour l'asthme justifient une orientation vers un spécialiste de l'asthme."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-orientation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-009-05",
+      "milieu": "bureau",
+      "vignette": "Emma, 9 mois, est amenée en janvier par son père pour une toux, une rhinorrhée et une respiration sifflante depuis trois jours. C'est son premier épisode de sifflements. Elle fréquente la garderie, boit bien et a eu une fièvre à 38,3 °C hier. Elle a un léger tirage sous-costal, des crépitants fins et des sibilances aux deux champs pulmonaires. Sa saturation est de 96 % à l'air ambiant et sa fréquence respiratoire de 44/min.",
+      "questions": [
+        {
+          "id": "Q-009-017",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-009-02"
+          ],
+          "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UN.",
+          "choix": [
+            "Bronchiolite",
+            "Asthme",
+            "Laryngotrachéobronchite (croup)",
+            "Corps étranger bronchique",
+            "Pneumonie bactérienne"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2021), la bronchiolite se présente typiquement par un premier épisode de respiration sifflante avant l'âge de 12 mois ; c'est un diagnostic clinique, fondé sur l'anamnèse et l'examen. La SCT et la SCP (2015) précisent qu'elle se présente habituellement comme le premier épisode de toux, de sifflements et de difficulté respiratoire chez un nourrisson de moins de 12 mois.",
+          "pourquoi_pas": {
+            "1": "Un premier épisode de sifflements avant 12 mois, pendant une infection virale, évoque d'abord une bronchiolite ; ce sont des épisodes répétés qui font soupçonner l'asthme.",
+            "2": "Le croup donne une toux aboyante, un stridor inspiratoire et une voix rauque, pas des sibilances diffuses.",
+            "3": "Aucun épisode d'étouffement ni début brutal ne l'évoque.",
+            "4": "Le tableau viral avec sibilances diffuses chez un nourrisson de 9 mois évoque une bronchiolite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-BRONCHIO-diagnostic",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-PRESCO-bronchiolite",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-tableau",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-PRESCO-corps-etranger",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-018",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-009-02"
+          ],
+          "enonce": "Quel examen complémentaire est indiqué chez elle ? Choisissez-en UN.",
+          "choix": [
+            "Diagnostic clinique, sans examen",
+            "Radiographie pulmonaire",
+            "Formule sanguine complète",
+            "Recherche virale sur sécrétions",
+            "Hémoculture"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2021), la bronchiolite est un diagnostic clinique fondé sur l'anamnèse et l'examen physique. Les examens, dont la radiographie pulmonaire, les analyses sanguines et les cultures virales ou bactériennes, ne sont pas recommandés dans les cas typiques.",
+          "pourquoi_pas": {
+            "1": "Dans une bronchiolite typique, la SCP ne recommande pas de radiographie, d'analyses sanguines ni de cultures.",
+            "2": "Dans une bronchiolite typique, la SCP ne recommande pas de radiographie, d'analyses sanguines ni de cultures.",
+            "3": "Dans une bronchiolite typique, la SCP ne recommande pas de radiographie, d'analyses sanguines ni de cultures.",
+            "4": "Dans une bronchiolite typique, la SCP ne recommande pas de radiographie, d'analyses sanguines ni de cultures."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-BRONCHIO-diagnostic",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-019",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-02"
+          ],
+          "enonce": "Son père demande si le salbutamol de sa sœur aînée pourrait l'aider. Quelle est la réponse la plus juste ? Choisissez-en UNE.",
+          "choix": [
+            "Le salbutamol n'est pas recommandé dans la bronchiolite",
+            "Le salbutamol aux quatre heures pendant cinq jours",
+            "Le salbutamol seulement la nuit, au besoin",
+            "Le salbutamol avec un corticostéroïde inhalé",
+            "Le salbutamol par nébuliseur à la maison"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les sibilances de la bronchiolite ressemblent cliniquement à celles de l'asthme, mais la SCP (2021) classe le salbutamol parmi les traitements non recommandés selon les données probantes dans la bronchiolite.",
+          "pourquoi_pas": {
+            "1": "La SCP classe le salbutamol parmi les traitements non recommandés dans la bronchiolite.",
+            "2": "La SCP classe le salbutamol parmi les traitements non recommandés dans la bronchiolite.",
+            "3": "La SCP classe le salbutamol parmi les traitements non recommandés dans la bronchiolite.",
+            "4": "La SCP classe le salbutamol parmi les traitements non recommandés dans la bronchiolite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-BRONCHIO-salbutamol",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-020",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-009-01a",
+            "KE-009-02"
+          ],
+          "enonce": "Au cours des prochaines années, quels sont les deux éléments qui vous feraient soupçonner un asthme ? Choisissez-en DEUX.",
+          "choix": [
+            "Un deuxième épisode de sifflements avant un an",
+            "Des sifflements qui répondent aux médicaments de l'asthme",
+            "Une fièvre à 38,5 °C lors d'un prochain épisode",
+            "Une rhinorrhée claire au début des épisodes",
+            "Un frère qui fréquente aussi la garderie",
+            "Un premier épisode survenu en hiver"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCT et la SCP (2015), des épisodes répétés de sifflements (deux ou plus) avant l'âge d'un an doivent faire soupçonner l'asthme. Après un an, la meilleure façon de distinguer la bronchiolite de l'asthme est probablement la réponse aux médicaments de l'asthme. La SCT (2021) demande d'envisager l'asthme chez l'enfant de 1 à 5 ans qui a des symptômes ou des exacerbations récidivants, même déclenchés par des virus.",
+          "pourquoi_pas": {
+            "2": "La fièvre accompagne souvent l'infection virale ; elle n'oriente pas vers l'asthme.",
+            "3": "La rhinorrhée accompagne l'infection virale ; elle n'oriente pas vers l'asthme.",
+            "4": "La fréquentation de la garderie par un frère n'oriente pas vers l'asthme.",
+            "5": "La saison d'un épisode n'oriente pas vers l'asthme ; ce sont les épisodes répétés et la réponse au traitement qui comptent."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-PRESCO-bronchiolite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-prescolaire",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-009-06",
+      "milieu": "urgence",
+      "vignette": "Samuel, 18 mois, est amené à l'urgence à 2 h du matin. Il s'est réveillé avec une toux aboyante, une voix rauque et un bruit à l'inspiration. Il avait le nez qui coule depuis deux jours. Il a une fièvre à 38,4 °C. Au repos dans les bras de sa mère, il a un léger stridor inspiratoire et un tirage sus-sternal discret. Sa saturation est de 97 % à l'air ambiant.",
+      "questions": [
+        {
+          "id": "Q-009-021",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-009-02"
+          ],
+          "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UN.",
+          "choix": [
+            "Laryngotrachéobronchite (croup)",
+            "Exacerbation d'asthme",
+            "Bronchiolite",
+            "Corps étranger bronchique",
+            "Réaction anaphylactique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2026), le croup classique commence rapidement, avec une toux aboyante, un stridor inspiratoire, une voix rauque et une détresse respiratoire. Il touche surtout les enfants de 6 mois à 3 ans.",
+          "pourquoi_pas": {
+            "1": "La toux aboyante avec stridor inspiratoire et voix rauque est le tableau classique du croup.",
+            "2": "La bronchiolite se présente par des sibilances, habituellement avant 12 mois.",
+            "3": "Aucun épisode d'étouffement ni début pendant un repas ou un jeu ne l'évoque.",
+            "4": "Aucune urticaire ni exposition à un allergène n'évoque une anaphylaxie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-tableau",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-BRONCHIO-diagnostic",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-PRESCO-corps-etranger",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-AIGU-anaphylaxie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-022",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-009-02"
+          ],
+          "enonce": "Quels sont les trois signes à rechercher qui évoqueraient une affection plus grave que le croup ? Choisissez-en TROIS.",
+          "choix": [
+            "Un aspect toxique",
+            "De l'hypersalivation",
+            "De la dysphagie",
+            "Une toux aboyante",
+            "Une voix rauque",
+            "Un stridor inspiratoire",
+            "Une rhinorrhée préalable",
+            "Une aggravation la nuit",
+            "Un âge de 18 mois"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la SCP (2026), un aspect toxique, de l'hypersalivation (l'enfant bave) et de la dysphagie sont des signaux d'alarme importants qui évoquent une affection plus grave que le croup. La toux aboyante, la voix rauque et le stridor inspiratoire font partie du tableau classique du croup, souvent précédé de symptômes d'infection des voies respiratoires supérieures et aggravé la nuit, chez l'enfant de 6 mois à 3 ans.",
+          "pourquoi_pas": {
+            "3": "La toux aboyante fait partie du tableau classique du croup.",
+            "4": "La voix rauque fait partie du tableau classique du croup.",
+            "5": "Le stridor inspiratoire fait partie du tableau classique du croup.",
+            "6": "Des symptômes non spécifiques d'infection des voies respiratoires supérieures précèdent habituellement le croup.",
+            "7": "Les symptômes du croup s'aggravent souvent la nuit.",
+            "8": "Le croup touche surtout les enfants de 6 mois à 3 ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-differentiel",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-tableau",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-023",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-009-02"
+          ],
+          "enonce": "Quel élément de l'anamnèse orienterait plutôt vers l'aspiration d'un corps étranger ? Choisissez-en UN.",
+          "choix": [
+            "Un étouffement pendant un repas ou un jeu",
+            "Une rhinorrhée depuis deux jours",
+            "Une fièvre apparue pendant la soirée",
+            "Un réveil nocturne avec toux aboyante",
+            "Un frère qui a eu un rhume la semaine passée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT et la SCP (2015), l'aspiration d'un corps étranger se présente par une toux, des sifflements ou un stridor de début brutal pendant un repas ou un jeu, avec une histoire d'étouffement, ou par des pneumonies récidivantes au même endroit. La SCP (2026) cite aussi la toux croupale, l'épisode d'étouffement, les sifflements, la voix rauque, le stridor biphasique, la dyspnée et la diminution de l'entrée d'air.",
+          "pourquoi_pas": {
+            "1": "La rhinorrhée accompagne l'infection virale et oriente vers le croup.",
+            "2": "La fièvre oriente plutôt vers une cause infectieuse.",
+            "3": "Le réveil nocturne avec toux aboyante est typique du croup.",
+            "4": "Un contact avec un rhume oriente vers une cause virale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-PRESCO-corps-etranger",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-differentiel",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-009-07",
+      "milieu": "bureau",
+      "vignette": "Félix, 16 ans, asthmatique, consulte avec sa mère. On lui a prescrit du budésonide inhalé chaque jour et du salbutamol au besoin. Malgré deux séances d'enseignement avec l'inhalothérapeute, il oublie son budésonide la plupart du temps. Il utilise son salbutamol trois ou quatre fois par semaine, surtout au hockey. Il ne fume pas et ne vapote pas. Sa technique d'inhalation est bonne.",
+      "questions": [
+        {
+          "id": "Q-009-024",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-05",
+            "KE-009-06a"
+          ],
+          "enonce": "Quel traitement est le plus approprié pour lui ? Choisissez-en UN.",
+          "choix": [
+            "Budésonide-formotérol au besoin",
+            "Salbutamol au besoin seulement",
+            "Montélukast seul, chaque soir",
+            "Formotérol seul, deux fois par jour",
+            "Prednisone orale les jours de match"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2021), le traitement de fond recommandé est un corticostéroïde inhalé (CSI) quotidien avec un BACA au besoin, sauf chez le patient de 12 ans ou plus dont l'observance du traitement quotidien reste mauvaise malgré un enseignement soutenu : on lui recommande alors le budésonide-formotérol au besoin plutôt que le CSI quotidien.",
+          "pourquoi_pas": {
+            "1": "Un asthme mal maîtrisé sous BACA seul demande un traitement de fond.",
+            "2": "Les antagonistes des leucotriènes sont un traitement de deuxième ligne et portent une mise en garde pour des effets neuropsychiatriques.",
+            "3": "Un BALA ne doit pas être utilisé seul.",
+            "4": "Un corticostéroïde oral n'est pas un traitement de fond de l'asthme."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-CSI-quotidien",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-palier",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-securite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-025",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-009-05"
+          ],
+          "enonce": "Que doit préciser son plan d'action écrit ? Choisissez-en TROIS.",
+          "choix": [
+            "Ses mesures quotidiennes pour garder la maîtrise",
+            "Quand et comment ajuster son médicament de secours",
+            "Quand consulter d'urgence et où se rendre",
+            "Doubler son corticostéroïde inhalé dès un rhume",
+            "Commencer la prednisone au premier symptôme",
+            "Commencer un antibiotique dès qu'il tousse",
+            "Cesser son traitement quand il se sent bien",
+            "Utiliser un sirop contre la toux la nuit",
+            "Espacer ses visites de suivi à tous les deux ans"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la SCT (2021), le plan d'action écrit précise les mesures quotidiennes pour maintenir la maîtrise, quand et comment ajuster le médicament de secours (et le traitement de fond chez l'adulte sujet aux exacerbations) lors d'une perte de maîtrise, et des consignes claires sur le moment de consulter d'urgence. Doubler la dose du CSI n'est pas recommandé, et le corticostéroïde oral ne s'ajoute pas d'emblée au plan d'action.",
+          "pourquoi_pas": {
+            "3": "Doubler la dose du CSI lors d'une perte de maîtrise n'est pas recommandé, faute de bénéfice.",
+            "4": "La SCT ne recommande pas d'ajouter d'emblée un corticostéroïde oral au plan d'action.",
+            "5": "Les antibiotiques ne servent pas à traiter une exacerbation sans signe clair d'infection bactérienne.",
+            "6": "Le plan d'action vise à maintenir la maîtrise au quotidien.",
+            "7": "Ce n'est pas un élément du plan d'action écrit décrit par la SCT.",
+            "8": "Ce n'est pas un élément du plan d'action écrit décrit par la SCT ; la maîtrise s'évalue à chaque rencontre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-ASTH-plan-action",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-zone-jaune",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-SCT-antibiotiques",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-maitrise",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-009-026",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-009-04a"
+          ],
+          "enonce": "En mars, il consulte pour une exacerbation légère avec une toux et des expectorations claires, sans fièvre. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Ajuster son traitement sans antibiotique",
+            "Prescrire de l'amoxicilline pendant sept jours",
+            "Prescrire de l'azithromycine pendant cinq jours",
+            "Prescrire de la clarithromycine pendant dix jours",
+            "Prescrire de la doxycycline pendant sept jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Choisir avec soin (SCT, 2017) recommande de ne pas utiliser d'antibiotiques pour une exacerbation aiguë d'asthme sans signe clair d'infection bactérienne. Le traitement de l'exacerbation suit son plan d'action.",
+          "pourquoi_pas": {
+            "1": "Sans signe clair d'infection bactérienne, les antibiotiques ne sont pas indiqués dans une exacerbation d'asthme.",
+            "2": "Sans signe clair d'infection bactérienne, les antibiotiques ne sont pas indiqués dans une exacerbation d'asthme.",
+            "3": "Sans signe clair d'infection bactérienne, les antibiotiques ne sont pas indiqués dans une exacerbation d'asthme.",
+            "4": "Sans signe clair d'infection bactérienne, les antibiotiques ne sont pas indiqués dans une exacerbation d'asthme."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-SCT-antibiotiques",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-ASTH-plan-action",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
