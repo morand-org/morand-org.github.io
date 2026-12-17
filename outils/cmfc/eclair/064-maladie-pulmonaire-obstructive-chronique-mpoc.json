@@ -1,0 +1,742 @@
+{
+  "sujet": {
+    "rang": 64,
+    "titre": "Maladie pulmonaire obstructive chronique (MPOC)"
+  },
+  "note": "Lot 3. Sources : Société canadienne de thoracologie (pharmacothérapie 2023, réadaptation 2010, dyspnée 2011, spirométrie 2013, Choisir avec soin 2017), GÉCSSP (tabac 2025), Choisir avec soin (soins palliatifs 2024) ; nuance québécoise des niveaux de soins (INESSS 2016).",
+  "questions": [
+    {
+      "id": "E-064-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-064-01"
+      ],
+      "enonce": "Chez quel patient symptomatique faut-il soupçonner particulièrement une MPOC ?",
+      "choix": [
+        "Le patient qui a fumé",
+        "Le patient allergique au pollen",
+        "Le patient âgé de 25 ans",
+        "Le patient qui fait du sport"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Beaucoup de personnes atteintes de MPOC ne sont pas diagnostiquées, même symptomatiques ; la spirométrie est sous-utilisée chez les patients qui ont des symptômes, surtout s'ils ont fumé.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-sous-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-064-01"
+      ],
+      "enonce": "Quel symptôme, chez un fumeur, doit faire soupçonner une MPOC ?",
+      "choix": [
+        "Une toux prolongée",
+        "Des maux de tête",
+        "Des brûlures urinaires",
+        "Une perte de cheveux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le CMFC demande de soupçonner une MPOC devant une toux prolongée ou récidivante, une dyspnée ou une baisse de la tolérance à l'effort, surtout chez le fumeur. Beaucoup de patients symptomatiques ne sont pas diagnostiqués.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-sous-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-064-02"
+      ],
+      "enonce": "Quel rapport VEMS/CVF après bronchodilatateur confirme une MPOC ?",
+      "choix": [
+        "Moins de 0,70",
+        "Moins de 0,90",
+        "Plus de 0,70",
+        "Plus de 0,80"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La spirométrie est essentielle au diagnostic : un rapport VEMS/CVF inférieur à 0,70 après bronchodilatateur confirme la MPOC.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-spirometrie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-064-02"
+      ],
+      "enonce": "Que faut-il obtenir avant de commencer un inhalateur d'entretien pour une MPOC soupçonnée ?",
+      "choix": [
+        "Une spirométrie",
+        "Une radiographie pulmonaire",
+        "Un dosage des éosinophiles",
+        "Un essai de deux mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Choisir avec soin recommande de ne pas commencer d'inhalateur d'entretien à long terme chez un patient stable soupçonné de MPOC sans confirmation par spirométrie d'une obstruction après bronchodilatateur.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-SCT-MPOC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-064-03"
+      ],
+      "enonce": "Quelle mesure sert à évaluer la sévérité de l'obstruction dans la MPOC ?",
+      "choix": [
+        "Le VEMS après bronchodilatateur",
+        "La CVF avant bronchodilatateur",
+        "Le débit de pointe",
+        "La saturation au repos"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La sévérité de l'obstruction s'évalue par l'ampleur de la baisse du VEMS après bronchodilatateur.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-spirometrie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-064-03"
+      ],
+      "enonce": "Pourquoi répéter périodiquement la spirométrie d'un patient atteint de MPOC ?",
+      "choix": [
+        "Suivre son évolution",
+        "Reconfirmer le diagnostic",
+        "Doser le salbutamol",
+        "Dépister un cancer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La spirométrie mesure l'effet de la maladie sur la fonction pulmonaire et permet d'en suivre l'évolution ou le résultat des traitements.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-SPIRO-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-064-06"
+      ],
+      "enonce": "Combien d'exacerbations modérées en un an classent un patient atteint de MPOC à risque élevé ?",
+      "choix": [
+        "Au moins 2",
+        "Au moins 4",
+        "Au moins 6",
+        "Au moins 8"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le risque est élevé à partir de deux exacerbations modérées (traitées par antibiotique ou corticostéroïde oral) ou d'une exacerbation grave dans la dernière année.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-064-06"
+      ],
+      "enonce": "Quelle exacerbation de MPOC suffit, à elle seule, à classer le patient à risque élevé ?",
+      "choix": [
+        "Une hospitalisation",
+        "Un antibiotique oral",
+        "Une prednisone orale",
+        "Un rhume banal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une exacerbation grave, qui mène à une hospitalisation ou à une visite à l'urgence, suffit à classer le patient à risque élevé ; il faut sinon au moins deux exacerbations modérées.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-064-06"
+      ],
+      "enonce": "Quel questionnaire de symptômes, avec l'échelle mMRC, guide le traitement initial de la MPOC ?",
+      "choix": [
+        "Le score CAT",
+        "Le score PRAM",
+        "Le score de Wells",
+        "Le score CHADS-65"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le traitement initial tient compte du risque d'exacerbation, du fardeau des symptômes (score CAT, échelle mMRC) et du VEMS.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-P1B",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCT-MPOC-P1A",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-064-06"
+      ],
+      "enonce": "Quel traitement initial choisir pour une MPOC à faible risque avec un CAT de 10 ou plus ?",
+      "choix": [
+        "AMLA-BALA",
+        "CSI seul",
+        "CSI-BALA",
+        "Théophylline"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "À faible risque, avec un CAT de 10 ou plus, un mMRC de 2 ou plus et un VEMS inférieur à 80 %, on commence l'association AMLA-BALA, préférée au CSI-BALA sauf en cas d'asthme associé.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-P1B",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-064-06"
+      ],
+      "enonce": "Quel médicament inhalé la SCT déconseille-t-elle d'utiliser seul dans la MPOC ?",
+      "choix": [
+        "Le CSI",
+        "L'AMLA",
+        "Le BALA",
+        "L'AMLA-BALA"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le corticostéroïde inhalé (CSI) seul ne doit pas être utilisé dans la MPOC ; l'AMLA ou le BALA seul conviennent au patient peu symptomatique à faible risque.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-contre",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCT-MPOC-P1A",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-064-06"
+      ],
+      "enonce": "Quel ajout envisager si les exacerbations de MPOC persistent malgré la triple thérapie ?",
+      "choix": [
+        "Un macrolide d'entretien",
+        "La théophylline",
+        "La prednisone d'entretien",
+        "Un CSI seul"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez la personne qui continue d'avoir des exacerbations malgré la triple thérapie, la SCT recommande d'ajouter un macrolide d'entretien ; elle déconseille la théophylline et la prednisone d'entretien.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-macrolide",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCT-MPOC-contre",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-064-06"
+      ],
+      "enonce": "Quel risque du macrolide d'entretien faut-il peser avant de le prescrire dans la MPOC ?",
+      "choix": [
+        "La baisse de l'audition",
+        "L'hypoglycémie",
+        "L'hypothyroïdie",
+        "La neuropathie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les bénéfices du macrolide d'entretien se pèsent contre les risques de résistance microbienne, de baisse de l'audition et d'arythmie liée à l'allongement du QT ou aux interactions.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-macrolide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-064-04"
+      ],
+      "enonce": "Quelle pharmacothérapie d'arrêt tabagique figure parmi les options recommandées par le GÉCSSP ?",
+      "choix": [
+        "La cytisine",
+        "Le lorazépam",
+        "La naltrexone",
+        "La prégabaline"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le GÉCSSP recommande d'encourager toute personne qui fume à arrêter et de lui offrir une aide ; les pharmacothérapies retenues sont le bupropion, la cytisine, la thérapie de remplacement de la nicotine et la varénicline.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-TABAC-options",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GECSSP-TABAC-recommandation",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-064-04"
+      ],
+      "enonce": "Que suggère le GÉCSSP au sujet de la cigarette électronique pour cesser de fumer ?",
+      "choix": [
+        "L'éviter, sauf exception",
+        "L'offrir d'emblée",
+        "L'associer au timbre",
+        "La préférer à la varénicline"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le GÉCSSP suggère de ne pas utiliser la cigarette électronique pour cesser de fumer, sauf dans certaines circonstances : échec ou refus des autres options, ou forte préférence de la personne.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-TABAC-options",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-064-07"
+      ],
+      "enonce": "Dans quel délai après une exacerbation de MPOC proposer la réadaptation pulmonaire ?",
+      "choix": [
+        "Dans le mois",
+        "Après 6 mois",
+        "Après 1 an",
+        "Après 2 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCT recommande fortement la réadaptation pulmonaire dans le mois qui suit une exacerbation, et pour toute MPOC modérée, grave ou très grave.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-READAPT-indication",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-064-09"
+      ],
+      "enonce": "Quel traitement de la dyspnée de la MPOC avancée est appuyé par les données ?",
+      "choix": [
+        "Les opioïdes oraux",
+        "L'oxygène sans hypoxémie",
+        "La théophylline",
+        "La prednisone d'entretien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les données appuient les opioïdes oraux, la stimulation électrique neuromusculaire, la vibration thoracique, les aides à la marche et la respiration à lèvres pincées ; pas l'oxygène sans hypoxémie.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-DYSP-opioides",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCT-MPOC-contre",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-064-09"
+      ],
+      "enonce": "L'oxygène réduit-il la dyspnée d'un patient atteint de MPOC avancée sans hypoxémie ?",
+      "choix": [
+        "Non, rien ne l'appuie",
+        "Oui, à 2 L/min",
+        "Oui, la nuit seulement",
+        "Oui, à l'effort"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Aucune donnée n'appuie l'oxygène pour réduire la dyspnée de la MPOC avancée sans hypoxémie ; un débit d'air s'est montré aussi efficace que l'oxygène dans ce contexte.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-DYSP-opioides",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CHOISIR-PAL-oxygene",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-064-09"
+      ],
+      "enonce": "Quand aborder la planification préalable des soins d'un patient atteint de MPOC terminale stable ?",
+      "choix": [
+        "Tôt et de façon répétée",
+        "À la prochaine crise",
+        "Quand il sera inapte",
+        "Aux soins intensifs"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ne retarde pas la planification préalable des soins : elle convient tôt, de façon répétée et à mesure que la situation change.",
+      "nuance_qc": "Au Québec, on parle de niveaux de soins (INESSS) : ils se révisent à tout changement de l'état de santé, à la demande de la personne, ou périodiquement quand l'état est stable.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-PAL-planification",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-NIV-revision",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-064-09"
+      ],
+      "enonce": "Quel choix la planification préalable des soins prévoit-elle de faire avec le patient ?",
+      "choix": [
+        "Le choix d'un mandataire",
+        "Le choix d'une pharmacie",
+        "Le choix d'un inhalateur",
+        "Le choix d'un CHSLD"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La planification préalable des soins comprend le choix d'un mandataire et la communication des valeurs et des volontés pour les soins médicaux.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-PAL-planification",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-064-05"
+      ],
+      "enonce": "Quelle mesure non pharmacologique la SCT juge-t-elle essentielle dans la MPOC, avec l'arrêt tabagique ?",
+      "choix": [
+        "La vaccination",
+        "Le régime sans gluten",
+        "La chambre hyperbare",
+        "L'acupuncture"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le counseling sur l'arrêt tabagique, les vaccins, l'éducation à l'autogestion et la réadaptation pulmonaire sont essentiels à la prise en charge globale de la MPOC.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-non-pharmaco",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-064-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-064-06"
+      ],
+      "enonce": "Que faut-il revoir régulièrement dans l'éducation à l'autogestion de la MPOC ?",
+      "choix": [
+        "La technique d'inhalation",
+        "Le groupe sanguin",
+        "La densité osseuse",
+        "L'acuité visuelle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'éducation à l'autogestion comprend la révision de la technique d'inhalation et de l'observance, les techniques de respiration et de toux, la reconnaissance précoce des exacerbations et un plan d'action écrit.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-non-pharmaco",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-17",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
