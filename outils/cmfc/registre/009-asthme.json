@@ -1,0 +1,241 @@
+{
+  "sujet": {
+    "rang": 9,
+    "titre": "Asthme",
+    "pages_imprimees": [
+      80,
+      81
+    ]
+  },
+  "source": "Les objectifs d’évaluation pour la certification en médecine de famille, 2e éd., CMFC, 2020 (PDF français, 257 p.)",
+  "verification": {
+    "methode": "extraction par colonnes (pdfplumber), puis lecture de l'image de chaque page",
+    "date": "2026-12-17",
+    "statut": "vérifié"
+  },
+  "notes_officielles": [],
+  "objectifs": [
+    {
+      "id": "KE-009-01a",
+      "element": 1,
+      "texte_element": "Chez les patients de tout âge présentant des symptômes respiratoires (aigus, chroniques, récidivants) :",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "sous_element": "a",
+      "texte_sous_element": "Incluez l’asthme dans votre diagnostic différentiel.",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses"
+        },
+        {
+          "libelle": "Diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-01b",
+      "element": 1,
+      "texte_element": "Chez les patients de tout âge présentant des symptômes respiratoires (aigus, chroniques, récidivants) :",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "sous_element": "b",
+      "texte_sous_element": "Confirmez le diagnostic d’asthme en utilisant de façon appropriée : • l’anamnèse • l’examen physique • la spirométrie",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Anamnèse"
+        },
+        {
+          "libelle": "Examen physique"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-02",
+      "element": 2,
+      "texte_element": "Chez un enfant en détresse respiratoire aiguë, différenciez l’asthme de la bronchiolite, de la laryngo-trachéo-bronchite aiguë et de l’aspiration d’un corps étranger en obtenant une anamnèse appropriée et en procédant à un examen physique.",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        },
+        {
+          "libelle": "Sélectivité"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Anamnèse"
+        },
+        {
+          "libelle": "Examen physique"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-03",
+      "element": 3,
+      "texte_element": "Chez un asthmatique connu qui consulte pour une exacerbation aiguë ou pour une visite de contrôle, déterminez objectivement la sévérité de son état (p. ex., par l’anamnèse, y compris l’observance médicamenteuse, l’examen physique et la spirométrie). Ne sous-estimez pas la sévérité de la crise.",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-04a",
+      "element": 4,
+      "texte_element": "Chez un asthmatique connu qui présente une exacerbation aiguë :",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "sous_element": "a",
+      "texte_sous_element": "Traitez l’épisode aigu (p. ex. utilisation répétée et précoce des bêta-agonistes et des stéroïdes ; évitez de sous-traiter).",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        },
+        {
+          "libelle": "Sélectivité"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-04b",
+      "element": 4,
+      "texte_element": "Chez un asthmatique connu qui présente une exacerbation aiguë :",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "sous_element": "b",
+      "texte_sous_element": "Éliminez les maladies comorbides (p. ex., complications, insuffisance cardiaque congestive, maladie pulmonaire obstructive chronique.",
+      "habiletes": [
+        {
+          "libelle": "Sélectivité"
+        },
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses"
+        },
+        {
+          "libelle": "Diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-04c",
+      "element": 4,
+      "texte_element": "Chez un asthmatique connu qui présente une exacerbation aiguë :",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "sous_element": "c",
+      "texte_sous_element": "Déterminez s’il faut une hospitalisation ou un congé de l’hôpital (en basant votre décision sur le risque de récidive ou de complications, ainsi que sur les attentes du patient et les ressources disponibles).",
+      "habiletes": [
+        {
+          "libelle": "Sélectivité"
+        },
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-05",
+      "element": 5,
+      "texte_element": "Pour le traitement au long cours d’un asthmatique, proposez un plan de traitement par étapes qui comprend : • l’auto-surveillance ; • l’auto-ajustement de la médication ; • le moment de consulter à nouveau ;",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        },
+        {
+          "libelle": "Approche centrée sur le patient"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-06a",
+      "element": 6,
+      "texte_element": "Chez un asthmatique connu dont les symptômes persistent ou récidivent :",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "sous_element": "a",
+      "texte_sous_element": "Évaluez la sévérité et la compliance médicamenteuse.",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        },
+        {
+          "libelle": "Approche centrée sur le patient"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Anamnèse"
+        },
+        {
+          "libelle": "Diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "KE-009-06b",
+      "element": 6,
+      "texte_element": "Chez un asthmatique connu dont les symptômes persistent ou récidivent :",
+      "page_imprimee": 80,
+      "page_pdf": 80,
+      "sous_element": "b",
+      "texte_sous_element": "Recommandez des ajustements aux habitudes de vie (p. ex. éviter les irritants et les facteurs déclenchants) qui pourraient entraîner moins de récidives et un meilleur contrôle.",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        },
+        {
+          "libelle": "Approche centrée sur le patient",
+          "imprime": "L’approche centrée sur le patient"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ],
+      "page_imprimee_fin": 81
+    }
+  ]
+}

@@ -1,0 +1,920 @@
+{
+  "sujet": {
+    "rang": 64,
+    "titre": "Maladie pulmonaire obstructive chronique (MPOC)"
+  },
+  "note": "Lot 3. Sources : Société canadienne de thoracologie (pharmacothérapie de la MPOC 2023, réadaptation pulmonaire 2010, dyspnée 2011, spirométrie 2013, Choisir avec soin 2017), GÉCSSP (tabac 2025) et Choisir avec soin (soins palliatifs 2024) ; nuance québécoise des niveaux de soins d'après l'INESSS (2016). KE-064-08 (comorbidités pendant une exacerbation) attend une source canadienne lisible.",
+  "cas": [
+    {
+      "id": "C-064-01",
+      "milieu": "bureau",
+      "vignette": "M. Bouchard, 58 ans, consulte pour renouveler ses antihypertenseurs. Il mentionne qu'il tousse tous les matins depuis deux ans et qu'il s'essouffle maintenant en montant un étage, ce qu'il attribue à son âge. Il fume un paquet par jour depuis l'âge de 18 ans. Il n'a jamais passé de spirométrie. À l'examen, l'expiration est prolongée, sans sibilances. Sa saturation est de 96 % à l'air ambiant.",
+      "questions": [
+        {
+          "id": "Q-064-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-064-01"
+          ],
+          "enonce": "Quels sont les deux éléments de son histoire qui doivent le plus vous faire soupçonner une MPOC ? Choisissez-en DEUX.",
+          "choix": [
+            "Son tabagisme d'un paquet par jour depuis 40 ans",
+            "Sa toux matinale et son essoufflement à l'effort",
+            "Son hypertension bien maîtrisée depuis cinq ans",
+            "Son appendicectomie faite à l'âge de 20 ans",
+            "Sa pratique de la pêche chaque été",
+            "Ses deux enfants adultes en bonne santé"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande de soupçonner une MPOC devant une toux prolongée ou récidivante, une dyspnée ou une baisse de la tolérance à l'effort, particulièrement chez le fumeur. Selon la Société canadienne de thoracologie (SCT, 2023), beaucoup de personnes atteintes ne sont pas diagnostiquées, même si elles ont des symptômes, et la spirométrie est sous-utilisée chez les patients symptomatiques, surtout ceux qui ont des antécédents de tabagisme.",
+          "pourquoi_pas": {
+            "2": "Cet élément n'oriente pas vers une MPOC ; ce sont ses symptômes respiratoires et son tabagisme qui comptent.",
+            "3": "Cet élément n'oriente pas vers une MPOC ; ce sont ses symptômes respiratoires et son tabagisme qui comptent.",
+            "4": "Cet élément n'oriente pas vers une MPOC ; ce sont ses symptômes respiratoires et son tabagisme qui comptent.",
+            "5": "Cet élément n'oriente pas vers une MPOC ; ce sont ses symptômes respiratoires et son tabagisme qui comptent."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-sous-diagnostic",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-064-02"
+          ],
+          "enonce": "Quel examen confirme le diagnostic soupçonné ? Choisissez-en UN.",
+          "choix": [
+            "Spirométrie après bronchodilatateur",
+            "Radiographie pulmonaire de face et de profil",
+            "Tomodensitométrie thoracique à faible dose",
+            "Gaz du sang artériel au repos",
+            "Oxymétrie nocturne à domicile"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2023), la spirométrie est essentielle au diagnostic de la MPOC : un rapport VEMS/CVF inférieur à 0,70 après bronchodilatateur le confirme.",
+          "pourquoi_pas": {
+            "1": "Cet examen ne démontre pas l'obstruction des voies aériennes ; la spirométrie après bronchodilatateur est essentielle au diagnostic.",
+            "2": "Cet examen ne démontre pas l'obstruction des voies aériennes ; la spirométrie après bronchodilatateur est essentielle au diagnostic.",
+            "3": "Cet examen ne démontre pas l'obstruction des voies aériennes ; la spirométrie après bronchodilatateur est essentielle au diagnostic.",
+            "4": "Cet examen ne démontre pas l'obstruction des voies aériennes ; la spirométrie après bronchodilatateur est essentielle au diagnostic."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-spirometrie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-064-02"
+          ],
+          "enonce": "Quel résultat de la spirométrie confirme une MPOC ? Choisissez-en UN.",
+          "choix": [
+            "VEMS/CVF < 0,70 après bronchodilatateur",
+            "VEMS/CVF < 0,70 avant bronchodilatateur",
+            "Hausse du VEMS de 12 % et de 200 mL",
+            "VEMS inférieur à 80 % de la prédite",
+            "CVF inférieure à 80 % de la prédite"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2023), un rapport VEMS/CVF inférieur à 0,70 après bronchodilatateur confirme le diagnostic de MPOC. La sévérité de l'obstruction s'évalue ensuite par l'ampleur de la baisse du VEMS après bronchodilatateur.",
+          "pourquoi_pas": {
+            "1": "C'est le rapport mesuré après bronchodilatateur qui confirme le diagnostic.",
+            "2": "Une hausse d'au moins 12 % et de 200 mL définit une réponse significative au bronchodilatateur ; elle ne confirme pas la MPOC.",
+            "3": "Le VEMS après bronchodilatateur sert à évaluer la sévérité, pas à confirmer le diagnostic.",
+            "4": "Une CVF basse ne démontre pas une obstruction ; c'est le rapport VEMS/CVF après bronchodilatateur qui confirme la MPOC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-spirometrie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-SPIRO-reponse",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-064-02"
+          ],
+          "enonce": "En attendant la spirométrie, il demande un inhalateur d'entretien. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Attendre la confirmation par spirométrie",
+            "Commencer une association AMLA-BALA",
+            "Commencer un corticostéroïde inhalé seul",
+            "Commencer la triple thérapie inhalée",
+            "Commencer la théophylline orale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Choisir avec soin (SCT, 2017) recommande de ne pas commencer d'inhalateur d'entretien à long terme chez un patient stable soupçonné de MPOC tant que la spirométrie n'a pas confirmé l'obstruction après bronchodilatateur. La SCT (2023) souligne que la sous-utilisation de la spirométrie fait recevoir des inhalateurs inutiles à des patients symptomatiques, surtout fumeurs.",
+          "pourquoi_pas": {
+            "1": "Un inhalateur d'entretien ne se commence pas avant que la spirométrie confirme l'obstruction.",
+            "2": "Le corticostéroïde inhalé seul ne doit pas être utilisé dans la MPOC.",
+            "3": "Un inhalateur d'entretien ne se commence pas avant que la spirométrie confirme l'obstruction.",
+            "4": "La SCT recommande de ne pas utiliser la théophylline dans la MPOC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-SCT-MPOC",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-sous-diagnostic",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-contre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-064-02",
+      "milieu": "bureau",
+      "vignette": "M. Bouchard, 58 ans, revient trois mois plus tard. Après bronchodilatateur, son rapport VEMS/CVF est de 0,62 et son VEMS de 65 % de la valeur prédite. Son score CAT est de 14 et sa dyspnée de grade 2 à l'échelle mMRC. Il n'a eu ni exacerbation ni visite à l'urgence. Il fume encore un paquet par jour, mais il se dit prêt à essayer d'arrêter. Il n'a reçu aucun vaccin depuis des années.",
+      "questions": [
+        {
+          "id": "Q-064-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-064-06"
+          ],
+          "enonce": "Comment classez-vous son risque d'exacerbation ? Choisissez-en UN.",
+          "choix": [
+            "Faible, sans exacerbation dans l'année",
+            "Élevé, en raison de son VEMS à 65 %",
+            "Élevé, en raison de son score CAT de 14",
+            "Élevé, en raison de son tabagisme actif"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2023), le risque d'exacerbation est faible quand la personne a eu au plus une exacerbation modérée (traitée par antibiotique ou corticostéroïde oral) dans la dernière année, sans hospitalisation ni visite à l'urgence. Il est élevé à partir de deux exacerbations modérées ou d'une exacerbation grave (hospitalisation ou visite à l'urgence).",
+          "pourquoi_pas": {
+            "1": "Le risque se définit par les exacerbations de la dernière année ; il n'en a eu aucune.",
+            "2": "Le risque se définit par les exacerbations de la dernière année ; il n'en a eu aucune.",
+            "3": "Le risque se définit par les exacerbations de la dernière année ; il n'en a eu aucune."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-064-06"
+          ],
+          "enonce": "Quel traitement d'entretien est le plus approprié pour lui ? Choisissez-en UN.",
+          "choix": [
+            "Association AMLA-BALA, avec BACD au besoin",
+            "AMLA seul, avec BACD au besoin",
+            "Association CSI-BALA, avec BACD au besoin",
+            "Triple thérapie AMLA-BALA-CSI",
+            "CSI seul, avec BACD au besoin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2023), la personne atteinte de MPOC stable, à faible risque d'exacerbation, avec un fardeau de symptômes modéré à élevé (CAT de 10 ou plus, mMRC de 2 ou plus) et un VEMS inférieur à 80 %, devrait commencer une association d'antimuscarinique et de bêta-2 agoniste à longue durée d'action (AMLA-BALA). Celle-ci est préférée au CSI-BALA (meilleure fonction pulmonaire, moins de pneumonies), sauf en cas d'asthme associé. Un bronchodilatateur à courte durée d'action (BACD) au besoin accompagne tous les traitements.",
+          "pourquoi_pas": {
+            "1": "La monothérapie convient à un faible fardeau de symptômes (CAT de moins de 10, mMRC 1) avec un VEMS d'au moins 80 %.",
+            "2": "L'AMLA-BALA est préférée au CSI-BALA, sauf en présence d'un asthme.",
+            "3": "La triple thérapie s'adresse à la personne à risque élevé d'exacerbation.",
+            "4": "Le corticostéroïde inhalé seul ne doit pas être utilisé dans la MPOC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-P1B",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-P1A",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-P2B",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-contre",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-BACD",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-007",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-064-04"
+          ],
+          "enonce": "Quelle approche de son tabagisme est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "L'encourager à arrêter et lui offrir une aide reconnue",
+            "Lui conseiller de réduire à dix cigarettes par jour",
+            "Lui proposer la cigarette électronique d'emblée",
+            "Attendre qu'il ait cessé avant de traiter sa MPOC",
+            "Reporter la discussion à la prochaine exacerbation"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP, 2025) recommande d'encourager toute personne qui fume la cigarette à arrêter et de lui offrir une ou plusieurs interventions reconnues (recommandation forte), choisies avec elle ; les pharmacothérapies retenues sont le bupropion, la cytisine, la thérapie de remplacement de la nicotine et la varénicline. Il suggère de ne pas utiliser la cigarette électronique pour cesser de fumer, sauf dans certaines circonstances.",
+          "pourquoi_pas": {
+            "1": "Le GÉCSSP recommande d'encourager l'arrêt et d'offrir une intervention reconnue.",
+            "2": "Le GÉCSSP suggère de ne pas utiliser la cigarette électronique pour cesser de fumer, sauf dans certaines circonstances.",
+            "3": "Le counseling sur l'arrêt tabagique fait partie de la prise en charge globale de la MPOC ; le traitement ne l'attend pas.",
+            "4": "L'arrêt s'encourage dès maintenant, chez toute personne qui fume."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-TABAC-recommandation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-TABAC-options",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-non-pharmaco",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-008",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-064-05",
+            "KE-064-07"
+          ],
+          "enonce": "Quelles sont les deux autres mesures les plus appropriées pour lui ? Choisissez-en DEUX.",
+          "choix": [
+            "Lui offrir les vaccins recommandés",
+            "L'orienter vers la réadaptation pulmonaire",
+            "Lui prescrire de la théophylline",
+            "Lui prescrire de la prednisone d'entretien",
+            "Lui prescrire de l'oxygène à domicile",
+            "Lui prescrire de l'azithromycine continue"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCT (2023), les interventions non pharmacologiques fondées sur les données probantes, dont le counseling sur l'arrêt tabagique, les vaccins, l'éducation à l'autogestion et la réadaptation pulmonaire, sont essentielles à une prise en charge globale ; combiner un traitement pharmacologique optimal et la réadaptation pulmonaire est la meilleure façon de soulager la dyspnée et d'améliorer l'état de santé. La SCT (2010) recommande fortement la réadaptation pulmonaire en cas de MPOC modérée, grave ou très grave.",
+          "pourquoi_pas": {
+            "2": "La SCT recommande de ne pas utiliser la théophylline dans la MPOC.",
+            "3": "La SCT recommande de ne pas utiliser de corticostéroïde oral d'entretien.",
+            "4": "Sa saturation est normale ; rien n'indique d'oxygène.",
+            "5": "Le macrolide d'entretien est réservé aux exacerbations qui persistent malgré la triple thérapie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-non-pharmaco",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-READAPT-indication",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-readaptation",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-contre",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-macrolide",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-064-03",
+      "milieu": "domicile",
+      "vignette": "Mme Lavoie, 74 ans, atteinte de MPOC grave, est suivie à domicile par l'infirmière du CLSC, car elle sort peu de chez elle. Elle prend une triple thérapie inhalée (AMLA-BALA-CSI) depuis un an, avec une bonne technique et une bonne observance. Cette année, elle a reçu deux traitements de prednisone et d'antibiotique pour des exacerbations, puis elle a été hospitalisée il y a trois semaines pour une autre exacerbation. Elle ne fume plus depuis cinq ans. Sa saturation est de 94 % à l'air ambiant.",
+      "questions": [
+        {
+          "id": "Q-064-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-064-06"
+          ],
+          "enonce": "Comment classez-vous son risque d'exacerbation ? Choisissez-en UN.",
+          "choix": [
+            "Élevé, selon ses exacerbations de l'année",
+            "Faible, puisqu'elle ne fume plus",
+            "Faible, puisqu'elle prend une triple thérapie",
+            "Modéré, en attendant une autre spirométrie",
+            "Impossible à établir sans scanner thoracique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2023), le risque d'exacerbation est élevé à partir de deux exacerbations modérées (traitées par antibiotique ou corticostéroïde oral) ou d'une exacerbation grave (hospitalisation ou visite à l'urgence) dans la dernière année. Elle a les deux.",
+          "pourquoi_pas": {
+            "1": "Le risque se définit par les exacerbations de la dernière année, pas par le tabagisme.",
+            "2": "Le risque se définit par les exacerbations de la dernière année, malgré le traitement.",
+            "3": "La SCT classe le risque en faible ou élevé selon les exacerbations de l'année, sans spirométrie.",
+            "4": "La SCT classe le risque selon les exacerbations de l'année ; aucun examen d'imagerie n'est requis."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-064-06"
+          ],
+          "enonce": "Quel ajout à son traitement est le plus approprié ? Choisissez-en UN.",
+          "choix": [
+            "Un macrolide d'entretien",
+            "De la prednisone d'entretien",
+            "De la théophylline orale",
+            "De l'oxygène en continu"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SCT (2023) recommande d'ajouter un macrolide d'entretien chez la personne qui continue d'avoir des exacerbations modérées ou graves malgré la triple thérapie. Elle recommande de ne pas utiliser la théophylline ni de corticostéroïde oral d'entretien comme la prednisone.",
+          "pourquoi_pas": {
+            "1": "La SCT recommande de ne pas utiliser de corticostéroïde oral d'entretien.",
+            "2": "La SCT recommande de ne pas utiliser la théophylline dans la MPOC.",
+            "3": "Sa saturation de 94 % n'indique pas d'hypoxémie ; l'oxygène ne prévient pas ses exacerbations."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-macrolide",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-contre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-011",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-064-06"
+          ],
+          "enonce": "Avant de prescrire ce traitement, quels sont les deux effets indésirables à évaluer ? Choisissez-en DEUX.",
+          "choix": [
+            "Une baisse de l'audition",
+            "Un allongement de l'intervalle QT",
+            "Une hypoglycémie",
+            "Une hypothyroïdie",
+            "Une insuffisance surrénalienne",
+            "Une neuropathie périphérique"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCT (2023), les bénéfices du macrolide d'entretien, étudiés sur un an, se pèsent contre les risques de résistance microbienne, de baisse de l'audition et d'arythmie liée à l'allongement de l'intervalle QT ou aux interactions médicamenteuses.",
+          "pourquoi_pas": {
+            "2": "Ce n'est pas un des risques du macrolide d'entretien cités par la SCT : résistance microbienne, baisse de l'audition et arythmie liée au QT.",
+            "3": "Ce n'est pas un des risques du macrolide d'entretien cités par la SCT : résistance microbienne, baisse de l'audition et arythmie liée au QT.",
+            "4": "Ce n'est pas un des risques du macrolide d'entretien cités par la SCT : résistance microbienne, baisse de l'audition et arythmie liée au QT.",
+            "5": "Ce n'est pas un des risques du macrolide d'entretien cités par la SCT : résistance microbienne, baisse de l'audition et arythmie liée au QT."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-macrolide",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-012",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-064-07"
+          ],
+          "enonce": "Quand est-il recommandé de lui proposer la réadaptation pulmonaire ? Choisissez-en UNE.",
+          "choix": [
+            "Dans le mois qui suit son exacerbation",
+            "Six mois après son exacerbation",
+            "Seulement si sa dyspnée s'aggrave",
+            "Après une deuxième hospitalisation",
+            "Une fois sa spirométrie améliorée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SCT (2010) recommande fortement la réadaptation pulmonaire dans le mois qui suit une exacerbation, ainsi qu'à toute personne atteinte de MPOC modérée, grave ou très grave.",
+          "pourquoi_pas": {
+            "1": "La SCT recommande la réadaptation pulmonaire dans le mois qui suit une exacerbation.",
+            "2": "La SCT recommande la réadaptation pulmonaire dans le mois qui suit une exacerbation.",
+            "3": "La SCT recommande la réadaptation pulmonaire dans le mois qui suit une exacerbation.",
+            "4": "La SCT recommande la réadaptation pulmonaire dans le mois qui suit une exacerbation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-READAPT-indication",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-064-04",
+      "milieu": "domicile",
+      "vignette": "M. Roy, 81 ans, vit en CHSLD. Il est atteint d'une MPOC très grave, avec un VEMS à 25 % de la valeur prédite, et il s'essouffle maintenant au repos malgré une triple thérapie bien prise. Sa saturation est de 93 % à l'air ambiant. Il est lucide et son état est stable depuis deux mois. Sa fille demande de l'oxygène pour soulager son père. Aucun niveau de soins n'est inscrit à son dossier.",
+      "questions": [
+        {
+          "id": "Q-064-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-064-09"
+          ],
+          "enonce": "Quelle réponse à la demande d'oxygène est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Pas d'oxygène, puisqu'il n'est pas hypoxémique",
+            "Oxygène à 2 L/min la nuit seulement",
+            "Oxygène au besoin lors de ses efforts",
+            "Oxygène à 2 L/min en continu, à essayer",
+            "Oxygène à haut débit au masque"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2011), aucune donnée n'appuie l'oxygène pour réduire la dyspnée chez la personne atteinte de MPOC avancée qui n'est pas hypoxémique. Choisir avec soin (soins palliatifs, 2024) recommande aussi de ne pas traiter une dyspnée sans hypoxémie par l'oxygène : un débit d'air s'est montré aussi efficace.",
+          "pourquoi_pas": {
+            "1": "Il n'est pas hypoxémique : l'oxygène ne réduit pas sa dyspnée.",
+            "2": "Il n'est pas hypoxémique : l'oxygène ne réduit pas sa dyspnée.",
+            "3": "Il n'est pas hypoxémique : l'oxygène ne réduit pas sa dyspnée.",
+            "4": "Il n'est pas hypoxémique : l'oxygène ne réduit pas sa dyspnée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-DYSP-opioides",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-PAL-oxygene",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-064-09"
+          ],
+          "enonce": "Quel traitement de sa dyspnée est appuyé par les données ? Choisissez-en UN.",
+          "choix": [
+            "Un opioïde par voie orale",
+            "De la prednisone d'entretien",
+            "De la théophylline orale",
+            "Un CSI seul à forte dose"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2011), les données appuient les opioïdes oraux, la stimulation électrique neuromusculaire, la vibration de la paroi thoracique, les aides à la marche et la respiration à lèvres pincées contre la dyspnée de la MPOC avancée.",
+          "pourquoi_pas": {
+            "1": "La SCT recommande de ne pas utiliser de corticostéroïde oral d'entretien.",
+            "2": "La SCT recommande de ne pas utiliser la théophylline dans la MPOC.",
+            "3": "Le corticostéroïde inhalé seul ne doit pas être utilisé dans la MPOC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-DYSP-opioides",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-contre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-015",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-064-09"
+          ],
+          "enonce": "Quand faut-il discuter avec lui de ses volontés sur l'intensité de ses soins ? Choisissez-en UNE.",
+          "choix": [
+            "Maintenant, puis à chaque changement de son état",
+            "Lors de sa prochaine exacerbation grave",
+            "Quand il ne pourra plus décider lui-même",
+            "Seulement si sa fille le demande par écrit",
+            "À son admission aux soins intensifs"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de discuter, de documenter et de réévaluer périodiquement le niveau de soins des patients atteints de MPOC terminale, particulièrement quand leur état est stable. Choisir avec soin (2024) recommande de ne pas retarder la planification préalable des soins : elle convient tôt, de façon répétée et à mesure que la situation change.",
+          "pourquoi_pas": {
+            "1": "La planification ne se retarde pas : elle se fait pendant que son état est stable, puis se reprend à mesure que la situation change.",
+            "2": "La planification ne se retarde pas : elle se fait pendant que son état est stable, puis se reprend à mesure que la situation change.",
+            "3": "La planification ne se retarde pas : elle se fait pendant que son état est stable, puis se reprend à mesure que la situation change.",
+            "4": "La planification ne se retarde pas : elle se fait pendant que son état est stable, puis se reprend à mesure que la situation change."
+          },
+          "nuance_qc": "Au Québec, la discussion porte sur les niveaux de soins. L'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue, les options appropriées et leurs conséquences. Le niveau de soins se révise à tout changement de l'état de santé, à la demande de la personne ou de son représentant, ou périodiquement (par exemple chaque année) quand l'état est stable.",
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-planification",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-NIV-revision",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-016",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-064-09"
+          ],
+          "enonce": "Lors de cette discussion, quels sont les deux éléments les plus utiles à explorer avec lui ? Choisissez-en DEUX.",
+          "choix": [
+            "Ses volontés sur une éventuelle intubation",
+            "La personne qui décidera s'il devient inapte",
+            "La date de sa dernière spirométrie",
+            "Ses habitudes de sommeil au CHSLD",
+            "Le coût de ses médicaments inhalés",
+            "Ses antécédents chirurgicaux anciens"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Choisir avec soin (2024), la planification préalable des soins comprend le choix d'un mandataire et la communication des valeurs et des volontés pour les soins médicaux. Le modèle de l'Association canadienne de soins palliatifs reconnaît le droit de désigner un mandataire et de faire consigner ses volontés pour le guider si la personne devient inapte.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne précise ni ses volontés de soins ni la personne qui décidera pour lui.",
+            "3": "Cet élément ne précise ni ses volontés de soins ni la personne qui décidera pour lui.",
+            "4": "Cet élément ne précise ni ses volontés de soins ni la personne qui décidera pour lui.",
+            "5": "Cet élément ne précise ni ses volontés de soins ni la personne qui décidera pour lui."
+          },
+          "nuance_qc": "Au Québec, la discussion porte sur les niveaux de soins. L'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue, les options appropriées et leurs conséquences. Le niveau de soins se révise à tout changement de l'état de santé, à la demande de la personne ou de son représentant, ou périodiquement (par exemple chaque année) quand l'état est stable.",
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-PAL-planification",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ACSP-decision",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-NIV-definition",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-064-05",
+      "milieu": "bureau",
+      "vignette": "Mme Nadeau, 66 ans, a reçu un diagnostic de MPOC il y a trois ans. Elle prend une association AMLA-BALA et du salbutamol au besoin. Elle va bien et n'a pas eu d'exacerbation depuis deux ans. Elle a cessé de fumer il y a deux ans. Elle demande si la spirométrie faite l'an dernier était vraiment utile, puisque son diagnostic est connu.",
+      "questions": [
+        {
+          "id": "Q-064-017",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-064-03"
+          ],
+          "enonce": "Quelle est l'utilité principale de répéter sa spirométrie ? Choisissez-en UNE.",
+          "choix": [
+            "Suivre l'évolution et l'effet du traitement",
+            "Confirmer à nouveau le diagnostic chaque année",
+            "Remplacer l'évaluation de ses symptômes",
+            "Décider de la dose de son salbutamol",
+            "Dépister un cancer du poumon débutant"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2013), la spirométrie mesure l'effet d'une maladie sur la fonction pulmonaire et permet d'en suivre l'évolution ou le résultat des traitements. La SCT (2023) évalue la sévérité de l'obstruction par l'ampleur de la baisse du VEMS après bronchodilatateur.",
+          "pourquoi_pas": {
+            "1": "Le diagnostic est déjà confirmé ; la spirométrie de suivi documente l'évolution.",
+            "2": "Les symptômes (CAT, mMRC) restent un critère du choix du traitement selon la SCT.",
+            "3": "Le salbutamol se prend au besoin, selon les symptômes.",
+            "4": "La spirométrie mesure la fonction pulmonaire ; elle ne dépiste pas le cancer."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-SPIRO-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-spirometrie",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-MPOC-P1B",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-018",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-064-03"
+          ],
+          "enonce": "Sur quelle mesure repose l'évaluation de la sévérité de son obstruction ? Choisissez-en UNE.",
+          "choix": [
+            "Le VEMS après bronchodilatateur",
+            "La CVF avant bronchodilatateur",
+            "Le débit de pointe du matin",
+            "La saturation au repos",
+            "Le score CAT seulement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2023), la sévérité de l'obstruction des voies aériennes dans la MPOC s'évalue par l'ampleur de la baisse du VEMS après bronchodilatateur.",
+          "pourquoi_pas": {
+            "1": "La sévérité de l'obstruction s'évalue par la baisse du VEMS après bronchodilatateur.",
+            "2": "La sévérité de l'obstruction s'évalue par la baisse du VEMS après bronchodilatateur.",
+            "3": "La sévérité de l'obstruction s'évalue par la baisse du VEMS après bronchodilatateur.",
+            "4": "La sévérité de l'obstruction s'évalue par la baisse du VEMS après bronchodilatateur."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-spirometrie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-019",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-064-06"
+          ],
+          "enonce": "À chaque visite, quels sont les deux éléments de son traitement à revoir avec elle ? Choisissez-en DEUX.",
+          "choix": [
+            "Sa technique d'inhalation",
+            "La prise régulière de ses inhalateurs",
+            "Sa consommation de produits laitiers",
+            "Ses heures de télévision par jour",
+            "Le nom de sa pharmacie",
+            "Ses voyages prévus cet été"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCT (2023), l'éducation à l'autogestion comprend l'optimisation et la révision régulière de la technique d'inhalation, l'évaluation et la révision de l'observance, les techniques de respiration et de toux, la reconnaissance précoce des exacerbations et, au besoin, un plan d'action écrit.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne fait pas partie de l'éducation à l'autogestion décrite par la SCT.",
+            "3": "Cet élément ne fait pas partie de l'éducation à l'autogestion décrite par la SCT.",
+            "4": "Cet élément ne fait pas partie de l'éducation à l'autogestion décrite par la SCT.",
+            "5": "Cet élément ne fait pas partie de l'éducation à l'autogestion décrite par la SCT."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-non-pharmaco",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-064-020",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-064-06"
+          ],
+          "enonce": "Quel outil l'aidera le plus à réagir tôt à une prochaine exacerbation ? Choisissez-en UN.",
+          "choix": [
+            "Un plan d'action écrit en cas d'exacerbation",
+            "Une réserve d'antibiotique sans consignes",
+            "Une spirométrie à domicile chaque semaine",
+            "Un rendez-vous de suivi aux deux ans",
+            "Un oxymètre à porter jour et nuit"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCT (2023), l'éducation à l'autogestion comprend la reconnaissance précoce des exacerbations et un plan d'action écrit pour les exacerbations, mis en œuvre au besoin.",
+          "pourquoi_pas": {
+            "1": "L'éducation à l'autogestion décrite par la SCT prévoit la reconnaissance précoce des exacerbations et un plan d'action écrit.",
+            "2": "L'éducation à l'autogestion décrite par la SCT prévoit la reconnaissance précoce des exacerbations et un plan d'action écrit.",
+            "3": "L'éducation à l'autogestion décrite par la SCT prévoit la reconnaissance précoce des exacerbations et un plan d'action écrit.",
+            "4": "L'éducation à l'autogestion décrite par la SCT prévoit la reconnaissance précoce des exacerbations et un plan d'action écrit."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCT-MPOC-non-pharmaco",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-17",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
