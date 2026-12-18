@@ -7203,6 +7203,98 @@
           "objectifs": [
             "KE-043-01a"
           ]
+        },
+        {
+          "id": "SRC-SCP-FN-facteurs-risque",
+          "lieu": "Tableau 2, facteurs de risque reconnus",
+          "citation": [
+            "History of prematurity (gestational age <37 weeks)",
+            "Prior hospitalization or prolonged newborn nursery course",
+            "Chronic medical conditions, chromosomal abnormality, or technology dependence",
+            "Known or suspected immunodeficiency",
+            "Recent antibiotic exposure",
+            "Any focal bacterial infection (e.g., cellulitis, omphalitis, osteoarticular infection)",
+            "individualized care and consideration of conservative management are warranted"
+          ],
+          "objectifs": [
+            "KE-043-01a"
+          ]
+        },
+        {
+          "id": "SRC-SCP-FN-cas-par-cas",
+          "lieu": "Nourrissons de 29 à 60 jours",
+          "citation": [
+            "Additional investigations (e.g., viral testing, CXR, ALT) may be considered on a case-by-case basis.",
+            "An LP is not required, but if performed and found to show CSF pleocytosis, hospitalize and treat for suspected meningitis."
+          ],
+          "objectifs": [
+            "KE-043-01b"
+          ]
+        },
+        {
+          "id": "SRC-SCP-FN-principes",
+          "lieu": "Principes généraux",
+          "citation": [
+            "Febrile infants ≤90 days should be managed in a setting where it is possible to perform appropriate evaluation and investigations.",
+            "All infants with fever should receive a complete history and physical examination, including an assessment of vital signs with rectal temperature."
+          ],
+          "objectifs": [
+            "KE-043-01a",
+            "KE-043-01b"
+          ]
+        },
+        {
+          "id": "SRC-SCP-FN-subjective",
+          "lieu": "Température",
+          "citation": [
+            "While infants with a subjective or tactile fever may be at higher risk of SBI or IBI",
+            "a rectal temperature measurement remains the reference standard"
+          ],
+          "objectifs": [
+            "KE-043-01a"
+          ]
+        },
+        {
+          "id": "SRC-SCP-FN-ua-positive",
+          "lieu": "Nourrissons de 29 à 60 jours à faible risque",
+          "citation": [
+            "Consider infants with normal inflammatory markers at low risk for IBI, even with a positive urinalysis.",
+            "A positive urinalysis result by itself is no longer considered to indicate high risk for IBI",
+            "Treat infants with a positive urinalysis and normal inflammatory markers empirically with either PO or IV antibiotics",
+            "Discharge home and arrange follow-up with an HCP within 24 h to 48 h, OR",
+            "Hospitalize for observation until all bacterial cultures are negative for 24 h."
+          ],
+          "objectifs": [
+            "KE-043-01b",
+            "KE-043-03"
+          ]
+        },
+        {
+          "id": "SRC-SCP-FN-29-60-haut-risque",
+          "lieu": "Nourrissons de 29 à 60 jours à risque élevé",
+          "citation": [
+            "Consider infants with abnormal inflammatory markers (per Table 1 ) at high risk for IBI.",
+            "Perform an LP to obtain CSF cell count, protein, glucose, and bacterial culture/sensitivity.",
+            "Hospitalize and observe until all bacterial cultures are negative for 36 h."
+          ],
+          "objectifs": [
+            "KE-043-01b",
+            "KE-043-07"
+          ]
+        },
+        {
+          "id": "SRC-SCP-FN-HSV",
+          "lieu": "Virus herpès simplex",
+          "citation": [
+            "HSV infection may be limited to skin, eyes, or mouth (SEM disease), or present as encephalitis (central nervous system (CNS) disease) or disseminated infection.",
+            "If HSV risk factors are present, add IV acyclovir 20 mg/kg/dose every 8 h",
+            "Invasive HSV risk score",
+            "Seizure at home 2",
+            "Vesicular rash 4"
+          ],
+          "objectifs": [
+            "KE-043-05"
+          ]
         }
       ]
     },
@@ -7809,6 +7901,64 @@
           "objectifs": [
             "KE-043-07"
           ]
+        },
+        {
+          "id": "SRC-SCP-NEUT-faible-risque",
+          "lieu": "Résumé et neutropénie isolée",
+          "citation": [
+            "in otherwise healthy children and youth with fever and neutropenia, the risk for IBI is low, with most cases being caused by viral infections.",
+            "Well-appearing children with an ANC <0.5 x 10 9 /L and no risk factors for IBI ( Table 1 ) are considered low risk.",
+            "Empiric antibiotics are usually not indicated, but may be considered when the child's ANC is 0 to 0.2 x 10 9 /L.",
+            "Organize close out-patient follow-up within 24 to 48 hours."
+          ],
+          "objectifs": [
+            "KE-043-02"
+          ]
+        },
+        {
+          "id": "SRC-SCP-NEUT-hemoculture",
+          "lieu": "Résumé et neutropénie grave",
+          "citation": [
+            "Clinicians are most concerned about the risk of invasive bacterial infections (IBI) such as bacteremia and meningitis, particularly when neutropenia is severe.",
+            "a blood culture should be performed when the absolute neutrophil count is <0.5 x 10 9 /L.",
+            "Ensure peripheral blood culture has been obtained.",
+            "Based on clinical presentation, also consider investigations such as chest x-ray or respiratory viral polymerase chain reaction testing."
+          ],
+          "objectifs": [
+            "KE-043-05"
+          ]
+        },
+        {
+          "id": "SRC-SCP-NEUT-axillaire",
+          "lieu": "Définition de la fièvre",
+          "citation": [
+            "Axillary or oral measurements (in cooperative children older than 5 years of age) should be obtained"
+          ],
+          "objectifs": [
+            "KE-043-07"
+          ]
+        },
+        {
+          "id": "SRC-SCP-NEUT-a-risque",
+          "lieu": "Enfants à risque d'infection bactérienne invasive",
+          "citation": [
+            "If well-appearing, management should be individualized, preferably in consultation with a paediatric specialist. IV antibiotics are typically required"
+          ],
+          "objectifs": [
+            "KE-043-07"
+          ]
+        },
+        {
+          "id": "SRC-SCP-NEUT-suivi",
+          "lieu": "Suivi et enseignement",
+          "citation": [
+            "Out-patient referral to a paediatrician or paediatric hematologist should be organized at 4 to 6 weeks if a child's ANC remains <0.5 x 10 9 /L",
+            "Until severe neutropenia resolves, a child who develops a new fever should be assessed urgently by an HCP.",
+            "They should understand the signs and symptoms of sepsis (e.g., pallor, lethargy or low level of consciousness, confusion, persistent vomiting, persistent fever) and the reasons for seeking urgent medical attention."
+          ],
+          "objectifs": [
+            "KE-043-07"
+          ]
         }
       ]
     },
@@ -7866,6 +8016,16 @@
           ],
           "objectifs": [
             "KE-043-03"
+          ]
+        },
+        {
+          "id": "SRC-SCP-ATB-reevaluation",
+          "lieu": "Tests au cabinet",
+          "citation": [
+            "prolonged or worsening symptoms in a presumed viral illness should prompt re-evaluation because a small proportion of patients may develop a secondary bacterial infection."
+          ],
+          "objectifs": [
+            "KE-043-02"
           ]
         }
       ]
@@ -8699,6 +8859,55 @@
           ],
           "objectifs": [
             "KE-043-06"
+          ]
+        },
+        {
+          "id": "SRC-SQCN-groupes",
+          "lieu": "Personnes à risque",
+          "citation": [
+            "Les aînés vivant en institution ou seuls à domicile, les personnes souffrant de maladies chroniques ou de maladies cardiorespiratoires et les personnes avec des troubles de santé mentale ou une dépendance à l'alcool ou à la drogue",
+            "une perception réduite de ressentir la soif",
+            "Prévoir une surveillance accrue des personnes vivant seules."
+          ],
+          "objectifs": [
+            "KE-043-06"
+          ]
+        },
+        {
+          "id": "SRC-SQCN-medicaments",
+          "lieu": "Recommandations générales",
+          "citation": [
+            "En aucun cas, il n'est justifié d'envisager d'emblée et systématiquement une diminution ou un arrêt des médicaments pouvant interagir avec l'adaptation de l'organisme à la chaleur.",
+            "la déshydratation peut causer des intoxications à certains médicaments : consulter le pharmacien au besoin."
+          ],
+          "objectifs": [
+            "KE-043-06"
+          ]
+        },
+        {
+          "id": "SRC-SQCN-mesures",
+          "lieu": "Recommandations générales",
+          "citation": [
+            "Inciter les personnes à boire de l'eau souvent ou selon les indications du médecin (en évitant les cafés, les thés, les boissons gazeuses et l'alcool)",
+            "prévoir le port de vêtements amples de couleur claire, d'un chapeau à large bord et de lunettes de soleil",
+            "Utiliser le ventilateur à pales lorsque la température intérieure est inférieure à 33 oC.",
+            "Au-delà de cette température, l'utilisation du ventilateur à pales n'est pas la méthode à privilégier pour se rafraîchir.",
+            "Si cela est possible, encourager les personnes à fréquenter un endroit climatisé le plus longtemps possible."
+          ],
+          "objectifs": [
+            "KE-043-06"
+          ]
+        },
+        {
+          "id": "SRC-SQCN-rafraichir",
+          "lieu": "Recommandations générales",
+          "citation": [
+            "diriger immédiatement tout individu qui présente ces symptômes vers un endroit ombragé ou frais, lui offrir",
+            "des liquides rafraîchissants, l'humecter avec des serviettes humides froides ou le baigner dans une piscine ou sous une douche d'eau tiède.",
+            "en situation d'urgence faite le 911."
+          ],
+          "objectifs": [
+            "KE-043-07"
           ]
         }
       ]

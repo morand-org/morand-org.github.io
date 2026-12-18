@@ -1,0 +1,933 @@
+{
+  "sujet": {
+    "rang": 43,
+    "titre": "Fièvre"
+  },
+  "note": "Questions éclair tirées des extraits vérifiés de la Société canadienne de pédiatrie (nourrisson fébrile, mis à jour en 2026 ; neutropénie fébrile ; sepsis ; gestion des antimicrobiens ; infection urinaire), de Choisir avec soin et, pour le coup de chaleur, de l'avis de santé publique de Santé Québec Capitale-Nationale (2026), source régionale signalée.",
+  "questions": [
+    {
+      "id": "E-043-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-01a"
+      ],
+      "enonce": "Quel seuil de température rectale définit la fièvre chez le nourrisson de 90 jours ou moins ?",
+      "choix": [
+        "38,0 °C ou plus",
+        "37,5 °C ou plus",
+        "38,5 °C ou plus",
+        "39,0 °C ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la fièvre du nourrisson de 90 jours ou moins est toute température rectale de 38,0 °C ou plus, mesurée à la maison ou en milieu clinique.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-01a"
+      ],
+      "enonce": "Quelle voie de mesure de la température est la référence chez le nourrisson de 90 jours ou moins ?",
+      "choix": [
+        "La voie rectale",
+        "La voie axillaire",
+        "La voie tympanique",
+        "La voie buccale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La mesure rectale reste la référence ; les mesures axillaires, buccales ou tympaniques sont imprécises chez le nourrisson.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-subjective",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-FN-definition",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-01a"
+      ],
+      "enonce": "Quelle proportion des nourrissons atteints d'une infection bactérienne invasive ont moins de 39,0 °C, selon la SCP ?",
+      "choix": [
+        "Les deux tiers",
+        "Le dixième",
+        "Le quart",
+        "La moitié"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les deux tiers des nourrissons atteints d'une infection bactérienne invasive ont moins de 39,0 °C : toute température rectale de 38,0 °C ou plus justifie une évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-01a"
+      ],
+      "enonce": "Quel groupe d'âge de nourrissons fébriles a le risque le plus élevé d'infection bactérienne invasive ?",
+      "choix": [
+        "De 0 à 28 jours",
+        "De 29 à 60 jours",
+        "De 61 à 90 jours",
+        "De 3 à 6 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les nourrissons fébriles de 28 jours ou moins ont le risque le plus élevé : environ 3,0 % ont une bactériémie et 1,0 % une méningite bactérienne.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-0-28",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-FN-29-60",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-043-01a"
+      ],
+      "enonce": "Quel antécédent fait partie des facteurs de risque reconnus chez le nourrisson fébrile ?",
+      "choix": [
+        "Une naissance prématurée",
+        "Un allaitement exclusif",
+        "Des coliques du soir",
+        "Un frère enrhumé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les facteurs de risque reconnus incluent la prématurité, une hospitalisation antérieure, une maladie chronique, une immunodéficience, un antibiotique récent et une infection bactérienne localisée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-facteurs-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-043-01a"
+      ],
+      "enonce": "Quel est le risque d'infection bactérienne grave d'un nourrisson fébrile 12 heures après un vaccin ?",
+      "choix": [
+        "Faible, si moins de 24 h",
+        "Élevé, à cause de son âge",
+        "Nul, fièvre d'origine vaccinale",
+        "Inconnu sans ponction lombaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, le nourrisson fébrile dans les 24 heures suivant un vaccin a un faible risque d'infection bactérienne grave ; le risque augmente si la fièvre persiste au-delà de 24 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-vaccin",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-043-01a"
+      ],
+      "enonce": "Quel antécédent néonatal classe un nourrisson fébrile parmi ceux qui ont un facteur de risque reconnu ?",
+      "choix": [
+        "Un séjour prolongé en pouponnière",
+        "Un accouchement par césarienne",
+        "Une jaunisse traitée à domicile",
+        "Un poids de naissance normal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une hospitalisation antérieure ou un séjour prolongé en pouponnière fait partie des facteurs de risque reconnus ; on individualise alors les soins.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-facteurs-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-01b"
+      ],
+      "enonce": "Comment recueillir l'urine d'un nourrisson fébrile, selon la SCP ?",
+      "choix": [
+        "Par cathéter vésical",
+        "Par sac collecteur",
+        "Dans une couche absorbante",
+        "Par une ouate dans la couche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP privilégie le cathéter vésical ou la ponction sus-pubienne plutôt que le sac collecteur.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-urine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-01b"
+      ],
+      "enonce": "Quel résultat classe un nourrisson fébrile de 29 à 60 jours à risque élevé d'infection bactérienne invasive ?",
+      "choix": [
+        "Une CRP ou PCT anormale",
+        "Une analyse d'urine positive",
+        "Une fièvre de 38,5 °C",
+        "Une rhinorrhée claire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP (mise à jour de 2026), des marqueurs inflammatoires anormaux classent le nourrisson à risque élevé ; une analyse d'urine positive, à elle seule, ne suffit plus.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-29-60-haut-risque",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-FN-ua-positive",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-01b"
+      ],
+      "enonce": "Que fait-on chez le nourrisson fébrile de 29 à 60 jours à risque élevé d'infection bactérienne invasive ?",
+      "choix": [
+        "Ponction lombaire et antibiotiques",
+        "Congé et suivi en 48 heures",
+        "Antibiotique oral à domicile",
+        "Observation sans examen"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On fait une ponction lombaire, on commence les antibiotiques empiriques et on hospitalise jusqu'à 36 heures de cultures négatives.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-29-60-haut-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-01b"
+      ],
+      "enonce": "Quand revoir un nourrisson fébrile qui reçoit son congé de l'urgence ou du cabinet ?",
+      "choix": [
+        "Dans les 24 à 48 heures",
+        "Dans une semaine",
+        "Dans deux semaines",
+        "Seulement au besoin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP demande un suivi par un professionnel en 24 à 48 heures et des conseils aux parents sur les signes inquiétants.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-07"
+      ],
+      "enonce": "Quelle est la priorité devant un nourrisson fébrile d'apparence malade ?",
+      "choix": [
+        "Soutenir l'ABC sans délai",
+        "Une analyse d'urine",
+        "Une radiographie pulmonaire",
+        "Un dosage de la CRP"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la priorité est de soutenir les voies aériennes, la respiration et la circulation, sans retarder les antibiotiques empiriques.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-mauvais-etat",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-05"
+      ],
+      "enonce": "Quel signe, chez un nourrisson fébrile, pèse le plus dans le score de risque d'infection invasive à virus herpès simplex ?",
+      "choix": [
+        "Une éruption vésiculaire",
+        "Un muguet buccal",
+        "Un érythème fessier",
+        "Une jaunisse légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le score de risque d'infection invasive à HSV présenté par la SCP accorde le plus de points à l'éruption vésiculaire ; une convulsion à la maison compte aussi.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-HSV",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-05"
+      ],
+      "enonce": "Quel médicament ajoute-t-on aux antibiotiques empiriques si le nourrisson fébrile a des facteurs de risque d'HSV ?",
+      "choix": [
+        "L'acyclovir intraveineux",
+        "La vancomycine intraveineuse",
+        "Le fluconazole oral",
+        "L'oseltamivir oral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, on ajoute l'acyclovir intraveineux en présence de facteurs de risque d'infection à HSV, qui peut toucher la peau, les yeux ou la bouche, ou donner une encéphalite ou une infection disséminée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-FN-HSV",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-02"
+      ],
+      "enonce": "Que recommande Choisir avec soin pour une infection des voies respiratoires supérieures probablement virale ?",
+      "choix": [
+        "Ne pas prescrire d'antibiotique",
+        "Amoxicilline pendant cinq jours",
+        "Antibiotique si fièvre au 2e jour",
+        "Azithromycine pendant trois jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Choisir avec soin (médecine familiale) recommande de ne pas utiliser d'antibiotiques pour les infections des voies respiratoires supérieures probablement virales.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-MF-IVRS",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-02"
+      ],
+      "enonce": "Chez l'enfant qui a mal à la gorge, quel signe associé rend le prélèvement de gorge de routine inutile ?",
+      "choix": [
+        "Une toux",
+        "Une fièvre",
+        "Des ganglions sensibles",
+        "Un exsudat amygdalien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP (Choisir avec soin), l'enfant qui tousse, a une rhinite ou une voix enrouée a presque certainement une pharyngite virale : le prélèvement de routine n'est pas indiqué.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-SCP-gorge",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-043-02"
+      ],
+      "enonce": "Quel changement doit faire réévaluer un enfant atteint d'une infection présumée virale ?",
+      "choix": [
+        "Des symptômes prolongés ou aggravés",
+        "Des sécrétions nasales colorées",
+        "Une voix enrouée au réveil",
+        "Une baisse d'appétit passagère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, des symptômes qui se prolongent ou s'aggravent doivent amener à réévaluer, car une faible proportion de patients fait une surinfection bactérienne.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-ATB-reevaluation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-03"
+      ],
+      "enonce": "Que faire quand l'antibiogramme montre un germe sensible à un antibiotique à spectre plus étroit ?",
+      "choix": [
+        "Passer au spectre plus étroit",
+        "Garder le spectre large",
+        "Ajouter un second antibiotique",
+        "Prolonger le traitement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, il incombe au médecin de désescalader quand le germe s'avère sensible à un agent à spectre plus étroit.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-ATB-desescalade",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-03"
+      ],
+      "enonce": "Sur quoi repose le choix empirique d'un antibiotique pour une infection urinaire de l'enfant, selon la SCP ?",
+      "choix": [
+        "Germe probable, résistance locale",
+        "Le dernier antibiotique reçu",
+        "La préférence de l'enfant",
+        "Le prix du médicament"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP tient compte des germes probables (selon les cultures antérieures), des taux locaux de résistance et de la gravité de la maladie.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-IU-empirique",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-ATB-antibiogramme",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-07"
+      ],
+      "enonce": "Quelle voie de mesure de la température évite-t-on chez l'enfant atteint de neutropénie grave ?",
+      "choix": [
+        "La voie rectale",
+        "La voie axillaire",
+        "La voie buccale",
+        "La voie temporale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la prise de température rectale n'est pas recommandée en cas de neutropénie grave ; on mesure par voie axillaire, ou buccale chez l'enfant coopératif de plus de 5 ans.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-NEUT-rectale",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-NEUT-axillaire",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-02"
+      ],
+      "enonce": "Que fait-on chez l'enfant en bonne santé et en bon état qui fait une neutropénie fébrile sans facteur de risque ?",
+      "choix": [
+        "Suivi rapproché, sans antibiotique",
+        "Ceftriaxone intraveineuse d'emblée",
+        "Hospitalisation jusqu'à la guérison",
+        "Amoxicilline pendant dix jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la cause est le plus souvent virale et le risque d'infection bactérienne invasive est faible : les antibiotiques empiriques ne sont habituellement pas indiqués, et on organise un suivi en 24 à 48 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-NEUT-faible-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-07"
+      ],
+      "enonce": "Dans quel délai viser les antibiotiques chez l'enfant en sepsis, selon la SCP ?",
+      "choix": [
+        "Dans l'heure",
+        "Dans les 6 heures",
+        "Après une hémoculture positive",
+        "Dans les 24 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP vise les antibiotiques dans l'heure suivant l'évaluation initiale ; on fait l'hémoculture avant, sans attendre son résultat.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SEP-une-heure",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-SEP-cultures",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-06"
+      ],
+      "enonce": "Quelle température buccale accompagne habituellement le coup de chaleur, selon l'avis de santé publique ?",
+      "choix": [
+        "Plus de 40 °C",
+        "Plus de 38 °C",
+        "Plus de 39 °C",
+        "Moins de 38 °C"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'avis de santé publique de Santé Québec Capitale-Nationale (source régionale) décrit une température buccale habituellement au-dessus de 40 °C, avec peau rouge et très chaude et confusion.",
+      "sources": [
+        {
+          "extrait": "SRC-SQCN-coup-de-chaleur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-024",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-043-06"
+      ],
+      "enonce": "Quel facteur augmente le risque d'une personne âgée pendant une vague de chaleur ?",
+      "choix": [
+        "Vivre seule à domicile",
+        "Une cataracte opérée",
+        "Une allergie alimentaire",
+        "Une vaccination récente"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'avis de santé publique (source régionale), les aînés qui vivent seuls à domicile ou en institution comptent souvent parmi les premières victimes des vagues de chaleur.",
+      "sources": [
+        {
+          "extrait": "SRC-SQCN-groupes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-025",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-043-06"
+      ],
+      "enonce": "Quel changement lié à l'âge réduit la protection d'une personne âgée contre la chaleur ?",
+      "choix": [
+        "Une soif moins perçue",
+        "Une vue diminuée",
+        "Une audition réduite",
+        "Des cheveux plus fins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'avis de santé publique (source régionale), la maladie, les médicaments et une perception réduite de la soif perturbent l'adaptation à la chaleur.",
+      "sources": [
+        {
+          "extrait": "SRC-SQCN-groupes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-026",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-043-06"
+      ],
+      "enonce": "Que faire des médicaments qui peuvent nuire à l'adaptation à la chaleur, pendant une vague de chaleur ?",
+      "choix": [
+        "Réévaluer au cas par cas",
+        "Les cesser d'emblée",
+        "Doubler les doses",
+        "Les donner le soir"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'avis juge injustifié de diminuer ou d'arrêter d'emblée et systématiquement ces médicaments ; la déshydratation peut toutefois en rendre certains toxiques, et on consulte le pharmacien au besoin.",
+      "sources": [
+        {
+          "extrait": "SRC-SQCN-medicaments",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-027",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-043-06"
+      ],
+      "enonce": "Au-delà de quelle température intérieure le ventilateur à pales n'est-il plus la méthode à privilégier ?",
+      "choix": [
+        "33 °C",
+        "26 °C",
+        "29 °C",
+        "38 °C"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'avis de santé publique (source régionale), on utilise le ventilateur à pales sous 33 °C à l'intérieur ; au-delà, on privilégie un endroit climatisé.",
+      "sources": [
+        {
+          "extrait": "SRC-SQCN-mesures",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-028",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-043-07"
+      ],
+      "enonce": "Que faire d'abord devant un coup de chaleur chez une personne âgée, à domicile ?",
+      "choix": [
+        "Appeler le 911 et refroidir",
+        "Donner de l'acétaminophène",
+        "Prendre rendez-vous demain",
+        "Cesser ses médicaments"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le coup de chaleur est une urgence médicale qui peut entraîner le décès : on fait le 911 et on rafraîchit la personne sans attendre, avec des serviettes humides froides.",
+      "sources": [
+        {
+          "extrait": "SRC-SQCN-coup-de-chaleur",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SQCN-rafraichir",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
