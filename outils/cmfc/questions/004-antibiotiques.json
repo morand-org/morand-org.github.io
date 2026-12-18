@@ -1,0 +1,721 @@
+{
+  "sujet": {
+    "rang": 4,
+    "titre": "Antibiotiques"
+  },
+  "note": "Sources : guides d'usage optimal de l'INESSS (bronchite aiguë, pharyngite-amygdalite, infection urinaire, cellulite), signalés comme sources provinciales ; Société canadienne de pédiatrie (allergie aux bêta-lactamines, antimicrobiens, sepsis) ; Choisir avec soin (AMMI Canada, médecine familiale).",
+  "cas": [
+    {
+      "id": "C-004-01",
+      "milieu": "bureau",
+      "vignette": "Mme Dubé, 46 ans, en santé et non fumeuse, consulte pour une toux productive depuis 9 jours, apparue après un rhume. Ses expectorations sont vertes. Elle n'a pas de frissons ni de douleur thoracique. Sa température est de 37,4 °C, sa fréquence respiratoire de 16 par minute et sa saturation de 98 %. L'auscultation pulmonaire est normale. Elle demande des antibiotiques « comme l'an passé, parce que mes crachats sont verts ».",
+      "questions": [
+        {
+          "id": "Q-004-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-004-02"
+          ],
+          "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Une bronchite aiguë d'origine virale",
+            "Une pneumonie acquise en communauté",
+            "Une bronchite aiguë bactérienne",
+            "Une rhinosinusite bactérienne",
+            "Une coqueluche de l'adulte"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (2017), plus de 90 % des bronchites aiguës sont d'origine virale ; la toux, avec ou sans expectorations, dure en général 2 à 3 semaines et parfois jusqu'à 6 semaines. Des expectorations purulentes ou colorées ne sont pas un bon indicateur d'infection bactérienne chez la personne en santé, et la fièvre est souvent absente.",
+          "pourquoi_pas": {
+            "1": "Sans fièvre, avec des signes vitaux et une auscultation normaux, la pneumonie est peu probable.",
+            "2": "La couleur des expectorations n'indique pas une infection bactérienne chez la personne en santé ; plus de 90 % des bronchites aiguës sont virales.",
+            "3": "Elle n'a ni douleur faciale ni congestion nasale persistante ; sa plainte est la toux.",
+            "4": "On l'envisage si plus d'un facteur est présent : toux coqueluchoïde, toux de plus de 3 semaines, vomissements causés par la toux, exposition connue."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-BR-virale",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-BR-symptomes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-BR-coqueluche",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-002",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-004-02"
+          ],
+          "enonce": "Quelle conduite lui proposez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Un traitement de soutien, sans antibiotique",
+            "Une amoxicilline à haute dose pendant 7 jours",
+            "Une azithromycine pendant 5 jours",
+            "Une culture d'expectorations avant de décider",
+            "Une radiographie pulmonaire avant de décider"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (2017), les symptômes de la bronchite aiguë se résorbent généralement d'eux-mêmes, et l'antibiotique n'est généralement pas recommandé chez la personne en santé. Choisir avec soin rappelle de ne pas prescrire d'antibiotiques pour les infections des voies respiratoires probablement virales.",
+          "pourquoi_pas": {
+            "1": "La bronchite aiguë est virale dans plus de 90 % des cas et guérit d'elle-même ; l'antibiotique n'apporte rien.",
+            "2": "Un macrolide n'est pas plus utile : l'antibiotique n'est généralement pas recommandé dans la bronchite aiguë.",
+            "3": "L'identification de l'agent infectieux n'est pas recommandée dans la bronchite aiguë.",
+            "4": "La radiographie n'est pas recommandée ; on l'envisage seulement si l'on soupçonne une autre pathologie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-BR-virale",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-IVRS",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-BR-tests",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-003",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-004-04"
+          ],
+          "enonce": "Quels éléments de l'histoire, s'ils étaient présents, vous feraient envisager une coqueluche et une recherche de l'agent ? Choisissez-en DEUX.",
+          "choix": [
+            "Une toux qui dure depuis plus de 3 semaines",
+            "Des vomissements provoqués par les quintes",
+            "Des expectorations jaunes ou vertes",
+            "Une toux plus forte la nuit",
+            "Une douleur thoracique en toussant",
+            "Un rhume dans les jours précédents"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (2017), on envisage une infection à B. pertussis si plus d'un de ces facteurs est présent : toux coqueluchoïde, toux de plus de 3 semaines, vomissements causés par la toux, exposition à B. pertussis, vaccination absente ou rappel nécessaire. Dans ce contexte épidémiologique, une recherche de l'agent infectieux peut être faite ; autrement, elle n'est pas recommandée.",
+          "pourquoi_pas": {
+            "2": "La couleur des expectorations n'est pas un bon indicateur d'infection bactérienne.",
+            "3": "Une toux nocturne est banale dans la bronchite et ne fait pas partie des facteurs retenus.",
+            "4": "Une toux répétitive peut causer des douleurs thoraciques dans toute bronchite aiguë.",
+            "5": "La bronchite aiguë suit fréquemment un rhume ; ce n'est pas un facteur de coqueluche."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-BR-tests",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-BR-coqueluche",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-004-02"
+          ],
+          "enonce": "Quel élément nouveau justifierait de la réévaluer pour une autre pathologie ? Choisissez-en UNE.",
+          "choix": [
+            "Une fièvre mesurée à 38,8 °C",
+            "Des expectorations devenues jaunes",
+            "Une toux persistante à 2 semaines",
+            "Une toux plus fréquente la nuit",
+            "Une gorge irritée par la toux"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (2017), la fièvre est souvent absente dans la bronchite aiguë ; sa présence suggère une autre pathologie, par exemple une pneumonie. La toux dure en général 2 à 3 semaines. La SCP (2020) rappelle aussi que des symptômes prolongés ou qui s'aggravent dans une maladie présumée virale doivent mener à une réévaluation.",
+          "pourquoi_pas": {
+            "1": "La couleur des expectorations n'indique pas une infection bactérienne chez la personne en santé.",
+            "2": "La toux de la bronchite dure en général 2 à 3 semaines, parfois jusqu'à 6 semaines.",
+            "3": "Une toux nocturne est banale dans la bronchite aiguë.",
+            "4": "L'irritation de la gorge par la toux est attendue et ne suggère pas une autre pathologie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-BR-symptomes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-ATB-reevaluation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-004-02",
+      "milieu": "bureau",
+      "vignette": "Thomas, 24 ans, consulte pour un mal de gorge intense depuis 2 jours. Il a 38,6 °C, ne tousse pas, et présente des adénopathies cervicales antérieures sensibles et des exsudats amygdaliens. Le test rapide de détection du streptocoque du groupe A est positif. Son dossier porte la mention « allergie à la pénicilline ». Sa mère, présente, explique qu'à 4 ans il a eu des plaques rouges sur le tronc, sans démangeaisons ni enflure, au 6e jour d'un traitement d'amoxicilline pour une otite.",
+      "questions": [
+        {
+          "id": "Q-004-005",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-004-03"
+          ],
+          "enonce": "Quelles informations recherchez-vous d'abord pour préciser cette allergie ? Choisissez-en DEUX.",
+          "choix": [
+            "Le type de réaction et son délai d'apparition",
+            "Toute prise d'une pénicilline depuis l'épisode",
+            "Les allergies aux pénicillines dans sa famille",
+            "Une allergie alimentaire aux arachides ou aux œufs",
+            "Un asthme ou un eczéma pendant l'enfance",
+            "Sa fonction rénale et hépatique récente"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2020), une anamnèse détaillée est essentielle pour évaluer une allergie possible aux bêta-lactamines et le niveau de risque ; la personne qui a toléré une cure complète depuis la réaction soupçonnée n'est pas allergique. AMMI Canada (Choisir avec soin) recommande aussi d'obtenir une histoire détaillée de la réaction avant de renoncer à une bêta-lactamine.",
+          "pourquoi_pas": {
+            "2": "Un antécédent familial d'allergie aux bêta-lactamines n'augmente pas le risque.",
+            "3": "Une allergie alimentaire ne renseigne pas sur sa réaction à l'amoxicilline.",
+            "4": "L'atopie ne précise pas la nature de sa réaction à l'amoxicilline.",
+            "5": "Ces examens n'aident pas à évaluer une allergie aux pénicillines."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-BL-histoire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-AMMI-penicilline",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-004-03"
+          ],
+          "enonce": "Quelle est l'interprétation la plus probable de cette réaction ? Choisissez-en UNE.",
+          "choix": [
+            "Une éruption retardée bénigne, sans allergie probable",
+            "Une allergie IgE médiée à risque d'anaphylaxie",
+            "Une réaction cutanée grave de type Stevens-Johnson",
+            "Une allergie croisée avec les céphalosporines",
+            "Une maladie sérique à éviter à vie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2020), la plupart des éruptions maculopapuleuses de l'enfant sont causées par l'infection et ne contre-indiquent pas les antibiotiques ; une éruption légère et retardée ne contre-indique pas une nouvelle prise. De 94 à 96 % des enfants étiquetés allergiques tolèrent une provocation. L'INESSS (2017) souligne que la majorité des réactions chez l'enfant sont des éruptions retardées non sévères.",
+          "pourquoi_pas": {
+            "1": "Une éruption apparue au 6e jour, sans urticaire ni enflure, n'évoque pas une réaction immédiate IgE médiée.",
+            "2": "Rien n'évoque une atteinte des muqueuses ni un décollement de la peau.",
+            "3": "Une éruption retardée légère ne justifie pas d'éviter les céphalosporines.",
+            "4": "Rien dans l'histoire n'évoque une maladie sérique, et une éruption légère retardée ne contre-indique pas une nouvelle prise."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-BL-etiquette",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-BL-risque",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PH-allergie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-004-01",
+            "KE-004-03"
+          ],
+          "enonce": "Quel traitement lui prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Pénicilline V pendant 10 jours",
+            "Azithromycine pendant 5 jours",
+            "Clindamycine pendant 10 jours",
+            "Lévofloxacine pendant 7 jours",
+            "Céfixime pendant 5 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (2017), la pénicilline V demeure l'agent de premier choix de la pharyngite à streptocoque, pendant 10 jours, à cause de son efficacité et de son innocuité. Une réaction légère et retardée est à faible risque : la pénicilline peut être prescrite de nouveau (SCP, 2020). AMMI Canada (Choisir avec soin) déconseille les antimicrobiens de deuxième ligne pour une réaction non sévère à la pénicilline.",
+          "pourquoi_pas": {
+            "1": "Les macrolides sont réservés à l'allergie grave ; la résistance atteint jusqu'à 20 % des souches.",
+            "2": "La clindamycine est réservée à l'anaphylaxie ou à l'allergie de type 1 documentée ; la résistance atteint jusqu'à 20 % des souches.",
+            "3": "Les fluoroquinolones n'ont pas leur place dans la pharyngite et exposent à des effets indésirables significatifs.",
+            "4": "Le céfixime ne fait pas partie des traitements de première intention de la pharyngite à streptocoque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PH-adulte",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-AMMI-penicilline",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-BL-risque",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-SGA-traitement",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-008",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-004-03"
+          ],
+          "enonce": "Il termine son traitement sans réaction. Que faites-vous de la mention d'allergie au dossier ? Choisissez-en UNE.",
+          "choix": [
+            "La retirer : il a toléré une pénicilline",
+            "La garder par prudence toute sa vie",
+            "La remplacer par une allergie aux céphalosporines",
+            "La garder jusqu'à un test cutané",
+            "La garder jusqu'à 5 ans sans réaction"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2020), la personne qui a toléré une cure de pénicilline depuis la réaction soupçonnée n'est pas allergique, et ces antibiotiques peuvent être prescrits de nouveau sans surveillance. L'étiquette d'allergie entraîne l'usage d'antibiotiques de rechange moins souhaitables, des hospitalisations plus longues, plus d'infections résistantes et des coûts plus élevés.",
+          "pourquoi_pas": {
+            "1": "Garder une étiquette erronée expose à des antibiotiques de rechange moins souhaitables et à plus d'infections résistantes.",
+            "2": "Rien n'indique une allergie aux céphalosporines ; il a même toléré une pénicilline.",
+            "3": "Une cure tolérée suffit : il n'est pas allergique, et le test cutané n'ajoute rien.",
+            "4": "La tolérance d'une cure permet de retirer l'étiquette sans attendre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-BL-histoire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-BL-etiquette",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-004-03",
+      "milieu": "urgence",
+      "vignette": "M. Gagnon, 68 ans, diabétique mal contrôlé, est amené à l'urgence par sa conjointe pour une fièvre à 39,4 °C avec frissons et une confusion nouvelle depuis ce matin. Il se plaint de brûlures mictionnelles depuis 2 jours et d'une douleur au flanc droit. Sa tension artérielle est de 88/50 mmHg et sa fréquence cardiaque de 118 par minute. Il n'a ni toux, ni mal de gorge, ni diarrhée, ni raideur de la nuque. Il a reçu de la ciprofloxacine il y a deux mois pour une prostatite.",
+      "questions": [
+        {
+          "id": "Q-004-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-004-05"
+          ],
+          "enonce": "Quelle est la séquence la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Hémocultures puis antibiotiques IV sans délai",
+            "Antibiotiques IV après le résultat de la culture",
+            "Antibiotiques oraux et réévaluation dans 72 h",
+            "Échographie rénale avant tout antibiotique",
+            "Analyse d'urine, puis antibiotique si positive"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Il présente une pyélonéphrite avec suspicion de sepsis urinaire. Selon l'INESSS (2024), on envisage des hémocultures avant la première dose d'antibiotique en présence de fièvre avec atteinte importante de l'état général, et la suspicion de sepsis justifie une prise en charge en milieu hospitalier. La SCP (2026) rappelle que l'attente des résultats des cultures ne doit pas retarder l'antibiotique.",
+          "pourquoi_pas": {
+            "1": "Chez un patient en sepsis, l'attente des résultats ne doit pas retarder l'antibiotique.",
+            "2": "L'hypotension et la confusion évoquent un sepsis : il faut une prise en charge hospitalière et une voie intraveineuse.",
+            "3": "L'imagerie peut aider à exclure une obstruction, mais elle ne doit pas retarder l'antibiotique.",
+            "4": "La bandelette seule ne devrait pas servir à exclure une infection urinaire, et le traitement ne doit pas attendre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-culture-compliquee",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SEP-cultures",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-hopital",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-010",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-004-04"
+          ],
+          "enonce": "Quels prélèvements faites-vous avant la première dose d'antibiotique ? Choisissez-en DEUX.",
+          "choix": [
+            "Des hémocultures",
+            "Une culture d'urine",
+            "Une culture d'expectorations",
+            "Un écouvillon de gorge",
+            "Une culture des selles",
+            "Une ponction lombaire"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (2024), la culture d'urine est recommandée pour toute personne qui présente des signes de pyélonéphrite ou de cystite compliquée ; en présence de fièvre avec atteinte importante de l'état général, on envisage aussi des hémocultures avant la première dose, une formule sanguine et la créatinine. Les cultures se font de façon ciblée, selon le foyer soupçonné.",
+          "pourquoi_pas": {
+            "2": "Il n'a pas de toux ; la culture d'expectorations n'aide pas ici.",
+            "3": "Il n'a pas de mal de gorge ; ce prélèvement est inutile.",
+            "4": "Il n'a pas de diarrhée ; la culture des selles n'est pas indiquée.",
+            "5": "Sans raideur de la nuque, sa confusion s'explique par le sepsis d'origine urinaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-culture-compliquee",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-011",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-004-01"
+          ],
+          "enonce": "Quels éléments de son dossier guident le choix de l'antibiotique ? Choisissez-en DEUX.",
+          "choix": [
+            "Les résultats de ses cultures d'urine antérieures",
+            "La ciprofloxacine reçue il y a deux mois",
+            "Le nombre de ses visites à l'urgence cette année",
+            "Son vaccin contre le zona reçu l'an dernier",
+            "Ses antécédents de chirurgie de la cataracte",
+            "Sa consommation d'alcool les fins de semaine"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (2024), le choix de l'antibiotique tient compte de la résistance locale, des résultats antérieurs de culture d'urine et de la gravité de l'infection. Après une fluoroquinolone au cours des 3 à 6 derniers mois, on envisage un antibiotique d'une autre classe.",
+          "pourquoi_pas": {
+            "2": "Le nombre de visites ne renseigne pas sur la résistance probable de la bactérie.",
+            "3": "La vaccination contre le zona n'influence pas le choix de l'antibiotique.",
+            "4": "Cet antécédent chirurgical n'influence pas le choix de l'antibiotique.",
+            "5": "La consommation d'alcool n'oriente pas le choix de l'antibiotique d'une pyélonéphrite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-choix",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-fluoroquinolones",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-004-01"
+          ],
+          "enonce": "Au jour 3, il est stable et mange bien ; la culture montre un E. coli sensible au triméthoprime-sulfaméthoxazole. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Passer au TMP-SMX oral selon l'antibiogramme",
+            "Poursuivre le large spectre IV pendant 14 jours",
+            "Ajouter un aminoside pour une double couverture",
+            "Cesser l'antibiotique, la fièvre ayant cessé",
+            "Refaire une culture d'urine avant de décider"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (2024), on vérifie que la souche est sensible à l'antibiotique prescrit et on ajuste en choisissant autant que possible un spectre étroit. La SCP (2020) demande de désescalader dès que la bactérie est sensible à un antibiotique plus étroit, et AMMI Canada (Choisir avec soin) déconseille la voie intraveineuse pour un antimicrobien bien absorbé chez le patient qui prend ses médicaments par la bouche.",
+          "pourquoi_pas": {
+            "1": "Une fois l'antibiogramme connu, on passe à un spectre étroit, par la bouche si le patient le tolère.",
+            "2": "Rien ne justifie d'élargir la couverture : la bactérie est sensible à un antibiotique simple.",
+            "3": "La fièvre disparue ne suffit pas : la durée totale du traitement doit être complétée.",
+            "4": "Une culture de contrôle n'est pas recommandée en l'absence d'évolution défavorable."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-choix",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-ATB-desescalade",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-AMMI-oral",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-bandelette",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-004-04",
+      "milieu": "bureau",
+      "vignette": "Mme Roy, 58 ans, diabétique bien contrôlée, consulte pour une rougeur chaude et douloureuse du mollet gauche apparue il y a 2 jours. Les bords sont mal délimités ; il n'y a ni pus, ni abcès, ni plaie qui coule. Elle a des fissures entre les orteils. Sa température est de 37,9 °C et ses autres signes vitaux sont normaux. Elle dit être « allergique à l'amoxicilline » : il y a 10 ans, le médicament lui a donné des nausées et des selles molles.",
+      "questions": [
+        {
+          "id": "Q-004-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-004-04"
+          ],
+          "enonce": "Quel examen microbiologique est indiqué ? Choisissez-en UNE.",
+          "choix": [
+            "Pas de prélèvement pour l'instant",
+            "Un écouvillon de la peau rouge",
+            "Un écouvillon entre les orteils",
+            "Un dépistage nasal du SARM",
+            "Une aspiration à l'aiguille fine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (2026), les cultures d'échantillons cutanés sont recommandées uniquement en présence d'un écoulement purulent ou dans des circonstances exceptionnelles, comme les morsures profondes. La cellulite est rarement causée par le SARM. Le recours aux cultures doit être ciblé.",
+          "pourquoi_pas": {
+            "1": "Sans écoulement purulent, un écouvillon de la peau n'est pas recommandé.",
+            "2": "Les cultures cutanées sont réservées à l'écoulement purulent ou à des circonstances exceptionnelles.",
+            "3": "La cellulite est rarement causée par le SARM ; on le soupçonne en présence de purulence.",
+            "4": "Sans abcès ni pus, il n'y a rien à aspirer ; les cultures sont réservées à l'écoulement purulent."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-CEL-culture",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-014",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-004-01"
+          ],
+          "enonce": "Si une purulence apparaissait, quels éléments de son histoire feraient soupçonner un SARM ? Choisissez-en DEUX.",
+          "choix": [
+            "Des furoncles ou des abcès à répétition",
+            "Une hospitalisation prolongée ou récente",
+            "Un diabète de type 2 bien contrôlé",
+            "Des fissures entre les orteils",
+            "Une rougeur aux bords mal délimités",
+            "Une fièvre légère à 37,9 °C"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (2026), on soupçonne un SARM en présence de purulence et d'un élément comme une furonculose ou des abcès à répétition, une hospitalisation prolongée ou récente, une procédure invasive récente, une infection ou une colonisation récente au SARM. Ce soupçon modifie le choix de l'antibiotique ; autrement, la cellulite est rarement causée par le SARM.",
+          "pourquoi_pas": {
+            "2": "Le diabète bien contrôlé ne fait pas partie des éléments qui orientent vers le SARM.",
+            "3": "Les fissures entre les orteils sont une porte d'entrée fréquente, sans orienter vers le SARM.",
+            "4": "L'aspect des bords ne renseigne pas sur le SARM.",
+            "5": "Une fièvre légère ne fait pas soupçonner le SARM."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-CEL-culture",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-004-015",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-004-03"
+          ],
+          "enonce": "Quelles conduites sont appropriées face à son « allergie » ? Choisissez-en DEUX.",
+          "choix": [
+            "Noter les nausées comme effet indésirable",
+            "Garder une bêta-lactamine si elle est indiquée",
+            "Lui prescrire un antibiotique de deuxième ligne",
+            "L'orienter en allergie avant tout traitement",
+            "Lui prescrire de l'épinéphrine auto-injectable",
+            "Éviter les céphalosporines par prudence"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2020), les étiquettes d'allergie aux bêta-lactamines sont souvent erronées, parce qu'on confond des symptômes de la maladie ou des effets indésirables fréquents avec une allergie. AMMI Canada (Choisir avec soin) déconseille de prescrire un antimicrobien de deuxième ligne pour une réaction non sévère à la pénicilline lorsque la bêta-lactamine est le traitement recommandé.",
+          "pourquoi_pas": {
+            "2": "Les nausées ne sont pas une réaction allergique ; un antibiotique de deuxième ligne serait moins efficace ou plus risqué.",
+            "3": "Rien ne justifie de retarder le traitement : les nausées sont un effet indésirable, pas une allergie.",
+            "4": "Rien n'évoque une réaction immédiate ou anaphylactique.",
+            "5": "Sans allergie réelle aux pénicillines, il n'y a pas lieu d'éviter les céphalosporines."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-BL-etiquette",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-AMMI-penicilline",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

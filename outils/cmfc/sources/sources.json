@@ -9448,11 +9448,13 @@
             "La toux avec ou sans expectoration est le symptôme majeur de la bronchite aiguë et dure en général 2 à 3",
             "semaines, mais peut aller jusqu'à 6 semaines.",
             "La présence d'expectorations purulentes ou colorées n'est pas un bon indicateur d'infection bactérienne chez l'individu en santé",
-            "La fièvre est souvent absente, un état subfébrile peut être présent"
+            "La fièvre est souvent absente, un état subfébrile peut être présent",
+            "la présence de fièvre suggère la possibilité d'une autre pathologie (p. ex. pneumonie)."
           ],
           "objectifs": [
             "KE-054-03a",
-            "KE-054-03b"
+            "KE-054-03b",
+            "KE-004-02"
           ]
         },
         {
@@ -9463,7 +9465,8 @@
             "toux coqueluchoïde (aboyante, chant de coq), toux durant > 3 semaines, vomissements (causés par la toux), exposition à B. pertussis, patient non vacciné contre la coqueluche ou ayant besoin d'un rappel."
           ],
           "objectifs": [
-            "KE-054-03a"
+            "KE-054-03a",
+            "KE-004-04"
           ]
         },
         {
@@ -9471,6 +9474,7 @@
           "lieu": "Test microbiologique et radiographie",
           "citation": [
             "L'identification de l'agent infectieux n'est pas recommandée",
+            "dans certains contextes épidémiologiques (p. ex. risque d'infection à l'influenza ou à B. pertussis) ou en présence de symptômes d'allure grippale, une recherche de l'agent infectieux peut être faite.",
             "La radiographie n'est pas recommandée"
           ],
           "objectifs": [
@@ -9716,10 +9720,15 @@
           "lieu": "Tests microbiologiques",
           "citation": [
             "Les tests microbiologiques sur les échantillons cutanés (culture bactérienne et sensibilité aux antibiotiques) sont recommandés uniquement en présence d'un écoulement purulent ou dans des circonstances exceptionnelles (p. ex., morsures profondes) décrites dans l'outil de la culture de plaie.",
-            "La cellulite infectieuse est rarement causée par le S. aureus résistant à la méthicilline (SARM)."
+            "La cellulite infectieuse est rarement causée par le S. aureus résistant à la méthicilline (SARM).",
+            "Le SARM est suspecté en présence de PURULENCE et d'un des éléments suivants :",
+            "Furonculose ou abcès à répétition",
+            "Hospitalisation prolongée ou récente",
+            "Procédures invasives récentes"
           ],
           "objectifs": [
-            "KE-004-04"
+            "KE-004-04",
+            "KE-004-01"
           ]
         }
       ]
@@ -9832,7 +9841,8 @@
           ],
           "objectifs": [
             "KE-004-04",
-            "KE-056-01"
+            "KE-056-01",
+            "KE-004-05"
           ]
         },
         {
@@ -9868,7 +9878,8 @@
           "lieu": "Principes de traitement",
           "citation": [
             "La prescription responsable d'antibiotiques a pour but de prévenir l'apparition et la propagation de la résistance antimicrobienne, ainsi que de limiter les réactions indésirables et les dommages au microbiome.",
-            "Le choix de l'antibiotique devrait tenir compte, lorsque disponibles, de la résistance locale (consulter les données régionales), des résultats antérieurs de culture d'urine et de la gravité de l'infection."
+            "Le choix de l'antibiotique devrait tenir compte, lorsque disponibles, de la résistance locale (consulter les données régionales), des résultats antérieurs de culture d'urine et de la gravité de l'infection.",
+            "vérifier que la souche bactérienne est sensible à l'antibiotique prescrit et ajuster le traitement en conséquence en administrant autant que possible des antibiotiques à spectre étroit (si pertinent)."
           ],
           "objectifs": [
             "KE-004-01",
@@ -9978,7 +9989,8 @@
           ],
           "objectifs": [
             "KE-056-01",
-            "KE-056-02"
+            "KE-056-02",
+            "KE-004-05"
           ]
         }
       ]
@@ -10486,6 +10498,7 @@
           "id": "SRC-SCP-BL-etiquette",
           "lieu": "Introduction et épidémiologie",
           "citation": [
+            "Beta-lactam allergy labels are associated with negative clinical and administrative outcomes, including use of less desirable alternative antibiotics, longer hospitalizations, increasing antibiotic-resistant infections, and greater medical costs.",
             "over 90% of individuals reporting this allergy are able to tolerate the medications prescribed after evaluation by an allergist.",
             "In paediatric patients labelled with beta-lactam allergy and referred to an allergist, 94% to 96% tolerate beta-lactam challenges upon further evaluation",
             "Paediatric patients labelled as having a beta-lactam allergy are often misdiagnosed due to misclassification of symptoms of illness or common side effects of antibiotic medications.",
@@ -10500,7 +10513,8 @@
           "lieu": "Évaluation",
           "citation": [
             "Detailed history-taking is critical to the evaluation of possible beta-lactam allergy, the level of patient risk, and for deciding whether skin testing or an oral challenge is indicated.",
-            "Individuals with a history of suspected penicillin reaction but who have since tolerated one course of the medication are not allergic."
+            "Individuals with a history of suspected penicillin reaction but who have since tolerated one course of the medication are not allergic.",
+            "A family history of beta-lactam allergy has not been shown to increase the risk in individuals"
           ],
           "objectifs": [
             "KE-004-03"
@@ -10593,7 +10607,8 @@
           "citation": [
             "Although GAS pharyngitis is self-limited, treatment is indicated within 9 days of symptom onset to prevent ARF and suppurative complications",
             "The optimal treatment for GAS pharyngitis continues to be penicillin or amoxicillin for 10 days, because all Group A streptococci are susceptible to penicillin",
-            "For children with non-anaphylactic hypersensitivity reactions to penicillins, an oral amoxicillin challenge or cephalexin is recommended"
+            "For children with non-anaphylactic hypersensitivity reactions to penicillins, an oral amoxicillin challenge or cephalexin is recommended",
+            "For the very rare patient with a clear history of anaphylaxis or documented type 1 hypersensitivity to penicillins, acceptable options are azithromycin, clarithromycin, and clindamycin. However, resistance to macrolides and clindamycin has been documented in up to 20% of isolates."
           ],
           "objectifs": [
             "KE-054-03c",

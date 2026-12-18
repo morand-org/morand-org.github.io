@@ -1,0 +1,777 @@
+{
+  "sujet": {
+    "rang": 4,
+    "titre": "Antibiotiques"
+  },
+  "note": "Sources : guides de l'INESSS (bronchite aiguë, pharyngite-amygdalite, infection urinaire, cellulite, pneumonie), signalés comme sources provinciales ; Société canadienne de pédiatrie ; Choisir avec soin (AMMI Canada).",
+  "questions": [
+    {
+      "id": "E-004-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-02"
+      ],
+      "enonce": "Quelle proportion des bronchites aiguës est d'origine virale, selon l'INESSS ?",
+      "choix": [
+        "Plus de 90 %",
+        "Environ 50 %",
+        "Environ 25 %",
+        "Environ 70 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, plus de 90 % des bronchites aiguës sont d'origine virale, et l'antibiotique n'est généralement pas recommandé chez la personne en santé.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-BR-virale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-02"
+      ],
+      "enonce": "Combien de temps dure en général la toux d'une bronchite aiguë ?",
+      "choix": [
+        "De 2 à 3 semaines",
+        "De 3 à 5 jours",
+        "De 7 à 10 jours",
+        "Plus de 8 semaines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La toux, symptôme majeur de la bronchite aiguë, dure en général 2 à 3 semaines et peut aller jusqu'à 6 semaines : une toux qui dure n'est pas en soi un motif d'antibiotique.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-BR-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-02"
+      ],
+      "enonce": "Chez l'adulte en santé atteint de bronchite aiguë, que suggère l'apparition de fièvre ?",
+      "choix": [
+        "Une autre pathologie, comme une pneumonie",
+        "Une évolution attendue de la bronchite",
+        "Une coqueluche en phase paroxystique",
+        "Un besoin d'amoxicilline à haute dose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La fièvre est souvent absente dans la bronchite aiguë ; sa présence suggère la possibilité d'une autre pathologie, par exemple une pneumonie, et justifie une réévaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-BR-symptomes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-ATB-reevaluation",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-02"
+      ],
+      "enonce": "Chez l'adulte en santé, que valent des expectorations colorées pour prédire une infection bactérienne ?",
+      "choix": [
+        "Un mauvais indicateur",
+        "Un bon indicateur",
+        "Un bon indicateur après 7 jours",
+        "Un bon indicateur si abondantes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, des expectorations purulentes ou colorées ne sont pas un bon indicateur d'infection bactérienne chez la personne en santé atteinte de bronchite aiguë.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-BR-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-004-04"
+      ],
+      "enonce": "Quel élément de l'histoire fait envisager une coqueluche chez un adulte qui tousse ?",
+      "choix": [
+        "Des vomissements causés par la toux",
+        "Des expectorations jaunes ou vertes",
+        "Une forte fièvre au début",
+        "Une rhinorrhée dans les jours précédents"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'INESSS fait envisager B. pertussis si plus d'un facteur est présent : toux coqueluchoïde, toux de plus de 3 semaines, vomissements causés par la toux, exposition connue, vaccination absente ou rappel dû. La recherche de l'agent peut alors être faite.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-BR-coqueluche",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-BR-tests",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-004-03"
+      ],
+      "enonce": "Quel renseignement sur une réaction passée à la pénicilline aide le plus à évaluer le risque d'allergie ?",
+      "choix": [
+        "Sa nature et son délai d'apparition",
+        "Les allergies connues des parents",
+        "Le nombre de cures reçues avant",
+        "L'âge actuel de la personne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, une anamnèse détaillée de la réaction est essentielle pour évaluer le niveau de risque et décider d'une épreuve ; un antécédent familial d'allergie aux bêta-lactamines n'augmente pas le risque.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-histoire",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CHOISIR-AMMI-penicilline",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-004-03"
+      ],
+      "enonce": "Quel antécédent montre qu'une personne étiquetée allergique à la pénicilline ne l'est pas ?",
+      "choix": [
+        "Une cure tolérée depuis la réaction",
+        "Un parent allergique aux pénicillines",
+        "Une éruption survenue dans l'enfance",
+        "Une réaction datant de 20 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la personne qui a toléré une cure de pénicilline depuis la réaction soupçonnée n'est pas allergique. Un antécédent familial n'augmente pas le risque, et l'ancienneté d'une réaction ne suffit pas à conclure.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-histoire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-03"
+      ],
+      "enonce": "Quelle proportion des enfants étiquetés allergiques aux bêta-lactamines tolèrent l'épreuve de provocation en allergie ?",
+      "choix": [
+        "De 94 à 96 %",
+        "De 40 à 50 %",
+        "De 10 à 20 %",
+        "De 70 à 75 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, de 94 à 96 % des enfants étiquetés allergiques aux bêta-lactamines et orientés en allergie tolèrent l'épreuve de provocation.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-etiquette",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-03"
+      ],
+      "enonce": "Sur 100 personnes qui disent être allergiques à une pénicilline, combien ont une allergie confirmée ?",
+      "choix": [
+        "Moins de 10",
+        "Environ 25",
+        "Environ 50",
+        "Plus de 75"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, les vraies allergies aux pénicillines sont peu fréquentes : sur 100 personnes qui en rapportent une, moins de 10 ont une allergie confirmée, et moins de 6 % chez l'enfant.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PH-allergie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-BL-etiquette",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-03"
+      ],
+      "enonce": "Quelle est la cause la plus fréquente d'une éruption maculopapuleuse sous antibiotique chez l'enfant ?",
+      "choix": [
+        "L'infection elle-même",
+        "Une allergie IgE médiée",
+        "Une maladie sérique",
+        "Un syndrome de Stevens-Johnson"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la plupart des éruptions maculopapuleuses de l'enfant sont causées par l'infection et ne contre-indiquent pas les antibiotiques.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-etiquette",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-BL-risque",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-004-03"
+      ],
+      "enonce": "Chez l'enfant à faible risque d'allergie à la pénicilline, quelle épreuve confirme l'absence d'allergie ?",
+      "choix": [
+        "Une dose test d'amoxicilline observée",
+        "Un dosage des IgE totales",
+        "Une formule sanguine avec éosinophiles",
+        "Un test épicutané aux pénicillines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, une dose test unique d'amoxicilline (15 mg/kg) suivie d'une heure d'observation rassure et confirme l'absence d'allergie chez la personne à faible risque.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-004-01"
+      ],
+      "enonce": "Quel antibiotique est le premier choix d'une pharyngite à streptocoque chez l'adulte, selon l'INESSS ?",
+      "choix": [
+        "La pénicilline V",
+        "L'azithromycine",
+        "La céfuroxime",
+        "La clindamycine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La pénicilline V demeure l'agent de premier choix, à cause de son efficacité et de son innocuité ; l'amoxicilline est une autre option. Tous les streptocoques du groupe A sont sensibles à la pénicilline (SCP).",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PH-adulte",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-SGA-traitement",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-004-01"
+      ],
+      "enonce": "Après une fluoroquinolone reçue il y a 3 mois, que faire pour une nouvelle infection urinaire ?",
+      "choix": [
+        "Choisir une autre classe d'antibiotique",
+        "Reprendre la même fluoroquinolone",
+        "Doubler la dose de fluoroquinolone",
+        "Prolonger la fluoroquinolone à 14 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, après une fluoroquinolone au cours des 3 à 6 derniers mois, quelle qu'en soit la raison, on envisage un antibiotique d'une autre classe.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-fluoroquinolones",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-004-01"
+      ],
+      "enonce": "Quand la culture montre une bactérie sensible à un antibiotique plus étroit, que doit faire le médecin ?",
+      "choix": [
+        "Désescalader vers le spectre étroit",
+        "Garder le large spectre prévu",
+        "Ajouter l'antibiotique plus étroit",
+        "Refaire une culture de contrôle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, il incombe au médecin de désescalader dès que la bactérie est sensible à un antibiotique à spectre plus étroit ; l'INESSS demande aussi d'ajuster le traitement selon la sensibilité.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-ATB-desescalade",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-IU-choix",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-004-01"
+      ],
+      "enonce": "Chez un patient qui avale et absorbe bien, quelle voie privilégier pour un antibiotique très biodisponible ?",
+      "choix": [
+        "La voie orale",
+        "La voie intraveineuse",
+        "La voie intramusculaire",
+        "La voie sous-cutanée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "AMMI Canada (Choisir avec soin) déconseille la voie intraveineuse d'un antimicrobien très biodisponible chez le patient qui peut prendre et absorber ses médicaments par la bouche.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-AMMI-oral",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-004-05"
+      ],
+      "enonce": "Dans un sepsis sévère, dans quel délai idéal faut-il amorcer l'antibiothérapie après le diagnostic ?",
+      "choix": [
+        "Dans l'heure",
+        "Dans les 6 heures",
+        "Dans les 12 heures",
+        "Dans les 24 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, les hémocultures se font avant l'antibiotique, mais l'attente des résultats ne doit pas retarder le traitement, idéalement amorcé dans l'heure qui suit le diagnostic de sepsis sévère.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SEP-cultures",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-004-01"
+      ],
+      "enonce": "Quel élément de l'histoire oriente vers un SARM devant une infection cutanée purulente ?",
+      "choix": [
+        "Des abcès à répétition",
+        "Un diabète bien contrôlé",
+        "Une piqûre d'insecte récente",
+        "Une fissure entre les orteils"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, on soupçonne un SARM en présence de purulence et d'un élément comme une furonculose ou des abcès à répétition, une hospitalisation prolongée ou récente, ou une procédure invasive récente.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CEL-culture",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-004-01"
+      ],
+      "enonce": "Quel renseignement guide le choix empirique d'un antibiotique pour une infection urinaire récidivante ?",
+      "choix": [
+        "Les résultats des cultures antérieures",
+        "La couleur et l'odeur de l'urine",
+        "Le nombre de grossesses antérieures",
+        "La quantité d'eau bue par jour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, le choix de l'antibiotique tient compte de la résistance locale, des résultats antérieurs de culture d'urine et de la gravité de l'infection ; la SCP retient les mêmes éléments chez l'enfant.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-choix",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-IU-empirique",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-04"
+      ],
+      "enonce": "Dans quelle situation une culture d'un échantillon cutané est-elle recommandée devant une cellulite ?",
+      "choix": [
+        "Un écoulement purulent",
+        "Une fièvre légère",
+        "Un diabète associé",
+        "Une rougeur étendue"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, les cultures d'échantillons cutanés sont recommandées uniquement en présence d'un écoulement purulent ou dans des circonstances exceptionnelles, comme les morsures profondes.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CEL-culture",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-004-04"
+      ],
+      "enonce": "Pour une pneumonie traitée à domicile, quelle est la place de la culture d'expectorations ?",
+      "choix": [
+        "Généralement pas nécessaire",
+        "Avant le premier antibiotique",
+        "Seulement chez le fumeur",
+        "Au contrôle de 72 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la culture d'expectorations n'est généralement pas nécessaire au traitement de la pneumonie à domicile ; certains tests d'identification peuvent servir dans un contexte épidémiologique particulier (influenza, Legionella).",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-culture",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-004-02"
+      ],
+      "enonce": "Pour un enfant stable probablement atteint d'une infection virale, quelle conduite la SCP préfère-t-elle à l'antibiotique d'emblée ?",
+      "choix": [
+        "Un suivi médical rapide",
+        "Une prescription différée seule",
+        "Un macrolide pendant 3 jours",
+        "Une culture de gorge"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, retarder l'antibiotique est raisonnable chez l'enfant stable et peu malade dont l'infection est probablement virale ; il est plus prudent d'assurer un suivi rapide que de prescrire d'emblée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-ATB-attente",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-004-03"
+      ],
+      "enonce": "Pourquoi retirer du dossier une étiquette erronée d'allergie aux pénicillines ?",
+      "choix": [
+        "Elle impose des antibiotiques moins bons",
+        "Elle empêche les vaccins futurs",
+        "Elle augmente le prix des assurances",
+        "Elle nuit au dépistage du cancer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'étiquette d'allergie aux bêta-lactamines entraîne des antibiotiques de rechange moins souhaitables, des hospitalisations plus longues, plus d'infections résistantes et des coûts plus élevés.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-etiquette",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-004-023",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-004-01"
+      ],
+      "enonce": "Quel est le but premier de la prescription responsable d'antibiotiques, selon l'INESSS ?",
+      "choix": [
+        "Prévenir la résistance antimicrobienne",
+        "Réduire le coût des médicaments",
+        "Raccourcir les consultations",
+        "Réduire les visites de suivi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la prescription responsable vise à prévenir l'apparition et la propagation de la résistance antimicrobienne, et à limiter les réactions indésirables et les dommages au microbiome.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-choix",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
