@@ -1,0 +1,884 @@
+{
+  "sujet": {
+    "rang": 80,
+    "titre": "Pneumonie"
+  },
+  "note": "Sources : guide de l'INESSS sur la pneumonie acquise en communauté chez l'adulte (2017), signalé comme source provinciale ; Société canadienne de pédiatrie (2024) ; Choisir avec soin (AMMI Canada).",
+  "questions": [
+    {
+      "id": "E-080-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-03"
+      ],
+      "enonce": "Quelle proportion des pneumonies prouvées en Amérique du Nord est causée par des agents atypiques ?",
+      "choix": [
+        "Environ 20 %",
+        "Environ 5 %",
+        "Environ 50 %",
+        "Environ 80 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, environ 20 % des pneumonies prouvées en Amérique du Nord sont causées par des agents atypiques : Mycoplasma pneumoniae, Chlamydophila pneumoniae et Legionella.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-generalites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-03"
+      ],
+      "enonce": "Quel agent atypique peut causer une pneumonie acquise en communauté ?",
+      "choix": [
+        "Mycoplasma pneumoniae",
+        "Streptococcus pyogenes",
+        "Escherichia coli",
+        "Haemophilus ducreyi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, les agents atypiques de la pneumonie acquise en communauté sont Mycoplasma pneumoniae, Chlamydophila pneumoniae et Legionella ; l'amoxicilline ne les couvre pas.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-generalites",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-PAC-sante",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-080-03"
+      ],
+      "enonce": "Quel prodrome évoque une pneumonie à Mycoplasma pneumoniae chez l'enfant ?",
+      "choix": [
+        "Malaise et céphalées une semaine",
+        "Diarrhée sanglante la veille",
+        "Éruption vésiculaire du tronc",
+        "Otalgie isolée depuis un mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la pneumonie à M. pneumoniae se caractérise par un malaise et des céphalées pendant 7 à 10 jours avant l'apparition de la fièvre et de la toux.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PNP-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-05"
+      ],
+      "enonce": "Quelle proportion des pneumonies doivent être traitées à l'hôpital, selon l'INESSS ?",
+      "choix": [
+        "De 20 à 40 %",
+        "De 1 à 5 %",
+        "De 60 à 80 %",
+        "Plus de 90 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, entre 20 et 40 % des pneumonies doivent être traitées à l'hôpital ; le score CRB65 aide à choisir le lieu du traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-generalites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-080-05"
+      ],
+      "enonce": "Quel élément de l'histoire compte un point dans le score CRB65 ?",
+      "choix": [
+        "Une désorientation récente",
+        "Une toux depuis 2 semaines",
+        "Un tabagisme actif",
+        "Une fièvre à 39 °C"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le CRB65 compte la confusion (désorientation dans l'espace, le temps ou quant aux personnes), une fréquence respiratoire de plus de 30, une hypotension et l'âge de 65 ans ou plus.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-CRB65",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-05"
+      ],
+      "enonce": "Quelle fréquence respiratoire compte un point dans le score CRB65 ?",
+      "choix": [
+        "Plus de 30 par minute",
+        "Plus de 20 par minute",
+        "Plus de 24 par minute",
+        "Plus de 40 par minute"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dans le score CRB65 de l'INESSS, une fréquence respiratoire de plus de 30 par minute compte un point.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-CRB65",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-05"
+      ],
+      "enonce": "Quelle tension diastolique compte un point dans le score CRB65 ?",
+      "choix": [
+        "60 mmHg ou moins",
+        "80 mmHg ou moins",
+        "70 mmHg ou moins",
+        "50 mmHg ou moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dans le score CRB65, une tension diastolique de 60 mmHg ou moins, ou systolique de moins de 90 mmHg, compte un point.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-CRB65",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-05"
+      ],
+      "enonce": "À partir de quel âge le score CRB65 accorde-t-il un point ?",
+      "choix": [
+        "65 ans",
+        "55 ans",
+        "75 ans",
+        "80 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le score CRB65 accorde un point à partir de 65 ans ; si c'est le seul point, la décision repose sur le jugement clinique.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-CRB65",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-05"
+      ],
+      "enonce": "Que recommande l'INESSS quand le seul point du CRB65 vient de l'âge ?",
+      "choix": [
+        "Employer le jugement clinique",
+        "Hospitaliser d'emblée",
+        "Traiter d'emblée à domicile",
+        "Refaire le score à 24 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, un score de 1 ou plus oriente vers l'hôpital, sauf si le point vient du critère d'âge : on emploie alors le jugement clinique. Le score ne remplace pas ce jugement.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-CRB65",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-02"
+      ],
+      "enonce": "Chez quels patients les signes cliniques de pneumonie sont-ils moins prédictifs ?",
+      "choix": [
+        "Ceux atteints de MPOC",
+        "Ceux de moins de 40 ans",
+        "Ceux qui fument peu",
+        "Ceux qui sont vaccinés"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, les signes cliniques ont une moins bonne valeur prédictive chez les patients asthmatiques ou atteints de MPOC ; une radiographie est alors souhaitable pour confirmer le diagnostic.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-02"
+      ],
+      "enonce": "Quand la radiographie pulmonaire est-elle fortement recommandée dans la pneumonie de l'adulte ?",
+      "choix": [
+        "En cas de doute diagnostique",
+        "Chez tout patient fébrile",
+        "Après chaque dose",
+        "Seulement à 6 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la radiographie est fortement recommandée quand un doute subsiste après l'évaluation clinique ou si l'on soupçonne une complication ; elle n'est pas essentielle quand le diagnostic est évident.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-radiographie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-02"
+      ],
+      "enonce": "Chez l'enfant, que permet de conclure une saturation normale devant une pneumonie soupçonnée ?",
+      "choix": [
+        "Elle ne l'exclut pas",
+        "Elle l'exclut",
+        "Elle confirme une cause virale",
+        "Elle impose l'hospitalisation"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'hypoxémie peut ne pas être apparente cliniquement, mais une saturation normale n'exclut pas une pneumonie.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PNP-saturation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-080-07",
+        "KE-080-04b"
+      ],
+      "enonce": "Quel antécédent récent fait choisir une bithérapie dans la pneumonie de l'adulte ?",
+      "choix": [
+        "Un antibiotique dans les 3 mois",
+        "Une grippe l'an dernier",
+        "Une chirurgie dentaire",
+        "Un voyage en Floride"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, les comorbidités importantes et l'usage d'antibiotiques au cours des 3 derniers mois orientent vers une bithérapie : amoxicilline à haute dose (ou amoxicilline-clavulanate) avec un macrolide ou la doxycycline.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-comorbidites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-07"
+      ],
+      "enonce": "Quelle dose d'amoxicilline l'INESSS recommande-t-il dans la pneumonie de l'adulte en santé ?",
+      "choix": [
+        "1 000 mg PO TID",
+        "500 mg PO TID",
+        "250 mg PO TID",
+        "875 mg PO BID"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, l'adulte en santé reçoit une monothérapie : amoxicilline à haute dose (1 000 mg PO TID), clarithromycine ou doxycycline.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-sante",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-07"
+      ],
+      "enonce": "Quand l'INESSS réserve-t-il les fluoroquinolones dans la pneumonie ?",
+      "choix": [
+        "Faute d'autre traitement",
+        "Chez le fumeur",
+        "Chez le jeune adulte",
+        "Dès le premier épisode"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, à cause de leurs effets indésirables majeurs possibles, les fluoroquinolones devraient être utilisées seulement lorsqu'aucun autre traitement n'est possible.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-fluoroquinolones",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-07"
+      ],
+      "enonce": "Quel antibiotique la SCP recommande-t-elle dans la pneumonie de l'enfant traité en ambulatoire ?",
+      "choix": [
+        "L'amoxicilline",
+        "L'azithromycine",
+        "La ceftriaxone",
+        "Le céfixime"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'enfant traité en ambulatoire pour une pneumonie reçoit habituellement de l'amoxicilline orale ; 5 jours suffisent pour une pneumonie non sévère. AMMI Canada déconseille les autres antibiotiques dans ce contexte.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PNP-amoxicilline",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CHOISIR-AMMI-PAC-enfant",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-07"
+      ],
+      "enonce": "Pourquoi de nombreux enfants d'âge préscolaire atteints de pneumonie n'ont-ils pas besoin d'antibiotiques ?",
+      "choix": [
+        "La cause est surtout virale",
+        "Ils guérissent en 24 heures",
+        "Leur saturation reste normale",
+        "Leur toux disparaît vite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "AMMI Canada (Choisir avec soin) rappelle que l'enfant d'âge préscolaire atteint de pneumonie n'a fréquemment pas besoin d'antibiotiques, la plupart des cas étant d'origine virale.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-AMMI-PAC-enfant",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-08b"
+      ],
+      "enonce": "Après combien d'heures sans réponse parle-t-on d'échec du traitement de première intention de la pneumonie ?",
+      "choix": [
+        "72 à 96 heures",
+        "12 à 24 heures",
+        "6 à 7 jours",
+        "10 à 14 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, l'échec du traitement de première intention après 72 à 96 heures justifie un antibiotique d'une autre classe ou une bithérapie.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-2e-intention",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-08b"
+      ],
+      "enonce": "Après un macrolide inefficace, quelle classe privilégier avant une tétracycline ?",
+      "choix": [
+        "Une pénicilline",
+        "Un aminoside",
+        "Un carbapénème",
+        "Un antifongique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, lors de l'utilisation d'un macrolide, on considère une pénicilline avant une tétracycline, à cause du risque de résistance croisée.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-2e-intention",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-080-08a"
+      ],
+      "enonce": "Chez l'enfant qui ne répond pas au traitement en 48 à 72 heures, quelle complication recherche-t-on ?",
+      "choix": [
+        "Un empyème",
+        "Une otite",
+        "Une gastroentérite",
+        "Une conjonctivite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'absence de réponse en 48 à 72 heures justifie une radiographie et une réévaluation pour rechercher un empyème ou une autre complication, une cause moins fréquente comme la tuberculose, ou une cause non infectieuse.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PNP-echec",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-10"
+      ],
+      "enonce": "Vers quel moment la fièvre devrait-elle avoir disparu après le début du traitement d'une pneumonie ?",
+      "choix": [
+        "Vers 3 jours",
+        "Vers 2 semaines",
+        "Vers 4 semaines",
+        "Vers 3 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la guérison est longue : la fièvre disparaît vers 3 jours, la douleur pleurale et les expectorations diminuent nettement vers 1 semaine, la toux et la dyspnée vers 4 semaines, et la fatigue peut persister plusieurs mois.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-080-10"
+      ],
+      "enonce": "Quand faire la radiographie de contrôle chez un ancien fumeur d'âge moyen traité pour une pneumonie ?",
+      "choix": [
+        "Vers 8 semaines",
+        "Vers 1 semaine",
+        "Vers 6 mois",
+        "Vers 1 an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, une radiographie de contrôle est généralement recommandée environ 8 semaines après le diagnostic chez les patients à risque de néoplasie pulmonaire, comme les fumeurs ou anciens fumeurs d'âge moyen.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-controle",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-10"
+      ],
+      "enonce": "Chez l'enfant, combien de temps peut prendre la guérison radiologique d'une pneumonie non compliquée ?",
+      "choix": [
+        "Jusqu'à 4 à 6 semaines",
+        "Moins de 48 heures",
+        "Environ 1 semaine",
+        "Plus de 1 an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la guérison radiologique peut prendre 4 à 6 semaines ; une radiographie de contrôle n'est pas indiquée chez l'enfant qui va bien.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PNP-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-080-09"
+      ],
+      "enonce": "Quel vaccin pourrait protéger contre la pneumonie les personnes de plus de 65 ans vivant dans la communauté ?",
+      "choix": [
+        "Le vaccin contre l'influenza",
+        "Le vaccin contre la rougeole",
+        "Le vaccin contre la rage",
+        "Le vaccin contre l'hépatite A"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, le vaccin contre l'influenza pourrait protéger contre la pneumonie les personnes de plus de 65 ans vivant dans la communauté ; le vaccin contre le pneumocoque vise les populations à risque.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-vaccination",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-025",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-080-09"
+      ],
+      "enonce": "Quelle mesure, en plus des vaccins, l'INESSS recommande-t-il pour prévenir la pneumonie ?",
+      "choix": [
+        "L'arrêt du tabac",
+        "Un antibiotique en hiver",
+        "Un supplément de zinc",
+        "Une spirométrie annuelle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la prévention de la pneumonie repose sur l'arrêt du tabagisme, le vaccin contre le pneumocoque chez les populations à risque et le vaccin contre l'influenza.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PAC-vaccination",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-026",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-080-06",
+        "KE-080-05"
+      ],
+      "enonce": "Quel signe justifie l'hospitalisation d'un enfant atteint de pneumonie ?",
+      "choix": [
+        "Un geignement expiratoire",
+        "Une toux grasse",
+        "Une fièvre à 38,5 °C",
+        "Une rhinorrhée claire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'hospitalisation est généralement indiquée si l'enfant boit mal, ne tolère pas le traitement oral, a une maladie sévère ou une détresse respiratoire (geignement, battement des ailes du nez, apnée, hypoxémie) ou une pneumonie compliquée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PNP-hospitalisation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-027",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-07",
+        "KE-080-06"
+      ],
+      "enonce": "Devant une grippe soupçonnée chez l'enfant atteint de pneumonie, quel traitement envisager rapidement ?",
+      "choix": [
+        "L'oseltamivir",
+        "L'acyclovir",
+        "La ribavirine",
+        "Le valacyclovir"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, si la grippe est détectée ou soupçonnée, on envisage fortement un traitement rapide par un inhibiteur de la neuraminidase (oseltamivir, zanamivir), avec des soins de soutien et sans antibiotique sauf preuve d'une surinfection bactérienne.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PNP-influenza",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
