@@ -1975,6 +1975,30 @@ ajouter_extraits("SRC-SQ-CN-CHALEUR-2026",
   E("SRC-SQCN-rafraichir", "Recommandations générales", ["diriger immédiatement tout individu qui présente ces symptômes vers un endroit ombragé ou frais, lui offrir", "des liquides rafraîchissants, l'humecter avec des serviettes humides froides ou le baigner dans une piscine ou sous une douche d'eau tiède.", "en situation d'urgence faite le 911."], ["KE-043-07"], CN),
 )
 
+# Lot 4, sujet Nouveau-né : extraits ajoutés (18 déc. 2026).
+ajouter_extraits("SRC-SCP-SEPSIS-NN-2017",
+  E("SRC-SCP-SNN-facteurs", "Tableau 1, facteurs de risque", ["Maternal intrapartum GBS colonization during the current pregnancy", "GBS bacteruria at any time during the current pregnancy", "A previous infant with invasive GBS disease", "Prolonged rupture of membranes ≥18 h", "Maternal fever (temperature ≥ 38 o C)"], ["KE-070-02a"], SN),
+  E("SRC-SCP-SNN-PAI", "Antibioprophylaxie intrapartum adéquate", ["Adequate IAP consists of at least one dose given at least 4 h before birth of:", "IV penicillin G (initial dose 5 million units) or ampicillin (initial dose 2 grams)"], ["KE-070-02a"], SN),
+  E("SRC-SCP-SNN-PAI-inadequate", "Recommandations, nouveau-nés en bon état", ["For GBS-positive mothers with inadequate IAP and no additional risk factors", "Infants should be examined at birth, observed closely in hospital with vital signs every 3 h to 4 h, and reassessed before discharge home.", "They may be discharged home after 24 h if they remain well and meet other discharge criteria, providing there is ready access to health care", "A CBC is not indicated because the sensitivity of clinical signs is higher than that of WBC indices."], ["KE-070-02b", "KE-070-07a"], SN),
+  E("SRC-SCP-SNN-negatif", "Nouveau-nés symptomatiques", "Negative maternal GBS cultures or use of intrapartum antibiotics, including GBS IAP, should not change management of symptomatic infants.", ["KE-070-02c"], SN),
+  E("SRC-SCP-SNN-respiratoire", "Recommandations, nouveau-nés malades", ["Infants who have respiratory signs should also have a chest x-ray.", "Infants with early respiratory signs only and without risk factors for sepsis may be observed for up to 6 h before initiating investigations for sepsis and antibiotic therapy."], ["KE-070-02b", "KE-070-02c"], SN),
+)
+ajouter_extraits("SRC-SCP-CONGE-NN-2026",
+  E("SRC-SCP-CNN-securite", "Enseignement avant le congé", ["Infant safety, including car seat use, safe sleep practices and other measures to decrease risk of sudden infant death syndrome", "Importance of a smoke-free environment"], ["KE-070-07a"], CNN),
+  E("SRC-SCP-CNN-depistage", "Dépistages néonataux", "Newborn screening programs for metabolic and other serious diseases, and for hearing impairment [ 43 ] facilitate timely recognition, follow-up and intervention, and should be available for all infants.", ["KE-070-06"], CNN),
+  E("SRC-SCP-CNN-poids", "Recommandations", "When weight loss approaches or exceeds 10% of birth weight, adequacy of feeding must be assessed before discharge.", ["KE-070-07b"], CNN),
+)
+ajouter_extraits("SRC-SCP-PRN-2026",
+  E("SRC-SCP-PRN-pression", "Foire aux questions, 9e édition", "The CPS recommends an initial PIP of 20cm H 2 O for those babies less than 32 weeks and 25 cm H 2 O for those babies greater than or equal to 32 weeks GA.", ["KE-070-03"], NRPF),
+  E("SRC-SCP-PRN-MRSOPA-ordre", "Foire aux questions, 9e édition", "CPS is recommending continuing with the use of MR SOPA in the order of the mnemonic", ["KE-070-03"], NRPF),
+  E("SRC-SCP-PRN-cordon", "Foire aux questions, cordon ombilical", ["We recommend that all (term and preterm) babies who do not require resuscitation should receive deferred cord clamping", "If resuscitation is required outside of initial steps, the current recommendation is to immediately clamp the cord and bring the baby to the resuscitation table.", "In infants who require resuscitation, studies are on-going regarding resuscitation with an intact cord."], ["KE-070-03"], NRPF),
+  E("SRC-SCP-PRN-masque-larynge", "Foire aux questions, masque laryngé", ["in infants greater than or equal to 34+0 weeks' gestational age a laryngeal mask is an alternate ventilation strategy.", "laryngeal masks are recommended as an alternative to endotracheal intubation when face mask ventilation is ineffective."], ["KE-070-03"], NRPF),
+  E("SRC-SCP-PRN-temperature", "Foire aux questions, température", ["It is very important to keep body temperature in the normal range (normothermia) during resuscitation, and to avoid both hypothermia (low temperature) and hyperthermia (high temperature).", "There are evidence-based indications for cooling within 6 hours after birth: if a baby meets the criteria, therapeutic hypothermia should be initiated without delay.", "Observational data suggest that raised body temperature at birth may harm the neonatal brain in infants who have sustained hypoxic ischemic injury.", "There is, however, little or no evidence to suggest that compromised babies should be cooled in the first minutes after birth"], ["KE-070-03"], NRPF),
+)
+ajouter_extraits("SRC-CFK-ALLAITEMENT-2020",
+  E("SRC-CFK-ALL-preparation-commerciale", "Si l'allaitement n'est pas possible", ["Formula should be cow milk-based.", "Homemade formulas made from canned, evaporated, whole milk (cow or goat) are not recommended as a breast milk substitute.", "Rice or other plant-based beverages, even when fortified, are not appropriate as a breast milk substitute as they are nutritionally incomplete for infants.", "Soy-based infant formulas should only be used as an alternative to cow milk-based formula if your baby has galactosemia", "or if your baby cannot consume dairy-based products for cultural or religious reasons", "Since vitamin D is already added to infant formula, most full-term babies who are formula-fed don't need a supplement."], ["KE-070-05", "KE-089-08"], L4 + "cfk-allaitement.txt"),
+)
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],

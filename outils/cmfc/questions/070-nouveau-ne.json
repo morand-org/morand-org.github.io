@@ -1,0 +1,855 @@
+{
+  "sujet": {
+    "rang": 70,
+    "titre": "Nouveau-né"
+  },
+  "note": "Sources : Société canadienne de pédiatrie (sepsis précoce du nouveau-né à terme, 2017 ; congé du nouveau-né en santé, réaffirmé en 2026 ; Programme de réanimation néonatale, 9e édition ; sepsis de l'enfant, 2026 ; fiches Soins de nos enfants) et guide Rourke (2024). Le PRN se fonde sur la 9e édition, que la SCP demande d'adopter d'ici janvier 2027.",
+  "cas": [
+    {
+      "id": "C-070-01",
+      "milieu": "hopital",
+      "vignette": "Vous êtes de garde à l'unité mère-enfant de votre hôpital. Léon est né il y a 2 heures, à 39 semaines, par voie vaginale. Le dépistage de sa mère à 36 semaines était positif pour le streptocoque du groupe B (SGB). Arrivée à dilatation complète, elle a reçu une première dose de pénicilline G intraveineuse 1 heure avant la naissance. Léon a crié dès la naissance ; il est rose et tonique, tète bien, et ses signes vitaux sont normaux.",
+      "questions": [
+        {
+          "id": "Q-070-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-070-02a"
+          ],
+          "enonce": "Avant de planifier sa surveillance, quels renseignements du dossier obstétrical vérifiez-vous parce qu'ils modifient son risque de sepsis précoce ? Choisissez-en DEUX.",
+          "choix": [
+            "La durée de la rupture des membranes",
+            "Une fièvre maternelle pendant le travail",
+            "Le type d'analgésie reçue",
+            "Le groupe sanguin de la mère",
+            "Le nombre de grossesses antérieures",
+            "Le résultat du test de diabète"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2017), les facteurs de risque de sepsis bactérien précoce du nouveau-né à terme sont la colonisation maternelle par le SGB pendant la grossesse actuelle, une bactériurie à SGB pendant la grossesse, un enfant précédent atteint d'une infection invasive à SGB, une rupture des membranes de 18 heures ou plus et une fièvre maternelle de 38 °C ou plus.",
+          "pourquoi_pas": {
+            "2": "Ce renseignement ne figure pas parmi les facteurs de risque de sepsis précoce du tableau de la SCP.",
+            "3": "Ce renseignement ne figure pas parmi les facteurs de risque de sepsis précoce du tableau de la SCP.",
+            "4": "Ce renseignement ne figure pas parmi les facteurs de risque de sepsis précoce du tableau de la SCP.",
+            "5": "Ce renseignement ne figure pas parmi les facteurs de risque de sepsis précoce du tableau de la SCP."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SNN-facteurs",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-070-02a"
+          ],
+          "enonce": "Les membranes étaient rompues depuis 3 heures, sans fièvre maternelle. Comment qualifiez-vous l'antibioprophylaxie reçue par sa mère ? Choisissez-en UNE.",
+          "choix": [
+            "Inadéquate : donnée moins de 4 h avant la naissance",
+            "Adéquate : une dose suffit, peu importe le moment",
+            "Adéquate : la pénicilline G est le bon choix",
+            "Inadéquate : il fallait de la céfazoline",
+            "Sans importance, puisque Léon va bien"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2017), l'antibioprophylaxie intrapartum est adéquate quand au moins une dose de pénicilline G ou d'ampicilline intraveineuse (ou de céfazoline en cas d'allergie à la pénicilline à faible risque d'anaphylaxie) est donnée au moins 4 heures avant la naissance. Ici, la dose a été donnée 1 heure avant.",
+          "pourquoi_pas": {
+            "1": "Une dose suffit, mais elle doit être donnée au moins 4 heures avant la naissance.",
+            "2": "La pénicilline G est un bon choix, mais la dose a été donnée moins de 4 heures avant la naissance.",
+            "3": "La céfazoline sert en cas d'allergie à la pénicilline à faible risque d'anaphylaxie ; ici, la pénicilline G convenait.",
+            "4": "La qualité de la prophylaxie guide la surveillance du nouveau-né, même s'il va bien."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SNN-PAI",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-003",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-070-02b"
+          ],
+          "enonce": "Quelle surveillance prévoyez-vous pour Léon ? Choisissez-en UNE.",
+          "choix": [
+            "Signes vitaux aux 3 à 4 h, au moins 24 h",
+            "Formule sanguine et CRP à 4 h de vie",
+            "Hémoculture et ampicilline-gentamicine",
+            "Congé à 12 h si les boires vont bien",
+            "Surveillance de routine, sans plus"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2017), quand la mère colonisée par le SGB a reçu une prophylaxie inadéquate, sans autre facteur de risque, on examine le bébé à la naissance, on l'observe de près à l'hôpital avec des signes vitaux aux 3 à 4 heures et on le réévalue avant le congé, possible après 24 heures s'il reste en bon état. La formule sanguine n'est pas indiquée : les signes cliniques sont plus sensibles que les indices leucocytaires.",
+          "pourquoi_pas": {
+            "1": "La formule sanguine n'est pas indiquée ; les indices leucocytaires et une CRP isolée ne servent pas au dépistage du sepsis précoce.",
+            "2": "Léon va bien : un bilan et des antibiotiques ne sont pas indiqués d'emblée.",
+            "3": "Le congé est possible après 24 heures s'il reste en bon état, pas avant.",
+            "4": "Une observation rapprochée, avec des signes vitaux aux 3 à 4 heures, est recommandée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SNN-PAI-inadequate",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SNN-globules",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-004",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-070-07a"
+          ],
+          "enonce": "À 30 heures de vie, Léon va bien. Quelles conditions doivent être réunies pour lui donner son congé ? Choisissez-en DEUX.",
+          "choix": [
+            "Les parents connaissent les signes de sepsis",
+            "La famille a un accès facile aux soins",
+            "Une formule sanguine normale avant le départ",
+            "Une CRP normale à 24 heures de vie",
+            "Une hémoculture négative à 48 heures",
+            "Une dose d'antibiotique avant le départ"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2017), le nouveau-né en bon état réévalué après 24 heures peut obtenir son congé s'il remplit les autres critères, si ses parents ont été informés des signes de sepsis et s'ils ont facilement accès aux soins. On confirme que les parents savent quand consulter.",
+          "pourquoi_pas": {
+            "2": "La formule sanguine n'est pas indiquée chez ce nouveau-né en bon état.",
+            "3": "Une CRP isolée ne sert pas à dépister ni à exclure le sepsis précoce.",
+            "4": "Aucune hémoculture n'est indiquée chez ce nouveau-né en bon état.",
+            "5": "Léon va bien : aucun antibiotique n'est indiqué."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SNN-conge",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SNN-PAI-inadequate",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-SNN-globules",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-005",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-070-07b"
+          ],
+          "enonce": "Quel suivi prévoyez-vous après son congé ? Choisissez-en UNE.",
+          "choix": [
+            "Une visite 24 à 72 h après le congé",
+            "Une visite à deux semaines de vie",
+            "Une visite à un mois de vie",
+            "Une visite au besoin seulement",
+            "Un appel à 2 mois, avec les vaccins"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2018, réaffirmé en 2026), au congé, le nouveau-né doit avoir un plan de suivi : les coordonnées d'un professionnel de première ligne et une visite prévue 24 à 72 heures après le congé. Les parents reçoivent un résumé écrit de sa santé, des problèmes du séjour, de la bilirubine et des autres résultats, et du plan de suivi.",
+          "pourquoi_pas": {
+            "1": "La SCP demande une visite prévue 24 à 72 heures après le congé.",
+            "2": "La SCP demande une visite prévue 24 à 72 heures après le congé.",
+            "3": "La SCP demande une visite prévue 24 à 72 heures après le congé.",
+            "4": "La SCP demande une visite prévue 24 à 72 heures après le congé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CNN-plan",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-070-02",
+      "milieu": "hopital",
+      "vignette": "Vous assistez à l'accouchement de Mme Roy, à 39 semaines, dans votre hôpital régional. Le liquide amniotique est clair. Le bébé naît flasque et ne respire pas. Vous le séchez et le stimulez sur le ventre de sa mère, mais il reste en apnée, avec une fréquence cardiaque d'environ 80/min.",
+      "questions": [
+        {
+          "id": "Q-070-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-070-03"
+          ],
+          "enonce": "Que faites-vous du cordon ombilical ? Choisissez-en UNE.",
+          "choix": [
+            "Le clamper sans délai, puis réanimer",
+            "Attendre une minute avant de le clamper",
+            "Le traire, puis le clamper",
+            "Ventiler en gardant le cordon intact",
+            "Le laisser intact jusqu'à la délivrance"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Programme de réanimation néonatale, 9e édition), les bébés qui n'ont pas besoin de réanimation devraient avoir un clampage différé du cordon. Quand la réanimation va au-delà des premières étapes, on clampe le cordon sans délai et on amène le bébé à la table de réanimation.",
+          "pourquoi_pas": {
+            "1": "Le clampage différé vaut pour le bébé qui n'a pas besoin de réanimation ; ici, la réanimation va au-delà des premières étapes.",
+            "2": "La recommandation actuelle est de clamper le cordon sans délai et d'amener le bébé à la table.",
+            "3": "La réanimation avec cordon intact fait encore l'objet d'études ; on clampe et on amène le bébé à la table.",
+            "4": "On clampe sans attendre la délivrance quand la réanimation va au-delà des premières étapes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PRN-cordon",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-007",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-070-03"
+          ],
+          "enonce": "Vous commencez la ventilation en pression positive au masque. Quels réglages de départ choisissez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Pression initiale de 25 cm d'eau",
+            "De 30 à 60 insufflations par minute",
+            "Pression initiale de 20 cm d'eau",
+            "Pression initiale de 40 cm d'eau",
+            "De 80 à 100 insufflations par minute",
+            "De 10 à 20 insufflations par minute"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (Programme de réanimation néonatale, 9e édition), la pression d'insufflation initiale recommandée est de 25 cm d'eau à 32 semaines ou plus, et de 20 cm d'eau avant 32 semaines. La fréquence de ventilation recommandée est maintenant de 30 à 60 insufflations par minute ; elle est de 30 par minute quand on la coordonne avec des compressions thoraciques.",
+          "pourquoi_pas": {
+            "2": "La SCP recommande 20 cm d'eau avant 32 semaines ; ce bébé est né à 39 semaines.",
+            "3": "Cette pression dépasse la pression initiale recommandée de 25 cm d'eau à 32 semaines ou plus.",
+            "4": "La fréquence recommandée est de 30 à 60 insufflations par minute.",
+            "5": "La fréquence recommandée est de 30 à 60 insufflations par minute."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PRN-pression",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-PRN-ventilation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-008",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-070-03"
+          ],
+          "enonce": "Le thorax se soulève mal malgré l'ajustement du masque, le repositionnement, l'aspiration, l'ouverture de la bouche et la hausse de pression. Quelle solution de rechange à l'intubation convient à ce bébé de 39 semaines ? Choisissez-en UNE.",
+          "choix": [
+            "Un masque laryngé",
+            "Une canule nasale à haut débit",
+            "Une pression positive continue",
+            "De l'oxygène en flot libre",
+            "Une trachéotomie d'urgence"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Programme de réanimation néonatale, 9e édition), le masque laryngé est recommandé comme solution de rechange à l'intubation quand la ventilation au masque facial est inefficace ; dès 34 semaines, il peut aussi servir de stratégie de ventilation d'emblée. La SCP recommande d'appliquer les mesures correctives MR SOPA dans l'ordre de l'aide-mémoire.",
+          "pourquoi_pas": {
+            "1": "Ce moyen ne ventile pas un bébé en apnée.",
+            "2": "Ce moyen ne ventile pas un bébé en apnée.",
+            "3": "Ce moyen ne ventile pas un bébé en apnée.",
+            "4": "Ce n'est pas une solution de rechange proposée par le PRN ; le masque laryngé l'est."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PRN-masque-larynge",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-PRN-MRSOPA-ordre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-070-03"
+          ],
+          "enonce": "Après la réanimation, le bébé présente des signes d'encéphalopathie hypoxique-ischémique. Que faites-vous de sa température ? Choisissez-en UNE.",
+          "choix": [
+            "La garder normale ; hypothermie avant 6 h si indiquée",
+            "Le refroidir dès la salle d'accouchement",
+            "Le réchauffer à 38 °C pour le protéger",
+            "Attendre 24 heures avant de décider d'un refroidissement",
+            "La laisser baisser sans intervenir"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Programme de réanimation néonatale, 9e édition), il est très important de garder la température normale pendant la réanimation, en évitant l'hypothermie comme l'hyperthermie, qui peut nuire au cerveau après une agression hypoxique-ischémique. Rien n'appuie le refroidissement dans les premières minutes ; si le bébé répond aux critères, l'hypothermie thérapeutique commence sans délai, dans les 6 heures suivant la naissance.",
+          "pourquoi_pas": {
+            "1": "Peu ou pas de données appuient le refroidissement dans les premières minutes de vie.",
+            "2": "L'hyperthermie peut nuire au cerveau après une agression hypoxique-ischémique.",
+            "3": "L'hypothermie thérapeutique est indiquée dans les 6 heures suivant la naissance si le bébé répond aux critères.",
+            "4": "On évite l'hypothermie non contrôlée : la température doit rester normale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PRN-temperature",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-010",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-070-04"
+          ],
+          "enonce": "Vous faites une dizaine d'accouchements par année. Que prévoyez-vous pour maintenir vos compétences en réanimation néonatale ? Choisissez-en UNE.",
+          "choix": [
+            "Renouveler mon statut du PRN aux 2 ans",
+            "Renouveler mon statut du PRN aux 5 ans",
+            "Suivre le cours une seule fois en carrière",
+            "Lire le manuel, sans cours pratique",
+            "Garder la 8e édition jusqu'en 2029"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP, le statut de dispensateur du PRN est valide 2 ans ; on le renouvelle en lisant le manuel, en réussissant l'examen en ligne et en participant à un cours. Tous les professionnels doivent être passés à la 9e édition d'ici janvier 2027.",
+          "pourquoi_pas": {
+            "1": "Le statut de dispensateur du PRN est valide 2 ans.",
+            "2": "Le statut est valide 2 ans ; il doit être renouvelé.",
+            "3": "Le renouvellement comprend aussi l'examen en ligne et un cours.",
+            "4": "Tous les professionnels doivent être passés à la 9e édition d'ici janvier 2027."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PRN-validite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-PRN-normes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-070-03",
+      "milieu": "bureau",
+      "vignette": "Chloé, 5 jours, vient à votre bureau avec ses parents pour sa première visite. Née à terme par voie vaginale, elle a obtenu son congé à 36 heures. L'oxymétrie de pouls et le dépistage sanguin ont été faits à l'hôpital, mais pas le dépistage auditif. Sa mère a cessé d'allaiter au jour 3, épuisée et inquiète de manquer de lait. Elle donne maintenant le biberon et dit se sentir coupable.",
+      "questions": [
+        {
+          "id": "Q-070-011",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-070-06"
+          ],
+          "enonce": "Que devez-vous évaluer à cette première visite après le congé ? Choisissez-en DEUX.",
+          "choix": [
+            "La perte de poids et l'ictère",
+            "Une malformation non vue à l'hôpital",
+            "Le premier sourire social",
+            "La préférence d'une main",
+            "Le bilan lipidique des parents",
+            "La qualité du babillage"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2018, réaffirmé en 2026), la première visite après le congé comprend l'évaluation de la perte de poids, de l'ictère, de l'hydratation, de l'état général et de l'alimentation, et la recherche de toute malformation congénitale non vue à l'examen initial à l'hôpital. Le professionnel observe aussi l'interaction parent-enfant et demande comment la famille s'adapte.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne fait pas partie de ce que la SCP demande d'évaluer à la première visite après le congé.",
+            "3": "Cet élément ne fait pas partie de ce que la SCP demande d'évaluer à la première visite après le congé.",
+            "4": "Cet élément ne fait pas partie de ce que la SCP demande d'évaluer à la première visite après le congé.",
+            "5": "Cet élément ne fait pas partie de ce que la SCP demande d'évaluer à la première visite après le congé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CNN-premiere-visite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-012",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-070-06"
+          ],
+          "enonce": "Que faites-vous au sujet de son dépistage auditif ? Choisissez-en UNE.",
+          "choix": [
+            "Vérifier qu'il est planifié, sinon l'organiser",
+            "L'attendre à la visite de 18 mois",
+            "Le faire seulement si un parent s'inquiète",
+            "L'observer au cabinet à la place",
+            "Le réserver aux bébés prématurés"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2018, réaffirmé en 2026), au congé, les dépistages auditif et néonatal doivent être planifiés s'ils n'ont pas été faits à l'hôpital. Les programmes de dépistage néonatal, dont celui des troubles auditifs, permettent un repérage, un suivi et une intervention rapides et devraient être offerts à tous les nourrissons.",
+          "pourquoi_pas": {
+            "1": "Le dépistage doit être planifié dès le congé s'il n'a pas été fait à l'hôpital.",
+            "2": "Le dépistage doit être offert à tous les nourrissons, sans attendre l'inquiétude des parents.",
+            "3": "Le dépistage auditif doit être offert à tous les nourrissons ; une observation au cabinet ne le remplace pas.",
+            "4": "Le dépistage doit être offert à tous les nourrissons."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CNN-oxymetrie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CNN-depistage",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-013",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-070-01"
+          ],
+          "enonce": "À l'examen, quelles anomalies discrètes recherchez-vous systématiquement ? Choisissez-en DEUX.",
+          "choix": [
+            "Une fossette sacrée",
+            "Une anomalie des oreilles",
+            "Un érythème toxique",
+            "Des grains de milium",
+            "Une desquamation des mains",
+            "Des ongles un peu longs"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "L'examen du nouveau-né proposé par la SCP comprend notamment les oreilles, la recherche d'une fossette sacrée, le reflet rouge, les pouls fémoraux et les hanches (manœuvres d'Ortolani et de Barlow). Comme certains problèmes ne sont pas apparents tôt, la SCP juge prudent de réexaminer le bébé examiné dans ses 6 premières heures.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne figure pas parmi les points de l'examen du nouveau-né énumérés par la SCP.",
+            "3": "Cet élément ne figure pas parmi les points de l'examen du nouveau-né énumérés par la SCP.",
+            "4": "Cet élément ne figure pas parmi les points de l'examen du nouveau-né énumérés par la SCP.",
+            "5": "Cet élément ne figure pas parmi les points de l'examen du nouveau-né énumérés par la SCP."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CNN-annexe",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CNN-examen",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-070-05"
+          ],
+          "enonce": "Sa mère vous demande quoi lui donner. Que lui recommandez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une préparation commerciale de lait de vache",
+            "Une boisson végétale enrichie en calcium",
+            "Une préparation à base de soya du commerce",
+            "Du lait de chèvre entier, dilué à moitié",
+            "Une préparation maison au lait évaporé"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Soins de nos enfants), si l'allaitement n'est pas possible, on donne une préparation commerciale pour nourrissons enrichie de fer jusqu'à 12 mois, à base de lait de vache. Les préparations maison au lait en conserve, évaporé ou entier (vache ou chèvre) et les boissons végétales, même enrichies, ne conviennent pas. L'élément clé du CMFC demande de soutenir sa décision sans porter de jugement.",
+          "pourquoi_pas": {
+            "1": "Les boissons végétales, même enrichies, sont incomplètes pour le nourrisson.",
+            "2": "La préparation au soya est réservée à la galactosémie ou à l'impossibilité de consommer des produits laitiers pour des raisons culturelles ou religieuses.",
+            "3": "Les préparations maison au lait entier de vache ou de chèvre ne sont pas recommandées.",
+            "4": "Les préparations maison au lait évaporé ne sont pas recommandées comme substitut du lait maternel."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-ALL-preparation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-ALL-preparation-commerciale",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-015",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-070-05"
+          ],
+          "enonce": "Quels conseils donnez-vous sur l'alimentation au biberon ? Choisissez-en DEUX.",
+          "choix": [
+            "La tenir pendant le boire, sans caler le biberon",
+            "Éviter le jus et les boissons sucrées",
+            "Caler le biberon pour qu'elle boive seule",
+            "Offrir de l'eau sucrée entre les boires",
+            "Ajouter de la vitamine D en gouttes",
+            "La coucher avec son biberon"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (Soins de nos enfants), on ne cale jamais le biberon : cela expose au risque d'étouffement et à la carie précoce. Trop de jus peut causer des caries ; le guide Rourke conseille d'éviter le jus et les boissons riches en sucre et de ne pas donner de biberon au lit. La vitamine D est déjà ajoutée aux préparations : la plupart des bébés à terme qui en reçoivent n'ont pas besoin de supplément.",
+          "pourquoi_pas": {
+            "2": "Caler le biberon expose au risque d'étouffement et à la carie précoce.",
+            "3": "Le guide Rourke conseille d'éviter les boissons riches en sucre.",
+            "4": "La vitamine D est déjà ajoutée aux préparations ; la plupart des bébés à terme qui en reçoivent n'ont pas besoin de supplément.",
+            "5": "Le guide Rourke conseille de ne pas donner de biberon au lit."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-SEV-caries",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ROURKE-nutrition",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-ALL-preparation-commerciale",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-070-04",
+      "milieu": "domicile",
+      "vignette": "Vous faites une visite postnatale à domicile chez Zacharie, 6 jours, né à terme après une grossesse sans particularité. Ses parents le trouvent « pas comme d'habitude » depuis ce matin : il est moins éveillé et ne finit pas ses boires. Sa température axillaire est de 36,4 °C, son pouls de 182/min et sa fréquence respiratoire de 74/min, avec un léger geignement. Sa peau est marbrée et le temps de recoloration est de 4 secondes. Vous remarquez aussi quelques grains de milium sur le nez et un érythème toxique sur le tronc.",
+      "questions": [
+        {
+          "id": "Q-070-016",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-070-02b"
+          ],
+          "enonce": "Ses parents vous font remarquer qu'il n'a pas de fièvre. Que leur répondez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "L'absence de fièvre n'écarte pas un sepsis",
+            "Sans fièvre, un sepsis est peu probable",
+            "Sa température exclut une infection grave",
+            "Il faut d'abord une fièvre pour consulter",
+            "La fièvre est le premier signe à surveiller"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP, l'absence de fièvre chez un nourrisson de moins de 60 jours n'élimine pas la possibilité d'un sepsis. Chez le nouveau-né, les premiers signes peuvent être discrets : détresse respiratoire, instabilité thermique, tachycardie, convulsions, hypotonie, léthargie, mauvaise perfusion périphérique, hypotension et acidose.",
+          "pourquoi_pas": {
+            "1": "L'absence de fièvre n'élimine pas un sepsis chez le nourrisson de moins de 60 jours, dont les signes peuvent être discrets.",
+            "2": "L'absence de fièvre n'élimine pas un sepsis chez le nourrisson de moins de 60 jours, dont les signes peuvent être discrets.",
+            "3": "L'absence de fièvre n'élimine pas un sepsis chez le nourrisson de moins de 60 jours, dont les signes peuvent être discrets.",
+            "4": "L'absence de fièvre n'élimine pas un sepsis chez le nourrisson de moins de 60 jours, dont les signes peuvent être discrets."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SEP-nourrisson",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SNN-signes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-017",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-070-02b"
+          ],
+          "enonce": "Quels signes, chez lui, peuvent traduire un sepsis ? Choisissez-en DEUX.",
+          "choix": [
+            "La polypnée avec geignement",
+            "La peau marbrée, recoloration lente",
+            "Les grains de milium sur le nez",
+            "L'érythème toxique du tronc",
+            "Des selles jaunes granuleuses",
+            "Un hoquet après les boires"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2017), les premiers signes de sepsis du nouveau-né peuvent être discrets : détresse respiratoire, instabilité thermique, tachycardie, convulsions, hypotonie, léthargie, mauvaise perfusion périphérique, hypotension et acidose. Zacharie a une polypnée avec geignement, une tachycardie, une léthargie et une mauvaise perfusion.",
+          "pourquoi_pas": {
+            "2": "Cette trouvaille ne figure pas parmi les signes de sepsis du nouveau-né décrits par la SCP.",
+            "3": "Cette trouvaille ne figure pas parmi les signes de sepsis du nouveau-né décrits par la SCP.",
+            "4": "Cette trouvaille ne figure pas parmi les signes de sepsis du nouveau-né décrits par la SCP.",
+            "5": "Cette trouvaille ne figure pas parmi les signes de sepsis du nouveau-né décrits par la SCP."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SNN-signes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-018",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-070-02c"
+          ],
+          "enonce": "Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Transfert urgent : bilan de sepsis et antibiotiques IV",
+            "Le revoir demain au cabinet, après une nuit de boires",
+            "Formule sanguine et CRP en externe demain matin",
+            "Amoxicilline orale et nouvelle visite dans 48 heures",
+            "Observation 6 heures à domicile avant de décider"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2017), le nouveau-né qui présente des signes cliniques de sepsis doit être investigué rapidement (formule sanguine, hémoculture et ponction lombaire, plus une radiographie pulmonaire s'il a des signes respiratoires) et recevoir des antibiotiques intraveineux empiriques. L'ampicilline et un aminoside couvrent les germes les plus fréquents du sepsis précoce.",
+          "pourquoi_pas": {
+            "1": "Les signes de sepsis exigent un bilan et des antibiotiques intraveineux rapides ; on n'attend pas au lendemain.",
+            "2": "Une CRP isolée ou les indices leucocytaires ne servent pas à exclure un sepsis ; il faut un bilan complet et des antibiotiques IV.",
+            "3": "Le nouveau-né qui a des signes de sepsis reçoit des antibiotiques intraveineux après un bilan complet.",
+            "4": "L'observation de 6 heures vaut pour le nouveau-né qui a seulement des signes respiratoires précoces, sans facteur de risque ; Zacharie a d'autres signes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SNN-recommandation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SNN-respiratoire",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-SNN-globules",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-070-019",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-070-02c"
+          ],
+          "enonce": "Sa mère précise que son dépistage du SGB était négatif. Qu'est-ce que cela change ? Choisissez-en UNE.",
+          "choix": [
+            "Rien : il a des signes de sepsis",
+            "Le sepsis devient très peu probable",
+            "On peut observer avant d'investiguer",
+            "Seule une infection virale reste possible",
+            "Une formule sanguine suffit maintenant"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2017), une culture maternelle négative pour le SGB ou des antibiotiques reçus pendant le travail ne doivent pas modifier la prise en charge d'un nouveau-né symptomatique. On pose un diagnostic provisoire de sepsis et on traite.",
+          "pourquoi_pas": {
+            "1": "Un dépistage maternel négatif ne change pas la prise en charge d'un nouveau-né qui a des signes de sepsis.",
+            "2": "Un dépistage maternel négatif ne change pas la prise en charge d'un nouveau-né qui a des signes de sepsis.",
+            "3": "Un dépistage maternel négatif ne change pas la prise en charge d'un nouveau-né qui a des signes de sepsis.",
+            "4": "Un dépistage maternel négatif ne change pas la prise en charge d'un nouveau-né qui a des signes de sepsis."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SNN-negatif",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

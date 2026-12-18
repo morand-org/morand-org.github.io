@@ -1,0 +1,921 @@
+{
+  "sujet": {
+    "rang": 70,
+    "titre": "Nouveau-né"
+  },
+  "note": "Questions éclair tirées des extraits vérifiés de la Société canadienne de pédiatrie (sepsis précoce, 2017 ; congé du nouveau-né, réaffirmé en 2026 ; Programme de réanimation néonatale, 9e édition ; fiches Soins de nos enfants) et du guide Rourke (2024).",
+  "questions": [
+    {
+      "id": "E-070-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-070-02a"
+      ],
+      "enonce": "Quelle durée de rupture des membranes est un facteur de risque de sepsis précoce du nouveau-né ?",
+      "choix": [
+        "18 heures ou plus",
+        "6 heures ou plus",
+        "12 heures ou plus",
+        "48 heures ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, une rupture des membranes de 18 heures ou plus fait partie des facteurs de risque de sepsis bactérien précoce du nouveau-né à terme.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-070-02a"
+      ],
+      "enonce": "Quelle température maternelle pendant le travail est un facteur de risque de sepsis précoce du nouveau-né ?",
+      "choix": [
+        "38 °C ou plus",
+        "37,5 °C ou plus",
+        "39 °C ou plus",
+        "40 °C ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, une fièvre maternelle de 38 °C ou plus fait partie des facteurs de risque de sepsis bactérien précoce.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-070-02a"
+      ],
+      "enonce": "Quel antécédent obstétrical augmente le risque de sepsis précoce chez le nouveau-né ?",
+      "choix": [
+        "Un enfant précédent infecté au SGB",
+        "Une césarienne antérieure",
+        "Un diabète de grossesse antérieur",
+        "Une grossesse gémellaire antérieure"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les facteurs de risque retenus par la SCP sont la colonisation ou la bactériurie à SGB pendant la grossesse, un enfant précédent atteint d'une infection invasive à SGB, une rupture des membranes de 18 heures ou plus et une fièvre maternelle.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-070-02a"
+      ],
+      "enonce": "Combien de temps avant la naissance faut-il donner l'antibioprophylaxie contre le SGB pour qu'elle soit adéquate ?",
+      "choix": [
+        "Au moins 4 heures",
+        "Au moins 1 heure",
+        "Au moins 2 heures",
+        "Au moins 12 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'antibioprophylaxie adéquate est au moins une dose de pénicilline G, d'ampicilline ou de céfazoline intraveineuse donnée au moins 4 heures avant la naissance.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-PAI",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-070-02b"
+      ],
+      "enonce": "Quel signe peut être un premier signe discret de sepsis chez le nouveau-né ?",
+      "choix": [
+        "Une instabilité thermique",
+        "Des grains de milium",
+        "Un érythème toxique",
+        "Un hoquet après les boires"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, les premiers signes peuvent être discrets : détresse respiratoire, instabilité thermique, tachycardie, convulsions, hypotonie, léthargie, mauvaise perfusion, hypotension et acidose.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-070-02b"
+      ],
+      "enonce": "Chez le nourrisson de moins de 60 jours, que signifie l'absence de fièvre pour le diagnostic de sepsis ?",
+      "choix": [
+        "Elle ne l'élimine pas",
+        "Elle l'élimine",
+        "Elle le rend improbable",
+        "Elle oriente vers un virus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'absence de fièvre chez un nourrisson de moins de 60 jours n'élimine pas la possibilité d'un sepsis.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SEP-nourrisson",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-02b"
+      ],
+      "enonce": "Quelle surveillance pour le nouveau-né en bon état dont la mère colonisée par le SGB a reçu une prophylaxie inadéquate ?",
+      "choix": [
+        "Signes vitaux aux 3-4 heures",
+        "Formule sanguine à 4 heures",
+        "Antibiotiques d'emblée",
+        "Congé dès 12 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On l'observe de près à l'hôpital, avec des signes vitaux aux 3 à 4 heures, et on le réévalue avant le congé, possible après 24 heures ; la formule sanguine n'est pas indiquée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-PAI-inadequate",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-070-02c"
+      ],
+      "enonce": "Quel examen la SCP déconseille-t-elle d'utiliser seul pour dépister ou exclure un sepsis précoce ?",
+      "choix": [
+        "Une CRP isolée",
+        "Une hémoculture",
+        "Une ponction lombaire",
+        "Une radiographie pulmonaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, les indices leucocytaires ou une CRP isolée ne devraient pas servir de routine à dépister, diagnostiquer ou exclure le sepsis précoce.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-globules",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-02c"
+      ],
+      "enonce": "Quelle association d'antibiotiques couvre les germes les plus fréquents du sepsis précoce du nouveau-né ?",
+      "choix": [
+        "Ampicilline et aminoside",
+        "Céfazoline seule",
+        "Amoxicilline orale",
+        "Clindamycine et vancomycine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'ampicilline et un aminoside couvrent les germes les plus fréquents du sepsis précoce ; on les donne par voie intraveineuse après un bilan rapide.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-recommandation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-070-02c"
+      ],
+      "enonce": "Chez un nouveau-né qui a des signes de sepsis, que change un dépistage maternel du SGB négatif ?",
+      "choix": [
+        "Rien à la prise en charge",
+        "Il exclut le sepsis",
+        "Il permet d'observer",
+        "Il remplace l'hémoculture"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, une culture maternelle négative ou des antibiotiques reçus pendant le travail ne doivent pas modifier la prise en charge d'un nouveau-né symptomatique.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-SNN-negatif",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-03"
+      ],
+      "enonce": "Quelle pression d'insufflation initiale la SCP recommande-t-elle chez le bébé de 32 semaines ou plus ?",
+      "choix": [
+        "25 cm d'eau",
+        "20 cm d'eau",
+        "35 cm d'eau",
+        "40 cm d'eau"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP recommande une pression initiale de 25 cm d'eau à 32 semaines ou plus, et de 20 cm d'eau avant 32 semaines.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PRN-pression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-03"
+      ],
+      "enonce": "Quelle fréquence de ventilation en pression positive recommande la 9e édition du PRN ?",
+      "choix": [
+        "30 à 60 par minute",
+        "60 à 80 par minute",
+        "10 à 20 par minute",
+        "80 à 100 par minute"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La 9e édition du PRN recommande 30 à 60 insufflations par minute, et 30 par minute quand on les coordonne avec des compressions thoraciques.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PRN-ventilation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-03"
+      ],
+      "enonce": "Quel aide-mémoire la SCP recommande-t-elle d'appliquer dans l'ordre pour corriger la ventilation au masque ?",
+      "choix": [
+        "MR SOPA",
+        "ABCDE",
+        "SAMPLE",
+        "OPQRST"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP recommande de continuer d'appliquer les mesures correctives MR SOPA dans l'ordre de l'aide-mémoire.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PRN-MRSOPA-ordre",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-PRN-MRSOPA",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-03"
+      ],
+      "enonce": "Que fait-on du cordon d'un bébé qui a besoin de réanimation au-delà des premières étapes ?",
+      "choix": [
+        "Le clamper sans délai",
+        "Attendre une minute",
+        "Le traire d'abord",
+        "Le garder intact"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le clampage différé vaut pour le bébé qui n'a pas besoin de réanimation ; sinon, on clampe sans délai et on amène le bébé à la table de réanimation.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PRN-cordon",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-03"
+      ],
+      "enonce": "À partir de quel âge gestationnel le masque laryngé peut-il servir de stratégie de ventilation d'emblée ?",
+      "choix": [
+        "34 semaines",
+        "28 semaines",
+        "32 semaines",
+        "37 semaines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, dès 34 semaines, le masque laryngé peut servir de stratégie de ventilation ; il remplace aussi l'intubation quand la ventilation au masque est inefficace.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PRN-masque-larynge",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-03"
+      ],
+      "enonce": "Dans quel délai commencer l'hypothermie thérapeutique chez le nouveau-né qui répond aux critères ?",
+      "choix": [
+        "Dans les 6 heures",
+        "Dans les 24 heures",
+        "Dans les 72 heures",
+        "Dans les 12 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, l'hypothermie thérapeutique commence sans délai, dans les 6 heures suivant la naissance ; pendant la réanimation, on garde une température normale.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PRN-temperature",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-070-04"
+      ],
+      "enonce": "Pendant combien de temps le statut de dispensateur du Programme de réanimation néonatale reste-t-il valide ?",
+      "choix": [
+        "2 ans",
+        "1 an",
+        "5 ans",
+        "10 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, le statut est valide 2 ans ; on le renouvelle par la lecture du manuel, l'examen en ligne et un cours.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PRN-validite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-070-04"
+      ],
+      "enonce": "D'ici quand les professionnels doivent-ils être passés à la 9e édition du Programme de réanimation néonatale ?",
+      "choix": [
+        "Janvier 2027",
+        "Janvier 2026",
+        "Janvier 2028",
+        "Janvier 2030"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP demande que tous les professionnels et organismes soient passés à la 9e édition du PRN d'ici janvier 2027.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-PRN-normes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-070-01"
+      ],
+      "enonce": "Quel élément fait partie de l'examen du nouveau-né proposé par la SCP ?",
+      "choix": [
+        "La recherche d'une fossette sacrée",
+        "La recherche de caries",
+        "Un test de vision des couleurs",
+        "Un examen du langage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'examen proposé par la SCP comprend notamment les oreilles, la fossette sacrée, le reflet rouge, les pouls fémoraux et les hanches.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CNN-annexe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-070-06"
+      ],
+      "enonce": "Quelles manœuvres servent à examiner les hanches du nouveau-né ?",
+      "choix": [
+        "Ortolani et Barlow",
+        "Lachman et McMurray",
+        "Phalen et Tinel",
+        "Lasègue et Patrick"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP et le guide Rourke prévoient l'examen des hanches par les manœuvres d'Ortolani et de Barlow, puis la recherche d'une diminution de l'abduction aux visites suivantes.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CNN-annexe",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ROURKE-examen",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-070-06"
+      ],
+      "enonce": "Quel dépistage la SCP recommande-t-elle avant le congé pour repérer une cardiopathie congénitale critique ?",
+      "choix": [
+        "L'oxymétrie de pouls",
+        "L'échocardiographie",
+        "L'ECG de routine",
+        "La radiographie thoracique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, le dépistage des cardiopathies congénitales critiques par oxymétrie de pouls est maintenant recommandé avant le congé chez le nouveau-né à terme.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CNN-oxymetrie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-070-06"
+      ],
+      "enonce": "Que doit évaluer la première visite d'un nouveau-né après son congé, selon la SCP ?",
+      "choix": [
+        "Perte de poids et ictère",
+        "Vision des couleurs",
+        "Bilan lipidique",
+        "Langage expressif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La première visite comprend la perte de poids, l'ictère, l'hydratation, l'état général, l'alimentation et toute malformation non vue à l'hôpital.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CNN-premiere-visite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-023",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-070-07b"
+      ],
+      "enonce": "Quand prévoir la visite de suivi d'un nouveau-né après son congé de l'hôpital ?",
+      "choix": [
+        "De 24 à 72 heures après",
+        "À 2 semaines de vie",
+        "À 1 mois de vie",
+        "Au besoin seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, le plan de congé comprend les coordonnées d'un professionnel de première ligne et une visite prévue 24 à 72 heures après le congé.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CNN-plan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-070-07a"
+      ],
+      "enonce": "Quel thème d'enseignement fait partie de la préparation au congé du nouveau-né, selon la SCP ?",
+      "choix": [
+        "Le sommeil sécuritaire",
+        "L'introduction des solides",
+        "L'apprentissage de la propreté",
+        "Le choix d'une garderie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'enseignement avant le congé couvre la sécurité du bébé (siège d'auto, sommeil sécuritaire, prévention du syndrome de mort subite), un environnement sans fumée et les signes de maladie.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CNN-securite",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-CNN-enseignement",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-07b"
+      ],
+      "enonce": "Que faire avant le congé quand la perte de poids du nouveau-né approche 10 % de son poids de naissance ?",
+      "choix": [
+        "Évaluer l'alimentation",
+        "Donner le congé",
+        "Peser dans un mois",
+        "Ajouter de l'eau"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, quand la perte de poids approche ou dépasse 10 % du poids de naissance, il faut évaluer l'alimentation avant le congé.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-CNN-poids",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-026",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-05"
+      ],
+      "enonce": "Quelle préparation recommander à la mère qui choisit de nourrir son nouveau-né au biberon ?",
+      "choix": [
+        "Commerciale, au lait de vache",
+        "Maison, au lait évaporé",
+        "Boisson végétale enrichie",
+        "Lait de chèvre dilué"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, si l'allaitement n'est pas possible, on donne une préparation commerciale enrichie de fer, à base de lait de vache ; on soutient la décision sans jugement.",
+      "sources": [
+        {
+          "extrait": "SRC-CFK-ALL-preparation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CFK-ALL-preparation-commerciale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-027",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-070-05"
+      ],
+      "enonce": "Pourquoi éviter de caler le biberon d'un nourrisson ?",
+      "choix": [
+        "Étouffement et caries",
+        "Risque de reflux",
+        "Perte d'appétit",
+        "Retard de langage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, caler le biberon expose le bébé au risque d'étouffement et à la carie précoce.",
+      "sources": [
+        {
+          "extrait": "SRC-CFK-SEV-caries",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-070-028",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-070-05"
+      ],
+      "enonce": "Dans quelle situation une préparation au soya convient-elle à un nourrisson, selon la SCP ?",
+      "choix": [
+        "Galactosémie",
+        "Coliques",
+        "Prévention des allergies",
+        "Reflux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La préparation au soya est réservée à la galactosémie ou à l'impossibilité de consommer des produits laitiers pour des raisons culturelles ou religieuses.",
+      "sources": [
+        {
+          "extrait": "SRC-CFK-ALL-preparation-commerciale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
