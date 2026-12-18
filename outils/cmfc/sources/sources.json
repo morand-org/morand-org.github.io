@@ -4267,7 +4267,8 @@
             "This is problematic considering the potential for adverse effects (eg, falls, fractures, cognitive problems), especially in older persons."
           ],
           "objectifs": [
-            "KE-077-01"
+            "KE-077-01",
+            "KE-073-05"
           ]
         },
         {
@@ -4435,7 +4436,8 @@
             "Large scale studies consistently show that the risk of motor vehicle accidents, falls and hip fractures leading to hospitalization and death can more than double in older adults taking benzodiazepines and other sedative-hypnotics."
           ],
           "objectifs": [
-            "KE-077-01"
+            "KE-077-01",
+            "KE-073-05"
           ]
         },
         {
@@ -6016,7 +6018,9 @@
             "Individuals who smoke should be engaged in shared decision-making about options to support quitting."
           ],
           "objectifs": [
-            "KE-064-04"
+            "KE-064-04",
+            "KE-013-02a",
+            "KE-013-03"
           ]
         },
         {
@@ -6027,7 +6031,78 @@
             "We suggest against using e-cigarettes for smoking cessation except in certain circumstances (conditional recommendation, low certainty of effect estimate)."
           ],
           "objectifs": [
-            "KE-064-04"
+            "KE-064-04",
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-TABAC-connaitre",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "As part of good clinical care, providers are expected to be knowledgeable about their patients’ smoking status."
+          ],
+          "objectifs": [
+            "KE-013-01"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-TABAC-interventions",
+          "lieu": "Interventions recommandées",
+          "citation": [
+            "We recommend several behavioural, pharmacotherapy, and combined intervention options (strong recommendation):",
+            "Advice or education from a healthcare provider",
+            "Individual or group counselling from a trained tobacco cessation counsellor",
+            "Mobile phone text message-based interventions",
+            "Self-help materials",
+            "Combined pharmacotherapy and behavioural approaches (low certainty of effect estimates)"
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-TABAC-contre",
+          "lieu": "Interventions déconseillées",
+          "citation": [
+            "We recommend against several alternative interventions (strong recommendation, very low to low certainty of effect estimates across interventions):",
+            "Acupuncture",
+            "Hypnotherapy",
+            "Laser therapy",
+            "St. John’s wort"
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-TABAC-vapoteuse",
+          "lieu": "Cigarette électronique",
+          "citation": [
+            "For people who have unsuccessfully attempted other interventions, are otherwise unwilling to try other interventions, or express a strong preference, practitioners may engage in shared decision-making regarding the possible use of e-cigarettes with or without nicotine.",
+            "and that ongoing use of e-cigarettes with nicotine does not address their addiction to nicotine since it would continue to be consumed."
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-TABAC-portee",
+          "lieu": "Portée",
+          "citation": [
+            "Recommendations do not apply to traditional or ceremonial tobacco use by Indigenous groups or to pregnant or breast/chest-feeding people."
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-TABAC-pause",
+          "lieu": "Note sur la publication",
+          "citation": [
+            "When the temporary pause of the work of the Task Force was announced in March 2025, some guidelines, such as the Recommendations on interventions for tobacco smoking cessation in adults in Canada, had already undergone stakeholder review and were submitted for publication."
+          ],
+          "objectifs": [
+            "KE-038-04"
           ]
         }
       ]
@@ -8466,6 +8541,83 @@
             "KE-054-03c",
             "KE-004-02"
           ]
+        },
+        {
+          "id": "SRC-CHOISIR-MF-examen-annuel",
+          "lieu": "Recommandation 4",
+          "citation": [
+            "Don’t do annual physical exams on asymptomatic adults with no significant risk factors.",
+            "Preventive health visits, used by many family physicians, increase uptake of preventive health interventions like PAP test and colon cancer screening and may decrease patient worry."
+          ],
+          "objectifs": [
+            "KE-038-01",
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-MF-bilans",
+          "lieu": "Recommandation 12",
+          "citation": [
+            "Don’t do annual screening blood tests unless directly indicated by the risk profile of the patient.",
+            "The decision to perform screening tests, and the selection of which tests to perform, should be done with careful consideration of the patient’s age, sex and any possible risk factors."
+          ],
+          "objectifs": [
+            "KE-038-02",
+            "KE-038-03b"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-MF-radiographie-ECG",
+          "lieu": "Recommandation",
+          "citation": [
+            "Don’t order screening chest X-rays and ECGs for asymptomatic or low risk outpatients."
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-MF-densitometrie",
+          "lieu": "Recommandation 5",
+          "citation": [
+            "Don’t order Dual-Energy X-ray Absorptiometry (DEXA) screening for osteoporosis on low-risk patients. Use “risk-assessment first” screening before ordering DEXA."
+          ],
+          "objectifs": [
+            "KE-073-02",
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-MF-col",
+          "lieu": "Recommandation",
+          "citation": [
+            "Don’t screen for cervical cancer if under 25 years of age or over 69 years of age.",
+            "Don’t screen for cervical cancer in those who have had a hysterectomy for non-malignant disease."
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-MF-thyroide",
+          "lieu": "Recommandation",
+          "citation": [
+            "Don’t screen for thyroid dysfunction in asymptomatic nonpregnant adults."
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-MF-vitamine-D",
+          "lieu": "Recommandation",
+          "citation": [
+            "Don’t routinely measure Vitamin D in low-risk adults."
+          ],
+          "objectifs": [
+            "KE-038-02",
+            "KE-073-03"
+          ]
         }
       ]
     },
@@ -9833,7 +9985,8 @@
           ],
           "objectifs": [
             "KE-056-01",
-            "KE-056-03"
+            "KE-056-03",
+            "KE-083-07b"
           ]
         },
         {
@@ -9906,7 +10059,8 @@
           "objectifs": [
             "KE-004-04",
             "KE-056-01",
-            "KE-004-05"
+            "KE-004-05",
+            "KE-083-07b"
           ]
         },
         {
@@ -10055,6 +10209,32 @@
             "KE-056-01",
             "KE-056-02",
             "KE-004-05"
+          ]
+        },
+        {
+          "id": "SRC-INESSS-IU-homme-fievre",
+          "lieu": "Examen physique",
+          "citation": [
+            "Si présence de fièvre chez un homme (ou personne de sexe masculin attribué à la naissance)",
+            "Examen testiculaire ou prostatique pour exclure une autre condition de santé (p. ex. prostatite, orchi-épididymite)",
+            "Douleur importante à la palpation de la prostate"
+          ],
+          "objectifs": [
+            "KE-083-07a",
+            "KE-083-07b"
+          ]
+        },
+        {
+          "id": "SRC-INESSS-IU-homme-differentiel",
+          "lieu": "Diagnostics différentiels chez l'homme",
+          "citation": [
+            "• orchi-épididymite • prostatite • autres infections intra-abdominales (p. ex. appendicite, diverticulite)",
+            "• infections transmises sexuellement (p. ex. cervicite ou urétrite causées par Chlamydia trachomatis, Neisseria gonorrhoeae, Mycoplasma genitalium ou par Trichomonas vaginalis)",
+            "• rétention urinaire"
+          ],
+          "objectifs": [
+            "KE-083-07a",
+            "KE-083-07b"
           ]
         }
       ]
@@ -10982,6 +11162,1629 @@
           "objectifs": [
             "KE-054-05",
             "KE-054-07b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-TABAC-2024",
+      "titre": "Tobacco Use Disorder (TUD)",
+      "organisme": "Guidelines & Protocols Advisory Committee, Colombie-Britannique",
+      "reference": "BC Guidelines, en vigueur le 24 octobre 2024",
+      "annee": 2024,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "source_regionale": true,
+      "liens": {
+        "en": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/tobacco-use-disorder"
+      },
+      "statut": "actuel",
+      "statut_note": "Guide provincial retenu pour les détails pratiques (approche des 5 A, rechutes, posologie) ; la recommandation nationale est celle du GÉCSSP (2025).",
+      "portee": "Adultes de 19 ans et plus qui consomment du tabac ou vapotent, en première ligne. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-BC-TABAC-chronique",
+          "lieu": "Points clés",
+          "citation": [
+            "is a chronic and often relapsing condition.",
+            "Document smoking history by number of years spent smoking (now considered a better risk indicator than “pack years”)."
+          ],
+          "objectifs": [
+            "KE-013-01"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-depistage",
+          "lieu": "Dépistage et intervention brève",
+          "citation": [
+            "Ask regularly about smoking status and document tobacco use in the patient medical record, including number of cessation attempts.",
+            "Use the 5 A’s approach to discuss readiness to stop."
+          ],
+          "objectifs": [
+            "KE-013-01",
+            "KE-013-02b"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-rechute",
+          "lieu": "Dépistage et intervention brève",
+          "citation": [
+            "Acknowledge that relapse is common. If a patient has resumed tobacco use, offer education and review and adjust their smoking cessation plan.",
+            "Continue to provide brief interventions (BI), which are effective when routinely repeated."
+          ],
+          "objectifs": [
+            "KE-013-01",
+            "KE-013-02b"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-benefices",
+          "lieu": "Points clés",
+          "citation": [
+            "Smoking cessation is associated with a significant reduction in morbidity and mortality rates.",
+            "Individuals who smoke die on average 10 years prematurely"
+          ],
+          "objectifs": [
+            "KE-013-02a"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-pharmaco",
+          "lieu": "Pharmacothérapie",
+          "citation": [
+            "Pharmacological approaches are most effective when used in combination with supportive counselling.",
+            "The most effective interventions are varenicline and combination NRT followed by monotherapy NRT and bupropion."
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-TRN",
+          "lieu": "Thérapie de remplacement de la nicotine",
+          "citation": [
+            "For those who smoke heavily, more than one patch can be used simultaneously. NRT is recommended for a minimum of eight weeks.",
+            "A nicotine patch in conjunction with a faster-acting NRT (e.g., gum, lozenge) improved six- to 12-month abstinence rates by 5%."
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-reduction",
+          "lieu": "Thérapie de remplacement de la nicotine",
+          "citation": [
+            "For patients who do not wish to completely quit smoking, NRT may help reduce the amount smoked."
+          ],
+          "objectifs": [
+            "KE-013-02a",
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-varenicline",
+          "lieu": "Varénicline",
+          "citation": [
+            "Varenicline should be started at least one week prior to the patient’s quit date and continued for 12 consecutive weeks."
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-bupropion",
+          "lieu": "Bupropion",
+          "citation": [
+            "Bupropion is less effective than varenicline or combined NRT.",
+            "If used, bupropion should be started at least one week prior to the patient’s quit date and continued for at least seven weeks."
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-sante-mentale",
+          "lieu": "Populations particulières",
+          "citation": [
+            "The NRT patch, varenicline, and bupropion are effective and well tolerated in adults with psychotic, anxiety, and mood disorders."
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-grossesse",
+          "lieu": "Populations particulières",
+          "citation": [
+            "While behavioral interventions are the first line treatment option in this population, a risk benefit assessment may indicate a need for pharmacotherapy, of which NRT is the recommended option."
+          ],
+          "objectifs": [
+            "KE-013-03"
+          ]
+        },
+        {
+          "id": "SRC-BC-TABAC-vapotage",
+          "lieu": "Vapotage",
+          "citation": [
+            "For patients who are both vaping and smoking, it is recommended to quit both concurrently. If unable, it is suggested that they switch to vaping only.",
+            "All patients, including children and youth, should be asked if they vape, and advised to quit."
+          ],
+          "objectifs": [
+            "KE-013-01",
+            "KE-013-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-GECSSP-COLORECTAL-2016",
+      "titre": "Colorectal Cancer (2016)",
+      "titre_fr": "Cancer colorectal (2016)",
+      "organisme": "Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP)",
+      "reference": "Ligne directrice publiée en 2016",
+      "annee": 2016,
+      "rang": 1,
+      "type": "Recommandation canadienne officielle (GÉCSSP, GRADE)",
+      "liens": {
+        "en": "https://canadiantaskforce.ca/guidelines/published-guidelines/colorectal-cancer/"
+      },
+      "statut": "actuel",
+      "statut_note": "Ligne directrice toujours publiée sur le site du Groupe d'étude le 18 décembre 2026. Les travaux du Groupe d'étude ont été suspendus en mars 2025 et son mandat a pris fin le 31 mars 2026 : aucune mise à jour n'est attendue de lui.",
+      "portee": "Adultes de 50 ans et plus qui ne sont pas à risque élevé de cancer colorectal.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page de la ligne directrice sur le site du Groupe d'étude",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GECSSP-CCR-portee",
+          "lieu": "Résumé des recommandations",
+          "citation": [
+            "These recommendations apply to adults aged ≥50 years who are not at high risk for colorectal cancer (CRC).",
+            "They do not apply to those with previous CRC or polyps, inflammatory bowel disease, signs or symptoms of CRC, history of CRC in one or more first degree relatives"
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-CCR-recommandations",
+          "lieu": "Recommandations",
+          "citation": [
+            "We recommend screening adults aged 60 to 74 for CRC with FOBT (either gFOBT or FIT) every two years OR flexible sigmoidoscopy every 10 years.",
+            "We recommend screening adults aged 50 to 59 for CRC with FOBT (either gFOBT or FIT) every two years OR flexible sigmoidoscopy every 10 years.",
+            "We recommend not screening adults aged 75 years and over for CRC.",
+            "We recommend not using colonoscopy as a screening test for CRC."
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-GECSSP-POUMON-2016",
+      "titre": "Lung Cancer (2016)",
+      "titre_fr": "Cancer du poumon (2016)",
+      "organisme": "Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP)",
+      "reference": "Ligne directrice publiée en 2016",
+      "annee": 2016,
+      "rang": 1,
+      "type": "Recommandation canadienne officielle (GÉCSSP, GRADE)",
+      "liens": {
+        "en": "https://canadiantaskforce.ca/guidelines/published-guidelines/lung-cancer/"
+      },
+      "statut": "actuel",
+      "statut_note": "Ligne directrice toujours publiée sur le site du Groupe d'étude le 18 décembre 2026. Les travaux du Groupe d'étude ont été suspendus en mars 2025 et son mandat a pris fin le 31 mars 2026 : aucune mise à jour n'est attendue de lui.",
+      "portee": "Adultes de 18 ans et plus chez qui un cancer du poumon n'est pas soupçonné.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page de la ligne directrice sur le site du Groupe d'étude",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GECSSP-POUMON-TDM",
+          "lieu": "Recommandations",
+          "citation": [
+            "For adults aged 55-74 years with at least a 30 pack-year* smoking history who currently smoke or quit less than 15 years ago, we recommend annual screening with LDCT up to three consecutive times.",
+            "Screening should ONLY be carried out in health care settings with expertise in early diagnosis and treatment of lung cancer ."
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-POUMON-radiographie",
+          "lieu": "Recommandations",
+          "citation": [
+            "We recommend that chest x-ray not be used to screen for lung cancer, with or without sputum cytology."
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-GECSSP-AAA-2017",
+      "titre": "Abdominal Aortic Aneurysm (2017)",
+      "titre_fr": "Anévrisme de l'aorte abdominale (2017)",
+      "organisme": "Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP)",
+      "reference": "Ligne directrice publiée en 2017",
+      "annee": 2017,
+      "rang": 1,
+      "type": "Recommandation canadienne officielle (GÉCSSP, GRADE)",
+      "liens": {
+        "en": "https://canadiantaskforce.ca/guidelines/published-guidelines/abdominal-aortic-aneurysm/"
+      },
+      "statut": "actuel",
+      "statut_note": "Ligne directrice toujours publiée sur le site du Groupe d'étude le 18 décembre 2026. Les travaux du Groupe d'étude ont été suspendus en mars 2025 et son mandat a pris fin le 31 mars 2026 : aucune mise à jour n'est attendue de lui.",
+      "portee": "Adultes asymptomatiques ; dépistage échographique de l'anévrisme de l'aorte abdominale.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page de la ligne directrice sur le site du Groupe d'étude",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GECSSP-AAA-recommandations",
+          "lieu": "Recommandations",
+          "citation": [
+            "We recommend one-time screening with ultrasound for abdominal aortic aneurysm for men aged 65 to 80.",
+            "We recommend not screening men older than 80 years of age for abdominal aortic aneurysm."
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-AAA-fumeurs",
+          "lieu": "Résumé",
+          "citation": [
+            "Despite evidence showing increased risk of AAA among smokers, the Canadian Task Force on Preventive Health Care did not make a separate recommendation on screening this population because there is no evidence on outcomes of screening smokers for AAA."
+          ],
+          "objectifs": [
+            "KE-038-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-GECSSP-PROSTATE-2014",
+      "titre": "Prostate Cancer (2014)",
+      "titre_fr": "Cancer de la prostate (2014)",
+      "organisme": "Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP)",
+      "reference": "Ligne directrice publiée en 2014",
+      "annee": 2014,
+      "rang": 1,
+      "type": "Recommandation canadienne officielle (GÉCSSP, GRADE)",
+      "liens": {
+        "en": "https://canadiantaskforce.ca/guidelines/published-guidelines/prostate-cancer/"
+      },
+      "statut": "actuel",
+      "statut_note": "Ligne directrice toujours publiée sur le site du Groupe d'étude le 18 décembre 2026. Les travaux du Groupe d'étude ont été suspendus en mars 2025 et son mandat a pris fin le 31 mars 2026 : aucune mise à jour n'est attendue de lui.",
+      "portee": "Hommes chez qui un cancer de la prostate n'a pas été diagnostiqué, y compris ceux qui ont des symptômes du bas appareil urinaire ou une hypertrophie bénigne de la prostate.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page de la ligne directrice sur le site du Groupe d'étude",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GECSSP-PROSTATE-portee",
+          "lieu": "Résumé des recommandations",
+          "citation": [
+            "This clinical practice guideline applies to all men not previously diagnosed with prostate cancer.",
+            "This includes men with lower urinary tract symptoms (nocturia, urgency, frequency and poor stream) or with benign prostatic hyperplasia (BPH)."
+          ],
+          "objectifs": [
+            "KE-083-01",
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-PROSTATE-recommandations",
+          "lieu": "Recommandations",
+          "citation": [
+            "For men aged less than 55 years, we recommend not screening for prostate cancer with the prostate-specific antigen test.",
+            "(Strong recommendation; low quality evidence)",
+            "For men aged 55–69 years, we recommend not screening for prostate cancer with the prostate-specific antigen test.",
+            "(Weak recommendation; moderate quality evidence)",
+            "For men 70 years of age and older, we recommend not screening for prostate cancer with the prostate-specific antigen test."
+          ],
+          "objectifs": [
+            "KE-083-01",
+            "KE-038-02",
+            "KE-038-03a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-GECSSP-FRAGILITE-2023",
+      "titre": "Fragility Fractures (2023)",
+      "titre_fr": "Fractures de fragilité (2023)",
+      "organisme": "Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP)",
+      "reference": "Ligne directrice publiée en 2023",
+      "annee": 2023,
+      "rang": 1,
+      "type": "Recommandation canadienne officielle (GÉCSSP, GRADE)",
+      "liens": {
+        "en": "https://canadiantaskforce.ca/guidelines/published-guidelines/fragility-fractures/"
+      },
+      "statut": "actuel",
+      "statut_note": "Ligne directrice toujours publiée sur le site du Groupe d'étude le 18 décembre 2026. Les travaux du Groupe d'étude ont été suspendus en mars 2025 et son mandat a pris fin le 31 mars 2026 : aucune mise à jour n'est attendue de lui.",
+      "portee": "Personnes de 40 ans et plus vivant dans la communauté, sans traitement pharmacologique préventif des fractures.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page de la ligne directrice sur le site du Groupe d'étude",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GECSSP-FRAG-approche",
+          "lieu": "Introduction",
+          "citation": [
+            "In this guideline we recommend the “risk assessment-first” screening approach which involves using a fracture risk estimation tool (e.g., FRAX without BMD), followed by shared decision making with the patient and BMD if the patient is interested in preventive treatment to lower their risk."
+          ],
+          "objectifs": [
+            "KE-073-01",
+            "KE-073-02"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-FRAG-femmes",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "We recommend risk assessment-first screening to prevent fragility fractures in females aged ≥ 65 years as follows (conditional recommendation, low-certainty evidence):",
+            "Apply the Canadian clinical FRAX risk assessment tool (without BMD).",
+            "After this discussion, if preventive pharmacotherapy is considered, request BMD measurement using dual energy X-ray absorptiometry of the femoral neck. Then re-estimate fracture risk by adding the BMD T-score into FRAX."
+          ],
+          "objectifs": [
+            "KE-073-01",
+            "KE-073-02"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-FRAG-contre",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "We recommend against screening females aged 40-64 years and males ≥ 40 years to prevent fragility fractures (strong recommendation, very low-certainty evidence).",
+            "These recommendations apply to community-dwelling individuals not currently on pharmacotherapy to prevent fragility fractures."
+          ],
+          "objectifs": [
+            "KE-073-02",
+            "KE-073-06"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-FRAG-intervalle",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "It is unknown how often rescreening eligible females should occur, however, rescreening within 8 years does not appear useful."
+          ],
+          "objectifs": [
+            "KE-073-02"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-FRAG-secondaire",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "The recommendation against screening males and younger females emphasizes the importance of good clinical practice, where clinicians are alert to changes in physical health and risk factors. Clinicians should also be aware of the importance of secondary prevention and manage patients accordingly."
+          ],
+          "objectifs": [
+            "KE-073-06",
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-FRAG-mefaits",
+          "lieu": "Introduction",
+          "citation": [
+            "Harms of screening include overdiagnosis",
+            "and adverse effects (AEs) of treatment (e.g., reflux) (low to moderate certainty)."
+          ],
+          "objectifs": [
+            "KE-073-02",
+            "KE-038-03a"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-FRAG-autres",
+          "lieu": "Comparaison avec d'autres lignes directrices",
+          "citation": [
+            "The Task Force and other guidelines recommend screening females aged ≥ 65 years, however, the Task Force recommends risk assessment-first while other guidelines recommend BMD testing-first, followed by risk assessment.",
+            "Other guidelines have recommended screening males ≥65 years or those 50-64 with risk factors."
+          ],
+          "objectifs": [
+            "KE-073-02",
+            "KE-073-06",
+            "KE-038-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-GECSSP-SEIN-2024",
+      "titre": "Breast Cancer (Update) – Draft Recommendations (2024)",
+      "titre_fr": "Cancer du sein (mise à jour) : projet de recommandations (2024)",
+      "organisme": "Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP)",
+      "reference": "Ligne directrice publiée en 2024",
+      "annee": 2024,
+      "rang": 1,
+      "type": "Recommandation canadienne officielle (GÉCSSP, GRADE)",
+      "liens": {
+        "en": "https://canadiantaskforce.ca/guidelines/published-guidelines/breast-cancer-update-2024/"
+      },
+      "statut": "projet archivé",
+      "statut_note": "Projet de recommandations publié en mai 2024, soumis à la consultation jusqu'au 30 août 2024, puis archivé sans version finale ; le Groupe d'étude précise qu'il n'est ni approuvé ni appliqué par l'Agence de la santé publique du Canada. Cité seulement pour ce qui ne dépend pas d'une recommandation finale. Ligne directrice toujours publiée sur le site du Groupe d'étude le 18 décembre 2026. Les travaux du Groupe d'étude ont été suspendus en mars 2025 et son mandat a pris fin le 31 mars 2026 : aucune mise à jour n'est attendue de lui.",
+      "portee": "Femmes à risque moyen ou modérément accru de cancer du sein, sans symptômes.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page de la ligne directrice sur le site du Groupe d'étude",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GECSSP-SEIN-projet",
+          "lieu": "Avertissement",
+          "citation": [
+            "THESE ARE DRAFT RECOMMENDATIONS.",
+            "The Task Force’s draft guidelines are not formally endorsed or enforced by the Public Health Agency of Canada."
+          ],
+          "objectifs": [
+            "KE-038-04"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-SEIN-symptomes",
+          "lieu": "Avertissement",
+          "citation": [
+            "If you have symptoms like a breast lump, these recommendations do not apply to you."
+          ],
+          "objectifs": [
+            "KE-065-02a",
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-GECSSP-SEIN-information",
+          "lieu": "Projet de recommandations",
+          "citation": [
+            "Breast cancer screening is a personal choice.",
+            "should be provided information about the benefits and harms of screening to make a screening decision that aligns with their values and preferences.",
+            "This information should be accessible and shared in absolute numbers."
+          ],
+          "objectifs": [
+            "KE-065-01b",
+            "KE-038-03a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CHOISIR-ONCOLOGIE-2025",
+      "titre": "Oncology: Tests and Treatments to Question (Choosing Wisely Canada)",
+      "organisme": "Choisir avec soin (Canadian Association of Medical Oncologists, Canadian Association of Radiation Oncology et autres)",
+      "reference": "Liste de recommandations, dernière mise à jour en octobre 2025",
+      "annee": 2025,
+      "rang": 2,
+      "type": "Recommandations de Choisir avec soin",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/oncology/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page consultée le 18 décembre 2026 (dernière mise à jour indiquée : octobre 2025).",
+      "portee": "Soins en oncologie, y compris le suivi en première ligne.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CHOISIR-ONCO-recidive",
+          "lieu": "Recommandation 1",
+          "citation": [
+            "Don’t order tests to detect recurrent cancer in asymptomatic patients if there is not a realistic expectation that early detection of recurrence can improve survival or quality of life.",
+            "However, in many circumstances, earlier knowledge of recurrence does not improve outcome."
+          ],
+          "objectifs": [
+            "KE-065-03b",
+            "KE-083-05"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-ONCO-prostate",
+          "lieu": "Recommandation 7",
+          "citation": [
+            "Patients with localized prostate cancer have a number of reasonable management options. These include surgery, radiation, as well as conservative monitoring without therapy in appropriate patients.",
+            "Shared decision-making between the patient and the physician can lead to better alignment of patient goals with treatment and more efficient care delivery.",
+            "Discussion regarding active surveillance should include both the elements and timing of such surveillance, and emphasize the need for compliance."
+          ],
+          "objectifs": [
+            "KE-083-04a"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-ONCO-premiere-ligne",
+          "lieu": "Recommandation 9",
+          "citation": [
+            "Don’t deliver care (e.g., follow-up) in a high-cost setting (e.g., inpatient, cancer center) that could be delivered just as effectively in a lower-cost setting (e.g., primary care)."
+          ],
+          "objectifs": [
+            "KE-065-03b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-QC-SEIN-2024",
+      "titre": "Dépistage du cancer du sein (Programme québécois de dépistage du cancer du sein)",
+      "organisme": "Gouvernement du Québec (Québec.ca)",
+      "reference": "Pages d'information, dernières mises à jour du 1er février 2024 au 19 mai 2026",
+      "annee": 2024,
+      "rang": 4,
+      "type": "Information gouvernementale provinciale",
+      "source_regionale": true,
+      "liens": {
+        "fr": "https://www.quebec.ca/sante/conseils-et-prevention/depistage-et-offre-de-tests-de-porteur/depistage-du-cancer-du-sein"
+      },
+      "statut": "actuel",
+      "statut_note": "Retenu faute de recommandation canadienne finale : la mise à jour 2024 du GÉCSSP n'est restée qu'un projet. Les âges du dépistage varient selon les provinces ; les questions ne portent que sur ce qui fait consensus (femme de 50 à 74 ans, décision éclairée, mammographie seule).",
+      "portee": "Dépistage du cancer du sein chez les femmes sans symptômes, au Québec. Source provinciale de rang 4.",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-QC-SEIN-PQDCS",
+          "lieu": "Mammographie de dépistage",
+          "citation": [
+            "Cet examen est offert à toutes les femmes admissibles de 50 à 74 ans dans le cadre du Programme québécois de dépistage du cancer du sein (PQDCS) .",
+            "Toutes les femmes admissibles au PQDCS devraient s’informer sur les avantages, les inconvénients et les limites du dépistage par mammographie ."
+          ],
+          "objectifs": [
+            "KE-065-01b",
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-QC-SEIN-faux-negatif",
+          "lieu": "Résultats de la mammographie",
+          "citation": [
+            "Toutefois, même si vous participez au dépistage et que votre mammographie est normale, il est possible que vous ayez un cancer qui était invisible sur votre mammographie."
+          ],
+          "objectifs": [
+            "KE-065-01b",
+            "KE-038-03a"
+          ]
+        },
+        {
+          "id": "SRC-QC-SEIN-inconvenients",
+          "lieu": "Avantages, inconvénients et limites",
+          "citation": [
+            "Cependant, dans 95 % des cas, les résultats de ces examens sont normaux et ne révèlent pas de cancer.",
+            "Risque de surdiagnostic :",
+            "La mammographie ne détecte pas tous les cancers. Certains sont invisibles sur les images ou se développent entre deux mammographies."
+          ],
+          "objectifs": [
+            "KE-065-01b",
+            "KE-038-03a"
+          ]
+        },
+        {
+          "id": "SRC-QC-SEIN-autoexamen",
+          "lieu": "Autres examens de dépistage non recommandés",
+          "citation": [
+            "Comme les inconvénients de l’auto-examen des seins surpassent les bénéfices à le faire, celui-ci n’est plus recommandé aux femmes.",
+            "Cet examen n’est donc pas recommandé comme méthode de dépistage, mais il peut être utilisé comme complément à la mammographie."
+          ],
+          "objectifs": [
+            "KE-065-01b",
+            "KE-065-01c"
+          ]
+        },
+        {
+          "id": "SRC-QC-SEIN-changements",
+          "lieu": "Changements observés à vos seins",
+          "citation": [
+            "Vous devez consulter même si vous avez passé une mammographie de dépistage récemment et que le résultat était normal .",
+            "La peau d’un sein prend l’apparence d’une peau d’orange.",
+            "Une rétraction du mamelon apparaît (le mamelon semble être tiré vers l’intérieur du sein)."
+          ],
+          "objectifs": [
+            "KE-065-01c",
+            "KE-065-02a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-SEIN-DIAGNOSTIC-2013",
+      "titre": "Breast Disease and Cancer: Diagnosis",
+      "organisme": "Guidelines & Protocols Advisory Committee, Colombie-Britannique",
+      "reference": "BC Guidelines, en vigueur le 1er octobre 2013",
+      "annee": 2013,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "source_regionale": true,
+      "liens": {
+        "en": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/breast-cancer-and-disease-diagnosis"
+      },
+      "statut": "actuel",
+      "statut_note": "Guide de 2013, toujours publié sans mention d'archive sur le site de la Colombie-Britannique le 18 décembre 2026 ; retenu faute de ligne directrice canadienne nationale lisible sur l'investigation d'une masse au sein.",
+      "portee": "Investigation des plaintes et des symptômes mammaires chez les femmes de 19 ans et plus. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-BC-SEIN-imagerie",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "Women aged ≤ 30 years with breast complaints and/or symptoms (e.g., nipple discharge, mass) should have diagnostic ultrasound as the initial investigation.",
+            "Women aged ≥ 30 years with breast complaints and/or symptoms should have diagnostic mammogram and ultrasound as the initial investigations."
+          ],
+          "objectifs": [
+            "KE-065-02c",
+            "KE-065-02a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-grossesse",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "Pregnant and lactating women with lumps or breast complaints and/or symptoms should be investigated promptly. A diagnostic ultrasound is recommended as the initial investigation."
+          ],
+          "objectifs": [
+            "KE-065-02c",
+            "KE-065-02a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-biopsie",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "Core biopsy is the standard of care to establish a histological diagnosis."
+          ],
+          "objectifs": [
+            "KE-065-02c"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-symptomatique",
+          "lieu": "Diagnostic",
+          "citation": [
+            "Women with any breast symptoms should be investigated as described below with diagnostic imaging, and not at screening centres."
+          ],
+          "objectifs": [
+            "KE-065-02c",
+            "KE-065-02a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-famille",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "In order to ascertain the presence of a familial or inherited genetic risk, take a full family history and refer appropriate patients to the Hereditary Cancer Program (HCP) at BCCA."
+          ],
+          "objectifs": [
+            "KE-065-01a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-facteurs",
+          "lieu": "Facteurs de risque du cancer du sein",
+          "citation": [
+            "early menarche (before 12 years old)",
+            "late menopause (after 55 years old)",
+            "nulliparity or late age at first birth",
+            "use of hormone replacement therapy long-term",
+            "personal history of breast cancer, lobular carcinoma in situ (LCIS) or atypical ductal hyperplasia (ADH)",
+            "family history of breast cancer and/or ovarian cancer, particularly in a patient's close relatives* on the same side of the family"
+          ],
+          "objectifs": [
+            "KE-065-01a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-limites",
+          "lieu": "Dépistage",
+          "citation": [
+            "About 25-30% of breast cancers will not be detected in screening mammograms in women aged 40 to 49, and about 10% of breast cancers will not show up on a mammogram in women aged > 49 years.",
+            "A woman who has an annual mammogram between the ages of 40 - 49 has a 30% chance of receiving at least one false-positive during this time period."
+          ],
+          "objectifs": [
+            "KE-065-01b",
+            "KE-038-03a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-kyste",
+          "lieu": "Diagnostic différentiel, kystes",
+          "citation": [
+            "If a cyst is suspect, ultrasound is helpful in confirming diagnosis. If aspirated, send BLOODY fluid for cytology."
+          ],
+          "objectifs": [
+            "KE-065-02c"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-fibroadenome",
+          "lieu": "Diagnostic différentiel, fibroadénome",
+          "citation": [
+            "Benign solid tumor that arises in the late teens and early reproductive years; rarely seen as a new mass in women aged > 40 years.",
+            "Confirm diagnosis with ultrasound guided core biopsy."
+          ],
+          "objectifs": [
+            "KE-065-02a",
+            "KE-065-02c"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-masse-dominante",
+          "lieu": "Diagnostic différentiel, changements fibrokystiques",
+          "citation": [
+            "If there is a dominant mass, diagnostic imaging and potentially a core biopsy may be required to rule out a malignancy."
+          ],
+          "objectifs": [
+            "KE-065-02a",
+            "KE-065-02c"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-ecoulement",
+          "lieu": "Diagnostic différentiel, écoulement mammelonnaire",
+          "citation": [
+            "Bloody nipple discharge is pathologic, most commonly with a solitary intraductal papilloma but DCIS and invasive carcinoma are in the differential."
+          ],
+          "objectifs": [
+            "KE-065-02a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-paget",
+          "lieu": "Diagnostic différentiel, maladie de Paget",
+          "citation": [
+            "Associated with a form of breast cancer and must be differentiated from eczema and dermatitis.",
+            "Does not respond to steroid treatment."
+          ],
+          "objectifs": [
+            "KE-065-02a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SEIN-mastite",
+          "lieu": "Diagnostic différentiel, infections",
+          "citation": [
+            "If erythema and edema persist, inflammatory breast cancer must be ruled out."
+          ],
+          "objectifs": [
+            "KE-065-02a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-SEIN-SUIVI-2013",
+      "titre": "Breast Cancer: Management and Follow-Up",
+      "organisme": "Guidelines & Protocols Advisory Committee, Colombie-Britannique",
+      "reference": "BC Guidelines, en vigueur le 1er octobre 2013",
+      "annee": 2013,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "source_regionale": true,
+      "liens": {
+        "pdf": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/brcancer.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Guide de 2013, toujours publié sans mention d'archive sur le site de la Colombie-Britannique le 18 décembre 2026 ; retenu faute de ligne directrice canadienne nationale lisible sur le suivi en première ligne après un cancer du sein.",
+      "portee": "Suivi, en première ligne, des femmes de 19 ans et plus traitées pour un cancer du sein. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "PDF complet",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-BC-SUIVI-role",
+          "lieu": "Suivi",
+          "citation": [
+            "Follow-up care includes:",
+            "1) surveillance for breast cancer recurrence or new cancer;",
+            "2) monitoring and treating complications and/or side effects from treatment; and",
+            "3) providing patient support."
+          ],
+          "objectifs": [
+            "KE-065-03a",
+            "KE-065-03b",
+            "KE-065-03c"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-recidive",
+          "lieu": "Surveillance",
+          "citation": [
+            "Patients are now at-risk for breast cancer recurrences locally or metastatic (most commonly in the lungs, liver or bones).",
+            "Patients are also at an increased risk of developing colon, endometrium and ovarian cancer."
+          ],
+          "objectifs": [
+            "KE-065-03b"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-mammographie",
+          "lieu": "Surveillance, traitement conservateur",
+          "citation": [
+            "Physical examination: Follow-up at least every 6 months.",
+            "Mammography: First diagnostic mammogram at 6 months after radiation completion and then annually for five years."
+          ],
+          "objectifs": [
+            "KE-065-03b"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-pas-de-tests",
+          "lieu": "Surveillance",
+          "citation": [
+            "No other routine radiology or laboratory tests are indicated in an asymptomatic patient for surveillance."
+          ],
+          "objectifs": [
+            "KE-065-03b"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-symptomes",
+          "lieu": "Patiente symptomatique",
+          "citation": [
+            "A patient should report any symptoms of concern (e.g., new lumps, bone pain, chest pain, persistent headaches, dyspnea, or abdominal pain) immediately to their family physician and/or oncologist.",
+            "new persistent bone pain",
+            "plain x-ray of affected site(s) and bone scan",
+            "new hepatomegaly or right upper quadrant (RUQ) abdominal pain"
+          ],
+          "objectifs": [
+            "KE-065-03b"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-hormonotherapie",
+          "lieu": "Hormonothérapie adjuvante",
+          "citation": [
+            "Patients should be encouraged to adhere to long-term hormonal therapy,",
+            "Premenopausal women should be advised not to become pregnant during tamoxifen treatment and 6 months afterwards, nor should they breastfeed. AIs are not effective for pre-menopausal women."
+          ],
+          "objectifs": [
+            "KE-065-03a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-tamoxifene",
+          "lieu": "Tamoxifène, complications",
+          "citation": [
+            "deep vein thrombosis, strokes, pulmonary embolism events",
+            "endometrial cancer",
+            "Watch for menstrual irregularities, abnormal vaginal bleeding or discharge or pelvic pain"
+          ],
+          "objectifs": [
+            "KE-065-03a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-inhibiteurs",
+          "lieu": "Inhibiteurs de l'aromatase, complications",
+          "citation": [
+            "loss of bone density, fractures, and/or osteoporosis",
+            "Screen and monitor for the increased risk of osteoporosis"
+          ],
+          "objectifs": [
+            "KE-065-03a",
+            "KE-073-01"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-lymphoedeme",
+          "lieu": "Chirurgie et radiothérapie, complications",
+          "citation": [
+            "Recommend elevation for early lymphedema to reduce swelling",
+            "May require manual lymphatic drainage therapy, physical therapy, compression therapy"
+          ],
+          "objectifs": [
+            "KE-065-03a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-menopause",
+          "lieu": "Chimiothérapie, complications",
+          "citation": [
+            "early menopause",
+            "Hormone replacement therapy is generally contraindicated"
+          ],
+          "objectifs": [
+            "KE-065-03a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVI-soutien",
+          "lieu": "Soutien",
+          "citation": [
+            "Psychological and emotional support – patients may experience feelings of fear, anger, helplessness or other distressing feelings.",
+            "Sexual health support – patients may experience painful intercourse, loss of sensation or desire, symptoms of menopause and intimacy concerns are common",
+            "Fertility health support – patients wanting birth control, recommend non-hormonal procedures (e.g., barrier techniques, intrauterine device (IUD))."
+          ],
+          "objectifs": [
+            "KE-065-03c",
+            "KE-065-03a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-OSTEOPOROSE-CANADA-2023",
+      "titre": "Clinical practice guideline for management of osteoporosis and fracture prevention in Canada: 2023 update",
+      "organisme": "Ostéoporose Canada",
+      "reference": "Morin SN, Feldman S, Funnell L, et al. CMAJ 2023;195:E1333-48 ; citations tirées de la présentation officielle d'Ostéoporose Canada au 4e Congrès canadien sur la santé musculosquelettique (novembre 2023)",
+      "annee": 2023,
+      "rang": 2,
+      "type": "Ligne directrice d'une société savante nationale (GRADE), citée d'après la présentation officielle de ses auteurs",
+      "liens": {
+        "en": "https://osteoporosis.ca/2023-clinical-practice-guideline/",
+        "pdf": "https://osteoporosis.ca/wp-content/uploads/CMC2023_Nov24_v16_20231122_UPDATEDv7.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Le texte du JAMC ne se télécharge pas depuis cette session ; les recommandations sont citées d'après les diapositives de la présentation officielle d'Ostéoporose Canada, mises en ligne sur son site. Diffère du GÉCSSP (2023) sur le dépistage : Ostéoporose Canada propose la densitométrie selon l'âge et les facteurs de risque, y compris chez l'homme.",
+      "portee": "Femmes ménopausées et hommes de 50 ans et plus : évaluation du risque de fracture, prévention et traitement.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "PDF de la présentation sur osteoporosis.ca",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OC-FRAX",
+          "lieu": "Recommandation 3.2",
+          "citation": [
+            "3.2 We suggest that the Canada-specific FRAX tool is the preferred tool for fracture risk estimation. CAROC is an alternative FRA tool."
+          ],
+          "objectifs": [
+            "KE-073-01"
+          ]
+        },
+        {
+          "id": "SRC-OC-densitometrie",
+          "lieu": "Recommandation 3.3",
+          "citation": [
+            "3.3 We suggest BMD testing in postmenopausal females and males who:",
+            "b. are aged ≥65 yr with 1 clinical risk factor",
+            "c. are aged ≥ 70 yr"
+          ],
+          "objectifs": [
+            "KE-073-02",
+            "KE-073-06"
+          ]
+        },
+        {
+          "id": "SRC-OC-facteurs",
+          "lieu": "Facteurs de risque cliniques",
+          "citation": [
+            "Parent fractured hip",
+            "Current smoking",
+            "Alcohol ≥3 drinks/day",
+            "Falls (≥2 in the last year)"
+          ],
+          "objectifs": [
+            "KE-073-01",
+            "KE-073-04"
+          ]
+        },
+        {
+          "id": "SRC-OC-vertebres",
+          "lieu": "Recommandation 3.4",
+          "citation": [
+            "3.4 We suggest vertebral imaging with lateral spine radiograph or VFA in PM females and males without known vertebral fractures who:"
+          ],
+          "objectifs": [
+            "KE-073-02"
+          ]
+        },
+        {
+          "id": "SRC-OC-traitement-fort",
+          "lieu": "Recommandation 3.5",
+          "citation": [
+            "3.5 We recommend initiating pharmacotherapy in postmenopausal females and males aged ≥50 yr who:",
+            "a. Have had previous hip, vertebra or ≥2 osteoporosis-",
+            "b. Have a 10-yr MOF risk ≥20%",
+            "c. Are aged ≥70 and have a T-score ≤-2.5 (FN, TH or LS)"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-traitement-conditionnel",
+          "lieu": "Recommandation 3.6",
+          "citation": [
+            "3.6 We suggest initiating pharmacotherapy in postmenopausal females and males who:",
+            "Have a 10-yr MOF risk between 15% and 19.9%",
+            "Are aged <70 yr and have a T-score ≤ -2.5"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-repetition",
+          "lieu": "Recommandation 3.7",
+          "citation": [
+            "3.7 We suggest that for individuals who do not meet the threshold for initiating therapy or choose not to initiate therapy, BMD can be repeated at:",
+            "A. 10 yr if the risk of MOF is <10%",
+            "B. 5 yr if the risk of MOF is 10-15%",
+            "C. 3 yr if the risk of MOF is >15%"
+          ],
+          "objectifs": [
+            "KE-073-02"
+          ]
+        },
+        {
+          "id": "SRC-OC-hommes",
+          "lieu": "Les hommes",
+          "citation": [
+            "Males suffer 1/3 of all fractures worldwide",
+            "Males are less likely to receive interventions to prevent fractures",
+            "Males are 1.3 times more likely to die from any cause following a hip fracture"
+          ],
+          "objectifs": [
+            "KE-073-06",
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-causes-secondaires",
+          "lieu": "Énoncé de bonne pratique",
+          "citation": [
+            "Before initiating pharmacotherapy, good practice includes assessing for secondary causes of osteoporosis, and for potential limitations when considering specific osteoporosis therapy"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-bisphosphonates",
+          "lieu": "Recommandation 4.3",
+          "citation": [
+            "Bisphosphonates – first line therapy for most people",
+            "Strong recommendation High-certainty evidence (females) Moderate-certainty evidence (males)",
+            "Remark: Oral bisphosphonates may be preferred, as drug coverage, costs and access to an infusion centre may be barriers to zoledronic acid"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-hormonotherapie",
+          "lieu": "Recommandation 4.4",
+          "citation": [
+            "Menopausal hormone therapy is a suggested alternative for females younger than 60 years or within 10 years after menopause who prioritize alleviation of substantial menopausal symptoms (Rec 4.4)."
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-duree",
+          "lieu": "Recommandations 5.1 et 6.2",
+          "citation": [
+            "Initial Treatment for 3-6 years",
+            "6yr for individuals who have a history of hip, vertebral, or multiple non-vertebral fractures, or new or ongoing risk factor(s) for accelerated bone loss or fracture",
+            "Stop therapy (drug holiday) Reassess 3 yr after stopping therapy"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-denosumab",
+          "lieu": "Recommandations 5.3 et 5.4",
+          "citation": [
+            "Remark: The injection schedule of every 6 mo should not be delayed by more than 1 mo because of the risk of rapid bone loss and vertebral fractures.",
+            "IF discontinuing denosumab, transition to alternative therapy:"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-suivi",
+          "lieu": "Énoncé de bonne pratique",
+          "citation": [
+            "Good practice includes regular clinical assessment for new fractures and new or active risk factors such as falls, as well as adherence to therapy, tolerability and adverse effects"
+          ],
+          "objectifs": [
+            "KE-073-07",
+            "KE-073-05"
+          ]
+        },
+        {
+          "id": "SRC-OC-calcium",
+          "lieu": "Recommandation 2.1",
+          "citation": [
+            "2.1 For people who meet the recommended dietary allowance for calcium with a variety of calcium-rich foods, we suggest no supplementation to prevent fractures.",
+            "Upper Limit: 2000 mg/day"
+          ],
+          "objectifs": [
+            "KE-073-03",
+            "KE-073-04"
+          ]
+        },
+        {
+          "id": "SRC-OC-vitamine-D",
+          "lieu": "Recommandation 2.2",
+          "citation": [
+            "2.2 We suggest following Health Canada’s recommendation of vitamin D for bone health (400 IU/day + food sources)"
+          ],
+          "objectifs": [
+            "KE-073-03",
+            "KE-073-04"
+          ]
+        },
+        {
+          "id": "SRC-OC-exercice",
+          "lieu": "Recommandations sur l'exercice",
+          "citation": [
+            "We recommend balance and functional training ≥ twice weekly to reduce the risk of falls.",
+            "We suggest progressive resistance training ≥ twice weekly, including exercises targeting abdominal and back extensor muscles."
+          ],
+          "objectifs": [
+            "KE-073-03",
+            "KE-073-04",
+            "KE-073-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-PROSTATE-DIAGNOSTIC-2020",
+      "titre": "Prostate Cancer Part 1: Diagnosis and Referral in Primary Care",
+      "organisme": "Guidelines & Protocols Advisory Committee, Colombie-Britannique",
+      "reference": "BC Guidelines, en vigueur le 15 avril 2020",
+      "annee": 2020,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "source_regionale": true,
+      "liens": {
+        "en": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/prostate-cancer-part-1"
+      },
+      "statut": "actuel",
+      "statut_note": "Guide provincial élaboré avec BC Cancer ; retenu pour l'interprétation de l'APS et la conduite devant des symptômes urinaires, que la recommandation nationale (GÉCSSP, 2014) ne couvre pas.",
+      "portee": "Hommes de 19 ans et plus qui présentent des signes ou des symptômes pouvant mener à un diagnostic de cancer de la prostate, et hommes sans symptômes qui demandent un dosage de l'APS. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-BC-PROS-individualiser",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "The decision to use PSA testing for the early detection of prostate cancer should be individualized. Patients should be informed of the potential risks as well as the potential benefits of PSA testing."
+          ],
+          "objectifs": [
+            "KE-083-01",
+            "KE-038-03a",
+            "KE-038-03b"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-surveillance-active",
+          "lieu": "Recommandations clés et épidémiologie",
+          "citation": [
+            "Not all men diagnosed with prostate cancer require immediate treatment and may undergo a program of active surveillance, which significantly reduces many harms associated with radical treatment.",
+            "At 10 years follow-up, 64% of men on active surveillance continue to avoid treatment."
+          ],
+          "objectifs": [
+            "KE-083-04a"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-intervalle",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "For men without a diagnosis of prostate cancer and PSA test results within the appropriate age-based reference range, further testing in less than 2 years is not indicated."
+          ],
+          "objectifs": [
+            "KE-083-02"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-toucher",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "Refer any patients with a hard or irregular prostate to urology regardless of PSA test results."
+          ],
+          "objectifs": [
+            "KE-083-02",
+            "KE-083-06"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-5ARI",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "For men taking 5-alpha reductase inhibitors (i.e., finasteride & dutasteride), PSA will drop by approximately 50%. For accurate interpretation relative to lab-reported aged-based ranges, adjust the reported result by a factor of 2."
+          ],
+          "objectifs": [
+            "KE-083-02"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-prostatite",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "PSA testing should be avoided if the patient has signs or symptoms of acute prostatitis (e.g., dysuria, hematuria, pelvic/groin pain, fever/chills).",
+            "Antibiotics should not be used in an attempt to lower PSA as this practice may be detrimental."
+          ],
+          "objectifs": [
+            "KE-083-07a",
+            "KE-083-02"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-antibiotiques",
+          "lieu": "Autres causes bénignes des symptômes",
+          "citation": [
+            "A drop in PSA on antibiotics does not rule out concurrent prostate cancer."
+          ],
+          "objectifs": [
+            "KE-083-02",
+            "KE-083-07b"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-risque-eleve",
+          "lieu": "Épidémiologie, facteurs de risque",
+          "citation": [
+            "Men of African descent.",
+            "there is general consensus that these men at higher risk may consider PSA testing as early as 40 to 45 years of age and may consider re-testing every 2 years."
+          ],
+          "objectifs": [
+            "KE-083-01"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-SBAU",
+          "lieu": "Symptômes du bas appareil urinaire",
+          "citation": [
+            "LUTS commonly indicate benign prostatic hyperplasia (BPH). Assessment for BPH includes digital rectal examination (DRE).",
+            "PSA testing is a standard component of the evaluation of men with LUTS in order to rule out prostate cancer as a possible cause of LUTS, and as a relative marker of prostate size to assess the risk of BPH progression over time."
+          ],
+          "objectifs": [
+            "KE-083-06",
+            "KE-083-02"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-APS-eleve",
+          "lieu": "Cancer possible",
+          "citation": [
+            "If PSA results are above the age-based reference ranges (refer to Table 1 ), and DRE is normal, consider other causes of elevated PSA (refer to Table 2 ), and repeat PSA testing in 4–12 weeks.",
+            "Persistent elevation of PSA above the age-based reference ranges should prompt a referral to urology."
+          ],
+          "objectifs": [
+            "KE-083-02"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-valeurs",
+          "lieu": "Tableau 1, valeurs de référence selon l'âge",
+          "citation": [
+            "50–59 years",
+            "0–3.5 µg/L",
+            "60–69 years",
+            "0–4.5 µg/L",
+            "≥70 years",
+            "0–6.5 µg/L"
+          ],
+          "objectifs": [
+            "KE-083-02"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-causes",
+          "lieu": "Tableau 2, causes d'APS élevé autres que le cancer",
+          "citation": [
+            "Prostatitis (infection or inflammation)",
+            "Acute urinary retention",
+            "Bladder catheterization or instrumentation",
+            "Note: PSA levels are not significantly altered after cycling, intercourse, or digital rectal exam."
+          ],
+          "objectifs": [
+            "KE-083-02",
+            "KE-083-07b"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-asymptomatiques",
+          "lieu": "Hommes asymptomatiques",
+          "citation": [
+            "Asymptomatic men aged 55-69 years, who have greater than 10 years life expectancy, may decide to pursue PSA testing. An informed discussion about the risks and benefits of testing is recommended.",
+            "PSA testing is not indicated in asymptomatic patients <55 or >69 years of age who are without risk factors."
+          ],
+          "objectifs": [
+            "KE-083-01",
+            "KE-038-02"
+          ]
+        },
+        {
+          "id": "SRC-BC-PROS-mefaits",
+          "lieu": "Hommes asymptomatiques",
+          "citation": [
+            "Potential harms include biopsy complications (e.g., pain, bleeding, and infection), and treatment side-effects (e.g., erectile dysfunction and urinary incontinence) that affect quality of life."
+          ],
+          "objectifs": [
+            "KE-038-03a",
+            "KE-083-04a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-PROSTATE-SUIVI-2020",
+      "titre": "Prostate Cancer Part 2: Follow-up in Primary Care",
+      "organisme": "Guidelines & Protocols Advisory Committee, Colombie-Britannique",
+      "reference": "BC Guidelines, en vigueur le 15 avril 2020",
+      "annee": 2020,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "source_regionale": true,
+      "liens": {
+        "en": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/prostate-cancer-part-2"
+      },
+      "statut": "actuel",
+      "statut_note": "Guide provincial élaboré avec BC Cancer, adapté du guide de suivi de Cancer Care Ontario ; retenu faute de ligne directrice canadienne nationale lisible sur le suivi en première ligne.",
+      "portee": "Suivi, en première ligne, des hommes traités pour un cancer de la prostate. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-BC-SUIVP-seuil",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "PSA lab reports typically flag a PSA value of greater than the age-based reference range as abnormal, but a biochemical recurrence of the prostate cancer is detected at a much lower PSA value (for example > 0.2µg/L for a patient after radical prostatectomy)."
+          ],
+          "objectifs": [
+            "KE-083-05"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVP-rechute",
+          "lieu": "Tableau 2, rechute biochimique",
+          "citation": [
+            "Radical prostatectomy",
+            "2 successive increases to a level of >0.2µg/L.",
+            "Biochemical relapse is defined as nadir plus 2.",
+            "The PSA level may ‘bounce’ typically as long as 1-3 years post-therapy."
+          ],
+          "objectifs": [
+            "KE-083-05"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVP-symptomes",
+          "lieu": "Tableau 1, signes à surveiller",
+          "citation": [
+            "Severe and progressive axioskeletal bone pain",
+            "Hematuria",
+            "Rectal bleeding",
+            "Unexplained weight loss",
+            "Note: For patients that present with symptoms that could suggest recurrence, a prostate-specific antigen (PSA) text should be performed and a referral back to the appropriate specialist should be considered."
+          ],
+          "objectifs": [
+            "KE-083-05"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVP-toucher",
+          "lieu": "Considérations particulières",
+          "citation": [
+            "Routine DRE is not required after treatment of localized prostate cancer unless there is evidence of a PSA recurrence, or for the evaluation of symptoms"
+          ],
+          "objectifs": [
+            "KE-083-05"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVP-hormonotherapie",
+          "lieu": "Hormonothérapie (privation androgénique)",
+          "citation": [
+            "Consider a complete blood count (CBC) annually to monitor hemoglobin levels, particularly in men presenting with symptoms suggestive of anemia.",
+            "Asses risk of fracture for men treated with ADT through baseline DEXA (dual energy x-ray absorptiometry) scan and calculation of a FRAX® (fracture risk assessment score).",
+            "Recommend calcium and vitamin D supplementation."
+          ],
+          "objectifs": [
+            "KE-083-04b",
+            "KE-073-06"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVP-effets",
+          "lieu": "Tableau 3, effets à long terme",
+          "citation": [
+            "Sexual dysfunction (for all treatments)",
+            "Urinary dysfunction (for those treated with surgery or RT)",
+            "Bowel dysfunction (for those treated with RT)",
+            "Gynecomastia/mastodynia",
+            "Hot flashes"
+          ],
+          "objectifs": [
+            "KE-083-04b",
+            "KE-083-04a"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVP-psychosocial",
+          "lieu": "Tableau 3, effets psychosociaux",
+          "citation": [
+            "Psychological distress (e.g., depression, anxiety, worry, fear of recurrence)",
+            "Changes in sexual function/fertility",
+            "Return to work concerns and financial challenges"
+          ],
+          "objectifs": [
+            "KE-083-03"
+          ]
+        },
+        {
+          "id": "SRC-BC-SUIVP-soutien",
+          "lieu": "Recommandations clés",
+          "citation": [
+            "Consider referral to the Prostate Cancer Supportive Care Program , which is a comprehensive survivorship program for prostate cancer patients, their partners and family from the time of initial diagnosis onwards"
+          ],
+          "objectifs": [
+            "KE-083-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-AUC-HBP-2022",
+      "titre": "UPDATE – 2022 Canadian Urological Association guideline on male lower urinary tract symptoms/benign prostatic hyperplasia (MLUTS/BPH)",
+      "organisme": "Association des urologues du Canada (AUC)",
+      "auteurs": "Elterman D, et al.",
+      "reference": "Can Urol Assoc J 2022 (publié en ligne le 11 avril 2022)",
+      "annee": 2022,
+      "rang": 2,
+      "type": "Ligne directrice d'une société savante nationale (GRADE pour le traitement)",
+      "liens": {
+        "en": "https://cuaj.ca/index.php/journal/article/view/7906",
+        "pdf": "https://cuaj.ca/index.php/journal/article/download/7906/5323"
+      },
+      "statut": "actuel",
+      "statut_note": "Mise à jour de 2022 de la ligne directrice de 2018 ; en libre accès sur le site du CUAJ.",
+      "portee": "Hommes qui consultent pour des symptômes du bas appareil urinaire attribuables à une hypertrophie bénigne de la prostate.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-18",
+        "acces": "PDF complet",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-AUC-HBP-obligatoire",
+          "lieu": "Évaluation initiale obligatoire",
+          "citation": [
+            "In the initial evaluation of a man presenting with LUTS, the evaluation of symptom severity and bother is essential.",
+            "Current medication, including over-the-counter drugs and phytotherapeutic agents, must be reviewed.",
+            "A focused physical examination, including a digital rectal exam (DRE), is also mandatory.",
+            "Urinalysis is required to rule out diagnoses other than BPH that may cause LUTS and may require additional diagnostic tests."
+          ],
+          "objectifs": [
+            "KE-083-06",
+            "KE-083-07b"
+          ]
+        },
+        {
+          "id": "SRC-AUC-HBP-IPSS",
+          "lieu": "Évaluation recommandée",
+          "citation": [
+            "A formal symptom inventory (e.g., International Prostate Symptom Score [IPSS] or AUA Symptom Index [AUA-SI]) is recommended for an objective assessment of symptoms at"
+          ],
+          "objectifs": [
+            "KE-083-06"
+          ]
+        },
+        {
+          "id": "SRC-AUC-HBP-APS",
+          "lieu": "Évaluation recommandée",
+          "citation": [
+            "Testing of prostate-specific antigen (PSA) should be offered to patients who have at least a 10-year life expectancy and for whom knowledge of the presence of prostate cancer would change management"
+          ],
+          "objectifs": [
+            "KE-083-06",
+            "KE-083-01"
+          ]
+        },
+        {
+          "id": "SRC-AUC-HBP-facultatif",
+          "lieu": "Évaluation facultative",
+          "citation": [
+            "In cases where the physician feels diagnostic uncertainty exists, it is reasonable to proceed with one or more of the following:",
+            "– Post-void residual (PVR)",
+            "– Obstructive sleep apnea (OSA) screening for men with nocturia over the age of 50"
+          ],
+          "objectifs": [
+            "KE-083-06"
+          ]
+        },
+        {
+          "id": "SRC-AUC-HBP-non-recommande",
+          "lieu": "Examens non recommandés",
+          "citation": [
+            "The following diagnostic modalities are not recommended in the routine initial evaluation of a typical patient with BPH-associated LUTS.",
+            "– Cystoscopy",
+            "– Prostate ultrasound"
+          ],
+          "objectifs": [
+            "KE-083-06"
+          ]
+        },
+        {
+          "id": "SRC-AUC-HBP-legers",
+          "lieu": "Prise en charge",
+          "citation": [
+            "Patients with mild symptoms (e.g., IPSS <7) should be counselled about a combination of lifestyle modification and watchful waiting."
+          ],
+          "objectifs": [
+            "KE-083-06"
+          ]
+        },
+        {
+          "id": "SRC-AUC-HBP-alpha",
+          "lieu": "Alpha-bloquants",
+          "citation": [
+            "We recommend alpha-blockers as an excellent first-line therapeutic option for men with symptomatic bother due to BPH who desire treatment (strong recommendation, evidence level A)."
+          ],
+          "objectifs": [
+            "KE-083-06"
+          ]
+        },
+        {
+          "id": "SRC-AUC-HBP-5ARI",
+          "lieu": "Inhibiteurs de la 5-alpha-réductase",
+          "citation": [
+            "Efficacy is noted in patients with a prostate volume >30 cc (and/or PSA levels >1.5 ng/ml).",
+            "5-ARI treatment is associated with erectile dysfunction, decreased libido, ejaculation disorders, and rarely gynecomastia and postfinasteride syndrome."
+          ],
+          "objectifs": [
+            "KE-083-06"
           ]
         }
       ]
