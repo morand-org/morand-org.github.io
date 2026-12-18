@@ -5547,12 +5547,14 @@
         },
         {
           "id": "SRC-SCP-CROUP-T2-gravite",
-          "lieu": "Tableau 2, gravité du croup (insuffisance respiratoire imminente)",
+          "lieu": "Tableau 2, gravité du croup (colonnes : léger, modéré, grave, insuffisance respiratoire imminente)",
           "citation": [
-            "Impending respiratory failure",
-            "Often not prominent due to fatigue",
-            "Lethargy or decreased level of consciousness",
-            "Dusky or cyanotic without supplemental oxygen"
+            "Feature Mild Moderate Severe Impending respiratory failure",
+            "Barky cough Occasional Frequent Frequent Often not prominent due to fatigue",
+            "Stridor None or minimal at rest Easily audible at rest Prominent inspiratory and occasionally expiratory Audible at rest, but may be quiet or hard to hear",
+            "In-drawing suprasternal and/or intercostal None to mild Visible at rest Marked or severe May not be marked",
+            "Distress, agitation or lethargy (CNS hypoxia) None None to limited Substantial lethargy may be present Lethargy or decreased level of consciousness",
+            "Cyanosis None None None Dusky or cyanotic without supplemental oxygen"
           ],
           "objectifs": [
             "KE-041-01a"
@@ -5586,7 +5588,9 @@
           "lieu": "Corticostéroïdes",
           "citation": [
             "should be considered for treating all children presenting with croup symptoms ranging from mild to severe.",
-            "The oral route is preferred."
+            "The oral route is preferred.",
+            "Overall, children treated with corticosteroids have fewer return visits or admissions to the hospital.",
+            "Fully one-half of children with mild croup treated with corticosteroids are unlikely to need further medical care for ongoing symptoms."
           ],
           "objectifs": [
             "KE-041-05"
@@ -5597,7 +5601,8 @@
           "lieu": "Épinéphrine",
           "citation": [
             "Nebulized epinephrine is recommended for moderate to severe croup.",
-            "Clinical effect is sustained for at least 1 hour, but disappears after 2 hours"
+            "Clinical effect is sustained for at least 1 hour, but disappears after 2 hours",
+            "clearly support the safe discharge of children, providing that symptoms of croup do not recur 2 to 4 hours after treatment"
           ],
           "objectifs": [
             "KE-041-01b",
@@ -8168,6 +8173,18 @@
             "Keep your child as calm and comfortable as possible and offer plenty of fluids."
           ],
           "objectifs": [
+            "KE-041-06"
+          ]
+        },
+        {
+          "id": "SRC-CFK-CROUP-medicaments",
+          "lieu": "Ce que les parents peuvent faire",
+          "citation": [
+            "Antibiotics are not used to treat croup because it is caused by a virus, not by a bacteria.",
+            "Do not give over-the-counter cough and cold medicines to children younger than 6 years old unless your doctor prescribes one."
+          ],
+          "objectifs": [
+            "KE-041-05",
             "KE-041-06"
           ]
         },
