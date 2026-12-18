@@ -1999,6 +1999,12 @@ ajouter_extraits("SRC-CFK-ALLAITEMENT-2020",
   E("SRC-CFK-ALL-preparation-commerciale", "Si l'allaitement n'est pas possible", ["Formula should be cow milk-based.", "Homemade formulas made from canned, evaporated, whole milk (cow or goat) are not recommended as a breast milk substitute.", "Rice or other plant-based beverages, even when fortified, are not appropriate as a breast milk substitute as they are nutritionally incomplete for infants.", "Soy-based infant formulas should only be used as an alternative to cow milk-based formula if your baby has galactosemia", "or if your baby cannot consume dairy-based products for cultural or religious reasons", "Since vitamin D is already added to infant formula, most full-term babies who are formula-fed don't need a supplement."], ["KE-070-05", "KE-089-08"], L4 + "cfk-allaitement.txt"),
 )
 
+# Lot 4, sujet Soins du nourrisson : extraits ajoutés (18 déc. 2026).
+ajouter_extraits("SRC-PIQ-VACCINOLOGIE-2026",
+  E("SRC-PIQ-principes", "Immunodépression, principes et troubles hématologiques malins", ["Vacciner la personne lorsque sa réponse immunitaire est maximale :", "Avant la détérioration prévisible d'une situation (ex. : avant une splénectomie chirurgicale ou une chimiothérapie);", "Après l'état d'immunodépression, si cet état est temporaire (ex. : après une chimiothérapie).", "Mettre à jour la vaccination des contacts familiaux de tout âge.", "Les vaccins vivants atténués sont généralement contre-indiqués chez ces personnes.", "En général, si le délai depuis la chimiothérapie est d'au moins 6 mois et que le cancer est en rémission, la personne n'est plus considérée comme immunodéprimée."], ["KE-089-02"], L4 + "piq-immunodepression.txt"),
+  E("SRC-PIQ-generales", "Contre-indications générales", ["Une contre-indication est un état ou une affection qui accroît considérablement le risque d'effets secondaires graves si le vaccin est administré.", "Contre-indications générales et conduite recommandée", "(pour les vaccins vivants atténués seulement)", "État d'immunodépression"], ["KE-089-02"], L4 + "piq-contre-indications.txt"),
+)
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],

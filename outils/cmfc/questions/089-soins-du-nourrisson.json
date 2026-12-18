@@ -1,0 +1,794 @@
+{
+  "sujet": {
+    "rang": 89,
+    "titre": "Soins du nourrisson"
+  },
+  "note": "Sources : Société canadienne de pédiatrie (hésitation vaccinale, 2026 ; congé du nouveau-né ; Choisir avec soin ; fiches Soins de nos enfants sur l'allaitement, le sevrage, le fer et la circoncision), guide Rourke (2024) et, pour la vaccination des enfants qui ont des besoins particuliers, le Protocole d'immunisation du Québec, source provinciale signalée, faute d'accès au Guide canadien d'immunisation. Les questions de vaccination ne portent pas sur les âges ni sur les doses du calendrier, qui varient selon la province.",
+  "cas": [
+    {
+      "id": "C-089-01",
+      "milieu": "bureau",
+      "vignette": "Noah, 2 mois, vient à votre bureau avec ses parents pour sa visite de routine. Il est allaité, en bonne santé et né à terme. Ses parents vous disent qu'ils hésitent à le faire vacciner aujourd'hui. Ils ont lu beaucoup de choses en ligne et ne savent plus quoi penser. Le père ajoute que « presque tout le monde est vacciné, alors Noah est protégé de toute façon ».",
+      "questions": [
+        {
+          "id": "Q-089-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-089-01"
+          ],
+          "enonce": "Que mesurez-vous et inscrivez-vous sur une courbe à chaque visite ? Choisissez-en UNE.",
+          "choix": [
+            "Taille, poids et périmètre crânien (courbes OMS)",
+            "Poids et taille seulement (courbes OMS)",
+            "Taille, poids et périmètre crânien (courbes CDC)",
+            "Poids seulement, sur la courbe du CDC",
+            "Périmètre crânien seulement, après 1 an"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le guide Rourke (2024), feuille de suivi canadienne des visites de l'enfant, prévoit de mesurer à chaque visite la taille, le poids et le périmètre crânien, et d'utiliser les courbes de croissance de l'OMS.",
+          "pourquoi_pas": {
+            "1": "Le périmètre crânien fait aussi partie des mesures de croissance.",
+            "2": "Le guide Rourke recommande les courbes de croissance de l'OMS.",
+            "3": "On mesure la taille, le poids et le périmètre crânien, sur les courbes de l'OMS.",
+            "4": "On mesure la taille, le poids et le périmètre crânien à chaque visite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ROURKE-croissance",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-002",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-089-06"
+          ],
+          "enonce": "Comment commencez-vous la discussion sur la vaccination ? Choisissez-en UNE.",
+          "choix": [
+            "Leur demander ce qui les inquiète précisément",
+            "Énumérer les craintes répandues sur les vaccins",
+            "Les diriger vers un autre médecin",
+            "Insister sur le « 1 % de risque » d'effets",
+            "Reporter la discussion à la prochaine visite"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2026), on ne présume jamais de la nature des craintes et on ne les surestime pas ; on y répond sans jugement ni confrontation. On corrige les fausses croyances sans introduire d'allégations que les parents n'ont pas soulevées.",
+          "pourquoi_pas": {
+            "1": "Évoquer de nouvelles craintes, même non fondées, peut faire paraître le vaccin dangereux et nourrir l'hésitation.",
+            "2": "Refuser de soigner l'enfant n'amène pas les parents à accepter et ne sert pas son intérêt.",
+            "3": "Il vaut mieux présenter les données de façon positive : « sûr à 99 % » plutôt que « 1 % de risque ».",
+            "4": "Chaque visite est une occasion d'en discuter ; on aborde leurs inquiétudes maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-HES-presomptive",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-HES-nouvelles-craintes",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-HES-renvoi",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-HES-cadrage",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-003",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-089-06"
+          ],
+          "enonce": "Quelles approches favorisent l'acceptation de la vaccination ? Choisissez-en DEUX.",
+          "choix": [
+            "Une recommandation présomptive et claire",
+            "Présenter les données de façon positive",
+            "Leur demander ce qu'ils veulent faire",
+            "Évoquer d'autres craintes non soulevées",
+            "Les avertir qu'ils devront changer de médecin",
+            "Parler du « 1 % de risque » d'effets"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2026), une approche présomptive (« Noah doit être vacciné aujourd'hui ») mène bien plus souvent à l'acceptation qu'une approche participative. On présente les données clairement et positivement : « sûr à 99 % » plutôt que « 1 % de risque ».",
+          "pourquoi_pas": {
+            "2": "L'approche participative mène moins souvent à l'acceptation que l'approche présomptive.",
+            "3": "Évoquer de nouvelles craintes, même non fondées, nourrit l'hésitation.",
+            "4": "Refuser de suivre l'enfant n'amène pas les parents à accepter et peut manquer à l'éthique ; on vise à ne jamais renvoyer une famille.",
+            "5": "On présente les données positivement : « sûr à 99 % » plutôt que « 1 % de risque »."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-HES-presomptive",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-HES-cadrage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-HES-nouvelles-craintes",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-HES-renvoi",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-004",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-089-06"
+          ],
+          "enonce": "Que répondez-vous au père qui croit Noah protégé parce que les autres sont vaccinés ? Choisissez-en DEUX.",
+          "choix": [
+            "Le tétanos n'offre pas d'immunité de groupe",
+            "Ne pas vacciner a des conséquences pour autrui",
+            "Le tétanos se transmet entre enfants",
+            "Un refus entraînera la fin du suivi",
+            "Le risque d'effets graves est de 1 %",
+            "L'immunité de groupe protège jusqu'à 2 ans"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2026), les parents ignorent parfois que l'immunité de groupe n'existe pas pour certaines maladies comme le tétanos : sa spore vit dans la poussière et le sol et ne peut être éliminée. On leur rappelle aussi que la décision de ne pas vacciner peut avoir des conséquences pour d'autres, par exemple transmettre la coqueluche à un nourrisson de la fratrie ou l'influenza à un grand-parent.",
+          "pourquoi_pas": {
+            "2": "La spore du tétanos vit dans la poussière et le sol ; l'immunité de groupe n'existe pas pour cette maladie.",
+            "3": "Refuser de suivre l'enfant n'amène pas les parents à accepter ; chaque visite permet de reparler des vaccins.",
+            "4": "La source cite ce chiffre comme un exemple de mauvais cadrage ; on présente les données positivement.",
+            "5": "L'immunité de groupe n'existe pas pour le tétanos, quel que soit l'âge."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-HES-tetanos",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-HES-autrui",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-HES-renvoi",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-HES-cadrage",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-089-02",
+      "milieu": "bureau",
+      "vignette": "Rosalie, 6 mois, vient à votre bureau pour sa visite de routine. Elle est allaitée exclusivement et sa croissance suit son couloir. Sa mère retournera au travail dans 2 mois et voudrait continuer d'allaiter. Sa grand-mère conseille de lui donner du lait de vache « pour qu'elle dorme mieux » et du jus de pomme dans un biberon pour la constipation.",
+      "questions": [
+        {
+          "id": "Q-089-005",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-089-08"
+          ],
+          "enonce": "Quels renseignements sur son alimentation recherchez-vous pour prévenir l'anémie ferriprive ? Choisissez-en DEUX.",
+          "choix": [
+            "L'introduction d'aliments contenant du fer",
+            "L'introduction précoce du lait de vache",
+            "Le nombre de siestes qu'elle fait par jour",
+            "L'âge auquel sa première dent a percé",
+            "Le type de tétine que ses parents utilisent",
+            "La température de l'eau de son bain"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide Rourke (2024), on envisage le dépistage de l'anémie ferriprive entre 6 et 18 mois dans les groupes à risque, dont les enfants nourris au lait de vache avant 9 mois ou à plus de 500 mL par jour, ceux qui boivent encore au biberon après 15 mois et ceux qui mangent peu d'aliments contenant du fer. Selon la SCP, attendre trop longtemps après 6 mois pour introduire d'autres aliments augmente le risque de carence en fer.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne figure pas parmi les facteurs de risque d'anémie ferriprive du guide Rourke.",
+            "3": "Cet élément ne figure pas parmi les facteurs de risque d'anémie ferriprive du guide Rourke.",
+            "4": "Cet élément ne figure pas parmi les facteurs de risque d'anémie ferriprive du guide Rourke.",
+            "5": "Cet élément ne figure pas parmi les facteurs de risque d'anémie ferriprive du guide Rourke."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ROURKE-anemie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-FER-6-mois",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-089-03"
+          ],
+          "enonce": "Que proposez-vous à sa mère pour continuer d'allaiter après son retour au travail ? Choisissez-en UNE.",
+          "choix": [
+            "Garder les boires du matin, du soir et de nuit",
+            "Un sevrage complet avant le retour",
+            "Un arrêt brusque la semaine du retour",
+            "Passer au lait de vache entier",
+            "Cesser les boires de nuit d'abord"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Soins de nos enfants), la SCP recommande l'allaitement exclusif pendant 6 mois, puis de le poursuivre aussi longtemps que la mère et l'enfant le souhaitent. Un sevrage partiel convient bien au retour au travail : les boires du matin, du soir et de nuit peuvent continuer, et la mère peut tirer son lait pendant les absences.",
+          "pourquoi_pas": {
+            "1": "Un sevrage complet n'est pas nécessaire : un sevrage partiel permet de continuer d'allaiter.",
+            "2": "Un sevrage brusque ne s'envisage qu'en circonstances extrêmes.",
+            "3": "On attend 9 à 12 mois avant d'introduire le lait de vache entier.",
+            "4": "Les boires de nuit peuvent continuer même si la mère est séparée du bébé le jour."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-SEV-travail",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-SEV-duree",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CFK-ALL-expression",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CFK-SEV-graduel",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CFK-FER-lait-vache",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-089-03"
+          ],
+          "enonce": "Plus tard, elle souhaite sevrer Rosalie progressivement. Comment ? Choisissez-en UNE.",
+          "choix": [
+            "Remplacer un boire à la fois",
+            "Arrêter d'un coup, en une journée",
+            "Retirer deux boires chaque jour",
+            "Offrir du jus à la place des boires",
+            "Remplacer les boires par du lait de vache"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Soins de nos enfants), un sevrage brusque ne s'envisage qu'en circonstances extrêmes. On remplace un boire à la fois, en continuant ainsi jusqu'au sevrage voulu.",
+          "pourquoi_pas": {
+            "1": "Un sevrage brusque ne s'envisage qu'en circonstances extrêmes.",
+            "2": "On remplace un seul boire à la fois.",
+            "3": "Trop de jus peut causer des caries, l'obésité, un faible gain de poids ou de la diarrhée.",
+            "4": "On attend 9 à 12 mois avant d'introduire le lait de vache entier."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-SEV-graduel",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-SEV-caries",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CFK-FER-lait-vache",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-008",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-089-08"
+          ],
+          "enonce": "Quels conseils donnez-vous pour prévenir l'anémie et la carie ? Choisissez-en DEUX.",
+          "choix": [
+            "Offrir des aliments riches en fer",
+            "Offrir l'eau dans une tasse",
+            "Introduire le lait de vache dès 6 mois",
+            "Donner du jus de pomme au biberon",
+            "Un supplément de fer de routine",
+            "Le biberon au lit pour l'endormir"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP, attendre trop longtemps après 6 mois pour introduire d'autres aliments augmente le risque de carence en fer ; on attend 9 à 12 mois avant le lait de vache entier. L'eau ou les autres laits s'offrent à la tasse plutôt qu'au biberon, et trop de jus peut causer des caries. Le guide Rourke conseille aussi d'éviter le biberon au lit.",
+          "pourquoi_pas": {
+            "2": "On attend 9 à 12 mois avant d'introduire le lait de vache entier.",
+            "3": "Trop de jus peut causer des caries ; le guide Rourke conseille d'éviter le jus.",
+            "4": "Le bébé à terme allaité n'a pas besoin de supplément de fer ; il a besoin d'aliments contenant du fer.",
+            "5": "Le guide Rourke conseille de ne pas donner de biberon au lit."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-FER-6-mois",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-SEV-caries",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-FER-lait-vache",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CFK-FER-supplement",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-ROURKE-nutrition",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-089-03",
+      "milieu": "bureau",
+      "vignette": "Malik, 4 mois, vient pour ses vaccins. À 3 mois, il a été opéré pour une invagination intestinale ; il va bien depuis. Sa sœur Yasmine, 6 ans, reçoit une chimiothérapie pour une leucémie. Leur mère craint que les vaccins de Malik « affaiblissent Yasmine » et demande aussi ce qu'il en est des vaccins de sa fille.",
+      "questions": [
+        {
+          "id": "Q-089-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-089-02"
+          ],
+          "enonce": "Selon le PIQ, quel vaccin est contre-indiqué chez Malik ? Choisissez-en UNE.",
+          "choix": [
+            "Le vaccin contre le rotavirus",
+            "Le vaccin pneumococcique conjugué",
+            "Le vaccin contre la coqueluche",
+            "Le vaccin contre la poliomyélite",
+            "Le vaccin contre l'hépatite B"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ, source provinciale), on ne donne pas le vaccin contre le rotavirus au nourrisson qui a un antécédent d'invagination intestinale, ni à celui qui a une immunodéficience combinée grave.",
+          "pourquoi_pas": {
+            "1": "L'antécédent d'invagination intestinale contre-indique le vaccin contre le rotavirus, pas ce vaccin.",
+            "2": "L'antécédent d'invagination intestinale contre-indique le vaccin contre le rotavirus, pas ce vaccin.",
+            "3": "L'antécédent d'invagination intestinale contre-indique le vaccin contre le rotavirus, pas ce vaccin.",
+            "4": "L'antécédent d'invagination intestinale contre-indique le vaccin contre le rotavirus, pas ce vaccin."
+          },
+          "nuance_qc": "Source québécoise : le PIQ a été retenu parce que le Guide canadien d'immunisation n'a pas pu être consulté pour ce lot. Ces principes ne dépendent pas du calendrier propre à chaque province.",
+          "sources": [
+            {
+              "extrait": "SRC-PIQ-rota",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-089-02"
+          ],
+          "enonce": "Que faites-vous des autres vaccins de Malik, compte tenu de la chimiothérapie de sa sœur ? Choisissez-en UNE.",
+          "choix": [
+            "Le vacciner : les contacts doivent être à jour",
+            "Reporter ses vaccins après la chimiothérapie",
+            "Donner seulement les vaccins vivants atténués",
+            "Attendre la rémission de sa sœur",
+            "Éviter de vacciner les autres membres de la famille"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ, source provinciale), on met à jour la vaccination des contacts familiaux de tout âge d'une personne immunodéprimée. Malik reçoit donc ses vaccins, sauf celui contre le rotavirus, contre-indiqué par son invagination.",
+          "pourquoi_pas": {
+            "1": "La vaccination des contacts familiaux doit être à jour ; on ne la reporte pas.",
+            "2": "Rien ne justifie de limiter Malik aux vaccins vivants atténués ; on met à jour sa vaccination.",
+            "3": "La vaccination des contacts familiaux doit être à jour ; on n'attend pas la rémission.",
+            "4": "On met à jour la vaccination des contacts familiaux de tout âge."
+          },
+          "nuance_qc": "Source québécoise : le PIQ a été retenu parce que le Guide canadien d'immunisation n'a pas pu être consulté pour ce lot. Ces principes ne dépendent pas du calendrier propre à chaque province.",
+          "sources": [
+            {
+              "extrait": "SRC-PIQ-principes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-PIQ-rota",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-011",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-089-02"
+          ],
+          "enonce": "Que retenez-vous pour la vaccination de Yasmine ? Choisissez-en DEUX.",
+          "choix": [
+            "Éviter les vaccins vivants atténués",
+            "Revoir sa vaccination après le traitement",
+            "Lui donner le RRO pour la protéger",
+            "Vacciner pendant la chimiothérapie",
+            "La juger non immunodéprimée dès la fin",
+            "Éviter de vacciner sa famille"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ, source provinciale), les vaccins vivants atténués sont généralement contre-indiqués chez les personnes atteintes d'un trouble hématologique malin. On vaccine quand la réponse immunitaire est maximale : avant une chimiothérapie prévue, ou après l'immunodépression si elle est temporaire. En général, la personne n'est plus considérée comme immunodéprimée 6 mois ou plus après la chimiothérapie, si le cancer est en rémission.",
+          "pourquoi_pas": {
+            "2": "Le RRO est un vaccin vivant atténué, généralement contre-indiqué pendant la chimiothérapie.",
+            "3": "On vaccine quand la réponse immunitaire est maximale : avant la chimiothérapie, ou après si l'immunodépression est temporaire.",
+            "4": "En général, il faut au moins 6 mois après la chimiothérapie, avec un cancer en rémission.",
+            "5": "On met à jour la vaccination des contacts familiaux de tout âge."
+          },
+          "nuance_qc": "Source québécoise : le PIQ a été retenu parce que le Guide canadien d'immunisation n'a pas pu être consulté pour ce lot. Ces principes ne dépendent pas du calendrier propre à chaque province.",
+          "sources": [
+            {
+              "extrait": "SRC-PIQ-principes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-012",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-089-02"
+          ],
+          "enonce": "Avant chaque vaccin, quelle réaction antérieure recherchez-vous parce qu'elle exige une orientation en clinique spécialisée ? Choisissez-en UNE.",
+          "choix": [
+            "Une anaphylaxie après une dose antérieure",
+            "Une fièvre légère après une dose",
+            "Une rougeur au point d'injection",
+            "Des pleurs le soir de la vaccination",
+            "Une somnolence le lendemain du vaccin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ, source provinciale), l'anaphylaxie (ou réaction allergique immédiate grave) après une dose antérieure du même vaccin ou d'un produit ayant un composant identique est une contre-indication générale. On dirige alors la personne vers une clinique spécialisée, qui déterminera si le vaccin est en cause, pour qu'elle reçoive la vaccination la plus complète possible.",
+          "pourquoi_pas": {
+            "1": "Cette réaction ne figure pas parmi les contre-indications générales du PIQ.",
+            "2": "Cette réaction ne figure pas parmi les contre-indications générales du PIQ.",
+            "3": "Cette réaction ne figure pas parmi les contre-indications générales du PIQ.",
+            "4": "Cette réaction ne figure pas parmi les contre-indications générales du PIQ."
+          },
+          "nuance_qc": "Source québécoise : le PIQ a été retenu parce que le Guide canadien d'immunisation n'a pas pu être consulté pour ce lot. Ces principes ne dépendent pas du calendrier propre à chaque province.",
+          "sources": [
+            {
+              "extrait": "SRC-PIQ-anaphylaxie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-PIQ-generales",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-089-04",
+      "milieu": "bureau",
+      "vignette": "Gabriel, 1 mois, vient avec ses deux parents pour sa visite. Il est allaité et prend bien du poids. Sa sœur Emma, 3 ans, s'est remise à mouiller sa culotte depuis la naissance et tousse depuis deux jours avec un rhume. Sa mère dort peu ; son conjoint a repris le travail cette semaine. Les parents se demandent s'ils devraient faire circoncire Gabriel : ils ont lu des avis contradictoires.",
+      "questions": [
+        {
+          "id": "Q-089-013",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-089-05"
+          ],
+          "enonce": "Quels éléments de l'adaptation de la famille explorez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "La fatigue et l'humeur de la mère",
+            "La réaction d'Emma à l'arrivée du bébé",
+            "Les antécédents scolaires des parents",
+            "Le groupe sanguin des parents",
+            "La religion des grands-parents",
+            "Le métier du grand-père"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide Rourke (2024), on s'informe de la fatigue et de la dépression parentales, du stress familial (dont la difficulté à boucler le budget ou l'insécurité alimentaire), des interactions entre parents et enfants et des services de garde. La SCP demande aussi de noter l'interaction parent-enfant et de demander comment la famille s'adapte.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne figure pas parmi les aspects de l'adaptation familiale du guide Rourke.",
+            "3": "Cet élément ne figure pas parmi les aspects de l'adaptation familiale du guide Rourke.",
+            "4": "Cet élément ne figure pas parmi les aspects de l'adaptation familiale du guide Rourke.",
+            "5": "Cet élément ne figure pas parmi les aspects de l'adaptation familiale du guide Rourke."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ROURKE-famille",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CNN-premiere-visite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-014",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-089-04"
+          ],
+          "enonce": "Quels conseils donnez-vous aujourd'hui pour Gabriel ? Choisissez-en DEUX.",
+          "choix": [
+            "Un supplément de vitamine D en gouttes",
+            "Partager la chambre, mais pas le lit",
+            "Régler le chauffe-eau à 60 °C",
+            "Dormir avec ses parents dans leur lit",
+            "Pas de vitamine D : le lait maternel suffit",
+            "Du jus dilué pour faciliter ses selles"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (Soins de nos enfants), le bébé allaité doit recevoir un supplément quotidien de vitamine D en gouttes. Le guide Rourke (2024) prévoit des conseils à chaque visite : sommeil sécuritaire (position, partage de la chambre sans partage du lit, sécurité de la couchette), eau chaude sous 49 °C et sécurité dans le bain, siège d'auto, fièvre et thermomètres.",
+          "pourquoi_pas": {
+            "2": "Le guide Rourke recommande une eau chaude sous 49 °C.",
+            "3": "Le guide Rourke recommande de partager la chambre sans partager le lit.",
+            "4": "Le bébé allaité doit recevoir un supplément quotidien de vitamine D.",
+            "5": "Le guide Rourke conseille d'éviter le jus."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-ALL-vitamine-D",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ROURKE-conseils",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ROURKE-nutrition",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-089-07"
+          ],
+          "enonce": "Que leur dites-vous au sujet de la circoncision ? Choisissez-en UNE.",
+          "choix": [
+            "Elle n'est pas recommandée de routine ; parlons-en",
+            "Elle est recommandée chez chaque garçon",
+            "Elle est sans douleur chez le nouveau-né",
+            "Elle est plus risquée chez le jeune bébé",
+            "Elle protège des otites dans l'enfance"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Soins de nos enfants), la SCP ne recommande pas la circoncision de routine de chaque nouveau-né garçon et invite les parents à demander une information à jour sur ses avantages et ses risques. Le garçon circoncis a moins d'infections urinaires dans l'enfance ; l'intervention est douloureuse, et le risque de complications est plus faible chez le jeune bébé que chez l'enfant plus âgé.",
+          "pourquoi_pas": {
+            "1": "La SCP ne recommande pas la circoncision de routine de chaque nouveau-né garçon.",
+            "2": "La circoncision est une intervention douloureuse.",
+            "3": "Le risque de complications est plus faible chez le jeune bébé que chez l'enfant plus âgé.",
+            "4": "L'avantage décrit est une baisse des infections urinaires dans l'enfance."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-CIRC-position",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-CIRC-benefices-risques",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-089-016",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-089-04"
+          ],
+          "enonce": "Ses parents demandent un sirop en vente libre contre la toux pour Emma. Que leur répondez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Ces sirops sont déconseillés avant 6 ans",
+            "Un sirop pour enfants, à demi-dose",
+            "Un sirop seulement pour la nuit",
+            "Un sirop si la toux dure 3 jours",
+            "Un sirop dès 2 ans, pas avant"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Choisir avec soin), on ne recommande pas les remèdes contre la toux et le rhume chez l'enfant de moins de 6 ans. Le guide Rourke rappelle de ne pas donner de médicaments en vente libre contre la toux et le rhume.",
+          "pourquoi_pas": {
+            "1": "La SCP déconseille les remèdes contre la toux et le rhume avant 6 ans, quelle que soit la dose ou la durée.",
+            "2": "La SCP déconseille les remèdes contre la toux et le rhume avant 6 ans, quelle que soit la dose ou la durée.",
+            "3": "La SCP déconseille les remèdes contre la toux et le rhume avant 6 ans, quelle que soit la dose ou la durée.",
+            "4": "La SCP déconseille les remèdes contre la toux et le rhume avant 6 ans, quelle que soit la dose ou la durée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-SCP-toux",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-ROURKE-conseils",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
