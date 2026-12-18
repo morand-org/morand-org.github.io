@@ -2005,6 +2005,358 @@ ajouter_extraits("SRC-PIQ-VACCINOLOGIE-2026",
   E("SRC-PIQ-generales", "Contre-indications générales", ["Une contre-indication est un état ou une affection qui accroît considérablement le risque d'effets secondaires graves si le vaccin est administré.", "Contre-indications générales et conduite recommandée", "(pour les vaccins vivants atténués seulement)", "État d'immunodépression"], ["KE-089-02"], L4 + "piq-contre-indications.txt"),
 )
 
+# --- Lot 5 : infections (antibiotiques, IVRS, ITS, infection urinaire, pneumonie), 18 déc. 2026 ---
+# Sources nationales lisibles : SCP, GÉCSSP, Choisir avec soin (AMMI Canada). Le Guide canadien sur les ITS et les Normes
+# canadiennes pour la lutte antituberculeuse (canada.ca) refusent la connexion ; les guides d'usage optimal de l'INESSS et le guide
+# québécois de dépistage des ITSS les remplacent, signalés comme sources provinciales (`source_regionale`).
+D8 = "2026-12-18"  # lot 5
+L5 = "lot5/"
+PH = L5 + "ph.txt"
+RSA = L5 + "rsa.txt"
+RSAL = L5 + "Guide-Rhinosinusite-Adulte.txt"
+PAC = L5 + "pac.txt"
+BR = L5 + "br.txt"
+CEL = L5 + "cel.txt"
+IUA = L5 + "iu.txt"
+IUL = L5 + "Guide_InfectionUrinaire.txt"
+CT = L5 + "ct.txt"
+SY = L5 + "sy.txt"
+GQ = L5 + "msss-gqdi.txt"
+GCT = L5 + "gecssp-ct.txt"
+AOM = L5 + "scp-acute-otitis-media.txt"
+BL = L5 + "scp-beta-lactam-allergy.txt"
+GAS = L5 + "scp-group-a-streptococcal.txt"
+PNP = L5 + "scp-pneumonia-management-children-youth.txt"
+FLU = L5 + "scp-influenza-vaccine-children-youth.txt"
+CWI = L5 + "cw-ammi.txt"
+QAV = L5 + "qc-antiviraux.txt"
+
+VERIF_INESSS = {"date": D8, "acces": "PDF complet du guide sur le site de l'INESSS", "methode": "Citations comparées automatiquement au texte du PDF ; tableaux relus sur l'image de la page"}
+VERIF_CPS5 = {"date": D8, "acces": "Page complète de la SCP (version anglaise)", "methode": "Citations comparées automatiquement au texte téléchargé"}
+NOTE_INESSS = "Guide québécois retenu faute de ligne directrice canadienne nationale lisible depuis cette session ; signalé comme source provinciale."
+
+def INS(id, titre, reference, annee, chemin, statut_note, portee, extraits):
+    return {"id": id, "titre": titre, "organisme": "Institut national d'excellence en santé et en services sociaux (INESSS)",
+            "reference": reference, "annee": annee, "rang": 1,
+            "type": "Guide d'usage optimal d'un organisme gouvernemental québécois", "source_regionale": True,
+            "liens": {"fr": "https://www.inesss.qc.ca" + chemin}, "statut": "actuel",
+            "statut_note": statut_note + " " + NOTE_INESSS, "portee": portee, "langue": "français",
+            "verification": VERIF_INESSS, "extraits": extraits}
+
+def SCP5(id, titre, comite, auteurs, reference, annee, type_, chemin, statut_note, portee, extraits):
+    return {"id": id, "titre": titre, "organisme": f"Société canadienne de pédiatrie ({comite})", "auteurs": auteurs,
+            "reference": reference, "annee": annee, "rang": 2, "type": type_,
+            "liens": {"en": "https://cps.ca/en/documents/position/" + chemin},
+            "statut": "actuel", "statut_note": statut_note, "portee": portee,
+            "langue": "anglais (version française publiée sur cps.ca)", "verification": VERIF_CPS5, "extraits": extraits}
+
+# Extraits déjà présents, réutilisés pour le lot 5
+for ex, objs in [
+    ("SRC-CHOISIR-MF-IVRS", ["KE-054-03c", "KE-004-02"]),
+    ("SRC-CHOISIR-SCP-gorge", ["KE-054-03a"]),
+    ("SRC-CHOISIR-GER-bacteriurie", ["KE-056-05"]),
+    ("SRC-SCP-ATB-antibiogramme", ["KE-004-01"]),
+    ("SRC-SCP-ATB-desescalade", ["KE-004-01"]),
+    ("SRC-SCP-ATB-attente", ["KE-004-02"]),
+    ("SRC-SCP-ATB-reevaluation", ["KE-004-02"]),
+    ("SRC-SCP-MEN-sans-delai", ["KE-004-05"]),
+    ("SRC-SCP-SEP-cultures", ["KE-004-05"]),
+    ("SRC-SCP-NEUT-mauvais-etat", ["KE-004-05"]),
+    ("SRC-SCP-IU-empirique", ["KE-004-01", "KE-056-04"]),
+    ("SRC-SCP-CROUP-T1-diagnostics", ["KE-054-01a"]),
+]:
+    ajouter_objectifs(ex, objs)
+
+ajouter_extraits("SRC-SCP-INFECTION-URINAIRE-2026",
+  E("SRC-SCP-IU-presentation", "Présentation clinique", ["In verbal children, the presence of irritative bladder symptoms (i.e., dysuria, frequency, hematuria, suprapubic discomfort, or new-onset enuresis) suggests cystitis.", "Conditions such as balanitis, renal calculi, vulvovaginitis, and labial irritation (e.g., from bubble bath) can mimic UTI symptoms.", "In nonverbal children, the features of UTI may be limited to pyrexia without a focus. Other non-specific features can include irritability, vomiting, or sepsis-like presentations."], ["KE-056-05", "KE-056-06"], IU),
+  E("SRC-SCP-IU-echographie", "Imagerie, échographie rénale et vésicale", ["RBUS aims is directed at detecting risk factors for UTI recurrence (e.g., anatomical GU abnormalities) and any complicated processes", "recommend RBUS for children <24 months at the time of their first UTI. The CPS supports the latter approach.", "Urgent RBUS is required for c-UTI"], ["KE-056-02"], IU),
+  E("SRC-SCP-IU-cystographie", "Imagerie, cystourétrographie mictionnelle", "VCUG may also be considered for children with recurrent F-UTIs", ["KE-056-02"], IU),
+)
+
+SOURCES += [
+  INS("SRC-INESSS-PHARYNGITE-2017", "Pharyngite-amygdalite chez l'enfant et l'adulte",
+      "Guide d'usage optimal, mars 2016, mis à jour en septembre 2017", 2017,
+      "/fileadmin/doc/CDM/UsageOptimal/Guides-serieI/Guide-PharyngiteAmygdalite.pdf",
+      "Mis à jour en septembre 2017 ; en ligne sur le site de l'INESSS le 18 décembre 2026.",
+      "Pharyngite-amygdalite de l'enfant et de l'adulte en première ligne.",
+      [
+        E("SRC-INESSS-PH-virale", "Généralités", ["LES VIRUS sont responsables de la MAJORITÉ DES PHARYNGITES-AMYGDALITES.", "Provoque de 5 à 15 % des pharyngites-amygdalites chez l'adulte;", "Provoque de 20 à 30 % des pharyngites-amygdalites chez l'enfant."], ["KE-054-03a", "KE-054-03b"], PH),
+        E("SRC-INESSS-PH-centor", "Score de Centor modifié", ["Fièvre > 38 °C", "Absence de toux", "Adénopathies cervicales antérieures sensibles", "Présence d'exsudats amygdaliens", "Âge : de 3 à 14 ans", "Âge ≥ 45 ans", "Même en présence d'un score élevé (≥ 4), la probabilité d'avoir une pharyngite-amygdalite bactérienne n'est que de 50 %."], ["KE-054-03a"], PH),
+        E("SRC-INESSS-PH-algorithme", "Algorithme diagnostique", ["Score 0 - 1 - 2", "Score 3 - 4 - 5", "Pas de test", "Traitement symptomatique", "Si négatif chez l'enfant", "Les nouveaux tests de détection rapide ont une sensibilité et une spécificité estimée respectivement de 0,86 (IC à 95 % : 0,83 à 0,88) et 0,96 (IC à 95 % : 0,94 à 0,97)."], ["KE-054-03a"], PH,
+          note="Algorithme lu sur l'image de la page : score de 0 à 2, pas de test et traitement symptomatique ; score de 3 à 5, culture de gorge ou test rapide de détection de l'antigène, avec une culture si le test rapide est négatif chez l'enfant ; traitement antibiotique si un test est positif."),
+        E("SRC-INESSS-PH-virale-traitement", "Principes de traitement", "En cas de PHARYNGITE VIRALE : AUCUN TRAITEMENT ANTIBIOTIQUE, la grande majorité des cas guérissent entre 3 et 5 jours. Réévaluer si les symptômes persistent plus longtemps.", ["KE-054-03b", "KE-054-03c", "KE-004-02"], PH),
+        E("SRC-INESSS-PH-attendre", "Principes de traitement", ["Il faut attendre le résultat d'un test rapide positif ou d'une culture positive avant de traiter, à moins que le patient ne présente :", "Des symptômes très sévères;", "Des signes cliniques de scarlatine;", "Des complications de sa pharyngite-amygdalite (abcès amygdalien, adénite bactérienne, etc.);", "Des antécédents de rhumatisme articulaire aigu (RAA)."], ["KE-054-03c", "KE-004-05", "KE-054-05", "KE-054-01b"], PH),
+        E("SRC-INESSS-PH-allergie", "Antécédent de réaction allergique aux pénicillines", ["Les réelles allergies aux pénicillines sont peu fréquentes.", "Sur 100 personnes ayant une histoire d'allergie à une pénicilline, un réel diagnostic d'allergie sera CONFIRMÉ chez moins de 10 d'entre-eux.", "Chez les enfants la fréquence d'une réelle allergie est plus faible (moins de 6 %). La majorité des réactions observées sont généralement des éruptions cutanées retardées non-sévères."], ["KE-004-03"], PH),
+        E("SRC-INESSS-PH-benefices", "Antibiothérapie", ["L'antibiothérapie permet une réduction de la durée des symptômes modeste (environ 1 jour).", "Elle permet, si débutée dans les 9 jours suivants le début des symptômes, de prévenir le rhumatisme articulaire aiguë.", "Elle permet de diminuer les complications et la transmission de personne à personne de l'infection."], ["KE-054-03c", "KE-004-01"], PH),
+        E("SRC-INESSS-PH-adulte", "Antibiothérapie de 1re intention chez l'adulte", ["600 mg PO BID", "Amoxicilline 500 mg PO BID OU 1 000 mg PO DIE", "La pénicilline V demeure l'agent de premier choix à cause de son efficacité et de son innocuité.", "En cas de non réponse après 48 à 72 heures de traitement et avant de débuter un traitement de 2e intention :", "Vérifier l'acceptabilité et l'adhésion au traitement;", "Réévaluer le diagnostic."], ["KE-004-01", "KE-054-03c"], PH,
+          note="Tableau lu sur l'image de la page : chez l'adulte, pénicilline V 600 mg PO BID ou amoxicilline 500 mg PO BID ou 1 000 mg PO DIE, pendant 10 jours."),
+      ]),
+  INS("SRC-INESSS-RHINOSINUSITE-2017", "Rhinosinusite aiguë chez l'adulte",
+      "Guide d'usage optimal, novembre 2016, mis à jour en septembre 2017", 2017,
+      "/fileadmin/doc/CDM/UsageOptimal/Guides-serieI/Guide-Rhinosinusite-Adulte.pdf",
+      "Mis à jour en septembre 2017 ; en ligne sur le site de l'INESSS le 18 décembre 2026.",
+      "Rhinosinusite aiguë de l'adulte en première ligne.",
+      [
+        E("SRC-INESSS-RSA-virale", "Considérations importantes", ["La majorité des rhinosinusites aiguës sont d'origine virale, et un faible pourcentage se compliqueront d'une infection bactérienne.", "La rhinosinusite aiguë se résorbe habituellement d'elle-même à l'intérieur de 10 à 14 jours.", "généralement, le traitement antibiotique n'est pas nécessaire même pour les rhinosinusites aiguës bactériennes."], ["KE-054-03a", "KE-054-03b", "KE-054-03c", "KE-004-02"], RSA),
+        E("SRC-INESSS-RSA-bacterienne", "Rhinosinusite aiguë bactérienne", ["Les symptômes de la rhinosinusite aiguë bactérienne et ceux de la rhinosinusite aiguë virale se chevauchent.", "Le diagnostic de la rhinosinusite aiguë bactérienne s'appuie sur une des deux situations cliniques suivantes :", "Symptômes persistants (de 10 à 14 jours) sans amélioration", "Aggravation des symptômes après 5 à 7 jours suivant une amélioration initiale (infection biphasique)"], ["KE-054-02", "KE-054-03a"], RSA),
+        E("SRC-INESSS-RSA-alarme", "Signaux d'alarme", ["Atteinte importante de l'état général", "Céphalée intense (risque de rhinosinusite", "Consultation urgente en milieu hospitalier", "Œdème/rougeur périorbitaire"], ["KE-054-01a", "KE-054-01b"], RSA,
+          note="Tableau lu sur l'image de la page : atteinte importante de l'état général, céphalée intense, fièvre objectivée persistante (plus de 38 °C) et œdème ou rougeur périorbitaire mènent à une consultation urgente en milieu hospitalier."),
+        E("SRC-INESSS-RSA-radiographie", "Radiographie", "La radiographie n'est pas requise de façon routinière.", ["KE-054-02"], RSA),
+        E("SRC-INESSS-RSA-observation", "Antibiothérapie", ["L'option d'observation – qui consiste à ne pas prescrire immédiatement un antibiotique et à demander au patient de consulter à nouveau son médecin en cas d'aggravation ou en l'absence d'amélioration de ses symptômes après 48 à 72 h – est une option valable chez les patients ayant une atteinte modérée."], ["KE-054-02", "KE-054-03c"], RSA),
+        E("SRC-INESSS-RSA-traitement", "Antibiothérapie", ["Lors de l'utilisation d'antibiotiques durant les trois derniers mois par un patient, prescrire un antibiotique d'une classe différente.", "L'azithromycine n'a pas d'indication pour la rhinosinusite aiguë bactérienne."], ["KE-054-02", "KE-004-01"], RSA),
+        E("SRC-INESSS-RSA-efficacite", "Antibiothérapie", ["L’efficacité des antibiotiques est modeste", "Parmi environ 17 patients souffrant de rhinosinusite aiguë bactérienne recevant un antibiotique, un seul verra une amélioration globale de ses symptômes.", "Parmi environ 8 patients souffrant de rhinosinusite aiguë bactérienne recevant un antibiotique, un patient ressentira des effets indésirables."], ["KE-054-02", "KE-054-03c"], RSAL),
+        E("SRC-INESSS-RSA-amoxicilline", "Antibiothérapie de 1re intention", ["ANTIBIOTHÉRAPIE DE 1RE INTENTION", "Amoxicilline2 500 mg PO TID 5 jours", "Lévofloxacine 500 mg PO DIE 10 jours", "Échec du traitement de 1re intention"], ["KE-054-02"], RSAL,
+          note="Tableau lu sur l'image de la page : amoxicilline 500 mg PO TID pendant 5 jours en première intention ; amoxicilline-clavulanate, lévofloxacine ou moxifloxacine en deuxième intention (échec après 72 à 96 h ou effets indésirables)."),
+      ]),
+  INS("SRC-INESSS-BRONCHITE-2017", "Bronchite aiguë",
+      "Guide d'usage optimal, septembre 2017, mis à jour en novembre 2017", 2017,
+      "/fileadmin/doc/CDM/UsageOptimal/Guides-serieI/Guide_BronchiteAigue.pdf",
+      "Mis à jour en novembre 2017 ; en ligne sur le site de l'INESSS le 18 décembre 2026.",
+      "Bronchite aiguë de l'adulte en santé, en première ligne.",
+      [
+        E("SRC-INESSS-BR-virale", "Considérations importantes", ["La majorité (>90 %) des bronchites aiguës sont d'origine virale.", "Les symptômes de bronchite aiguë se résorbent généralement d'eux-mêmes.", "Le traitement antibiotique n'est généralement pas recommandé pour un individu en santé atteint de bronchite aiguë."], ["KE-004-02", "KE-054-03b", "KE-054-03c"], BR),
+        E("SRC-INESSS-BR-symptomes", "Diagnostic", ["La toux avec ou sans expectoration est le symptôme majeur de la bronchite aiguë et dure en général 2 à 3", "semaines, mais peut aller jusqu'à 6 semaines.", "La présence d'expectorations purulentes ou colorées n'est pas un bon indicateur d'infection bactérienne chez l'individu en santé", "La fièvre est souvent absente, un état subfébrile peut être présent", "la présence de fièvre suggère la possibilité d'une autre pathologie (p. ex. pneumonie)."], ["KE-054-03a", "KE-054-03b", "KE-004-02"], BR),
+        E("SRC-INESSS-BR-coqueluche", "Diagnostic", ["Envisager une infection à B. pertussis si plus d'un de ces facteurs sont présents :", "toux coqueluchoïde (aboyante, chant de coq), toux durant > 3 semaines, vomissements (causés par la toux), exposition à B. pertussis, patient non vacciné contre la coqueluche ou ayant besoin d'un rappel."], ["KE-054-03a", "KE-004-04"], BR),
+        E("SRC-INESSS-BR-tests", "Test microbiologique et radiographie", ["L'identification de l'agent infectieux n'est pas recommandée", "dans certains contextes épidémiologiques (p. ex. risque d'infection à l'influenza ou à B. pertussis) ou en présence de symptômes d'allure grippale, une recherche de l'agent infectieux peut être faite.", "La radiographie n'est pas recommandée"], ["KE-004-04"], BR),
+        E("SRC-INESSS-BR-prevention", "Mesures préventives", ["Hygiène régulière des mains et étiquette respiratoire.", "Vaccination annuelle contre l'influenza", "Vaccination ou rappel de vaccination (>10 ans) pour la coqueluche;"], ["KE-054-07a"], BR),
+      ]),
+  INS("SRC-INESSS-PAC-ADULTE-2017", "Pneumonie acquise en communauté chez l'adulte",
+      "Guide d'usage optimal, septembre 2017", 2017,
+      "/fileadmin/doc/CDM/UsageOptimal/Guides-serieI/Guide_Pneumo_Web.pdf",
+      "Guide de septembre 2017 ; en ligne sur le site de l'INESSS le 18 décembre 2026.",
+      "Pneumonie acquise en communauté de l'adulte traitée à domicile.",
+      [
+        E("SRC-INESSS-PAC-generalites", "Généralités", ["Entre 20 et 40 % des pneumonies doivent être traitées à l'hôpital.", "En Amérique du Nord, environ 20 % des pneumonies prouvées sont causées par des agents", "pathogènes atypiques.", "Mycoplasma pneumoniae", "Chlamydophila pneumoniae", "Legionella spp"], ["KE-080-03", "KE-080-05"], PAC),
+        E("SRC-INESSS-PAC-vaccination", "Mesures préventives", ["Éradication du tabagisme", "Vaccin contre le pneumocoque", "La vaccination des populations à risque", "Le vaccin contre l'influenza pourrait avoir un effet protecteur contre la pneumonie pour les personnes âgées (> 65 ans) vivant en communauté.", "Âgées de plus de 65 ans; asplénie anatomique ou fonctionnelle; immunosuppression; insuffisance rénale; maladie chronique ou condition chronique (maladie pulmonaire / cardiaque / hépatique);", "diabète."], ["KE-080-09", "KE-054-07a"], PAC),
+        E("SRC-INESSS-PAC-signes", "Diagnostic", ["la combinaison de symptômes et de signes altérés est essentielle pour suggérer un diagnostic de pneumonie et en évaluer la sévérité.", "Ces signes possèdent une moins bonne valeur prédictive chez les patients asthmatiques ou atteints de maladie pulmonaire obstructive chronique (MPOC). Une radiographie est souhaitable pour confirmer le diagnostic chez ces patients."], ["KE-080-01", "KE-080-02"], PAC),
+        E("SRC-INESSS-PAC-radiographie", "Radiographie", ["La radiographie pulmonaire est fortement recommandée dans le but de confirmer un diagnostic pour lequel un doute subsiste après l'évaluation des principaux signes et symptômes ou en cas de suspicion de complications.", "Elle n'est pas essentielle lorsque le diagnostic de pneumonie ou d'une autre pathologie est évident."], ["KE-080-02"], PAC),
+        E("SRC-INESSS-PAC-culture", "Test microbiologique", ["La culture d'expectorations n'est généralement pas nécessaire au traitement de la pneumonie à domicile.", "certains tests d'identification peuvent être utiles dans des contextes épidémiologiques particuliers (p. ex. influenza, Legionnella)."], ["KE-004-04"], PAC),
+        E("SRC-INESSS-PAC-CRB65", "Critères de sévérité", ["le score de sévérité CRB65 peut aider à évaluer l'endroit optimal pour le traitement, mais il ne remplace pas le jugement clinique.", "Désorientation (endroit, temps ou personne)", "> 30 respirations / min", "Tension artérielle diastolique ≤ 60 mmHg OU", "Tension artérielle systolique < 90 mmHg", "Âgé de 65 ans et plus", "Traiter à la maison (voir tableau d'antibiothérapie)", "Diriger vers l'hôpital", "(sauf si le point provient du critère d'âge; à ce moment, employer le jugement clinique)"], ["KE-080-05"], PAC,
+          note="Tableau lu sur l'image de la page : total de 0, risque faible, traitement à la maison ; total de 1 ou plus, diriger vers l'hôpital, sauf si le seul point vient de l'âge."),
+        E("SRC-INESSS-PAC-fluoroquinolones", "Antibiothérapie", ["La résistance in vitro de S. pneumoniae à l'érythromycine (macrolide) est d'environ 17 % au Québec (2014).", "En raison de la possibilité d'effets indésirables majeurs, les fluoroquinolones devraient être utilisées", "lorsqu'aucun autre traitement n'est possible."], ["KE-080-07", "KE-004-01"], PAC),
+        E("SRC-INESSS-PAC-sante", "Antibiothérapie de 1re intention, individu en santé", ["Clarithromycine 500 mg PO BID OU", "Doxycycline 100 mg PO BID OU", "Amoxicilline (haute dose) 1000 mg PO TID", "L'usage d'amoxicilline à haute dose en première intention offre une couverture ciblant majoritairement S. pneumoniae, sans effet sur les bactéries atypiques."], ["KE-080-07", "KE-080-03"], PAC,
+          note="Tableau lu sur l'image de la page : individu en santé, clarithromycine, azithromycine, doxycycline ou amoxicilline à haute dose, en monothérapie."),
+        E("SRC-INESSS-PAC-comorbidites", "Antibiothérapie de 1re intention, comorbidités", ["Si présence de comorbidités importantes :", "maladie chronique cardiaque, pulmonaire, hépatique ou rénale", "immunosuppression, chimiothérapie", "Si usage d'antibiotiques au cours des 3 derniers mois", "OU employer une des bithérapies indiquées ci-dessus."], ["KE-080-04b", "KE-080-07"], PAC,
+          note="Tableau lu sur l'image de la page : en présence de comorbidités importantes ou d'antibiotiques au cours des 3 derniers mois, amoxicilline à haute dose (ou amoxicilline-clavulanate) associée à un macrolide ou à la doxycycline."),
+        E("SRC-INESSS-PAC-2e-intention", "Antibiothérapie de 2e intention", ["Indication : échec du traitement de 1re intention après 72-96 h", "Les classes concernées sont : macrolide, pénicilline ou tétracycline.", "Lors de l'utilisation d'un macrolide, considérer une pénicilline avant une tétracycline en raison du risque de résistance croisée."], ["KE-080-08b"], PAC,
+          note="Tableau lu sur l'image de la page : en cas d'échec, choisir un antibiotique d'une classe différente parmi les choix de 1re intention ou employer une bithérapie ; lévofloxacine ou moxifloxacine en présence de comorbidités importantes."),
+        E("SRC-INESSS-PAC-suivi", "Suivi et étapes de guérison", ["Une absence d'amélioration ou une aggravation des symptômes et des signes après 72 h de traitement", "un changement d'antibiothérapie ou une hospitalisation selon la sévérité de la pneumonie.", "La guérison de la pneumonie est un processus de longue durée.", "La fièvre devrait avoir disparu.", "La douleur pleurale et la production d'expectorations devraient avoir considérablement diminué.", "La toux et la dyspnée devraient avoir considérablement diminué.", "La plupart des symptômes devraient être résolus, bien que la fatigue puisse toujours être présente.", "Retour à la normale pour la plupart des gens."], ["KE-080-08a", "KE-080-10"], PAC,
+          note="Tableau lu sur l'image de la page : fièvre disparue à 3 jours ; douleur pleurale et expectorations nettement diminuées à 1 semaine ; toux et dyspnée à 4 semaines ; la plupart des symptômes résolus à 3 mois ; retour à la normale à 6 mois."),
+        E("SRC-INESSS-PAC-controle", "Suivi et étapes de guérison", ["Une radiographie pulmonaire de contrôle est généralement recommandée pour les patients à risque de", "(p. ex. fumeurs ou anciens fumeurs d'âge moyen) huit semaines après le diagnostic.", "Le diabète, l'insuffisance rénale et l'alcoolisme peuvent ralentir le processus de guérison observable à la radiographie."], ["KE-080-10"], PAC,
+          note="La phrase coupée se lit « à risque de néoplasie pulmonaire » sur l'image de la page."),
+      ]),
+  INS("SRC-INESSS-CELLULITE-2026", "Cellulite infectieuse chez l'adulte",
+      "Guide d'usage optimal publié le 24 juillet 2026, révisé le 5 novembre 2026", 2026,
+      "/fileadmin/doc/INESSS/Outils/GUO/Cellulite/INESSS-GUO_Cellulite_Adulte.pdf",
+      "Révisé le 5 novembre 2026.",
+      "Cellulite infectieuse de l'adulte. Sert ici au recours sélectif aux cultures.",
+      [
+        E("SRC-INESSS-CEL-culture", "Tests microbiologiques", ["Les tests microbiologiques sur les échantillons cutanés (culture bactérienne et sensibilité aux antibiotiques) sont recommandés uniquement en présence d'un écoulement purulent ou dans des circonstances exceptionnelles (p. ex., morsures profondes) décrites dans l'outil de la culture de plaie.", "La cellulite infectieuse est rarement causée par le S. aureus résistant à la méthicilline (SARM).", "Le SARM est suspecté en présence de PURULENCE et d'un des éléments suivants :", "Furonculose ou abcès à répétition", "Hospitalisation prolongée ou récente", "Procédures invasives récentes"], ["KE-004-04", "KE-004-01"], CEL),
+      ]),
+  INS("SRC-INESSS-INFECTION-URINAIRE-2024", "Infection urinaire chez les personnes de 14 ans et plus",
+      "Guide d'usage optimal, décembre 2023 (© Gouvernement du Québec, avril 2024)", 2024,
+      "/fileadmin/doc/CDM/UsageOptimal/Guides-serieI/Guide_InfectionUrinaire.pdf",
+      "Version de décembre 2023, publiée en avril 2024 ; en ligne sur le site de l'INESSS le 18 décembre 2026. Ne s'applique pas à la grossesse.",
+      "Infection urinaire (cystite, pyélonéphrite) des personnes de 14 ans et plus, hors grossesse, en première ligne.",
+      [
+        E("SRC-INESSS-IU-complique", "Définitions, facteurs de risque de complication", ["Infection urinaire (cystite ou pyélonéphrite), aigüe ou récidivante, qui survient chez une personne qui présente au moins un des facteurs de risque de complication suivants :", "diabète mal contrôlé", "être un homme (ou personne de sexe masculin attribué à la naissance)", "immunosuppression", "port d'un cathéter urinaire (sonde urinaire à demeure)", "obstruction des voies urinaires (p. ex. calcul rénal)", "pathologie rénale chronique"], ["KE-056-01", "KE-056-03"], IUA),
+        E("SRC-INESSS-IU-recidivante", "Définitions", ["Infection urinaire qui survient plus de 2 fois par 6 mois ou plus de 3 fois par année.", "Lorsqu'elle survient de 2 à 4 semaines après le traitement initial, il peut également s'agir d'une infection persistante (rechute précoce) en raison d'une résistance bactérienne, d'un traitement inadéquat ou encore d'une anomalie anatomique ou fonctionnelle de l'appareil urinaire."], ["KE-056-02", "KE-056-03"], IUA),
+        E("SRC-INESSS-IU-sepsis", "Définitions", "Infection à point de départ urinaire (ou des organes génitaux chez l'homme) accompagnée d'une réponse inflammatoire systémique pouvant conduire à un dysfonctionnement multiorgane menaçant le pronostic vital.", ["KE-056-01"], IUA),
+        E("SRC-INESSS-IU-personne-agee", "Histoire de santé, personne âgée", ["Chez une personne âgée, des manifestations non spécifiques (p. ex. détérioration de l'état général, apparition récente ou aggravation de la confusion) ou atypiques (p. ex. incontinence urinaire, rétention urinaire) peuvent survenir en présence d'une infection urinaire.", "Avant de conclure à la présence d'une infection urinaire sur la seule base de ces manifestations, il importe de rechercher la survenue ou la persistance de symptômes et signes suggestifs d'une infection urinaire et d'envisager une autre condition de santé.", "L'examen physique est particulièrement important chez les personnes âgées ou qui présentent un profil gériatrique, puisqu'elles peuvent éprouver des difficultés à exprimer leurs symptômes, ou ceux-ci peuvent être masqués ou absents (p. ex. fièvre)."], ["KE-056-05"], IUA),
+        E("SRC-INESSS-IU-bandelette", "Analyses de biologie médicale", ["Lors d'une analyse par bandelette urinaire, l'absence de leucocytes et de nitrites diminue grandement la probabilité d'une cystite.", "Le dépistage de la bactériurie asymptomatique n'est PAS RECOMMANDÉ, sauf avant des interventions en urologie lorsqu'un traumatisme muqueux est anticipé.", "Le recours à une culture d'urine n'est PAS RECOMMANDÉ en contrôle ou de routine (p. ex. mensuellement), sauf en cas d'évolution clinique défavorable (persistance ou réapparition rapide des symptômes après le traitement)."], ["KE-056-05", "KE-004-04"], IUA),
+        E("SRC-INESSS-IU-culture-facultative", "Indications des analyses de biologie médicale", ["FACULTATIVES en PRÉSENCE de symptômes et de signes suggestifs d'une cystite aigüe non compliquée (probabilité prétest élevée)", "Une culture d'urine devrait être réalisée avant d'entreprendre un traitement de seconde intention."], ["KE-004-04", "KE-056-04"], IUL),
+        E("SRC-INESSS-IU-culture-compliquee", "Indications des analyses de biologie médicale", ["RECOMMANDÉE pour toutes les personnes qui présentent des symptômes ou signes suggestifs d'une cystite compliquée ou à risque de le devenir ou d'une pyélonéphrite", "La bandelette urinaire seule ne devrait pas être utilisée pour exclure une infection urinaire.", "En cas de suspicion de pyélonéphrite et en présence de fièvre avec atteinte importante de l'état général, des hémocultures (si disponibles dans le milieu de soins et avant d'administrer la première dose d'antibiotiques), une formule sanguine complète et une mesure de la créatinine devraient également être envisagées."], ["KE-004-04", "KE-056-01", "KE-004-05"], IUA),
+        E("SRC-INESSS-IU-imagerie", "Examens paracliniques supplémentaires", "Selon les éléments colligés à l'histoire de santé, une investigation supplémentaire pourrait être nécessaire (p. ex. échographie rénale, tomodensitométrie de l'appareil urinaire) afin d'exclure des facteurs de complication ou d'autres pathologies urinaires (p. ex. obstruction des voies urinaires, lithiase rénale).", ["KE-056-01", "KE-056-02"], IUA),
+        E("SRC-INESSS-IU-differentiel", "Diagnostics différentiels", ["infections vaginales (p. ex. candidose vulvovaginale, vaginose bactérienne, trichomonase)", "pathologies gynécologiques (p. ex. maladie inflammatoire pelvienne, grossesse extra-utérine, rupture d'un kyste ovarien)", "orchi-épididymite", "prostatite", "calcul urinaire avec ou sans sepsis urinaire", "infections transmises sexuellement (p. ex. cervicite ou urétrite causées par Chlamydia trachomatis, Neisseria gonorrhoeae, Mycoplasma genitalium ou par Trichomonas vaginalis)", "rétention urinaire"], ["KE-056-06", "KE-055-02a"], IUA),
+        E("SRC-INESSS-IU-choix", "Principes de traitement", ["La prescription responsable d'antibiotiques a pour but de prévenir l'apparition et la propagation de la résistance antimicrobienne, ainsi que de limiter les réactions indésirables et les dommages au microbiome.", "Le choix de l'antibiotique devrait tenir compte, lorsque disponibles, de la résistance locale (consulter les données régionales), des résultats antérieurs de culture d'urine et de la gravité de l'infection.", "vérifier que la souche bactérienne est sensible à l'antibiotique prescrit et ajuster le traitement en conséquence en administrant autant que possible des antibiotiques à spectre étroit (si pertinent)."], ["KE-004-01", "KE-056-04"], IUA),
+        E("SRC-INESSS-IU-bacteriurie-differe", "Principes de traitement", ["La bactériurie asymptomatique ne doit pas être traitée par un antibiotique, sauf avant des interventions en urologie lorsqu'un traumatisme muqueux est anticipé.", "Dans le cas d'une cystite non compliquée, l'amorce d'un traitement antibiotique peut être retardée (traitement différé) en présence de symptômes urinaires de légers à modérés, d'un bon état général, du suivi disponible et de l'accord de la personne après une discussion exposant le rapport risque-avantage."], ["KE-056-04", "KE-056-05"], IUA),
+        E("SRC-INESSS-IU-duree", "Antibiothérapie", ["Selon les principes d'antibiogouvernance, une durée de traitement minimale est à privilégier.", "En cas de récidive d'une infection urinaire au cours des 3 mois suivants, l'efficacité de l'antibiotique contre la souche bactérienne lors du dernier épisode devrait idéalement être vérifiée avant de represcrire le même antibiotique."], ["KE-004-01", "KE-056-04"], IUA),
+        E("SRC-INESSS-IU-cystite-femme", "Traitement oral de la cystite aigüe chez la femme", ["TRAITEMENT ORAL DE LA CYSTITE AIGÜE CHEZ LA FEMME", "Nitrofurantoïne2,3 monohydrate/ macrocristaux 100 mg PO BID", "Fosfomycine (trométhamine de) 3 g PO Une dose unique"], ["KE-056-04"], IUA,
+          note="Tableau lu sur l'image de la page 8 : cystite non compliquée, nitrofurantoïne 5 jours, triméthoprime-sulfaméthoxazole 160/800 mg BID 3 jours ou fosfomycine 3 g en dose unique ; cystite compliquée ou à risque de le devenir, 7 jours (7 à 10) ; fluoroquinolones en 2e intention."),
+        E("SRC-INESSS-IU-cystite-homme", "Traitement oral de la cystite aigüe chez l'homme", ["TRAITEMENT ORAL DE LA CYSTITE AIGÜE CHEZ L'HOMME", "Triméthoprime-sulfaméthoxazole2 7 jours (7 à 10 jours) 160/800 mg PO BID", "Fluoroquinolones3"], ["KE-056-04"], IUA,
+          note="Tableau lu sur l'image de la page 9 : chez l'homme, triméthoprime-sulfaméthoxazole ou une fluoroquinolone pendant 7 jours (7 à 10) en première intention."),
+        E("SRC-INESSS-IU-pyelo", "Traitement oral de la pyélonéphrite", ["Le traitement de la pyélonéphrite peut nécessiter un traitement par voie intraveineuse ou intramusculaire selon la présence de facteurs de risque de complication ou de critères de gravité (p. ex. sepsis urinaire), selon les données de résistance bactérienne locale aux traitements de première intention ou si la personne est incapable de prendre des antibiotiques oraux.", "Femme : 7 jours", "Homme : 10 jours", "Lors du traitement par voie orale d'une pyélonéphrite, réévaluer systématiquement l'état de la personne à 72 h post-traitement."], ["KE-056-04", "KE-056-01"], IUA,
+          note="Tableau lu sur l'image de la page : triméthoprime-sulfaméthoxazole 10 jours, ou une fluoroquinolone (7 jours chez la femme, 10 jours chez l'homme)."),
+        E("SRC-INESSS-IU-fluoroquinolones", "Notes des tableaux", ["En cas de traitement par une fluoroquinolone au cours des 3 à 6 derniers mois (quelle que soit la raison du traitement), envisager le recours à un antibiotique d'une autre classe.", "L'usage des fluoroquinolones est associé à un risque de survenue d'effets indésirables significatifs (p. ex. anévrisme et dissection aortique, tendinopathie, diarrhée ou colite à Clostridioides difficile)"], ["KE-004-01", "KE-056-04"], IUA),
+        E("SRC-INESSS-IU-prevention", "Prévention des récidives chez la femme", ["réduire le risque d'infection urinaire – p. ex. hydratation abondante, régularisation du transit intestinal, essuyage de l'avant vers l'arrière après la défécation, miction postcoïtale, évitement des spermicides.", "L'emploi d'œstrogènes vaginaux peut réduire la fréquence des infections urinaires chez les femmes ménopausées qui présentent des cystites récidivantes non compliquées."], ["KE-056-03"], IUA),
+        E("SRC-INESSS-IU-hopital", "Consultation en médecine spécialisée", ["Situations qui pourraient nécessiter une consultation en milieu hospitalier (selon le jugement clinique et l'organisation des soins et services) :", "obstruction des voies urinaires en présence de symptômes ou signes d'une infection", "pyélonéphrite compliquée ou nosocomiale ou présence de facteurs de risque d'infection par des entérobactéries multirésistantes", "rétention urinaire aigüe", "suspicion de sepsis", "Situations où une orientation vers la médecine spécialisée est à envisager :", "anomalie anatomique ou fonctionnelle de l'appareil urinaire", "présence d'une hématurie persistante non expliquée"], ["KE-056-01", "KE-056-02", "KE-004-05"], IUA),
+      ]),
+  INS("SRC-INESSS-ITSS-CTNG-2026", "Traitement pharmacologique des ITSS : infection à Chlamydia trachomatis ou à Neisseria gonorrhoeae",
+      "Guide d'usage optimal, modifié en novembre 2026", 2026,
+      "/fileadmin/doc/INESSS/Outils/Guides_ITSS/Guide_ITSS-Chlamydia_gonorrhoeae.pdf",
+      "Modifié en novembre 2026. Le Guide canadien sur les infections transmissibles sexuellement (canada.ca) ne se lit pas depuis cette session.",
+      "Infection confirmée à C. trachomatis ou à N. gonorrhoeae chez les personnes de 14 ans et plus, et leurs partenaires.",
+      [
+        E("SRC-INESSS-CT-personne", "Intervention auprès de la personne atteinte", ["un traitement adéquat et un suivi de la personne atteinte ;", "une recommandation indiquant de s'abstenir d'avoir des contacts sexuels jusqu'à 7 jours après la fin d'un traitement à dose unique OU jusqu'à la fin d'un traitement à doses multiples ET jusqu'à la résolution des symptômes", "le soutien auprès de la personne atteinte dans sa démarche visant la notification et le traitement de ses partenaires. La direction de santé publique (DSP) régionale peut offrir du soutien dans cette démarche."], ["KE-055-01", "KE-055-06"], CT),
+        E("SRC-INESSS-CT-partenaires", "Intervention auprès des partenaires", ["dans les 60 jours précédant les premiers symptômes ou le prélèvement ; OU", "pendant que la personne avait des symptômes ; OU", "une évaluation clinique comprenant l'identification des facteurs de risque d'ITSS ;", "en l'absence de signes ou de symptômes, un traitement épidémiologique sans attendre les résultats du dépistage", "Le TAP demeure une mesure d'exception."], ["KE-055-06"], CT),
+        E("SRC-INESSS-CT-MADO", "Maladie à déclaration obligatoire", "Les infections à C. trachomatis, à N. gonorrhoeae ainsi que la LGV, documentées par une analyse de laboratoire, doivent être déclarées par les cliniciens à la DSP régionale.", ["KE-055-06"], CT),
+        E("SRC-INESSS-CT-chlamydia", "Traitement de l'infection à C. trachomatis", ["1ER CHOIX : doxycycline2 100 mg PO BID x 7 jours", "2E CHOIX3 : azithromycine4 1 g PO en dose unique", "1ER CHOIX : azithromycine4 1 g PO en dose unique", "La doxycycline est contre-indiquée lors de la grossesse."], ["KE-055-04"], CT,
+          note="Les chiffres collés aux noms renvoient aux notes du tableau. Le second premier choix (azithromycine) est celui de la grossesse."),
+        E("SRC-INESSS-CT-gonorrhee", "Traitement de l'infection à N. gonorrhoeae", ["1ER CHOIX3 : ceftriaxone4 500 mg IM en dose unique", "2E CHOIX5 : céfixime 800 mg PO en dose unique ET azithromycine6 2 g PO en dose unique", "La prévalence de la co-infection avec C. trachomatis est élevée. Lorsque la ceftriaxone est employée en monothérapie, un traitement contre l'infection à C. trachomatis doit être prescrit si la présence de cette infection ne peut pas être exclue par un résultat d'analyse microbiologique négatif à tous les sites exposés."], ["KE-055-04"], CT,
+          note="Les chiffres collés aux noms renvoient aux notes du tableau."),
+        E("SRC-INESSS-CT-controle", "Test de contrôle", ["Effectuer un test de contrôle dans tous les cas.", "Problème anticipé d'adhésion au traitement", "TAAN effectué le plus tôt possible à partir de 3 semaines après la fin du traitement", "Si le prélèvement est effectué dans les 3 semaines suivant le traitement, la recherche de N. gonorrhoeae doit se faire par culture.", "La réalisation du test de contrôle est primordiale en présence d'une grossesse."], ["KE-055-07"], CT,
+          note="Tableau lu sur l'image de la page : test de contrôle dans tous les cas d'infection à N. gonorrhoeae ; pour C. trachomatis, en cas de persistance ou d'apparition de signes ou de symptômes, de grossesse, d'adhésion douteuse, de schéma non recommandé, d'infection rectale traitée sans doxycycline ou de LGV."),
+        E("SRC-INESSS-CT-reinfection", "Réinfection", "Afin de détecter une possible réinfection, recommander un dépistage 3 à 6 mois après le traitement de l'infection initiale à toutes les personnes infectées par C. trachomatis ou N. gonorrhoeae.", ["KE-055-03"], CT),
+      ]),
+  INS("SRC-INESSS-ITSS-SYNDROMES-2024", "Traitement pharmacologique des ITSS : approche syndromique",
+      "Guide d'usage optimal, décembre 2024", 2024,
+      "/fileadmin/doc/INESSS/Outils/Guides_ITSS/Guide_ITSS-Syndromes.pdf",
+      "Version de décembre 2024, en ligne sur le site de l'INESSS le 18 décembre 2026.",
+      "Syndromes cliniques potentiellement associés à une ITSS (cervicite, urétrite, AIP, épididymite, rectite), avant les résultats des analyses.",
+      [
+        E("SRC-INESSS-SY-approche", "Généralités", ["porte exclusivement sur la prise en charge des syndromes cliniques potentiellement associés à des infections transmissibles sexuellement et par le sang (ITSS) avant l'obtention des résultats des analyses de laboratoire (approche syndromique).", "Les analyses microbiologiques appropriées doivent être réalisées pour tous les sites exposés.", "La culture pour la recherche de Neisseria gonorrhoeae demeure un test de choix en présence de signes ou de symptômes, en plus du prélèvement pour la recherche de Chlamydia trachomatis et N. gonorrhoeae par test d'amplification des acides nucléiques (TAAN)."], ["KE-055-04", "KE-055-02b", "KE-055-07"], SY),
+        E("SRC-INESSS-SY-evaluation", "Intervention auprès de la personne atteinte", "une évaluation clinique comprenant un examen physique, l'identification des facteurs de risque d'ITSS et la recherche des ITSS", ["KE-055-02b", "KE-055-05b"], SY),
+        E("SRC-INESSS-SY-manifestations", "Cervicite et urétrite, manifestations cliniques", ["Pertes vaginales inhabituelles", "Saignements vaginaux intermenstruels ou postcoïtaux", "Exsudat endocervical mucopurulent ou purulent", "Brûlures mictionnelles", "Inconfort urétral", "Écoulement urétral", "La pollakiurie, l'hématurie, le ténesme vésical et la miction impérieuse sont rarement associés à une urétrite."], ["KE-055-02a", "KE-056-06"], SY),
+        E("SRC-INESSS-SY-persistance", "Cervicite et urétrite, étiologie", ["Si les résultats des analyses sont négatifs pour C. trachomatis et N. gonorrhoeae et que les symptômes persistent, d'autres agents pathogènes, tels que Mycoplasma genitalium et Trichomonas vaginalis, devraient être recherchés en plus d'envisager d'autres causes.", "Il est possible que la cause des symptômes demeure inconnue."], ["KE-055-08", "KE-055-02b"], SY),
+        E("SRC-INESSS-SY-traitement", "Cervicite et urétrite, traitement", ["Ceftriaxone2 500 mg IM en dose unique", "Doxycycline3 100 mg PO BID x 7 jours"], ["KE-055-04"], SY,
+          note="Premier choix, lu sur l'image de la page : ceftriaxone 500 mg IM en dose unique ET doxycycline 100 mg PO BID pendant 7 jours. Les chiffres collés aux noms renvoient aux notes du tableau."),
+        E("SRC-INESSS-SY-AIP", "Atteinte inflammatoire pelvienne", ["Dyspareunie profonde", "Fièvre (l'absence de fièvre n'exclut pas le diagnostic d'une AIP)", "Sensibilité abdominale basse, à une ou aux deux annexes ou à la mobilisation du col utérin", "L'absence de détection de C. trachomatis ou de N. gonorrhoeae à partir des prélèvements effectués", "n'exclut pas le diagnostic d'une AIP."], ["KE-055-08", "KE-055-02a"], SY),
+      ]),
+  {
+    "id": "SRC-MSSS-GQDI-2019",
+    "titre": "Guide québécois de dépistage des infections transmissibles sexuellement et par le sang",
+    "organisme": "Ministère de la Santé et des Services sociaux du Québec",
+    "reference": "Mise à jour de juillet 2019 (publication 19-308-13W)",
+    "annee": 2019, "rang": 4,
+    "type": "Guide provincial",
+    "source_regionale": True,
+    "liens": {"pdf": "https://publications.msss.gouv.qc.ca/msss/fichiers/2019/19-308-13W.pdf", "page": "https://publications.msss.gouv.qc.ca/msss/document-000090/"},
+    "statut": "actuel",
+    "statut_note": "Mise à jour de juillet 2019, toujours en ligne sur le site des publications du ministère le 18 décembre 2026. Retenu faute de pouvoir lire le Guide canadien sur les ITS (canada.ca) depuis cette session.",
+    "portee": "Dépistage des ITSS, démarche prétest, évaluation du risque et counseling préventif. Source provinciale de rang 4.",
+    "langue": "français",
+    "verification": {"date": D8, "acces": "PDF complet du guide (240 pages)", "methode": "Citations comparées automatiquement au texte du PDF"},
+    "extraits": [
+      E("SRC-GQDI-fenetre", "Section 8.1, période fenêtre", ["La période fenêtre, ou période muette, couvre la période entre l'exposition à une ITSS et le moment où l'infection peut être détectée par une analyse de laboratoire.", "Lorsque le dépistage est indiqué, on peut procéder immédiatement aux prélèvements, en tenant compte du fait que les infections auxquelles la personne a été exposée pendant les dernières activités comportant un risque de transmission pourraient ne pas être détectées. Si les résultats sont négatifs, de nouveaux prélèvements seront effectués à la fin de la période fenêtre."], ["KE-055-08"], GQ),
+      E("SRC-GQDI-chlamydia", "Section 8.2.1, infection à Chlamydia trachomatis", ["L'analyse recommandée pour le dépistage de l'infection à Chlamydia trachomatis causée par les génotypes D à K est un TAAN.", "La période fenêtre se termine quatorze jours après l'exposition."], ["KE-055-08", "KE-055-07"], GQ),
+      E("SRC-GQDI-prelevement", "Prélèvements", ["Faire le prélèvement même si la femme a ses menstruations.", "Faire le prélèvement urinaire, peu importe le moment de la dernière miction (même si, idéalement, la personne ne devrait pas avoir uriné depuis au moins une heure)."], ["KE-055-07"], GQ),
+      E("SRC-GQDI-faux-negatifs", "Section 8.7.2, faux négatifs", ["Un résultat d'analyse peut être faussement négatif ou indéterminé pour plusieurs raisons", "sensibilité imparfaite inhérente à une analyse;", "prélèvement effectué trop tôt après l'exposition;", "prélèvement urinaire ou urétral fait trop tôt après la miction;"], ["KE-055-08", "KE-055-07"], GQ),
+      E("SRC-GQDI-pretest", "Section 9.1, information prétest", ["L'information minimale à transmettre comprend les éléments suivants :", "le fait que le test est volontaire et confidentiel, et que la personne peut le refuser;", "les raisons justifiant un dépistage;", "les avantages et les inconvénients du dépistage, de façon générale;", "la nécessité d'aviser ses partenaires si une infection est détectée"], ["KE-055-05a", "KE-055-01"], GQ),
+      E("SRC-GQDI-risque", "Section 9.2, évaluation du niveau de risque", ["L'évaluation du niveau de risque permet de déterminer les infections à rechercher, les analyses à effectuer et la pertinence d'un dépistage périodique", "Elle permet aussi d'orienter le counseling préventif.", "les comportements sexuels : sexe du ou des partenaires, nombre de partenaires, pratiques sexuelles", "les habitudes de vie : consommation d'alcool ou de drogues, incluant la voie de consommation;", "le moment de la dernière activité comportant un risque de contracter une ITSS."], ["KE-055-05b"], GQ),
+      E("SRC-GQDI-counseling", "Section 9.3, counseling sur les approches préventives", ["à favoriser l'adoption et le maintien de comportements sécuritaires;", "à soutenir la prise de décision quant à l'immunisation et au dépistage;", "à favoriser la participation de la personne atteinte à la notification de ses partenaires.", "Offrir un counseling préventif en fonction des risques décelés :"], ["KE-055-01", "KE-055-05c"], GQ),
+      E("SRC-GQDI-groupes", "Section 8.4.2, dépistage annuel des groupes à risque", ["Il est recommandé d'offrir un test au moins une fois par année aux personnes pour qui le dépistage est indiqué", "personne de 25 ans et moins sexuellement active;", "HARSAH;", "personne qui reçoit une prophylaxie préexposition au VIH", "personne ayant un partenaire sexuel vivant avec le VIH;"], ["KE-055-03", "KE-055-05c"], GQ),
+      E("SRC-GQDI-VIH-primo", "Chapitre sur le VIH, tableau clinique", ["La majorité des personnes en primo-infection présenteront des symptômes (syndrome rétroviral aigu).", "Ils s'apparentent à ceux d'autres syndromes viraux, de même qu'à ceux de la grippe et de la mononucléose (fièvre, myalgies, maux de gorge, céphalées, nausées, diarrhée et vomissements, etc.)."], ["KE-055-02a"], GQ),
+    ],
+  },
+  {
+    "id": "SRC-GECSSP-CTNG-2021",
+    "titre": "Chlamydia and Gonorrhea (2021)",
+    "organisme": "Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP)",
+    "reference": "Recommandation publiée en 2021",
+    "annee": 2021, "rang": 1,
+    "type": "Recommandation canadienne officielle de prévention",
+    "liens": {"en": "https://canadiantaskforce.ca/guidelines/published-guidelines/chlamydia-and-gonorrhea/"},
+    "statut": "actuel",
+    "statut_note": "Recommandation de 2021, affichée sur le site du GÉCSSP le 18 décembre 2026.",
+    "portee": "Dépistage de la chlamydia et de la gonorrhée en soins primaires chez les personnes sexuellement actives qui n'appartiennent pas à un groupe à risque élevé connu.",
+    "langue": "anglais (version française publiée)",
+    "verification": {"date": D8, "acces": "Page de la recommandation sur le site du GÉCSSP", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-GECSSP-CT-recommandation", "Recommandation", ["We recommend opportunistic screening of sexually active individuals under 30 years of age who are not known to belong to a high-risk group, annually, for chlamydia and gonorrhea at primary care visits, using a self- or clinician-collected sample (Conditional recommendation; very low-certainty evidence).", "Providers should refer to relevant national, provincial, or local guidance for screening of individuals known to belong to specific high-risk groups."], ["KE-055-03"], GCT),
+    ],
+  },
+  SCP5("SRC-SCP-OMA-2016", "Management of acute otitis media in children six months of age and older", "comité des maladies infectieuses et d'immunisation",
+       "Le Saux N, Robinson JL", "Document de principes publié le 5 février 2016, réaffirmé le 21 novembre 2024 (Paediatr Child Health 2016;21(1):39-44)", 2016,
+       "Ligne directrice d'une société médicale canadienne", "acute-otitis-media", "Réaffirmé le 21 novembre 2024.",
+       "Otite moyenne aiguë de l'enfant de 6 mois et plus.",
+       [
+         E("SRC-SCP-OMA-diagnostic", "Diagnostic", ["Symptoms are nonspecific and, by themselves, are insufficient to diagnose AOM.", "To diagnose AOM, there must be acute onset of symptoms such as otalgia (or nonspecific symptoms in nonverbal children), signs of a middle ear effusion associated with inflammation of the middle ear (ie, a TM that is bulging and, usually, very erythematous or hemorrhagic, and yellow or cloudy in colour) or a TM that has ruptured."], ["KE-054-04", "KE-054-03a"], AOM),
+         E("SRC-SCP-OMA-externe", "Diagnostic différentiel", ["Otalgia as a symptom should be distinguished from pain in the external canal due to otitis externa (which results in pain on movement of the tragus and inflammation of the ear canal usually without any systemic symptoms).", "the drainage associated with acute symptoms of AOM and perforation should always be distinguished from otitis externa, chronic ear drainage from a previous perforation (with no middle ear inflammation) or drainage associated with a tympanostomy tube, because management for these conditions would be very different."], ["KE-054-04"], AOM),
+         E("SRC-SCP-OMA-mastoidite", "Complications", ["The most common complication of AOM is acute mastoiditis.", "clinical symptoms, such as pain or swelling over the mastoid bone (behind the ear), suggest mastoiditis."], ["KE-054-04", "KE-054-01a"], AOM),
+         E("SRC-SCP-OMA-observation", "Observation", "Children who have a mild or moderately bulging TM, and who are mildly ill, alert, responding to antipyretics, have a low-grade fever (<39°C) and mild otalgia can be safely managed with an observation or 'watchful waiting' period of 24 h to 48 h.", ["KE-054-04", "KE-054-03c"], AOM),
+         E("SRC-SCP-OMA-amoxicilline", "Traitement", ["empirical amoxicillin remains the drug of first choice.", "Five days of antimicrobial treatment with oral amoxicillin has been shown to be at least as effective as 10 days of therapy in most children ≥2 years of age with uncomplicated disease.", "Ten days of oral antimicrobial treatment courses are appropriate for children <2 years of age, for children with recurrent AOM or otitis media associated with a perforated TM, and for cases where initial therapy failed."], ["KE-054-04", "KE-004-01"], AOM),
+       ]),
+  SCP5("SRC-SCP-ALLERGIE-BETALACTAMES-2020", "Beta-lactam allergy in the paediatric population", "section d'allergie",
+       "Wong T, Atkinson A, t'Jong G, Rieder MJ, Chan ES, Abrams EM", "Point de pratique publié le 30 janvier 2020, réaffirmé le 12 janvier 2026 (Paediatr Child Health 2020;25(1):62)", 2020,
+       "Point de pratique d'une société médicale canadienne", "beta-lactam-allergy", "Réaffirmé le 12 janvier 2026.",
+       "Enfants et adolescents qui déclarent une allergie aux bêta-lactamines.",
+       [
+         E("SRC-SCP-BL-etiquette", "Introduction et épidémiologie", ["Beta-lactam allergy labels are associated with negative clinical and administrative outcomes, including use of less desirable alternative antibiotics, longer hospitalizations, increasing antibiotic-resistant infections, and greater medical costs.", "over 90% of individuals reporting this allergy are able to tolerate the medications prescribed after evaluation by an allergist.", "In paediatric patients labelled with beta-lactam allergy and referred to an allergist, 94% to 96% tolerate beta-lactam challenges upon further evaluation", "Paediatric patients labelled as having a beta-lactam allergy are often misdiagnosed due to misclassification of symptoms of illness or common side effects of antibiotic medications.", "Most maculopapular exanthems in children are caused by infection and do not contraindicate further use of antibiotics"], ["KE-004-03"], BL),
+         E("SRC-SCP-BL-histoire", "Évaluation", ["Detailed history-taking is critical to the evaluation of possible beta-lactam allergy, the level of patient risk, and for deciding whether skin testing or an oral challenge is indicated.", "Individuals with a history of suspected penicillin reaction but who have since tolerated one course of the medication are not allergic.", "A family history of beta-lactam allergy has not been shown to increase the risk in individuals"], ["KE-004-03"], BL),
+         E("SRC-SCP-BL-risque", "Prise en charge selon le risque", ["Individuals at low risk for penicillin allergy can safely have the medication prescribed again. Mild, delayed exanthems do not contraindicate further use of these antibiotics.", "Administration of a single test dose of amoxicillin (15 mg/kg) with a 1-hour observation period can provide reassurance and confirm that no allergy is present.", "Individuals with suspected IgE-mediated allergy should not be prescribed penicillin. They must be referred to a paediatric allergist for assessment.", "Individuals who have experienced severe systemic or cutaneous delayed adverse reactions following a dose of penicillin, should not be prescribed this antibiotic in the future."], ["KE-004-03"], BL),
+         E("SRC-SCP-BL-anaphylaxie", "Types de réactions", "Anaphylactic reactions to penicillin medications are rare, having been reported in <1% of children and young adults.", ["KE-004-03"], BL),
+       ]),
+  SCP5("SRC-SCP-SGA-2021", "Group A streptococcal (GAS) pharyngitis: A practical guide to diagnosis and treatment", "comité des maladies infectieuses et d'immunisation",
+       "Sauve L, Forrester AM, Top KA", "Point de pratique publié le 29 juillet 2021, réaffirmé le 24 novembre 2026 (Paediatr Child Health 2021;26(5):319)", 2021,
+       "Point de pratique d'une société médicale canadienne", "group-a-streptococcal", "Réaffirmé le 24 novembre 2026.",
+       "Pharyngite à streptocoque du groupe A chez l'enfant et l'adolescent.",
+       [
+         E("SRC-SCP-SGA-complications", "Introduction", "GAS pharyngitis can lead to suppurative complications, including peritonsillar and retropharyngeal abscess, and sepsis.", ["KE-054-01a"], GAS),
+         E("SRC-SCP-SGA-tableau", "Présentation clinique", ["GAS pharyngitis is characterized by fever >38.0°C, moderate to severe sore throat, very tender anterior cervical lymphadenopathy, absence of cough and rhinorrhea, and inflamed and/or purulent tonsils.", "Symptoms are generally self-limited, resolving without treatment in 4 to 5 days.", "Positive throat cultures in children with symptoms of viral upper respiratory infection (i.e., rhinorrhea, cough) and sore throat often indicate GAS carriage in the setting of viral pharyngitis."], ["KE-054-03a"], GAS),
+         E("SRC-SCP-SGA-test", "Diagnostic", ["For children with a high pre-test probability of having GAS pharyngitis (e.g., a CENTOR score ≥3), microbiological diagnosis is important to limit inappropriate antibiotic use", "Microbiological confirmation of GAS pharyngitis using RADT and/or culture is recommended before initiating antimicrobial therapy in low-risk populations."], ["KE-054-03a", "KE-054-03c"], GAS),
+         E("SRC-SCP-SGA-traitement", "Traitement", ["Although GAS pharyngitis is self-limited, treatment is indicated within 9 days of symptom onset to prevent ARF and suppurative complications", "The optimal treatment for GAS pharyngitis continues to be penicillin or amoxicillin for 10 days, because all Group A streptococci are susceptible to penicillin", "For children with non-anaphylactic hypersensitivity reactions to penicillins, an oral amoxicillin challenge or cephalexin is recommended", "For the very rare patient with a clear history of anaphylaxis or documented type 1 hypersensitivity to penicillins, acceptable options are azithromycin, clarithromycin, and clindamycin. However, resistance to macrolides and clindamycin has been documented in up to 20% of isolates."], ["KE-054-03c", "KE-004-01", "KE-004-03"], GAS),
+         E("SRC-SCP-SGA-RAA", "Populations à risque élevé de rhumatisme articulaire aigu", ["In populations at higher risk for ARF, such as children living in the Canadian North or in overcrowded housing conditions, and Indigenous and Pacific Islander children, a high index of clinical suspicion for GAS is needed", "In communities at high risk for ARF (and specifically in northern or Indigenous communities), testing should be considered in any child ≥3 years of age presenting with sore throat."], ["KE-054-05"], GAS),
+       ]),
+  SCP5("SRC-SCP-PNEUMONIE-2024", "Uncomplicated pneumonia in healthy Canadian children and youth: Practice points for management", "comité des maladies infectieuses et d'immunisation",
+       "Le Saux N, Robinson JL ; mis à jour par Barton-Forbes M, Viel-Thériault I, Penner J", "Point de pratique publié le 31 octobre 2018, mis à jour le 14 mars 2024, réaffirmé le 24 novembre 2026", 2024,
+       "Point de pratique d'une société médicale canadienne", "pneumonia-management-children-youth", "Mis à jour le 14 mars 2024 et réaffirmé le 24 novembre 2026.",
+       "Pneumonie non compliquée de l'enfant et de l'adolescent en santé.",
+       [
+         E("SRC-SCP-PNP-symptomes", "Présentation clinique", ["The symptoms of pneumonia may be nonspecific, especially in infants and younger children.", "Chest or abdominal pain may also be prominent features.", "M pneumoniae is typically characterized by malaise and headache for seven to 10 days before the onset of fever and cough, which then predominate."], ["KE-080-01", "KE-080-03"], PNP),
+         E("SRC-SCP-PNP-saturation", "Examen", ["Measurement of oxygen saturation with pulse oximetry is indicated in all patients presenting to a hospital or with significant illness because hypoxemia may not be clinically apparent and cyanosis is only associated with severe hypoxemia.", "However, a normal oxygen saturation does not exclude the possibility of pneumonia."], ["KE-080-02", "KE-080-06"], PNP),
+         E("SRC-SCP-PNP-radiographie", "Imagerie", ["When bacterial pneumonia is suspected clinically (a febrile child with acute respiratory symptoms and physical findings compatible with consolidation or pleural effusion), a chest radiograph (both postero-anterior and lateral) should usually be obtained.", "in cases where the diagnosis of bacterial pneumonia is highly suspected from history, combined with typical clinical and physical findings and the child is not sufficiently ill to require hospitalization, a chest radiograph is not essential."], ["KE-080-02"], PNP),
+         E("SRC-SCP-PNP-hospitalisation", "Hospitalisation", ["Most children with pneumonia can be managed as outpatients.", "Hospitalization is generally indicated if a child has inadequate oral intake, is intolerant of oral therapy, has severe illness or respiratory compromise (eg, grunting, nasal flaring, apnea, hypoxemia), or if the pneumonia is complicated.", "There should be a lower threshold for admitting infants younger than six months of age to hospital"], ["KE-080-05", "KE-080-06"], PNP),
+         E("SRC-SCP-PNP-influenza", "Traitement", ["If influenza is detected or suspected, strong consideration should be given to prompt treatment with neuraminidase inhibitors (oseltamivir, zanamivir).", "manage with supportive care (ie, oxygen and rehydration if required) without antibiotics, unless there is convincing evidence of a secondary bacterial pneumonia."], ["KE-054-07b", "KE-080-06", "KE-080-07"], PNP),
+         E("SRC-SCP-PNP-amoxicilline", "Traitement", ["Therefore, outpatients with lobar or broncho-pneumonia should usually be treated with oral amoxicillin.", "children with non-severe pneumonia in ambulatory settings can be treated for 5 days"], ["KE-080-07", "KE-004-01"], PNP),
+         E("SRC-SCP-PNP-echec", "Absence de réponse", ["If patients with suspected bacterial pneumonia do not respond to therapy within 48 h to 72 h, a chest radiograph should be obtained and a further clinical evaluation carried out.", "This reassessment should indicate whether an empyema or other complication has developed in the interim.", "Further history or imaging may also suggest a less common cause (eg, tuberculosis) or a noninfectious etiology (eg, a collagen vascular disease)."], ["KE-080-08a"], PNP),
+         E("SRC-SCP-PNP-suivi", "Suivi", ["Clinical improvement (improved appetite, decreasing fever, resolution of tachypnea and decreasing oxygen requirements) should be evident within 48 h of starting antibiotic therapy with bacterial pneumonia.", "Radiographic resolution in most uncomplicated pneumonia cases may take up to four to six weeks. Repeat radiographs when children are otherwise well are not indicated to document improvement."], ["KE-080-10"], PNP),
+       ]),
+  SCP5("SRC-SCP-GRIPPE-2026", "Vaccine recommendations for children and youth for the 2026/2027 influenza season", "comité des maladies infectieuses et d'immunisation",
+       "Constantinescu CM", "Point de pratique publié le 14 août 2026", 2026,
+       "Recommandations d'une société médicale canadienne (d'après le CCNI)", "influenza-vaccine-children-youth", "Publié le 14 août 2026 pour la saison 2026-2027.",
+       "Vaccination antigrippale des enfants et des adolescents, saison 2026-2027.",
+       [
+         E("SRC-SCP-FLU-tous", "Résumé", "The Canadian Paediatric Society (CPS) continues to encourage annual influenza vaccination for ALL children and youth 6 months of age and older.", ["KE-054-07a"], FLU),
+         E("SRC-SCP-FLU-risque", "Fardeau et groupes à risque (encadré 1, recommandations du CCNI)", ["Children under 5 years of age are recognized to be at high risk of influenza-related complications or hospitalization.", "People at high risk for influenza-related complications or hospitalization", "All children 6 to 59 months of age", "Cardiac or pulmonary disorders, including bronchopulmonary dysplasia, cystic fibrosis, asthma", "Diabetes mellitus and other metabolic diseases", "Cancer, other immune-compromising conditions (due to underlying disease, therapy, or both)"], ["KE-054-05", "KE-054-07a", "KE-080-09"], FLU),
+       ]),
+  {
+    "id": "SRC-CHOISIR-AMMI-2022",
+    "titre": "Infectious Disease : Five Tests and Treatments to Question in Infectious Disease (2021) ; Four Tests and Treatments to Question in Paediatric Infectious Diseases and Medical Microbiology (2022)",
+    "organisme": "Choisir avec soin (Choosing Wisely Canada) et Association pour la microbiologie médicale et l'infectiologie Canada (AMMI Canada)",
+    "reference": "Listes mises à jour en juin 2021 (adultes) et en juillet 2022 (pédiatrie)",
+    "annee": 2022, "rang": 2,
+    "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+    "liens": {"en": "https://choosingwiselycanada.org/recommendation/infectious-disease/"},
+    "statut": "actuel",
+    "statut_note": "Dernières mises à jour indiquées sur la page : juin 2021 et juillet 2022.",
+    "portee": "Usage des antimicrobiens et des cultures, chez l'adulte et chez l'enfant.",
+    "langue": "anglais (version française publiée)",
+    "verification": {"date": D8, "acces": "Page des recommandations sur le site de Choisir avec soin", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-CHOISIR-AMMI-oral", "Adultes, recommandation 1", "Don't routinely prescribe intravenous forms of highly bioavailable antimicrobial agents for patients who can reliably take and absorb oral medications.", ["KE-004-01"], CWI),
+      E("SRC-CHOISIR-AMMI-penicilline", "Adultes, recommandation 2", ["Don't prescribe alternate second-line antimicrobials to patients reporting non-severe reactions to penicillin when beta-lactams are the recommended first-line therapy.", "it is important to obtain a detailed history of a patient's reported prior reaction to penicillin to determine whether beta-lactam therapy can be safely administered."], ["KE-004-03"], CWI),
+      E("SRC-CHOISIR-AMMI-PAC-enfant", "Pédiatrie, recommandation 1", ["Don't routinely use antibiotics other than amoxicillin in the treatment of children with presumed community-acquired pneumonia (in the outpatient setting).", "Preschool-aged children with CAP (community acquired pneumonia) frequently do not require antibiotics, as most disease is caused by viral infections."], ["KE-080-07", "KE-004-02"], CWI),
+      E("SRC-CHOISIR-AMMI-sac", "Pédiatrie, recommandation 2", ["Don't use a bag for collection of urine cultures to diagnose urinary tract infections.", "A bag urine culture cannot therefore be used to establish the diagnosis of UTI and may lead to overtreatment."], ["KE-004-04", "KE-056-02"], CWI),
+    ],
+  },
+  {
+    "id": "SRC-QC-ANTIVIRAUX-GRIPPE-2024",
+    "titre": "Médicaments antiviraux contre la grippe (influenza) pour les personnes à risque de complications",
+    "organisme": "Gouvernement du Québec (Québec.ca)",
+    "reference": "Page d'information, dernière mise à jour le 19 décembre 2024",
+    "annee": 2024, "rang": 4,
+    "type": "Information gouvernementale provinciale",
+    "source_regionale": True,
+    "liens": {"fr": "https://www.quebec.ca/sante/medicaments/medicaments-antiviraux-contre-la-grippe-influenza-pour-les-personnes-a-risque-de-complications"},
+    "statut": "actuel",
+    "statut_note": "Dernière mise à jour indiquée sur la page : 19 décembre 2024. Retenu faute de recommandation canadienne lisible sur les antiviraux chez l'adulte (le site canada.ca ne se lit pas depuis cette session).",
+    "portee": "Traitement antiviral de la grippe chez les personnes à risque de complications. Source provinciale de rang 4.",
+    "langue": "français",
+    "verification": {"date": D8, "acces": "Page complète de Québec.ca", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-QC-AV-indication", "Introduction", ["Des médicaments antiviraux sur ordonnance, tels que l'oseltamivir", "sont disponibles en pharmacie pour le traitement de la grippe (influenza) chez les personnes à risque de complications.", "Ces médicaments soulagent les symptômes de la grippe et réduisent leur durée et leur gravité.", "Le traitement doit être commencé dans les 48 heures après le début des symptômes.", "effectuez un test de dépistage de la grippe le plus rapidement possible."], ["KE-054-07b"], QAV),
+      E("SRC-QC-AV-groupes", "Groupes ciblés", ["Personnes âgées de 75 ans et plus;", "Résidents d'un centre d'hébergement et de soins de longue durée (CHSLD), d'une résidence pour aînés (RPA) ou d'une ressource intermédiaire, qu'ils soient publics ou privés;", "Personnes atteintes d'une maladie chronique ou d'une condition qui nécessite un suivi médical régulier", "Enfants âgés de moins de deux ans. Chez les enfants qui ont des symptômes grippaux légers, le traitement antiviral n'est pas recommandé si l'âge est le seul facteur de risque de complications.", "Les personnes qui vivent sous le même toit qu'une personne à risque de complications de la grippe ou qui prennent soin d'elle à domicile font également partie des personnes admissibles au traitement antiviral contre la grippe."], ["KE-054-05", "KE-054-07b"], QAV),
+    ],
+  },
+]
+
+ajouter_extraits("SRC-SCP-INFECTION-URINAIRE-2026",
+  E("SRC-SCP-IU-prelevement", "Méthodes de prélèvement", ["Urine cultures should only be performed using clean catch urine (CCU), mid-stream urine (MSU), catheter urine (cath-U), or suprapubic aspirate (SPA) samples", "Bag-U should be avoided in systemically ill children or those with high pretest probability of a UTI, because this method can delay initiation of antibiotic therapy"], ["KE-056-02", "KE-004-04"], IU),
+  E("SRC-SCP-IU-ambulatoire", "Prise en charge", ["Most children with uncomplicated UTI can be treated as outpatients.", "Hospitalization is appropriate for children with F-UTI who are systemically unwell, have features suggestive of urosepsis or meningitis, or have complicated UTI (c-UTI).", "Empiric oral options should prioritize the agents least likely to select for resistant organisms, such as cephalexin, provided local resistance is low."], ["KE-056-04", "KE-004-01"], IU),
+  E("SRC-SCP-IU-duree", "Durée du traitement", ["For uncomplicated F-UTI, a minimum 7-day course is adequate, provided there is rapid improvement.", "Cystitis: A 3-to-5-day course of oral antibiotics (nitrofurantoin requires a full 5-day course)"], ["KE-056-04"], IU),
+  E("SRC-SCP-IU-delai-echographie", "Imagerie", ["may also be scheduled within 6 weeks following treatment in uncomplicated UTI", "A VCUG is recommended", "scarring, or hydronephrosis have been identified."], ["KE-056-02"], IU),
+)
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
@@ -2038,10 +2390,16 @@ A_VERIFIER = [
   {"id": "SRC-GCI-ASPC", "titre": "Guide canadien d'immunisation (Agence de la santé publique du Canada)",
    "rang": 1, "objectifs_vises": ["KE-089-02"],
    "raison": "Le site canada.ca refuse la connexion depuis cette session. Avec l'accord du propriétaire (18 décembre 2026), les questions sur la vaccination s'appuient sur les principes communs du Protocole d'immunisation du Québec (rang 4, signalé) et ne portent ni sur les âges ni sur les doses du calendrier."},
+  {"id": "SRC-ASPC-GUIDE-ITS", "titre": "Guide canadien sur les infections transmissibles sexuellement (Agence de la santé publique du Canada)",
+   "rang": 1, "objectifs_vises": ["KE-055-02a", "KE-055-03", "KE-055-04", "KE-055-06", "KE-055-07"],
+   "raison": "Le site canada.ca refuse la connexion depuis cette session. Les questions sur les ITS s'appuient sur le GÉCSSP (dépistage), puis sur les guides de l'INESSS et le guide québécois de dépistage des ITSS, signalés comme sources provinciales."},
+  {"id": "SRC-ASPC-NORMES-TB", "titre": "Normes canadiennes pour la lutte antituberculeuse, 8e édition (Agence de la santé publique du Canada et Association pulmonaire du Canada)",
+   "rang": 1, "objectifs_vises": ["KE-080-11"],
+   "raison": "Le site canada.ca refuse la connexion et la revue qui publie les normes (Canadian Journal of Respiratory, Critical Care, and Sleep Medicine) refuse le téléchargement automatique (403). Aucune question ne porte sur la recherche des contacts de la tuberculose."},
 ]
 
 banque = {
-  "note": "Sources canadiennes vérifiées pour le lot pilote et les lots 2 à 4. Les citations sont recopiées mot pour mot dans la langue de la source ; chaque citation a été comparée automatiquement au texte téléchargé le jour de la vérification. Rang : hiérarchie documentaire du README.",
+  "note": "Sources canadiennes vérifiées pour le lot pilote et les lots 2 à 5. Les citations sont recopiées mot pour mot dans la langue de la source ; chaque citation a été comparée automatiquement au texte téléchargé le jour de la vérification. Rang : hiérarchie documentaire du README.",
   "date_verification": D3,
   "sources": SOURCES,
   "a_verifier": A_VERIFIER,

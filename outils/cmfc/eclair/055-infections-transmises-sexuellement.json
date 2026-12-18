@@ -1,0 +1,793 @@
+{
+  "sujet": {
+    "rang": 55,
+    "titre": "Infections transmises sexuellement"
+  },
+  "note": "Sources : Groupe d'étude canadien sur les soins de santé préventifs ; guides de l'INESSS (chlamydia et gonorrhée, syndromes associés aux ITSS) et Guide québécois de dépistage des ITSS (MSSS), signalés comme sources provinciales.",
+  "questions": [
+    {
+      "id": "E-055-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-055-05b"
+      ],
+      "enonce": "Sur quoi porte l'évaluation du risque d'ITSS, en plus des habitudes de vie ?",
+      "choix": [
+        "Les comportements sexuels",
+        "Les antécédents familiaux",
+        "Le revenu familial",
+        "Le niveau de scolarité"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois de dépistage, l'évaluation du risque porte sur les comportements sexuels (sexe et nombre des partenaires, pratiques), les habitudes de vie (alcool, drogues, voie de consommation) et le moment de la dernière activité à risque.",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-002",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-055-03"
+      ],
+      "enonce": "Avant quel âge le Groupe d'étude canadien recommande-t-il le dépistage annuel de la chlamydia et de la gonorrhée ?",
+      "choix": [
+        "30 ans",
+        "25 ans",
+        "20 ans",
+        "40 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le Groupe d'étude canadien (2021) recommande un dépistage opportuniste annuel de la chlamydia et de la gonorrhée chez les personnes sexuellement actives de moins de 30 ans qui n'appartiennent pas à un groupe à haut risque connu.",
+      "nuance_qc": "Le Groupe d'étude canadien recommande un dépistage annuel opportuniste avant 30 ans ; le guide québécois (MSSS) recommande un test au moins une fois par année aux personnes sexuellement actives de 25 ans et moins, et à d'autres groupes à risque.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-CT-recommandation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-003",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-055-03"
+      ],
+      "enonce": "À quelle fréquence le guide québécois recommande-t-il le dépistage aux personnes sexuellement actives de 25 ans et moins ?",
+      "choix": [
+        "Au moins une fois par année",
+        "Une fois tous les 3 ans",
+        "Une fois tous les 5 ans",
+        "Une seule fois dans la vie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le guide québécois recommande d'offrir un test au moins une fois par année aux personnes pour qui le dépistage est indiqué, dont les personnes sexuellement actives de 25 ans et moins.",
+      "nuance_qc": "Le Groupe d'étude canadien recommande un dépistage annuel opportuniste avant 30 ans ; le guide québécois (MSSS) recommande un test au moins une fois par année aux personnes sexuellement actives de 25 ans et moins, et à d'autres groupes à risque.",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-groupes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-055-07"
+      ],
+      "enonce": "Quelle analyse est recommandée pour le dépistage de la chlamydia ?",
+      "choix": [
+        "Un TAAN urinaire ou génital",
+        "Une sérologie des anticorps",
+        "Une culture sur gélose au sang",
+        "Un test rapide de l'antigène"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois, l'analyse recommandée pour le dépistage de l'infection à C. trachomatis est un test d'amplification des acides nucléiques (TAAN).",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-chlamydia",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-055-08"
+      ],
+      "enonce": "Combien de jours après l'exposition se termine la période fenêtre de l'infection à chlamydia ?",
+      "choix": [
+        "14 jours",
+        "3 jours",
+        "45 jours",
+        "90 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois, la période fenêtre de l'infection à chlamydia se termine 14 jours après l'exposition ; un test négatif fait plus tôt est répété à la fin de cette période.",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-chlamydia",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GQDI-fenetre",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-055-07"
+      ],
+      "enonce": "Chez une femme qui a ses règles, quand faire le prélèvement de dépistage de la chlamydia ?",
+      "choix": [
+        "Pendant les menstruations",
+        "Après les menstruations",
+        "Au milieu du cycle",
+        "Avant les prochaines règles"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois, on fait le prélèvement même si la femme a ses menstruations, pour ne pas manquer l'occasion de dépister.",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-prelevement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-055-08"
+      ],
+      "enonce": "Quelle cause de faux négatif est liée au prélèvement urinaire pour la chlamydia ?",
+      "choix": [
+        "Une miction trop récente",
+        "Une urine trop concentrée",
+        "Une infection urinaire associée",
+        "Une prise de contraceptif oral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois, un résultat peut être faussement négatif à cause de la sensibilité imparfaite du test, d'un prélèvement fait trop tôt après l'exposition ou d'un prélèvement urinaire ou urétral fait trop tôt après la miction.",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-faux-negatifs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-055-02a"
+      ],
+      "enonce": "Quel symptôme urinaire est rarement associé à une urétrite, selon l'INESSS ?",
+      "choix": [
+        "La miction impérieuse",
+        "La brûlure mictionnelle",
+        "L'inconfort urétral",
+        "L'écoulement urétral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la pollakiurie, l'hématurie, le ténesme vésical et la miction impérieuse sont rarement associés à une urétrite, qui cause plutôt des brûlures mictionnelles, un inconfort ou un écoulement urétral.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-SY-manifestations",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-055-02a"
+      ],
+      "enonce": "Quel saignement oriente vers une cervicite chez une femme qui consulte pour une dysurie ?",
+      "choix": [
+        "Un saignement postcoïtal",
+        "Une hématurie macroscopique",
+        "Des règles abondantes",
+        "Un saignement rectal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, des saignements vaginaux intermenstruels ou postcoïtaux, des pertes inhabituelles et un exsudat endocervical mucopurulent évoquent une cervicite.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-SY-manifestations",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-055-02a"
+      ],
+      "enonce": "Quel tableau présente la majorité des personnes en primo-infection au VIH ?",
+      "choix": [
+        "Un syndrome d'allure grippale",
+        "Une éruption vésiculaire génitale",
+        "Un écoulement urétral purulent",
+        "Une adénopathie inguinale isolée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois, la majorité des personnes en primo-infection ont un syndrome rétroviral aigu, semblable à la grippe ou à la mononucléose (fièvre, myalgies, maux de gorge, céphalées, troubles digestifs).",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-VIH-primo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-055-02b"
+      ],
+      "enonce": "Quelle analyse reste un test de choix pour la gonorrhée en présence de symptômes ?",
+      "choix": [
+        "La culture",
+        "La sérologie",
+        "La cytologie",
+        "L'antigène urinaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la culture pour N. gonorrhoeae demeure un test de choix en présence de signes ou de symptômes, en plus du TAAN pour la chlamydia et la gonorrhée, à tous les sites exposés.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-SY-approche",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-055-04"
+      ],
+      "enonce": "Quel traitement de l'urétrite l'INESSS associe-t-il à la ceftriaxone, avant les résultats ?",
+      "choix": [
+        "La doxycycline pendant 7 jours",
+        "La ciprofloxacine en dose unique",
+        "Le métronidazole pendant 7 jours",
+        "L'amoxicilline pendant 10 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, l'urétrite et la cervicite sont traitées avant les résultats par ceftriaxone 500 mg IM en dose unique et doxycycline 100 mg PO BID pendant 7 jours.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-SY-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-055-04"
+      ],
+      "enonce": "Quelle dose de ceftriaxone l'INESSS recommande-t-il pour une gonorrhée non compliquée ?",
+      "choix": [
+        "500 mg IM en dose unique",
+        "250 mg IM en dose unique",
+        "1 g IV pendant 7 jours",
+        "125 mg IM en dose unique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, le premier choix est la ceftriaxone 500 mg IM en dose unique ; on traite aussi la chlamydia si elle n'a pas été exclue, car la co-infection est fréquente.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CT-gonorrhee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-055-04"
+      ],
+      "enonce": "Quel est le premier choix pour traiter une chlamydia génitale chez l'adulte, en dehors de la grossesse ?",
+      "choix": [
+        "La doxycycline pendant 7 jours",
+        "L'azithromycine en dose unique",
+        "L'amoxicilline pendant 7 jours",
+        "La ceftriaxone en dose unique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, le premier choix est la doxycycline 100 mg PO BID pendant 7 jours ; l'azithromycine 1 g en dose unique est le deuxième choix, et le premier pendant la grossesse.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CT-chlamydia",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-055-04"
+      ],
+      "enonce": "Quel antibiotique contre la chlamydia est contre-indiqué pendant la grossesse ?",
+      "choix": [
+        "La doxycycline",
+        "L'azithromycine",
+        "L'amoxicilline",
+        "L'érythromycine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la doxycycline est contre-indiquée pendant la grossesse ; l'azithromycine en dose unique est alors le premier choix, et le test de contrôle est primordial.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CT-chlamydia",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-CT-controle",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-055-06"
+      ],
+      "enonce": "Sur combien de jours avant les symptômes ou le prélèvement recherche-t-on les partenaires à aviser ?",
+      "choix": [
+        "60 jours",
+        "14 jours",
+        "30 jours",
+        "365 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, on avise les partenaires des 60 jours précédant les premiers symptômes ou le prélèvement, ou pendant la période symptomatique ; sans symptômes, ils reçoivent un traitement épidémiologique sans attendre leurs résultats.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CT-partenaires",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-055-06"
+      ],
+      "enonce": "Combien de temps après un traitement à dose unique faut-il s'abstenir de relations sexuelles ?",
+      "choix": [
+        "7 jours",
+        "24 heures",
+        "48 heures",
+        "30 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la personne atteinte s'abstient de contacts sexuels jusqu'à 7 jours après la fin d'un traitement à dose unique, ou jusqu'à la fin d'un traitement à doses multiples, et jusqu'à la résolution des symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CT-personne",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-055-06"
+      ],
+      "enonce": "À qui les infections confirmées à chlamydia et à gonocoque doivent-elles être déclarées ?",
+      "choix": [
+        "À la santé publique",
+        "Au Collège des médecins",
+        "À la RAMQ",
+        "Au ministère de la Justice"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, les infections à C. trachomatis, à N. gonorrhoeae et la lymphogranulomatose vénérienne confirmées en laboratoire doivent être déclarées par les cliniciens à la direction régionale de santé publique, qui peut aussi soutenir la notification des partenaires.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CT-MADO",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-CT-personne",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-055-03"
+      ],
+      "enonce": "Quand recommander un dépistage de réinfection après le traitement d'une chlamydia ?",
+      "choix": [
+        "De 3 à 6 mois après",
+        "1 semaine après",
+        "Dans 2 ans",
+        "Seulement si symptômes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, on recommande un dépistage 3 à 6 mois après le traitement à toutes les personnes infectées par C. trachomatis ou N. gonorrhoeae, pour détecter une réinfection.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CT-reinfection",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-055-07"
+      ],
+      "enonce": "Quand faire le TAAN de contrôle après le traitement d'une gonorrhée ?",
+      "choix": [
+        "À partir de 3 semaines",
+        "Dès le lendemain",
+        "Après 6 mois",
+        "Après 1 an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, le test de contrôle, fait dans tous les cas de gonorrhée, est un TAAN le plus tôt possible à partir de 3 semaines après la fin du traitement ; plus tôt, la recherche de N. gonorrhoeae se fait par culture.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CT-controle",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-055-08"
+      ],
+      "enonce": "Quel signe d'atteinte inflammatoire pelvienne recherche-t-on à l'examen gynécologique ?",
+      "choix": [
+        "Une douleur au col mobilisé",
+        "Des pertes blanches grumeleuses",
+        "Un col de couleur violacée",
+        "Des lésions vésiculaires vulvaires"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, l'atteinte inflammatoire pelvienne se manifeste par une sensibilité abdominale basse, annexielle ou à la mobilisation du col, une dyspareunie profonde et parfois de la fièvre ; des prélèvements négatifs ne l'excluent pas.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-SY-AIP",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-055-08"
+      ],
+      "enonce": "Après des TAAN négatifs, quels agents rechercher si les symptômes d'urétrite persistent ?",
+      "choix": [
+        "M. genitalium et T. vaginalis",
+        "E. coli et Klebsiella",
+        "Candida et Gardnerella",
+        "Le VPH et l'herpès"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, si les analyses sont négatives pour C. trachomatis et N. gonorrhoeae et que les symptômes persistent, on recherche Mycoplasma genitalium et Trichomonas vaginalis, et on envisage d'autres causes.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-SY-persistance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-023",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-055-05c",
+        "KE-055-01"
+      ],
+      "enonce": "Quel but vise le counseling préventif des ITSS, selon le guide québécois ?",
+      "choix": [
+        "Des comportements sécuritaires",
+        "Un antibiotique préventif",
+        "Une abstinence définitive",
+        "Un dépistage moins fréquent"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois, le counseling préventif vise l'adoption et le maintien de comportements sécuritaires, soutient la décision sur l'immunisation et le dépistage, et favorise la notification des partenaires.",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-counseling",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-055-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-055-05a",
+        "KE-055-01"
+      ],
+      "enonce": "Quelle information doit précéder un dépistage des ITSS, selon le guide québécois ?",
+      "choix": [
+        "Le test est volontaire",
+        "Le test est obligatoire",
+        "Le résultat est public",
+        "Le test est payant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois, l'information minimale comprend le caractère volontaire et confidentiel du test et le droit de le refuser, les raisons du dépistage, ses avantages et inconvénients, et la nécessité d'aviser les partenaires en cas d'infection.",
+      "sources": [
+        {
+          "extrait": "SRC-GQDI-pretest",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

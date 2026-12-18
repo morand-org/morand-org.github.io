@@ -1,0 +1,870 @@
+{
+  "sujet": {
+    "rang": 56,
+    "titre": "Infection urinaire"
+  },
+  "note": "Sources : guide d'usage optimal de l'INESSS sur l'infection urinaire (2024), signalé comme source provinciale ; Société canadienne de pédiatrie (infection urinaire chez l'enfant, 2026) ; Choisir avec soin (gériatrie, AMMI Canada). L'infection urinaire pendant la grossesse n'est pas couverte : le guide de l'INESSS l'exclut et les directives de la SOGC n'ont pas pu être lues.",
+  "cas": [
+    {
+      "id": "C-056-01",
+      "milieu": "bureau",
+      "vignette": "Mme Gendron, 32 ans, consulte pour des brûlures mictionnelles, des mictions fréquentes et des envies pressantes d'uriner depuis 2 jours. Elle n'a pas de fièvre, pas de douleur lombaire et pas de pertes vaginales. Son test de grossesse urinaire est négatif. Elle a eu une cystite il y a 2 ans. Elle est en bonne santé et ne prend pas de médicament. La bandelette urinaire montre des leucocytes et des nitrites.",
+      "questions": [
+        {
+          "id": "Q-056-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-056-03",
+            "KE-056-01"
+          ],
+          "enonce": "Quels éléments, s'ils étaient présents, feraient de cette cystite une cystite compliquée ? Choisissez-en DEUX.",
+          "choix": [
+            "Un diabète mal contrôlé",
+            "Un calcul rénal connu",
+            "Des relations sexuelles récentes",
+            "La prise de la pilule",
+            "Une cystite il y a 2 ans",
+            "Une consommation de café"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (infection urinaire, 2024), l'infection urinaire est compliquée en présence d'au moins un facteur de risque : diabète mal contrôlé, sexe masculin, immunosuppression, sonde urinaire à demeure, obstruction des voies urinaires (p. ex. calcul rénal) ou maladie rénale chronique.",
+          "pourquoi_pas": {
+            "2": "Les relations sexuelles ne rendent pas la cystite compliquée ; la miction postcoïtale fait partie de la prévention.",
+            "3": "La contraception orale n'est pas un facteur de complication.",
+            "4": "Une cystite il y a 2 ans ne définit pas une infection récidivante (plus de 2 par 6 mois ou plus de 3 par année).",
+            "5": "Le café n'est pas un facteur de complication."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-complique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-recidivante",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-056-04"
+          ],
+          "enonce": "Faut-il une culture d'urine avant de la traiter ? Choisissez-en UNE.",
+          "choix": [
+            "Elle est facultative dans ce contexte",
+            "Elle est obligatoire avant le traitement",
+            "Elle doit être faite avec une hémoculture",
+            "Elle doit être répétée après le traitement",
+            "Elle remplace l'examen clinique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), la culture d'urine est facultative en présence de symptômes et de signes évocateurs d'une cystite aiguë non compliquée (probabilité prétest élevée). Elle devrait être faite avant un traitement de deuxième intention, et une culture de contrôle n'est pas recommandée sans évolution défavorable.",
+          "pourquoi_pas": {
+            "1": "Dans une cystite non compliquée typique, la culture est facultative.",
+            "2": "Les hémocultures s'envisagent dans la pyélonéphrite avec atteinte de l'état général.",
+            "3": "La culture de contrôle n'est pas recommandée en l'absence d'évolution défavorable.",
+            "4": "La culture complète l'évaluation clinique ; elle ne la remplace pas."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-culture-facultative",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-bandelette",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-003",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-056-04"
+          ],
+          "enonce": "Elle préférerait éviter un antibiotique si c'est sécuritaire. Quelles conditions permettent de différer le traitement ? Choisissez-en DEUX.",
+          "choix": [
+            "Des symptômes légers à modérés",
+            "Un suivi disponible au besoin",
+            "Une fièvre légère",
+            "Une douleur lombaire légère",
+            "Une grossesse débutante",
+            "Une sonde urinaire à demeure"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (infection urinaire, 2024), dans une cystite non compliquée, l'antibiotique peut être différé si les symptômes urinaires sont légers à modérés, l'état général est bon, un suivi est disponible et la personne est d'accord après une discussion des risques et des avantages.",
+          "pourquoi_pas": {
+            "2": "La fièvre évoque une atteinte haute ; le traitement différé vise la cystite non compliquée.",
+            "3": "Une douleur lombaire évoque une pyélonéphrite, qui ne se prête pas au traitement différé.",
+            "4": "La grossesse sort du cadre de la cystite non compliquée.",
+            "5": "La sonde urinaire à demeure rend l'infection compliquée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-bacteriurie-differe",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-complique",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-056-04"
+          ],
+          "enonce": "Le lendemain, ses symptômes s'aggravent et vous prescrivez un antibiotique. Lequel choisissez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Fosfomycine 3 g en dose unique",
+            "Amoxicilline 500 mg TID pendant 7 jours",
+            "Azithromycine 1 g en dose unique",
+            "Métronidazole 500 mg BID pendant 7 jours",
+            "Clindamycine 300 mg QID pendant 5 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), le traitement oral de la cystite aiguë chez la femme comprend la nitrofurantoïne 100 mg PO BID et la fosfomycine 3 g PO en dose unique. Le choix tient compte de la résistance locale et des cultures antérieures, en privilégiant le spectre le plus étroit possible.",
+          "pourquoi_pas": {
+            "1": "L'amoxicilline ne fait pas partie des traitements recommandés de la cystite chez la femme.",
+            "2": "L'azithromycine ne traite pas la cystite.",
+            "3": "Le métronidazole ne traite pas la cystite.",
+            "4": "La clindamycine ne traite pas la cystite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-cystite-femme",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-choix",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-005",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-056-03"
+          ],
+          "enonce": "Elle demande comment réduire le risque d'une autre cystite. Que lui conseillez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Uriner après les relations sexuelles",
+            "Boire abondamment",
+            "Utiliser un spermicide",
+            "S'essuyer de l'arrière vers l'avant",
+            "Limiter l'eau en soirée",
+            "Prendre des bains moussants"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (infection urinaire, 2024), on réduit le risque d'infection urinaire par une hydratation abondante, la régularisation du transit intestinal, l'essuyage de l'avant vers l'arrière après la défécation, la miction après les relations sexuelles et l'évitement des spermicides.",
+          "pourquoi_pas": {
+            "2": "L'INESSS recommande d'éviter les spermicides.",
+            "3": "On s'essuie de l'avant vers l'arrière après la défécation.",
+            "4": "Une hydratation abondante est recommandée.",
+            "5": "Les bains moussants peuvent irriter et imiter les symptômes d'une infection urinaire (SCP)."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-prevention",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-IU-presentation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-056-02",
+      "milieu": "domicile",
+      "vignette": "L'infirmière d'un CHSLD vous appelle au sujet de Mme Poirier, 86 ans, atteinte d'une démence modérée. Elle est plus confuse depuis 2 jours. Son urine est trouble et malodorante. La bandelette urinaire, faite de routine chaque mois à l'unité, montre des leucocytes et des nitrites. Sa température est de 37,6 °C. L'infirmière demande un antibiotique pour une infection urinaire.",
+      "questions": [
+        {
+          "id": "Q-056-006",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-056-05"
+          ],
+          "enonce": "Avant de conclure à une infection urinaire, que recherchez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Des symptômes ou signes urinaires",
+            "Une autre cause à sa confusion",
+            "L'odeur et la couleur de l'urine",
+            "Une nouvelle bandelette de contrôle",
+            "Une culture d'urine du mois passé",
+            "Une bactériurie lors d'un séjour passé"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (infection urinaire, 2024), une personne âgée peut présenter des manifestations non spécifiques, comme une confusion nouvelle. Avant de conclure à une infection urinaire sur cette seule base, on recherche des symptômes et des signes évocateurs et on envisage une autre condition ; l'examen physique est particulièrement important, car les symptômes peuvent être masqués.",
+          "pourquoi_pas": {
+            "2": "L'aspect et l'odeur de l'urine ne permettent pas de diagnostiquer une infection urinaire.",
+            "3": "Une bandelette positive sans symptômes ne distingue pas une bactériurie d'une infection.",
+            "4": "Une culture ancienne ne renseigne pas sur l'épisode actuel.",
+            "5": "Une bactériurie antérieure ne permet pas de conclure à une infection maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-personne-agee",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-007",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-056-05"
+          ],
+          "enonce": "À l'examen, elle a une toux nouvelle, une fréquence respiratoire de 26 par minute et une saturation de 89 %. La culture d'urine montre un E. coli. Quelle interprétation est la plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Une bactériurie sans infection urinaire",
+            "Une pyélonéphrite à E. coli",
+            "Une cystite compliquée",
+            "Un sepsis d'origine urinaire",
+            "Une infection urinaire basse atypique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), avant d'attribuer une confusion à une infection urinaire, on envisage une autre condition : ici, les signes respiratoires orientent vers une autre cause, comme une pneumonie. Choisir avec soin (gériatrie) rappelle que la bactériurie asymptomatique de la personne âgée n'entraîne pas d'effets indésirables et que son traitement n'apporte aucun bénéfice.",
+          "pourquoi_pas": {
+            "1": "Rien n'évoque une atteinte rénale ; les signes respiratoires orientent ailleurs.",
+            "2": "Sans symptômes urinaires, une culture positive correspond à une bactériurie.",
+            "3": "La détresse respiratoire suggère un autre foyer, pas une origine urinaire.",
+            "4": "Sans symptômes urinaires, la bactériurie ne suffit pas à poser ce diagnostic."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-personne-agee",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-bacteriurie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-signes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-008",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-056-04",
+            "KE-056-05"
+          ],
+          "enonce": "Que faites-vous au sujet de la bactériurie ? Choisissez-en UNE.",
+          "choix": [
+            "Ne pas la traiter par un antibiotique",
+            "La traiter par nitrofurantoïne 5 jours",
+            "La traiter par fosfomycine en dose unique",
+            "Refaire une culture dans une semaine",
+            "La traiter si la culture reste positive"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), la bactériurie asymptomatique ne doit pas être traitée par un antibiotique, sauf avant une intervention urologique avec traumatisme muqueux prévu. Choisir avec soin (gériatrie) déconseille de traiter la bactériurie de la personne âgée sans symptômes urinaires précis.",
+          "pourquoi_pas": {
+            "1": "Le traitement d'une bactériurie asymptomatique n'apporte aucun bénéfice et expose aux effets indésirables.",
+            "2": "Une dose unique reste un traitement inutile de la bactériurie asymptomatique.",
+            "3": "La culture de contrôle n'est pas recommandée de routine.",
+            "4": "La persistance de la bactériurie sans symptômes ne justifie pas de traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-bacteriurie-differe",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-bacteriurie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-bandelette",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-009",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-056-05"
+          ],
+          "enonce": "Quelle pratique de l'unité recommandez-vous de cesser ? Choisissez-en UNE.",
+          "choix": [
+            "Les bandelettes urinaires sans symptômes",
+            "La vaccination annuelle des résidents",
+            "L'hygiène des mains du personnel",
+            "La surveillance des signes vitaux",
+            "La revue périodique des médicaments"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), le dépistage de la bactériurie asymptomatique n'est pas recommandé, sauf avant une intervention urologique avec traumatisme muqueux prévu, et la culture d'urine de routine (p. ex. mensuelle) n'est pas recommandée.",
+          "pourquoi_pas": {
+            "1": "La vaccination des résidents est une mesure de prévention utile.",
+            "2": "L'hygiène des mains est une mesure de prévention utile.",
+            "3": "La surveillance des signes vitaux aide à repérer une infection réelle.",
+            "4": "La revue des médicaments est une bonne pratique chez la personne âgée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-bandelette",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-056-03",
+      "milieu": "bureau",
+      "vignette": "Léo, 18 mois, est amené par sa mère pour une fièvre à 39,2 °C depuis 2 jours. Il est irritable et a vomi une fois. Il n'a ni toux, ni écoulement nasal, ni diarrhée, ni éruption. Entre les épisodes de fièvre, il est alerte et joue. Il boit bien. L'examen ne montre pas de foyer infectieux ni de signe méningé. Il porte encore des couches.",
+      "questions": [
+        {
+          "id": "Q-056-010",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-056-05"
+          ],
+          "enonce": "Quels éléments de sa présentation sont compatibles avec une infection urinaire ? Choisissez-en DEUX.",
+          "choix": [
+            "La fièvre sans foyer apparent",
+            "L'irritabilité et les vomissements",
+            "Une toux avec rhinorrhée",
+            "Des vésicules dans la bouche",
+            "Une diarrhée sanglante",
+            "Une otalgie avec tympan bombé"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (infection urinaire, 2026), chez l'enfant qui ne parle pas encore, l'infection urinaire peut se limiter à une fièvre sans foyer ; d'autres signes non spécifiques sont l'irritabilité, les vomissements ou un tableau évoquant un sepsis.",
+          "pourquoi_pas": {
+            "2": "La toux et la rhinorrhée orientent vers une infection respiratoire virale.",
+            "3": "Des vésicules buccales orientent vers une infection virale.",
+            "4": "Une diarrhée sanglante oriente vers une gastroentérite bactérienne.",
+            "5": "Un tympan bombé est un foyer d'otite moyenne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-IU-presentation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-011",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-056-02"
+          ],
+          "enonce": "Comment recueillez-vous l'urine pour la culture ? Choisissez-en UNE.",
+          "choix": [
+            "Par cathétérisme vésical",
+            "Par un sac collecteur adhésif",
+            "Par une couche absorbante",
+            "Par un coton dans la couche",
+            "Par aspiration de la couche"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (infection urinaire, 2026), les cultures d'urine se font seulement sur une miction propre, un mi-jet, une urine par cathétérisme ou une ponction sus-pubienne. Chez l'enfant de 18 mois aux couches, le cathétérisme est la méthode pratique. AMMI Canada (Choisir avec soin) déconseille le sac collecteur pour la culture, car il ne permet pas d'établir le diagnostic.",
+          "pourquoi_pas": {
+            "1": "Une culture sur sac collecteur ne permet pas d'établir le diagnostic et mène à du surtraitement.",
+            "2": "L'urine recueillie dans une couche ne convient pas à la culture.",
+            "3": "L'urine recueillie dans une couche ne convient pas à la culture.",
+            "4": "L'urine recueillie dans une couche ne convient pas à la culture."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-IU-prelevement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-AMMI-sac",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-056-04"
+          ],
+          "enonce": "L'analyse montre des nitrites et une pyurie ; il est alerte et boit bien. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Un antibiotique oral à domicile, culture en cours",
+            "Une hospitalisation pour antibiotiques IV",
+            "Attendre la culture avant de traiter",
+            "Une échographie avant tout antibiotique",
+            "Une ceftriaxone IM quotidienne pendant 10 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (infection urinaire, 2026), la plupart des enfants atteints d'une infection urinaire non compliquée peuvent être traités en ambulatoire, par un antibiotique oral empirique choisi selon les cultures antérieures, la résistance locale et la gravité (p. ex. la céphalexine si la résistance locale est faible). L'hospitalisation vise l'enfant qui a l'air malade, un sepsis possible ou une infection compliquée.",
+          "pourquoi_pas": {
+            "1": "Il est alerte et boit bien : rien ne justifie l'hospitalisation.",
+            "2": "Une infection urinaire fébrile probable justifie de traiter sans attendre la culture.",
+            "3": "L'échographie se planifie après le traitement ; elle ne retarde pas l'antibiotique.",
+            "4": "Un antibiotique oral convient à l'enfant qui va bien et boit bien."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-IU-ambulatoire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-IU-empirique",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-056-04"
+          ],
+          "enonce": "Il s'améliore rapidement. Quelle durée totale de traitement visez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Au moins 7 jours",
+            "3 jours",
+            "5 jours",
+            "14 jours",
+            "21 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (infection urinaire, 2026), pour une infection urinaire fébrile non compliquée, un traitement d'au moins 7 jours suffit si l'amélioration est rapide ; la cystite de l'enfant se traite de 3 à 5 jours.",
+          "pourquoi_pas": {
+            "1": "Trois jours conviennent à une cystite, pas à une infection urinaire fébrile.",
+            "2": "Cinq jours conviennent à une cystite, pas à une infection urinaire fébrile.",
+            "3": "Une infection fébrile non compliquée qui s'améliore vite ne demande pas 14 jours.",
+            "4": "Une durée de 21 jours n'est pas indiquée pour une infection non compliquée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-IU-duree",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-014",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-056-02"
+          ],
+          "enonce": "Quel examen d'imagerie recommandez-vous après ce premier épisode ? Choisissez-en UNE.",
+          "choix": [
+            "Une échographie rénale et vésicale",
+            "Une cystographie mictionnelle d'emblée",
+            "Une tomodensitométrie abdominale",
+            "Une radiographie de l'abdomen",
+            "Une imagerie seulement s'il récidive"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (infection urinaire, 2026), on recommande une échographie rénale et vésicale à l'enfant de moins de 24 mois lors d'une première infection urinaire ; elle peut être planifiée dans les 6 semaines qui suivent le traitement si l'infection est non compliquée. La cystographie mictionnelle est recommandée si l'échographie montre une hydronéphrose ou des cicatrices, et peut être envisagée après des infections fébriles récidivantes.",
+          "pourquoi_pas": {
+            "1": "La cystographie se fait selon les résultats de l'échographie ou après des récidives.",
+            "2": "La tomodensitométrie n'est pas l'examen initial recommandé.",
+            "3": "La radiographie de l'abdomen ne recherche pas les anomalies de l'appareil urinaire.",
+            "4": "Avant 24 mois, l'échographie est recommandée dès la première infection."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-IU-echographie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-IU-delai-echographie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-IU-cystographie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-056-04",
+      "milieu": "bureau",
+      "vignette": "M. Bergeron, 58 ans, a une hypertrophie bénigne de la prostate traitée par tamsulosine. Il consulte pour des brûlures mictionnelles et des mictions fréquentes depuis 3 jours. Il n'a pas de fièvre, pas de douleur lombaire et pas d'écoulement urétral. Sa fonction rénale est normale. Il n'a pas reçu d'antibiotique depuis un an. La bandelette urinaire montre des leucocytes et des nitrites.",
+      "questions": [
+        {
+          "id": "Q-056-015",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-056-03"
+          ],
+          "enonce": "Comment classez-vous cette infection ? Choisissez-en UNE.",
+          "choix": [
+            "Une cystite compliquée, chez un homme",
+            "Une cystite aiguë non compliquée",
+            "Une bactériurie asymptomatique",
+            "Une pyélonéphrite aiguë",
+            "Une urétrite gonococcique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), être un homme est un facteur de risque de complication : toute cystite chez l'homme est une infection urinaire compliquée, au même titre que chez une personne diabétique mal contrôlée, immunosupprimée ou porteuse d'une sonde.",
+          "pourquoi_pas": {
+            "1": "Le sexe masculin est un facteur de complication.",
+            "2": "Il a des symptômes urinaires : ce n'est pas une bactériurie asymptomatique.",
+            "3": "Il n'a ni fièvre ni douleur lombaire.",
+            "4": "Il n'a pas d'écoulement urétral, et la bandelette montre des nitrites."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-complique",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-016",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-056-06"
+          ],
+          "enonce": "Quels éléments recherchez-vous pour écarter un autre diagnostic ? Choisissez-en DEUX.",
+          "choix": [
+            "Un écoulement urétral",
+            "Une douleur périnéale ou testiculaire",
+            "Des urines foncées le matin",
+            "Une nycturie stable depuis 5 ans",
+            "Une soif augmentée",
+            "Une constipation occasionnelle"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (infection urinaire, 2024), le diagnostic différentiel de la dysurie comprend les ITS (urétrite à C. trachomatis ou à N. gonorrhoeae), l'orchi-épididymite, la prostatite, le calcul urinaire et la rétention urinaire.",
+          "pourquoi_pas": {
+            "2": "Des urines plus foncées le matin sont banales.",
+            "3": "Une nycturie ancienne et stable s'explique par son hypertrophie prostatique connue.",
+            "4": "La soif ne fait pas partie du diagnostic différentiel de la dysurie.",
+            "5": "La constipation ne fait pas partie du diagnostic différentiel de la dysurie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-differentiel",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-017",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-056-01"
+          ],
+          "enonce": "Quel examen faites-vous avant de le traiter ? Choisissez-en UNE.",
+          "choix": [
+            "Une culture d'urine",
+            "Une échographie rénale d'emblée",
+            "Un dosage de l'APS",
+            "Une cystoscopie",
+            "Des hémocultures"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), la culture d'urine est recommandée pour toute personne qui présente une cystite compliquée ou à risque de le devenir, ou une pyélonéphrite ; la bandelette seule ne devrait pas servir à exclure une infection urinaire.",
+          "pourquoi_pas": {
+            "1": "L'imagerie s'envisage selon l'histoire, par exemple si l'on soupçonne une obstruction.",
+            "2": "Le dosage de l'APS pendant une infection urinaire n'aide pas au diagnostic.",
+            "3": "La cystoscopie n'a pas de place dans l'évaluation initiale.",
+            "4": "Sans fièvre ni atteinte de l'état général, les hémocultures ne sont pas indiquées."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-culture-compliquee",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-018",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-056-04"
+          ],
+          "enonce": "Quel traitement lui prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "TMP-SMX 160/800 mg BID pendant 7 jours",
+            "TMP-SMX 160/800 mg BID pendant 3 jours",
+            "Fosfomycine 3 g en dose unique",
+            "Amoxicilline 500 mg TID pendant 7 jours",
+            "Ceftriaxone 1 g IM en dose unique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), la cystite aiguë de l'homme se traite par triméthoprime-sulfaméthoxazole 160/800 mg PO BID pendant 7 jours (7 à 10 jours) ; les fluoroquinolones sont réservées à cause de leurs effets indésirables. La dose unique et les traitements courts conviennent à la cystite non compliquée de la femme.",
+          "pourquoi_pas": {
+            "1": "Trois jours conviennent à la cystite non compliquée de la femme, pas à la cystite de l'homme.",
+            "2": "La dose unique de fosfomycine vise la cystite non compliquée de la femme.",
+            "3": "L'amoxicilline ne fait pas partie des traitements recommandés de la cystite.",
+            "4": "Une dose unique de ceftriaxone ne traite pas une cystite compliquée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-cystite-homme",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-cystite-femme",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-fluoroquinolones",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-056-019",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-056-01",
+            "KE-056-02"
+          ],
+          "enonce": "Deux semaines après la fin du traitement, les mêmes symptômes reviennent. Quelles démarches faites-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Une culture d'urine avant de represcrire",
+            "Une échographie de l'appareil urinaire",
+            "Le même antibiotique sans culture",
+            "Un antibiotique en continu sans bilan",
+            "Une culture de contrôle chaque mois",
+            "Une cystoscopie avant toute culture"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (infection urinaire, 2024), une infection qui revient de 2 à 4 semaines après le traitement peut être une infection persistante, due à une résistance, à un traitement inadéquat ou à une anomalie anatomique ou fonctionnelle. On vérifie l'efficacité de l'antibiotique sur la souche avant de represcrire, et une échographie rénale peut exclure une obstruction ou une autre pathologie urinaire.",
+          "pourquoi_pas": {
+            "2": "En cas de récidive, on vérifie d'abord la sensibilité de la souche.",
+            "3": "Une prophylaxie sans bilan manquerait une cause anatomique ou une résistance.",
+            "4": "La culture de routine mensuelle n'est pas recommandée.",
+            "5": "La culture et l'échographie viennent avant une cystoscopie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-recidivante",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-imagerie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-duree",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

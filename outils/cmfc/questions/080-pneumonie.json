@@ -1,0 +1,811 @@
+{
+  "sujet": {
+    "rang": 80,
+    "titre": "Pneumonie"
+  },
+  "note": "Sources : guide d'usage optimal de l'INESSS sur la pneumonie acquise en communauté chez l'adulte (2017), signalé comme source provinciale ; Société canadienne de pédiatrie (pneumonie chez l'enfant, 2024) ; Choisir avec soin (AMMI Canada). Sans source canadienne lisible : la recherche des contacts (KE-080-11) et la prise en charge concomitante des comorbidités (KE-080-04a).",
+  "cas": [
+    {
+      "id": "C-080-01",
+      "milieu": "domicile",
+      "vignette": "Vous voyez Mme Lefebvre, 81 ans, dans sa résidence pour aînés. Elle a une insuffisance cardiaque stable et un diabète de type 2. Depuis 2 jours, elle est fatiguée, mange moins et a fait une chute sans blessure. Elle tousse un peu. Elle est bien orientée. Sa température est de 38,1 °C, sa fréquence respiratoire de 24 par minute, sa tension artérielle de 128/72 mmHg et sa saturation de 93 %. Vous entendez des crépitants à la base droite. Le personnel de la résidence peut la surveiller et lui donner ses médicaments.",
+      "questions": [
+        {
+          "id": "Q-080-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-080-01"
+          ],
+          "enonce": "Quel diagnostic devez-vous évoquer en premier ? Choisissez-en UNE.",
+          "choix": [
+            "Une pneumonie à présentation atypique",
+            "Une décompensation de son diabète",
+            "Une chute d'origine mécanique",
+            "Une infection urinaire basse",
+            "Un effet indésirable d'un médicament"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Devant une détérioration sans signes respiratoires francs (fatigue, baisse d'appétit, chute), il faut inclure la pneumonie dans le diagnostic différentiel. Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), c'est la combinaison de symptômes et de signes altérés, ici la fièvre, la tachypnée et des crépitants localisés, qui suggère le diagnostic et en évalue la sévérité.",
+          "pourquoi_pas": {
+            "1": "Rien n'évoque une décompensation diabétique, alors que la fièvre et les crépitants orientent vers les poumons.",
+            "2": "La chute s'inscrit dans une détérioration fébrile ; elle n'est pas seulement mécanique.",
+            "3": "Les crépitants localisés et la tachypnée orientent vers une pneumonie, pas vers une cystite.",
+            "4": "La fièvre et les crépitants orientent vers une infection pulmonaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-signes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-080-05"
+          ],
+          "enonce": "Quel est son score CRB65, et qu'en concluez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "1, dû à l'âge : décider selon le jugement",
+            "1 : hospitalisation obligatoire",
+            "2 : diriger vers l'hôpital",
+            "0 : traitement à domicile d'emblée",
+            "3 : diriger vers l'hôpital"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), le CRB65 compte la confusion, une fréquence respiratoire de plus de 30 par minute, une tension diastolique de 60 mmHg ou moins ou systolique de moins de 90 mmHg, et l'âge de 65 ans ou plus. Un score de 1 ou plus mène vers l'hôpital, sauf si le seul point vient de l'âge : on emploie alors le jugement clinique. Le score aide, mais ne remplace pas ce jugement.",
+          "pourquoi_pas": {
+            "1": "Quand le seul point vient de l'âge, la décision repose sur le jugement clinique.",
+            "2": "Elle n'a qu'un point : elle est orientée, sa fréquence respiratoire et sa tension sont normales.",
+            "3": "Son âge lui donne un point.",
+            "4": "Elle n'a qu'un point, dû à l'âge."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-CRB65",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-003",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-080-07",
+            "KE-080-04b",
+            "KE-080-03"
+          ],
+          "enonce": "Vous la traitez à la résidence. Quel antibiotique lui prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Amoxicilline haute dose et doxycycline",
+            "Amoxicilline à haute dose, seule",
+            "Doxycycline 100 mg BID, seule",
+            "Clarithromycine 500 mg BID, seule",
+            "Céfixime 400 mg DIE, seul"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), en présence de comorbidités importantes (maladie chronique cardiaque, pulmonaire, hépatique ou rénale, immunosuppression) ou d'antibiotiques au cours des 3 derniers mois, on emploie une bithérapie : amoxicilline à haute dose (ou amoxicilline-clavulanate) associée à un macrolide ou à la doxycycline. La monothérapie est réservée à la personne en santé. Environ 20 % des pneumonies prouvées sont causées par des agents atypiques (Mycoplasma, Chlamydophila, Legionella), que l'amoxicilline ne couvre pas.",
+          "pourquoi_pas": {
+            "1": "L'amoxicilline seule ne couvre pas les bactéries atypiques ; avec son insuffisance cardiaque, on emploie une bithérapie.",
+            "2": "La monothérapie vise la personne en santé, sans comorbidité importante.",
+            "3": "La monothérapie vise la personne en santé, sans comorbidité importante.",
+            "4": "Le céfixime ne fait pas partie des traitements recommandés de la pneumonie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-comorbidites",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-sante",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-generalites",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-004",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-080-10"
+          ],
+          "enonce": "Quelles consignes de suivi lui donnez-vous, ainsi qu'au personnel ? Choisissez-en DEUX.",
+          "choix": [
+            "Revenir sans amélioration à 72 heures",
+            "Une fatigue peut persister des semaines",
+            "Une radiographie de contrôle à 1 semaine",
+            "Une toux disparue en 3 jours",
+            "Cesser l'antibiotique si la fièvre tombe",
+            "Une culture d'expectorations au jour 3"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), une absence d'amélioration ou une aggravation après 72 heures de traitement mène à un changement d'antibiotique ou à une hospitalisation. La guérison est longue : la fièvre disparaît vers 3 jours, la toux et la dyspnée diminuent nettement vers 4 semaines, et la fatigue peut persister alors que la plupart des symptômes sont résolus à 3 mois.",
+          "pourquoi_pas": {
+            "2": "La radiographie de contrôle, si elle est indiquée, se fait environ 8 semaines après le diagnostic.",
+            "3": "La toux diminue nettement vers 4 semaines seulement.",
+            "4": "La durée prévue du traitement doit être complétée.",
+            "5": "La culture d'expectorations n'est généralement pas nécessaire dans la pneumonie traitée à domicile."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-controle",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-culture",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-080-02",
+      "milieu": "bureau",
+      "vignette": "M. Pelletier, 52 ans, fume un paquet par jour depuis 30 ans. Il est autrement en bonne santé, ne prend pas de médicament et n'a pas reçu d'antibiotique depuis un an. Il consulte pour une fièvre à 38,6 °C, une toux avec expectorations et une douleur thoracique droite à l'inspiration depuis 3 jours. Il est bien orienté. Sa fréquence respiratoire est de 22 par minute, sa tension artérielle de 132/84 mmHg et sa saturation de 95 %. Vous entendez des crépitants et un souffle tubaire à la base droite.",
+      "questions": [
+        {
+          "id": "Q-080-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-080-05"
+          ],
+          "enonce": "Quelle conduite découle de son score CRB65 ? Choisissez-en UNE.",
+          "choix": [
+            "0 : traitement à domicile",
+            "1 : diriger vers l'hôpital",
+            "0 : hospitalisation de 24 heures",
+            "2 : diriger vers l'hôpital",
+            "1 : traitement à domicile"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), M. Pelletier n'a aucun critère du CRB65 : il est orienté, sa fréquence respiratoire est inférieure à 30, sa tension est normale et il a moins de 65 ans. Un score de 0 correspond à un risque faible et à un traitement à domicile, le jugement clinique restant nécessaire.",
+          "pourquoi_pas": {
+            "1": "Son score est de 0.",
+            "2": "Un score de 0 correspond à un traitement à domicile.",
+            "3": "Son score est de 0.",
+            "4": "Son score est de 0 : il n'a ni confusion, ni tachypnée de plus de 30, ni hypotension, et il a moins de 65 ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-CRB65",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-080-07"
+          ],
+          "enonce": "Quel antibiotique lui prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Amoxicilline 1 000 mg PO TID",
+            "Lévofloxacine 750 mg PO DIE",
+            "Amoxicilline-clavulanate et azithromycine",
+            "Moxifloxacine 400 mg PO DIE",
+            "Ceftriaxone 1 g IV DIE"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), la personne en santé reçoit une monothérapie : clarithromycine, doxycycline ou amoxicilline à haute dose (1 000 mg PO TID), qui cible surtout S. pneumoniae. Les fluoroquinolones, à cause de leurs effets indésirables majeurs, sont réservées aux cas où aucun autre traitement n'est possible.",
+          "pourquoi_pas": {
+            "1": "Les fluoroquinolones sont réservées aux cas où aucun autre traitement n'est possible.",
+            "2": "La bithérapie vise les comorbidités importantes ou un antibiotique récent ; il est en santé.",
+            "3": "Les fluoroquinolones sont réservées aux cas où aucun autre traitement n'est possible.",
+            "4": "Un traitement intraveineux n'est pas indiqué chez un patient traité à domicile."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-sante",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-fluoroquinolones",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-007",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-080-08a"
+          ],
+          "enonce": "À 72 heures, il ne s'améliore pas. Quelles hypothèses réévaluez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Une complication comme un empyème",
+            "Une autre cause, comme la tuberculose",
+            "La couleur de ses expectorations",
+            "Son taux de cholestérol",
+            "Son vaccin contre le zona",
+            "Sa consommation de café"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), l'absence d'amélioration après 72 heures mène à un changement d'antibiotique ou à une hospitalisation selon la sévérité. La SCP (pneumonie chez l'enfant, 2024) recommande, devant l'absence de réponse en 48 à 72 heures, une radiographie et une réévaluation pour rechercher un empyème ou une autre complication, une cause moins fréquente (p. ex. la tuberculose) ou une cause non infectieuse.",
+          "pourquoi_pas": {
+            "2": "La couleur des expectorations n'aide pas à expliquer l'échec du traitement.",
+            "3": "Le cholestérol n'explique pas l'échec du traitement.",
+            "4": "La vaccination contre le zona n'explique pas l'échec du traitement.",
+            "5": "Le café n'explique pas l'échec du traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-PNP-echec",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-008",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-080-08b"
+          ],
+          "enonce": "La radiographie ne montre pas de complication et vous changez d'antibiotique. Quel choix est approprié ? Choisissez-en UNE.",
+          "choix": [
+            "Un antibiotique d'une autre classe",
+            "La même amoxicilline à dose doublée",
+            "La même amoxicilline pendant 14 jours",
+            "Un antiviral contre l'influenza",
+            "Une corticothérapie orale seule"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), l'échec du traitement de première intention après 72 à 96 heures justifie un antibiotique d'une classe différente parmi les choix de première intention (macrolide, pénicilline ou tétracycline), ou une bithérapie. Après un macrolide, on préfère une pénicilline à une tétracycline, à cause du risque de résistance croisée.",
+          "pourquoi_pas": {
+            "1": "En cas d'échec, on change de classe plutôt que d'augmenter la dose.",
+            "2": "Prolonger un traitement inefficace ne règle pas l'échec.",
+            "3": "Rien n'indique une grippe ; l'échec d'une pneumonie bactérienne demande un autre antibiotique.",
+            "4": "Les corticostéroïdes ne traitent pas l'infection."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-2e-intention",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-009",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-080-09",
+            "KE-080-10"
+          ],
+          "enonce": "Une fois guéri, quelles mesures lui proposez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Un arrêt tabagique soutenu",
+            "Une radiographie de contrôle à 8 semaines",
+            "Une culture d'expectorations de contrôle",
+            "Une antibioprophylaxie chaque hiver",
+            "Un vaccin contre l'hépatite A",
+            "Un sirop antitussif pendant 1 mois"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), la prévention de la pneumonie passe par l'arrêt du tabagisme et la vaccination des populations à risque. Une radiographie de contrôle est généralement recommandée environ 8 semaines après le diagnostic chez les patients à risque de néoplasie pulmonaire, comme les fumeurs ou anciens fumeurs d'âge moyen.",
+          "pourquoi_pas": {
+            "2": "La culture d'expectorations n'a pas de rôle dans le suivi d'une pneumonie guérie.",
+            "3": "Une antibioprophylaxie n'est pas une mesure de prévention de la pneumonie.",
+            "4": "Le vaccin contre l'hépatite A n'a pas de lien avec la pneumonie.",
+            "5": "Un antitussif prolongé n'a pas de rôle préventif."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-vaccination",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-controle",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-080-03",
+      "milieu": "bureau",
+      "vignette": "Mila, 4 ans, est amenée par son père pour une fièvre à 39,3 °C depuis 2 jours, une toux et une douleur au ventre. Elle n'a pas vomi. Elle est alerte et boit bien. Sa fréquence respiratoire est de 36 par minute, sans tirage, et sa saturation de 96 %. Vous entendez des crépitants à la base droite. L'abdomen est souple et non douloureux à la palpation. Elle est vaccinée selon le calendrier.",
+      "questions": [
+        {
+          "id": "Q-080-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-080-01"
+          ],
+          "enonce": "Quel diagnostic explique le mieux sa douleur au ventre ? Choisissez-en UNE.",
+          "choix": [
+            "Une pneumonie de la base droite",
+            "Une appendicite aiguë",
+            "Une gastroentérite virale",
+            "Une infection urinaire",
+            "Une constipation"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (pneumonie chez l'enfant, 2024), les symptômes de la pneumonie peuvent être peu spécifiques chez le jeune enfant, et la douleur thoracique ou abdominale peut être au premier plan. Ici, la fièvre, la toux, la tachypnée et les crépitants localisés, avec un abdomen souple, orientent vers une pneumonie de la base droite.",
+          "pourquoi_pas": {
+            "1": "L'abdomen est souple et non douloureux, et la toux avec crépitants oriente vers les poumons.",
+            "2": "Elle n'a ni vomissements ni diarrhée.",
+            "3": "La toux, la tachypnée et les crépitants orientent vers les poumons.",
+            "4": "La constipation n'explique ni la fièvre ni les crépitants."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PNP-symptomes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-011",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-080-02"
+          ],
+          "enonce": "Sa saturation est de 96 %. Que signifie ce résultat ? Choisissez-en UNE.",
+          "choix": [
+            "Il n'exclut pas une pneumonie",
+            "Il exclut une pneumonie",
+            "Il impose une hospitalisation",
+            "Il rend la radiographie obligatoire",
+            "Il confirme une infection virale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (pneumonie chez l'enfant, 2024), l'oxymétrie est indiquée chez l'enfant qui consulte à l'hôpital ou qui est très malade, car l'hypoxémie peut ne pas être apparente ; une saturation normale n'exclut toutefois pas une pneumonie.",
+          "pourquoi_pas": {
+            "1": "Une saturation normale n'exclut pas une pneumonie.",
+            "2": "Une saturation normale ne justifie pas en soi une hospitalisation.",
+            "3": "La saturation ne décide pas seule de la radiographie.",
+            "4": "La saturation ne distingue pas une cause virale d'une cause bactérienne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PNP-saturation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-012",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-080-02"
+          ],
+          "enonce": "Faut-il une radiographie pulmonaire avant de la traiter ? Choisissez-en UNE.",
+          "choix": [
+            "Pas essentielle si le tableau est typique",
+            "Obligatoire avant l'antibiotique",
+            "Obligatoire si la fièvre dépasse 39 °C",
+            "Utile seulement si la saturation est normale",
+            "Remplacée par une échographie abdominale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (pneumonie chez l'enfant, 2024), une radiographie (face et profil) est habituellement faite quand on soupçonne une pneumonie bactérienne. Toutefois, lorsque l'histoire et l'examen sont typiques et que l'enfant n'est pas assez malade pour être hospitalisé, la radiographie n'est pas essentielle.",
+          "pourquoi_pas": {
+            "1": "Chez l'enfant qui n'a pas besoin d'hospitalisation avec un tableau typique, la radiographie n'est pas essentielle.",
+            "2": "Le degré de fièvre ne rend pas la radiographie obligatoire.",
+            "3": "Une saturation normale n'exclut pas une pneumonie, mais ne rend pas l'image nécessaire.",
+            "4": "L'échographie abdominale n'évalue pas la pneumonie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PNP-radiographie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-080-07"
+          ],
+          "enonce": "Quel traitement lui prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Amoxicilline orale pendant 5 jours",
+            "Azithromycine orale pendant 5 jours",
+            "Amoxicilline-clavulanate pendant 10 jours",
+            "Ceftriaxone IM quotidienne pendant 5 jours",
+            "Céfixime oral pendant 10 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (pneumonie chez l'enfant, 2024), l'enfant traité en ambulatoire pour une pneumonie lobaire ou une bronchopneumonie reçoit habituellement de l'amoxicilline orale, et 5 jours suffisent pour une pneumonie non sévère. AMMI Canada (Choisir avec soin) déconseille d'utiliser d'autres antibiotiques que l'amoxicilline dans la pneumonie présumée de l'enfant traité en ambulatoire.",
+          "pourquoi_pas": {
+            "1": "Les macrolides ne sont pas le premier choix ; l'amoxicilline l'est.",
+            "2": "L'amoxicilline seule suffit, et 5 jours conviennent à une pneumonie non sévère.",
+            "3": "Un traitement injectable n'est pas nécessaire chez l'enfant qui boit bien.",
+            "4": "Le céfixime ne fait pas partie du traitement recommandé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PNP-amoxicilline",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-AMMI-PAC-enfant",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-014",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-080-10",
+            "KE-080-06"
+          ],
+          "enonce": "Quelles consignes donnez-vous à son père ? Choisissez-en DEUX.",
+          "choix": [
+            "Une amélioration attendue en 48 heures",
+            "Revenir si elle boit mal ou respire mal",
+            "Une radiographie de contrôle à 2 semaines",
+            "Une fièvre attendue pendant 10 jours",
+            "Cesser l'amoxicilline dès que la fièvre tombe",
+            "Une culture d'expectorations à 48 heures"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (pneumonie chez l'enfant, 2024), l'amélioration clinique (appétit, baisse de la fièvre, fin de la tachypnée) devrait être évidente dans les 48 heures. L'hospitalisation est indiquée si l'enfant boit mal, ne tolère pas le traitement oral ou présente une détresse respiratoire. Une radiographie de contrôle n'est pas indiquée chez l'enfant qui va bien.",
+          "pourquoi_pas": {
+            "2": "La résolution radiologique peut prendre 4 à 6 semaines ; une radiographie de contrôle n'est pas indiquée chez l'enfant qui va bien.",
+            "3": "L'amélioration, dont la baisse de la fièvre, devrait être évidente en 48 heures.",
+            "4": "La durée prévue du traitement doit être complétée.",
+            "5": "La culture d'expectorations n'a pas de rôle dans le suivi."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-PNP-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-PNP-hospitalisation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-080-04",
+      "milieu": "hopital",
+      "vignette": "M. Gauthier, 74 ans, ancien fumeur, atteint d'une MPOC modérée et d'une insuffisance cardiaque, est admis à l'unité de médecine pour une pneumonie de la base gauche. Depuis 4 jours, il tousse davantage, crache plus et fait de la fièvre. Il a reçu de la lévofloxacine il y a 6 semaines pour une exacerbation de sa MPOC. Il a aussi une cataracte opérée et une allergie aux arachides.",
+      "questions": [
+        {
+          "id": "Q-080-015",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-080-02",
+            "KE-080-01"
+          ],
+          "enonce": "Pourquoi une radiographie pulmonaire est-elle souhaitable chez lui pour confirmer le diagnostic ? Choisissez-en UNE.",
+          "choix": [
+            "Ses signes cliniques sont moins fiables",
+            "Pour exclure une tuberculose",
+            "Pour mesurer sa fonction cardiaque",
+            "Pour remplacer l'auscultation",
+            "Pour choisir la durée du traitement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), les signes cliniques de la pneumonie ont une moins bonne valeur prédictive chez les patients asthmatiques ou atteints de MPOC : une radiographie est souhaitable pour confirmer le diagnostic. Elle est aussi fortement recommandée en cas de doute ou de complication soupçonnée.",
+          "pourquoi_pas": {
+            "1": "Rien n'oriente vers une tuberculose ; la radiographie sert ici à confirmer la pneumonie.",
+            "2": "La radiographie pulmonaire ne mesure pas la fonction cardiaque.",
+            "3": "La radiographie complète l'examen ; elle ne le remplace pas.",
+            "4": "La radiographie ne détermine pas la durée du traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-signes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-radiographie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-016",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-080-07",
+            "KE-080-04b"
+          ],
+          "enonce": "Quel renseignement de son histoire modifie le choix de l'antibiotique ? Choisissez-en UNE.",
+          "choix": [
+            "La lévofloxacine reçue il y a 6 semaines",
+            "Son vaccin antigrippal de l'automne",
+            "Son âge de 74 ans et son sexe",
+            "Son allergie aux arachides",
+            "Son ancien métier de menuisier"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), l'usage d'antibiotiques au cours des 3 derniers mois, comme les comorbidités importantes, modifie le choix du traitement. L'INESSS (infection urinaire, 2024) rappelle aussi d'envisager un antibiotique d'une autre classe après une fluoroquinolone reçue au cours des 3 à 6 derniers mois.",
+          "pourquoi_pas": {
+            "1": "La vaccination contre la grippe ne modifie pas le choix de l'antibiotique.",
+            "2": "L'âge et le sexe ne modifient pas le choix de l'antibiotique de la pneumonie.",
+            "3": "Une allergie alimentaire aux arachides ne contre-indique pas d'antibiotique.",
+            "4": "Son ancien métier ne modifie pas le choix de l'antibiotique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-comorbidites",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-fluoroquinolones",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-017",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-080-10"
+          ],
+          "enonce": "Il s'améliore. Quelles consignes de suivi prévoyez-vous à son congé ? Choisissez-en DEUX.",
+          "choix": [
+            "Une radiographie de contrôle à 8 semaines",
+            "Revenir si les symptômes s'aggravent",
+            "Une culture d'expectorations de contrôle",
+            "Une fièvre attendue pendant 3 semaines",
+            "Un antibiotique prolongé de 4 semaines",
+            "Une radiographie de contrôle à 1 semaine"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), une radiographie de contrôle est généralement recommandée environ 8 semaines après le diagnostic chez les patients à risque de néoplasie pulmonaire, comme les anciens fumeurs. Une aggravation des symptômes ou des signes mène à réévaluer le traitement ou l'orientation.",
+          "pourquoi_pas": {
+            "2": "La culture d'expectorations n'a pas de rôle dans le suivi d'une pneumonie qui s'améliore.",
+            "3": "La fièvre devrait avoir disparu vers le 3e jour.",
+            "4": "Rien ne justifie de prolonger l'antibiotique.",
+            "5": "La radiographie de contrôle se fait environ 8 semaines après le diagnostic ; la guérison radiologique est lente."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-controle",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PAC-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-080-018",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-080-09"
+          ],
+          "enonce": "Quels éléments font de lui un candidat au vaccin contre le pneumocoque ? Choisissez-en DEUX.",
+          "choix": [
+            "Son âge de plus de 65 ans",
+            "Sa maladie pulmonaire chronique",
+            "Son ancien métier de menuisier",
+            "Sa cataracte opérée",
+            "Son allergie aux arachides",
+            "Son admission à l'unité de médecine"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), le vaccin contre le pneumocoque vise les populations à risque : personnes de plus de 65 ans, asplénie, immunosuppression, insuffisance rénale, maladie chronique pulmonaire, cardiaque ou hépatique, et diabète. Son insuffisance cardiaque en est aussi une indication.",
+          "pourquoi_pas": {
+            "2": "Son métier ne fait pas partie des indications du vaccin.",
+            "3": "Une cataracte ne fait pas partie des indications du vaccin.",
+            "4": "Une allergie aux arachides ne fait pas partie des indications du vaccin.",
+            "5": "L'hospitalisation en soi n'est pas une indication ; ce sont son âge et ses maladies chroniques qui comptent."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-vaccination",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

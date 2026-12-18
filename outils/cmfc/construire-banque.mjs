@@ -13,7 +13,8 @@ const lireJSON = f => JSON.parse(fs.readFileSync(f, "utf8"));
 
 // Domaine de chaque sujet (icône de la page). Un sujet absent de cette table arrête la construction.
 const DOMAINES = { "009": "respi", "011": "cardio", "042": "cardio", "059": "cardio", "064": "respi", "018": "neuro", "019": "mentale", "023": "endo", "029": "cardio", "045": "perinat", "049": "cardio", "068": "infect", "077": "geriatrie", "090": "palliatif", "093": "mentale",
-  "033": "pediatrie", "041": "respi", "043": "infect", "070": "pediatrie", "089": "pediatrie" };
+  "033": "pediatrie", "041": "respi", "043": "infect", "070": "pediatrie", "089": "pediatrie",
+  "004": "infect", "054": "respi", "055": "infect", "056": "infect", "080": "respi" };
 const ORDRE_LIENS = ["fr", "texte_integral", "article", "pdf"];
 
 const sujetsOfficiels = lireJSON(path.join(ICI, "registre", "sujets.json")).sujets;

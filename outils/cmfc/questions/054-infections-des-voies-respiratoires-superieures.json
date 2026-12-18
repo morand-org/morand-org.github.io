@@ -1,0 +1,796 @@
+{
+  "sujet": {
+    "rang": 54,
+    "titre": "Infections des voies respiratoires supérieures"
+  },
+  "note": "Sources : guides de l'INESSS (rhinosinusite aiguë, pharyngite-amygdalite, pneumonie, bronchite aiguë) et Québec.ca (antiviraux contre la grippe), signalés comme sources provinciales ; Société canadienne de pédiatrie (otite moyenne aiguë, pharyngite à streptocoque, faux croup) ; Choisir avec soin. L'objectif sur la mononucléose (KE-054-06) n'a pas de source canadienne lisible.",
+  "cas": [
+    {
+      "id": "C-054-01",
+      "milieu": "bureau",
+      "vignette": "Mme Côté, 38 ans, enseignante en santé, consulte pour une congestion nasale et un écoulement nasal jaune-vert depuis 6 jours, apparus après un rhume. Elle ressent une pression au visage quand elle se penche. Sa température est de 37,8 °C. Elle n'a pas de céphalée intense, pas d'enflure autour des yeux et son état général est bon. Elle n'a pris aucun antibiotique dans la dernière année. Elle demande des antibiotiques pour « régler ça avant la rentrée ».",
+      "questions": [
+        {
+          "id": "Q-054-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-054-02"
+          ],
+          "enonce": "Quelles évolutions, si elles survenaient, appuieraient un diagnostic de rhinosinusite bactérienne ? Choisissez-en DEUX.",
+          "choix": [
+            "Des symptômes 10 à 14 jours sans amélioration",
+            "Une aggravation après une amélioration",
+            "Un écoulement nasal qui devient plus foncé",
+            "Une pression au visage qui persiste",
+            "Une fièvre légère au troisième jour",
+            "Des éternuements et une toux sèche"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (rhinosinusite aiguë, 2017), les symptômes viraux et bactériens se chevauchent. Le diagnostic de rhinosinusite bactérienne s'appuie sur l'une de deux situations : des symptômes persistants de 10 à 14 jours sans amélioration, ou une aggravation 5 à 7 jours après une amélioration initiale (évolution biphasique). La plupart des rhinosinusites aiguës sont virales et se résorbent en 10 à 14 jours.",
+          "pourquoi_pas": {
+            "2": "La couleur de l'écoulement ne distingue pas une rhinosinusite bactérienne d'une virale.",
+            "3": "La pression faciale fait partie des symptômes communs aux formes virale et bactérienne.",
+            "4": "Une fièvre légère au début ne fait pas partie des critères d'une rhinosinusite bactérienne.",
+            "5": "Les éternuements et la toux sont fréquents dans les infections virales."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-RSA-bacterienne",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-RSA-virale",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-054-02"
+          ],
+          "enonce": "Elle revient au jour 12 : ses symptômes persistent sans amélioration. Que faut-il pour confirmer le diagnostic de rhinosinusite bactérienne ? Choisissez-en UNE.",
+          "choix": [
+            "L'évaluation clinique suffit",
+            "Une radiographie des sinus",
+            "Une tomodensitométrie des sinus",
+            "Une culture des sécrétions nasales",
+            "Une formule sanguine complète"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (rhinosinusite aiguë, 2017), le diagnostic repose sur l'évolution clinique (symptômes persistants de 10 à 14 jours sans amélioration, ou évolution biphasique), et la radiographie n'est pas requise de façon routinière.",
+          "pourquoi_pas": {
+            "1": "La radiographie n'est pas requise de façon routinière.",
+            "2": "L'imagerie n'est pas nécessaire au diagnostic d'une rhinosinusite non compliquée.",
+            "3": "Le diagnostic est clinique ; la culture des sécrétions n'est pas un critère.",
+            "4": "Le diagnostic repose sur l'évolution des symptômes, pas sur la formule sanguine."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-RSA-radiographie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-RSA-bacterienne",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-003",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-054-02",
+            "KE-054-03c"
+          ],
+          "enonce": "Son atteinte est modérée et son état général reste bon. Quelle option est valable ? Choisissez-en UNE.",
+          "choix": [
+            "L'observation, réévaluée après 48 à 72 h",
+            "De l'azithromycine pendant 5 jours",
+            "Une radiographie avant de décider",
+            "De la lévofloxacine pendant 7 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (rhinosinusite aiguë, 2017), l'option d'observation, sans antibiotique immédiat et avec une nouvelle consultation en cas d'aggravation ou sans amélioration après 48 à 72 h, est valable chez les patients dont l'atteinte est modérée. L'efficacité des antibiotiques est modeste : environ 17 patients doivent être traités pour qu'un seul voie ses symptômes s'améliorer globalement, et environ 1 patient sur 8 aura des effets indésirables.",
+          "pourquoi_pas": {
+            "1": "L'azithromycine n'a pas d'indication dans la rhinosinusite aiguë bactérienne.",
+            "2": "La radiographie n'est pas requise de façon routinière.",
+            "3": "La lévofloxacine est réservée à la deuxième intention, par exemple après l'échec du premier traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-RSA-observation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-RSA-efficacite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-RSA-traitement",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-RSA-amoxicilline",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-004",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-054-01a",
+            "KE-054-01b"
+          ],
+          "enonce": "Quels signes, s'ils apparaissaient, exigeraient une consultation urgente en milieu hospitalier ? Choisissez-en DEUX.",
+          "choix": [
+            "Un œdème ou une rougeur autour de l'œil",
+            "Une céphalée intense",
+            "Une douleur dentaire maxillaire",
+            "Un écoulement nasal purulent",
+            "Une congestion nasale bilatérale",
+            "Une toux surtout nocturne"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (rhinosinusite aiguë, 2017), une atteinte importante de l'état général, une céphalée intense, une fièvre objectivée persistante et un œdème ou une rougeur périorbitaire sont des signaux d'alarme qui mènent à une consultation urgente en milieu hospitalier, à cause du risque de complications orbitaires ou intracrâniennes.",
+          "pourquoi_pas": {
+            "2": "La douleur dentaire maxillaire est un symptôme fréquent de la rhinosinusite, sans gravité en soi.",
+            "3": "L'écoulement purulent est fréquent dans les formes virales et bactériennes.",
+            "4": "La congestion nasale fait partie du tableau habituel.",
+            "5": "La toux nocturne, causée par l'écoulement postérieur, est banale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-RSA-alarme",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-005",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-054-02"
+          ],
+          "enonce": "Après 72 heures d'observation, ses symptômes s'aggravent et vous prescrivez un antibiotique. Lequel est le premier choix ? Choisissez-en UNE.",
+          "choix": [
+            "Amoxicilline 500 mg trois fois par jour",
+            "Azithromycine 500 mg puis 250 mg par jour",
+            "Lévofloxacine 500 mg une fois par jour",
+            "Céfixime 400 mg une fois par jour",
+            "Clindamycine 300 mg quatre fois par jour"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (rhinosinusite aiguë, 2017), l'antibiothérapie de première intention est l'amoxicilline 500 mg PO TID pendant 5 jours. L'amoxicilline-clavulanate, la lévofloxacine et la moxifloxacine sont réservées à la deuxième intention, et l'azithromycine n'a pas d'indication.",
+          "pourquoi_pas": {
+            "1": "L'azithromycine n'a pas d'indication dans la rhinosinusite aiguë bactérienne.",
+            "2": "La lévofloxacine est une option de deuxième intention, après l'échec ou l'intolérance du premier traitement.",
+            "3": "Le céfixime ne fait pas partie des traitements de première intention de la rhinosinusite.",
+            "4": "La clindamycine ne fait pas partie des traitements de première intention de la rhinosinusite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-RSA-amoxicilline",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-RSA-traitement",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-054-02",
+      "milieu": "bureau",
+      "vignette": "Léa, 3 ans, est amenée par son père pour une douleur à l'oreille droite depuis hier soir. Elle a fait de la fièvre à 38,4 °C la nuit dernière. Ce matin, après une dose d'acétaminophène, elle joue dans la salle d'attente. Elle est alerte et boit bien. À l'otoscopie, le tympan droit est modérément bombé, rouge et opaque. Le conduit auditif est normal et la mobilisation du tragus est indolore. La région derrière l'oreille est normale.",
+      "questions": [
+        {
+          "id": "Q-054-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-054-04"
+          ],
+          "enonce": "Quel élément de l'évaluation confirme le diagnostic d'otite moyenne aiguë ? Choisissez-en UNE.",
+          "choix": [
+            "Le tympan bombé, rouge et opaque",
+            "La fièvre mesurée à 38,4 °C",
+            "L'otalgie apparue hier soir",
+            "Le tragus indolore à la mobilisation",
+            "La réponse à l'acétaminophène"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2016), les symptômes ne sont pas spécifiques et ne suffisent pas au diagnostic. Il faut un début aigu, avec des signes d'épanchement de l'oreille moyenne et d'inflammation : tympan bombé, habituellement très rouge, jaunâtre ou opaque, ou tympan perforé.",
+          "pourquoi_pas": {
+            "1": "La fièvre n'est pas spécifique de l'otite moyenne.",
+            "2": "L'otalgie seule ne suffit pas au diagnostic.",
+            "3": "Un tragus indolore aide à écarter une otite externe, mais ne confirme pas l'otite moyenne.",
+            "4": "La réponse aux antipyrétiques ne confirme pas le diagnostic."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-OMA-diagnostic",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-OMA-externe",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-007",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-054-04"
+          ],
+          "enonce": "Quels signes auraient plutôt orienté vers une otite externe ? Choisissez-en DEUX.",
+          "choix": [
+            "Une douleur à la mobilisation du tragus",
+            "Un conduit auditif rouge et enflé",
+            "Un tympan bombé, jaunâtre et opaque",
+            "Une fièvre élevée avec irritabilité",
+            "Une douleur derrière l'oreille",
+            "Un écoulement par un tube transtympanique"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2016), il faut distinguer l'otalgie de l'otite moyenne de la douleur du conduit de l'otite externe : douleur à la mobilisation du tragus et inflammation du conduit, habituellement sans symptômes systémiques. Un écoulement par un tube transtympanique se prend en charge autrement.",
+          "pourquoi_pas": {
+            "2": "Le tympan bombé et opaque signe l'otite moyenne aiguë.",
+            "3": "L'otite externe donne habituellement peu de symptômes systémiques.",
+            "4": "La douleur ou l'enflure derrière l'oreille évoque une mastoïdite.",
+            "5": "L'écoulement par un tube transtympanique est une situation distincte, à prendre en charge différemment."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-OMA-externe",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-OMA-mastoidite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-008",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-054-04",
+            "KE-054-03c"
+          ],
+          "enonce": "Quelle conduite lui proposez-vous aujourd'hui ? Choisissez-en UNE.",
+          "choix": [
+            "Une observation de 24 à 48 heures",
+            "De l'amoxicilline pendant 10 jours",
+            "De l'amoxicilline-clavulanate",
+            "Des gouttes otiques antibiotiques",
+            "De l'azithromycine pendant 5 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2016), l'enfant dont le tympan est légèrement ou modérément bombé, peu malade, alerte, qui répond aux antipyrétiques, avec une fièvre inférieure à 39 °C et une otalgie légère, peut être suivi en toute sécurité par une période d'observation de 24 à 48 heures.",
+          "pourquoi_pas": {
+            "1": "Chez l'enfant de 2 ans ou plus sans complication, une observation est sécuritaire ; si un antibiotique devient nécessaire, 5 jours suffisent.",
+            "2": "L'amoxicilline-clavulanate n'est pas le premier choix ; l'amoxicilline reste l'agent de première intention si un antibiotique est requis.",
+            "3": "Les gouttes otiques ne traitent pas l'infection de l'oreille moyenne à tympan intact.",
+            "4": "Les macrolides ne sont pas un premier choix ; l'amoxicilline reste l'agent de première intention."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-OMA-observation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-OMA-amoxicilline",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-054-04"
+          ],
+          "enonce": "Après 48 heures, la fièvre et l'otalgie persistent, sans autre signe. Quel traitement lui prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "De l'amoxicilline pendant 5 jours",
+            "De l'amoxicilline pendant 10 jours",
+            "De l'azithromycine pendant 3 jours",
+            "Du céfixime pendant 5 jours",
+            "Des gouttes otiques antibiotiques"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2016), l'amoxicilline demeure le premier choix. Chez la plupart des enfants de 2 ans ou plus sans complication, 5 jours sont au moins aussi efficaces que 10 jours ; 10 jours conviennent avant 2 ans, en cas d'otites récidivantes, de tympan perforé ou d'échec d'un premier traitement.",
+          "pourquoi_pas": {
+            "1": "Dix jours sont réservés aux enfants de moins de 2 ans, aux otites récidivantes, au tympan perforé ou à l'échec d'un premier traitement.",
+            "2": "Les macrolides ne sont pas un premier choix ; l'amoxicilline demeure l'agent de première intention.",
+            "3": "Le céfixime n'est pas le premier choix ; l'amoxicilline demeure l'agent de première intention.",
+            "4": "Les gouttes otiques ne traitent pas l'otite moyenne à tympan intact."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-OMA-amoxicilline",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-054-03",
+      "milieu": "domicile",
+      "vignette": "Vous voyez à domicile M. Tremblay, 79 ans, atteint d'une MPOC suivie régulièrement. Il vit avec sa conjointe. Il a aussi une cataracte opérée l'an dernier et une allergie aux sulfamidés. La grippe circule dans son quartier. Il présente de la fièvre à 38,7 °C, des courbatures, une céphalée et une toux sèche. Sa fréquence respiratoire est de 20 par minute et sa saturation de 93 %, comme d'habitude. L'auscultation ne montre pas de foyer.",
+      "questions": [
+        {
+          "id": "Q-054-010",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-054-07b"
+          ],
+          "enonce": "Quel renseignement détermine d'abord l'utilité d'un antiviral contre la grippe chez lui ? Choisissez-en UNE.",
+          "choix": [
+            "Le moment du début des symptômes",
+            "La couleur de ses expectorations",
+            "Le nombre de personnes à la maison",
+            "Sa dernière vaccination contre le zona",
+            "La présence d'une toux sèche"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Québec.ca, l'oseltamivir est offert pour traiter la grippe chez les personnes à risque de complications ; il soulage les symptômes et en réduit la durée et la gravité, et le traitement doit commencer dans les 48 heures qui suivent le début des symptômes.",
+          "pourquoi_pas": {
+            "1": "La couleur des expectorations ne guide pas la décision d'un antiviral.",
+            "2": "Le nombre de personnes à la maison ne détermine pas l'utilité de l'antiviral pour lui.",
+            "3": "La vaccination contre le zona n'influence pas le traitement de la grippe.",
+            "4": "La toux sèche fait partie du tableau grippal ; elle ne détermine pas l'utilité de l'antiviral."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-QC-AV-indication",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-011",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-054-05"
+          ],
+          "enonce": "Quels éléments font de lui une personne à risque de complications de la grippe ? Choisissez-en DEUX.",
+          "choix": [
+            "Son âge de 79 ans",
+            "Sa MPOC suivie régulièrement",
+            "Sa cataracte opérée",
+            "Son allergie aux sulfamidés",
+            "Sa vie en couple",
+            "Le virus qui circule"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Québec.ca, les personnes de 75 ans et plus et celles atteintes d'une maladie chronique qui nécessite un suivi médical régulier font partie des personnes à risque de complications admissibles au traitement antiviral. Chez ces personnes, on recherche activement les complications.",
+          "pourquoi_pas": {
+            "2": "Une cataracte opérée n'augmente pas le risque de complications de la grippe.",
+            "3": "Une allergie aux sulfamidés n'augmente pas le risque de complications de la grippe.",
+            "4": "Vivre en couple n'est pas un facteur de risque ; c'est sa conjointe qui devient admissible en vivant avec une personne à risque.",
+            "5": "La circulation du virus augmente le risque d'exposition, pas le risque de complications."
+          },
+          "nuance_qc": "Pour l'admissibilité au traitement antiviral, Québec.ca retient l'âge de 75 ans et plus, alors que le CCNI considère à risque élevé les adultes de 65 ans et plus. M. Tremblay est à risque selon les deux, par son âge et sa MPOC.",
+          "sources": [
+            {
+              "extrait": "SRC-QC-AV-groupes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-054-07b"
+          ],
+          "enonce": "Ses symptômes ont commencé hier matin. Quelle conduite lui proposez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Un test de grippe et l'oseltamivir sans tarder",
+            "De l'amoxicilline-clavulanate pendant 7 jours",
+            "Une radiographie pulmonaire avant de décider",
+            "Du repos et des liquides, sans antiviral",
+            "Un antiviral si les symptômes durent 5 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Québec.ca, chez une personne à risque de complications, on fait un test de dépistage de la grippe le plus rapidement possible et on commence l'oseltamivir dans les 48 heures après le début des symptômes. La SCP rappelle aussi qu'on envisage fortement un traitement rapide par un inhibiteur de la neuraminidase quand la grippe est soupçonnée.",
+          "pourquoi_pas": {
+            "1": "Sans signe de pneumonie bactérienne, l'antibiotique n'est pas indiqué dans la grippe.",
+            "2": "L'examen ne montre pas de foyer ; l'imagerie ne doit pas retarder l'antiviral, dont l'effet dépend du délai.",
+            "3": "Il est à risque de complications : l'antiviral est indiqué s'il est commencé dans les 48 heures.",
+            "4": "Le traitement doit commencer dans les 48 heures qui suivent le début des symptômes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-QC-AV-indication",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-QC-AV-groupes",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-PNP-influenza",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-013",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-054-07a"
+          ],
+          "enonce": "Une fois rétabli, quelles vaccinations vérifiez-vous dans son dossier ? Choisissez-en DEUX.",
+          "choix": [
+            "Le vaccin annuel contre l'influenza",
+            "Le vaccin contre le pneumocoque",
+            "Le vaccin contre l'hépatite A",
+            "Le vaccin contre le méningocoque B",
+            "Le vaccin contre la fièvre jaune",
+            "Le vaccin contre la typhoïde"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (pneumonie, 2017), la prévention passe par le vaccin contre le pneumocoque chez les populations à risque (plus de 65 ans, maladie pulmonaire chronique) et par le vaccin contre l'influenza, qui pourrait protéger contre la pneumonie les personnes âgées vivant dans la communauté. L'INESSS recommande aussi la vaccination annuelle contre l'influenza dans la bronchite aiguë.",
+          "pourquoi_pas": {
+            "2": "Le vaccin contre l'hépatite A n'est pas lié à sa MPOC ni à son âge, en l'absence d'autre indication.",
+            "3": "Le vaccin contre le méningocoque B n'est pas indiqué chez lui.",
+            "4": "Le vaccin contre la fièvre jaune ne vise que certains voyages.",
+            "5": "Le vaccin contre la typhoïde ne vise que certains voyages."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PAC-vaccination",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-BR-prevention",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-054-04",
+      "milieu": "bureau",
+      "vignette": "Emma, 9 ans, consulte avec sa mère pour un mal de gorge apparu hier. Elle a 38,5 °C. Elle ne tousse pas et n'a pas d'écoulement nasal. Elle présente des ganglions cervicaux antérieurs sensibles et des exsudats sur les amygdales. Elle avale sa salive sans difficulté, parle d'une voix normale et n'a pas de difficulté respiratoire. Elle n'a pas d'allergie connue.",
+      "questions": [
+        {
+          "id": "Q-054-014",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-054-03a",
+            "KE-054-03b"
+          ],
+          "enonce": "Quels éléments, s'ils étaient présents, orienteraient plutôt vers une pharyngite virale ? Choisissez-en DEUX.",
+          "choix": [
+            "Une toux qui accompagne le mal de gorge",
+            "Un écoulement nasal",
+            "Des exsudats sur les amygdales",
+            "Des ganglions cervicaux sensibles",
+            "Une fièvre au-dessus de 38 °C",
+            "Une douleur intense à la déglutition"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Choisir avec soin (SCP) rappelle que l'enfant qui a un mal de gorge avec toux, rhinite ou enrouement a presque certainement une pharyngite virale. La SCP décrit la pharyngite à streptocoque par une fièvre de plus de 38 °C, un mal de gorge modéré à sévère, des ganglions cervicaux antérieurs très sensibles, l'absence de toux et de rhinorrhée et des amygdales inflammées ou purulentes.",
+          "pourquoi_pas": {
+            "2": "Les exsudats amygdaliens font partie des critères de Centor ; ils orientent vers le streptocoque.",
+            "3": "Les ganglions cervicaux antérieurs sensibles orientent vers le streptocoque.",
+            "4": "La fièvre de plus de 38 °C fait partie des critères de Centor.",
+            "5": "Un mal de gorge modéré à sévère fait partie du tableau de la pharyngite à streptocoque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-SCP-gorge",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SGA-tableau",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PH-centor",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-015",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-054-03a"
+          ],
+          "enonce": "Quelle conduite découle de son score de Centor modifié ? Choisissez-en UNE.",
+          "choix": [
+            "Un score de 5 : faire un test rapide",
+            "Un score de 5 : antibiotique d'emblée",
+            "Un score de 4 : antibiotique d'emblée",
+            "Un score de 3 : traitement symptomatique",
+            "Un score de 2 : pas de test"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (pharyngite-amygdalite, 2017), Emma a 5 points : fièvre de plus de 38 °C, absence de toux, ganglions cervicaux antérieurs sensibles, exsudats et âge de 3 à 14 ans. Un score de 3 à 5 mène à un test rapide ou à une culture ; même avec un score élevé, la probabilité d'une infection bactérienne n'est que de 50 %, d'où l'attente du résultat avant de traiter.",
+          "pourquoi_pas": {
+            "1": "Même avec un score élevé, la probabilité d'infection bactérienne n'est que de 50 % : on attend un test positif avant de traiter, sauf exception.",
+            "2": "Son score est de 5, et un score élevé justifie un test, pas un antibiotique d'emblée.",
+            "3": "Son score est de 5 ; de plus, un score de 3 mène à un test.",
+            "4": "Son score est de 5 ; un score de 0 à 2 seulement permet de ne pas tester."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-PH-centor",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PH-algorithme",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PH-attendre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-016",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-054-03c"
+          ],
+          "enonce": "Le test rapide est positif pour le streptocoque du groupe A. Quel traitement lui prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "De l'amoxicilline pendant 10 jours",
+            "De l'amoxicilline pendant 5 jours",
+            "De l'azithromycine pendant 5 jours",
+            "Du céfixime pendant 5 jours",
+            "De la clindamycine pendant 10 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2021), le traitement optimal demeure la pénicilline ou l'amoxicilline pendant 10 jours, car tous les streptocoques du groupe A y sont sensibles. Commencé dans les 9 jours après le début des symptômes, il prévient le rhumatisme articulaire aigu et les complications suppurées.",
+          "pourquoi_pas": {
+            "1": "La durée recommandée est de 10 jours.",
+            "2": "Les macrolides sont réservés à l'anaphylaxie aux pénicillines ; la résistance atteint jusqu'à 20 % des souches.",
+            "3": "Le céfixime ne fait pas partie des traitements recommandés de la pharyngite à streptocoque.",
+            "4": "La clindamycine est réservée à l'anaphylaxie aux pénicillines ; la résistance atteint jusqu'à 20 % des souches."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SGA-traitement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-PH-benefices",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-054-017",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-054-01a"
+          ],
+          "enonce": "Quels signes, s'ils apparaissaient, feraient craindre une épiglottite ? Choisissez-en DEUX.",
+          "choix": [
+            "Un écoulement de salive",
+            "Une position assise penchée vers l'avant",
+            "Des exsudats amygdaliens",
+            "Une toux aboyante",
+            "Un écoulement nasal clair",
+            "Des ganglions cervicaux sensibles"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP, l'épiglottite se présente sans toux aboyante, avec un début brusque de forte fièvre, une dysphagie, un écoulement de salive, un aspect toxique et anxieux, et une position assise penchée vers l'avant. La pharyngite à streptocoque peut aussi se compliquer d'un abcès périamygdalien ou rétropharyngé.",
+          "pourquoi_pas": {
+            "2": "Les exsudats amygdaliens sont fréquents dans la pharyngite simple.",
+            "3": "La toux aboyante évoque le faux croup ; elle est absente dans l'épiglottite.",
+            "4": "L'écoulement nasal clair évoque une infection virale bénigne.",
+            "5": "Les ganglions cervicaux sensibles font partie de la pharyngite à streptocoque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-T1-diagnostics",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SGA-complications",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

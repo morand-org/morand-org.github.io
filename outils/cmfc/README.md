@@ -78,16 +78,19 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 18 déc. 2026 : 118 cas et 440 questions, plus 418 questions éclair (asthme 24, cardiopathie ischémique 24, démence 20,
+État au 18 déc. 2026 : 138 cas et 527 questions, plus 540 questions éclair (antibiotiques 23, asthme 24, cardiopathie ischémique 24, démence 20,
 dépression 20, diabète 21, douleur thoracique 15, enfants 15, faux croup 19, fibrillation auriculaire 24, fièvre 28, grossesse 20,
-hypertension 19, insuffisance cardiaque 22, méningite 15, MPOC 22, nouveau-né 28, personnes âgées 19, soins du nourrisson 33,
+hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25, infections transmises sexuellement 24,
+insuffisance cardiaque 22, méningite 15, MPOC 22, nouveau-né 28, personnes âgées 19, pneumonie 27, soins du nourrisson 33,
 soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
 7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24, insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et
 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et
-11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16), aucune relue ;
-89 sources, 568 extraits vérifiés. Répartition par rapport au plan directeur : milieux bureau 51 %, hôpital 15 %, urgence 17 %,
-domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 19 %, diagnostic 30 %, prise en charge 37 %, prévention 15 % (plan 20, 35,
-30, 15) ; questions éclair : anamnèse 17 %, diagnostic 30 %, prise en charge 37 %, prévention 16 %. Le lot 2 (diabète, démence,
+11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16, antibiotiques 4 et 15,
+infections des voies respiratoires supérieures 4 et 17, infections transmises sexuellement 4 et 18, infection urinaire 4 et 19,
+pneumonie 4 et 18), aucune relue ; 106 sources, 680 extraits vérifiés. Répartition par rapport au plan directeur : milieux
+bureau 54 %, hôpital 14 %, urgence 15 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 19 %, diagnostic 31 %, prise en
+charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 17 %, diagnostic 32 %, prise en charge 36 %,
+prévention 15 %. Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -139,6 +142,20 @@ avec une `nuance_qc`. Sans source : KE-043-04 (fièvre d'origine inconnue) et KE
 utilisés : l'ancien document sur l'infection urinaire qui hospitalise tout nourrisson fébrile de moins de 2 mois (contredit par
 la mise à jour de 2026 sur le nourrisson fébrile) et l'algorithme détaillé du PRN (ordre des premières étapes, doses
 d'adrénaline), dont seules la page du programme et la foire aux questions ont été lues.
+Lot 5 (infections : antibiotiques, infections des voies respiratoires supérieures, infections transmises sexuellement,
+infection urinaire, pneumonie ; choisi selon la recommandation, le propriétaire ayant demandé le 18 déc. 2026 de tout publier
+au fur et à mesure sans le consulter) : guides d'usage optimal de l'INESSS (pharyngite-amygdalite, rhinosinusite, bronchite,
+pneumonie de l'adulte, cellulite, infection urinaire de 14 ans et plus, ITSS : Chlamydia et gonorrhée, approche syndromique),
+le Guide québécois de dépistage des ITSS (MSSS, 2019) et la page Québec.ca sur les antiviraux contre la grippe, tous signalés
+comme sources provinciales (`source_regionale`) ; Société canadienne de pédiatrie (pneumonie, 2024 ; infection urinaire, 2026 ;
+otite moyenne, pharyngite à streptocoque, allergie aux bêtalactamines, gestion des antimicrobiens, grippe 2026-2027), GÉCSSP
+(chlamydia et gonorrhée, 2021) et Choisir avec soin (médecine familiale 2026, AMMI Canada, gériatrie, SCP). Nuances québécoises
+en `nuance_qc` : âge du dépistage de la chlamydia et de la gonorrhée (GÉCSSP : dépistage opportuniste avant 30 ans ; GQDI :
+dépistage annuel jusqu'à 25 ans) et âge d'admissibilité aux antiviraux (Québec.ca : 75 ans et plus ; CCNI : 65 ans et plus).
+Non lus : le guide canadien des ITS de l'ASPC et les normes canadiennes de lutte antituberculeuse (canada.ca refuse la
+connexion). Sans source : KE-054-06 (mononucléose), KE-080-04a (traiter les comorbidités en même temps) et KE-080-11
+(recherche des contacts de tuberculose) ; l'infection urinaire de la grossesse n'est pas couverte (l'INESSS l'exclut et la
+SOGC ne se lit pas).
 
 ## Page `/cmfc/` (prototype caché)
 
