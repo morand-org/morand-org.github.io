@@ -1,0 +1,1115 @@
+{
+  "sujet": {
+    "rang": 42,
+    "titre": "Fibrillation auriculaire"
+  },
+  "note": "Lot 3. Sources : C-CHANGE 2022 (recommandations de la SCC et de la SCRC sur la fibrillation auriculaire, 2020) et, à défaut d'une ligne directrice nationale lisible, la ligne directrice de la Colombie-Britannique (2023, source provinciale de rang 4 adaptée de la SCC 2020, choix du propriétaire du 17 décembre 2026). La ligne directrice ne définit pas les signes d'instabilité hémodynamique : les questions sur l'instabilité suivent son algorithme de soins aigus.",
+  "cas": [
+    {
+      "id": "C-042-01",
+      "milieu": "urgence",
+      "vignette": "Mme Bélanger, 72 ans, arrive à l'urgence pour des palpitations et des étourdissements qui ont commencé il y a deux heures. Elle est pâle et en sueur, et elle répond lentement aux questions. Sa pression est de 78/50 mmHg, son pouls de 160/min, irrégulier, et sa saturation de 95 %. L'électrocardiogramme montre un rythme irrégulier, sans onde P distincte, à QRS fins. Elle est traitée pour une hypertension.",
+      "questions": [
+        {
+          "id": "Q-042-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-042-02a"
+          ],
+          "enonce": "Quelle est la première question à vous poser pour orienter sa prise en charge ? Choisissez-en UNE.",
+          "choix": [
+            "Est-elle instable sur le plan hémodynamique ?",
+            "Depuis combien d'années a-t-elle de la FA ?",
+            "Quel est son score CHA2DS2-VASc exact ?",
+            "A-t-elle déjà eu une échographie cardiaque ?",
+            "Quel est son plus récent résultat de TSH ?"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de rechercher une instabilité hémodynamique chez tout patient en fibrillation auriculaire. Dans l'algorithme de soins aigus de la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), la première décision porte sur l'instabilité hémodynamique (ou une préexcitation) : si oui, on active la réanimation avancée (ACLS), on fait une cardioversion urgente et on commence l'anticoagulation.",
+          "pourquoi_pas": {
+            "1": "Cette information compte plus tard ; la première décision de l'algorithme porte sur l'instabilité hémodynamique.",
+            "2": "Cette information compte plus tard ; la première décision de l'algorithme porte sur l'instabilité hémodynamique.",
+            "3": "Cette information compte plus tard ; la première décision de l'algorithme porte sur l'instabilité hémodynamique.",
+            "4": "Cette information compte plus tard ; la première décision de l'algorithme porte sur l'instabilité hémodynamique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-instable",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-002",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-02b"
+          ],
+          "enonce": "Vous concluez à une instabilité hémodynamique. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Cardioversion urgente selon l'ACLS",
+            "Diltiazem intraveineux en bolus",
+            "Métoprolol intraveineux répété",
+            "Anticoagulation de 3 semaines, puis cardioversion",
+            "Digoxine orale et congé"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande d'intervenir rapidement pour stabiliser le patient. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), la fibrillation auriculaire instable sur le plan hémodynamique demande d'activer la réanimation avancée (ACLS), de faire une cardioversion urgente et de commencer l'anticoagulation.",
+          "pourquoi_pas": {
+            "1": "Les formes intraveineuses de bêtabloquants et de bloqueurs des canaux calciques non dihydropyridiniques peuvent provoquer une hypotension ; elle est déjà instable.",
+            "2": "Les formes intraveineuses de bêtabloquants peuvent provoquer une hypotension ; elle est déjà instable.",
+            "3": "L'anticoagulation de 3 semaines précède une cardioversion planifiée chez un patient stable ; chez elle, la cardioversion est urgente.",
+            "4": "Elle est instable : l'algorithme prévoit une cardioversion urgente, pas un congé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-instable",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-frequence",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-003",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-02b",
+            "KE-042-04"
+          ],
+          "enonce": "La cardioversion rétablit le rythme sinusal. Que prévoir pour l'anticoagulation ? Choisissez-en UNE.",
+          "choix": [
+            "La commencer et la poursuivre au moins 4 semaines",
+            "L'éviter, puisque le rythme sinusal est revenu",
+            "La limiter aux 48 heures suivant le choc",
+            "La remplacer par de l'acide acétylsalicylique",
+            "La commencer seulement si la FA récidive"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), on commence l'anticoagulation dès la prise en charge d'une fibrillation auriculaire instable. Après une cardioversion, l'anticoagulation se poursuit au moins 4 semaines, puis à long terme selon l'algorithme CHADS-65.",
+          "pourquoi_pas": {
+            "1": "Après une cardioversion, l'anticoagulation se poursuit au moins 4 semaines, même en rythme sinusal.",
+            "2": "L'anticoagulation se poursuit au moins 4 semaines après la cardioversion.",
+            "3": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC.",
+            "4": "L'anticoagulation se commence dès la prise en charge et se poursuit au moins 4 semaines après la cardioversion."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-instable",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-cardioversion",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-004",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-042-01"
+          ],
+          "enonce": "Une fois stabilisée, quels sont les deux bilans sanguins à demander pour chercher une cause réversible ? Choisissez-en DEUX.",
+          "choix": [
+            "La thyréostimuline (TSH)",
+            "Le sodium, le potassium et le magnésium",
+            "La lipase sanguine",
+            "Le facteur rhumatoïde",
+            "La sérologie de la maladie de Lyme",
+            "La vitamine D (25-OH)"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande de rechercher une cause sous-jacente à une fibrillation auriculaire d'apparition récente. Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), l'évaluation initiale comprend les électrolytes, dont le calcium et le magnésium, et la fonction thyroïdienne. La Colombie-Britannique compte la thyrotoxicose parmi les causes réversibles.",
+          "pourquoi_pas": {
+            "2": "Ce dosage ne fait pas partie de l'évaluation initiale d'une fibrillation auriculaire.",
+            "3": "Ce dosage ne fait pas partie de l'évaluation initiale d'une fibrillation auriculaire.",
+            "4": "Ce dosage ne fait pas partie de l'évaluation initiale d'une fibrillation auriculaire.",
+            "5": "Ce dosage ne fait pas partie de l'évaluation initiale d'une fibrillation auriculaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-causes",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-FA-bilan",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-042-02",
+      "milieu": "bureau",
+      "vignette": "M. Morin, 68 ans, vient pour le suivi de son hypertension. Vous notez un pouls irrégulier à 88/min. L'électrocardiogramme confirme une fibrillation auriculaire. Il n'a ni palpitations ni essoufflement. Il boit cinq ou six bières le samedi et le dimanche. Il prend de l'amlodipine. Il n'a pas de valve mécanique ni de souffle cardiaque. Sa pression est de 136/82 mmHg.",
+      "questions": [
+        {
+          "id": "Q-042-005",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-042-01"
+          ],
+          "enonce": "Quels sont les deux éléments à préciser à l'anamnèse comme déclencheur ou cause réversible ? Choisissez-en DEUX.",
+          "choix": [
+            "Sa consommation d'alcool",
+            "Les médicaments et stimulants qu'il prend",
+            "Sa vaccination contre le zona",
+            "Le métier exercé par ses parents",
+            "Ses allergies saisonnières au pollen",
+            "Son groupe sanguin et son facteur Rh"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), l'anamnèse d'une fibrillation auriculaire cherche les déclencheurs (stimulants, alcool, manque de sommeil, stress, effort, troubles digestifs) et les causes réversibles (chirurgie, maladie cardiaque ou pulmonaire, infection, alcool, thyrotoxicose, médicaments).",
+          "pourquoi_pas": {
+            "2": "Cet élément ne fait pas partie des déclencheurs ou des causes réversibles à rechercher.",
+            "3": "Cet élément ne fait pas partie des déclencheurs ou des causes réversibles à rechercher.",
+            "4": "Cet élément ne fait pas partie des déclencheurs ou des causes réversibles à rechercher.",
+            "5": "Cet élément ne fait pas partie des déclencheurs ou des causes réversibles à rechercher."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-causes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-042-01"
+          ],
+          "enonce": "Quel examen d'imagerie fait partie de l'évaluation initiale de sa fibrillation auriculaire ? Choisissez-en UN.",
+          "choix": [
+            "L'échocardiographie transthoracique",
+            "La coronarographie",
+            "La tomodensitométrie cérébrale",
+            "L'IRM cardiaque",
+            "La radiographie abdominale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), l'évaluation initiale d'une fibrillation auriculaire nouvellement diagnostiquée comprend une anamnèse et un examen complets, un électrocardiogramme à 12 dérivations, une échocardiographie transthoracique et un bilan sanguin de base.",
+          "pourquoi_pas": {
+            "1": "Cet examen ne fait pas partie de l'évaluation initiale ; c'est l'échocardiographie transthoracique qui est recommandée.",
+            "2": "Cet examen ne fait pas partie de l'évaluation initiale ; c'est l'échocardiographie transthoracique qui est recommandée.",
+            "3": "Cet examen ne fait pas partie de l'évaluation initiale ; c'est l'échocardiographie transthoracique qui est recommandée.",
+            "4": "Cet examen ne fait pas partie de l'évaluation initiale ; c'est l'échocardiographie transthoracique qui est recommandée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-bilan",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-007",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-042-03a"
+          ],
+          "enonce": "Selon l'algorithme CHADS-65, quel traitement antithrombotique lui proposer ? Choisissez-en UN.",
+          "choix": [
+            "Un anticoagulant oral direct",
+            "Rien, puisqu'il est asymptomatique",
+            "L'acide acétylsalicylique 81 mg",
+            "La warfarine, préférée aux AOD",
+            "Le clopidogrel 75 mg seul"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande d'explorer le besoin d'anticoagulation selon le risque d'AVC. Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), l'anticoagulation est indiquée chez la plupart des patients de 65 ans ou plus ou dont le score CHADS2 est d'au moins 1, et un anticoagulant oral direct est préféré à la warfarine en l'absence de valve mécanique ou de sténose mitrale modérée ou grave.",
+          "pourquoi_pas": {
+            "1": "Selon la Colombie-Britannique, l'absence de symptômes ne change pas la prise en charge.",
+            "2": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC.",
+            "3": "Un anticoagulant oral direct est préféré à la warfarine ; la warfarine est réservée aux valves mécaniques et à la sténose mitrale modérée ou grave.",
+            "4": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-anticoagulation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-CHADS65",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-008",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-042-04"
+          ],
+          "enonce": "Avant de commencer l'anticoagulant oral direct, quels sont les deux bilans à faire ? Choisissez-en DEUX.",
+          "choix": [
+            "La créatinine",
+            "Le bilan hépatique (ALT, AST, bilirubine)",
+            "Le RNI de base",
+            "La troponine",
+            "Le NT-proBNP",
+            "L'électrophorèse des protéines"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande de commencer l'anticoagulation avec un plan de suivi détaillé. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), on dose la créatinine et la formule sanguine, ainsi que les ALT, AST, GGT et la bilirubine avant un anticoagulant oral direct ; le RNI se dose avant la warfarine. La SCC demande d'évaluer la fonction rénale au départ.",
+          "pourquoi_pas": {
+            "2": "Le RNI se dose avant de commencer la warfarine, pas un anticoagulant oral direct.",
+            "3": "La troponine ne fait pas partie du bilan avant un anticoagulant.",
+            "4": "Le NT-proBNP ne fait pas partie du bilan avant un anticoagulant.",
+            "5": "L'électrophorèse des protéines ne fait pas partie du bilan avant un anticoagulant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-bilan-anticoagulant",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCH-FA-suivi",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-042-03b",
+            "KE-042-04"
+          ],
+          "enonce": "Une fois l'anticoagulant commencé, à quelle fréquence faut-il vérifier sa fonction rénale ? Choisissez-en UNE.",
+          "choix": [
+            "Au moins une fois par année",
+            "Chaque semaine pendant un an",
+            "Une seule fois, au départ",
+            "Aux cinq ans",
+            "Seulement en cas de saignement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), la fonction rénale d'un patient anticoagulé se vérifie au départ, puis au moins une fois par année, pour détecter une maladie rénale latente, confirmer l'admissibilité à l'anticoagulation et ajuster la dose.",
+          "pourquoi_pas": {
+            "1": "La fonction rénale se vérifie au départ, puis au moins une fois par année.",
+            "2": "La fonction rénale se vérifie au départ, puis au moins une fois par année.",
+            "3": "La fonction rénale se vérifie au départ, puis au moins une fois par année.",
+            "4": "La fonction rénale se vérifie au départ, puis au moins une fois par année."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-042-03",
+      "milieu": "domicile",
+      "vignette": "Mme Gauthier, 87 ans, vit dans une résidence pour personnes âgées. Elle a une fibrillation auriculaire permanente, une hypertension et une maladie coronarienne stable traitée par une endoprothèse il y a cinq ans. Elle prend de l'apixaban, de l'acide acétylsalicylique 81 mg, du métoprolol, du ramipril et de l'atorvastatine, ainsi que six autres médicaments. Elle est tombée deux fois cette année, sans blessure grave. Sa fille vous demande, lors de votre visite à domicile, d'arrêter l'apixaban à cause des chutes.",
+      "questions": [
+        {
+          "id": "Q-042-010",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-042-03b"
+          ],
+          "enonce": "Que répondez-vous à sa fille au sujet de l'apixaban ? Choisissez-en UNE.",
+          "choix": [
+            "Le poursuivre, le bénéfice l'emporte",
+            "Le cesser en raison de ses deux chutes",
+            "Le remplacer par l'acide acétylsalicylique",
+            "Passer à la warfarine, plus sûre chez elle",
+            "Le cesser puisqu'elle a plus de 85 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de réévaluer périodiquement le besoin d'anticoagulation. Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), l'anticoagulation est recommandée chez la plupart des personnes âgées fragiles. La Colombie-Britannique précise que le bénéfice net favorise l'anticoagulation même en cas de risque de chute élevé, et que le risque de chute seul ne justifie pas de la refuser.",
+          "pourquoi_pas": {
+            "1": "Le risque de chute seul ne justifie pas de cesser l'anticoagulation.",
+            "2": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC.",
+            "3": "Un anticoagulant oral direct est préféré à la warfarine en l'absence de valve mécanique ou de sténose mitrale.",
+            "4": "L'anticoagulation est recommandée chez la plupart des personnes âgées fragiles ; elles sont plus à risque d'AVC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-fragile",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CCH-FA-anticoagulation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-011",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-03b",
+            "KE-042-04"
+          ],
+          "enonce": "Que faire de son acide acétylsalicylique 81 mg ? Choisissez-en UNE.",
+          "choix": [
+            "Le cesser et garder l'anticoagulant seul",
+            "Le garder avec l'anticoagulant",
+            "En doubler la dose",
+            "Le garder et cesser l'anticoagulant",
+            "Y ajouter le clopidogrel"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), un patient en fibrillation auriculaire qui a 65 ans ou plus et une maladie coronarienne stable reçoit l'anticoagulant seul. La Colombie-Britannique précise que l'association de l'acide acétylsalicylique et d'un anticoagulant au-delà d'un an après une revascularisation augmente le risque de saignement sans gain d'efficacité.",
+          "pourquoi_pas": {
+            "1": "Au-delà d'un an après la revascularisation, l'association augmente le risque de saignement sans gain d'efficacité.",
+            "2": "Au-delà d'un an après la revascularisation, l'anticoagulant seul est recommandé.",
+            "3": "Les antiplaquettaires ne préviennent pas l'AVC ; l'anticoagulant seul est recommandé.",
+            "4": "Ajouter un antiplaquettaire augmente le risque de saignement ; l'anticoagulant seul est recommandé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-fragile",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-012",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-042-03b"
+          ],
+          "enonce": "Lors de la réévaluation de son anticoagulation, quels sont les deux éléments à vérifier ? Choisissez-en DEUX.",
+          "choix": [
+            "Sa fonction rénale",
+            "Les interactions entre ses médicaments",
+            "Sa densité osseuse",
+            "Son bilan lipidique",
+            "Sa vision des couleurs",
+            "Son score de dépression"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), la fonction rénale d'un patient anticoagulé se vérifie au moins une fois par année pour confirmer l'admissibilité et ajuster la dose. La Colombie-Britannique demande une attention particulière à la polypharmacie des personnes âgées, en raison du risque élevé d'interactions médicamenteuses.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne fait pas partie de la réévaluation de l'anticoagulation décrite par les sources.",
+            "3": "Cet élément ne fait pas partie de la réévaluation de l'anticoagulation décrite par les sources.",
+            "4": "Cet élément ne fait pas partie de la réévaluation de l'anticoagulation décrite par les sources.",
+            "5": "Cet élément ne fait pas partie de la réévaluation de l'anticoagulation décrite par les sources."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-fragile",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-04"
+          ],
+          "enonce": "Six mois plus tard, elle fait un saignement digestif ; un ulcère est trouvé et traité. Que faire de l'anticoagulant ? Choisissez-en UNE.",
+          "choix": [
+            "Le reprendre dès que possible",
+            "Le cesser définitivement",
+            "Le remplacer par l'acide acétylsalicylique",
+            "Attendre un an avant de le reprendre",
+            "Le remplacer par le clopidogrel"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), après un saignement digestif ou génito-urinaire sous anticoagulant, il faut reprendre l'anticoagulation dès que possible chez un patient à risque élevé d'AVC, une fois la cause du saignement trouvée et corrigée.",
+          "pourquoi_pas": {
+            "1": "L'anticoagulation se reprend dès que possible une fois la cause du saignement corrigée.",
+            "2": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC.",
+            "3": "L'anticoagulation se reprend dès que possible une fois la cause du saignement corrigée.",
+            "4": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-042-04",
+      "milieu": "bureau",
+      "vignette": "M. Leclerc, 55 ans, a appris il y a un mois qu'il avait une fibrillation auriculaire. Depuis trois semaines, elle est persistante : il a des palpitations et se fatigue vite. Il est traité pour une hypertension. L'échocardiographie montre une fraction d'éjection de 60 % et des valves normales. Son pouls est de 118/min, irrégulier, et sa pression de 132/84 mmHg. Il prend un anticoagulant oral direct depuis deux semaines.",
+      "questions": [
+        {
+          "id": "Q-042-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-05"
+          ],
+          "enonce": "Quel traitement de première intention lui proposer pour ralentir sa fréquence cardiaque ? Choisissez-en UN.",
+          "choix": [
+            "Un bêtabloquant ou le diltiazem",
+            "L'amiodarone par voie orale",
+            "La digoxine en monothérapie",
+            "La flécaïnide au besoin",
+            "Le sotalol à faible dose"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de reconnaître le besoin de contrôler la fréquence chez un patient stable. Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), les bêtabloquants ou les bloqueurs des canaux calciques non dihydropyridiniques (diltiazem ou vérapamil) sont les médicaments de première intention quand la fraction d'éjection dépasse 40 %.",
+          "pourquoi_pas": {
+            "1": "Ce médicament ne fait pas partie des premiers choix de la SCC pour contrôler la fréquence quand la fraction d'éjection dépasse 40 %.",
+            "2": "Ce médicament ne fait pas partie des premiers choix de la SCC pour contrôler la fréquence quand la fraction d'éjection dépasse 40 %.",
+            "3": "Ce médicament ne fait pas partie des premiers choix de la SCC pour contrôler la fréquence quand la fraction d'éjection dépasse 40 %.",
+            "4": "Ce médicament ne fait pas partie des premiers choix de la SCC pour contrôler la fréquence quand la fraction d'éjection dépasse 40 %."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-frequence",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-015",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-042-06"
+          ],
+          "enonce": "Quel élément de son histoire oriente le plus vers une stratégie de contrôle du rythme ? Choisissez-en UN.",
+          "choix": [
+            "Un diagnostic de FA posé il y a moins d'un an",
+            "Une hypertension traitée depuis plusieurs années",
+            "Une fraction d'éjection mesurée à 60 %",
+            "Un anticoagulant commencé depuis deux semaines",
+            "Une pression artérielle de 132/84 mmHg"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de prendre des dispositions pour la correction du rythme lorsque c'est nécessaire. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), le contrôle du rythme est la stratégie initiale préférée quand la fibrillation auriculaire a été diagnostiquée il y a moins d'un an, parce qu'il est associé à moins de décès cardiovasculaires et d'AVC.",
+          "pourquoi_pas": {
+            "1": "C'est le diagnostic récent, depuis moins d'un an, qui fait préférer le contrôle du rythme.",
+            "2": "C'est le diagnostic récent, depuis moins d'un an, qui fait préférer le contrôle du rythme.",
+            "3": "C'est le diagnostic récent, depuis moins d'un an, qui fait préférer le contrôle du rythme.",
+            "4": "C'est le diagnostic récent, depuis moins d'un an, qui fait préférer le contrôle du rythme."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-rythme",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-016",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-06",
+            "KE-042-04"
+          ],
+          "enonce": "Une cardioversion élective est prévue ; sa FA dure depuis plus de 48 heures. Quelles sont les deux consignes d'anticoagulation ? Choisissez-en DEUX.",
+          "choix": [
+            "Anticoaguler au moins 3 semaines avant",
+            "Poursuivre au moins 4 semaines après",
+            "Cardioverser aujourd'hui sans anticoagulant",
+            "Anticoaguler 48 heures avant seulement",
+            "Cesser l'anticoagulant le jour du choc",
+            "Remplacer l'anticoagulant par l'AAS"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), quand l'épisode de fibrillation auriculaire non valvulaire dure depuis plus de 48 heures, l'anticoagulation doit durer au moins 3 semaines avant une cardioversion planifiée. Elle se poursuit au moins 4 semaines après, puis selon l'algorithme CHADS-65.",
+          "pourquoi_pas": {
+            "2": "Au-delà de 48 heures, l'anticoagulation doit durer au moins 3 semaines avant la cardioversion.",
+            "3": "Au-delà de 48 heures, l'anticoagulation doit durer au moins 3 semaines avant la cardioversion.",
+            "4": "L'anticoagulation se poursuit au moins 4 semaines après la cardioversion.",
+            "5": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-cardioversion",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-017",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-05",
+            "KE-042-06"
+          ],
+          "enonce": "La cardioversion n'est pas retenue. Il reste symptomatique malgré un contrôle de la fréquence aux doses maximales tolérées. Quelle est la prochaine étape ? Choisissez-en UNE.",
+          "choix": [
+            "Le diriger vers un spécialiste",
+            "Ajouter de l'acide acétylsalicylique",
+            "Cesser son anticoagulant",
+            "Le revoir dans un an",
+            "Augmenter la dose au-delà du maximum toléré"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), il faut diriger vers un spécialiste le patient qui reste symptomatique malgré un contrôle de la fréquence aux doses maximales tolérées, ou dont le traitement ne soulage pas les symptômes. La consultation en spécialité est aussi recommandée si un antiarythmique est envisagé.",
+          "pourquoi_pas": {
+            "1": "Les antiplaquettaires servent à traiter une maladie vasculaire associée ; ils ne soulagent pas les symptômes.",
+            "2": "L'anticoagulation suit l'algorithme CHADS-65, indépendamment des symptômes.",
+            "3": "Un patient qui reste symptomatique malgré le traitement doit être dirigé vers un spécialiste.",
+            "4": "Le traitement est déjà aux doses maximales tolérées ; la ligne directrice prévoit alors la consultation en spécialité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-orientation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-specialiste",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-042-05",
+      "milieu": "hopital",
+      "vignette": "Mme Paquette, 63 ans, est hospitalisée depuis deux jours pour une pneumonie. Elle a une insuffisance cardiaque à fraction d'éjection réduite (35 %) connue. Ce matin, elle a des palpitations. Son pouls est de 125/min, irrégulier, et l'électrocardiogramme montre une fibrillation auriculaire. Sa pression est de 128/80 mmHg ; elle est alerte et n'a pas de douleur thoracique. Elle n'a jamais eu de fibrillation auriculaire. Elle s'est fracturé le poignet en 2019.",
+      "questions": [
+        {
+          "id": "Q-042-018",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-042-01"
+          ],
+          "enonce": "Quelle est la cause réversible la plus probable de cette fibrillation auriculaire ? Choisissez-en UNE.",
+          "choix": [
+            "Sa pneumonie",
+            "Son âge de 63 ans",
+            "Sa fracture du poignet en 2019",
+            "Sa ménopause à 51 ans",
+            "Son groupe sanguin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de rechercher une cause sous-jacente à une fibrillation auriculaire d'apparition récente. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), les causes réversibles comprennent la chirurgie, une maladie cardiaque ou pulmonaire, une infection, l'alcool, la thyrotoxicose et certains médicaments.",
+          "pourquoi_pas": {
+            "1": "Cet élément ne figure pas parmi les causes réversibles ; sa pneumonie, une infection pulmonaire, en fait partie.",
+            "2": "Cet élément ne figure pas parmi les causes réversibles ; sa pneumonie, une infection pulmonaire, en fait partie.",
+            "3": "Cet élément ne figure pas parmi les causes réversibles ; sa pneumonie, une infection pulmonaire, en fait partie.",
+            "4": "Cet élément ne figure pas parmi les causes réversibles ; sa pneumonie, une infection pulmonaire, en fait partie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-causes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-019",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-05"
+          ],
+          "enonce": "Quel médicament de première intention pour ralentir sa fréquence cardiaque ? Choisissez-en UN.",
+          "choix": [
+            "Le métoprolol",
+            "Le diltiazem",
+            "Le vérapamil",
+            "La flécaïnide",
+            "L'adénosine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), chez un patient stable en soins aigus dont la fraction d'éjection est de 40 % ou moins, les bêtabloquants dont l'efficacité est démontrée (bisoprolol, carvédilol, métoprolol) sont les médicaments de première intention. Les bloqueurs des canaux calciques non dihydropyridiniques sont un premier choix seulement quand la fraction d'éjection dépasse 40 %.",
+          "pourquoi_pas": {
+            "1": "Les bloqueurs des canaux calciques non dihydropyridiniques sont un premier choix seulement quand la fraction d'éjection dépasse 40 %.",
+            "2": "Les bloqueurs des canaux calciques non dihydropyridiniques sont un premier choix seulement quand la fraction d'éjection dépasse 40 %.",
+            "3": "Ce médicament ne fait pas partie des premiers choix de la SCC pour contrôler la fréquence.",
+            "4": "Ce médicament ne fait pas partie des premiers choix de la SCC pour contrôler la fréquence."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-frequence",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-020",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-042-03a"
+          ],
+          "enonce": "Selon l'algorithme CHADS-65, quel traitement antithrombotique lui proposer ? Choisissez-en UN.",
+          "choix": [
+            "Un anticoagulant oral direct",
+            "Rien, car elle a moins de 65 ans",
+            "L'acide acétylsalicylique 81 mg",
+            "Le clopidogrel 75 mg seul",
+            "Un anticoagulant pendant la pneumonie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'algorithme CHADS-65 de la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), une personne de moins de 65 ans qui a un facteur de risque CHADS2 (AVC ou ICT, hypertension, insuffisance cardiaque, diabète) reçoit un anticoagulant, et un anticoagulant oral direct est préféré à la warfarine. Son insuffisance cardiaque est un facteur CHADS2.",
+          "pourquoi_pas": {
+            "1": "Avant 65 ans, un seul facteur CHADS2 suffit à indiquer l'anticoagulation ; l'insuffisance cardiaque en est un.",
+            "2": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC.",
+            "3": "Les antiplaquettaires servent à traiter une maladie vasculaire associée, pas à prévenir l'AVC.",
+            "4": "La durée suit l'algorithme CHADS-65 à long terme ; son insuffisance cardiaque persiste après la pneumonie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-CHADS65",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCH-FA-anticoagulation",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-021",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-042-03a"
+          ],
+          "enonce": "Outre l'insuffisance cardiaque, quels sont les trois autres facteurs de risque CHADS2 à rechercher dans son dossier ? Choisissez-en TROIS.",
+          "choix": [
+            "Un AVC ou un ICT antérieur",
+            "L'hypertension",
+            "Le diabète",
+            "L'hypothyroïdie traitée",
+            "Une MPOC légère",
+            "Un tabagisme cessé",
+            "L'ostéoporose",
+            "Une dyslipidémie",
+            "L'arthrose des genoux"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon l'algorithme CHADS-65 de la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), les facteurs de risque CHADS2 qui indiquent l'anticoagulation avant 65 ans sont un AVC ou un ICT antérieur, l'hypertension, l'insuffisance cardiaque et le diabète.",
+          "pourquoi_pas": {
+            "3": "Cet élément ne fait pas partie des facteurs de risque CHADS2.",
+            "4": "Cet élément ne fait pas partie des facteurs de risque CHADS2.",
+            "5": "Cet élément ne fait pas partie des facteurs de risque CHADS2.",
+            "6": "Cet élément ne fait pas partie des facteurs de risque CHADS2.",
+            "7": "Cet élément ne fait pas partie des facteurs de risque CHADS2.",
+            "8": "Cet élément ne fait pas partie des facteurs de risque CHADS2."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-CHADS65",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-042-06",
+      "milieu": "urgence",
+      "vignette": "M. Nadeau, 24 ans, livreur à vélo, consulte à l'urgence pour des palpitations depuis une heure. Il n'a pas d'autre maladie connue. Il est alerte, sa pression est de 122/78 mmHg et sa saturation de 98 %. L'électrocardiogramme montre une fibrillation auriculaire très rapide, à QRS larges et de forme variable. Un électrocardiogramme fait l'an dernier montrait une préexcitation (syndrome de Wolff-Parkinson-White).",
+      "questions": [
+        {
+          "id": "Q-042-022",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-02b",
+            "KE-042-06"
+          ],
+          "enonce": "Il est stable. Quelles sont les deux options pour rétablir le rythme sinusal ? Choisissez-en DEUX.",
+          "choix": [
+            "La cardioversion électrique",
+            "Le procaïnamide intraveineux",
+            "La digoxine intraveineuse",
+            "Le métoprolol intraveineux",
+            "L'amiodarone intraveineuse",
+            "Le diltiazem intraveineux"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), le patient stable en fibrillation auriculaire préexcitée doit recevoir une cardioversion électrique ou pharmacologique par procaïnamide intraveineux. Les bêtabloquants, le diltiazem, le vérapamil, la digoxine et l'amiodarone par voie intraveineuse sont contre-indiqués, car ils peuvent provoquer une arythmie mortelle.",
+          "pourquoi_pas": {
+            "2": "Ce médicament est contre-indiqué dans la fibrillation auriculaire préexcitée, car il peut provoquer une arythmie mortelle.",
+            "3": "Ce médicament est contre-indiqué dans la fibrillation auriculaire préexcitée, car il peut provoquer une arythmie mortelle.",
+            "4": "Ce médicament est contre-indiqué dans la fibrillation auriculaire préexcitée, car il peut provoquer une arythmie mortelle.",
+            "5": "Ce médicament est contre-indiqué dans la fibrillation auriculaire préexcitée, car il peut provoquer une arythmie mortelle."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-WPW",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-preexcitation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-023",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-042-06"
+          ],
+          "enonce": "Quel traitement à long terme lui proposer ? Choisissez-en UN.",
+          "choix": [
+            "L'ablation par cathéter",
+            "Le diltiazem chaque jour",
+            "La digoxine chaque jour",
+            "Le vérapamil chaque jour",
+            "L'AAS chaque jour"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), l'ablation par cathéter est le traitement de choix à long terme de la fibrillation auriculaire préexcitée.",
+          "pourquoi_pas": {
+            "1": "L'ablation par cathéter est le traitement de choix à long terme de la fibrillation auriculaire préexcitée.",
+            "2": "L'ablation par cathéter est le traitement de choix à long terme de la fibrillation auriculaire préexcitée.",
+            "3": "L'ablation par cathéter est le traitement de choix à long terme de la fibrillation auriculaire préexcitée.",
+            "4": "Les antiplaquettaires servent à traiter une maladie vasculaire associée ; l'ablation est le traitement de choix."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-WPW",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FA-avc",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-042-024",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-042-06"
+          ],
+          "enonce": "Quelles sont les deux caractéristiques qui justifient de le diriger vers un spécialiste ? Choisissez-en DEUX.",
+          "choix": [
+            "Son âge, moins de 60 ans, sans maladie associée",
+            "Sa préexcitation à l'électrocardiogramme",
+            "Sa pression artérielle de 122/78 mmHg",
+            "Son emploi de livreur à vélo au centre-ville",
+            "Sa saturation de 98 % à l'air ambiant",
+            "Son arrivée une heure après le début des palpitations"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), la consultation en spécialité est indiquée pour une fibrillation auriculaire chez une personne de 60 ans ou moins sans maladie cardiopulmonaire ou autre maladie associée, et en présence d'un trouble électrophysiologique comme la préexcitation.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne figure pas parmi les indications de consultation en spécialité.",
+            "3": "Cet élément ne figure pas parmi les indications de consultation en spécialité.",
+            "4": "Cet élément ne figure pas parmi les indications de consultation en spécialité.",
+            "5": "Cet élément ne figure pas parmi les indications de consultation en spécialité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FA-specialiste",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

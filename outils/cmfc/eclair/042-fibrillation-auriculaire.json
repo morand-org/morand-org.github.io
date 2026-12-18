@@ -1,0 +1,796 @@
+{
+  "sujet": {
+    "rang": 42,
+    "titre": "Fibrillation auriculaire"
+  },
+  "note": "Lot 3. Sources : C-CHANGE 2022 (recommandations de la SCC et de la SCRC, 2020) et la ligne directrice de la Colombie-Britannique (2023, source provinciale de rang 4 adaptée de la SCC 2020).",
+  "questions": [
+    {
+      "id": "E-042-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-042-01"
+      ],
+      "enonce": "Quel symptôme peut révéler une fibrillation auriculaire ?",
+      "choix": [
+        "Les palpitations",
+        "La diplopie",
+        "Le prurit",
+        "L'acouphène"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), la fibrillation auriculaire peut être asymptomatique ou causer des palpitations, une dyspnée, des étourdissements, une présyncope, une syncope, une douleur thoracique, de la faiblesse ou de la fatigue.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-042-01"
+      ],
+      "enonce": "Quelle consommation faut-il préciser comme déclencheur d'une fibrillation auriculaire ?",
+      "choix": [
+        "L'alcool",
+        "Le lait",
+        "Le gluten",
+        "Les fibres"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), l'alcool figure à la fois parmi les déclencheurs et parmi les causes réversibles de la fibrillation auriculaire, avec les stimulants et certains médicaments.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-042-01"
+      ],
+      "enonce": "Quel élément du mode de vie peut déclencher une fibrillation auriculaire ?",
+      "choix": [
+        "Le manque de sommeil",
+        "La lecture prolongée",
+        "La marche quotidienne",
+        "Le jardinage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), les déclencheurs de la fibrillation auriculaire comprennent les stimulants, l'alcool, le manque de sommeil, le stress émotionnel, l'effort physique et les troubles digestifs.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-042-06"
+      ],
+      "enonce": "Quel score sert à évaluer la sévérité des symptômes d'une fibrillation auriculaire ?",
+      "choix": [
+        "Le score CCS-SAF",
+        "Le score de Wells",
+        "Le score de Glasgow",
+        "Le score CURB-65"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), le score CCS-SAF évalue la sévérité des symptômes et aide à diriger vers un spécialiste les patients de classe 3 ou 4.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-042-01"
+      ],
+      "enonce": "Quel dosage hormonal fait partie du bilan initial d'une fibrillation auriculaire ?",
+      "choix": [
+        "La TSH",
+        "La prolactine",
+        "Le cortisol",
+        "La testostérone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), le bilan initial d'une fibrillation auriculaire comprend la fonction thyroïdienne ; la Colombie-Britannique compte la thyrotoxicose parmi les causes réversibles.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-evaluation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-FA-causes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-042-01"
+      ],
+      "enonce": "Quel examen d'imagerie fait partie de l'évaluation initiale d'une fibrillation auriculaire ?",
+      "choix": [
+        "L'échocardiographie",
+        "La coronarographie",
+        "La scintigraphie",
+        "L'IRM cérébrale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), l'évaluation initiale comprend une anamnèse et un examen complets, un électrocardiogramme à 12 dérivations, une échocardiographie transthoracique et un bilan sanguin de base.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-evaluation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-042-01"
+      ],
+      "enonce": "Quelle cause réversible faut-il rechercher devant une fibrillation auriculaire récente ?",
+      "choix": [
+        "La thyrotoxicose",
+        "La myopie",
+        "L'eczéma",
+        "La goutte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), les causes réversibles comprennent la chirurgie, une maladie cardiaque ou pulmonaire, une infection, l'alcool, la thyrotoxicose et certains médicaments.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-042-02a"
+      ],
+      "enonce": "Dans l'algorithme de soins aigus, sur quoi porte la première décision devant une fibrillation auriculaire ?",
+      "choix": [
+        "L'instabilité hémodynamique",
+        "Le choix de l'anticoagulant",
+        "La durée depuis le diagnostic",
+        "La fraction d'éjection"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), la première décision porte sur l'instabilité hémodynamique ou une préexcitation ; si oui, on active la réanimation avancée, on fait une cardioversion urgente et on commence l'anticoagulation.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-instable",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-042-02b"
+      ],
+      "enonce": "Que faire devant une fibrillation auriculaire instable sur le plan hémodynamique ?",
+      "choix": [
+        "Cardioversion urgente",
+        "Diltiazem intraveineux",
+        "Digoxine orale",
+        "Observation 48 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), la fibrillation auriculaire instable demande d'activer la réanimation avancée (ACLS), une cardioversion urgente et le début de l'anticoagulation.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-instable",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-042-02b"
+      ],
+      "enonce": "Quelle anomalie contre-indique le diltiazem intraveineux en fibrillation auriculaire ?",
+      "choix": [
+        "La préexcitation (WPW)",
+        "Le bloc de branche droit",
+        "L'hémibloc antérieur gauche",
+        "L'onde U visible"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), les bêtabloquants, le diltiazem, le vérapamil, la digoxine et l'amiodarone intraveineux sont contre-indiqués dans la fibrillation auriculaire préexcitée, car ils peuvent provoquer une arythmie mortelle.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-preexcitation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-011",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-042-03a"
+      ],
+      "enonce": "À partir de quel âge l'algorithme CHADS-65 recommande-t-il un anticoagulant en fibrillation auriculaire non valvulaire ?",
+      "choix": [
+        "65 ans",
+        "50 ans",
+        "75 ans",
+        "85 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), l'anticoagulation est indiquée chez la plupart des patients en fibrillation auriculaire de 65 ans ou plus ou dont le score CHADS2 est d'au moins 1.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-anticoagulation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-FA-CHADS65",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-012",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-042-03a"
+      ],
+      "enonce": "Quel facteur CHADS2 justifie à lui seul un anticoagulant avant 65 ans ?",
+      "choix": [
+        "Le diabète",
+        "L'asthme",
+        "La migraine",
+        "L'arthrose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), avant 65 ans, un seul facteur CHADS2 (AVC ou ICT, hypertension, insuffisance cardiaque, diabète) indique un anticoagulant oral direct.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-CHADS65",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-042-03a"
+      ],
+      "enonce": "Quel anticoagulant est préféré en fibrillation auriculaire non valvulaire ?",
+      "choix": [
+        "Un anticoagulant oral direct",
+        "La warfarine",
+        "L'héparine sous-cutanée",
+        "L'acide acétylsalicylique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), la plupart des patients en fibrillation auriculaire non valvulaire qui ont besoin d'une anticoagulation devraient recevoir un anticoagulant oral direct plutôt que la warfarine.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-anticoagulation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-042-03a",
+        "KE-042-04"
+      ],
+      "enonce": "Quel anticoagulant faut-il utiliser chez un patient en fibrillation auriculaire porteur d'une valve mécanique ?",
+      "choix": [
+        "La warfarine",
+        "L'apixaban",
+        "Le rivaroxaban",
+        "Le dabigatran"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), la warfarine est recommandée en présence d'une valve prothétique mécanique ou d'une sténose mitrale modérée ou grave ; la Colombie-Britannique contre-indique alors les anticoagulants oraux directs.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-anticoagulation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-042-03a"
+      ],
+      "enonce": "Quel traitement antithrombotique faut-il avant 65 ans, sans facteur CHADS2 ni maladie vasculaire ?",
+      "choix": [
+        "Pas d'antithrombotique",
+        "Un anticoagulant oral",
+        "L'acide acétylsalicylique",
+        "La warfarine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), dans ce cas, l'algorithme CHADS-65 ne prévoit pas d'antithrombotique, car le risque de saignement majeur dépasse le risque d'AVC.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-CHADS65",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-042-03b"
+      ],
+      "enonce": "À quelle fréquence faut-il vérifier la fonction rénale d'un patient anticoagulé pour une fibrillation auriculaire ?",
+      "choix": [
+        "Au moins chaque année",
+        "Chaque semaine",
+        "Aux cinq ans",
+        "Au départ seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), la fonction rénale se vérifie au départ, puis au moins une fois par année, pour détecter une maladie rénale latente, confirmer l'admissibilité et ajuster la dose.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-042-03b"
+      ],
+      "enonce": "Le risque de chute justifie-t-il à lui seul de cesser l'anticoagulation d'une personne âgée fragile ?",
+      "choix": [
+        "Non, le bénéfice l'emporte",
+        "Oui, dès la première chute",
+        "Oui, après 80 ans",
+        "Oui, après deux chutes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), le bénéfice net favorise l'anticoagulation chez la plupart des personnes âgées fragiles, même à risque élevé de chute ; le risque de chute seul ne justifie pas de la refuser.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-fragile",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CCH-FA-suivi",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-042-04",
+        "KE-042-06"
+      ],
+      "enonce": "Combien de temps faut-il anticoaguler avant une cardioversion planifiée d'une fibrillation auriculaire de plus de 48 heures ?",
+      "choix": [
+        "Au moins 3 semaines",
+        "24 heures avant",
+        "48 heures avant",
+        "Six mois avant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), l'anticoagulation dure au moins 3 semaines avant une cardioversion planifiée quand l'épisode dure depuis plus de 48 heures, puis au moins 4 semaines après.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-cardioversion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-042-05"
+      ],
+      "enonce": "Quelle fréquence cardiaque au repos vise le contrôle de la fréquence en fibrillation auriculaire ?",
+      "choix": [
+        "Moins de 100/min",
+        "Moins de 60/min",
+        "Moins de 130/min",
+        "Moins de 50/min"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), on ajuste les médicaments pour obtenir une fréquence au repos de moins de 100 battements par minute pendant la fibrillation auriculaire.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-frequence",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-FA-frequence",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-042-05"
+      ],
+      "enonce": "Quel médicament est de première intention pour la fréquence si la fraction d'éjection dépasse 40 % ?",
+      "choix": [
+        "Le diltiazem",
+        "L'amiodarone",
+        "La flécaïnide",
+        "La propafénone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), les bêtabloquants ou les bloqueurs des canaux calciques non dihydropyridiniques (diltiazem ou vérapamil) sont de première intention quand la fraction d'éjection dépasse 40 %.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-frequence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-042-05"
+      ],
+      "enonce": "Quel bêtabloquant est de première intention pour la fréquence si la fraction d'éjection est de 40 % ou moins ?",
+      "choix": [
+        "Le bisoprolol",
+        "Le sotalol",
+        "Le propranolol",
+        "L'aténolol"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCC, citée par C-CHANGE (2022), les bêtabloquants dont l'efficacité est démontrée (bisoprolol, carvédilol, métoprolol) sont de première intention en soins aigus quand la fraction d'éjection est de 40 % ou moins.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-FA-frequence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-042-06"
+      ],
+      "enonce": "Quelle stratégie initiale est préférée pour une fibrillation auriculaire diagnostiquée depuis moins d'un an ?",
+      "choix": [
+        "Le contrôle du rythme",
+        "La fréquence seule",
+        "L'abstention",
+        "L'AAS seul"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), le contrôle du rythme est la stratégie initiale préférée quand la fibrillation auriculaire date de moins d'un an, car il est associé à moins de décès cardiovasculaires et d'AVC.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-rythme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-042-06"
+      ],
+      "enonce": "Quel est le traitement de choix à long terme de la fibrillation auriculaire préexcitée ?",
+      "choix": [
+        "L'ablation par cathéter",
+        "Le diltiazem oral",
+        "La digoxine orale",
+        "Le vérapamil oral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), l'ablation par cathéter est le traitement de choix à long terme de la fibrillation auriculaire préexcitée.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-WPW",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-042-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-042-04",
+        "KE-042-05"
+      ],
+      "enonce": "Dans quel délai revoir en clinique un patient en fibrillation auriculaire renvoyé à domicile après l'urgence ?",
+      "choix": [
+        "D'ici 7 à 14 jours",
+        "D'ici 3 mois",
+        "D'ici 6 mois",
+        "D'ici un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), si l'hospitalisation n'est pas nécessaire, le suivi en clinique se fait idéalement d'ici 7 à 14 jours.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-suivi-urgence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

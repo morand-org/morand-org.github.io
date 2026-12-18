@@ -6106,6 +6106,19 @@
       },
       "extraits": [
         {
+          "id": "SRC-BC-FA-symptomes",
+          "lieu": "Recommandations clés et tableau 1, sévérité des symptômes",
+          "citation": [
+            "Use the CCS Symptoms of Atrial Fibrillation (CCS-SAF) score to help triage patients with Class 3 or 4 severity for specialist care.",
+            "Presence and nature of symptoms",
+            "Symptom severity (See Appendix C: Assessing Atrial Fibrillation Symptom Severity with the CCS-SAF Scale)"
+          ],
+          "objectifs": [
+            "KE-042-01",
+            "KE-042-06"
+          ]
+        },
+        {
           "id": "SRC-BC-FA-presentation",
           "lieu": "Diagnostic et évaluation",
           "citation": [
@@ -6143,6 +6156,40 @@
           ]
         },
         {
+          "id": "SRC-BC-FA-bilan-anticoagulant",
+          "lieu": "Tableau 1, examens avant l'anticoagulant",
+          "citation": [
+            "CBC",
+            "ALT, AST, GGT and bilirubin (prior to starting DOAC)",
+            "INR (prior to starting warfarin)",
+            "Creatinine"
+          ],
+          "objectifs": [
+            "KE-042-04"
+          ]
+        },
+        {
+          "id": "SRC-BC-FA-CHADS65",
+          "lieu": "Figure 2, algorithme CHADS-65 (modifié de la SCC 2020)",
+          "citation": [
+            "Non-Valvular AF/AFL",
+            "Age ≥ 65 years",
+            "DOAC preferred over warfarin",
+            "Any CHADS2 risk factor:",
+            "Prior Stroke or TIA or",
+            "Hypertension or",
+            "Heart failure or",
+            "Diabetes mellitus",
+            "Coronary or Peripheral Arterial Disease",
+            "Antiplatelet therapy",
+            "No antithrombotic therapy (because risk of major bleeding with anticoagulant or antiplatelet therapy outweighs the risk of stroke)"
+          ],
+          "objectifs": [
+            "KE-042-03a"
+          ],
+          "note": "Arbre décisionnel : 65 ans ou plus, anticoagulant oral direct ; moins de 65 ans avec un facteur CHADS2 (AVC ou ICT, hypertension, insuffisance cardiaque, diabète), anticoagulant oral direct ; sinon maladie coronarienne ou artérielle périphérique, antiplaquettaire ; sinon aucun antithrombotique."
+        },
+        {
           "id": "SRC-BC-FA-instable",
           "lieu": "Figure 3, fréquence et rythme en soins aigus (modifiée de la SCC 2020)",
           "citation": [
@@ -6167,6 +6214,31 @@
           "objectifs": [
             "KE-042-02b",
             "KE-042-05"
+          ]
+        },
+        {
+          "id": "SRC-BC-FA-WPW",
+          "lieu": "Préexcitation (Wolff-Parkinson-White)",
+          "citation": [
+            "Hemodynamically stable patients with pre-excitation AF (e.g., Wolff-Parkinson-White) should undergo electrical or pharmacologic (i.v. procainamide) cardioversion to restore sinus rhythm.",
+            "Catheter ablation is the treatment of choice for chronic management of pre-excitation AF."
+          ],
+          "objectifs": [
+            "KE-042-02b",
+            "KE-042-06"
+          ]
+        },
+        {
+          "id": "SRC-BC-FA-specialiste",
+          "lieu": "Indications de consultation en spécialité",
+          "citation": [
+            "AF in a patient aged ≤ 60 years with no evidence of associated cardiopulmonary or other comorbid disease.",
+            "Those with an underlying electrophysiological disorder (e.g., pre-excitation/WPW) or those with co-existing heart failure.",
+            "When pharmacologic therapy fails to ameliorate AF-related symptoms and/or improve quality of life."
+          ],
+          "objectifs": [
+            "KE-042-05",
+            "KE-042-06"
           ]
         },
         {
