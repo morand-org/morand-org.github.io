@@ -1,0 +1,728 @@
+{
+  "sujet": {
+    "rang": 59,
+    "titre": "Insuffisance cardiaque"
+  },
+  "note": "Lot 3. Sources : C-CHANGE 2022 (Société canadienne de cardiologie), Choisir avec soin (cardiologie 2025, soins palliatifs 2024) et la ligne directrice de la Colombie-Britannique (2023, source provinciale de rang 4). KE-059-08 n'a pas encore de source lisible.",
+  "questions": [
+    {
+      "id": "E-059-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-059-02"
+      ],
+      "enonce": "Quel symptôme d'une personne âgée doit faire inclure l'insuffisance cardiaque dans le diagnostic différentiel ?",
+      "choix": [
+        "La fatigue",
+        "La perte d'odorat",
+        "Le prurit",
+        "La photophobie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), l'œdème, la fatigue et la dyspnée sont des symptômes typiques mais non spécifiques de l'insuffisance cardiaque ; les présentations atypiques sont à envisager chez les personnes âgées.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-059-02",
+        "KE-059-03"
+      ],
+      "enonce": "Chez quels patients faut-il envisager une présentation atypique de l'insuffisance cardiaque ?",
+      "choix": [
+        "Femmes, aînés, personnes obèses",
+        "Hommes jeunes et sportifs",
+        "Adolescents ayant de l'asthme",
+        "Adultes de moins de 40 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), il faut envisager des présentations atypiques de l'insuffisance cardiaque, surtout chez les femmes, les personnes âgées et les personnes obèses.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-059-03"
+      ],
+      "enonce": "Quel dosage sanguin aide à confirmer ou à écarter une insuffisance cardiaque quand la cause de la dyspnée est incertaine ?",
+      "choix": [
+        "Le NT-proBNP",
+        "La troponine",
+        "Le D-dimère",
+        "La lipase"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La Société canadienne de cardiologie, citée par C-CHANGE (2022), recommande le BNP ou le NT-proBNP pour aider à confirmer ou à écarter une insuffisance cardiaque quand la cause de la dyspnée est incertaine.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-IC-BNP",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-059-03"
+      ],
+      "enonce": "En ambulatoire, à partir de quelle valeur un NT-proBNP demande-t-il d'autres examens ?",
+      "choix": [
+        "Plus de 125 ng/L",
+        "Plus de 900 ng/L",
+        "Plus de 2000 ng/L",
+        "Plus de 5000 ng/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), en ambulatoire, même un NT-proBNP légèrement élevé (plus de 125 ng/L) demande d'autres examens et un traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-BNP",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-059-03"
+      ],
+      "enonce": "Quel examen faut-il faire chez toute personne soupçonnée d'insuffisance cardiaque ?",
+      "choix": [
+        "L'échocardiographie",
+        "L'épreuve d'effort",
+        "La coronarographie",
+        "Le Holter de 24 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), l'échocardiographie doit être faite chez toute personne soupçonnée d'insuffisance cardiaque pour évaluer la structure du cœur et quantifier les fonctions systolique et diastolique.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-echo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-059-03"
+      ],
+      "enonce": "Quelle fraction d'éjection définit l'insuffisance cardiaque à fraction d'éjection préservée ?",
+      "choix": [
+        "50 % ou plus",
+        "40 % ou moins",
+        "De 41 à 49 %",
+        "30 % ou moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), une fraction d'éjection de 50 % ou plus définit l'insuffisance cardiaque à fraction d'éjection préservée ; de 41 à 49 %, elle est légèrement réduite.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-FEp",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-059-06a"
+      ],
+      "enonce": "Quelle fraction d'éjection définit l'insuffisance cardiaque à fraction d'éjection réduite ?",
+      "choix": [
+        "40 % ou moins",
+        "50 % ou plus",
+        "De 41 à 49 %",
+        "60 % ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), l'insuffisance cardiaque à fraction d'éjection réduite correspond à une fraction de 40 % ou moins, et le traitement se choisit selon la fraction d'éjection.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-FEr",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-IC-echo",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-059-01"
+      ],
+      "enonce": "Quelle affection est une cause fréquente d'insuffisance cardiaque ?",
+      "choix": [
+        "La valvulopathie",
+        "La migraine",
+        "L'eczéma",
+        "La goutte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), les causes fréquentes d'insuffisance cardiaque sont la tachyarythmie, la valvulopathie, la maladie coronarienne et l'hypertrophie ventriculaire gauche.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-etiologies",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-059-01"
+      ],
+      "enonce": "Quelle maladie systémique faut-il rechercher au bilan initial d'une insuffisance cardiaque ?",
+      "choix": [
+        "La dysfonction thyroïdienne",
+        "La polyarthrite rhumatoïde",
+        "La maladie cœliaque",
+        "Le psoriasis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), le bilan initial cherche aussi une maladie systémique qui peut influer sur l'apparition ou l'évolution de l'insuffisance cardiaque, comme une dysfonction thyroïdienne.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-etiologies",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-059-04"
+      ],
+      "enonce": "Quel outil sert à évaluer périodiquement la perte fonctionnelle en insuffisance cardiaque ?",
+      "choix": [
+        "La classe de la NYHA",
+        "Le score CHADS-65",
+        "L'échelle de Glasgow",
+        "Le score de Wells"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), la classe fonctionnelle de la New York Heart Association (NYHA) guide le traitement et le pronostic.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-NYHA",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-059-04"
+      ],
+      "enonce": "Quelle classe de la NYHA correspond à des symptômes au repos ?",
+      "choix": [
+        "Classe IV",
+        "Classe I",
+        "Classe II",
+        "Classe III"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), la classe IV (sévère) correspond à des symptômes au repos, avec incapacité de faire une activité sans symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-NYHA-tableau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-059-04"
+      ],
+      "enonce": "Quelle classe de la NYHA correspond à des symptômes lors des activités ordinaires, avec une légère limitation ?",
+      "choix": [
+        "Classe II",
+        "Classe I",
+        "Classe III",
+        "Classe IV"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), la classe II correspond à des symptômes lors des activités ordinaires, avec une légère limitation, et à l'aise au repos ; la classe III, à des symptômes lors d'activités moins qu'ordinaires.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-NYHA-tableau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-059-05a"
+      ],
+      "enonce": "Devant une aggravation de l'insuffisance cardiaque, que faut-il identifier pour orienter le traitement ?",
+      "choix": [
+        "Les déclencheurs",
+        "Le groupe sanguin",
+        "Les allergies saisonnières",
+        "Le statut fiscal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), devant une aggravation, il faut identifier les déclencheurs et les traiter, traiter la surcharge, optimiser les traitements et renforcer l'enseignement.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-aggravation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-059-05a"
+      ],
+      "enonce": "Quel aliment peut faire retenir du liquide à une personne atteinte d'insuffisance cardiaque ?",
+      "choix": [
+        "La soupe en conserve",
+        "Le yogourt nature",
+        "La pomme fraîche",
+        "Le riz brun"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'outil de la Colombie-Britannique (adapté de la SCC 2020) prévient que les soupes en conserve et les aliments emballés peuvent faire retenir du liquide.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-jours-maladie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-059-06b"
+      ],
+      "enonce": "Quelle classe de médicaments fait partie de la quadrithérapie de l'insuffisance cardiaque à fraction réduite ?",
+      "choix": [
+        "L'inhibiteur du SGLT2",
+        "La digoxine",
+        "Le diltiazem",
+        "L'amiodarone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La Société canadienne de cardiologie, citée par C-CHANGE (2022), recommande un médicament de chacune des classes suivantes : ARNI (ou IECA ou ARA), bêtabloquant, antagoniste des minéralocorticoïdes et inhibiteur du SGLT2.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-IC-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-059-06b"
+      ],
+      "enonce": "Quel médicament soulage la congestion et l'œdème périphérique en insuffisance cardiaque ?",
+      "choix": [
+        "Le diurétique de l'anse",
+        "Le bêtabloquant",
+        "La statine",
+        "L'acide acétylsalicylique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La Société canadienne de cardiologie, citée par C-CHANGE (2022), recommande les diurétiques de l'anse pour maîtriser les symptômes de congestion et l'œdème périphérique.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-IC-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-059-05b",
+        "KE-059-06b"
+      ],
+      "enonce": "Que faut-il vérifier à chaque ajustement de la dose d'un diurétique en insuffisance cardiaque ?",
+      "choix": [
+        "Créatinine et électrolytes",
+        "TSH et glycémie à jeun",
+        "Troponine et créatine kinase",
+        "Bilan lipidique complet"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), la fonction rénale et les électrolytes se vérifient à chaque ajustement de la dose du diurétique, de l'antagoniste des minéralocorticoïdes ou de l'IECA, de l'ARA ou de l'ARNI.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-suivi-labo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-059-07"
+      ],
+      "enonce": "Quel gain de poids en deux jours une personne atteinte d'insuffisance cardiaque doit-elle signaler ?",
+      "choix": [
+        "2 kg",
+        "5 kg",
+        "8 kg",
+        "10 kg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), la personne se pèse chaque jour et signale un gain de 2 kg en deux jours ou de 2,5 kg en une semaine.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-autosurveillance",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-IC-zones",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-059-07"
+      ],
+      "enonce": "Quel apport quotidien en sodium faut-il viser en insuffisance cardiaque ?",
+      "choix": [
+        "Moins de 2000 mg",
+        "Moins de 5000 mg",
+        "Moins de 8000 mg",
+        "Plus de 3000 mg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), il faut recommander de limiter le sodium à moins de 2000 mg par jour, sans sel ajouté et en limitant les aliments en conserve.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-autosurveillance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-059-07",
+        "KE-059-05b"
+      ],
+      "enonce": "Lors d'une gastroentérite qui déshydrate, quel médicament de l'insuffisance cardiaque faut-il suspendre temporairement ?",
+      "choix": [
+        "Le diurétique",
+        "Le bêtabloquant",
+        "La statine",
+        "L'acide acétylsalicylique 81 mg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'outil de la Colombie-Britannique (adapté de la SCC 2020) fait suspendre pendant une maladie qui déshydrate le diurétique, l'IECA, l'ARA, le sacubitril-valsartan, l'antagoniste des minéralocorticoïdes et l'inhibiteur du SGLT2 ; les autres médicaments se continuent comme prescrits.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-jours-maladie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-059-09b"
+      ],
+      "enonce": "Quand faut-il amorcer la planification préalable des soins en insuffisance cardiaque ?",
+      "choix": [
+        "Tôt dans l'évolution",
+        "Au stade terminal",
+        "Après trois hospitalisations",
+        "À l'admission en CHSLD"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Colombie-Britannique (2023, source provinciale), les discussions de planification préalable des soins s'amorcent tôt dans l'évolution de la maladie, et l'approche palliative s'intègre à mesure que la maladie progresse.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-palliatif",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CHOISIR-PAL-planification",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-059-09a"
+      ],
+      "enonce": "Que faut-il établir avant d'offrir un traitement en raison de son gain de survie ?",
+      "choix": [
+        "Le pronostic et les objectifs",
+        "Le coût du traitement",
+        "La distance de l'hôpital",
+        "L'avis de la pharmacie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Choisir avec soin (SCC, 2025) recommande de ne pas offrir de traitement en raison d'un gain de survie sans avoir établi le pronostic, les préférences et les objectifs de soins du patient.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-CARDIO-pronostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
