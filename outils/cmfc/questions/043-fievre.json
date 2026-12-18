@@ -1,0 +1,744 @@
+{
+  "sujet": {
+    "rang": 43,
+    "titre": "Fièvre"
+  },
+  "note": "Sources : Société canadienne de pédiatrie (nourrisson fébrile de 90 jours ou moins, mis à jour en 2026 ; neutropénie fébrile de l'enfant immunocompétent ; gestion des antimicrobiens ; Choisir avec soin) et, faute de ligne directrice canadienne lisible sur le coup de chaleur, l'avis de santé publique de Santé Québec Capitale-Nationale (2026), source régionale signalée. Deux éléments clés restent sans question : la fièvre d'origine indéterminée (KE-043-04) et l'absence de corrélation entre la fièvre et la gravité chez la personne âgée (KE-043-08), faute de source canadienne lisible pour ce lot.",
+  "cas": [
+    {
+      "id": "C-043-01",
+      "milieu": "urgence",
+      "vignette": "Mila, 7 semaines, est amenée à l'urgence par ses parents. Hier soir, ils ont mesuré 38,4 °C par voie rectale ; ce matin, elle leur semblait chaude et a un peu moins bu. Elle est née à terme, après une grossesse sans complication, et n'a pris aucun médicament. À l'arrivée, elle est rose, éveillée et réactive, avec un bon tonus. Sa température rectale est de 37,8 °C, son pouls de 150/min et sa fréquence respiratoire de 40/min. L'examen ne montre aucun foyer infectieux.",
+      "questions": [
+        {
+          "id": "Q-043-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-043-01a"
+          ],
+          "enonce": "Les parents demandent si la fièvre d'hier compte encore, puisque Mila n'en fait plus. Que leur répondez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "La fièvre mesurée à la maison compte comme une fièvre",
+            "Elle ne compte que si elle a dépassé 39 °C",
+            "Elle ne compte pas, puisque Mila est afébrile",
+            "Elle ne compte que si elle était axillaire",
+            "Elle ne compte que si elle se répète ici"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2023, mise à jour en 2026), la fièvre du nourrisson de 90 jours ou moins est toute température rectale de 38,0 °C ou plus, mesurée à la maison ou en milieu clinique. Les nourrissons qui consultent pour une fièvre rapportée seulement n'ont pas forcément un risque plus faible d'infection bactérienne invasive que ceux qui sont fébriles à l'arrivée.",
+          "pourquoi_pas": {
+            "1": "Les deux tiers des nourrissons atteints d'une infection bactérienne invasive ont moins de 39,0 °C : toute température rectale de 38,0 °C ou plus justifie une évaluation.",
+            "2": "Une fièvre rapportée seulement n'abaisse pas forcément le risque d'infection bactérienne invasive.",
+            "3": "Les mesures axillaires, buccales ou tympaniques sont imprécises chez le nourrisson ; la mesure rectale est la référence.",
+            "4": "La fièvre mesurée à la maison suffit ; on n'attend pas qu'elle se répète à l'urgence."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-FN-definition",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-FN-historique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-FN-subjective",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-002",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-043-01a"
+          ],
+          "enonce": "Avant de choisir le bilan, quels éléments de son histoire font partie des facteurs de risque reconnus par la SCP ? Choisissez-en DEUX.",
+          "choix": [
+            "Une naissance avant 37 semaines",
+            "Un antibiotique reçu récemment",
+            "Des coliques en soirée",
+            "Un reflux après les boires",
+            "Un rhume chez son grand frère",
+            "Une constipation depuis une semaine"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2023, mise à jour en 2026), les facteurs de risque reconnus sont la prématurité (moins de 37 semaines), une hospitalisation antérieure ou un séjour prolongé en pouponnière, une maladie chronique, une anomalie chromosomique ou la dépendance à une technologie, une immunodéficience connue ou soupçonnée, une exposition récente aux antibiotiques et toute infection bactérienne localisée. Les études excluent en général ces nourrissons : on individualise alors les soins et on envisage une prise en charge prudente.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne figure pas parmi les facteurs de risque reconnus dans l'énoncé de la SCP.",
+            "3": "Cet élément ne figure pas parmi les facteurs de risque reconnus dans l'énoncé de la SCP.",
+            "4": "Cet élément ne figure pas parmi les facteurs de risque reconnus dans l'énoncé de la SCP.",
+            "5": "Cet élément ne figure pas parmi les facteurs de risque reconnus dans l'énoncé de la SCP."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-FN-facteurs-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-003",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-043-01b"
+          ],
+          "enonce": "Quels examens demandez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Hémoculture, formule sanguine et CRP ou procalcitonine",
+            "Analyse et culture d'urine par cathéter",
+            "Analyse d'urine sur sac collecteur",
+            "Radiographie pulmonaire systématique",
+            "Ponction lombaire avant tout autre examen",
+            "Écouvillon de gorge et test viral rapide"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2023, mise à jour en 2026), tout nourrisson fébrile de 29 à 60 jours a une formule sanguine avec différentielle, des marqueurs inflammatoires (CRP ou procalcitonine), une hémoculture, une analyse d'urine et une culture d'urine. L'urine se recueille de préférence par cathéter ou par ponction sus-pubienne, plutôt que par sac. D'autres examens (tests viraux, radiographie pulmonaire) se discutent au cas par cas.",
+          "pourquoi_pas": {
+            "2": "Le sac collecteur n'est pas la méthode recommandée : on préfère le cathéter ou la ponction sus-pubienne.",
+            "3": "La radiographie pulmonaire se discute au cas par cas ; elle ne fait pas partie du bilan de base.",
+            "4": "Chez le nourrisson de 29 à 60 jours en bon état, la ponction lombaire se fait si les marqueurs inflammatoires sont anormaux ; elle n'est pas requise s'il est à faible risque.",
+            "5": "Les tests viraux se discutent au cas par cas ; ils ne remplacent pas le bilan de base."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-FN-29-60",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-FN-urine",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-FN-cas-par-cas",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-FN-29-60-haut-risque",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-043-01b"
+          ],
+          "enonce": "La formule sanguine et la CRP sont normales. L'analyse d'urine montre des leucocytes et des nitrites. Mila reste en bon état et boit bien. Quelle conduite est appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Antibiotique empirique, congé et suivi en 24 à 48 h",
+            "Ponction lombaire, puis hospitalisation 36 h",
+            "Attendre la culture avant tout antibiotique",
+            "Congé sans antibiotique et sans suivi prévu",
+            "Répéter l'analyse d'urine sur sac collecteur"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2023, mise à jour en 2026), le nourrisson de 29 à 60 jours dont les marqueurs inflammatoires sont normaux est à faible risque d'infection bactérienne invasive, même si l'analyse d'urine est positive. On le traite empiriquement par un antibiotique oral ou intraveineux, puis on lui donne congé avec un suivi par un professionnel en 24 à 48 heures, ou on l'hospitalise en observation jusqu'à 24 heures de cultures négatives.",
+          "pourquoi_pas": {
+            "1": "La ponction lombaire et l'hospitalisation de 36 heures visent le nourrisson à risque élevé, dont les marqueurs inflammatoires sont anormaux.",
+            "2": "Une analyse d'urine positive justifie un traitement empirique sans attendre la culture.",
+            "3": "L'infection urinaire présumée se traite, et le congé exige un suivi en 24 à 48 heures.",
+            "4": "Le sac collecteur n'est pas la méthode recommandée, et l'analyse est déjà positive."
+          },
+          "perle": "Une analyse d'urine positive, à elle seule, n'indique plus un risque élevé d'infection bactérienne invasive chez le nourrisson de 29 à 60 jours (SCP, mise à jour de 2026).",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-FN-ua-positive",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-FN-29-60-haut-risque",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-FN-suivi",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-043-02",
+      "milieu": "hopital",
+      "vignette": "Vous êtes de garde à l'unité de pédiatrie de votre hôpital régional. Victor, 3 ans, en bonne santé jusqu'ici, y a été admis hier pour une gastro-entérite avec déshydratation. Il est réhydraté et devait partir aujourd'hui, mais il fait 38,7 °C cet après-midi. Il joue, boit bien et a une bonne coloration. Son pouls est de 115/min et sa tension artérielle est normale. Il n'a aucun antécédent d'infection grave ni de traitement immunosuppresseur. La formule sanguine montre des neutrophiles à 0,3 × 10⁹/L ; l'hémoglobine et les plaquettes sont normales.",
+      "questions": [
+        {
+          "id": "Q-043-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-043-07"
+          ],
+          "enonce": "L'infirmière veut contrôler sa température. Quelle voie de mesure convient chez lui ? Choisissez-en UNE.",
+          "choix": [
+            "La voie axillaire",
+            "La voie rectale",
+            "La voie buccale",
+            "La voie tympanique",
+            "La voie temporale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2023), la prise de température rectale n'est pas recommandée chez l'enfant atteint de neutropénie grave. On mesure la température par voie axillaire, ou par voie buccale chez l'enfant coopératif de plus de 5 ans.",
+          "pourquoi_pas": {
+            "1": "La voie rectale n'est pas recommandée en cas de neutropénie grave.",
+            "2": "La voie buccale est réservée à l'enfant coopératif de plus de 5 ans ; Victor a 3 ans.",
+            "3": "Le document de la SCP retient la voie axillaire, ou buccale après 5 ans.",
+            "4": "Le document de la SCP retient la voie axillaire, ou buccale après 5 ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-NEUT-rectale",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-NEUT-axillaire",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-043-05"
+          ],
+          "enonce": "Selon la SCP, quel examen faut-il s'assurer d'avoir obtenu chez lui ? Choisissez-en UNE.",
+          "choix": [
+            "Une hémoculture périphérique",
+            "Une ponction lombaire",
+            "Une radiographie pulmonaire",
+            "Une culture de selles",
+            "Un test viral respiratoire"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2023), on craint surtout une infection bactérienne invasive, comme une bactériémie ou une méningite, quand la neutropénie est grave. Une hémoculture est indiquée quand les neutrophiles sont sous 0,5 × 10⁹/L. La radiographie pulmonaire et les tests viraux respiratoires se discutent selon le tableau clinique.",
+          "pourquoi_pas": {
+            "1": "Il est en bon état et n'a aucun signe neurologique ; rien n'indique une ponction lombaire.",
+            "2": "La radiographie se discute selon le tableau clinique ; il n'a aucun symptôme respiratoire.",
+            "3": "La SCP demande de s'assurer d'une hémoculture ; les autres examens dépendent du tableau clinique.",
+            "4": "Le test viral respiratoire se discute selon le tableau clinique ; il n'a aucun symptôme respiratoire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-NEUT-hemoculture",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-043-02"
+          ],
+          "enonce": "Victor reste en bon état et n'a aucun facteur de risque d'infection bactérienne invasive. Quelle conduite est appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Pas d'antibiotique et revu dans 24 à 48 heures",
+            "Ceftriaxone IV jusqu'à la remontée des neutrophiles",
+            "Amoxicilline orale pendant dix jours",
+            "Hospitalisation jusqu'à une formule normale",
+            "Formule sanguine de contrôle dans six mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2023), la neutropénie fébrile de l'enfant en bonne santé est le plus souvent virale, et le risque d'infection bactérienne invasive est faible. L'enfant en bon état, sans facteur de risque, dont les neutrophiles sont sous 0,5 × 10⁹/L est à faible risque : les antibiotiques empiriques ne sont habituellement pas indiqués ; on peut les envisager si les neutrophiles sont entre 0 et 0,2 × 10⁹/L. On organise un suivi externe rapproché en 24 à 48 heures.",
+          "pourquoi_pas": {
+            "1": "Chez l'enfant en bon état, sans facteur de risque, les antibiotiques empiriques ne sont habituellement pas indiqués.",
+            "2": "Rien n'indique une infection bactérienne ; la cause est le plus souvent virale.",
+            "3": "La SCP propose un suivi externe rapproché chez l'enfant à faible risque.",
+            "4": "Un suivi rapproché en 24 à 48 heures est recommandé ; six mois est beaucoup trop long."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-NEUT-faible-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-008",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-043-07"
+          ],
+          "enonce": "Que doivent savoir ses parents au congé ? Choisissez-en DEUX.",
+          "choix": [
+            "Consulter d'urgence pour une nouvelle fièvre",
+            "Reconnaître pâleur, léthargie ou confusion",
+            "Mesurer sa température par voie rectale",
+            "Consulter après 72 heures de fièvre",
+            "Attendre le rendez-vous en hématologie",
+            "Donner un reste d'amoxicilline au besoin"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2023), jusqu'à la résolution de la neutropénie grave, toute nouvelle fièvre doit être évaluée d'urgence. Avant le congé, les parents doivent connaître les signes de sepsis (pâleur, léthargie ou baisse de l'état de conscience, confusion, vomissements ou fièvre persistants) et savoir quand consulter d'urgence. Une orientation en pédiatrie ou en hématologie est prévue à 4 à 6 semaines si les neutrophiles restent sous 0,5 × 10⁹/L.",
+          "pourquoi_pas": {
+            "2": "La prise de température rectale n'est pas recommandée en cas de neutropénie grave.",
+            "3": "Toute nouvelle fièvre doit être évaluée d'urgence tant que la neutropénie grave persiste.",
+            "4": "Une nouvelle fièvre ne peut attendre le rendez-vous : elle doit être évaluée d'urgence.",
+            "5": "Une nouvelle fièvre se fait évaluer d'urgence ; on ne la traite pas soi-même."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-NEUT-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-NEUT-rectale",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-043-03",
+      "milieu": "bureau",
+      "vignette": "Alice, 4 ans, est vue à votre bureau avec son père. Depuis deux jours, elle fait de la fièvre jusqu'à 38,6 °C, tousse, a le nez qui coule et la voix enrouée ; elle se plaint un peu de la gorge. Elle boit bien et joue dans la salle d'attente. Elle n'a aucun antécédent particulier. Vous trouvez une gorge un peu rouge sans exsudat, des tympans normaux et des poumons clairs. Son père, qui doit retourner au travail, demande un prélèvement de gorge et « des antibiotiques pour que ça passe plus vite ».",
+      "questions": [
+        {
+          "id": "Q-043-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-043-02"
+          ],
+          "enonce": "Que faites-vous du prélèvement de gorge demandé ? Choisissez-en UNE.",
+          "choix": [
+            "Ne pas le faire : pharyngite virale probable",
+            "Le faire, puis traiter s'il est positif",
+            "Le faire et donner un antibiotique d'emblée",
+            "Faire un test rapide, sans culture",
+            "Le faire si la fièvre persiste demain"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (Choisir avec soin), on ne fait pas de prélèvement de gorge de routine chez l'enfant qui a mal à la gorge s'il tousse, a une rhinite ou une voix enrouée : il a presque certainement une pharyngite virale. Alice a les trois.",
+          "pourquoi_pas": {
+            "1": "Toux, rhinite et enrouement orientent vers une pharyngite virale ; le prélèvement n'est pas indiqué.",
+            "2": "Le prélèvement n'est pas indiqué, et un antibiotique ne traite pas une infection virale.",
+            "3": "Le test rapide est aussi un prélèvement de gorge ; il n'est pas indiqué ici.",
+            "4": "La durée de la fièvre ne change pas le portrait viral : toux, rhinite et enrouement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-SCP-gorge",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-010",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-043-02"
+          ],
+          "enonce": "Que proposez-vous à son père ? Choisissez-en DEUX.",
+          "choix": [
+            "Pas d'antibiotique pour le moment",
+            "Un suivi rapide si son état change",
+            "Amoxicilline pendant dix jours",
+            "Azithromycine pendant trois jours",
+            "Une radiographie des poumons",
+            "Un prélèvement de gorge de contrôle"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP, retarder l'antibiothérapie est raisonnable chez un enfant stable, peu malade, dont l'infection est probablement virale ; il vaut mieux lui assurer un accès rapide à un suivi que de prescrire d'emblée un antibiotique. Choisir avec soin (médecine familiale) recommande aussi de ne pas utiliser d'antibiotiques pour les infections des voies respiratoires supérieures probablement virales.",
+          "pourquoi_pas": {
+            "2": "Un antibiotique n'est pas indiqué dans une infection probablement virale.",
+            "3": "Un antibiotique n'est pas indiqué dans une infection probablement virale, quel qu'il soit.",
+            "4": "Ses poumons sont clairs et rien n'oriente vers une pneumonie.",
+            "5": "Toux, rhinite et enrouement orientent vers une pharyngite virale ; le prélèvement n'est pas indiqué."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-ATB-attente",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-IVRS",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-011",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-043-02"
+          ],
+          "enonce": "Quel changement doit amener son père à la faire réévaluer ? Choisissez-en UNE.",
+          "choix": [
+            "Des symptômes qui durent ou s'aggravent",
+            "Des sécrétions nasales jaunâtres",
+            "Une voix enrouée au réveil",
+            "Un appétit réduit pendant la fièvre",
+            "Une toux encore présente demain"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP, des symptômes qui se prolongent ou s'aggravent au cours d'une maladie présumée virale doivent amener à réévaluer l'enfant, car une faible proportion de patients fait une surinfection bactérienne.",
+          "pourquoi_pas": {
+            "1": "La couleur des sécrétions ne figure pas parmi les motifs de réévaluation retenus par la SCP.",
+            "2": "L'enrouement fait partie de l'infection virale ; il ne signale pas une surinfection à lui seul.",
+            "3": "Un appétit réduit pendant la fièvre est attendu ; c'est la prolongation ou l'aggravation qui compte.",
+            "4": "Une toux qui persiste un jour de plus est attendue ; c'est la prolongation ou l'aggravation qui compte."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-ATB-reevaluation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-043-03"
+          ],
+          "enonce": "Si une infection bactérienne se confirme plus tard, sur quoi fondez-vous le choix de l'antibiotique ? Choisissez-en UNE.",
+          "choix": [
+            "Le germe probable et la résistance locale",
+            "Le spectre le plus large disponible",
+            "L'antibiotique qui a réussi à son frère",
+            "La dernière molécule mise en marché",
+            "La préférence du parent pour un sirop"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP, le médecin doit connaître la prévalence habituelle de la résistance des germes courants pour guider le traitement empirique, et les laboratoires devraient produire des antibiogrammes locaux. Quand le germe s'avère sensible à un agent à spectre plus étroit, il incombe au médecin de désescalader.",
+          "pourquoi_pas": {
+            "1": "Le spectre large d'emblée n'est pas justifié ; on vise le germe probable et on désescalade dès que possible.",
+            "2": "Le choix se fonde sur le germe probable et la résistance locale, pas sur l'expérience d'un autre enfant.",
+            "3": "La nouveauté d'une molécule ne guide pas le choix ; le germe probable et la résistance locale, oui.",
+            "4": "La forme du médicament se choisit après la molécule, qui dépend du germe probable et de la résistance locale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-ATB-antibiogramme",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-ATB-desescalade",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-043-04",
+      "milieu": "domicile",
+      "vignette": "En juillet, pendant une vague de chaleur, vous faites une visite à domicile chez Mme Gagnon, 84 ans, qui vit seule dans un appartement sans climatiseur. Elle a un diabète de type 2 et une insuffisance cardiaque ; elle prend un diurétique, un IECA et un antidépresseur. Sa fille l'a trouvée confuse et chancelante ce matin. Il fait 34 °C dans l'appartement. Mme Gagnon est désorientée, sa peau est rouge et très chaude, sa température buccale est de 40,6 °C et son pouls de 118/min. Ses poumons sont clairs, sa nuque est souple et elle n'a pas de symptôme urinaire.",
+      "questions": [
+        {
+          "id": "Q-043-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-043-06"
+          ],
+          "enonce": "Quel diagnostic retenez-vous d'abord ? Choisissez-en UNE.",
+          "choix": [
+            "Un coup de chaleur",
+            "Une pneumonie",
+            "Une pyélonéphrite",
+            "Une méningite bactérienne",
+            "Un délirium médicamenteux"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La vague de chaleur, le logement non climatisé, la confusion, la peau rouge et très chaude et une température buccale au-dessus de 40 °C orientent vers un coup de chaleur, une cause d'hyperthermie qui n'est pas infectieuse. Selon l'avis de santé publique de Santé Québec Capitale-Nationale (2026, source régionale), c'est une urgence médicale qui peut entraîner le décès : température corporelle élevée (buccale habituellement au-dessus de 40 °C), transpiration abondante ou absente, peau rouge et très chaude, confusion et manque de coordination.",
+          "pourquoi_pas": {
+            "1": "Ses poumons sont clairs, et le contexte de chaleur extrême explique le tableau.",
+            "2": "Elle n'a aucun symptôme urinaire, et le contexte de chaleur extrême explique le tableau.",
+            "3": "La confusion fébrile y fait penser, mais sa nuque est souple et le contexte de chaleur extrême, avec une peau rouge et très chaude, oriente d'abord vers le coup de chaleur.",
+            "4": "Un délirium n'explique pas une température de 40,6 °C avec une peau rouge et très chaude en pleine vague de chaleur."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SQCN-coup-de-chaleur",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-043-07"
+          ],
+          "enonce": "Que faites-vous immédiatement ? Choisissez-en UNE.",
+          "choix": [
+            "Appeler le 911 et la refroidir sans attendre",
+            "Acétaminophène et réévaluation dans une heure",
+            "Hémocultures et antibiotique avant le transfert",
+            "Cesser ses médicaments et la revoir demain",
+            "Rendez-vous en clinique dans la journée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'avis de santé publique de Santé Québec Capitale-Nationale (2026, source régionale), le coup de chaleur est une urgence médicale qui peut entraîner le décès ; en situation d'urgence, on fait le 911. En attendant, on l'installe dans l'endroit le plus frais possible et on l'humecte avec des serviettes humides froides, comme l'avis le recommande devant des signes liés à la chaleur.",
+          "pourquoi_pas": {
+            "1": "Le coup de chaleur est une urgence médicale ; on ne retarde ni le transfert ni le refroidissement.",
+            "2": "Rien n'oriente vers une infection ; le coup de chaleur demande un transfert d'urgence et un refroidissement immédiat.",
+            "3": "Le coup de chaleur est une urgence, et l'avis déconseille d'arrêter d'emblée les médicaments.",
+            "4": "Le coup de chaleur est une urgence médicale ; un rendez-vous dans la journée est trop tardif."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SQCN-coup-de-chaleur",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SQCN-rafraichir",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SQCN-medicaments",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-015",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-043-06"
+          ],
+          "enonce": "Quelques jours plus tard, vous revoyez son dossier. Quels éléments augmentaient son risque lié à la chaleur ? Choisissez-en DEUX.",
+          "choix": [
+            "Elle vit seule à domicile",
+            "Son diabète et son insuffisance cardiaque",
+            "Son allergie à la pénicilline",
+            "Sa cataracte opérée l'an dernier",
+            "Sa vaccination antigrippale à jour",
+            "Son ancien emploi d'enseignante"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'avis de santé publique de Santé Québec Capitale-Nationale (2026, source régionale), les aînés qui vivent seuls à domicile ou en institution, les personnes atteintes de maladies chroniques ou cardiorespiratoires et celles qui ont un trouble de santé mentale ou une dépendance comptent souvent parmi les premières victimes des vagues de chaleur. La surmortalité touche surtout les personnes diabétiques, celles qui ont un problème de santé mentale et celles qui ont une maladie cardiovasculaire, pulmonaire ou rénale. La maladie, les médicaments et une perception réduite de la soif perturbent l'adaptation à la chaleur.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne figure pas parmi les facteurs de vulnérabilité à la chaleur nommés par l'avis.",
+            "3": "Cet élément ne figure pas parmi les facteurs de vulnérabilité à la chaleur nommés par l'avis.",
+            "4": "Cet élément ne figure pas parmi les facteurs de vulnérabilité à la chaleur nommés par l'avis.",
+            "5": "Cet élément ne figure pas parmi les facteurs de vulnérabilité à la chaleur nommés par l'avis."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SQCN-groupes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SQCN-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-043-016",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-043-06"
+          ],
+          "enonce": "Elle rentre chez elle en août. Que recommandez-vous pour la prochaine vague de chaleur ? Choisissez-en DEUX.",
+          "choix": [
+            "Fréquenter un endroit climatisé",
+            "Une surveillance accrue par ses proches",
+            "Cesser d'emblée son diurétique",
+            "Le ventilateur, même à 35 °C",
+            "Boire surtout du thé et du café",
+            "Des vêtements foncés et ajustés"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'avis de santé publique de Santé Québec Capitale-Nationale (2026, source régionale), on encourage les personnes à fréquenter un endroit climatisé le plus longtemps possible et on prévoit une surveillance accrue des personnes qui vivent seules. Il n'est en aucun cas justifié de diminuer ou d'arrêter d'emblée et systématiquement les médicaments qui peuvent nuire à l'adaptation à la chaleur ; la déshydratation peut toutefois causer des intoxications à certains médicaments, et on consulte le pharmacien au besoin.",
+          "pourquoi_pas": {
+            "2": "L'avis juge injustifié d'arrêter d'emblée et systématiquement les médicaments ; on réévalue au cas par cas, avec le pharmacien au besoin.",
+            "3": "Au-delà de 33 °C à l'intérieur, le ventilateur à pales n'est pas la méthode à privilégier pour se rafraîchir.",
+            "4": "L'avis recommande de boire de l'eau souvent, ou selon les indications du médecin, en évitant cafés, thés, boissons gazeuses et alcool.",
+            "5": "L'avis recommande des vêtements amples de couleur claire lors des sorties."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SQCN-mesures",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SQCN-groupes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SQCN-medicaments",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

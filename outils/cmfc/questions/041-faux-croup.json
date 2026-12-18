@@ -1,0 +1,718 @@
+{
+  "sujet": {
+    "rang": 41,
+    "titre": "Faux croup"
+  },
+  "note": "Sources : Société canadienne de pédiatrie (croup à l'urgence, mis à jour en 2026 ; fiche Soins de nos enfants), TREKK (2026) et, pour le diagnostic différentiel des voies inférieures, les documents de la SCP et de la Société canadienne de thoracologie déjà vérifiés. La coqueluche n'est pas traitée : aucune source canadienne lisible sur le sujet n'a été retenue pour ce lot.",
+  "cas": [
+    {
+      "id": "C-041-01",
+      "milieu": "urgence",
+      "vignette": "Léo, 2 ans, est amené à l'urgence à 2 h du matin pour une toux aboyante et une respiration bruyante apparues pendant la nuit, après deux jours de rhume. Il a 38,3 °C. Assis sur les genoux de sa mère, il est éveillé et agité par moments. On entend un stridor inspiratoire au repos et on voit un tirage sus-sternal au repos. Sa saturation est de 96 % à l'air ambiant. Il ne bave pas et avale bien.",
+      "questions": [
+        {
+          "id": "Q-041-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-041-01a"
+          ],
+          "enonce": "Comment classez-vous la gravité de son croup ? Choisissez-en UNE.",
+          "choix": [
+            "Un croup modéré",
+            "Un croup léger",
+            "Un croup grave",
+            "Une insuffisance respiratoire imminente",
+            "Inclassable sans radiographie du cou"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2017, mise à jour en 2026), la gravité guide la prise en charge. Le croup modéré associe une toux aboyante fréquente, un stridor facilement audible au repos, un tirage visible au repos, peu ou pas d'agitation et aucune cyanose. Le croup grave donne un stridor marqué et un tirage important ; l'insuffisance imminente, une léthargie et une cyanose.",
+          "pourquoi_pas": {
+            "1": "Dans le croup léger, le stridor et le tirage sont absents ou minimes au repos.",
+            "2": "Le croup grave donne un stridor marqué, parfois expiratoire, et un tirage important.",
+            "3": "L'insuffisance imminente se reconnaît à la léthargie, à un stridor parfois plus faible et à une cyanose sans oxygène.",
+            "4": "La gravité se classe cliniquement ; la radiographie n'est pas nécessaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-T2-gravite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-002",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-041-05"
+          ],
+          "enonce": "Quel traitement donner maintenant ? Choisissez-en UNE.",
+          "choix": [
+            "Dexaméthasone orale et épinéphrine nébulisée",
+            "Dexaméthasone orale seule, puis congé",
+            "Air humidifié sous une tente à vapeur",
+            "Amoxicilline et salbutamol en inhalation",
+            "Budésonide nébulisé, sans corticoïde oral"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2017, mise à jour en 2026), on donne un corticostéroïde à tout enfant atteint de croup, du léger au grave, de préférence par la bouche. L'épinéphrine nébulisée est recommandée pour le croup modéré à grave : elle améliore la détresse en 10 à 30 minutes, mais son effet disparaît après 2 heures.",
+          "pourquoi_pas": {
+            "1": "Le corticostéroïde seul ne suffit pas ici : l'épinéphrine nébulisée est recommandée pour le croup modéré à grave.",
+            "2": "Aucune donnée n'appuie l'air humidifié, et les tentes à vapeur séparent l'enfant de son parent.",
+            "3": "Les antibiotiques et les bronchodilatateurs sont rarement indiqués dans le croup typique, d'origine virale.",
+            "4": "Le budésonide nébulisé est réservé aux enfants qui ne tolèrent pas le corticostéroïde oral ; la voie orale est préférée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-corticoides",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-epinephrine",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TREKK-CROUP-dexamethasone",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-003",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-041-01b"
+          ],
+          "enonce": "Pendant le traitement, quelles mesures aident Léo à mieux respirer ? Choisissez-en DEUX.",
+          "choix": [
+            "Le laisser sur les genoux de sa mère, au calme",
+            "Limiter les manipulations et les examens inutiles",
+            "Le placer sous une tente à vapeur froide",
+            "Examiner sa gorge avec un abaisse-langue",
+            "Le séparer de sa mère pour l'examiner",
+            "Lui faire respirer de la vapeur chaude"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon TREKK (2026), on limite les interactions et on installe l'enfant dans une position de confort, par exemple sur les genoux d'un parent, dans un endroit calme : l'agitation peut aggraver nettement la détresse respiratoire. La SCP rappelle de ne pas effrayer l'enfant pendant l'évaluation et le traitement.",
+          "pourquoi_pas": {
+            "2": "Aucune donnée n'appuie l'air humidifié, et la tente sépare l'enfant de son parent.",
+            "3": "Cet examen peut agiter l'enfant ; on limite les manipulations, car l'agitation aggrave la détresse.",
+            "4": "La séparation agite l'enfant ; on le laisse sur les genoux de son parent.",
+            "5": "Aucune donnée n'appuie l'air humidifié dans le traitement du croup."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TREKK-CROUP-confort",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-confort",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-041-04"
+          ],
+          "enonce": "La résidente propose une radiographie des tissus mous du cou. Qu'en pensez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Elle n'est pas utile, le diagnostic est clinique",
+            "Elle est nécessaire pour confirmer le croup",
+            "Elle est nécessaire avant le corticostéroïde",
+            "Elle permet de mesurer la gravité du croup",
+            "Elle est requise avant le congé de l'urgence"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon TREKK (2026), la radiographie n'est pas nécessaire de routine pour diagnostiquer le croup ; elle peut être utile si l'on envisage un autre diagnostic. Ici, la présentation est typique.",
+          "pourquoi_pas": {
+            "1": "Le diagnostic du croup est clinique ; la radiographie ne sert que si l'on soupçonne une autre cause.",
+            "2": "Le corticostéroïde se donne sans attendre d'imagerie.",
+            "3": "La gravité se mesure cliniquement : toux, stridor, tirage, agitation ou léthargie, cyanose.",
+            "4": "Le congé repose sur l'absence de récidive des symptômes après le traitement, pas sur une radiographie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TREKK-CROUP-radiographie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-005",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-041-06"
+          ],
+          "enonce": "Au congé, quels signes doivent amener ses parents à revenir sans tarder ? Choisissez-en DEUX.",
+          "choix": [
+            "Des lèvres bleutées ou une respiration difficile",
+            "Une bave abondante ou un refus d'avaler",
+            "Une toux aboyante plus forte la nuit",
+            "Une voix enrouée pendant quelques jours",
+            "Une fièvre légère le lendemain matin",
+            "Une toux qui persiste quatre jours"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le site Soins de nos enfants de la SCP, les parents consultent ou se rendent à l'hôpital si l'enfant respire vite ou difficilement, a les lèvres bleutées, bave beaucoup, refuse d'avaler à cause du mal de gorge, a du mal à rester couché, est léthargique ou fait de la fièvre plus de 72 heures. La toux, pire la nuit, disparaît d'elle-même en 5 à 7 jours dans la plupart des cas.",
+          "pourquoi_pas": {
+            "2": "La toux est souvent pire la nuit dans le croup ; ce n'est pas, à elle seule, un signe d'alarme.",
+            "3": "L'enrouement fait partie du croup et disparaît avec lui.",
+            "4": "C'est une fièvre de plus de 72 heures qui doit amener à consulter.",
+            "5": "Le croup se résout le plus souvent en 5 à 7 jours ; une toux de quatre jours est attendue."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-CROUP-quand-consulter",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-CROUP-evolution",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-041-02",
+      "milieu": "bureau",
+      "vignette": "Emma, 3 ans, est vue au cabinet le matin. Depuis la nuit, elle a une toux aboyante et la voix enrouée. Au repos, elle joue tranquillement, sans stridor ni tirage, et sa saturation est de 98 %. Elle a 37,9 °C. Ses parents, très inquiets, ont passé la nuit à la surveiller. Ils demandent un antibiotique et un sirop contre la toux.",
+      "questions": [
+        {
+          "id": "Q-041-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-041-05"
+          ],
+          "enonce": "Quel traitement lui offrir ? Choisissez-en UNE.",
+          "choix": [
+            "Une dose unique de dexaméthasone orale",
+            "Une surveillance à la maison, sans traitement",
+            "Un antibiotique oral pendant cinq jours",
+            "Un sirop contre la toux en vente libre",
+            "De l'air humidifié dans sa chambre la nuit"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de ne pas sous-traiter le croup léger à modéré. Selon la SCP (2017, mise à jour en 2026), un corticostéroïde est indiqué pour tout croup, du léger au grave ; la moitié des enfants atteints d'un croup léger ainsi traités n'auront pas besoin d'autres soins, et les enfants traités consultent de nouveau moins souvent.",
+          "pourquoi_pas": {
+            "1": "Le croup léger se traite aussi : un corticostéroïde réduit les consultations répétées.",
+            "2": "Le croup est viral ; les antibiotiques ne le traitent pas.",
+            "3": "Les médicaments en vente libre contre la toux et le rhume sont déconseillés avant 6 ans.",
+            "4": "Aucune donnée n'appuie l'air humidifié dans le traitement du croup."
+          },
+          "perle": "Le croup léger mérite aussi son corticostéroïde.",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-corticoides",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TREKK-CROUP-dexamethasone",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-007",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-041-05",
+            "KE-041-06"
+          ],
+          "enonce": "Que répondre à leur demande d'antibiotique et de sirop ? Choisissez-en DEUX.",
+          "choix": [
+            "Les antibiotiques ne traitent pas ce virus",
+            "Les sirops en vente libre sont déconseillés avant 6 ans",
+            "Un antibiotique évitera une surinfection",
+            "Un sirop au miel fera disparaître le stridor",
+            "Un bronchodilatateur remplacera le corticoïde",
+            "Un antibiotique raccourcira la toux de moitié"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le site Soins de nos enfants de la SCP, le croup est causé par un virus : les antibiotiques ne le traitent pas, et on ne donne pas de médicaments en vente libre contre la toux et le rhume avant 6 ans, sauf sur prescription. La SCP rappelle que les antibiotiques et les bronchodilatateurs sont rarement indiqués dans le croup typique.",
+          "pourquoi_pas": {
+            "2": "Les infections bactériennes sont très rares dans le croup ; les antibiotiques sont rarement indiqués.",
+            "3": "Le stridor vient de l'inflammation des voies aériennes ; le traitement est le corticostéroïde.",
+            "4": "Les bronchodilatateurs sont rarement indiqués dans le croup ; le corticostéroïde est le traitement de base.",
+            "5": "Le croup est viral : un antibiotique ne change pas son évolution."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-CROUP-medicaments",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TREKK-CROUP-antibiotiques",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-ORL",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-008",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-041-06"
+          ],
+          "enonce": "Comment les renseigner sur l'évolution habituelle du croup ? Choisissez-en DEUX.",
+          "choix": [
+            "La toux est typiquement pire la nuit",
+            "Les symptômes disparaissent en moins d'une semaine",
+            "La toux aboyante persiste environ un mois",
+            "Une fièvre de plus de 72 heures est attendue",
+            "Le croup guérit grâce aux antibiotiques",
+            "L'enfant doit éviter de boire pendant la crise"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande de répondre aux inquiétudes des parents sur l'évolution fluctuante du croup. Selon la SCP, les symptômes s'aggravent souvent la nuit et durent habituellement de 3 à 7 jours ; le site Soins de nos enfants de la SCP précise que le croup paraît souvent pire qu'il ne l'est et guérit de lui-même en 5 à 7 jours dans la plupart des cas.",
+          "pourquoi_pas": {
+            "2": "Les symptômes durent habituellement de 3 à 7 jours.",
+            "3": "Une fièvre de plus de 72 heures doit amener à consulter.",
+            "4": "Le croup est viral ; les antibiotiques ne le traitent pas.",
+            "5": "On garde l'enfant calme et on lui offre beaucoup à boire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-CROUP-evolution",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-evolution",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-tableau",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-009",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-041-06"
+          ],
+          "enonce": "Que conseiller si la toux aboyante revient la nuit suivante, sans difficulté à respirer ? Choisissez-en UNE.",
+          "choix": [
+            "La garder calme et lui offrir à boire",
+            "Lui faire respirer la vapeur d'une douche chaude",
+            "Lui donner un sirop contre la toux en vente libre",
+            "La réveiller toutes les heures pour l'examiner",
+            "La coucher à plat pour qu'elle dorme mieux"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le site Soins de nos enfants de la SCP, on garde l'enfant aussi calme et confortable que possible et on lui offre beaucoup à boire ; on consulte si les symptômes persistent ou s'aggravent, ou sans tarder devant une respiration difficile ou des lèvres bleutées.",
+          "pourquoi_pas": {
+            "1": "Aucune donnée n'appuie l'air humidifié dans le traitement du croup.",
+            "2": "Les médicaments en vente libre contre la toux et le rhume sont déconseillés avant 6 ans.",
+            "3": "Rien ne justifie de la réveiller ; l'agitation peut aggraver la détresse.",
+            "4": "Une difficulté à rester couchée est un signe pour consulter ; on laisse l'enfant dans une position confortable."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CFK-CROUP-evolution",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CFK-CROUP-medicaments",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-041-03",
+      "milieu": "hopital",
+      "vignette": "Nathan, 3 ans, est hospitalisé à l'unité de pédiatrie de votre hôpital régional pour un croup grave. Depuis son arrivée, il a reçu de la dexaméthasone et trois nébulisations d'épinéphrine, chaque fois avec une amélioration brève. À 4 h, l'infirmière vous appelle : il a 39,8 °C et paraît toxique, sa toux est moins forte, son stridor plus faible, et il est somnolent. Sa saturation est de 88 % à l'air ambiant.",
+      "questions": [
+        {
+          "id": "Q-041-010",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-041-01a"
+          ],
+          "enonce": "Quels éléments font craindre une insuffisance respiratoire imminente ? Choisissez-en DEUX.",
+          "choix": [
+            "La somnolence qui s'installe",
+            "La toux et le stridor qui s'atténuent",
+            "L'âge de Nathan, 3 ans",
+            "L'heure tardive de l'appel",
+            "La dose de dexaméthasone reçue",
+            "La durée de son hospitalisation"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le tableau de gravité de la SCP (2017, mise à jour en 2026), l'insuffisance respiratoire imminente se reconnaît à une léthargie ou à une baisse de l'état de conscience, à une toux moins marquée à cause de l'épuisement, à un stridor parfois faible ou difficile à entendre, à un tirage parfois peu marqué et à une cyanose sans oxygène. Un stridor qui s'atténue chez un enfant somnolent n'est pas une amélioration.",
+          "pourquoi_pas": {
+            "2": "Cet élément ne fait pas partie des signes d'insuffisance respiratoire imminente du tableau de la SCP.",
+            "3": "Cet élément ne fait pas partie des signes d'insuffisance respiratoire imminente du tableau de la SCP.",
+            "4": "Cet élément ne fait pas partie des signes d'insuffisance respiratoire imminente du tableau de la SCP.",
+            "5": "Cet élément ne fait pas partie des signes d'insuffisance respiratoire imminente du tableau de la SCP."
+          },
+          "perle": "Un enfant en croup qui se tait et s'endort s'épuise peut-être : ce n'est pas forcément une amélioration.",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-T2-gravite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-011",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-041-02"
+          ],
+          "enonce": "Quel diagnostic devez-vous soupçonner ? Choisissez-en UNE.",
+          "choix": [
+            "Une trachéite bactérienne",
+            "Une épiglottite",
+            "Un abcès rétropharyngé",
+            "L'aspiration d'un corps étranger",
+            "Une réaction anaphylactique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2017, mise à jour en 2026), la trachéite bactérienne se présente par une forte fièvre, un aspect toxique et une mauvaise réponse à l'épinéphrine nébulisée. TREKK rappelle d'envisager une autre cause d'obstruction des voies aériennes supérieures devant des symptômes graves ou une réponse faible ou passagère au traitement.",
+          "pourquoi_pas": {
+            "1": "L'épiglottite survient brusquement, sans toux aboyante, avec bave, dysphagie et position de « reniflement » vers l'avant.",
+            "2": "L'abcès rétropharyngé donne d'abord une douleur au cou, un mal de gorge et une dysphagie, puis un torticolis.",
+            "3": "L'aspiration d'un corps étranger se signale par un épisode d'étouffement, avec stridor biphasique et sibilances.",
+            "4": "La réaction allergique commence brusquement, avec dysphagie, sibilances et souvent de l'urticaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-T1-diagnostics",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TREKK-CROUP-autres-causes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-012",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-041-01b"
+          ],
+          "enonce": "Quelles mesures prendre maintenant ? Choisissez-en DEUX.",
+          "choix": [
+            "Appeler les soins intensifs pédiatriques ou l'anesthésie",
+            "Le garder calme, dans une position confortable",
+            "Le coucher à plat pour mieux l'examiner",
+            "Examiner sa gorge avec un abaisse-langue",
+            "Attendre l'effet complet de la dexaméthasone",
+            "Faire d'abord une radiographie du cou"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2017, mise à jour en 2026), l'enfant en détresse grave ou en insuffisance respiratoire imminente est orienté vers les soins intensifs pédiatriques ou l'anesthésie quand la réponse au traitement initial est faible ou passagère. En attendant, on évite de l'agiter : TREKK recommande une position de confort dans un endroit calme.",
+          "pourquoi_pas": {
+            "2": "On laisse l'enfant dans la position qu'il choisit ; l'agitation aggrave la détresse.",
+            "3": "Cet examen peut agiter l'enfant et aggraver l'obstruction.",
+            "4": "La réponse est déjà faible et passagère ; il faut une aide avancée sans attendre.",
+            "5": "L'imagerie ne doit pas retarder l'appel aux soins intensifs devant une insuffisance imminente."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-soins-intensifs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TREKK-CROUP-confort",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-041-04",
+      "milieu": "bureau",
+      "vignette": "Noé, 5 mois, est amené au cabinet pour une toux aboyante et une respiration bruyante depuis hier. C'est son troisième épisode semblable en deux mois. Entre les épisodes, ses parents entendent un léger bruit respiratoire quand il pleure. Il boit bien et prend du poids. Il a 37,8 °C. On entend un stridor inspiratoire léger quand il s'agite, sans sibilances, et sa saturation est de 97 %.",
+      "questions": [
+        {
+          "id": "Q-041-013",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-041-03"
+          ],
+          "enonce": "Quels éléments orientent vers une atteinte des voies aériennes supérieures plutôt qu'inférieures ? Choisissez-en DEUX.",
+          "choix": [
+            "Le stridor inspiratoire",
+            "La toux aboyante avec voix enrouée",
+            "Des sibilances expiratoires diffuses",
+            "Des crépitants aux deux bases",
+            "Une respiration sifflante répétée",
+            "Une baisse focale de l'entrée d'air"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le croup touche les voies aériennes supérieures : selon la SCP, il se présente par une toux aboyante, un stridor inspiratoire, un enrouement et une détresse respiratoire. La bronchiolite, atteinte des voies inférieures, se présente plutôt par un premier épisode de respiration sifflante avant 12 mois.",
+          "pourquoi_pas": {
+            "2": "Les sibilances orientent vers une atteinte des voies inférieures, comme la bronchiolite ou l'asthme.",
+            "3": "Les crépitants traduisent une atteinte du poumon lui-même.",
+            "4": "Une respiration sifflante répétée oriente vers les voies inférieures, comme l'asthme.",
+            "5": "Une baisse focale de l'entrée d'air évoque une atteinte pulmonaire, comme une pneumonie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-tableau",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-BRONCHIO-diagnostic",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCT-PRESCO-bronchiolite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-014",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-041-02"
+          ],
+          "enonce": "Quels éléments d'anamnèse cherchez-vous pour écarter une autre cause de stridor ? Choisissez-en DEUX.",
+          "choix": [
+            "Un épisode d'étouffement ou de suffocation",
+            "Une urticaire apparue avec les symptômes",
+            "Le nombre de couches mouillées par jour",
+            "La présence d'un rhume chez ses parents",
+            "Le type de lait qu'il boit",
+            "La date de son dernier vaccin"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2017, mise à jour en 2026), plusieurs affections graves donnent un stridor : l'aspiration d'un corps étranger (toux croupale après un épisode d'étouffement, stridor biphasique, sibilances) et la réaction allergique aiguë (début brusque, dysphagie, sibilances, urticaire), en plus de la trachéite bactérienne, des abcès du cou et de l'épiglottite.",
+          "pourquoi_pas": {
+            "2": "Cet élément évalue l'hydratation, pas une autre cause de stridor.",
+            "3": "Un rhume dans la famille oriente vers un croup viral, pas vers une autre cause.",
+            "4": "Le type de lait n'aide pas à écarter une autre cause de stridor.",
+            "5": "La date du dernier vaccin n'aide pas à écarter une autre cause de stridor."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-differentiel",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-T1-diagnostics",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCT-PRESCO-corps-etranger",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-041-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-041-02",
+            "KE-041-06"
+          ],
+          "enonce": "Quelle conduite proposer pour la suite ? Choisissez-en UNE.",
+          "choix": [
+            "L'orienter en ORL pour évaluer ses voies aériennes",
+            "Le rassurer : c'est un croup typique de son âge",
+            "Prescrire un bronchodilatateur en inhalation",
+            "Prescrire de l'amoxicilline pendant dix jours",
+            "Demander un test de la sueur dès maintenant"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2017, mise à jour en 2026), l'enfant qui fait un croup avant 6 mois, ou dont les symptômes sont récurrents, prolongés ou inhabituellement graves, doit être évalué davantage pour écarter un rétrécissement congénital ou acquis des voies aériennes. On oriente en ORL, sans urgence, l'enfant qui fait plusieurs épisodes ou qui se présente hors de l'âge habituel.",
+          "pourquoi_pas": {
+            "1": "Le croup typique touche surtout les enfants de 6 mois à 3 ans ; avant 6 mois et avec des épisodes répétés, il faut chercher un rétrécissement des voies aériennes.",
+            "2": "Le stridor vient des voies supérieures ; les bronchodilatateurs sont rarement indiqués dans le croup.",
+            "3": "Rien n'indique une infection bactérienne ; les antibiotiques sont rarement indiqués dans le croup.",
+            "4": "Le stridor récurrent oriente vers les voies aériennes supérieures, à évaluer en ORL."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CROUP-evolution",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CROUP-ORL",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

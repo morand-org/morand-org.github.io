@@ -1,0 +1,670 @@
+{
+  "sujet": {
+    "rang": 33,
+    "titre": "Enfants"
+  },
+  "note": "Sources : Société canadienne de pédiatrie (confidentialité à l'adolescence 2023, santé sexuelle 2025, décision médicale 2018 réaffirmée en 2026, sepsis 2020 réaffirmé en 2026, idées suicidaires) et Relevé postnatal Rourke 2024. La nuance québécoise sur le consentement à 14 ans vient de l'annexe de la SCP. Aucune source canadienne lisible n'a été trouvée sur l'appendicite de l'enfant (objectif KE-033-01 couvert en partie).",
+  "cas": [
+    {
+      "id": "C-033-01",
+      "milieu": "bureau",
+      "vignette": "Léa, 15 ans, consulte avec sa mère pour des maux de tête qui reviennent depuis deux mois. Sa mère explique que Léa dort mal, s'isole dans sa chambre et que ses notes ont chuté. Léa répond par monosyllabes et garde les yeux sur son téléphone. Son examen physique, y compris l'examen neurologique, est normal. Sa mère souhaite rester pendant toute la consultation « pour ne rien manquer ».",
+      "questions": [
+        {
+          "id": "Q-033-001",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-033-04",
+            "KE-033-06"
+          ],
+          "enonce": "Comment organiser la suite de l'entrevue ? Choisissez-en UNE.",
+          "choix": [
+            "Présenter le temps seul avec Léa comme une étape habituelle",
+            "Demander à Léa, devant sa mère, si elle veut vous voir seule",
+            "Poursuivre l'entrevue avec la mère, puisqu'elle le souhaite",
+            "Reporter le temps seul à une prochaine visite, plus calme",
+            "Laisser la mère choisir si Léa sera vue seule ou non"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de pédiatrie (SCP) (2023), dès le début de l'adolescence, on passe au moins une partie de chaque visite seul avec l'adolescent, et on présente ce temps aux parents comme une partie habituelle de la visite. On évite de demander devant le parent si l'adolescent veut un moment en privé : il pourrait être mal à l'aise ou hésiter à accepter.",
+          "pourquoi_pas": {
+            "1": "La SCP déconseille de poser cette question devant le parent : l'adolescente pourrait être mal à l'aise ou hésiter à accepter.",
+            "2": "Dès le début de l'adolescence, une partie de chaque visite se fait seul avec l'adolescent ; on l'explique au parent comme une étape habituelle.",
+            "3": "La SCP recommande ce temps seul à chaque visite ; les symptômes de Léa le justifient dès maintenant.",
+            "4": "Le temps seul est présenté comme une partie habituelle de la visite, pas comme une option laissée au parent."
+          },
+          "perle": "Le temps seul s'annonce comme la règle, pas comme une question posée devant le parent.",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CONF-seul",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CONF-parents",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-002",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-033-04"
+          ],
+          "enonce": "Seule avec Léa, que devez-vous lui expliquer avant de poursuivre ? Choisissez-en DEUX.",
+          "choix": [
+            "Ce que signifie la confidentialité de vos échanges",
+            "Les limites de cette confidentialité, comme un danger grave",
+            "Que sa mère recevra un résumé de l'entretien",
+            "Que le secret reste entier, quel que soit le danger",
+            "Que l'école sera avisée de ses difficultés",
+            "Que le temps seul exige l'accord écrit de sa mère"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la Société canadienne de pédiatrie (SCP) (2023), on explique systématiquement à l'adolescent, et à ses parents, le sens et l'importance de la confidentialité ainsi que ses limites. La confidentialité doit être levée si l'adolescent risque de se blesser gravement ou de blesser autrui.",
+          "pourquoi_pas": {
+            "2": "Partager le contenu de l'entretien sans son accord briserait la confidentialité qu'on vient de lui offrir.",
+            "3": "La confidentialité a des limites : elle est levée si l'adolescente risque de se blesser gravement ou de blesser autrui.",
+            "4": "Rien ne justifie d'aviser l'école ; on explique plutôt la confidentialité et ses limites.",
+            "5": "Le temps seul n'exige pas l'accord écrit du parent ; on le présente comme une étape habituelle de la visite."
+          },
+          "nuance_qc": "Au Québec, le mineur de 14 ans et plus peut consentir seul aux soins requis par son état de santé ; avant 14 ans, le consentement du parent ou du tuteur est nécessaire (Code civil du Québec, résumé par la SCP).",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CONF-counseling",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CONF-limites",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-DEC-quebec",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-033-03",
+            "KE-033-01"
+          ],
+          "enonce": "Quel outil peut vous aider à dépister rapidement ses comportements à risque ? Choisissez-en UNE.",
+          "choix": [
+            "Le questionnaire HEADS-ED",
+            "Le score PRAM",
+            "Le score de Centor",
+            "L'échelle de coma de Glasgow",
+            "L'algorithme CHADS-65"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SCP (2023) recommande un dépistage systématique des comportements à risque de l'adolescent, en privé, et cite des outils rapides : le questionnaire ASQ sur le suicide, le CRAFFT et le HEADS-ED.",
+          "pourquoi_pas": {
+            "1": "Le score PRAM mesure la gravité d'une crise d'asthme chez l'enfant.",
+            "2": "Le score de Centor oriente la démarche devant un mal de gorge.",
+            "3": "L'échelle de Glasgow mesure l'état de conscience.",
+            "4": "L'algorithme CHADS-65 guide l'anticoagulation dans la fibrillation auriculaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CONF-depistage",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-004",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-033-03",
+            "KE-033-01"
+          ],
+          "enonce": "Seule, Léa confie se sentir triste et sans espoir depuis des semaines et penser parfois à mourir. Quelles questions sont prioritaires ? Choisissez-en DEUX.",
+          "choix": [
+            "La fréquence et l'intensité de ses idées suicidaires",
+            "Un éventuel plan suicidaire et l'accès aux moyens",
+            "Ses préférences parmi les antidépresseurs offerts",
+            "Le moment où elle souhaite en parler à sa mère",
+            "Ses résultats scolaires de la dernière année",
+            "Le temps qu'elle passe sur les réseaux sociaux"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP, devant des idées suicidaires, on précise leur fréquence, leur intensité et leur nature, on évalue l'intention, puis on demande s'il existe un plan et si l'adolescent a accès aux moyens (armes à feu, médicaments). Un désespoir important doit alerter sur un risque accru.",
+          "pourquoi_pas": {
+            "2": "Cette question peut venir plus tard ; la priorité est d'évaluer les idées suicidaires, l'intention, le plan et l'accès aux moyens.",
+            "3": "Cette question peut venir plus tard ; la priorité est d'évaluer les idées suicidaires, l'intention, le plan et l'accès aux moyens.",
+            "4": "Cette question peut venir plus tard ; la priorité est d'évaluer les idées suicidaires, l'intention, le plan et l'accès aux moyens.",
+            "5": "Cette question peut venir plus tard ; la priorité est d'évaluer les idées suicidaires, l'intention, le plan et l'accès aux moyens."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SUI-ideation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SUI-plan",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-033-02",
+      "milieu": "urgence",
+      "vignette": "Tom, 2 ans, est amené à l'urgence par ses parents pour une fièvre à 39,5 °C et une toux depuis trois jours. Il respire vite et semble fatigué, mais il réagit à ses parents. Sa fréquence cardiaque est de 165/min, sa fréquence respiratoire de 40/min, son temps de remplissage capillaire de 3 secondes et sa saturation de 90 % à l'air ambiant. L'entrée d'air est diminuée à la base droite. Ses parents demandent d'éviter les prises de sang parce que Tom « a très peur des aiguilles ».",
+      "questions": [
+        {
+          "id": "Q-033-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-033-01"
+          ],
+          "enonce": "Quel diagnostic est le plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Une pneumonie compliquée d'un sepsis",
+            "Une bronchiolite virale",
+            "Un croup (laryngotrachéobronchite)",
+            "Une crise d'asthme modérée",
+            "Une infection urinaire fébrile"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande d'inclure la pneumonie dans le diagnostic différentiel de l'enfant fiévreux. Selon la SCP (2020, réaffirmé en 2026), un enfant fiévreux, tachycarde et tachypnéique dont la radiographie montre une pneumonie répond à la définition du sepsis. Ici, la diminution focale de l'entrée d'air et l'hypoxémie orientent vers une pneumonie.",
+          "pourquoi_pas": {
+            "1": "La bronchiolite est un premier épisode de respiration sifflante avant 12 mois ; une diminution focale de l'entrée d'air avec forte fièvre évoque plutôt une pneumonie.",
+            "2": "Le croup donne une toux aboyante et un stridor inspiratoire, absents ici.",
+            "3": "Rien n'indique une respiration sifflante ; la forte fièvre et le foyer droit évoquent une pneumonie.",
+            "4": "Une infection urinaire n'explique ni la toux, ni l'hypoxémie, ni le foyer à droite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SEP-pneumonie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-BRONCHIO-diagnostic",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-033-01"
+          ],
+          "enonce": "Quels éléments permettent de parler de sepsis chez Tom ? Choisissez-en UNE.",
+          "choix": [
+            "La fièvre, la tachycardie, la tachypnée et le foyer",
+            "Une toux et une fatigue qui durent depuis trois jours",
+            "Une fièvre élevée, à elle seule, au-delà de 39 °C",
+            "Une saturation à 90 % associée à la fatigue",
+            "La fièvre avec un temps de remplissage normal"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP, la tachycardie, la tachypnée et l'hyperthermie sont les signes classiques du sepsis ; chez un enfant atteint d'une pneumonie, la fièvre, la tachycardie et la tachypnée réunies répondent à sa définition.",
+          "pourquoi_pas": {
+            "1": "La toux et la fatigue ne suffisent pas ; ce sont la fièvre, la tachycardie et la tachypnée en présence d'une infection qui définissent le sepsis.",
+            "2": "La fièvre seule ne définit pas le sepsis ; il faut aussi la tachycardie et la tachypnée en présence d'une infection.",
+            "3": "L'hypoxémie traduit la pneumonie ; le sepsis repose sur la fièvre, la tachycardie et la tachypnée en présence d'une infection.",
+            "4": "Le temps de remplissage de Tom est allongé à 3 secondes ; et la fièvre seule ne suffit pas à définir le sepsis."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SEP-pneumonie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SEP-nourrisson",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-033-07"
+          ],
+          "enonce": "Comment répondre à la demande des parents au sujet des prises de sang ? Choisissez-en UNE.",
+          "choix": [
+            "Faire les prélèvements requis en soulageant sa peur",
+            "Retarder les antibiotiques jusqu'à ce que Tom soit calmé",
+            "Remplacer les prélèvements par une surveillance clinique",
+            "Limiter le bilan à la seule radiographie pulmonaire",
+            "Attendre l'accord de Tom avant toute piqûre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de ne pas limiter l'investigation d'un enfant parce que les examens sont désagréables. Selon la SCP, on prélève les hémocultures avant les antibiotiques, sans retarder ceux-ci, idéalement dans l'heure. On donne à l'enfant des choix adaptés à son âge, par exemple où recevoir l'injection, plutôt que s'il la reçoit.",
+          "pourquoi_pas": {
+            "1": "Les antibiotiques ne doivent pas être retardés : idéalement dans l'heure suivant le diagnostic d'un sepsis grave.",
+            "2": "Les hémocultures précèdent les antibiotiques ; on ne renonce pas aux examens nécessaires parce qu'ils sont désagréables.",
+            "3": "La radiographie ne remplace pas les hémocultures, prélevées avant les antibiotiques.",
+            "4": "On offre à l'enfant le choix de l'endroit de l'injection, pas celui de la recevoir ou non."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-DEC-information",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-SEP-cultures",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-008",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-033-05",
+            "KE-033-06"
+          ],
+          "enonce": "Comment associer Tom à l'installation du soluté, selon son âge ? Choisissez-en DEUX.",
+          "choix": [
+            "Lui dire, avec des mots simples, ce qui va se passer",
+            "Lui laisser choisir le bras où posera le soluté",
+            "Lui cacher le soin jusqu'au dernier moment",
+            "Lui demander s'il accepte ou refuse le soluté",
+            "Lui décrire le soin en termes médicaux précis",
+            "Parler seulement à ses parents pendant le soin"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP (2018, réaffirmé en 2026), l'enfant reçoit une information et des choix adaptés à son développement, pour qu'il sache à quoi s'attendre et participe à ses soins. Le jeune enfant choisit par exemple où recevoir l'injection, plutôt que s'il la reçoit.",
+          "pourquoi_pas": {
+            "2": "L'enfant doit savoir à quoi s'attendre ; on l'informe avec des mots adaptés à son âge.",
+            "3": "Le soin est nécessaire : on offre le choix de l'endroit, pas celui de le recevoir ou non.",
+            "4": "L'information doit être adaptée à son développement ; le vocabulaire médical ne l'aide pas à comprendre.",
+            "5": "On recherche la participation de l'enfant, selon sa capacité, en plus de celle des parents."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-DEC-information",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-DEC-participation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-033-03",
+      "milieu": "hopital",
+      "vignette": "Samuel, 14 ans, est hospitalisé depuis deux jours à l'unité de pédiatrie de votre hôpital régional pour une cellulite de la jambe traitée par antibiotiques intraveineux. Il va mieux. Les visites médicales se font au chevet, en présence de sa mère et de l'équipe. Il n'a vu aucun médecin depuis trois ans et n'a pas de médecin de famille.",
+      "questions": [
+        {
+          "id": "Q-033-009",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-033-02",
+            "KE-033-04"
+          ],
+          "enonce": "Comment profiter de ce séjour pour aborder sa santé globale ? Choisissez-en UNE.",
+          "choix": [
+            "Planifier avec lui un entretien confidentiel hors des visites",
+            "Aborder ses habitudes de vie pendant la visite au chevet",
+            "Remettre ces sujets à un futur rendez-vous au cabinet",
+            "Faire remplir par sa mère un questionnaire sur ses habitudes",
+            "Se limiter au suivi de la cellulite pendant le séjour"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de profiter de chaque rencontre pour aborder les sujets délicats et les facteurs de risque modifiables. Selon la Société canadienne de pédiatrie (SCP) (2023), un séjour de plusieurs jours laisse le temps d'un dépistage approfondi, mais les visites au chevet, centrées sur la famille, ne sont pas privées : on planifie avec l'adolescent, selon ses préférences, des discussions confidentielles en dehors des visites.",
+          "pourquoi_pas": {
+            "1": "Les visites au chevet, en présence de la famille et de l'équipe, ne sont pas privées.",
+            "2": "Il n'a pas de suivi ; le séjour laisse justement le temps d'un dépistage approfondi.",
+            "3": "Le dépistage des comportements à risque se fait avec l'adolescent lui-même, en privé.",
+            "4": "Le CMFC demande de profiter de chaque rencontre pour aborder sa santé globale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CONF-hopital",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CONF-sujets",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-010",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-033-03",
+            "KE-033-02"
+          ],
+          "enonce": "Seul avec lui, quels sujets aborder directement ? Choisissez-en DEUX.",
+          "choix": [
+            "Ses pratiques sexuelles, par des questions précises",
+            "Sa consommation d'alcool, de cannabis et de drogues",
+            "Le métier qu'il envisage après ses études",
+            "Les antécédents médicaux de ses grands-parents",
+            "Le calendrier de ses examens de fin d'année",
+            "Ses séries télévisées et ses jeux préférés"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la SCP, les adolescents révèlent rarement leurs préoccupations de santé sexuelle sans qu'on les questionne ; des questions précises sur les pratiques sexuelles, quelle que soit l'orientation, permettent d'offrir conseils et dépistage. La SCP recommande aussi un dépistage systématique des comportements à risque, en privé, avec des outils rapides comme le CRAFFT.",
+          "pourquoi_pas": {
+            "2": "Ce sujet peut servir à créer un lien, mais le CMFC demande d'aborder directement les comportements à risque, comme la sexualité et la consommation.",
+            "3": "Ce sujet peut servir à créer un lien, mais le CMFC demande d'aborder directement les comportements à risque, comme la sexualité et la consommation.",
+            "4": "Ce sujet peut servir à créer un lien, mais le CMFC demande d'aborder directement les comportements à risque, comme la sexualité et la consommation.",
+            "5": "Ce sujet peut servir à créer un lien, mais le CMFC demande d'aborder directement les comportements à risque, comme la sexualité et la consommation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-SEX-sans-invitation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CONF-depistage",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-011",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-033-04"
+          ],
+          "enonce": "Samuel dit fumer du cannabis chaque fin de semaine et demande que sa mère n'en sache rien. Que faire ? Choisissez-en UNE.",
+          "choix": [
+            "Respecter sa demande et rappeler les limites du secret",
+            "Informer sa mère, puisqu'il est encore mineur",
+            "Aviser la police de sa consommation de cannabis",
+            "Refuser d'en parler sans la présence de sa mère",
+            "Exiger qu'il l'annonce lui-même à sa mère ce soir"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de pédiatrie (SCP) (2023), l'adolescent a droit à des soins confidentiels ; la confidentialité n'est levée que s'il risque de se blesser gravement ou de blesser autrui. On lui rappelle ces limites, établies dès le début de l'entretien.",
+          "pourquoi_pas": {
+            "1": "Être mineur ne lève pas la confidentialité ; elle n'est levée qu'en cas de risque grave pour lui ou pour autrui.",
+            "2": "Rien ne justifie d'aviser la police ; la confidentialité s'applique.",
+            "3": "Refuser d'en parler le priverait de conseils ; l'adolescent a droit à un entretien confidentiel.",
+            "4": "On peut l'encourager à en parler à sa mère, mais pas l'exiger : sa demande de confidentialité doit être respectée."
+          },
+          "nuance_qc": "Au Québec, le mineur de 14 ans et plus peut consentir seul aux soins requis par son état de santé ; avant 14 ans, le consentement du parent ou du tuteur est nécessaire (Code civil du Québec, résumé par la SCP).",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-CONF-limites",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-CONF-counseling",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCP-DEC-quebec",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-033-06"
+          ],
+          "enonce": "Le chirurgien propose de drainer un abcès apparu sous la cellulite. Comment associer Samuel à la décision ? Choisissez-en UNE.",
+          "choix": [
+            "Rechercher sa participation, selon sa capacité",
+            "Laisser sa mère décider seule, puisqu'il est mineur",
+            "Le laisser décider seul, sans autre information",
+            "Attendre ses 18 ans pour lui confier ses décisions",
+            "Informer seulement sa mère des options possibles"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la SCP (2018, réaffirmé en 2026), la participation de l'enfant et de l'adolescent aux décisions médicales doit être recherchée, dans une mesure proportionnelle à sa capacité et à sa situation. Son consentement, son assentiment ou son refus doit être respecté autant que possible.",
+          "pourquoi_pas": {
+            "1": "La participation de l'adolescent doit être recherchée, selon sa capacité ; on ne l'exclut pas de la décision.",
+            "2": "Il doit recevoir l'information nécessaire pour participer à la décision.",
+            "3": "La participation se recherche dès maintenant, selon sa capacité, sans attendre l'âge adulte.",
+            "4": "On partage l'information directement avec l'adolescent pour qu'il participe à la décision."
+          },
+          "nuance_qc": "Au Québec, le mineur de 14 ans et plus peut consentir seul aux soins requis par son état de santé ; avant 14 ans, le consentement du parent ou du tuteur est nécessaire (Code civil du Québec, résumé par la SCP).",
+          "sources": [
+            {
+              "extrait": "SRC-SCP-DEC-participation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-033-04",
+      "milieu": "bureau",
+      "vignette": "Jacob, 4 ans, vient pour son bilan de santé avec son père. Il va bien et se développe normalement. Il fait du vélo dans la rue avec son grand frère, sans casque. En voiture, il voyage avec la seule ceinture de sécurité, « puisqu'il est grand ». Il passe environ trois heures par jour devant une tablette.",
+      "questions": [
+        {
+          "id": "Q-033-013",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-033-02"
+          ],
+          "enonce": "Quels conseils de prévention donner en priorité ? Choisissez-en TROIS.",
+          "choix": [
+            "Utiliser un siège d'appoint en voiture",
+            "Porter un casque à vélo",
+            "Limiter l'écran à moins d'une heure par jour",
+            "Retarder d'un an son entrée à la maternelle",
+            "Éviter les jeux libres à l'extérieur",
+            "Remplacer la tablette par la télévision",
+            "Commencer un supplément de fer",
+            "Interdire le vélo jusqu'à 8 ans",
+            "L'asseoir à l'avant de la voiture"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le Relevé postnatal Rourke (2024) prévoit, de 18 mois à 5 ans, des conseils sur la sécurité en voiture avec siège d'auto ou siège d'appoint, le casque de vélo et les poisons. Il recommande de limiter le temps d'écran à moins d'une heure par jour de 2 à 4 ans.",
+          "pourquoi_pas": {
+            "3": "Rien ne justifie de retarder la maternelle ; le bilan cible plutôt les risques modifiables.",
+            "4": "Le Relevé Rourke encourage au contraire les jeux extérieurs libres et l'activité physique quotidienne.",
+            "5": "La télévision compte aussi dans le temps d'écran, à limiter à moins d'une heure par jour.",
+            "6": "Rien n'indique un besoin de fer ; le dépistage de l'anémie vise les enfants à risque.",
+            "7": "Le conseil est le port du casque, pas l'interdiction du vélo.",
+            "8": "Le conseil porte sur le siège d'appoint ; l'avant n'est pas la place d'un enfant de 4 ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-ROURKE-prevention-5-ans",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-033-014",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-033-05",
+            "KE-033-06"
+          ],
+          "enonce": "Comment mener l'entrevue et l'examen avec Jacob ? Choisissez-en DEUX.",
+          "choix": [
+            "Lui poser des questions simples, directement",
+            "Lui expliquer l'examen avec des mots de son âge",
+            "S'adresser seulement à son père pendant la visite",
+            "Employer le vocabulaire médical exact avec lui",
+            "Remettre ses questions à l'âge scolaire",
+            "Interroger son grand frère plutôt que lui"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande d'obtenir et de partager l'information directement avec l'enfant, dans un langage adapté à son âge. Selon la SCP, l'enfant reçoit une information adaptée à son développement pour savoir à quoi s'attendre et participer à ses soins ; sa participation est recherchée selon sa capacité.",
+          "pourquoi_pas": {
+            "2": "On recherche la participation de l'enfant, selon sa capacité, et on lui parle directement.",
+            "3": "L'information doit être adaptée à son développement.",
+            "4": "La participation de l'enfant se recherche à tout âge, selon sa capacité.",
+            "5": "On obtient l'information directement de l'enfant, puis de son parent."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SCP-DEC-information",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCP-DEC-participation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
