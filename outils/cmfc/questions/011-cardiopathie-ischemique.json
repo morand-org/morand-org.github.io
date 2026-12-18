@@ -1,0 +1,1127 @@
+{
+  "sujet": {
+    "rang": 11,
+    "titre": "Cardiopathie ischémique"
+  },
+  "note": "Lot 3. Sources : Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), C-CHANGE 2022 (recommandations de la Société canadienne de cardiologie) et Choisir avec soin (cardiologie 2025). Les lignes directrices de la SCC sur les syndromes coronariens n'ont pas pu être lues (site et revue inaccessibles). KE-011-03 (ne pas éliminer le diagnostic sur des tests de sensibilité et de spécificité limitées) n'a pas encore de source lisible et n'est pas couvert ; les présentations atypiques chez les diabétiques et les jeunes non plus (seule celle chez la femme a une source).",
+  "cas": [
+    {
+      "id": "C-011-01",
+      "milieu": "urgence",
+      "vignette": "Mme Dubois, 58 ans, consulte à l'urgence pour une fatigue extrême, un essoufflement et une pression entre les omoplates qui ont commencé il y a une heure, au repos. Elle n'a aucune douleur à la poitrine. Elle est traitée pour un diabète de type 2 et une hypertension, et elle fume. Sa pression est de 148/90 mmHg, son pouls de 96/min et sa saturation de 96 %.",
+      "questions": [
+        {
+          "id": "Q-011-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-011-01"
+          ],
+          "enonce": "Quel diagnostic devez-vous envisager en premier ? Choisissez-en UNE.",
+          "choix": [
+            "Un syndrome coronarien aigu",
+            "Une entorse musculaire dorsale",
+            "Un trouble anxieux avec hyperventilation",
+            "Un reflux gastro-œsophagien",
+            "Une anémie ferriprive"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de reconnaître les présentations atypiques de la cardiopathie ischémique, notamment chez les femmes. Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), la femme peut faire un infarctus sans pression thoracique : essoufflement, douleur au bas du thorax ou au haut de l'abdomen, étourdissements ou évanouissement, pression dans le haut du dos ou fatigue extrême.",
+          "pourquoi_pas": {
+            "1": "Cette cause est moins urgente ; chez une femme, un essoufflement, une pression dans le haut du dos et une fatigue extrême peuvent révéler un infarctus sans douleur thoracique.",
+            "2": "Cette cause est moins urgente ; chez une femme, un essoufflement, une pression dans le haut du dos et une fatigue extrême peuvent révéler un infarctus sans douleur thoracique.",
+            "3": "Cette cause est moins urgente ; chez une femme, un essoufflement, une pression dans le haut du dos et une fatigue extrême peuvent révéler un infarctus sans douleur thoracique.",
+            "4": "Cette cause est moins urgente ; chez une femme, un essoufflement, une pression dans le haut du dos et une fatigue extrême peuvent révéler un infarctus sans douleur thoracique."
+          },
+          "perle": "L'absence de douleur thoracique n'écarte pas un infarctus chez la femme.",
+          "sources": [
+            {
+              "extrait": "SRC-CS-femmes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-002",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-011-01"
+          ],
+          "enonce": "Quels autres symptômes chercher, qui orientent aussi vers un infarctus chez la femme ? Choisissez-en DEUX.",
+          "choix": [
+            "Une douleur au bas du thorax ou au haut de l'abdomen",
+            "Des étourdissements ou un évanouissement",
+            "Une toux productive depuis une semaine",
+            "Une brûlure à la miction depuis deux jours",
+            "Une éruption cutanée sur le thorax",
+            "Une raideur matinale des petites articulations"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), les signes d'infarctus chez la femme comprennent l'essoufflement, une pression ou une douleur au bas du thorax ou au haut de l'abdomen, des étourdissements, une sensation de tête légère ou un évanouissement, une pression dans le haut du dos et une fatigue extrême.",
+          "pourquoi_pas": {
+            "2": "Ce symptôme ne figure pas parmi les signes d'infarctus chez la femme décrits par Cœur + AVC.",
+            "3": "Ce symptôme ne figure pas parmi les signes d'infarctus chez la femme décrits par Cœur + AVC.",
+            "4": "Ce symptôme ne figure pas parmi les signes d'infarctus chez la femme décrits par Cœur + AVC.",
+            "5": "Ce symptôme ne figure pas parmi les signes d'infarctus chez la femme décrits par Cœur + AVC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-femmes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-angine-femmes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-011-06"
+          ],
+          "enonce": "Quel marqueur sanguin demander pour confirmer un infarctus aigu du myocarde ? Choisissez-en UNE.",
+          "choix": [
+            "La troponine I ou T",
+            "La CK-MB",
+            "La myoglobine",
+            "La créatine kinase totale",
+            "La lacticodéshydrogénase"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (Société canadienne de cardiologie, 2025), on ne dose ni la myoglobine ni la CK-MB pour diagnostiquer un infarctus aigu du myocarde : on dose la troponine I ou T, dont la libération est propre à l'atteinte cardiaque.",
+          "pourquoi_pas": {
+            "1": "Choisir avec soin déconseille la CK-MB pour diagnostiquer un infarctus ; la troponine est propre à l'atteinte cardiaque.",
+            "2": "Choisir avec soin déconseille la myoglobine pour diagnostiquer un infarctus ; la troponine est propre à l'atteinte cardiaque.",
+            "3": "Ce marqueur n'est pas propre au cœur ; la troponine I ou T l'est.",
+            "4": "Ce marqueur n'est pas propre au cœur ; la troponine I ou T l'est."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-troponine",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-06"
+          ],
+          "enonce": "Elle a attendu une heure avant de venir, en voiture avec son fils. Quel conseil lui donner si de tels symptômes reviennent ? Choisissez-en UNE.",
+          "choix": [
+            "Appeler le 9-1-1 sans attendre",
+            "Prendre rendez-vous au cabinet le lendemain",
+            "Se reposer une heure, puis réévaluer",
+            "Appeler une amie pour se faire conduire",
+            "Prendre un anti-inflammatoire et attendre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), devant les signes d'une crise cardiaque, il faut appeler le 9-1-1 ou le numéro d'urgence local immédiatement et faire chercher un défibrillateur externe automatisé.",
+          "pourquoi_pas": {
+            "1": "Devant des signes de crise cardiaque, Cœur + AVC recommande d'appeler le 9-1-1 immédiatement.",
+            "2": "Devant des signes de crise cardiaque, Cœur + AVC recommande d'appeler le 9-1-1 immédiatement.",
+            "3": "Devant des signes de crise cardiaque, Cœur + AVC recommande d'appeler le 9-1-1 immédiatement.",
+            "4": "Devant des signes de crise cardiaque, Cœur + AVC recommande d'appeler le 9-1-1 immédiatement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-signes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-gestes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-011-02",
+      "milieu": "bureau",
+      "vignette": "M. Ouellet, 52 ans, camionneur, vient pour un examen de santé. Il fume un paquet par jour et ne fait aucune activité physique. Il n'a aucun symptôme. Son indice de masse corporelle est de 31 et sa pression de 132/84 mmHg. Il n'a pas de diabète. Il demande « un électrocardiogramme et un test sur tapis roulant pour vérifier son cœur ».",
+      "questions": [
+        {
+          "id": "Q-011-005",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-011-02"
+          ],
+          "enonce": "Quels examens font partie de l'évaluation de son risque cardiovasculaire ? Choisissez-en DEUX.",
+          "choix": [
+            "Un bilan lipidique, à jeun ou non",
+            "Un score de risque de Framingham modifié",
+            "Un électrocardiogramme de repos annuel",
+            "Une épreuve d'effort de dépistage",
+            "Une scintigraphie myocardique de stress",
+            "Une échocardiographie de dépistage"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), on dose les lipides, à jeun ou non, chez les hommes et les femmes de plus de 40 ans, et on évalue le risque cardiovasculaire tous les 5 ans de 40 à 75 ans avec le score de Framingham modifié ou le CLEM. Choisir avec soin (Société canadienne de cardiologie, 2025) déconseille l'électrocardiogramme annuel chez la personne à faible risque sans symptômes, ainsi que l'imagerie de stress dans l'évaluation initiale d'une personne sans symptômes cardiaques.",
+          "pourquoi_pas": {
+            "2": "Choisir avec soin déconseille l'électrocardiogramme annuel chez la personne à faible risque sans symptômes.",
+            "3": "Choisir avec soin déconseille l'imagerie de stress dans l'évaluation initiale d'une personne sans symptômes cardiaques, sauf marqueurs de risque élevé.",
+            "4": "Choisir avec soin déconseille l'imagerie de stress dans l'évaluation initiale d'une personne sans symptômes cardiaques, sauf marqueurs de risque élevé.",
+            "5": "Cet examen ne fait pas partie de l'évaluation du risque recommandée ; on calcule le risque global avec un score."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-evaluation-risque",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-ECG",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-imagerie-initiale",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-006",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-011-02"
+          ],
+          "enonce": "Il veut cesser de fumer. Quelle approche a le plus de chances de réussir ? Choisissez-en UNE.",
+          "choix": [
+            "Un counseling avec un médicament",
+            "Un counseling, sans médicament",
+            "Un médicament, sans counseling",
+            "Une réduction graduelle, sans aide",
+            "Un arrêt reporté après la perte de poids"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), il faut mettre à jour régulièrement le statut tabagique et conseiller clairement l'arrêt. Le counseling combiné à un médicament d'aide à l'arrêt est plus efficace que l'un ou l'autre seul : on offre les deux lorsque c'est possible.",
+          "pourquoi_pas": {
+            "1": "Le counseling seul est moins efficace que combiné à un médicament.",
+            "2": "Le médicament seul est moins efficace que combiné à un counseling.",
+            "3": "La recommandation est d'offrir à la fois un counseling et un médicament.",
+            "4": "Il faut conseiller clairement l'arrêt du tabac, sans le remettre à plus tard."
+          },
+          "nuance_qc": "Au Québec, les aides pharmacologiques à l'arrêt tabagique sont couvertes par le régime public d'assurance médicaments, et les centres d'abandon du tabac offrent un counseling gratuit.",
+          "sources": [
+            {
+              "extrait": "SRC-CCH-tabac",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-007",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-011-02"
+          ],
+          "enonce": "Quel objectif d'activité physique lui proposer, à atteindre de façon progressive ? Choisissez-en UNE.",
+          "choix": [
+            "30 à 60 minutes, la plupart des jours",
+            "20 minutes, deux fois par semaine",
+            "90 minutes intenses, une fois par semaine",
+            "10 minutes, la plupart des jours",
+            "2 heures de marche, le samedi seulement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), chez la personne inactive, l'activité physique s'amorce idéalement dans un programme global de changement des habitudes, avec un programme progressif et individualisé visant 30 à 60 minutes d'activité modérée à vigoureuse la plupart des jours de la semaine.",
+          "pourquoi_pas": {
+            "1": "La cible recommandée est de 30 à 60 minutes d'activité modérée à vigoureuse la plupart des jours, atteinte progressivement.",
+            "2": "La cible recommandée est de 30 à 60 minutes d'activité modérée à vigoureuse la plupart des jours, atteinte progressivement.",
+            "3": "La cible recommandée est de 30 à 60 minutes d'activité modérée à vigoureuse la plupart des jours, atteinte progressivement.",
+            "4": "La cible recommandée est de 30 à 60 minutes d'activité modérée à vigoureuse la plupart des jours, atteinte progressivement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-activite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-008",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-011-02"
+          ],
+          "enonce": "Son risque de Framingham modifié est de 14 % sur 10 ans et son C-LDL de 3,8 mmol/L. Que lui proposer, en plus des habitudes de vie ? Choisissez-en UNE.",
+          "choix": [
+            "Lui proposer une statine dès maintenant",
+            "Le réévaluer dans 5 ans, sans traitement",
+            "Lui faire passer une épreuve d'effort",
+            "Traiter si son C-LDL dépasse 5,0 mmol/L"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), on recommande une statine chez la personne à risque intermédiaire (Framingham modifié de 10 à 19 %) dont le C-LDL est d'au moins 3,5 mmol/L, pour réduire le risque d'événements cardiovasculaires.",
+          "pourquoi_pas": {
+            "1": "À risque intermédiaire avec un C-LDL d'au moins 3,5 mmol/L, une statine est recommandée dès maintenant.",
+            "2": "Choisir avec soin déconseille l'imagerie de stress chez une personne sans symptômes cardiaques ; elle ne change pas l'indication de la statine.",
+            "3": "Le seuil de traitement à risque intermédiaire est un C-LDL d'au moins 3,5 mmol/L ; il l'atteint déjà."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-statine-primaire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-imagerie-initiale",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-009",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-011-02"
+          ],
+          "enonce": "Comment lui présenter son risque pour l'aider à changer ses habitudes ? Choisissez-en UNE.",
+          "choix": [
+            "Par son âge cardiaque, comparé à son âge réel",
+            "Par la liste des médicaments qu'il pourrait prendre",
+            "Par les résultats d'un électrocardiogramme de repos",
+            "Par les complications possibles d'un pontage",
+            "Par sa pression artérielle de la journée seulement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande d'élaborer le plan de réduction du risque en collaboration avec le patient. Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), informer le patient de son risque global améliore l'efficacité des changements ; des analogies comme « l'âge cardiovasculaire » ou « l'âge du cœur » peuvent l'aider à comprendre son risque.",
+          "pourquoi_pas": {
+            "1": "La SCC propose de communiquer le risque global, par exemple avec l'âge cardiovasculaire ou l'âge du cœur.",
+            "2": "La SCC propose de communiquer le risque global, par exemple avec l'âge cardiovasculaire ou l'âge du cœur.",
+            "3": "La SCC propose de communiquer le risque global, par exemple avec l'âge cardiovasculaire ou l'âge du cœur.",
+            "4": "La SCC propose de communiquer le risque global, par exemple avec l'âge cardiovasculaire ou l'âge du cœur."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-risque-global",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-011-03",
+      "milieu": "domicile",
+      "vignette": "Vous voyez à domicile M. Bergeron, 81 ans, qui vit avec sa fille. Il a une angine stable connue depuis deux ans. Ses douleurs surviennent quand il monte l'escalier et cèdent en quelques minutes au repos. Il prend de l'acide acétylsalicylique, un bêtabloquant et une statine, et il a de la nitroglycérine en vaporisateur. Sa fille trouve qu'il « ne note rien et oublie ses pilules ».",
+      "questions": [
+        {
+          "id": "Q-011-010",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-011-05",
+            "KE-011-04"
+          ],
+          "enonce": "Que lui demander de noter à chaque épisode de douleur ? Choisissez-en TROIS.",
+          "choix": [
+            "Ce qui a déclenché la douleur",
+            "Combien de temps elle a duré",
+            "Ce qui l'a soulagée",
+            "Sa température du matin",
+            "Ses heures de sommeil",
+            "Le nombre de pas de la journée",
+            "Ses apports en sel du jour",
+            "Sa saturation au repos",
+            "Son poids de la semaine"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le CMFC demande de vérifier le contrôle des symptômes et l'observance dans le suivi de la cardiopathie ischémique. Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), la personne qui a une angine stable note ce qui la déclenche, combien de temps elle dure et ce qui a soulagé la douleur, prend ses médicaments exactement comme prescrits et garde sa nitroglycérine sur elle.",
+          "pourquoi_pas": {
+            "3": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
+            "4": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
+            "5": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
+            "6": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
+            "7": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
+            "8": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-011",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-04"
+          ],
+          "enonce": "Quelle est la première chose à faire lors d'une douleur habituelle dans l'escalier ? Choisissez-en UNE.",
+          "choix": [
+            "Arrêter l'effort et prendre sa nitro au besoin",
+            "Finir de monter, puis s'asseoir",
+            "Doubler sa dose habituelle de bêtabloquant",
+            "Prendre un comprimé d'acétaminophène",
+            "Appeler la clinique pour un rendez-vous"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), l'angine stable est déclenchée par l'effort, le stress émotionnel, les repas copieux et les températures extrêmes, et elle cède en 5 minutes au repos, avec la nitroglycérine ou les deux. Elle est soulagée en cessant l'effort qui l'a provoquée.",
+          "pourquoi_pas": {
+            "1": "Il faut cesser l'effort qui a provoqué la douleur ; poursuivre l'effort l'entretient.",
+            "2": "Les médicaments se prennent exactement comme prescrits ; la nitroglycérine sert à soulager l'épisode.",
+            "3": "L'angine cède au repos, à la nitroglycérine ou aux deux.",
+            "4": "Une douleur habituelle cède au repos ou à la nitroglycérine ; on consulte d'urgence si elle persiste ou change."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-stable",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-angine-suivi",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-04",
+            "KE-011-06"
+          ],
+          "enonce": "Que doit-il faire si la douleur dure plus de quelques minutes malgré le repos et la nitro ? Choisissez-en UNE.",
+          "choix": [
+            "Appeler le 9-1-1 immédiatement",
+            "Prendre rendez-vous au cabinet cette semaine",
+            "Attendre une heure avant de réévaluer",
+            "Appeler la clinique le lendemain matin",
+            "Prendre un anti-inflammatoire"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), si l'angine dure plus de quelques minutes, il faut appeler le 9-1-1 ou le numéro d'urgence local immédiatement. L'angine instable, qui ne cède ni au repos ni à la nitroglycérine, est une urgence médicale.",
+          "pourquoi_pas": {
+            "1": "Une angine qui dure plus de quelques minutes demande d'appeler le 9-1-1 immédiatement.",
+            "2": "Une angine qui dure plus de quelques minutes demande d'appeler le 9-1-1 immédiatement.",
+            "3": "Une angine qui dure plus de quelques minutes demande d'appeler le 9-1-1 immédiatement.",
+            "4": "Une angine qui dure plus de quelques minutes demande d'appeler le 9-1-1 immédiatement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-consulter",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-angine-instable",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-011-04",
+            "KE-011-06"
+          ],
+          "enonce": "Deux semaines plus tard, sa fille vous dit que les douleurs surviennent maintenant au repos. Comment les interpréter ? Choisissez-en UNE.",
+          "choix": [
+            "Une angine instable, une urgence médicale",
+            "Une angine stable, maîtrisée par le repos",
+            "Un reflux lié à la position couchée",
+            "Une anxiété liée à sa maladie",
+            "Un effet indésirable de sa statine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), l'angine instable survient souvent au repos, dure plus longtemps que l'angine stable (plus de 20 minutes) et ne cède ni au repos ni à la nitroglycérine. Elle doit être traitée comme une urgence médicale.",
+          "pourquoi_pas": {
+            "1": "L'angine stable survient à l'effort ; une douleur au repos évoque une angine instable.",
+            "2": "Une douleur nouvelle au repos chez un patient coronarien évoque d'abord une angine instable, une urgence médicale.",
+            "3": "Une douleur nouvelle au repos chez un patient coronarien évoque d'abord une angine instable, une urgence médicale.",
+            "4": "Une douleur nouvelle au repos chez un patient coronarien évoque d'abord une angine instable, une urgence médicale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-instable",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-angine-nouvelle",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-011-04",
+      "milieu": "hopital",
+      "vignette": "M. Fortin, 61 ans, est hospitalisé depuis quatre jours pour un infarctus du myocarde traité par l'installation d'un tuteur coronarien. Il va bien et vous préparez son congé. Il habite à 90 minutes du centre de réadaptation cardiaque le plus proche. Il dit qu'il « ne se sent pas comme avant » et qu'il dort mal depuis l'infarctus. Son C-LDL est de 3,1 mmol/L.",
+      "questions": [
+        {
+          "id": "Q-011-014",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-011-05"
+          ],
+          "enonce": "Quels médicaments de prévention secondaire prévoir à long terme ? Choisissez-en DEUX.",
+          "choix": [
+            "De l'AAS à faible dose, 81 à 162 mg par jour",
+            "Une statine de haute intensité",
+            "Une statine de faible intensité",
+            "De l'AAS à 325 mg, deux fois par jour",
+            "Un supplément d'oméga-3",
+            "Une vitamine E à forte dose"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), chez la personne atteinte d'une maladie cardiovasculaire établie, on prescrit de l'AAS à faible dose (81 à 162 mg) pour prévenir les événements et une statine de haute intensité, en plus des changements d'habitudes de vie.",
+          "pourquoi_pas": {
+            "2": "La SCC recommande une statine de haute intensité en prévention secondaire.",
+            "3": "La SCC recommande de l'AAS à faible dose, de 81 à 162 mg.",
+            "4": "Ce supplément ne fait pas partie des recommandations de prévention secondaire de la SCC.",
+            "5": "Ce supplément ne fait pas partie des recommandations de prévention secondaire de la SCC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-secondaire",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-05"
+          ],
+          "enonce": "Selon la SCC, sous quel seuil faut-il abaisser son C-LDL avec la statine ? Choisissez-en UNE.",
+          "choix": [
+            "1,8 mmol/L",
+            "2,0 mmol/L",
+            "2,6 mmol/L",
+            "3,5 mmol/L",
+            "5,0 mmol/L"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), on ajoute une statine aux changements d'habitudes pour abaisser le C-LDL sous le seuil propre au risque. En prévention secondaire (maladie athéroscléreuse établie), ce seuil est de 1,8 mmol/L.",
+          "pourquoi_pas": {
+            "1": "Le seuil de 2,0 mmol/L s'applique à la plupart des patients en prévention primaire.",
+            "2": "En prévention secondaire, le seuil est de 1,8 mmol/L.",
+            "3": "Un C-LDL d'au moins 3,5 mmol/L sert à indiquer une statine à risque intermédiaire en prévention primaire.",
+            "4": "En prévention secondaire, le seuil est de 1,8 mmol/L."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-seuils-LDL",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-016",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-05"
+          ],
+          "enonce": "Quelle réadaptation cardiaque lui proposer, vu la distance ? Choisissez-en UNE.",
+          "choix": [
+            "Un programme de réadaptation à domicile",
+            "Un repos strict pendant trois mois",
+            "Une réadaptation seulement s'il récidive",
+            "Une attente d'une place au centre éloigné",
+            "Une marche libre, sans programme ni suivi"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), la réadaptation cardiaque est recommandée pour la plupart des patients atteints d'une maladie cardiovasculaire documentée. Choisir avec soin (Société canadienne de cardiologie, 2025) recommande d'offrir la réadaptation à domicile, et pas seulement en centre, après un infarctus, une angine, une insuffisance cardiaque ou une revascularisation.",
+          "pourquoi_pas": {
+            "1": "La réadaptation cardiaque est recommandée après un infarctus, et un programme à domicile peut remplacer le programme en centre.",
+            "2": "La réadaptation cardiaque est recommandée après un infarctus, et un programme à domicile peut remplacer le programme en centre.",
+            "3": "La réadaptation cardiaque est recommandée après un infarctus, et un programme à domicile peut remplacer le programme en centre.",
+            "4": "La réadaptation cardiaque est recommandée après un infarctus, et un programme à domicile peut remplacer le programme en centre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-readaptation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCH-secondaire",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-017",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-011-05"
+          ],
+          "enonce": "À ses visites de suivi, quels éléments rechercher précisément ? Choisissez-en TROIS.",
+          "choix": [
+            "La fréquence de ses douleurs thoraciques",
+            "La prise de ses médicaments comme prescrits",
+            "Des symptômes de dépression",
+            "Une scintigraphie de stress chaque année",
+            "Un dosage de la CK-MB à chaque visite",
+            "Une épreuve d'effort tous les six mois",
+            "Ses anticorps antinucléaires",
+            "Sa densité osseuse chaque année",
+            "Un dosage de la myoglobine"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le CMFC demande de vérifier le contrôle des symptômes et l'observance médicamenteuse. Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), le dépistage des comorbidités chez la personne atteinte de maladie athéroscléreuse comprend la dépression. Choisir avec soin (Société canadienne de cardiologie, 2025) déconseille l'imagerie de stress annuelle chez le patient sans symptômes.",
+          "pourquoi_pas": {
+            "3": "Choisir avec soin déconseille l'imagerie de stress annuelle de routine chez le patient sans symptômes.",
+            "4": "La CK-MB ne sert pas au suivi ; même pour l'infarctus aigu, on dose la troponine.",
+            "5": "Choisir avec soin déconseille l'imagerie de stress de routine chez le patient sans symptômes ; on suit d'abord les symptômes.",
+            "6": "Ce dosage ne fait pas partie du suivi de la cardiopathie ischémique.",
+            "7": "Cet examen ne fait pas partie du suivi de la cardiopathie ischémique.",
+            "8": "La myoglobine ne sert pas au suivi ; même pour l'infarctus aigu, on dose la troponine."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCH-depression",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-imagerie",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-troponine",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-011-05",
+      "milieu": "bureau",
+      "vignette": "M. Caron, 70 ans, se présente sans rendez-vous à la clinique. Il a une angine stable connue et il décrit une pression au centre de la poitrine qui a commencé il y a 25 minutes, en regardant la télévision. Deux vaporisations de nitroglycérine ne l'ont pas soulagé. Il est pâle. Il n'a pas d'allergie connue.",
+      "questions": [
+        {
+          "id": "Q-011-018",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-011-01"
+          ],
+          "enonce": "Quels autres symptômes chercher, qui font partie des signes de crise cardiaque ? Choisissez-en DEUX.",
+          "choix": [
+            "Une douleur au cou, à la mâchoire ou aux bras",
+            "Des sueurs ou des nausées",
+            "Une fièvre ou des frissons",
+            "Une toux productive",
+            "Une brûlure à la miction",
+            "Une éruption cutanée"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), les signes de crise cardiaque sont un malaise thoracique (pression, serrement, plénitude, douleur, brûlure ou lourdeur), des sueurs, un malaise au haut du corps (cou, mâchoire, épaules, bras, dos), des nausées, un essoufflement et une sensation de tête légère.",
+          "pourquoi_pas": {
+            "2": "Ce symptôme ne fait pas partie des signes de crise cardiaque décrits par Cœur + AVC.",
+            "3": "Ce symptôme ne fait pas partie des signes de crise cardiaque décrits par Cœur + AVC.",
+            "4": "Ce symptôme ne fait pas partie des signes de crise cardiaque décrits par Cœur + AVC.",
+            "5": "Ce symptôme ne fait pas partie des signes de crise cardiaque décrits par Cœur + AVC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-signes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-019",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-011-01",
+            "KE-011-06"
+          ],
+          "enonce": "Quelle caractéristique de cet épisode le distingue de son angine habituelle ? Choisissez-en UNE.",
+          "choix": [
+            "Il dure depuis plus de 20 minutes au repos",
+            "La douleur est au centre de la poitrine",
+            "Il la décrit comme une pression",
+            "Il a 70 ans et une angine connue",
+            "Il n'a pas d'allergie connue"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), l'angine stable dure habituellement 5 minutes et cède en 5 minutes au repos ou à la nitroglycérine. L'angine instable survient souvent au repos, dure plus de 20 minutes et ne cède ni au repos ni à la nitroglycérine : c'est une urgence médicale.",
+          "pourquoi_pas": {
+            "1": "L'angine stable et l'angine instable donnent toutes deux une douleur au centre de la poitrine.",
+            "2": "La pression est un signe commun aux deux ; c'est la durée et le contexte de repos qui changent.",
+            "3": "Son âge et ses antécédents ne distinguent pas cet épisode de son angine habituelle.",
+            "4": "Cette information sert au choix de l'AAS ; elle ne distingue pas l'épisode."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-instable",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-angine-stable",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-020",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-06"
+          ],
+          "enonce": "Quelle est la conduite la plus appropriée dans l'immédiat ? Choisissez-en UNE.",
+          "choix": [
+            "Appeler le 9-1-1 et faire chercher un DEA",
+            "Le faire conduire à l'urgence par sa fille",
+            "Faire un ECG et le revoir dans une heure",
+            "Le retourner chez lui avec de la nitro",
+            "Lui prescrire une troponine en externe"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de prendre en charge rapidement et efficacement un syndrome coronarien aigu. Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), on appelle le 9-1-1 et on fait chercher un défibrillateur externe automatisé (DEA), on cesse toute activité et on prend la nitroglycérine à la dose habituelle.",
+          "pourquoi_pas": {
+            "1": "Devant des signes de crise cardiaque, il faut appeler le 9-1-1 immédiatement et faire chercher un DEA.",
+            "2": "Devant des signes de crise cardiaque, il faut appeler le 9-1-1 immédiatement et faire chercher un DEA.",
+            "3": "Devant des signes de crise cardiaque, il faut appeler le 9-1-1 immédiatement et faire chercher un DEA.",
+            "4": "Devant des signes de crise cardiaque, il faut appeler le 9-1-1 immédiatement et faire chercher un DEA."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-gestes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-signes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-021",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-06"
+          ],
+          "enonce": "En attendant les ambulanciers, que lui faire mâcher et avaler ? Choisissez-en UNE.",
+          "choix": [
+            "De l'AAS, 325 mg ou 2 × 81 mg",
+            "De l'AAS, un comprimé de 81 mg",
+            "De l'acétaminophène, 650 mg",
+            "De l'ibuprofène, 400 mg",
+            "Du lorazépam, 1 mg sublingual"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), en cas de crise cardiaque, la personne qui n'est ni allergique ni intolérante mâche et avale de l'AAS : un comprimé de 325 mg ou deux comprimés de 81 mg.",
+          "pourquoi_pas": {
+            "1": "La dose recommandée est de 325 mg, ou deux comprimés de 81 mg.",
+            "2": "Cœur + AVC recommande de mâcher et d'avaler de l'AAS, pas un analgésique.",
+            "3": "Cœur + AVC recommande de mâcher et d'avaler de l'AAS, pas un anti-inflammatoire.",
+            "4": "Cœur + AVC recommande de mâcher et d'avaler de l'AAS, pas un anxiolytique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-gestes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-011-06",
+      "milieu": "bureau",
+      "vignette": "Mme Lefebvre, 63 ans, consulte pour une brûlure au centre de la poitrine qui ressemble à des brûlements d'estomac. Elle survient quand elle marche vite pour prendre l'autobus, dure de 3 à 5 minutes et cède quand elle s'arrête. Depuis un mois, les épisodes sont stables. Elle a une hypertension et un C-LDL élevé.",
+      "questions": [
+        {
+          "id": "Q-011-022",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-011-01"
+          ],
+          "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Une angine stable",
+            "Un reflux gastro-œsophagien",
+            "Une angine instable",
+            "Une douleur musculosquelettique",
+            "Un trouble panique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), l'angine stable dure habituellement 5 minutes, est déclenchée par l'effort, le stress, les repas copieux ou les températures extrêmes, cède en 5 minutes au repos ou à la nitroglycérine et peut ressembler à des brûlements d'estomac ou à une indigestion.",
+          "pourquoi_pas": {
+            "1": "Une brûlure qui survient à l'effort et cède au repos évoque l'angine stable, qui peut ressembler à des brûlements d'estomac.",
+            "2": "Les épisodes sont stables, à l'effort et brefs ; l'angine instable survient souvent au repos et dure plus de 20 minutes.",
+            "3": "Le déclenchement à l'effort et le soulagement au repos en quelques minutes évoquent l'angine stable.",
+            "4": "Le déclenchement à l'effort et le soulagement au repos en quelques minutes évoquent l'angine stable."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-stable",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-023",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-011-01"
+          ],
+          "enonce": "Quels autres déclencheurs typiques de l'angine stable rechercher ? Choisissez-en DEUX.",
+          "choix": [
+            "Un stress émotionnel",
+            "Un repas copieux",
+            "Une pression sur la paroi thoracique",
+            "Une rotation du tronc",
+            "Une inspiration profonde",
+            "Une quinte de toux"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), l'angine stable est déclenchée par l'activité physique, le stress émotionnel, les repas copieux et le froid ou la chaleur extrêmes.",
+          "pourquoi_pas": {
+            "2": "Ce n'est pas un déclencheur de l'angine stable ; Cœur + AVC nomme l'effort, le stress émotionnel, les repas copieux et les températures extrêmes.",
+            "3": "Ce n'est pas un déclencheur de l'angine stable ; Cœur + AVC nomme l'effort, le stress émotionnel, les repas copieux et les températures extrêmes.",
+            "4": "Ce n'est pas un déclencheur de l'angine stable ; Cœur + AVC nomme l'effort, le stress émotionnel, les repas copieux et les températures extrêmes.",
+            "5": "Ce n'est pas un déclencheur de l'angine stable ; Cœur + AVC nomme l'effort, le stress émotionnel, les repas copieux et les températures extrêmes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-stable",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-024",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-04"
+          ],
+          "enonce": "Vous lui prescrivez de la nitroglycérine en vaporisateur. Quel conseil lui donner ? Choisissez-en UNE.",
+          "choix": [
+            "La garder sur elle en tout temps",
+            "La ranger dans la pharmacie de la maison",
+            "L'utiliser seulement après une heure de douleur",
+            "En prendre chaque matin, même sans douleur",
+            "Cesser ses autres médicaments quand elle l'utilise"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), la personne qui prend de la nitroglycérine doit la garder sur elle en tout temps et prendre ses médicaments exactement comme prescrits.",
+          "pourquoi_pas": {
+            "1": "La nitroglycérine doit être gardée sur soi, pour être prise dès l'épisode.",
+            "2": "L'angine stable cède en 5 minutes au repos ou à la nitroglycérine ; une douleur qui dure plus de quelques minutes demande le 9-1-1.",
+            "3": "La nitroglycérine en vaporisateur sert à soulager un épisode, pas à être prise chaque matin.",
+            "4": "Les médicaments prescrits se prennent exactement comme prescrits."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-angine-consulter",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-011-025",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-011-04"
+          ],
+          "enonce": "Quand doit-elle consulter rapidement, sans attendre son prochain rendez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Si ses douleurs changent ou que sa nitro n'agit plus",
+            "Si elle utilise sa nitro une fois par mois",
+            "Si la douleur cède en 3 minutes au repos",
+            "Si elle oublie de noter un épisode bref",
+            "Si elle a une douleur habituelle à l'effort"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande d'adapter les contacts médicaux à la nature et à la sévérité des symptômes. Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), la personne qui a déjà un diagnostic d'angine consulte immédiatement si ses symptômes sont inhabituels ou si ses médicaments n'agissent plus. Une douleur thoracique nouvelle, qui s'aggrave ou qui est constante demande aussi des soins immédiats.",
+          "pourquoi_pas": {
+            "1": "Ce tableau correspond à une angine stable maîtrisée ; on consulte immédiatement si les symptômes changent ou si les médicaments n'agissent plus.",
+            "2": "Ce tableau correspond à une angine stable maîtrisée ; on consulte immédiatement si les symptômes changent ou si les médicaments n'agissent plus.",
+            "3": "Ce tableau correspond à une angine stable maîtrisée ; on consulte immédiatement si les symptômes changent ou si les médicaments n'agissent plus.",
+            "4": "Ce tableau correspond à une angine stable maîtrisée ; on consulte immédiatement si les symptômes changent ou si les médicaments n'agissent plus."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-angine-consulter",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CS-angine-nouvelle",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1156 @@
+{
+  "sujet": {
+    "rang": 59,
+    "titre": "Insuffisance cardiaque"
+  },
+  "note": "Lot 3. Sources : C-CHANGE 2022 (recommandations de la Société canadienne de cardiologie), Choisir avec soin (cardiologie 2025, soins palliatifs 2024) et, à défaut d'une ligne directrice nationale lisible, la ligne directrice de la Colombie-Britannique (2023, source provinciale de rang 4, choix du propriétaire du 17 décembre 2026) ; nuance québécoise des niveaux de soins (INESSS). KE-059-08 (absence de réponse au traitement comme signe d'un pronostic qui s'assombrit) n'a pas encore de source lisible et n'est pas couvert.",
+  "cas": [
+    {
+      "id": "C-059-01",
+      "milieu": "bureau",
+      "vignette": "Mme Tremblay, 78 ans, consulte avec sa fille parce qu'elle est fatiguée depuis deux mois. Elle n'a plus l'énergie de faire ses courses à pied et fait une sieste chaque après-midi. Ses chevilles enflent en fin de journée. Elle n'a ni douleur thoracique ni palpitations. Elle est traitée depuis vingt ans pour une hypertension et depuis huit ans pour un diabète de type 2. Elle a une cataracte opérée en 2024. Sa pression est de 152/88 mmHg et son pouls de 84/min, régulier. Elle a un œdème à godet léger aux chevilles.",
+      "questions": [
+        {
+          "id": "Q-059-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-059-02"
+          ],
+          "enonce": "Quels sont les deux éléments de son histoire qui doivent vous faire inclure l'insuffisance cardiaque dans le diagnostic différentiel ? Choisissez-en DEUX.",
+          "choix": [
+            "Sa fatigue progressive depuis deux mois",
+            "L'enflure de ses chevilles en fin de journée",
+            "Sa cataracte opérée en 2024",
+            "La présence de sa fille à la visite",
+            "Ses courses faites à pied jusqu'ici",
+            "Son pouls régulier à 84/min"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande d'inclure l'insuffisance cardiaque dans le diagnostic différentiel d'une personne âgée fatiguée. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), l'œdème, la fatigue et la dyspnée sont des symptômes typiques mais non spécifiques de l'insuffisance cardiaque, et il faut envisager des présentations atypiques, surtout chez les femmes, les personnes âgées et les personnes obèses.",
+          "pourquoi_pas": {
+            "2": "Sa cataracte n'oriente pas vers une insuffisance cardiaque.",
+            "3": "La présence de sa fille ne change pas le diagnostic différentiel.",
+            "4": "C'est la perte récente de cette capacité, par fatigue, qui compte, pas l'habitude elle-même.",
+            "5": "Un pouls régulier n'oriente pas vers une insuffisance cardiaque ; ce sont la fatigue et l'œdème qui comptent ici."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-presentation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-02",
+            "KE-059-03"
+          ],
+          "enonce": "Quel dosage sanguin aide le plus à confirmer ou à écarter une insuffisance cardiaque chez elle ? Choisissez-en UN.",
+          "choix": [
+            "Le NT-proBNP",
+            "La troponine T",
+            "La créatine kinase",
+            "Le D-dimère",
+            "La protéine C réactive"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La SCC, citée par C-CHANGE (2022), recommande de doser le BNP ou le NT-proBNP pour aider à confirmer ou à écarter une insuffisance cardiaque, en soins aigus ou ambulatoires, quand la cause des symptômes est incertaine. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), le diagnostic se confirme par le dosage des peptides natriurétiques et l'échocardiographie.",
+          "pourquoi_pas": {
+            "1": "Ce dosage ne sert pas à confirmer ou à écarter une insuffisance cardiaque ; la SCC recommande le BNP ou le NT-proBNP.",
+            "2": "Ce dosage ne sert pas à confirmer ou à écarter une insuffisance cardiaque ; la SCC recommande le BNP ou le NT-proBNP.",
+            "3": "Ce dosage ne sert pas à confirmer ou à écarter une insuffisance cardiaque ; la SCC recommande le BNP ou le NT-proBNP.",
+            "4": "Ce dosage ne sert pas à confirmer ou à écarter une insuffisance cardiaque ; la SCC recommande le BNP ou le NT-proBNP."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-IC-BNP",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-presentation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-03"
+          ],
+          "enonce": "Son NT-proBNP est de 410 ng/L. Quelle est la prochaine étape ? Choisissez-en UNE.",
+          "choix": [
+            "Demander une échocardiographie",
+            "Répéter le NT-proBNP dans six mois",
+            "La rassurer, la valeur est peu élevée",
+            "Diriger vers une clinique du sommeil",
+            "Demander une épreuve d'effort sur tapis"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), en ambulatoire, même un NT-proBNP légèrement élevé (plus de 125 ng/L) demande d'autres examens et un traitement. L'échocardiographie doit être faite chez toute personne soupçonnée d'insuffisance cardiaque pour évaluer la structure du cœur et quantifier les fonctions systolique et diastolique.",
+          "pourquoi_pas": {
+            "1": "Le NT-proBNP ne sert pas à la surveillance ; une valeur au-dessus de 125 ng/L en ambulatoire demande d'autres examens.",
+            "2": "En ambulatoire, même une valeur légèrement élevée (plus de 125 ng/L) demande d'autres examens et un traitement.",
+            "3": "Rien dans son histoire n'oriente vers un trouble du sommeil ; l'échocardiographie est indiquée chez toute personne soupçonnée d'insuffisance cardiaque.",
+            "4": "L'examen indiqué chez toute personne soupçonnée d'insuffisance cardiaque est l'échocardiographie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-BNP",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-echo",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-03",
+            "KE-059-06a"
+          ],
+          "enonce": "L'échocardiographie montre une fraction d'éjection de 58 %, une hypertrophie ventriculaire gauche et une dysfonction diastolique. Quelle est la meilleure interprétation ? Choisissez-en UNE.",
+          "choix": [
+            "Insuffisance cardiaque à fraction d'éjection préservée",
+            "Insuffisance cardiaque écartée par la fraction normale",
+            "Insuffisance cardiaque à fraction d'éjection réduite",
+            "Fatigue liée à l'âge, sans atteinte cardiaque",
+            "Insuffisance cardiaque à fraction légèrement réduite"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de ne pas exclure l'insuffisance cardiaque à fraction d'éjection normale. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), l'insuffisance cardiaque se définit par des symptômes causés par une anomalie cardiaque structurelle ou fonctionnelle à l'échographie, avec des peptides natriurétiques élevés. Une fraction d'éjection de 50 % ou plus définit l'insuffisance cardiaque à fraction d'éjection préservée, et le traitement se choisit selon la fraction d'éjection.",
+          "pourquoi_pas": {
+            "1": "Une fraction d'éjection normale n'écarte pas le diagnostic : l'insuffisance cardiaque à fraction d'éjection préservée se définit par une fraction de 50 % ou plus.",
+            "2": "La fraction d'éjection réduite correspond à 40 % ou moins.",
+            "3": "Ses symptômes, son NT-proBNP élevé et les anomalies à l'échographie répondent à la définition de l'insuffisance cardiaque.",
+            "4": "La fraction légèrement réduite correspond à 41 à 49 % ; la sienne est de 58 %."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-FEp",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-echo",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-IC-presentation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-005",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-06b"
+          ],
+          "enonce": "Quels sont les deux traitements à lui proposer ? Choisissez-en DEUX.",
+          "choix": [
+            "Un inhibiteur du SGLT2 (empagliflozine)",
+            "Un diurétique à la plus petite dose efficace",
+            "La digoxine à dose d'entretien chaque jour",
+            "Un anticoagulant oral direct à dose complète",
+            "L'oxygène à domicile pendant la nuit",
+            "La nitroglycérine en timbre chaque jour"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), dans l'insuffisance cardiaque à fraction d'éjection préservée, on soulage les symptômes avec la plus petite dose efficace de diurétique pour atteindre puis maintenir l'euvolémie, et on améliore le pronostic en commençant un inhibiteur du SGLT2 (empagliflozine ou dapagliflozine).",
+          "pourquoi_pas": {
+            "2": "Ce traitement ne fait pas partie de ceux que la ligne directrice recommande pour l'insuffisance cardiaque à fraction d'éjection préservée.",
+            "3": "Ce traitement ne fait pas partie de ceux que la ligne directrice recommande pour l'insuffisance cardiaque à fraction d'éjection préservée.",
+            "4": "Ce traitement ne fait pas partie de ceux que la ligne directrice recommande pour l'insuffisance cardiaque à fraction d'éjection préservée.",
+            "5": "Ce traitement ne fait pas partie de ceux que la ligne directrice recommande pour l'insuffisance cardiaque à fraction d'éjection préservée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-FEp",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-059-02",
+      "milieu": "bureau",
+      "vignette": "M. Gagnon, 66 ans, a fait un infarctus il y a trois ans. Depuis quatre mois, il s'essouffle en montant un étage et ses chevilles enflent. Son NT-proBNP est de 1650 ng/L et l'échocardiographie montre une fraction d'éjection de 30 %. Il prend du ramipril 10 mg par jour, de l'acide acétylsalicylique 81 mg et de l'atorvastatine 80 mg. Sa pression est de 124/76 mmHg et son pouls de 78/min, régulier. Sa créatinine et son potassium sont normaux.",
+      "questions": [
+        {
+          "id": "Q-059-006",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-01"
+          ],
+          "enonce": "Outre la maladie coronarienne, quelles sont les deux autres causes fréquentes d'insuffisance cardiaque à rechercher ? Choisissez-en DEUX.",
+          "choix": [
+            "Une valvulopathie",
+            "Une tachyarythmie",
+            "Un reflux gastro-œsophagien",
+            "Une arthrose des genoux",
+            "Une hyperplasie de la prostate",
+            "Une rhinite allergique"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande de déterminer la cause d'une insuffisance cardiaque nouvellement diagnostiquée, puisque le traitement en dépend. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), les causes fréquentes sont la tachyarythmie, la valvulopathie, la maladie coronarienne et l'hypertrophie ventriculaire gauche.",
+          "pourquoi_pas": {
+            "2": "Cette affection ne figure pas parmi les causes fréquentes d'insuffisance cardiaque.",
+            "3": "Cette affection ne figure pas parmi les causes fréquentes d'insuffisance cardiaque.",
+            "4": "Cette affection ne figure pas parmi les causes fréquentes d'insuffisance cardiaque.",
+            "5": "Cette affection ne figure pas parmi les causes fréquentes d'insuffisance cardiaque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-etiologies",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-007",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-01"
+          ],
+          "enonce": "Quel dosage ajoutez-vous pour chercher une maladie systémique qui peut causer ou aggraver l'insuffisance cardiaque ? Choisissez-en UN.",
+          "choix": [
+            "La thyréostimuline (TSH)",
+            "L'antigène prostatique spécifique",
+            "Le facteur rhumatoïde",
+            "La vitamine B12",
+            "La sérologie de Lyme"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), le bilan initial vise à confirmer ou à exclure l'insuffisance cardiaque et à trouver une maladie systémique qui pourrait influer sur son apparition ou son évolution, comme une dysfonction thyroïdienne.",
+          "pourquoi_pas": {
+            "1": "La ligne directrice donne la dysfonction thyroïdienne comme exemple de maladie systémique à rechercher ; ce dosage n'est pas proposé.",
+            "2": "La ligne directrice donne la dysfonction thyroïdienne comme exemple de maladie systémique à rechercher ; ce dosage n'est pas proposé.",
+            "3": "La ligne directrice donne la dysfonction thyroïdienne comme exemple de maladie systémique à rechercher ; ce dosage n'est pas proposé.",
+            "4": "La ligne directrice donne la dysfonction thyroïdienne comme exemple de maladie systémique à rechercher ; ce dosage n'est pas proposé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-etiologies",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-008",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-06b"
+          ],
+          "enonce": "En plus du ramipril, qui pourra être remplacé par un ARNI, quels sont les trois médicaments à ajouter ? Choisissez-en TROIS.",
+          "choix": [
+            "Un bêtabloquant, comme le bisoprolol",
+            "Un antagoniste des minéralocorticoïdes",
+            "Un inhibiteur du SGLT2",
+            "La digoxine à dose d'entretien",
+            "Le diltiazem à libération prolongée",
+            "L'amiodarone par voie orale",
+            "Un nitrate à longue action",
+            "Le clopidogrel 75 mg par jour",
+            "La warfarine à dose ajustée"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "La SCC, citée par C-CHANGE (2022), recommande, en l'absence de contre-indication, de traiter l'insuffisance cardiaque à fraction d'éjection réduite par une association d'un médicament de chacune des classes suivantes : ARNI (ou IECA ou ARA), bêtabloquant, antagoniste des minéralocorticoïdes et inhibiteur du SGLT2. La Colombie-Britannique (2023) parle de quadrithérapie, à commencer tôt.",
+          "pourquoi_pas": {
+            "3": "Ce médicament ne fait pas partie des quatre classes de la quadrithérapie recommandée par la Société canadienne de cardiologie (SCC).",
+            "4": "Ce médicament ne fait pas partie des quatre classes de la quadrithérapie recommandée par la Société canadienne de cardiologie (SCC).",
+            "5": "Ce médicament ne fait pas partie des quatre classes de la quadrithérapie recommandée par la Société canadienne de cardiologie (SCC).",
+            "6": "Ce médicament ne fait pas partie des quatre classes de la quadrithérapie recommandée par la Société canadienne de cardiologie (SCC).",
+            "7": "Ce médicament ne fait pas partie des quatre classes de la quadrithérapie recommandée par la Société canadienne de cardiologie (SCC).",
+            "8": "Ce médicament ne fait pas partie des quatre classes de la quadrithérapie recommandée par la Société canadienne de cardiologie (SCC)."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-IC-traitement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-FEr",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-06b"
+          ],
+          "enonce": "Comment introduire ces nouveaux médicaments ? Choisissez-en UNE.",
+          "choix": [
+            "En parallèle, ajustés le plus vite possible",
+            "Un à la fois, chacun à dose cible avant le suivant",
+            "Après six mois de ramipril à dose maximale",
+            "Seulement s'il est encore essoufflé dans un an",
+            "Après une deuxième échographie de contrôle"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), il vaut mieux ajuster les doses en même temps et le plus vite possible (approche en parallèle), plutôt que d'ajuster un médicament avant d'en commencer un autre (approche séquentielle stricte). Les principes : traiter tôt, associer les quatre médicaments, augmenter rapidement les doses et viser la dose cible de chacun.",
+          "pourquoi_pas": {
+            "1": "L'approche séquentielle stricte est moins souhaitable que l'approche en parallèle.",
+            "2": "La quadrithérapie se commence tôt ; attendre retarde des traitements qui réduisent la mortalité.",
+            "3": "La quadrithérapie se commence tôt, chez tous les patients admissibles qui ont une fraction d'éjection réduite.",
+            "4": "L'échographie de contrôle se fait une fois les doses maximales tolérées atteintes, pas avant de commencer le traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-FEr",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-echo-suivi",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-010",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-05b",
+            "KE-059-06b"
+          ],
+          "enonce": "Quels sont les deux examens à faire à chaque ajustement de la dose de l'antagoniste des minéralocorticoïdes ? Choisissez-en DEUX.",
+          "choix": [
+            "La créatinine",
+            "Le potassium",
+            "Le NT-proBNP",
+            "La troponine",
+            "La TSH",
+            "L'hémoglobine glyquée"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), quelle que soit la fraction d'éjection, on vérifie périodiquement la fonction rénale et le potassium ; la fonction rénale et les électrolytes se contrôlent à chaque ajustement de la dose du diurétique, de l'antagoniste des minéralocorticoïdes ou de l'IECA, de l'ARA ou de l'ARNI.",
+          "pourquoi_pas": {
+            "2": "Le NT-proBNP n'est pas recommandé pour surveiller la sévérité ou la réponse au traitement.",
+            "3": "La troponine ne fait pas partie du suivi des ajustements de dose ; ce sont la fonction rénale et le potassium.",
+            "4": "La TSH ne fait pas partie du suivi des ajustements de dose ; ce sont la fonction rénale et le potassium.",
+            "5": "L'hémoglobine glyquée ne fait pas partie du suivi des ajustements de dose ; ce sont la fonction rénale et le potassium."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-suivi-labo",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-BNP",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-059-03",
+      "milieu": "domicile",
+      "vignette": "Vous voyez Mme Pelletier, 82 ans, à domicile avec l'infirmière du soutien à domicile du CLSC. Elle a une insuffisance cardiaque à fraction d'éjection réduite (35 %). Elle a pris 2,5 kg en cinq jours. Elle s'essouffle en faisant son lit et en s'habillant, mais elle est bien au repos. Depuis une semaine, elle dort avec trois oreillers. Pendant les fêtes, elle a mangé beaucoup de soupes en conserve et de jambon. Elle a sauté plusieurs doses de furosémide pour ne pas avoir à uriner pendant ses sorties. Sa pression est de 118/70 mmHg, son pouls de 88/min, régulier, et sa saturation de 94 %. Elle a un œdème jusqu'à mi-mollet.",
+      "questions": [
+        {
+          "id": "Q-059-011",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-059-04"
+          ],
+          "enonce": "Quelle est sa classe fonctionnelle de la New York Heart Association (NYHA) ? Choisissez-en UNE.",
+          "choix": [
+            "Classe III",
+            "Classe I",
+            "Classe II",
+            "Classe IV"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande d'évaluer périodiquement la perte fonctionnelle avec un outil validé comme la classe de la NYHA. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), la classe III correspond à des symptômes lors d'activités moins qu'ordinaires, avec une limitation marquée, mais à l'aise au repos : c'est son cas, puisqu'elle s'essouffle en faisant son lit et en s'habillant. La classe guide le traitement et le pronostic.",
+          "pourquoi_pas": {
+            "1": "La classe I correspond à l'absence de symptômes lors des activités ordinaires.",
+            "2": "La classe II correspond à des symptômes lors des activités ordinaires, avec une légère limitation ; elle a des symptômes lors d'activités moins qu'ordinaires.",
+            "3": "La classe IV correspond à des symptômes au repos ; elle est à l'aise au repos."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-NYHA-tableau",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-NYHA",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-012",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-059-05a"
+          ],
+          "enonce": "Quels sont les deux déclencheurs probables de cette aggravation ? Choisissez-en DEUX.",
+          "choix": [
+            "Son alimentation riche en sel pendant les fêtes",
+            "Les doses de furosémide qu'elle a sautées",
+            "Ses trois oreillers pour dormir",
+            "Son œdème jusqu'à mi-mollet",
+            "Sa saturation de 94 % à l'air ambiant",
+            "Son gain de poids de 2,5 kg en cinq jours"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande de trouver les déclencheurs d'une exacerbation pour orienter le traitement. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), il faut identifier les déclencheurs et les traiter. Son outil pour le patient fait reposer la stabilité sur des aliments peu salés et la prise des médicaments exactement comme prescrit ; les soupes en conserve et les doses sautées vont à l'encontre de ces deux consignes.",
+          "pourquoi_pas": {
+            "2": "C'est un signe de l'aggravation, pas son déclencheur.",
+            "3": "C'est un signe de l'aggravation, pas son déclencheur.",
+            "4": "C'est un signe de l'aggravation, pas son déclencheur.",
+            "5": "C'est un signe de l'aggravation, pas son déclencheur."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-aggravation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-zones",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-05a"
+          ],
+          "enonce": "Elle ne présente pas de signe de danger. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Traiter la surcharge et revoir l'enseignement",
+            "Revoir l'enseignement à la visite dans trois mois",
+            "Prescrire un antibiotique pour une infection présumée",
+            "Ajouter la digoxine sans revoir ses habitudes",
+            "Cesser son bêtabloquant jusqu'au poids habituel"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), une aggravation se traite le plus tôt possible, car la surcharge progresse souvent depuis des jours ou des semaines quand le patient la signale. Il faut identifier et traiter les déclencheurs, traiter la surcharge, optimiser les traitements et renforcer l'enseignement. Sans amélioration, on envisage de diriger vers une clinique d'insuffisance cardiaque ou un spécialiste.",
+          "pourquoi_pas": {
+            "1": "L'aggravation doit être prise en charge le plus tôt possible pour éviter un déclin, une hospitalisation ou un décès.",
+            "2": "Rien n'oriente vers une infection, alors que deux déclencheurs sont évidents.",
+            "3": "La digoxine ne fait pas partie de la quadrithérapie, et l'enseignement doit être renforcé.",
+            "4": "La ligne directrice demande d'optimiser les traitements, pas de les retirer."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-aggravation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-014",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-059-07"
+          ],
+          "enonce": "Quelles sont les trois consignes d'autosurveillance à lui redonner ? Choisissez-en TROIS.",
+          "choix": [
+            "Se peser chaque matin avant le déjeuner",
+            "Signaler un gain de 2 kg en deux jours",
+            "Limiter le sodium à moins de 2000 mg par jour",
+            "Boire au moins 3 litres par jour",
+            "Se peser une fois par mois",
+            "Cesser l'activité physique",
+            "Éviter le vaccin contre la grippe",
+            "Prendre le diurétique seulement si enflée",
+            "Saler ses plats à volonté"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Le CMFC demande d'assurer l'éducation et l'autosurveillance pour réduire les exacerbations. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), la personne se pèse chaque matin avant le déjeuner, signale un gain de 2 kg en deux jours ou de 2,5 kg en une semaine, limite le sodium à moins de 2000 mg par jour et ses liquides à 1,5 à 2 litres par jour, prend ses médicaments exactement comme prescrit et reçoit le vaccin antigrippal chaque année.",
+          "pourquoi_pas": {
+            "3": "L'apport recommandé est de 1,5 à 2 litres par jour.",
+            "4": "La pesée est quotidienne.",
+            "5": "Si les symptômes et le volume sont stables, la ligne directrice recommande 30 minutes d'exercice modéré.",
+            "6": "La ligne directrice encourage le vaccin antigrippal chaque année.",
+            "7": "Les médicaments se prennent exactement comme prescrit.",
+            "8": "Le sodium se limite à moins de 2000 mg par jour."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-autosurveillance",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-zones",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-education",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-059-04",
+      "milieu": "hopital",
+      "vignette": "M. Lavoie, 74 ans, est hospitalisé depuis cinq jours pour une décompensation de son insuffisance cardiaque à fraction d'éjection réduite (25 %). Il est maintenant euvolémique. Il prend du furosémide 40 mg par jour, du bisoprolol 1,25 mg par jour et du ramipril 2,5 mg par jour, ainsi que de l'atorvastatine et de l'acide acétylsalicylique 81 mg. Sa pression est de 112/68 mmHg, son pouls de 72/min, sa créatinine stable et son potassium de 4,3 mmol/L. Vous préparez son congé.",
+      "questions": [
+        {
+          "id": "Q-059-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-06b"
+          ],
+          "enonce": "Que faire de ses médicaments pour l'insuffisance cardiaque autour du congé ? Choisissez-en UNE.",
+          "choix": [
+            "Commencer et ajuster rapidement la quadrithérapie",
+            "Attendre six mois avant tout ajout",
+            "Cesser le bisoprolol au congé",
+            "Remplacer le traitement par la digoxine",
+            "Garder le furosémide comme seul traitement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), après un congé de l'hôpital ou devant une aggravation, commencer rapidement les traitements recommandés et en augmenter les doses réduit la mortalité cardiovasculaire et les hospitalisations futures pour insuffisance cardiaque. La fraction d'éjection réduite se traite par l'association des quatre classes, à commencer tôt.",
+          "pourquoi_pas": {
+            "1": "Le congé est justement le moment de commencer et d'ajuster rapidement les traitements.",
+            "2": "Le bêtabloquant fait partie de la quadrithérapie qui réduit la mortalité.",
+            "3": "Ce médicament ne fait pas partie des quatre classes de la quadrithérapie recommandée par la Société canadienne de cardiologie (SCC).",
+            "4": "Le diurétique soulage la congestion, mais la quadrithérapie réduit la mortalité et les hospitalisations."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-tous",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-FEr",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-016",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-04",
+            "KE-059-06b"
+          ],
+          "enonce": "Dans quel délai doit-il être revu en clinique après son congé ? Choisissez-en UN.",
+          "choix": [
+            "D'ici 1 à 4 semaines",
+            "D'ici 6 à 12 mois",
+            "D'ici 3 à 5 ans",
+            "Seulement s'il a des symptômes",
+            "D'ici 3 à 6 mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), le suivi se fait d'ici 1 à 4 semaines, ou selon l'état clinique, après une hospitalisation récente pour insuffisance cardiaque, pendant l'ajustement des médicaments ou en classe III ou IV de la NYHA. Le suivi aux 6 à 12 mois convient à la classe I ou II sans hospitalisation dans la dernière année.",
+          "pourquoi_pas": {
+            "1": "Ce délai convient à un patient de classe I ou II, sans hospitalisation dans la dernière année.",
+            "2": "Ce délai est beaucoup trop long après une hospitalisation récente.",
+            "3": "Après une hospitalisation récente et pendant l'ajustement des médicaments, le suivi est prévu d'ici 1 à 4 semaines.",
+            "4": "Après une hospitalisation récente, le suivi est prévu d'ici 1 à 4 semaines."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-NYHA",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-017",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-059-07",
+            "KE-059-05b"
+          ],
+          "enonce": "Il demande quoi faire s'il a une gastroentérite et ne garde rien pendant plus de 24 heures. Quels sont les deux médicaments à suspendre temporairement ? Choisissez-en DEUX.",
+          "choix": [
+            "Le furosémide",
+            "Le ramipril",
+            "Le bisoprolol",
+            "L'atorvastatine",
+            "L'acide acétylsalicylique 81 mg",
+            "La nitroglycérine au besoin"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "L'outil de la Colombie-Britannique (adapté de la SCC 2020) explique qu'une personne malade se déshydrate facilement en vomissant ou en ayant de la diarrhée ou de la fièvre, et que certains médicaments doivent alors être suspendus pour prévenir les effets indésirables : diurétique, IECA, ARA, sacubitril-valsartan, antagoniste des minéralocorticoïdes et inhibiteur du SGLT2. Ils se reprennent à la dose habituelle une fois rétabli.",
+          "pourquoi_pas": {
+            "2": "Ce médicament ne figure pas dans la liste à suspendre ; les médicaments absents de la liste se continuent comme prescrits.",
+            "3": "Ce médicament ne figure pas dans la liste à suspendre ; les médicaments absents de la liste se continuent comme prescrits.",
+            "4": "Ce médicament ne figure pas dans la liste à suspendre ; les médicaments absents de la liste se continuent comme prescrits.",
+            "5": "Ce médicament ne figure pas dans la liste à suspendre ; les médicaments absents de la liste se continuent comme prescrits."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-jours-maladie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-018",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-06a"
+          ],
+          "enonce": "Quand faut-il réévaluer sa fraction d'éjection ? Choisissez-en UNE.",
+          "choix": [
+            "Une fois les doses maximales tolérées atteintes",
+            "Chaque mois pendant la première année",
+            "À chaque visite de suivi en clinique",
+            "Avant chaque ajustement de dose",
+            "Dans la semaine suivant son congé"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), dans l'insuffisance cardiaque à fraction d'éjection réduite, la fraction d'éjection se réévalue une fois les doses maximales tolérées des traitements recommandés atteintes, avant de décider d'autres options. Une fois l'état optimisé, l'échographie de routine n'est pas indiquée, sauf si l'état clinique change.",
+          "pourquoi_pas": {
+            "1": "La fraction d'éjection se réévalue une fois les doses maximales tolérées atteintes, pas de façon répétée pendant l'ajustement.",
+            "2": "La fraction d'éjection se réévalue une fois les doses maximales tolérées atteintes, pas de façon répétée pendant l'ajustement.",
+            "3": "La fraction d'éjection se réévalue une fois les doses maximales tolérées atteintes, pas de façon répétée pendant l'ajustement.",
+            "4": "La fraction d'éjection se réévalue une fois les doses maximales tolérées atteintes, pas de façon répétée pendant l'ajustement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-echo-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-059-05",
+      "milieu": "domicile",
+      "vignette": "M. Roy, 86 ans, a une insuffisance cardiaque à fraction d'éjection réduite (20 %). Malgré un traitement optimisé, il a été hospitalisé trois fois en six mois. Il est maintenant essoufflé au repos et passe ses journées au fauteuil. Il vit chez sa fille, qui s'occupe de lui. Il vous dit qu'il veut rester à la maison. Sa fille vous demande s'il existe un nouveau traitement pour prolonger sa vie. Il n'a jamais discuté de ses volontés avec son équipe.",
+      "questions": [
+        {
+          "id": "Q-059-019",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-059-09a"
+          ],
+          "enonce": "Avant de lui parler de son pronostic, quelle est la première chose à explorer avec lui ? Choisissez-en UNE.",
+          "choix": [
+            "Ce qu'il comprend de sa maladie",
+            "Sa fraction d'éjection la plus récente",
+            "Ses doses de diurétique de la semaine",
+            "Son dernier taux de potassium",
+            "La date de son prochain rendez-vous"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (SCC, 2025), des conversations précoces sur la compréhension de la maladie, les souhaits et les objectifs des patients atteints d'une maladie chronique grave ou évolutive évitent des examens ou des traitements potentiellement nuisibles. Les patients apprécient ces discussions pour mieux comprendre leur pronostic.",
+          "pourquoi_pas": {
+            "1": "La discussion commence par sa compréhension de la maladie, ses souhaits et ses objectifs, pas par les résultats ou le traitement.",
+            "2": "La discussion commence par sa compréhension de la maladie, ses souhaits et ses objectifs, pas par les résultats ou le traitement.",
+            "3": "La discussion commence par sa compréhension de la maladie, ses souhaits et ses objectifs, pas par les résultats ou le traitement.",
+            "4": "La discussion commence par sa compréhension de la maladie, ses souhaits et ses objectifs, pas par les résultats ou le traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-objectifs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-pronostic",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-020",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-09a"
+          ],
+          "enonce": "Que répondez-vous à la question de sa fille sur un nouveau traitement ? Choisissez-en UNE.",
+          "choix": [
+            "Décider selon son pronostic, ses préférences et ses objectifs",
+            "Ajouter un traitement sans discuter de ses objectifs",
+            "Le diriger vers la pose d'un défibrillateur implantable",
+            "Éviter de parler du pronostic devant lui et sa fille",
+            "Demander une coronarographie avant toute décision"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le CMFC demande de donner au patient et à sa famille un pronostic réaliste quand l'état se détériore. Choisir avec soin (SCC, 2025) recommande de ne pas offrir de traitement en raison d'un gain de survie sans avoir établi le pronostic, les préférences et les objectifs de soins du patient.",
+          "pourquoi_pas": {
+            "1": "Choisir avec soin recommande d'établir d'abord le pronostic, les préférences et les objectifs de soins.",
+            "2": "Selon la Colombie-Britannique, le défibrillateur implantable n'est pas à envisager en présence de symptômes actifs de classe IV de la NYHA.",
+            "3": "Les patients apprécient les discussions sur les objectifs de soins pour mieux comprendre leur pronostic.",
+            "4": "Un examen ne s'offre pas sans avoir établi le pronostic, les préférences et les objectifs de soins."
+          },
+          "nuance_qc": "Au Québec, la discussion mène aux niveaux de soins : l'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue et les options appropriées. Les directives médicales anticipées (DMA) relèvent de la Loi concernant les soins de fin de vie.",
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-pronostic",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-DCI",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-021",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-09b"
+          ],
+          "enonce": "Quels sont les deux éléments d'une approche palliative à lui offrir ? Choisissez-en DEUX.",
+          "choix": [
+            "Le soulagement de sa dyspnée",
+            "Le soutien de sa fille aidante",
+            "Un défibrillateur implantable",
+            "Une coronarographie de contrôle",
+            "Une épreuve d'effort annuelle",
+            "Des prises de sang chaque jour"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le CMFC demande d'introduire les principes des soins palliatifs quand c'est pertinent pour le patient. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), une approche palliative s'intègre à mesure que la maladie progresse ou selon la préférence du patient. Elle traite la douleur, la dyspnée et les autres symptômes, priorise la qualité de vie et peut inclure le soutien de la famille et des proches aidants.",
+          "pourquoi_pas": {
+            "2": "Le défibrillateur implantable n'est pas à envisager en présence de symptômes actifs de classe IV de la NYHA.",
+            "3": "Cet examen ne fait pas partie de l'approche palliative décrite par la ligne directrice.",
+            "4": "Cet examen ne fait pas partie de l'approche palliative décrite par la ligne directrice.",
+            "5": "Cet examen ne fait pas partie de l'approche palliative décrite par la ligne directrice."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-palliatif",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-DCI",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-022",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-09b"
+          ],
+          "enonce": "Il demande qui décidera pour lui s'il ne peut plus s'exprimer. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "L'aider à désigner un mandataire et à noter ses volontés",
+            "Reporter la discussion à sa prochaine hospitalisation",
+            "Laisser l'équipe de l'urgence décider le moment venu",
+            "Attendre qu'il soit inapte pour en parler à sa fille",
+            "Confier la décision à son cardiologue traitant"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (SCC, 2025), il faut s'assurer que le patient discute de ses souhaits et de ses objectifs, les consigne et désigne un mandataire. La Société canadienne des médecins de soins palliatifs recommande de ne pas retarder ces conversations, et la Colombie-Britannique de les amorcer tôt dans l'évolution de la maladie.",
+          "pourquoi_pas": {
+            "1": "La planification préalable des soins ne doit pas être retardée ; elle comprend le choix d'un mandataire et l'expression des volontés du patient.",
+            "2": "La planification préalable des soins ne doit pas être retardée ; elle comprend le choix d'un mandataire et l'expression des volontés du patient.",
+            "3": "La planification préalable des soins ne doit pas être retardée ; elle comprend le choix d'un mandataire et l'expression des volontés du patient.",
+            "4": "La planification préalable des soins ne doit pas être retardée ; elle comprend le choix d'un mandataire et l'expression des volontés du patient."
+          },
+          "nuance_qc": "Au Québec, la discussion mène aux niveaux de soins : l'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue et les options appropriées. Les directives médicales anticipées (DMA) relèvent de la Loi concernant les soins de fin de vie.",
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-CARDIO-objectifs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-PAL-planification",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-IC-palliatif",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-NIV-definition",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-059-06",
+      "milieu": "urgence",
+      "vignette": "Mme Côté, 71 ans, consulte à l'urgence pour une dyspnée qui augmente depuis trois semaines. Elle a une MPOC légère et un indice de masse corporelle de 36. Elle a cessé de fumer il y a dix ans. Elle est vaccinée contre la grippe et allergique à la pénicilline. Elle n'a pas de fièvre. Sa saturation est de 93 %, sa pression de 146/84 mmHg et son pouls de 92/min, régulier. On entend quelques crépitants aux bases et elle a un léger œdème des chevilles. Le médecin qui l'a vue la semaine dernière a conclu à une exacerbation de sa MPOC.",
+      "questions": [
+        {
+          "id": "Q-059-023",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-02",
+            "KE-059-03"
+          ],
+          "enonce": "Quelles sont les trois caractéristiques qui peuvent rendre une insuffisance cardiaque plus difficile à reconnaître chez elle ? Choisissez-en TROIS.",
+          "choix": [
+            "Son sexe féminin",
+            "Son âge de 71 ans",
+            "Son obésité",
+            "Sa vaccination contre la grippe",
+            "Son allergie à la pénicilline",
+            "L'absence de fièvre",
+            "Son pouls régulier",
+            "Sa pression de 146/84 mmHg",
+            "Sa saturation de 93 %"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), l'œdème, la fatigue et la dyspnée sont des symptômes typiques mais non spécifiques de l'insuffisance cardiaque, et il faut envisager des présentations atypiques, surtout chez les femmes, les personnes âgées et les personnes obèses.",
+          "pourquoi_pas": {
+            "3": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
+            "4": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
+            "5": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
+            "6": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
+            "7": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
+            "8": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-presentation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-024",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-059-03"
+          ],
+          "enonce": "Son NT-proBNP est de 1850 ng/L ; l'échocardiographie ne sera faite que dans trois semaines. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Commencer le traitement sans attendre l'échographie",
+            "Attendre l'échographie avant tout traitement",
+            "Annuler l'échographie, le diagnostic étant fait",
+            "Répéter le NT-proBNP chaque semaine",
+            "Traiter seulement sa MPOC pour l'instant"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), un BNP anormalement élevé ne dispense pas de l'imagerie cardiaque, mais permet souvent de commencer le traitement en attendant l'échographie. Le délai d'accès à l'échographie ne doit pas retarder le traitement quand l'insuffisance cardiaque est probable.",
+          "pourquoi_pas": {
+            "1": "Le délai d'accès à l'échographie ne doit pas retarder le traitement quand l'insuffisance cardiaque est probable.",
+            "2": "Un BNP élevé ne dispense pas de l'imagerie cardiaque, qui sert aussi à choisir le traitement selon la fraction d'éjection.",
+            "3": "Le BNP n'est pas recommandé pour surveiller la sévérité ou la réponse au traitement.",
+            "4": "Son NT-proBNP rend l'insuffisance cardiaque probable ; le traitement ne doit pas attendre."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-BNP",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IC-echo",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-059-025",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-059-03"
+          ],
+          "enonce": "Trois mois plus tard, elle va mieux. Sa fille demande un NT-proBNP pour suivre l'effet du traitement. Que lui répondez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Ce dosage n'est pas recommandé pour suivre le traitement",
+            "Ce dosage se fait chaque mois pour ajuster la dose",
+            "Ce dosage remplace l'échographie de contrôle",
+            "Ce dosage guide le choix des quatre médicaments",
+            "Ce dosage se fait à chaque visite en clinique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), le BNP n'est pas recommandé pour dépister une personne asymptomatique sans facteur de risque ni pour surveiller à intervalles la sévérité de la maladie ou la réponse au traitement.",
+          "pourquoi_pas": {
+            "1": "Le BNP n'est pas recommandé pour surveiller la sévérité de la maladie ou la réponse au traitement.",
+            "2": "Le BNP n'est pas recommandé pour surveiller la sévérité de la maladie ou la réponse au traitement.",
+            "3": "Le BNP n'est pas recommandé pour surveiller la sévérité de la maladie ou la réponse au traitement.",
+            "4": "Le BNP n'est pas recommandé pour surveiller la sévérité de la maladie ou la réponse au traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IC-BNP",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
