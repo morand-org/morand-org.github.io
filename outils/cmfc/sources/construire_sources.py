@@ -1587,6 +1587,8 @@ ajouter_objectifs("SRC-SCP-BRONCHIO-diagnostic", ["KE-041-03"])
 ajouter_objectifs("SRC-SCT-PRESCO-bronchiolite", ["KE-041-03"])
 ajouter_objectifs("SRC-SCT-PRESCO-corps-etranger", ["KE-041-02"])
 ajouter_objectifs("SRC-SCP-MEN-traitement", ["KE-043-05", "KE-043-07"])
+ajouter_objectifs("SRC-SCP-SUI-ideation", ["KE-033-03"])
+ajouter_objectifs("SRC-SCP-SUI-plan", ["KE-033-03"])
 ajouter_objectifs("SRC-SCP-MEN-sans-delai", ["KE-043-07"])
 ajouter_objectifs("SRC-SCP-MEN-pronostic", ["KE-043-05"])
 
@@ -1695,6 +1697,7 @@ SOURCES += [
         E("SRC-SCP-CONF-limites", "Limites de la confidentialité", ["Both the adolescent and the parent, guardian, or caregiver should be made aware of these circumstances by the HCP involved.", "Specifically, when an HCP deems that an adolescent is at risk of seriously harming themselves or others, confidentiality must be breached"], ["KE-033-04"], CONF),
         E("SRC-SCP-CONF-counseling", "Recommandations", "HCPs should routinely counsel the adolescents they see in practice—and their parents or caregivers—about the meaning and importance of confidentiality, and any limits that may apply.", ["KE-033-04"], CONF),
         E("SRC-SCP-CONF-parents", "Considérations familiales", ["HCPs should consider communicating with parents early on around the developmental appropriateness—and the laws affecting—confidential health care for adolescents, and its demonstrable benefits.", "confidential time should be presented to parents and caregivers as a routine part of the health care visit."], ["KE-033-04"], CONF),
+        E("SRC-SCP-CONF-hopital", "Tableau 1, hospitalisation", ["Patients typically spend several days on an inpatient unit, allowing time for in-depth screening", "Family-centred rounds are part of standard care, but discussions and decision-making at bedside are not private", "Elicit and work to adolescent preferences regarding scheduling confidential discussions outside of rounds and including a parent or caregiver"], ["KE-033-02", "KE-033-04"], CONF),
         E("SRC-SCP-CONF-depistage", "Tableau 1, urgence", ["Protocols to ensure routine screening for risk behaviours in a private setting at time of triage", "Tools for promptly screening risky behaviours (i.e., ASQ-S, CRAFT, HEADS-ED )"], ["KE-033-03", "KE-033-01"], CONF),
       ]),
   SCP("SRC-SCP-SANTE-SEXUELLE-2026", "Comprehensive sexual health assessments for adolescents",
@@ -1893,6 +1896,8 @@ SOURCES += [
       E("SRC-ROURKE-examen", "Examen physique", ["Questions au sujet de l'ouïe et dépistage des troubles auditifs", "Hanches (Ortolani)", "Hanches (diminution de l'abduction)", "Yeux (reflet rétinien)"], ["KE-070-06", "KE-089-01"], RRK),
       E("SRC-ROURKE-vaccins", "Examens, tests de dépistage et immunisation", "Inscrire au dossier les vaccins administrés, aborder la résistance envers la vaccination et les vaccins ratés", ["KE-089-06"], RRK),
       E("SRC-ROURKE-nutrition", "Nutrition", ["Préparation commerciale pour nourrissons", "Aliments contenant du fer", "Pas de jus ou d'aliments et de boissons riches en sucre ou en sel", "Lait de vache 3,25 % – maximum de 500 à 600 mL", "Promotion de la tasse sans couvercle plutôt que du biberon", "Pas de biberon au lit"], ["KE-089-08", "KE-070-05"], RRK),
+      E("SRC-ROURKE-anemie", "Guide, dépistage de l'anémie et de la carence en fer", ["Envisager le dépistage de l'anémie ferriprive entre l'âge de 6 et 18 mois chez les nourrissons et les enfants des groupes à risque", "enfants nourris au lait de vache avant l'âge de 9 mois ou à des quantités supérieures à 500 mL/jour, maintien de l'alimentation au biberon après l'âge de 15 mois ou apport sous-optimal d'aliments contenant du fer"], ["KE-089-08"], RRK),
+      E("SRC-ROURKE-prevention-5-ans", "Éducation et conseils, 18 mois à 5 ans", ["Sécurité dans les véhicules motorisés et siège d'auto (siège d'appoint)", "Casque de vélo", "Poisons et ingestion (p. ex., cannabis)", "limiter le temps d'écran à moins d'1 heure par jour chez les 2 à 4 ans."], ["KE-033-02", "KE-089-04"], RRK),
       E("SRC-ROURKE-depistage", "Examens et tests de dépistage", ["Dépistage de l'anémie, de la carence en fer (en cas de risque)", "Évaluation des dents et des risques de carie"], ["KE-089-08"], RRK),
     ],
   },
