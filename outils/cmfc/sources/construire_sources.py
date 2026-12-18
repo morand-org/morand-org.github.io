@@ -1551,6 +1551,396 @@ SOURCES += [
   },
 ]
 
+D7 = "2026-12-18"  # lot 4 (pédiatrie)
+L4 = "lot4/"
+VERIF_CPS = {"date": D7, "acces": "Page complète de la SCP (version anglaise)", "methode": "Citations comparées automatiquement au texte téléchargé"}
+VERIF_CFK = {"date": D7, "acces": "Page complète du site Soins de nos enfants (version anglaise)", "methode": "Citations comparées automatiquement au texte téléchargé"}
+
+def ajouter_extraits(source_id, *extraits, portee=None):
+    s = next(s for s in SOURCES if s["id"] == source_id)
+    s["extraits"].extend(extraits)
+    if portee: s["portee"] = portee
+
+def ajouter_objectifs(extrait_id, objectifs):
+    for s in SOURCES:
+        for e in s["extraits"]:
+            if e["id"] == extrait_id:
+                e["objectifs"] += [o for o in objectifs if o not in e["objectifs"]]
+                return
+    raise SystemExit(f"Extrait introuvable : {extrait_id}")
+
+# Sources déjà présentes, réutilisées pour la pédiatrie
+CROUP = L3 + "cps-acute-management-of-croup.txt"
+ajouter_extraits("SRC-SCP-CROUP-2026",
+  E("SRC-SCP-CROUP-evolution", "Présentation clinique", ["Symptoms are short-lived, usually lasting 3 to 7 days.", "Children who present with croup at <6 months of age or whose symptoms are recurrent, prolonged or unusually severe require further assessment to rule out congenital or acquired airway narrowing"], ["KE-041-02", "KE-041-06"], CROUP),
+  E("SRC-SCP-CROUP-T1-diagnostics", "Tableau 1, diagnostic différentiel", ["Bacterial tracheitis High fever, toxic appearance and poor response to nebulized epinephrine", "Epiglottitis Absence of barky cough, sudden onset of high fever, dysphagia, drooling, toxic appearance, anxious appearance and sitting forward in the 'sniffing' position", "Acute allergic reaction (anaphylaxis or angioneurotic edema) Rapid onset of dysphagia, wheezing, stridor and possible cutaneous allergic signs, such as urticarial rash"], ["KE-041-02"], CROUP),
+  E("SRC-SCP-CROUP-T2-gravite", "Tableau 2, gravité du croup (insuffisance respiratoire imminente)", ["Impending respiratory failure", "Often not prominent due to fatigue", "Lethargy or decreased level of consciousness", "Dusky or cyanotic without supplemental oxygen"], ["KE-041-01a"], CROUP),
+  E("SRC-SCP-CROUP-soins-intensifs", "Traitement", "Children presenting with severe distress or impending respiratory failure should be referred to paediatric intensive care or to anaesthesia for advanced care when clinical response to initial treatment is poor or not sustained.", ["KE-041-01a", "KE-041-01b"], CROUP),
+  E("SRC-SCP-CROUP-confort", "Traitement", ["Children should be made comfortable and health care providers must take special care not to frighten them during assessment and treatment.", "There is no evidence to support the treatment of croup with the use of humidified air"], ["KE-041-01b", "KE-041-06"], CROUP),
+  E("SRC-SCP-CROUP-corticoides", "Corticostéroïdes", ["should be considered for treating all children presenting with croup symptoms ranging from mild to severe.", "The oral route is preferred."], ["KE-041-05"], CROUP),
+  E("SRC-SCP-CROUP-epinephrine", "Épinéphrine", ["Nebulized epinephrine is recommended for moderate to severe croup.", "Clinical effect is sustained for at least 1 hour, but disappears after 2 hours"], ["KE-041-01b", "KE-041-05"], CROUP),
+  E("SRC-SCP-CROUP-ORL", "Antibiotiques et consultation en ORL", ["The use of antibiotics and short-acting beta-2-agonist bronchodilators in children with typical croup are rarely indicated", "Outpatient referral to ORL is recommended for children with multiple croup episodes and for those who present outside the usual age group for typical croup"], ["KE-041-05", "KE-041-06"], CROUP),
+  portee="Enfants atteints d'un croup (laryngotrachéobronchite) typique, à l'urgence. Sert au faux croup et au diagnostic différentiel de la détresse respiratoire aiguë de l'enfant.")
+ajouter_objectifs("SRC-SCP-CROUP-tableau", ["KE-041-03", "KE-041-06"])
+ajouter_objectifs("SRC-SCP-CROUP-differentiel", ["KE-041-02", "KE-041-03"])
+ajouter_objectifs("SRC-SCP-BRONCHIO-diagnostic", ["KE-041-03"])
+ajouter_objectifs("SRC-SCT-PRESCO-bronchiolite", ["KE-041-03"])
+ajouter_objectifs("SRC-SCT-PRESCO-corps-etranger", ["KE-041-02"])
+ajouter_objectifs("SRC-SCP-MEN-traitement", ["KE-043-05", "KE-043-07"])
+ajouter_objectifs("SRC-SCP-MEN-sans-delai", ["KE-043-07"])
+ajouter_objectifs("SRC-SCP-MEN-pronostic", ["KE-043-05"])
+
+FN = L4 + "fievre-nourrisson.txt"
+SN = L4 + "sepsis-neonatal.txt"
+CNN = L4 + "conge-nn.txt"
+HES = L4 + "hesitants.txt"
+CONF = L4 + "confidentialite-ado.txt"
+DEC = L4 + "decision.txt"
+SEX = L4 + "scp-sante-sexuelle.txt"
+SEP = L4 + "sepsis-ped.txt"
+NEUT = L4 + "neutropenie.txt"
+ATB = L4 + "antimicrobiens.txt"
+IU = L4 + "infection-urinaire.txt"
+NRP = L4 + "nrp.txt"
+NRPF = L4 + "nrp-faq.txt"
+RRK = L4 + "rourke-fr-brut.txt"
+
+def SCP(id, titre, titre_fr, comite, auteurs, reference, annee, type_, en, fr, statut_note, portee, extraits, verification=None):
+    return {"id": id, "titre": titre, "titre_fr": titre_fr,
+            "organisme": f"Société canadienne de pédiatrie ({comite})", "auteurs": auteurs,
+            "reference": reference, "annee": annee, "rang": 2, "type": type_,
+            "liens": {"en": "https://cps.ca/en/documents/position/" + en, "fr": "https://cps.ca/fr/documents/position/" + fr},
+            "statut": "actuel", "statut_note": statut_note, "portee": portee,
+            "langue": "anglais (version française publiée)", "verification": verification or VERIF_CPS, "extraits": extraits}
+
+def CFK(id, titre, chemin, mise_a_jour, annee, portee, extraits):
+    return {"id": id, "titre": titre, "organisme": "Société canadienne de pédiatrie, site Soins de nos enfants (Caring for Kids)",
+            "reference": f"Fiche pour les parents, dernière mise à jour : {mise_a_jour}", "annee": annee, "rang": 2,
+            "type": "Fiche d'information d'une société médicale canadienne pour les parents",
+            "liens": {"en": "https://caringforkids.cps.ca/handouts/" + chemin, "fr": "https://soinsdenosenfants.cps.ca/handouts/" + chemin},
+            "statut": "actuel", "statut_note": f"Dernière mise à jour indiquée sur la page : {mise_a_jour}.", "portee": portee,
+            "langue": "anglais (version française publiée sur soinsdenosenfants.cps.ca)", "verification": VERIF_CFK, "extraits": extraits}
+
+SOURCES += [
+  SCP("SRC-SCP-FIEVRE-NOURRISSON-2026", "Management of well-appearing febrile young infants aged ≤90 days",
+      "La prise en charge des nourrissons de 90 jours ou moins fiévreux mais dans un bon état général", "comité des soins aigus",
+      "Burstein B, Lirette MP, Beck C, Chauvin-Kimoff L, Chan K", "Document de principes publié le 27 octobre 2023, mis à jour le 27 mai 2026", 2026,
+      "Ligne directrice d'une société médicale canadienne",
+      "management-of-well-appearing-febrile-young-infants-aged-90-days", "la-prise-en-charge-des-nourrissons-de-90-jours-ou-moins-fievreux-mais-dans-un-bon-etat-general",
+      "Mis à jour le 27 mai 2026.", "Nourrissons de 90 jours ou moins, nés à terme, fiévreux mais en bon état général, au cabinet ou à l'urgence.",
+      [
+        E("SRC-SCP-FN-definition", "Résumé et température", ["Fever among infants aged ≤90 days is any rectal temperature ≥38.0°C, measured at home or in a clinical setting", "Axillary, oral, or tympanic measurements are inaccurate for core temperature in infants.", "two-thirds of infants with IBI present with a temperature <39.0°C", "Therefore, any rectal temperature ≥38.0 °C should prompt further investigation."], ["KE-043-01a"], FN),
+        E("SRC-SCP-FN-historique", "Température", "many infants who present with history of fever only do not necessarily have a lower risk of IBI than those who are febrile at presentation", ["KE-043-01a", "KE-070-02a"], FN),
+        E("SRC-SCP-FN-urine", "Recommandations, tous les nourrissons", ["All infants with fever should have a urinalysis and urine culture/sensitivity.", "The preferred collection method is by urinary catheter or suprapubic aspiration, rather than a urine bag."], ["KE-043-01b", "KE-033-01", "KE-033-07"], FN),
+        E("SRC-SCP-FN-0-28", "Nourrissons de 0 à 28 jours", ["Febrile infants this age are at highest risk for IBI. An estimated 3.0% (95% CI 2.3 to 3.9) will have bacteremia, and 1.0% (95% CI 0.4 to 2.1) will have bacterial meningitis", "All febrile infants this age should undergo diagnostic testing: CBC with differential, inflammatory markers (CRP or PCT), blood culture/sensitivity, urinalysis, and urine culture/sensitivity."], ["KE-043-01a", "KE-043-01b"], FN),
+        E("SRC-SCP-FN-29-60", "Nourrissons de 29 à 60 jours", ["An estimated 1.6% (95% CI 0.9 to 2.7) will have bacteremia and 0.4% (95% CI 0.2 to 1.0) will have bacterial meningitis", "All febrile infants this age should have diagnostic testing: CBC with differential, inflammatory markers (CRP or PCT), blood culture/sensitivity, urinalysis, and urine culture/sensitivity."], ["KE-043-01a", "KE-043-01b"], FN),
+        E("SRC-SCP-FN-61-90", "Nourrissons de 61 à 90 jours", "Diagnostic testing should include at least a urinalysis and urine culture.", ["KE-043-01b"], FN),
+        E("SRC-SCP-FN-mauvais-etat", "Nourrisson d'apparence malade", ["Ill-appearing infants should be assessed immediately using a structured assessment tool", "The priority for all ill-appearing infants involves supporting the airway, breathing, and circulation.", "Treatment with empiric antibiotics should not be delayed."], ["KE-043-07", "KE-043-01b"], FN),
+        E("SRC-SCP-FN-haut-risque", "Recommandations, traitement", ["High-risk infants should be treated empirically with antibiotics ( Table 3 ).", "An LP should not be delayed in the presence of neurological signs."], ["KE-043-01b", "KE-043-07"], FN),
+        E("SRC-SCP-FN-T3", "Tableau 3, antibiotiques empiriques", ["IV ampicillin 75 mg/kg/dose every 6 h AND IV gentamicin or tobramycin 4 mg/kg/dose every 24 h", "29 to 60 days IV ceftriaxone 100 mg/kg/dose every 24 h"], ["KE-043-03"], FN),
+        E("SRC-SCP-FN-suivi", "Recommandations, congé", "For infants discharged directly from an ED or outpatient clinic, clinicians should arrange follow-up with an HCP within 24 h to 48 h and provide parents with anticipatory guidance on signs of clinical concern and when to seek emergency care.", ["KE-043-01b"], FN),
+        E("SRC-SCP-FN-vaccin", "Fièvre après la vaccination", ["Those who have a fever within 24 h of receiving a vaccine are at low risk for SBI", "Risk increases, however, when fever persists beyond 24 h"], ["KE-043-01a"], FN),
+      ]),
+  SCP("SRC-SCP-SEPSIS-NN-2017", "Management of term infants at increased risk for early onset bacterial sepsis",
+      "La prise en charge des nouveau-nés à terme à risque accru de septicémie bactérienne précoce", "comité d'étude du fœtus et du nouveau-né",
+      "Jefferies AL", "Document de principes publié le 15 juin 2017", 2017,
+      "Ligne directrice d'une société médicale canadienne",
+      "management-infant-sepsis", "prise-en-charge-nourrisson-septicemie",
+      "Publié le 15 juin 2017 ; affiché sans retrait ni remplacement sur le site de la SCP le 18 décembre 2026.", "Nouveau-nés à terme (37 semaines ou plus) pendant les premières 24 heures de vie.",
+      [
+        E("SRC-SCP-SNN-signes", "Signes cliniques", ["Initial signs of sepsis may be subtle and include respiratory distress, temperature instability, tachycardia, seizures, hypotonia, lethargy, poor peripheral perfusion, hypotension and acidosis."], ["KE-070-02b", "KE-070-02c"], SN),
+        E("SRC-SCP-SNN-recommandation", "Recommandations", ["Infants with clinical signs of sepsis (respiratory distress, temperature instability, tachycardia, seizures, hypotonia, lethargy, poor peripheral perfusion, hypotension, acidosis) require prompt investigation, including CBC, blood culture and lumbar puncture, and initiation of empirical intravenous antibiotic therapy.", "Ampicillin and an aminoglycoside provide coverage for the most common pathogens associated with early onset sepsis (EOS)."], ["KE-070-02c", "KE-043-07", "KE-033-07"], SN),
+        E("SRC-SCP-SNN-globules", "Recommandations", "White blood cell (WBC) indices (total WBC count, absolute neutrophil count [ANC], ratio of immature to total neutrophils) or a single C-reactive protein should not be used routinely as screening or diagnostic tests for EOS, nor to routinely exclude EOS.", ["KE-070-02c"], SN),
+        E("SRC-SCP-SNN-conge", "Congé", ["Infants who are well when reassessed after 24 h and have met other discharge criteria can be discharged home, providing parents have been counselled about signs of sepsis and have ready access to health care.", "Parental understanding of when to seek medical care should be confirmed."], ["KE-070-07a"], SN),
+      ]),
+  SCP("SRC-SCP-CONGE-NN-2026", "Facilitating discharge from hospital of the healthy term infant",
+      "Faciliter le congé du nouveau-né à terme et en santé", "comité d'étude du fœtus et du nouveau-né",
+      "Lemyre B, Jefferies AL, O'Flaherty P", "Document de principes publié le 19 novembre 2018, réaffirmé le 24 novembre 2026", 2026,
+      "Ligne directrice d'une société médicale canadienne",
+      "facilitating-discharge-from-hospital-of-the-healthy-term-infant", "faciliter-le-conge-du-nouveau-ne-a-terme-et-en-sante",
+      "Réaffirmé le 24 novembre 2026.", "Nouveau-nés à terme et en santé, du séjour à l'hôpital à la première visite après le congé.",
+      [
+        E("SRC-SCP-CNN-examen", "Examen physique du nouveau-né", ["A complete physical examination of all newborns, performed during the first 24 h to 72 h of life before discharge, is standard practice in North America and elsewhere.", "Because some newborn problems may not be apparent early on, it is prudent to re-examine infants assessed during the first 6 h of age."], ["KE-070-01", "KE-070-06"], CNN),
+        E("SRC-SCP-CNN-annexe", "Annexe, examen physique du nouveau-né à terme", ["Red reflex present", "Ears", "Femoral pulses palpable", "Hips (Ortolani and Barlow manoeuvres)", "Sacral dimple"], ["KE-070-01", "KE-070-06"], CNN),
+        E("SRC-SCP-CNN-oxymetrie", "Recommandations 9 et 10", ["Pulse oximetry screening for critical congenital heart disease (CCHD) is now recommended for term infants before discharge.", "Hearing and newborn screens have been scheduled (if they were not conducted in-hospital)"], ["KE-070-06"], CNN),
+        E("SRC-SCP-CNN-premiere-visite", "Après le congé", ["The scope of the first postdischarge HCP review should always include assessment of weight loss, jaundice, hydration, general health, feeding, and any congenital malformation not seen at the initial examination in hospital.", "The HCP should assess and note parent–infant interaction, ask how the family is coping and inquire about any psychosocial or socio-economic stressors."], ["KE-070-06", "KE-089-05"], CNN),
+        E("SRC-SCP-CNN-enseignement", "Enseignement aux parents et recommandation 4", ["Recognition of early signs of illness, including jaundice and dehydration, and how to respond", "Appropriate education should be provided to families about warning signs after discharge and when to seek medical attention."], ["KE-070-07a"], CNN),
+        E("SRC-SCP-CNN-plan", "Recommandations 10 et 12", ["At time of discharge, infants must have an appropriate follow-up plan in place that includes: contact information for a primary health care provider; a scheduled follow-up visit 24 h to 72 h postdischarge", "Parents must receive a written record summarizing their infant's health information, any health issues encountered during the hospital stay, bilirubin and other laboratory results, and a follow-up plan for care."], ["KE-070-07b"], CNN),
+        E("SRC-SCP-CNN-conseils", "Après le congé", "Further anticipatory guidance regarding infant safety, feeding, provision of vitamin D", ["KE-089-04"], CNN),
+      ]),
+  SCP("SRC-SCP-HESITATION-2026", "Working with vaccine-hesitant parents: An update",
+      "Les parents qui hésitent à faire vacciner leurs enfants : une mise à jour", "comité des maladies infectieuses et d'immunisation",
+      "MacDonald N, Desai S, Gerstein B", "Document de pratique clinique publié le 14 septembre 2018, mis à jour le 19 novembre 2024, réaffirmé le 24 novembre 2026", 2026,
+      "Document de pratique clinique d'une société médicale canadienne",
+      "working-with-vaccine-hesitant-parents", "les-parents-qui-hesitent-a-faire-vacciner-leurs-enfants",
+      "Réaffirmé le 24 novembre 2026.", "Parents qui hésitent à faire vacciner leurs enfants ou qui refusent des vaccins.",
+      [
+        E("SRC-SCP-HES-renvoi", "Étape 1, ne pas renvoyer les familles", ["Withholding care from a child is unlikely to prompt parents to agree to immunization, cannot be considered to be in the child's best interests and may violate a health care professional's ethical responsibilities.", "Aim not to ever dismiss a parent or child from practice: Every office encounter is an opportunity to revisit and discuss vaccines"], ["KE-089-06"], HES),
+        E("SRC-SCP-HES-presomptive", "Étape 2, approche présomptive et entretien motivationnel", ["A presumptive approach (e.g., \"Sarah needs to be immunized today\"), is far more likely to result in vaccine acceptance than is a participatory approach", "parental concerns must be addressed in a non-judgemental, non-confrontational manner.", "Never assume what the vaccine concern(s) maybe and do not overestimate concerns"], ["KE-089-06", "KE-089-07"], HES),
+        E("SRC-SCP-HES-nouvelles-craintes", "Étape 2", ["Correct misconceptions, but be careful not to bring spurious vaccine allegations not raised by a parent into the conversation.", "Providing new reasons for concern, even when unfounded, can lead to the perception that a vaccine is dangerous and encourages hesitancy."], ["KE-089-06", "KE-089-07"], HES),
+        E("SRC-SCP-HES-cadrage", "Étape 3 et liste de vérification", "Be careful to frame data clearly and positively. For example, it is better to say \"99% safe\" rather than \"1% risk\" of side effects", ["KE-089-06"], HES),
+        E("SRC-SCP-HES-douleur", "Étape 4, la douleur", "The fear of immunization pain and distress felt by many parents is often overlooked by health care providers.", ["KE-089-06", "KE-033-07"], HES),
+        E("SRC-SCP-HES-tetanos", "Étape 5, immunité collective", ["These parents may not always know that herd protection for some diseases, such as tetanus does not exist.", "the tetanus-causing spore lives in dust and soil and can never be eliminated."], ["KE-089-06"], HES),
+        E("SRC-SCP-HES-autrui", "Étape 5, conséquences pour les autres", ["Always remind parents that a decision not to immunize can have consequences for others.", "Potentially serious consequences include infecting an infant sibling with pertussis, a pregnant friend with rubella or a grandparent with influenza or pneumococcal pneumonia."], ["KE-089-06"], HES),
+      ]),
+  SCP("SRC-SCP-CONFIDENTIALITE-ADO-2023", "Considerations for privacy and confidentiality in adolescent health care service delivery",
+      "Les considérations en matière de confidentialité et de protection de la vie privée lors de la prestation des services de santé aux adolescents", "comité de la santé de l'adolescent",
+      "Agostino H, Toulany A", "Document de principes publié le 3 mars 2023", 2023,
+      "Ligne directrice d'une société médicale canadienne",
+      "privacy-and-confidentiality-in-adolescent-health-care", "les-considerations-en-matiere-de-confidentialite-et-de-protection-de-la-vie-privee-lors-de-la-prestation-des-services-de-sante-aux-adolescents",
+      "Publié le 3 mars 2023.", "Adolescents, au cabinet, à l'urgence et à l'hôpital.",
+      [
+        E("SRC-SCP-CONF-seul", "Recommandations", ["Beginning in early adolescence, HCPs should spend at least part of each health visit alone with an adolescent patient to convey that this is routine and valued health care practice.", "HCPs are discouraged from asking in the presence of a parent or caregiver whether an adolescent would like time in private, because the adolescent may feel uncomfortable or reluctant to, agree."], ["KE-033-04", "KE-033-06"], CONF),
+        E("SRC-SCP-CONF-sujets", "Considérations familiales", "This private time provides opportunities for developing a trusting patient-provider relationship and invites discussion of sensitive health topics in an open and non-judgemental manner.", ["KE-033-02", "KE-033-04"], CONF),
+        E("SRC-SCP-CONF-limites", "Limites de la confidentialité", ["Both the adolescent and the parent, guardian, or caregiver should be made aware of these circumstances by the HCP involved.", "Specifically, when an HCP deems that an adolescent is at risk of seriously harming themselves or others, confidentiality must be breached"], ["KE-033-04"], CONF),
+        E("SRC-SCP-CONF-counseling", "Recommandations", "HCPs should routinely counsel the adolescents they see in practice—and their parents or caregivers—about the meaning and importance of confidentiality, and any limits that may apply.", ["KE-033-04"], CONF),
+        E("SRC-SCP-CONF-parents", "Considérations familiales", ["HCPs should consider communicating with parents early on around the developmental appropriateness—and the laws affecting—confidential health care for adolescents, and its demonstrable benefits.", "confidential time should be presented to parents and caregivers as a routine part of the health care visit."], ["KE-033-04"], CONF),
+        E("SRC-SCP-CONF-depistage", "Tableau 1, urgence", ["Protocols to ensure routine screening for risk behaviours in a private setting at time of triage", "Tools for promptly screening risky behaviours (i.e., ASQ-S, CRAFT, HEADS-ED )"], ["KE-033-03", "KE-033-01"], CONF),
+      ]),
+  SCP("SRC-SCP-SANTE-SEXUELLE-2026", "Comprehensive sexual health assessments for adolescents",
+      "L'évaluation complète de la santé sexuelle à l'adolescence", "comité de la santé de l'adolescent",
+      "Johnson N", "Document de pratique clinique publié le 7 décembre 2020, mis à jour le 15 décembre 2025, réaffirmé le 12 janvier 2026", 2026,
+      "Document de pratique clinique d'une société médicale canadienne",
+      "comprehensive-sexual-health-assessments-for-adolescents", "levaluation-complete-de-la-sante-sexuelle-a-ladolescence",
+      "Réaffirmé le 12 janvier 2026.", "Adolescents, évaluation de la santé sexuelle et reproductive.",
+      [
+        E("SRC-SCP-SEX-sans-invitation", "Introduction", ["Adolescents are unlikely to reveal SRH concerns without prompting and may not seek care unless confidentiality is assured", "asking questions about specific types of sexual behaviours, regardless of orientation, enables HCPs to offer anticipatory guidance and screening."], ["KE-033-02", "KE-033-03"], SEX),
+      ]),
+  SCP("SRC-SCP-DECISION-2026", "Medical decision-making in paediatrics: Infancy to adolescence",
+      "La prise de décision médicale en pédiatrie : de la naissance à l'adolescence", "comité de bioéthique",
+      "Coughlin KW", "Document de principes publié le 12 avril 2018, réaffirmé le 24 novembre 2026", 2026,
+      "Ligne directrice d'une société médicale canadienne",
+      "medical-decision-making-in-paediatrics-infancy-to-adolescence", "la-prise-de-decision-medicale-en-pediatrie-de-la-naissance-a-ladolescence",
+      "Réaffirmé le 24 novembre 2026.", "Enfants et adolescents, de la naissance à 18 ans ; annexe sur les lois provinciales, dont celles du Québec.",
+      [
+        E("SRC-SCP-DEC-participation", "Résumé", "The participation of children and adolescents in medical decision-making should always be sought, and their involvement should be proportionate with their capacity and circumstances.", ["KE-033-06"], DEC),
+        E("SRC-SCP-DEC-information", "Assentiment et dissentiment", ["Children should be provided with developmentally appropriate information and options, such that they know what to expect—and what is expected of them—and can participate, in a developmentally appropriate way, in their own care.", "For example, a young child should be offered the choice of where to receive an injection, rather than whether to receive the injection."], ["KE-033-05", "KE-033-06", "KE-033-07"], DEC),
+        E("SRC-SCP-DEC-quebec", "Annexe, Québec", ["Parental or 'tutor' consent is necessary for all minors under 14 years of age.", "A minor 14 years of age or over may consent to care that is or is not required by the minor's state of health."], ["KE-033-04"], DEC),
+      ]),
+  SCP("SRC-SCP-SEPSIS-PED-2026", "Diagnosis and management of sepsis in the paediatric patient",
+      "Le diagnostic et la prise en charge du sepsis chez le patient pédiatrique", "comité des soins aigus",
+      "Farrell CA", "Document de pratique clinique publié le 26 août 2020, réaffirmé le 12 janvier 2026", 2026,
+      "Document de pratique clinique d'une société médicale canadienne",
+      "diagnosis-and-management-of-sepsis-in-the-paediatric-patient", "le-diagnostic-et-la-prise-en-charge-du-sepsis-chez-le-patient-pediatrique",
+      "Réaffirmé le 12 janvier 2026.", "Enfants et adolescents atteints de sepsis ou de choc septique.",
+      [
+        E("SRC-SCP-SEP-une-heure", "Introduction", "This approach includes early recognition of sepsis and septic shock, rapid vascular access, provision of serial fluid boluses, and the initiation of antibiotic and vasoactive medications as indicated within one hour of initial patient assessment", ["KE-043-07", "KE-043-05"], SEP),
+        E("SRC-SCP-SEP-nourrisson", "Cas 1, reconnaître le sepsis", ["Tachycardia, tachypnea, and hyperthermia are classic features", "The absence of fever in an infant less than 60 days old does not eliminate the possibility of sepsis."], ["KE-043-05", "KE-070-02b"], SEP),
+        E("SRC-SCP-SEP-pneumonie", "Cas 2", "This patient's fever, tachycardia, tachypnea, and her abnormal chest radiograph consistent with pneumonia and possible empyema, together fulfill the definition of sepsis.", ["KE-033-01", "KE-043-05"], SEP),
+        E("SRC-SCP-SEP-cultures", "Cas 2, antibiotiques", ["Blood cultures should be obtained before administration of antibiotics, but awaiting results should not delay initiation of antimicrobial therapy, ideally within one hour of diagnosing severe sepsis", "Intramuscular or intraosseous injections can be used until IV access is obtained."], ["KE-043-07"], SEP),
+      ]),
+  SCP("SRC-SCP-NEUTROPENIE-2023", "Management of febrile neutropenia in immunocompetent children and youth",
+      "La prise en charge de la neutropénie fébrile chez les enfants et les adolescents immunocompétents", "comité des soins aigus",
+      "Lirette MP, Wright N, Trottier ED, Beck CE", "Document de pratique clinique publié le 29 juin 2023", 2023,
+      "Document de pratique clinique d'une société médicale canadienne",
+      "management-of-febrile-neutropenia-in-immunocompetent-children-and-youth", "la-prise-en-charge-de-la-neutropenie-febrile-chez-les-enfants-et-les-adolescents-immunocompetents",
+      "Publié le 29 juin 2023.", "Enfants et adolescents immunocompétents atteints de neutropénie fébrile (hors oncologie).",
+      [
+        E("SRC-SCP-NEUT-mauvais-etat", "Évaluation et prise en charge", ["Ill-appearing children with neutropenia are at higher risk for IBI.", "If ill-appearing, obtain blood culture and do not delay starting broad-spectrum empiric antibiotics."], ["KE-043-07"], NEUT),
+        E("SRC-SCP-NEUT-rectale", "Définition de la fièvre", "Rectal temperature-taking is not recommended for children with severe neutropenia.", ["KE-043-07"], NEUT),
+      ]),
+  SCP("SRC-SCP-ANTIMICROBIENS-2020", "Antimicrobial stewardship in daily practice: Managing an important resource",
+      "La gestion des antimicrobiens au quotidien : la gestion d'une ressource importante", "comité des maladies infectieuses et d'immunisation",
+      "Le Saux N", "Document de principes publié le 1er mai 2014, réaffirmé le 1er janvier 2020", 2020,
+      "Ligne directrice d'une société médicale canadienne",
+      "antimicrobial-stewardship", "gestion-des-antimicrobiens",
+      "Réaffirmé le 1er janvier 2020 ; affiché sans retrait ni remplacement sur le site de la SCP le 18 décembre 2026.", "Enfants, en cabinet et à l'hôpital.",
+      [
+        E("SRC-SCP-ATB-attente", "Tests au cabinet", ["Unless antimicrobials are required immediately, delaying antimicrobial therapy is reasonable in a stable, mildly ill child for whom a viral etiology is most probable", "In the vast majority of circumstances, it is more prudent for patients with suspected or proven viral illnesses to have access to timely follow-up rather than prescribing antibiotics initially."], ["KE-043-02"], ATB),
+        E("SRC-SCP-ATB-antibiogramme", "Antibiogrammes locaux", ["Laboratories should produce local, age-specific antibiograms to guide antibiotic choices for selected infections", "physicians should become familiar with the usual prevalence of resistance for common pathogens to guide empirical therapy."], ["KE-043-03"], ATB),
+        E("SRC-SCP-ATB-desescalade", "Spectre plus étroit", "it is incumbent on the physician to de-escalate therapy when the pathogen is found to be susceptible to a narrower-spectrum agent", ["KE-043-03"], ATB),
+      ]),
+  SCP("SRC-SCP-INFECTION-URINAIRE-2026", "Optimizing management of urinary tract infections in children: A need for improved stewardship",
+      "L'optimisation de la prise en charge des infections urinaires chez les enfants : la nécessité d'une meilleure gestion", "comité des maladies infectieuses et d'immunisation",
+      "Barton M, Viel-Thériault I, Purewal R", "Document de principes publié le 25 août 2026", 2026,
+      "Ligne directrice d'une société médicale canadienne",
+      "management-urinary-tract-infections", "prise-en-charge-des-infections-urinaires",
+      "Publié le 25 août 2026.", "Nourrissons et enfants atteints d'une infection urinaire.",
+      [
+        E("SRC-SCP-IU-empirique", "Antibiothérapie empirique", "Decision-making around empiric antibiotic therapy should take the following factors into consideration: likely pathogens (based on past culture results), local antibiotic resistance rates, disease severity", ["KE-043-03"], IU),
+        E("SRC-SCP-IU-moins-2-mois", "Hospitalisation", "Febrile infants <2 months old, who are at higher risk for IBI, require careful evaluation and admission while awaiting defervescence and pending cultures", ["KE-043-01b", "KE-033-01"], IU),
+      ]),
+  {
+    "id": "SRC-SCP-PRN-2026",
+    "titre": "Programme de réanimation néonatale (PRN), 9e édition : page du programme et foire aux questions",
+    "organisme": "Société canadienne de pédiatrie (comité directeur du PRN)",
+    "reference": "Page du programme mise à jour le 30 novembre 2026 ; foire aux questions mise à jour le 14 octobre 2026",
+    "annee": 2026, "rang": 2,
+    "type": "Programme national de formation d'une société médicale canadienne",
+    "liens": {"en": "https://cps.ca/en/nrp-prn", "faq": "https://cps.ca/en/nrp-prn/faqs", "faq_fr": "https://cps.ca/fr/nrp-prn/foire-aux-questions"},
+    "statut": "actuel",
+    "statut_note": "Pages consultées le 18 décembre 2026 ; la 9e édition doit être en place partout d'ici janvier 2027.",
+    "portee": "Formation à la réanimation néonatale au Canada. Les algorithmes complets du manuel ne sont pas en accès libre.",
+    "langue": "anglais (version française publiée)",
+    "verification": {"date": D7, "acces": "Pages du programme et de la foire aux questions sur le site de la SCP", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-SCP-PRN-normes", "Page du programme", ["NRP course content is evidence-based", "All NRP professionals and organizations should be fully transitioned to the NRP 9th Edition by January 2027."], ["KE-070-03", "KE-070-04"], NRP),
+      E("SRC-SCP-PRN-ventilation", "Foire aux questions, 9e édition", ["NRP 9th Edition has changed the recommended ventilation rate to 30 to 60 breaths per minute.", "the rate of ventilation when coordinated with chest compressions is 30 breaths per minute"], ["KE-070-03"], NRPF),
+      E("SRC-SCP-PRN-MRSOPA", "Foire aux questions, 9e édition", "MR SOPA is a useful tool to aid in remembering all ventilation corrective steps for practitioners.", ["KE-070-03"], NRPF),
+      E("SRC-SCP-PRN-validite", "Foire aux questions, statut de prestataire", ["NRP Provider status is valid for 2 years.", "You can renew your NRP/ACoRN Provider status by reading the textbook, successfully completing the online exam, and participating in a Provider course."], ["KE-070-04"], NRPF),
+    ],
+  },
+  {
+    "id": "SRC-CHOISIR-SCP-2016",
+    "titre": "Choosing Wisely Canada: Canadian Paediatric Society list",
+    "organisme": "Société canadienne de pédiatrie et Choisir avec soin",
+    "reference": "Liste de cinq recommandations établie en 2016",
+    "annee": 2016, "rang": 2,
+    "type": "Recommandations d'une société médicale canadienne (Choisir avec soin)",
+    "liens": {"en": "https://cps.ca/en/tools-outils/choosing-wisely-canada"},
+    "statut": "actuel",
+    "statut_note": "Liste affichée sur le site de la SCP le 18 décembre 2026.",
+    "portee": "Pédiatrie.",
+    "langue": "anglais",
+    "verification": {"date": D7, "acces": "Page de la SCP sur Choisir avec soin", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-CHOISIR-SCP-gorge", "Recommandation 4", "Don't routinely do a throat swab when children present with a sore throat if they have a cough, rhinitis, or hoarseness as they almost certainly have viral pharyngitis.", ["KE-043-02"], L4 + "choisir-scp.txt"),
+      E("SRC-CHOISIR-SCP-toux", "Recommandation 5", "Don't recommend the use of cough and cold remedies in children under six years of age.", ["KE-089-04"], L4 + "choisir-scp.txt"),
+    ],
+  },
+  {
+    "id": "SRC-CHOISIR-MF-2026",
+    "titre": "Family Medicine: Fourteen Tests and Treatments to Question",
+    "titre_fr": "Médecine familiale : quatorze examens et traitements à remettre en question",
+    "organisme": "Collège des médecins de famille du Canada et Choisir avec soin",
+    "reference": "Liste de recommandations, dernière mise à jour : février 2026",
+    "annee": 2026, "rang": 2,
+    "type": "Recommandations d'une société médicale canadienne (Choisir avec soin)",
+    "liens": {"en": "https://choosingwiselycanada.org/recommendation/family-medicine/", "fr": "https://choisiravecsoin.org/recommendation/medecine-familiale/"},
+    "statut": "actuel",
+    "statut_note": "Mise à jour de février 2026.",
+    "portee": "Médecine familiale.",
+    "langue": "anglais (version française publiée)",
+    "verification": {"date": D7, "acces": "Page des recommandations sur le site de Choisir avec soin", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-CHOISIR-MF-IVRS", "Recommandation sur les infections des voies respiratoires supérieures", "Don't use antibiotics for upper respiratory infections that are likely viral in origin, such as influenza-like illness, or self-limiting, such as sinus infections of less than seven days of duration.", ["KE-043-02"], L4 + "cw-medfam.txt"),
+    ],
+  },
+  {
+    "id": "SRC-TREKK-CROUP-2026",
+    "titre": "Bottom Line Recommendations: Croup",
+    "organisme": "TREKK (Translating Emergency Knowledge for Kids), réseau national canadien d'urgence pédiatrique",
+    "auteurs": "Johnson D, Turnbull J, Klassen T",
+    "reference": "Recommandations essentielles, dernière mise à jour : mars 2026",
+    "annee": 2026, "rang": 3,
+    "type": "Outil national d'aide à la décision en urgence pédiatrique",
+    "liens": {"en": "https://trekk.ca/resources/bottom-line-recommendations-croup/"},
+    "statut": "actuel",
+    "statut_note": "Mise à jour de mars 2026 (page web ; le PDF n'a pas pu être téléchargé).",
+    "portee": "Enfants atteints de croup, à l'urgence.",
+    "langue": "anglais (version française publiée)",
+    "verification": {"date": D7, "acces": "Page web de TREKK", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-TREKK-CROUP-autres-causes", "Introduction", ["The typical age of presentation is between 6 months and 5 years with a peak around 2 years.", "In children with severe symptoms, poor or transient response to croup treatment, OR presentation outside the typical age range, consider alternative causes of upper airway obstruction, including foreign body, bacterial tracheitis, epiglottitis, and retropharyngeal abscess."], ["KE-041-02"], L4 + "trekk-croup.txt"),
+      E("SRC-TREKK-CROUP-dexamethasone", "Recommandations", ["Give a single dose of PO dexamethasone to ALL children presenting to the ED with croup.", "Use nebulized epinephrine in SEVERE croup to provide transient improvement in upper airway obstruction."], ["KE-041-05", "KE-041-01b"], L4 + "trekk-croup.txt"),
+      E("SRC-TREKK-CROUP-confort", "Recommandations", "Minimize interaction and place the child in a position of comfort (e.g., caregiver's lap) in a quiet environment, as agitation can precipitate significant respiratory distress.", ["KE-041-01b"], L4 + "trekk-croup.txt"),
+      E("SRC-TREKK-CROUP-radiographie", "Recommandations", "X-rays are not routinely needed to diagnose croup but may be useful when considering other diagnoses.", ["KE-041-04"], L4 + "trekk-croup.txt"),
+      E("SRC-TREKK-CROUP-antibiotiques", "Recommandations", "Do not use antibiotics as croup symptoms are triggered by a viral infection.", ["KE-041-05", "KE-043-02"], L4 + "trekk-croup.txt"),
+    ],
+  },
+  CFK("SRC-CFK-CROUP-2019", "Croup (laryngo-tracheo-bronchitis)", "health-conditions-and-treatments/croup", "novembre 2019", 2019,
+      "Parents d'enfants atteints de croup.",
+      [
+        E("SRC-CFK-CROUP-evolution", "Symptômes et conseils", ["This is often worse at night.", "In most cases, croup sounds worse than it actually is and will clear up on its own within 5 to 7 days.", "Keep your child as calm and comfortable as possible and offer plenty of fluids."], ["KE-041-06"], L4 + "cfk-croup.txt"),
+        E("SRC-CFK-CROUP-quand-consulter", "Quand consulter", ["Talk to your doctor or go to the hospital if your child:", "Has a fever for more than 72 hours or is younger than 6 months and has a fever.", "Has rapid or difficult breathing, or bluish coloured lips.", "Is drooling a lot.", "Is lethargic (drowsy and listless)."], ["KE-041-06", "KE-041-02"], L4 + "cfk-croup.txt"),
+      ]),
+  CFK("SRC-CFK-SEVRAGE-2018", "Weaning from breastfeeding", "pregnancy-and-babies/weaning_breastfeeding", "juin 2018", 2018,
+      "Parents qui allaitent, de 6 mois au sevrage.",
+      [
+        E("SRC-CFK-SEV-duree", "Introduction", "The Canadian Paediatric Society recommends exclusive breastfeeding for the first 6 months of life, and continued breastfeeding as long as it is comfortable for you and your baby, even well into the toddler years.", ["KE-089-03"], L4 + "cfk-sevrage.txt"),
+        E("SRC-CFK-SEV-travail", "Sevrage partiel", ["This can work well if you are going back to work or school, but still want to breastfeed.", "Early morning, evening and night feedings can continue even if you are separated from your baby during the day."], ["KE-089-03"], L4 + "cfk-sevrage.txt"),
+        E("SRC-CFK-SEV-graduel", "Sevrage graduel", ["A sudden, abrupt wean should only be considered in extreme circumstances.", "Continue this way, substituting one feed at a time."], ["KE-089-03"], L4 + "cfk-sevrage.txt"),
+        E("SRC-CFK-SEV-caries", "Biberon, jus et tasse", ["Never prop a bottle. Bottle propping can put your baby at risk for choking and can cause early childhood caries.", "Too much juice can lead to dental caries , obesity or even poor weight gain and diarrhea.", "If you give your baby water, or alternate milks, offer it in a cup instead of a bottle ."], ["KE-089-08", "KE-070-05"], L4 + "cfk-sevrage.txt"),
+      ]),
+  CFK("SRC-CFK-ALLAITEMENT-2020", "Breastfeeding", "pregnancy-and-babies/breastfeeding", "août 2020", 2020,
+      "Parents de nouveau-nés et de nourrissons.",
+      [
+        E("SRC-CFK-ALL-preparation", "Si l'allaitement n'est pas possible", "If breastfeeding is not an option, use a store-bought iron-fortified infant formula for the first 12 months.", ["KE-070-05", "KE-089-08"], L4 + "cfk-allaitement.txt"),
+        E("SRC-CFK-ALL-expression", "Tirer son lait", "If you will be away from your baby during feeding time, you can express your breast milk.", ["KE-089-03"], L4 + "cfk-allaitement.txt"),
+        E("SRC-CFK-ALL-vitamine-D", "Vitamine D", "babies who are breastfed should receive a daily supplement, which is available as drops.", ["KE-089-04"], L4 + "cfk-allaitement.txt"),
+      ]),
+  CFK("SRC-CFK-CIRCONCISION-2021", "Circumcision: Information for parents", "pregnancy-and-babies/circumcision", "février 2021", 2021,
+      "Parents qui envisagent la circoncision d'un nouveau-né.",
+      [
+        E("SRC-CFK-CIRC-position", "Position de la SCP", ["The Canadian Paediatric Society does not recommend routine circumcision of every newborn boy.", "Ask for up-to-date information about the potential medical benefits and risks of circumcision."], ["KE-089-07"], L4 + "cfk-circoncision.txt"),
+        E("SRC-CFK-CIRC-benefices-risques", "Bienfaits et risques possibles", ["Less likely to get a urinary tract infection during childhood.", "Circumcision is a painful procedure.", "The risk of complications is lower in young babies than in older children."], ["KE-089-07"], L4 + "cfk-circoncision.txt"),
+      ]),
+  CFK("SRC-CFK-FER-2019", "Iron needs of babies and children", "healthy-living/iron_needs_of_babies_and_children", "janvier 2019", 2019,
+      "Parents de nourrissons et d'enfants.",
+      [
+        E("SRC-CFK-FER-6-mois", "Besoins en fer", "waiting too long after 6 months to introduce other foods increases your baby's risk of iron deficiency.", ["KE-089-08"], L4 + "cfk-fer.txt"),
+        E("SRC-CFK-FER-lait-vache", "Lait de vache", ["Wait until your baby is 9-12 months old before introducing whole cow's milk.", "Drinking too much cow's milk can lead to iron deficiency (limit to 500 mL after 12 months of age)."], ["KE-089-08"], L4 + "cfk-fer.txt"),
+        E("SRC-CFK-FER-supplement", "Suppléments", "Full-term babies who are breastfed or who get iron-fortified infant formula from birth do not need an iron supplement.", ["KE-089-08"], L4 + "cfk-fer.txt"),
+      ]),
+  {
+    "id": "SRC-ROURKE-2024",
+    "titre": "Relevé postnatal Rourke : 2024 (version nationale française)",
+    "organisme": "Relevé postnatal Rourke (Rourke Baby Record)",
+    "auteurs": "Rourke L, Leduc D, Rourke J",
+    "reference": "Version nationale, révisée le 18 mai 2024 ; guides et ressources",
+    "annee": 2024, "rang": 3,
+    "type": "Outil canadien de suivi du nourrisson et de l'enfant de 0 à 5 ans",
+    "liens": {"site": "https://www.rourkebabyrecord.ca", "pdf_fr": "https://www.rourkebabyrecord.ca/pdf/2024/fr/RBR%202024%20NAT%20FR-GUIDES%20%26%20RES-3vpp-BLACK-F%C3%A9v%202.pdf"},
+    "statut": "actuel",
+    "statut_note": "Révision du 18 mai 2024, version la plus récente sur le site le 18 décembre 2026.",
+    "portee": "Visites de suivi du nourrisson et de l'enfant de 0 à 5 ans au cabinet. Les éléments sont des points à aborder à chaque visite, pas des recommandations détaillées.",
+    "langue": "français",
+    "verification": {"date": D7, "acces": "PDF complet de la version nationale française", "methode": "Citations comparées automatiquement au texte du PDF (les numéros de renvoi collés au texte sont omis)"},
+    "extraits": [
+      E("SRC-ROURKE-croissance", "Croissance", ["Utiliser les courbes de croissance de l'OMS.", "Taille Poids Périmètre crânien"], ["KE-089-01"], RRK),
+      E("SRC-ROURKE-conseils", "Éducation et conseils", ["Reprendre la discussion des divers points selon la perception du risque ou du besoin.", "Sécurité dans les véhicules motorisés et siège d'auto", "Sommeil sécuritaire (position du sommeil, partage de la chambre et non-partage du lit, sécurité de la couchette)", "Eau chaude <49 oC et sécurité dans le bain", "Conseils sur la fièvre et les thermomètres", "Pas de médicaments en vente libre contre la toux et le rhume"], ["KE-089-04", "KE-033-02"], RRK),
+      E("SRC-ROURKE-famille", "Fonctionnement familial", ["Fatigue parentale/dépression", "Stress familial/s'informer de la difficulté à boucler le budget ou de l'insécurité alimentaire", "Interactions entre les parents et les enfants/programmes de compétences parentales", "Services de garde"], ["KE-089-05"], RRK),
+      E("SRC-ROURKE-examen", "Examen physique", ["Questions au sujet de l'ouïe et dépistage des troubles auditifs", "Hanches (Ortolani)", "Hanches (diminution de l'abduction)", "Yeux (reflet rétinien)"], ["KE-070-06", "KE-089-01"], RRK),
+      E("SRC-ROURKE-vaccins", "Examens, tests de dépistage et immunisation", "Inscrire au dossier les vaccins administrés, aborder la résistance envers la vaccination et les vaccins ratés", ["KE-089-06"], RRK),
+      E("SRC-ROURKE-nutrition", "Nutrition", ["Préparation commerciale pour nourrissons", "Aliments contenant du fer", "Pas de jus ou d'aliments et de boissons riches en sucre ou en sel", "Lait de vache 3,25 % – maximum de 500 à 600 mL", "Promotion de la tasse sans couvercle plutôt que du biberon", "Pas de biberon au lit"], ["KE-089-08", "KE-070-05"], RRK),
+      E("SRC-ROURKE-depistage", "Examens et tests de dépistage", ["Dépistage de l'anémie, de la carence en fer (en cas de risque)", "Évaluation des dents et des risques de carie"], ["KE-089-08"], RRK),
+    ],
+  },
+  {
+    "id": "SRC-PIQ-VACCINOLOGIE-2026",
+    "titre": "Protocole d'immunisation du Québec (PIQ), Vaccinologie pratique : contre-indications, immunodépression, allergie à l'un des composants",
+    "organisme": "Ministère de la Santé, de la Prévention et des Aînés du Québec",
+    "reference": "Sections mises à jour le 26 novembre 2026 (contre-indications, immunodépression) et le 30 juin 2026 (allergie)",
+    "annee": 2026, "rang": 4,
+    "type": "Protocole provincial",
+    "source_regionale": True,
+    "liens": {"contre_indications": "https://www.msss.gouv.qc.ca/professionnels/vaccination/piq-vaccinologie-pratique/contre-indications/",
+              "immunodepression": "https://www.msss.gouv.qc.ca/professionnels/vaccination/piq-vaccinologie-pratique/immunodepression/",
+              "allergie": "https://www.msss.gouv.qc.ca/professionnels/vaccination/piq-vaccinologie-pratique/allergie-a-l-un-des-composants/"},
+    "statut": "actuel",
+    "statut_note": "Retenu, avec l'accord du propriétaire (18 décembre 2026), parce que le Guide canadien d'immunisation (canada.ca) ne se lit pas depuis cette session. Seuls les principes communs servent aux questions ; aucune question ne porte sur les âges ni les doses du calendrier québécois.",
+    "portee": "Contre-indications des vaccins, vaccination des personnes immunodéprimées et des personnes allergiques. Source provinciale de rang 4.",
+    "langue": "français",
+    "verification": {"date": D7, "acces": "Pages complètes du PIQ sur le site du ministère", "methode": "Citations comparées automatiquement au texte téléchargé"},
+    "extraits": [
+      E("SRC-PIQ-anaphylaxie", "Contre-indications générales", ["Anaphylaxie (ou réaction allergique immédiate grave) suivant l'administration d'une dose antérieure du même vaccin ou d'un autre produit ayant un composant identique", "Diriger la personne vers une clinique spécialisée qui déterminera si le vaccin est à l'origine de sa réaction, afin qu'elle reçoive la vaccination la plus complète possible"], ["KE-089-02"], L4 + "piq-contre-indications.txt"),
+      E("SRC-PIQ-immunodepression", "Contre-indications générales, état d'immunodépression", ["Lorsque l'état d'immunodépression est permanent (ex. : déficience immunitaire congénitale), ne pas donner de vaccins vivants atténués", "Lorsque l'état d'immunodépression est acquis (ex. : cancer, prise d'agent immunodépresseur), vacciner avant l'immunodépression :"], ["KE-089-02"], L4 + "piq-contre-indications.txt"),
+      E("SRC-PIQ-rota", "Contre-indications spécifiques, rotavirus", ["Nourrissons ayant un diagnostic d'immunodéficience combinée grave", "Nourrissons ayant un antécédent d'invagination intestinale (intussusception) : ne pas donner le vaccin"], ["KE-089-02"], L4 + "piq-contre-indications.txt"),
+      E("SRC-PIQ-inactives", "Immunodépression, principes", ["Les vaccins vivants atténués (VVA) sont généralement contre-indiqués pour éviter des effets indésirables consécutifs à une réplication incontrôlée du virus vaccinal.", "Mettre à jour la vaccination des contacts familiaux de tout âge.", "Les vaccins inactivés doivent être administrés en dépit de la réponse immunitaire faible ou nulle."], ["KE-089-02"], L4 + "piq-immunodepression.txt"),
+      E("SRC-PIQ-oeufs", "Allergie aux œufs", ["Administrer le vaccin RRO aux personnes allergiques aux œufs, peu importe la gravité de l'allergie", "Administrer le vaccin Inf (injectable ou intranasal) aux personnes allergiques aux œufs, peu importe la gravité de l'allergie"], ["KE-089-02"], L4 + "piq-allergie.txt"),
+    ],
+  },
+  {
+    "id": "SRC-SQ-CN-CHALEUR-2026",
+    "titre": "Avis de santé publique : chaleur extrême (pour les professionnels de la santé)",
+    "organisme": "Direction de santé publique de Santé Québec Capitale-Nationale",
+    "reference": "Avis daté du 25 juin 2026",
+    "annee": 2026, "rang": 4,
+    "type": "Avis régional de santé publique",
+    "source_regionale": True,
+    "liens": {"pdf": "https://www.ciusss-capitalenationale.gouv.qc.ca/sites/d8/files/docs/SantePublique/SanteEnvironnement/AS-Chaleur-Professionnels.pdf"},
+    "statut": "actuel",
+    "statut_note": "Avis du 25 juin 2026. Retenu faute de ligne directrice canadienne lisible sur le coup de chaleur.",
+    "portee": "Effets de la chaleur extrême sur la santé, pour les professionnels. Source régionale de rang 4.",
+    "langue": "français",
+    "verification": {"date": D7, "acces": "PDF complet de l'avis", "methode": "Citations comparées automatiquement au texte du PDF"},
+    "extraits": [
+      E("SRC-SQCN-coup-de-chaleur", "Effets de la chaleur", ["Le coup de chaleur (qui est une urgence médicale et qui peut entraîner le décès)", "Température corporelle élevée (buccale habituellement > 40 oC)", "Transpiration abondante ou absente, peau rouge et très chaude", "Confusion et manque de coordination"], ["KE-043-06", "KE-043-07"], L4 + "chaleur-cn.txt"),
+      E("SRC-SQCN-risque", "Personnes à risque", ["ont démontré une surmortalité reliée au coup de chaleur, mais surtout aux complications chez les personnes diabétiques ou atteintes de problèmes de santé mentale et chez celles présentant une maladie cardiovasculaire, pulmonaire ou rénale.", "la déshydratation peut causer des intoxications à certains médicaments"], ["KE-043-06"], L4 + "chaleur-cn.txt"),
+    ],
+  },
+]
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
@@ -1581,10 +1971,13 @@ A_VERIFIER = [
   {"id": "SRC-CFP-SYNTHESES-CARDIO", "titre": "Synthèses du Médecin de famille canadien sur la cardiologie en soins primaires",
    "rang": 5, "objectifs_vises": ["KE-011-01", "KE-011-03", "KE-059-08"],
    "raison": "Le site cfp.ca refuse le téléchargement automatique (403) et PMC ne livre que les résumés de ces articles."},
+  {"id": "SRC-GCI-ASPC", "titre": "Guide canadien d'immunisation (Agence de la santé publique du Canada)",
+   "rang": 1, "objectifs_vises": ["KE-089-02"],
+   "raison": "Le site canada.ca refuse la connexion depuis cette session. Avec l'accord du propriétaire (18 décembre 2026), les questions sur la vaccination s'appuient sur les principes communs du Protocole d'immunisation du Québec (rang 4, signalé) et ne portent ni sur les âges ni sur les doses du calendrier."},
 ]
 
 banque = {
-  "note": "Sources canadiennes vérifiées pour le lot pilote, le lot 2 et le lot 3. Les citations sont recopiées mot pour mot dans la langue de la source ; chaque citation a été comparée automatiquement au texte téléchargé le jour de la vérification. Rang : hiérarchie documentaire du README.",
+  "note": "Sources canadiennes vérifiées pour le lot pilote et les lots 2 à 4. Les citations sont recopiées mot pour mot dans la langue de la source ; chaque citation a été comparée automatiquement au texte téléchargé le jour de la vérification. Rang : hiérarchie documentaire du README.",
   "date_verification": D3,
   "sources": SOURCES,
   "a_verifier": A_VERIFIER,
