@@ -5968,10 +5968,65 @@
           "id": "SRC-CCH-risque-global",
           "lieu": "Tableau 2, hypertension (Hypertension Canada)",
           "citation": [
-            "Consider informing patients of their global ASCVD risk to improve the effectiveness of risk factor modification."
+            "Consider informing patients of their global ASCVD risk to improve the effectiveness of risk factor modification.",
+            "Consider also using analogies that describe comparative risk such as “cardiovascular age,” “vascular age” or “heart age” to inform patients of their risk status."
           ],
           "objectifs": [
             "KE-011-02"
+          ]
+        },
+        {
+          "id": "SRC-CCH-evaluation-risque",
+          "lieu": "Tableau 3, dyslipidémie (SCC)",
+          "citation": [
+            "We recommend lipid or lipoprotein screening (in either fasting or nonfasting state) for men and women aged > 40 yr or at any age with 1 of the specific conditions listed.",
+            "We recommend that a CV risk assessment be completed every 5 years for men and women aged 40 to 75 yr using the modified FRS or CLEM to guide therapy to reduce major CV events. A risk assessment might also be completed whenever a patient’s expected risk status changes."
+          ],
+          "objectifs": [
+            "KE-011-02"
+          ]
+        },
+        {
+          "id": "SRC-CCH-statine-primaire",
+          "lieu": "Tableau 3, dyslipidémie (SCC)",
+          "citation": [
+            "We recommend management that includes statin therapy for individuals at intermediate risk (modified FRS 10%–19%) with LDL-C ≥ 3.5 mmol/L to decrease the risk of CVD events.",
+            "Ezetimibe can be added as first-line and bile acid sequestrants as alternative."
+          ],
+          "objectifs": [
+            "KE-011-02"
+          ]
+        },
+        {
+          "id": "SRC-CCH-seuils-LDL",
+          "lieu": "Texte, dyslipidémie",
+          "citation": [
+            "The management of dyslipidemia now emphasizes a foundation of health behaviour change, with the addition of statins to lower low-density lipoprotein-C (LDL-C) below the risk-appropriate thresholds.",
+            "For most patients in whom statins are indicated for primary prevention of ASCVD events, the threshold is an LDL-C level less than 2.0 mmol/L. For the use of statins in secondary prevention (i.e., patients with established ASCVD), the threshold is now an LDL-C level of 1.8 mmol/L."
+          ],
+          "objectifs": [
+            "KE-011-02",
+            "KE-011-05"
+          ]
+        },
+        {
+          "id": "SRC-CCH-facteurs-IM",
+          "lieu": "Texte, maladie athéroscléreuse",
+          "citation": [
+            "risk of MI triples with current smoking or diabetes, and the risk doubles with hypertension, obesity, depression or dyslipidemia."
+          ],
+          "objectifs": [
+            "KE-011-02"
+          ]
+        },
+        {
+          "id": "SRC-CCH-depression",
+          "lieu": "Texte, dépression et santé cardiovasculaire",
+          "citation": [
+            "Comorbidity screening for people with or at risk for ASCVD should include depression, as mood disorders may be present in about a quarter of older adults."
+          ],
+          "objectifs": [
+            "KE-011-05"
           ]
         },
         {
@@ -6640,7 +6695,11 @@
             "Chest discomfort",
             "Pressure, squeezing, fullness or pain, burning or heaviness",
             "Sweating",
-            "Nausea"
+            "Upper body discomfort",
+            "Neck, jaw, shoulder, arms, back",
+            "Nausea",
+            "Shortness of breath",
+            "Light-headedness"
           ],
           "objectifs": [
             "KE-011-01",
@@ -6711,6 +6770,33 @@
           ]
         },
         {
+          "id": "SRC-CS-angine-femmes",
+          "lieu": "Symptômes de l'angine chez la femme",
+          "citation": [
+            "Women may describe their angina symptoms differently than men. They are more likely to experience:",
+            "vague pain in the centre of the chest",
+            "pain in the neck or tightness in the throat",
+            "the feeling of a panic attack, anxiety",
+            "dizziness, fainting",
+            "sweating at night",
+            "fatigue"
+          ],
+          "objectifs": [
+            "KE-011-01"
+          ]
+        },
+        {
+          "id": "SRC-CS-angine-nouvelle",
+          "lieu": "Quand consulter",
+          "citation": [
+            "If you have chest pain that is new, worsening or constant, seek medical care immediately."
+          ],
+          "objectifs": [
+            "KE-011-04",
+            "KE-011-06"
+          ]
+        },
+        {
           "id": "SRC-CS-angine-suivi",
           "lieu": "Angine stable, que faire",
           "citation": [
@@ -6718,6 +6804,7 @@
             "Track what triggers it.",
             "Record how long it lasts.",
             "Note what helped ease the pain.",
+            "If medication is prescribed for you, take it exactly as directed.",
             "If you take nitro, always carry it with you."
           ],
           "objectifs": [
@@ -6774,6 +6861,16 @@
         "methode": "Citations comparées automatiquement au texte téléchargé"
       },
       "extraits": [
+        {
+          "id": "SRC-CHOISIR-CARDIO-imagerie-initiale",
+          "lieu": "Recommandation 1, imagerie sans symptômes cardiaques",
+          "citation": [
+            "Don’t perform stress cardiac imaging or advanced non-invasive imaging in the initial evaluation of patients without cardiac symptoms unless high-risk markers are present."
+          ],
+          "objectifs": [
+            "KE-011-02"
+          ]
+        },
         {
           "id": "SRC-CHOISIR-CARDIO-imagerie",
           "lieu": "Recommandation 2, imagerie de stress annuelle",

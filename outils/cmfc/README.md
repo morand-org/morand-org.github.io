@@ -78,11 +78,15 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 17 déc. 2026 : 80 cas et 286 questions, plus 225 questions éclair (asthme 24, démence 20, dépression 20, diabète 21, douleur
-thoracique 15, grossesse 20, hypertension 19, méningite 15, MPOC 22, personnes âgées 19, soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, démence 7 et 29, dépression 7 et 28,
-MPOC 5 et 20, personnes âgées 6 et 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ;
-60 sources, 364 extraits vérifiés. Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 13 %, urgence 16 %,
-domicile 18 % (plan 55, 15, 15, 15) ; phases anamnèse 20 %, diagnostic 30 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15). Le lot 2 (diabète, démence,
+État au 18 déc. 2026 : 98 cas et 360 questions, plus 295 questions éclair (asthme 24, cardiopathie ischémique 24, démence 20,
+dépression 20, diabète 21, douleur thoracique 15, fibrillation auriculaire 24, grossesse 20, hypertension 19, insuffisance
+cardiaque 22, méningite 15, MPOC 22, personnes âgées 19, soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions,
+asthme 7 et 26, cardiopathie ischémique 6 et 25, démence 7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24,
+insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7
+et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ; 66 sources, 433 extraits vérifiés.
+Répartition par rapport au plan directeur : milieux bureau 51 %, hôpital 13 %, urgence 17 %, domicile 18 % (plan 55, 15, 15,
+15) ; phases anamnèse 19 %, diagnostic 30 %, prise en charge 37 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair :
+anamnèse 16 %, diagnostic 31 %, prise en charge 38 %, prévention 15 %. Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -106,13 +110,21 @@ d'antibiothérapie régional du CISSS de Lanaudière (rang 4, `source_regionale`
 nationale (choix du propriétaire, 15 déc. 2026). Le guide réserve la dexaméthasone de l'adulte au pneumocoque
 soupçonné : les questions n'en dépendent pas. Grossesse : chapitres 2 à 6 des lignes
 directrices nationales de l'ASPC (PDF de publications.gc.ca), Diabète Canada (chapitre 36) et GÉCSSP (2022).
-Lot 3 (cardio-respiratoire, en cours ; les cas et les questions éclair visent plus d'anamnèse et de diagnostic, choix du
+Lot 3 (cardio-respiratoire ; les cas et les questions éclair visent plus d'anamnèse et de diagnostic, choix du
 propriétaire) : asthme d'après la SCT (2021 ; enfant d'âge préscolaire, 2015, avec la SCP ; spirométrie, 2013 ; Choisir avec
 soin, 2017) et la SCP (exacerbation aiguë, 2021, réaffirmée en novembre 2026 ; croup, 2026 ; bronchiolite, 2021). MPOC :
 SCT (pharmacothérapie, 2023 ; réadaptation pulmonaire, 2010 ; dyspnée, 2011 ; spirométrie, 2013), GÉCSSP (tabac, 2025 ;
 le Groupe d'étude a terminé son mandat le 31 mars 2026, ses lignes directrices restent publiées) et Choisir avec soin
 (soins palliatifs, 2024), avec la nuance québécoise des niveaux de soins (INESSS, 2016). Sans source : KE-064-08
-(comorbidités pendant une exacerbation).
+(comorbidités pendant une exacerbation). Cardiologie (insuffisance cardiaque, fibrillation auriculaire, cardiopathie
+ischémique) : les lignes directrices de la Société canadienne de cardiologie n'ont pas pu être lues (ccs.ca : chaîne de
+certificats incomplète ; Canadian Journal of Cardiology et cfp.ca : refus du téléchargement). Choix du propriétaire du
+17 déc. 2026 : sources nationales lisibles d'abord, soit C-CHANGE 2022 (JAMC, recommandations de la SCC et d'autres sociétés),
+Cœur + AVC (signes de crise cardiaque, angine) et Choisir avec soin (cardiologie, septembre 2025) ; à défaut, les lignes
+directrices de la Colombie-Britannique (fibrillation auriculaire 2023, adaptée de la SCC 2020 ; insuffisance cardiaque 2023,
+avec ses annexes pour les patients), source provinciale de rang 4 signalée dans la page (`source_regionale`). Sans source :
+KE-011-03 (ne pas éliminer le diagnostic sur des tests limités) et KE-059-08 (absence de réponse au traitement comme signe
+d'un pronostic qui s'assombrit). Présentations atypiques de la cardiopathie ischémique : seule celle de la femme a une source.
 
 ## Page `/cmfc/` (prototype caché)
 
