@@ -1,0 +1,835 @@
+{
+  "sujet": {
+    "rang": 55,
+    "titre": "Infections transmises sexuellement"
+  },
+  "note": "Sources : Groupe d'étude canadien sur les soins de santé préventifs (dépistage, 2021) ; guides de l'INESSS (chlamydia et gonorrhée, syndromes associés aux ITSS) et Guide québécois de dépistage des ITSS (MSSS), signalés comme sources provinciales. Le Guide canadien sur les ITS (canada.ca) n'a pas pu être lu.",
+  "cas": [
+    {
+      "id": "C-055-01",
+      "milieu": "bureau",
+      "vignette": "Mme Lavoie, 22 ans, consulte pour renouveler sa pilule contraceptive. Elle est en bonne santé et n'a pas de symptôme génital ni urinaire. Elle a un nouveau partenaire masculin depuis 2 mois et n'utilise pas le condom. Elle n'a jamais été dépistée pour les infections transmises sexuellement. Elle accepte d'en parler.",
+      "questions": [
+        {
+          "id": "Q-055-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-055-05b"
+          ],
+          "enonce": "Quels renseignements recherchez-vous pour évaluer son niveau de risque ? Choisissez-en DEUX.",
+          "choix": [
+            "Le sexe et le nombre de ses partenaires",
+            "Le moment de la dernière relation à risque",
+            "L'âge de ses premières règles",
+            "Ses antécédents familiaux de cancer",
+            "Son groupe sanguin et son facteur Rh",
+            "Le nombre de ses grossesses"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), l'évaluation du niveau de risque détermine les infections à rechercher, les analyses et la pertinence d'un dépistage périodique, et oriente le counseling. Elle porte sur les comportements sexuels (sexe et nombre des partenaires, pratiques), les habitudes de vie (alcool, drogues et voie de consommation) et le moment de la dernière activité à risque.",
+          "pourquoi_pas": {
+            "2": "L'âge des premières règles ne renseigne pas sur le risque d'ITSS.",
+            "3": "Les antécédents familiaux de cancer ne font pas partie de l'évaluation du risque d'ITSS.",
+            "4": "Le groupe sanguin n'a pas de lien avec le risque d'ITSS.",
+            "5": "Le nombre de grossesses ne détermine pas les infections à rechercher."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GQDI-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-002",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-055-03"
+          ],
+          "enonce": "Selon le Groupe d'étude canadien sur les soins de santé préventifs, quel dépistage lui offrez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "La chlamydia et la gonorrhée, chaque année",
+            "La chlamydia seulement, tous les 3 ans",
+            "Un dépistage seulement en cas de symptômes",
+            "La syphilis et le VIH, à chaque visite",
+            "Un dépistage au prochain changement de partenaire"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le Groupe d'étude canadien sur les soins de santé préventifs (2021) recommande un dépistage opportuniste annuel de la chlamydia et de la gonorrhée chez les personnes sexuellement actives de moins de 30 ans qui n'appartiennent pas à un groupe à haut risque connu, lors des visites en première ligne, sur un prélèvement fait par la personne ou par le clinicien.",
+          "pourquoi_pas": {
+            "1": "Le dépistage recommandé vise la chlamydia et la gonorrhée, chaque année.",
+            "2": "Le dépistage vise justement les personnes sans symptômes.",
+            "3": "Cette recommandation porte sur la chlamydia et la gonorrhée ; la syphilis et le VIH dépendent du risque.",
+            "4": "Le dépistage est annuel, à l'occasion des visites en première ligne."
+          },
+          "nuance_qc": "Le Groupe d'étude canadien recommande un dépistage annuel opportuniste de la chlamydia et de la gonorrhée avant 30 ans ; le guide québécois (MSSS) recommande un test au moins une fois par année aux personnes sexuellement actives de 25 ans et moins, et à d'autres groupes à risque.",
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-CT-recommandation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GQDI-groupes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-055-07"
+          ],
+          "enonce": "Elle accepte le dépistage. Elle a ses règles et a uriné il y a 20 minutes. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Faire le prélèvement aujourd'hui",
+            "Reporter le prélèvement après ses règles",
+            "Reporter à sa prochaine visite",
+            "Faire une culture plutôt qu'un TAAN",
+            "Faire une sérologie plutôt qu'un TAAN"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), l'analyse recommandée pour la chlamydia est un TAAN. On fait le prélèvement même pendant les menstruations, et le prélèvement urinaire peu importe le moment de la dernière miction, même si idéalement la personne n'a pas uriné depuis au moins une heure.",
+          "pourquoi_pas": {
+            "1": "Le prélèvement se fait même pendant les menstruations.",
+            "2": "Le prélèvement urinaire se fait peu importe la dernière miction ; reporter risque de manquer l'occasion.",
+            "3": "Le TAAN est l'analyse recommandée pour le dépistage de la chlamydia.",
+            "4": "La chlamydia et la gonorrhée se dépistent par TAAN, pas par sérologie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GQDI-prelevement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GQDI-chlamydia",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-004",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-055-01",
+            "KE-055-05a"
+          ],
+          "enonce": "Quelles informations lui donnez-vous avant le prélèvement ? Choisissez-en DEUX.",
+          "choix": [
+            "Le test est volontaire et confidentiel",
+            "Ses partenaires devront être avisés en cas d'infection",
+            "Le résultat sera transmis à son employeur",
+            "Un résultat négatif la protège pour un an",
+            "Le prélèvement exige un examen au spéculum",
+            "Le dépistage remplace l'usage du condom"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), l'information minimale avant un dépistage comprend le caractère volontaire et confidentiel du test et la possibilité de le refuser, les raisons du dépistage, ses avantages et inconvénients, et la nécessité d'aviser ses partenaires si une infection est détectée.",
+          "pourquoi_pas": {
+            "2": "Le test est confidentiel ; le résultat n'est pas transmis à un employeur.",
+            "3": "Un résultat négatif ne protège pas contre une infection future.",
+            "4": "Le prélèvement peut être urinaire ou fait par la personne elle-même.",
+            "5": "Le dépistage ne protège pas ; le counseling soutient au contraire des comportements sécuritaires."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GQDI-pretest",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GQDI-counseling",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-055-02",
+      "milieu": "bureau",
+      "vignette": "M. Ouellet, 27 ans, consulte pour un écoulement jaunâtre au bout du pénis et des brûlures en urinant depuis 3 jours. Il a eu une relation sexuelle sans condom avec une nouvelle partenaire il y a 10 jours. Il n'a pas de fièvre, pas de douleur testiculaire ni de lésion génitale. Il n'a pas d'allergie connue.",
+      "questions": [
+        {
+          "id": "Q-055-005",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-055-05b",
+            "KE-055-02b"
+          ],
+          "enonce": "Quels renseignements orientent le choix des sites à prélever ? Choisissez-en DEUX.",
+          "choix": [
+            "Ses pratiques sexuelles orales et anales",
+            "Le sexe de ses partenaires",
+            "La couleur de l'écoulement",
+            "Ses antécédents de varicelle",
+            "Sa consommation de café",
+            "Son vaccin contre la grippe"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), les analyses microbiologiques doivent être faites à tous les sites exposés. Le Guide québécois de dépistage des ITSS (MSSS) précise que l'évaluation du risque porte sur le sexe et le nombre des partenaires et sur les pratiques sexuelles.",
+          "pourquoi_pas": {
+            "2": "La couleur de l'écoulement n'indique pas les sites exposés.",
+            "3": "La varicelle n'a pas de lien avec les sites à prélever.",
+            "4": "La consommation de café n'oriente pas les prélèvements.",
+            "5": "La vaccination contre la grippe n'oriente pas les prélèvements."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-SY-approche",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GQDI-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-006",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-055-02b",
+            "KE-055-07"
+          ],
+          "enonce": "Quelles analyses demandez-vous pour l'écoulement urétral ? Choisissez-en DEUX.",
+          "choix": [
+            "Une culture pour N. gonorrhoeae",
+            "Un TAAN pour chlamydia et gonocoque",
+            "Une culture d'urine standard",
+            "Une cytologie urinaire",
+            "Une recherche d'herpès par TAAN",
+            "Une analyse du sperme"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), la culture pour N. gonorrhoeae demeure un test de choix en présence de signes ou de symptômes, en plus du prélèvement pour la recherche de C. trachomatis et de N. gonorrhoeae par TAAN, à tous les sites exposés.",
+          "pourquoi_pas": {
+            "2": "La culture d'urine standard cherche une infection urinaire, pas une urétrite transmise sexuellement.",
+            "3": "La cytologie urinaire n'a pas de rôle dans l'urétrite.",
+            "4": "Sans lésion génitale, la recherche d'herpès n'est pas indiquée.",
+            "5": "L'analyse du sperme n'a pas de rôle dans l'urétrite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-SY-approche",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-055-04"
+          ],
+          "enonce": "Quel traitement lui prescrivez-vous aujourd'hui ? Choisissez-en UNE.",
+          "choix": [
+            "Ceftriaxone IM et doxycycline pendant 7 jours",
+            "Un traitement après les résultats seulement",
+            "Azithromycine 1 g en dose unique, seule",
+            "Ciprofloxacine 500 mg en dose unique",
+            "Ceftriaxone IM seule, sans autre agent"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), l'urétrite est traitée selon l'approche syndromique, avant les résultats : ceftriaxone 500 mg IM en dose unique et doxycycline 100 mg PO BID pendant 7 jours. Lorsque la ceftriaxone est utilisée seule, on traite aussi la chlamydia, car la co-infection est fréquente.",
+          "pourquoi_pas": {
+            "1": "Chez une personne symptomatique à risque, on traite avant d'obtenir les résultats.",
+            "2": "L'azithromycine seule ne couvre pas adéquatement la gonorrhée.",
+            "3": "La ciprofloxacine n'est utilisée que si la souche est connue sensible.",
+            "4": "La ceftriaxone seule laisse une chlamydia non traitée ; la co-infection est fréquente."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-SY-traitement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-CT-gonorrhee",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-008",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-055-06"
+          ],
+          "enonce": "Le TAAN confirme une gonorrhée. Quelles démarches faites-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Déclarer le cas à la santé publique",
+            "Aviser les partenaires des 60 derniers jours",
+            "Traiter seulement les partenaires avec symptômes",
+            "Aviser seulement sa partenaire actuelle",
+            "Attendre le test de contrôle pour aviser",
+            "Remettre d'emblée une ordonnance aux partenaires"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (chlamydia et gonorrhée, 2026), les infections à chlamydia et à gonocoque confirmées doivent être déclarées à la direction de santé publique. On soutient la notification des partenaires des 60 jours précédant les symptômes ou le prélèvement ; ils reçoivent une évaluation et, sans symptômes, un traitement épidémiologique sans attendre les résultats. Le traitement accéléré des partenaires demeure une mesure d'exception.",
+          "pourquoi_pas": {
+            "2": "Les partenaires sans symptômes reçoivent aussi un traitement épidémiologique.",
+            "3": "On avise tous les partenaires des 60 jours précédant les symptômes ou le prélèvement.",
+            "4": "La notification se fait sans attendre le test de contrôle.",
+            "5": "Le traitement accéléré des partenaires, sans évaluation, demeure une mesure d'exception."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-CT-MADO",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-CT-partenaires",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-CT-personne",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-009",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-055-03",
+            "KE-055-07"
+          ],
+          "enonce": "Quels suivis lui recommandez-vous après le traitement ? Choisissez-en DEUX.",
+          "choix": [
+            "Un TAAN de contrôle 3 semaines après le traitement",
+            "Un dépistage de réinfection dans 3 à 6 mois",
+            "Une culture d'urine chaque mois pendant 6 mois",
+            "Une sérologie de la gonorrhée dans un an",
+            "Un TAAN de contrôle dès le lendemain du traitement",
+            "Une échographie des testicules à 2 semaines"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (chlamydia et gonorrhée, 2026), un test de contrôle est fait dans tous les cas de gonorrhée, par TAAN le plus tôt possible à partir de 3 semaines après la fin du traitement (une culture s'il est fait plus tôt). On recommande aussi un dépistage 3 à 6 mois après le traitement pour détecter une réinfection.",
+          "pourquoi_pas": {
+            "2": "La culture d'urine mensuelle n'a pas de rôle dans le suivi de la gonorrhée.",
+            "3": "La gonorrhée ne se suit pas par sérologie.",
+            "4": "Un TAAN fait dans les 3 semaines peut rester positif ; dans ce délai, on fait une culture.",
+            "5": "Sans douleur testiculaire, l'échographie n'est pas indiquée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-CT-controle",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-CT-reinfection",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-055-03",
+      "milieu": "bureau",
+      "vignette": "Mme Nadeau, 24 ans, consulte pour des brûlures en urinant depuis 5 jours. Elle n'a pas de fièvre ni de douleur lombaire. Elle a eu deux partenaires masculins au cours des 3 derniers mois et prend la pilule, sans condom. Son test de grossesse urinaire est négatif. La bandelette urinaire montre des leucocytes, sans nitrites.",
+      "questions": [
+        {
+          "id": "Q-055-010",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-055-02a"
+          ],
+          "enonce": "Quels éléments de l'histoire orienteraient vers une infection transmise sexuellement plutôt qu'une cystite ? Choisissez-en DEUX.",
+          "choix": [
+            "Des pertes vaginales inhabituelles",
+            "Des saignements après les relations",
+            "Des mictions impérieuses",
+            "Une hématurie macroscopique",
+            "Un ténesme vésical",
+            "Des mictions plus fréquentes"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), la cervicite et l'urétrite se manifestent par des pertes vaginales inhabituelles, des saignements intermenstruels ou postcoïtaux, un exsudat endocervical mucopurulent, des brûlures mictionnelles ou un inconfort urétral. La pollakiurie, l'hématurie, le ténesme et la miction impérieuse sont rarement associés à une urétrite.",
+          "pourquoi_pas": {
+            "2": "La miction impérieuse est rarement associée à une urétrite ; elle oriente plutôt vers une cystite.",
+            "3": "L'hématurie est rarement associée à une urétrite.",
+            "4": "Le ténesme vésical est rarement associé à une urétrite.",
+            "5": "La pollakiurie est rarement associée à une urétrite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-SY-manifestations",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-differentiel",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-011",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-055-02a"
+          ],
+          "enonce": "Elle rapporte des pertes inhabituelles. À l'examen au spéculum, un exsudat mucopurulent s'écoule du col. Quel diagnostic est le plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Une cervicite à chlamydia ou à gonocoque",
+            "Une cystite aiguë non compliquée",
+            "Une pyélonéphrite débutante",
+            "Une lithiase urinaire",
+            "Une cystite interstitielle"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), un exsudat endocervical mucopurulent, des pertes inhabituelles et des brûlures mictionnelles évoquent une cervicite. L'INESSS (infection urinaire, 2024) rappelle d'inclure les ITS, comme la cervicite ou l'urétrite à C. trachomatis ou à N. gonorrhoeae, dans le diagnostic différentiel d'une dysurie.",
+          "pourquoi_pas": {
+            "1": "Un exsudat mucopurulent du col n'est pas expliqué par une cystite ; l'absence de nitrites n'appuie pas non plus ce diagnostic.",
+            "2": "Elle n'a ni fièvre ni douleur lombaire.",
+            "3": "Rien n'évoque une colique néphrétique.",
+            "4": "La cystite interstitielle n'explique pas un exsudat cervical."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-SY-manifestations",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-differentiel",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-055-04"
+          ],
+          "enonce": "Quelle conduite lui proposez-vous aujourd'hui, après les prélèvements ? Choisissez-en UNE.",
+          "choix": [
+            "Ceftriaxone IM et doxycycline, sans attendre",
+            "Nitrofurantoïne pendant 5 jours",
+            "Traiter seulement si le TAAN est positif",
+            "Métronidazole pendant 7 jours",
+            "Fosfomycine en dose unique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), la cervicite est traitée selon l'approche syndromique, avant les résultats : ceftriaxone 500 mg IM en dose unique et doxycycline 100 mg PO BID pendant 7 jours. Son test de grossesse est négatif ; la doxycycline est contre-indiquée pendant la grossesse.",
+          "pourquoi_pas": {
+            "1": "La nitrofurantoïne traite la cystite, pas la cervicite.",
+            "2": "Chez une personne symptomatique à risque, on traite avant d'obtenir les résultats.",
+            "3": "Le métronidazole ne couvre ni la chlamydia ni la gonorrhée.",
+            "4": "La fosfomycine traite la cystite, pas la cervicite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-SY-traitement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-SY-approche",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-INESSS-CT-chlamydia",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-055-08"
+          ],
+          "enonce": "Les TAAN pour la chlamydia et le gonocoque sont négatifs, mais les symptômes persistent. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Rechercher M. genitalium et T. vaginalis",
+            "Conclure à une cystite et la traiter",
+            "Rassurer la patiente, sans autre test",
+            "Répéter le même TAAN dans un an",
+            "L'orienter d'emblée en urologie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), si les analyses sont négatives pour C. trachomatis et N. gonorrhoeae et que les symptômes persistent, on recherche d'autres agents, comme Mycoplasma genitalium et Trichomonas vaginalis, et on envisage d'autres causes ; la cause peut demeurer inconnue.",
+          "pourquoi_pas": {
+            "1": "Un exsudat cervical ne s'explique pas par une cystite ; un test négatif n'exclut pas une ITS.",
+            "2": "Un tableau évocateur avec des tests négatifs justifie de chercher d'autres agents.",
+            "3": "Les symptômes persistent maintenant ; attendre un an n'est pas indiqué.",
+            "4": "On cherche d'abord d'autres agents transmis sexuellement et d'autres causes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-SY-persistance",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-014",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-055-08",
+            "KE-055-02a"
+          ],
+          "enonce": "Quels signes, s'ils apparaissaient, feraient suspecter une atteinte inflammatoire pelvienne ? Choisissez-en DEUX.",
+          "choix": [
+            "Une dyspareunie profonde",
+            "Une douleur à la mobilisation du col",
+            "Des pertes blanches grumeleuses",
+            "Une démangeaison vulvaire",
+            "Une odeur vaginale de poisson",
+            "Des lésions vésiculaires vulvaires"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), l'atteinte inflammatoire pelvienne se manifeste par une dyspareunie profonde, de la fièvre (son absence n'exclut pas le diagnostic) et une sensibilité abdominale basse, annexielle ou à la mobilisation du col. L'absence de C. trachomatis ou de N. gonorrhoeae dans les prélèvements n'exclut pas le diagnostic.",
+          "pourquoi_pas": {
+            "2": "Des pertes blanches grumeleuses évoquent une candidose vulvovaginale.",
+            "3": "La démangeaison vulvaire évoque plutôt une candidose.",
+            "4": "Une odeur de poisson évoque une vaginose bactérienne.",
+            "5": "Des lésions vésiculaires évoquent l'herpès génital."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-SY-AIP",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-055-04",
+      "milieu": "bureau",
+      "vignette": "Samuel, 19 ans, consulte au sans rendez-vous. Il demande « tous les tests » pour les infections transmises sexuellement. Il n'a pas de symptôme. Il est en bonne santé et ne prend aucun médicament.",
+      "questions": [
+        {
+          "id": "Q-055-015",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-055-05a",
+            "KE-055-05b"
+          ],
+          "enonce": "Que précisez-vous d'abord ? Choisissez-en UNE.",
+          "choix": [
+            "La raison de sa demande et ses expositions",
+            "Ses antécédents familiaux de cancer",
+            "Son statut vaccinal contre la grippe",
+            "Ses habitudes alimentaires et sportives",
+            "Son dernier bilan lipidique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), les raisons du dépistage et l'évaluation du niveau de risque (partenaires, pratiques, consommation, moment de la dernière activité à risque) déterminent les infections à rechercher, les analyses à faire et le counseling à offrir.",
+          "pourquoi_pas": {
+            "1": "Les antécédents familiaux de cancer ne guident pas le dépistage des ITSS.",
+            "2": "La vaccination contre la grippe ne guide pas le dépistage des ITSS.",
+            "3": "Les habitudes alimentaires ne guident pas le dépistage des ITSS.",
+            "4": "Le bilan lipidique n'a pas de lien avec sa demande."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GQDI-risque",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GQDI-pretest",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-016",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-055-08"
+          ],
+          "enonce": "Il a eu une relation sans condom il y a 5 jours avec une partenaire occasionnelle. Que lui dites-vous des prélèvements faits aujourd'hui ? Choisissez-en UNE.",
+          "choix": [
+            "Une infection très récente peut passer inaperçue",
+            "Ils excluent une infection liée à cette relation",
+            "Ils sont inutiles avant 6 mois",
+            "Ils détectent déjà ces infections",
+            "Ils remplacent un test à 3 mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), on peut faire les prélèvements immédiatement, en sachant que les infections liées aux dernières expositions peuvent ne pas être détectées pendant la période fenêtre ; si les résultats sont négatifs, on refait les prélèvements à la fin de cette période. Un prélèvement trop précoce est une cause de faux négatif.",
+          "pourquoi_pas": {
+            "1": "Pendant la période fenêtre, une infection récente peut ne pas être détectée.",
+            "2": "Les prélèvements peuvent être faits immédiatement ; ils dépistent les expositions plus anciennes.",
+            "3": "Un prélèvement fait trop tôt après l'exposition peut être faussement négatif.",
+            "4": "Un résultat négatif pendant la période fenêtre doit être contrôlé à la fin de celle-ci."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GQDI-fenetre",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GQDI-faux-negatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-017",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-055-08",
+            "KE-055-07"
+          ],
+          "enonce": "Les résultats d'aujourd'hui sont négatifs. Quand refaites-vous le TAAN pour la chlamydia ? Choisissez-en UNE.",
+          "choix": [
+            "Dès 14 jours après l'exposition",
+            "Six mois après l'exposition",
+            "Seulement s'il a des symptômes",
+            "Un an après l'exposition",
+            "Trois mois après l'exposition"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), la période fenêtre de l'infection à chlamydia se termine 14 jours après l'exposition ; un résultat négatif obtenu plus tôt est contrôlé par un nouveau prélèvement à la fin de cette période.",
+          "pourquoi_pas": {
+            "1": "La période fenêtre de la chlamydia se termine 14 jours après l'exposition ; attendre 6 mois retarde le diagnostic.",
+            "2": "L'infection est souvent sans symptôme ; on refait le test à la fin de la période fenêtre.",
+            "3": "Un an retarde inutilement le diagnostic.",
+            "4": "La période fenêtre de la chlamydia se termine bien avant 3 mois."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GQDI-chlamydia",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GQDI-fenetre",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-055-018",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-055-05c",
+            "KE-055-01"
+          ],
+          "enonce": "Quels buts visez-vous dans le counseling préventif ? Choisissez-en DEUX.",
+          "choix": [
+            "Favoriser des comportements sexuels sécuritaires",
+            "Soutenir ses décisions sur la vaccination et le dépistage",
+            "Lui prescrire un antibiotique en prévention",
+            "Lui recommander l'abstinence définitive",
+            "Remplacer les prochains dépistages par le condom",
+            "Éviter de parler de ses partenaires"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), le counseling préventif, adapté aux risques décelés, vise à favoriser l'adoption et le maintien de comportements sécuritaires, à soutenir la prise de décision sur l'immunisation et le dépistage, et à favoriser la participation à la notification des partenaires.",
+          "pourquoi_pas": {
+            "2": "Un antibiotique préventif ne fait pas partie du counseling préventif.",
+            "3": "Le counseling soutient des comportements sécuritaires, adaptés à la personne.",
+            "4": "Le dépistage reste indiqué selon le risque, même avec le condom.",
+            "5": "Le counseling favorise au contraire la notification des partenaires."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GQDI-counseling",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
