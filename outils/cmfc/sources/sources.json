@@ -4256,7 +4256,8 @@
             "These recommendations apply to patients who use BZRAs to treat insomnia on its own (primary insomnia) or comorbid insomnia where potential underlying comorbidities are effectively managed. This guideline does not apply to those with other sleep disorders or untreated anxiety, depression, or other physical or mental health conditions that might be causing or aggravating insomnia."
           ],
           "objectifs": [
-            "KE-077-01"
+            "KE-077-01",
+            "KE-073-05"
           ]
         },
         {
@@ -4290,7 +4291,8 @@
             "Switching to long-acting BZRAs (eg, diazepam) has not been shown to reduce incidence of withdrawal symptoms or improve cessation rates more than tapering shorter-acting BZRAs does."
           ],
           "objectifs": [
-            "KE-077-01"
+            "KE-077-01",
+            "KE-073-05"
           ]
         },
         {
@@ -12260,6 +12262,8 @@
           "lieu": "Recommandation 3.3",
           "citation": [
             "3.3 We suggest BMD testing in postmenopausal females and males who:",
+            "a. are aged 50-64 with a previous osteoporosis-",
+            "related fracture* or ≥2 clinical risk factors",
             "b. are aged ≥65 yr with 1 clinical risk factor",
             "c. are aged ≥ 70 yr"
           ],
@@ -12272,9 +12276,13 @@
           "id": "SRC-OC-facteurs",
           "lieu": "Facteurs de risque cliniques",
           "citation": [
+            "Previous fracture, after age 40",
+            "(low trauma; fractures of hands, feet and craniofacial bones are not considered osteoporotic fractures)",
             "Parent fractured hip",
+            "Glucocorticoids (> 3months in the last year; prednisone dose ≥5 mg daily)",
             "Current smoking",
             "Alcohol ≥3 drinks/day",
+            "Body Mass Index, <20 kg/m2",
             "Falls (≥2 in the last year)"
           ],
           "objectifs": [
@@ -12283,10 +12291,49 @@
           ]
         },
         {
+          "id": "SRC-OC-evaluation",
+          "lieu": "Énoncé de bonne pratique 3.1",
+          "citation": [
+            "A clinical assessment for osteoporosis and fracture includes identifying risk factors and assessing for signs of undiagnosed vertebral fracture(s)."
+          ],
+          "objectifs": [
+            "KE-073-01"
+          ]
+        },
+        {
+          "id": "SRC-OC-signes-vertebraux",
+          "lieu": "Signes de fracture vertébrale",
+          "citation": [
+            "Signs of possible vertebral fracture",
+            "Prospective height loss",
+            ">2 cm",
+            "or historical >6 cm",
+            "Rib-to-pelvis distance",
+            "≤2 finger-breadths in",
+            "Occiput-to-wall distance >5"
+          ],
+          "objectifs": [
+            "KE-073-01"
+          ]
+        },
+        {
+          "id": "SRC-OC-fracture-recente",
+          "lieu": "Recommandation 3.5",
+          "citation": [
+            "The risk of subsequent fracture is greatest shortly after a fracture"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
           "id": "SRC-OC-vertebres",
           "lieu": "Recommandation 3.4",
           "citation": [
-            "3.4 We suggest vertebral imaging with lateral spine radiograph or VFA in PM females and males without known vertebral fractures who:"
+            "3.4 We suggest vertebral imaging with lateral spine radiograph or VFA in PM females and males without known vertebral fractures who:",
+            "Are aged ≥65 with T-score ≤ -2.5 (FN, TH, LS)",
+            "Have 10-year MOF risk between 15-19.9%",
+            "Lateral spine imaging can also be considered when there are clinical signs of undiagnosed vertebral fracture."
           ],
           "objectifs": [
             "KE-073-02"
@@ -12407,6 +12454,48 @@
           "objectifs": [
             "KE-073-07",
             "KE-073-05"
+          ]
+        },
+        {
+          "id": "SRC-OC-effets-rares",
+          "lieu": "Énoncé de bonne pratique",
+          "citation": [
+            "Good practice includes counselling on and monitoring for symptoms of AFF and ONJ with bisphosphonates or denosumab therapy",
+            "Unexplained thigh or groin pain should be evaluated.",
+            "Poor dental health, invasive dental surgery and glucocorticoid use are risk factors for ONJ; oral cavity lesions should be evaluated by a dentist"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-observance",
+          "lieu": "Remarque",
+          "citation": [
+            "Adherence to osteoporosis medications is known to be low"
+          ],
+          "objectifs": [
+            "KE-073-07"
+          ]
+        },
+        {
+          "id": "SRC-OC-supplements",
+          "lieu": "Nutrition",
+          "citation": [
+            "For people consuming a balanced diet and not receiving pharmacotherapy for osteoporosis, supplementation with calcium, vitamin D and protein is likely to have little to no beneficial or detrimental effect on fractures."
+          ],
+          "objectifs": [
+            "KE-073-03"
+          ]
+        },
+        {
+          "id": "SRC-OC-traitement-individualise",
+          "lieu": "Recommandation 2.4",
+          "citation": [
+            "2.4 For people initiating pharmacotherapy, it is good practice to individualize calcium and vitamin D."
+          ],
+          "objectifs": [
+            "KE-073-07"
           ]
         },
         {
