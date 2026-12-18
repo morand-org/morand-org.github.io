@@ -1,0 +1,758 @@
+{
+  "sujet": {
+    "rang": 56,
+    "titre": "Infection urinaire"
+  },
+  "note": "Sources : guide de l'INESSS sur l'infection urinaire (2024), signalé comme source provinciale ; Société canadienne de pédiatrie (2026) ; Choisir avec soin (AMMI Canada).",
+  "questions": [
+    {
+      "id": "E-056-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-056-03"
+      ],
+      "enonce": "Quel facteur rend une infection urinaire compliquée, selon l'INESSS ?",
+      "choix": [
+        "Le sexe masculin",
+        "Le jeune âge adulte",
+        "La contraception orale",
+        "Une première cystite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, l'infection urinaire est compliquée en présence d'au moins un facteur de risque : diabète mal contrôlé, sexe masculin, immunosuppression, sonde à demeure, obstruction urinaire ou maladie rénale chronique.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-complique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-056-03"
+      ],
+      "enonce": "Combien d'épisodes par année définissent une infection urinaire récidivante ?",
+      "choix": [
+        "Plus de 3",
+        "Plus de 1",
+        "Plus de 6",
+        "Plus de 10"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, l'infection urinaire récidivante survient plus de 2 fois en 6 mois ou plus de 3 fois par année.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-recidivante",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-056-03"
+      ],
+      "enonce": "Quel délai après le traitement évoque une infection urinaire persistante plutôt qu'une nouvelle infection ?",
+      "choix": [
+        "De 2 à 4 semaines",
+        "De 8 à 12 semaines",
+        "De 6 à 12 mois",
+        "Plus de 1 an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, une infection qui survient de 2 à 4 semaines après le traitement initial peut être une infection persistante (rechute précoce), due à une résistance, à un traitement inadéquat ou à une anomalie de l'appareil urinaire.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-recidivante",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-056-05"
+      ],
+      "enonce": "Quelle manifestation atypique d'infection urinaire peut survenir chez la personne âgée ?",
+      "choix": [
+        "Une incontinence urinaire",
+        "Une diarrhée aqueuse",
+        "Une toux sèche",
+        "Une éruption cutanée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la personne âgée peut présenter des manifestations non spécifiques (détérioration de l'état général, confusion nouvelle ou aggravée) ou atypiques (incontinence ou rétention urinaire) ; on recherche alors des symptômes urinaires et on envisage une autre cause.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-personne-agee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-056-05"
+      ],
+      "enonce": "Chez l'enfant qui ne parle pas encore, quel peut être le seul signe d'une infection urinaire ?",
+      "choix": [
+        "Une fièvre sans foyer",
+        "Une toux persistante",
+        "Une éruption cutanée",
+        "Une otalgie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, chez l'enfant qui ne parle pas encore, l'infection urinaire peut se limiter à une fièvre sans foyer, parfois avec irritabilité, vomissements ou un tableau évoquant un sepsis.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-IU-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-056-06"
+      ],
+      "enonce": "Quelle affection peut imiter une infection urinaire chez la petite fille ?",
+      "choix": [
+        "Une vulvovaginite",
+        "Une otite moyenne",
+        "Une pharyngite",
+        "Une bronchiolite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, la balanite, les calculs rénaux, la vulvovaginite et l'irritation des lèvres (p. ex. par un bain moussant) peuvent imiter les symptômes d'une infection urinaire.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-IU-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-056-05"
+      ],
+      "enonce": "Quel résultat de la bandelette urinaire diminue grandement la probabilité d'une cystite ?",
+      "choix": [
+        "Ni leucocytes ni nitrites",
+        "Des nitrites seulement",
+        "Des leucocytes seulement",
+        "Du sang et des protéines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, l'absence de leucocytes et de nitrites à la bandelette diminue grandement la probabilité d'une cystite ; la bandelette seule ne devrait pas servir à exclure une infection compliquée.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-bandelette",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-056-01"
+      ],
+      "enonce": "Dans quelle présentation la culture d'urine est-elle recommandée, selon l'INESSS ?",
+      "choix": [
+        "Une pyélonéphrite suspectée",
+        "Une cystite typique de la femme",
+        "Une bactériurie de routine",
+        "Un contrôle après traitement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la culture d'urine est recommandée pour toute personne qui présente des signes de pyélonéphrite ou de cystite compliquée ; elle est facultative dans la cystite non compliquée typique.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-culture-compliquee",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-IU-culture-facultative",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-04"
+      ],
+      "enonce": "Quel antibiotique en dose unique traite la cystite non compliquée de la femme ?",
+      "choix": [
+        "La fosfomycine",
+        "L'azithromycine",
+        "La ceftriaxone",
+        "La ciprofloxacine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la fosfomycine 3 g PO en dose unique et la nitrofurantoïne 100 mg PO BID font partie du traitement de la cystite aiguë chez la femme.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-cystite-femme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-04"
+      ],
+      "enonce": "Quelle durée de triméthoprime-sulfaméthoxazole l'INESSS recommande-t-il pour la cystite de l'homme ?",
+      "choix": [
+        "7 jours",
+        "3 jours",
+        "1 jour",
+        "21 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la cystite aiguë de l'homme se traite par triméthoprime-sulfaméthoxazole 160/800 mg PO BID pendant 7 jours (7 à 10 jours).",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-cystite-homme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-04"
+      ],
+      "enonce": "Quelle durée de traitement de la pyélonéphrite l'INESSS recommande-t-il chez la femme ?",
+      "choix": [
+        "7 jours",
+        "3 jours",
+        "21 jours",
+        "30 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la pyélonéphrite se traite pendant 7 jours chez la femme et 10 jours chez l'homme, avec une réévaluation systématique à 72 heures si le traitement est oral.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-pyelo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-04"
+      ],
+      "enonce": "Quelle durée de traitement de la pyélonéphrite l'INESSS recommande-t-il chez l'homme ?",
+      "choix": [
+        "10 jours",
+        "5 jours",
+        "3 jours",
+        "30 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la pyélonéphrite se traite pendant 10 jours chez l'homme et 7 jours chez la femme.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-pyelo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-04",
+        "KE-056-01"
+      ],
+      "enonce": "Quand réévaluer une personne traitée par voie orale pour une pyélonéphrite ?",
+      "choix": [
+        "À 72 heures",
+        "À 12 heures",
+        "À 10 jours",
+        "À 1 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, lors du traitement oral d'une pyélonéphrite, on réévalue systématiquement l'état de la personne 72 heures après le début du traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-pyelo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-04"
+      ],
+      "enonce": "Avant de represcrire le même antibiotique pour une récidive dans les 3 mois, que faut-il vérifier ?",
+      "choix": [
+        "Son efficacité sur la souche",
+        "Le coût du médicament",
+        "La couleur des urines",
+        "Le poids de la personne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, en cas de récidive dans les 3 mois, on vérifie idéalement l'efficacité de l'antibiotique contre la souche du dernier épisode avant de le represcrire ; une durée minimale de traitement est à privilégier.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-duree",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-04"
+      ],
+      "enonce": "Dans une cystite non compliquée légère, quelle option peut remplacer l'antibiotique immédiat ?",
+      "choix": [
+        "Un traitement différé",
+        "Une culture de contrôle",
+        "Une échographie rénale",
+        "Une sonde urinaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, l'antibiotique peut être différé si les symptômes sont légers à modérés, l'état général bon, le suivi disponible et la personne d'accord après une discussion des risques et des avantages.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-bacteriurie-differe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-056-05"
+      ],
+      "enonce": "Quand le dépistage de la bactériurie asymptomatique est-il recommandé, selon l'INESSS ?",
+      "choix": [
+        "Avant une intervention urologique",
+        "Chaque mois chez les résidents hébergés",
+        "Après le traitement de chaque cystite",
+        "Chez les personnes âgées confuses"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, le dépistage de la bactériurie asymptomatique n'est recommandé qu'avant une intervention urologique où un traumatisme muqueux est prévu.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-bandelette",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-056-03"
+      ],
+      "enonce": "Quel traitement local peut réduire les cystites récidivantes chez la femme ménopausée ?",
+      "choix": [
+        "Les œstrogènes vaginaux",
+        "Les antifongiques vaginaux",
+        "Les douches vaginales",
+        "Les spermicides"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, les œstrogènes vaginaux peuvent réduire la fréquence des infections urinaires chez la femme ménopausée qui a des cystites récidivantes non compliquées.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-prevention",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-056-03"
+      ],
+      "enonce": "Quel produit contraceptif vaut-il mieux éviter pour prévenir les infections urinaires ?",
+      "choix": [
+        "Les spermicides",
+        "Le condom",
+        "Le stérilet",
+        "La pilule"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, la prévention comprend une hydratation abondante, un transit régulier, l'essuyage de l'avant vers l'arrière, la miction après les relations et l'évitement des spermicides.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-prevention",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-056-02"
+      ],
+      "enonce": "Quel examen la SCP recommande-t-elle avant 24 mois après une première infection urinaire ?",
+      "choix": [
+        "Une échographie rénale et vésicale",
+        "Une cystographie mictionnelle",
+        "Une tomodensitométrie",
+        "Une scintigraphie rénale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SCP recommande une échographie rénale et vésicale chez l'enfant de moins de 24 mois lors d'une première infection urinaire, pour rechercher une anomalie qui favorise les récidives ; la cystographie dépend de ses résultats ou des récidives.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-IU-echographie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-IU-cystographie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-056-02"
+      ],
+      "enonce": "Quelle méthode de prélèvement d'urine faut-il éviter pour une culture chez le jeune enfant ?",
+      "choix": [
+        "Le sac collecteur",
+        "Le cathétérisme",
+        "Le mi-jet",
+        "La ponction sus-pubienne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "AMMI Canada (Choisir avec soin) déconseille le sac collecteur pour la culture : il ne permet pas d'établir le diagnostic et mène à du surtraitement. La SCP retient la miction propre, le mi-jet, le cathétérisme ou la ponction sus-pubienne.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-AMMI-sac",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-IU-prelevement",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-04"
+      ],
+      "enonce": "Quelle durée minimale convient à une infection urinaire fébrile non compliquée chez l'enfant ?",
+      "choix": [
+        "7 jours",
+        "3 jours",
+        "1 jour",
+        "21 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SCP, un traitement d'au moins 7 jours suffit pour une infection urinaire fébrile non compliquée qui s'améliore rapidement ; la cystite se traite de 3 à 5 jours.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-IU-duree",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-056-01"
+      ],
+      "enonce": "Quelle situation d'infection urinaire justifie une consultation en milieu hospitalier ?",
+      "choix": [
+        "Une suspicion de sepsis",
+        "Une cystite récidivante",
+        "Une bactériurie",
+        "Une dysurie légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, une consultation hospitalière peut être nécessaire en cas d'obstruction urinaire avec infection, de pyélonéphrite compliquée, de rétention urinaire aiguë ou de suspicion de sepsis.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-hopital",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-056-023",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-056-06"
+      ],
+      "enonce": "Quelle infection vaginale fait partie du diagnostic différentiel d'une dysurie ?",
+      "choix": [
+        "La vaginose bactérienne",
+        "L'endométriose profonde",
+        "Le fibrome utérin",
+        "Le polype cervical"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'INESSS, le diagnostic différentiel de la dysurie comprend les infections vaginales (candidose, vaginose bactérienne, trichomonase), les pathologies gynécologiques, la prostatite, les calculs, les ITS et la rétention urinaire.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-differentiel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

@@ -2350,6 +2350,13 @@ SOURCES += [
   },
 ]
 
+ajouter_extraits("SRC-SCP-INFECTION-URINAIRE-2026",
+  E("SRC-SCP-IU-prelevement", "Méthodes de prélèvement", ["Urine cultures should only be performed using clean catch urine (CCU), mid-stream urine (MSU), catheter urine (cath-U), or suprapubic aspirate (SPA) samples", "Bag-U should be avoided in systemically ill children or those with high pretest probability of a UTI, because this method can delay initiation of antibiotic therapy"], ["KE-056-02", "KE-004-04"], IU),
+  E("SRC-SCP-IU-ambulatoire", "Prise en charge", ["Most children with uncomplicated UTI can be treated as outpatients.", "Hospitalization is appropriate for children with F-UTI who are systemically unwell, have features suggestive of urosepsis or meningitis, or have complicated UTI (c-UTI).", "Empiric oral options should prioritize the agents least likely to select for resistant organisms, such as cephalexin, provided local resistance is low."], ["KE-056-04", "KE-004-01"], IU),
+  E("SRC-SCP-IU-duree", "Durée du traitement", ["For uncomplicated F-UTI, a minimum 7-day course is adequate, provided there is rapid improvement.", "Cystitis: A 3-to-5-day course of oral antibiotics (nitrofurantoin requires a full 5-day course)"], ["KE-056-04"], IU),
+  E("SRC-SCP-IU-delai-echographie", "Imagerie", ["may also be scheduled within 6 weeks following treatment in uncomplicated UTI", "A VCUG is recommended", "scarring, or hydronephrosis have been identified."], ["KE-056-02"], IU),
+)
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
