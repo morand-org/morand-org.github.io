@@ -1,0 +1,109 @@
+{
+  "sujet": {
+    "rang": 4,
+    "titre": "Antibiotiques",
+    "pages_imprimees": [
+      72
+    ]
+  },
+  "source": "Les objectifs d’évaluation pour la certification en médecine de famille, 2e éd., CMFC, 2020 (PDF français, 257 p.)",
+  "verification": {
+    "methode": "extraction par colonnes (pdfplumber), puis lecture de l'image de chaque page",
+    "date": "2026-12-18",
+    "statut": "vérifié"
+  },
+  "notes_officielles": [],
+  "objectifs": [
+    {
+      "id": "KE-004-01",
+      "element": 1,
+      "texte_element": "Chez les patients qui nécessitent une antibiothérapie, faites des choix rationnels (c.-à-d. thérapies de première ligne, connaissance des formes locales d’antibiorésistance, antécédents médicaux et médicamenteux ainsi que le contexte du patient).",
+      "page_imprimee": 72,
+      "page_pdf": 72,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        },
+        {
+          "libelle": "Sélectivité"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-004-02",
+      "element": 2,
+      "texte_element": "Chez les patients dont la présentation clinique suggère une infection virale, évitez de prescrire des antibiotiques.",
+      "page_imprimee": 72,
+      "page_pdf": 72,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-004-03",
+      "element": 3,
+      "texte_element": "Chez un patient qui prétend avoir une allergie aux antibiotiques, éliminez d’autres causes (p. ex., intolérance aux effets indésirables, éruption cutanée non allergique) avant de confirmer le diagnostic.",
+      "page_imprimee": 72,
+      "page_pdf": 72,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses"
+        },
+        {
+          "libelle": "Anamnèse"
+        }
+      ]
+    },
+    {
+      "id": "KE-004-04",
+      "element": 4,
+      "texte_element": "Soyez sélectif dans vos prescriptions de cultures avant de débuter une antibiothérapie (habituellement pas de culture dans les cas non compliqués de cellulite, de pneumonie, d’infection urinaire et d’abcès ; culture utilisée pour évaluer les types de résistance dans la communauté, chez les patients présentant des symptômes systémiques et chez les patients immunosupprimés).",
+      "page_imprimee": 72,
+      "page_pdf": 72,
+      "habiletes": [
+        {
+          "libelle": "Sélectivité"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Investigation"
+        }
+      ]
+    },
+    {
+      "id": "KE-004-05",
+      "element": 5,
+      "texte_element": "Dans les situations urgentes (p. ex., méningite, choc septique, neutropénie fébrile), initiez empiriquement et rapidement l’antibiothérapie (c.-à-d. n’attendez pas la confirmation du diagnostic).",
+      "page_imprimee": 72,
+      "page_pdf": 72,
+      "habiletes": [
+        {
+          "libelle": "Sélectivité"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    }
+  ]
+}
