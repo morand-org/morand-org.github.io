@@ -78,15 +78,16 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 18 déc. 2026 : 98 cas et 360 questions, plus 295 questions éclair (asthme 24, cardiopathie ischémique 24, démence 20,
-dépression 20, diabète 21, douleur thoracique 15, fibrillation auriculaire 24, grossesse 20, hypertension 19, insuffisance
-cardiaque 22, méningite 15, MPOC 22, personnes âgées 19, soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions,
-asthme 7 et 26, cardiopathie ischémique 6 et 25, démence 7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24,
-insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7
-et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et 11), aucune relue ; 66 sources, 433 extraits vérifiés.
-Répartition par rapport au plan directeur : milieux bureau 51 %, hôpital 13 %, urgence 17 %, domicile 18 % (plan 55, 15, 15,
-15) ; phases anamnèse 19 %, diagnostic 30 %, prise en charge 37 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair :
-anamnèse 16 %, diagnostic 31 %, prise en charge 38 %, prévention 15 %. Le lot 2 (diabète, démence,
+État au 18 déc. 2026 : 118 cas et 440 questions, plus 418 questions éclair (asthme 24, cardiopathie ischémique 24, démence 20,
+dépression 20, diabète 21, douleur thoracique 15, enfants 15, faux croup 19, fibrillation auriculaire 24, fièvre 28, grossesse 20,
+hypertension 19, insuffisance cardiaque 22, méningite 15, MPOC 22, nouveau-né 28, personnes âgées 19, soins du nourrisson 33,
+soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
+7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24, insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et
+22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et
+11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16), aucune relue ;
+89 sources, 568 extraits vérifiés. Répartition par rapport au plan directeur : milieux bureau 51 %, hôpital 15 %, urgence 17 %,
+domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 19 %, diagnostic 30 %, prise en charge 37 %, prévention 15 % (plan 20, 35,
+30, 15) ; questions éclair : anamnèse 17 %, diagnostic 30 %, prise en charge 37 %, prévention 16 %. Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -125,6 +126,19 @@ directrices de la Colombie-Britannique (fibrillation auriculaire 2023, adaptée 
 avec ses annexes pour les patients), source provinciale de rang 4 signalée dans la page (`source_regionale`). Sans source :
 KE-011-03 (ne pas éliminer le diagnostic sur des tests limités) et KE-059-08 (absence de réponse au traitement comme signe
 d'un pronostic qui s'assombrit). Présentations atypiques de la cardiopathie ischémique : seule celle de la femme a une source.
+Lot 4 (pédiatrie : enfants, faux croup, fièvre, nouveau-né, soins du nourrisson ; choix du propriétaire du 18 déc. 2026) :
+surtout la Société canadienne de pédiatrie (documents de principes, dont le nourrisson fébrile de 90 jours ou moins mis à jour
+en mai 2026, le sepsis pédiatrique, la neutropénie fébrile, le croup, le congé du nouveau-né à terme, le sepsis précoce du
+nouveau-né et les parents hésitants face aux vaccins ; fiches Soins de nos enfants ; Choisir avec soin ; page et foire aux
+questions du Programme de réanimation néonatale, 9e édition), TREKK (croup, mars 2026) et le Relevé postnatal Rourke (2024,
+version nationale française). Sources provinciales signalées (`source_regionale`) : l'avis de santé publique sur la chaleur
+extrême de Santé Québec Capitale-Nationale (juin 2026) et, pour la vaccination, le Protocole d'immunisation du Québec. Le Guide
+canadien d'immunisation (canada.ca) ne se lit pas d'ici : choix du propriétaire, questions seulement sur les principes communs
+(contre-indications, conduite après une réaction, contacts d'une personne immunodéprimée), sans âges ni doses du calendrier,
+avec une `nuance_qc`. Sans source : KE-043-04 (fièvre d'origine inconnue) et KE-043-08 (fièvre chez la personne âgée). Non
+utilisés : l'ancien document sur l'infection urinaire qui hospitalise tout nourrisson fébrile de moins de 2 mois (contredit par
+la mise à jour de 2026 sur le nourrisson fébrile) et l'algorithme détaillé du PRN (ordre des premières étapes, doses
+d'adrénaline), dont seules la page du programme et la foire aux questions ont été lues.
 
 ## Page `/cmfc/` (prototype caché)
 
