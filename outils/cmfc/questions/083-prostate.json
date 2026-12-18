@@ -1,0 +1,1041 @@
+{
+  "sujet": {
+    "rang": 83,
+    "titre": "Prostate"
+  },
+  "note": "Sources : GÉCSSP (cancer de la prostate, 2014), Association des urologues du Canada (HBP, 2022), INESSS (infection urinaire, 2024), Choisir avec soin (oncologie, 2025) et guides de la Colombie-Britannique sur le cancer de la prostate (2020), signalés comme sources provinciales. Le GÉCSSP recommande de ne pas dépister par l'APS ; le guide de la Colombie-Britannique propose une décision éclairée de 55 à 69 ans.",
+  "cas": [
+    {
+      "id": "C-083-01",
+      "milieu": "bureau",
+      "vignette": "M. Bélanger, 58 ans, en bonne santé, vous demande « le test de la prostate » parce qu'un collègue vient d'apprendre qu'il a un cancer de la prostate. Il n'a aucun symptôme urinaire. Son père est décédé d'un infarctus à 81 ans. Il n'a pas d'antécédent familial de cancer de la prostate. Son espérance de vie dépasse 10 ans.",
+      "questions": [
+        {
+          "id": "Q-083-001",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-083-01"
+          ],
+          "enonce": "Que lui proposez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Discuter des avantages et des risques du dosage",
+            "Doser l'antigène prostatique chaque année",
+            "Faire un toucher rectal comme dépistage",
+            "Demander une échographie transrectale",
+            "Refuser le dosage sans en discuter"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP (2014) recommande de ne pas dépister le cancer de la prostate par l'antigène prostatique spécifique (APS) ; la recommandation est faible entre 55 et 69 ans. Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), l'homme asymptomatique de 55 à 69 ans dont l'espérance de vie dépasse 10 ans peut décider de faire le test après une discussion éclairée de ses avantages et de ses risques.",
+          "pourquoi_pas": {
+            "1": "Aucune ligne directrice canadienne ne recommande un dosage annuel ; un nouveau test avant 2 ans n'est pas indiqué si le résultat est dans les valeurs attendues.",
+            "2": "Le toucher rectal n'est pas présenté comme un test de dépistage dans ces lignes directrices.",
+            "3": "L'échographie n'est pas un test de dépistage du cancer de la prostate.",
+            "4": "La décision doit être individualisée et éclairée ; le patient doit être informé des avantages et des risques."
+          },
+          "nuance_qc": "Le GÉCSSP recommande de ne pas dépister par l'APS ; le guide de la Colombie-Britannique laisse l'homme de 55 à 69 ans décider après une discussion éclairée. Les deux appuient une décision informée plutôt qu'un dépistage systématique.",
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-PROSTATE-recommandations",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-asymptomatiques",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-individualiser",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-PROS-intervalle",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-002",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-083-01"
+          ],
+          "enonce": "Quels méfaits possibles du dépistage par l'APS devez-vous lui expliquer ? Choisissez-en DEUX.",
+          "choix": [
+            "Douleur, saignement ou infection après une biopsie",
+            "Dysfonction érectile ou incontinence après traitement",
+            "Hypertrophie de la prostate causée par le dosage",
+            "Hausse du risque de cancer de la vessie",
+            "Infection causée par la prise de sang",
+            "Baisse de la testostérone après le dosage"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), les méfaits possibles comprennent les complications de la biopsie (douleur, saignement, infection) et les effets indésirables des traitements (dysfonction érectile, incontinence urinaire), qui touchent la qualité de vie.",
+          "pourquoi_pas": {
+            "2": "Le dosage de l'APS ne cause pas d'hypertrophie de la prostate.",
+            "3": "Le dépistage n'augmente pas le risque de cancer de la vessie.",
+            "4": "Une prise de sang n'est pas un méfait retenu du dépistage.",
+            "5": "Le dosage de l'APS ne modifie pas la testostérone."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-PROS-mefaits",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-individualiser",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-02"
+          ],
+          "enonce": "Il choisit le dosage. Son APS est de 4,2 µg/L et le toucher rectal est normal. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Répéter l'APS dans 4 à 12 semaines",
+            "Le diriger d'emblée vers une biopsie",
+            "Donner un antibiotique, puis répéter",
+            "Conclure à un résultat normal",
+            "Répéter l'APS dans 2 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), la valeur de référence est de 0 à 3,5 µg/L entre 50 et 59 ans. Si l'APS dépasse la valeur selon l'âge et que le toucher rectal est normal, on recherche d'autres causes d'élévation et on répète le dosage dans 4 à 12 semaines.",
+          "pourquoi_pas": {
+            "1": "On répète d'abord le dosage ; c'est une élévation persistante qui justifie la consultation en urologie.",
+            "2": "Il ne faut pas utiliser d'antibiotiques pour tenter de faire baisser l'APS.",
+            "3": "Entre 50 et 59 ans, la valeur de référence est de 0 à 3,5 µg/L.",
+            "4": "Le délai de 2 ans vaut pour un résultat dans les valeurs attendues."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-PROS-APS-eleve",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-valeurs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-prostatite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-004",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-083-02"
+          ],
+          "enonce": "Quel élément de son histoire récente pourrait expliquer cette élévation ? Choisissez-en UNE.",
+          "choix": [
+            "Une sonde urinaire la semaine dernière",
+            "Une relation sexuelle la veille",
+            "Une sortie de vélo de 2 heures",
+            "Un toucher rectal avant la prise de sang",
+            "Un repas copieux la veille au soir"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), les causes d'élévation de l'APS comprennent la prostatite, la rétention urinaire aiguë et le cathétérisme ou l'instrumentation de la vessie. L'APS n'est pas modifié de façon importante par le vélo, une relation sexuelle ou un toucher rectal.",
+          "pourquoi_pas": {
+            "1": "Une relation sexuelle ne modifie pas l'APS de façon importante.",
+            "2": "Le vélo ne modifie pas l'APS de façon importante.",
+            "3": "Le toucher rectal ne modifie pas l'APS de façon importante.",
+            "4": "Un repas n'est pas une cause d'élévation de l'APS."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-PROS-causes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-005",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-083-02"
+          ],
+          "enonce": "Huit semaines plus tard, sans cause trouvée, son APS est de 4,6 µg/L. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Le diriger en urologie",
+            "Répéter l'APS dans 1 an",
+            "Prescrire de la finastéride",
+            "Donner un antibiotique 4 semaines",
+            "Le rassurer et cesser le suivi"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), une élévation persistante de l'APS au-dessus de la valeur selon l'âge doit mener à une consultation en urologie.",
+          "pourquoi_pas": {
+            "1": "Une élévation persistante justifie une consultation en urologie, sans attendre un an.",
+            "2": "La finastéride abaisse l'APS d'environ 50 % ; elle ne traite pas une élévation inexpliquée.",
+            "3": "Il ne faut pas utiliser d'antibiotiques pour tenter de faire baisser l'APS.",
+            "4": "Une élévation persistante doit être évaluée en urologie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-PROS-APS-eleve",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-5ARI",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-PROS-prostatite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-083-02",
+      "milieu": "bureau",
+      "vignette": "M. Ouellet, 66 ans, consulte parce qu'il se lève 3 fois par nuit pour uriner et que son jet est faible depuis un an. Il doit attendre avant que le jet commence. Ces symptômes le dérangent. Il prend du ramipril, de l'atorvastatine, de l'AAS 80 mg et, depuis 2 semaines, de la pseudoéphédrine achetée en pharmacie pour un rhume. Il n'a ni fièvre ni hématurie.",
+      "questions": [
+        {
+          "id": "Q-083-006",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-06"
+          ],
+          "enonce": "Quels éléments font partie de l'évaluation initiale obligatoire ? Choisissez-en TROIS.",
+          "choix": [
+            "Un toucher rectal",
+            "Une analyse d'urine",
+            "La revue de ses médicaments",
+            "Une cystoscopie",
+            "Une échographie de la prostate",
+            "Une étude urodynamique",
+            "Une imagerie du haut appareil",
+            "Une cytologie urinaire",
+            "Une débitmétrie urinaire"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon l'Association des urologues du Canada (HBP, 2022), l'évaluation initiale de l'homme qui a des symptômes du bas appareil urinaire comprend obligatoirement la sévérité des symptômes et leur effet, la revue des médicaments (y compris ceux en vente libre et les produits naturels), un examen physique ciblé avec toucher rectal et une analyse d'urine.",
+          "pourquoi_pas": {
+            "3": "La cystoscopie n'est pas recommandée dans l'évaluation initiale habituelle.",
+            "4": "L'échographie de la prostate n'est pas recommandée dans l'évaluation initiale habituelle.",
+            "5": "L'étude urodynamique n'est pas recommandée dans l'évaluation initiale habituelle.",
+            "6": "L'imagerie du haut appareil urinaire n'est pas recommandée dans l'évaluation initiale habituelle.",
+            "7": "La cytologie urinaire est facultative, en cas d'incertitude diagnostique.",
+            "8": "La débitmétrie est facultative, en cas d'incertitude diagnostique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AUC-HBP-obligatoire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AUC-HBP-non-recommande",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-AUC-HBP-facultatif",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-007",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-06"
+          ],
+          "enonce": "Quel outil utilisez-vous pour évaluer objectivement ses symptômes ? Choisissez-en UNE.",
+          "choix": [
+            "L'indice IPSS des symptômes prostatiques",
+            "Le score de Gleason à la biopsie",
+            "Le questionnaire PHQ-9",
+            "Le questionnaire AUDIT",
+            "L'échelle des selles de Bristol"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'Association des urologues du Canada (HBP, 2022), un inventaire formel des symptômes, comme l'International Prostate Symptom Score (IPSS), est recommandé pour évaluer objectivement les symptômes.",
+          "pourquoi_pas": {
+            "1": "Le score de Gleason décrit le grade d'un cancer à la biopsie.",
+            "2": "Le PHQ-9 sert au dépistage de la dépression.",
+            "3": "Le questionnaire AUDIT évalue la consommation d'alcool.",
+            "4": "L'échelle de Bristol décrit la forme des selles."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AUC-HBP-IPSS",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-008",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-083-06"
+          ],
+          "enonce": "Lequel de ses médicaments faut-il cesser ou surveiller ? Choisissez-en UNE.",
+          "choix": [
+            "La pseudoéphédrine",
+            "Le ramipril",
+            "L'atorvastatine",
+            "L'AAS 80 mg"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'Association des urologues du Canada (HBP, 2022), la revue des médicaments fait partie de l'évaluation, et il faut éviter ou surveiller certains médicaments, comme les diurétiques, les décongestionnants, les antihistaminiques et les antidépresseurs.",
+          "pourquoi_pas": {
+            "1": "Le ramipril ne figure pas parmi les médicaments à éviter ou à surveiller.",
+            "2": "L'atorvastatine ne figure pas parmi les médicaments à éviter ou à surveiller.",
+            "3": "L'AAS ne figure pas parmi les médicaments à éviter ou à surveiller."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AUC-HBP-mode-de-vie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AUC-HBP-obligatoire",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-083-06"
+          ],
+          "enonce": "Son IPSS est de 15 et il souhaite un médicament. Que lui proposez-vous en premier lieu ? Choisissez-en UNE.",
+          "choix": [
+            "Un alphabloquant comme la tamsulosine",
+            "Un antibiotique pendant 4 semaines",
+            "Une résection transurétrale d'emblée",
+            "Une cystoscopie avant de traiter",
+            "Une sonde urinaire à demeure"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'Association des urologues du Canada (HBP, 2022), les alphabloquants sont un excellent traitement de première intention chez l'homme dérangé par des symptômes d'HBP qui souhaite un traitement (recommandation forte).",
+          "pourquoi_pas": {
+            "1": "Rien n'évoque une infection ; l'antibiotique ne traite pas l'HBP.",
+            "2": "La chirurgie est réservée à des indications précises, comme une rétention récidivante ou une aggravation malgré le traitement.",
+            "3": "La cystoscopie n'est pas recommandée dans l'évaluation initiale habituelle.",
+            "4": "Une sonde à demeure ne traite pas des symptômes modérés sans rétention."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AUC-HBP-alpha",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AUC-HBP-chirurgie",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-AUC-HBP-non-recommande",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-010",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-083-06"
+          ],
+          "enonce": "Quels effets indésirables de la tamsulosine devez-vous lui expliquer ? Choisissez-en DEUX.",
+          "choix": [
+            "Des étourdissements",
+            "Des troubles de l'éjaculation",
+            "Une gynécomastie",
+            "Une baisse de la libido",
+            "Une baisse de l'APS de moitié",
+            "Une perte de cheveux"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'Association des urologues du Canada (HBP, 2022), l'effet indésirable le plus fréquent des alphabloquants est l'étourdissement, et les troubles de l'éjaculation sont surtout rapportés avec la tamsulosine et la silodosine. Un syndrome de l'iris flasque a aussi été rapporté, surtout avec la tamsulosine, lors d'une chirurgie de la cataracte.",
+          "pourquoi_pas": {
+            "2": "La gynécomastie est un effet rare des inhibiteurs de la 5-alpha-réductase.",
+            "3": "La baisse de la libido est associée aux inhibiteurs de la 5-alpha-réductase.",
+            "4": "La baisse de l'APS d'environ 50 % survient avec la finastéride et le dutastéride.",
+            "5": "La perte de cheveux n'est pas un effet indésirable décrit des alphabloquants."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AUC-HBP-alpha-effets",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-AUC-HBP-5ARI",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-PROS-5ARI",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-083-03",
+      "milieu": "urgence",
+      "vignette": "M. Fortin, 45 ans, consulte à l'urgence pour une fièvre à 39,2 °C, des frissons, des brûlures mictionnelles et des mictions fréquentes depuis 2 jours. Il a mal au périnée. Il n'a pas d'antécédent urologique. Sa pression est de 128/76 mm Hg et son pouls de 104 par minute.",
+      "questions": [
+        {
+          "id": "Q-083-011",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-07a"
+          ],
+          "enonce": "Quel diagnostic devez-vous évoquer en premier lieu ? Choisissez-en UNE.",
+          "choix": [
+            "Une prostatite aiguë",
+            "Une cystite simple",
+            "Une hypertrophie bénigne",
+            "Un cancer de la prostate",
+            "Une colique néphrétique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), la fièvre chez un homme qui a des symptômes urinaires doit faire rechercher une prostatite par l'examen de la prostate. Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), la dysurie, l'hématurie, la douleur pelvienne ou à l'aine, la fièvre et les frissons évoquent une prostatite aiguë.",
+          "pourquoi_pas": {
+            "1": "Chez l'homme, l'infection urinaire est considérée comme compliquée ; la fièvre et la douleur périnéale évoquent la prostate.",
+            "2": "L'HBP ne cause pas de fièvre.",
+            "3": "Le tableau fébrile aigu évoque une infection, pas un cancer.",
+            "4": "La colique néphrétique cause une douleur au flanc, pas ce tableau fébrile avec douleur périnéale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-homme-fievre",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-prostatite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-complique",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-012",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-07b",
+            "KE-083-07a"
+          ],
+          "enonce": "Quel examen physique faites-vous pour orienter le diagnostic ? Choisissez-en UNE.",
+          "choix": [
+            "Un examen testiculaire et prostatique",
+            "Une échographie transrectale d'emblée",
+            "Un dosage sanguin de l'APS",
+            "Une cystoscopie diagnostique",
+            "Une tomodensitométrie abdominale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), en présence de fièvre chez un homme, un examen testiculaire ou prostatique permet d'exclure une autre condition, comme une prostatite ou une orchi-épididymite ; une douleur importante à la palpation de la prostate évoque une prostatite.",
+          "pourquoi_pas": {
+            "1": "L'échographie transrectale n'est pas l'examen initial ; l'examen physique oriente le diagnostic.",
+            "2": "Il faut éviter le dosage de l'APS en présence de signes de prostatite aiguë.",
+            "3": "La cystoscopie n'a pas sa place dans l'évaluation d'une infection aiguë.",
+            "4": "Rien n'indique une tomodensitométrie à cette étape."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-homme-fievre",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-prostatite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-07b"
+          ],
+          "enonce": "Quel examen de laboratoire demandez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une analyse et une culture d'urine",
+            "Une bandelette urinaire seule",
+            "Un dosage sanguin de l'APS",
+            "Une cytologie urinaire",
+            "Un écouvillon de la gorge"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon l'INESSS (infection urinaire, 2024), être un homme est un facteur de risque de complication : l'analyse et la culture d'urine sont recommandées pour toute personne qui présente une cystite compliquée ou une pyélonéphrite. La bandelette seule ne devrait pas servir à exclure une infection urinaire.",
+          "pourquoi_pas": {
+            "1": "La bandelette urinaire seule ne devrait pas être utilisée pour exclure une infection urinaire.",
+            "2": "Il faut éviter le dosage de l'APS en présence de signes de prostatite aiguë.",
+            "3": "La cytologie urinaire ne sert pas au diagnostic d'une infection.",
+            "4": "Un écouvillon de la gorge n'aide pas au diagnostic de cette infection."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-culture-compliquee",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-INESSS-IU-complique",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-PROS-prostatite",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-014",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-07a"
+          ],
+          "enonce": "Quels autres diagnostics devez-vous envisager devant ses symptômes urinaires ? Choisissez-en DEUX.",
+          "choix": [
+            "Une orchi-épididymite",
+            "Une infection transmise sexuellement",
+            "Une lithiase biliaire",
+            "Une pancréatite aiguë",
+            "Un zona thoracique",
+            "Une hernie discale"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon l'INESSS (infection urinaire, 2024), le diagnostic différentiel chez l'homme comprend l'orchi-épididymite, la prostatite, d'autres infections intra-abdominales, les infections transmises sexuellement (Chlamydia trachomatis, Neisseria gonorrhoeae, Mycoplasma genitalium, Trichomonas vaginalis) et la rétention urinaire.",
+          "pourquoi_pas": {
+            "2": "La lithiase biliaire ne figure pas au diagnostic différentiel des symptômes urinaires chez l'homme.",
+            "3": "La pancréatite ne figure pas au diagnostic différentiel des symptômes urinaires chez l'homme.",
+            "4": "Le zona thoracique ne cause pas de symptômes urinaires.",
+            "5": "La hernie discale ne figure pas au diagnostic différentiel retenu par l'INESSS."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-INESSS-IU-homme-differentiel",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-015",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-02",
+            "KE-083-07b"
+          ],
+          "enonce": "Un APS demandé au triage revient à 12 µg/L. Que retenez-vous de ce résultat ? Choisissez-en UNE.",
+          "choix": [
+            "La prostatite peut élever l'APS",
+            "Il confirme un cancer de la prostate",
+            "Un antibiotique servira à le baisser",
+            "Sa baisse sous traitement exclura un cancer",
+            "Il exige une biopsie en urgence"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), la prostatite est une cause d'élévation de l'APS, et le dosage devrait être évité en présence de signes de prostatite aiguë. Il ne faut pas utiliser d'antibiotiques pour tenter de faire baisser l'APS, et une baisse sous antibiotiques n'exclut pas un cancer.",
+          "pourquoi_pas": {
+            "1": "La prostatite peut élever l'APS ; ce résultat ne confirme rien.",
+            "2": "Il ne faut pas utiliser d'antibiotiques pour tenter de faire baisser l'APS.",
+            "3": "Une baisse de l'APS sous antibiotiques n'exclut pas un cancer.",
+            "4": "Une biopsie n'est pas indiquée pendant une prostatite aiguë sur ce seul résultat."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-PROS-causes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-prostatite",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-antibiotiques",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-083-04",
+      "milieu": "domicile",
+      "vignette": "Vous voyez à domicile M. Gauthier, 76 ans, qui se déplace difficilement depuis un AVC. Il a eu une prostatectomie radicale il y a 6 ans, puis une récidive biochimique traitée par hormonothérapie (privation androgénique) depuis un an. Sa conjointe dit qu'il dort mal, qu'il « a peur que le cancer revienne » et qu'il parle moins à ses amis.",
+      "questions": [
+        {
+          "id": "Q-083-016",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-083-04b"
+          ],
+          "enonce": "Quels effets indésirables de l'hormonothérapie devez-vous rechercher ? Choisissez-en DEUX.",
+          "choix": [
+            "Des bouffées de chaleur",
+            "Une gynécomastie",
+            "Des troubles intestinaux",
+            "Une hyperthyroïdie",
+            "Une perte d'audition",
+            "Une hypertension intracrânienne"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (suivi, 2020), les effets à surveiller comprennent la dysfonction sexuelle (tous les traitements), la dysfonction urinaire (chirurgie ou radiothérapie), la dysfonction intestinale (radiothérapie), la gynécomastie ou la mastodynie et les bouffées de chaleur.",
+          "pourquoi_pas": {
+            "2": "La dysfonction intestinale est associée à la radiothérapie.",
+            "3": "L'hyperthyroïdie n'est pas un effet de la privation androgénique décrit dans ce guide.",
+            "4": "La perte d'audition n'est pas un effet de la privation androgénique décrit dans ce guide.",
+            "5": "L'hypertension intracrânienne n'est pas un effet de la privation androgénique décrit dans ce guide."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-SUIVP-effets",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-017",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-083-04b"
+          ],
+          "enonce": "Quel examen demandez-vous pour évaluer son risque de fracture ? Choisissez-en UNE.",
+          "choix": [
+            "Une densitométrie avec calcul FRAX",
+            "Une scintigraphie osseuse annuelle",
+            "Une radiographie des deux hanches",
+            "Un dosage de la vitamine D",
+            "Une IRM de la colonne lombaire"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (suivi, 2020), chez l'homme traité par privation androgénique, on évalue le risque de fracture par une densitométrie de base et un calcul FRAX, et on recommande des suppléments de calcium et de vitamine D. Une formule sanguine annuelle peut aussi être envisagée pour surveiller l'hémoglobine.",
+          "pourquoi_pas": {
+            "1": "La scintigraphie osseuse ne mesure pas le risque de fracture.",
+            "2": "La radiographie simple ne mesure pas la densité osseuse.",
+            "3": "Le dosage de la vitamine D n'estime pas le risque de fracture.",
+            "4": "L'IRM n'estime pas le risque de fracture."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-SUIVP-hormonotherapie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-018",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-083-05"
+          ],
+          "enonce": "Quel symptôme doit vous faire soupçonner une progression du cancer ? Choisissez-en UNE.",
+          "choix": [
+            "Une douleur osseuse progressive",
+            "Une toux sèche de quelques jours",
+            "Une constipation légère et récente",
+            "Des bouffées de chaleur nocturnes",
+            "Une sécheresse de la bouche le matin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (suivi, 2020), les symptômes qui peuvent évoquer une récidive comprennent une douleur osseuse axiale sévère et progressive, une hématurie, un saignement rectal et une perte de poids inexpliquée. On dose alors l'APS et on envisage de diriger le patient vers le spécialiste.",
+          "pourquoi_pas": {
+            "1": "Une toux sèche passagère n'est pas un symptôme de récidive retenu.",
+            "2": "Une constipation légère n'est pas un symptôme de récidive retenu.",
+            "3": "Les bouffées de chaleur sont un effet de l'hormonothérapie.",
+            "4": "La sécheresse de la bouche n'est pas un symptôme de récidive retenu."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-SUIVP-symptomes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-019",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-083-03"
+          ],
+          "enonce": "Que faites-vous au sujet de ses peurs et de son sommeil ? Choisissez-en UNE.",
+          "choix": [
+            "Rechercher une détresse psychologique",
+            "Le rassurer sans explorer davantage",
+            "Prescrire une benzodiazépine au coucher",
+            "Attendre le prochain dosage de l'APS",
+            "Le diriger vers l'urgence ce soir"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (suivi, 2020), le suivi doit tenir compte de la détresse psychologique (dépression, anxiété, inquiétude, peur de la récidive), des changements de la fonction sexuelle et des difficultés sociales. Un programme de soutien pour les patients atteints d'un cancer de la prostate et leurs proches peut être proposé.",
+          "pourquoi_pas": {
+            "1": "La peur de la récidive et l'isolement doivent être explorés.",
+            "2": "Une benzodiazépine ne répond pas à la détresse et augmente le risque de chute chez la personne âgée.",
+            "3": "La détresse doit être évaluée maintenant, sans attendre un dosage.",
+            "4": "Rien n'indique une urgence ; la détresse s'évalue dans le suivi."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-SUIVP-psychosocial",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-SUIVP-soutien",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-083-05",
+      "milieu": "bureau",
+      "vignette": "M. Lavoie, 62 ans, revient vous voir après qu'un urologue lui a annoncé un cancer de la prostate localisé, de faible risque. Il est actif et en bonne santé. Il veut votre avis sur ses options et sur les effets qu'elles pourraient avoir sur sa vie sexuelle et sur sa continence.",
+      "questions": [
+        {
+          "id": "Q-083-020",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-083-04a"
+          ],
+          "enonce": "Quelles options de prise en charge pouvez-vous lui présenter ? Choisissez-en TROIS.",
+          "choix": [
+            "Une surveillance active",
+            "Une prostatectomie radicale",
+            "Une radiothérapie",
+            "Une chimiothérapie d'emblée",
+            "Une orchidectomie d'emblée",
+            "Un antibiotique prolongé",
+            "Un alphabloquant seul",
+            "Une résection transurétrale",
+            "De la finastéride seule"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon Choisir avec soin (oncologie, 2025), le patient atteint d'un cancer de la prostate localisé a plusieurs options raisonnables : chirurgie, radiothérapie, ou surveillance sans traitement chez certains patients. La décision partagée aligne mieux le traitement sur les objectifs du patient. Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), après 10 ans de surveillance active, 64 % des hommes évitent encore un traitement.",
+          "pourquoi_pas": {
+            "3": "La chimiothérapie ne fait pas partie des options pour un cancer localisé de faible risque.",
+            "4": "L'orchidectomie ne fait pas partie des options pour un cancer localisé de faible risque.",
+            "5": "Un antibiotique ne traite pas un cancer.",
+            "6": "Un alphabloquant traite les symptômes de l'HBP, pas le cancer.",
+            "7": "La résection transurétrale traite l'HBP, pas un cancer localisé.",
+            "8": "La finastéride traite l'HBP, pas un cancer localisé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-ONCO-prostate",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-surveillance-active",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-021",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-083-04a"
+          ],
+          "enonce": "Quel effet indésirable est propre à la radiothérapie, plutôt qu'à la chirurgie ? Choisissez-en UNE.",
+          "choix": [
+            "Des troubles intestinaux",
+            "Une dysfonction sexuelle",
+            "Des troubles urinaires",
+            "Une gynécomastie",
+            "Des bouffées de chaleur"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (suivi, 2020), la dysfonction sexuelle touche tous les traitements, la dysfonction urinaire touche la chirurgie et la radiothérapie, et la dysfonction intestinale est propre à la radiothérapie. La gynécomastie et les bouffées de chaleur sont associées à l'hormonothérapie.",
+          "pourquoi_pas": {
+            "1": "La dysfonction sexuelle peut suivre tous les traitements.",
+            "2": "La dysfonction urinaire peut suivre la chirurgie comme la radiothérapie.",
+            "3": "La gynécomastie est associée à l'hormonothérapie.",
+            "4": "Les bouffées de chaleur sont associées à l'hormonothérapie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-SUIVP-effets",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-PROS-mefaits",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-083-022",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-083-05"
+          ],
+          "enonce": "Il choisit la prostatectomie. Quel résultat de l'APS évoquera ensuite une récidive biochimique ? Choisissez-en UNE.",
+          "choix": [
+            "Plus de 0,2 µg/L à 2 reprises",
+            "Plus de 4,5 µg/L une seule fois",
+            "Plus de 6,5 µg/L une seule fois",
+            "Une baisse sous 0,1 µg/L",
+            "Une valeur stable à 0,05 µg/L"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (suivi, 2020), après une prostatectomie radicale, la récidive biochimique se définit par 2 hausses successives au-dessus de 0,2 µg/L. Elle se détecte donc à une valeur bien plus basse que les valeurs de référence selon l'âge.",
+          "pourquoi_pas": {
+            "1": "Les valeurs de référence selon l'âge ne s'appliquent pas après une prostatectomie ; la récidive se détecte au-dessus de 0,2 µg/L.",
+            "2": "Les valeurs de référence selon l'âge ne s'appliquent pas après une prostatectomie ; la récidive se détecte au-dessus de 0,2 µg/L.",
+            "3": "Une valeur basse après la chirurgie est attendue.",
+            "4": "Une valeur stable et très basse n'évoque pas de récidive."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-SUIVP-rechute",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-SUIVP-seuil",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

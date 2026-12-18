@@ -2638,6 +2638,13 @@ SOURCES += [
       E("SRC-AUC-HBP-legers", "Prise en charge", "Patients with mild symptoms (e.g., IPSS <7) should be counselled about a combination of lifestyle modification and watchful waiting.", ["KE-083-06"], CUA),
       E("SRC-AUC-HBP-alpha", "Alpha-bloquants", "We recommend alpha-blockers as an excellent first-line therapeutic option for men with symptomatic bother due to BPH who desire treatment (strong recommendation, evidence level A).", ["KE-083-06"], CUA),
       E("SRC-AUC-HBP-5ARI", "Inhibiteurs de la 5-alpha-réductase", ["Efficacy is noted in patients with a prostate volume >30 cc (and/or PSA levels >1.5 ng/ml).", "5-ARI treatment is associated with erectile dysfunction, decreased libido, ejaculation disorders, and rarely gynecomastia and postfinasteride syndrome."], ["KE-083-06"], CUA),
+      E("SRC-AUC-HBP-modere", "Prise en charge", ["Treatment options for patients with bothersome moderate (e.g., IPSS 8–18) and severe (e.g., IPSS 19–35) symptoms of BPH include watchful waiting/lifestyle modification, as well as medical, minimally invasive, or surgical therapies."], ["KE-083-06"], CUA),
+      E("SRC-AUC-HBP-mode-de-vie", "Modifications des habitudes de vie", ["Fluid restriction, particularly prior to bedtime", "Avoidance of caffeinated beverages, alcohol, and spicy foods", "Avoidance/monitoring of some drugs (e.g., diuretics, decongestants, antihistamines, antidepressants)", "Avoidance or treatment of constipation"], ["KE-083-06"], CUA),
+      E("SRC-AUC-HBP-alpha-effets", "Alphabloquants", ["Alpha-blockers do not alter the natural progression of", "The most common adverse effect associated with alpha-blockers is dizziness", "while ejaculatory disturbances are most often reported with tamsulosin and silodosin.", "Floppy iris syndrome has been reported in patients on alpha-blockers, particularly tamsulosin,"], ["KE-083-06"], CUA),
+      E("SRC-AUC-HBP-5ARI-evolution", "Inhibiteurs de la 5-alpha-réductase", ["can alter the natural history of BPH through a reduction in the risk of acute urinary retention (AUR) and the need for surgical intervention."], ["KE-083-06"], CUA),
+      E("SRC-AUC-HBP-association", "Association", ["We recommend that the combination of an alpha-adrenergic receptor blocker and a 5-ARI as an appropriate and effective treatment strategy for patients with symptomatic LUTS associated with prostatic enlargement (> 30 cc)"], ["KE-083-06"], CUA),
+      E("SRC-AUC-HBP-chirurgie", "Indications chirurgicales", ["include a) recurrent or refractory urinary retention; b) recurrent urinary tract infections (UTIs); c) bladder stones; d) recurrent hematuria; e) renal dysfunction secondary to BPH; f) symptom deterioration despite medical therapy; and g) patient preference."], ["KE-083-06"], CUA),
+      E("SRC-AUC-HBP-autres-indications", "Examens non recommandés", ["These investigations may be required in patients with another indication, such as hematuria, diagnostic uncertainty, DRE abnormalities, poor response to medical therapy, or for surgical planning."], ["KE-083-06"], CUA),
     ],
   },
 ]
@@ -2674,6 +2681,7 @@ for ex, objs in [
     ("SRC-BZRA-mefaits", ["KE-073-05"]),
     ("SRC-BZRA-recommandation", ["KE-073-05"]),
     ("SRC-BZRA-sevrage", ["KE-073-05"]),
+    ("SRC-BC-PROS-mefaits", ["KE-083-01"]),
     ("SRC-INESSS-IU-complique", ["KE-083-07b"]),
     ("SRC-INESSS-IU-culture-compliquee", ["KE-083-07b"]),
 ]:
