@@ -191,7 +191,7 @@ les produits naturels (les AINS et les autres médicaments néphrotoxiques sont 
 ## Page `/cmfc/` (prototype caché)
 
 Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site ; depuis le 19 déc. 2026, seul un petit lien de
-l'accueil y mène (« Examen CMFC » dans l'en-tête sur ordinateur, pastille discrète au téléphone, demande du propriétaire) ; progrès gardés sur
+l'accueil y mène (« Examen CMFC » dans l'en-tête sur ordinateur, « CMFC » au téléphone, demande du propriétaire) ; progrès gardés sur
 l'appareil (`localStorage` « morand-cmfc-v2 » ; la v1, en questions isolées numérotées autrement, est abandonnée), sans compte ni
 classement pour l'instant (les comptes de Géographie et les règles de la base ne sont pas touchés).
 
