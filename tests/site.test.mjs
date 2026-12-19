@@ -2263,11 +2263,11 @@ function fichiers() {
   const pays = JSON.parse(lire("capitales/pays.json"));
   verifier("Capitales : non indexée, absente du plan du site ; liée seulement par « Géographie », en tête de l'accueil", lire("capitales/index.html").includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/capitales/")
     && lire("index.html").split('href="/capitales/"').length === 2 && ["locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
-  // Examen CMFC : prototype caché (non indexé, hors du plan du site, aucune page n'y mène) ; banque à jour et cohérente.
+  // Examen CMFC : prototype non indexé, hors du plan du site ; seul le petit lien d'en-tête de l'accueil y mène (19 déc. 2026) ; banque à jour et cohérente.
   const cm = lire("cmfc/index.html"), pagesSite = fs.readdirSync(RACINE, { recursive: true }).filter(f => f.endsWith(".html") && !/^(cmfc|outils|tests|node_modules)\//.test(f));
   const versCmfc = pagesSite.filter(f => /href="\/cmfc\//.test(fs.readFileSync(path.join(RACINE, f), "utf8")));
-  verifier("CMFC : page cachée (non indexée, absente du plan du site, aucun lien vers elle), sans style ni script en ligne",
-    cm.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/cmfc/")) && !versCmfc.length && !/ style="|<script(?! src)/.test(cm), versCmfc);
+  verifier("CMFC : page non indexée, absente du plan du site, seul l'accueil y mène (petit lien d'en-tête), sans style ni script en ligne",
+    cm.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/cmfc/")) && versCmfc.join() === "index.html" && !/ style="|<script(?! src)/.test(cm), versCmfc);
   const cmOutil = args => { try { execFileSync("node", args, { cwd: RACINE, stdio: "pipe" }); return true; } catch (e) { return String(e.stdout || "") + String(e.stderr || ""); } };
   const cmBanque = cmOutil(["outils/cmfc/verifier-banque.mjs"]), cmAJour = cmOutil(["outils/cmfc/construire-banque.mjs", "--verifier"]);
   verifier("CMFC : banque cohérente (outils/cmfc/verifier-banque.mjs) et cmfc/banque.json à jour (construire-banque.mjs)", cmBanque === true && cmAJour === true,
@@ -2748,7 +2748,7 @@ async function morandle(nav) {
   }
   // Mise en avant : en-tête et bandeau « Nouveau » de l'accueil, carte en haut du hub MSK (avant « Démarrer la consultation »).
   const hub = lire("locomoteur/index.html"), acc = lire("index.html");
-  verifier("Accueil : « Géographie · Nouveau » seul en en-tête ; Morandle mis en avant dans le bandeau et en haut du hub MSK", /<nav class="tete-nav" aria-label="Accès rapide"><a class="tete-lien" href="\/capitales\/">Géographie<span class="tete-nv">Nouveau<\/span><\/a><\/nav>/.test(acc)
+  verifier("Accueil : « Géographie · Nouveau » et le petit lien « Examen CMFC » (« CMFC » au téléphone) en en-tête ; Morandle mis en avant dans le bandeau et en haut du hub MSK", /<nav class="tete-nav" aria-label="Accès rapide"><a class="tete-lien" href="\/capitales\/">Géographie<span class="tete-nv">Nouveau<\/span><\/a><a class="tete-lien tete-cmfc" href="\/cmfc\/"><span class="tete-long">Examen <\/span>CMFC<\/a><\/nav>/.test(acc)
     && !/Montérégie <\/span>|Édition 2026/.test(acc) && /class="promo"><a href="\/locomoteur\/morandle\/"/.test(acc) && hub.indexOf('class="lo-ml" href="/locomoteur/morandle/"') > 0 && hub.indexOf('class="lo-ml"') < hub.indexOf("lo-demarrer"));
   for (const [l, h] of [[390, 844], [1280, 800]]) {
     const { ctx, p } = await ouvrir(nav, "/", { largeur: l, hauteur: h });
