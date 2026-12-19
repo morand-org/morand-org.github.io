@@ -1,0 +1,690 @@
+{
+  "sujet": {
+    "rang": 48,
+    "titre": "Hyperlipidémie"
+  },
+  "note": "Sources : lignes directrices canadiennes harmonisées C-CHANGE (2022) ; guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021, mis à jour en 2023), signalé comme source provinciale, pour l'examen, la décision et le suivi ; guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025).",
+  "cas": [
+    {
+      "id": "C-048-01",
+      "milieu": "bureau",
+      "vignette": "Mme Côté, 35 ans, consulte pour un renouvellement de contraception. Son père a fait un infarctus à 50 ans. Elle est traitée pour une hypertension depuis deux ans. Sa mère a fait un infarctus à 78 ans. Elle a un diabète de type 2 diagnostiqué l'an dernier, un asthme léger et des migraines sans aura. Son IMC est de 24 kg/m². Elle ne fume pas. Elle n'a jamais eu de bilan lipidique.",
+      "questions": [
+        {
+          "id": "Q-048-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-048-01"
+          ],
+          "enonce": "Quels éléments de son histoire justifient un dépistage de la dyslipidémie dès maintenant ? Choisissez-en TROIS.",
+          "choix": [
+            "L'infarctus de son père à 50 ans",
+            "Son hypertension traitée",
+            "Son diabète de type 2",
+            "L'infarctus de sa mère à 78 ans",
+            "Son asthme léger",
+            "Ses migraines sans aura",
+            "Sa contraception",
+            "Son IMC de 24 kg/m²",
+            "Son âge de 35 ans"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on évalue le risque cardiovasculaire de tous les adultes asymptomatiques de 40 ans et plus, des patients qui ont une affection liée au risque (p. ex. hypertension, diabète, insuffisance rénale chronique) et des patients qui ont des antécédents familiaux de maladie cardiovasculaire précoce (parent du premier degré, homme de moins de 55 ans ou femme de moins de 65 ans). les lignes directrices canadiennes harmonisées C-CHANGE (2022) recommandent le dépistage des lipides après 40 ans ou à tout âge en présence de l'une de ces conditions.",
+          "pourquoi_pas": {
+            "3": "Un infarctus chez une femme de 78 ans n'est pas précoce (moins de 65 ans).",
+            "4": "L'asthme n'est pas une affection liée au risque cardiovasculaire dans ces guides.",
+            "5": "La migraine sans aura ne figure pas parmi les conditions énumérées.",
+            "6": "La contraception ne figure pas parmi les conditions énumérées.",
+            "7": "Un IMC de 24 kg/m² est dans les limites de la normale.",
+            "8": "Avant 40 ans, c'est la présence d'une condition à risque qui justifie le dépistage."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-qui",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCH-evaluation-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-048-02"
+          ],
+          "enonce": "Comment demandez-vous son bilan lipidique ? Choisissez-en UNE.",
+          "choix": [
+            "Sans exiger le jeûne",
+            "Après 12 heures de jeûne",
+            "Après 8 heures de jeûne",
+            "Le matin, à jeun",
+            "Après un repas riche en gras"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), le bilan lipidique sans jeûne est recommandé. les lignes directrices canadiennes harmonisées C-CHANGE (2022) recommandent le dépistage des lipides à jeun ou non.",
+          "pourquoi_pas": {
+            "1": "Le jeûne n'est pas exigé pour le bilan lipidique.",
+            "2": "Le jeûne n'est pas exigé pour le bilan lipidique.",
+            "3": "Le jeûne n'est pas exigé pour le bilan lipidique.",
+            "4": "Le bilan se fait sans contrainte particulière ; un repas riche en gras n'est pas une consigne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-bilan",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCH-evaluation-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-048-02"
+          ],
+          "enonce": "Quel dosage le guide recommande-t-il d'ajouter une fois dans la vie au bilan lipidique initial ? Choisissez-en UNE.",
+          "choix": [
+            "La lipoprotéine(a)",
+            "L'homocystéine",
+            "La créatine kinase",
+            "La protéine C réactive",
+            "Le fibrinogène"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on mesure la lipoprotéine(a) une fois dans la vie, dans le cadre du bilan lipidique initial.",
+          "pourquoi_pas": {
+            "1": "Le guide ne recommande pas l'homocystéine dans le bilan initial.",
+            "2": "La créatine kinase se dose devant des douleurs musculaires sous statine, pas au dépistage.",
+            "3": "Le guide ne recommande pas la protéine C réactive dans le bilan initial.",
+            "4": "Le guide ne recommande pas le fibrinogène dans le bilan initial."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-bilan",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-048-02",
+      "milieu": "bureau",
+      "vignette": "Mme Poirier, 51 ans, revient pour ses résultats. Son LDL-C est de 4,4 mmol/L et son risque de Framingham de 7 %. Elle se dit fatiguée, frileuse et constipée depuis l'automne. Elle boit quatre verres de vin par soir. À l'examen, vous voyez des dépôts jaunâtres sur ses paupières.",
+      "questions": [
+        {
+          "id": "Q-048-004",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-048-03"
+          ],
+          "enonce": "Quelles causes ou quels facteurs aggravants modifiables recherchez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Une hypothyroïdie",
+            "Une consommation d'alcool excessive",
+            "Une carence en fer",
+            "Une hypercalcémie",
+            "Une infection urinaire",
+            "Une carence en vitamine D"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on envisage les autres causes de lipides élevés (p. ex. hypothyroïdie, non-observance) et on dépiste l'abus d'alcool. Sa fatigue, sa frilosité et sa constipation évoquent une hypothyroïdie.",
+          "pourquoi_pas": {
+            "2": "La carence en fer ne figure pas parmi les causes de dyslipidémie évoquées.",
+            "3": "L'hypercalcémie ne figure pas parmi les causes de dyslipidémie évoquées.",
+            "4": "Une infection urinaire n'explique pas une dyslipidémie.",
+            "5": "La carence en vitamine D ne figure pas parmi les causes de dyslipidémie évoquées."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-causes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-CVP-examen",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-005",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-048-03"
+          ],
+          "enonce": "Quels signes physiques de dyslipidémie recherchez-vous à l'examen ? Choisissez-en TROIS.",
+          "choix": [
+            "Un arc cornéen précoce",
+            "Des xanthomes tendineux",
+            "Des xanthélasmas",
+            "Un hippocratisme digital",
+            "Des ongles en cuillère",
+            "Un érythème palmaire",
+            "Des angiomes stellaires",
+            "Une langue dépapillée",
+            "Une gynécomastie"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), l'examen cardiovasculaire ciblé comprend la recherche des signes physiques de dyslipidémie : arc cornéen précoce, xanthomes tendineux et xanthélasmas.",
+          "pourquoi_pas": {
+            "3": "L'hippocratisme digital n'est pas un signe de dyslipidémie.",
+            "4": "Les ongles en cuillère évoquent une carence en fer.",
+            "5": "L'érythème palmaire n'est pas un signe de dyslipidémie.",
+            "6": "Les angiomes stellaires ne sont pas un signe de dyslipidémie.",
+            "7": "La langue dépapillée n'est pas un signe de dyslipidémie.",
+            "8": "La gynécomastie n'est pas un signe de dyslipidémie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-examen",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-048-04",
+            "KE-048-05"
+          ],
+          "enonce": "Sa TSH est normale. Quelle est la première intervention pour sa dyslipidémie ? Choisissez-en UNE.",
+          "choix": [
+            "Les habitudes de vie",
+            "Une statine à forte dose",
+            "Un fibrate d'emblée",
+            "De l'ézétimibe d'emblée",
+            "Des oméga-3 en vente libre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), le changement des habitudes de vie (p. ex. cessation tabagique, saine alimentation) est l'intervention de première intention pour tous les groupes de risque. Avec un risque faible, un LDL-C de 4,4 mmol/L est sous le seuil de 5,0 mmol/L qui justifie un traitement. Le guide déconseille les oméga-3 en vente libre pour réduire le risque.",
+          "pourquoi_pas": {
+            "1": "Avec un risque faible, un LDL-C de 4,4 mmol/L est sous le seuil de traitement.",
+            "2": "Les habitudes de vie sont l'intervention de première intention.",
+            "3": "Les habitudes de vie sont l'intervention de première intention.",
+            "4": "Le guide déconseille les oméga-3 en vente libre pour réduire le risque cardiovasculaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-habitudes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-CVP-seuils",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-CVP-omega3",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-048-04"
+          ],
+          "enonce": "Quand réévaluez-vous ses habitudes et son bilan lipidique ? Choisissez-en UNE.",
+          "choix": [
+            "Dans 3 à 6 mois",
+            "Dans 2 semaines",
+            "Dans 5 ans",
+            "Dans 10 ans",
+            "Chaque mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on évalue le succès du changement des habitudes de vie dès la première visite de suivi ; si les lipides étaient élevés au départ, on peut refaire un bilan lipidique dans 3 à 6 mois.",
+          "pourquoi_pas": {
+            "1": "Deux semaines sont trop courtes pour juger l'effet des changements.",
+            "2": "Cinq ans correspondent à l'évaluation du risque chez une personne sans dyslipidémie.",
+            "3": "Ce délai laisserait sa dyslipidémie sans suivi.",
+            "4": "Un bilan mensuel n'est pas recommandé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-habitudes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCH-evaluation-risque",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-048-03",
+      "milieu": "bureau",
+      "vignette": "M. Bergeron, 58 ans, vient discuter de son bilan. Il est sédentaire et ne fume pas. Sa pression est de 136/84 mm Hg. Son LDL-C est de 3,8 mmol/L. Son risque cardiovasculaire selon le score de Framingham modifié est de 14 % sur 10 ans. Il préfère éviter les médicaments s'il le peut.",
+      "questions": [
+        {
+          "id": "Q-048-008",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-048-05"
+          ],
+          "enonce": "Que retenez-vous de son profil ? Choisissez-en UNE.",
+          "choix": [
+            "Une statine est indiquée",
+            "Un fibrate est indiqué",
+            "Un traitement si le LDL-C dépasse 5",
+            "Une statine après 65 ans",
+            "Un traitement si le risque dépasse 30 %"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "les lignes directrices canadiennes harmonisées C-CHANGE (2022) recommandent une statine chez les personnes à risque intermédiaire (Framingham modifié de 10 à 19 %) dont le LDL-C est d'au moins 3,5 mmol/L. le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021) retient les mêmes valeurs pour le risque intermédiaire.",
+          "pourquoi_pas": {
+            "1": "Le traitement recommandé dans ce profil est une statine.",
+            "2": "Le seuil de 5,0 mmol/L s'applique aux personnes à faible risque.",
+            "3": "L'indication dépend du risque et du LDL-C, pas d'un âge.",
+            "4": "Le risque intermédiaire (10 à 19 %) suffit avec un LDL-C de 3,5 mmol/L ou plus."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-statine-primaire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-CVP-seuils",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-048-05"
+          ],
+          "enonce": "Comment prenez-vous la décision de commencer la statine ? Choisissez-en UNE.",
+          "choix": [
+            "Une décision partagée avec lui",
+            "Selon le seul résultat du score",
+            "Selon le seul taux de LDL-C",
+            "Par une prescription d'emblée",
+            "En le dirigeant en cardiologie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on commence une statine seulement après avoir évalué objectivement les risques, les bienfaits et les préférences de la personne, au cours d'une discussion individualisée. Chaque baisse de 1 mmol/L du LDL-C réduit d'environ 20 à 22 % le risque relatif d'événements vasculaires majeurs.",
+          "pourquoi_pas": {
+            "1": "Le score guide l'indication, mais la décision se prend avec le patient.",
+            "2": "Le LDL-C guide l'indication, mais la décision se prend avec le patient.",
+            "3": "Le guide demande une discussion individualisée avant de commencer.",
+            "4": "La prévention primaire se gère en première ligne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-decision",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-048-05"
+          ],
+          "enonce": "Quelle réduction du risque relatif d'événements vasculaires majeurs lui annoncez-vous par baisse de 1 mmol/L du LDL-C ? Choisissez-en UNE.",
+          "choix": [
+            "Environ 20 %",
+            "Environ 5 %",
+            "Environ 50 %",
+            "Environ 75 %",
+            "Environ 90 %"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), chaque baisse de 1 mmol/L du LDL-C réduit de 20 à 22 % le risque relatif d'événements vasculaires majeurs.",
+          "pourquoi_pas": {
+            "1": "La réduction est d'environ 20 à 22 %.",
+            "2": "La réduction est d'environ 20 à 22 %.",
+            "3": "La réduction est d'environ 20 à 22 %.",
+            "4": "La réduction est d'environ 20 à 22 %."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-decision",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-011",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-048-05"
+          ],
+          "enonce": "Chez quels patients une statine est-elle indiquée sans calcul du risque ? Choisissez-en DEUX.",
+          "choix": [
+            "Un diabétique de 55 ans",
+            "Un insuffisant rénal chronique de 60 ans",
+            "Une femme de 45 ans à faible risque",
+            "Un homme de 40 ans en bonne santé",
+            "Une femme de 38 ans hypothyroïdienne traitée",
+            "Un homme de 50 ans au LDL-C de 3,0"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), la statine est indiquée, avec les changements d'habitudes, chez les patients diabétiques, insuffisants rénaux chroniques ou atteints d'hyperlipidémie familiale. Le guide sur l'insuffisance rénale chronique recommande une statine dès 50 ans.",
+          "pourquoi_pas": {
+            "2": "Une personne à faible risque n'a pas d'indication d'emblée.",
+            "3": "Son risque doit d'abord être évalué.",
+            "4": "Une hypothyroïdie traitée n'est pas une indication d'emblée.",
+            "5": "Son risque doit d'abord être évalué."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-seuils",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-statine",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-048-04",
+      "milieu": "domicile",
+      "vignette": "M. Pelletier, 74 ans, a peu de mobilité et vous le voyez à domicile. Vous lui avez prescrit de l'atorvastatine il y a deux mois en prévention primaire. Il dit avoir des douleurs aux cuisses depuis trois semaines et avoue sauter des doses. Il prend aussi de l'amlodipine et de l'acétaminophène au besoin.",
+      "questions": [
+        {
+          "id": "Q-048-012",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-048-06"
+          ],
+          "enonce": "Quel examen demandez-vous pour ses douleurs musculaires ? Choisissez-en UNE.",
+          "choix": [
+            "Un dosage de la CK",
+            "Une échographie des cuisses",
+            "Une électromyographie",
+            "Une biopsie musculaire",
+            "Une IRM des cuisses"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), si le patient rapporte des douleurs ou une faiblesse musculaires sous statine, on mesure la créatine kinase (CK). Chez le patient asymptomatique, la CK n'est pas nécessaire.",
+          "pourquoi_pas": {
+            "1": "Le guide recommande de mesurer la CK.",
+            "2": "Le guide recommande de mesurer la CK.",
+            "3": "Le guide recommande de mesurer la CK.",
+            "4": "Le guide recommande de mesurer la CK."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-013",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-048-06"
+          ],
+          "enonce": "Que vérifiez-vous à cette visite de suivi ? Choisissez-en DEUX.",
+          "choix": [
+            "L'observance du traitement",
+            "Les effets indésirables",
+            "Un bilan lipidique chaque mois",
+            "Une échographie du foie",
+            "Un électrocardiogramme",
+            "Un dosage de la vitamine D"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on revoit le patient dans les 3 à 6 mois suivant le début de la statine et on envisage les autres causes de lipides élevés, dont la non-observance. Les effets indésirables possibles comprennent les douleurs, la myopathie ou la faiblesse musculaires, la rhabdomyolyse, l'élévation de la glycémie, l'insuffisance rénale aiguë et l'atteinte hépatique.",
+          "pourquoi_pas": {
+            "2": "Un bilan mensuel n'est pas recommandé.",
+            "3": "L'échographie du foie ne fait pas partie du suivi d'une statine.",
+            "4": "L'électrocardiogramme ne fait pas partie du suivi d'une statine.",
+            "5": "La vitamine D ne fait pas partie du suivi d'une statine."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-suivi",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-CVP-causes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-CVP-effets",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-014",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-048-06"
+          ],
+          "enonce": "Quelle proportion des patients de plus de 65 ans cessent leur statine de prévention primaire en deux ans ? Choisissez-en UNE.",
+          "choix": [
+            "Environ 75 %",
+            "Environ 5 %",
+            "Environ 15 %",
+            "Environ 30 %",
+            "Environ 95 %"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on estime que 75 % des patients de plus de 65 ans qui commencent une statine en prévention primaire l'arrêtent dans les deux ans : l'observance doit être réévaluée.",
+          "pourquoi_pas": {
+            "1": "On estime que 75 % de ces patients cessent leur statine en deux ans.",
+            "2": "On estime que 75 % de ces patients cessent leur statine en deux ans.",
+            "3": "On estime que 75 % de ces patients cessent leur statine en deux ans.",
+            "4": "On estime que 75 % de ces patients cessent leur statine en deux ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-effets",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-048-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-048-06"
+          ],
+          "enonce": "Sa CK est normale et ses douleurs ont disparu. Quelle surveillance biologique prévoyez-vous ensuite ? Choisissez-en UNE.",
+          "choix": [
+            "Pas de CK ni d'ALT de routine",
+            "Une CK chaque mois",
+            "Une ALT aux 3 mois",
+            "Une CK et une ALT chaque année",
+            "Une CK à chaque visite"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on mesure l'ALT une seule fois dans les 3 premiers mois de la statine. Après le suivi initial, la surveillance de routine de la CK et de l'ALT n'est pas indiquée chez le patient asymptomatique.",
+          "pourquoi_pas": {
+            "1": "La CK n'est pas surveillée de routine chez le patient asymptomatique.",
+            "2": "L'ALT se mesure une seule fois dans les 3 premiers mois.",
+            "3": "La surveillance de routine n'est pas indiquée chez le patient asymptomatique.",
+            "4": "La CK n'est pas surveillée de routine chez le patient asymptomatique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-CVP-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
