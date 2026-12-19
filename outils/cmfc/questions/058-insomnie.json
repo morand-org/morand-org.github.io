@@ -1,0 +1,664 @@
+{
+ "sujet": {
+  "rang": 58,
+  "titre": "Insomnie"
+ },
+ "note": "Le registre demande aussi d'obtenir la version du partenaire de lit ou des parents (KE-058-02b) : aucune source canadienne lisible ne le traite ; objectif laissé de côté pour l'instant.",
+ "cas": [
+  {
+   "id": "C-058-01",
+   "milieu": "bureau",
+   "vignette": "Mme Roy, 47 ans, comptable, consulte pour une insomnie depuis quatre mois. Elle met plus d'une heure à s'endormir et se réveille vers 3 h sans pouvoir se rendormir. Le jour, elle est fatiguée, irritable et fait des erreurs au travail. Elle n'a pas d'antécédent médical connu et ne prend pas de médicament sur ordonnance.",
+   "questions": [
+    {
+     "id": "Q-058-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-058-01",
+      "KE-058-02c"
+     ],
+     "enonce": "Quels éléments recherchez-vous à l'anamnèse pour trouver une cause à son insomnie ? Choisissez-en TROIS.",
+     "choix": [
+      "Sa consommation de caféine et d'alcool",
+      "Les médicaments qu'elle prend",
+      "Des ronflements ou des jambes agitées",
+      "Son groupe sanguin et son facteur Rh",
+      "Les chirurgies dentaires de l'enfance",
+      "Le métier exercé par ses parents",
+      "Son rang dans la fratrie",
+      "Les vaccins reçus pendant l'enfance",
+      "L'âge de ses premières menstruations"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon le guide canadien de déprescription des BZRA (2018), l'insomnie peut être liée à la consommation de substances (caféine, alcool), à un médicament pris pour une autre affection (p. ex. un antidépresseur) ou à un autre trouble du sommeil, comme l'apnée du sommeil ou le syndrome des jambes sans repos. D'autres affections, comme une maladie respiratoire, une douleur, une nycturie ou un prurit nocturne, peuvent aussi la déclencher ou l'aggraver.",
+     "pourquoi_pas": {
+      "3": "Cet élément n'aide pas à trouver une cause à l'insomnie.",
+      "4": "Cet élément n'aide pas à trouver une cause à l'insomnie.",
+      "5": "Cet élément n'aide pas à trouver une cause à l'insomnie.",
+      "6": "Cet élément n'aide pas à trouver une cause à l'insomnie.",
+      "7": "Cet élément n'aide pas à trouver une cause à l'insomnie.",
+      "8": "Cet élément n'aide pas à trouver une cause à l'insomnie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-differentiel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BZRA-comorbidites",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-058-01"
+     ],
+     "enonce": "Quel élément est nécessaire pour parler d'insomnie ? Choisissez-en UNE.",
+     "choix": [
+      "Une atteinte du fonctionnement le jour",
+      "Un sommeil de moins de six heures par nuit",
+      "Une polysomnographie anormale",
+      "Plus de trois réveils chaque nuit",
+      "Un début des symptômes avant 40 ans"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le guide canadien de déprescription des BZRA (2018), l'insomnie, l'une des plaintes les plus fréquentes en première ligne, se caractérise par une difficulté à s'endormir ou à rester endormi, accompagnée d'une atteinte du fonctionnement le jour.",
+     "pourquoi_pas": {
+      "1": "La durée du sommeil seule ne définit pas l'insomnie ; il faut une atteinte du fonctionnement le jour.",
+      "2": "La définition repose sur les difficultés de sommeil et leurs effets le jour, pas sur un examen du sommeil.",
+      "3": "Le nombre de réveils ne suffit pas sans atteinte du fonctionnement le jour.",
+      "4": "L'âge du début ne fait pas partie de la définition."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-definition",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-058-01"
+     ],
+     "enonce": "Elle rapporte aussi une humeur triste et une perte d'intérêt depuis trois mois. Quelle conduite est la plus appropriée ? Choisissez-en UNE.",
+     "choix": [
+      "Évaluer et traiter d'abord la dépression",
+      "Prescrire un hypnotique pour un mois",
+      "Demander une polysomnographie en priorité",
+      "Prescrire de la quétiapine au coucher",
+      "Lui conseiller un verre de vin au coucher"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le guide canadien de déprescription des BZRA (2018), l'insomnie peut être liée à une maladie psychiatrique, comme un trouble anxieux ou une dépression majeure. Quand une affection associée cause l'insomnie, le traitement doit d'abord viser à optimiser le traitement de cette affection, et les problèmes de santé mentale qui y contribuent doivent être évalués avant de commencer un traitement.",
+     "pourquoi_pas": {
+      "1": "Un hypnotique ne traite pas la dépression qui peut causer son insomnie.",
+      "2": "Rien n'oriente vers un autre trouble du sommeil ; la dépression associée doit être évaluée d'abord.",
+      "3": "Choisir avec soin déconseille l'usage courant des antipsychotiques pour traiter l'insomnie.",
+      "4": "L'alcool peut lui-même contribuer à l'insomnie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-differentiel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BZRA-comorbidites",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-PSY-antipsychotiques",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-004",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-058-03d"
+     ],
+     "enonce": "Quels conseils lui donnez-vous pour son sommeil ? Choisissez-en TROIS.",
+     "choix": [
+      "Se lever à la même heure chaque matin",
+      "Quitter la chambre après 20 à 30 min d'éveil",
+      "Éviter la caféine après midi",
+      "Rester au lit jusqu'à l'endormissement",
+      "Regarder la télévision au lit",
+      "Faire une sieste chaque après-midi",
+      "Se coucher plus tôt pour récupérer",
+      "Prendre un verre de vin au coucher",
+      "Se lever plus tard après une mauvaise nuit"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon l'algorithme canadien de déprescription des BZRA (2019), les conseils comportementaux en première ligne comprennent : se coucher seulement quand on a sommeil, réserver le lit et la chambre au sommeil, sortir de la chambre si on ne dort pas après 20 à 30 minutes, se lever à la même heure chaque matin avec une alarme et éviter la caféine après midi. Choisir avec soin (psychiatrie, décembre 2026) recommande aussi d'éliminer les siestes le jour et d'éteindre les écrans une heure avant le coucher.",
+     "pourquoi_pas": {
+      "3": "Il faut plutôt sortir de la chambre si elle ne dort pas après 20 à 30 minutes.",
+      "4": "Le lit et la chambre doivent servir seulement au sommeil, et les écrans s'éteignent une heure avant le coucher.",
+      "5": "Choisir avec soin recommande d'éliminer les siestes le jour.",
+      "6": "Elle doit se coucher seulement quand elle a sommeil.",
+      "7": "L'alcool peut contribuer à l'insomnie.",
+      "8": "L'heure du lever doit rester la même chaque matin."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-algo-comportement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-PSY-antipsychotiques",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BZRA-differentiel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-058-04a"
+     ],
+     "enonce": "Elle demande un somnifère « pour passer à travers ». Si vous en prescrivez un, que lui expliquez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un usage limité à quatre semaines",
+      "Un effet qui augmente avec le temps",
+      "Un usage sûr avec un peu d'alcool",
+      "Une efficacité qui dure des années",
+      "Une conduite sans danger le lendemain"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le guide canadien de déprescription des BZRA (2018), les lignes directrices suggèrent de n'utiliser les BZRA que pour une courte durée (habituellement jusqu'à quatre semaines) pour traiter l'insomnie ; leur efficacité peut diminuer dès quatre semaines, alors que leurs effets indésirables persistent. Leur usage continu comporte des risques, comme les chutes, les troubles de la mémoire et les accidents de la route. Choisir avec soin (psychiatrie, décembre 2026) rappelle aussi l'atteinte cognitive et psychomotrice, l'abus et la dépendance.",
+     "pourquoi_pas": {
+      "1": "L'efficacité des BZRA peut diminuer dès quatre semaines, alors que les effets indésirables persistent.",
+      "2": "Avant de prescrire un médicament qui interagit avec l'alcool, il faut questionner la consommation d'alcool.",
+      "3": "L'efficacité des BZRA peut diminuer dès quatre semaines.",
+      "4": "Les BZRA sont associés aux accidents de la route et à une atteinte psychomotrice."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-definition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BZRA-mefaits",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BZRA-entretien",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CHOISIR-PSY-benzo",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BC-ALC-indications",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-058-02",
+   "milieu": "domicile",
+   "vignette": "M. Bergeron, 84 ans, vit en CHSLD depuis un an. Il a une démence légère et a fait une chute la nuit il y a trois semaines, sans fracture. Il prend du zopiclone 7,5 mg au coucher depuis une hospitalisation il y a trois ans. L'infirmière vous demande de renouveler l'ordonnance. Elle précise qu'il dort l'après-midi dans son fauteuil et que le personnel le réveille vers 2 h pour les soins.",
+   "questions": [
+    {
+     "id": "Q-058-006",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-058-05"
+     ],
+     "enonce": "Avant de décider, quelle information cherchez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "La raison du début du zopiclone",
+      "La marque du comprimé utilisé",
+      "Son taux récent de vitamine B12",
+      "L'heure de son dernier repas",
+      "Son score de Glasgow à l'arrivée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon l'algorithme canadien de déprescription des BZRA (2019), il faut d'abord savoir pourquoi le patient prend un BZRA ; en cas de doute, on vérifie s'il a des antécédents d'anxiété ou une consultation en psychiatrie, ou si le médicament a été commencé à l'hôpital pour le sommeil ou lors d'un deuil. La déprescription vise les personnes de 65 ans et plus qui prennent un BZRA, peu importe la durée.",
+     "pourquoi_pas": {
+      "1": "Cette information n'aide pas à décider si le zopiclone peut être réduit.",
+      "2": "Cette information n'aide pas à décider si le zopiclone peut être réduit.",
+      "3": "Cette information n'aide pas à décider si le zopiclone peut être réduit.",
+      "4": "Cette information n'aide pas à décider si le zopiclone peut être réduit."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-algo-admissibles",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-058-05",
+      "KE-058-04b"
+     ],
+     "enonce": "Que recommandez-vous pour le zopiclone ? Choisissez-en UNE.",
+     "choix": [
+      "Proposer une réduction graduelle",
+      "Le renouveler pour une autre année",
+      "Le remplacer par du diazépam",
+      "L'arrêter d'un coup dès ce soir",
+      "Ajouter de la quétiapine au coucher"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le guide canadien de déprescription des BZRA (2018) recommande d'offrir une déprescription par réduction graduelle à tous les adultes qui prennent un BZRA, surtout à partir de 65 ans. Choisir avec soin (gériatrie) rappelle que le risque d'accidents de la route, de chutes et de fractures de la hanche menant à une hospitalisation ou au décès peut plus que doubler chez les personnes âgées qui prennent une benzodiazépine ou un autre sédatif-hypnotique.",
+     "pourquoi_pas": {
+      "1": "Son âge et sa chute récente pèsent contre la poursuite ; une réduction doit lui être offerte.",
+      "2": "Passer à un BZRA à longue action ne réduit pas les symptômes de sevrage et n'améliore pas les taux d'arrêt plus que la réduction graduelle.",
+      "3": "La réduction doit être très graduelle pour limiter les symptômes de sevrage.",
+      "4": "Choisir avec soin déconseille l'usage courant des antipsychotiques pour traiter l'insomnie, à tout âge."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-offrir",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-GER-sedatifs",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BZRA-sevrage",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CHOISIR-PSY-antipsychotiques",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-058-04c"
+     ],
+     "enonce": "Sa fille, qui le représente, accepte la réduction. Quel rythme proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "25 % de moins toutes les 2 semaines",
+      "La moitié de la dose chaque jour",
+      "Un arrêt complet après la première semaine",
+      "Environ 5 % de moins chaque année",
+      "Trois quarts de la dose en moins ce soir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le guide canadien de déprescription des BZRA (2018), des réductions très graduelles jusqu'aux plus faibles doses offertes (p. ex. 25 % toutes les deux semaines, puis 12,5 % toutes les deux semaines vers la fin), suivies de jours sans médicament, ont été utilisées avec succès. La raison de la déprescription doit être expliquée et le plan de réduction, négocié.",
+     "pourquoi_pas": {
+      "1": "Une réduction aussi rapide expose aux symptômes de sevrage ; elle doit être très graduelle.",
+      "2": "Un arrêt aussi rapide expose aux symptômes de sevrage ; la réduction doit être très graduelle.",
+      "3": "Ce rythme est beaucoup plus lent que celui utilisé avec succès dans les essais.",
+      "4": "Une baisse aussi brusque expose aux symptômes de sevrage ; la réduction doit être très graduelle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-sevrage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BZRA-negocier",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-009",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-058-03d"
+     ],
+     "enonce": "Quelles mesures proposez-vous au personnel pour améliorer son sommeil ? Choisissez-en TROIS.",
+     "choix": [
+      "Ouvrir les rideaux le jour",
+      "Le garder actif et limiter le sommeil le jour",
+      "Éviter de le réveiller la nuit pour les soins",
+      "Lui servir un café après le souper",
+      "Le réveiller aux tournées de nuit",
+      "Garder les rideaux fermés le jour",
+      "Lui proposer une longue sieste",
+      "Augmenter le volume des alarmes",
+      "Lui servir une collation copieuse au coucher"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon l'algorithme canadien de déprescription des BZRA (2019), les conseils sur le sommeil en établissement comprennent : ouvrir les rideaux le jour pour profiter de la lumière, réduire le bruit des alarmes, augmenter l'activité le jour et décourager le sommeil diurne, réduire les siestes (pas de sieste après 14 h), limiter la nourriture, la caféine et le tabac avant le coucher, faire aller le résident à la toilette avant de se coucher, encourager des heures régulières de coucher et de lever et éviter de le réveiller la nuit pour les soins directs.",
+     "pourquoi_pas": {
+      "3": "La caféine est à limiter avant le coucher.",
+      "4": "Il faut plutôt éviter de le réveiller la nuit pour les soins directs.",
+      "5": "Il faut plutôt ouvrir les rideaux le jour pour profiter de la lumière.",
+      "6": "Il faut plutôt réduire le nombre de siestes, sans sieste après 14 h.",
+      "7": "Il faut plutôt réduire le bruit des alarmes.",
+      "8": "La nourriture est à limiter avant le coucher."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-algo-institution",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-058-03",
+   "milieu": "bureau",
+   "vignette": "M. Lavoie, 61 ans, chauffeur de taxi, a perdu sa conjointe il y a deux mois. Lors d'une visite à l'urgence pour des palpitations et une insomnie, on lui a prescrit du lorazépam 1 mg au coucher, renouvelé depuis par une clinique sans rendez-vous. Il dort mieux et vous demande un renouvellement pour six mois.",
+   "questions": [
+    {
+     "id": "Q-058-010",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-058-02c",
+      "KE-058-01"
+     ],
+     "enonce": "Avant de répondre à sa demande, quels éléments précisez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Sa consommation d'alcool",
+      "Des symptômes de dépression",
+      "Son dernier bilan lipidique",
+      "Son vaccin contre le zona",
+      "Son dernier dépistage colorectal",
+      "Sa taille et son poids à 20 ans"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les lignes directrices de la Colombie-Britannique sur le trouble lié à l'usage d'alcool (2024) recommandent de questionner la consommation d'alcool avant de prescrire un médicament connu pour interagir avec l'alcool. Selon le guide canadien de déprescription des BZRA (2018), l'insomnie peut aussi être liée à une maladie psychiatrique, comme une dépression majeure ; les problèmes de santé mentale qui y contribuent doivent être évalués avant de commencer un traitement ou d'envisager la déprescription.",
+     "pourquoi_pas": {
+      "2": "Cet élément ne change pas la décision de renouveler ou non le lorazépam.",
+      "3": "Cet élément ne change pas la décision de renouveler ou non le lorazépam.",
+      "4": "Cet élément ne change pas la décision de renouveler ou non le lorazépam.",
+      "5": "Cet élément ne change pas la décision de renouveler ou non le lorazépam."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-indications",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BZRA-comorbidites",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-058-04c",
+      "KE-058-04a"
+     ],
+     "enonce": "Que lui proposez-vous pour le lorazépam ? Choisissez-en UNE.",
+     "choix": [
+      "Un plan de réduction jusqu'à l'arrêt",
+      "Un renouvellement de six mois",
+      "Un passage au clonazépam à longue action",
+      "L'ajout de quétiapine au coucher",
+      "Une dose doublée pour mieux dormir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Choisir avec soin (psychiatrie, décembre 2026) recommande de ne pas continuer de façon routinière une benzodiazépine commencée lors d'un épisode aigu sans une révision attentive et un plan de réduction et d'arrêt une fois l'épisode résolu ; ce plan doit être discuté avec le patient. Selon le guide canadien de déprescription des BZRA (2018), les lignes directrices suggèrent d'essayer de cesser un BZRA prescrit pour l'insomnie après quatre semaines.",
+     "pourquoi_pas": {
+      "1": "Les benzodiazépines causent une atteinte cognitive et psychomotrice, un risque important pour un chauffeur de taxi.",
+      "2": "Passer à un BZRA à longue action n'aide pas plus que la réduction graduelle.",
+      "3": "Choisir avec soin déconseille l'usage courant des antipsychotiques pour traiter l'insomnie.",
+      "4": "Les benzodiazépines exposent à l'abus et à la dépendance ; le but est de réduire la dose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHOISIR-PSY-benzo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BZRA-arret-4sem",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BZRA-sevrage",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CHOISIR-PSY-antipsychotiques",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-058-03b"
+     ],
+     "enonce": "Il demande ce qu'il peut faire au lieu d'un médicament. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "La thérapie cognitivo-comportementale",
+      "De la quétiapine à faible dose au coucher",
+      "Un verre de vin rouge au coucher",
+      "Une sieste d'une heure chaque après-midi",
+      "La télévision au lit pour se détendre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Choisir avec soin (psychiatrie, décembre 2026), il est prudent de commencer par des mesures non pharmacologiques, comme la thérapie cognitivo-comportementale de l'insomnie quand elle est accessible et une bonne hygiène du sommeil (p. ex. éliminer les siestes et éteindre les écrans une heure avant le coucher). L'algorithme canadien de déprescription des BZRA (2019) précise que la TCC comprend des séances sur le sommeil, le contrôle des stimuli et la restriction du sommeil, et qu'elle améliore le sommeil dans les essais. Quand le coût ou l'accès pose problème, des options en ligne et d'autothérapie existent.",
+     "pourquoi_pas": {
+      "1": "Choisir avec soin déconseille l'usage courant des antipsychotiques pour traiter l'insomnie.",
+      "2": "L'alcool peut contribuer à l'insomnie.",
+      "3": "Il est conseillé d'éliminer les siestes le jour.",
+      "4": "Il est conseillé de réserver le lit au sommeil et d'éteindre les écrans une heure avant le coucher."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHOISIR-PSY-antipsychotiques",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BZRA-algo-tcc",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BZRA-tcc",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BZRA-differentiel",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BZRA-algo-comportement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-058-013",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-058-04c"
+     ],
+     "enonce": "Il accepte de réduire le lorazépam. À chaque étape, que surveillez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Les symptômes de sevrage",
+      "La qualité de son sommeil",
+      "L'évolution de son humeur",
+      "Sa glycémie à jeun",
+      "Son taux de TSH",
+      "Sa fonction rénale",
+      "Son bilan lipidique",
+      "Son poids chaque jour",
+      "Son taux de ferritine"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon le guide canadien de déprescription des BZRA (2018), à chaque étape de la réduction (environ toutes les une à deux semaines), on surveille la gravité et la fréquence des symptômes de sevrage (anxiété, irritabilité, sudation, symptômes gastro-intestinaux, insomnie), les bienfaits possibles (moins de sédation le jour, meilleure cognition, moins de chutes), l'humeur, la qualité du sommeil et les changements du sommeil. Ce suivi peut se faire lors d'un rendez-vous ou par téléphone. Quand ils surviennent, les symptômes de sevrage sont le plus souvent légers et brefs, de quelques jours à environ quatre semaines.",
+     "pourquoi_pas": {
+      "3": "Cet examen ne fait pas partie de la surveillance recommandée pendant la réduction.",
+      "4": "Cet examen ne fait pas partie de la surveillance recommandée pendant la réduction.",
+      "5": "Cet examen ne fait pas partie de la surveillance recommandée pendant la réduction.",
+      "6": "Cet examen ne fait pas partie de la surveillance recommandée pendant la réduction.",
+      "7": "Cet examen ne fait pas partie de la surveillance recommandée pendant la réduction.",
+      "8": "Cet examen ne fait pas partie de la surveillance recommandée pendant la réduction."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-suivi",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

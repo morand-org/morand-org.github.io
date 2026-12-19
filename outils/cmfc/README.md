@@ -78,21 +78,22 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 19 déc. 2026 : 186 cas et 721 questions, plus 807 questions éclair (anémie 25, antibiotiques 23, asthme 24, cardiopathie ischémique 24, cessation du
-tabagisme 24, démence 20, dépression 20, diabète 21, douleur thoracique 15, enfants 15, examen médical périodique et dépistage 25, faux croup 19, fibrillation
+État au 19 déc. 2026 : 204 cas et 788 questions, plus 935 questions éclair (anémie 25, antibiotiques 23, anxiété 28, asthme 24, cardiopathie ischémique 24, céphalée 28, cessation du
+tabagisme 24, démence 20, dépression 20, diabète 21, douleur chronique 19, douleur thoracique 15, enfants 15, examen médical périodique et dépistage 25, faux croup 19, fibrillation
 auriculaire 24, fièvre 28, grossesse 20, hépatite 26, hyperlipidémie 25, hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25,
-infections transmises sexuellement 24, insuffisance cardiaque 22, insuffisance rénale 26, masse au sein 33, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27,
-personnes âgées 19, pneumonie 27, prostate 30, soins du nourrisson 33, soins palliatifs 15, suicide 15, thyroïde 26). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
+infections transmises sexuellement 24, insomnie 26, insuffisance cardiaque 22, insuffisance rénale 26, masse au sein 33, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27,
+personnes âgées 19, pneumonie 27, prostate 30, soins du nourrisson 33, soins palliatifs 15, suicide 15, thyroïde 26, usage de substances et addiction 27). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
 7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24, insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et
 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et
 11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16, antibiotiques 4 et 15,
 infections des voies respiratoires supérieures 4 et 17, infections transmises sexuellement 4 et 18, infection urinaire 4 et 19,
 pneumonie 4 et 18, cessation du tabagisme 4 et 17, examen médical périodique et dépistage 4 et 20, masse au sein 6 et 27,
 ostéoporose 4 et 17, prostate 5 et 22, anémie 6 et 22, hépatite 6 et 22,
-hyperlipidémie 4 et 15, insuffisance rénale 5 et 18, thyroïde 4 et 14), aucune relue ; 139 sources, 938 extraits vérifiés. Répartition par rapport au plan
-directeur : milieux bureau 56 %, hôpital 13 %, urgence 14 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %,
-diagnostic 33 %, prise en charge 35 %, prévention 15 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 17 %, diagnostic
-33 %, prise en charge 34 %, prévention 16 %. Le lot 2 (diabète, démence,
+hyperlipidémie 4 et 15, insuffisance rénale 5 et 18, thyroïde 4 et 14, anxiété 4 et 14, céphalée 4 et 15, douleur chronique 3 et 11,
+insomnie 3 et 13, usage de substances et addiction 4 et 14), aucune relue ; 152 sources, 1025 extraits vérifiés. Répartition par rapport au plan
+directeur : milieux bureau 57 %, hôpital 12 %, urgence 14 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %,
+diagnostic 32 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic
+31 %, prise en charge 36 %, prévention 15 %. Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -187,6 +188,23 @@ le GÉCSSP et nomment l'écart. Le guide du bilan hépatique (2011) et celui de 
 en vigueur sur le site de la Colombie-Britannique, mais leur actualité n'est pas confirmée par une source plus récente. Sans source :
 KE-095-03 pour la technique d'examen de la glande (seule la conduite devant une anomalie palpable est couverte) et KE-060-05 pour
 les produits naturels (les AINS et les autres médicaments néphrotoxiques sont couverts).
+Lot 8 (santé mentale et douleur : anxiété, céphalée, douleur chronique, insomnie, usage de substances et addiction ; choisi selon
+la recommandation, publication sans consultation). Anxiété : ligne directrice canadienne de Katzman et coll. (BMC Psychiatry,
+2014), la plus récente ligne directrice canadienne complète ; son actualité n'est pas confirmée par une source plus récente.
+Céphalée : ligne directrice canadienne pour la première ligne (Becker et coll., Le Médecin de famille canadien, 2015, PDF de la
+Société canadienne des céphalées), recommandations de 2013 de la Société canadienne des céphalées sur la crise migraineuse,
+Choisir avec soin (céphalées 2020, neurologie 2022) et synthèse du JAMC sur l'hémorragie sous-arachnoïdienne (2012, archive de
+Bibliothèque et Archives Canada) ; artérite à cellules géantes selon le parcours de l'Alberta destiné aux patients (MyHealth
+Alberta, 2024 ; le parcours destiné aux cliniciens refuse le téléchargement), source provinciale signalée. Douleur chronique :
+ligne directrice canadienne de 2025 sur la prescription d'opioïdes (résumé du Centre national de la douleur, Université
+McMaster). Insomnie : ligne directrice canadienne de déprescription des BZRA (2018) et son algorithme (2019), Choisir avec soin
+(psychiatrie, décembre 2026 ; gériatrie). Usage de substances : Repères canadiens sur l'alcool et la santé (CCDUS, 2023), ligne
+directrice nationale de l'ICRAS sur le trouble lié à l'usage d'opioïdes (mise à jour 2024 et version française de 2018), Choisir
+avec soin (médecine des toxicomanies, 2022) et, la ligne directrice nationale de 2023 sur le trouble lié à l'usage d'alcool (JAMC)
+étant illisible d'ici, les lignes directrices de la Colombie-Britannique (2024) qui l'adaptent, source provinciale signalée. Sans
+source canadienne lisible : KE-005-04b pour la violence et KE-005-07 pour les ressources communautaires, KE-012-02d, KE-028-01a,
+01b, 02, 03a, 03b, 07, 08a, 08b et 09 (et KE-028-06 pour les ordonnances multiples), KE-058-02b. KE-101-06a, 07a et 07b
+(opioïdes au long cours ou nouvelle ordonnance) sont traités dans le sujet Douleur chronique, avec les mêmes extraits.
 
 ## Page `/cmfc/` (prototype caché)
 

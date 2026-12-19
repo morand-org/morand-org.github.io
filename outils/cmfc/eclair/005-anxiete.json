@@ -1,0 +1,921 @@
+{
+  "sujet": {
+    "rang": 5,
+    "titre": "Anxiété"
+  },
+  "note": "Source : ligne directrice canadienne de pratique clinique sur les troubles anxieux, liés au stress et obsessionnels-compulsifs (Katzman et coll., BMC Psychiatry, 2014), la plus récente ligne directrice canadienne complète ; Repères canadiens sur l'alcool et la santé (CCDUS, 2023).",
+  "questions": [
+    {
+      "id": "E-005-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-01"
+      ],
+      "enonce": "En première ligne, quelle proportion des patients atteints d'un TAG rapporte des douleurs physiques ?",
+      "choix": [
+        "60 à 94 %",
+        "5 à 10 %",
+        "15 à 25 %",
+        "Moins de 3 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), en première ligne, 60 à 94 % des patients atteints d'un TAG rapportent des symptômes physiques douloureux, qui motivent la première consultation dans 72 % des cas.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-somatique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-01"
+      ],
+      "enonce": "Dans le TAG, quelle part des premières consultations est motivée par des symptômes physiques douloureux ?",
+      "choix": [
+        "72 %",
+        "10 %",
+        "25 %",
+        "Moins de 5 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), les symptômes physiques douloureux sont la raison principale de la première consultation dans 72 % des cas de TAG vus en première ligne.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-somatique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-005-01"
+      ],
+      "enonce": "Quelle est la prévalence à vie des troubles anxieux selon la ligne directrice canadienne ?",
+      "choix": [
+        "Jusqu'à 31 %",
+        "Environ 2 %",
+        "Environ 75 %",
+        "Moins de 1 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), les troubles anxieux sont parmi les troubles mentaux les plus fréquents, avec une prévalence à vie qui atteint 31 %.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-prevalence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-005-05"
+      ],
+      "enonce": "Depuis combien de temps les inquiétudes excessives doivent-elles être présentes pour un TAG ?",
+      "choix": [
+        "Six mois",
+        "Deux semaines",
+        "Un mois",
+        "Cinq ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), le TAG se caractérise par une anxiété et des inquiétudes excessives à propos de plusieurs événements ou activités, présentes la plupart des jours depuis six mois.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-classification",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-005-02"
+      ],
+      "enonce": "Qu'est-ce qui distingue un trouble anxieux de l'anxiété de la vie courante ?",
+      "choix": [
+        "Une atteinte du fonctionnement",
+        "Des palpitations à l'effort",
+        "Un début après 40 ans",
+        "Des antécédents familiaux nets"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), l'anxiété peut faire partie de la vie courante, mais les troubles anxieux s'accompagnent d'une détresse cliniquement significative ou d'une atteinte du fonctionnement social, professionnel ou autre.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-normal",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-04d"
+      ],
+      "enonce": "Avant de poser un diagnostic de trouble anxieux, quel effet des symptômes discutez-vous avec le patient ?",
+      "choix": [
+        "L'effet sur son fonctionnement",
+        "L'effet sur sa pression artérielle",
+        "L'effet sur sa vision de près",
+        "L'effet sur son taux de sucre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), l'évaluation initiale comprend les symptômes anxieux et le fonctionnement, puisque les critères diagnostiques exigent une détresse ou une atteinte du fonctionnement.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-bilan",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-KATZ-normal",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-04c"
+      ],
+      "enonce": "Quelle évaluation explicite fait-on chez un patient atteint d'un trouble anxieux ?",
+      "choix": [
+        "Le risque suicidaire",
+        "La densité osseuse",
+        "L'acuité auditive",
+        "La force de préhension"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), les patients atteints d'un trouble anxieux doivent faire l'objet d'une évaluation explicite du risque suicidaire.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-suicide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-04c"
+      ],
+      "enonce": "Quelle comorbidité augmente nettement le risque suicidaire d'un patient atteint d'un trouble anxieux ?",
+      "choix": [
+        "Un trouble de l'humeur",
+        "Une rhinite allergique",
+        "Une hypertension légère",
+        "Une arthrose du genou"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), un trouble de l'humeur associé augmente significativement le risque de comportement suicidaire chez les patients atteints d'un trouble anxieux.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-suicide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-04b"
+      ],
+      "enonce": "Avec quels troubles l'anxiété est-elle fréquemment associée ?",
+      "choix": [
+        "Usage de substances et humeur",
+        "Psoriasis et dermatite atopique",
+        "Migraine et vertige positionnel",
+        "Asthme et rhinite allergique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), l'anxiété est souvent associée à un trouble lié à l'usage de substances ou à un trouble de l'humeur, ce qui a des conséquences importantes pour le diagnostic et le traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-comorbidite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-04a"
+      ],
+      "enonce": "Quelle affection médicale peut provoquer des symptômes de panique ?",
+      "choix": [
+        "L'hypoglycémie",
+        "La rosacée",
+        "L'otite externe",
+        "La gonarthrose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), l'hyperthyroïdie ou l'hypothyroïdie, l'hypoglycémie, l'épilepsie et les maladies cardiaques peuvent être associées à des symptômes de panique.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-panique-medical",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-04a"
+      ],
+      "enonce": "Quel produit peut déclencher des attaques de panique ?",
+      "choix": [
+        "Un décongestionnant nasal",
+        "Un supplément de vitamine D",
+        "Un laxatif émollient",
+        "Des larmes artificielles"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), les attaques de panique peuvent être associées aux décongestionnants, aux stimulants, aux bronchodilatateurs bêta-agonistes, à la caféine, ou à l'intoxication ou au sevrage de drogues.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-panique-medical",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-005-09",
+        "KE-005-04b"
+      ],
+      "enonce": "Quelles consommations l'évaluation initiale d'un patient anxieux doit-elle couvrir ?",
+      "choix": [
+        "Alcool, caféine et drogues",
+        "Fruits, légumes et produits laitiers",
+        "Viande rouge, sel et sucre",
+        "Eau, thé et jus de fruits"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), l'évaluation initiale comprend une revue des systèmes, des médicaments prescrits et en vente libre, et de la consommation d'alcool, de caféine et de drogues, en plus des symptômes et du fonctionnement.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-bilan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-005-06"
+      ],
+      "enonce": "Un trouble panique connu répond moins bien au traitement : que réévaluez-vous ?",
+      "choix": [
+        "Le diagnostic et les comorbidités",
+        "Le fabricant de son médicament générique",
+        "L'heure de ses repas du soir",
+        "Son groupe sanguin et son Rh"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), devant une réponse insuffisante, il faut réévaluer le diagnostic et rechercher une comorbidité médicale (p. ex. une cardiopathie ischémique) ou psychiatrique (p. ex. un trouble lié à l'usage de substances).",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-panique-tx",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-KATZ-differentiel",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-005-03",
+        "KE-005-04a"
+      ],
+      "enonce": "Quel trouble faut-il exclure avant d'attribuer une dyspnée aiguë à l'anxiété ?",
+      "choix": [
+        "Un trouble cardiopulmonaire",
+        "Une dermatite séborrhéique",
+        "Une otite moyenne séreuse",
+        "Une entorse de la cheville gauche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), devant une anxiété excessive, il faut rechercher les autres causes possibles des symptômes, dont une substance ou une affection médicale comme l'hyperthyroïdie ou un trouble cardiopulmonaire.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-differentiel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-005-04a"
+      ],
+      "enonce": "Une affection médicale associée empêche-t-elle de diagnostiquer aussi un trouble anxieux ?",
+      "choix": [
+        "Non, la comorbidité est fréquente",
+        "Oui, il faut d'abord la guérir",
+        "Oui, dans la plupart des situations",
+        "Oui, si elle touche le cœur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), il faut rechercher les autres causes des symptômes, mais les comorbidités sont fréquentes : une autre affection n'exclut pas forcément le diagnostic d'un trouble anxieux.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-differentiel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-08",
+        "KE-005-07"
+      ],
+      "enonce": "Quelle psychothérapie est un traitement de première intention du TAG ?",
+      "choix": [
+        "La thérapie cognitivo-comportementale",
+        "La psychanalyse freudienne de longue durée",
+        "L'hypnose ericksonienne",
+        "La thérapie par le cri primal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), la TCC est une option de première intention efficace du TAG, aussi efficace que la pharmacothérapie.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-TAG",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-KATZ-psychotherapie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "Quel médicament est une option de première intention du TAG ?",
+      "choix": [
+        "La sertraline",
+        "La quétiapine",
+        "Le bupropion",
+        "L'halopéridol"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), la pharmacothérapie du TAG commence par une option de première intention : un ISRS (escitalopram, paroxétine, sertraline), un IRSN (duloxétine, venlafaxine XR) ou l'agomélatine.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-TAG",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "Combien de temps faut-il habituellement pour qu'un médicament commence à soulager l'anxiété ?",
+      "choix": [
+        "Deux à huit semaines",
+        "Un à deux jours",
+        "Environ six à douze mois",
+        "Moins de 24 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), la pharmacothérapie s'accompagne souvent d'un délai de deux à huit semaines avant le soulagement des symptômes, et la réponse complète peut prendre 12 semaines ou plus.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "Combien de temps poursuit-on la pharmacothérapie d'un trouble anxieux qui a bien répondu ?",
+      "choix": [
+        "Au moins 12 à 24 mois",
+        "Environ quatre semaines",
+        "Trois mois au maximum",
+        "Jusqu'à la fin des symptômes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), un traitement prolongé améliore encore les symptômes et prévient la rechute ; il devrait se poursuivre au moins 12 à 24 mois chez la plupart des patients.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "À quelle dose commence-t-on un antidépresseur pour un trouble anxieux ?",
+      "choix": [
+        "Faible, puis titrée",
+        "Maximale d'emblée",
+        "Une dose de charge",
+        "Double de la dose usuelle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), le médicament est commencé à faible dose puis augmenté par paliers d'une à deux semaines sur quatre à six semaines ; on revoit le patient aux deux semaines pendant six semaines, puis chaque mois.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "Quel effet indésirable des ISRS les patients trouvent-ils parmi les plus dérangeants ?",
+      "choix": [
+        "La dysfonction sexuelle",
+        "La perte de cheveux",
+        "La toux sèche persistante",
+        "La photosensibilité"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), les effets indésirables que les patients jugent les plus dérangeants sont la dysfonction sexuelle, la somnolence, la fatigue et la prise de poids.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-effets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "Que risque un patient qui cesse brusquement un ISRS ou un IRSN ?",
+      "choix": [
+        "Un syndrome d'arrêt",
+        "Une hypertension maligne",
+        "Une hypoglycémie",
+        "Une crise d'épilepsie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), l'arrêt brusque d'un ISRS ou d'un IRSN peut causer un syndrome d'arrêt avec des symptômes gastro-intestinaux, psychiatriques, vasomoteurs et autres.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-effets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "Comment limite-t-on habituellement l'usage des benzodiazépines dans les troubles anxieux ?",
+      "choix": [
+        "À un usage à court terme",
+        "À la nuit seulement",
+        "Aux plus de 65 ans",
+        "À un usage quotidien prolongé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), en raison du risque de dépendance, de sédation et d'atteinte cognitive, les benzodiazépines devraient habituellement être limitées à un usage à court terme, avec prudence en cas de trouble lié à l'usage de substances.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-benzo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "Quel risque des benzodiazépines est accru après 65 ans ?",
+      "choix": [
+        "Les chutes et les fractures",
+        "Les calculs rénaux",
+        "La perte d'audition",
+        "Les ulcères gastriques hémorragiques"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), les patients âgés (généralement plus de 65 ans) peuvent être à risque élevé de chutes et de fractures en raison de l'atteinte psychomotrice associée aux benzodiazépines.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-benzo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-025",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-005-09"
+      ],
+      "enonce": "Un patient anxieux boit pour se calmer : au-delà de combien de verres par occasion le risque augmente-t-il ?",
+      "choix": [
+        "Plus de deux",
+        "Plus de six",
+        "Plus de huit",
+        "Plus de dix"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les Repères canadiens sur l'alcool et la santé (CCDUS, 2023), boire plus de 2 verres standard par occasion est associé à un risque accru de méfaits ; le risque devient de plus en plus élevé à partir de 7 verres par semaine.",
+      "sources": [
+        {
+          "extrait": "SRC-CCDUS-continuum",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-026",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-08"
+      ],
+      "enonce": "Quel avantage de la TCC sur les médicaments est rapporté après l'arrêt du traitement ?",
+      "choix": [
+        "Des gains plus durables",
+        "Moins de séances",
+        "Un effet beaucoup plus rapide",
+        "Un coût moins élevé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), après l'arrêt du traitement, les gains obtenus par la TCC pourraient persister plus longtemps que ceux de la pharmacothérapie ; la TCC aide aussi à cesser les benzodiazépines.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-tcc-durable",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-027",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07"
+      ],
+      "enonce": "Quelle place occupent les antipsychotiques atypiques dans les troubles anxieux ?",
+      "choix": [
+        "Deuxième ligne ou adjuvant",
+        "Première ligne unique",
+        "Traitement préventif de base",
+        "Premier choix chez l'aîné"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), les antipsychotiques atypiques sont généralement recommandés en deuxième ou en troisième intention, ou comme traitement d'appoint.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-effets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-005-028",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-005-07",
+        "KE-005-08"
+      ],
+      "enonce": "Que doit savoir chaque patient au début du traitement d'un trouble anxieux ?",
+      "choix": [
+        "Le délai d'effet du traitement",
+        "Le prix exact de chaque comprimé",
+        "Le nom du fabricant",
+        "La date de péremption"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur l'anxiété (Katzman, 2014), chaque patient devrait recevoir de l'information sur son trouble, l'efficacité (y compris le délai d'effet attendu) et la tolérance des traitements, les facteurs aggravants et les signes de rechute.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-traitements",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

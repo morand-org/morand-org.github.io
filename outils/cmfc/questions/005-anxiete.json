@@ -1,0 +1,677 @@
+{
+  "sujet": {
+    "rang": 5,
+    "titre": "Anxiété"
+  },
+  "note": "Sources : ligne directrice canadienne sur les troubles anxieux (Katzman et coll., BMC Psychiatry 2014, toujours la référence, aucune mise à jour publiée) ; Choisir avec soin (psychiatrie) ; Repères canadiens sur l'alcool et la santé (CCDUS, 2023). Les situations de violence (élément 4b) et les ressources communautaires (élément 7) n'ont pas d'extrait propre dans ces sources.",
+  "cas": [
+    {
+      "id": "C-005-01",
+      "milieu": "bureau",
+      "vignette": "Mme Tremblay, 34 ans, consulte pour la quatrième fois en trois mois : céphalées, douleurs au cou et aux épaules, fatigue et ballonnements. Ses examens sanguins et son examen physique sont normaux. Elle s'inquiète presque chaque jour depuis huit mois pour son travail, ses enfants et ses finances, et n'arrive pas à « décrocher ». Elle dort mal, se sent tendue et s'impatiente avec ses enfants.",
+      "questions": [
+        {
+          "id": "Q-005-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-005-01",
+            "KE-005-05"
+          ],
+          "enonce": "Quelle hypothèse explique le mieux l'ensemble de son tableau ? Choisissez-en UNE.",
+          "choix": [
+            "Un trouble d'anxiété généralisée",
+            "Une fibromyalgie débutante",
+            "Un syndrome de fatigue chronique",
+            "Un syndrome de l'intestin irritable",
+            "Une hypothyroïdie subclinique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), le trouble d'anxiété généralisée se caractérise par une anxiété et des inquiétudes excessives à propos de plusieurs sujets, présentes la plupart des jours depuis six mois. En première ligne, 60 à 94 % des patients qui en sont atteints rapportent des symptômes physiques douloureux, et ces symptômes sont la raison de la première consultation dans 72 % des cas.",
+          "pourquoi_pas": {
+            "1": "La fibromyalgie n'explique pas les inquiétudes excessives présentes presque chaque jour depuis huit mois.",
+            "2": "La fatigue n'est qu'un élément ; les inquiétudes excessives et la tension orientent vers l'anxiété.",
+            "3": "Les ballonnements n'expliquent ni les inquiétudes ni les autres symptômes.",
+            "4": "Ses examens sanguins sont normaux et l'hypothyroïdie n'explique pas les inquiétudes excessives."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-somatique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-KATZ-classification",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-002",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-005-04a",
+            "KE-005-04b",
+            "KE-005-09"
+          ],
+          "enonce": "Avant de poser le diagnostic, quels éléments précisez-vous à l'anamnèse ? Choisissez-en TROIS.",
+          "choix": [
+            "Sa consommation d'alcool et de drogues",
+            "Sa consommation quotidienne de caféine",
+            "Les médicaments en vente libre qu'elle prend",
+            "Son groupe sanguin et son facteur Rh",
+            "Les vaccins reçus dans son enfance",
+            "L'âge de ses premières menstruations",
+            "Ses voyages des dix dernières années",
+            "Les chirurgies dentaires passées",
+            "Son rang dans la fratrie"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), l'évaluation initiale comprend une revue des systèmes, des médicaments prescrits, des produits en vente libre, de la consommation d'alcool, de caféine et de drogues, en plus de l'évaluation des symptômes anxieux et du fonctionnement. Une substance (drogue ou médicament) peut être la cause directe des symptômes.",
+          "pourquoi_pas": {
+            "3": "Cet élément ne fait pas partie de l'évaluation initiale recommandée pour des symptômes anxieux.",
+            "4": "Cet élément ne fait pas partie de l'évaluation initiale recommandée pour des symptômes anxieux.",
+            "5": "Cet élément ne fait pas partie de l'évaluation initiale recommandée pour des symptômes anxieux.",
+            "6": "Cet élément ne fait pas partie de l'évaluation initiale recommandée pour des symptômes anxieux.",
+            "7": "Cet élément ne fait pas partie de l'évaluation initiale recommandée pour des symptômes anxieux.",
+            "8": "Cet élément ne fait pas partie de l'évaluation initiale recommandée pour des symptômes anxieux."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-bilan",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-KATZ-differentiel",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-003",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-005-04c"
+          ],
+          "enonce": "Elle dit qu'elle se sent « au bout du rouleau ». Que lui demandez-vous ensuite ? Choisissez-en UNE.",
+          "choix": [
+            "Si elle a des idées suicidaires",
+            "Si elle prend des vitamines",
+            "Si elle a déjà vu un naturopathe",
+            "Si elle dort plus de huit heures",
+            "Si elle fait du sport le matin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), les troubles anxieux sont associés à un risque accru de tentatives de suicide, même sans trouble de l'humeur associé ; le patient atteint d'un trouble anxieux doit faire l'objet d'une évaluation explicite du risque suicidaire. Un trouble de l'humeur associé augmente encore ce risque.",
+          "pourquoi_pas": {
+            "1": "La prise de vitamines ne renseigne pas sur le danger immédiat.",
+            "2": "Ses consultations passées ne renseignent pas sur le risque suicidaire.",
+            "3": "La durée du sommeil ne remplace pas l'évaluation du risque suicidaire.",
+            "4": "L'activité physique ne renseigne pas sur le risque suicidaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-suicide",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-005-02",
+            "KE-005-04d"
+          ],
+          "enonce": "Quel critère distingue un trouble anxieux de l'anxiété de la vie courante ? Choisissez-en UNE.",
+          "choix": [
+            "Une détresse ou une atteinte du fonctionnement",
+            "La présence de palpitations lors des efforts physiques",
+            "Le début des symptômes avant 40 ans",
+            "Un antécédent familial de dépression",
+            "Une TSH à la limite supérieure"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), l'anxiété peut faire partie de la vie courante ; les troubles anxieux s'accompagnent d'une atteinte du fonctionnement. Les critères diagnostiques exigent que les symptômes causent une détresse cliniquement significative ou une altération du fonctionnement social, professionnel ou dans un autre domaine important. Il faut donc discuter avec elle de l'effet des symptômes sur sa vie.",
+          "pourquoi_pas": {
+            "1": "Les palpitations peuvent accompagner une anxiété normale ou une autre cause.",
+            "2": "L'âge du début ne distingue pas l'anxiété normale du trouble.",
+            "3": "Un antécédent familial augmente le risque, mais ne pose pas le diagnostic.",
+            "4": "La TSH sert à exclure une cause médicale, pas à poser le diagnostic."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-normal",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-005-02",
+      "milieu": "urgence",
+      "vignette": "M. Gagnon, 52 ans, a un trouble panique connu depuis dix ans, traité par sertraline. Il fume et fait de l'hypertension. Il arrive à l'urgence pour une dyspnée, des palpitations et une oppression thoracique depuis une heure : « comme mes crises de panique, mais plus fort ». Sa fréquence cardiaque est à 112/min et sa saturation à 93 % à l'air ambiant.",
+      "questions": [
+        {
+          "id": "Q-005-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-005-03",
+            "KE-005-06"
+          ],
+          "enonce": "Quelle est votre priorité ? Choisissez-en UNE.",
+          "choix": [
+            "Exclure une cause cardiaque ou pulmonaire",
+            "Lui donner du lorazépam et le rassurer",
+            "Augmenter la dose de sa sertraline",
+            "L'adresser à sa psychologue demain",
+            "Le faire respirer lentement dans un sac de papier"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), devant des symptômes anxieux, il faut rechercher les autres causes possibles, dont une affection médicale comme un trouble cardiopulmonaire ; un trouble anxieux connu n'exclut pas une autre maladie, car les comorbidités sont fréquentes. Des affections cardiaques peuvent donner des symptômes de panique.",
+          "pourquoi_pas": {
+            "1": "Attribuer d'emblée ces symptômes à la panique risque de manquer une embolie ou un infarctus.",
+            "2": "Changer sa sertraline ne règle pas une cause médicale grave possible.",
+            "3": "Ses signes vitaux anormaux demandent une évaluation médicale immédiate.",
+            "4": "Cette manœuvre retarde l'évaluation d'une cause médicale grave."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-differentiel",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-KATZ-panique-medical",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-006",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-005-03",
+            "KE-005-04a"
+          ],
+          "enonce": "Quelles affections médicales peuvent provoquer des symptômes de panique ? Choisissez-en TROIS.",
+          "choix": [
+            "Une hyperthyroïdie",
+            "Une hypoglycémie",
+            "Une maladie cardiaque",
+            "Une rhinite allergique",
+            "Une arthrose du genou",
+            "Une lombalgie mécanique",
+            "Un psoriasis en plaques",
+            "Une dermatite de contact",
+            "Une otite externe"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), des affections médicales peuvent être associées à des symptômes de panique, dont l'hyperthyroïdie ou l'hypothyroïdie, l'hypoglycémie, l'épilepsie et les maladies cardiaques. Elles doivent être exclues avant d'attribuer les symptômes à un trouble anxieux.",
+          "pourquoi_pas": {
+            "3": "Cette affection ne provoque pas de symptômes de panique.",
+            "4": "Cette affection ne provoque pas de symptômes de panique.",
+            "5": "Cette affection ne provoque pas de symptômes de panique.",
+            "6": "Cette affection ne provoque pas de symptômes de panique.",
+            "7": "Cette affection ne provoque pas de symptômes de panique.",
+            "8": "Cette affection ne provoque pas de symptômes de panique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-panique-medical",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-007",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-005-04a",
+            "KE-005-04b"
+          ],
+          "enonce": "Quelles substances recherchez-vous à l'anamnèse, parce qu'elles peuvent déclencher des attaques de panique ? Choisissez-en TROIS.",
+          "choix": [
+            "Un décongestionnant nasal",
+            "Un bronchodilatateur bêta-agoniste",
+            "La caféine",
+            "Un inhibiteur de la pompe à protons",
+            "Une crème hydratante",
+            "Un supplément de vitamine D",
+            "Un laxatif émollient",
+            "Des larmes artificielles",
+            "Un antiacide au calcium"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), les attaques de panique peuvent être associées à une intoxication à des drogues ou à leur sevrage, à des médicaments comme les décongestionnants, les stimulants ou les bronchodilatateurs bêta-adrénergiques en inhalation, ou à la caféine.",
+          "pourquoi_pas": {
+            "3": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
+            "4": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
+            "5": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
+            "6": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
+            "7": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
+            "8": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-panique-medical",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-005-03",
+      "milieu": "bureau",
+      "vignette": "Mme Roy, 28 ans, a depuis quatre mois des attaques de panique répétées qui surviennent sans déclencheur, parfois la nuit. Elle craint la prochaine et évite maintenant le métro. Son examen, son ECG et sa TSH sont normaux. Elle boit trois ou quatre verres de vin chaque soir « pour se calmer », soit environ 25 verres par semaine.",
+      "questions": [
+        {
+          "id": "Q-005-008",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-005-05"
+          ],
+          "enonce": "Quel trouble anxieux soupçonnez-vous d'abord ? Choisissez-en UNE.",
+          "choix": [
+            "Un trouble panique",
+            "Une phobie spécifique",
+            "Une anxiété sociale",
+            "Un trouble obsessionnel-compulsif",
+            "Un trouble de stress post-traumatique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), il faut établir le contexte des attaques de panique et rechercher des attaques récurrentes et inattendues pour poser un diagnostic juste, car le traitement varie selon le trouble. Des attaques liées à un objet précis évoquent une phobie spécifique ; en situation sociale, une anxiété sociale ; liées à un rappel de traumatisme, un TSPT.",
+          "pourquoi_pas": {
+            "1": "Ses attaques ne sont pas liées à un objet ou à une situation précise.",
+            "2": "Ses attaques ne surviennent pas seulement en situation sociale.",
+            "3": "Rien n'évoque des obsessions ou des compulsions.",
+            "4": "Aucun traumatisme ni rappel de traumatisme n'est rapporté."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-classification",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-005-09"
+          ],
+          "enonce": "Selon les repères canadiens, quel est le risque lié à sa consommation d'alcool ? Choisissez-en UNE.",
+          "choix": [
+            "Un risque de plus en plus élevé",
+            "Un risque faible",
+            "Un risque modéré",
+            "Un risque nul s'il n'y a pas d'ivresse",
+            "Un risque faible avec du vin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon les Repères canadiens sur l'alcool et la santé (CCDUS, 2023), le risque est faible à deux verres standard ou moins par semaine, modéré de trois à six verres, et de plus en plus élevé à sept verres ou plus. Boire plus de deux verres par occasion augmente aussi le risque de méfaits. Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), les benzodiazépines demandent de la prudence en présence d'un trouble lié à une substance : il faut discuter avec elle de cette automédication.",
+          "pourquoi_pas": {
+            "1": "Le risque est faible seulement à deux verres ou moins par semaine.",
+            "2": "Le risque est modéré de trois à six verres par semaine.",
+            "3": "Le risque augmente avec la quantité, même sans ivresse.",
+            "4": "Le type d'alcool ne change rien : un verre de vin de 5 oz est un verre standard."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCDUS-continuum",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CCDUS-verre",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-KATZ-benzo",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-005-07",
+            "KE-005-08"
+          ],
+          "enonce": "Elle préfère éviter les médicaments. Quel traitement lui offrez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une thérapie cognitivo-comportementale",
+            "Du clonazépam au besoin seulement",
+            "De la quétiapine au coucher",
+            "Du propranolol avant de sortir",
+            "Une psychanalyse qui dure plusieurs années"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), la pharmacothérapie, la thérapie cognitivo-comportementale (TCC) seule et leur combinaison sont des traitements initiaux du trouble panique. Les traitements psychologiques les mieux évalués, surtout la TCC fondée sur l'exposition, doivent être choisis en premier.",
+          "pourquoi_pas": {
+            "1": "Une benzodiazépine n'est pas un traitement de première intention et elle préfère éviter les médicaments.",
+            "2": "La quétiapine n'est pas un traitement de première intention du trouble panique.",
+            "3": "Le propranolol ne fait pas partie des choix de première intention.",
+            "4": "Les thérapies les mieux évaluées, surtout la TCC, doivent être offertes en premier."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-panique-tx",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-KATZ-psychotherapie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-011",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-005-07"
+          ],
+          "enonce": "Plus tard, elle accepte un médicament. Lesquels sont de première intention dans le trouble panique ? Choisissez-en DEUX.",
+          "choix": [
+            "La sertraline",
+            "La venlafaxine XR",
+            "Le clonazépam",
+            "La quétiapine",
+            "La mirtazapine",
+            "L'imipramine",
+            "Le lorazépam"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), les choix de première intention du trouble panique sont le citalopram, la fluoxétine, la fluvoxamine, la paroxétine, la sertraline, la venlafaxine XR, l'escitalopram et la paroxétine CR. Les antidépresseurs tricycliques, la mirtazapine et les benzodiazépines sont de deuxième intention.",
+          "pourquoi_pas": {
+            "2": "Les benzodiazépines sont de deuxième intention et demandent de la prudence chez une personne qui boit beaucoup.",
+            "3": "La quétiapine ne figure pas parmi les choix de première intention.",
+            "4": "La mirtazapine est de deuxième intention.",
+            "5": "Les tricycliques comme l'imipramine sont de deuxième intention.",
+            "6": "Les benzodiazépines sont de deuxième intention."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-panique-tx",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-KATZ-benzo",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-005-04",
+      "milieu": "bureau",
+      "vignette": "M. Lavoie, 45 ans, a un trouble d'anxiété généralisée bien contrôlé par l'escitalopram depuis un an. Il consulte pour une fatigue et un essoufflement à l'effort depuis six semaines, et a perdu 4 kg sans le vouloir. « C'est sûrement mon anxiété qui revient », dit-il.",
+      "questions": [
+        {
+          "id": "Q-005-012",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-005-06"
+          ],
+          "enonce": "Quelle conduite adoptez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Rechercher une autre cause à ses symptômes",
+            "Augmenter la dose de son escitalopram",
+            "Ajouter une benzodiazépine le soir",
+            "L'adresser en psychothérapie",
+            "Le rassurer et le revoir seulement dans six mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), il faut rechercher les autres causes des symptômes, dont une affection médicale, et les comorbidités sont fréquentes. Quand la réponse au traitement n'est pas celle attendue, il est important de réévaluer le diagnostic et de considérer une comorbidité médicale.",
+          "pourquoi_pas": {
+            "1": "Attribuer ses nouveaux symptômes à l'anxiété risque de manquer une maladie, surtout avec une perte de poids.",
+            "2": "Une benzodiazépine ne règle pas une cause médicale possible.",
+            "3": "La psychothérapie ne remplace pas la recherche d'une cause médicale.",
+            "4": "La perte de poids et l'essoufflement demandent une évaluation maintenant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-differentiel",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-KATZ-panique-tx",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-005-07"
+          ],
+          "enonce": "Son bilan révèle une anémie, traitée. Il demande du lorazépam « pour les mauvaises journées ». Que lui expliquez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Elles se limitent d'habitude à un court terme",
+            "Elles remplacent bien son escitalopram",
+            "Elles ne donnent pas de dépendance",
+            "Elles sont faites pour un usage à long terme",
+            "Elles sont le traitement de première intention"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), à cause du risque de dépendance, de sédation et d'atteinte cognitive, les benzodiazépines se limitent d'habitude à un usage à court terme. Selon Choisir avec soin (psychiatrie, décembre 2026), elles soulagent l'anxiété à court terme, mais exposent à une atteinte cognitive et psychomotrice, à l'abus et à la dépendance ; un plan de diminution et d'arrêt doit être prévu tôt et discuté avec le patient.",
+          "pourquoi_pas": {
+            "1": "Elles ne traitent pas le trouble ; les choix de première intention sont des antidépresseurs ou la TCC.",
+            "2": "Elles exposent à la dépendance et au sevrage.",
+            "3": "Leur usage se limite d'habitude au court terme.",
+            "4": "Elles sont de deuxième intention dans le trouble d'anxiété généralisée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-benzo",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-PSY-benzo",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-005-014",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-005-07",
+            "KE-005-08"
+          ],
+          "enonce": "Quelles mesures font partie du traitement de son trouble anxieux, au-delà du médicament ? Choisissez-en TROIS.",
+          "choix": [
+            "Une thérapie cognitivo-comportementale",
+            "Des livres ou des sites d'autosoins",
+            "De l'enseignement sur son trouble",
+            "Une benzodiazépine à long terme",
+            "De la quétiapine en première intention",
+            "L'arrêt de l'escitalopram dès le mieux-être",
+            "Des examens d'imagerie répétés",
+            "Le repos complet à la maison",
+            "Un antipsychotique à forte dose"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), le traitement comprend des traitements psychologiques et pharmacologiques. Tous les patients doivent recevoir de l'enseignement sur leur trouble, l'efficacité et la tolérance des traitements, les facteurs aggravants et les signes de rechute ; du matériel d'autosoins peut aider. La TCC est un traitement de première intention aussi efficace que la pharmacothérapie dans l'anxiété généralisée.",
+          "pourquoi_pas": {
+            "3": "Les benzodiazépines se limitent d'habitude à un court terme.",
+            "4": "La quétiapine est de deuxième intention.",
+            "5": "Arrêter le traitement dès le mieux-être expose à la rechute.",
+            "6": "L'imagerie ne fait pas partie du traitement du trouble anxieux.",
+            "7": "Le repos complet n'est pas un traitement recommandé.",
+            "8": "Les antipsychotiques ne sont pas un traitement de première intention."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-KATZ-traitements",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-KATZ-TAG",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-KATZ-benzo",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

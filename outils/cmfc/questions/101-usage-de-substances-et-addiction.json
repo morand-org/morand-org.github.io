@@ -1,0 +1,701 @@
+{
+ "sujet": {
+  "rang": 101,
+  "titre": "Usage de substances et addiction"
+ },
+ "note": "Le trouble lié à l'usage d'alcool s'appuie sur les lignes directrices de la Colombie-Britannique (2024), qui adaptent la ligne directrice nationale de 2023 publiée dans le JAMC, que l'on ne peut pas lire d'ici (source provinciale, signalée). Le dépistage chez les adolescents (KE-101-04) et la réévaluation des opioïdes au long cours (KE-101-06a) sont surtout couverts par les questions éclair et par le sujet Douleur chronique.",
+ "cas": [
+  {
+   "id": "C-101-01",
+   "milieu": "domicile",
+   "vignette": "Vous voyez à domicile Mme Fortin, 76 ans, veuve depuis un an, qui vit seule. L'infirmière du soutien à domicile signale deux chutes en un mois et des oublis de plus en plus fréquents. Sa pression artérielle, bien maîtrisée jusqu'ici, est maintenant à 158/94 mm Hg malgré la même médication, qu'elle dit prendre chaque jour.",
+   "questions": [
+    {
+     "id": "Q-101-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-101-03",
+      "KE-101-01"
+     ],
+     "enonce": "Quels éléments ajoutez-vous à votre anamnèse ? Choisissez-en DEUX.",
+     "choix": [
+      "Sa consommation d'alcool",
+      "Sa prise de sédatifs ou de somnifères",
+      "Ses vaccins de l'enfance",
+      "L'âge de sa ménopause",
+      "Le métier de son père",
+      "Ses voyages à l'étranger"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024), certaines situations doivent déclencher un dépistage de l'alcool, peu importe la date du dernier : chutes ou blessures récentes ou répétées, événement de vie important (p. ex. décès du conjoint) et apparition ou aggravation d'affections pouvant être liées à l'alcool, comme l'hypertension, la perte de mémoire, la dépression ou l'insomnie. Choisir avec soin (gériatrie) rappelle aussi que les benzodiazépines et les autres sédatifs-hypnotiques peuvent plus que doubler le risque de chutes et de fractures de la hanche chez les personnes âgées.",
+     "pourquoi_pas": {
+      "2": "Cet élément n'aide pas à expliquer ses chutes, ses oublis et sa pression plus élevée.",
+      "3": "Cet élément n'aide pas à expliquer ses chutes, ses oublis et sa pression plus élevée.",
+      "4": "Cet élément n'aide pas à expliquer ses chutes, ses oublis et sa pression plus élevée.",
+      "5": "Cet élément n'aide pas à expliquer ses chutes, ses oublis et sa pression plus élevée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-declencheurs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-indications",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-GER-sedatifs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-101-02a",
+      "KE-101-01"
+     ],
+     "enonce": "Elle boit deux verres de vin de 5 oz (12 %) chaque soir. Selon les Repères canadiens, quel est son niveau de risque ? Choisissez-en UNE.",
+     "choix": [
+      "Un risque de plus en plus élevé",
+      "Un risque faible pour son âge",
+      "Un risque modéré seulement",
+      "Un risque nul avec un repas",
+      "Un risque faible, car c'est du vin"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Repères canadiens sur l'alcool et la santé (CCDUS, 2023), le risque est faible à 2 verres standard ou moins par semaine, modéré entre 3 et 6 verres par semaine et de plus en plus élevé à partir de 7 verres par semaine. Au Canada, un verre standard contient 13,45 g d'alcool pur, soit un verre de vin de 5 oz (142 ml) à 12 %. Elle boit donc 14 verres standard par semaine.",
+     "pourquoi_pas": {
+      "1": "Le niveau de risque dépend du nombre de verres standard par semaine ; à 14 verres, il est de plus en plus élevé.",
+      "2": "Le risque modéré correspond à 3 à 6 verres standard par semaine.",
+      "3": "Le niveau de risque dépend du nombre de verres standard par semaine.",
+      "4": "Un verre de vin de 5 oz à 12 % est un verre standard."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCDUS-continuum",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCDUS-verre",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-02a",
+      "KE-101-08"
+     ],
+     "enonce": "Elle ne répond pas aux critères d'un trouble lié à l'usage d'alcool. Quelle approche est la plus appropriée ? Choisissez-en UNE.",
+     "choix": [
+      "Une intervention brève sur l'alcool",
+      "Un sevrage avec une benzodiazépine",
+      "De la naltrexone dès aujourd'hui",
+      "Une cure fermée en centre de thérapie",
+      "Une simple note au dossier, sans plus"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) recommandent une intervention brève pour tout patient dont le dépistage montre une consommation à risque modéré ou élevé sans critères d'un trouble lié à l'usage d'alcool, et suggèrent une approche fondée sur l'entretien motivationnel pour soutenir l'atteinte des objectifs. L'approche de réduction des méfaits soutient chaque démarche du patient pour améliorer sa santé et respecte ses décisions et ses objectifs.",
+     "pourquoi_pas": {
+      "1": "Elle n'a ni trouble lié à l'usage d'alcool ni sevrage ; de plus, les sédatifs augmentent le risque de chute chez la personne âgée.",
+      "2": "La naltrexone est proposée aux adultes ayant un trouble modéré à grave lié à l'usage d'alcool.",
+      "3": "Sans trouble lié à l'usage d'alcool, l'intervention brève est recommandée.",
+      "4": "Une consommation à risque modéré ou élevé demande une intervention brève."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-intervention",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-reduction",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BC-ALC-pharmaco",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CHOISIR-GER-sedatifs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-101-01"
+     ],
+     "enonce": "Sa fille vous demande chez qui l'alcool devrait être dépisté. Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Chez chaque patient, de routine",
+      "Seulement si l'haleine sent l'alcool",
+      "Seulement avant une chirurgie",
+      "Seulement après une première chute",
+      "Seulement chez les jeunes adultes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) recommandent de dépister de façon systématique, chez tous les patients, une consommation d'alcool au-delà des limites à faible risque. Certaines situations, comme une chute, une perte de mémoire ou une hypertension qui s'aggrave, doivent aussi déclencher un dépistage, peu importe la date du dernier.",
+     "pourquoi_pas": {
+      "1": "Le dépistage est recommandé chez tous les patients, de façon systématique.",
+      "2": "Le dépistage est recommandé chez tous les patients, de façon systématique.",
+      "3": "Le dépistage est recommandé chez tous les patients, de façon systématique.",
+      "4": "Le dépistage est recommandé chez tous les patients, de façon systématique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-depistage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-declencheurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-101-02",
+   "milieu": "bureau",
+   "vignette": "Mme Ouellet, 45 ans, boit chaque jour une bouteille de vin et quelques bières. Elle tremble le matin tant qu'elle n'a pas bu. L'an dernier, elle a fait une convulsion deux jours après avoir arrêté de boire d'un coup. Elle veut arrêter et vous demande de l'aide. Elle vit seule.",
+   "questions": [
+    {
+     "id": "Q-101-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-101-09"
+     ],
+     "enonce": "Quel outil vous aide à choisir le contexte de son sevrage ? Choisissez-en UNE.",
+     "choix": [
+      "L'échelle PAWSS",
+      "Le questionnaire CRAFFT",
+      "L'échelle de Glasgow",
+      "Le score CHA2DS2-VASc",
+      "Le questionnaire PHQ-9"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) recommandent d'utiliser l'échelle PAWSS (Prediction of Alcohol Withdrawal Severity Scale), un outil validé qui évalue le risque de complications graves du sevrage d'alcool, pour choisir la trajectoire de prise en charge du sevrage la plus appropriée. Le CRAFFT sert plutôt au dépistage de l'alcool chez les jeunes.",
+     "pourquoi_pas": {
+      "1": "Le CRAFFT sert au dépistage de l'alcool chez les jeunes.",
+      "2": "Cet outil ne sert pas à prédire les complications du sevrage d'alcool.",
+      "3": "Cet outil ne sert pas à prédire les complications du sevrage d'alcool.",
+      "4": "Cet outil ne sert pas à prédire les complications du sevrage d'alcool."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-sevrage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-depistage",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-09"
+     ],
+     "enonce": "Son score PAWSS est de 6. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un sevrage aux benzodiazépines à l'hôpital",
+      "Un arrêt de l'alcool seule à la maison, sans aide",
+      "De la gabapentine seule à domicile",
+      "Une benzodiazépine à prendre à long terme",
+      "Un ISRS pour réduire l'envie de boire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) recommandent, chez un patient à risque élevé de complications graves du sevrage (PAWSS ≥ 4), d'offrir une benzodiazépine pour une courte durée, idéalement à l'hôpital ou dans un centre de gestion du sevrage. Si l'hospitalisation n'est pas possible, elle peut être donnée en externe avec une surveillance et un soutien étroits. Les solutions de rechange aux benzodiazépines, comme la gabapentine, visent les patients à faible risque (PAWSS < 4) suivis en externe.",
+     "pourquoi_pas": {
+      "1": "Avec un score PAWSS de 6, elle est à risque élevé de complications graves ; une benzodiazépine brève doit lui être offerte.",
+      "2": "La gabapentine est proposée en externe aux patients à faible risque (PAWSS < 4).",
+      "3": "Les benzodiazépines ne doivent pas servir de traitement continu du trouble lié à l'usage d'alcool.",
+      "4": "Un ISRS ne doit pas être prescrit si le but principal est de traiter le trouble lié à l'usage d'alcool."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-hospitalisation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-sevrage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-faible-risque",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BC-ALC-benzo-isrs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-007",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-101-10"
+     ],
+     "enonce": "Quels examens demandez-vous pour rechercher des complications de sa consommation ? Choisissez-en TROIS.",
+     "choix": [
+      "ALT, AST et GGT",
+      "La créatinine et le DFG",
+      "Les sérologies VIH et hépatite C",
+      "Une échographie cardiaque",
+      "Une densitométrie osseuse",
+      "Un dosage de la vitamine D",
+      "Une radiographie des sinus",
+      "Un électroencéphalogramme",
+      "Une épreuve d'effort"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon le guide rapide des lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024), l'évaluation d'un trouble lié à l'usage d'alcool comprend une anamnèse de la consommation de substances, avec une attention particulière aux autres sédatifs (p. ex. opioïdes, benzodiazépines), un examen physique complet pour rechercher les complications médicales et des analyses : ALT, AST, GGT, créatinine et DFG, VGM, dépistage urinaire de drogues, VIH et hépatite C.",
+     "pourquoi_pas": {
+      "3": "Cet examen ne fait pas partie du bilan proposé pour rechercher les complications de l'alcool.",
+      "4": "Cet examen ne fait pas partie du bilan proposé pour rechercher les complications de l'alcool.",
+      "5": "Cet examen ne fait pas partie du bilan proposé pour rechercher les complications de l'alcool.",
+      "6": "Cet examen ne fait pas partie du bilan proposé pour rechercher les complications de l'alcool.",
+      "7": "Cet examen ne fait pas partie du bilan proposé pour rechercher les complications de l'alcool.",
+      "8": "Cet examen ne fait pas partie du bilan proposé pour rechercher les complications de l'alcool."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-bilan",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-101-03",
+   "milieu": "bureau",
+   "vignette": "Deux semaines plus tard, Mme Ouellet a terminé son sevrage à l'hôpital. Elle veut rester abstinente. Elle n'a pas de signe de maladie du foie, ne prend pas d'opioïdes et attend les résultats de son bilan hépatique. Son conjoint, très inquiet, l'accompagne.",
+   "questions": [
+    {
+     "id": "Q-101-008",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-09"
+     ],
+     "enonce": "Quels médicaments de première intention pouvez-vous lui offrir ? Choisissez-en DEUX.",
+     "choix": [
+      "La naltrexone",
+      "L'acamprosate",
+      "Le lorazépam",
+      "La sertraline",
+      "La quétiapine",
+      "Le diazépam"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) suggèrent d'offrir la naltrexone ou l'acamprosate aux adultes ayant un trouble modéré à grave lié à l'usage d'alcool ; ce sont les agents de première intention. La naltrexone convient à un objectif d'abstinence ou de réduction de la consommation, l'acamprosate à un objectif d'abstinence. Les benzodiazépines ne doivent pas servir de traitement continu, et les antipsychotiques et les ISRS ne doivent pas être prescrits si le but principal est de traiter le trouble lié à l'usage d'alcool.",
+     "pourquoi_pas": {
+      "2": "Les benzodiazépines ne doivent pas servir de traitement continu du trouble lié à l'usage d'alcool.",
+      "3": "Un ISRS ne doit pas être prescrit si le but principal est de traiter le trouble lié à l'usage d'alcool.",
+      "4": "Un antipsychotique ne doit pas être prescrit si le but principal est de traiter le trouble lié à l'usage d'alcool.",
+      "5": "Les benzodiazépines ne doivent pas servir de traitement continu du trouble lié à l'usage d'alcool."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-pharmaco",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-benzo-isrs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-09"
+     ],
+     "enonce": "Elle choisit la naltrexone. Quand la commencez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Sans attendre les résultats",
+      "Après le résultat des enzymes hépatiques",
+      "Après trois mois d'abstinence",
+      "Après une échographie du foie",
+      "Après une biopsie hépatique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Choisir avec soin (médecine des toxicomanies, 2022) recommande de ne pas attendre les résultats des enzymes hépatiques pour commencer la naltrexone aux doses habituelles : chez un patient sans maladie du foie soupçonnée, le bilan hépatique ne doit pas retarder le traitement. La naltrexone est contre-indiquée en cas d'hépatite aiguë ou d'insuffisance hépatique, et avec un usage d'opioïdes. Selon les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024), elle peut être commencée en tout temps, sans exiger l'abstinence.",
+     "pourquoi_pas": {
+      "1": "Chez une patiente sans maladie du foie soupçonnée, le bilan hépatique ne doit pas retarder la naltrexone.",
+      "2": "La naltrexone peut être commencée en tout temps, sans période d'abstinence préalable.",
+      "3": "Sans maladie du foie soupçonnée, le bilan du foie ne doit pas retarder le traitement.",
+      "4": "Sans maladie du foie soupçonnée, le bilan du foie ne doit pas retarder le traitement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHOISIR-ADD-naltrexone",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-naltrexone",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-010",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-11",
+      "KE-101-09"
+     ],
+     "enonce": "Son conjoint vous demande comment l'aider. Que proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "L'inclure dans le plan, si elle le veut",
+      "Des groupes d'entraide comme les AA",
+      "Surveiller ses appels et ses courriels",
+      "Lui retirer l'accès à son argent",
+      "Exiger un test d'haleine chaque soir",
+      "Éviter d'en parler avec elle"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) encouragent, dans la mesure du possible, la participation de la famille et de l'entourage à la planification du traitement et aux décisions, quand la patiente le juge approprié. Elles suggèrent aussi d'offrir à chaque patient ayant un trouble lié à l'usage d'alcool de l'information et une orientation vers des services de soutien par les pairs (groupes d'entraide comme les AA), de réduction des méfaits et de rétablissement dans la communauté, en plus du counseling et de la thérapie de groupe.",
+     "pourquoi_pas": {
+      "2": "La ligne directrice encourage plutôt la participation des proches au plan de traitement, quand la patiente le juge approprié.",
+      "3": "La ligne directrice encourage plutôt la participation des proches au plan de traitement, quand la patiente le juge approprié.",
+      "4": "La ligne directrice encourage plutôt la participation des proches au plan de traitement, quand la patiente le juge approprié.",
+      "5": "La ligne directrice encourage plutôt la participation des proches au plan de traitement, quand la patiente le juge approprié."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-ALC-soutien",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-continuite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-101-04",
+   "milieu": "bureau",
+   "vignette": "M. Pelletier, 29 ans, consomme chaque jour depuis un an des comprimés d'oxycodone achetés dans la rue, et parfois du fentanyl. Il a fait une surdose il y a deux mois. Il prend aussi du clonazépam obtenu d'un ami pour dormir. Il vous demande « une désintox ».",
+   "questions": [
+    {
+     "id": "Q-101-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-09"
+     ],
+     "enonce": "Que lui proposez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Un traitement par agoniste opioïde",
+      "Un sevrage seul en centre fermé",
+      "Des benzodiazépines pour le sevrage",
+      "Une psychothérapie avant tout traitement",
+      "De la naltrexone dès aujourd'hui"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice nationale sur le trouble lié à l'usage d'opioïdes (ICRAS, mise à jour 2024), le sevrage seul ne doit pas être offert, en raison des taux accrus de rechute, de morbidité et de mortalité ; un traitement de la dépendance à long terme est recommandé en même temps. Choisir avec soin (médecine des toxicomanies, 2022) rappelle que le traitement par agoniste opioïde est la norme de référence et déconseille les benzodiazépines pour les symptômes de sevrage des opioïdes.",
+     "pourquoi_pas": {
+      "1": "Le sevrage seul augmente la rechute, la morbidité et la mortalité.",
+      "2": "Choisir avec soin déconseille les benzodiazépines pour les symptômes de sevrage des opioïdes.",
+      "3": "Le traitement psychosocial ne doit pas être obligatoire ni empêcher l'accès au traitement par agoniste opioïde.",
+      "4": "La naltrexone est contre-indiquée avec un usage concomitant d'opioïdes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ICRAS-r3",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-ADD-sevrage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-ADD-benzo",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-ICRAS-r6-7",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BC-ALC-naltrexone",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-012",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-09"
+     ],
+     "enonce": "Quels médicaments sont des options standard de première intention ? Choisissez-en DEUX.",
+     "choix": [
+      "La buprénorphine",
+      "La méthadone",
+      "Le clonazépam",
+      "La naltrexone",
+      "La clonidine seule",
+      "La quétiapine"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la ligne directrice nationale sur le trouble lié à l'usage d'opioïdes (ICRAS, mise à jour 2024), la buprénorphine et la méthadone doivent toutes deux être considérées comme des options standard de première intention du traitement par agoniste opioïde.",
+     "pourquoi_pas": {
+      "2": "Choisir avec soin déconseille les benzodiazépines pour le sevrage des opioïdes ; leur association aux opioïdes augmente le risque de dépression respiratoire.",
+      "3": "La naltrexone est contre-indiquée avec un usage concomitant d'opioïdes.",
+      "4": "Traiter seulement les symptômes de sevrage revient à offrir le sevrage seul, qui n'est pas recommandé.",
+      "5": "Ce médicament n'est pas un traitement par agoniste opioïde."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ICRAS-r1",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-ADD-benzo",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BC-ALC-naltrexone",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-ICRAS-r3",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-013",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-101-02b"
+     ],
+     "enonce": "Quelles mesures de réduction des méfaits lui offrez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Une trousse de naloxone à emporter",
+      "Du matériel de consommation stérile",
+      "De l'information sur les surdoses",
+      "Un test d'urine à chaque visite",
+      "Un contrat signé de non-consommation",
+      "Un arrêt du traitement s'il consomme",
+      "Une consigne de consommer seul",
+      "Une hospitalisation obligatoire",
+      "Un signalement à la police"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la ligne directrice nationale sur le trouble lié à l'usage d'opioïdes (ICRAS, mise à jour 2024), des stratégies de réduction des méfaits doivent être offertes dans le continuum de soins des patients ayant un trouble lié à l'usage d'opioïdes, notamment du matériel de consommation stérile, de l'éducation à la prévention des surdoses et l'accès à des trousses de naloxone à emporter.",
+     "pourquoi_pas": {
+      "3": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
+      "4": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
+      "5": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
+      "6": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
+      "7": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
+      "8": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ICRAS-r8",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-014",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-101-06c"
+     ],
+     "enonce": "Il veut garder son clonazépam. Quel risque de l'association avec les opioïdes lui expliquez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une dépression respiratoire",
+      "Une crise hypertensive",
+      "Une hyperthermie maligne",
+      "Une insuffisance rénale aiguë",
+      "Une pancréatite aiguë"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Choisir avec soin (médecine des toxicomanies, 2022), l'usage concomitant d'opioïdes et de benzodiazépines est associé à un risque accru de dépression respiratoire, d'hypotension et d'arrêt cardiaque.",
+     "pourquoi_pas": {
+      "1": "Ce n'est pas un risque décrit pour l'association d'opioïdes et de benzodiazépines.",
+      "2": "Ce n'est pas un risque décrit pour l'association d'opioïdes et de benzodiazépines.",
+      "3": "Ce n'est pas un risque décrit pour l'association d'opioïdes et de benzodiazépines.",
+      "4": "Ce n'est pas un risque décrit pour l'association d'opioïdes et de benzodiazépines."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHOISIR-ADD-benzo",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

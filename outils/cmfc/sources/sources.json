@@ -673,7 +673,8 @@
             "KE-068-02",
             "KE-068-04",
             "KE-043-07",
-            "KE-004-05"
+            "KE-004-05",
+            "KE-012-02c"
           ]
         },
         {
@@ -2233,7 +2234,8 @@
           ],
           "objectifs": [
             "KE-068-02",
-            "KE-068-04"
+            "KE-068-04",
+            "KE-012-02c"
           ]
         },
         {
@@ -4269,7 +4271,8 @@
           ],
           "objectifs": [
             "KE-077-01",
-            "KE-073-05"
+            "KE-073-05",
+            "KE-058-04a"
           ]
         },
         {
@@ -4280,7 +4283,9 @@
             "and mild, short-term (a few days to weeks) adverse drug withdrawal effects can be expected during tapering."
           ],
           "objectifs": [
-            "KE-077-01"
+            "KE-077-01",
+            "KE-058-04a",
+            "KE-058-05"
           ]
         },
         {
@@ -4292,7 +4297,8 @@
           ],
           "objectifs": [
             "KE-077-01",
-            "KE-073-05"
+            "KE-073-05",
+            "KE-058-04c"
           ]
         },
         {
@@ -4306,7 +4312,8 @@
             "While common, resulting insomnia is typically mild, and patients should be assured that there is no difference in insomnia compared with usual care or continuation of BZRAs at 12 months."
           ],
           "objectifs": [
-            "KE-077-01"
+            "KE-077-01",
+            "KE-058-04c"
           ]
         },
         {
@@ -4318,7 +4325,139 @@
             "Behavioural management education for insomnia ( Figure 1 and patient pamphlet at CFPlus ) * should be offered to patients to address insomnia during tapering."
           ],
           "objectifs": [
-            "KE-077-01"
+            "KE-077-01",
+            "KE-058-03b"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-definition",
+          "lieu": "Introduction",
+          "citation": [
+            "Insomnia, one of the most common complaints in primary care, is characterized by difficulty initiating or maintaining sleep accompanied by impaired daytime function.",
+            "Guidelines suggest that BZRAs should only be used short term (typically up to 4 weeks) for treatment of insomnia."
+          ],
+          "objectifs": [
+            "KE-058-04a",
+            "KE-058-04b",
+            "KE-058-01"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-differentiel",
+          "lieu": "Approche clinique de l'insomnie",
+          "citation": [
+            "When insomnia is caused by a comorbid condition, treatment should first be aimed at optimizing treatment of that condition.",
+            "or might be related to another sleep-wake disorder (eg, sleep apnea or restless legs syndrome).",
+            "Insomnia might be related to substance use (eg, caffeine, alcohol) or pharmacologic treatment of other conditions (eg, antidepressants for major depressive disorder)."
+          ],
+          "objectifs": [
+            "KE-058-01",
+            "KE-058-02c"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-arret-4sem",
+          "lieu": "Discussion",
+          "citation": [
+            "Guidelines recommending BZRA use for insomnia suggest that attempts to discontinue therapy should be made after 4 weeks."
+          ],
+          "objectifs": [
+            "KE-058-04c",
+            "KE-058-05"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-offrir",
+          "lieu": "Points clés",
+          "citation": [
+            "This guideline recommends that deprescribing of BZRAs (by tapering) be offered to all adults who take BZRAs, especially those aged 65 and older.",
+            "Discuss with your patients and their caregivers the harms of continued use, decreased efficacy over time, tapering options, recommendations for monitoring, and potential withdrawal symptoms."
+          ],
+          "objectifs": [
+            "KE-058-05",
+            "KE-101-06b"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-algo-comportement",
+          "lieu": "Algorithme (2019), conseils sur le sommeil en première ligne",
+          "citation": [
+            "1. Go to bed only when sleepy",
+            "2. Do not use bed or bedroom for anything but sleep",
+            "3. If not asleep within about 20-30 min at the beginning",
+            "of the night or after an awakening, exit the bedroom",
+            "5. Use alarm to awaken at the same time every morning",
+            "7. Avoid caffeine after noon"
+          ],
+          "objectifs": [
+            "KE-058-03d"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-algo-tcc",
+          "lieu": "Algorithme (2019), thérapie cognitivo-comportementale",
+          "citation": [
+            "What is cognitive behavioural therapy (CBT)?",
+            "sessions about sleep/insomnia, stimulus control, sleep restriction, sleep",
+            "CBT has been shown in trials to improve sleep outcomes"
+          ],
+          "objectifs": [
+            "KE-058-03b"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-comorbidites",
+          "lieu": "Qu'est-ce qui cause l'insomnie ?",
+          "citation": [
+            "Insomnia might occur on its own, might be related to a psychiatric illness (eg, an anxiety disorder or major depressive disorder)",
+            "Other comorbid medical conditions such as respiratory diseases or pain disorders",
+            "might also initiate or exacerbate insomnia (such as nocturia, nocturnal pruritus).",
+            "Contributory comorbid mental health conditions need to be considered as part of a comprehensive diagnostic evaluation before initiating treatment or considering deprescribing."
+          ],
+          "objectifs": [
+            "KE-058-01",
+            "KE-058-02c"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-negocier",
+          "lieu": "Comment engager les patients",
+          "citation": [
+            "The rationale for deprescribing should be clearly explained, a tapering plan should be negotiated"
+          ],
+          "objectifs": [
+            "KE-058-04c",
+            "KE-058-05"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-algo-admissibles",
+          "lieu": "Algorithme (2019), patients admissibles",
+          "citation": [
+            "For those ≥ 65 years of age: taking BZRA regardless of duration (avoid as first line therapy in older people)",
+            "For those 18-64 years of age: taking BZRA > 4 weeks",
+            "If unsure, find out if history of anxiety, past psychiatrist consult, whether may have been started in hospital for"
+          ],
+          "objectifs": [
+            "KE-058-05"
+          ]
+        },
+        {
+          "id": "SRC-BZRA-algo-institution",
+          "lieu": "Algorithme (2019), conseils sur le sommeil en établissement",
+          "citation": [
+            "1. Pull up curtains during the day to obtain bright light",
+            "activity & discourage daytime sleeping",
+            "7. Have the resident toilet before going to bed",
+            "8. Encourage regular bedtime and rising times",
+            "9. Avoid waking at night to provide direct care",
+            "2. Keep alarm to a minimum",
+            "6. Restrict food, caffeine, smoking before bedtime",
+            "number of naps",
+            "no naps after 2 pm)"
+          ],
+          "objectifs": [
+            "KE-058-03d"
           ]
         }
       ]
@@ -4439,7 +4578,8 @@
           ],
           "objectifs": [
             "KE-077-01",
-            "KE-073-05"
+            "KE-073-05",
+            "KE-058-04b"
           ]
         },
         {
@@ -14808,6 +14948,1293 @@
           ],
           "objectifs": [
             "KE-095-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-KATZMAN-ANXIETE-2014",
+      "titre": "Canadian clinical practice guidelines for the management of anxiety, posttraumatic stress and obsessive-compulsive disorders",
+      "organisme": "Anxiety Disorders Association of Canada (ADAC) et Université McGill, comité canadien d'experts",
+      "auteurs": "Katzman MA, Bleau P, Blier P, Chokka P, Kjernisted K, Van Ameringen M, et al.",
+      "reference": "BMC Psychiatry 2014;14(Suppl 1):S1",
+      "doi": "10.1186/1471-244X-14-S1-S1",
+      "annee": 2014,
+      "rang": 2,
+      "type": "Ligne directrice canadienne de pratique clinique",
+      "liens": {
+        "en": "https://bmcpsychiatry.biomedcentral.com/articles/10.1186/1471-244X-14-S1-S1"
+      },
+      "statut": "actuel",
+      "statut_note": "Ligne directrice de 2014, toujours la référence canadienne sur les troubles anxieux ; aucune mise à jour publiée trouvée en décembre 2026, leur actualité n'est donc pas confirmée. Les questions s'en tiennent aux principes (évaluation, diagnostic différentiel, choix de première intention) qui n'ont pas changé depuis.",
+      "portee": "Adultes atteints d'un trouble anxieux (panique, anxiété généralisée, phobies, anxiété sociale), d'un TSPT ou d'un TOC.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Texte intégral en libre accès (BMC Psychiatry)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-KATZ-normal",
+          "lieu": "Diagnostic, introduction",
+          "citation": [
+            "While anxiety can be a normal part of everyday life, anxiety disorders are associated with functional impairment;",
+            "the requirement that the symptoms cause clinically significant distress or impairment in social, occupational, or other important areas of functioning"
+          ],
+          "objectifs": [
+            "KE-005-02",
+            "KE-005-04d"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-somatique",
+          "lieu": "Anxiété généralisée, tableau clinique",
+          "citation": [
+            "in primary care 60-94% of patients with GAD report painful physical symptoms",
+            "and these were the main reason for initial presentation to a physician in 72% of cases"
+          ],
+          "objectifs": [
+            "KE-005-01"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-differentiel",
+          "lieu": "Diagnostic différentiel",
+          "citation": [
+            "When a patient presents with excessive or uncontrollable anxiety it is important to identify other potential causes of the symptoms, including direct effects of a substance (e.g., drug abuse or medication) or medical condition (e.g., hyperthyroidism, cardiopulmonary disorders, traumatic brain injury), or another mental disorder",
+            "However, since comorbid conditions are common, the presence of some of these other conditions may not preclude the diagnosis of an anxiety or related disorder."
+          ],
+          "objectifs": [
+            "KE-005-03",
+            "KE-005-04a",
+            "KE-005-06"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-panique-medical",
+          "lieu": "Trouble panique, diagnostic",
+          "citation": [
+            "Some medical conditions that can be associated with panic symptoms include hyper- or hypothyroidism, hypoglycemia, seizure disorders, and cardiac conditions",
+            "Panic attacks may also be associated with intoxication or withdrawal from drugs of abuse, medications such as decongestants, stimulants, or beta-adrenergic agonist inhalers, or caffeine"
+          ],
+          "objectifs": [
+            "KE-005-03",
+            "KE-005-04a",
+            "KE-005-04b"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-comorbidite",
+          "lieu": "Comorbidités psychiatriques",
+          "citation": [
+            "Anxiety is often comorbid with substance use and mood disorders",
+            "The high frequency of comorbidity must be considered when diagnosing anxiety and related disorders since this can have important implications for diagnosis and treatment"
+          ],
+          "objectifs": [
+            "KE-005-04b"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-suicide",
+          "lieu": "Fardeau et risque suicidaire",
+          "citation": [
+            "These data indicate that patients with an anxiety disorder warrant explicit evaluation for suicide risk.",
+            "The presence of a comorbid mood disorder significantly increases the risk of suicidal behavior"
+          ],
+          "objectifs": [
+            "KE-005-04c"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-bilan",
+          "lieu": "Évaluation initiale",
+          "citation": [
+            "Baseline assessment should include a review of systems, prescribed medications, over-the-counter agents, alcohol use, caffeine intake, and illicit drug use, in addition to evaluation of the anxiety symptoms and functioning"
+          ],
+          "objectifs": [
+            "KE-005-04a",
+            "KE-005-04b",
+            "KE-005-04d",
+            "KE-005-09"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-classification",
+          "lieu": "Trouble panique et anxiété généralisée, critères",
+          "citation": [
+            "Establishing the context in which panic attacks occur, and whether there is any prior history of recurrent, unexpected panic attacks, is important for accurate diagnosis.",
+            "GAD is characterized by excessive anxiety and worry about multiple events or activities such as school or work difficulties, which is apparent on a majority of days over the previous six months"
+          ],
+          "objectifs": [
+            "KE-005-05"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-traitements",
+          "lieu": "Principes de traitement",
+          "citation": [
+            "Treatment options for anxiety and related disorders include psychological and pharmacological treatments.",
+            "All patients should receive education about their disorder, efficacy (including expected time to onset of therapeutic effects) and tolerability of treatment choices, aggravating factors, and signs of relapse",
+            "Information on self-help materials such as books or websites may also be helpful."
+          ],
+          "objectifs": [
+            "KE-005-07",
+            "KE-005-08"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-psychotherapie",
+          "lieu": "Traitements psychologiques",
+          "citation": [
+            "Psychological treatments play an important role in the management of anxiety and related disorders.",
+            "particularly exposure-based and other cognitive behavioral therapy (CBT) protocols"
+          ],
+          "objectifs": [
+            "KE-005-07",
+            "KE-005-08"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-TAG",
+          "lieu": "Anxiété généralisée, traitement",
+          "citation": [
+            "CBT is an effective first-line option for the treatment of GAD and is as effective as pharmacotherapy.",
+            "Pharmacotherapeutic approaches should begin with one of the first-line options including an SSRI such as escitalopram, paroxetine, or sertraline, an SNRI such as duloxetine or venlafaxine XR, or other antidepressant such as agomelatine.",
+            "as well as the benzodiazepines, alprazolam, bromazepam, diazepam, and lorazepam."
+          ],
+          "objectifs": [
+            "KE-005-07",
+            "KE-005-08"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-panique-tx",
+          "lieu": "Trouble panique, traitement",
+          "citation": [
+            "Data support pharmacotherapy, CBT alone, and CBT combined with pharmacotherapy as initial treatments for panic disorder.",
+            "First-line options for the treatment of panic disorder include citalopram, fluoxetine, fluvoxamine, paroxetine, sertraline, venlafaxine XR, escitalopram, or paroxetine CR.",
+            "it is important to reassess the diagnosis and consider comorbid medical (e.g., ischemic heart disease) and psychiatric conditions (e.g., SUDs) that may be affecting response to therapy."
+          ],
+          "objectifs": [
+            "KE-005-06",
+            "KE-005-07"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-benzo",
+          "lieu": "Pharmacothérapie, benzodiazépines",
+          "citation": [
+            "Due to concerns about possible dependency, sedation, cognitive impairment, and other side effects, benzodiazepines should usually be restricted to short-term use",
+            "These agents should be used with caution in patients with SUDs",
+            "Older patients (generally over 65 years of age) may be at high risk for falls and fractures due to psychomotor impairment associated with benzodiazepines"
+          ],
+          "objectifs": [
+            "KE-005-07",
+            "KE-005-09"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-suivi",
+          "lieu": "Suivi",
+          "citation": [
+            "Pharmacological treatment is often associated with a delay of about two to eight weeks in onset of symptom relief, with full response taking up to 12 weeks or more.",
+            "therapy should be continued for at least 12-24 months for most patients",
+            "Medication should be initiated at low doses and titrated to the recommended dosage range at one- to two-week intervals over four to six weeks.",
+            "Follow-up should occur at two-week intervals for the first six weeks and monthly thereafter"
+          ],
+          "objectifs": [
+            "KE-005-07",
+            "KE-005-08"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-effets",
+          "lieu": "Effets indésirables des médicaments",
+          "citation": [
+            "Patients report that the most common bothersome side effects are sexual dysfunction, drowsiness, fatigue, and weight gain",
+            "Abrupt discontinuation of SSRIs or SNRIs can lead to a discontinuation syndrome with gastrointestinal, psychiatric, vasomotor, and other symptoms",
+            "atypical antipsychotics are generally recommended as second-line, third-line, or adjunctive therapies"
+          ],
+          "objectifs": [
+            "KE-005-07"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-tcc-durable",
+          "lieu": "Traitements psychologiques",
+          "citation": [
+            "CBT has been shown to be helpful in facilitating benzodiazepine discontinuation",
+            "Some reports suggest that after treatment discontinuation, gains achieved with CBT may persist longer than those achieved with pharmacotherapy"
+          ],
+          "objectifs": [
+            "KE-005-08"
+          ]
+        },
+        {
+          "id": "SRC-KATZ-prevalence",
+          "lieu": "Épidémiologie",
+          "citation": [
+            "Anxiety and related disorders are among the most common mental disorders, with lifetime prevalence reportedly as high as 31%.",
+            "The estimated 12-month prevalence of GAD ranges from 1-4%, and the lifetime prevalence is approximately 6%"
+          ],
+          "objectifs": [
+            "KE-005-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CHOISIR-PSY-2026",
+      "titre": "Psychiatry: Ten Tests and Treatments to Question",
+      "organisme": "Choisir avec soin (Choosing Wisely Canada) et Académie canadienne de psychiatrie de l'enfant et de l'adolescent, Académie canadienne de psychiatrie gériatrique et Association des psychiatres du Canada",
+      "reference": "Recommandations de la Académie canadienne de psychiatrie de l'enfant et de l'adolescent, Académie canadienne de psychiatrie gériatrique et Association des psychiatres du Canada, dernière mise à jour en December 2026",
+      "annee": 2026,
+      "rang": 2,
+      "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/psychiatry/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page indiquant « Last updated: December 2026 » (en anglais), consultée le 19 décembre 2026.",
+      "portee": "Pratique de la psychiatrie et de la médecine de famille ; recommandations sur l'insomnie, les benzodiazépines et la dépression légère.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Page des recommandations sur le site de Choisir avec soin",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CHOISIR-PSY-antipsychotiques",
+          "lieu": "Recommandation sur l'insomnie primaire",
+          "citation": [
+            "Don’t routinely use antipsychotics to treat primary insomnia in any age group.",
+            "It is prudent to pursue nonpharmacological measures first, such as cognitive behavioural therapy for insomnia when accessible and ensuring good sleep hygiene (such as eliminating daytime napping and shutting off electronics an hour before bedtime)."
+          ],
+          "objectifs": [
+            "KE-058-03d",
+            "KE-058-03b",
+            "KE-058-04b"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-PSY-benzo",
+          "lieu": "Recommandation sur les benzodiazépines",
+          "citation": [
+            "Don’t routinely continue benzodiazepines initiated during an acute episode of care without a careful review and plan of tapering and discontinuing once the acute episode is resolved",
+            "Benzodiazepines, while helpful for short-term relief of anxiety and insomnia, are associated with a variety of side-effects and long-term problems including cognitive and psychomotor impairment as well as abuse and dependence.",
+            "A plan for tapering and discontinuing benzodiazepines should be completed and specified early on in treatment planning and should be discussed with the patient."
+          ],
+          "objectifs": [
+            "KE-005-07",
+            "KE-058-04a",
+            "KE-058-04c",
+            "KE-101-06b"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-PSY-ages",
+          "lieu": "Recommandation sur l'insomnie des personnes âgées",
+          "citation": [
+            "Don’t use benzodiazepines or other sedative-hypnotics in older adults as first choice for insomnia.",
+            "Use of benzodiazepines should be limited to as short a period as possible, in cases where nonpharmacological therapies have failed, and the symptoms of sleep disturbance cause significant suffering or distress."
+          ],
+          "objectifs": [
+            "KE-058-04b",
+            "KE-058-03b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CHOISIR-CEPHALEE-2020",
+      "titre": "Headache: Four Tests and Treatments to Question",
+      "organisme": "Choisir avec soin (Choosing Wisely Canada) et Société canadienne des céphalées",
+      "reference": "Recommandations de la Société canadienne des céphalées, dernière mise à jour en July 2020",
+      "annee": 2020,
+      "rang": 2,
+      "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/headache/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page indiquant « Last updated: July 2020 » (en anglais), consultée le 19 décembre 2026.",
+      "portee": "Céphalées primaires de l'adulte, surtout la migraine.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Page des recommandations sur le site de Choisir avec soin",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CHOISIR-CEPH-imagerie",
+          "lieu": "Recommandation 1",
+          "citation": [
+            "Don’t order neuroimaging or sinus imaging in patients who have a normal clinical examination, who meet diagnostic criteria for episodic migraine, and have no “red flags” for a secondary headache disorder.",
+            "Red flags for a secondary headache include thunderclap onset, fever and meningismus, papilloedema, unexplained focal neurological signs, unusual headache attack precipitants, and headache onset after age 50."
+          ],
+          "objectifs": [
+            "KE-012-01",
+            "KE-012-02a"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-CEPH-opioides",
+          "lieu": "Recommandation 2",
+          "citation": [
+            "Don’t prescribe opioid analgesics or combination analgesics containing opioids or barbiturates as first line therapy for the treatment of migraine.",
+            "Non-steroidal anti-inflammatory drugs and triptans are recommended first line treatments for acute migraine therapy."
+          ],
+          "objectifs": [
+            "KE-012-03",
+            "KE-012-05a"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-CEPH-journal",
+          "lieu": "Recommandation 3",
+          "citation": [
+            "Don’t prescribe acute medications or recommend an over-the-counter analgesic for patients with frequent migraine attacks without monitoring frequency of acute medication use with a headache diary.",
+            "Use of opioids, triptans, ergotamines, or combination analgesics of any kind on 10 days a month or more, and use of NSAIDs or acetaminophen on 15 days a month or more places patients at risk for medication overuse headache."
+          ],
+          "objectifs": [
+            "KE-012-03",
+            "KE-012-05b"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-CEPH-comportement",
+          "lieu": "Recommandation 4",
+          "citation": [
+            "Don’t forget to consider the behavioural components of migraine treatment, including lifestyle issues like regular and adequate meals and sleep, and management of specific triggers including stress.",
+            "Training in relaxation and other stress management techniques should be considered."
+          ],
+          "objectifs": [
+            "KE-012-03",
+            "KE-012-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CHOISIR-NEURO-2022",
+      "titre": "Neurology: Five Tests and Treatments to Question",
+      "organisme": "Choisir avec soin (Choosing Wisely Canada) et Société canadienne de neurologie",
+      "reference": "Recommandations de la Société canadienne de neurologie, dernière mise à jour en July 2022",
+      "annee": 2022,
+      "rang": 2,
+      "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/neurology/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page indiquant « Last updated: July 2022 » (en anglais), consultée le 19 décembre 2026.",
+      "portee": "Pratique de la neurologie ; recommandations sur la migraine et la douleur neuropathique.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Page des recommandations sur le site de Choisir avec soin",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CHOISIR-NEURO-migraine",
+          "lieu": "Recommandation 5",
+          "citation": [
+            "Don’t use opioids for treatment of migraines.",
+            "The risk for harm, including impairment, dependence, tolerance, medication overuse headaches, and opioid use disorder with opioids is greater than the documented benefit."
+          ],
+          "objectifs": [
+            "KE-012-03",
+            "KE-012-05a"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-NEURO-neuropathique",
+          "lieu": "Recommandation 3",
+          "citation": [
+            "Don’t choose opioids or cannabinoids as the first choice of treatment for neuropathic pain.",
+            "Opioids and cannabinoids have weak or inconclusive evidence in effective treatment of neuropathic pain."
+          ],
+          "objectifs": [
+            "KE-028-03c",
+            "KE-028-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CHOISIR-ADDICTION-2022",
+      "titre": "Addiction Medicine: Eight Tests and Treatments to Question",
+      "organisme": "Choisir avec soin (Choosing Wisely Canada) et Société médicale canadienne sur l'addiction",
+      "reference": "Recommandations de la Société médicale canadienne sur l'addiction, dernière mise à jour en October 2022",
+      "annee": 2022,
+      "rang": 2,
+      "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/addiction-medicine/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page indiquant « Last updated: October 2022 » (en anglais), consultée le 19 décembre 2026.",
+      "portee": "Traitement des troubles liés à l'usage de substances, surtout des opioïdes.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Page des recommandations sur le site de Choisir avec soin",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CHOISIR-ADD-sevrage",
+          "lieu": "Recommandation 1",
+          "citation": [
+            "Don’t use withdrawal management as a stand-alone treatment for opioid use disorder.",
+            "Opioid agonist therapy is the gold standard for the management of opioid use disorder."
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-ADD-benzo",
+          "lieu": "Recommandation 5",
+          "citation": [
+            "Don’t prescribe benzodiazepines for opioid withdrawal symptoms.",
+            "concurrent opioid and benzodiazepine use is associated with an increased risk of respiratory depression, hypotension, and cardiac arrest."
+          ],
+          "objectifs": [
+            "KE-101-09",
+            "KE-101-06c"
+          ]
+        },
+        {
+          "id": "SRC-CHOISIR-ADD-naltrexone",
+          "lieu": "Recommandation 6",
+          "citation": [
+            "Don’t wait for liver enzyme results to initiate naltrexone at standard doses.",
+            "Naltrexone is contraindicated in acute hepatitis and liver failure.",
+            "In patients without suspected liver disease, pre-initiation liver function screening should not delay naltrexone treatment initiation."
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-TOP-CEPHALEE-2015",
+      "titre": "Guideline for primary care management of headache in adults",
+      "organisme": "Toward Optimized Practice (Alberta) et Institute of Health Economics ; synthèse publiée dans Le Médecin de famille canadien",
+      "auteurs": "Becker WJ, Findlay T, Moga C, Scott NA, Harstall C, Taenzer P",
+      "reference": "Can Fam Physician 2015;61(8):670-9 (PMID 26273080)",
+      "annee": 2015,
+      "rang": 2,
+      "type": "Ligne directrice canadienne de pratique clinique pour la première ligne",
+      "liens": {
+        "pdf": "https://www.headachesociety.ca/_files/ugd/9f0189_7686ee16141042ae8f57b4c991232e23.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Diffusée par la Société canadienne des céphalées dans ses outils pour la première ligne (page « Guidance », consultée le 19 décembre 2026) et citée par sa recommandation Choisir avec soin de 2020. La société a mis à jour sa ligne directrice sur la prévention de la migraine en 2024 ; les questions ne portent pas sur le choix d'un traitement préventif.",
+      "portee": "Adultes qui consultent en première ligne pour une céphalée : signaux d'alarme, migraine, céphalée de tension, céphalée par abus de médicaments, algie vasculaire.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF de l'article sur le site de la Société canadienne des céphalées",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-TOP-CEPH-anamnese",
+          "lieu": "Encadré 2, éléments de l'anamnèse",
+          "citation": [
+            "Headache onset (thunderclap, head or neck trauma), previous attacks (progression of symptoms), duration of attacks",
+            "Relationship of headache attacks to precipitating factors (stress, posture, cough, exertion, straining, neck movement, jaw pain, etc)",
+            "Acute and preventive medications tried, response, and side effects"
+          ],
+          "objectifs": [
+            "KE-012-01"
+          ]
+        },
+        {
+          "id": "SRC-TOP-CEPH-examen",
+          "lieu": "Encadré 3, examen physique",
+          "citation": [
+            "Screening neurologic examination",
+            "fundoscopy, pupils, eye movements, visual fields, evaluation of facial movements for asymmetry and weakness",
+            "Blood pressure measurement"
+          ],
+          "objectifs": [
+            "KE-012-01"
+          ]
+        },
+        {
+          "id": "SRC-TOP-CEPH-alarme",
+          "lieu": "Encadré 4, signaux d'alarme",
+          "citation": [
+            "Red flags: emergent (address immediately)",
+            "Thunderclap onset",
+            "Fever and meningismus",
+            "Papilledema with focal signs or reduced level of consciousness",
+            "Red flags: urgent (address within hours to days)",
+            "Temporal arteritis",
+            "Elderly patient: new headache with cognitive change",
+            "Onset after age 50 y"
+          ],
+          "objectifs": [
+            "KE-012-01",
+            "KE-012-02a"
+          ]
+        },
+        {
+          "id": "SRC-TOP-CEPH-imagerie",
+          "lieu": "Encadré 1, principes généraux",
+          "citation": [
+            "Rule out secondary headache when diagnosing a primary headache disorder",
+            "Neuroimaging is not indicated in patients with recurrent headache with the clinical features of migraine, normal neurologic examination findings, and no red flags",
+            "Consider a diagnosis of migraine in patients with a previous diagnosis of recurring “sinus” headache"
+          ],
+          "objectifs": [
+            "KE-012-01",
+            "KE-012-02a"
+          ]
+        },
+        {
+          "id": "SRC-TOP-CEPH-abus",
+          "lieu": "Encadré 1 et algorithme, céphalée par abus de médicaments",
+          "citation": [
+            "Medication overuse is considered to be present when patients with migraine or tension-type headache use combination analgesics, opioids, or triptans on ≥ 10 d/mo or acetaminophen or NSAIDs on ≥ 15 d/mo",
+            "Gradual withdrawal of opioids if used, or combination analgesic with opioid or barbiturate"
+          ],
+          "objectifs": [
+            "KE-012-03"
+          ]
+        },
+        {
+          "id": "SRC-TOP-CEPH-aigu",
+          "lieu": "Tableau 2, traitement de la crise de migraine",
+          "citation": [
+            "Ibuprofen 400 mg, ASA 1000 mg, naproxen sodium 500-550 mg, acetaminophen 1000 mg",
+            "Triptans: oral sumatriptan 100 mg, rizatriptan 10 mg, almotriptan 12.5 mg, zolmitriptan 2.5 mg, eletriptan 40 mg,",
+            "Subcutaneous sumatriptan 6 mg if the patient is vomiting early in the attack.",
+            "Antiemetics: domperidone 10 mg or metoclopramide 10 mg for nausea"
+          ],
+          "objectifs": [
+            "KE-012-05a"
+          ]
+        },
+        {
+          "id": "SRC-TOP-CEPH-global",
+          "lieu": "Encadré 5, prise en charge globale de la migraine",
+          "citation": [
+            "Use acute pharmacologic therapy for individual attacks",
+            "Use prophylactic pharmacologic therapy, when indicated, to reduce attack frequency",
+            "Evaluate and treat coexistent medical and psychiatric disorders",
+            "Encourage patients to participate actively in their treatment and to employ self-management principles:"
+          ],
+          "objectifs": [
+            "KE-012-03",
+            "KE-012-05b"
+          ]
+        },
+        {
+          "id": "SRC-TOP-CEPH-prophylaxie",
+          "lieu": "Encadré 6, indications de la prophylaxie",
+          "citation": [
+            "Prophylactic medication is indicated in the following circumstances:",
+            "Recurrent migraine attacks are causing considerable disability despite optimal acute drug therapy",
+            "Frequency of acute medication use is approaching levels that place the patient at risk of medication-overuse headache"
+          ],
+          "objectifs": [
+            "KE-012-05b"
+          ]
+        },
+        {
+          "id": "SRC-TOP-CEPH-algie",
+          "lieu": "Algorithme, algie vasculaire de la face",
+          "citation": [
+            "Cluster headache or another",
+            "trigeminal autonomic",
+            "Management primarily pharmacologic",
+            "Early specialist referral",
+            "recommended"
+          ],
+          "objectifs": [
+            "KE-012-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-SCC-MIGRAINE-AIGUE-2013",
+      "titre": "Canadian Headache Society Guideline: Acute Drug Therapy for Migraine Headache",
+      "organisme": "Société canadienne des céphalées",
+      "auteurs": "Worthington I, Pringsheim T, Gawel MJ, Gladstone J, Cooper P, Dilli E, Aube M, Leroux E, Becker WJ",
+      "reference": "Can J Neurol Sci 2013;40(5 Suppl 3):S1-S80 (PMID 23968886)",
+      "annee": 2013,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne (GRADE)",
+      "liens": {
+        "pdf": "https://www.headachesociety.ca/_files/ugd/9f0189_2921105eb2a3419aa9e761d71a23fce0.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Ligne directrice sur le traitement de la crise encore diffusée par la Société canadienne des céphalées (page « Guidance », 19 décembre 2026) ; aucune version plus récente sur le traitement de la crise n'y figure.",
+      "portee": "Traitement pharmacologique de la crise chez l'adulte atteint de migraine épisodique.",
+      "langue": "anglais (résumé en français)",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF du supplément sur le site de la Société canadienne des céphalées",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-SCC-AIGU-resume",
+          "lieu": "Résumé",
+          "citation": [
+            "Twelve acute medications received a strong recommendation for use in acute migraine therapy (almotriptan, eletriptan, frovatriptan, naratriptan, rizatriptan, sumatriptan, zolmitriptan, ASA, ibuprofen, naproxen sodium, diclofenac potassium, and acetaminophen).",
+            "Strong recommendations were made to avoid use of butorphanol and butalbital-containing medications."
+          ],
+          "objectifs": [
+            "KE-012-03",
+            "KE-012-05a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-JAMC-HSA-2012",
+      "titre": "Does a patient with a thunderclap headache need a lumbar puncture?",
+      "organisme": "Journal de l'Association médicale canadienne (série Decisions)",
+      "auteurs": "Fine B, Singh N, Aviv R, Macdonald RL",
+      "reference": "CMAJ 2012;184(5):555-6 (DOI 10.1503/cmaj.110517)",
+      "annee": 2012,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne révisée par les pairs",
+      "liens": {
+        "pdf": "https://epe.lac-bac.gc.ca/100/201/300/cmaj/2012/cmaj_184-05/pg555.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Synthèse retenue faute de ligne directrice canadienne lisible sur l'hémorragie sous-arachnoïdienne (le site du JAMC refuse le téléchargement automatique ; copie conservée par Bibliothèque et Archives Canada). Elle s'appuie sur les études canadiennes de Perry et coll. Les questions portent sur la TDM faite plus de 6 heures après le début, où la ponction lombaire reste indiquée.",
+      "portee": "Adultes sans déficit neurologique qui consultent pour une céphalée aiguë et intense, à son maximum en moins d'une heure.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF de l'article (archive de Bibliothèque et Archives Canada)",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-JAMC-HSA-TDM",
+          "lieu": "La TDM peut-elle exclure l'hémorragie ?",
+          "citation": [
+            "negative scans can reliably exclude subarachnoid hemorrhage if obtained within the first six hours after onset of the headache.",
+            "Because hemorrhage clears from the cerebrospinal fluid over time, the sensitivity (and consequently also the negative predictive value) of CT imaging decreases over time as well."
+          ],
+          "objectifs": [
+            "KE-012-04",
+            "KE-012-02a"
+          ]
+        },
+        {
+          "id": "SRC-JAMC-HSA-PL",
+          "lieu": "TDM et ponction lombaire combinées",
+          "citation": [
+            "Negative results of CT imaging and lumbar puncture, in combination, can rule out subarachnoid hemorrhage in neurologically intact patients with acute headache.",
+            "If the result of lumbar puncture is positive (i.e., red blood cells on analysis of the cerebrospinal fluid), even from a “traumatic tap,” or if clinicians maintain suspicion of subarachnoid hemorrhage",
+            "the patient should undergo CT- or catheter-directed angiography."
+          ],
+          "objectifs": [
+            "KE-012-04",
+            "KE-012-02b"
+          ]
+        },
+        {
+          "id": "SRC-JAMC-HSA-clinique",
+          "lieu": "Tableau 1, anamnèse et examen",
+          "citation": [
+            "Neck stiffness (flexion/extension) on examination",
+            "Loss of consciousness, witnessed",
+            "Clinicians are faced with a wide spectrum of clinical presentations in patients with subarachnoid hemorrhage"
+          ],
+          "objectifs": [
+            "KE-012-01",
+            "KE-012-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-AHS-ACG-2024",
+      "titre": "Giant Cell Arteritis (GCA) Pathway (parcours du patient)",
+      "organisme": "Alberta Health Services, MyHealth Alberta (parcours provincial de l'artérite à cellules géantes)",
+      "reference": "Pages du parcours provincial destiné aux patients, « Current as of: September 13, 2024 »",
+      "annee": 2024,
+      "rang": 4,
+      "type": "Parcours de soins provincial (version destinée aux patients)",
+      "source_regionale": true,
+      "liens": {
+        "en": "https://myhealth.alberta.ca/gca-pathway/treatment-management-options"
+      },
+      "statut": "actuel",
+      "statut_note": "Retenu faute de ligne directrice canadienne nationale lisible sur l'artérite temporale. La version pour les cliniciens (Alberta Pathway Hub) ne se lit pas sans navigateur ; la version pour les patients, du même parcours provincial, dit quand commencer la prednisone. Source provinciale de rang 4.",
+      "portee": "Artérite à cellules géantes soupçonnée chez l'adulte, en Alberta.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Pages du parcours sur MyHealth Alberta",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-AHS-ACG-prednisone",
+          "lieu": "Traitement",
+          "citation": [
+            "If you have a moderate to high risk of giant cell arteritis (GCA), your healthcare provider will start you on a steroid medicine called prednisone.",
+            "Starting medicine early is very important in treating GCA."
+          ],
+          "objectifs": [
+            "KE-012-02c"
+          ]
+        },
+        {
+          "id": "SRC-AHS-ACG-examens",
+          "lieu": "Examens",
+          "citation": [
+            "You will need blood tests, like a C-reactive protein (CRP) blood test , to check for signs of inflammation in your body.",
+            "you may also go for an ultrasound of your temporal artery (temporal ultrasound) or a temporal artery biopsy ."
+          ],
+          "objectifs": [
+            "KE-012-02a"
+          ]
+        },
+        {
+          "id": "SRC-AHS-ACG-vision",
+          "lieu": "Commencer le traitement et surveiller",
+          "citation": [
+            "Prednisone is very important for the treatment of giant cell arteritis (GCA), but it can have several side effects.",
+            "be sure to contact your healthcare provider right away if you have:",
+            "new changes to your vision, like blurred vision, double vision, or vision loss"
+          ],
+          "objectifs": [
+            "KE-012-02c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-OPIOIDES-DCNC-2025",
+      "titre": "2025 Canadian Opioid Prescribing Guideline (résumé des recommandations)",
+      "organisme": "Michael G. DeGroote National Pain Centre, Université McMaster",
+      "reference": "Résumé de la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse (2 p.) ; texte complet annoncé",
+      "annee": 2025,
+      "rang": 2,
+      "type": "Ligne directrice canadienne fondée sur les données probantes (GRADE)",
+      "liens": {
+        "en": "https://npc.healthsci.mcmaster.ca/resources/2025-canadian-opioid-prescribing-guideline/"
+      },
+      "statut": "actuel",
+      "statut_note": "Remplace la ligne directrice canadienne de 2017. Seul le résumé des recommandations est publié en décembre 2026 (PDF de novembre 2025) ; les questions s'en tiennent à son texte.",
+      "portee": "Adultes atteints de douleur chronique non cancéreuse à qui l'on envisage de prescrire des opioïdes, ou qui en prennent déjà.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF du résumé sur le site du Michael G. DeGroote National Pain Centre",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OPI25-forcage",
+          "lieu": "Énoncé de bonne pratique",
+          "citation": [
+            "Patients with chronic non-cancer pain prescribed opioids should not be engaged in forced/involuntary tapering."
+          ],
+          "objectifs": [
+            "KE-028-08c"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-r1",
+          "lieu": "Recommandation 1",
+          "citation": [
+            "In people living with chronic non-cancer pain the panel recommends optimizing available nonopioid pharmacotherapy and non-pharmacological therapy prior to considering a trial of opioids"
+          ],
+          "objectifs": [
+            "KE-028-03c",
+            "KE-028-04b",
+            "KE-101-07b"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-r2",
+          "lieu": "Recommandation 2 et remarques",
+          "citation": [
+            "In people living with chronic pain without current or past substance use disorder, without other current or past psychiatric disorders, and without a history of opioid overdose,",
+            "the panel recommends discussing a trial of opioids",
+            "By a trial of opioids, we mean initiation, titration, and monitoring of response, with discontinuation of opioids if important improvement in pain or function is not achieved within 2 months."
+          ],
+          "objectifs": [
+            "KE-028-03c",
+            "KE-028-04a",
+            "KE-101-07a",
+            "KE-101-07b"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-r3-4",
+          "lieu": "Recommandations 3 et 4",
+          "citation": [
+            "and have a history of opioid overdose, the panel recommends against offering a trial of opioids",
+            "and have an active alcohol use disorder, the panel recommends against offering a trial of opioids"
+          ],
+          "objectifs": [
+            "KE-101-07a",
+            "KE-101-07b",
+            "KE-028-06"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-r5-6",
+          "lieu": "Recommandations 5 et 6",
+          "citation": [
+            "pain with a history of any substance use disorder who have persistent problematic pain",
+            "the panel suggests against offering a trial of opioids",
+            "pain with a history of mental illness or an active mental health disorder, who have persistent"
+          ],
+          "objectifs": [
+            "KE-028-01c",
+            "KE-101-07a",
+            "KE-101-07b"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-doses",
+          "lieu": "Recommandations 7 et 8 et remarques",
+          "citation": [
+            "pain undergoing a trial of opioids, the panel suggests avoiding doses higher than 80mg morphine equivalents daily",
+            "and seldom if ever exceeding doses higher than 150 mg morphine equivalents daily",
+            "Discussion with a colleague and a documentation of the rationale regarding the possibility of increasing the dose to more than 150mg morphine equivalents daily may be warranted."
+          ],
+          "objectifs": [
+            "KE-028-05a",
+            "KE-028-06"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-r9",
+          "lieu": "Recommandation 9 et remarques",
+          "citation": [
+            "pain, currently prescribed opioids and experiencing persistent problematic pain and/or",
+            "problematic side effects, the panel suggests",
+            "rotation to other opioids",
+            "When successful, improved response to opioids",
+            "should be apparent within 2 months of rotation."
+          ],
+          "objectifs": [
+            "KE-028-03c"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-r10",
+          "lieu": "Recommandation 10",
+          "citation": [
+            "pain on long term stable opioid therapy for chronic non-cancer pain, the panel recommends that clinicians initiate a discussion offering a trial of opioid tapering to the lowest effective dose, potentially including discontinuation and, if the offer is declined, repeating the offer every 6 to 12 months"
+          ],
+          "objectifs": [
+            "KE-101-06a",
+            "KE-101-06b",
+            "KE-028-04a"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-r11",
+          "lieu": "Recommandation 11 et remarques",
+          "citation": [
+            "who are engaged in voluntary opioid tapering and experiencing challenges, we suggest engagement in multidisciplinary support",
+            "tapering may be paused and potentially abandoned in such patients."
+          ],
+          "objectifs": [
+            "KE-028-04b",
+            "KE-028-08c"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-decision",
+          "lieu": "Remarques sur les recommandations conditionnelles",
+          "citation": [
+            "A conditional recommendation conveys the importance of considering patient’s unique situation and represents a mandate for shared decision-making"
+          ],
+          "objectifs": [
+            "KE-028-04a"
+          ]
+        },
+        {
+          "id": "SRC-OPI25-multi",
+          "lieu": "Remarque, soutien multidisciplinaire",
+          "citation": [
+            "Multidisciplinary support may include alternate analgesia; behavior change and active medication management.",
+            "a physical therapist, a chiropractor, a kinesiologist, an occupational therapist, a substance use disorder specialist, a psychiatrist, and a psychologist."
+          ],
+          "objectifs": [
+            "KE-028-04b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-ICRAS-TLUO-2024",
+      "titre": "2024 Update to National Guideline of the Canadian Research Initiative in Substance Matters for the Clinical Management of Opioid Use Disorder",
+      "organisme": "Initiative canadienne de recherche sur l'abus de substances (ICRAS / CRISM)",
+      "reference": "Mise à jour 2024 de la ligne directrice nationale de 2018 sur la prise en charge clinique du trouble lié à l'usage d'opioïdes",
+      "annee": 2024,
+      "rang": 2,
+      "type": "Ligne directrice canadienne nationale (GRADE)",
+      "liens": {
+        "pdf": "https://crism.ca/wp-content/uploads/2024/11/2024-Update-to-CRISM-Update-to-National-OUD-Guideline-20241111.pdf",
+        "fr_2018": "https://crism.ca/wp-content/uploads/2018/03/CRISM_NationalGuideline_OUD-FRENCH.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "La mise à jour de 2024 met la buprénorphine et la méthadone au même rang de première intention (la version de 2018 préférait la buprénorphine-naloxone). Les recommandations sur le sevrage seul, les interventions psychosociales et la réduction des méfaits n'ont pas changé.",
+      "portee": "Adultes et jeunes atteints d'un trouble lié à l'usage d'opioïdes.",
+      "langue": "anglais (version de 2018 en français)",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF de la mise à jour 2024 et PDF français de 2018, sur le site de l'ICRAS",
+        "methode": "Citations comparées automatiquement au texte des PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-ICRAS-r1",
+          "lieu": "Recommandation 1 (mise à jour)",
+          "citation": [
+            "Recommendation 1 – Buprenorphine and methadone should both be",
+            "considered as standard first-line treatment options for opioid agonist therapy"
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-ICRAS-r3",
+          "lieu": "Recommandation 3",
+          "citation": [
+            "Recommendation 3 – Patients with opioid use disorder should not be",
+            "offered withdrawal management alone because of the increased rates of",
+            "relapse, morbidity, and mortality. Concurrent long-term addiction treatment",
+            "is recommended"
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-ICRAS-r6-7",
+          "lieu": "Recommandations 6 et 7",
+          "citation": [
+            "Psychosocial treatments, interventions and supports can",
+            "be offered as adjunct treatments to opioid agonist therapy to increase treatment",
+            "Recommendation 7 – Psychosocial treatment should not be a mandatory",
+            "component of standard treatment for opioid use disorder and should not prevent",
+            "access to opioid agonist therapy"
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-ICRAS-r8",
+          "lieu": "Recommandation 8",
+          "citation": [
+            "Recommendation 8 – Harm reduction strategies should be offered as",
+            "part of the continuum of care for patients with opioid use disorder",
+            "provision of sterile consumption equipment, overdose prevention education,",
+            "and access to take-home naloxone kits."
+          ],
+          "objectifs": [
+            "KE-101-02b"
+          ]
+        },
+        {
+          "id": "SRC-ICRAS-2018-sevrage",
+          "lieu": "Résumé des recommandations de 2018 (en français)",
+          "citation": [
+            "Éviter de proposer la prise en charge du sevrage",
+            "isolément (p. ex., la désintoxication sans",
+            "transition immédiate vers un traitement à long",
+            "car cette méthode",
+            "a été associée à un taux élevé de récidive, de",
+            "morbidité et de mortalité."
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-ALCOOL-2024",
+      "titre": "High-Risk Drinking and Alcohol Use Disorder",
+      "organisme": "Guidelines & Protocols Advisory Committee, Colombie-Britannique",
+      "reference": "BC Guidelines, en vigueur le 21 février 2024",
+      "annee": 2024,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "source_regionale": true,
+      "liens": {
+        "pdf": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/doctorsbc-hrd-aud-guideline-v2.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Guide provincial qui adapte la ligne directrice canadienne de 2023 sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (ICRAS, publiée dans le JAMC, illisible ici). Retenu à ce titre, et signalé comme source provinciale.",
+      "portee": "Dépistage, intervention brève, sevrage et traitement du trouble lié à l'usage d'alcool, chez l'adulte et le jeune. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF complet",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-BC-ALC-depistage",
+          "lieu": "Recommandations 1 et 2",
+          "citation": [
+            "1. Screen all patients routinely for alcohol use above low-risk limits.",
+            "2. Screen youth patients for alcohol use with the Car, Relax, Alone, Forget, Friends, Trouble (CRAFFT) instrument"
+          ],
+          "objectifs": [
+            "KE-101-01",
+            "KE-101-04"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-indications",
+          "lieu": "Tableau 2, situations qui appellent un dépistage",
+          "citation": [
+            "Common clinical scenarios that should trigger alcohol screening regardless of whether or when a patient was last",
+            "Before prescribing a medication known to interact with alcohol",
+            "Patients with chronic non-cancer pain.",
+            "Diagnosis or worsening of health conditions that may be associated with alcohol use:",
+            "Memory loss",
+            "Recent fall(s)"
+          ],
+          "objectifs": [
+            "KE-101-01",
+            "KE-101-03",
+            "KE-101-05",
+            "KE-101-07a",
+            "KE-058-02c",
+            "KE-028-01c"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-intervention",
+          "lieu": "Recommandations 5 et 6",
+          "citation": [
+            "5. Use brief intervention for all patients who screen positive for alcohol use at moderate or high-risk limits but who",
+            "do not meet the criteria for AUD",
+            "6. Consider using a motivational interviewing-based approach to support achieving treatment goals."
+          ],
+          "objectifs": [
+            "KE-101-02a",
+            "KE-101-08"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-sevrage",
+          "lieu": "Recommandations 7, 9 et 11",
+          "citation": [
+            "7. Use Prediction of Alcohol Withdrawal Severity Scale (PAWSS) to identify the most appropriate withdrawal",
+            "9. For patients at high risk of severe withdrawal complications (ie., PAWSS ≥ 4), offer a short-term benzodiazepine",
+            "Withdrawal",
+            "management is a short-term intervention that does not resolve the underlying medical, psychological, or social",
+            "issues of AUD and should be considered a bridge to continuing care."
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-benzo-isrs",
+          "lieu": "Recommandations 10 et 12",
+          "citation": [
+            "10. Do not prescribe benzodiazepines as ongoing treatment for AUD.",
+            "12. Patients should not be prescribed antipsychotics or selective serotonin reuptake inhibitors (SSRI)",
+            "antidepressants if the primary reason is for the treatment of AUD."
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-pharmaco",
+          "lieu": "Recommandation 13",
+          "citation": [
+            "13. Consider offering naltrexone or acamprosate to adult patients with moderate to severe AUD. These are first-line",
+            "a. Naltrexone is recommended for patients who have a treatment goal of either abstinence or a reduction in",
+            "b. Acamprosate is recommended for patients who have a treatment goal of abstinence."
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-naltrexone",
+          "lieu": "Guide rapide, naltrexone",
+          "citation": [
+            "Can start at any time",
+            "(no need to abstain from alcohol).",
+            "Contraindications: concurrent opioid",
+            "use (consider Rx or illicit), severe liver",
+            "dysfunction."
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-bilan",
+          "lieu": "Guide rapide, évaluation et suivi",
+          "citation": [
+            "Substance use history with special attention to other",
+            "sedatives (e.g., opioids, benzodiazepines),",
+            "Consider complete physical to assess",
+            "medical complications of alcohol use",
+            "ALT, AST, GGT, creatinine/GFR, MCV,",
+            "urine drug screen, HIV, hepatitis C)"
+          ],
+          "objectifs": [
+            "KE-101-10"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-soutien",
+          "lieu": "Guide rapide et tableau 1, soutien psychosocial et entourage",
+          "citation": [
+            "Psychosocial supports:",
+            "counseling, group therapy, mutual",
+            "help groups (12-step [e.g., AA] or",
+            "Family and social circle involvement in treatment planning and decision-making should",
+            "be encouraged whenever possible, and when deemed appropriate by the patient and"
+          ],
+          "objectifs": [
+            "KE-101-09",
+            "KE-101-11"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-reduction",
+          "lieu": "Tableau 1, réduction des méfaits",
+          "citation": [
+            "A harm-reduction approach to alcohol use supports any steps taken by patients to",
+            "improve their health and well-being. Clinicians should respect patients’ decisions and",
+            "goals regarding alcohol use and promote strategies to minimize alcohol-related harms."
+          ],
+          "objectifs": [
+            "KE-101-02b",
+            "KE-101-08"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-declencheurs",
+          "lieu": "Tableau 2, indications cliniques du dépistage",
+          "citation": [
+            "Significant life event (e.g., death of spouse or family member, divorce).",
+            "High blood pressure",
+            "Recent and/or repeated physical trauma, burns, injuries, accidents, or falls",
+            "Laboratory investigations indicate elevated liver enzymes"
+          ],
+          "objectifs": [
+            "KE-101-01",
+            "KE-101-03",
+            "KE-101-05"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-faible-risque",
+          "lieu": "Recommandation 8",
+          "citation": [
+            "8. For patients at low risk of severe complications of alcohol withdrawal (ie., PAWSS < 4), consider prescribing",
+            "alternatives to benzodiazepines, e.g., gabapentin, carbamazepine and/or adjuvants such as clonidine",
+            "Benzodiazepines are not a preferred option for outpatient withdrawal management due to their side effects,"
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-hospitalisation",
+          "lieu": "Recommandation 9",
+          "citation": [
+            "prescription. This is ideally completed in an inpatient setting (i.e., a withdrawal management facility or hospital).",
+            "Where inpatient admission is not available, benzodiazepine medications can be offered to patients in outpatient",
+            "settings if they can be closely monitored and supported."
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-BC-ALC-continuite",
+          "lieu": "Recommandations 11 et 16",
+          "citation": [
+            "11. When possible, patients who complete withdrawal management should be offered continuing care.",
+            "16. Consider providing all patients with AUD information about and referrals to peer-support services, harm",
+            "reduction interventions and/or other recovery-oriented services in the community."
+          ],
+          "objectifs": [
+            "KE-101-09",
+            "KE-101-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CCDUS-ALCOOL-2023",
+      "titre": "Canada's Guidance on Alcohol and Health: Final Report",
+      "titre_fr": "Repères canadiens sur l'alcool et la santé : rapport final",
+      "organisme": "Centre canadien sur les dépendances et l'usage de substances (CCDUS)",
+      "reference": "Rapport final, janvier 2023",
+      "annee": 2023,
+      "rang": 1,
+      "type": "Repères nationaux canadiens",
+      "liens": {
+        "en": "https://www.ccsa.ca/en/canadas-guidance-alcohol-and-health-final-report",
+        "pdf": "https://www.ccsa.ca/sites/default/files/2023-01/CCSA_Canadas_Guidance_on_Alcohol_and_Health_Final_Report_en.pdf",
+        "fr": "https://www.ccsa.ca/fr/reperes-canadiens-sur-lalcool-et-la-sante-rapport-final"
+      },
+      "statut": "actuel",
+      "statut_note": "Remplacent les Directives de consommation d'alcool à faible risque de 2011.",
+      "portee": "Population adulte du Canada.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF du rapport final sur le site du CCDUS",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CCDUS-continuum",
+          "lieu": "Repères canadiens",
+          "citation": [
+            "Low for individuals who consume 2 standard drinks or less per week;",
+            "Moderate for those who consume between 3 and 6 standard drinks per week; and",
+            "Increasingly high for those who consume 7 standard drinks or more per week.",
+            "Consuming more than 2 standard drinks per drinking occasion is associated with an increased",
+            "When pregnant or trying to get pregnant, there is no known safe amount of alcohol use."
+          ],
+          "objectifs": [
+            "KE-101-02a",
+            "KE-005-09"
+          ]
+        },
+        {
+          "id": "SRC-CCDUS-verre",
+          "lieu": "Verre standard",
+          "citation": [
+            "In Canada, a standard drink is 17.05 ml or 13.45 grams of pure alcohol, which is equivalent to:",
+            "A glass of wine (5 oz., 142 ml, 12% alcohol)"
+          ],
+          "objectifs": [
+            "KE-101-01"
           ]
         }
       ]
