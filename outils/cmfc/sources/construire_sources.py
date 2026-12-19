@@ -3490,7 +3490,7 @@ SOURCES += [
      E("SRC-CCATM-syncope-delais", "19.6.2 et 19.6.7, syncope inexpliquée", ["it has been at least 1 week since the last episode of syncope, and", "Report to the authority and your physician if you have another episode of syncope", "This guideline applies to non-commercial drivers who have had two or more episodes of atypical vasovagal syncope, or unexplained syncope within a 12 month period.", "it has been at least three months since the last episode of syncope"], ["KE-078-07", "KE-078-11"], CCM),
      E("SRC-CCATM-vertige", "21.1, troubles vestibulaires", "A hallmark of vestibular disorders is vertigo, a term that refers to the sensation of spinning or whirling resulting from a disturbance in balance (equilibrium).", ["KE-037-02"], CCM),
      E("SRC-CCATM-vestib-durees", "21.1, durée des troubles vestibulaires périphériques", ["benign paroxysmal positioning vertigo (BPPV) 20-30 seconds", "vestibular neuronitis (labyrinthitis) Tends to be single attack lasting days to weeks", "Meniere's Disease 20 minutes – 24 hours"], ["KE-037-02"], CCM),
-     E("SRC-CCATM-central", "21.1, troubles vestibulaires centraux", ["Central vestibular disorders generally arise from underlying persistent medical conditions. Because of this, they are more likely to produce prolonged continuous nonspecific dizziness.", "cerebrovascular disease cervical vertigo epilepsy multiple sclerosis normal pressure hydrocephalus"], ["KE-037-01", "KE-037-06", "KE-037-08"], CCM),
+     E("SRC-CCATM-central", "21.1, troubles vestibulaires centraux", ["Central vestibular disorders generally arise from underlying persistent medical conditions. Because of this, they are more likely to produce prolonged continuous nonspecific dizziness.", "cerebrovascular disease cervical vertigo epilepsy multiple sclerosis normal pressure hydrocephalus paraneoplastic syndromes (a response to the effects of a tumour in the body), and traumatic brain injury."], ["KE-037-01", "KE-037-06", "KE-037-08"], CCM),
    ]},
 
   {"id": "SRC-TEGRETOL-MP-2026",
@@ -3577,6 +3577,13 @@ ajouter_extraits("SRC-SAAQ-APTITUDE-2021",
 ajouter_objectifs("SRC-ACPM-COND-provinces", ["KE-078-11", "KE-015-06a"])
 ajouter_objectifs("SRC-AUC-HBP-alpha-effets", ["KE-037-07"])
 ajouter_objectifs("SRC-BC-FA-presentation", ["KE-037-01", "KE-078-08"])
+ajouter_objectifs("SRC-CSBPR-vertebrobasilaire", ["KE-037-04"])
+ajouter_objectifs("SRC-BC-COMM-drapeaux", ["KE-037-08"])
+ajouter_objectifs("SRC-BC-COMM-alarme", ["KE-037-08"])
+ajouter_objectifs("SRC-CS-femmes", ["KE-037-05", "KE-037-01"])
+ajouter_objectifs("SRC-CS-signes", ["KE-037-05"])
+ajouter_objectifs("SRC-CS-gestes", ["KE-037-05"])
+ajouter_objectifs("SRC-DC-HY-symptomes", ["KE-037-07"])
 
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
