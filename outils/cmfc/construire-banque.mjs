@@ -15,7 +15,8 @@ const lireJSON = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const DOMAINES = { "009": "respi", "011": "cardio", "042": "cardio", "059": "cardio", "064": "respi", "018": "neuro", "019": "mentale", "023": "endo", "029": "cardio", "045": "perinat", "049": "cardio", "068": "infect", "077": "geriatrie", "090": "palliatif", "093": "mentale",
   "033": "pediatrie", "041": "respi", "043": "infect", "070": "pediatrie", "089": "pediatrie",
   "004": "infect", "054": "respi", "055": "infect", "056": "infect", "080": "respi",
-  "013": "prevention", "038": "prevention", "065": "femme", "073": "msk", "083": "homme" };
+  "013": "prevention", "038": "prevention", "065": "femme", "073": "msk", "083": "homme",
+  "003": "sang", "047": "foie", "048": "cardio", "060": "rein", "095": "endo" };
 const ORDRE_LIENS = ["fr", "texte_integral", "article", "pdf"];
 
 const sujetsOfficiels = lireJSON(path.join(ICI, "registre", "sujets.json")).sujets;

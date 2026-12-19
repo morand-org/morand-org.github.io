@@ -1,0 +1,832 @@
+{
+  "sujet": {
+    "rang": 3,
+    "titre": "Anémie"
+  },
+  "note": "Sources : guides de la Colombie-Britannique sur la carence en fer (2019) et sur la vitamine B12 et le folate (2023), sources provinciales ; Choisir avec soin ; guide Rourke.",
+  "questions": [
+    {
+      "id": "E-003-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-02",
+        "KE-003-03"
+      ],
+      "enonce": "Quel examen est le test de choix pour diagnostiquer une carence en fer ?",
+      "choix": [
+        "La ferritine sérique",
+        "Le fer sérique",
+        "La transferrine",
+        "Le VGM"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), la ferritine est le test de choix pour diagnostiquer une carence en fer.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-ferritine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-03"
+      ],
+      "enonce": "Au-dessus de quelle ferritine une carence en fer est-elle peu probable chez l'adulte ?",
+      "choix": [
+        "30 µg/L",
+        "5 µg/L",
+        "10 µg/L",
+        "15 µg/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), la carence en fer est peu probable chez l'adulte si la ferritine dépasse 30 µg/L (plus de 70 à 100 en cas de maladie inflammatoire chronique, plus de 50 chez la personne âgée).",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-ferritine",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-FER-seuils",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-08"
+      ],
+      "enonce": "Sous quelle ferritine recherche-t-on une carence en fer chez la personne âgée ?",
+      "choix": [
+        "50 µg/L",
+        "10 µg/L",
+        "15 µg/L",
+        "20 µg/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), une ferritine sous 50 µg/L chez la personne âgée doit faire rechercher une carence en fer.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-agees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-03"
+      ],
+      "enonce": "Pourquoi la ferritine peut-elle être trompeuse en présence d'inflammation ?",
+      "choix": [
+        "Protéine de la phase aiguë",
+        "Demi-vie très courte",
+        "Dosage peu reproductible",
+        "Élimination rénale rapide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), la ferritine est une protéine de la phase aiguë : elle peut être peu fiable en présence de maladie chronique, d'inflammation active ou de cancer.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-ferritine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-02",
+        "KE-003-08"
+      ],
+      "enonce": "VGM bas et ferritine normale : quel diagnostic envisager ?",
+      "choix": [
+        "Une thalassémie",
+        "Une carence en B12",
+        "Une carence en folate",
+        "Une hypothyroïdie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), un VGM bas avec une ferritine normale peut indiquer une hémoglobinopathie comme la thalassémie, surtout dans les groupes ethniques à risque. Un traitement prolongé par le fer leur est nuisible.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-microcytose",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-003-03"
+      ],
+      "enonce": "Que faut-il confirmer avant de donner du fer pour une anémie microcytaire ?",
+      "choix": [
+        "La carence en fer",
+        "La cause du saignement",
+        "Le taux de vitamine B12",
+        "La fonction rénale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), une anémie microcytaire ne doit pas être traitée par du fer avant que la carence soit confirmée par la ferritine.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-microcytose",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-09"
+      ],
+      "enonce": "Quelle est la cause la plus fréquente de carence en fer chez la femme non ménopausée ?",
+      "choix": [
+        "La ménorragie",
+        "La maladie cœliaque",
+        "Le cancer du côlon",
+        "L'ulcère gastrique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), la ménorragie est la cause la plus fréquente de carence en fer chez la femme non ménopausée.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-menorragie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-09"
+      ],
+      "enonce": "Ménorragie et carence en fer : quel trouble de la coagulation envisager ?",
+      "choix": [
+        "Maladie de von Willebrand",
+        "Hémophilie A",
+        "Thrombocytose",
+        "Déficit en protéine C"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), devant une ménorragie, on envisage une consultation en gynécologie ou un dépistage d'un trouble de la coagulation, comme la maladie de von Willebrand.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-menorragie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-04"
+      ],
+      "enonce": "Homme de 60 ans avec carence en fer inexpliquée : quelle investigation digestive ?",
+      "choix": [
+        "Endoscopies haute et basse",
+        "Recherche de sang occulte",
+        "Échographie abdominale",
+        "Transit baryté"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), l'homme adulte et la femme ménopausée qui ont une carence en fer inexpliquée doivent être dirigés vers des endoscopies digestives haute et basse, car une cause grave, dont un cancer, est plus probable.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-endoscopie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-04"
+      ],
+      "enonce": "Pourquoi la recherche de sang occulte n'écarte-t-elle pas un saignement digestif ?",
+      "choix": [
+        "Faux négatifs",
+        "Faux positifs",
+        "Coût élevé",
+        "Délai trop long"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), en raison du risque de faux négatifs, le test immunochimique et la recherche de sang occulte ne doivent pas servir à écarter un saignement digestif. Choisir avec soin (gastroentérologie) déconseille aussi la recherche au gaïac pour évaluer une anémie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-RSOS",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CHOISIR-GAS-RSOS",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-04"
+      ],
+      "enonce": "Quel dépistage sérologique fait partie du bilan d'une carence en fer inexpliquée ?",
+      "choix": [
+        "La maladie cœliaque",
+        "Le virus de l'hépatite C",
+        "Le lupus érythémateux",
+        "La syphilis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), le bilan d'une carence en fer inexpliquée chez l'adulte comprend, en plus des endoscopies, une analyse d'urine et un dépistage de la maladie cœliaque.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-endoscopie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-003-03"
+      ],
+      "enonce": "Combien de temps poursuit-on le fer oral après la correction de l'anémie ?",
+      "choix": [
+        "De 4 à 6 mois",
+        "De 2 à 4 semaines",
+        "De 1 à 2 ans",
+        "Seulement 10 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), le fer oral se poursuit de 4 à 6 mois après la correction de l'anémie pour refaire les réserves.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-oral",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-04"
+      ],
+      "enonce": "De combien l'hémoglobine devrait-elle monter après 4 semaines de fer oral ?",
+      "choix": [
+        "De 10 à 20 g/L",
+        "De 1 à 5 g/L",
+        "De 30 à 40 g/L",
+        "De 50 à 60 g/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), l'hémoglobine devrait augmenter de 10 à 20 g/L en 4 semaines. Sinon, on envisage un défaut d'observance, un saignement continu, une malabsorption ou un autre diagnostic.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-003-03"
+      ],
+      "enonce": "Quel horaire peut améliorer la tolérance du fer oral ?",
+      "choix": [
+        "Un jour sur deux",
+        "Trois fois par jour",
+        "Au coucher, à jeun",
+        "Avec un antiacide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), pour réduire les effets indésirables du fer oral, on peut essayer un horaire différent, comme un jour sur deux, prendre le fer aux repas ou changer de préparation.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-intolerance",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-FER-tolerance",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-003-01"
+      ],
+      "enonce": "Sous quelle hémoglobine envisager une transfusion chez l'adulte hospitalisé stable ?",
+      "choix": [
+        "70 g/L",
+        "90 g/L",
+        "100 g/L",
+        "110 g/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (Société canadienne d'hématologie), une stratégie restrictive est recommandée chez l'adulte hospitalisé stable : la transfusion se discute sous 70 g/L (80 g/L en présence de maladie cardiovasculaire).",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-HEM-transfusion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-003-01"
+      ],
+      "enonce": "Combien d'unités transfuser à la fois chez un patient stable qui ne saigne pas ?",
+      "choix": [
+        "Une seule unité",
+        "Deux unités",
+        "Trois unités",
+        "Quatre unités"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (Société canadienne de médecine transfusionnelle), on transfuse une unité à la fois chez le patient stable qui ne saigne pas, puis on réévalue le patient et son hémoglobine.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-TR-une-unite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-003-01"
+      ],
+      "enonce": "Carence en fer sans instabilité hémodynamique : quel traitement privilégier ?",
+      "choix": [
+        "Le fer",
+        "La transfusion",
+        "L'érythropoïétine",
+        "L'acide folique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (Société canadienne de médecine transfusionnelle), on ne transfuse pas si une autre thérapie est aussi efficace : le patient qui a une carence en fer sans instabilité hémodynamique reçoit du fer.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-TR-alternatives",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-003-07"
+      ],
+      "enonce": "Au-delà de quelle quantité de lait de vache par jour le tout-petit risque-t-il une carence en fer ?",
+      "choix": [
+        "750 mL",
+        "125 mL",
+        "250 mL",
+        "350 mL"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), un excès de lait de vache (plus de 750 mL par jour) est un facteur de risque de carence en fer chez le tout-petit. Le guide Rourke retient un seuil plus bas, de 500 mL par jour.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-enfants",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ROURKE-anemie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-003-07"
+      ],
+      "enonce": "Quelle conséquence de la carence en fer chez l'enfant peut être irréversible ?",
+      "choix": [
+        "Un déficit cognitif",
+        "Une cardiomyopathie",
+        "Une surdité",
+        "Un retard pubertaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), la carence en fer et l'anémie ferriprive chez l'enfant sont associées à des déficits moteurs et cognitifs qui peuvent être irréversibles.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-enfants",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-05",
+        "KE-003-08"
+      ],
+      "enonce": "Chez la personne âgée anémique, quel critère justifie l'investigation ?",
+      "choix": [
+        "Survie attendue de plus d'un an",
+        "Âge de moins de 80 ans",
+        "Hémoglobine sous 80 g/L",
+        "Absence de démence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la carence en fer (2019), l'investigation de l'anémie chez la personne âgée est recommandée si l'espérance de vie dépasse un an, avec une approche individualisée qui tient compte des risques des examens effractifs.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-agees",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-FER-agees-approche",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-021",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-003-06a"
+      ],
+      "enonce": "Quel médicament du diabète expose à une carence en vitamine B12 ?",
+      "choix": [
+        "La metformine",
+        "L'insuline",
+        "Le gliclazide",
+        "La sitagliptine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la vitamine B12 (2023), la metformine fait partie des facteurs de risque de carence en vitamine B12, avec les inhibiteurs de la pompe à protons et les régimes végétaliens ou végétariens stricts.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-B12-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-003-06b"
+      ],
+      "enonce": "Quel signe de la langue évoque une carence en vitamine B12 ?",
+      "choix": [
+        "Une glossite",
+        "Une langue noire",
+        "Une langue géographique",
+        "Une macroglossie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la vitamine B12 (2023), la carence peut causer une glossite (douleur, enflure, sensibilité et perte des papilles de la langue).",
+      "sources": [
+        {
+          "extrait": "SRC-BC-B12-neuro",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-003-06b"
+      ],
+      "enonce": "Pourquoi l'anémie peut-elle manquer dans une carence en vitamine B12 ?",
+      "choix": [
+        "Masquée par les folates",
+        "Correction spontanée",
+        "Hémolyse associée",
+        "Carence en fer associée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la vitamine B12 (2023), la supplémentation en folate peut masquer l'anémie : la carence en vitamine B12 peut alors se présenter uniquement par des signes neurologiques.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-B12-masque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-003-06a"
+      ],
+      "enonce": "Patient asymptomatique avec facteur de risque de carence en B12 : que faire ?",
+      "choix": [
+        "Offrir un supplément",
+        "Doser la B12 chaque année",
+        "Doser l'homocystéine",
+        "Faire un frottis sanguin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la vitamine B12 (2023), le dépistage systématique chez le patient asymptomatique n'est pas soutenu par les données ; s'il a des facteurs de risque, on envisage une supplémentation au lieu d'un dosage.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-B12-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-003-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-003-06b"
+      ],
+      "enonce": "Combien de temps traite-t-on une anémie pernicieuse ?",
+      "choix": [
+        "À vie",
+        "Six mois",
+        "Un an",
+        "Trois mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la vitamine B12 (2023), l'anémie pernicieuse exige un traitement à vie, alors que la malabsorption se traite jusqu'à la correction de sa cause.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-B12-pernicieuse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

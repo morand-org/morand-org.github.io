@@ -2919,7 +2919,10 @@ SOURCES += [
         E("SRC-BC-IRC-agees", "Personnes âgées et fragiles", "Creatinine-based eGFR may overestimate kidney function due to lower muscle mass, increasing the risk of drug overdosing", ["KE-060-03a", "KE-060-03b"], IRCH),
         E("SRC-BC-IRC-planification", "Planification préalable des soins", ["Encourage patients with CKD to consider advance care planning and their goals for future care, including for the end of life.", "choosing not to start dialysis (conservative care pathway)"], ["KE-060-10"], IRCH),
         E("SRC-BC-IRC-statine", "Points clés", "Prescribe statins for CKD patients ≥ 50 yrs and for those 18-49 yrs with cardiovascular risk factors.", ["KE-048-01", "KE-048-05"], IRCH),
-        E("SRC-BC-IRC-AINS", "Annexe B, médicaments à ajuster", ["Use with caution in CKD. Consider alternatives (e.g., acetaminophen).", "Avoid if eGFR < 30 mL/min.", "Hold temporarily 24-48 hrs before and 48 hours after radiocontrast exposure in people with AKI or eGFR < 30 ml/min."], ["KE-060-02", "KE-060-03b", "KE-060-05"], IRCB),
+        E("SRC-BC-IRC-AINS", "Annexe B, AINS", ["Decreases renal perfusion, interstitial nephritis,", "Use with caution in CKD. Consider alternatives (e.g., acetaminophen)."], ["KE-060-03b", "KE-060-05"], IRCB),
+        E("SRC-BC-IRC-IECA-B", "Annexe B, IECA et ARA", ["Protective in proteinuric CKD, diabetes, and heart failure but can cause decreased renal perfusion", "Hold temporarily 24-48 hrs before and 48 hours after radiocontrast exposure in people with AKI or eGFR < 30 ml/min.", "A plan for recommencement is essential."], ["KE-060-02", "KE-060-07c", "KE-060-07d"], IRCB),
+        E("SRC-BC-IRC-metformine-B", "Annexe B, metformine", ["Increased risk of metformin associated lactic", "Avoid if eGFR < 30 mL/min.", "Hold temporarily 24-48 hours before and 48 hours after radiocontrast exposure in people with AKI or eGFR < 30 ml/min."], ["KE-060-02", "KE-060-03b", "KE-060-07c"], IRCB),
+        E("SRC-BC-IRC-autres-B", "Annexe B, autres médicaments", ["Pregabalin and gabapentin", "Reduce dose and monitor for adverse effects.", "Primary care practitioners should consult a pharmacist or specialist for more information about specific medication questions."], ["KE-060-03a", "KE-060-03b"], IRCB),
       ], verification=VERIF_PDF7),
 
   CW7("SRC-CHOISIR-NEPHRO-2025", "Nephrology: Tests and Treatments to Question", "Société canadienne de néphrologie", "November 2025", 2025, "nephrology",
@@ -2957,6 +2960,29 @@ SOURCES += [
         E("SRC-CHOISIR-END-anti-TPO", "Recommandation 5", "Don’t routinely test for Anti-Thyroid Peroxidase Antibodies (anti – TPO).", ["KE-095-01"], L7 + "cw/endocrinology-and-metabolism.txt"),
       ]),
 ]
+
+ajouter_extraits("SRC-BC-FER-2019",
+  E("SRC-BC-FER-facteurs", "Tableau 1, causes et facteurs de risque", ["Vegetarian or vegan diet", "Alcohol use disorder", "Regular blood donation", "Hematuria (gross or microscopic)", "Intravascular hemolysis", "Peptic ulcer disease"], ["KE-003-05", "KE-003-08"], FER),
+  E("SRC-BC-FER-seuils", "Examens initiaux", ["or >70-100 in a patient with chronic inflammatory disease", "or >50 in the elderly", "ferritin values may be falsely elevated in chronic disease as ferritin is an acute phase reactant."], ["KE-003-03", "KE-003-08"], FER),
+  E("SRC-BC-FER-tolerance", "Traitement par le fer oral", ["Oral iron intolerance is very common:", "start at a lower dose and increase gradually after 4 to 5 days", "take supplements with meals", "try a different iron preparation"], ["KE-003-03"], FER),
+  E("SRC-BC-FER-agees-approche", "Personnes âgées", ["Anemia in the elderly is a common clinical finding, often multifactorial,", "An individualised approach is recommended, recognizing the risks of invasive investigations and surgeries to elderly patients with increasing frailty and multimorbidity.", "low dose iron therapy (15 mg elemental iron per day, or 30 mg every other day) is an effective treatment in octogenarians"], ["KE-003-05", "KE-003-08", "KE-003-04"], FER),
+  E("SRC-BC-FER-controle", "Suivi", ["Reassess patients with moderate to severe anemia by testing CBC as early as 2–4 weeks.", "It may take up to 6 months to replenish iron stores."], ["KE-003-03", "KE-003-04"], FER),
+)
+ajouter_extraits("SRC-BC-B12-2023",
+  E("SRC-BC-B12-symptomes", "Symptômes de carence", ["motor and/or sensory neuropathy", "symmetric paresthesias, numbness, gait disorder", "Manifestations of vitamin B 12 deficiency may be mild, such as fatigue and heart palpitations, but may progress to neurological manifestations, including peripheral neuropathy and dementia-like symptoms."], ["KE-003-06b"], B12),
+  E("SRC-BC-B12-FSC", "Symptômes de carence", "Therefore, in patients with neurologic symptoms do not rely on the complete blood cell count (CBC) to help rule in or out B 12 deficiency.", ["KE-003-06a", "KE-003-06b"], B12),
+  E("SRC-BC-B12-facteurs", "Tableau 1, facteurs de risque", ["Proton pump inhibitors", "Metformin", "Vegan or strict vegetarian diets"], ["KE-003-06a"], B12),
+  E("SRC-BC-B12-traitement", "Traitement", ["Early treatment of B 12 deficiency is particularly important because neurologic symptoms may be irreversible.", "Oral administration is extremely effective and less invasive compared to other routes."], ["KE-003-06a", "KE-003-06b"], B12),
+  E("SRC-BC-B12-agees", "Examens", "Elderly patients may have normal B 12 levels with clinically significant B 12 deficiency.", ["KE-003-06a"], B12),
+)
+ajouter_extraits("SRC-PIQ-HEPATITES-2026",
+  E("SRC-PIQHB-immunite", "HB, postexposition", ["A acquis une immunité naturelle à la suite d'une infection antérieure par le VHB.", "A déjà eu un résultat d' anti-HBs égal ou supérieur à 10 UI/L alors qu'elle était âgée de 1 an ou plus"], ["KE-047-08"], PIQHB),
+  E("SRC-PIQHB-contacts", "HB, indications en préexposition et en postexposition", ["Personnes qui ont des contacts sexuels ou qui vivent avec un porteur du VHB ou avec un cas d'hépatite B aiguë", "Partenaires sexuels de personnes atteintes d'hépatite B chronique. Pour ces personnes, on administrera le vaccin seul"], ["KE-047-07b", "KE-047-04a"], PIQHB),
+)
+ajouter_extraits("SRC-MSSS-PPE-2025",
+  E("SRC-PPE-risque", "Évaluation du risque de transmission", ["Généralement, les expositions dans la communauté qui présentent le plus grand risque au regard de la transmission du VIH, de l'hépatite B et de l'hépatite C, sont les relations sexuelles non protégées ou le partage de matériel d'injection chez les personnes utilisatrices de drogues injectables.", "En ce qui concerne l'exposition professionnelle, ce sont les piqûres d'aiguilles qui présentent le plus grand risque."], ["KE-047-01", "KE-047-07a"], PPE),
+)
+ajouter_objectifs("SRC-CCH-FA-evaluation", ["KE-095-01"])
 
 for ex, objs in [
     ("SRC-ROURKE-anemie", ["KE-003-07"]),
