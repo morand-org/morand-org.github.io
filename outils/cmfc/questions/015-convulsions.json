@@ -1,0 +1,830 @@
+{
+ "sujet": {
+  "rang": 15,
+  "titre": "Convulsions"
+ },
+ "note": "Faute de ligne directrice canadienne nationale lisible sur la crise de l'adulte, la prise en charge aiguë suit la SCP (enfants) et le diagnostic et le suivi suivent les lignes directrices ontariennes de 2015 (source provinciale, version remplacée en 2020 dont le texte est illisible), avec la monographie de la carbamazépine et la norme de conduite du CCATM.",
+ "cas": [
+  {
+   "id": "C-015-01",
+   "milieu": "urgence",
+   "vignette": "Léa, 6 ans, est amenée à l'urgence par ses parents. Elle fait une crise tonico-clonique généralisée qui a commencé il y a 10 minutes à la maison, sans reprise de conscience. Elle n'a pas de fièvre ni d'antécédent connu. Elle salive beaucoup et sa saturation est à 89 %. L'infirmière n'arrive pas à installer de voie intraveineuse.",
+   "questions": [
+    {
+     "id": "Q-015-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-015-01a"
+     ],
+     "enonce": "Quelle est votre première intervention ? Choisissez-en UNE.",
+     "choix": [
+      "La placer sur le côté et aspirer les sécrétions",
+      "Lui ouvrir la bouche pour y glisser un objet",
+      "La maintenir fermement pour freiner les mouvements",
+      "Attendre la fin de la crise avant d'intervenir",
+      "Lui faire boire du jus sucré à petites gorgées"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), le maintien inadéquat des voies respiratoires est le risque immédiat le plus grave de l'état de mal épileptique. On place l'enfant sur le côté et on aspire les sécrétions facilement accessibles ; il ne faut pas forcer l'ouverture de la bouche. On donne ensuite de l'oxygène à 100 %.",
+     "pourquoi_pas": {
+      "1": "Il ne faut pas forcer l'ouverture de la bouche.",
+      "2": "Contenir les mouvements ne protège pas les voies respiratoires.",
+      "3": "L'état de mal est une urgence : on agit sans attendre la fin de la crise.",
+      "4": "Rien ne doit être donné par la bouche à un enfant en crise."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-CSE-voies",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-015-01b"
+     ],
+     "enonce": "Sans accès intraveineux, que lui administrez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Du midazolam intramusculaire, intranasal ou buccal",
+      "Rien avant d'avoir une voie intraveineuse en place",
+      "Du phénobarbital par la bouche en sirop",
+      "De la phénytoïne par voie intramusculaire",
+      "Rien avant le résultat d'une TDM cérébrale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), les benzodiazépines sont le traitement de première intention. Comme une intervention rapide est essentielle, on les donne par une autre voie pendant qu'on cherche un accès intraveineux : le midazolam intramusculaire, intranasal ou buccal est une option. Le traitement commence avant même que la cause soit connue.",
+     "pourquoi_pas": {
+      "1": "Attendre l'accès intraveineux retarde un traitement qui doit être rapide.",
+      "2": "Rien ne doit être donné par la bouche pendant une crise.",
+      "3": "La phénytoïne est un traitement de deuxième intention, et non la première étape.",
+      "4": "Le traitement de la crise ne doit pas attendre l'imagerie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-CSE-benzo",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-015-01c"
+     ],
+     "enonce": "Quel examen faites-vous au chevet dès maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Une glycémie capillaire",
+      "Un électroencéphalogramme",
+      "Une TDM cérébrale",
+      "Une ponction lombaire",
+      "Un dosage d'antiépileptique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), une glycémie au chevet doit être obtenue d'emblée. Une glycémie de 3,3 mmol/L ou moins exige un bolus de dextrose. L'hypoglycémie est l'une des causes potentiellement mortelles de l'état de mal à diagnostiquer et à traiter immédiatement.",
+     "pourquoi_pas": {
+      "1": "L'EEG ne fait pas partie des premières mesures au chevet.",
+      "2": "L'imagerie peut être indiquée plus tard, selon le tableau clinique.",
+      "3": "La ponction lombaire est reportée en présence de signes d'hypertension intracrânienne et n'est pas la première mesure.",
+      "4": "Elle n'a pas d'épilepsie connue ni de traitement antiépileptique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-CSE-glycemie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-CSE-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-015-01b"
+     ],
+     "enonce": "La crise persiste cinq minutes après la première dose de benzodiazépine. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Donner une deuxième dose de benzodiazépine",
+      "Attendre encore vingt minutes avant d'agir",
+      "Donner de l'acétaminophène par voie rectale",
+      "Passer d'emblée à une anesthésie générale",
+      "Répéter les benzodiazépines jusqu'à l'arrêt"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), si la crise ne cesse pas dans les 5 minutes suivant une dose de benzodiazépine, on en donne une deuxième. Si la crise persiste après 2 doses, y compris celles reçues avant l'arrivée à l'hôpital, on commence un médicament de deuxième intention (fosphénytoïne ou phénytoïne, lévétiracétam ou valproate). Plus de 2 doses de benzodiazépines augmentent le risque de dépression respiratoire.",
+     "pourquoi_pas": {
+      "1": "Attendre prolonge la crise et aggrave le pronostic.",
+      "2": "L'acétaminophène ne traite pas la crise.",
+      "3": "L'anesthésie est réservée à l'état de mal réfractaire.",
+      "4": "Au-delà de 2 doses, le risque de dépression respiratoire augmente : on passe à la deuxième intention."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-CSE-2e-dose",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-015-01c"
+     ],
+     "enonce": "La crise a cessé. Quelles causes réversibles recherchez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Une hypoglycémie",
+      "Une hyponatrémie",
+      "Une intoxication",
+      "Une anémie ferriprive",
+      "Une otite séreuse",
+      "Une scoliose",
+      "Une carie dentaire",
+      "Un eczéma atopique",
+      "Une myopie"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), il faut diagnostiquer et traiter les causes potentiellement mortelles de l'état de mal. Les troubles métaboliques (hypoglycémie, hyperglycémie, hyponatrémie, hypocalcémie) en font partie, et une intoxication doit toujours être envisagée.",
+     "pourquoi_pas": {
+      "3": "Cette affection ne cause pas d'état de mal épileptique.",
+      "4": "Cette affection ne cause pas d'état de mal épileptique.",
+      "5": "Cette affection ne cause pas d'état de mal épileptique.",
+      "6": "Cette affection ne cause pas d'état de mal épileptique.",
+      "7": "Cette affection ne cause pas d'état de mal épileptique.",
+      "8": "Cette affection ne cause pas d'état de mal épileptique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-CSE-observance",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-CSE-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-015-02",
+   "milieu": "urgence",
+   "vignette": "M. Nadeau, 34 ans, est amené à l'urgence après un épisode au travail. Un collègue l'a vu tomber et trembler, puis il est resté confus quelques minutes. Il est maintenant alerte, ne se souvient de rien et n'a pas d'antécédent médical. Il conduit tous les jours pour se rendre au travail. Sa glycémie est normale.",
+   "questions": [
+    {
+     "id": "Q-015-006",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-015-02"
+     ],
+     "enonce": "Quelle information est la plus utile pour savoir s'il s'agit d'une crise épileptique ? Choisissez-en UNE.",
+     "choix": [
+      "Le récit détaillé du collègue témoin",
+      "Le dosage de sa prolactine sérique",
+      "Son impression personnelle de l'épisode",
+      "Un électroencéphalogramme dans un an",
+      "Le résultat de sa dernière prise de sang"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), le diagnostic ne repose pas sur un élément isolé, mais sur la description de l'événement, les symptômes associés et les autres renseignements. Une anamnèse détaillée doit être obtenue du patient et d'un témoin de l'événement, si possible, pour déterminer si une crise épileptique a probablement eu lieu.",
+     "pourquoi_pas": {
+      "1": "Un résultat isolé ne permet pas de poser le diagnostic.",
+      "2": "Il ne se souvient pas de l'épisode : le témoin en sait davantage.",
+      "3": "Un examen tardif n'aide pas à décrire l'épisode.",
+      "4": "Une analyse antérieure ne décrit pas l'épisode."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ONT-EPI-diagnostic",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-007",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-015-02",
+      "KE-015-05b"
+     ],
+     "enonce": "Quels autres troubles devez-vous distinguer d'une crise épileptique ? Choisissez-en TROIS.",
+     "choix": [
+      "Une syncope",
+      "Une réaction à une drogue ou une intoxication",
+      "Une crise psychogène non épileptique",
+      "Une otite moyenne",
+      "Une gastroentérite",
+      "Une entorse cervicale",
+      "Une conjonctivite",
+      "Une lombalgie mécanique",
+      "Un zona"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), des troubles épisodiques comme la syncope, la migraine, une réaction à un médicament ou une intoxication et des troubles psychiatriques comme les crises psychogènes peuvent être confondus avec une crise épileptique au premier contact. Toutes les crises convulsives ne sont pas causées par l'épilepsie.",
+     "pourquoi_pas": {
+      "3": "Ce trouble ne cause pas d'épisode de perte de conscience avec mouvements.",
+      "4": "Ce trouble ne cause pas d'épisode de perte de conscience avec mouvements.",
+      "5": "Ce trouble ne cause pas d'épisode de perte de conscience avec mouvements.",
+      "6": "Ce trouble ne cause pas d'épisode de perte de conscience avec mouvements.",
+      "7": "Ce trouble ne cause pas d'épisode de perte de conscience avec mouvements.",
+      "8": "Ce trouble ne cause pas d'épisode de perte de conscience avec mouvements."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ONT-EPI-imitateurs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-015-04"
+     ],
+     "enonce": "Que recherchez-vous d'abord à l'examen neurologique ? Choisissez-en UNE.",
+     "choix": [
+      "Des signes neurologiques focaux",
+      "Une hyperlaxité des articulations",
+      "Un réflexe cutané plantaire en flexion",
+      "Une acuité visuelle normale",
+      "Un souffle carotidien isolé"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), un examen clinique qui comprend un examen neurologique est essentiel, car un examen anormal après une première crise prédit une récidive. Un examen neurologique anormal ou un début focal de la crise prédisent aussi une TDM anormale chez le patient vu à l'urgence pour une crise.",
+     "pourquoi_pas": {
+      "1": "L'hyperlaxité n'oriente pas l'investigation d'une crise.",
+      "2": "Un réflexe plantaire en flexion est normal.",
+      "3": "Une acuité visuelle normale ne renseigne pas sur une lésion focale.",
+      "4": "Un souffle carotidien ne fait pas partie de la recherche de signes focaux après une crise."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ONT-EPI-examen",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ONT-EPI-TDM",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-015-03",
+      "KE-015-05b"
+     ],
+     "enonce": "Quel examen d'imagerie peut être envisagé en urgence chez cet adulte ? Choisissez-en UNE.",
+     "choix": [
+      "Une TDM cérébrale",
+      "Une échographie abdominale",
+      "Une radiographie du crâne",
+      "Une scintigraphie osseuse",
+      "Une coronarographie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), comme une hémorragie intracrânienne, un AVC ou une tumeur cérébrale peuvent se manifester par une crise chez l'adulte, une TDM cérébrale urgente peut être envisagée après une première crise. Un examen neurologique anormal ou un début focal augmentent la probabilité d'une TDM anormale.",
+     "pourquoi_pas": {
+      "1": "L'échographie abdominale ne cherche pas une cause cérébrale de crise.",
+      "2": "La radiographie du crâne ne montre pas les lésions cérébrales.",
+      "3": "La scintigraphie osseuse n'a pas de rôle dans une première crise.",
+      "4": "La coronarographie ne cherche pas une cause cérébrale de crise."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ONT-EPI-TDM",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-010",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-015-06a"
+     ],
+     "enonce": "Son bilan à l'urgence est normal. Que lui conseillez-vous au sujet de la conduite automobile ? Choisissez-en UNE.",
+     "choix": [
+      "Attendre la fin d'une évaluation neurologique complète",
+      "Conduire dès demain matin s'il se sent bien reposé et alerte",
+      "Conduire seulement le jour pendant un mois",
+      "Conduire en évitant les autoroutes et les ponts",
+      "Conduire dès qu'il prend un antiépileptique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), après une crise unique non provoquée, le conducteur d'un véhicule non commercial peut conduire si une évaluation neurologique complète a été faite pour en trouver la cause, que l'épilepsie n'a pas été diagnostiquée, et que l'imagerie et l'EEG ne suggèrent pas un risque accru de récidive.",
+     "pourquoi_pas": {
+      "1": "Se sentir bien ne suffit pas : l'évaluation neurologique doit être faite d'abord.",
+      "2": "Une restriction d'horaire ne remplace pas l'évaluation exigée.",
+      "3": "Éviter certaines routes ne réduit pas le risque d'une nouvelle crise au volant.",
+      "4": "La prise d'un médicament ne remplace pas l'évaluation neurologique exigée."
+     },
+     "nuance_qc": "Au Québec, une seule crise convulsive sans cause évidente après une investigation neurologique et cardiaque, avec un EEG sans activité épileptique, est essentiellement incompatible avec la conduite d'un véhicule de classe 5 pendant les trois mois qui suivent (guide de la SAAQ).",
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-crise-unique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SAAQ-crise-unique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-015-03",
+   "milieu": "bureau",
+   "vignette": "Mme Girard, 28 ans, a une épilepsie traitée par carbamazépine depuis huit ans, sans crise depuis trois ans. La semaine dernière, elle a fait une crise semblable à ses crises habituelles. Son examen neurologique est normal. Une clinique sans rendez-vous lui a prescrit hier de la clarithromycine pour une sinusite. Elle souhaite aussi une méthode de contraception.",
+   "questions": [
+    {
+     "id": "Q-015-011",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-015-05a"
+     ],
+     "enonce": "Quels facteurs recherchez-vous pour expliquer cette crise ? Choisissez-en TROIS.",
+     "choix": [
+      "Des doses de carbamazépine oubliées",
+      "Une interaction avec un médicament récent",
+      "Une grossesse",
+      "Une vaccination antigrippale l'an passé",
+      "Une allergie saisonnière ancienne",
+      "Un changement de shampooing",
+      "Une myopie corrigée récemment",
+      "Un nouveau sport le week-end",
+      "Une chirurgie dentaire d'enfance"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la SCP, l'oubli ou l'arrêt de l'antiépileptique est une cause reconnue d'état de mal. Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), le dosage de l'antiépileptique est utile quand on soupçonne une mauvaise observance ou une modification de la pharmacocinétique due à une grossesse, à une maladie associée ou à une interaction médicamenteuse.",
+     "pourquoi_pas": {
+      "3": "Ce facteur n'est pas reconnu comme déclencheur d'une crise chez une patiente épileptique.",
+      "4": "Ce facteur n'est pas reconnu comme déclencheur d'une crise chez une patiente épileptique.",
+      "5": "Ce facteur n'est pas reconnu comme déclencheur d'une crise chez une patiente épileptique.",
+      "6": "Ce facteur n'est pas reconnu comme déclencheur d'une crise chez une patiente épileptique.",
+      "7": "Ce facteur n'est pas reconnu comme déclencheur d'une crise chez une patiente épileptique.",
+      "8": "Ce facteur n'est pas reconnu comme déclencheur d'une crise chez une patiente épileptique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ONT-EPI-dosage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-CSE-observance",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-015-03"
+     ],
+     "enonce": "Quel examen est le plus utile maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Un dosage sanguin de la carbamazépine",
+      "Une IRM cérébrale de contrôle sans délai",
+      "Une TDM cérébrale urgente à l'hôpital",
+      "Un EEG ambulatoire de 24 heures",
+      "Une ponction lombaire diagnostique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Choisir avec soin (Société canadienne de neurologie), il ne faut pas faire d'imagerie cérébrale systématique après une crise chez un patient qui a une épilepsie connue : une nouvelle lésion structurelle est peu probable. Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), le dosage de l'antiépileptique est indiqué quand on soupçonne une mauvaise observance ou une interaction médicamenteuse.",
+     "pourquoi_pas": {
+      "1": "L'imagerie systématique n'est pas recommandée devant une crise habituelle avec un examen normal.",
+      "2": "Une crise typique avec un examen normal ne justifie pas une TDM urgente.",
+      "3": "L'EEG ne répond pas à la question de l'observance ou d'une interaction.",
+      "4": "Rien n'évoque une infection du système nerveux central."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CW-NEURO-imagerie-epi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ONT-EPI-dosage",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-015-06c"
+     ],
+     "enonce": "Quel effet de la clarithromycine craignez-vous chez elle ? Choisissez-en UNE.",
+     "choix": [
+      "Une hausse du taux de carbamazépine",
+      "Une baisse du taux de carbamazépine",
+      "Une hypoglycémie grave et prolongée",
+      "Une hyperkaliémie avec arythmie",
+      "Une perte d'efficacité de l'antibiotique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la monographie canadienne de la carbamazépine (Tegretol, 2026), les macrolides (érythromycine, clarithromycine) peuvent augmenter les concentrations de carbamazépine et causer des effets indésirables (étourdissements, somnolence, ataxie, diplopie) ; la dose doit être ajustée et les taux sanguins surveillés.",
+     "pourquoi_pas": {
+      "1": "Les macrolides augmentent, et non diminuent, le taux de carbamazépine.",
+      "2": "L'hypoglycémie n'est pas l'interaction attendue.",
+      "3": "L'hyperkaliémie n'est pas l'interaction attendue.",
+      "4": "L'interaction porte sur le taux de carbamazépine, pas sur l'antibiotique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TEG-macrolides",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-015-06c"
+     ],
+     "enonce": "Quelle méthode de contraception lui recommandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un dispositif intra-utérin",
+      "Une pilule combinée à faible dose",
+      "Un timbre contraceptif hebdomadaire",
+      "Un anneau vaginal combiné mensuel",
+      "Une pilule à progestatif seul"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la monographie canadienne de la carbamazépine (Tegretol, 2026), la carbamazépine, comme d'autres antiépileptiques, peut réduire la fiabilité des contraceptifs hormonaux ; on conseille une autre méthode, non hormonale. Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), les antiépileptiques inducteurs enzymatiques augmentent le taux d'échec de la contraception orale, alors que les dispositifs intra-utérins ne semblent pas interagir avec eux.",
+     "pourquoi_pas": {
+      "1": "L'induction enzymatique réduit l'efficacité de la pilule combinée.",
+      "2": "Le timbre est une méthode hormonale dont l'efficacité peut être réduite.",
+      "3": "L'anneau est une méthode hormonale dont l'efficacité peut être réduite.",
+      "4": "La pilule à progestatif seul est aussi une méthode hormonale touchée par l'induction enzymatique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TEG-contraception",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ONT-EPI-contraception",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-015",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-015-06b"
+     ],
+     "enonce": "Quelles complications de la carbamazépine surveillez-vous au long cours ? Choisissez-en DEUX.",
+     "choix": [
+      "Une baisse de la densité minérale osseuse",
+      "Une atteinte hématologique",
+      "Une cataracte précoce",
+      "Une perte auditive",
+      "Une hyperuricémie",
+      "Une hypertrophie de la prostate"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la monographie canadienne de la carbamazépine (Tegretol, 2026), l'usage prolongé des antiépileptiques comme la carbamazépine est associé à une baisse de la densité minérale osseuse ; une agranulocytose ou une aplasie médullaire sont survenues très rarement. Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), la formule sanguine, les enzymes hépatiques, la vitamine D et le bilan osseux peuvent être vérifiés aux 2 à 5 ans chez l'adulte qui prend un inducteur enzymatique.",
+     "pourquoi_pas": {
+      "2": "Cette complication n'est pas une complication reconnue à surveiller sous carbamazépine.",
+      "3": "Cette complication n'est pas une complication reconnue à surveiller sous carbamazépine.",
+      "4": "Cette complication n'est pas une complication reconnue à surveiller sous carbamazépine.",
+      "5": "Cette complication n'est pas une complication reconnue à surveiller sous carbamazépine."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TEG-os",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TEG-hemato",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ONT-EPI-surveillance",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-015-04",
+   "milieu": "bureau",
+   "vignette": "M. Lefebvre, 45 ans, comptable, a reçu un diagnostic d'épilepsie il y a deux mois et a commencé la carbamazépine. Sa dernière crise date de huit semaines. Il vient pour son suivi. Il s'inquiète de son travail et voudrait recommencer à conduire sa voiture pour visiter ses clients.",
+   "questions": [
+    {
+     "id": "Q-015-016",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-015-06a"
+     ],
+     "enonce": "Quels éléments questionnez-vous lors de ce suivi ? Choisissez-en TROIS.",
+     "choix": [
+      "La prise régulière de son médicament",
+      "Une somnolence ou une vision double",
+      "Des idées suicidaires",
+      "Ses vaccins de voyage à jour",
+      "Son groupe sanguin et son Rh",
+      "Ses allergies saisonnières au pollen",
+      "Ses résultats scolaires d'enfance",
+      "Son activité de loisir préférée",
+      "Sa pointure de chaussures actuelle"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), l'éducation et le suivi abordent l'observance, les effets indésirables, les interactions, le travail et la conduite. Selon la monographie canadienne de la carbamazépine (Tegretol, 2026), une hausse du taux de carbamazépine peut causer étourdissements, somnolence, ataxie et diplopie, et tout patient traité par un antiépileptique doit être surveillé pour des idées ou des comportements suicidaires.",
+     "pourquoi_pas": {
+      "3": "Cet élément ne fait pas partie du suivi d'un patient traité pour l'épilepsie.",
+      "4": "Cet élément ne fait pas partie du suivi d'un patient traité pour l'épilepsie.",
+      "5": "Cet élément ne fait pas partie du suivi d'un patient traité pour l'épilepsie.",
+      "6": "Cet élément ne fait pas partie du suivi d'un patient traité pour l'épilepsie.",
+      "7": "Cet élément ne fait pas partie du suivi d'un patient traité pour l'épilepsie.",
+      "8": "Cet élément ne fait pas partie du suivi d'un patient traité pour l'épilepsie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ONT-EPI-education",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TEG-suicide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TEG-macrolides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-017",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-015-06a"
+     ],
+     "enonce": "Selon la norme canadienne, quand pourra-t-il reprendre le volant de sa voiture ? Choisissez-en UNE.",
+     "choix": [
+      "Six mois après sa dernière crise",
+      "Une semaine après sa dernière crise",
+      "Un mois après sa dernière crise",
+      "Deux ans après sa dernière crise",
+      "Dès que son taux sanguin est adéquat"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le conducteur d'un véhicule non commercial atteint d'épilepsie peut conduire s'il s'est écoulé 6 mois depuis la dernière crise, avec ou sans médicament ; ce délai peut être réduit à au moins 3 mois sur recommandation motivée d'un neurologue. Il doit suivre son traitement et les conseils de prévention des crises.",
+     "pourquoi_pas": {
+      "1": "Ce délai s'applique à certaines syncopes, pas à l'épilepsie.",
+      "2": "Un mois est trop court selon la norme canadienne.",
+      "3": "Deux ans dépasse le délai prévu pour un véhicule non commercial.",
+      "4": "Le délai se calcule depuis la dernière crise, pas selon le taux sanguin."
+     },
+     "nuance_qc": "Au Québec, le Règlement sur les normes relatives à la santé des conducteurs (guide de la SAAQ) prévoit que l'épilepsie est essentiellement incompatible avec la conduite d'un véhicule de promenade (classe 5) s'il s'est écoulé moins de six mois depuis la dernière crise, sauf exceptions.",
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-epilepsie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SAAQ-epilepsie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-015-018",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-015-06a"
+     ],
+     "enonce": "Que doit-il faire s'il refait une crise une fois sa conduite reprise ? Choisissez-en UNE.",
+     "choix": [
+      "Cesser de conduire et aviser l'autorité et son médecin",
+      "Doubler sa dose et continuer de conduire",
+      "Conduire seulement de jour pendant un mois",
+      "Attendre une deuxième crise avant d'aviser qui que ce soit",
+      "Aviser son assureur et continuer de conduire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le conducteur atteint d'épilepsie doit cesser de conduire et aviser l'autorité responsable des permis et son médecin s'il fait une crise.",
+     "pourquoi_pas": {
+      "1": "Modifier seul sa dose n'est pas sécuritaire et ne permet pas de continuer à conduire.",
+      "2": "Une restriction d'horaire n'est pas prévue après une crise.",
+      "3": "Il doit cesser de conduire dès la première crise.",
+      "4": "L'avis à l'assureur ne remplace pas l'arrêt de la conduite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-epilepsie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
