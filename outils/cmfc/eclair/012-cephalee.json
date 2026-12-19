@@ -1,0 +1,936 @@
+{
+  "sujet": {
+    "rang": 12,
+    "titre": "Céphalée"
+  },
+  "note": "Sources : ligne directrice canadienne sur la céphalée en première ligne (Becker et coll., Le Médecin de famille canadien, 2015) ; Société canadienne des céphalées (2013) ; Choisir avec soin ; synthèse du JAMC sur l'hémorragie sous-arachnoïdienne (2012) ; parcours clinique de l'Alberta sur l'artérite à cellules géantes (2024, source provinciale). Le registre demande aussi de ne pas présumer qu'une pathologie grave est exclue parce que le traitement a soulagé (KE-012-02d) : aucune source canadienne lisible ne le dit en ces termes.",
+  "questions": [
+    {
+      "id": "E-012-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-012-01"
+      ],
+      "enonce": "Quel mode de début d'une céphalée est un signal d'alarme à traiter immédiatement ?",
+      "choix": [
+        "Un début en coup de tonnerre",
+        "Un début progressif sur des années",
+        "Un début au réveil chaque jour",
+        "Un début après un repas"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), les signaux d'alarme à traiter immédiatement sont le début en coup de tonnerre, la fièvre avec méningisme et l'œdème papillaire avec signes focaux ou baisse de l'état de conscience.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-alarme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-012-01"
+      ],
+      "enonce": "Après quel âge le début d'une céphalée est-il un signal d'alarme ?",
+      "choix": [
+        "50 ans",
+        "30 ans",
+        "18 ans",
+        "80 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015) et Choisir avec soin (céphalées, 2020), une céphalée qui commence après 50 ans est un signal d'alarme d'une céphalée secondaire.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-alarme",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CHOISIR-CEPH-imagerie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-01"
+      ],
+      "enonce": "Quel signe associé à une céphalée est un signal d'alarme ?",
+      "choix": [
+        "Fièvre et méningisme",
+        "Photophobie isolée",
+        "Nausées légères",
+        "Congestion nasale légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (céphalées, 2020), les signaux d'alarme d'une céphalée secondaire comprennent le début en coup de tonnerre, la fièvre avec méningisme, l'œdème papillaire, des signes focaux inexpliqués, des déclencheurs inhabituels et un début après 50 ans.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-CEPH-imagerie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-012-01"
+      ],
+      "enonce": "Quel élément de l'anamnèse oriente vers une céphalée secondaire ?",
+      "choix": [
+        "Un déclenchement par la toux",
+        "Des crises depuis l'adolescence",
+        "Un soulagement par le sommeil",
+        "Des nausées pendant la crise"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), l'anamnèse précise le début, l'évolution et les déclencheurs des crises, comme la toux, l'effort, la posture ou la poussée ; Choisir avec soin (céphalées, 2020) classe les déclencheurs inhabituels parmi les signaux d'alarme.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-anamnese",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CHOISIR-CEPH-imagerie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-012-01"
+      ],
+      "enonce": "Céphalée récurrente : que précisez-vous sur les médicaments déjà essayés ?",
+      "choix": [
+        "Leur effet et leur tolérance",
+        "Le nom de la pharmacie",
+        "Le prix payé chaque mois",
+        "La couleur des comprimés pris"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), l'anamnèse note les médicaments de crise et de prévention déjà essayés, la réponse obtenue et les effets indésirables.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-anamnese",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-01"
+      ],
+      "enonce": "Quel examen fait partie de l'évaluation de base d'une céphalée ?",
+      "choix": [
+        "Le fond d'œil",
+        "L'audiogramme",
+        "La spirométrie",
+        "L'ECG au repos"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), l'examen comprend un examen neurologique de dépistage (fond d'œil, pupilles, mouvements oculaires, champs visuels, symétrie et force du visage) et la mesure de la pression artérielle.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-examen",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-01"
+      ],
+      "enonce": "Quel signe vital mesure-t-on chez un patient qui consulte pour une céphalée ?",
+      "choix": [
+        "La pression artérielle",
+        "La saturation en oxygène",
+        "La température rectale",
+        "La fréquence respiratoire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), l'évaluation d'une céphalée comprend un examen neurologique de dépistage et la mesure de la pression artérielle.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-examen",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-02a",
+        "KE-012-01"
+      ],
+      "enonce": "Migraine typique, examen normal et aucun signal d'alarme : quelle imagerie demandez-vous ?",
+      "choix": [
+        "Pas d'imagerie requise",
+        "Une IRM cérébrale avec gadolinium",
+        "Une TDM des sinus",
+        "Une TDM cérébrale sans contraste"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (céphalées, 2020) et la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), on ne demande pas d'imagerie cérébrale ni des sinus si l'examen est normal, si le patient répond aux critères de la migraine épisodique et s'il n'a pas de signal d'alarme.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-CEPH-imagerie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TOP-CEPH-imagerie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-01"
+      ],
+      "enonce": "Un patient a des « céphalées sinusales » récurrentes : quel diagnostic devez-vous envisager ?",
+      "choix": [
+        "Une migraine sans aura",
+        "Une sinusite chronique",
+        "Une algie vasculaire",
+        "Une névralgie faciale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), il faut envisager une migraine chez les patients qui ont déjà reçu un diagnostic de céphalées « sinusales » récurrentes.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-imagerie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-04",
+        "KE-012-02a"
+      ],
+      "enonce": "Quand une TDM cérébrale normale exclut-elle de façon fiable une hémorragie sous-arachnoïdienne ?",
+      "choix": [
+        "Si faite dans les 6 heures",
+        "Peu importe le délai",
+        "Si faite après 24 heures",
+        "Si la douleur diminue"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon une synthèse du JAMC (2012), une TDM négative peut exclure de façon fiable une hémorragie sous-arachnoïdienne si elle est faite dans les six heures suivant le début de la céphalée ; sa sensibilité diminue ensuite avec le temps.",
+      "sources": [
+        {
+          "extrait": "SRC-JAMC-HSA-TDM",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-04"
+      ],
+      "enonce": "La TDM faite 12 heures après une céphalée en coup de tonnerre est normale : que faites-vous ?",
+      "choix": [
+        "Une ponction lombaire",
+        "Un congé avec analgésiques",
+        "Une radiographie du crâne",
+        "Un EEG en externe"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon une synthèse du JAMC (2012), la sensibilité de la TDM diminue avec le temps ; une TDM et une ponction lombaire négatives, ensemble, excluent une hémorragie sous-arachnoïdienne chez un patient sans déficit neurologique.",
+      "sources": [
+        {
+          "extrait": "SRC-JAMC-HSA-PL",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-JAMC-HSA-TDM",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-02b",
+        "KE-012-04"
+      ],
+      "enonce": "La ponction lombaire montre des globules rouges, peut-être par ponction traumatique : quelle est l'étape suivante ?",
+      "choix": [
+        "Une angiographie",
+        "Un congé à domicile",
+        "Une deuxième TDM",
+        "Un EEG en urgence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon une synthèse du JAMC (2012), si la ponction lombaire montre des globules rouges, même après une ponction traumatique, ou si le doute persiste, le patient doit passer une angiographie par TDM ou par cathéter.",
+      "sources": [
+        {
+          "extrait": "SRC-JAMC-HSA-PL",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-012-04",
+        "KE-012-01"
+      ],
+      "enonce": "Quel signe d'examen oriente vers une hémorragie sous-arachnoïdienne ?",
+      "choix": [
+        "Une raideur de la nuque",
+        "Un larmoiement unilatéral",
+        "Une rhinorrhée claire",
+        "Une douleur à la mâchoire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon une synthèse du JAMC (2012), la raideur de la nuque à l'examen et une perte de conscience observée font partie des éléments qui orientent vers une hémorragie sous-arachnoïdienne, dont les présentations sont très variées.",
+      "sources": [
+        {
+          "extrait": "SRC-JAMC-HSA-clinique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-02a"
+      ],
+      "enonce": "Quelle analyse sanguine demande-t-on si une artérite à cellules géantes est soupçonnée ?",
+      "choix": [
+        "La protéine C réactive",
+        "La troponine cardiaque",
+        "La lipase sérique",
+        "Le dosage de la TSH"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le parcours clinique albertain (2024, source provinciale), on mesure la protéine C réactive pour rechercher une inflammation ; une échographie ou une biopsie de l'artère temporale peut aussi être faite.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-ACG-examens",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-02c"
+      ],
+      "enonce": "Artérite à cellules géantes à risque modéré ou élevé : quand commencez-vous la prednisone ?",
+      "choix": [
+        "Sans attendre les examens",
+        "Après la biopsie",
+        "Après l'échographie temporale",
+        "À la première perte de vision"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le parcours clinique albertain (2024, source provinciale), la prednisone est commencée chez le patient à risque modéré ou élevé d'artérite à cellules géantes, car un traitement précoce est très important.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-ACG-prednisone",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-012-02c"
+      ],
+      "enonce": "Sous prednisone pour une artérite temporale, quel symptôme doit faire consulter immédiatement ?",
+      "choix": [
+        "Un changement de la vision",
+        "Une hausse marquée de l'appétit",
+        "Une insomnie légère",
+        "Une peau plus sèche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le parcours clinique albertain (2024, source provinciale), le patient doit communiquer sans délai avec son équipe en cas de nouveau changement de la vision, comme une vision floue, une vision double ou une perte de vision.",
+      "sources": [
+        {
+          "extrait": "SRC-AHS-ACG-vision",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-02c"
+      ],
+      "enonce": "Méningite bactérienne soupçonnée et TDM non disponible : quand donnez-vous les antibiotiques ?",
+      "choix": [
+        "Sans attendre la TDM",
+        "Après la TDM",
+        "Après la ponction lombaire",
+        "Après la culture du LCR"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Société canadienne de pédiatrie, les antimicrobiens ne doivent pas être retardés si l'imagerie n'est pas disponible ou si la ponction lombaire ne peut être faite ; les hémocultures sont prélevées avant.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-MEN-sans-delai",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-LAN-SNC-urgent",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-05a"
+      ],
+      "enonce": "Quels médicaments sont recommandés en première intention pour une crise de migraine ?",
+      "choix": [
+        "Les AINS et les triptans",
+        "Opioïdes et codéine",
+        "Butalbital et caféine",
+        "Benzodiazépines et opioïdes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (céphalées, 2020), les AINS et les triptans sont recommandés en première intention ; les opioïdes et les analgésiques combinés contenant un opioïde ou un barbiturique sont déconseillés en première intention.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-CEPH-opioides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-05a"
+      ],
+      "enonce": "Quelle dose d'ibuprofène la ligne directrice canadienne propose-t-elle pour une crise de migraine ?",
+      "choix": [
+        "400 mg",
+        "100 mg",
+        "1 200 mg",
+        "50 mg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), les traitements de la crise comprennent l'ibuprofène 400 mg, l'AAS 1000 mg, le naproxène sodique 500 à 550 mg, l'acétaminophène 1000 mg ou un triptan.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-aigu",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-05a"
+      ],
+      "enonce": "Une patiente vomit tôt dans ses crises de migraine : quel triptan proposez-vous ?",
+      "choix": [
+        "Le sumatriptan sous-cutané",
+        "Le rizatriptan en comprimé oral",
+        "L'almotriptan oral",
+        "L'élétriptan par voie orale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), le sumatriptan sous-cutané 6 mg est indiqué si la patiente vomit tôt dans la crise ; la dompéridone ou le métoclopramide 10 mg traitent les nausées.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-aigu",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-012-03"
+      ],
+      "enonce": "À partir de combien de jours par mois un triptan expose-t-il à une céphalée par abus de médicaments ?",
+      "choix": [
+        "10 jours",
+        "2 jours",
+        "5 jours",
+        "25 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (céphalées, 2020), les opioïdes, les triptans, les ergotamines ou les analgésiques combinés pris 10 jours ou plus par mois, ou les AINS ou l'acétaminophène pris 15 jours ou plus par mois, exposent à une céphalée par abus de médicaments.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-CEPH-journal",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TOP-CEPH-abus",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-05b",
+        "KE-012-03"
+      ],
+      "enonce": "Quel outil permet de suivre l'usage des médicaments de crise chez un migraineux qui a des crises fréquentes ?",
+      "choix": [
+        "Un journal des céphalées",
+        "Une IRM chaque année",
+        "Un EEG de contrôle",
+        "Un dosage sanguin mensuel"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (céphalées, 2020), on ne prescrit pas de médicament de crise et on ne recommande pas d'analgésique en vente libre en cas de crises fréquentes sans suivre la fréquence de leur usage dans un journal des céphalées.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-CEPH-journal",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-05b"
+      ],
+      "enonce": "Quand une prophylaxie de la migraine est-elle indiquée ?",
+      "choix": [
+        "Si les crises restent invalidantes",
+        "Dès la toute première crise",
+        "Seulement après l'âge de 65 ans",
+        "Si les crises durent plus longtemps"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), la prophylaxie est indiquée si les crises causent une incapacité importante malgré un traitement de crise optimal, ou si l'usage des médicaments de crise approche le seuil de la céphalée par abus.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-prophylaxie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-03"
+      ],
+      "enonce": "Céphalée par abus d'un analgésique combiné contenant un opioïde : comment cessez-vous ce médicament ?",
+      "choix": [
+        "Par un sevrage graduel",
+        "D'un coup, ce soir",
+        "En doublant la dose",
+        "En ajoutant de la codéine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), en cas d'abus de médicaments, on retire graduellement les opioïdes ou l'analgésique combiné contenant un opioïde ou un barbiturique.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-abus",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-05a",
+        "KE-012-03"
+      ],
+      "enonce": "Pourquoi évite-t-on les opioïdes dans le traitement de la migraine ?",
+      "choix": [
+        "Les méfaits dépassent les bienfaits",
+        "Ils sont trop coûteux",
+        "Ils agissent trop lentement",
+        "Ils causent une hypertension sévère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (neurologie, 2022), les méfaits des opioïdes dans la migraine (atteinte des facultés, dépendance, tolérance, céphalée par abus de médicaments, trouble lié à l'usage d'opioïdes) dépassent les bienfaits démontrés.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-NEURO-migraine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-026",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-012-05b"
+      ],
+      "enonce": "Quelle habitude de vie fait partie du traitement de la migraine ?",
+      "choix": [
+        "Des repas et un sommeil réguliers",
+        "Un jeûne d'une journée par semaine",
+        "Une sieste de deux heures",
+        "L'arrêt de l'activité physique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (céphalées, 2020), le traitement de la migraine comprend un volet comportemental : repas et sommeil réguliers et suffisants, gestion des déclencheurs comme le stress, et entraînement à la relaxation.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-CEPH-comportement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-027",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-05b"
+      ],
+      "enonce": "Algie vasculaire de la face soupçonnée : que recommande la ligne directrice canadienne ?",
+      "choix": [
+        "Un spécialiste rapidement",
+        "Un suivi annuel seulement",
+        "Une physiothérapie cervicale",
+        "Une chirurgie des sinus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), l'algie vasculaire de la face et les autres céphalées trigémino-autonomiques se traitent surtout par des médicaments, et une orientation précoce en spécialité est recommandée.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-algie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-028",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-01",
+        "KE-012-02a"
+      ],
+      "enonce": "Chez une personne âgée, quelle nouvelle céphalée est un signal d'alarme urgent ?",
+      "choix": [
+        "Avec des changements cognitifs",
+        "Avec un nez qui coule",
+        "Avec un soulagement au repos",
+        "Avec une congestion nasale le matin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne pour la première ligne (Becker et coll., 2015), les signaux d'alarme urgents, à évaluer en quelques heures ou jours, comprennent l'artérite temporale, une nouvelle céphalée avec changements cognitifs chez une personne âgée et un début après 50 ans.",
+      "sources": [
+        {
+          "extrait": "SRC-TOP-CEPH-alarme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
