@@ -1,0 +1,661 @@
+{
+  "sujet": {
+    "rang": 95,
+    "titre": "Thyroïde"
+  },
+  "note": "Sources : guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), signalé comme source provinciale ; Choisir avec soin (Société canadienne d'endocrinologie et de métabolisme ; Collège des médecins de famille du Canada) ; C-CHANGE (2022) pour le bilan de la fibrillation auriculaire. La technique d'examen de la glande (élément 3 : se placer derrière le patient et le faire avaler) n'a pas de source lisible ; seule la conduite devant une anomalie palpable est couverte.",
+  "cas": [
+    {
+      "id": "C-095-01",
+      "milieu": "bureau",
+      "vignette": "Mme Nadeau, 36 ans, vient pour son examen annuel. Elle se sent bien, n'a aucun symptôme et ne prend aucun médicament. Elle n'a pas d'antécédent familial de maladie thyroïdienne. Elle demande « tous les tests de la thyroïde, par prudence ». Son examen est normal.",
+      "questions": [
+        {
+          "id": "Q-095-001",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-095-01"
+          ],
+          "enonce": "Que lui répondez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Pas de dosage chez elle maintenant",
+            "Une TSH chaque année",
+            "Une TSH et une T4 libre",
+            "Une TSH et des anti-TPO",
+            "Une échographie de la thyroïde"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (Collège des médecins de famille du Canada), on ne dépiste pas la dysfonction thyroïdienne chez l'adulte asymptomatique qui n'est pas enceinte. Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), les examens de la fonction thyroïdienne ne sont pas recommandés de routine chez le patient asymptomatique.",
+          "pourquoi_pas": {
+            "1": "Le dépistage annuel n'est pas recommandé chez l'adulte asymptomatique.",
+            "2": "Le dépistage n'est pas recommandé ; de plus, la T4 libre ne sert pas au dépistage.",
+            "3": "Le dosage des anti-TPO n'est pas recommandé de routine.",
+            "4": "L'échographie n'évalue pas la fonction et n'est indiquée que devant une anomalie palpable."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-MF-thyroide",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-THY-indications",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-END-anti-TPO",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-END-echographie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-002",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-01"
+          ],
+          "enonce": "Chez lesquels de vos autres patients un dosage de la TSH est-il indiqué ? Choisissez-en TROIS.",
+          "choix": [
+            "Une femme de 70 ans en fibrillation auriculaire",
+            "Un homme qui prend du lithium",
+            "Une femme connue anti-TPO positive, 3 mois post-partum",
+            "Un homme de 30 ans hospitalisé pour une pneumonie",
+            "Une femme de 40 ans qui se sent bien",
+            "Un homme de 45 ans qui veut un bilan complet",
+            "Une adolescente de 16 ans asymptomatique",
+            "Une femme qui a eu un accouchement normal sans antécédent",
+            "Un homme de 28 ans pour un examen d'emploi"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), les patients en fibrillation auriculaire ou atteints d'ostéoporose doivent être dépistés pour l'hyperthyroïdie ; les patients sous lithium ou amiodarone sont plus à risque d'hypothyroïdie ; la femme connue anti-TPO positive fait une TSH à 3 et à 6 mois post-partum. Les données ne justifient pas le dépistage de toutes les femmes pour la thyroïdite post-partum, et le dépistage ne se fait pas chez le patient hospitalisé ou en maladie aiguë, sauf si une dysfonction est soupçonnée.",
+          "pourquoi_pas": {
+            "3": "On ne dépiste pas pendant une maladie aiguë, sauf si une dysfonction thyroïdienne est soupçonnée.",
+            "4": "Le dépistage n'est pas recommandé chez l'adulte asymptomatique.",
+            "5": "Un bilan annuel ne justifie pas un dosage sans indication.",
+            "6": "Le dépistage n'est pas recommandé chez la personne asymptomatique.",
+            "7": "Les données ne justifient pas le dépistage de toutes les femmes après l'accouchement.",
+            "8": "Le dépistage n'est pas recommandé chez la personne asymptomatique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-FA",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-THY-lithium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-THY-postpartum",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-THY-hospitalises",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-THY-facteurs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-01"
+          ],
+          "enonce": "Quel premier examen demandez-vous quand un dosage est indiqué ? Choisissez-en UNE.",
+          "choix": [
+            "Un dosage de la TSH",
+            "Un dosage de la T4 libre",
+            "Un dosage de la T3 libre",
+            "Un dosage des anti-TPO",
+            "Une échographie de la thyroïde"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), une TSH dans l'intervalle de référence exclut la majorité des dysfonctions thyroïdiennes primaires ; la T3 libre est rarement indiquée. Choisir avec soin (Société canadienne d'endocrinologie et de métabolisme) déconseille d'utiliser la T4 libre ou la T3 pour dépister l'hypothyroïdie.",
+          "pourquoi_pas": {
+            "1": "La T4 libre ne sert pas au dépistage de l'hypothyroïdie, sauf maladie hypophysaire ou hypothalamique.",
+            "2": "La T3 libre est rarement indiquée.",
+            "3": "Le dosage des anti-TPO n'est pas recommandé de routine.",
+            "4": "L'échographie n'évalue pas la fonction thyroïdienne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-TSH",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-END-T4-T3",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-095-02",
+      "milieu": "bureau",
+      "vignette": "Mme Gauthier, 58 ans, est traitée par lévothyroxine pour une hypothyroïdie primaire depuis cinq ans. Il y a deux semaines, vous avez augmenté sa dose parce que sa TSH était à 8,2 mU/L. Elle appelle pour demander une nouvelle prise de sang dès maintenant, « pour voir si la dose est bonne ».",
+      "questions": [
+        {
+          "id": "Q-095-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-02"
+          ],
+          "enonce": "Quand doser de nouveau sa TSH ? Choisissez-en UNE.",
+          "choix": [
+            "Au moins 6 semaines après le changement",
+            "Dès maintenant, à 2 semaines",
+            "Une semaine après le changement",
+            "Dans 6 mois seulement",
+            "Chaque semaine jusqu'à la cible"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), la TSH peut être répétée au moins 6 semaines après un changement de dose de l'hormone thyroïdienne ou de l'état clinique ; des dosages fréquents ne sont pas indiqués.",
+          "pourquoi_pas": {
+            "1": "Deux semaines sont trop tôt pour juger de la nouvelle dose.",
+            "2": "Une semaine est trop tôt pour juger de la nouvelle dose.",
+            "3": "On contrôle la TSH environ 6 semaines après un changement de dose.",
+            "4": "Des dosages fréquents ne sont pas indiqués."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-02"
+          ],
+          "enonce": "Quel examen sert à ajuster sa dose de lévothyroxine ? Choisissez-en UNE.",
+          "choix": [
+            "La TSH",
+            "La T4 libre",
+            "La T3 libre",
+            "Les anti-TPO",
+            "L'échographie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Choisir avec soin (Société canadienne d'endocrinologie et de métabolisme) déconseille d'utiliser la T4 libre ou la T3 pour surveiller et ajuster la dose de lévothyroxine chez le patient atteint d'hypothyroïdie primaire, sauf maladie hypophysaire ou hypothalamique soupçonnée ou connue.",
+          "pourquoi_pas": {
+            "1": "La T4 libre ne sert pas à ajuster la dose dans l'hypothyroïdie primaire.",
+            "2": "La T3 ne sert pas à ajuster la dose dans l'hypothyroïdie primaire.",
+            "3": "Les anti-TPO ne changent pas la prise en charge.",
+            "4": "L'échographie n'évalue pas la fonction thyroïdienne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-END-T4-T3",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-02"
+          ],
+          "enonce": "Une fois sa TSH normalisée, à quelle fréquence la vérifiez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une fois par année",
+            "Chaque mois",
+            "Aux 3 mois",
+            "Aux 5 ans",
+            "À chaque visite"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), une fois la TSH normalisée sous traitement, on la vérifie une fois par année, à moins d'une nouvelle indication.",
+          "pourquoi_pas": {
+            "1": "Des dosages fréquents ne sont pas indiqués.",
+            "2": "Des dosages fréquents ne sont pas indiqués.",
+            "3": "Le contrôle se fait une fois par année.",
+            "4": "Des dosages fréquents ne sont pas indiqués."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-007",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-095-02"
+          ],
+          "enonce": "Quels risques un surtraitement par lévothyroxine lui ferait-il courir ? Choisissez-en DEUX.",
+          "choix": [
+            "Une fibrillation auriculaire",
+            "Une perte osseuse",
+            "Un gain de poids",
+            "Une constipation",
+            "Une bradycardie",
+            "Une hausse du cholestérol"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), il faut éviter de surtraiter par lévothyroxine : le surtraitement peut causer une fibrillation auriculaire (surtout chez la personne âgée) et une perte osseuse chez la femme ménopausée.",
+          "pourquoi_pas": {
+            "2": "Le gain de poids évoque plutôt un traitement insuffisant.",
+            "3": "La constipation évoque plutôt un traitement insuffisant.",
+            "4": "La bradycardie évoque plutôt un traitement insuffisant.",
+            "5": "La hausse du cholestérol évoque plutôt un traitement insuffisant."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-095-03",
+      "milieu": "domicile",
+      "vignette": "Mme Bouchard, 83 ans, vit en CHSLD. Un dosage fait à son admission montre une TSH à 7,4 mU/L et une T4 libre normale. Elle n'a pas de symptôme évocateur. En l'examinant, vous palpez un nodule ferme d'environ 2 cm au lobe droit de la thyroïde, que personne n'avait noté.",
+      "questions": [
+        {
+          "id": "Q-095-008",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-095-02"
+          ],
+          "enonce": "Que faites-vous pour sa TSH à 7,4 mU/L ? Choisissez-en DEUX.",
+          "choix": [
+            "Pas de lévothyroxine pour l'instant",
+            "Refaire la TSH dans 6 à 12 mois",
+            "Commencer la lévothyroxine",
+            "Refaire la TSH chaque mois",
+            "Doser la T3 libre",
+            "Cesser toute surveillance",
+            "Doser les anti-TPO"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), on traite l'hypothyroïdie infraclinique quand la TSH dépasse 10 mU/L. Chez le patient non traité, on surveille la TSH tous les 6 à 12 mois, ou plus tôt si la situation clinique change.",
+          "pourquoi_pas": {
+            "2": "Le traitement est recommandé quand la TSH dépasse 10 mU/L.",
+            "3": "Des dosages fréquents ne sont pas indiqués.",
+            "4": "La T3 libre est rarement indiquée.",
+            "5": "Une hypothyroïdie infraclinique non traitée doit être surveillée.",
+            "6": "Le dosage des anti-TPO ne change généralement pas la prise en charge."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-subclinique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-THY-anti-TPO",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-01"
+          ],
+          "enonce": "Faut-il doser ses anticorps anti-TPO ? Choisissez-en UNE.",
+          "choix": [
+            "Non, sans effet sur la conduite",
+            "Oui, pour confirmer le diagnostic",
+            "Oui, avant de décider du suivi",
+            "Oui, une fois par année",
+            "Oui, avant toute imagerie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), le dosage des anti-TPO n'est pas indiqué de routine chez le patient hypothyroïdien, car il ne change généralement pas la prise en charge. Choisir avec soin (Société canadienne d'endocrinologie et de métabolisme) déconseille aussi de les doser de routine.",
+          "pourquoi_pas": {
+            "1": "Le diagnostic repose sur la TSH et la T4 libre.",
+            "2": "Le suivi dépend de la TSH, pas des anti-TPO.",
+            "3": "Le dosage des anti-TPO n'est pas recommandé de routine.",
+            "4": "L'imagerie dépend de l'anomalie palpable, pas des anti-TPO."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-anti-TPO",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-END-anti-TPO",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-03"
+          ],
+          "enonce": "Que demandez-vous pour le nodule palpé ? Choisissez-en UNE.",
+          "choix": [
+            "Une échographie de la thyroïde",
+            "Une TSH dans un an seulement",
+            "Une T3 libre",
+            "Des anti-TPO",
+            "Une TDM du cerveau"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Choisir avec soin (Société canadienne d'endocrinologie et de métabolisme) déconseille l'échographie de routine devant des tests de fonction anormaux, sauf en présence d'une anomalie palpable de la glande. L'échographie sert à repérer et à caractériser les nodules thyroïdiens.",
+          "pourquoi_pas": {
+            "1": "Un nodule palpable justifie une évaluation par imagerie.",
+            "2": "La T3 libre n'évalue pas un nodule.",
+            "3": "Les anti-TPO n'évaluent pas un nodule.",
+            "4": "La TDM du cerveau n'évalue pas la thyroïde."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-END-echographie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-011",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-095-02"
+          ],
+          "enonce": "Un an plus tard, sa TSH est à 11,5 mU/L. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Commencer la lévothyroxine",
+            "Refaire la TSH dans 6 à 12 mois",
+            "Doser la T3 libre",
+            "Doser les anti-TPO",
+            "Demander une scintigraphie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), le traitement de l'hypothyroïdie infraclinique est recommandé quand la TSH dépasse 10 mU/L. On contrôle ensuite la TSH au moins 6 semaines après le début ou un changement de dose.",
+          "pourquoi_pas": {
+            "1": "Au-dessus de 10 mU/L, le traitement est recommandé.",
+            "2": "La T3 libre est rarement indiquée.",
+            "3": "Les anti-TPO ne changent généralement pas la prise en charge.",
+            "4": "La scintigraphie n'aide pas la décision de traiter."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-subclinique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-THY-suivi",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-095-04",
+      "milieu": "hopital",
+      "vignette": "Vous êtes de garde à l'unité de médecine. M. Leblanc, 74 ans, hospitalisé pour une cellulite, présente une fibrillation auriculaire nouvelle. Dans la chambre voisine, Mme Morin, 68 ans, hospitalisée pour une pneumonie, n'a aucun signe de dysfonction thyroïdienne ; un externe propose de « dépister sa thyroïde tant qu'à y être ».",
+      "questions": [
+        {
+          "id": "Q-095-012",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-01"
+          ],
+          "enonce": "Quels examens font partie du bilan initial de sa fibrillation auriculaire nouvelle ? Choisissez-en TROIS.",
+          "choix": [
+            "Un dosage de la TSH",
+            "Un ECG à 12 dérivations",
+            "Une échocardiographie transthoracique",
+            "Une échographie de la thyroïde",
+            "Un dosage des anti-TPO",
+            "Une scintigraphie thyroïdienne",
+            "Une TDM du thorax",
+            "Une coronarographie",
+            "Une épreuve d'effort"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon C-CHANGE (2022), le bilan initial d'une fibrillation auriculaire nouvelle comprend une anamnèse et un examen complets, un ECG à 12 dérivations, une échocardiographie transthoracique et des analyses de base, dont la fonction thyroïdienne. Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), le patient en fibrillation auriculaire doit être dépisté pour l'hyperthyroïdie ; la maladie aiguë n'empêche pas le dosage quand une dysfonction thyroïdienne est la cause soupçonnée du tableau.",
+          "pourquoi_pas": {
+            "3": "L'échographie n'évalue pas la fonction thyroïdienne.",
+            "4": "Les anti-TPO ne servent pas au dépistage de l'hyperthyroïdie.",
+            "5": "La scintigraphie ne fait pas partie du bilan initial.",
+            "6": "La TDM du thorax ne fait pas partie du bilan initial d'une fibrillation auriculaire.",
+            "7": "La coronarographie ne fait pas partie du bilan initial d'une fibrillation auriculaire.",
+            "8": "L'épreuve d'effort ne fait pas partie du bilan initial d'une fibrillation auriculaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CCH-FA-evaluation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-THY-FA",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-THY-hospitalises",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-095-01"
+          ],
+          "enonce": "Que répondez-vous à l'externe au sujet de Mme Morin ? Choisissez-en UNE.",
+          "choix": [
+            "Pas de dosage pendant sa maladie aiguë",
+            "Une TSH dès ce soir, par prudence",
+            "Une TSH et une T4 libre au matin",
+            "Une TSH systématique à son congé",
+            "Une T3 libre au prochain prélèvement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), on ne dépiste pas une hyperthyroïdie ou une hypothyroïdie non diagnostiquée chez le patient hospitalisé ou pendant une maladie aiguë, sauf si la dysfonction est la cause soupçonnée du tableau ou une comorbidité importante.",
+          "pourquoi_pas": {
+            "1": "Elle n'a aucun signe de dysfonction : le dépistage n'est pas indiqué pendant la maladie aiguë.",
+            "2": "Le dépistage n'est pas indiqué ; de plus, la T4 libre ne sert pas au dépistage.",
+            "3": "Rien ne justifie un dépistage au congé chez une personne asymptomatique.",
+            "4": "La T3 libre est rarement indiquée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-hospitalises",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-095-014",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-095-02"
+          ],
+          "enonce": "La TSH de M. Leblanc est basse ; il est traité. Quand refaire la T4 libre et la TSH ? Choisissez-en UNE.",
+          "choix": [
+            "Au moins un mois plus tard",
+            "Le lendemain de son congé",
+            "Dans 3 jours, avant le congé",
+            "Dans 1 an, à son bilan",
+            "Dans 5 ans seulement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), dans l'hyperthyroïdie, on attend au moins un mois avant de répéter la T4 libre et la TSH, car la sécrétion de TSH par l'hypophyse peut rester supprimée longtemps.",
+          "pourquoi_pas": {
+            "1": "La TSH peut rester supprimée longtemps : un dosage précoce n'aide pas.",
+            "2": "La TSH peut rester supprimée longtemps : un dosage précoce n'aide pas.",
+            "3": "Un an est trop long pour suivre une hyperthyroïdie traitée.",
+            "4": "Cinq ans est beaucoup trop long."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-THY-hyper-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

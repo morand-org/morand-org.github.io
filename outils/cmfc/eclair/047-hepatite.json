@@ -1,0 +1,855 @@
+{
+  "sujet": {
+    "rang": 47,
+    "titre": "Hépatite"
+  },
+  "note": "Sources : guides de la Colombie-Britannique sur les hépatites virales (2021) et sur les enzymes hépatiques (2011), guide québécois de prophylaxie postexposition (2025) et PIQ, sources provinciales ; GÉCSSP (2017) ; Choisir avec soin.",
+  "questions": [
+    {
+      "id": "E-047-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-047-01"
+      ],
+      "enonce": "Quelle cause doit-on présumer devant une nouvelle hausse des enzymes hépatiques ?",
+      "choix": [
+        "Un médicament récent",
+        "Une stéatose hépatique",
+        "Une hépatite auto-immune",
+        "Une maladie de Wilson"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les enzymes hépatiques (2011), un médicament commencé récemment ou dont la dose a augmenté doit être considéré comme la cause d'une nouvelle hausse des enzymes jusqu'à preuve du contraire.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FOIE-medicaments",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-047-01"
+      ],
+      "enonce": "Quel médicament est la cause la plus fréquente d'atteinte hépatique médicamenteuse ?",
+      "choix": [
+        "L'acétaminophène",
+        "L'amoxicilline",
+        "La metformine",
+        "L'ibuprofène"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les enzymes hépatiques (2011), la toxicité de l'acétaminophène dépend de la dose ; c'est la cause la plus fréquente d'atteinte hépatique et d'insuffisance hépatique d'origine médicamenteuse.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FOIE-medicaments",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-047-01"
+      ],
+      "enonce": "Quel mode de transmission de l'hépatite C est le plus efficace ?",
+      "choix": [
+        "L'exposition percutanée",
+        "Le contact sexuel",
+        "L'allaitement",
+        "La salive"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), l'exposition percutanée (p. ex. le partage d'aiguilles) est le mode de transmission le plus efficace ; la transmission sexuelle est peu fréquente chez les hétérosexuels.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-facteurs-VHC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-047-01"
+      ],
+      "enonce": "Avant quelle année une transfusion au Canada est-elle un facteur de risque d'hépatite C ?",
+      "choix": [
+        "1992",
+        "1972",
+        "2002",
+        "2012"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), avoir reçu une transfusion, des produits sanguins ou une greffe d'organe avant 1992 au Canada est un facteur de risque d'hépatite C.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-facteurs-VHC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-02"
+      ],
+      "enonce": "Quelle enzyme prédominante indique une atteinte hépatocellulaire ?",
+      "choix": [
+        "L'ALT",
+        "La GGT",
+        "La phosphatase alcaline",
+        "La lipase"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les enzymes hépatiques (2011), une ALT prédominante indique une atteinte hépatocellulaire ; une phosphatase alcaline prédominante oriente vers une cholestase.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FOIE-hepatocellulaire",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-FOIE-categories",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-02"
+      ],
+      "enonce": "Phosphatase alcaline élevée : quel dosage confirme l'origine hépatobiliaire ?",
+      "choix": [
+        "La GGT",
+        "L'AST",
+        "L'albumine",
+        "L'amylase"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les enzymes hépatiques (2011), si la phosphatase alcaline est l'anomalie prédominante, on dose la GGT pour confirmer son origine hépatobiliaire.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FOIE-cholestase",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-02"
+      ],
+      "enonce": "Quelle est la cause habituelle d'une hyperbilirubinémie indirecte isolée ?",
+      "choix": [
+        "Le syndrome de Gilbert",
+        "La cholédocholithiase",
+        "L'hépatite A",
+        "La cirrhose biliaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les enzymes hépatiques (2011), une hyperbilirubinémie indirecte (non conjuguée) isolée est le plus souvent due au syndrome de Gilbert.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FOIE-isolee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-02"
+      ],
+      "enonce": "Anomalie mineure isolée des enzymes chez un patient asymptomatique : quand refaire le dosage ?",
+      "choix": [
+        "Dans 1 à 3 mois",
+        "Dans 1 semaine",
+        "Dans 1 an",
+        "Dans 5 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les enzymes hépatiques (2011), une anomalie mineure isolée (moins de 1,5 fois la limite supérieure) chez une personne asymptomatique justifie un nouveau dosage dans 1 à 3 mois.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FOIE-isolee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-03a"
+      ],
+      "enonce": "Cholestase confirmée : quel examen d'imagerie évalue les voies biliaires ?",
+      "choix": [
+        "L'échographie abdominale",
+        "La radiographie simple",
+        "La scintigraphie osseuse",
+        "La TDM cérébrale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les enzymes hépatiques (2011), si la phosphatase alcaline prédomine et que la GGT confirme l'origine hépatobiliaire, on fait une échographie abdominale pour évaluer les voies biliaires.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FOIE-cholestase",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-05"
+      ],
+      "enonce": "Quel examen confirme une infection active par le VHC ?",
+      "choix": [
+        "L'ARN du VHC",
+        "L'anti-VHC",
+        "L'ALT",
+        "L'AgHBs"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), les anticorps anti-VHC ne confirment pas une infection active ; un test d'ARN du VHC est nécessaire.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-anti-VHC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-05"
+      ],
+      "enonce": "Quelle proportion des infections par le VHC devient chronique ?",
+      "choix": [
+        "Environ 75 %",
+        "Environ 5 %",
+        "Environ 25 %",
+        "Environ 95 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), environ 75 % des infections par le VHC deviennent chroniques, et la plupart des personnes infectées n'ont pas de symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-anti-VHC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-05"
+      ],
+      "enonce": "Quelle proportion des hépatites C chroniques évolue vers la cirrhose en quelques décennies ?",
+      "choix": [
+        "De 15 à 30 %",
+        "De 1 à 2 %",
+        "De 50 à 60 %",
+        "De 80 à 90 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), en quelques décennies, de 15 à 30 % des personnes atteintes peuvent évoluer vers la cirrhose, l'insuffisance hépatique ou le carcinome hépatocellulaire, ou avoir besoin d'une greffe.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-anti-VHC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-047-05"
+      ],
+      "enonce": "Le GÉCSSP recommande-t-il le dépistage du VHC chez l'adulte sans risque élevé ?",
+      "choix": [
+        "Non, il le déconseille",
+        "Oui, une fois dans la vie",
+        "Oui, après 50 ans",
+        "Oui, aux 5 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le GÉCSSP (2017) recommande de ne pas dépister l'hépatite C chez l'adulte asymptomatique qui n'est pas à risque élevé. La Colombie-Britannique propose d'envisager un test unique pour la cohorte née de 1945 à 1965.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-HEPC-recommandation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-HEP-cohorte",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-04a"
+      ],
+      "enonce": "Après combien de temps un AgHBs positif confirme-t-il une hépatite B chronique ?",
+      "choix": [
+        "Plus de 6 mois",
+        "Plus de 2 semaines",
+        "Plus de 6 semaines",
+        "Plus de 5 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), un AgHBs positif depuis plus de 6 mois confirme une infection chronique par le VHB.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-VHB-chronique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-04b"
+      ],
+      "enonce": "Quel autre dépistage offrir à une personne atteinte d'hépatite B ou C ?",
+      "choix": [
+        "Le dépistage du VIH",
+        "La tuberculose",
+        "Le cancer du côlon",
+        "La maladie cœliaque"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), l'infection par le VIH partage les voies de transmission des hépatites B et C : on offre un test de dépistage du VIH.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-VIH",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-047-06"
+      ],
+      "enonce": "Quelle proportion des hépatites C chroniques guérit avec les antiviraux oraux ?",
+      "choix": [
+        "Plus de 95 %",
+        "Environ 50 %",
+        "Environ 30 %",
+        "Moins de 10 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), plus de 95 % des personnes atteintes d'hépatite C chronique peuvent guérir en 8 à 16 semaines avec les antiviraux oraux à action directe.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-AAD",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-047-06",
+        "KE-047-07a"
+      ],
+      "enonce": "Patient qui s'injecte encore : que dire du traitement de son hépatite C ?",
+      "choix": [
+        "Il peut être traité",
+        "Abstinence de 6 mois requise",
+        "Méthadone requise d'abord",
+        "Traitement après sevrage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021) (annexe 7), la consommation continue de drogues ou d'alcool n'est pas une contre-indication au traitement de l'hépatite C.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-AAD",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-047-07a"
+      ],
+      "enonce": "Personne à risque continu d'hépatite C : à quelle fréquence offrir un test ?",
+      "choix": [
+        "Chaque année",
+        "Chaque mois",
+        "Aux 5 ans",
+        "Une fois seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), un test annuel de l'hépatite C est indiqué chez les personnes réceptives qui ont des risques continus d'infection ou de réinfection.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-risque-continu",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-047-07b"
+      ],
+      "enonce": "Quel vaccin offrir à une personne atteinte d'hépatite C non immune ?",
+      "choix": [
+        "Contre l'hépatite B",
+        "Contre le zona",
+        "Contre la tuberculose",
+        "Contre la rage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le PIQ recommande le vaccin contre l'hépatite B pour les personnes qui ont une maladie chronique du foie, dont les porteurs de l'hépatite C. Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), on l'offre si la sérologie de l'hépatite B est négative, et le vaccin contre l'hépatite A au besoin.",
+      "sources": [
+        {
+          "extrait": "SRC-PIQHB-indications",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-HEP-risque-continu",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-047-08"
+      ],
+      "enonce": "Quelle prophylaxie postexposition existe pour l'hépatite C ?",
+      "choix": [
+        "Un suivi sérologique seul",
+        "Des immunoglobulines",
+        "Un vaccin",
+        "Des antiviraux 28 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois de prophylaxie postexposition (2025), il n'existe pas de prophylaxie postexposition pour le VHC : seul un suivi sérologique est recommandé.",
+      "sources": [
+        {
+          "extrait": "SRC-PPE-VHC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-047-08"
+      ],
+      "enonce": "Dans quel délai donner la prophylaxie de l'hépatite B après une exposition sexuelle ?",
+      "choix": [
+        "14 jours ou moins",
+        "24 heures ou moins",
+        "30 jours ou moins",
+        "3 mois ou moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide québécois de prophylaxie postexposition (2025), le vaccin, seul ou avec les HBIg, doit être donné le plus tôt possible, dans un délai de 14 jours ou moins après une exposition sexuelle.",
+      "sources": [
+        {
+          "extrait": "SRC-PPE-VHB",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-047-08"
+      ],
+      "enonce": "Personne non vaccinée exposée à une source infectée par le VHB : que donner ?",
+      "choix": [
+        "Le vaccin et des HBIg",
+        "Le vaccin seul",
+        "Des HBIg seules",
+        "Des antiviraux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le PIQ, la personne non vaccinée ou non répondeuse exposée à une source infectée ou à haut risque reçoit les HBIg en plus du vaccin.",
+      "sources": [
+        {
+          "extrait": "SRC-PIQHB-postexposition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-047-08"
+      ],
+      "enonce": "Contact d'hépatite A avec maladie chronique du foie : que donner ?",
+      "choix": [
+        "Le vaccin et des Ig",
+        "Le vaccin seul",
+        "Des Ig seules",
+        "Rien, un suivi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le PIQ, certaines personnes qui pourraient moins bien répondre au vaccin, dont celles qui ont une maladie chronique du foie, reçoivent le vaccin et les immunoglobulines.",
+      "sources": [
+        {
+          "extrait": "SRC-PIQHA-postexposition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-024",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-09"
+      ],
+      "enonce": "Quel examen sert à surveiller le carcinome hépatocellulaire ?",
+      "choix": [
+        "L'échographie",
+        "L'alpha-fœtoprotéine",
+        "La TDM",
+        "La biopsie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021) (annexe 7), la surveillance repose sur l'échographie tous les 6 mois ; l'alpha-fœtoprotéine n'est pas recommandée si l'échographie est disponible.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-CHC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-025",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-09"
+      ],
+      "enonce": "Hépatite B chronique d'origine africaine : à partir de quel âge surveiller le carcinome hépatocellulaire ?",
+      "choix": [
+        "20 ans",
+        "40 ans",
+        "50 ans",
+        "65 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021) (annexe 7), la surveillance par échographie tous les 6 mois vise notamment les personnes d'origine africaine de 20 ans ou plus, plus à risque même sans cirrhose.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-HEP-CHC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-026",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-047-05",
+        "KE-047-09"
+      ],
+      "enonce": "Hépatite C chronique établie, hors traitement : que faire de la charge virale ?",
+      "choix": [
+        "Ne pas la répéter",
+        "La répéter chaque année",
+        "La répéter aux 6 mois",
+        "La répéter à chaque visite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (hépatologie), on ne répète pas la charge virale de l'hépatite C chez une personne qui a une infection chronique établie, en dehors du traitement antiviral.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-HEP-charge-virale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

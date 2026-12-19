@@ -1,0 +1,850 @@
+{
+  "sujet": {
+    "rang": 60,
+    "titre": "Insuffisance rénale"
+  },
+  "note": "Sources : guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025, avec l'annexe B), signalé comme source provinciale faute de ligne directrice canadienne nationale lisible ; Choisir avec soin (Société canadienne de néphrologie) ; Direction de santé publique de Santé Québec Capitale-Nationale (chaleur extrême). Aucune source lisible ne traite des suppléments à base de plantes (élément 5) : seuls les AINS sont couverts.",
+  "cas": [
+    {
+      "id": "C-060-01",
+      "milieu": "bureau",
+      "vignette": "M. Lambert, 66 ans, diabétique et hypertendu, vient pour son suivi. Son DFGe était de 44 mL/min/1,73 m² il y a quatre mois et il est de 42 aujourd'hui. Il prend de la metformine, du ramipril, de l'atorvastatine et, depuis peu, du candésartan ajouté par un autre médecin. Il prend aussi de l'ibuprofène 400 mg trois fois par jour pour une arthrose du genou. Il ne savait pas que ses reins étaient atteints.",
+      "questions": [
+        {
+          "id": "Q-060-001",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-060-08"
+          ],
+          "enonce": "Qu'est-ce qui permet ici de poser le diagnostic d'insuffisance rénale chronique ? Choisissez-en UNE.",
+          "choix": [
+            "Une anomalie présente depuis 3 mois ou plus",
+            "Une seule valeur de DFGe sous 60",
+            "Son diabète de plus de 10 ans",
+            "Son âge de plus de 65 ans",
+            "Une créatinine au-dessus de la normale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), l'insuffisance rénale chronique se diagnostique quand le DFGe ou le rapport albumine/créatinine urinaire sont anormaux pendant au moins 3 mois : une mesure anormale isolée ne suffit pas.",
+          "pourquoi_pas": {
+            "1": "Une mesure anormale isolée ne permet pas de poser le diagnostic.",
+            "2": "Le diabète est un facteur de risque, pas un critère diagnostique.",
+            "3": "L'âge n'est pas un critère diagnostique.",
+            "4": "Le diagnostic repose sur le DFGe ou l'albuminurie persistants pendant 3 mois."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-diagnostic",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-002",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-01"
+          ],
+          "enonce": "Il ignorait son diagnostic. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Lui expliquer son diagnostic et ses suites",
+            "Attendre une baisse plus marquée",
+            "Le diriger en néphrologie pour l'annonce",
+            "Lui remettre un dépliant sans en parler",
+            "Éviter d'en parler pour ne pas l'inquiéter"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), il faut mieux faire connaître le diagnostic d'insuffisance rénale chronique aux patients ; la prise en charge comprend l'alimentation, le tabagisme, l'activité physique et la compréhension des médicaments.",
+          "pourquoi_pas": {
+            "1": "Le patient doit connaître son diagnostic dès qu'il est posé.",
+            "2": "L'annonce et l'éducation se font en première ligne.",
+            "3": "Le dépliant peut compléter, pas remplacer, l'explication.",
+            "4": "Le patient doit connaître son diagnostic pour participer à sa prise en charge."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-education",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-003",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-03a",
+            "KE-060-05"
+          ],
+          "enonce": "Quels changements à sa médication sont appropriés ? Choisissez-en DEUX.",
+          "choix": [
+            "Cesser l'association IECA et ARA",
+            "Remplacer l'ibuprofène",
+            "Cesser l'atorvastatine",
+            "Doubler la dose de metformine",
+            "Ajouter du naproxène",
+            "Ajouter un supplément de potassium"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Choisir avec soin (Société canadienne de néphrologie), on ne prescrit pas un IECA avec un ARA pour l'hypertension, la néphropathie diabétique ou l'insuffisance cardiaque : l'association augmente le risque d'hypotension, d'insuffisance rénale aiguë et d'hyperkaliémie. On ne prescrit pas d'AINS en cas d'hypertension, d'insuffisance cardiaque ou d'insuffisance rénale chronique ; le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) propose l'acétaminophène comme solution de rechange.",
+          "pourquoi_pas": {
+            "2": "La statine est indiquée chez l'insuffisant rénal chronique de 50 ans et plus.",
+            "3": "La metformine doit plutôt être réduite, suspendue ou évitée si la fonction rénale est instable, et évitée sous 30 mL/min.",
+            "4": "Le naproxène est aussi un AINS.",
+            "5": "L'association IECA et ARA expose déjà à l'hyperkaliémie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-NEP-IECA-ARA",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-NEP-AINS",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-AINS",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-IRC-statine",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-IRC-metformine-B",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-03c"
+          ],
+          "enonce": "Vous augmentez la dose de ramipril. Quand faites-vous le contrôle ? Choisissez-en UNE.",
+          "choix": [
+            "Pression, créatinine, K+ en 2 à 4 semaines",
+            "Créatinine et pression dans 6 mois",
+            "Pression seule à domicile dans 3 mois",
+            "Bilan sanguin complet dans 1 an",
+            "Pas de contrôle si la pression baisse"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on vérifie la pression, la créatinine et le potassium dans les 2 à 4 semaines suivant le début ou la hausse de dose d'un médicament qui agit sur la fonction rénale (p. ex. IECA, ARA, antagonistes des minéralocorticoïdes).",
+          "pourquoi_pas": {
+            "1": "Six mois, c'est trop tard, et le contrôle doit comprendre le potassium.",
+            "2": "Le contrôle doit comprendre la créatinine et le potassium, dans les 2 à 4 semaines.",
+            "3": "Un an est trop long après une hausse de dose.",
+            "4": "Le contrôle reste nécessaire, même si la pression baisse."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-surveillance",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-060-02",
+      "milieu": "domicile",
+      "vignette": "L'infirmière du soutien à domicile vous appelle au sujet de Mme Caron, 81 ans, qui a une insuffisance rénale chronique (DFGe de 35 mL/min/1,73 m²) et une insuffisance cardiaque stable. Depuis hier, elle a une gastroentérite avec des vomissements et boit très peu. Elle prend du ramipril, du furosémide, de l'empagliflozine, de l'atorvastatine, de la lévothyroxine et du calcium.",
+      "questions": [
+        {
+          "id": "Q-060-005",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-06",
+            "KE-060-07c"
+          ],
+          "enonce": "Quels médicaments faites-vous suspendre temporairement ? Choisissez-en TROIS.",
+          "choix": [
+            "Le ramipril",
+            "Le furosémide",
+            "L'empagliflozine",
+            "L'atorvastatine",
+            "La lévothyroxine",
+            "Le calcium",
+            "Ses gouttes pour les yeux",
+            "Sa crème hydratante",
+            "Son vaccin prévu"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on suspend les IECA, les ARA, les inhibiteurs du SGLT2 et les diurétiques en cas de maladie aiguë avec déshydratation, avec un plan pour les reprendre.",
+          "pourquoi_pas": {
+            "3": "La statine ne figure pas parmi les médicaments à suspendre pendant la déshydratation.",
+            "4": "La lévothyroxine ne figure pas parmi les médicaments à suspendre.",
+            "5": "Le calcium ne figure pas parmi les médicaments à suspendre.",
+            "6": "Les gouttes pour les yeux ne figurent pas parmi les médicaments à suspendre.",
+            "7": "La crème hydratante ne figure pas parmi les médicaments à suspendre.",
+            "8": "Le vaccin n'a pas de lien avec la déshydratation ; il se reporte au besoin selon son état."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-jours-maladie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-06"
+          ],
+          "enonce": "Que demandez-vous à l'infirmière en plus de cette consigne ? Choisissez-en UNE.",
+          "choix": [
+            "Une réévaluation et un dosage de la créatinine",
+            "Une surveillance par téléphone dans 2 semaines",
+            "Une hausse de la dose de furosémide",
+            "Une restriction des liquides",
+            "Une reprise des médicaments dès demain"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'objectif officiel demande d'aviser l'insuffisant rénal qui ne peut maintenir son apport liquidien de cesser certains médicaments et de consulter pour être réévalué. Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), les médicaments suspendus se reprennent seulement s'il n'y a pas d'insuffisance rénale aiguë.",
+          "pourquoi_pas": {
+            "1": "Elle doit être réévaluée maintenant, pas dans 2 semaines.",
+            "2": "Le diurétique est justement suspendu pendant la déshydratation.",
+            "3": "Elle est déjà déshydratée.",
+            "4": "La reprise dépend de l'absence d'insuffisance rénale aiguë."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-jours-maladie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-07d"
+          ],
+          "enonce": "Quand pourra-t-elle reprendre ces médicaments ? Choisissez-en UNE.",
+          "choix": [
+            "Une fois l'IRA écartée et l'état rétabli",
+            "Dès que les vomissements cessent",
+            "Dans un mois, par prudence",
+            "Après un avis de néphrologie",
+            "Ne plus les reprendre"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), les médicaments suspendus pendant la maladie (IECA, ARA, inhibiteurs du SGLT2, diurétiques) peuvent être repris sans danger s'il n'y a pas d'insuffisance rénale aiguë ; un plan de reprise est essentiel.",
+          "pourquoi_pas": {
+            "1": "Il faut d'abord s'assurer qu'il n'y a pas d'insuffisance rénale aiguë.",
+            "2": "Un délai fixe n'est pas recommandé ; la reprise suit le rétablissement.",
+            "3": "La reprise se gère en première ligne, selon un plan prévu.",
+            "4": "Ces médicaments la protègent ; un plan de reprise est essentiel."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-jours-maladie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-IECA-B",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-008",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-060-04"
+          ],
+          "enonce": "Une fois rétablie, quel conseil lui donnez-vous pour les canicules de l'été ? Choisissez-en UNE.",
+          "choix": [
+            "Surveiller son hydratation de près",
+            "Doubler son diurétique",
+            "Restreindre ses liquides",
+            "Prendre du sel en comprimés",
+            "Rester au soleil le matin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la Direction de santé publique de Santé Québec Capitale-Nationale, les personnes atteintes de maladie rénale ont une surmortalité lors des vagues de chaleur, et la déshydratation peut causer une intoxication à certains médicaments. Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on suspend certains médicaments en cas de déshydratation.",
+          "pourquoi_pas": {
+            "1": "Un diurétique plus fort aggraverait la déshydratation.",
+            "2": "Restreindre les liquides augmente le risque de déshydratation.",
+            "3": "Le sel en comprimés n'est pas un conseil de prévention de la chaleur.",
+            "4": "L'exposition au soleil augmente la chaleur subie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-SQCN-risque",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-jours-maladie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-060-03",
+      "milieu": "hopital",
+      "vignette": "M. Lacroix, 79 ans, est hospitalisé pour une pneumonie. Sa créatinine est passée de 140 à 260 µmol/L en trois jours. Il boit peu et a de la fièvre. Il urine par petites quantités et se plaint d'un jet faible depuis des mois. Il prend du ramipril, de la metformine, de l'acétaminophène et de la tamsulosine.",
+      "questions": [
+        {
+          "id": "Q-060-009",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-060-07a"
+          ],
+          "enonce": "Quels facteurs réversibles recherchez-vous ? Choisissez-en TROIS.",
+          "choix": [
+            "Une déplétion volémique",
+            "Une obstruction urinaire",
+            "Un médicament néphrotoxique",
+            "Une carence en vitamine B12",
+            "Une hypercholestérolémie",
+            "Une ostéoporose",
+            "Une cataracte",
+            "Une hypoacousie",
+            "Une migraine"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on corrige les facteurs déclenchants réversibles (p. ex. déplétion volémique, maladie fébrile, médicaments). Une insuffisance rénale aiguë sans cause facilement réversible (comme une déplétion volémique ou des AINS) justifie une consultation. L'échographie est indiquée devant des symptômes urinaires obstructifs.",
+          "pourquoi_pas": {
+            "3": "La carence en vitamine B12 n'est pas une cause d'insuffisance rénale aiguë.",
+            "4": "L'hypercholestérolémie n'est pas un facteur réversible d'insuffisance rénale aiguë.",
+            "5": "L'ostéoporose n'est pas un facteur réversible d'insuffisance rénale aiguë.",
+            "6": "La cataracte n'a pas de lien avec la fonction rénale.",
+            "7": "L'hypoacousie n'a pas de lien avec la fonction rénale.",
+            "8": "La migraine n'a pas de lien avec la fonction rénale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-evolution",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-orientation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-echographie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-060-07a"
+          ],
+          "enonce": "Quel examen demandez-vous pour ses symptômes urinaires ? Choisissez-en UNE.",
+          "choix": [
+            "Une échographie rénale et vésicale",
+            "Une TDM avec produit de contraste",
+            "Une biopsie rénale",
+            "Une cystoscopie d'emblée",
+            "Une scintigraphie osseuse"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), l'échographie des reins et de la vessie est fiable et habituellement la plus accessible ; elle est indiquée devant des symptômes urinaires obstructifs ou une hypertrophie bénigne de la prostate soupçonnée.",
+          "pourquoi_pas": {
+            "1": "Le produit de contraste comporte un risque d'insuffisance rénale aiguë, plus grand en cas de déplétion volémique.",
+            "2": "La biopsie n'est pas l'examen initial d'une obstruction soupçonnée.",
+            "3": "L'échographie vient d'abord.",
+            "4": "La scintigraphie osseuse n'évalue pas l'obstruction urinaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-echographie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-contraste",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-011",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-07c"
+          ],
+          "enonce": "Quels médicaments cessez-vous pendant l'insuffisance rénale aiguë ? Choisissez-en DEUX.",
+          "choix": [
+            "Le ramipril",
+            "La metformine",
+            "L'acétaminophène",
+            "La tamsulosine",
+            "Son antibiotique",
+            "Son oxygène"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) (annexe B), on suspend les IECA et les ARA ainsi que la metformine en cas d'insuffisance rénale aiguë ; la metformine augmente le risque d'acidose lactique. Un plan de reprise est essentiel.",
+          "pourquoi_pas": {
+            "2": "L'acétaminophène est la solution de rechange proposée aux AINS.",
+            "3": "La tamsulosine ne figure pas parmi les médicaments à suspendre.",
+            "4": "La pneumonie doit être traitée ; la dose se vérifie selon la fonction rénale.",
+            "5": "L'oxygène ne nuit pas à la fonction rénale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-IECA-B",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-metformine-B",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-AINS",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-060-04",
+      "milieu": "urgence",
+      "vignette": "M. Sirois, 72 ans, ancien fumeur, consulte à l'urgence pour une douleur abdominale aiguë. Une TDM avec produit de contraste est nécessaire. Son DFGe est de 27 mL/min/1,73 m². Il prend de la metformine, du ramipril et de l'ibuprofène pour son arthrose. Il vomit depuis ce matin et a peu bu.",
+      "questions": [
+        {
+          "id": "Q-060-012",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-02"
+          ],
+          "enonce": "L'examen avec contraste est indispensable. Comment réduisez-vous le risque rénal ? Choisissez-en TROIS.",
+          "choix": [
+            "Hydrater avant l'examen",
+            "Doser la créatinine avant et dans les 3 jours",
+            "Suspendre la metformine",
+            "Restreindre les liquides la veille",
+            "Ajouter du naproxène",
+            "Doubler la dose de ramipril",
+            "Ajouter un diurétique",
+            "Faire l'examen sans prise de sang",
+            "Ajouter un supplément de potassium"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), si un produit de contraste (surtout artériel) est nécessaire, on réduit le risque par une hydratation préalable ; le risque est plus élevé en cas de déplétion volémique. On mesure la créatinine avant et dans les 3 jours suivant l'examen. Sous 30 mL/min, on suspend la metformine de 24 à 48 heures avant à 48 heures après le contraste.",
+          "pourquoi_pas": {
+            "3": "La déplétion volémique augmente le risque d'insuffisance rénale aiguë au contraste.",
+            "4": "Le naproxène est un AINS, à éviter en insuffisance rénale chronique.",
+            "5": "Les IECA se suspendent plutôt autour du contraste sous 30 mL/min.",
+            "6": "Un diurétique aggraverait la déplétion volémique.",
+            "7": "La créatinine doit être mesurée avant et après l'examen.",
+            "8": "Le potassium n'a pas de rôle dans la prévention de l'atteinte rénale au contraste."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-contraste",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-metformine-B",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-IECA-B",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-IRC-AINS",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-060-02"
+          ],
+          "enonce": "Quel facteur augmente ici son risque d'insuffisance rénale aiguë au contraste ? Choisissez-en UNE.",
+          "choix": [
+            "Sa déplétion volémique",
+            "Son tabagisme ancien",
+            "Sa douleur abdominale",
+            "Son âge de 72 ans",
+            "Son arthrose"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), le risque d'insuffisance rénale aiguë due au produit de contraste est plus élevé chez les personnes en déplétion volémique ; il vomit et a peu bu aujourd'hui.",
+          "pourquoi_pas": {
+            "1": "Le guide retient la déplétion volémique, pas le tabagisme ancien.",
+            "2": "La douleur n'est pas en soi un facteur de risque rénal.",
+            "3": "Le guide retient la déplétion volémique comme facteur de risque.",
+            "4": "C'est son AINS, et non l'arthrose, qui menace sa fonction rénale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-contraste",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-05",
+            "KE-060-03b"
+          ],
+          "enonce": "Que lui proposez-vous pour son arthrose ? Choisissez-en UNE.",
+          "choix": [
+            "De l'acétaminophène",
+            "Du naproxène",
+            "Du célécoxib",
+            "Une dose plus faible d'ibuprofène",
+            "De l'AAS à forte dose"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (Société canadienne de néphrologie), on ne prescrit pas d'AINS en cas d'insuffisance rénale chronique : ils peuvent aggraver la fonction rénale. le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) recommande la prudence et propose l'acétaminophène comme solution de rechange.",
+          "pourquoi_pas": {
+            "1": "Le naproxène est un AINS.",
+            "2": "Le célécoxib est un AINS.",
+            "3": "Une dose plus faible reste un AINS.",
+            "4": "L'AAS à forte dose a les effets d'un AINS."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-NEP-AINS",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-AINS",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-060-05",
+      "milieu": "bureau",
+      "vignette": "Mme Fournier, 84 ans, vit en résidence pour aînés. Elle a une démence légère et une insuffisance rénale chronique. Son DFGe est passé de 36 à 22 mL/min/1,73 m² en deux ans. Elle pèse 46 kg. Elle dit vouloir rester chez elle le plus longtemps possible et ne pas finir « branchée à une machine ». Sa fille l'accompagne.",
+      "questions": [
+        {
+          "id": "Q-060-015",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-060-09"
+          ],
+          "enonce": "Quels éléments justifient une consultation prioritaire en néphrologie ? Choisissez-en DEUX.",
+          "choix": [
+            "Un DFGe sous 30",
+            "Une baisse de plus de 5 par an",
+            "Un âge de plus de 80 ans",
+            "Une démence légère",
+            "Une hypertension bien maîtrisée",
+            "Un poids de 46 kg"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), une orientation prioritaire est indiquée si le DFGe est inférieur à 30 mL/min/1,73 m² ou si l'insuffisance rénale progresse de plus de 5 mL/min/1,73 m² par année.",
+          "pourquoi_pas": {
+            "2": "L'âge ne figure pas parmi les critères d'orientation.",
+            "3": "La démence ne figure pas parmi les critères d'orientation ; elle doit toutefois être communiquée au néphrologue.",
+            "4": "Une hypertension maîtrisée ne figure pas parmi les critères d'orientation.",
+            "5": "Le poids ne figure pas parmi les critères d'orientation ; il influence toutefois l'interprétation du DFGe."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-orientation",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-016",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-060-03a",
+            "KE-060-08"
+          ],
+          "enonce": "Pourquoi son DFGe peut-il surestimer sa fonction rénale ? Choisissez-en UNE.",
+          "choix": [
+            "Sa faible masse musculaire",
+            "Sa démence légère",
+            "Son âge de 84 ans seul",
+            "Sa vie en résidence",
+            "Son hypertension"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), chez la personne âgée et fragile, le DFGe fondé sur la créatinine peut surestimer la fonction rénale en raison d'une faible masse musculaire, ce qui augmente le risque de surdosage des médicaments.",
+          "pourquoi_pas": {
+            "1": "La démence n'influence pas le calcul du DFGe.",
+            "2": "C'est la faible masse musculaire qui fausse le calcul.",
+            "3": "Le lieu de vie n'influence pas le calcul du DFGe.",
+            "4": "L'hypertension n'influence pas le calcul du DFGe."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-agees",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-017",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-10"
+          ],
+          "enonce": "Que transmettez-vous au néphrologue dans votre demande ? Choisissez-en UNE.",
+          "choix": [
+            "Ses objectifs de soins et sa fragilité",
+            "Seulement ses résultats de laboratoire",
+            "Une demande de dialyse dès que possible",
+            "La liste de ses rendez-vous passés",
+            "Son poids et sa taille seulement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (Société canadienne de néphrologie), la dialyse chronique ne doit pas commencer sans une décision partagée entre le patient, sa famille et l'équipe de néphrologie, qui tient compte des objectifs et des préférences du patient. Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on encourage la planification préalable des soins, qui peut aller jusqu'au choix de ne pas commencer la dialyse (soins conservateurs).",
+          "pourquoi_pas": {
+            "1": "Ses préférences et sa fragilité influencent directement la décision clinique.",
+            "2": "Elle a exprimé le souhait de ne pas être « branchée à une machine ».",
+            "3": "Cette information n'aide pas la décision clinique.",
+            "4": "Ses préférences et sa démence doivent être communiquées."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-NEP-dialyse",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-IRC-planification",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-060-018",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-060-10"
+          ],
+          "enonce": "Que lui proposez-vous, avec sa fille ? Choisissez-en UNE.",
+          "choix": [
+            "Une planification préalable des soins",
+            "Une dialyse préventive",
+            "Un transfert en CHSLD",
+            "Une biopsie rénale",
+            "Une consultation en psychiatrie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on encourage les patients atteints d'insuffisance rénale chronique à envisager une planification préalable des soins et leurs objectifs de soins futurs, y compris en fin de vie ; certains choisissent de ne pas commencer la dialyse.",
+          "pourquoi_pas": {
+            "1": "Elle refuse d'être « branchée à une machine » ; la dialyse n'est pas préventive.",
+            "2": "Elle souhaite rester chez elle ; rien ne justifie un transfert.",
+            "3": "La biopsie n'aide pas la planification de ses soins.",
+            "4": "Rien n'indique un besoin de consultation en psychiatrie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-IRC-planification",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

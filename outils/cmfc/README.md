@@ -78,20 +78,21 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 19 déc. 2026 : 161 cas et 630 questions, plus 679 questions éclair (antibiotiques 23, asthme 24, cardiopathie ischémique 24, cessation du
+État au 19 déc. 2026 : 186 cas et 721 questions, plus 807 questions éclair (anémie 25, antibiotiques 23, asthme 24, cardiopathie ischémique 24, cessation du
 tabagisme 24, démence 20, dépression 20, diabète 21, douleur thoracique 15, enfants 15, examen médical périodique et dépistage 25, faux croup 19, fibrillation
-auriculaire 24, fièvre 28, grossesse 20, hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25, infections transmises sexuellement 24,
-insuffisance cardiaque 22, masse au sein 33, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27, personnes âgées 19,
-pneumonie 27, prostate 30, soins du nourrisson 33, soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
+auriculaire 24, fièvre 28, grossesse 20, hépatite 26, hyperlipidémie 25, hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25,
+infections transmises sexuellement 24, insuffisance cardiaque 22, insuffisance rénale 26, masse au sein 33, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27,
+personnes âgées 19, pneumonie 27, prostate 30, soins du nourrisson 33, soins palliatifs 15, suicide 15, thyroïde 26). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
 7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24, insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et
 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et
 11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16, antibiotiques 4 et 15,
 infections des voies respiratoires supérieures 4 et 17, infections transmises sexuellement 4 et 18, infection urinaire 4 et 19,
 pneumonie 4 et 18, cessation du tabagisme 4 et 17, examen médical périodique et dépistage 4 et 20, masse au sein 6 et 27,
-ostéoporose 4 et 17, prostate 5 et 22), aucune relue ; 122 sources, 829 extraits vérifiés. Répartition par rapport au plan
-directeur : milieux bureau 55 %, hôpital 13 %, urgence 14 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 19 %,
-diagnostic 30 %, prise en charge 34 %, prévention 16 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic
-32 %, prise en charge 33 %, prévention 17 %. Le lot 2 (diabète, démence,
+ostéoporose 4 et 17, prostate 5 et 22, anémie 6 et 22, hépatite 6 et 22,
+hyperlipidémie 4 et 15, insuffisance rénale 5 et 18, thyroïde 4 et 14), aucune relue ; 139 sources, 938 extraits vérifiés. Répartition par rapport au plan
+directeur : milieux bureau 56 %, hôpital 13 %, urgence 14 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %,
+diagnostic 33 %, prise en charge 35 %, prévention 15 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 17 %, diagnostic
+33 %, prise en charge 34 %, prévention 16 %. Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -171,10 +172,26 @@ ne pas dépister ; Colombie-Britannique : décision éclairée de 55 à 69 ans),
 cancer du sein est un projet non entériné par l'ASPC (page archivée) : les âges de dépistage suivent le PQDCS (50 à 74 ans). Les
 travaux du GÉCSSP ont été mis en pause en mars 2025 ; ses lignes directrices restent publiées. Tous les objectifs du lot ont une
 source vérifiée.
+Lot 7 (métabolique, sang et rein : anémie, hépatite, hyperlipidémie, insuffisance rénale, thyroïde ; choisi selon la
+recommandation, publication sans consultation) : les lignes directrices nationales lisibles manquent pour la plupart de ces sujets
+(Association canadienne pour l'étude du foie, Société canadienne de néphrologie : revues refusant le téléchargement), d'où, comme
+sources provinciales signalées (`source_regionale`), les lignes directrices de la Colombie-Britannique (carence en fer 2019,
+vitamine B12 et folates 2023, hépatites virales 2021, bilan hépatique anormal 2011, prévention primaire des maladies
+cardiovasculaires 2021 mise à jour en 2023, insuffisance rénale chronique 2025 et ses annexes, examens de la fonction
+thyroïdienne 2018), le Protocole d'immunisation du Québec (hépatites A et B) et la page du MSSS sur la prophylaxie postexposition
+(2025). Sources nationales : C-CHANGE 2022 (lipides et risque global), GÉCSSP (hépatite C, 2017), Relevé postnatal Rourke (anémie
+du nourrisson) et Choisir avec soin (médecine familiale, médecine interne, transfusion, hématologie, gastroentérologie,
+hépatologie, néphrologie, endocrinologie). Écart signalé : dépistage de l'hépatite C (GÉCSSP 2017 : pas de dépistage de l'adulte
+sans risque accru ; Colombie-Britannique 2021 : on peut l'envisager pour les personnes nées de 1945 à 1965) ; les questions suivent
+le GÉCSSP et nomment l'écart. Le guide du bilan hépatique (2011) et celui de la carence en fer (2019) sont anciens : ils restent
+en vigueur sur le site de la Colombie-Britannique, mais leur actualité n'est pas confirmée par une source plus récente. Sans source :
+KE-095-03 pour la technique d'examen de la glande (seule la conduite devant une anomalie palpable est couverte) et KE-060-05 pour
+les produits naturels (les AINS et les autres médicaments néphrotoxiques sont couverts).
 
 ## Page `/cmfc/` (prototype caché)
 
-Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site, aucun lien vers elle ; progrès gardés sur
+Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site ; depuis le 19 déc. 2026, seul un petit lien de
+l'accueil y mène (« Examen CMFC » dans l'en-tête sur ordinateur, « CMFC » au téléphone, demande du propriétaire) ; progrès gardés sur
 l'appareil (`localStorage` « morand-cmfc-v2 » ; la v1, en questions isolées numérotées autrement, est abandonnée), sans compte ni
 classement pour l'instant (les comptes de Géographie et les règles de la base ne sont pas touchés).
 
@@ -201,8 +218,9 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
   milieu (choix du propriétaire, 15 déc. 2026).
 - Choix mêlés à l'affichage (dans la banque, la bonne réponse est souvent la première) ; au défi, le même ordre pour tous.
 - Toutes les questions s'affichent, avec « non relue » tant qu'un médecin ne les a pas relues (`statut.relue`).
-- En-tête provisoire : le cèdre de Morand (`morand/ouverture-cedre.svg`) sur le guilloché (`cmfc/guilloche.svg`, généré par
-  `direction-artistique/guilloche.cjs`), en attendant l'illustration « buste et cèdre ».
+- En-tête : la bannière « Préparation à l'examen du CMFC » fournie par le propriétaire (19 déc. 2026), en deux tailles
+  (`cmfc/banniere-cmfc-960.webp`, `cmfc/banniere-cmfc.webp`), titre gardé dans le HTML et mention « site indépendant du CMFC ».
+  Le guilloché (`cmfc/guilloche.svg`, généré par `direction-artistique/guilloche.cjs`) reste sur les cartes des modes.
 - Tests : scénarios `cmfc` (vignettes) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.
 
 ## Direction artistique (`direction-artistique/`)

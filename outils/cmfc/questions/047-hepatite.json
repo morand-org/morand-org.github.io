@@ -1,0 +1,1014 @@
+{
+  "sujet": {
+    "rang": 47,
+    "titre": "Hépatite"
+  },
+  "note": "Sources : guides de la Colombie-Britannique sur les hépatites virales (2021, avec les annexes 6 et 7) et sur les anomalies des enzymes hépatiques (2011), guide québécois de prophylaxie postexposition (MSSS, 2025) et Protocole d'immunisation du Québec, signalés comme sources provinciales ; GÉCSSP (hépatite C, 2017) ; Choisir avec soin (hépatologie). Les lignes directrices de l'Association canadienne pour l'étude du foie ne se lisent pas depuis cette session.",
+  "cas": [
+    {
+      "id": "C-047-01",
+      "milieu": "bureau",
+      "vignette": "M. Lavoie, 46 ans, consulte pour de la fatigue et une perte d'appétit depuis trois semaines. Il a remarqué des urines foncées. Son examen montre un ictère léger des sclérotiques. Ses analyses montrent une ALT à 1250 U/L, une phosphatase alcaline normale et une bilirubine élevée.",
+      "questions": [
+        {
+          "id": "Q-047-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-047-01"
+          ],
+          "enonce": "Quels éléments recherchez-vous en priorité à l'anamnèse ? Choisissez-en TROIS.",
+          "choix": [
+            "Un médicament commencé récemment",
+            "Un usage de drogues par injection",
+            "Des relations sexuelles non protégées",
+            "Une vaccination contre la grippe",
+            "Un antécédent d'appendicectomie",
+            "Une intolérance au lactose",
+            "Un tabagisme cessé il y a 10 ans",
+            "Un antécédent de zona",
+            "Une myopie corrigée"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur les anomalies des enzymes hépatiques (2011), tout médicament commencé récemment ou dont la dose a été augmentée doit être considéré comme la cause d'une nouvelle hausse des enzymes jusqu'à preuve du contraire. Selon le guide québécois de prophylaxie postexposition (MSSS, 2025), les expositions qui comportent le plus grand risque de transmission des hépatites B et C dans la communauté sont les relations sexuelles non protégées et le partage de matériel d'injection.",
+          "pourquoi_pas": {
+            "3": "La vaccination contre la grippe ne cause pas d'hépatite.",
+            "4": "Une appendicectomie ancienne n'oriente pas l'étiologie.",
+            "5": "L'intolérance au lactose n'oriente pas l'étiologie.",
+            "6": "Un tabagisme ancien n'oriente pas l'étiologie d'une hépatite aiguë.",
+            "7": "Un zona ancien n'oriente pas l'étiologie.",
+            "8": "Une myopie n'oriente pas l'étiologie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FOIE-medicaments",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-PPE-risque",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-02"
+          ],
+          "enonce": "Quel type d'atteinte hépatique ces résultats évoquent-ils ? Choisissez-en UNE.",
+          "choix": [
+            "Une atteinte hépatocellulaire",
+            "Une atteinte cholestatique",
+            "Une hémolyse",
+            "Un syndrome de Gilbert",
+            "Une atteinte osseuse"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les anomalies des enzymes hépatiques (2011), il existe deux grandes catégories d'anomalies des enzymes hépatiques : hépatocellulaire et cholestatique. L'anomalie la plus marquée oriente vers la catégorie ; une ALT prédominante indique une atteinte hépatocellulaire. Une ALT de plus de 1000 U/L évoque habituellement une hépatite virale aiguë, une lithiase aiguë du cholédoque, une atteinte vasculaire aiguë du foie (ischémie ou congestion) ou l'ingestion d'une hépatotoxine (p. ex. acétaminophène).",
+          "pourquoi_pas": {
+            "1": "Une cholestase se présente surtout par une phosphatase alcaline élevée, qui est normale ici.",
+            "2": "Une hémolyse n'explique pas une ALT à 1250 U/L.",
+            "3": "Le syndrome de Gilbert donne une hyperbilirubinémie indirecte isolée, avec des enzymes normales.",
+            "4": "La phosphatase alcaline est normale : rien n'évoque une atteinte osseuse."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FOIE-hepatocellulaire",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FOIE-categories",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FOIE-isolee",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-003",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-01"
+          ],
+          "enonce": "Quelles analyses demandez-vous pour une hépatite virale aiguë ? Choisissez-en TROIS.",
+          "choix": [
+            "Les anticorps anti-VHA totaux et IgM",
+            "L'AgHBs, l'anti-HBs et l'anti-HBc total",
+            "Les anticorps anti-VHC",
+            "Un dosage de l'AST en plus de l'ALT",
+            "L'alpha-fœtoprotéine",
+            "Un dosage de la ferritine",
+            "Une électrophorèse des protéines",
+            "Un dosage de la lipase",
+            "Un dosage de la TSH"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), devant une hépatite aiguë soupçonnée (ictère et ALT élevée), le bilan initial comprend les anticorps anti-VHA totaux et IgM, l'AgHBs, l'anti-HBs et l'anti-HBc total, et les anticorps anti-VHC. L'ALT étant habituellement élevée, il n'est pas nécessaire de doser l'AST de routine.",
+          "pourquoi_pas": {
+            "3": "Le guide précise qu'il n'est pas nécessaire de doser l'AST de routine.",
+            "4": "L'alpha-fœtoprotéine ne fait pas partie du bilan d'une hépatite aiguë.",
+            "5": "La ferritine ne fait pas partie du bilan initial d'une hépatite virale aiguë.",
+            "6": "L'électrophorèse des protéines ne fait pas partie de ce bilan.",
+            "7": "La lipase ne fait pas partie du bilan d'une hépatite virale.",
+            "8": "La TSH ne fait pas partie du bilan d'une hépatite virale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-HEP-aigue",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-047-02",
+      "milieu": "urgence",
+      "vignette": "Mme Dubé, 58 ans, se présente à l'urgence pour un ictère et des démangeaisons depuis une semaine. Elle a perdu 4 kg en deux mois. Ses selles sont pâles. Elle ne prend aucun médicament. Ses analyses montrent une phosphatase alcaline à trois fois la normale, une GGT élevée, une ALT à 1,5 fois la normale et une bilirubine élevée.",
+      "questions": [
+        {
+          "id": "Q-047-004",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-02"
+          ],
+          "enonce": "Quels résultats orientent vers une atteinte cholestatique ? Choisissez-en DEUX.",
+          "choix": [
+            "Une phosphatase alcaline prédominante",
+            "Une GGT élevée",
+            "Une ALT de 1,5 fois la normale",
+            "Une bilirubine élevée",
+            "Un ictère des sclérotiques",
+            "Des démangeaisons"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique sur les anomalies des enzymes hépatiques (2011), l'anomalie la plus marquée oriente vers la catégorie d'atteinte. Si la phosphatase alcaline est l'anomalie prédominante, on dose la GGT pour confirmer son origine hépatobiliaire. La bilirubine ne permet pas de distinguer une cholestase d'une atteinte hépatocellulaire.",
+          "pourquoi_pas": {
+            "2": "Une ALT peu élevée n'est pas l'anomalie prédominante ici.",
+            "3": "La bilirubine ne permet pas de distinguer une cholestase d'une atteinte hépatocellulaire.",
+            "4": "L'ictère reflète la bilirubine, qui ne distingue pas les deux catégories.",
+            "5": "Le symptôme peut accompagner une cholestase, mais c'est le profil des enzymes qui classe l'atteinte."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FOIE-cholestase",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FOIE-categories",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-03a"
+          ],
+          "enonce": "Quel examen demandez-vous maintenant ? Choisissez-en UNE.",
+          "choix": [
+            "Une échographie abdominale",
+            "Une scintigraphie osseuse",
+            "Une radiographie pulmonaire",
+            "Un dosage de l'AST",
+            "Des enzymes dans 3 mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les anomalies des enzymes hépatiques (2011), quand la phosphatase alcaline prédomine et que la GGT confirme l'origine hépatobiliaire, on fait une échographie abdominale pour évaluer les voies biliaires. Avec un ictère, des selles pâles et une perte de poids, l'imagerie doit être obtenue rapidement.",
+          "pourquoi_pas": {
+            "1": "La GGT élevée confirme l'origine hépatobiliaire, pas osseuse.",
+            "2": "La radiographie pulmonaire n'évalue pas les voies biliaires.",
+            "3": "L'AST n'aide pas à évaluer une cholestase.",
+            "4": "Le contrôle dans 1 à 3 mois convient à une anomalie mineure isolée chez une personne asymptomatique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FOIE-cholestase",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-FOIE-isolee",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-047-03b"
+          ],
+          "enonce": "L'échographie montre des voies biliaires dilatées. Quelle est la suite ? Choisissez-en UNE.",
+          "choix": [
+            "Trouver la cause de l'obstruction",
+            "Refaire les enzymes dans 3 mois",
+            "Doser la GGT une deuxième fois",
+            "Rassurer et suivre en clinique",
+            "Faire une biopsie du foie d'emblée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les anomalies des enzymes hépatiques (2011), si les voies biliaires sont dilatées, il faut déterminer la cause de l'obstruction. Avec un ictère et une perte de poids, cette prise en charge doit se faire sans délai.",
+          "pourquoi_pas": {
+            "1": "Des voies biliaires dilatées imposent de trouver la cause sans attendre.",
+            "2": "La GGT a déjà confirmé l'origine hépatobiliaire.",
+            "3": "L'obstruction biliaire exige une investigation de la cause.",
+            "4": "Des voies biliaires dilatées orientent d'abord vers la recherche d'une obstruction."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FOIE-cholestase",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-007",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-02"
+          ],
+          "enonce": "Quelle est la valeur de la bilirubine sérique pour classer l'atteinte ? Choisissez-en UNE.",
+          "choix": [
+            "Elle ne distingue pas les deux types",
+            "Elle signe une cholestase",
+            "Elle signe une atteinte hépatocellulaire",
+            "Elle écarte une obstruction si normale",
+            "Elle confirme une hémolyse"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les anomalies des enzymes hépatiques (2011), la bilirubine sérique n'est pas utile pour distinguer une cholestase d'une atteinte hépatocellulaire ; c'est l'anomalie la plus marquée des enzymes qui oriente.",
+          "pourquoi_pas": {
+            "1": "La bilirubine peut monter dans les deux catégories d'atteinte.",
+            "2": "La bilirubine peut monter dans les deux catégories d'atteinte.",
+            "3": "Une bilirubine normale ne permet pas d'écarter une obstruction.",
+            "4": "Une bilirubine élevée ne suffit pas à confirmer une hémolyse."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-FOIE-categories",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-047-03",
+      "milieu": "bureau",
+      "vignette": "M. Fortin, 52 ans, a consommé des drogues par injection dans la vingtaine et s'injecte encore à l'occasion. Un dépistage montre des anticorps anti-VHC positifs. Il se sent bien. Ses enzymes hépatiques sont légèrement élevées. Il n'a jamais été vacciné contre l'hépatite B.",
+      "questions": [
+        {
+          "id": "Q-047-008",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-05"
+          ],
+          "enonce": "Quel examen confirme une infection active par l'hépatite C ? Choisissez-en UNE.",
+          "choix": [
+            "Un test d'ARN du VHC",
+            "Un anti-VHC répété",
+            "Une biopsie hépatique",
+            "Une alpha-fœtoprotéine",
+            "Un dosage des enzymes hépatiques"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), les anticorps anti-VHC ne protègent pas et ne confirment pas une infection active : un test d'ARN du VHC est nécessaire. Environ 75 % des infections deviennent chroniques et, en quelques décennies, de 15 à 30 % peuvent évoluer vers la cirrhose, l'insuffisance hépatique ou le carcinome hépatocellulaire.",
+          "pourquoi_pas": {
+            "1": "Une fois positifs, les anticorps persistent habituellement toute la vie : on ne les répète pas.",
+            "2": "La biopsie ne sert pas à confirmer l'infection active.",
+            "3": "L'alpha-fœtoprotéine ne confirme pas l'infection par le VHC.",
+            "4": "Les enzymes ne confirment pas une infection active."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-HEP-anti-VHC",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-HEP-anti-VHC-repeter",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-009",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-047-04b",
+            "KE-047-07a",
+            "KE-047-07b"
+          ],
+          "enonce": "L'ARN du VHC est positif. Quelles autres mesures proposez-vous ? Choisissez-en TROIS.",
+          "choix": [
+            "Un dépistage du VIH",
+            "Une vaccination contre l'hépatite B",
+            "Des conseils sur le matériel d'injection",
+            "Un anti-VHC dans trois mois",
+            "Une biopsie du foie",
+            "Une TDM abdominale",
+            "Un arrêt des relations sexuelles",
+            "Un ARN du VHC tous les mois",
+            "Une consultation en psychiatrie"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), l'infection par le VIH partage les voies de transmission des hépatites B et C : on offre un test de dépistage du VIH. On offre le vaccin contre l'hépatite B si la sérologie est négative. Le PIQ recommande ce vaccin pour les personnes qui ont une maladie chronique du foie (dont les porteurs de l'hépatite C) et celles qui s'injectent des drogues. Le guide québécois de prophylaxie recommande le non-partage du matériel de préparation, d'injection et d'inhalation et de la drogue elle-même.",
+          "pourquoi_pas": {
+            "3": "Une fois positifs, les anticorps anti-VHC ne se répètent pas.",
+            "4": "La biopsie ne fait pas partie de ces mesures.",
+            "5": "La TDM ne fait pas partie de ces mesures.",
+            "6": "On conseille des pratiques sécuritaires, pas l'arrêt des relations sexuelles.",
+            "7": "On ne répète pas la charge virale d'une infection chronique établie en dehors du traitement antiviral.",
+            "8": "Une consultation en psychiatrie n'est pas une mesure liée à l'hépatite C."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-HEP-VIH",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-HEP-risque-continu",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-PIQHB-indications",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-PPE-counseling",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-HEP-charge-virale",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-047-06"
+          ],
+          "enonce": "Il s'injecte encore à l'occasion. Que faites-vous pour son hépatite C ? Choisissez-en UNE.",
+          "choix": [
+            "L'orienter vers un traitement antiviral",
+            "Attendre six mois d'abstinence",
+            "Attendre une cirrhose pour traiter",
+            "Répéter l'ARN chaque année",
+            "Lui prescrire de l'interféron"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), les personnes atteintes d'hépatite C qui n'ont pas été traitées et guéries doivent être orientées vers un traitement. La consommation continue de drogues ou d'alcool n'est pas une contre-indication. Les antiviraux oraux à action directe guérissent plus de 95 % des patients en 8 à 16 semaines.",
+          "pourquoi_pas": {
+            "1": "La consommation continue de drogues n'est pas une contre-indication au traitement.",
+            "2": "Le traitement vise justement à prévenir l'évolution vers la cirrhose.",
+            "3": "On ne répète pas la charge virale d'une infection chronique établie en dehors du traitement.",
+            "4": "Le traitement actuel repose sur les antiviraux oraux à action directe."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-HEP-traitement-VHC",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-HEP-AAD",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-HEP-charge-virale",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-011",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-05"
+          ],
+          "enonce": "Quel suivi des anticorps anti-VHC est approprié ? Choisissez-en UNE.",
+          "choix": [
+            "Ne plus les répéter",
+            "Les répéter chaque année",
+            "Les répéter après le traitement",
+            "Les répéter à chaque visite",
+            "Les répéter pour confirmer la guérison"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021) (annexe 6), les anticorps anti-VHC persistent habituellement toute la vie : on ne les répète pas une fois positifs. Le suivi de l'infection repose sur l'ARN du VHC.",
+          "pourquoi_pas": {
+            "1": "Les anticorps restent positifs ; les répéter n'apporte rien.",
+            "2": "Les anticorps restent positifs après la guérison ; ils ne mesurent pas la réponse.",
+            "3": "Les anticorps restent positifs ; les répéter n'apporte rien.",
+            "4": "Les anticorps restent positifs après la guérison ; ils ne la confirment pas."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-HEP-anti-VHC-repeter",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-047-04",
+      "milieu": "urgence",
+      "vignette": "Mme Tremblay, 24 ans, se présente à l'urgence trois jours après une agression sexuelle par un inconnu. Elle n'a jamais été vaccinée contre l'hépatite B. Elle n'a pas d'antécédent médical. Elle accepte l'évaluation et le suivi.",
+      "questions": [
+        {
+          "id": "Q-047-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-047-08"
+          ],
+          "enonce": "Que lui offrez-vous pour prévenir l'hépatite B ? Choisissez-en UNE.",
+          "choix": [
+            "Le vaccin et des HBIg dès maintenant",
+            "Le vaccin seul dans un mois",
+            "Des HBIg seules dans un mois",
+            "Une sérologie, puis on verra",
+            "Des antiviraux pendant 28 jours"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide québécois de prophylaxie postexposition (MSSS, 2025), le vaccin, seul ou avec les immunoglobulines contre l'hépatite B (HBIg), doit être donné le plus tôt possible (14 jours ou moins après une exposition sexuelle). Les HBIg sont recommandées pour les personnes non immunes victimes d'agression sexuelle. Le PIQ recommande aussi les HBIg avec le vaccin chez la personne non vaccinée exposée.",
+          "pourquoi_pas": {
+            "1": "La prophylaxie doit être donnée le plus tôt possible, dans les 14 jours.",
+            "2": "La prophylaxie doit être donnée le plus tôt possible et comprend le vaccin.",
+            "3": "Attendre retarderait une prophylaxie qui doit être donnée le plus tôt possible.",
+            "4": "La prophylaxie de l'hépatite B repose sur le vaccin et les HBIg."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-PPE-VHB",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-PIQHB-postexposition",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-047-08"
+          ],
+          "enonce": "Quelle prophylaxie existe pour l'hépatite C ? Choisissez-en UNE.",
+          "choix": [
+            "Un suivi sérologique seulement",
+            "Des antiviraux pendant 28 jours",
+            "Des immunoglobulines",
+            "Un vaccin",
+            "Un antiviral en dose unique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide québécois de prophylaxie postexposition (MSSS, 2025), il n'existe pas de prophylaxie postexposition pour le VHC : seul un suivi sérologique est recommandé. En cas d'infection, il existe des traitements efficaces.",
+          "pourquoi_pas": {
+            "1": "Il n'existe pas de prophylaxie postexposition pour le VHC.",
+            "2": "Il n'existe pas d'immunoglobulines contre le VHC.",
+            "3": "Il n'existe pas de vaccin contre le VHC.",
+            "4": "Il n'existe pas de prophylaxie postexposition pour le VHC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-PPE-VHC",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-PPE-counseling",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-014",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-047-08"
+          ],
+          "enonce": "Quels conseils lui donnez-vous en attendant ses résultats ? Choisissez-en DEUX.",
+          "choix": [
+            "Ne pas donner de sang ni d'organes",
+            "Ne pas partager son rasoir",
+            "Éviter de partager la vaisselle",
+            "Rester isolée à la maison",
+            "Éviter les piscines publiques",
+            "Porter un masque à la maison"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide québécois de prophylaxie postexposition (MSSS, 2025) (annexe 3), on conseille à la personne exposée de s'abstenir de donner du sang, du sperme, des organes ou des tissus et de ne pas partager les objets servant à l'hygiène personnelle (rasoir, ciseaux, brosse à dents).",
+          "pourquoi_pas": {
+            "2": "Le partage de la vaisselle ne fait pas partie des conseils du guide.",
+            "3": "L'isolement ne fait pas partie des conseils du guide.",
+            "4": "Le guide ne recommande pas d'éviter les piscines.",
+            "5": "Le port du masque ne fait pas partie des conseils du guide."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-PPE-counseling",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-047-08"
+          ],
+          "enonce": "Sa sœur, exposée elle aussi, a un anti-HBs de 85 UI/L documenté après sa vaccination. Que faut-il pour l'hépatite B ? Choisissez-en UNE.",
+          "choix": [
+            "Pas d'intervention",
+            "Une dose de rappel",
+            "Des HBIg seules",
+            "Le vaccin et des HBIg",
+            "Une nouvelle série de vaccins"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ), aucune intervention pour le VHB n'est nécessaire après une exposition significative si la personne a déjà eu un anti-HBs égal ou supérieur à 10 UI/L après l'âge de 1 an, ou si elle a une immunité naturelle.",
+          "pourquoi_pas": {
+            "1": "Un anti-HBs documenté d'au moins 10 UI/L rend toute intervention inutile.",
+            "2": "Les HBIg ne sont pas nécessaires chez une personne immune.",
+            "3": "Le vaccin et les HBIg visent la personne non vaccinée.",
+            "4": "Une personne dont l'immunité est documentée n'a pas besoin d'être revaccinée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-PIQHB-immunite",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-047-05",
+      "milieu": "bureau",
+      "vignette": "M. Girard, 38 ans, consulte parce que sa conjointe a reçu hier un diagnostic d'hépatite A. Il vit avec elle et leurs deux enfants. Il n'a jamais été vacciné contre l'hépatite A. Il a une cirrhose alcoolique compensée. Il se sent bien.",
+      "questions": [
+        {
+          "id": "Q-047-016",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-047-08"
+          ],
+          "enonce": "Quelles situations constituent une exposition significative à un cas d'hépatite A ? Choisissez-en TROIS.",
+          "choix": [
+            "Vivre sous le même toit",
+            "Avoir un contact sexuel",
+            "Partager des drogues",
+            "Travailler dans le même édifice",
+            "Croiser le cas à l'épicerie",
+            "Prendre le même autobus",
+            "Parler au cas au téléphone",
+            "Suivre le même cours",
+            "Habiter le même quartier"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ), on considère comme une exposition significative à un cas d'hépatite A, notamment, le fait de vivre sous le même toit, de partager des drogues ou d'avoir eu un contact sexuel.",
+          "pourquoi_pas": {
+            "3": "Travailler dans le même édifice ne figure pas parmi les expositions significatives.",
+            "4": "Un contact bref dans un lieu public ne figure pas parmi les expositions significatives.",
+            "5": "Un contact bref dans un lieu public ne figure pas parmi les expositions significatives.",
+            "6": "Une conversation téléphonique ne comporte pas de contact.",
+            "7": "Suivre le même cours ne figure pas parmi les expositions significatives.",
+            "8": "Habiter le même quartier ne figure pas parmi les expositions significatives."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-PIQHA-postexposition",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-017",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-047-08"
+          ],
+          "enonce": "Que lui offrez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Le vaccin et des immunoglobulines",
+            "Le vaccin seul",
+            "Des immunoglobulines seules",
+            "Une sérologie, puis on verra",
+            "Un suivi sans intervention"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ), on donne une dose de vaccin aux personnes non protégées exposées de façon significative dans les 14 jours suivant la dernière exposition. Certaines personnes qui pourraient moins bien répondre au vaccin, dont celles qui ont une maladie chronique du foie, reçoivent à la fois le vaccin et les immunoglobulines.",
+          "pourquoi_pas": {
+            "1": "Sa maladie chronique du foie justifie d'ajouter les immunoglobulines au vaccin.",
+            "2": "Le vaccin fait partie de la prophylaxie.",
+            "3": "La prophylaxie doit être donnée dans les 14 jours suivant l'exposition.",
+            "4": "Il est exposé et non protégé : une prophylaxie est indiquée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-PIQHA-postexposition",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-018",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-047-08"
+          ],
+          "enonce": "Dans quel délai après la dernière exposition la prophylaxie de l'hépatite A est-elle indiquée ? Choisissez-en UNE.",
+          "choix": [
+            "14 jours ou moins",
+            "48 heures ou moins",
+            "30 jours ou moins",
+            "6 mois ou moins",
+            "72 heures ou moins"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ), le vaccin est donné aux personnes non protégées exposées de façon significative si le délai est de 14 jours ou moins depuis la dernière exposition.",
+          "pourquoi_pas": {
+            "1": "Le délai prévu est de 14 jours ou moins.",
+            "2": "Le délai prévu est de 14 jours ou moins.",
+            "3": "Le délai prévu est de 14 jours ou moins.",
+            "4": "Le délai prévu est de 14 jours ou moins."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-PIQHA-postexposition",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-047-06",
+      "milieu": "bureau",
+      "vignette": "M. Diallo, 44 ans, originaire d'Afrique de l'Ouest, vit au Canada depuis cinq ans. Un premier AgHBs positif a été trouvé il y a huit mois ; il est encore positif. Il se sent bien et son examen est normal. Il vit avec sa conjointe et leurs deux enfants.",
+      "questions": [
+        {
+          "id": "Q-047-019",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-04a"
+          ],
+          "enonce": "Quel diagnostic retenez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une hépatite B chronique",
+            "Une hépatite B aiguë",
+            "Une immunité vaccinale",
+            "Une infection guérie",
+            "Un faux positif"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), un AgHBs positif depuis plus de 6 mois confirme une infection chronique par le VHB. La plupart des hépatites virales chroniques sont asymptomatiques.",
+          "pourquoi_pas": {
+            "1": "Un AgHBs positif depuis plus de 6 mois signe une infection chronique.",
+            "2": "L'immunité vaccinale se traduit par un anti-HBs, pas par un AgHBs.",
+            "3": "Un AgHBs positif indique une infection en cours.",
+            "4": "Deux résultats positifs à huit mois d'écart confirment l'infection."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-HEP-VHB-chronique",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-020",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-047-04a",
+            "KE-047-09"
+          ],
+          "enonce": "Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "L'orienter en soins spécialisés",
+            "Refaire l'AgHBs dans un an",
+            "Le traiter d'emblée à l'interféron",
+            "Le rassurer sans autre suivi",
+            "Lui donner le vaccin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021), les patients atteints d'hépatite B chronique doivent être pris en charge en soins spécialisés complets ; une consultation ou une orientation est fortement recommandée.",
+          "pourquoi_pas": {
+            "1": "L'infection chronique est déjà confirmée.",
+            "2": "Le traitement se décide en soins spécialisés.",
+            "3": "L'hépatite B chronique exige une prise en charge et une surveillance.",
+            "4": "Le vaccin ne sert à rien chez une personne déjà infectée."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-HEP-VHB-chronique",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-021",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-047-09"
+          ],
+          "enonce": "Quelle surveillance du carcinome hépatocellulaire lui convient ? Choisissez-en UNE.",
+          "choix": [
+            "Une échographie tous les 6 mois",
+            "Une alpha-fœtoprotéine seule tous les 6 mois",
+            "Une TDM chaque année",
+            "Une IRM tous les 2 ans",
+            "Une biopsie du foie chaque année"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique sur les hépatites virales (2021) (annexe 7), la surveillance du carcinome hépatocellulaire par échographie se fait tous les 6 mois, notamment chez toute personne cirrhotique et chez les personnes d'origine africaine de 20 ans ou plus atteintes d'hépatite B, même sans cirrhose. L'alpha-fœtoprotéine n'est pas recommandée si l'échographie est disponible.",
+          "pourquoi_pas": {
+            "1": "L'alpha-fœtoprotéine n'est pas recommandée si l'échographie est disponible.",
+            "2": "La surveillance recommandée repose sur l'échographie tous les 6 mois.",
+            "3": "La surveillance recommandée repose sur l'échographie tous les 6 mois.",
+            "4": "La biopsie n'est pas un examen de surveillance."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-HEP-CHC",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-047-022",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-047-07b",
+            "KE-047-04a"
+          ],
+          "enonce": "Quels proches non protégés doivent recevoir le vaccin contre l'hépatite B ? Choisissez-en DEUX.",
+          "choix": [
+            "Sa conjointe",
+            "Ses enfants qui vivent avec lui",
+            "Son collègue de bureau",
+            "Son voisin de palier",
+            "Son coéquipier de soccer",
+            "Son frère qui vit en Afrique"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le Protocole d'immunisation du Québec (PIQ), le vaccin est indiqué pour les personnes qui ont des contacts sexuels avec un porteur du VHB ou qui vivent avec lui, dont les partenaires sexuels des personnes atteintes d'hépatite B chronique.",
+          "pourquoi_pas": {
+            "2": "Un collègue de bureau n'a pas de contact sexuel ni de vie commune avec lui.",
+            "3": "Un voisin n'a pas de contact sexuel ni de vie commune avec lui.",
+            "4": "Un coéquipier n'a pas de contact sexuel ni de vie commune avec lui.",
+            "5": "Un parent qui ne vit pas avec lui n'est pas visé par cette indication."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-PIQHB-contacts",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

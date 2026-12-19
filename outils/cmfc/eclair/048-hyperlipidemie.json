@@ -1,0 +1,821 @@
+{
+  "sujet": {
+    "rang": 48,
+    "titre": "Hyperlipidémie"
+  },
+  "note": "Sources : C-CHANGE (2022) ; guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021, mis à jour en 2023), source provinciale.",
+  "questions": [
+    {
+      "id": "E-048-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-048-01"
+      ],
+      "enonce": "À partir de quel âge évalue-t-on le risque cardiovasculaire de tous les adultes ?",
+      "choix": [
+        "40 ans",
+        "20 ans",
+        "30 ans",
+        "60 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), on évalue le risque cardiovasculaire de tous les adultes asymptomatiques de 40 ans et plus. C-CHANGE (2022) recommande le dépistage des lipides après 40 ans ou à tout âge en présence d'une condition à risque.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-qui",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CCH-evaluation-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-048-01"
+      ],
+      "enonce": "Infarctus chez un père : avant quel âge est-il considéré comme précoce ?",
+      "choix": [
+        "55 ans",
+        "45 ans",
+        "70 ans",
+        "80 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), une maladie cardiovasculaire est précoce chez un parent du premier degré si elle survient avant 55 ans chez l'homme ou avant 65 ans chez la femme.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-qui",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-048-01"
+      ],
+      "enonce": "Infarctus chez une mère : avant quel âge est-il considéré comme précoce ?",
+      "choix": [
+        "65 ans",
+        "45 ans",
+        "55 ans",
+        "80 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), une maladie cardiovasculaire est précoce chez un parent du premier degré si elle survient avant 65 ans chez la femme ou avant 55 ans chez l'homme.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-qui",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-01"
+      ],
+      "enonce": "À quelle fréquence refait-on l'évaluation du risque de 40 à 75 ans ?",
+      "choix": [
+        "Aux 5 ans",
+        "Chaque année",
+        "Aux 2 ans",
+        "Aux 10 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C-CHANGE (2022) recommande d'évaluer le risque cardiovasculaire aux 5 ans chez les hommes et les femmes de 40 à 75 ans, et chaque fois que le risque attendu change.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-evaluation-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-02"
+      ],
+      "enonce": "Le jeûne est-il nécessaire pour un bilan lipidique ?",
+      "choix": [
+        "Non, il est facultatif",
+        "Oui, 12 heures",
+        "Oui, 8 heures",
+        "Oui, 24 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), le bilan lipidique sans jeûne est recommandé ; C-CHANGE (2022) accepte le dépistage à jeun ou non.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-bilan",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CCH-evaluation-risque",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-02"
+      ],
+      "enonce": "Quel dosage ajoute-t-on une fois dans la vie au bilan lipidique initial ?",
+      "choix": [
+        "La lipoprotéine(a)",
+        "L'homocystéine",
+        "La CK",
+        "Le fibrinogène"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), on mesure la lipoprotéine(a) une fois dans la vie, dans le bilan lipidique initial.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-bilan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-048-03"
+      ],
+      "enonce": "Quel signe oculaire évoque une dyslipidémie chez un jeune adulte ?",
+      "choix": [
+        "Un arc cornéen",
+        "Un ptérygion",
+        "Une cataracte",
+        "Un chalazion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), l'examen recherche les signes physiques de dyslipidémie : arc cornéen précoce, xanthomes tendineux et xanthélasmas.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-examen",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-048-03"
+      ],
+      "enonce": "Quelle lésion des paupières évoque une dyslipidémie ?",
+      "choix": [
+        "Le xanthélasma",
+        "L'orgelet",
+        "Le chalazion",
+        "Le ptosis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), les xanthélasmas, comme l'arc cornéen précoce et les xanthomes tendineux, sont des signes physiques de dyslipidémie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-examen",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-03"
+      ],
+      "enonce": "Quelle endocrinopathie peut causer une élévation des lipides ?",
+      "choix": [
+        "L'hypothyroïdie",
+        "L'hyperthyroïdie",
+        "L'hyperparathyroïdie",
+        "La maladie d'Addison"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), on envisage les autres causes de lipides élevés, comme l'hypothyroïdie et la non-observance.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-048-03"
+      ],
+      "enonce": "Quelle habitude dépister chez un patient dyslipidémique ?",
+      "choix": [
+        "La consommation d'alcool",
+        "La consommation de café",
+        "Le temps d'écran",
+        "Les heures de sommeil"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), on dépiste l'abus d'alcool dans l'évaluation des habitudes de vie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-examen",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-048-04"
+      ],
+      "enonce": "Quelle est l'intervention de première intention en prévention primaire, quel que soit le risque ?",
+      "choix": [
+        "Les habitudes de vie",
+        "Une statine",
+        "L'ézétimibe",
+        "Un fibrate"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), le changement des habitudes de vie (p. ex. cessation tabagique, saine alimentation) est l'intervention de première intention pour tous les groupes de risque.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-habitudes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-048-04"
+      ],
+      "enonce": "Quand refaire le bilan lipidique après des changements d'habitudes ?",
+      "choix": [
+        "Dans 3 à 6 mois",
+        "Dans 2 semaines",
+        "Dans 1 an",
+        "Dans 5 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), si les lipides étaient élevés au départ, on peut refaire un bilan lipidique dans 3 à 6 mois, et on évalue le succès des changements dès la première visite de suivi.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-habitudes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-048-04"
+      ],
+      "enonce": "Que penser des oméga-3 en vente libre pour réduire le risque cardiovasculaire ?",
+      "choix": [
+        "Ils sont déconseillés",
+        "Ils sont recommandés",
+        "Ils remplacent la statine",
+        "Ils sont utiles après 65 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), le guide recommande de ne pas utiliser les oméga-3 en vente libre pour réduire le risque cardiovasculaire.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-omega3",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-048-04"
+      ],
+      "enonce": "Quelle image aide à présenter son risque global au patient ?",
+      "choix": [
+        "L'âge cardiovasculaire",
+        "Le score calcique",
+        "Le tour de taille",
+        "Le taux de HDL"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C-CHANGE (2022) suggère d'informer le patient de son risque global et d'utiliser des analogies comme l'âge cardiovasculaire, vasculaire ou du cœur pour améliorer l'efficacité des changements.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-risque-global",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-05"
+      ],
+      "enonce": "Risque intermédiaire (10 à 19 %) : à partir de quel LDL-C la statine est-elle indiquée ?",
+      "choix": [
+        "3,5 mmol/L",
+        "1,8 mmol/L",
+        "2,6 mmol/L",
+        "5,0 mmol/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C-CHANGE (2022) recommande une statine chez les personnes à risque intermédiaire (Framingham modifié de 10 à 19 %) dont le LDL-C est d'au moins 3,5 mmol/L.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-statine-primaire",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-CVP-seuils",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-05"
+      ],
+      "enonce": "Faible risque : à partir de quel LDL-C un traitement est-il justifié ?",
+      "choix": [
+        "5,0 mmol/L",
+        "2,0 mmol/L",
+        "3,0 mmol/L",
+        "3,5 mmol/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), chez la personne à faible risque, un LDL-C de 5,0 mmol/L ou plus est considéré comme élevé.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-seuils",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-048-05"
+      ],
+      "enonce": "Quel LDL-C viser sous statine en prévention primaire ?",
+      "choix": [
+        "Moins de 2,0 mmol/L",
+        "Moins de 1,0 mmol/L",
+        "Moins de 3,5 mmol/L",
+        "Moins de 5,0 mmol/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C-CHANGE (2022) retient, pour la plupart des patients traités par statine en prévention primaire, un seuil de LDL-C inférieur à 2,0 mmol/L (1,8 mmol/L en prévention secondaire).",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-seuils-LDL",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-05"
+      ],
+      "enonce": "Quelles conditions indiquent une statine sans calcul du risque ?",
+      "choix": [
+        "Diabète, IRC, forme familiale",
+        "Asthme, MPOC, apnée",
+        "Migraine, épilepsie, AVC",
+        "Goutte, arthrose, ostéoporose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), la statine est indiquée, avec les changements d'habitudes, chez les patients diabétiques, insuffisants rénaux chroniques ou atteints d'hyperlipidémie familiale.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-seuils",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-048-05"
+      ],
+      "enonce": "Quelle baisse du risque relatif par baisse de 1 mmol/L du LDL-C ?",
+      "choix": [
+        "De 20 à 22 %",
+        "De 2 à 5 %",
+        "De 40 à 50 %",
+        "De 70 à 80 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), chaque baisse de 1 mmol/L du LDL-C réduit de 20 à 22 % le risque relatif d'événements vasculaires majeurs.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-decision",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-048-05"
+      ],
+      "enonce": "Quel agent peut s'ajouter à la statine en première intention ?",
+      "choix": [
+        "L'ézétimibe",
+        "La niacine",
+        "Un fibrate",
+        "Les oméga-3"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C-CHANGE (2022) indique que l'ézétimibe peut s'ajouter en première intention, et les chélateurs des acides biliaires en solution de rechange.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-statine-primaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-06"
+      ],
+      "enonce": "Douleurs musculaires sous statine : quel dosage demander ?",
+      "choix": [
+        "La CK",
+        "L'ALT",
+        "La TSH",
+        "La créatinine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), on mesure la CK si le patient rapporte des douleurs ou une faiblesse musculaires ; chez le patient asymptomatique, elle n'est pas nécessaire.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-048-06"
+      ],
+      "enonce": "Combien de fois mesure-t-on l'ALT après le début d'une statine ?",
+      "choix": [
+        "Une fois, avant 3 mois",
+        "Chaque mois, 1 an",
+        "Aux 3 mois, à vie",
+        "Chaque année"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), on mesure l'ALT une seule fois dans les 3 premiers mois de la statine ; ensuite, la surveillance de routine de la CK et de l'ALT n'est pas indiquée chez le patient asymptomatique.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-048-06"
+      ],
+      "enonce": "Quand revoir le patient après le début d'une statine ?",
+      "choix": [
+        "Dans 3 à 6 mois",
+        "Dans 1 semaine",
+        "Dans 1 an",
+        "Dans 2 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), on revoit le patient dans les 3 à 6 mois suivant le début de la statine.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-048-06"
+      ],
+      "enonce": "Quelle proportion des plus de 65 ans cessent leur statine en deux ans ?",
+      "choix": [
+        "Environ 75 %",
+        "Environ 10 %",
+        "Environ 25 %",
+        "Environ 40 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), on estime que 75 % des patients de plus de 65 ans qui commencent une statine en prévention primaire l'arrêtent dans les deux ans.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-effets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-048-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-048-06"
+      ],
+      "enonce": "Quel effet indésirable métabolique une statine peut-elle causer ?",
+      "choix": [
+        "Une hausse de la glycémie",
+        "Une hypokaliémie",
+        "Une hypocalcémie",
+        "Une hyponatrémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire (2021), les effets indésirables des statines comprennent les douleurs, la myopathie ou la faiblesse musculaires, la rhabdomyolyse, la cataracte, l'élévation de la glycémie et le diabète, l'insuffisance rénale aiguë et l'atteinte hépatique.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-CVP-effets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

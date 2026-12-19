@@ -2708,6 +2708,296 @@ for ex, objs in [
 ]:
     ajouter_objectifs(ex, objs)
 
+# ---------------------------------------------------------------------------
+# Lot 7 : anémie, hépatite, hyperlipidémie, insuffisance rénale, thyroïde
+# ---------------------------------------------------------------------------
+D10 = "2026-12-19"  # lot 7
+L7 = "lot7/"
+FER = L7 + "bc/p-iron-deficiency.txt"
+B12 = L7 + "bc/p-vitamin-b12.txt"
+HEP = L7 + "bc/p-hepatitis.txt"
+HEP6 = L7 + "bc/viralhepatitistesting-appendix6-brut.txt"
+HEP7 = L7 + "bc/viralhepatitistesting-appendix7-brut.txt"
+FOIE = L7 + "bc/liver-brut.txt"
+CVP = L7 + "bc/p-cardiovascular-disease.txt"
+IRC = L7 + "bc/bcguidelines_ckd_full_guideline-brut.txt"
+IRCL = L7 + "bc/bcguidelines_ckd_full_guideline.txt"
+IRCH = L7 + "bc/p-chronic-kidney-disease-diagnosis-maintain.txt"
+IRCB = L7 + "bc/bcguidelines_ckd-appendixb-brut.txt"
+THY = L7 + "bc/p-thyroid-testing.txt"
+PPE = L7 + "msss/ppe-2025-brut.txt"
+PIQHB = L7 + "msss/piq-hb-vaccin-contre-l-hepatite-b.txt"
+PIQHA = L7 + "msss/piq-hepatite-a-ha.txt"
+VERIF_PAGE7 = {"date": D10, "acces": "Page complète", "methode": "Citations comparées automatiquement au texte téléchargé"}
+VERIF_PDF7 = {"date": D10, "acces": "PDF complet", "methode": "Citations comparées automatiquement au texte du PDF"}
+CW_URL = "https://choosingwiselycanada.org/recommendation/"
+
+def CW7(id, titre, societe, maj, annee, slug, portee, extraits):
+    return {"id": id, "titre": titre,
+            "organisme": "Choisir avec soin (Choosing Wisely Canada) et " + societe,
+            "reference": f"Recommandations de la {societe}, dernière mise à jour en {maj}", "annee": annee, "rang": 2,
+            "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+            "liens": {"en": CW_URL + slug + "/"}, "statut": "actuel",
+            "statut_note": f"Page indiquant « Last updated: {maj} » (en anglais), consultée le 19 décembre 2026.",
+            "portee": portee, "langue": "anglais",
+            "verification": {"date": D10, "acces": "Page des recommandations sur le site de Choisir avec soin",
+                             "methode": "Citations comparées automatiquement au texte téléchargé"},
+            "extraits": extraits}
+
+SOURCES += [
+  BCG("SRC-BC-FER-2019", "Iron Deficiency – Diagnosis and Management", "BC Guidelines, en vigueur le 17 avril 2019", 2019,
+      {"en": BC_GUIDES + "iron-deficiency"},
+      "Guide provincial retenu faute de ligne directrice canadienne nationale lisible sur la carence en fer en première ligne. La C.-B. signale qu'il date de plus de 5 ans ; aucune version plus récente n'est publiée.",
+      "Diagnostic, investigation et traitement de la carence en fer, à tout âge.",
+      [
+        E("SRC-BC-FER-cas", "Points clés et repérage", ["There is no indication for population-based general screening.", "Pre-menopausal women: especially those with menorrhagia, vegetarian diet", "All adults age >65"], ["KE-003-05"], FER),
+        E("SRC-BC-FER-ferritine", "Examens initiaux", ["Ferritin is the test of choice for the diagnosis of iron deficiency.", "In adults, iron deficiency is unlikely if ferritin >30 ug/L", "Ferritin is an acute phase reactant and may be unreliable in patients with chronic disease, active inflammation, or malignancy."], ["KE-003-02", "KE-003-03"], FER),
+        E("SRC-BC-FER-microcytose", "Formule sanguine", ["Patients with microcytic anemia should not be given iron supplements until iron deficiency is confirmed by testing ferritin.", "Low MCV in the setting of normal ferritin may indicate hemoglobinopathies such as thalassemia especially in high risk ethnic groups.", "Long term iron therapy is harmful for these patients."], ["KE-003-02", "KE-003-03", "KE-003-08"], FER),
+        E("SRC-BC-FER-cause", "Recherche de la cause", ["Once iron deficiency/IDA is diagnosed, the etiology must be identified.", "history of blood loss, including GI bleeding, hematuria, menorrhagia, and blood donation", "Even when there is an apparently obvious cause the etiology may be multifactorial."], ["KE-003-04", "KE-003-08", "KE-003-09"], FER),
+        E("SRC-BC-FER-menorragie", "Recherche de la cause", ["Menorrhagia is the most frequent cause of iron deficiency among pre-menopausal women.", "Consider referral to gynecologist for management of heavy menses and/or consider bleeding disorder, e.g. von Willebrand disease screening."], ["KE-003-09"], FER),
+        E("SRC-BC-FER-endoscopie", "Recherche de la cause", ["Iron deficiency/IDA in adult men and post-menopausal women and in pre-menopausal women without menorrhagia is more likely to have a serious underlying cause of blood loss including malignancy.", "Adult males, post-menopausal females and pre-menopausal females with unexplained iron deficiency/IDA should receive:", "referral for GI investigations (upper/lower endoscopy)", "screening for GU bleeding with urinalysis", "screening for celiac disease"], ["KE-003-04", "KE-003-09"], FER),
+        E("SRC-BC-FER-RSOS", "Saignement digestif", ["FIT and FOBT testing are not indicated for investigation of overt GI bleeding and are not needed for patients being referred.", "Given the risk of false negatives, FIT and FOBT testing should not be used to rule out GI bleeding."], ["KE-003-04"], FER),
+        E("SRC-BC-FER-oral", "Traitement", ["Prescribe oral iron supplements as first line therapy for iron deficiency.", "Anemia should correct in 2–4 months. Continue oral iron for 4–6 months after anemia corrects to replenish iron stores."], ["KE-003-03"], FER),
+        E("SRC-BC-FER-intolerance", "Traitement par le fer oral", ["Oral iron preparations may cause nausea, vomiting, dyspepsia, constipation, diarrhea or dark stools.", "try alternative dosing schedules such as every other day dosing"], ["KE-003-03"], FER),
+        E("SRC-BC-FER-suivi", "Suivi", ["Hemoglobin should increase by 10-20 g/L by 4 weeks.", "If ferritin and hemoglobin are not responding as anticipated, consider adherence, ongoing bleeding, malabsorption, or alternate diagnosis."], ["KE-003-04"], FER),
+        E("SRC-BC-FER-IV-transfusion", "Fer intraveineux et transfusion", ["Consider prescribing IV iron when there is inadequate response to oral iron, intolerance to oral iron therapy, or ongoing blood loss.", "If the patient's clinical status is compromised by moderate to severe anemia, consider blood transfusion. Once the patient is stable, iron replacement can commence."], ["KE-003-01"], FER),
+        E("SRC-BC-FER-enfants", "Enfants et adolescents", ["Iron deficiency and IDA in children are associated with motor and cognitive deficits which may be irreversible.", "Toddlers (6–36 months): prematurity, exclusive breastfeeding beyond 6 months, cow's milk before 9 months, excessive cow's milk >750 mL/day, bottle use beyond 12–15 months, picky eating"], ["KE-003-07"], FER),
+        E("SRC-BC-FER-agees", "Personnes âgées", ["Serum ferritin below 50 ug/L should be investigated for iron deficiency in the elderly", "Investigation of anemia in the elderly is recommended if the life expectancy is more than a year."], ["KE-003-05", "KE-003-08"], FER),
+      ], verification=VERIF_PAGE7),
+
+  BCG("SRC-BC-B12-2023", "Cobalamin (vitamin B12) and Folate Deficiency", "BC Guidelines, publiées le 18 janvier 2023", 2023,
+      {"en": BC_GUIDES + "vitamin-b12"},
+      "Guide provincial retenu faute de ligne directrice canadienne nationale lisible sur la carence en vitamine B12.",
+      "Repérage, examens et traitement des carences en vitamine B12 et en folate chez l'adulte.",
+      [
+        E("SRC-BC-B12-depistage", "Points clés", ["Routine B 12 screening and testing in asymptomatic patients is not supported by evidence.", "consider supplementation in lieu of testing."], ["KE-003-06a"], B12),
+        E("SRC-BC-B12-neuro", "Points clés et symptômes", ["B 12 deficiency can cause preventable permanent injury and should be considered with new onset neurological conditions and symptoms suggestive of B 12 deficiency", "Glossitis (including pain, swelling, tenderness, and loss of papillae of the tongue)"], ["KE-003-06a", "KE-003-06b"], B12),
+        E("SRC-BC-B12-masque", "Symptômes", "this anemia may be masked so that B 12 deficiency may present with exclusively neurologic features.", ["KE-003-06b"], B12),
+        E("SRC-BC-B12-pernicieuse", "Facteurs de risque et traitement", ["Antibodies to anti-intrinsic factor (i.e., pernicious anemia)", "Patients with pernicious anemia require lifelong therapy, while patients with malabsorption require treatment until underlying condition or diet is corrected."], ["KE-003-06b"], B12),
+        E("SRC-BC-B12-oral", "Traitement", "are expected to have normal absorption via the oral route and can be treated with oral supplements", ["KE-003-06a"], B12),
+      ], verification=VERIF_PAGE7),
+
+  CW7("SRC-CHOISIR-MI-2026", "Internal Medicine: Tests and Treatments to Question", "Société canadienne de médecine interne", "August 2026", 2026, "internal-medicine",
+      "Examens et traitements à remettre en question en médecine interne, adultes.",
+      [
+        E("SRC-CHOISIR-MI-transfusion", "Recommandation 3, transfusion", ["Don’t transfuse red blood cells for arbitrary hemoglobin or hematocrit thresholds in the absence of symptoms, active coronary disease, heart failure or stroke.", "No single laboratory measurement or physiologic parameter can predict the need for blood transfusion."], ["KE-003-01"], L7 + "cw/internal-medicine.txt"),
+      ]),
+  CW7("SRC-CHOISIR-TRANSFUSION-2026", "Transfusion Medicine: Tests and Treatments to Question", "Société canadienne de médecine transfusionnelle", "April 2026", 2026, "transfusion-medicine",
+      "Transfusion de produits sanguins, adultes.",
+      [
+        E("SRC-CHOISIR-TR-alternatives", "Recommandation 1", ["Don’t transfuse blood if other non-transfusion therapies or observation would be just as effective.", "For example, patients with iron deficiency without hemodynamic instability should be given iron therapy."], ["KE-003-01"], L7 + "cw/transfusion-medicine.txt"),
+        E("SRC-CHOISIR-TR-une-unite", "Recommandation 2", ["Don’t transfuse more than one red cell unit at a time when transfusion is required in stable, non-bleeding patients.", "Additional units should only be prescribed after re-assessment of the patient and their hemoglobin value."], ["KE-003-01"], L7 + "cw/transfusion-medicine.txt"),
+      ]),
+  CW7("SRC-CHOISIR-HEMATO-2026", "Hematology: Tests and Treatments to Question", "Société canadienne d'hématologie", "August 2026", 2026, "hematology",
+      "Examens et traitements à remettre en question en hématologie.",
+      [
+        E("SRC-CHOISIR-HEM-transfusion", "Recommandation 4, transfusion", ["Don’t transfuse hospitalized patients based solely on an arbitrary hemoglobin level.", "For hospitalized adults who are hemodynamically stable, a restrictive transfusion strategy is recommended, with transfusions potentially considered when hemoglobin falls below 70 g/L.", "those with ongoing cardiovascular disease (80 g/L)"], ["KE-003-01"], L7 + "cw/hematology.txt"),
+      ]),
+  CW7("SRC-CHOISIR-GASTRO-2025", "Gastroenterology: Tests and Procedures to Question", "Association canadienne de gastroentérologie", "July 2025", 2025, "gastroenterology",
+      "Examens et interventions à remettre en question en gastroentérologie.",
+      [
+        E("SRC-CHOISIR-GAS-RSOS", "Recommandation, recherche de sang occulte", "Do not use guaiac fecal occult blood test as a diagnostic tool to evaluate clinical symptoms, signs or lab abnormalities such as abdominal pain, change in bowel habits, dark stool, rectal bleeding or anemia.", ["KE-003-04"], L7 + "cw/gastroenterology.txt"),
+      ]),
+
+  BCG("SRC-BC-HEPATITES-2021", "Viral Hepatitis Testing", "BC Guidelines, en vigueur le 26 mai 2021, avec les annexes 6 et 7", 2021,
+      {"en": BC_GUIDES + "hepatitis",
+       "annexe_6": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/viralhepatitistesting-appendix6.pdf",
+       "annexe_7": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/viralhepatitistesting-appendix7.pdf"},
+      "Guide provincial retenu parce que les lignes directrices de l'Association canadienne pour l'étude du foie (JAMC, Canadian Liver Journal) ne se lisent pas depuis cette session ; l'annexe 7 en résume les recommandations de suivi. Il propose d'envisager le dépistage de l'hépatite C dans la cohorte née de 1945 à 1965, contrairement au GÉCSSP (2017).",
+      "Analyses de laboratoire pour le diagnostic des hépatites virales aiguës et chroniques chez l'adulte, et suivi des personnes déjà diagnostiquées.",
+      [
+        E("SRC-BC-HEP-doublons", "Points clés", "To avoid duplicate testing, consider the patient's history, age and risk factors (see Table 1).", ["KE-047-01"], HEP),
+        E("SRC-BC-HEP-aigue", "Tableau 2, hépatite aiguë soupçonnée", ["Suspect acute hepatitis (jaundice and elevated ALT)", "Anti-HAV Total and anti-HAV IgM", "HBsAg, anti-HBs and anti-HBc Total", "ALT is typically elevated, no need to routinely test for AST."], ["KE-047-01"], HEP),
+        E("SRC-BC-HEP-facteurs-VHC", "Tableau 1, hépatite C", ["Received a blood transfusion, blood products or organ transplant before 1992 in Canada.", "Percutaneous exposure (e.g., shared needles) is the most efficient means of transmission.", "Sexual transmission is uncommon in heterosexual populations."], ["KE-047-01", "KE-047-07a"], HEP),
+        E("SRC-BC-HEP-VHB-chronique", "Points clés et tableau 2", ["Most chronic viral hepatitis infections are asymptomatic.", "If HBsAg is positive for > 6 months, this confirms chronic HBV infection.", "Patients with chronic HBV infection should be engaged into comprehensive specialist care. Consultation or referral is strongly recommended."], ["KE-047-04a"], HEP),
+        E("SRC-BC-HEP-anti-VHC", "Tableau 1, hépatite C", ["HCV antibodies are not protective and do not confirm active infection.", "An HCV RNA test is required to confirm active infection.", "About 75% of HCV infections become chronic and most infected people do not demonstrate symptoms.", "Over decades, 15-30% can progress to cirrhosis, liver failure, hepatocellular carcinoma, or require liver transplantation."], ["KE-047-05"], HEP),
+        E("SRC-BC-HEP-VIH", "Diagnostic", "HIV infection shares the same transmission pathways as HBV and HCV. Offer HIV testing as appropriate.", ["KE-047-04b"], HEP),
+        E("SRC-BC-HEP-traitement-VHC", "Points clés", ["Curative treatments (> 95 % effective) are available for those who have HCV infection", "Patients known to have HCV infection, but who have not been previously treated and cured, should be recalled and engaged into care for HCV treatment."], ["KE-047-06"], HEP),
+        E("SRC-BC-HEP-risque-continu", "Points clés et suivi", ["Annual HCV testing for susceptible individuals with ongoing risks for HCV infection or reinfection is indicated", "Offer hepatitis A vaccine where appropriate.", "Offer hepatitis B vaccine if HBV serology negative."], ["KE-047-07a", "KE-047-07b"], HEP),
+        E("SRC-BC-HEP-cohorte", "Points clés et controverses", ["One-time HCV testing for the birth cohort 1945-1965 can be considered", "In 2017, the Canadian Task Force on Preventive Health Care recommended against birth cohort testing.", "One-time HCV testing for immigrants from endemic areas is recommended"], ["KE-047-05"], HEP),
+        E("SRC-BC-HEP-anti-VHC-repeter", "Annexe 6, hépatite C", ["Antibodies usually persist for life.", "Do NOT repeat once positive."], ["KE-047-05"], HEP6),
+        E("SRC-BC-HEP-AAD", "Annexe 7, hépatite C chronique", ["Ongoing drug and/or alcohol use are not contraindications to HCV treatment.", "More than 95% of people with chronic HCV infection can now be cured in 8-16 weeks with newer all oral direct-acting antivirals (DAA)."], ["KE-047-06", "KE-047-07a"], HEP7),
+        E("SRC-BC-HEP-CHC", "Annexe 7, hépatite B chronique", ["serum alpha-fetoprotein (AFP) monitoring is not recommended if ultrasound is available", "Every 6 months for the following:", "All individuals of any age with cirrhosis", "Persons of African origin aged 20 years or older (higher risk for HCC even in the absence of cirrhosis)"], ["KE-047-09"], HEP7),
+        E("SRC-BC-HEP-cirrhose-VHC", "Annexe 7, hépatite C", ["Ultrasound (a normal U/S result does not exclude cirrhosis).", "Refer to a specialist if showing evidence of cirrhosis (compensated or decompensated) or HCC."], ["KE-047-09", "KE-047-06"], HEP7),
+      ], verification=VERIF_PAGE7),
+
+  BCG("SRC-BC-FOIE-2011", "Abnormal Liver Chemistry – Evaluation and Interpretation", "BC Guidelines, en vigueur le 1er août 2011", 2011,
+      {"pdf": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/liver.pdf"},
+      "Guide provincial ancien (2011), toujours publié et non remplacé ; retenu seulement pour les principes d'interprétation des enzymes hépatiques, qui n'ont pas changé.",
+      "Évaluation et interprétation des anomalies des enzymes hépatiques chez l'adulte.",
+      [
+        E("SRC-BC-FOIE-categories", "Diagnostic", ["There are two broad categories of liver enzyme abnormalities: hepatocellular and cholestatic.", "Usually the most marked abnormality points to the underlying category of disorder.", "Serum bilirubin is not a useful test for distinguishing between cholestasis and hepatocellular injury"], ["KE-047-02"], FOIE),
+        E("SRC-BC-FOIE-cholestase", "Cholestase", ["If ALP elevation is the predominant abnormality, obtain GGT to confirm hepatobiliary origin.", "then perform abdominal ultrasound to assess the biliary tree.", "If the biliary tree is dilated, then determine the cause of obstruction."], ["KE-047-02", "KE-047-03a", "KE-047-03b"], FOIE),
+        E("SRC-BC-FOIE-hepatocellulaire", "Atteinte hépatocellulaire", ["Predominant ALT elevation points to hepatocellular damage.", "Presentation with an ALT exceeding 1000 U/L usually represents one of the following conditions: acute viral hepatitis, acute choledocholithiasis, acute vascular injury of the liver (ischemia or congestion) or ingestion of hepatotoxin (e.g., acetaminophen, poisonous mushrooms)."], ["KE-047-01", "KE-047-02"], FOIE),
+        E("SRC-BC-FOIE-medicaments", "Médicaments", ["any recently started medication or an increased dosage of medication should be considered the primary cause of newly elevated enzymes until proven otherwise.", "Acetaminophen toxicity is dose-related and is the most common cause of medication-induced liver damage and liver failure."], ["KE-047-01"], FOIE),
+        E("SRC-BC-FOIE-isolee", "Anomalie isolée", ["An isolated minor abnormality (<1.5 times upper limit of normal) in an asymptomatic individual should prompt retesting in 1 to 3 months", "Isolated indirect (unconjugated) hyperbilirubinemia is commonly due to Gilbert's syndrome"], ["KE-047-02"], FOIE),
+      ], verification=VERIF_PDF7),
+
+  {"id": "SRC-GECSSP-HEPC-2017", "titre": "Hepatitis C (2017)", "titre_fr": "Hépatite C (2017)",
+   "organisme": "Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP)",
+   "reference": "Ligne directrice publiée en 2017", "annee": 2017, "rang": 1,
+   "type": "Recommandation canadienne officielle (GÉCSSP, GRADE)",
+   "liens": {"en": "https://canadiantaskforce.ca/guidelines/published-guidelines/hepatitis-c/"},
+   "statut": "actuel", "statut_note": NOTE_GEC.replace("18 décembre", "19 décembre") + " Recommandation antérieure à l'accès élargi aux antiviraux à action directe, ce que la Colombie-Britannique invoque pour proposer le dépistage de la cohorte 1945-1965.",
+   "portee": "Adultes asymptomatiques qui ne sont pas à risque élevé d'hépatite C.", "langue": "anglais",
+   "verification": {"date": D10, "acces": "Page de la ligne directrice sur le site du Groupe d'étude", "methode": "Citations comparées automatiquement au texte téléchargé"},
+   "extraits": [
+     E("SRC-GECSSP-HEPC-recommandation", "Recommandation", ["This recommendation applies to asymptomatic adults who are not at elevated risk for hepatitis C.", "We recommend against screening for HCV in adults who are not at elevated risk."], ["KE-047-05"], L7 + "gecssp/hepc.txt"),
+   ]},
+
+  {"id": "SRC-MSSS-PPE-2025", "titre": "Guide pour la prophylaxie et le suivi après une exposition au VIH, au VHB et au VHC",
+   "organisme": "Ministère de la Santé et des Services sociaux du Québec",
+   "reference": "Février 2025 (publication 24-338-01W), remplace l'édition de 2019", "annee": 2025, "rang": 4,
+   "type": "Guide provincial", "source_regionale": True,
+   "liens": {"pdf": "https://publications.msss.gouv.qc.ca/msss/fichiers/2024/24-338-01W.pdf"},
+   "statut": "actuel", "statut_note": "Guide québécois en vigueur, retenu parce que le Guide canadien d'immunisation (canada.ca) ne se lit pas depuis cette session.",
+   "portee": "Prophylaxie et suivi après une exposition sexuelle ou accidentelle au sang et aux liquides biologiques. Source provinciale de rang 4.",
+   "langue": "français", "verification": VERIF_PDF7,
+   "extraits": [
+     E("SRC-PPE-VHC", "Recommandations pour la prophylaxie postexposition", ["Il n'existe pas de prophylaxie postexposition pour le VHC.", "Dans les cas d'exposition possible ou prouvée au VHC, seul un suivi sérologique est recommandé"], ["KE-047-08"], PPE),
+     E("SRC-PPE-VHB", "Exposition sexuelle et PPE anti-VHB", ["Le vaccin, seul ou avec les immunoglobulines spécifiques contre l'hépatite B (HBIg), doit être administré le plus tôt possible (délai de 14 jours ou moins pour une exposition sexuelle)", "Les HBIg sont recommandées pour", "les personnes non immunes :", "victimes d'agression sexuelle,"], ["KE-047-08"], PPE),
+     E("SRC-PPE-counseling", "Annexe 3, counseling", ["s'abstenir de faire des dons de sang, de sperme, d'organes ou de tissus;", "ne pas partager d'objets servant à l'hygiène personnelle (ex. : rasoir, ciseaux,", "la recommandation de pratiques sécuritaires, en particulier le non-partage du matériel de préparation, d'injection et d'inhalation de drogues ainsi que le non-partage de la drogue elle-même;", "Cependant, en cas d'infection, il existe des traitements efficaces."], ["KE-047-07a", "KE-047-08"], PPE),
+   ]},
+
+  {"id": "SRC-PIQ-HEPATITES-2026", "titre": "Protocole d'immunisation du Québec (PIQ) : HB, vaccin contre l'hépatite B ; HA, vaccin contre l'hépatite A",
+   "organisme": "Ministère de la Santé, de la Prévention et des Aînés du Québec",
+   "reference": "Pages mises à jour le 26 novembre 2026 (HB) et le 30 juin 2026 (HA)", "annee": 2026, "rang": 4,
+   "type": "Protocole provincial", "source_regionale": True,
+   "liens": {"hb": "https://www.msss.gouv.qc.ca/professionnels/vaccination/piq-vaccins/hb-vaccin-contre-l-hepatite-b/",
+             "ha": "https://www.msss.gouv.qc.ca/professionnels/vaccination/piq-vaccins/hepatite-a-ha/"},
+   "statut": "actuel",
+   "statut_note": "Retenu parce que le Guide canadien d'immunisation (canada.ca) ne se lit pas depuis cette session (règle du propriétaire du 18 décembre 2026 : principes communs, PIQ signalé). Les questions portent sur les indications et la conduite après une exposition, pas sur les calendriers ni les doses.",
+   "portee": "Indications du vaccin contre l'hépatite B et conduite après une exposition à l'hépatite A ou B. Source provinciale de rang 4.",
+   "langue": "français", "verification": {"date": D10, "acces": "Pages complètes du PIQ sur le site du ministère", "methode": "Citations comparées automatiquement au texte téléchargé"},
+   "extraits": [
+     E("SRC-PIQHB-indications", "HB, indications en préexposition", ["Personnes présentant une maladie chronique du foie (ex. : porteur de l'hépatite C, cirrhose, hépatopathie alcoolique).", "Personnes qui utilisent des drogues par injection.", "Personnes qui ont plusieurs partenaires sexuels.", "Personnes hémodialysées et personnes sous dialyse péritonéale ainsi que personnes pour lesquelles une dialyse est prévisible (ex. : insuffisance rénale chronique)."], ["KE-047-07b"], PIQHB),
+     E("SRC-PIQHB-postexposition", "HB, postexposition", ["Aucune intervention pour le VHB n'est nécessaire après une exposition significative lorsque la personne :", "N'est pas vaccinée ou est une non-répondeuse connue : administrer les HBIg en plus du vaccin.", "A des antécédents de vaccination contre l'hépatite B : compléter la vaccination au besoin."], ["KE-047-08"], PIQHB),
+     E("SRC-PIQHA-postexposition", "HA, postexposition", ["Administrer 1 dose de vaccin aux personnes âgées de 6 mois et plus considérées comme non protégées qui ont eu une ou des expositions significatives à un cas d'hépatite A pendant la période de contagiosité de ce dernier si le délai est de 14 jours ou moins depuis la dernière exposition.", "On considère comme une exposition significative à un cas d'hépatite A les situations suivantes : vivre sous le même toit, partager des drogues, avoir eu un contact sexuel,", "Certaines personnes qui pourraient répondre moins bien au vaccin recevront à la fois le vaccin et les Ig : personnes immunodéprimées, infectées par le VIH ou atteintes d'une maladie chronique hépatique ou rénale."], ["KE-047-08"], PIQHA),
+   ]},
+
+  CW7("SRC-CHOISIR-HEPATO-2024", "Hepatology: Tests and Treatments to Question", "Association canadienne pour l'étude du foie", "December 2024", 2024, "hepatology",
+      "Examens et traitements à remettre en question en hépatologie.",
+      [
+        E("SRC-CHOISIR-HEP-charge-virale", "Recommandation 5", "Don’t repeat hepatitis C viral load testing in an individual who has established chronic infection, outside of antiviral treatment.", ["KE-047-05", "KE-047-09"], L7 + "cw/hepatology.txt"),
+      ]),
+
+  BCG("SRC-BC-CV-PRIMAIRE-2021", "Cardiovascular Disease – Primary Prevention", "BC Guidelines, en vigueur le 8 décembre 2021", 2021,
+      {"en": BC_GUIDES + "cardiovascular-disease"},
+      "Guide provincial retenu pour les détails pratiques (examen, suivi des statines) ; les seuils nationaux de LDL-C sont ceux de C-CHANGE 2022.",
+      "Prévention primaire des maladies cardiovasculaires chez l'adulte asymptomatique.",
+      [
+        E("SRC-BC-CVP-qui", "Points clés et évaluation du risque", ["Assess CVD risk in all asymptomatic adults ≥40 years of age", "all patients with pre-existing risk-related conditions (e.g., HTN, DM, CKD); and", "all patients with a known family history of premature CVD (defined as men aged <55 years and women aged <65 years in first degree relatives)."], ["KE-048-01"], CVP),
+        E("SRC-BC-CVP-bilan", "Examens", ["Non-fasting lipid testing is recommended.", "measuring Lipoprotein(a) [Lp(a)] level once in a person's lifetime as a part of the initial lipid screening"], ["KE-048-02"], CVP),
+        E("SRC-BC-CVP-examen", "Examen physique et alcool", ["conduct a focused cardiovascular physical examination, including assessing for any physical signs of dyslipidemias (premature corneal arcus, tendon xanthomas, and xanthelasmas).", "Alcohol Consumption : Screen for alcohol abuse."], ["KE-048-03"], CVP),
+        E("SRC-BC-CVP-causes", "Suivi des statines", "consider any other causes of elevated lipids (e.g., hypothyroidism, non-adherence).", ["KE-048-03", "KE-048-06"], CVP),
+        E("SRC-BC-CVP-habitudes", "Points clés et habitudes de vie", ["Health behaviour change (e.g., smoking cessation, healthy diet) is recommended as the first-line intervention for all risk groups in CVD primary prevention.", "Assess success of healthy behaviour intervention change at first follow-up.", "For those with elevated lipids from their initial risk assessment, they may be followed up with a lipid profile in 3 – 6 months."], ["KE-048-04"], CVP),
+        E("SRC-BC-CVP-omega3", "Points clés", "Recommendation against the use of over-the-counter omega-3 PUFA to reduce CVD risk.", ["KE-048-04"], CVP),
+        E("SRC-BC-CVP-decision", "Points clés", ["Initiate statin therapy only after objectively evaluating the person's individual risks, benefits and preferences, and by having an individualized discussion with the patient.", "each 1 mmol/L decrease in LDL-C results in a 20-22% relative risk reduction of major vascular events"], ["KE-048-05"], CVP),
+        E("SRC-BC-CVP-seuils", "Tableau 2, valeurs considérées élevées selon le risque (LDL-C, non-HDL-C, ApoB)", ["High ≥ 2.0 ≥ 2.6 ≥ 0.8", "Intermediate ≥ 3.5 ≥ 4.2 ≥ 1.05", "Low ≥ 5.0 ≥ 5.8 ≥ 1.45", "For those patients with DM, CKD, or Familial Hyperdyslipidemia, statin therapy is indicated along with healthy behaviour interventions."], ["KE-048-05"], CVP),
+        E("SRC-BC-CVP-effets", "Avant de commencer une statine", ["effects may include muscle pain/myopathy/weakness, rhabdomyolysis, cataracts, elevated blood glucose and diabetes, acute renal failure, and liver injury", "it is estimated that 75% of primary prevention patients aged >65 years old started on statins stop their therapy within 2 years."], ["KE-048-06"], CVP),
+        E("SRC-BC-CVP-suivi", "Suivi des statines", ["Within 3 - 6 months of the initiation of statin therapy, follow-up with the patient.", "If muscle pain or weakness is reported in patients, measure CK. In asymptomatic patients, CK is not necessary.", "Measure liver transaminase enzyme (alanine aminotransferase (ALT)) only once within the first 3 months of starting statin.", "After the initial follow-up, routine monitoring of CK and ALT is not indicated for asymptomatic patients."], ["KE-048-06"], CVP),
+      ], verification=VERIF_PAGE7),
+
+  BCG("SRC-BC-IRC-2025", "Chronic Kidney Disease – Diagnosis and Management", "BC Guidelines, en vigueur le 23 juillet 2025, avec l'annexe B", 2025,
+      {"en": BC_GUIDES + "chronic-kidney-disease-diagnosis-maintain",
+       "pdf": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/bcguidelines_ckd_full_guideline.pdf",
+       "annexe_b": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/bcguidelines_ckd-appendixb.pdf"},
+      "Guide provincial récent retenu faute de ligne directrice canadienne nationale lisible sur la maladie rénale chronique en première ligne.",
+      "Investigation, évaluation et prise en charge de l'adulte atteint ou à risque de maladie rénale chronique.",
+      [
+        E("SRC-BC-IRC-diagnostic", "Diagnostic et dépistage", ["CKD is diagnosed when eGFR and/or urine ACR are abnormal and present for at least 3 months. Therefore, it cannot be diagnosed with one isolated abnormal measurement.", "Screen high-risk patients (e.g., diabetes, hypertension, cardiovascular disease, family history, and those with a history of acute kidney injury)"], ["KE-060-08"], IRCH),
+        E("SRC-BC-IRC-education", "Contexte et prise en charge non pharmacologique", ["This underscores the need for enhanced education about CKD identification and awareness.", "This may include addressing diet, smoking and physical activity, and understanding of medications."], ["KE-060-01"], IRC),
+        E("SRC-BC-IRC-jours-maladie", "Points clés et prévention de l'insuffisance rénale aiguë", ["Hold ACE-I, ARB, SGLT2i, and diuretics if patient has acute illness with dehydration, with a plan to restart.", "The above medications can be restarted safely if there is no evidence of AKI."], ["KE-060-04", "KE-060-06", "KE-060-07c", "KE-060-07d"], IRC),
+        E("SRC-BC-IRC-contraste", "Prévention de l'insuffisance rénale aiguë", ["If contrast dye (especially arterial) is required, the risk can be mitigated with pre-hydration.", "The risk of contrast-induced AKI is higher in people with volume depletion.", "Creatinine should be measured pre and post procedure within 3 days."], ["KE-060-02"], IRC),
+        E("SRC-BC-IRC-metformine", "Diabète", "In those with unstable eGFR or acute changes in clinical condition, metformin should be held, dose-reduced or avoided", ["KE-060-03b", "KE-060-07c"], IRC),
+        E("SRC-BC-IRC-medicaments", "Médicaments", ["Drug interactions are common in CKD and most are avoidable.", "In CKD, some medications need to be used with caution or dose-adjusted for the level of eGFR.", "Medication review is critical both during and after an episode of AKI."], ["KE-060-03a", "KE-060-03b", "KE-060-07c"], IRCL),
+        E("SRC-BC-IRC-surveillance", "Mesures de la fonction rénale", ["Check BP, serum creatinine, and serum potassium within 2-4 weeks after initiation or dose increase of medications known to impact renal function (e.g., ACE, ARB and MRAs).", "All patients with CKD: Initiate an ACE inhibitor (ACE-I) or angiotensin receptor blocker (ARB)."], ["KE-060-03c"], IRCL),
+        E("SRC-BC-IRC-evolution", "Cause et suivi", ["Decline in eGFR > 10-15% per year despite correction of reversible precipitants (e.g., volume contraction, febrile illness, medications)", "CGA classification also outlines the recommended frequency of eGFR and urine ACR monitoring."], ["KE-060-08", "KE-060-07a"], IRCH),
+        E("SRC-BC-IRC-echographie", "Imagerie rénale", ["Ultrasound should be performed or repeated in the following cases:", "Obstructive urinary symptoms or those with suspicion of benign prostatic hypertrophy"], ["KE-060-07a"], IRCH),
+        E("SRC-BC-IRC-orientation", "Orientation urgente et prioritaire", ["Priority referral indicated (patient to be seen in a timely fashion):", "eGFR < 30 mL/min per 1.73 m2", "Progressive CKD, with eGFR decline > 5 mL/min per 1.73 m2 /year", "AKI in absence of readily reversible cause (e.g., volume depletion, NSAIDs)"], ["KE-060-09", "KE-060-07a"], IRC),
+        E("SRC-BC-IRC-complications", "Figure 5, autres motifs de consultation", ["Persistent abnormalities of serum potassium", "Management of CKD complications"], ["KE-060-09"], IRC),
+        E("SRC-BC-IRC-agees", "Personnes âgées et fragiles", "Creatinine-based eGFR may overestimate kidney function due to lower muscle mass, increasing the risk of drug overdosing", ["KE-060-03a", "KE-060-03b"], IRCH),
+        E("SRC-BC-IRC-planification", "Planification préalable des soins", ["Encourage patients with CKD to consider advance care planning and their goals for future care, including for the end of life.", "choosing not to start dialysis (conservative care pathway)"], ["KE-060-10"], IRCH),
+        E("SRC-BC-IRC-statine", "Points clés", "Prescribe statins for CKD patients ≥ 50 yrs and for those 18-49 yrs with cardiovascular risk factors.", ["KE-048-01", "KE-048-05"], IRCH),
+        E("SRC-BC-IRC-AINS", "Annexe B, AINS", ["Decreases renal perfusion, interstitial nephritis,", "Use with caution in CKD. Consider alternatives (e.g., acetaminophen)."], ["KE-060-03b", "KE-060-05"], IRCB),
+        E("SRC-BC-IRC-IECA-B", "Annexe B, IECA et ARA", ["Protective in proteinuric CKD, diabetes, and heart failure but can cause decreased renal perfusion", "Hold temporarily 24-48 hrs before and 48 hours after radiocontrast exposure in people with AKI or eGFR < 30 ml/min.", "A plan for recommencement is essential."], ["KE-060-02", "KE-060-07c", "KE-060-07d"], IRCB),
+        E("SRC-BC-IRC-metformine-B", "Annexe B, metformine", ["Increased risk of metformin associated lactic", "Avoid if eGFR < 30 mL/min.", "Hold temporarily 24-48 hours before and 48 hours after radiocontrast exposure in people with AKI or eGFR < 30 ml/min."], ["KE-060-02", "KE-060-03b", "KE-060-07c"], IRCB),
+        E("SRC-BC-IRC-autres-B", "Annexe B, autres médicaments", ["Pregabalin and gabapentin", "Reduce dose and monitor for adverse effects.", "Primary care practitioners should consult a pharmacist or specialist for more information about specific medication questions."], ["KE-060-03a", "KE-060-03b"], IRCB),
+      ], verification=VERIF_PDF7),
+
+  CW7("SRC-CHOISIR-NEPHRO-2025", "Nephrology: Tests and Treatments to Question", "Société canadienne de néphrologie", "November 2025", 2025, "nephrology",
+      "Examens et traitements à remettre en question en néphrologie.",
+      [
+        E("SRC-CHOISIR-NEP-AINS", "Recommandation 2", ["Don’t prescribe nonsteroidal anti-inflammatory drugs (NSAIDS) in individuals with hypertension or heart failure or CKD of all causes, including diabetes.", "make antihypertensive drugs less effective, cause fluid retention and worsen kidney function in these"], ["KE-060-05"], L7 + "cw/nephrology.txt"),
+        E("SRC-CHOISIR-NEP-IECA-ARA", "Recommandation 3", ["Don’t prescribe angiotensin converting enzyme (ACE) inhibitors in combination with angiotensin II receptor blockers (ARBs) for the treatment of hypertension, diabetic nephropathy and heart failure.", "When used in combination ACE inhibitors and ARBs are associated with an increased risk of symptomatic hypotension, acute renal failure and hyperkalemia and may increase mortality."], ["KE-060-03a"], L7 + "cw/nephrology.txt"),
+        E("SRC-CHOISIR-NEP-ASE", "Recommandation 1", ["Don’t initiate erythropoiesis-stimulating agents (ESAs) in chronic kidney disease (CKD) patients with hemoglobin levels greater than or equal to 100 g/L without symptoms of anemia.", "sets relatively conservative targets (90–110 g/L)"], ["KE-060-09"], L7 + "cw/nephrology.txt"),
+        E("SRC-CHOISIR-NEP-dialyse", "Recommandation 4", ["Don’t initiate chronic dialysis without ensuring a shared decision-making process between patients, their families, and their nephrology health care team.", "This process includes eliciting individual patient goals and preferences and"], ["KE-060-10"], L7 + "cw/nephrology.txt"),
+      ]),
+
+  BCG("SRC-BC-THYROIDE-2018", "Thyroid Function Testing in the Diagnosis and Monitoring of Thyroid Function Disorder", "BC Guidelines, en vigueur le 24 octobre 2018", 2018,
+      {"en": BC_GUIDES + "thyroid-testing"},
+      "Guide provincial retenu faute de ligne directrice canadienne nationale lisible sur les examens de la fonction thyroïdienne en première ligne.",
+      "Indications et suivi des examens de la fonction thyroïdienne chez l'adulte, y compris la grossesse et le post-partum.",
+      [
+        E("SRC-BC-THY-indications", "Points clés", ["Routine thyroid function testing is not recommended in asymptomatic patients (outside of the BC Newborn Screening Program).", "Testing may be indicated when non-specific symptoms or signs are present in patients at risk for thyroid disease"], ["KE-095-01"], THY),
+        E("SRC-BC-THY-facteurs", "Facteurs de risque", ["men: age ≥ 60 years", "women: age ≥ 50 years", "personal history or strong family history of thyroid disease", "diagnosis of other autoimmune diseases", "drug therapies such as lithium and amiodarone"], ["KE-095-01"], THY),
+        E("SRC-BC-THY-TSH", "Points clés", ["A TSH value within the laboratory reference interval excludes the majority of cases of primary thyroid dysfunction", "If initial TSH testing is normal, repeat testing is unnecessary unless there is a change in clinical condition", "Measurement of fT3 is rarely indicated in suspected thyroid disease"], ["KE-095-01", "KE-095-02"], THY),
+        E("SRC-BC-THY-hospitalises", "Points clés", "Screening for undiagnosed hyperthyroidism or hypothyroidism should not be performed in hospitalized patients or during acute illness unless hyperthyroidism or hypothyroidism is the suspected cause of the clinical presentation or represents a significant co-morbidity", ["KE-095-01"], THY),
+        E("SRC-BC-THY-suivi", "Suivi de l'hypothyroïdie", ["frequent repeat testing is not indicated.", "TSH may be repeated after at least 6 weeks following a change in thyroid hormone replacement dose or in a patient's clinical status", "Care should be taken not to overtreat with levothyroxine, as it can result in atrial fibrillation (more commonly in the elderly) and bone loss in postmenopausal women", "Once TSH has normalized with treatment, it should be checked annually unless a new indication arises."], ["KE-095-02"], THY),
+        E("SRC-BC-THY-lithium", "Suivi de l'hypothyroïdie", ["Patients taking lithium and amiodarone are at increased risk for hypothyroidism", "monitoring of TSH is recommended every 6 months."], ["KE-095-01", "KE-095-02"], THY),
+        E("SRC-BC-THY-hyper-suivi", "Suivi de l'hyperthyroïdie", "allow at least one month or longer before repeating fT4 and TSH levels since pituitary secretion of TSH may be suppressed for protracted periods following hyperthyroidism", ["KE-095-02"], THY),
+        E("SRC-BC-THY-subclinique", "Hypothyroïdie infraclinique", ["Treatment for subclinical hypothyroidism is recommended when TSH rises above 10 mU/L", "Monitoring of TSH in untreated patients with subclinical hypothyroidism is indicated at 6–12 month intervals, or sooner if the clinical situation changes"], ["KE-095-02"], THY),
+        E("SRC-BC-THY-FA", "Hyperthyroïdie infraclinique", "Patients with atrial fibrillation or osteoporosis should be screened for hyperthyroidism.", ["KE-095-01"], THY),
+        E("SRC-BC-THY-postpartum", "Thyroïdite post-partum", ["Postpartum thyroiditis is often mild and transient. There is insufficient evidence to recommend screening all women for postpartum thyroiditis.", "Women previously known to be TPO antibody positive should have a TSH performed at 3 and 6 months postpartum or as clinically indicated", "An annual TSH is recommended in patients with a history of postpartum thyroiditis"], ["KE-095-01", "KE-095-02"], THY),
+        E("SRC-BC-THY-hypophyse", "Maladie hypothalamique ou hypophysaire", "When pituitary or hypothalamic disease is suspected, fT4 measurement is required to make the diagnosis or assess adequacy of thyroid replacement therapy", ["KE-095-02"], THY),
+        E("SRC-BC-THY-anti-TPO", "Examens", "Anti-TPO measurement is not routinely indicated in patients with hypothyroidism as it does not generally change clinical management.", ["KE-095-01"], THY),
+      ], verification=VERIF_PAGE7),
+
+  CW7("SRC-CHOISIR-ENDO-2026", "Endocrinology and Metabolism: Tests and Treatments to Question", "Société canadienne d'endocrinologie et de métabolisme", "April 2026", 2026, "endocrinology-and-metabolism",
+      "Examens et traitements à remettre en question en endocrinologie.",
+      [
+        E("SRC-CHOISIR-END-echographie", "Recommandation 2", ["Don’t routinely order a thyroid ultrasound in patients with abnormal thyroid function tests unless there is a palpable abnormality of the thyroid gland.", "Thyroid ultrasound is used to identify and characterize thyroid nodules, and is not part of the routine evaluation of abnormal thyroid function tests"], ["KE-095-01", "KE-095-03"], L7 + "cw/endocrinology-and-metabolism.txt"),
+        E("SRC-CHOISIR-END-T4-T3", "Recommandation 3", "Don’t use Free T4 or T3 to screen for hypothyroidism or to monitor and adjust levothyroxine (T4) dose in patients with known primary hypothyroidism, unless the patient has suspected or known pituitary or hypothalamic disease.", ["KE-095-01", "KE-095-02"], L7 + "cw/endocrinology-and-metabolism.txt"),
+        E("SRC-CHOISIR-END-anti-TPO", "Recommandation 5", "Don’t routinely test for Anti-Thyroid Peroxidase Antibodies (anti – TPO).", ["KE-095-01"], L7 + "cw/endocrinology-and-metabolism.txt"),
+      ]),
+]
+
+ajouter_extraits("SRC-BC-FER-2019",
+  E("SRC-BC-FER-facteurs", "Tableau 1, causes et facteurs de risque", ["Vegetarian or vegan diet", "Alcohol use disorder", "Regular blood donation", "Hematuria (gross or microscopic)", "Intravascular hemolysis", "Peptic ulcer disease"], ["KE-003-05", "KE-003-08"], FER),
+  E("SRC-BC-FER-seuils", "Examens initiaux", ["or >70-100 in a patient with chronic inflammatory disease", "or >50 in the elderly", "ferritin values may be falsely elevated in chronic disease as ferritin is an acute phase reactant."], ["KE-003-03", "KE-003-08"], FER),
+  E("SRC-BC-FER-tolerance", "Traitement par le fer oral", ["Oral iron intolerance is very common:", "start at a lower dose and increase gradually after 4 to 5 days", "take supplements with meals", "try a different iron preparation"], ["KE-003-03"], FER),
+  E("SRC-BC-FER-agees-approche", "Personnes âgées", ["Anemia in the elderly is a common clinical finding, often multifactorial,", "An individualised approach is recommended, recognizing the risks of invasive investigations and surgeries to elderly patients with increasing frailty and multimorbidity.", "low dose iron therapy (15 mg elemental iron per day, or 30 mg every other day) is an effective treatment in octogenarians"], ["KE-003-05", "KE-003-08", "KE-003-04"], FER),
+  E("SRC-BC-FER-controle", "Suivi", ["Reassess patients with moderate to severe anemia by testing CBC as early as 2–4 weeks.", "It may take up to 6 months to replenish iron stores."], ["KE-003-03", "KE-003-04"], FER),
+)
+ajouter_extraits("SRC-BC-B12-2023",
+  E("SRC-BC-B12-symptomes", "Symptômes de carence", ["motor and/or sensory neuropathy", "symmetric paresthesias, numbness, gait disorder", "Manifestations of vitamin B 12 deficiency may be mild, such as fatigue and heart palpitations, but may progress to neurological manifestations, including peripheral neuropathy and dementia-like symptoms."], ["KE-003-06b"], B12),
+  E("SRC-BC-B12-FSC", "Symptômes de carence", "Therefore, in patients with neurologic symptoms do not rely on the complete blood cell count (CBC) to help rule in or out B 12 deficiency.", ["KE-003-06a", "KE-003-06b"], B12),
+  E("SRC-BC-B12-facteurs", "Tableau 1, facteurs de risque", ["Proton pump inhibitors", "Metformin", "Vegan or strict vegetarian diets"], ["KE-003-06a"], B12),
+  E("SRC-BC-B12-traitement", "Traitement", ["Early treatment of B 12 deficiency is particularly important because neurologic symptoms may be irreversible.", "Oral administration is extremely effective and less invasive compared to other routes."], ["KE-003-06a", "KE-003-06b"], B12),
+  E("SRC-BC-B12-agees", "Examens", "Elderly patients may have normal B 12 levels with clinically significant B 12 deficiency.", ["KE-003-06a"], B12),
+)
+ajouter_extraits("SRC-PIQ-HEPATITES-2026",
+  E("SRC-PIQHB-immunite", "HB, postexposition", ["A acquis une immunité naturelle à la suite d'une infection antérieure par le VHB.", "A déjà eu un résultat d' anti-HBs égal ou supérieur à 10 UI/L alors qu'elle était âgée de 1 an ou plus"], ["KE-047-08"], PIQHB),
+  E("SRC-PIQHB-contacts", "HB, indications en préexposition et en postexposition", ["Personnes qui ont des contacts sexuels ou qui vivent avec un porteur du VHB ou avec un cas d'hépatite B aiguë", "Partenaires sexuels de personnes atteintes d'hépatite B chronique. Pour ces personnes, on administrera le vaccin seul"], ["KE-047-07b", "KE-047-04a"], PIQHB),
+)
+ajouter_extraits("SRC-MSSS-PPE-2025",
+  E("SRC-PPE-risque", "Évaluation du risque de transmission", ["Généralement, les expositions dans la communauté qui présentent le plus grand risque au regard de la transmission du VIH, de l'hépatite B et de l'hépatite C, sont les relations sexuelles non protégées ou le partage de matériel d'injection chez les personnes utilisatrices de drogues injectables.", "En ce qui concerne l'exposition professionnelle, ce sont les piqûres d'aiguilles qui présentent le plus grand risque."], ["KE-047-01", "KE-047-07a"], PPE),
+)
+ajouter_objectifs("SRC-CCH-FA-evaluation", ["KE-095-01"])
+
+for ex, objs in [
+    ("SRC-ROURKE-anemie", ["KE-003-07"]),
+    ("SRC-CCH-evaluation-risque", ["KE-048-01", "KE-048-02"]),
+    ("SRC-CCH-statine-primaire", ["KE-048-05"]),
+    ("SRC-CCH-seuils-LDL", ["KE-048-05"]),
+    ("SRC-CCH-risque-global", ["KE-048-04"]),
+    ("SRC-SQCN-risque", ["KE-060-04"]),
+    ("SRC-CHOISIR-MF-thyroide", ["KE-095-01"]),
+    ("SRC-CHOISIR-MF-bilans", ["KE-048-01"]),
+]:
+    ajouter_objectifs(ex, objs)
+
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
