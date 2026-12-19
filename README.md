@@ -104,15 +104,18 @@ Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil
 
 ## Duel des capitales (page cachée)
 
-`/capitales/duel/` : deux appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
+`/capitales/duel/` : deux ou trois appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et
 capitales, en choix multiples ; ou l'épingle sur la carte), sur 10, 20 ou 30 questions, avec tous les pays ou sans les 50 plus difficiles (les
 50 moins peuplés hors d'Europe ; les leurres peuvent encore en venir). Un appareil crée la partie et reçoit un code de 4 lettres
-(lien `/capitales/duel/#CODE`) ; l'autre le rejoint. Chaque question s'affiche au même moment sur les deux, un seul
+(lien `/capitales/duel/#CODE`) ; un ou deux autres le rejoignent (un joueur arrivé pendant une partie joue la suivante).
+Chaque question s'affiche au même moment sur tous les appareils, un seul
 essai par joueur, et chacun marque selon sa vitesse : 5 secondes par question, et une bonne réponse vaut 10 points,
 plus 1 point par demi-seconde restante au compteur, soit de 20 à 11 points (une mauvaise, 0). Le temps est mesuré sur chaque
 appareil depuis l'affichage (un réseau lent ne désavantage pas). Sur la carte (la vue d'Épingle sur la carte,
 `capitales/carte-vue.js`) : 10 secondes pour planter l'épingle, qui vaut (10 + 1 par seconde restante) × e^(−d / 1 492,7 km),
-la moitié à 1 000 km environ ; chaque épingle porte le portrait du joueur. Détails dans l'en-tête de `capitales/duel/duel.js`.
+la moitié à 1 000 km environ ; chaque épingle porte le portrait du joueur. À trois : un mini-podium après chaque
+question, un podium à la fin ; au classement, seule la 1re place est une victoire (ex æquo en tête : une nulle), les autres
+comptent une défaite, et chacun garde ses points. Détails dans l'en-tête de `capitales/duel/duel.js`.
 Identité : un joueur connecté joue sous son pseudo et son portrait (à changer dans Mon compte) ; sans compte, un nom
 amusant et un portrait tirés au hasard, gardés sur l'appareil (« Un autre nom » en tire d'autres). À la fin d'un premier
 duel, ce nom entre au classement des duels : un compte anonyme de Firebase (connexion « Anonyme » à activer dans la
@@ -150,8 +153,8 @@ scores, un pseudo n'appartient qu'à un joueur, un score ne fait que monter et r
 réponse par seconde au contre-la-montre, 195 de suite en série, +1 victoire et +600 points par duel, au plus un duel
 toutes les 20 s). Un admin retire un joueur depuis le classement (bouton « Retirer du classement ») ; il ne peut plus
 y revenir. Fin d'un duel : le résultat (victoire, défaite ou nulle) et les points partent séparément (les points par
-tranches de 300) ; ce que la base refuse attend sur l'appareil et repart ensuite. La revanche part quand les deux joueurs
-l'ont demandée. Bilan public des duels (`duelistes/{uid}` : défaites, nulles, séries, meilleure partie) : une partie
+tranches de 300) ; ce que la base refuse attend sur l'appareil et repart ensuite. La revanche part quand tous les joueurs
+encore en ligne l'ont demandée. Bilan public des duels (`duelistes/{uid}` : défaites, nulles, séries, meilleure partie) : une partie
 par écriture, et ses victoires doivent égaler celles du classement ; la première fois, les victoires d'avant comptent
 comme une série sans défaite. Toucher un joueur au classement ouvre son profil ; Mon compte montre « Mes duels ».
 Tant que les règles publiées n'ont pas `duelistes`, seules les victoires et les points partent (défaites et nulles

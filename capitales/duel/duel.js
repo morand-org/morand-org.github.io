@@ -1,14 +1,17 @@
-/* Morand : duel des capitales et des drapeaux, sur deux appareils (page cachée).
-   Un appareil crée la partie (l'hôte, « a ») et reçoit un code de 4 lettres ; l'autre (« b ») l'entre, ou ouvre le lien
-   /capitales/duel/#CODE. L'hôte choisit le quiz (capitales, drapeaux, drapeaux et capitales, ou l'épingle sur la carte) et 10, 20
+/* Morand : duel des capitales et des drapeaux, à deux ou à trois, chacun sur son appareil (page cachée).
+   Un appareil crée la partie (l'hôte, « a ») et reçoit un code de 4 lettres ; les autres (« b », puis « c ») l'entrent, ou
+   ouvrent le lien /capitales/duel/#CODE. L'hôte choisit le quiz (capitales, drapeaux, drapeaux et capitales, ou l'épingle sur la carte) et 10, 20
    ou 30 questions, tire
    les questions et leurs 4 choix (mêmes pièges qu'au quiz seul, capitales.js : grandes villes du pays, capitales voisines,
    drapeaux semblables, jamais un drapeau jumeau), puis arbitre chaque question.
    Base : Firebase Realtime Database (adresse dans config.js ; règles dans regles.json), sous duels/CODE :
-     cree, etat (salon | jeu), reglages {sujet, n, facile}, joueurs {a, b} : {id, nom, la (false : a quitté), vu (dernier signe)},
-     partie {id, sujet, n, facile, limite, t0 : départ de la 1re question, q : [{p : pays, o : 4 choix, b : rang du bon}]}
-     (sur la carte, q : [{p}] : on plante l'épingle sur sa capitale), clics {« id-i » : {a, b : {c : rang du choix, ou [lat, lon]
-     de l'épingle, ms}}}, res {« id-i » : {a, b : points, t : départ de la question suivante, ou du bilan}}.
+     cree, etat (salon | jeu), reglages {sujet, n, facile}, joueurs {a, b, c} : {id, nom, la (false : a quitté), vu (dernier signe)},
+     partie {id, sujet, n, facile, limite, j : joueurs de la partie (["a", "b"] ou ["a", "b", "c"] : ceux en ligne au départ ; sans j,
+     a et b), t0 : départ de la 1re question, q : [{p : pays, o : 4 choix, b : rang du bon}]} (sur la carte, q : [{p}] : on plante
+     l'épingle sur sa capitale), clics {« id-i » : {a, b, c : {c : rang du choix, ou [lat, lon] de l'épingle, ms}}},
+     res {« id-i » : {a, b, c : points, t : départ de la question suivante, ou du bilan}}.
+   À trois : un mini-podium après chaque question, un podium à la fin ; au classement, la 1re place seule est une victoire,
+   les autres une défaite (ex æquo en tête : une nulle).
    La question en cours est la première sans résultat : les résultats ne font que s'ajouter, et chaque écriture peut être
    rejouée sans dommage. Un réseau mobile peut en effet livrer une écriture en retard, ou deux fois ; avec une « manche en
    cours » écrite à part, une vieille écriture arrivée après la suivante faisait reculer la partie, qui restait figée.
@@ -16,15 +19,15 @@
    joueur et par question ; ms : temps de réaction mesuré sur l'appareil même, depuis l'affichage de la question (un réseau lent
    ne désavantage pas). Chaque question dure 5 s (LIMITE, gardée dans la partie : une partie lancée par une page d'avant le
    13 décembre 2026 en dure 10). Une bonne réponse vaut 10 points, plus 1 point par demi-seconde restante au compteur (10 en
-   moins d'une demi-seconde, 1 dans la dernière) : de 20 à 11 points ; une mauvaise réponse, 0. L'hôte tranche quand les deux
+   moins d'une demi-seconde, 1 dans la dernière) : de 20 à 11 points ; une mauvaise réponse, 0. L'hôte tranche quand tous
    ont répondu, ou au bout de la limite + MARGE (le temps qu'un clic de dernière seconde arrive). La question suivante vient
    PAUSE ms plus tard.
    Sur la carte (sujet « carte ») : 10 s par question (LIMITE_CARTE) ; un toucher plante l'épingle (un seul essai). Elle vaut
    (10 + 1 par seconde restante) × e^(−d / 1 492,7 km), d : sa distance à la capitale (le barème d'Épingle sur la carte : la
    moitié des points à 1 035 km) ; 20 points au plus. Les deux épingles et la capitale se montrent VUE_CARTE ms avant l'écran de
    la manche ; la question suivante vient PAUSE_CARTE ms après le résultat.
-   Si l'hôte tarde (onglet en veille, téléphone verrouillé, réseau coupé), l'invité tranche à sa place RELAIS ms plus tard :
-   même calcul, à partir des mêmes clics. */
+   Si l'hôte tarde (onglet en veille, téléphone verrouillé, réseau coupé), « b » tranche à sa place RELAIS ms plus tard (« c »,
+   2 × RELAIS) : même calcul, à partir des mêmes clics. */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -47,7 +50,7 @@
     drapcap: { nom: "Drapeaux et capitales", consigne: "Quelle capitale pour ce drapeau ?" },
     carte: { nom: "Épingle sur la carte", consigne: "Où se trouve cette capitale ?" }
   };
-  const autre = r => r === "a" ? "b" : "a";
+  const ROLES = ["a", "b", "c"];   // l'hôte, puis jusqu'à deux adversaires
   const secondes = ms => (ms / 1000).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " s";
   const drap = p => p && p.drapeau ? `<img class="cp-mini-drapeau" src="${esc(p.drapeau)}" alt="" width="24" height="18">` : "";
 
@@ -230,7 +233,7 @@
   // connus seulement (MC.avatarValide), sinon un rond clair.
   function poserEpingle(r, ll) {
     if (!vue || !vue.calque) return;
-    const qui = r === role ? "moi" : "lui", [x, y] = vue.versXY(ll[0], ll[1]), a = ((salle && salle.joueurs) || {})[r] || {};
+    const qui = camp(r), [x, y] = vue.versXY(ll[0], ll[1]), a = ((salle && salle.joueurs) || {})[r] || {};
     const vieille = vue.calque.querySelector(".dl-epingle-" + qui);
     if (vieille) { if (Number(vieille.dataset.px) === x && Number(vieille.dataset.py) === y) return; vieille.remove(); }
     const g = svgEl("g", { class: "dl-epingle dl-epingle-" + qui, "data-echelle": 1, "data-px": x, "data-py": y }), corps = svgEl("g", { class: "dl-epingle-anim" });
@@ -253,10 +256,10 @@
     const [cx, cy] = vue.versXY(cap.la, cap.lo), pts = [[cx, cy]], calque = vue.calque;
     const t = $(`#dl-svg .cp-terre[data-pays="${CSS.escape(q.p)}"]`); if (t) t.classList.add("cp-revele");
     const traits = [];
-    for (const r of [autre(role), role]) {
+    for (const r of autres().concat(role)) {
       const c = clics[r]; if (!c || !llValide(c.c)) continue;
       const [x, y] = vue.versXY(c.c[0], c.c[1]); pts.push([x, y]);
-      const t = svgEl("line", { class: "cp-trait dl-trait-" + (r === role ? "moi" : "lui"), x1: x, y1: y, x2: cx, y2: cy, "data-trait": 2 });
+      const t = svgEl("line", { class: "cp-trait dl-trait-" + camp(r), x1: x, y1: y, x2: cx, y2: cy, "data-trait": 2 });
       calque.insertBefore(t, calque.firstChild); traits.push(t);
       poserEpingle(r, c.c);
     }
@@ -367,8 +370,8 @@
   /* ---------- État ---------- */
   let code = null, role = null, salle = null, flux = null, tour = null, rendreId = null, vueFin = "", arbMin = null, battementId = null, premiers = 0;
   // Version de la page (dans la présence de chaque joueur) : 2 = la revanche part quand les deux l'ont demandée ; 3 = le quiz
-  // sur la carte (une page d'avant ne sait pas le jouer : l'hôte attend que l'adversaire recharge la sienne).
-  const VERSION = 3;
+  // sur la carte ; 4 = à trois (une page d'avant ne sait pas les jouer : l'hôte attend qu'elle se recharge).
+  const VERSION = 4;
   let revancheLancee = null;   // la revanche de cette partie, déjà lancée par l'hôte (une seule fois)
   let connecte = false, ouvertUneFois = false, recu = false;
 
@@ -477,9 +480,14 @@
       const v = await requete("GET", "duels/" + c), j = v && v.joueurs;
       if (!j || !j.a) erreur("Aucune partie avec ce code.");
       else if (j.a.id === MOI) await entrer(c, "a");
-      // L'autre place est prise si son joueur s'est montré depuis moins de HORS_LIGNE (comparé au dernier signe de l'hôte : même horloge).
-      else if (j.b && j.b.id !== MOI && j.b.la !== false && Math.abs((j.a.vu || 0) - (j.b.vu || 0)) < HORS_LIGNE) erreur("Cette partie a déjà deux joueurs.");
-      else { await horodater("PUT", `duels/${c}/joueurs/b`, { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV, v: VERSION }, "vu"); await entrer(c, "b"); }
+      else {
+        // Votre place si vous y étiez déjà, sinon une place jamais prise (b, puis c), sinon celle d'un joueur parti. Une place est
+        // prise si son joueur s'est montré depuis moins de HORS_LIGNE (comparé au dernier signe de l'hôte : même horloge).
+        const prise = r => j[r] && j[r].la !== false && Math.abs((j.a.vu || 0) - (j[r].vu || 0)) < HORS_LIGNE;
+        const r = ["b", "c"].find(x => j[x] && j[x].id === MOI) || ["b", "c"].find(x => !j[x]) || ["b", "c"].find(x => !prise(x));
+        if (!r) erreur("Cette partie a déjà trois joueurs.");
+        else { await horodater("PUT", `duels/${c}/joueurs/${r}`, { id: MOI, nom: monNom, av: portrait(), la: true, vu: SV, v: VERSION }, "vu"); await entrer(c, r); }
+      }
     } catch (e) { erreur("Impossible de rejoindre la partie. Vérifiez la connexion et réessayez."); }
     occupe(false);
   });
@@ -551,7 +559,7 @@
   });
   $("#dl-quitter-fin").addEventListener("click", quitter);
   $("#dl-arreter").addEventListener("click", () => {
-    if (role === "a") { if (confirm("Arrêter la partie ? Les deux joueurs reviennent au salon.")) modifierSalle({ etat: "salon" }); }
+    if (role === "a") { if (confirm("Arrêter la partie ? Tous les joueurs reviennent au salon.")) modifierSalle({ etat: "salon" }); }
     else if (confirm("Quitter la partie ?")) quitter();
   });
 
@@ -576,9 +584,10 @@
   }
 
   function majReseau() {
-    const el = $("#dl-reseau"), lui = salle && salle.joueurs && salle.joueurs[autre(role)];
+    const el = $("#dl-reseau"), hors = code && salle && salle.joueurs && salle.etat !== "salon" && dansPartie()
+      ? autres().map(r => salle.joueurs[r]).filter(x => x && !enLigneJ(x)) : [];
     const t = !code ? "" : !connecte && ouvertUneFois ? "Connexion perdue : reconnexion…"
-      : lui && !enLigneJ(lui) && salle.etat !== "salon" ? `${lui.nom} est hors ligne.` : "";
+      : hors.length ? `${noms(hors.map(x => x.nom))} ${hors.length > 1 ? "sont" : "est"} hors ligne.` : "";
     el.textContent = t; el.hidden = !t;
   }
 
@@ -590,6 +599,8 @@
     if (!j[role] || j[role].id !== MOI) { quitter(); erreur("Un autre appareil a pris votre place dans cette partie."); return; }
     majReseau();
     if (salle.etat === "salon") { finTour(); vueFin = ""; afficher("salon"); return rendreSalon(); }
+    // Arrivé pendant une partie (3e joueur) : il attend au salon et jouera la suivante.
+    if (!dansPartie()) { finTour(); vueFin = ""; afficher("salon"); rendreSalon(); $("#dl-attente").textContent = "Une partie est en cours : vous jouerez la suivante."; return; }
     const m = enCours();
     if (!m) return;
     // Après la dernière question, sa réponse reste affichée PAUSE ms avant le bilan.
@@ -605,19 +616,24 @@
   function rendreSalon() {
     const j = salle.joueurs, reg = salle.reglages || {};
     $("#dl-code-affiche").textContent = code;
+    const vide = t => `<li class="dl-vide"><span class="dl-pastille" aria-hidden="true"></span>${t}</li>`;
     const ligne = r => {
       const x = j[r], la = enLigneJ(x);
-      if (!x) return `<li class="dl-vide"><span class="dl-pastille" aria-hidden="true"></span>En attente d'un adversaire…</li>`;
       return `<li><span class="dl-pastille${la ? " dl-la" : ""}" aria-hidden="true"></span>${av(x.av, "petit")}<span>${esc(x.nom)}${r === role ? " <small>(vous)</small>" : ""}${r === "a" ? " <small>· a créé la partie</small>" : ""}${la ? "" : " <small>· hors ligne</small>"}</span></li>`;
     };
-    $("#dl-joueurs").innerHTML = ligne("a") + ligne("b");
+    $("#dl-joueurs").innerHTML = ligne("a") + (j.b ? ligne("b") : vide("En attente d'un adversaire…"))
+      + (j.c ? ligne("c") : j.b ? vide("Place libre pour un 3<sup>e</sup> joueur") : "");
     $$("input[name=dl-sujet]").forEach(x => { x.checked = x.value === reg.sujet; x.disabled = role !== "a"; });
     $$("input[name=dl-n]").forEach(x => { x.checked = Number(x.value) === reg.n; x.disabled = role !== "a"; });
     $$("input[name=dl-pays]").forEach(x => { x.checked = x.value === (reg.facile === true ? "facile" : "tous"); x.disabled = role !== "a"; });
-    const pret = enLigneJ(j.a) && enLigneJ(j.b), vieux = reg.sujet === "carte" && !!j.b && !(j.b.v >= 3);
+    // Prêt : l'hôte et au moins un adversaire en ligne. Une page d'avant ne sait jouer ni sur la carte, ni à trois.
+    const la = ["b", "c"].filter(r => enLigneJ(j[r])), pret = enLigneJ(j.a) && la.length > 0;
+    const vieuxCarte = reg.sujet === "carte" ? la.find(r => !(j[r].v >= 3)) : null, vieuxTrois = la.length > 1 ? la.find(r => !(j[r].v >= 4)) : null;
+    const vieux = vieuxCarte || vieuxTrois, absent = ["b", "c"].find(r => j[r] && !enLigneJ(j[r]));
     if (reg.sujet === "carte" && carte()) vue.charger().catch(() => {});
-    $("#dl-commencer").hidden = role !== "a"; $("#dl-commencer").disabled = !pret || vieux;
-    $("#dl-attente").textContent = role === "a" ? (vieux ? `${j.b.nom} doit recharger sa page pour jouer sur la carte.` : pret ? "" : j.b ? `${j.b.nom} est hors ligne.` : "Donnez le code (ou le lien) à votre adversaire.")
+    $("#dl-commencer").hidden = role !== "a"; $("#dl-commencer").disabled = !pret || !!vieux;
+    $("#dl-attente").textContent = role === "a" ? (vieux ? `${j[vieux].nom} doit recharger sa page pour jouer ${vieuxCarte ? "sur la carte" : "à trois"}.`
+      : pret ? "" : absent ? `${j[absent].nom} est hors ligne.` : "Donnez le code (ou le lien) à un ou deux adversaires.")
       : `${j.a.nom} choisit le quiz et lance la partie…`;
   }
   $$("input[name=dl-sujet], input[name=dl-n], input[name=dl-pays]").forEach(x => x.addEventListener("change", () => {
@@ -634,22 +650,26 @@
     if (role !== "a" || !salle || !PAYS.length) return;
     const reg = salle.reglages || {}, sujet = SUJETS[reg.sujet] ? reg.sujet : "drapcap", n = NOMBRES.includes(reg.n) ? reg.n : 10;
     const facile = reg.facile === true && DIFFICILES.size > 0;   // les leurres, eux, peuvent venir des 50 retirés
-    if (sujet === "carte" && !(((salle.joueurs || {}).b || {}).v >= 3)) return;   // l'adversaire doit d'abord recharger sa page
+    // Les joueurs en ligne au départ ; une page d'avant doit d'abord se recharger (carte, ou partie à trois).
+    const j = salle.joueurs || {}, parts = ROLES.filter(r => r === "a" || enLigneJ(j[r]));
+    if (parts.length < 2) return;
+    if (sujet === "carte" && parts.some(r => r !== "a" && !(j[r].v >= 3))) return;
+    if (parts.length > 2 && parts.some(r => r !== "a" && !(j[r].v >= 4))) return;
     const q = melanger(facile ? PAYS.filter(p => !DIFFICILES.has(p.pays)) : PAYS).slice(0, n).map(p => sujet === "carte" ? { p: p.pays } : question(p, sujet));
     const avant = salle.partie, id = ((avant && avant.id) || 0) + 1;
     // Clics et résultats de la partie précédente effacés un à un : rejouée plus tard par le réseau, cette écriture ne touche
     // pas la nouvelle partie. (manche et finT : restes de l'ancienne version de la page.)
-    const maj = { etat: "jeu", partie: { id, sujet, n, facile, limite: sujet === "carte" ? LIMITE_CARTE : LIMITE, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
+    const maj = { etat: "jeu", partie: { id, sujet, n, facile, limite: sujet === "carte" ? LIMITE_CARTE : LIMITE, j: parts, t0: Math.round(maintenant() + DEPART), q }, manche: null, finT: null, revanche: null };
     if (avant && avant.q) avant.q.forEach((x, i) => { maj["res/" + cleDe(avant, i)] = null; maj["clics/" + cleDe(avant, i)] = null; });
     modifierSalle(maj);
   }
   $("#dl-commencer").addEventListener("click", commencer);
-  /* Revanche : chacun la demande (« revanche/a », « revanche/b » : le numéro de la partie finie) ; elle part quand les deux l'ont
-     demandée, lancée par l'hôte. Face à une page d'avant cette règle (sans version), l'hôte la lance seul, comme avant. */
+  /* Revanche : chacun la demande (« revanche/a », « revanche/b »… : le numéro de la partie finie) ; elle part quand tous les joueurs
+     encore en ligne l'ont demandée, lancée par l'hôte. Face à une page d'avant cette règle (sans version), l'hôte la lance seul. */
   $("#dl-revanche").addEventListener("click", () => {
     const P = salle && salle.partie; if (!P || !role) return;
-    const lui = (salle.joueurs || {})[autre(role)] || {};
-    if (role === "a" && !(lui.v >= 2)) return commencer();
+    const aut = autres();
+    if (role === "a" && aut.length === 1 && !(((salle.joueurs || {})[aut[0]] || {}).v >= 2)) return commencer();
     modifierSalle({ ["revanche/" + role]: P.id });
   });
   $("#dl-reglages").addEventListener("click", () => { if (role === "a") modifierSalle({ etat: "salon", revanche: null }); });
@@ -666,11 +686,25 @@
     while (i < n && R[cleDe(P, i)]) i++;
     return { i, n, t0: i ? Number(R[cleDe(P, i - 1)].t) || 0 : Number(P.t0) || 0, fini: i >= n };
   }
+  // Joueurs de la partie (fixés au départ) ; une partie lancée par une page d'avant : a et b.
+  const joueursDe = P => P && Array.isArray(P.j) && P.j.filter(r => ROLES.includes(r)).length >= 2 ? P.j.filter(r => ROLES.includes(r)) : ["a", "b"];
+  const participants = () => joueursDe(salle && salle.partie);
+  const dansPartie = () => participants().includes(role);
+  const autres = () => participants().filter(r => r !== role);
+  const trois = () => participants().length > 2;
+  // Place à l'écran : vous, puis vos adversaires dans l'ordre (« lui », « lui2 »).
+  const camp = r => r === role ? "moi" : autres().indexOf(r) === 1 ? "lui2" : "lui";
+  const noms = l => l.length > 1 ? l.slice(0, -1).join(", ") + " et " + l[l.length - 1] : l[0] || "";
   function points() {
-    const P = salle.partie, t = { a: 0, b: 0 }, pre = P.id + "-";
-    for (const [k, v] of Object.entries(salle.res || {})) if (k.startsWith(pre) && v) for (const r of ["a", "b"]) t[r] += Number(v[r]) || 0;
+    const P = salle.partie, parts = joueursDe(P), t = Object.fromEntries(parts.map(r => [r, 0])), pre = P.id + "-";
+    for (const [k, v] of Object.entries(salle.res || {})) if (k.startsWith(pre) && v) for (const r of parts) t[r] += Number(v[r]) || 0;
     return t;
   }
+  // Rang d'un joueur (1 = en tête, ex æquo compris) et issue pour vous : « gagne » (seul en tête), « egal » (ex æquo en tête), « perdu ».
+  const rangDe = (t, r) => 1 + Object.values(t).filter(x => x > t[r]).length;
+  const enTete = t => { const max = Math.max(...Object.values(t)); return Object.keys(t).filter(r => t[r] === max); };
+  const issue = t => { const tete = enTete(t); return !tete.includes(role) ? "perdu" : tete.length > 1 ? "egal" : "gagne"; };
+  const place = n => n === 1 ? "1<sup>re</sup>" : `${n}<sup>e</sup>`;
   const nomDe = r => r === role ? "Vous" : ((salle.joueurs || {})[r] || {}).nom || "Adversaire";
 
   function rendrePartie(m) {
@@ -682,14 +716,20 @@
     if (i > 0 && (avant > 120 || m.fini)) { i--; if (avant > 120 && !m.fini) rendreId = setTimeout(rendre, avant - 100); }
     const cle = cleDe(P, i), q = P.q[i]; if (!q) return;
     const res = (salle.res || {})[cle], clics = (salle.clics || {})[cle] || {}, pts = points();
+    const aut = autres();
+    $("#dl-tableau").classList.toggle("dl-trois", aut.length > 1); $("#dl-camp-lui2").hidden = aut.length < 2;
     $("#dl-nom-moi").textContent = (salle.joueurs[role] || {}).nom || "Vous";
-    $("#dl-nom-lui").textContent = nomDe(autre(role));
-    poserPortrait("#dl-av-moi", (salle.joueurs[role] || {}).av, "petit"); poserPortrait("#dl-av-lui", (salle.joueurs[autre(role)] || {}).av, "petit");
-    $("#dl-pts-moi").textContent = pts[role]; $("#dl-pts-lui").textContent = pts[autre(role)];
+    poserPortrait("#dl-av-moi", (salle.joueurs[role] || {}).av, "petit");
+    $("#dl-pts-moi").textContent = pts[role];
+    aut.forEach((r, k) => {
+      const s = k ? "2" : "";
+      $("#dl-nom-lui" + s).textContent = nomDe(r); poserPortrait("#dl-av-lui" + s, (salle.joueurs[r] || {}).av, "petit");
+      $("#dl-pts-lui" + s).textContent = pts[r]; $("#dl-a-clique" + s).hidden = !clics[r] || !!res;
+    });
+    if (aut.length < 2) $("#dl-a-clique2").hidden = true;
     $("#dl-rang").textContent = `${i + 1} / ${m.n}`;
-    $("#dl-a-clique").hidden = !clics[autre(role)] || !!res;
     if (!tour || tour.cle !== cle) preparer(cle, i, i === m.i ? m.t0 : 0, q, P.sujet, clics[role]);
-    if (clics[autre(role)] && !tour.autre) { tour.autre = true; if (tour.revele && !res) audio.jouer("autre"); }
+    for (const r of aut) if (clics[r] && !tour.vus.has(r)) { tour.vus.add(r); if (tour.revele && !res) audio.jouer("autre"); }
     if (res && !tour.fini) conclure(res, q, clics, P.sujet);
   }
 
@@ -704,7 +744,7 @@
   function preparer(cle, i, t0, q, sujet, dejaClic) {
     finTour();
     const p = parNom(q.p) || { pays: q.p, drapeau: "" };
-    tour = { cle, i, t0, revele: false, debut: 0, clic: dejaClic ? dejaClic.c : null, mesMs: dejaClic ? dejaClic.ms : 0, fini: false, ids: [] };
+    tour = { cle, i, t0, revele: false, debut: 0, clic: dejaClic ? dejaClic.c : null, mesMs: dejaClic ? dejaClic.ms : 0, fini: false, ids: [], vus: new Set() };
     const surCarte = sujet === "carte";
     $("#dl-partie").classList.toggle("dl-sur-carte", surCarte);
     $("#dl-choix").hidden = surCarte; $("#dl-carte").hidden = !surCarte;
@@ -721,7 +761,7 @@
       b.addEventListener("click", () => repondre(k));
     });
     $("#dl-verdict").textContent = ""; $("#dl-verdict").className = "dl-verdict"; $("#dl-bonne").innerHTML = ""; $("#dl-mise").textContent = "";
-    crans(10); monter("#dl-gain-moi", 0); monter("#dl-gain-lui", 0);
+    crans(10); monter("#dl-gain-moi", 0); monter("#dl-gain-lui", 0); monter("#dl-gain-lui2", 0);
     $(".dl-scene").classList.add("dl-cache");
     // Drapeaux de la partie : tous préchargés dès la première question.
     if (i === 0 && sujet !== "capitale" && !surCarte) for (const x of salle.partie.q) { const d = (parNom(x.p) || {}).drapeau; if (d) new Image().src = d; }
@@ -731,8 +771,11 @@
       // Décompte dans la rose des vents : 3, 2, 1, « En route ! » (DEPART ms).
       $("#dl-decompte-sur").textContent = `${SUJETS[sujet].nom} · ${salle.partie.n}\u00a0questions` + (salle.partie.facile ? " · " + SANS50 : "");
       $("#dl-decompte-note").innerHTML = surCarte ? "Jusqu'à 20 points par épingle :<br>plus elle est près et rapide, plus elle rapporte" : "10 points par bonne réponse,<br>plus 1 par demi-seconde qui reste";
-      // Face à face : vos deux portraits de part et d'autre du « contre ».
-      $("#dl-decompte-duel").innerHTML = `<span class="dl-face dl-face-moi">${av((salle.joueurs[role] || {}).av, "moyen")}<span>Vous</span></span> <i>contre</i> <span class="dl-face dl-face-lui">${av((salle.joueurs[autre(role)] || {}).av, "moyen")}<span>${esc(nomDe(autre(role)))}</span></span>`;
+      // Face à face : les portraits de part et d'autre du « contre » (à trois : « Vous contre X et Y », le 2e arrive du haut).
+      const aut = autres(), face = (r, cls) => `<span class="dl-face ${cls}">${av((salle.joueurs[r] || {}).av, "moyen")}<span>${esc(nomDe(r))}</span></span>`;
+      $("#dl-decompte-duel").className = "dl-ecran-duel" + (aut.length > 1 ? " dl-trois" : "");
+      $("#dl-decompte-duel").innerHTML = face(role, "dl-face-moi") + " <i>contre</i> "
+        + (aut.length > 1 ? face(aut[0], "dl-face-haut") + " <i>et</i> " + face(aut[1], "dl-face-lui") : face(aut[0], "dl-face-lui"));
       ecrans("#dl-decompte");
       const voile = $("#dl-voile");
       let vu = "";
@@ -812,40 +855,57 @@
     const surCarte = sujet === "carte";
     if (surCarte && vue && vue.carte) montrerEpingles(q, clics);
     $$("#dl-choix .cp-option").forEach(b => {
-      const k = Number(b.dataset.k), qui = ["a", "b"].filter(r => clics[r] && clics[r].c === k);
+      const k = Number(b.dataset.k), qui = participants().filter(r => clics[r] && clics[r].c === k);
       b.disabled = true;
       if (k === q.b) b.classList.add("cp-bon"); else if (qui.length) b.classList.add("cp-faux");
       if (qui.length) b.querySelector(".cp-option-nom").insertAdjacentHTML("beforeend",
         qui.map(r => ` <span class="dl-qui${r === role ? " dl-qui-moi" : ""}">${esc(nomDe(r))} · ${k === q.b ? `+${Number(res[r]) || 0} · ` : ""}${secondes(clics[r].ms)}</span>`).join(""));
     });
-    const v = $("#dl-verdict"), moi = Number(res[role]) || 0, lui = Number(res[autre(role)]) || 0;
+    const v = $("#dl-verdict"), aut = autres(), pts = Object.fromEntries(participants().map(r => [r, Number(res[r]) || 0])), moi = pts[role];
     crans(surCarte ? Math.round(moi / 2) : Math.max(0, moi - BONNE)); $("#dl-mise").textContent = `Vous +${moi}`;
-    if (moi > lui) { v.textContent = `Manche pour vous : +${moi} contre +${lui}`; v.className = "dl-verdict cp-ok"; }
-    else if (lui > moi) { v.textContent = `Manche pour ${nomDe(autre(role))} : +${lui} contre +${moi}`; v.className = "dl-verdict cp-non"; }
-    else if (moi) { v.textContent = `Égalité : +${moi} chacun`; v.className = "dl-verdict"; }
-    else { v.textContent = "Personne ne marque"; v.className = "dl-verdict"; }
+    const tete = enTete(pts), max = pts[tete[0]];
+    if (aut.length === 1) {
+      const lui = pts[aut[0]];
+      if (moi > lui) { v.textContent = `Manche pour vous : +${moi} contre +${lui}`; v.className = "dl-verdict cp-ok"; }
+      else if (lui > moi) { v.textContent = `Manche pour ${nomDe(aut[0])} : +${lui} contre +${moi}`; v.className = "dl-verdict cp-non"; }
+      else if (moi) { v.textContent = `Égalité : +${moi} chacun`; v.className = "dl-verdict"; }
+      else { v.textContent = "Personne ne marque"; v.className = "dl-verdict"; }
+    } else if (!max) { v.textContent = "Personne ne marque"; v.className = "dl-verdict"; }
+    else if (tete.length === 1 && tete[0] === role) { v.textContent = `Manche pour vous : +${moi} (${aut.map(r => `${nomDe(r)} +${pts[r]}`).join(", ")})`; v.className = "dl-verdict cp-ok"; }
+    else if (tete.includes(role)) { v.textContent = `Égalité en tête : +${max}`; v.className = "dl-verdict"; }
+    else { v.textContent = `Manche pour ${noms(tete.map(nomDe))} : +${max} (vous +${moi})`; v.className = "dl-verdict cp-non"; }
     $("#dl-bonne").innerHTML = reponse(q, sujet);
-    monter("#dl-gain-moi", moi); monter("#dl-gain-lui", lui);
+    monter("#dl-gain-moi", moi); aut.forEach((r, k) => monter("#dl-gain-lui" + (k ? "2" : ""), pts[r]));
     // L'écran de la manche reste jusqu'à INTRO ms avant la question suivante, que son numéro annonce ; après la dernière, le bilan.
     // Sur la carte, il vient VUE_CARTE ms après les épingles (s'il reste le temps de le voir).
     const m = enCours(), n = tour.i + 2;
-    if (!surCarte) ecranManche(res, q, clics, sujet, moi, lui);
-    else tour.ids.push(setTimeout(() => { const m2 = enCours(); if (!m2 || m2.t0 - maintenant() > INTRO + 500) ecranManche(res, q, clics, sujet, moi, lui); }, VUE_CARTE));
+    if (!surCarte) ecranManche(res, q, clics, sujet, pts);
+    else tour.ids.push(setTimeout(() => { const m2 = enCours(); if (!m2 || m2.t0 - maintenant() > INTRO + 500) ecranManche(res, q, clics, sujet, pts); }, VUE_CARTE));
     if (m && !m.fini && m.i > tour.i) tour.ids.push(setTimeout(() => { $("#dl-intro-n").textContent = n; ecrans("#dl-intro"); }, Math.max(0, m.t0 - INTRO - maintenant())));
   }
 
-  // Résultat de la manche, par-dessus la question : sceau de cire (gagnée), rafale de sable (perdue), égalité.
-  function ecranManche(res, q, clics, sujet, moi, lui) {
-    const e = $("#dl-manche"), nl = esc(nomDe(autre(role))), avMoi = (salle.joueurs[role] || {}).av, avLui = (salle.joueurs[autre(role)] || {}).av;
+  // Résultat de la manche, par-dessus la question : sceau de cire (gagnée), rafale de sable (perdue), égalité. À trois, un
+  // mini-podium de la question : chaque joueur classé, avec son portrait, son temps et ses points.
+  function ecranManche(res, q, clics, sujet, pts) {
+    const e = $("#dl-manche"), aut = autres(), moi = pts[role], avMoi = (salle.joueurs[role] || {}).av;
     const ligne = r => { const c = clics[r], d = sujet === "carte" ? distanceDe(c, q) : null;
       return !c ? "pas de réponse" : sujet === "carte" ? `${d === null ? "" : `${MorandCarteVue.precision(d).mot} : ${kmTexte(d)} · `}+${Number(res[r]) || 0} en ${secondes(c.ms)}`
         : c.c === q.b ? `+${Number(res[r]) || 0} en ${secondes(c.ms)}` : "mauvaise réponse"; };
-    const lm = `<span>Vous · ${ligne(role)}</span>`, ll = `<span>${nl} · ${ligne(autre(role))}</span>`;
-    let html, genre;
-    // Gagnée : votre portrait dans le sceau, « +N » sur le bord. Perdue : le portrait de l'adversaire passe avec la rafale.
-    if (moi > lui) { genre = "gagne"; html = `<div class="dl-sceau${valide(avMoi) ? " dl-sceau-portrait" : ""}"><span class="dl-etincelles">${"<i></i>".repeat(8)}</span><b>${valide(avMoi) ? `${av(avMoi, "grand")}<em>+${moi}</em>` : `+${moi}`}</b></div><p class="dl-ecran-titre">Manche gagnée</p><p class="dl-lignes">${lm}${ll}</p>`; }
-    else if (lui > moi) { genre = "perdu"; html = `<span class="dl-rafales">${"<i></i>".repeat(7)}</span>${MC ? `<div class="dl-passe">${av(avLui, "grand")}</div>` : ""}<p class="dl-ecran-titre">${nl} passe devant vous</p><p class="dl-lignes">${ll}${lm}</p>`; }
-    else { genre = "egal"; html = `<div class="dl-egal">=</div><p class="dl-ecran-titre">${moi ? "Égalité" : "Personne ne marque"}</p><p class="dl-lignes">${lm}${ll}</p>`; }
+    const tete = enTete(pts), max = pts[tete[0]], genre = !max ? "egal" : issue(pts), devant = tete.filter(r => r !== role);
+    let lignes;
+    if (aut.length === 1) {
+      const lm = `<span>Vous · ${ligne(role)}</span>`, ll = `<span>${esc(nomDe(aut[0]))} · ${ligne(aut[0])}</span>`;
+      lignes = `<p class="dl-lignes">${genre === "perdu" ? ll + lm : lm + ll}</p>`;
+    } else {
+      const ordre = participants().slice().sort((x, y) => pts[y] - pts[x] || (x === role ? -1 : y === role ? 1 : 0));
+      lignes = `<ol class="dl-podium-manche">${ordre.map(r => { const n = rangDe(pts, r);
+        return `<li class="dl-pm-${pts[r] ? n : 0}${r === role ? " dl-pm-moi" : ""}"><b>${pts[r] ? n : "–"}</b>${av((salle.joueurs[r] || {}).av, "petit")}<span>${esc(nomDe(r))}</span><em>${ligne(r)}</em></li>`; }).join("")}</ol>`;
+    }
+    let html;
+    // Gagnée : votre portrait dans le sceau, « +N » sur le bord. Perdue : le portrait de celui qui mène passe avec la rafale.
+    if (genre === "gagne") html = `<div class="dl-sceau${valide(avMoi) ? " dl-sceau-portrait" : ""}"><span class="dl-etincelles">${"<i></i>".repeat(8)}</span><b>${valide(avMoi) ? `${av(avMoi, "grand")}<em>+${moi}</em>` : `+${moi}`}</b></div><p class="dl-ecran-titre">Manche gagnée</p>${lignes}`;
+    else if (genre === "perdu") html = `<span class="dl-rafales">${"<i></i>".repeat(7)}</span>${MC ? `<div class="dl-passe">${av((salle.joueurs[devant[0]] || {}).av, "grand")}</div>` : ""}<p class="dl-ecran-titre">${esc(noms(devant.map(nomDe)))} ${devant.length > 1 ? "passent" : "passe"} devant vous</p>${lignes}`;
+    else html = `<div class="dl-egal">=</div><p class="dl-ecran-titre">${!max ? "Personne ne marque" : aut.length > 1 ? "Égalité en tête" : "Égalité"}</p>${lignes}`;
     e.className = "dl-ecran dl-manche dl-" + (genre === "gagne" ? "gagne" : genre === "perdu" ? "perd" : "nul");
     e.innerHTML = html + `<p class="dl-ecran-bonne">${reponse(q, sujet)}</p>`;
     ecrans("#dl-manche");
@@ -860,36 +920,52 @@
   const fluxSain = () => connecte && Date.now() - dernierFlux < SILENCE;
   function arbitrer() {
     clearTimeout(arbMin);
-    if (!role || !salle || salle.etat !== "jeu") return;
+    if (!role || !salle || salle.etat !== "jeu" || !dansPartie()) return;
     const m = enCours(); if (!m || m.fini) return;
     if (!fluxSain()) { arbMin = setTimeout(arbitrer, 1000); return; }
     const P = salle.partie, cle = cleDe(P, m.i), q = P.q[m.i], envoi = tranches.get(cle);
     if (envoi !== undefined && Date.now() - envoi < RENVOI) { arbMin = setTimeout(arbitrer, RENVOI - (Date.now() - envoi) + 5); return; }
-    const clics = (salle.clics || {})[cle] || {}, t = maintenant(), fin = m.t0 + limite() + MARGE + (role === "a" ? 0 : RELAIS);
-    if ((role === "a" && clics.a && clics.b) || t >= fin) return trancher(cle, clics, q);
+    const clics = (salle.clics || {})[cle] || {}, t = maintenant(), fin = m.t0 + limite() + MARGE + RELAIS * participants().indexOf(role);
+    if ((role === "a" && participants().every(r => clics[r])) || t >= fin) return trancher(cle, clics, q);
     arbMin = setTimeout(arbitrer, fin - t + 5);
   }
   // Résultat et départ de la suite en une seule écriture.
   function trancher(cle, clics, q) {
     const surCarte = salle.partie.sujet === "carte";
     const pts = r => surCarte ? ptsEpingle(clics[r], q) : clics[r] && clics[r].c === q.b ? valeur(clics[r].ms) : 0;
-    const a = pts("a"), b = pts("b");
-    if (a === null || b === null) { if (carte()) vue.charger().catch(() => {}); arbMin = setTimeout(arbitrer, 500); return; }   // carte pas encore là
+    const v = {};
+    for (const r of participants()) {
+      v[r] = pts(r);
+      if (v[r] === null) { if (carte()) vue.charger().catch(() => {}); arbMin = setTimeout(arbitrer, 500); return; }   // carte pas encore là
+    }
     tranches.set(cle, Date.now());
-    modifierSalle({ ["res/" + cle]: { a, b, t: Math.round(maintenant() + (surCarte ? PAUSE_CARTE : PAUSE)) } }, () => tranches.delete(cle));
+    modifierSalle({ ["res/" + cle]: { ...v, t: Math.round(maintenant() + (surCarte ? PAUSE_CARTE : PAUSE)) } }, () => tranches.delete(cle));
   }
 
   /* ---------- Fin ---------- */
   function rendreFin() {
-    const P = salle.partie, j = salle.joueurs, pts = points(), moi = pts[role], lui = pts[autre(role)], nl = nomDe(autre(role));
-    $("#dl-fin-titre").textContent = moi > lui ? "Victoire !" : moi < lui ? `${nl} gagne` : "Égalité !";
-    // Le portrait du vainqueur en grand ; les deux en cas d'égalité.
-    const gagnants = moi > lui ? [role] : moi < lui ? [autre(role)] : [role, autre(role)], ep = $("#dl-fin-portraits");
-    const cleFin = code + P.id + gagnants.map(r => (j[r] || {}).av || "").join();
-    if (MC && ep.dataset.cle !== cleFin) { ep.dataset.cle = cleFin; ep.className = "dl-fin-portraits" + (gagnants.length > 1 ? " dl-deux" : ""); ep.innerHTML = gagnants.map(r => av((j[r] || {}).av, "grand")).join(""); }
-    $("#dl-fin-score").textContent = `${moi} à ${lui}`;
-    // Bonnes réponses et leur temps moyen, de chaque côté.
-    const moyennes = ["a", "b"].map(r => {
+    const P = salle.partie, j = salle.joueurs, pts = points(), moi = pts[role], aut = autres(), deux = aut.length === 1;
+    const tete = enTete(pts), fin = issue(pts), devant = tete.filter(r => r !== role), nl = nomDe(aut[0]);
+    $("#dl-fin-titre").textContent = fin === "gagne" ? "Victoire !" : fin === "egal" ? (deux ? "Égalité !" : "Égalité en tête !")
+      : `${noms(devant.map(nomDe))} ${devant.length > 1 ? "à égalité" : "gagne"}`;
+    const ep = $("#dl-fin-portraits");
+    if (deux) {
+      // Le portrait du vainqueur en grand ; les deux en cas d'égalité.
+      const gagnants = tete.length > 1 ? [role, aut[0]] : tete, cleFin = code + P.id + gagnants.map(r => (j[r] || {}).av || "").join();
+      if (ep.dataset.cle !== cleFin) { ep.dataset.cle = cleFin; ep.className = "dl-fin-portraits" + (gagnants.length > 1 ? " dl-deux" : ""); ep.innerHTML = gagnants.map(r => av((j[r] || {}).av, "grand")).join(""); }
+      $("#dl-fin-score").textContent = `${moi} à ${pts[aut[0]]}`;
+    } else {
+      // Podium : or au centre, argent à gauche, bronze à droite (ex æquo : même marche).
+      const ordre = participants().slice().sort((x, y) => pts[y] - pts[x] || (x === role ? -1 : y === role ? 1 : 0));
+      const vue3 = [ordre[1], ordre[0], ordre[2]], cleFin = code + P.id + vue3.map(r => `${r}${pts[r]}${(j[r] || {}).av || ""}`).join();
+      if (ep.dataset.cle !== cleFin) {
+        ep.dataset.cle = cleFin; ep.className = "dl-fin-portraits dl-podium";
+        ep.innerHTML = vue3.map(r => `<span class="dl-marche dl-m${rangDe(pts, r)}${r === role ? " dl-marche-moi" : ""}">${av((j[r] || {}).av, "moyen")}<span>${esc(nomDe(r))}</span><b>${pts[r]}</b><i>${rangDe(pts, r)}</i></span>`).join("");
+      }
+      $("#dl-fin-score").innerHTML = `${place(rangDe(pts, role))} place · ${moi} point${pluriel(moi)}`;
+    }
+    // Bonnes réponses et leur temps moyen, pour chaque joueur.
+    const moyennes = [role, ...aut].map(r => {
       if (P.sujet === "carte") {
         const d = P.q.map((x, i) => { const c = ((salle.clics || {})[cleDe(P, i)] || {})[r]; return c && c.ms < limite() ? distanceDe(c, x) : null; }).filter(x => x != null);
         return d.length ? `${nomDe(r)} : ${d.length} épingle${pluriel(d.length)}, à ${kmTexte(d.reduce((a, b) => a + b, 0) / d.length)} en moyenne` : "";
@@ -900,28 +976,30 @@
     $("#dl-fin-temps").textContent = `${SUJETS[P.sujet].nom} · ${P.n}\u00a0questions` + (P.facile ? " · " + SANS50 : "") + (moyennes.length ? ` · ${moyennes.join(" · ")}` : "");
     $("#dl-recap").innerHTML = `<ul>${P.q.map((x, i) => {
       const p = parNom(x.p) || { pays: x.p, capitales: [(x.o || [])[x.b] || ""] }, r = (salle.res || {})[cleDe(P, i)] || {};
-      const pm = Number(r[role]) || 0, pl = Number(r[autre(role)]) || 0;
-      return `<li><span>${drap(p)} ${esc(p.pays)}</span><b>${esc(P.sujet === "drapeau" || P.sujet === "carte" ? p.capitales[0] : p.capitales.join(", "))}</b><span class="dl-gagnant${pm > pl ? " dl-moi-gagne" : ""}" title="Vous : ${pm} · ${esc(nl)} : ${pl}">${pm} – ${pl}</span></li>`;
+      const pm = Number(r[role]) || 0, pa = aut.map(x => Number(r[x]) || 0);
+      return `<li><span>${drap(p)} ${esc(p.pays)}</span><b>${esc(P.sujet === "drapeau" || P.sujet === "carte" ? p.capitales[0] : p.capitales.join(", "))}</b><span class="dl-gagnant${pa.every(x => pm > x) ? " dl-moi-gagne" : ""}" title="Vous : ${pm} · ${aut.map((x, k) => `${esc(nomDe(x))} : ${pa[k]}`).join(" · ")}">${[pm, ...pa].join(deux ? " – " : " · ")}</span></li>`;
     }).join("")}</ul>`;
-    // Revanche : les deux joueurs la demandent ; l'hôte la lance quand les deux l'ont demandée.
-    const adv = j[autre(role)] || {}, luiLa = enLigneJ(j[autre(role)]), ancien = !(adv.v >= 2);
-    const rv = salle.revanche || {}, moiOk = rv[role] === P.id, luiOk = rv[autre(role)] === P.id, bR = $("#dl-revanche");
+    // Revanche : chaque joueur la demande ; l'hôte la lance quand tous ceux encore en ligne l'ont demandée.
+    const ancien = deux && !((j[aut[0]] || {}).v >= 2), rv = salle.revanche || {}, moiOk = rv[role] === P.id, bR = $("#dl-revanche");
+    const la = aut.filter(r => enLigneJ(j[r])), hors = aut.filter(r => !enLigneJ(j[r]));
+    const offerts = la.filter(r => rv[r] === P.id), attendus = la.filter(r => rv[r] !== P.id);
     $("#dl-fin-hote").hidden = role !== "a" && ancien;
     $("#dl-reglages").hidden = role !== "a";
-    bR.disabled = moiOk || !luiLa;
-    bR.textContent = moiOk ? "Revanche demandée" : luiOk ? "Accepter la revanche" : "Revanche";
-    bR.classList.toggle("dl-revanche-offerte", luiOk && !moiOk);
-    $("#dl-fin-invite").textContent = !luiLa ? `${nl} est hors ligne.` : role !== "a" && ancien ? `${j.a.nom} peut lancer la revanche…`
-      : moiOk ? `En attente de ${nl}…` : luiOk ? `${nl} veut une revanche !` : "";
+    bR.disabled = moiOk || !la.length;
+    bR.textContent = moiOk ? "Revanche demandée" : offerts.length ? "Accepter la revanche" : "Revanche";
+    bR.classList.toggle("dl-revanche-offerte", offerts.length > 0 && !moiOk);
+    const verbe = (l, un, plus) => `${noms(l.map(nomDe))} ${l.length > 1 ? plus : un}`;
+    $("#dl-fin-invite").textContent = !la.length ? `${verbe(hors, "est", "sont")} hors ligne.` : role !== "a" && ancien ? `${j.a.nom} peut lancer la revanche…`
+      : moiOk ? (attendus.length ? `En attente de ${noms(attendus.map(nomDe))}…` : "") : offerts.length ? `${verbe(offerts, "veut", "veulent")} une revanche !` : "";
     if (vueFin !== code + P.id) {
-      vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(moi > lui ? "victoire" : moi < lui ? "defaite" : "egal");
+      vueFin = code + P.id; $("#dl-fin-titre").focus({ preventScroll: true }); audio.jouer(fin === "gagne" ? "victoire" : fin === "perdu" ? "defaite" : "egal");
       // Classement des duels (compte facultatif) : une fois par partie, même après un rechargement.
       // Puis les meilleurs duellistes, une fois ce duel compté.
-      Promise.resolve(MC && MC.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: moi > lui, nul: moi === lui, points: moi, invite: { nom: monNom, av: monPortrait, autreNom: nomAuHasard } }))
+      Promise.resolve(MC && MC.duel({ id: `${code}-${salle.cree}-${P.id}`, victoire: fin === "gagne", nul: fin === "egal", points: moi, invite: { nom: monNom, av: monPortrait, autreNom: nomAuHasard } }))
         .catch(() => {}).then(() => afficherTop("#dl-top-fin"));
     }
-    // Les deux ont demandé la revanche : l'hôte la lance (une seule fois), après avoir compté ce duel.
-    if (role === "a" && moiOk && luiOk && revancheLancee !== code + P.id) { revancheLancee = code + P.id; commencer(); }
+    // Tous ont demandé la revanche : l'hôte la lance (une seule fois), après avoir compté ce duel.
+    if (role === "a" && moiOk && la.length && !attendus.length && revancheLancee !== code + P.id) { revancheLancee = code + P.id; commencer(); }
   }
 
   /* ---------- Clavier : 1 à 4 ---------- */
@@ -933,5 +1011,5 @@
   /* ---------- Reprise après un rechargement (même onglet) ---------- */
   let reprise = null;
   try { reprise = JSON.parse(sessionStorage.getItem(SESSION)); } catch (e) { /* rien */ }
-  if (reprise && /^[A-Z]{4}$/.test(reprise.code) && (reprise.role === "a" || reprise.role === "b") && (!duLien || duLien === reprise.code)) entrer(reprise.code, reprise.role);
+  if (reprise && /^[A-Z]{4}$/.test(reprise.code) && ROLES.includes(reprise.role) && (!duLien || duLien === reprise.code)) entrer(reprise.code, reprise.role);
 })();

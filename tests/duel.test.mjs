@@ -124,10 +124,22 @@ try {
   verifier("Duel, salon : chaque joueur avec le portrait qu'il a choisi", joueursBase.a.av === "aviatrice" && joueursBase.b.av === "navigateur"
     && srcSalon.length === 2 && /aviatrice/.test(srcSalon[0]) && /navigateur/.test(srcSalon[1]), { joueursBase, srcSalon });
 
-  // Un troisième appareil ne peut pas entrer.
+  // À deux, une place reste libre ; un troisième appareil entre (« c »), un quatrième est refusé ; le troisième repart.
+  verifier("Duel, salon : à deux, une place libre pour un 3e joueur", /Place libre pour un 3e joueur/.test(salonA.joueurs), salonA.joueurs);
   const C = await joueur(nav, "#" + code);
-  await C.p.click("#dl-rejoindre"); await C.p.waitForFunction(() => document.querySelector("#dl-erreur").textContent);
-  verifier("Duel : un troisième appareil est refusé", /déjà deux joueurs/.test(await C.p.textContent("#dl-erreur")));
+  await poser(C.p, "Chloé", "medecin");
+  await C.p.click("#dl-rejoindre"); await C.p.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
+  await a.waitForFunction(() => document.querySelectorAll("#dl-joueurs .dl-la").length === 3);
+  const salon3 = await a.evaluate(() => ({ texte: document.querySelector("#dl-joueurs").textContent, portraits: document.querySelectorAll("#dl-joueurs img.mc-avatar").length }));
+  verifier("Duel : un troisième appareil entre au salon (place « c »), avec son nom et son portrait", (await lireBase(`duels/${code}/joueurs/c`)).nom === "Chloé"
+    && /Chloé/.test(salon3.texte) && !/Place libre/.test(salon3.texte) && salon3.portraits === 3, salon3);
+  const Q = await joueur(nav, "#" + code);
+  await Q.p.click("#dl-rejoindre"); await Q.p.waitForFunction(() => document.querySelector("#dl-erreur").textContent);
+  verifier("Duel : un quatrième appareil est refusé", /déjà trois joueurs/.test(await Q.p.textContent("#dl-erreur")));
+  await Q.ctx.close();
+  await C.p.click("#dl-quitter-salon");
+  await a.waitForFunction(() => document.querySelectorAll("#dl-joueurs .dl-la").length === 2);
+  verifier("Duel : le troisième repart, l'hôte le voit hors ligne", /Chloé · hors ligne/.test(await a.textContent("#dl-joueurs")));
   await C.ctx.close();
   // Un code inconnu.
   const D = await joueur(nav, "#ZZZZ");
@@ -431,6 +443,132 @@ try {
   verifier("Duel sur la carte : pas de débordement horizontal", !(await c.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
   for (const [n, x] of [["Carla", Cj], ["Denis", Dj]]) verifier(`Duel sur la carte : aucune erreur de script (${n})`, !x.erreurs.length, x.erreurs);
   await Cj.ctx.close(); await Dj.ctx.close();
+
+  /* ---------- Duel à trois : Alma (hôte), Basile, puis Cyrielle ----------
+     Cyrielle arrive pendant une partie à deux : elle attend au salon et joue la suivante. Au classement, seule la 1re place gagne. */
+  const A3 = await joueur(nav), a3 = A3.p;
+  await poser(a3, "Alma", "aviatrice");
+  await a3.click("#dl-creer"); await a3.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
+  const code3 = (await a3.textContent("#dl-code-affiche")).trim();
+  await a3.click("#dl-sujet label:has(input[value=capitale])");
+  await a3.click("#dl-nombre label:has(input[value='10'])");
+  await a3.click("#dl-pays label:has(input[value=tous])");
+  const B3 = await joueur(nav, "#" + code3), b3 = B3.p;
+  await poser(b3, "Basile", "navigateur");
+  await b3.click("#dl-rejoindre"); await b3.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
+  await a3.waitForFunction(() => !document.querySelector("#dl-commencer").disabled, null, { timeout: 10000 });
+  await a3.click("#dl-commencer");
+  await Promise.all([a3, b3].map(p => p.waitForSelector("#dl-partie:not([hidden])")));
+  const C3 = await joueur(nav, "#" + code3), c3 = C3.p;
+  await poser(c3, "Cyrielle", "medecin");
+  await c3.click("#dl-rejoindre"); await c3.waitForSelector("#dl-salon:not([hidden])", { timeout: 10000 });
+  await c3.waitForFunction(() => /partie est en cours/.test(document.querySelector("#dl-attente").textContent), null, { timeout: 5000 }).catch(() => {});
+  const pDeux = await lireBase(`duels/${code3}/partie`);
+  const deux = await a3.evaluate(() => document.querySelector("#dl-camp-lui2").hidden && !document.querySelector("#dl-tableau").classList.contains("dl-trois"));
+  verifier("Duel à trois : arrivée pendant une partie à deux, Cyrielle attend au salon (« vous jouerez la suivante ») ; la partie continue à deux",
+    JSON.stringify(pDeux.j) === '["a","b"]' && deux && /partie est en cours : vous jouerez la suivante/.test(await c3.textContent("#dl-attente")) && await c3.isHidden("#dl-partie"), { j: pDeux.j, deux });
+  a3.once("dialog", d => d.accept());
+  await a3.click("#dl-arreter");
+  await a3.waitForSelector("#dl-salon:not([hidden])");
+  await a3.waitForFunction(() => document.querySelectorAll("#dl-joueurs .dl-la").length === 3 && !document.querySelector("#dl-commencer").disabled, null, { timeout: 10000 });
+  await capture(a3, "11-trois-salon");
+  // Les résultats envoyés au classement, vus de chaque appareil.
+  for (const p of [a3, b3, c3]) await p.evaluate(() => { window.__duels = []; const f = window.MorandCompte.duel; window.MorandCompte.duel = o => { window.__duels.push(JSON.parse(JSON.stringify(o))); return f(o); }; });
+  await a3.click("#dl-commencer");
+  await Promise.all([a3, b3, c3].map(p => p.waitForSelector("#dl-partie:not([hidden])")));
+  const dec3 = await b3.evaluate(() => [document.querySelector("#dl-decompte-duel").textContent, document.querySelectorAll("#dl-decompte-duel .mc-avatar").length]);
+  await attendre(400); await capture(b3, "12-trois-decompte");
+  let p3 = null;
+  for (let k = 0; k < 50 && !(p3 && p3.q && p3.id !== pDeux.id); k++) { p3 = await lireBase(`duels/${code3}/partie`); if (!(p3 && p3.q && p3.id !== pDeux.id)) await attendre(100); }
+  verifier("Duel à trois : la partie compte les trois joueurs ; décompte « Vous contre Alma et Cyrielle », trois portraits", JSON.stringify(p3.j) === '["a","b","c"]'
+    && dec3[0] === "Vous contre Alma et Cyrielle" && dec3[1] === 3, { j: p3.j, dec3 });
+  const plan3 = [
+    async q => { await toucher(a3, q.b); await attendre(1200); await toucher(b3, q.b); await toucher(c3, faux(q)); },                          // Alma, puis Basile ; Cyrielle se trompe
+    async q => { await toucher(c3, q.b); await attendre(800); await toucher(b3, q.b); await attendre(800); await toucher(a3, q.b); },        // Cyrielle, Basile, Alma
+    async () => {},                                                                                                                          // personne
+    async q => { await Promise.all([toucher(b3, q.b), toucher(c3, q.b)]); await toucher(a3, faux(q)); },                                     // Basile et Cyrielle ensemble
+  ];
+  const reste3 = i => async q => { await toucher(a3, q.b); await attendre(800); await toucher(b3, i % 2 ? faux(q) : q.b); await toucher(c3, faux(q)); };
+  const prevu3 = [r => r.a === 20 && r.b >= 11 && r.b <= 19 && r.c === 0, r => r.c > r.b && r.b > r.a && r.a > 0, r => !r.a && !r.b && !r.c, r => r.b > 0 && r.c > 0 && !r.a];
+  const total3 = { a: 0, b: 0, c: 0 }, res3 = [];
+  const vue3 = p => p.evaluate(() => ["moi", "lui", "lui2"].map(k => Number(document.querySelector("#dl-pts-" + k).textContent)));
+  const manche3 = p => p.evaluate(() => ({ cache: document.querySelector("#dl-manche").hidden, titre: (document.querySelector("#dl-manche .dl-ecran-titre") || {}).textContent, verdict: document.querySelector("#dl-verdict").textContent,
+    lignes: [...document.querySelectorAll("#dl-manche .dl-podium-manche li")].map(l => [l.querySelector("b").textContent, l.querySelector("span").textContent, l.querySelector("em").textContent, !!l.querySelector("img.mc-avatar")]) }));
+  for (let i = 0; i < 10; i++) {
+    await Promise.all([a3, b3, c3].map(p => visible(p, i)));
+    const q = p3.q[i];
+    if (i === 0) {
+      const t = await a3.evaluate(() => ({ trois: document.querySelector("#dl-tableau").classList.contains("dl-trois"), lui2: !document.querySelector("#dl-camp-lui2").hidden,
+        noms: ["moi", "lui", "lui2"].map(k => document.querySelector("#dl-nom-" + k).textContent), avs: [...document.querySelectorAll("#dl-tableau img.mc-avatar")].map(i => i.getAttribute("src")),
+        deborde: document.documentElement.scrollWidth > innerWidth + 1 }));
+      const tc = await c3.evaluate(() => ["lui", "lui2"].map(k => document.querySelector("#dl-nom-" + k).textContent));
+      await capture(a3, "13-trois-question");
+      verifier("Duel à trois : trois scores en haut (vous, puis vos deux adversaires, avec leur portrait), sans débordement", t.trois && t.lui2 && t.noms.join() === "Alma,Basile,Cyrielle"
+        && t.avs.length === 3 && /medecin/.test(t.avs[2]) && tc.join() === "Alma,Basile" && !t.deborde, { t, tc });
+    }
+    await (plan3[i] || reste3(i))(q);
+    await Promise.all([a3, b3, c3].map(p => verdict(p, i)));
+    const res = (await lireBase(`duels/${code3}/res/${p3.id}-${i}`)) || {}, clics = (await lireBase(`duels/${code3}/clics/${p3.id}-${i}`)) || {};
+    const pt = r => clics[r] && clics[r].c === q.b ? valeur(clics[r].ms) : 0;
+    verifier(`Duel à trois, question ${i + 1} : les points des trois joueurs`, ["a", "b", "c"].every(r => res[r] === pt(r)) && (prevu3[i] || (r => r.a > r.c && r.c === 0))(res), { res, clics });
+    res3.push(res); for (const r of ["a", "b", "c"]) total3[r] += Number(res[r]) || 0;
+    if (i === 0 || i === 3) {
+      await Promise.all([a3, b3, c3].map(p => p.waitForFunction(() => !document.querySelector("#dl-manche").hidden, null, { timeout: 4000 }).catch(() => {})));
+      const [ma, mb, mc] = await Promise.all([a3, b3, c3].map(manche3));
+      if (i === 0) {
+        await attendre(500); await capture(a3, "14-trois-manche"); await capture(c3, "14-trois-manche-perdue");
+        verifier("Duel à trois : mini-podium de la question (rang, portrait, nom, points et temps)", !ma.cache && ma.titre === "Manche gagnée" && ma.lignes.length === 3
+          && ma.lignes.map(l => l[0] + l[1]).join() === "1Vous,2Basile,–Cyrielle" && ma.lignes.every(l => l[3]) && /^\+20 en /.test(ma.lignes[0][2]) && ma.lignes[2][2] === "mauvaise réponse", ma);
+        verifier("Duel à trois : verdict du gagnant, avec les points des deux autres", new RegExp(`^Manche pour vous : \\+20 \\(Basile \\+${res.b}, Cyrielle \\+0\\)$`).test(ma.verdict), ma.verdict);
+        verifier("Duel à trois : chez le dernier, « Alma passe devant vous »", mc.titre === "Alma passe devant vous" && mc.lignes.map(l => l[1]).join() === "Alma,Basile,Vous"
+          && mc.verdict === "Manche pour Alma : +20 (vous +0)", mc);
+      } else if (res.b === res.c) {
+        await capture(a3, "15-trois-egalite");
+        verifier("Duel à trois : ex æquo en tête, « Basile et Cyrielle passent devant vous » ; « Égalité en tête » pour eux", ma.titre === "Basile et Cyrielle passent devant vous"
+          && ma.verdict === `Manche pour Basile et Cyrielle : +${res.b} (vous +0)` && mb.titre === "Égalité en tête" && mb.verdict === `Égalité en tête : +${res.b}`
+          && mb.lignes.map(l => l[0]).join() === "1,1,–", { ma, mb });
+      }
+    }
+    if (i === 2) verifier("Duel à trois : personne ne marque", (await a3.textContent("#dl-verdict")) === "Personne ne marque");
+    const [va, vb, vc] = await Promise.all([a3, b3, c3].map(vue3));
+    verifier(`Duel à trois, question ${i + 1} : même score sur les trois appareils`, va.join() === [total3.a, total3.b, total3.c].join() && vb.join() === [total3.b, total3.a, total3.c].join()
+      && vc.join() === [total3.c, total3.a, total3.b].join(), { va, vb, vc, total3 });
+  }
+  await Promise.all([a3, b3, c3].map(p => p.waitForSelector("#dl-fin:not([hidden])", { timeout: 15000 })));
+  await attendre(1000); await capture(a3, "16-trois-fin"); await capture(c3, "16-trois-fin-3e");
+  const fin3 = p => p.evaluate(() => ({ titre: document.querySelector("#dl-fin-titre").textContent, score: document.querySelector("#dl-fin-score").textContent,
+    marches: [...document.querySelectorAll("#dl-fin-portraits.dl-podium .dl-marche")].map(m => [(m.className.match(/dl-m\d/) || [""])[0], m.querySelector("span").textContent, Number(m.querySelector("b").textContent), !!m.querySelector("img.mc-avatar")]),
+    recap: [...document.querySelectorAll("#dl-recap .dl-gagnant")].map(x => x.textContent), temps: document.querySelector("#dl-fin-temps").textContent, duels: window.__duels,
+    deborde: document.documentElement.scrollWidth > innerWidth + 1 }));
+  const [fa, fb, fc] = await Promise.all([a3, b3, c3].map(fin3));
+  const ordre3 = total3.a > total3.b && total3.b > total3.c;
+  verifier("Duel à trois, fin : Alma 1re, Basile 2e, Cyrielle 3e (barème de la partie)", ordre3, total3);
+  verifier("Duel à trois, fin : titres et places (« Victoire ! », « Alma gagne »)", fa.titre === "Victoire !" && fb.titre === "Alma gagne" && fc.titre === "Alma gagne"
+    && fa.score === `1re place · ${total3.a} points` && fb.score === `2e place · ${total3.b} points` && fc.score === `3e place · ${total3.c} point${total3.c > 1 ? "s" : ""}`, { fa: [fa.titre, fa.score], fb: [fb.titre, fb.score], fc: [fc.titre, fc.score] });
+  verifier("Duel à trois, fin : podium (argent, or, bronze) avec portraits, noms et points", JSON.stringify(fa.marches) === JSON.stringify([["dl-m2", "Basile", total3.b, true], ["dl-m1", "Vous", total3.a, true], ["dl-m3", "Cyrielle", total3.c, true]])
+    && JSON.stringify(fc.marches.map(m => m[1])) === '["Basile","Alma","Vous"]', { a: fa.marches, c: fc.marches });
+  verifier("Duel à trois, fin : récapitulatif avec les points des trois à chaque question, et les moyennes de chacun", fa.recap.length === 10 && fa.recap.every((t, k) => t === `${res3[k].a} · ${res3[k].b} · ${res3[k].c}`)
+    && fc.recap[0] === `${res3[0].c} · ${res3[0].a} · ${res3[0].b}` && /· Vous : \d+ bonnes réponses, .* · Basile : \d+ bonnes réponses, .* · Cyrielle : \d+ bonnes réponses/.test(fa.temps), { recap: fa.recap, temps: fa.temps });
+  verifier("Duel à trois, classement : la 1re place seule est une victoire ; les autres, une défaite ; chacun ses points",
+    fa.duels.length === 1 && fa.duels[0].victoire === true && fa.duels[0].nul === false && fa.duels[0].points === total3.a
+    && [[fb, total3.b], [fc, total3.c]].every(([f, n]) => f.duels.length === 1 && f.duels[0].victoire === false && f.duels[0].nul === false && f.duels[0].points === n), { a: fa.duels, b: fb.duels, c: fc.duels });
+  verifier("Duel à trois, fin : pas de débordement horizontal", !fa.deborde && !fc.deborde);
+  // Revanche : elle part quand les trois l'ont demandée.
+  const rv3 = p => p.evaluate(() => ({ bouton: document.querySelector("#dl-revanche").textContent, off: document.querySelector("#dl-revanche").disabled, texte: document.querySelector("#dl-fin-invite").textContent }));
+  await a3.click("#dl-revanche"); await attendre(1200);
+  const r31 = { a: await rv3(a3), c: await rv3(c3) };
+  verifier("Duel à trois, revanche demandée par l'hôte : il attend les deux autres, qui voient la demande", r31.a.off && r31.a.texte === "En attente de Basile et Cyrielle…"
+    && r31.c.bouton === "Accepter la revanche" && r31.c.texte === "Alma veut une revanche !", r31);
+  await b3.click("#dl-revanche"); await attendre(1200);
+  const r32 = { a: await rv3(a3), c: await rv3(c3), id: (await lireBase(`duels/${code3}/partie`)).id };
+  verifier("Duel à trois, revanche : à deux demandes sur trois, rien ne part ; le 3e voit les deux", r32.id === p3.id && r32.a.texte === "En attente de Cyrielle…"
+    && r32.c.texte === "Alma et Basile veulent une revanche !", r32);
+  await c3.click("#dl-revanche");
+  await Promise.all([a3, b3, c3].map(p => p.waitForSelector("#dl-partie:not([hidden])", { timeout: 10000 })));
+  const p4 = await lireBase(`duels/${code3}/partie`);
+  verifier("Duel à trois, revanche : acceptée par les trois, elle repart à trois", p4.id !== p3.id && JSON.stringify(p4.j) === '["a","b","c"]', { id: p4.id, j: p4.j });
+  for (const [n, x] of [["Alma", A3], ["Basile", B3], ["Cyrielle", C3]]) verifier(`Duel à trois : aucune erreur de script (${n})`, !x.erreurs.length, x.erreurs);
+  await A3.ctx.close(); await B3.ctx.close(); await C3.ctx.close();
 } finally {
   await nav.close(); serveur.close(); emu.kill();
 }
