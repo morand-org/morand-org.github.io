@@ -88,6 +88,20 @@
 .dl-gain-moi { left: 38%; }
 .dl-gain-lui { right: 38%; color: var(--or-texte); }
 .dl-gain.dl-monte { animation: dl-monte 1.3s 0.5s both; }
+.dl-camp[hidden] { display: none; }
+/* À trois : trois colonnes centrées (portrait et points, le nom dessous) ; « a répondu » sous chaque adversaire. */
+.dl-tableau.dl-trois { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.dl-trois .dl-camp { position: relative; flex-wrap: wrap; justify-content: center; gap: 0 6px; text-align: center; }
+.dl-trois .dl-av { order: 1; }
+.dl-trois .dl-av .mc-avatar { width: 28px; height: 28px; }
+.dl-trois .dl-points { order: 2; font-size: 1.9rem; }
+.dl-trois .dl-nom { order: 3; flex: 0 0 100%; font-size: 0.78rem; }
+.dl-trois .dl-a-clique { left: 0; right: 0; bottom: -14px; font-size: 0.62rem; }
+.dl-trois .dl-gain { top: -8px; font-size: 1.3rem; }
+.dl-trois .dl-gain-moi { left: 22%; }
+.dl-trois .dl-gain-lui { left: 55%; right: auto; }
+.dl-trois .dl-gain-lui2 { right: 4%; }
+.dl-gain-lui2 { color: var(--or-texte); }
 
 /* Points en jeu : 10 crans dorés qui s'éteignent un par demi-seconde (5 s par question : 10 points de vitesse en moins d'une
    demi-seconde, puis un de moins par demi-seconde). */
@@ -110,11 +124,13 @@
 .dl-epingle-corps { stroke: #3b2a1a; stroke-width: 1.2px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 2px 2px rgba(59, 42, 26, 0.45)); }
 .dl-epingle-moi .dl-epingle-corps { fill: #c9a45c; }
 .dl-epingle-lui .dl-epingle-corps { fill: #b0503a; }
+.dl-epingle-lui2 .dl-epingle-corps { fill: #4f6f86; }
 .dl-epingle-point { fill: #fbf4e1; }
 .dl-epingle-anim { animation: dl-plante 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) both; }
 @keyframes dl-plante { from { transform: translateY(-16px); opacity: 0; } }
 .dl-trait-moi { stroke: #6b4a1e; }
 .dl-trait-lui { stroke: #8f3a27; }
+.dl-trait-lui2 { stroke: #3e5a6e; }
 .dl-question { margin-top: 2px; margin-bottom: 12px; font-family: var(--atlas); font-weight: 600; }
 .dl-drapeau { width: auto; max-width: min(280px, 70vw); height: min(180px, 20vh); object-fit: contain; }
 .dl-choix .cp-option { -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; background: var(--papier); font: 600 1.25rem/1.15 var(--atlas); }
@@ -140,6 +156,12 @@
 .dl-face .mc-avatar { width: 64px; height: 64px; box-shadow: 0 0 0 2px var(--beige), 0 0 0 3.5px var(--or), 0 4px 12px rgba(138, 107, 42, 0.3); }
 .dl-face-moi { animation: dl-de-gauche 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
 .dl-face-lui { animation: dl-de-droite 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+/* À trois : « Vous contre X et Y », le 2e portrait descend du haut. */
+.dl-face-haut { animation: dl-tombe 0.6s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.dl-ecran-duel.dl-trois { gap: 8px; font-size: 1.35rem; }
+.dl-ecran-duel.dl-trois > i { font-size: 1rem; }
+.dl-ecran-duel.dl-trois .dl-face { max-width: 28%; }
+.dl-ecran-duel.dl-trois .dl-face .mc-avatar { width: 54px; height: 54px; }
 .dl-ecran-note { max-width: 290px; font: 500 0.9rem/1.5 var(--sans); color: var(--encre-2); }
 .dl-rose { position: relative; display: grid; place-items: center; width: 230px; height: 230px; }
 .dl-rose svg { position: absolute; inset: 0; animation: dl-tourne 7s linear infinite; }
@@ -155,11 +177,26 @@
 .dl-intro b { font: 700 6rem/1 var(--atlas); color: var(--or-texte); animation: dl-medaille 0.6s both; }
 .dl-intro i { display: block; height: 2px; background: var(--or); animation: dl-trait 0.7s ease both; }
 .dl-manche { background: color-mix(in srgb, var(--beige) 93%, transparent); animation: dl-apparait 0.25s ease both; }
+.dl-manche:has(.dl-podium-manche) { background: var(--beige); }   /* à trois : rien de la question ne transparaît sous le mini-podium */
 .dl-manche.dl-perd { background: linear-gradient(color-mix(in srgb, var(--sable) 30%, var(--beige)) 82%, var(--beige)); }
 .dl-ecran-titre { font: 600 2.3rem/1.1 var(--atlas); animation: dl-leve 0.45s 0.25s both; }
 .dl-perd .dl-ecran-titre { position: relative; max-width: 320px; font-style: italic; font-weight: 700; }
 .dl-lignes { position: relative; display: flex; flex-direction: column; gap: 5px; font: 600 0.86rem/1.3 var(--sans); color: var(--or-texte); animation: dl-leve 0.45s 0.35s both; }
 .dl-lignes span + span { color: var(--discret); }
+/* Mini-podium de la question (à trois) : chaque joueur classé, médaille, portrait, nom et détail. */
+.dl-podium-manche { position: relative; display: flex; flex-direction: column; gap: 6px; width: min(100%, 340px); margin: 0; padding: 0; list-style: none;
+  text-align: left; animation: dl-leve 0.45s 0.35s both; }
+.dl-podium-manche li { display: grid; grid-template-columns: 26px 32px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 8px;
+  padding: 6px 10px; border: 1px solid var(--filet); border-radius: 12px; background: var(--papier); }
+.dl-podium-manche li.dl-pm-moi { border-color: var(--or); box-shadow: 0 0 0 1px var(--or) inset; }
+.dl-podium-manche b { grid-row: 1 / 3; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--filet);
+  font: 700 0.8rem/1 var(--sans); color: var(--encre-2); }
+.dl-pm-1 b { background: linear-gradient(145deg, #f0d58a, #c5a059); color: #3b2a10; }
+.dl-pm-2 b { background: linear-gradient(145deg, #eef0f2, #aab1b8); color: #2c3136; }
+.dl-pm-3 b { background: linear-gradient(145deg, #e8b48a, #b07a4f); color: #3a2212; }
+.dl-podium-manche .mc-avatar, .dl-podium-manche .mc-sans { grid-row: 1 / 3; width: 32px; height: 32px; }
+.dl-podium-manche span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 0.92rem/1.2 var(--sans); color: var(--encre); }
+.dl-podium-manche em { font: 500 0.76rem/1.3 var(--sans); font-style: normal; color: var(--discret); }
 .dl-ecran-bonne { position: relative; max-width: 320px; font: 500 0.9rem/1.4 var(--sans); color: var(--encre-2); animation: dl-leve 0.45s 0.5s both; }
 .dl-ecran-bonne b { color: var(--or-texte); }
 /* Manche gagnée : sceau de cire et éclats d'or. */
@@ -208,6 +245,7 @@
 @keyframes dl-apparait { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dl-de-gauche { from { transform: translateX(-90px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes dl-de-droite { from { transform: translateX(90px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes dl-tombe { from { transform: translateY(-70px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes dl-passe { 0% { transform: translateX(-260px) rotate(-14deg); opacity: 0; filter: blur(3px); } 60% { transform: translateX(14px) rotate(3deg); opacity: 1; filter: none; } 100% { transform: none; opacity: 1; } }
 @keyframes dl-trait { from { width: 0; } to { width: 140px; } }
 @media (prefers-color-scheme: dark) { .dl-desert { filter: brightness(0.62) saturate(0.85); } }
@@ -215,7 +253,7 @@
   .dl-rose svg { animation: none; }
   .dl-rafales, .dl-etincelles { display: none; }
   .dl-voile.dl-pop, .dl-intro b, .dl-intro i, .dl-manche, .dl-sceau b, .dl-egal, .dl-ecran-titre, .dl-lignes, .dl-ecran-bonne, .dl-gain.dl-monte,
-  .dl-face-moi, .dl-face-lui, .dl-passe, .dl-fin-portraits .mc-avatar { animation-duration: 0.01ms; animation-delay: 0s; }
+  .dl-face-moi, .dl-face-lui, .dl-face-haut, .dl-passe, .dl-fin-portraits .mc-avatar, .dl-podium-manche, .dl-marche, .dl-marche i { animation-duration: 0.01ms; animation-delay: 0s; }
   .dl-crans i { transition: none; }
 }
 
@@ -243,6 +281,21 @@
 .dl-fin-portraits .mc-avatar { box-shadow: 0 0 0 3px var(--beige), 0 0 0 5.5px var(--or), 0 8px 22px rgba(138, 107, 42, 0.35); animation: dl-medaille 0.7s 0.1s both; }
 .dl-fin-portraits.dl-deux .mc-avatar { width: 92px; height: 92px; }
 .dl-fin-portraits.dl-deux .mc-avatar + .mc-avatar { animation-delay: 0.25s; }
+/* À trois : podium (argent, or, bronze), chaque marche avec son portrait, son nom et ses points. */
+.dl-fin-portraits.dl-podium { align-items: flex-end; gap: 8px; margin: 4px 0 12px; }
+.dl-marche { display: flex; flex-direction: column; align-items: center; gap: 4px; width: min(31%, 120px); min-width: 0; animation: dl-leve 0.5s both; }
+.dl-marche.dl-m1 { animation-delay: 0.35s; }
+.dl-marche.dl-m2 { animation-delay: 0.15s; }
+.dl-marche .mc-avatar { width: 56px; height: 56px; animation: none; }
+.dl-marche.dl-m1 .mc-avatar { width: 72px; height: 72px; }
+.dl-marche > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 0.86rem/1.2 var(--sans); color: var(--encre); }
+.dl-marche-moi > span { color: var(--or-texte); }
+.dl-marche > b { font: 700 1.25rem/1 var(--atlas); color: var(--or-texte); }
+.dl-marche > i { display: grid; place-items: center; align-self: stretch; height: 30px; border-radius: 8px 8px 0 0; font: 700 0.95rem/1 var(--sans); font-style: normal;
+  background: linear-gradient(145deg, #e8b48a, #b07a4f); color: #3a2212; transform-origin: bottom; animation: dl-marche 0.5s both; }
+.dl-m1 > i { height: 64px; background: linear-gradient(145deg, #f0d58a, #c5a059); color: #3b2a10; }
+.dl-m2 > i { height: 44px; background: linear-gradient(145deg, #eef0f2, #aab1b8); color: #2c3136; }
+@keyframes dl-marche { from { transform: scaleY(0); } to { transform: none; } }
 .dl-fin-temps { margin: 4px 0 0; font: 500 0.86rem/1.4 var(--sans); color: var(--discret); }
 .dl-recap li > span:first-child { flex: 1; min-width: 0; }
 .dl-recap .dl-gagnant { flex: none; min-width: 4.5em; text-align: right; font: 600 0.78rem var(--sans); color: var(--discret); }
