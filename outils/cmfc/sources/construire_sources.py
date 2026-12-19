@@ -3264,6 +3264,13 @@ ajouter_extraits("SRC-DEPRESCRIPTION-BZRA-2018",
   E("SRC-BZRA-algo-institution", "Algorithme (2019), conseils sur le sommeil en établissement", ["1. Pull up curtains during the day to obtain bright light", "activity & discourage daytime sleeping", "7. Have the resident toilet before going to bed", "8. Encourage regular bedtime and rising times", "9. Avoid waking at night to provide direct care", "2. Keep alarm to a minimum", "6. Restrict food, caffeine, smoking before bedtime", "number of naps", "no naps after 2 pm)"], ["KE-058-03d"], L8 + "insomnie/algo-bzra-en-brut.txt"),
 )
 
+ajouter_extraits("SRC-BC-ALCOOL-2024",
+  E("SRC-BC-ALC-declencheurs", "Tableau 2, indications cliniques du dépistage", ["Significant life event (e.g., death of spouse or family member, divorce).", "High blood pressure", "Recent and/or repeated physical trauma, burns, injuries, accidents, or falls", "Laboratory investigations indicate elevated liver enzymes"], ["KE-101-01", "KE-101-03", "KE-101-05"], L8 + "alcool/bc-aud-brut.txt"),
+  E("SRC-BC-ALC-faible-risque", "Recommandation 8", ["8. For patients at low risk of severe complications of alcohol withdrawal (ie., PAWSS < 4), consider prescribing", "alternatives to benzodiazepines, e.g., gabapentin, carbamazepine and/or adjuvants such as clonidine", "Benzodiazepines are not a preferred option for outpatient withdrawal management due to their side effects,"], ["KE-101-09"], L8 + "alcool/bc-aud-brut.txt"),
+  E("SRC-BC-ALC-hospitalisation", "Recommandation 9", ["prescription. This is ideally completed in an inpatient setting (i.e., a withdrawal management facility or hospital).", "Where inpatient admission is not available, benzodiazepine medications can be offered to patients in outpatient", "settings if they can be closely monitored and supported."], ["KE-101-09"], L8 + "alcool/bc-aud-brut.txt"),
+  E("SRC-BC-ALC-continuite", "Recommandations 11 et 16", ["11. When possible, patients who complete withdrawal management should be offered continuing care.", "16. Consider providing all patients with AUD information about and referrals to peer-support services, harm", "reduction interventions and/or other recovery-oriented services in the community."], ["KE-101-09", "KE-101-11"], L8 + "alcool/bc-aud-brut.txt"),
+)
+
 
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
