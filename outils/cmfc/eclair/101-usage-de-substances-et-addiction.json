@@ -1,0 +1,907 @@
+{
+  "sujet": {
+    "rang": 101,
+    "titre": "Usage de substances et addiction"
+  },
+  "note": "Sources : Repères canadiens sur l'alcool et la santé (CCDUS, 2023) ; lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024, source provinciale, adaptation de la ligne directrice nationale de 2023) ; ligne directrice nationale de l'ICRAS sur le trouble lié à l'usage d'opioïdes (mise à jour 2024) ; Choisir avec soin.",
+  "questions": [
+    {
+      "id": "E-101-001",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-101-01"
+      ],
+      "enonce": "Chez qui la ligne directrice de la Colombie-Britannique recommande-t-elle de dépister la consommation d'alcool ?",
+      "choix": [
+        "Chez chaque patient, de routine",
+        "Seulement en cas d'ivresse",
+        "Seulement après 65 ans",
+        "Seulement chez les hommes adultes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), on dépiste de façon systématique, chez tous les patients, une consommation d'alcool au-delà des limites à faible risque.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-002",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-101-04"
+      ],
+      "enonce": "Quel outil la ligne directrice de la Colombie-Britannique propose-t-elle pour dépister l'alcool chez les jeunes ?",
+      "choix": [
+        "Le CRAFFT",
+        "Le PAWSS",
+        "Le PHQ-9",
+        "Le CHA2DS2-VASc"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), on dépiste la consommation d'alcool des jeunes avec l'outil CRAFFT (Car, Relax, Alone, Forget, Friends, Trouble).",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-101-01"
+      ],
+      "enonce": "Combien d'alcool pur contient un verre standard au Canada ?",
+      "choix": [
+        "13,45 g",
+        "Environ 2 g",
+        "30 g",
+        "50 g"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les Repères canadiens sur l'alcool et la santé (CCDUS, 2023), un verre standard contient 17,05 ml ou 13,45 g d'alcool pur, soit l'équivalent d'un verre de vin de 5 oz (142 ml) à 12 %.",
+      "sources": [
+        {
+          "extrait": "SRC-CCDUS-verre",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-101-02a"
+      ],
+      "enonce": "Selon les Repères canadiens, quel niveau de risque correspond à 3 à 6 verres standard par semaine ?",
+      "choix": [
+        "Modéré",
+        "Faible",
+        "Nul",
+        "Très élevé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les Repères canadiens sur l'alcool et la santé (CCDUS, 2023), le risque est faible à 2 verres standard ou moins par semaine, modéré de 3 à 6 verres et de plus en plus élevé à partir de 7 verres.",
+      "sources": [
+        {
+          "extrait": "SRC-CCDUS-continuum",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-005",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-101-02a"
+      ],
+      "enonce": "Quelle quantité d'alcool est sûre pendant la grossesse selon les Repères canadiens ?",
+      "choix": [
+        "Pas de quantité sûre connue",
+        "Un verre par jour",
+        "Deux verres standard par semaine",
+        "Un verre par occasion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les Repères canadiens sur l'alcool et la santé (CCDUS, 2023), pendant la grossesse ou quand on essaie de devenir enceinte, il n'existe pas de quantité d'alcool connue comme sûre.",
+      "sources": [
+        {
+          "extrait": "SRC-CCDUS-continuum",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-02a",
+        "KE-101-08"
+      ],
+      "enonce": "Dépistage positif à risque modéré, sans trouble lié à l'usage d'alcool : quelle intervention recommande-t-on ?",
+      "choix": [
+        "Une intervention brève",
+        "Une cure fermée",
+        "Un sevrage aux benzodiazépines",
+        "De la naltrexone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), on fait une intervention brève chez tout patient dont la consommation est à risque modéré ou élevé sans critères d'un trouble lié à l'usage d'alcool.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-intervention",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-08"
+      ],
+      "enonce": "Quelle approche aide le patient à atteindre ses objectifs liés à sa consommation ?",
+      "choix": [
+        "L'entretien motivationnel",
+        "La confrontation directe et répétée",
+        "Le contrat de punition",
+        "La menace de signalement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), on envisage une approche fondée sur l'entretien motivationnel pour soutenir l'atteinte des objectifs, en respectant les décisions et les objectifs du patient.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-intervention",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-ALC-reduction",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-101-05",
+        "KE-101-03"
+      ],
+      "enonce": "Quelle affection nouvelle ou aggravée doit déclencher un dépistage de l'alcool ?",
+      "choix": [
+        "L'hypertension artérielle",
+        "Une verrue plantaire",
+        "Une myopie légère de l'œil droit",
+        "Une carie dentaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), l'apparition ou l'aggravation d'une affection pouvant être liée à l'alcool, comme l'hypertension, la dépression, l'insomnie ou la perte de mémoire, doit déclencher un dépistage de l'alcool.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-declencheurs",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-ALC-indications",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-101-03"
+      ],
+      "enonce": "Une personne âgée fait des chutes et a des pertes de mémoire : que dépistez-vous aussi ?",
+      "choix": [
+        "La consommation d'alcool",
+        "Le statut vaccinal",
+        "Le groupe sanguin",
+        "L'allergie aux arachides"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), des chutes récentes et une perte de mémoire font partie des situations qui doivent déclencher un dépistage de l'alcool, peu importe la date du dernier.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-indications",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-101-05"
+      ],
+      "enonce": "Quel résultat de laboratoire inexpliqué doit déclencher un dépistage de l'alcool ?",
+      "choix": [
+        "Des enzymes hépatiques élevées",
+        "Une ferritine un peu basse",
+        "Une TSH à la limite basse",
+        "Une créatinine légèrement abaissée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), des enzymes hépatiques élevées autrement inexpliquées font partie des situations qui doivent déclencher un dépistage de l'alcool.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-declencheurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Quel outil évalue le risque de complications graves du sevrage d'alcool ?",
+      "choix": [
+        "L'échelle PAWSS",
+        "Le questionnaire CAGE",
+        "L'échelle de Glasgow",
+        "Le PHQ-9"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), l'échelle PAWSS est un outil validé qui évalue le risque de complications graves du sevrage et sert à choisir la trajectoire de prise en charge.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-sevrage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "PAWSS inférieur à 4 : quel médicament peut-on prescrire pour un sevrage d'alcool en externe ?",
+      "choix": [
+        "La gabapentine",
+        "L'halopéridol",
+        "La méthadone orale",
+        "La quétiapine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), chez un patient à faible risque de complications graves (PAWSS < 4), on envisage des solutions de rechange aux benzodiazépines, comme la gabapentine, la carbamazépine ou la clonidine en appoint.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-faible-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "PAWSS de 4 ou plus : que recommande-t-on pour le sevrage d'alcool ?",
+      "choix": [
+        "Une benzodiazépine brève",
+        "De la gabapentine seule",
+        "Un arrêt sans médicament",
+        "Une benzodiazépine au long cours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), chez un patient à risque élevé de complications graves (PAWSS ≥ 4), on offre une benzodiazépine pour une courte durée, idéalement à l'hôpital ou dans un centre de sevrage.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-sevrage",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-ALC-hospitalisation",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "PAWSS élevé : où se fait idéalement le sevrage d'alcool ?",
+      "choix": [
+        "En milieu hospitalier",
+        "À domicile, seul",
+        "Au travail",
+        "Dans un refuge sans personnel"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), le sevrage d'un patient à risque élevé se fait idéalement à l'hôpital ou dans un centre de sevrage ; sinon, en externe seulement si une surveillance et un soutien étroits sont possibles.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-hospitalisation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Après un sevrage d'alcool, que faut-il offrir au patient ?",
+      "choix": [
+        "Un traitement de suite",
+        "Un congé sans suivi",
+        "Une benzodiazépine à vie",
+        "Un ISRS pour l'envie de boire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), le patient qui termine un sevrage devrait recevoir des soins continus : le sevrage est une intervention brève qui ne règle pas les causes du trouble et sert de pont vers ces soins.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-continuite",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-ALC-sevrage",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Quels médicaments sont de première intention pour un trouble modéré à grave lié à l'usage d'alcool ?",
+      "choix": [
+        "Naltrexone ou acamprosate",
+        "Lorazépam ou diazépam au long cours",
+        "Sertraline ou citalopram",
+        "Quétiapine ou olanzapine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), la naltrexone et l'acamprosate sont les agents de première intention ; les benzodiazépines ne servent pas de traitement continu, et on ne prescrit pas d'antipsychotique ni d'ISRS pour traiter le trouble lui-même.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-pharmaco",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-ALC-benzo-isrs",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Quel médicament convient si l'objectif est de réduire la consommation d'alcool plutôt que de cesser ?",
+      "choix": [
+        "La naltrexone",
+        "L'acamprosate",
+        "Le lorazépam",
+        "La sertraline"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), la naltrexone est recommandée pour un objectif d'abstinence ou de réduction de la consommation, alors que l'acamprosate l'est pour un objectif d'abstinence.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-pharmaco",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Quelle contre-indication à la naltrexone faut-il rechercher ?",
+      "choix": [
+        "Un usage d'opioïdes",
+        "Une hypertension artérielle traitée",
+        "Un asthme léger",
+        "Une migraine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), la naltrexone est contre-indiquée en cas d'usage concomitant d'opioïdes (prescrits ou non) et de dysfonction hépatique grave ; elle peut être commencée sans exiger l'abstinence.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-naltrexone",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CHOISIR-ADD-naltrexone",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-10"
+      ],
+      "enonce": "Quelle analyse fait partie du bilan d'un trouble lié à l'usage d'alcool ?",
+      "choix": [
+        "Le VGM",
+        "La troponine",
+        "La lipase",
+        "Le BNP"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), le bilan comprend l'ALT, l'AST, la GGT, la créatinine et le DFG, le VGM, un dépistage urinaire de drogues et les sérologies VIH et hépatite C.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-bilan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-11"
+      ],
+      "enonce": "Comment la ligne directrice de la Colombie-Britannique propose-t-elle d'impliquer la famille ?",
+      "choix": [
+        "Au plan, avec l'accord du patient",
+        "En la tenant à l'écart",
+        "Par la surveillance de ses appels",
+        "Par un contrat de punition"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon les lignes directrices de la Colombie-Britannique sur l'alcool (2024, source provinciale), on encourage la participation de la famille et de l'entourage à la planification du traitement et aux décisions, quand le patient le juge approprié.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-ALC-soutien",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Quel est le traitement de référence du trouble lié à l'usage d'opioïdes ?",
+      "choix": [
+        "Un agoniste opioïde",
+        "Le sevrage seul en centre",
+        "Les benzodiazépines",
+        "La psychothérapie seule"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (médecine des toxicomanies, 2022), le traitement par agoniste opioïde est la norme de référence du trouble lié à l'usage d'opioïdes, et le sevrage ne doit pas être offert seul.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-ADD-sevrage",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ICRAS-r3",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Quels médicaments sont les options standard de première intention du traitement par agoniste opioïde ?",
+      "choix": [
+        "Buprénorphine et méthadone",
+        "Naltrexone et clonidine seule",
+        "Morphine et codéine",
+        "Lorazépam et diazépam"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice nationale sur le trouble lié à l'usage d'opioïdes (ICRAS, 2024), la buprénorphine et la méthadone doivent toutes deux être considérées comme des options standard de première intention.",
+      "sources": [
+        {
+          "extrait": "SRC-ICRAS-r1",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Quel risque est accru quand on offre seulement un sevrage dans le trouble lié à l'usage d'opioïdes ?",
+      "choix": [
+        "Rechute et mortalité",
+        "Insomnie légère",
+        "Prise de poids",
+        "Hypertension artérielle sévère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice nationale sur le trouble lié à l'usage d'opioïdes (ICRAS, 2024), le sevrage seul ne doit pas être offert, en raison des taux accrus de rechute, de morbidité et de mortalité ; un traitement à long terme est recommandé.",
+      "sources": [
+        {
+          "extrait": "SRC-ICRAS-r3",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ICRAS-2018-sevrage",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-101-02b"
+      ],
+      "enonce": "Quelle mesure de réduction des méfaits offre-t-on à un patient qui consomme des opioïdes ?",
+      "choix": [
+        "Une naloxone à emporter",
+        "Un test d'urine",
+        "Un contrat signé",
+        "Un signalement à la police"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice nationale sur le trouble lié à l'usage d'opioïdes (ICRAS, 2024), on offre des stratégies de réduction des méfaits, dont du matériel de consommation stérile, de l'éducation sur la prévention des surdoses et des trousses de naloxone à emporter.",
+      "sources": [
+        {
+          "extrait": "SRC-ICRAS-r8",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-025",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-101-06c"
+      ],
+      "enonce": "Quel risque l'association d'opioïdes et de benzodiazépines augmente-t-elle ?",
+      "choix": [
+        "L'arrêt cardiaque",
+        "La goutte",
+        "L'acné",
+        "La cataracte bilatérale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (médecine des toxicomanies, 2022), l'usage concomitant d'opioïdes et de benzodiazépines augmente le risque de dépression respiratoire, d'hypotension et d'arrêt cardiaque.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-ADD-benzo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-026",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Que déconseille Choisir avec soin pour traiter les symptômes de sevrage des opioïdes ?",
+      "choix": [
+        "Les benzodiazépines",
+        "L'hydratation",
+        "Le repos",
+        "Le soutien psychosocial structuré"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (médecine des toxicomanies, 2022), on ne prescrit pas de benzodiazépines pour les symptômes de sevrage des opioïdes, car leur association aux opioïdes augmente le risque de dépression respiratoire, d'hypotension et d'arrêt cardiaque.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-ADD-benzo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-027",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-06b"
+      ],
+      "enonce": "Une benzodiazépine a été commencée lors d'un épisode aigu : que faut-il prévoir ?",
+      "choix": [
+        "Un plan de réduction et d'arrêt",
+        "Un renouvellement automatique annuel",
+        "Une hausse de la dose",
+        "Un passage au long cours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (psychiatrie, 2026), on ne poursuit pas de façon routinière une benzodiazépine commencée lors d'un épisode aigu sans révision attentive et plan de réduction et d'arrêt une fois l'épisode résolu.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-PSY-benzo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
