@@ -1,0 +1,902 @@
+{
+  "sujet": {
+    "rang": 38,
+    "titre": "Examen médical périodique et dépistage"
+  },
+  "note": "Sources : GÉCSSP (cancer colorectal 2016, cancer du poumon 2016, anévrisme de l'aorte abdominale 2017, fractures de fragilité 2023, projet sur le cancer du sein 2024, tabagisme 2025), Choisir avec soin (médecine familiale, 2026) et Québec.ca (dépistage du cancer du sein), signalé comme source provinciale. Les travaux du GÉCSSP ont été mis en pause en mars 2025.",
+  "cas": [
+    {
+      "id": "C-038-01",
+      "milieu": "bureau",
+      "vignette": "M. Arsenault, 62 ans, consulte pour une verrue plantaire. Il n'a pas vu de médecin depuis 10 ans. Il a fumé un paquet et demi par jour pendant 25 ans et a cessé il y a 8 ans. Il n'a aucun symptôme. Il n'a pas d'antécédent personnel ou familial de cancer colorectal. Il ne prend aucun médicament.",
+      "questions": [
+        {
+          "id": "Q-038-001",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-01"
+          ],
+          "enonce": "Que faites-vous au sujet de la prévention lors de cette visite ? Choisissez-en UNE.",
+          "choix": [
+            "Aborder ses dépistages pendant cette visite",
+            "Traiter la verrue et rien de plus",
+            "Lui fixer un examen complet chaque année",
+            "Prescrire un bilan sanguin complet",
+            "Attendre qu'il demande un bilan"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas faire d'examen physique annuel chez l'adulte asymptomatique sans facteur de risque important ; les visites de prévention augmentent toutefois l'adoption des interventions préventives, comme le dépistage du cancer du côlon. Une visite pour un autre motif est une occasion d'aborder la prévention.",
+          "pourquoi_pas": {
+            "1": "Une visite pour un autre motif est une occasion d'aborder ses dépistages.",
+            "2": "Choisir avec soin déconseille l'examen physique annuel chez l'adulte asymptomatique sans facteur de risque important.",
+            "3": "Choisir avec soin déconseille les bilans sanguins annuels non justifiés par le profil de risque.",
+            "4": "Le médecin profite des occasions pour aborder lui-même la prévention."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-MF-examen-annuel",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-bilans",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-002",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Quels dépistages lui proposez-vous maintenant ? Choisissez-en DEUX.",
+          "choix": [
+            "Un test de sang occulte fécal",
+            "Une TDM thoracique à faible dose",
+            "Une coloscopie de dépistage",
+            "Une radiographie pulmonaire",
+            "Un électrocardiogramme",
+            "Une échographie de l'aorte abdominale",
+            "Un dosage de la TSH"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le GÉCSSP recommande le dépistage du cancer colorectal de 50 à 74 ans par recherche de sang occulte dans les selles (RSOSg ou test immunochimique) tous les 2 ans ou par sigmoïdoscopie tous les 10 ans. Il recommande la tomodensitométrie à faible dose chez l'adulte de 55 à 74 ans qui a fumé au moins 30 paquets-années et qui fume encore ou a cessé depuis moins de 15 ans.",
+          "pourquoi_pas": {
+            "2": "Le GÉCSSP recommande de ne pas utiliser la coloscopie comme test de dépistage.",
+            "3": "La radiographie pulmonaire n'est pas recommandée pour dépister le cancer du poumon.",
+            "4": "Choisir avec soin déconseille l'ECG de dépistage chez le patient asymptomatique ou à faible risque.",
+            "5": "Le dépistage de l'anévrisme de l'aorte abdominale s'adresse aux hommes de 65 à 80 ans.",
+            "6": "Choisir avec soin déconseille le dépistage des troubles thyroïdiens chez l'adulte asymptomatique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-CCR-recommandations",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-POUMON-TDM",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-POUMON-radiographie",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-radiographie-ECG",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-GECSSP-AAA-recommandations",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-thyroide",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-003",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Quel élément de son histoire rend le dépistage du cancer du poumon indiqué ? Choisissez-en UNE.",
+          "choix": [
+            "37 paquets-années, cessé depuis 8 ans",
+            "Son âge de 62 ans, seul",
+            "L'absence de symptômes respiratoires",
+            "Sa visite pour une verrue plantaire",
+            "L'absence de médicament"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP recommande le dépistage par tomodensitométrie à faible dose chez l'adulte de 55 à 74 ans qui a fumé au moins 30 paquets-années et qui fume encore ou a cessé depuis moins de 15 ans. Avec 1,5 paquet par jour pendant 25 ans, M. Arsenault a fumé environ 37 paquets-années.",
+          "pourquoi_pas": {
+            "1": "L'âge seul ne suffit pas : il faut aussi au moins 30 paquets-années.",
+            "2": "L'absence de symptômes définit le dépistage, mais ne le rend pas indiqué à elle seule.",
+            "3": "Le motif de consultation n'est pas un critère.",
+            "4": "La prise de médicaments n'est pas un critère."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-POUMON-TDM",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-004",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02",
+            "KE-038-03b"
+          ],
+          "enonce": "Comment le dépistage par tomodensitométrie à faible dose doit-il se faire ? Choisissez-en UNE.",
+          "choix": [
+            "Chaque année, jusqu'à 3 fois de suite",
+            "Une seule fois, puis arrêter",
+            "Tous les 5 ans, jusqu'à 80 ans",
+            "Chaque année, pour le reste de sa vie",
+            "Tous les 2 ans, jusqu'à 85 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP recommande un dépistage annuel par tomodensitométrie à faible dose, jusqu'à trois fois de suite, et seulement dans un milieu qui a l'expertise du diagnostic précoce et du traitement du cancer du poumon.",
+          "pourquoi_pas": {
+            "1": "Le dépistage se fait chaque année, jusqu'à trois fois de suite.",
+            "2": "Le dépistage se fait chaque année, jusqu'à trois fois de suite.",
+            "3": "Le dépistage se fait jusqu'à trois fois de suite.",
+            "4": "Le dépistage se fait chaque année, jusqu'à trois fois de suite, de 55 à 74 ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-POUMON-TDM",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-005",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Quand lui proposerez-vous un dépistage de l'anévrisme de l'aorte abdominale ? Choisissez-en UNE.",
+          "choix": [
+            "Une fois, entre 65 et 80 ans",
+            "Dès maintenant, puis chaque année",
+            "Dès maintenant, car il a fumé",
+            "Une fois, après 80 ans",
+            "Tous les 5 ans dès 60 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP recommande un dépistage unique par échographie de l'anévrisme de l'aorte abdominale chez l'homme de 65 à 80 ans, après une discussion de ses préférences. Il n'a pas fait de recommandation distincte pour les fumeurs, faute de données sur les résultats de leur dépistage, et recommande de ne pas dépister après 80 ans.",
+          "pourquoi_pas": {
+            "1": "Le dépistage est unique et commence à 65 ans.",
+            "2": "Le GÉCSSP n'a pas fait de recommandation distincte pour les fumeurs.",
+            "3": "Le GÉCSSP recommande de ne pas dépister après 80 ans.",
+            "4": "Le dépistage est unique, entre 65 et 80 ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-AAA-recommandations",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-AAA-fumeurs",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-038-02",
+      "milieu": "bureau",
+      "vignette": "Mme Côté, 45 ans, demande « un bilan complet avec toutes les prises de sang, un électrocardiogramme, une radiographie des poumons et la thyroïde ». Elle n'a aucun symptôme, ne fume pas et n'a pas de maladie connue. Son dernier test de dépistage du cancer du col remonte à 5 ans. Sa mère a eu un cancer colorectal à 54 ans.",
+      "questions": [
+        {
+          "id": "Q-038-006",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Lequel de ces examens est indiqué pour elle ? Choisissez-en UNE.",
+          "choix": [
+            "Le dépistage du cancer du col",
+            "Un électrocardiogramme",
+            "Une radiographie pulmonaire",
+            "Un dosage de la TSH",
+            "Un dosage de la vitamine D"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas dépister le cancer du col avant 25 ans ni après 69 ans ; à 45 ans, elle est dans l'intervalle de dépistage. Choisir avec soin déconseille l'ECG et la radiographie pulmonaire de dépistage chez la patiente asymptomatique à faible risque, le dépistage des troubles thyroïdiens chez l'adulte asymptomatique et le dosage systématique de la vitamine D.",
+          "pourquoi_pas": {
+            "1": "L'ECG de dépistage est déconseillé chez la patiente asymptomatique à faible risque.",
+            "2": "La radiographie pulmonaire de dépistage est déconseillée chez la patiente asymptomatique à faible risque.",
+            "3": "Le dépistage des troubles thyroïdiens est déconseillé chez l'adulte asymptomatique non enceinte.",
+            "4": "Le dosage systématique de la vitamine D est déconseillé chez l'adulte à faible risque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-MF-col",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-radiographie-ECG",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-thyroide",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-vitamine-D",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-007",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-03b"
+          ],
+          "enonce": "Elle insiste pour avoir des prises de sang chaque année. Que lui expliquez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Les tests se choisissent selon ses risques",
+            "Chaque adulte devrait en avoir chaque année",
+            "Un bilan annuel prévient les maladies",
+            "Les prises de sang n'ont pas d'inconvénient",
+            "Le bilan remplace l'examen médical"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas faire de bilans sanguins de dépistage chaque année sauf si le profil de risque l'indique. La décision de faire des tests de dépistage, et le choix des tests, tiennent compte de l'âge, du sexe et des facteurs de risque.",
+          "pourquoi_pas": {
+            "1": "Les bilans annuels ne sont indiqués que si le profil de risque le justifie.",
+            "2": "Un bilan non ciblé n'est pas une mesure de prévention recommandée.",
+            "3": "Le choix des tests doit être réfléchi ; un test non indiqué peut entraîner d'autres examens.",
+            "4": "Le bilan ne remplace pas une évaluation ciblée des risques."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-MF-bilans",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-020",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-03b",
+            "KE-038-02"
+          ],
+          "enonce": "Elle tient à sa radiographie des poumons et à son électrocardiogramme. Que lui expliquez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Ils ne sont pas indiqués sans symptômes ni risque",
+            "Ils sont recommandés chaque année après 40 ans",
+            "Ils sont utiles pour dépister le cancer du poumon",
+            "Ils remplacent l'examen médical périodique",
+            "Ils sont indiqués à cause de sa mère"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas demander de radiographie pulmonaire ni d'électrocardiogramme de dépistage chez le patient ambulatoire asymptomatique ou à faible risque. Le GÉCSSP recommande aussi de ne pas utiliser la radiographie pulmonaire pour dépister le cancer du poumon.",
+          "pourquoi_pas": {
+            "1": "Ces examens de dépistage sont déconseillés chez la patiente asymptomatique à faible risque.",
+            "2": "Le GÉCSSP recommande de ne pas utiliser la radiographie pulmonaire pour dépister le cancer du poumon.",
+            "3": "Ces examens ne remplacent pas une évaluation ciblée des risques.",
+            "4": "Le cancer colorectal de sa mère n'est pas une indication de radiographie pulmonaire ni d'ECG."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-MF-radiographie-ECG",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-POUMON-radiographie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-008",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-01",
+            "KE-038-02"
+          ],
+          "enonce": "Elle demande un examen physique complet chaque année. Que lui proposez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une visite de prévention ciblée",
+            "Un examen complet chaque année",
+            "Un examen complet aux 6 mois",
+            "Un suivi seulement si symptômes",
+            "Un bilan sanguin annuel complet"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas faire d'examen physique annuel chez l'adulte asymptomatique sans facteur de risque important. Les visites de prévention augmentent toutefois l'adoption du test Pap et du dépistage du cancer du côlon, et peuvent diminuer l'inquiétude.",
+          "pourquoi_pas": {
+            "1": "L'examen physique annuel est déconseillé chez l'adulte asymptomatique sans facteur de risque important.",
+            "2": "L'examen physique annuel est déjà déconseillé ; un examen aux 6 mois l'est encore plus.",
+            "3": "Les visites de prévention augmentent l'adoption des dépistages recommandés.",
+            "4": "Les bilans sanguins annuels ne sont indiqués que selon le profil de risque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-MF-examen-annuel",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-bilans",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-009",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Que retenez-vous du cancer colorectal de sa mère ? Choisissez-en UNE.",
+          "choix": [
+            "Les recommandations usuelles ne s'appliquent pas",
+            "Elle sera dépistée à 50 ans comme les autres",
+            "Le dépistage commencera à 60 ans",
+            "Elle n'aura pas besoin de dépistage",
+            "Le dépistage sera une RSOS aux 5 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le GÉCSSP, ses recommandations sur le dépistage du cancer colorectal visent les adultes de 50 ans et plus qui ne sont pas à risque élevé ; elles ne s'appliquent pas aux personnes qui ont un parent du premier degré atteint d'un cancer colorectal.",
+          "pourquoi_pas": {
+            "1": "Les recommandations du GÉCSSP ne s'appliquent pas à une personne dont un parent du premier degré a eu un cancer colorectal.",
+            "2": "Les recommandations du GÉCSSP ne s'appliquent pas à une personne dont un parent du premier degré a eu un cancer colorectal.",
+            "3": "Son antécédent familial augmente son risque ; il ne supprime pas le dépistage.",
+            "4": "Les recommandations habituelles ne s'appliquent pas à elle."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-CCR-portee",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-038-03",
+      "milieu": "domicile",
+      "vignette": "Vous voyez à domicile Mme Lemay, 82 ans, qui vit avec sa fille. Elle a une insuffisance cardiaque stable. Elle n'a jamais eu de fracture et n'a jamais passé de densitométrie. Elle a eu une hystérectomie pour des fibromes à 50 ans. Sa fille veut s'assurer que sa mère « a tous ses tests de dépistage » : selles, mammographie, col de l'utérus, thyroïde et aorte.",
+      "questions": [
+        {
+          "id": "Q-038-010",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Que répondez-vous au sujet du dépistage du cancer colorectal ? Choisissez-en UNE.",
+          "choix": [
+            "Il n'est pas recommandé à son âge",
+            "Une RSOS tous les 2 ans",
+            "Une coloscopie dès maintenant",
+            "Une sigmoïdoscopie aux 10 ans",
+            "Une RSOS chaque année"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP recommande de ne pas dépister le cancer colorectal chez l'adulte de 75 ans et plus.",
+          "pourquoi_pas": {
+            "1": "Le dépistage n'est pas recommandé à 75 ans et plus.",
+            "2": "La coloscopie n'est pas recommandée comme test de dépistage, et le dépistage ne l'est pas à 75 ans et plus.",
+            "3": "Le dépistage n'est pas recommandé à 75 ans et plus.",
+            "4": "Le dépistage n'est pas recommandé à 75 ans et plus."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-CCR-recommandations",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-011",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Que répondez-vous au sujet du dépistage du cancer du col ? Choisissez-en UNE.",
+          "choix": [
+            "Il n'est plus indiqué pour elle",
+            "Un test tous les 3 ans",
+            "Un test chaque année",
+            "Un test dès maintenant, puis arrêter",
+            "Un test tous les 5 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas dépister le cancer du col après 69 ans, ni chez la personne qui a eu une hystérectomie pour une maladie non maligne. Mme Lemay remplit les deux conditions.",
+          "pourquoi_pas": {
+            "1": "Le dépistage n'est pas indiqué après 69 ans ni après une hystérectomie pour une maladie non maligne.",
+            "2": "Le dépistage n'est pas indiqué après 69 ans ni après une hystérectomie pour une maladie non maligne.",
+            "3": "Le dépistage n'est pas indiqué après 69 ans ni après une hystérectomie pour une maladie non maligne.",
+            "4": "Le dépistage n'est pas indiqué après 69 ans ni après une hystérectomie pour une maladie non maligne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-MF-col",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-012",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Que répondez-vous au sujet du dépistage de l'anévrisme de l'aorte abdominale ? Choisissez-en UNE.",
+          "choix": [
+            "Il n'est pas recommandé chez la femme",
+            "Une échographie unique maintenant",
+            "Une échographie tous les 5 ans",
+            "Une échographie si elle a fumé",
+            "Une tomodensitométrie abdominale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP recommande de ne pas dépister l'anévrisme de l'aorte abdominale chez la femme (recommandation forte). Le dépistage unique par échographie vise l'homme de 65 à 80 ans.",
+          "pourquoi_pas": {
+            "1": "Le GÉCSSP recommande de ne pas dépister l'anévrisme chez la femme.",
+            "2": "Le GÉCSSP recommande de ne pas dépister l'anévrisme chez la femme.",
+            "3": "Le GÉCSSP n'a pas fait de recommandation distincte pour les fumeurs ; il recommande de ne pas dépister les femmes.",
+            "4": "La tomodensitométrie n'est pas un examen de dépistage de l'anévrisme."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-AAA-recommandations",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-AAA-fumeurs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-013",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Quel dépistage lui proposez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "L'estimation de son risque de fracture",
+            "Un dosage de la TSH",
+            "Un électrocardiogramme annuel",
+            "Une radiographie pulmonaire",
+            "Un dosage de la vitamine D"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP recommande, chez la femme de 65 ans et plus, d'estimer d'abord le risque de fracture avec l'outil FRAX canadien sans densitométrie, puis de demander une densitométrie si un traitement préventif est envisagé. Choisir avec soin déconseille le dépistage des troubles thyroïdiens, l'ECG et la radiographie de dépistage chez la personne asymptomatique, et le dosage systématique de la vitamine D.",
+          "pourquoi_pas": {
+            "1": "Le dépistage des troubles thyroïdiens est déconseillé chez l'adulte asymptomatique non enceinte.",
+            "2": "L'ECG de dépistage est déconseillé chez la patiente asymptomatique.",
+            "3": "La radiographie pulmonaire de dépistage est déconseillée.",
+            "4": "Le dosage systématique de la vitamine D est déconseillé chez l'adulte à faible risque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-FRAG-femmes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-thyroide",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-radiographie-ECG",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-vitamine-D",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-014",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Sa fille demande aussi une mammographie de dépistage. Que lui répondez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Elle dépasse l'âge du programme de dépistage",
+            "Une mammographie chaque année est indiquée",
+            "Une mammographie tous les 2 ans est indiquée",
+            "Une IRM remplacera la mammographie",
+            "Un auto-examen mensuel la remplacera"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Québec.ca, la mammographie de dépistage du PQDCS est offerte aux femmes de 50 à 74 ans. L'auto-examen des seins n'est plus recommandé comme méthode de dépistage.",
+          "pourquoi_pas": {
+            "1": "La mammographie de dépistage est offerte de 50 à 74 ans.",
+            "2": "La mammographie de dépistage est offerte de 50 à 74 ans.",
+            "3": "L'IRM n'est pas un examen de dépistage pour elle.",
+            "4": "L'auto-examen des seins n'est plus recommandé."
+          },
+          "nuance_qc": "Les âges du dépistage du cancer du sein varient selon les provinces ; le PQDCS invite les femmes de 50 à 74 ans.",
+          "sources": [
+            {
+              "extrait": "SRC-QC-SEIN-PQDCS",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-QC-SEIN-autoexamen",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-038-04",
+      "milieu": "bureau",
+      "vignette": "Vous préparez, avec les médecins de votre groupe de médecine familiale, la mise à jour de votre protocole d'examen médical périodique. Une collègue a apporté des documents du GÉCSSP, dont la mise à jour de 2024 sur le dépistage du cancer du sein, la ligne directrice de 2023 sur les fractures de fragilité et celle de 2016 sur le cancer du poumon.",
+      "questions": [
+        {
+          "id": "Q-038-015",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-04"
+          ],
+          "enonce": "Quel est le statut de la mise à jour 2024 du GÉCSSP sur le dépistage du cancer du sein ? Choisissez-en UNE.",
+          "choix": [
+            "Un projet de recommandations non entériné",
+            "Une recommandation finale en vigueur",
+            "Une norme obligatoire au Québec",
+            "Un guide de pratique de l'INESSS",
+            "Une recommandation retirée pour erreur"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La mise à jour 2024 du GÉCSSP sur le dépistage du cancer du sein est un projet de recommandations ; les projets du GÉCSSP ne sont ni entérinés ni appliqués par l'Agence de la santé publique du Canada.",
+          "pourquoi_pas": {
+            "1": "Il s'agit d'un projet de recommandations, pas d'une recommandation finale.",
+            "2": "Le GÉCSSP est un organisme canadien ; ce projet n'est pas une norme québécoise.",
+            "3": "Le document vient du GÉCSSP, pas de l'INESSS.",
+            "4": "Le document est resté à l'état de projet ; il n'a pas été retiré pour une erreur."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-SEIN-projet",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-016",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-04"
+          ],
+          "enonce": "Qu'a-t-on annoncé au sujet des travaux du GÉCSSP en mars 2025 ? Choisissez-en UNE.",
+          "choix": [
+            "Une pause temporaire des travaux",
+            "La fusion avec l'INESSS",
+            "Un nouveau mandat de 10 ans",
+            "Le retrait de ses recommandations",
+            "Le transfert au Collège des médecins"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une pause temporaire des travaux du GÉCSSP a été annoncée en mars 2025 ; certaines lignes directrices, comme celle sur l'abandon du tabac chez l'adulte, avaient déjà été soumises pour publication. Il faut donc vérifier le statut et la date des recommandations utilisées.",
+          "pourquoi_pas": {
+            "1": "Le GÉCSSP n'a pas été fusionné avec l'INESSS.",
+            "2": "C'est une pause des travaux qui a été annoncée.",
+            "3": "Les recommandations publiées n'ont pas été retirées.",
+            "4": "Le GÉCSSP n'a pas été transféré au Collège des médecins."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-TABAC-pause",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-017",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-04"
+          ],
+          "enonce": "En quoi l'approche du GÉCSSP pour le dépistage des fractures de fragilité chez la femme de 65 ans diffère-t-elle d'autres lignes directrices ? Choisissez-en UNE.",
+          "choix": [
+            "Il estime le risque avant la densitométrie",
+            "Il commence par une densitométrie",
+            "Il commence le dépistage à 50 ans",
+            "Il recommande de dépister les hommes",
+            "Il recommande une radiographie du rachis"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP et d'autres lignes directrices recommandent de dépister les femmes de 65 ans et plus ; le GÉCSSP estime d'abord le risque, alors que d'autres commencent par la densitométrie. D'autres lignes directrices recommandent aussi de dépister les hommes de 65 ans et plus.",
+          "pourquoi_pas": {
+            "1": "Ce sont d'autres lignes directrices qui commencent par la densitométrie.",
+            "2": "Le GÉCSSP recommande de ne pas dépister les femmes de 40 à 64 ans.",
+            "3": "Le GÉCSSP recommande de ne pas dépister les hommes ; ce sont d'autres lignes directrices qui le font.",
+            "4": "La radiographie du rachis n'est pas la première étape de l'approche du GÉCSSP."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-FRAG-autres",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-FRAG-contre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-018",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-03a"
+          ],
+          "enonce": "Quel méfait du dépistage des fractures de fragilité le GÉCSSP mentionne-t-il ? Choisissez-en UNE.",
+          "choix": [
+            "Le surdiagnostic",
+            "L'irradiation importante",
+            "Le cancer radio-induit",
+            "La perforation",
+            "L'hémorragie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le GÉCSSP, les méfaits du dépistage des fractures de fragilité comprennent le surdiagnostic et les effets indésirables du traitement (par exemple, le reflux).",
+          "pourquoi_pas": {
+            "1": "L'irradiation importante n'est pas un méfait retenu par le GÉCSSP.",
+            "2": "Le cancer radio-induit n'est pas un méfait retenu par le GÉCSSP.",
+            "3": "La perforation n'est pas un méfait du dépistage des fractures de fragilité.",
+            "4": "L'hémorragie n'est pas un méfait du dépistage des fractures de fragilité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-FRAG-mefaits",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-038-019",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-038-02"
+          ],
+          "enonce": "Une collègue propose une radiographie pulmonaire aux fumeurs de 55 à 74 ans. Que répondez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Le GÉCSSP la déconseille comme dépistage",
+            "Elle est recommandée chaque année",
+            "Elle est recommandée avec cytologie",
+            "Elle remplace la tomodensitométrie",
+            "Elle est recommandée tous les 3 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP recommande de ne pas utiliser la radiographie pulmonaire pour dépister le cancer du poumon, avec ou sans cytologie des expectorations ; le dépistage recommandé est la tomodensitométrie à faible dose chez les personnes admissibles.",
+          "pourquoi_pas": {
+            "1": "Le GÉCSSP recommande de ne pas utiliser la radiographie pulmonaire comme dépistage.",
+            "2": "La radiographie n'est pas recommandée, avec ou sans cytologie des expectorations.",
+            "3": "La tomodensitométrie à faible dose est le test recommandé.",
+            "4": "Le GÉCSSP recommande de ne pas utiliser la radiographie pulmonaire comme dépistage."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-POUMON-radiographie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-POUMON-TDM",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

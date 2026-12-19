@@ -1,0 +1,797 @@
+{
+  "sujet": {
+    "rang": 13,
+    "titre": "Cessation du tabagisme"
+  },
+  "note": "Sources : GÉCSSP (tabagisme chez l'adulte, 2025) et, pour les détails pratiques, le guide de la Colombie-Britannique sur le trouble lié à l'usage du tabac (2024), signalé comme source provinciale. Le GÉCSSP ne vise pas la grossesse ni l'usage traditionnel ou cérémoniel du tabac.",
+  "cas": [
+    {
+      "id": "C-013-01",
+      "milieu": "bureau",
+      "vignette": "Mme Tremblay, 46 ans, consulte pour une entorse de la cheville. Elle fume environ 20 cigarettes par jour depuis l'âge de 21 ans. Elle n'a pas de maladie connue. Son dossier ne mentionne pas son tabagisme depuis 4 ans. À la fin de la visite, vous abordez la question du tabac.",
+      "questions": [
+        {
+          "id": "Q-013-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-013-01",
+            "KE-013-02b"
+          ],
+          "enonce": "Que devez-vous consigner au dossier au sujet de son tabagisme ? Choisissez-en DEUX.",
+          "choix": [
+            "Le nombre d'années de tabagisme",
+            "Ses tentatives d'arrêt antérieures",
+            "Sa marque de cigarettes habituelle",
+            "Un dosage de la cotinine urinaire",
+            "Le tabagisme de ses deux parents",
+            "Une radiographie pulmonaire récente"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), il faut demander régulièrement le statut tabagique et le consigner au dossier, avec le nombre de tentatives d'arrêt. L'histoire tabagique se documente par le nombre d'années de tabagisme, considéré maintenant comme un meilleur indicateur de risque que les paquets-années.",
+          "pourquoi_pas": {
+            "2": "La marque de cigarettes ne change pas la conduite.",
+            "3": "Le statut tabagique se documente par l'anamnèse ; aucun dosage n'est nécessaire.",
+            "4": "Le tabagisme des parents n'est pas l'information à consigner pour orienter son arrêt.",
+            "5": "Une radiographie pulmonaire n'a pas sa place dans l'évaluation du tabagisme."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-depistage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-chronique",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-002",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-013-02b"
+          ],
+          "enonce": "Elle dit qu'elle « y pense, mais pas maintenant ». Quelle conduite est la plus appropriée ? Choisissez-en UNE.",
+          "choix": [
+            "Explorer son intérêt et y revenir à chaque visite",
+            "Attendre qu'elle aborde elle-même le sujet",
+            "Lui prescrire de la varénicline dès aujourd'hui",
+            "Éviter le sujet pour préserver le lien",
+            "La diriger d'emblée vers un pneumologue"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), l'approche des 5 A sert à discuter de la disposition à cesser, et l'intervention brève est efficace lorsqu'elle est répétée régulièrement. L'entretien motivationnel convient à tous, y compris aux personnes qui ne sont pas encore prêtes à cesser.",
+          "pourquoi_pas": {
+            "1": "L'intervention brève répétée par le médecin fait partie de la prise en charge ; il ne faut pas attendre la patiente.",
+            "2": "Elle n'est pas prête : la pharmacothérapie se discute quand elle choisit d'arrêter.",
+            "3": "Éviter le sujet prive la patiente d'une intervention efficace.",
+            "4": "Le tabagisme se prend en charge en première ligne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-depistage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-rechute",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-003",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-02a"
+          ],
+          "enonce": "Quels renseignements sur l'arrêt du tabac pouvez-vous lui donner ? Choisissez-en DEUX.",
+          "choix": [
+            "L'arrêt réduit la morbidité et la mortalité",
+            "Les fumeurs meurent environ 10 ans plus tôt",
+            "L'arrêt aggrave l'anxiété et la dépression",
+            "Le vapotage réduit la dépendance",
+            "Fumer moins n'apporte rien sans arrêt",
+            "Les paquets-années prédisent mieux le risque"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), l'arrêt du tabac est associé à une baisse importante de la morbidité et de la mortalité, et les personnes qui fument meurent en moyenne 10 ans plus tôt. Pour celles qui ne veulent pas cesser complètement, la thérapie de remplacement de la nicotine peut aider à réduire la quantité fumée.",
+          "pourquoi_pas": {
+            "2": "Les personnes qui ont cessé de fumer ont moins d'anxiété, de dépression et de stress.",
+            "3": "Le vapotage ne réduit pas le risque de dépendance à la nicotine.",
+            "4": "La réduction est une étape possible : la thérapie de remplacement de la nicotine peut aider à fumer moins.",
+            "5": "Le nombre d'années de tabagisme est maintenant considéré comme un meilleur indicateur de risque que les paquets-années."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-benefices",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-reduction",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-sante-mentale-benefices",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-vapotage-dependance",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-chronique",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "Six mois plus tard, elle veut cesser de fumer. Quelle approche lui recommandez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Un médicament combiné à du counseling",
+            "La volonté seule, sans aide extérieure",
+            "L'hypnothérapie en première intention",
+            "Des séances d'acupuncture auriculaire",
+            "La cigarette électronique d'emblée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le GÉCSSP (tabagisme chez l'adulte, 2025), toute personne qui fume devrait être encouragée à cesser et se voir offrir une ou plusieurs interventions recommandées, dont l'association d'une pharmacothérapie et d'une approche comportementale. Le guide de la Colombie-Britannique précise que la pharmacothérapie est plus efficace lorsqu'elle est associée à du counseling de soutien.",
+          "pourquoi_pas": {
+            "1": "Les interventions comportementales et pharmacologiques augmentent toutes deux les chances d'arrêt ; il faut les offrir.",
+            "2": "Le GÉCSSP recommande de ne pas utiliser l'hypnothérapie.",
+            "3": "Le GÉCSSP recommande de ne pas utiliser l'acupuncture.",
+            "4": "Le GÉCSSP suggère de ne pas utiliser la cigarette électronique pour cesser de fumer, sauf dans certaines circonstances."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-TABAC-interventions",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-pharmaco",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-TABAC-contre",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-GECSSP-TABAC-vapoteuse",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-005",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "Quelles pharmacothérapies sont les plus efficaces pour cesser de fumer ? Choisissez-en UNE.",
+          "choix": [
+            "La varénicline ou la TRN combinée",
+            "Le bupropion en monothérapie",
+            "Le timbre de nicotine seul",
+            "Le bupropion associé à la TRN",
+            "La gomme de nicotine seule"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), les interventions les plus efficaces sont la varénicline et la thérapie de remplacement de la nicotine (TRN) combinée, suivies de la TRN en monothérapie et du bupropion. Associer le bupropion à la TRN ne semble pas augmenter les chances d'arrêt.",
+          "pourquoi_pas": {
+            "1": "Le bupropion est moins efficace que la varénicline ou la TRN combinée.",
+            "2": "La TRN en monothérapie est moins efficace que la TRN combinée.",
+            "3": "Associer le bupropion à la TRN ne semble pas augmenter les chances d'arrêt.",
+            "4": "Une seule forme de TRN est moins efficace qu'un timbre associé à une forme rapide."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-pharmaco",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-bupropion",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-013-02",
+      "milieu": "hopital",
+      "vignette": "M. Gagnon, 58 ans, est hospitalisé depuis 2 jours pour une pneumonie. Il a une schizophrénie stable sous rispéridone depuis 10 ans. Il fume 25 cigarettes par jour depuis 40 ans et ressent de fortes envies de fumer à l'hôpital. Il a déjà essayé d'arrêter 3 fois sans aide. Il dit vouloir profiter de son séjour pour cesser.",
+      "questions": [
+        {
+          "id": "Q-013-006",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-013-01"
+          ],
+          "enonce": "Comment décrire le trouble lié à l'usage du tabac dont il souffre ? Choisissez-en UNE.",
+          "choix": [
+            "Une affection chronique, à rechutes fréquentes",
+            "Une habitude sans réelle dépendance",
+            "Une affection aiguë qui guérit en 3 mois",
+            "Un trouble surtout lié à la volonté",
+            "Une complication de sa schizophrénie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), le trouble lié à l'usage du tabac, comme les autres troubles liés à l'usage de substances, est une affection chronique et souvent récidivante. Il faut donc demander régulièrement le statut tabagique, même chez une personne qui a déjà cessé.",
+          "pourquoi_pas": {
+            "1": "Le tabagisme est un trouble lié à l'usage d'une substance, avec dépendance à la nicotine.",
+            "2": "C'est une affection chronique ; les rechutes sont fréquentes.",
+            "3": "Réduire le tabagisme à une question de volonté nie le caractère chronique du trouble.",
+            "4": "Le trouble lié à l'usage du tabac est une affection en soi, même chez une personne atteinte de schizophrénie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-chronique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-depistage",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "Que lui proposez-vous, compte tenu de sa schizophrénie ? Choisissez-en UNE.",
+          "choix": [
+            "Une pharmacothérapie habituelle, bien tolérée",
+            "Un counseling seul, sans médicament",
+            "Un report de l'arrêt après son congé",
+            "Une évaluation psychiatrique avant d'agir",
+            "Une double dose de bupropion d'emblée"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), le timbre de nicotine, la varénicline et le bupropion sont efficaces et bien tolérés chez les adultes atteints de troubles psychotiques, anxieux ou de l'humeur. Sa schizophrénie stable ne justifie pas de priver ce patient motivé d'une pharmacothérapie.",
+          "pourquoi_pas": {
+            "1": "La pharmacothérapie associée au counseling est plus efficace que le counseling seul.",
+            "2": "Il est motivé maintenant : il ne faut pas retarder l'arrêt.",
+            "3": "Sa maladie est stable et les médicaments d'arrêt sont bien tolérés dans les troubles psychotiques.",
+            "4": "Rien ne justifie une dose supérieure à la posologie habituelle."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-sante-mentale",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-008",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "Il choisit la thérapie de remplacement de la nicotine (TRN). Quelles consignes lui donnez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Associer un timbre à une gomme ou une pastille",
+            "Poursuivre la TRN au moins 8 semaines",
+            "Cesser la TRN à la première cigarette fumée",
+            "Réduire le timbre de 14 mg chaque semaine",
+            "Limiter le traitement à 2 semaines au plus",
+            "Garder un seul timbre malgré 25 cigarettes"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), la TRN est recommandée pendant au moins 8 semaines. Chez les grands fumeurs, plus d'un timbre peut être utilisé en même temps, et l'ajout d'une forme rapide (gomme, pastille) au timbre améliore de 5 % l'abstinence à 6 à 12 mois. Pour prévenir la rechute, le timbre se diminue d'au plus 7 mg par semaine.",
+          "pourquoi_pas": {
+            "2": "Une personne qui fume en utilisant la TRN n'a pas d'effets indésirables importants ; il faut poursuivre la TRN et revoir le plan.",
+            "3": "La diminution du timbre ne devrait pas dépasser 7 mg par semaine.",
+            "4": "La TRN est recommandée pendant au moins 8 semaines.",
+            "5": "Chez un grand fumeur, plus d'un timbre peut être utilisé en même temps."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-TRN",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-reduction",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "À son congé, il préfère finalement la varénicline. Comment la prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Dès une semaine avant l'arrêt, pour 12 semaines",
+            "Le jour même de l'arrêt, pour 4 semaines",
+            "Un mois avant l'arrêt, pour 6 semaines",
+            "Après la dernière cigarette, pour 2 semaines",
+            "Dès une semaine avant l'arrêt, pour 4 semaines"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), la varénicline se commence au moins une semaine avant la date d'arrêt et se poursuit pendant 12 semaines consécutives. Une seconde période de 12 semaines peut être envisagée pour réduire le risque de rechute.",
+          "pourquoi_pas": {
+            "1": "Elle se commence au moins une semaine avant la date d'arrêt et dure 12 semaines.",
+            "2": "Elle se commence au moins une semaine avant la date d'arrêt et dure 12 semaines.",
+            "3": "Elle se commence avant la date d'arrêt et dure 12 semaines.",
+            "4": "La durée recommandée est de 12 semaines consécutives."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-varenicline",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-013-03",
+      "milieu": "bureau",
+      "vignette": "M. Bouchard, 41 ans, avait cessé de fumer pendant 6 mois avec la varénicline il y a 2 ans. Il a recommencé après une séparation. Il fume maintenant 10 cigarettes par jour et utilise aussi une cigarette électronique avec nicotine. Il dit avoir « honte d'avoir échoué » et veut essayer de nouveau.",
+      "questions": [
+        {
+          "id": "Q-013-010",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-013-02b",
+            "KE-013-01"
+          ],
+          "enonce": "Comment réagissez-vous à sa rechute ? Choisissez-en UNE.",
+          "choix": [
+            "Normaliser la rechute et revoir son plan d'arrêt",
+            "Lui rappeler que la varénicline a échoué",
+            "Lui conseiller d'attendre un an avant d'essayer",
+            "Lui dire d'attendre d'être prêt sans hésitation",
+            "Le diriger vers un service de psychiatrie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), il faut reconnaître que la rechute est fréquente, valider l'expérience du patient et revoir son plan d'arrêt pour l'ajuster. Plusieurs tentatives, avec des approches variées, sont souvent nécessaires.",
+          "pourquoi_pas": {
+            "1": "La varénicline l'a aidé à cesser 6 mois ; la rechute ne signifie pas que le traitement a échoué.",
+            "2": "Il est motivé maintenant : il ne faut pas retarder une nouvelle tentative.",
+            "3": "Une ambivalence est habituelle ; elle ne justifie pas de reporter la tentative.",
+            "4": "La rechute fait partie de l'évolution du trouble ; elle se prend en charge en première ligne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-rechute",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-011",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "Il fume et vapote. Que lui recommandez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Cesser les deux en même temps",
+            "Cesser la vapoteuse, puis le tabac",
+            "Vapoter davantage pour moins fumer",
+            "Passer au tabac chauffé",
+            "Garder les deux, en plus petite quantité"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), il est recommandé à une personne qui vapote et fume de cesser les deux en même temps. Si elle n'y arrive pas, il est suggéré de passer au vapotage seul, puis de poursuivre la démarche d'arrêt.",
+          "pourquoi_pas": {
+            "1": "Il est recommandé de cesser les deux en même temps.",
+            "2": "Le passage au vapotage seul n'est suggéré que si l'arrêt des deux échoue.",
+            "3": "Les données sont insuffisantes pour appuyer les produits de tabac chauffé.",
+            "4": "Garder les deux maintient la dépendance ; il est recommandé de cesser les deux."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-vapotage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-non-appuyes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-012",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "Il demande si la cigarette électronique pourrait l'aider à cesser le tabac. Que devez-vous lui expliquer ? Choisissez-en DEUX.",
+          "choix": [
+            "Son innocuité à long terme est mal connue",
+            "Elle entretient la dépendance à la nicotine",
+            "Elle est plus efficace que la varénicline",
+            "Ces produits sont homologués comme médicaments",
+            "Elle n'est déconseillée que chez les jeunes",
+            "Elle fait disparaître la dépendance"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le GÉCSSP (tabagisme chez l'adulte, 2025), la cigarette électronique n'est pas suggérée pour cesser de fumer, sauf chez la personne qui a essayé sans succès d'autres interventions, qui refuse les autres options ou qui exprime une forte préférence. Elle doit alors être informée des incertitudes : absence de produits thérapeutiques homologués à formulation constante, absence de données d'innocuité à long terme, et maintien de la dépendance à la nicotine si l'usage se poursuit.",
+          "pourquoi_pas": {
+            "2": "Le GÉCSSP suggère de ne pas l'utiliser pour cesser, sauf dans certaines circonstances ; elle n'est pas présentée comme plus efficace.",
+            "3": "Il n'existe pas de produits thérapeutiques homologués à formulation constante.",
+            "4": "Le GÉCSSP vise les adultes : il suggère de ne pas l'utiliser pour cesser, sauf dans certaines circonstances.",
+            "5": "Avec nicotine, son usage prolongé entretient la dépendance au lieu de la faire disparaître."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-TABAC-vapoteuse",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-TABAC-options",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-013",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "Il demande le bupropion, qu'un ami a utilisé. Que lui dites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Il est moins efficace que la varénicline",
+            "Il double l'effet de la TRN associée",
+            "Il se commence le jour de l'arrêt",
+            "Il se prend pendant 2 semaines au plus",
+            "Il remplace le counseling de soutien"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), le bupropion est moins efficace que la varénicline ou la TRN combinée, et l'associer à la TRN ne semble pas augmenter les chances d'arrêt. S'il est choisi, il se commence au moins une semaine avant la date d'arrêt et se poursuit au moins 7 semaines.",
+          "pourquoi_pas": {
+            "1": "L'associer à la TRN ne semble pas augmenter les chances d'arrêt.",
+            "2": "Il se commence au moins une semaine avant la date d'arrêt.",
+            "3": "Il se poursuit au moins 7 semaines.",
+            "4": "La pharmacothérapie est plus efficace avec du counseling de soutien."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-bupropion",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-pharmaco",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-013-04",
+      "milieu": "domicile",
+      "vignette": "Vous voyez à domicile Mme Paquette, 76 ans, qui se déplace avec une marchette depuis une fracture de la hanche. Elle fume 15 cigarettes par jour depuis 55 ans. Elle vous dit : « À mon âge, ça ne vaut plus la peine d'arrêter. » Sa fille, présente, aimerait qu'elle fume moins à l'intérieur.",
+      "questions": [
+        {
+          "id": "Q-013-014",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-013-02b"
+          ],
+          "enonce": "Elle ne veut pas cesser de fumer. Quelle conduite adoptez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Respecter son choix et en reparler plus tard",
+            "Ne plus aborder le tabac avec elle",
+            "Insister jusqu'à ce qu'elle accepte",
+            "Lui prescrire la varénicline quand même",
+            "Confier la discussion à sa fille seulement"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), l'intervention brève est efficace lorsqu'elle est répétée régulièrement, et le plan de traitement se construit avec la patiente. Selon le GÉCSSP (tabagisme chez l'adulte, 2025), la personne qui fume participe à une décision partagée sur les options d'arrêt.",
+          "pourquoi_pas": {
+            "1": "L'intérêt à cesser se réévalue régulièrement ; il ne faut pas abandonner le sujet.",
+            "2": "La décision est partagée ; insister nuit à la relation.",
+            "3": "Elle ne veut pas cesser : la varénicline se commence avant une date d'arrêt choisie.",
+            "4": "La discussion se fait avec la patiente elle-même."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-rechute",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-TABAC-recommandation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-02a"
+          ],
+          "enonce": "Elle accepterait de « fumer moins ». Que pouvez-vous lui proposer ? Choisissez-en UNE.",
+          "choix": [
+            "Une TRN pour réduire la quantité fumée",
+            "Des cigarettes dites « légères »",
+            "Des produits de tabac chauffé",
+            "Des séances d'hypnothérapie",
+            "Du millepertuis chaque jour"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), chez la personne qui ne veut pas cesser complètement, la thérapie de remplacement de la nicotine peut aider à réduire la quantité fumée, sans effets indésirables importants si elle continue de fumer.",
+          "pourquoi_pas": {
+            "1": "Les cigarettes « légères » ne font pas partie des interventions recommandées.",
+            "2": "Les données sont insuffisantes pour appuyer les produits de tabac chauffé.",
+            "3": "Le GÉCSSP recommande de ne pas utiliser l'hypnothérapie.",
+            "4": "Le GÉCSSP recommande de ne pas utiliser le millepertuis."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-reduction",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-non-appuyes",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-GECSSP-TABAC-contre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-016",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-013-03"
+          ],
+          "enonce": "Quelles interventions comportementales le GÉCSSP recommande-t-il ? Choisissez-en DEUX.",
+          "choix": [
+            "Des messages texte sur cellulaire",
+            "Du matériel d'autoassistance",
+            "Des séances d'acupuncture",
+            "Des séances d'hypnothérapie",
+            "Une thérapie au laser",
+            "Une stimulation électrique"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le GÉCSSP (tabagisme chez l'adulte, 2025), les interventions comportementales recommandées sont les conseils ou l'enseignement d'un professionnel de la santé, le counseling individuel ou de groupe, les interventions par messages texte et le matériel d'autoassistance. L'acupuncture, l'hypnothérapie et la thérapie au laser sont déconseillées.",
+          "pourquoi_pas": {
+            "2": "Le GÉCSSP recommande de ne pas utiliser l'acupuncture.",
+            "3": "Le GÉCSSP recommande de ne pas utiliser l'hypnothérapie.",
+            "4": "Le GÉCSSP recommande de ne pas utiliser la thérapie au laser.",
+            "5": "Le GÉCSSP recommande de ne pas utiliser l'électrostimulation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-TABAC-interventions",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-TABAC-contre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-013-017",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-013-01"
+          ],
+          "enonce": "Six mois plus tard, elle a cessé de fumer. À quelle fréquence vérifier son statut tabagique ? Choisissez-en UNE.",
+          "choix": [
+            "Régulièrement, même si elle a cessé",
+            "Plus besoin, puisqu'elle a cessé",
+            "Seulement en cas de toux persistante",
+            "Seulement si elle demande de l'aide",
+            "Seulement au bilan tous les 5 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), il faut demander régulièrement le statut tabagique et le consigner au dossier. Le trouble lié à l'usage du tabac est chronique et souvent récidivant : une personne peut recommencer à fumer en tout temps.",
+          "pourquoi_pas": {
+            "1": "Une personne peut recommencer à fumer en tout temps ; le statut se vérifie régulièrement.",
+            "2": "Le statut tabagique se vérifie régulièrement, sans attendre des symptômes.",
+            "3": "Le médecin aborde lui-même la question à intervalles réguliers.",
+            "4": "Le statut se vérifie régulièrement, pas seulement tous les 5 ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-TABAC-depistage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-TABAC-chronique",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

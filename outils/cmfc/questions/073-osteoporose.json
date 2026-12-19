@@ -1,0 +1,818 @@
+{
+  "sujet": {
+    "rang": 73,
+    "titre": "Ostéoporose"
+  },
+  "note": "Sources : Ostéoporose Canada (ligne directrice 2023, d'après la présentation officielle), GÉCSSP (fractures de fragilité, 2023), Choisir avec soin et ligne directrice canadienne de déprescription des benzodiazépines. Le GÉCSSP recommande de ne pas dépister les hommes ; Ostéoporose Canada suggère la densitométrie chez l'homme de 70 ans et plus : aucune question ne dépend de cet écart.",
+  "cas": [
+    {
+      "id": "C-073-01",
+      "milieu": "bureau",
+      "vignette": "Mme Roy, 67 ans, vient pour son examen médical périodique. Elle s'est fracturé le poignet à 60 ans en glissant sur la glace, de sa hauteur. Sa mère s'est fracturé la hanche à 80 ans. Elle fume 10 cigarettes par jour et boit un verre de vin le soir. Elle a fait une chute l'an dernier, sans blessure. Elle s'est fracturé un orteil à 30 ans. Elle a pris de la prednisone 5 jours pour une bronchite l'hiver dernier. Son IMC est de 24 kg/m².",
+      "questions": [
+        {
+          "id": "Q-073-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-073-01"
+          ],
+          "enonce": "Quels éléments de son histoire sont des facteurs de risque cliniques de fracture ? Choisissez-en TROIS.",
+          "choix": [
+            "Sa fracture du poignet à 60 ans",
+            "La fracture de hanche de sa mère",
+            "Son tabagisme actuel",
+            "Son verre de vin chaque soir",
+            "Son IMC de 24 kg/m²",
+            "Sa fracture d'orteil à 30 ans",
+            "Sa chute de l'an dernier",
+            "Sa prednisone pendant 5 jours",
+            "Son âge à la ménopause"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), les facteurs de risque cliniques comprennent une fracture de fragilité après 40 ans, une fracture de la hanche chez un parent, la prise de glucocorticoïdes (plus de 3 mois dans la dernière année, prednisone 5 mg ou plus par jour), le tabagisme actuel, l'alcool (3 consommations ou plus par jour), un IMC de moins de 20 kg/m² et les chutes (2 ou plus dans la dernière année).",
+          "pourquoi_pas": {
+            "3": "L'alcool devient un facteur de risque à 3 consommations ou plus par jour.",
+            "4": "Le facteur de risque est un IMC de moins de 20 kg/m².",
+            "5": "Une fracture avant 40 ans, ou une fracture du pied, n'est pas considérée comme ostéoporotique.",
+            "6": "Le facteur de risque est d'avoir fait 2 chutes ou plus dans la dernière année.",
+            "7": "Les glucocorticoïdes comptent s'ils sont pris plus de 3 mois dans la dernière année.",
+            "8": "L'âge à la ménopause ne figure pas parmi les facteurs de risque cliniques d'Ostéoporose Canada."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-facteurs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-evaluation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-073-01"
+          ],
+          "enonce": "Quel outil recommandez-vous pour estimer son risque de fracture ? Choisissez-en UNE.",
+          "choix": [
+            "L'outil FRAX adapté au Canada",
+            "Le score de risque de Framingham",
+            "L'échelle de risque de chute de Morse",
+            "Le questionnaire STOP-Bang",
+            "Le score de probabilité de Wells"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), l'outil FRAX adapté au Canada est l'outil à privilégier pour estimer le risque de fracture ; l'outil CAROC est une solution de rechange. Le GÉCSSP (fractures de fragilité, 2023) recommande aussi d'appliquer l'outil FRAX canadien, d'abord sans densitométrie.",
+          "pourquoi_pas": {
+            "1": "Le score de Framingham estime le risque cardiovasculaire.",
+            "2": "L'échelle de Morse estime le risque de chute à l'hôpital, pas le risque de fracture.",
+            "3": "Le questionnaire STOP-Bang sert au dépistage de l'apnée du sommeil.",
+            "4": "Le score de Wells estime la probabilité d'une thrombose veineuse ou d'une embolie pulmonaire."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-FRAX",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-FRAG-femmes",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-073-02"
+          ],
+          "enonce": "Après en avoir discuté, elle envisage un traitement préventif. Quel examen demandez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une densitométrie du col fémoral",
+            "Une radiographie simple de la hanche",
+            "Un dosage sanguin de la vitamine D",
+            "Une scintigraphie osseuse au technétium",
+            "Une tomodensitométrie du rachis lombaire"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le GÉCSSP (fractures de fragilité, 2023), si une pharmacothérapie préventive est envisagée après la discussion, on demande une densitométrie (absorptiométrie à rayons X en double énergie) du col fémoral, puis on recalcule le risque de fracture en ajoutant le score T dans FRAX.",
+          "pourquoi_pas": {
+            "1": "La radiographie simple ne mesure pas la densité osseuse.",
+            "2": "Choisir avec soin recommande de ne pas doser la vitamine D de façon systématique chez l'adulte à faible risque ; ce dosage n'estime pas le risque de fracture.",
+            "3": "La scintigraphie osseuse ne mesure pas la densité minérale osseuse.",
+            "4": "La densitométrie se fait par absorptiométrie à rayons X en double énergie, pas par tomodensitométrie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-FRAG-femmes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-vitamine-D",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-073-07"
+          ],
+          "enonce": "Avec la densitométrie, son risque de fracture ostéoporotique majeure à 10 ans est de 23 %. Que recommandez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Commencer une pharmacothérapie",
+            "Refaire une densitométrie dans 3 ans",
+            "Prendre calcium et vitamine D seulement",
+            "Attendre une deuxième fracture",
+            "Répéter le calcul FRAX dans 1 an"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), il est recommandé de commencer une pharmacothérapie chez les femmes ménopausées et les hommes de 50 ans ou plus dont le risque de fracture ostéoporotique majeure à 10 ans est de 20 % ou plus.",
+          "pourquoi_pas": {
+            "1": "La densitométrie répétée vise les personnes qui n'atteignent pas le seuil de traitement ou qui refusent le traitement.",
+            "2": "Chez une personne qui a une alimentation équilibrée et ne reçoit pas de traitement, les suppléments ont peu ou pas d'effet sur les fractures.",
+            "3": "Un risque de 20 % ou plus suffit à recommander le traitement.",
+            "4": "Le seuil de traitement est atteint ; refaire le calcul retarde le traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-traitement-fort",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-repetition",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-OC-supplements",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-005",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-073-07"
+          ],
+          "enonce": "Quel traitement lui proposez-vous en premier lieu ? Choisissez-en UNE.",
+          "choix": [
+            "Un bisphosphonate par voie orale",
+            "Le dénosumab tous les 6 mois",
+            "Une hormonothérapie de ménopause",
+            "Un supplément de calcium seul",
+            "La vitamine D à forte dose seule"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), les bisphosphonates sont le traitement de première intention pour la plupart des gens (recommandation forte, chez la femme et chez l'homme). La voie orale peut être privilégiée, car la couverture, le coût et l'accès à un centre de perfusion peuvent limiter l'acide zolédronique.",
+          "pourquoi_pas": {
+            "1": "Les bisphosphonates sont le traitement de première intention pour la plupart des gens.",
+            "2": "L'hormonothérapie de ménopause est une solution de rechange chez la femme de moins de 60 ans ou dans les 10 ans suivant la ménopause qui a des symptômes importants.",
+            "3": "Le calcium en supplément n'apporte qu'un bienfait négligeable pour prévenir les fractures.",
+            "4": "Ostéoporose Canada suggère 400 UI de vitamine D par jour, plus l'alimentation ; ce n'est pas un traitement de l'ostéoporose."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-bisphosphonates",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-hormonotherapie",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-OC-calcium",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-OC-vitamine-D",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-073-02",
+      "milieu": "hopital",
+      "vignette": "M. Lefebvre, 79 ans, est hospitalisé après une chute de sa hauteur dans sa cuisine, qui a causé une fracture de la hanche droite, opérée hier. Il vit seul. Il prend de la zopiclone chaque soir depuis 5 ans pour de l'insomnie, de l'atorvastatine, de la metformine, de l'acétaminophène au besoin et du latanoprost en gouttes. Il n'a jamais eu de densitométrie.",
+      "questions": [
+        {
+          "id": "Q-073-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-073-07",
+            "KE-073-06"
+          ],
+          "enonce": "Que recommandez-vous pour prévenir une nouvelle fracture ? Choisissez-en UNE.",
+          "choix": [
+            "Une pharmacothérapie contre l'ostéoporose",
+            "Pas de traitement, car il est un homme",
+            "Attendre un an après la chirurgie",
+            "Calcium et vitamine D seulement",
+            "Un traitement seulement si le score T est bas"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), il est recommandé de commencer une pharmacothérapie chez les femmes ménopausées et les hommes de 50 ans ou plus qui ont eu une fracture de la hanche ou d'une vertèbre, ou au moins 2 fractures ostéoporotiques. Les hommes subissent le tiers des fractures et reçoivent moins souvent des interventions de prévention.",
+          "pourquoi_pas": {
+            "1": "La recommandation vise les hommes comme les femmes ; les hommes risquent 1,3 fois plus de mourir après une fracture de la hanche.",
+            "2": "Le risque d'une nouvelle fracture est le plus élevé peu après une fracture.",
+            "3": "Le calcium et la vitamine D ne remplacent pas la pharmacothérapie après une fracture de la hanche.",
+            "4": "La fracture de la hanche suffit à recommander le traitement."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-traitement-fort",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-hommes",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-fracture-recente",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-007",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-073-07"
+          ],
+          "enonce": "Avant de commencer le traitement, que devez-vous rechercher ? Choisissez-en UNE.",
+          "choix": [
+            "Les causes d'ostéoporose secondaire",
+            "Un taux d'antigène prostatique élevé",
+            "Des métastases à la scintigraphie",
+            "Une fracture sur une TDM du bassin",
+            "Une anomalie à la biopsie osseuse"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), avant de commencer une pharmacothérapie, une bonne pratique consiste à rechercher les causes d'ostéoporose secondaire et les limites possibles d'un traitement particulier.",
+          "pourquoi_pas": {
+            "1": "L'antigène prostatique ne fait pas partie de l'évaluation avant un traitement de l'ostéoporose.",
+            "2": "Une chute de sa hauteur avec fracture de la hanche évoque une fracture de fragilité ; la scintigraphie n'est pas indiquée.",
+            "3": "La fracture est déjà diagnostiquée et opérée.",
+            "4": "La biopsie osseuse ne fait pas partie de l'évaluation habituelle."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-causes-secondaires",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-008",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-073-05"
+          ],
+          "enonce": "Quel de ses médicaments faut-il réévaluer pour réduire son risque de chute ? Choisissez-en UNE.",
+          "choix": [
+            "La zopiclone au coucher",
+            "L'atorvastatine le soir",
+            "La metformine aux repas",
+            "L'acétaminophène au besoin",
+            "Le latanoprost en gouttes"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (gériatrie), il ne faut pas utiliser les benzodiazépines ou les autres sédatifs hypnotiques comme premier choix pour l'insomnie chez la personne âgée : le risque de chutes et de fractures de la hanche peut plus que doubler. La ligne directrice canadienne de déprescription recommande de diminuer lentement ces médicaments chez les 65 ans et plus.",
+          "pourquoi_pas": {
+            "1": "L'atorvastatine n'est pas en cause dans le risque de chute.",
+            "2": "La metformine n'est pas en cause dans le risque de chute.",
+            "3": "L'acétaminophène n'est pas en cause dans le risque de chute.",
+            "4": "Le latanoprost en gouttes n'est pas en cause dans le risque de chute."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BZRA-recommandation",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-009",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-073-06",
+            "KE-073-03"
+          ],
+          "enonce": "Quels conseils lui donnez-vous pour prévenir les fractures à son retour à domicile ? Choisissez-en DEUX.",
+          "choix": [
+            "Exercices d'équilibre 2 fois par semaine",
+            "Musculation progressive 2 fois par semaine",
+            "Supplément de calcium de 2000 mg par jour",
+            "Vitamine D à 50 000 UI chaque jour",
+            "Dosage de sa vitamine D chaque année",
+            "Repos complet pour protéger sa hanche"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), l'entraînement à l'équilibre et à la fonction au moins 2 fois par semaine est recommandé pour réduire le risque de chute, et la musculation progressive au moins 2 fois par semaine est suggérée, y compris pour les muscles abdominaux et extenseurs du dos.",
+          "pourquoi_pas": {
+            "2": "La limite supérieure de calcium est de 2000 mg par jour ; un supplément n'est pas suggéré si l'alimentation comble les besoins.",
+            "3": "Ostéoporose Canada suggère 400 UI de vitamine D par jour, plus l'alimentation.",
+            "4": "Choisir avec soin recommande de ne pas doser la vitamine D de façon systématique.",
+            "5": "L'exercice d'équilibre et de renforcement réduit le risque de chute ; le repos complet n'est pas un moyen de prévention."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-exercice",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-calcium",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-OC-vitamine-D",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-vitamine-D",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-073-03",
+      "milieu": "bureau",
+      "vignette": "Mme Nguyen, 54 ans, ménopausée depuis 2 ans, demande une densitométrie parce qu'une amie vient d'apprendre qu'elle a de l'ostéoporose. Elle n'a jamais eu de fracture. Elle ne fume pas et boit peu d'alcool. Ses parents n'ont pas eu de fracture de la hanche. Son IMC est de 23 kg/m². Elle ne prend aucun médicament. Elle mange des produits laitiers chaque jour.",
+      "questions": [
+        {
+          "id": "Q-073-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-073-02"
+          ],
+          "enonce": "Que répondez-vous à sa demande de densitométrie ? Choisissez-en UNE.",
+          "choix": [
+            "Elle n'est pas indiquée pour l'instant",
+            "Elle est indiquée dès la ménopause",
+            "Elle se fait tous les 2 ans dès 50 ans",
+            "Elle remplace l'estimation du risque",
+            "Elle est indiquée vu le cas de l'amie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le GÉCSSP (fractures de fragilité, 2023), il est recommandé de ne pas dépister les femmes de 40 à 64 ans pour prévenir les fractures de fragilité. Choisir avec soin recommande de ne pas demander de densitométrie de dépistage chez les patients à faible risque et d'estimer d'abord le risque. Ostéoporose Canada suggère la densitométrie entre 50 et 64 ans seulement après une fracture ostéoporotique ou en présence d'au moins 2 facteurs de risque cliniques.",
+          "pourquoi_pas": {
+            "1": "La ménopause seule ne justifie pas de densitométrie.",
+            "2": "Aucune ligne directrice canadienne ne recommande une densitométrie tous les 2 ans à partir de 50 ans.",
+            "3": "Choisir avec soin recommande d'estimer d'abord le risque avant de demander une densitométrie.",
+            "4": "Le diagnostic d'une amie n'est pas un facteur de risque clinique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-FRAG-contre",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-densitometrie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-densitometrie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-011",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-073-01"
+          ],
+          "enonce": "Lequel de ces traitements, pris depuis 6 mois, serait un facteur de risque clinique de fracture ? Choisissez-en UNE.",
+          "choix": [
+            "La prednisone 10 mg par jour",
+            "Le ramipril 5 mg par jour",
+            "La vitamine D 400 UI par jour",
+            "La metformine 500 mg 2 fois par jour",
+            "L'acétaminophène 500 mg au besoin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), la prise de glucocorticoïdes pendant plus de 3 mois dans la dernière année, à une dose de prednisone de 5 mg ou plus par jour, est un facteur de risque clinique.",
+          "pourquoi_pas": {
+            "1": "Le ramipril ne figure pas parmi les facteurs de risque cliniques d'Ostéoporose Canada.",
+            "2": "La vitamine D à 400 UI par jour est la dose suggérée pour la santé osseuse.",
+            "3": "La metformine ne figure pas parmi les facteurs de risque cliniques d'Ostéoporose Canada.",
+            "4": "L'acétaminophène ne figure pas parmi les facteurs de risque cliniques d'Ostéoporose Canada."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-facteurs",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-012",
+          "format": "menu",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-073-03",
+            "KE-073-04"
+          ],
+          "enonce": "Quels conseils de prévention primaire lui donnez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Combler ses besoins en calcium par l'alimentation",
+            "Prendre 400 UI de vitamine D par jour",
+            "Ajouter un supplément de calcium quotidien",
+            "Faire doser sa vitamine D chaque année",
+            "Faire une densitométrie tous les 2 ans",
+            "Ajouter un supplément de protéines"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), pour une personne dont l'alimentation variée comble les besoins en calcium, aucun supplément n'est suggéré pour prévenir les fractures. Ostéoporose Canada suggère de suivre la recommandation de Santé Canada sur la vitamine D (400 UI par jour, plus l'alimentation).",
+          "pourquoi_pas": {
+            "2": "Si l'alimentation comble les besoins, aucun supplément de calcium n'est suggéré.",
+            "3": "Choisir avec soin recommande de ne pas doser la vitamine D de façon systématique chez l'adulte à faible risque.",
+            "4": "Elle n'a pas d'indication de densitométrie ; le dépistage n'est pas recommandé entre 40 et 64 ans.",
+            "5": "Avec une alimentation équilibrée, un supplément de protéines a peu ou pas d'effet sur les fractures."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-calcium",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-vitamine-D",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-supplements",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-CHOISIR-MF-vitamine-D",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-GECSSP-FRAG-contre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-013",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-073-02"
+          ],
+          "enonce": "Elle demande à partir de quel âge on dépiste le risque de fracture chez la femme. Que répondez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "À partir de 65 ans",
+            "À partir de 50 ans",
+            "À partir de 55 ans",
+            "À partir de 60 ans",
+            "À partir de 75 ans"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le GÉCSSP et les autres lignes directrices recommandent de dépister les femmes de 65 ans et plus. Le GÉCSSP privilégie l'estimation du risque d'abord, alors que d'autres lignes directrices commencent par la densitométrie.",
+          "pourquoi_pas": {
+            "1": "Le GÉCSSP recommande de ne pas dépister les femmes de 40 à 64 ans.",
+            "2": "Le GÉCSSP recommande de ne pas dépister les femmes de 40 à 64 ans.",
+            "3": "Le GÉCSSP recommande de ne pas dépister les femmes de 40 à 64 ans.",
+            "4": "Le dépistage commence à 65 ans."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-GECSSP-FRAG-autres",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-FRAG-contre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-073-04",
+      "milieu": "domicile",
+      "vignette": "Vous voyez à domicile Mme Côté, 83 ans, traitée pour de l'ostéoporose par dénosumab tous les 6 mois depuis 4 ans. Sa dernière injection remonte à 6 mois et 3 semaines : elle a manqué son rendez-vous à cause d'une grippe. Elle prend du lorazépam 1 mg au coucher depuis des années. Elle est tombée deux fois cette année. Sa taille a diminué de 3 cm depuis la mesure de l'an dernier, et elle a mal au dos.",
+      "questions": [
+        {
+          "id": "Q-073-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-073-07"
+          ],
+          "enonce": "Que faites-vous au sujet du dénosumab ? Choisissez-en UNE.",
+          "choix": [
+            "Donner l'injection sans tarder",
+            "Reporter au prochain rendez-vous",
+            "Cesser le dénosumab sans relais",
+            "Remplacer par du calcium seul",
+            "Attendre une densitométrie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), le calendrier d'injection du dénosumab aux 6 mois ne doit pas être retardé de plus d'un mois, en raison du risque de perte osseuse rapide et de fractures vertébrales. Si le dénosumab est cessé, il faut passer à un autre traitement.",
+          "pourquoi_pas": {
+            "1": "Le retard ne doit pas dépasser un mois.",
+            "2": "L'arrêt du dénosumab exige un relais par un autre traitement.",
+            "3": "Le calcium ne protège pas contre la perte osseuse rapide après un retard de dénosumab.",
+            "4": "Attendre une densitométrie prolonge le retard et le risque de fractures vertébrales."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-denosumab",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-015",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-073-01",
+            "KE-073-02"
+          ],
+          "enonce": "Quel examen demandez-vous pour rechercher une fracture vertébrale ? Choisissez-en UNE.",
+          "choix": [
+            "Une radiographie latérale du rachis",
+            "Une scintigraphie osseuse au technétium",
+            "Une IRM de toute la colonne vertébrale",
+            "Une densitométrie de l'avant-bras",
+            "Une tomodensitométrie de l'abdomen"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), l'imagerie latérale du rachis (radiographie ou évaluation des fractures vertébrales par densitométrie) peut être envisagée en présence de signes cliniques d'une fracture vertébrale non diagnostiquée, comme une perte de taille de plus de 2 cm mesurée lors du suivi.",
+          "pourquoi_pas": {
+            "1": "La scintigraphie n'est pas l'examen proposé pour rechercher une fracture vertébrale.",
+            "2": "L'IRM n'est pas l'examen proposé pour rechercher une fracture vertébrale ostéoporotique.",
+            "3": "La densitométrie de l'avant-bras ne montre pas les vertèbres.",
+            "4": "La tomodensitométrie de l'abdomen n'est pas l'examen proposé."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-vertebres",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OC-signes-vertebraux",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-016",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-073-01"
+          ],
+          "enonce": "Quels signes à l'examen évoquent une fracture vertébrale non diagnostiquée ? Choisissez-en DEUX.",
+          "choix": [
+            "Distance occiput-mur de plus de 5 cm",
+            "Distance côtes-bassin de 2 doigts ou moins",
+            "Perte de taille de 1 cm en 2 ans",
+            "Perte de taille historique de 3 cm",
+            "Distance côtes-bassin de 4 doigts",
+            "Signe de Lasègue positif à droite"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon Ostéoporose Canada (ligne directrice 2023), les signes d'une fracture vertébrale possible comprennent une perte de taille mesurée de plus de 2 cm ou une perte historique de plus de 6 cm, une distance côtes-bassin de 2 travers de doigt ou moins sur la ligne axillaire moyenne et une distance occiput-mur de plus de 5 cm.",
+          "pourquoi_pas": {
+            "2": "La perte de taille mesurée doit dépasser 2 cm.",
+            "3": "La perte de taille historique doit dépasser 6 cm.",
+            "4": "Le signe est une distance côtes-bassin de 2 travers de doigt ou moins.",
+            "5": "Le signe de Lasègue évoque une atteinte radiculaire, pas une fracture vertébrale."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OC-signes-vertebraux",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-073-017",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-073-05"
+          ],
+          "enonce": "Que faites-vous au sujet du lorazépam ? Choisissez-en UNE.",
+          "choix": [
+            "Diminuer lentement la dose",
+            "Cesser brusquement le lorazépam",
+            "Remplacer par du diazépam",
+            "Augmenter la dose au coucher",
+            "Garder la même dose sans suivi"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez la personne âgée qui prend une benzodiazépine pour l'insomnie, la ligne directrice canadienne de déprescription recommande de diminuer lentement la dose (par exemple, 25 % aux 2 semaines). Les benzodiazépines augmentent le risque de chutes et de fractures de la hanche.",
+          "pourquoi_pas": {
+            "1": "La dose doit être diminuée lentement pour limiter les symptômes de sevrage.",
+            "2": "Passer à une benzodiazépine à longue action n'a pas montré de bénéfice par rapport à la diminution graduelle.",
+            "3": "Augmenter la dose accroît le risque de chutes.",
+            "4": "Le risque de chutes et de fractures justifie de réévaluer et de diminuer la benzodiazépine."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BZRA-sevrage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-BZRA-recommandation",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-GER-sedatifs",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-18",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}

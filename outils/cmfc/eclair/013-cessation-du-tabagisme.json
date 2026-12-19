@@ -1,0 +1,802 @@
+{
+  "sujet": {
+    "rang": 13,
+    "titre": "Cessation du tabagisme"
+  },
+  "note": "Sources : GÉCSSP (tabagisme chez l'adulte, 2025) et guide de la Colombie-Britannique sur le trouble lié à l'usage du tabac (2024), signalé comme source provinciale.",
+  "questions": [
+    {
+      "id": "E-013-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-013-01"
+      ],
+      "enonce": "Quel indicateur décrit le mieux le risque lié à l'histoire tabagique ?",
+      "choix": [
+        "Le nombre d'années de tabagisme",
+        "Le nombre de paquets-années",
+        "La marque de cigarettes",
+        "L'âge de la première cigarette"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique (2024), l'histoire tabagique se documente par le nombre d'années de tabagisme, maintenant considéré comme un meilleur indicateur de risque que les paquets-années.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-chronique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-013-01"
+      ],
+      "enonce": "Que faut-il consigner au dossier en plus du statut tabagique ?",
+      "choix": [
+        "Le nombre de tentatives d'arrêt",
+        "La cotinine urinaire annuelle",
+        "Le tabagisme des grands-parents",
+        "Le prix payé par paquet"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, il faut demander régulièrement le statut tabagique et le consigner au dossier, avec le nombre de tentatives d'arrêt.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-013-01"
+      ],
+      "enonce": "À quelle fréquence faut-il demander le statut tabagique d'un patient ?",
+      "choix": [
+        "Régulièrement, à chaque occasion",
+        "Une fois, à l'ouverture du dossier",
+        "Seulement en présence de toux",
+        "Seulement au bilan quinquennal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, il faut demander régulièrement le statut tabagique et le consigner au dossier : le trouble lié à l'usage du tabac est chronique et souvent récidivant.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-depistage",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TABAC-chronique",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-013-01"
+      ],
+      "enonce": "Comment décrire l'évolution habituelle du trouble lié à l'usage du tabac ?",
+      "choix": [
+        "Chronique, avec rechutes fréquentes",
+        "Aiguë, avec guérison spontanée",
+        "Stable, sans rechute après l'arrêt",
+        "Brève, limitée à l'adolescence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, le trouble lié à l'usage du tabac, comme les autres troubles liés à l'usage de substances, est une affection chronique et souvent récidivante.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-chronique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-013-02b"
+      ],
+      "enonce": "Quelle approche structurée sert à discuter de la disposition à cesser de fumer ?",
+      "choix": [
+        "L'approche des 5 A",
+        "Le questionnaire CAGE",
+        "Le score PHQ-9",
+        "L'échelle de Glasgow"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, l'approche des 5 A sert à discuter de la disposition à cesser de fumer.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-013-02b"
+      ],
+      "enonce": "Quelle approche convient au fumeur encore ambivalent face à l'arrêt ?",
+      "choix": [
+        "L'entretien motivationnel",
+        "Le report de la discussion",
+        "La varénicline imposée",
+        "La confrontation directe"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, l'entretien motivationnel peut être envisagé avec tous les patients, y compris ceux qui ne sont pas encore prêts à cesser, et l'intervention brève est efficace lorsqu'elle est répétée.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-rechute",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-013-01",
+        "KE-013-03"
+      ],
+      "enonce": "Quel usage faut-il rechercher chez tous les patients, y compris les jeunes ?",
+      "choix": [
+        "Le vapotage",
+        "Le tabac à pipe",
+        "Le tabac à priser",
+        "Le cigare"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, il faut demander à tous les patients, y compris les enfants et les jeunes, s'ils vapotent, et leur conseiller d'arrêter.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-vapotage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-013-01"
+      ],
+      "enonce": "Le vapotage avec nicotine réduit-il le risque de dépendance à la nicotine ?",
+      "choix": [
+        "Non, aucunement réduit",
+        "Oui, de moitié",
+        "Oui, chez l'adulte",
+        "Oui, sans saveur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, le vapotage ne réduit pas le risque de dépendance à la nicotine ; une seule cartouche peut contenir autant de nicotine qu'un ou deux paquets de cigarettes.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-vapotage-dependance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-013-01"
+      ],
+      "enonce": "Combien de nicotine une cartouche de vapoteuse peut-elle contenir ?",
+      "choix": [
+        "Un à deux paquets",
+        "Une à deux cigarettes",
+        "Un demi-paquet",
+        "Une seule cigarette"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, une cartouche de vapoteuse peut contenir autant de nicotine qu'un ou deux paquets de cigarettes.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-vapotage-dependance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-013-02a"
+      ],
+      "enonce": "De combien d'années le tabagisme raccourcit-il l'espérance de vie, en moyenne ?",
+      "choix": [
+        "Environ 10 ans",
+        "Environ 2 ans",
+        "Environ 25 ans",
+        "Environ 40 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, les personnes qui fument meurent en moyenne 10 ans plus tôt ; l'arrêt est associé à une baisse importante de la morbidité et de la mortalité.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-benefices",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-011",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-013-02a"
+      ],
+      "enonce": "Quel effet l'arrêt du tabac a-t-il sur l'anxiété et la dépression ?",
+      "choix": [
+        "Il les diminue",
+        "Il les aggrave",
+        "Il ne change rien",
+        "Il les aggrave un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, comparativement aux personnes qui continuent de fumer, celles qui ont cessé ont moins d'anxiété, de dépression et de stress, et un meilleur bien-être mental.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-sante-mentale-benefices",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-013-02a"
+      ],
+      "enonce": "Quelles sont les principales causes de décès liées au tabac ?",
+      "choix": [
+        "Cancers, cardiopathies, maladies pulmonaires",
+        "Infections, chutes, insuffisance rénale",
+        "Cirrhose, pancréatites, diabète sucré",
+        "Démence, épilepsie, migraine chronique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, les principales causes de décès liées au tabac sont les cancers (poumon, bouche, œsophage, larynx), les maladies cardiovasculaires et les maladies respiratoires.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Quelle combinaison est la plus efficace pour cesser de fumer ?",
+      "choix": [
+        "Médicament et counseling",
+        "Counseling seul",
+        "Médicament seul",
+        "Hypnose et acupuncture"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, la pharmacothérapie est plus efficace lorsqu'elle est associée à du counseling de soutien. Le GÉCSSP recommande aussi l'association d'une pharmacothérapie et d'une approche comportementale.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-pharmaco",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GECSSP-TABAC-interventions",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Quels traitements sont les plus efficaces pour cesser de fumer ?",
+      "choix": [
+        "Varénicline ou TRN combinée",
+        "Bupropion en monothérapie",
+        "Timbre de nicotine seul",
+        "Bupropion et TRN"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, les interventions les plus efficaces sont la varénicline et la thérapie de remplacement de la nicotine (TRN) combinée, suivies de la TRN seule et du bupropion.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-pharmaco",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TABAC-bupropion",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Pendant combien de temps la thérapie de remplacement de la nicotine est-elle recommandée, au minimum ?",
+      "choix": [
+        "8 semaines",
+        "2 semaines",
+        "4 semaines",
+        "6 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, la thérapie de remplacement de la nicotine est recommandée pendant au moins 8 semaines.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-TRN",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "De combien, au plus, réduire le timbre de nicotine chaque semaine ?",
+      "choix": [
+        "7 mg par semaine",
+        "14 mg par semaine",
+        "21 mg par semaine",
+        "La moitié par semaine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, pour prévenir la rechute, la diminution de la thérapie de remplacement de la nicotine ne devrait pas dépasser 7 mg par semaine.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-TRN",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Quand commencer la varénicline par rapport à la date d'arrêt ?",
+      "choix": [
+        "Au moins une semaine avant",
+        "Le jour même de l'arrêt",
+        "Une semaine après l'arrêt",
+        "Un mois après l'arrêt"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, la varénicline se commence au moins une semaine avant la date d'arrêt et se poursuit pendant 12 semaines consécutives.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-varenicline",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Quelle est la durée habituelle d'un traitement par varénicline ?",
+      "choix": [
+        "12 semaines",
+        "4 semaines",
+        "7 jours",
+        "12 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, la varénicline se poursuit pendant 12 semaines consécutives ; une seconde période de 12 semaines peut être envisagée pour réduire le risque de rechute.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-varenicline",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Ajouter la TRN au bupropion augmente-t-il les chances d'arrêt ?",
+      "choix": [
+        "Non, pas selon les données",
+        "Oui, de moitié environ",
+        "Oui, chez les grands fumeurs",
+        "Oui, si la TRN est orale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, associer le bupropion à la thérapie de remplacement de la nicotine ne semble pas augmenter les chances d'arrêt.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-bupropion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Quelle intervention le GÉCSSP déconseille-t-il pour cesser de fumer ?",
+      "choix": [
+        "L'hypnothérapie",
+        "Les messages texte",
+        "Le matériel d'autoassistance",
+        "Le counseling de groupe"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le GÉCSSP (2025) recommande de ne pas utiliser l'acupuncture, l'hypnothérapie, la thérapie au laser, l'électrostimulation ou le millepertuis. Les messages texte, le matériel d'autoassistance et le counseling font partie des interventions recommandées.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-TABAC-contre",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GECSSP-TABAC-interventions",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Que recommander à une personne qui fume et vapote ?",
+      "choix": [
+        "Cesser les deux ensemble",
+        "Cesser d'abord la cigarette",
+        "Cesser d'abord la vapoteuse",
+        "Passer au tabac chauffé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, il est recommandé à la personne qui fume et vapote de cesser les deux en même temps ; si elle n'y arrive pas, il est suggéré de passer au vapotage seul. Les données sont insuffisantes pour appuyer le tabac chauffé.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-vapotage",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-TABAC-non-appuyes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Quel traitement est recommandé si la femme enceinte a besoin d'un médicament pour cesser de fumer ?",
+      "choix": [
+        "La TRN",
+        "La varénicline",
+        "Le bupropion",
+        "La cytisine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, les interventions comportementales sont le premier choix pendant la grossesse ; si l'évaluation des risques et des bienfaits justifie un médicament, la TRN est l'option recommandée. Le GÉCSSP ne s'applique pas à la grossesse.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-grossesse",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GECSSP-TABAC-portee",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Les médicaments d'arrêt tabagique sont-ils bien tolérés en cas de trouble psychotique ?",
+      "choix": [
+        "Oui, et efficaces",
+        "Non, contre-indiqués",
+        "Seulement le bupropion",
+        "Seulement à l'hôpital"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, le timbre de nicotine, la varénicline et le bupropion sont efficaces et bien tolérés chez les adultes atteints de troubles psychotiques, anxieux ou de l'humeur.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-sante-mentale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-013-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-013-03"
+      ],
+      "enonce": "Que conseiller au patient qui a des nausées légères sous varénicline ?",
+      "choix": [
+        "Poursuivre le traitement",
+        "Cesser la varénicline",
+        "Doubler la dose",
+        "Passer au tabac chauffé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique, il faut encourager les patients à ne pas abandonner la pharmacothérapie pour des effets indésirables tolérables, comme les nausées et l'insomnie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-effets-secondaires",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

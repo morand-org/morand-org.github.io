@@ -1,0 +1,888 @@
+{
+  "sujet": {
+    "rang": 73,
+    "titre": "Ostéoporose"
+  },
+  "note": "Sources : Ostéoporose Canada (ligne directrice 2023, d'après la présentation officielle), GÉCSSP (fractures de fragilité, 2023).",
+  "questions": [
+    {
+      "id": "E-073-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Quel outil est à privilégier pour estimer le risque de fracture au Canada ?",
+      "choix": [
+        "L'outil FRAX canadien",
+        "Le score de Framingham",
+        "L'échelle de Morse",
+        "Le score de Wells"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), l'outil FRAX adapté au Canada est à privilégier pour estimer le risque de fracture ; l'outil CAROC est une solution de rechange.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-FRAX",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Quel outil est une solution de rechange à FRAX pour estimer le risque de fracture ?",
+      "choix": [
+        "L'outil CAROC",
+        "Le score CHA2DS2-VASc",
+        "L'outil CRB65",
+        "Le score HEART"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), l'outil CAROC est une solution de rechange à l'outil FRAX canadien.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-FRAX",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "À partir de quelle dose quotidienne de prednisone les glucocorticoïdes deviennent-ils un facteur de risque ?",
+      "choix": [
+        "5 mg ou plus",
+        "1 mg ou plus",
+        "20 mg ou plus",
+        "40 mg ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), les glucocorticoïdes sont un facteur de risque clinique lorsqu'ils sont pris plus de 3 mois dans la dernière année, à une dose de prednisone de 5 mg ou plus par jour.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Pendant combien de temps les glucocorticoïdes doivent-ils avoir été pris pour compter comme facteur de risque ?",
+      "choix": [
+        "Plus de 3 mois",
+        "Plus de 5 jours",
+        "Plus de 2 semaines",
+        "Plus de 5 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), les glucocorticoïdes comptent comme facteur de risque lorsqu'ils ont été pris plus de 3 mois dans la dernière année (prednisone 5 mg ou plus par jour).",
+      "sources": [
+        {
+          "extrait": "SRC-OC-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-073-01",
+        "KE-073-04"
+      ],
+      "enonce": "À partir de combien de consommations d'alcool par jour l'alcool devient-il un facteur de risque de fracture ?",
+      "choix": [
+        "3 ou plus",
+        "1 ou plus",
+        "5 ou plus",
+        "8 ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), la consommation de 3 verres d'alcool ou plus par jour est un facteur de risque clinique de fracture.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Quel IMC est un facteur de risque clinique de fracture ?",
+      "choix": [
+        "Moins de 20 kg/m²",
+        "Moins de 25 kg/m²",
+        "Plus de 30 kg/m²",
+        "Plus de 35 kg/m²"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), un indice de masse corporelle de moins de 20 kg/m² est un facteur de risque clinique de fracture.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Combien de chutes dans la dernière année constituent un facteur de risque clinique de fracture ?",
+      "choix": [
+        "2 ou plus",
+        "1 seule",
+        "4 ou plus",
+        "6 ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), avoir fait 2 chutes ou plus dans la dernière année est un facteur de risque clinique de fracture.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Après 40 ans, quelle fracture de fragilité compte comme fracture ostéoporotique ?",
+      "choix": [
+        "Une fracture du poignet",
+        "Une fracture du pied",
+        "Une fracture de la main",
+        "Une fracture du crâne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), une fracture de fragilité survenue après 40 ans est un facteur de risque ; les fractures des mains, des pieds et des os du crâne et de la face ne sont pas considérées comme ostéoporotiques.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Quelle fracture chez un parent est un facteur de risque clinique de fracture ?",
+      "choix": [
+        "Une fracture de la hanche",
+        "Une fracture de l'orteil",
+        "Une fracture du crâne",
+        "Une fracture de la main"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), une fracture de la hanche chez un parent est un facteur de risque clinique de fracture.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Quelle perte de taille mesurée au suivi évoque une fracture vertébrale ?",
+      "choix": [
+        "Plus de 2 cm",
+        "Plus de 0,5 cm",
+        "Plus de 10 cm",
+        "Plus de 15 cm"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), une perte de taille mesurée au suivi de plus de 2 cm, ou une perte historique de plus de 6 cm, évoque une fracture vertébrale.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-signes-vertebraux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Quelle perte de taille historique évoque une fracture vertébrale ?",
+      "choix": [
+        "Plus de 6 cm",
+        "Plus de 1 cm",
+        "Plus de 2 cm",
+        "Plus de 15 cm"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), une perte de taille historique de plus de 6 cm, ou une perte mesurée au suivi de plus de 2 cm, évoque une fracture vertébrale.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-signes-vertebraux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-01"
+      ],
+      "enonce": "Quelle distance occiput-mur évoque une fracture vertébrale ?",
+      "choix": [
+        "Plus de 5 cm",
+        "Plus de 1 cm",
+        "Moins de 5 cm",
+        "Moins de 1 cm"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), une distance occiput-mur de plus de 5 cm évoque une fracture vertébrale non diagnostiquée, tout comme une distance côtes-bassin de 2 travers de doigt ou moins.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-signes-vertebraux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-02"
+      ],
+      "enonce": "Quel examen rechercher en cas de signes cliniques de fracture vertébrale ?",
+      "choix": [
+        "Radiographie latérale du rachis",
+        "Scintigraphie osseuse",
+        "IRM de la colonne",
+        "Densitométrie de l'avant-bras"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), l'imagerie latérale du rachis (radiographie ou évaluation des fractures vertébrales) peut être envisagée en présence de signes cliniques d'une fracture vertébrale non diagnostiquée.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-vertebres",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-02"
+      ],
+      "enonce": "Selon Ostéoporose Canada, à quel âge suggère-t-on la densitométrie même sans facteur de risque ?",
+      "choix": [
+        "70 ans",
+        "50 ans",
+        "55 ans",
+        "60 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), la densitométrie est suggérée à 70 ans et plus, à 65 ans et plus avec un facteur de risque clinique, et de 50 à 64 ans après une fracture ostéoporotique ou avec au moins 2 facteurs de risque. Le GÉCSSP privilégie plutôt l'estimation du risque d'abord chez la femme de 65 ans et plus.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-densitometrie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GECSSP-FRAG-approche",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-02"
+      ],
+      "enonce": "Le GÉCSSP recommande-t-il le dépistage des fractures de fragilité chez la femme de 50 ans ?",
+      "choix": [
+        "Non, pas avant 65 ans",
+        "Oui, dès la ménopause",
+        "Oui, aux 2 ans",
+        "Oui, si elle le demande"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le GÉCSSP (2023) recommande de ne pas dépister les femmes de 40 à 64 ans ni les hommes de 40 ans et plus pour prévenir les fractures de fragilité ; il recommande l'estimation du risque d'abord chez la femme de 65 ans et plus.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-FRAG-contre",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GECSSP-FRAG-femmes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-02"
+      ],
+      "enonce": "Quelle approche de dépistage le GÉCSSP recommande-t-il chez la femme de 65 ans et plus ?",
+      "choix": [
+        "Estimer le risque d'abord",
+        "Densitométrie d'abord",
+        "Radiographie du rachis d'abord",
+        "Dosage de vitamine D d'abord"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le GÉCSSP recommande d'estimer d'abord le risque avec FRAX sans densitométrie, puis de décider avec la patiente et de demander une densitométrie si un traitement préventif l'intéresse.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-FRAG-approche",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-02"
+      ],
+      "enonce": "Après quel délai, selon le GÉCSSP, un nouveau dépistage semble-t-il utile ?",
+      "choix": [
+        "Plus de 8 ans",
+        "1 an",
+        "2 ans",
+        "3 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le GÉCSSP, on ne sait pas à quelle fréquence refaire le dépistage, mais le refaire dans les 8 ans ne semble pas utile.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-FRAG-intervalle",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-073-02"
+      ],
+      "enonce": "Sans traitement, quand refaire la densitométrie si le risque de fracture majeure est sous 10 % ?",
+      "choix": [
+        "Dans 10 ans",
+        "Dans 1 an",
+        "Dans 2 ans",
+        "Dans 3 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), chez la personne qui n'atteint pas le seuil de traitement, la densitométrie peut être refaite dans 10 ans si le risque de fracture majeure est de moins de 10 %, dans 5 ans s'il est de 10 à 15 % et dans 3 ans s'il dépasse 15 %.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-repetition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-073-07"
+      ],
+      "enonce": "À partir de quel risque de fracture majeure à 10 ans le traitement est-il fortement recommandé ?",
+      "choix": [
+        "20 % ou plus",
+        "5 % ou plus",
+        "10 % ou plus",
+        "40 % ou plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), la pharmacothérapie est recommandée si le risque de fracture ostéoporotique majeure à 10 ans est de 20 % ou plus ; elle est suggérée s'il est de 15 à 19,9 %.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-traitement-fort",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-OC-traitement-conditionnel",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-073-07"
+      ],
+      "enonce": "Après 70 ans, quel score T justifie fortement un traitement ?",
+      "choix": [
+        "-2,5 ou moins",
+        "-1,0 ou moins",
+        "-1,5 ou moins",
+        "0 ou moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), la pharmacothérapie est recommandée chez la personne de 70 ans et plus dont le score T est de -2,5 ou moins (col fémoral, hanche totale ou rachis lombaire).",
+      "sources": [
+        {
+          "extrait": "SRC-OC-traitement-fort",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-073-07",
+        "KE-073-06"
+      ],
+      "enonce": "Quel traitement est de première intention chez l'homme atteint d'ostéoporose ?",
+      "choix": [
+        "Un bisphosphonate",
+        "La testostérone",
+        "La calcitonine",
+        "Le calcium seul"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), les bisphosphonates sont le traitement de première intention pour la plupart des gens, avec une recommandation forte chez la femme comme chez l'homme.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-bisphosphonates",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-073-07"
+      ],
+      "enonce": "De combien, au plus, peut-on retarder une injection de dénosumab ?",
+      "choix": [
+        "Un mois",
+        "Six mois",
+        "Trois mois",
+        "Un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), l'injection de dénosumab aux 6 mois ne doit pas être retardée de plus d'un mois, en raison du risque de perte osseuse rapide et de fractures vertébrales.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-denosumab",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-073-07"
+      ],
+      "enonce": "Quelle est la durée initiale habituelle d'un traitement de l'ostéoporose ?",
+      "choix": [
+        "De 3 à 6 ans",
+        "De 6 à 12 mois",
+        "De 1 à 2 ans",
+        "Toute la vie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), le traitement initial dure de 3 à 6 ans (6 ans en cas de fracture de la hanche, vertébrale ou de plusieurs fractures), puis on envisage une pause et une réévaluation 3 ans après l'arrêt.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-duree",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-073-07"
+      ],
+      "enonce": "Quel symptôme sous bisphosphonate doit faire rechercher une fracture fémorale atypique ?",
+      "choix": [
+        "Douleur inexpliquée à la cuisse",
+        "Brûlures d'estomac le soir",
+        "Crampes nocturnes aux mollets",
+        "Douleur aux deux poignets"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), une douleur inexpliquée à la cuisse ou à l'aine doit être évaluée chez la personne qui prend un bisphosphonate ou du dénosumab. Les lésions buccales, qui peuvent évoquer une ostéonécrose de la mâchoire, sont évaluées par un dentiste.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-effets-rares",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-025",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-073-03"
+      ],
+      "enonce": "Quelle dose de vitamine D Ostéoporose Canada suggère-t-elle pour la santé osseuse ?",
+      "choix": [
+        "400 UI par jour",
+        "50 000 UI par jour",
+        "10 000 UI par jour",
+        "4000 UI par jour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), on suit la recommandation de Santé Canada sur la vitamine D pour la santé osseuse : 400 UI par jour, plus les sources alimentaires.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-vitamine-D",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-026",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-073-03"
+      ],
+      "enonce": "Quelle est la limite supérieure d'apport en calcium par jour ?",
+      "choix": [
+        "2000 mg",
+        "500 mg",
+        "1000 mg",
+        "5000 mg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), la limite supérieure d'apport en calcium est de 2000 mg par jour ; si l'alimentation comble les besoins, aucun supplément n'est suggéré.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-calcium",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-073-027",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-073-03",
+        "KE-073-04"
+      ],
+      "enonce": "À quelle fréquence l'entraînement à l'équilibre est-il recommandé pour prévenir les chutes ?",
+      "choix": [
+        "Au moins 2 fois par semaine",
+        "Une fois par mois",
+        "Une fois par semaine",
+        "Une fois aux 2 semaines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Ostéoporose Canada (2023), l'entraînement à l'équilibre et à la fonction au moins 2 fois par semaine est recommandé pour réduire le risque de chute.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-exercice",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
