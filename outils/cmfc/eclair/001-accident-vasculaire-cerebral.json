@@ -1,0 +1,879 @@
+{
+  "sujet": {
+    "rang": 1,
+    "titre": "Accident vasculaire cérébral (AVC)"
+  },
+  "note": "Questions éclair d'après les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC).",
+  "questions": [
+    {
+      "id": "E-001-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-001-03"
+      ],
+      "enonce": "Pour décider d'une thrombolyse, quelle heure faut-il connaître ?",
+      "choix": [
+        "L'heure où il allait bien",
+        "L'heure de son dernier repas",
+        "L'heure de son réveil habituel",
+        "L'heure de sa dernière selle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), la thrombolyse intraveineuse est offerte dans les 4,5 heures suivant le début des symptômes ou la dernière fois où la personne a été vue normale.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-thrombolyse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-001-01"
+      ],
+      "enonce": "Quel examen faut-il obtenir à l'arrivée de tout patient chez qui on soupçonne un AVC aigu ?",
+      "choix": [
+        "Une glycémie",
+        "Une troponine",
+        "Une lipase",
+        "Une ferritine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), la glycémie de tout patient chez qui on soupçonne un AVC aigu est vérifiée dès l'arrivée à l'urgence, et une hypoglycémie est corrigée immédiatement.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-glycemie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-001-01"
+      ],
+      "enonce": "Quel trouble métabolique peut imiter un AVC et doit être corrigé immédiatement ?",
+      "choix": [
+        "L'hypoglycémie",
+        "L'hypercalcémie légère",
+        "L'hypokaliémie légère",
+        "L'hyperuricémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), il faut reconnaître les imitateurs de l'AVC ; la glycémie est vérifiée dès l'arrivée et une hypoglycémie est corrigée immédiatement.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-glycemie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CSBPR-imitateurs-justif",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-001-01"
+      ],
+      "enonce": "Quels symptômes fluctuants évoquent une ischémie vertébrobasilaire ?",
+      "choix": [
+        "Diplopie, dysarthrie et ataxie",
+        "Toux, fièvre et frissons",
+        "Prurit et urticaire diffuse",
+        "Brûlures mictionnelles et pollakiurie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'ischémie vertébrobasilaire peut donner des symptômes fluctuants du tronc cérébral ou du cervelet (diplopie, dysarthrie, dysphagie, vertige non positionnel, ataxie) et exige une évaluation urgente.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-vertebrobasilaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-001-02",
+        "KE-001-03"
+      ],
+      "enonce": "Quelle imagerie fait-on d'urgence chez un candidat à la thrombolyse arrivé dans les 6 heures ?",
+      "choix": [
+        "TDM sans contraste et angio-TDM",
+        "Doppler carotidien seulement",
+        "IRM de la colonne cervicale",
+        "Radiographie du crâne et du cou"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le patient arrivé dans les 6 heures et admissible à une thrombolyse ou une thrombectomie a immédiatement une TDM sans contraste et une angio-TDM de la tête et du cou.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-imagerie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-03"
+      ],
+      "enonce": "Dans quel délai la thrombolyse intraveineuse doit-elle être offerte au patient admissible ?",
+      "choix": [
+        "4,5 heures",
+        "12 heures",
+        "24 heures",
+        "Plus de 48 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), la thrombolyse intraveineuse (altéplase ou ténectéplase) doit être offerte au patient admissible qui peut la recevoir dans les 4,5 heures suivant le début des symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-thrombolyse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-03"
+      ],
+      "enonce": "Entre 6 et 24 heures après le début d'un AVC ischémique invalidant, que faut-il faire ?",
+      "choix": [
+        "Évaluer vite pour un traitement aigu",
+        "Donner congé avec de l'AAS",
+        "Attendre une IRM en externe",
+        "Revoir au bureau dans quelques semaines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le patient vu entre 6 et 24 heures après le début d'un AVC ischémique invalidant doit être évalué rapidement pour une imagerie neurovasculaire avancée et un traitement aigu.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-24h",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-11"
+      ],
+      "enonce": "Quelle dose d'AAS donne-t-on d'emblée après un AVC ischémique, une fois l'hémorragie exclue ?",
+      "choix": [
+        "Au moins 160 mg",
+        "Au plus 20 mg",
+        "Exactement 40 mg",
+        "Au plus 10 mg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le patient qui ne prend pas d'antiplaquettaire reçoit immédiatement une dose de charge unique d'au moins 160 mg d'AAS, une fois l'hémorragie exclue par l'imagerie.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-AAS-aigu",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-11"
+      ],
+      "enonce": "Après une thrombolyse intraveineuse, pendant combien de temps évite-t-on les antiplaquettaires ?",
+      "choix": [
+        "Les 24 premières heures",
+        "Les 6 premiers mois",
+        "La première année",
+        "Les 2 premières heures seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), chez le patient qui reçoit une thrombolyse intraveineuse, les antiplaquettaires sont évités pendant les 24 premières heures.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-AAS-aigu",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-11"
+      ],
+      "enonce": "Après un ICT à haut risque non cardioembolique, combien de temps dure la double antiplaquettaire ?",
+      "choix": [
+        "21 jours",
+        "1 an",
+        "5 ans",
+        "Indéfiniment"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), après un ICT à haut risque ou un AVC mineur non cardioembolique, l'AAS et le clopidogrel sont donnés ensemble pendant 21 jours chez le patient sans risque hémorragique élevé.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-DAPT",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-001-02"
+      ],
+      "enonce": "Quel examen recherche d'abord une fibrillation auriculaire chez un patient qui a un AVC ischémique ?",
+      "choix": [
+        "Un ECG à 12 dérivations",
+        "Une radiographie pulmonaire",
+        "Un dosage de la TSH",
+        "Une spirométrie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), tout patient chez qui on soupçonne un AVC ischémique ou un ICT a un ECG à 12 dérivations pour rechercher une fibrillation auriculaire, un infarctus ou une cardiopathie structurelle.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-ECG",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-001-02"
+      ],
+      "enonce": "Quel degré de sténose carotidienne symptomatique justifie une orientation urgente pour une revascularisation ?",
+      "choix": [
+        "De 50 à 99 %",
+        "De 10 à 20 %",
+        "De 20 à 30 %",
+        "Moins de 10 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'imagerie neurovasculaire repère une sténose carotidienne extracrânienne symptomatique significative (50 à 99 %), qui justifie une orientation urgente pour une revascularisation.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-carotide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-10",
+        "KE-001-11"
+      ],
+      "enonce": "Après un ICT associé à une fibrillation auriculaire, quel traitement est fortement recommandé ?",
+      "choix": [
+        "Une anticoagulation orale",
+        "L'AAS seul",
+        "Le clopidogrel seul",
+        "Un bêtabloquant au long cours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'anticoagulation orale est fortement recommandée après un AVC ischémique ou un ICT chez le patient atteint de fibrillation auriculaire.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-FA",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-001-10"
+      ],
+      "enonce": "Quelle cible de pression artérielle vise-t-on après un AVC ou un ICT ?",
+      "choix": [
+        "Sous 140/90 mm Hg",
+        "Sous 160/100 mm Hg",
+        "Sous 180/110 mm Hg",
+        "Sous 150/95 mm Hg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le traitement antihypertenseur après la phase aiguë d'un AVC ou d'un ICT vise une pression constamment inférieure à 140/90 mm Hg.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-PA",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-001-10"
+      ],
+      "enonce": "Quelle cible de cholestérol LDL vise-t-on après un AVC ischémique non cardioembolique ?",
+      "choix": [
+        "Sous 1,8 mmol/L",
+        "Sous 3,5 mmol/L",
+        "Sous 4,0 mmol/L",
+        "Sous 5,0 mmol/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), une statine est prescrite après un AVC ischémique non cardioembolique ou un ICT, avec une cible de cholestérol LDL inférieure à 1,8 mmol/L.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-lipides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-001-10"
+      ],
+      "enonce": "Après un AVC ou un ICT, chez qui recommande-t-on la palpation systématique du pouls pour dépister une FA ?",
+      "choix": [
+        "Plus de 65 ans",
+        "Moins de 40 ans",
+        "Femmes enceintes",
+        "Moins de 18 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), la palpation systématique du pouls est recommandée chez les patients de plus de 65 ans qui ont eu un AVC ischémique ou un ICT, pour dépister une fibrillation auriculaire non diagnostiquée.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-pouls",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-001-11"
+      ],
+      "enonce": "L'AAS est-elle recommandée en prévention primaire d'un premier événement vasculaire ?",
+      "choix": [
+        "Non, pas recommandée",
+        "Oui, à 81 mg par jour",
+        "Oui, à 325 mg par jour",
+        "Oui, dès 50 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'AAS est fortement recommandée en prévention secondaire, mais elle n'est pas recommandée en prévention primaire chez les personnes qui ont seulement des facteurs de risque vasculaire.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-AAS-primaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-04"
+      ],
+      "enonce": "Quels professionnels font partie de l'équipe de base de réadaptation après un AVC ?",
+      "choix": [
+        "Physiothérapeutes et ergothérapeutes",
+        "Dermatologues et chirurgiens plasticiens",
+        "Radiologistes et pathologistes",
+        "Dentistes et podiatres"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'équipe de base de réadaptation comprend des médecins, des infirmières, des physiothérapeutes, des ergothérapeutes, des orthophonistes, des travailleurs sociaux et des nutritionnistes.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-equipe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-08"
+      ],
+      "enonce": "Dans quel délai la réadaptation externe ou à domicile devrait-elle idéalement commencer après le congé ?",
+      "choix": [
+        "Dans les 48 heures",
+        "Dans les 6 mois suivants",
+        "Dans l'année",
+        "Dans les 3 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), la personne qui a encore des objectifs de réadaptation garde accès à des services spécialisés après l'hôpital, idéalement dans les 48 heures suivant le congé.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-externe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-001-09"
+      ],
+      "enonce": "Que faut-il faire avant toute prise orale chez une personne qui vient de faire un AVC ?",
+      "choix": [
+        "Dépister un trouble de déglutition",
+        "Doser l'albumine sérique",
+        "Faire une radiographie pulmonaire de base",
+        "Prescrire un antiacide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le dépistage des troubles de la déglutition, par un professionnel formé et avec un outil validé, est recommandé avant toute prise orale de médicaments, d'aliments ou de liquides.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-deglutition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-001-09"
+      ],
+      "enonce": "Quelles complications le plan de soins après un AVC cherche-t-il à réduire ?",
+      "choix": [
+        "Aspiration, infection urinaire, thrombose",
+        "Goutte, zona et cataracte précoce",
+        "Acné, eczéma et psoriasis étendu",
+        "Myopie, otite moyenne et sinusite chronique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le plan de soins individualisé vise à réduire les complications comme l'infection urinaire, la pneumonie d'aspiration et la thromboembolie veineuse.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-complications",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-001-09"
+      ],
+      "enonce": "À quels moments dépiste-t-on le risque de chute chez la personne qui a fait un AVC ?",
+      "choix": [
+        "À l'admission et aux transitions",
+        "Au congé seulement",
+        "Après une première fracture de hanche",
+        "Une fois aux cinq ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le risque de chute est dépisté à l'admission, à chaque transition, après une chute et à chaque changement de l'état de santé, avec des outils validés.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-chutes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-001-06"
+      ],
+      "enonce": "Quand dépiste-t-on un trouble cognitif après un AVC ou un ICT ?",
+      "choix": [
+        "Avant le congé des soins aigus",
+        "Un an après l'AVC",
+        "Seulement sur demande",
+        "Après une première chute à domicile"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), un dépistage des troubles cognitifs est fait avant le congé des soins aigus et de la réadaptation, puis aux transitions et aux visites de suivi.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-cognition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-024",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-001-06"
+      ],
+      "enonce": "Quel changement rapporté par un proche peut révéler un déclin cognitif après un AVC ?",
+      "choix": [
+        "Des doses de médicaments oubliées",
+        "Un appétit nettement accru en soirée",
+        "Une préférence pour le thé",
+        "Des ongles plus cassants"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le dépistage peut commencer en demandant à la personne et à un proche s'il y a des changements, comme des doses de médicaments oubliées ou des rendez-vous manqués.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-cognition-fonction",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-05"
+      ],
+      "enonce": "Qui l'équipe d'AVC invite-t-elle à participer à la planification préalable des soins ?",
+      "choix": [
+        "La personne et ses proches",
+        "Le gestionnaire de l'hôpital",
+        "L'assureur de la personne",
+        "L'employeur de la personne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'équipe interdisciplinaire invite la personne, sa famille et ses proches aidants à la planification préalable des soins, qui tient compte de ses valeurs, de ses préférences et du pronostic.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-PPS",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-026",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-07"
+      ],
+      "enonce": "À quels moments l'enseignement à la personne et à sa famille devrait-il être offert après un AVC ?",
+      "choix": [
+        "À chaque rencontre et transition",
+        "Au congé de l'hôpital seulement",
+        "Sur demande écrite de la famille",
+        "Lors du premier suivi annuel seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'enseignement à la personne, à sa famille et à ses proches aidants fait partie de chaque rencontre et des transitions, avec une information à jour, validée et fiable.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-enseignement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-001-027",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-001-03"
+      ],
+      "enonce": "Que doit faire le public devant des signes d'AVC qui disparaissent en quelques minutes ?",
+      "choix": [
+        "Appeler le 9-1-1 quand même",
+        "Attendre au lendemain",
+        "Prendre un AAS et aller dormir",
+        "Consulter en pharmacie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le public et les soignants doivent appeler immédiatement le 9-1-1 devant des signes d'AVC, même si ces signes disparaissent.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-urgence-public",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
