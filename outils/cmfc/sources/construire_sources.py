@@ -2930,6 +2930,7 @@ SOURCES += [
       [
         E("SRC-CHOISIR-NEP-AINS", "Recommandation 2", ["Don’t prescribe nonsteroidal anti-inflammatory drugs (NSAIDS) in individuals with hypertension or heart failure or CKD of all causes, including diabetes.", "make antihypertensive drugs less effective, cause fluid retention and worsen kidney function in these"], ["KE-060-05"], L7 + "cw/nephrology.txt"),
         E("SRC-CHOISIR-NEP-IECA-ARA", "Recommandation 3", ["Don’t prescribe angiotensin converting enzyme (ACE) inhibitors in combination with angiotensin II receptor blockers (ARBs) for the treatment of hypertension, diabetic nephropathy and heart failure.", "When used in combination ACE inhibitors and ARBs are associated with an increased risk of symptomatic hypotension, acute renal failure and hyperkalemia and may increase mortality."], ["KE-060-03a"], L7 + "cw/nephrology.txt"),
+        E("SRC-CHOISIR-NEP-ASE", "Recommandation 1", ["Don’t initiate erythropoiesis-stimulating agents (ESAs) in chronic kidney disease (CKD) patients with hemoglobin levels greater than or equal to 100 g/L without symptoms of anemia.", "sets relatively conservative targets (90–110 g/L)"], ["KE-060-09"], L7 + "cw/nephrology.txt"),
         E("SRC-CHOISIR-NEP-dialyse", "Recommandation 4", ["Don’t initiate chronic dialysis without ensuring a shared decision-making process between patients, their families, and their nephrology health care team.", "This process includes eliciting individual patient goals and preferences and"], ["KE-060-10"], L7 + "cw/nephrology.txt"),
       ]),
 

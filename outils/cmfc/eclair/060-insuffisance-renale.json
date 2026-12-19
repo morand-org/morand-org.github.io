@@ -1,0 +1,850 @@
+{
+  "sujet": {
+    "rang": 60,
+    "titre": "Insuffisance rénale"
+  },
+  "note": "Sources : guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), source provinciale ; Choisir avec soin (néphrologie) ; Santé Québec Capitale-Nationale (chaleur extrême).",
+  "questions": [
+    {
+      "id": "E-060-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-060-08"
+      ],
+      "enonce": "Depuis combien de temps une anomalie rénale doit-elle persister pour parler d'IRC ?",
+      "choix": [
+        "Au moins 3 mois",
+        "Au moins 1 semaine",
+        "Au moins 1 mois",
+        "Au moins 1 an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), l'insuffisance rénale chronique se diagnostique quand le DFGe ou le rapport albumine/créatinine sont anormaux pendant au moins 3 mois ; une mesure isolée ne suffit pas.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-060-08"
+      ],
+      "enonce": "Quels patients dépister pour l'insuffisance rénale chronique ?",
+      "choix": [
+        "Diabétiques et hypertendus",
+        "Les asthmatiques",
+        "Les migraineux",
+        "Les adultes de 30 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on dépiste les patients à haut risque : diabète, hypertension, maladie cardiovasculaire, antécédents familiaux et antécédent d'insuffisance rénale aiguë.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-01"
+      ],
+      "enonce": "Que doit savoir le patient chez qui l'IRC vient d'être diagnostiquée ?",
+      "choix": [
+        "Son diagnostic et ses suites",
+        "Seulement son DFGe",
+        "Rien avant le stade 4",
+        "Seulement sa diète"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), il faut mieux faire connaître le diagnostic aux patients ; la prise en charge comprend l'alimentation, le tabagisme, l'activité physique et la compréhension des médicaments.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-education",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-03a"
+      ],
+      "enonce": "Quelle association antihypertensive éviter en insuffisance rénale ?",
+      "choix": [
+        "IECA et ARA",
+        "IECA et diurétique",
+        "ARA et amlodipine",
+        "IECA et statine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (néphrologie), on ne prescrit pas un IECA avec un ARA : l'association augmente le risque d'hypotension, d'insuffisance rénale aiguë et d'hyperkaliémie, et peut augmenter la mortalité.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-NEP-IECA-ARA",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-03a"
+      ],
+      "enonce": "Que sont la plupart des interactions médicamenteuses en IRC ?",
+      "choix": [
+        "Évitables",
+        "Inévitables",
+        "Sans conséquence",
+        "Rares en pratique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), les interactions médicamenteuses sont fréquentes en insuffisance rénale chronique, et la plupart sont évitables.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-medicaments",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-03b"
+      ],
+      "enonce": "Sous quel DFGe éviter la metformine ?",
+      "choix": [
+        "30 mL/min",
+        "45 mL/min",
+        "60 mL/min",
+        "90 mL/min"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) (annexe B), on évite la metformine si le DFGe est inférieur à 30 mL/min, en raison du risque d'acidose lactique.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-metformine-B",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-03b"
+      ],
+      "enonce": "Quels médicaments neurologiques réduire en IRC ?",
+      "choix": [
+        "Gabapentine et prégabaline",
+        "Lévétiracétam et topiramate",
+        "Sumatriptan et naproxène",
+        "Donépézil et mémantine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) (annexe B), la prégabaline et la gabapentine s'accumulent en insuffisance rénale : on réduit la dose et on surveille les effets indésirables.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-autres-B",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-060-03a"
+      ],
+      "enonce": "Pourquoi le DFGe peut-il surestimer la fonction rénale chez la personne âgée fragile ?",
+      "choix": [
+        "Faible masse musculaire",
+        "Hydratation excessive",
+        "Apport en protéines élevé",
+        "Tension artérielle basse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), chez la personne âgée et fragile, le DFGe fondé sur la créatinine peut surestimer la fonction rénale en raison d'une faible masse musculaire, ce qui augmente le risque de surdosage.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-agees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-03c"
+      ],
+      "enonce": "Après une hausse de dose d'IECA, quand contrôler la créatinine et le potassium ?",
+      "choix": [
+        "Dans 2 à 4 semaines",
+        "Dans 48 heures",
+        "Dans 3 mois",
+        "Dans 1 an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on vérifie la pression, la créatinine et le potassium dans les 2 à 4 semaines suivant le début ou la hausse de dose d'un IECA, d'un ARA ou d'un antagoniste des minéralocorticoïdes.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-surveillance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-06"
+      ],
+      "enonce": "Maladie aiguë avec déshydratation : quelle classe suspendre en IRC ?",
+      "choix": [
+        "Les diurétiques",
+        "Les statines",
+        "Les bêtabloquants oculaires",
+        "Les inhalateurs"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on suspend les IECA, les ARA, les inhibiteurs du SGLT2 et les diurétiques en cas de maladie aiguë avec déshydratation, avec un plan pour les reprendre.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-jours-maladie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-06",
+        "KE-060-07c"
+      ],
+      "enonce": "Quel antidiabétique suspendre lors d'une déshydratation en IRC ?",
+      "choix": [
+        "L'inhibiteur du SGLT2",
+        "L'insuline basale",
+        "Le gliclazide",
+        "La sitagliptine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), les inhibiteurs du SGLT2 font partie des médicaments à suspendre en cas de maladie aiguë avec déshydratation, comme les IECA, les ARA et les diurétiques.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-jours-maladie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-07d"
+      ],
+      "enonce": "Quand reprendre les médicaments suspendus pendant la maladie ?",
+      "choix": [
+        "Sans insuffisance rénale aiguë",
+        "Après 1 mois d'arrêt",
+        "Après un avis de néphrologie",
+        "Après 2 semaines au moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), les médicaments suspendus peuvent être repris sans danger s'il n'y a pas d'insuffisance rénale aiguë ; un plan de reprise est essentiel.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-jours-maladie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-IRC-IECA-B",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-060-04"
+      ],
+      "enonce": "Quel risque la chaleur extrême fait-elle courir à l'insuffisant rénal ?",
+      "choix": [
+        "Une surmortalité",
+        "Une hypoglycémie",
+        "Une thrombose",
+        "Une anémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la Direction de santé publique de Santé Québec Capitale-Nationale, les personnes atteintes de maladie rénale ont une surmortalité lors des vagues de chaleur, et la déshydratation peut causer une intoxication à certains médicaments.",
+      "sources": [
+        {
+          "extrait": "SRC-SQCN-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-05"
+      ],
+      "enonce": "Quel analgésique proposer en IRC au lieu d'un AINS ?",
+      "choix": [
+        "L'acétaminophène",
+        "Le naproxène",
+        "Le célécoxib",
+        "Le diclofénac"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (néphrologie), on ne prescrit pas d'AINS en cas d'insuffisance rénale chronique ; le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) propose l'acétaminophène comme solution de rechange.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-NEP-AINS",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-IRC-AINS",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-05"
+      ],
+      "enonce": "Par quel mécanisme les AINS nuisent-ils au rein ?",
+      "choix": [
+        "Baisse de la perfusion rénale",
+        "Obstruction urinaire",
+        "Hausse du calcium sanguin",
+        "Destruction des globules rouges"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) (annexe B), les AINS diminuent la perfusion rénale et peuvent causer une néphrite interstitielle.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-AINS",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-02"
+      ],
+      "enonce": "Comment réduire le risque rénal d'un produit de contraste ?",
+      "choix": [
+        "L'hydratation préalable",
+        "La restriction des liquides",
+        "Un diurétique avant",
+        "Un AINS avant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), si un produit de contraste est nécessaire, on réduit le risque par une hydratation préalable ; le risque est plus élevé en cas de déplétion volémique.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-contraste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-060-02"
+      ],
+      "enonce": "Après un produit de contraste, dans quel délai doser la créatinine ?",
+      "choix": [
+        "Dans les 3 jours",
+        "Dans 2 semaines",
+        "Dans 1 mois",
+        "Dans 3 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on mesure la créatinine avant et dans les 3 jours suivant l'examen avec produit de contraste.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-contraste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-02"
+      ],
+      "enonce": "DFGe sous 30 : combien de temps après le contraste suspendre la metformine ?",
+      "choix": [
+        "48 heures",
+        "2 heures",
+        "1 semaine",
+        "1 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) (annexe B), on suspend la metformine de 24 à 48 heures avant jusqu'à 48 heures après le produit de contraste chez les personnes en insuffisance rénale aiguë ou dont le DFGe est inférieur à 30 mL/min.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-metformine-B",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-060-07a"
+      ],
+      "enonce": "Symptômes urinaires obstructifs et IRC : quel examen ?",
+      "choix": [
+        "Échographie rénale et vésicale",
+        "TDM abdominale avec contraste",
+        "Biopsie rénale percutanée",
+        "Scintigraphie osseuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), l'échographie des reins et de la vessie est indiquée devant des symptômes urinaires obstructifs ou une hypertrophie bénigne de la prostate soupçonnée.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-echographie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-060-07a"
+      ],
+      "enonce": "Quels facteurs réversibles corriger devant une chute du DFGe ?",
+      "choix": [
+        "Volume, fièvre, médicaments",
+        "Âge, sexe, poids",
+        "Taille, origine, âge",
+        "Diète, sommeil, stress"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on corrige les facteurs déclenchants réversibles, comme la déplétion volémique, une maladie fébrile ou des médicaments.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-evolution",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-09"
+      ],
+      "enonce": "Sous quel DFGe l'orientation en néphrologie est-elle prioritaire ?",
+      "choix": [
+        "30 mL/min/1,73 m²",
+        "45 mL/min/1,73 m²",
+        "60 mL/min/1,73 m²",
+        "90 mL/min/1,73 m²"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), une orientation prioritaire est indiquée si le DFGe est inférieur à 30 mL/min/1,73 m².",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-orientation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-09"
+      ],
+      "enonce": "Quelle baisse annuelle du DFGe justifie une orientation prioritaire ?",
+      "choix": [
+        "Plus de 5 par année",
+        "Plus de 1 par année",
+        "Plus de 2 par année",
+        "Plus de 20 par année"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), une insuffisance rénale qui progresse de plus de 5 mL/min/1,73 m² par année justifie une orientation prioritaire.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-orientation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-09"
+      ],
+      "enonce": "Quel trouble électrolytique persistant justifie une consultation en néphrologie ?",
+      "choix": [
+        "Le potassium anormal",
+        "Le chlore bas",
+        "Le magnésium élevé",
+        "Le phosphore normal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), des anomalies persistantes du potassium sérique et la prise en charge des complications de l'insuffisance rénale chronique font partie des motifs de consultation.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-complications",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-10"
+      ],
+      "enonce": "Avant une dialyse chronique, quel processus est essentiel ?",
+      "choix": [
+        "Une décision partagée",
+        "Une biopsie rénale",
+        "Une évaluation cardiaque",
+        "Un avis en chirurgie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (néphrologie), on ne commence pas une dialyse chronique sans une décision partagée entre le patient, sa famille et l'équipe de néphrologie, fondée sur ses objectifs et ses préférences.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-NEP-dialyse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-10"
+      ],
+      "enonce": "Quelle option un patient en IRC avancée peut-il choisir au lieu de la dialyse ?",
+      "choix": [
+        "Les soins conservateurs",
+        "La greffe immédiate",
+        "L'hémofiltration",
+        "La dialyse partielle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on encourage la planification préalable des soins ; certains patients choisissent de ne pas commencer la dialyse (soins conservateurs).",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IRC-planification",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-060-026",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-060-09"
+      ],
+      "enonce": "Sous quel taux d'hémoglobine peut-on envisager un ASE en IRC ?",
+      "choix": [
+        "100 g/L",
+        "120 g/L",
+        "130 g/L",
+        "140 g/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Choisir avec soin (néphrologie), on ne commence pas un agent stimulant l'érythropoïèse chez l'insuffisant rénal chronique dont l'hémoglobine est de 100 g/L ou plus sans symptôme d'anémie.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-NEP-ASE",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
