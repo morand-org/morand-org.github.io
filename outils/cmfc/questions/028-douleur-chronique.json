@@ -1,0 +1,514 @@
+{
+  "sujet": {
+    "rang": 28,
+    "titre": "Douleur chronique"
+  },
+  "note": "Sources : ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse (résumé des recommandations, McMaster) ; Choisir avec soin (Société canadienne de neurologie) ; guide de la C.-B. sur l'alcool (2024), signalé comme source provinciale. Le contrat thérapeutique (élément 7), la vérification des ordonnances multiples (élément 6), les émotions du médecin et de l'équipe (éléments 8a et 8b) et la réévaluation de l'étiologie (éléments 1a, 1b, 2, 3a, 3b, 9) n'ont pas de source canadienne lisible : ils ne sont pas couverts.",
+  "cas": [
+    {
+      "id": "C-028-01",
+      "milieu": "bureau",
+      "vignette": "Mme Fortin, 50 ans, a une lombalgie chronique non cancéreuse depuis deux ans. Elle a pris de l'acétaminophène et un AINS de façon irrégulière et a cessé la physiothérapie après deux séances. Elle vous demande « quelque chose de plus fort ». Elle travaille à temps partiel et dit que la douleur l'empêche de marcher plus de 20 minutes.",
+      "questions": [
+        {
+          "id": "Q-028-001",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-03c",
+            "KE-028-04b"
+          ],
+          "enonce": "Quelle est la prochaine étape ? Choisissez-en UNE.",
+          "choix": [
+            "Optimiser les traitements non opioïdes",
+            "Commencer l'oxycodone à faible dose",
+            "Prescrire de la codéine à prendre à long terme",
+            "Refuser de traiter sa douleur",
+            "L'adresser à l'urgence ce soir"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, chez la personne atteinte de douleur chronique non cancéreuse, on optimise les traitements pharmacologiques non opioïdes et les traitements non pharmacologiques avant d'envisager un essai d'opioïdes (recommandation forte).",
+          "pourquoi_pas": {
+            "1": "Les traitements non opioïdes n'ont pas encore été optimisés.",
+            "2": "Un opioïde n'est envisagé qu'après l'optimisation des autres traitements.",
+            "3": "Refuser simplement de traiter n'aide pas ; d'autres traitements restent à optimiser.",
+            "4": "Rien n'indique une urgence."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-r1",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-002",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-028-01c"
+          ],
+          "enonce": "Plus tard, avant de discuter d'un essai d'opioïdes, quels antécédents recherchez-vous ? Choisissez-en TROIS.",
+          "choix": [
+            "Un trouble lié à une substance",
+            "Une surdose d'opioïdes",
+            "Un trouble de santé mentale",
+            "Une allergie saisonnière",
+            "Une appendicectomie",
+            "Une varicelle dans l'enfance",
+            "Une myopie corrigée",
+            "Un diabète de grossesse",
+            "Une fracture du poignet"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, un essai d'opioïdes se discute chez la personne sans trouble lié à une substance, sans autre trouble psychiatrique et sans antécédent de surdose d'opioïdes. On le déconseille après une surdose d'opioïdes ou en présence d'un trouble actif lié à l'alcool, et on suggère de ne pas l'offrir en cas d'antécédent de trouble lié à une substance ou de trouble de santé mentale.",
+          "pourquoi_pas": {
+            "3": "Cet antécédent ne change pas la décision d'offrir un essai d'opioïdes.",
+            "4": "Cet antécédent ne change pas la décision d'offrir un essai d'opioïdes.",
+            "5": "Cet antécédent ne change pas la décision d'offrir un essai d'opioïdes.",
+            "6": "Cet antécédent ne change pas la décision d'offrir un essai d'opioïdes.",
+            "7": "Cet antécédent ne change pas la décision d'offrir un essai d'opioïdes.",
+            "8": "Cet antécédent ne change pas la décision d'offrir un essai d'opioïdes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-r2",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OPI25-r5-6",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OPI25-r3-4",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-003",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-03c",
+            "KE-028-04a"
+          ],
+          "enonce": "Elle n'a aucun de ces antécédents et vous convenez d'un essai. Comment le définissez-vous avec elle ? Choisissez-en UNE.",
+          "choix": [
+            "Arrêt sans gain important en 2 mois",
+            "Poursuite pendant au moins un an",
+            "Hausse jusqu'à ce que la douleur cesse",
+            "Évaluation de la douleur seulement",
+            "Renouvellement sans visite de suivi"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, un essai d'opioïdes comprend le début, l'ajustement et le suivi de la réponse, avec l'arrêt si la douleur ou la fonction ne s'améliore pas de façon importante en deux mois. La décision se prend avec la patiente, selon ses valeurs et ses préférences.",
+          "pourquoi_pas": {
+            "1": "L'essai se juge en deux mois ; sans gain important, on arrête.",
+            "2": "On vise une amélioration importante de la douleur ou de la fonction, et des doses élevées sont à éviter.",
+            "3": "L'essai juge aussi la fonction, comme sa capacité de marcher.",
+            "4": "Un essai suppose un suivi de la réponse."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-r2",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OPI25-decision",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-004",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-06",
+            "KE-028-05a"
+          ],
+          "enonce": "Quelle limite de dose respectez-vous pendant l'essai ? Choisissez-en UNE.",
+          "choix": [
+            "Éviter plus de 80 mg d'équivalent morphine par jour",
+            "Augmenter sans limite tant que la douleur reste présente",
+            "Viser 200 mg d'équivalent morphine par jour",
+            "Dépasser 150 mg dès le premier mois",
+            "Doubler la dose chaque semaine au besoin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, pendant un essai, on suggère d'éviter les doses de plus de 80 mg d'équivalent morphine par jour et de dépasser rarement, sinon jamais, 150 mg. Avant d'envisager plus de 150 mg, une discussion avec un collègue et une note au dossier qui en explique la raison peuvent être justifiées.",
+          "pourquoi_pas": {
+            "1": "Les doses élevées augmentent les méfaits ; une limite s'applique.",
+            "2": "Cette dose dépasse largement les seuils suggérés.",
+            "3": "On dépasse rarement 150 mg, et pas en début d'essai.",
+            "4": "Une hausse aussi rapide expose à la toxicité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-doses",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-028-02",
+      "milieu": "bureau",
+      "vignette": "M. Gauthier, 63 ans, devient votre patient. Il prend de l'oxycodone à dose stable, soit environ 60 mg d'équivalent morphine par jour, depuis six ans pour une arthrose de la hanche. Il fonctionne bien et n'a pas d'effet indésirable important. Son ancien médecin voulait « l'arrêter au plus vite ».",
+      "questions": [
+        {
+          "id": "Q-028-005",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-08c",
+            "KE-028-04a"
+          ],
+          "enonce": "Que lui proposez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Lui offrir une diminution, sans l'imposer",
+            "Arrêter l'oxycodone dès aujourd'hui",
+            "Réduire la dose de moitié chaque semaine jusqu'à l'arrêt",
+            "Lui imposer une diminution rapide",
+            "Doubler la dose pour le stabiliser"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, le patient atteint de douleur chronique non cancéreuse qui prend des opioïdes ne doit pas subir une diminution forcée ou involontaire. Chez le patient sous opioïdes à dose stable depuis longtemps, on recommande d'amorcer une discussion qui offre un essai de diminution jusqu'à la plus faible dose efficace, parfois jusqu'à l'arrêt.",
+          "pourquoi_pas": {
+            "1": "Un arrêt brusque est une diminution forcée et expose au sevrage.",
+            "2": "Une diminution aussi rapide est imposée et expose au sevrage.",
+            "3": "La diminution ne doit pas être forcée.",
+            "4": "Rien ne justifie une hausse : il est stable et fonctionne bien."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-forcage",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OPI25-r10",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-006",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-04a"
+          ],
+          "enonce": "Il refuse la diminution pour l'instant. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Lui reproposer dans 6 à 12 mois",
+            "Cesser de lui prescrire l'oxycodone",
+            "Lui imposer la diminution malgré tout",
+            "Ne plus en reparler par la suite",
+            "Le diriger vers une autre clinique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, si le patient refuse l'offre de diminution, on la renouvelle tous les 6 à 12 mois. La recommandation est conditionnelle : la décision se prend avec le patient, selon sa situation, ses valeurs et ses préférences.",
+          "pourquoi_pas": {
+            "1": "Cesser de prescrire revient à une diminution forcée.",
+            "2": "La diminution ne doit pas être forcée.",
+            "3": "L'offre de diminution se renouvelle tous les 6 à 12 mois.",
+            "4": "Le patient a droit au suivi ; la décision se partage avec lui."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-r10",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OPI25-decision",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-007",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-04b",
+            "KE-028-08c"
+          ],
+          "enonce": "Un an plus tard, il accepte de diminuer. Après une petite réduction, sa douleur augmente et sa fonction baisse depuis plus d'un mois. Que faites-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Faire une pause dans la diminution",
+            "Offrir un soutien multidisciplinaire",
+            "Accélérer la diminution prévue",
+            "Arrêter l'opioïde d'un coup",
+            "Ajouter une benzodiazépine le soir",
+            "Doubler la dose de départ"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, certains patients qui acceptent une diminution ont une hausse importante de la douleur ou une baisse de la fonction qui dure plus d'un mois après une petite réduction ; on peut alors faire une pause dans la diminution, et parfois l'abandonner. Pour la personne qui diminue volontairement et qui éprouve des difficultés, on suggère un soutien multidisciplinaire.",
+          "pourquoi_pas": {
+            "2": "Accélérer aggrave la douleur et la perte de fonction.",
+            "3": "Un arrêt brusque expose au sevrage et à une diminution forcée.",
+            "4": "Une benzodiazépine ajoutée à un opioïde augmente les risques.",
+            "5": "Rien ne justifie de revenir au-delà de la dose de départ."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-r11",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-008",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-03c"
+          ],
+          "enonce": "Plus tard, sa douleur reste problématique et il a des effets indésirables gênants. Quelle option est suggérée ? Choisissez-en UNE.",
+          "choix": [
+            "Une rotation vers un autre opioïde",
+            "L'ajout d'un deuxième opioïde",
+            "Une hausse à 200 mg d'équivalent morphine",
+            "L'arrêt brusque de tout opioïde",
+            "L'ajout de cannabis fumé"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, chez la personne qui prend des opioïdes et qui a une douleur problématique persistante ou des effets indésirables problématiques, on suggère une rotation vers un autre opioïde. Si elle réussit, la meilleure réponse devrait apparaître dans les deux mois.",
+          "pourquoi_pas": {
+            "1": "Ajouter un deuxième opioïde augmente la dose totale et les risques.",
+            "2": "On dépasse rarement 150 mg d'équivalent morphine.",
+            "3": "Un arrêt brusque expose au sevrage et n'est pas suggéré.",
+            "4": "Le cannabis n'est pas l'option suggérée ici."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-r9",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OPI25-doses",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-028-03",
+      "milieu": "bureau",
+      "vignette": "M. Leclerc, 47 ans, a une douleur neuropathique chronique au pied droit depuis une chirurgie il y a deux ans. Il demande de l'hydromorphone ou du cannabis. Il boit cinq bières chaque soir depuis un an, a eu deux contraventions pour conduite avec les facultés affaiblies et dit ne plus pouvoir réduire sa consommation.",
+      "questions": [
+        {
+          "id": "Q-028-009",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-06",
+            "KE-028-03c"
+          ],
+          "enonce": "Que lui répondez-vous au sujet de l'hydromorphone et du cannabis pour sa douleur ? Choisissez-en UNE.",
+          "choix": [
+            "Ce ne sont pas des premiers choix ici",
+            "Ce sont les options les plus efficaces",
+            "Le cannabis permet de conduire sans risque",
+            "L'hydromorphone est le premier choix",
+            "Il faut les associer dès maintenant"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (Société canadienne de neurologie), les opioïdes et les cannabinoïdes ne doivent pas être le premier choix pour traiter la douleur neuropathique : leurs données d'efficacité sont faibles ou peu concluantes, et leurs risques sont bien documentés (sédation, atteinte des facultés, dépendance, trouble lié à une substance).",
+          "pourquoi_pas": {
+            "1": "Leurs données d'efficacité sont faibles ou peu concluantes.",
+            "2": "Le cannabis atteint les facultés, y compris pour la conduite.",
+            "3": "Les opioïdes ne sont pas un premier choix dans la douleur neuropathique.",
+            "4": "Les associer additionne les risques sans preuve d'efficacité."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-NEURO-neuropathique",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-010",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-06"
+          ],
+          "enonce": "Vous concluez à un trouble actif lié à l'alcool. Que dit la ligne directrice sur un essai d'opioïdes ? Choisissez-en UNE.",
+          "choix": [
+            "Elle recommande de ne pas offrir d'essai",
+            "Elle recommande un essai à faible dose seulement",
+            "Elle permet un essai s'il boit moins",
+            "Elle n'en tient pas compte",
+            "Elle exige seulement un contrat signé"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, chez la personne atteinte de douleur chronique non cancéreuse qui a un trouble actif lié à l'alcool, on recommande de ne pas offrir d'essai d'opioïdes (recommandation forte).",
+          "pourquoi_pas": {
+            "1": "Un essai, même à faible dose, est déconseillé en présence d'un trouble actif lié à l'alcool.",
+            "2": "Le trouble actif lié à l'alcool suffit pour déconseiller l'essai.",
+            "3": "Le trouble lié à l'alcool est un critère central de la décision.",
+            "4": "Un contrat ne remplace pas cette recommandation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OPI25-r3-4",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-011",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-028-01c"
+          ],
+          "enonce": "Quelles comorbidités recherchez-vous régulièrement chez lui ? Choisissez-en TROIS.",
+          "choix": [
+            "Un trouble lié à l'alcool",
+            "L'usage d'autres substances",
+            "Un trouble de santé mentale",
+            "Une myopie progressive",
+            "Une allergie aux arachides",
+            "Une varicelle passée",
+            "Une carie dentaire",
+            "Un daltonisme",
+            "Une rhinite saisonnière"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon le guide de la Colombie-Britannique sur l'alcool (2024, adaptation de la ligne directrice canadienne de 2023), la douleur chronique non cancéreuse fait partie des situations qui justifient de dépister la consommation d'alcool. Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, les antécédents de trouble lié à une substance et de trouble de santé mentale pèsent dans la décision de prescrire un opioïde.",
+          "pourquoi_pas": {
+            "3": "Cette affection n'est pas une comorbidité à rechercher dans la douleur chronique.",
+            "4": "Cette affection n'est pas une comorbidité à rechercher dans la douleur chronique.",
+            "5": "Cette affection n'est pas une comorbidité à rechercher dans la douleur chronique.",
+            "6": "Cette affection n'est pas une comorbidité à rechercher dans la douleur chronique.",
+            "7": "Cette affection n'est pas une comorbidité à rechercher dans la douleur chronique.",
+            "8": "Cette affection n'est pas une comorbidité à rechercher dans la douleur chronique."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-BC-ALC-indications",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OPI25-r5-6",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
