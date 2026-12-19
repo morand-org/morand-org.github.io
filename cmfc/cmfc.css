@@ -7,18 +7,10 @@
     --cm-erreur: #e39a85; --cm-erreur-fond: #3a231d; --cm-partiel: #e2bd6b; --cm-partiel-fond: #2f2716; }
 }
 
-/* En-tête : le cèdre de Morand sur le guilloché, dans le cadre doré de Géographie */
-.cm-entete { position: relative; isolation: isolate; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px;
-  outline: 1px solid color-mix(in srgb, var(--cp-or) 70%, transparent); outline-offset: 3px;
-  background: radial-gradient(circle at 50% 45%, #fffdf6, #efe9da 72%); }
-.cm-entete::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/cmfc/guilloche.svg") center / cover no-repeat; opacity: 0.5; }
-/* Sceau : double filet doré autour du cèdre (centré, à la hauteur du cadre) */
-.cm-entete::after, .cm-entete img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.cm-entete::after { content: ""; z-index: -1; height: 84%; aspect-ratio: 1; box-sizing: border-box; border: 1.5px solid #b08b43; border-radius: 50%;
-  box-shadow: 0 0 0 5px rgba(255, 253, 246, 0.6), 0 0 0 6px rgba(176, 139, 67, 0.55); }
-.cm-entete img { display: block; width: auto; height: 92%; filter: drop-shadow(0 2px 2px rgba(125, 90, 34, 0.18)); }
-@media (prefers-color-scheme: dark) { .cm-entete { background: radial-gradient(circle at 50% 45%, #2a251b, #16140f 75%); } .cm-entete::before { opacity: 0.35; }
-  .cm-entete::after { box-shadow: 0 0 0 5px rgba(22, 20, 15, 0.6), 0 0 0 6px rgba(197, 160, 89, 0.5); } }
+/* En-tête : bannière de la préparation à l'examen (fournie par le propriétaire, 19 déc. 2026) ; le titre reste dans le HTML pour les lecteurs d'écran */
+.cm-banniere { width: min(960px, 100%); margin: 0 auto 12px; }
+.cm-banniere img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 26px -18px rgba(90, 64, 22, 0.45); }
+@media (prefers-color-scheme: dark) { .cm-banniere img { filter: brightness(0.92); } }
 
 /* Gravure des cartes : guilloché au lieu des méridiens, sans planisphère */
 .cm-corps .cp-planche .cp-mode::before { background-image: url("/cmfc/guilloche.svg"); }
