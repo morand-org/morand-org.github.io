@@ -3149,6 +3149,7 @@ SOURCES += [
    "extraits": [
      E("SRC-AHS-ACG-prednisone", "Traitement", ["If you have a moderate to high risk of giant cell arteritis (GCA), your healthcare provider will start you on a steroid medicine called prednisone.", "Starting medicine early is very important in treating GCA."], ["KE-012-02c"], L8 + "cephalee/gca-treatment-management-options.txt"),
      E("SRC-AHS-ACG-examens", "Examens", ["You will need blood tests, like a C-reactive protein (CRP) blood test , to check for signs of inflammation in your body.", "you may also go for an ultrasound of your temporal artery (temporal ultrasound) or a temporal artery biopsy ."], ["KE-012-02a"], L8 + "cephalee/gca-get-your-tests.txt"),
+     E("SRC-AHS-ACG-vision", "Commencer le traitement et surveiller", ["Prednisone is very important for the treatment of giant cell arteritis (GCA), but it can have several side effects.", "be sure to contact your healthcare provider right away if you have:", "new changes to your vision, like blurred vision, double vision, or vision loss"], ["KE-012-02c"], L8 + "cephalee/gca-start-treatment-watch-symptoms.txt"),
    ]},
 
   {"id": "SRC-OPIOIDES-DCNC-2025",
@@ -3226,7 +3227,7 @@ SOURCES += [
    "langue": "anglais",
    "verification": {"date": D10, "acces": "PDF du rapport final sur le site du CCDUS", "methode": "Citations comparées automatiquement au texte du PDF"},
    "extraits": [
-     E("SRC-CCDUS-continuum", "Repères canadiens", ["Low for individuals who consume 2 standard drinks or less per week;", "Moderate for those who consume between 3 and 6 standard drinks per week; and", "Increasingly high for those who consume 7 standard drinks or more per week.", "Consuming more than 2 standard drinks per drinking occasion is associated with an increased", "When pregnant or trying to get pregnant, there is no known safe amount of alcohol use."], ["KE-101-02a"], L8 + "ccsa/guidance-final-en-brut.txt"),
+     E("SRC-CCDUS-continuum", "Repères canadiens", ["Low for individuals who consume 2 standard drinks or less per week;", "Moderate for those who consume between 3 and 6 standard drinks per week; and", "Increasingly high for those who consume 7 standard drinks or more per week.", "Consuming more than 2 standard drinks per drinking occasion is associated with an increased", "When pregnant or trying to get pregnant, there is no known safe amount of alcohol use."], ["KE-101-02a", "KE-005-09"], L8 + "ccsa/guidance-final-en-brut.txt"),
      E("SRC-CCDUS-verre", "Verre standard", ["In Canada, a standard drink is 17.05 ml or 13.45 grams of pure alcohol, which is equivalent to:", "A glass of wine (5 oz., 142 ml, 12% alcohol)"], ["KE-101-01"], L8 + "ccsa/guidance-final-en-brut.txt"),
    ]},
 ]

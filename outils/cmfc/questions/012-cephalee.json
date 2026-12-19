@@ -1,0 +1,720 @@
+{
+  "sujet": {
+    "rang": 12,
+    "titre": "Céphalée"
+  },
+  "note": "Sources : ligne directrice canadienne de première ligne sur la céphalée (Toward Optimized Practice, Le Médecin de famille canadien, 2015) ; Choisir avec soin (Société canadienne des céphalées ; Société canadienne de neurologie) ; ligne directrice de la Société canadienne des céphalées sur le traitement de la crise (2013) ; synthèse du JAMC sur la céphalée en coup de tonnerre (2012) ; parcours de l'Alberta sur l'artérite à cellules géantes (2024), signalé comme source provinciale. L'élément 2d (un soulagement par le traitement n'exclut pas une cause grave) n'a pas de source lisible propre.",
+  "cas": [
+    {
+      "id": "C-012-01",
+      "milieu": "urgence",
+      "vignette": "Mme Bouchard, 46 ans, arrive à l'urgence pour une céphalée apparue brutalement il y a dix heures, pendant qu'elle soulevait une charge ; la douleur était à son maximum en moins d'une minute. Elle dit que c'est « la pire de sa vie ». Son conjoint l'a vue perdre connaissance quelques secondes au début. Elle n'a jamais eu de céphalées semblables. Son examen neurologique est normal.",
+      "questions": [
+        {
+          "id": "Q-012-001",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-012-01"
+          ],
+          "enonce": "Quels éléments de son histoire orientent vers une cause grave ? Choisissez-en TROIS.",
+          "choix": [
+            "Un début brutal, maximal en une minute",
+            "Une perte de conscience au début",
+            "Un déclenchement par un effort",
+            "Des migraines connues à l'adolescence",
+            "Une myopie corrigée par des lunettes",
+            "Deux cafés par jour depuis des années",
+            "Un père qui fait de l'hypertension",
+            "Un travail de bureau à l'ordinateur",
+            "Un mal des transports dans l'enfance"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la ligne directrice canadienne de première ligne sur la céphalée de l'adulte (Toward Optimized Practice, Le Médecin de famille canadien, 2015), l'anamnèse d'une nouvelle céphalée précise le mode de début (en coup de tonnerre) et la relation avec les facteurs déclenchants (toux, effort, poussée) ; le début en coup de tonnerre est un signal d'alarme à traiter immédiatement. Selon une synthèse canadienne du JAMC sur la céphalée en coup de tonnerre (2012), une perte de conscience observée augmente la probabilité d'une hémorragie sous-arachnoïdienne. Choisir avec soin (Société canadienne des céphalées) compte aussi les déclencheurs inhabituels parmi les signaux d'alarme.",
+          "pourquoi_pas": {
+            "3": "Cet élément n'oriente pas vers une céphalée secondaire grave.",
+            "4": "Cet élément n'oriente pas vers une céphalée secondaire grave.",
+            "5": "Cet élément n'oriente pas vers une céphalée secondaire grave.",
+            "6": "Cet élément n'oriente pas vers une céphalée secondaire grave.",
+            "7": "Cet élément n'oriente pas vers une céphalée secondaire grave.",
+            "8": "Cet élément n'oriente pas vers une céphalée secondaire grave."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TOP-CEPH-anamnese",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TOP-CEPH-alarme",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-JAMC-HSA-clinique",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CEPH-imagerie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-002",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-012-02a"
+          ],
+          "enonce": "Quel examen demandez-vous d'abord ? Choisissez-en UNE.",
+          "choix": [
+            "Une TDM cérébrale sans contraste",
+            "Une radiographie des sinus",
+            "Une vitesse de sédimentation",
+            "Un électroencéphalogramme",
+            "Une IRM cérébrale en externe"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne de première ligne sur la céphalée de l'adulte (Toward Optimized Practice, Le Médecin de famille canadien, 2015), le début en coup de tonnerre est un signal d'alarme à traiter immédiatement, par une investigation ou une orientation appropriée. Selon une synthèse canadienne du JAMC sur la céphalée en coup de tonnerre (2012), la TDM est le premier examen pour exclure une hémorragie sous-arachnoïdienne.",
+          "pourquoi_pas": {
+            "1": "Une radiographie des sinus n'évalue pas une hémorragie intracrânienne.",
+            "2": "La vitesse de sédimentation sert à l'artérite temporale, pas à ce tableau.",
+            "3": "L'EEG n'évalue pas une hémorragie.",
+            "4": "Une IRM en externe retarde l'évaluation d'un signal d'alarme urgent."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TOP-CEPH-alarme",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-JAMC-HSA-TDM",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-003",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-012-04"
+          ],
+          "enonce": "La TDM, faite dix heures après le début, est normale. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une ponction lombaire",
+            "Un congé avec un triptan",
+            "Une nouvelle TDM dans deux jours",
+            "Une IRM en externe dans un mois",
+            "Un congé après un analgésique efficace"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon une synthèse canadienne du JAMC sur la céphalée en coup de tonnerre (2012), la sensibilité de la TDM diminue avec le temps, parce que le sang disparaît du liquide céphalorachidien ; une TDM négative n'exclut fiablement l'hémorragie que si elle est faite dans les six heures après le début. Une TDM et une ponction lombaire toutes deux négatives excluent l'hémorragie sous-arachnoïdienne chez le patient sans déficit neurologique.",
+          "pourquoi_pas": {
+            "1": "Une TDM faite après six heures ne suffit pas à exclure l'hémorragie.",
+            "2": "Le sang disparaît avec le temps : une TDM plus tardive est encore moins sensible.",
+            "3": "Ce délai ferait manquer une hémorragie à traiter sans tarder.",
+            "4": "Le soulagement par un analgésique n'exclut pas une hémorragie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-JAMC-HSA-TDM",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-JAMC-HSA-PL",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-004",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-012-02b"
+          ],
+          "enonce": "Le liquide contient des globules rouges ; le médecin croit à une ponction traumatique. Que faites-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une angiographie par TDM ou par cathéter",
+            "Conclure à une ponction traumatique",
+            "Une nouvelle TDM sans contraste",
+            "Un congé avec suivi au bureau",
+            "Un électroencéphalogramme"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon une synthèse canadienne du JAMC sur la céphalée en coup de tonnerre (2012), si la ponction lombaire est positive (globules rouges dans le liquide céphalorachidien), même lors d'une ponction traumatique, ou si le doute clinique persiste, le patient doit passer une angiographie par TDM ou par cathéter.",
+          "pourquoi_pas": {
+            "1": "Une ponction dite traumatique ne permet pas d'exclure l'hémorragie.",
+            "2": "La TDM est déjà normale ; elle ne montrerait pas l'anévrisme.",
+            "3": "Le diagnostic doit être posé avant le congé.",
+            "4": "L'EEG n'aide pas au diagnostic d'hémorragie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-JAMC-HSA-PL",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-012-02",
+      "milieu": "bureau",
+      "vignette": "M. Pelletier, 72 ans, a depuis trois semaines une céphalée temporale droite, nouvelle pour lui. Son cuir chevelu est sensible quand il se peigne et sa mâchoire lui fait mal quand il mastique. Il se sent fatigué. Sa vision est normale aujourd'hui et son examen neurologique aussi.",
+      "questions": [
+        {
+          "id": "Q-012-005",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-012-01",
+            "KE-012-02b"
+          ],
+          "enonce": "Quel diagnostic devez-vous exclure en premier ? Choisissez-en UNE.",
+          "choix": [
+            "Une artérite temporale",
+            "Une migraine tardive",
+            "Une céphalée de tension",
+            "Une névralgie du trijumeau",
+            "Un trouble de l'articulation temporomandibulaire"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne de première ligne sur la céphalée de l'adulte (Toward Optimized Practice, Le Médecin de famille canadien, 2015), l'artérite temporale est un signal d'alarme urgent, à traiter en quelques heures ou quelques jours ; un début après 50 ans est aussi un indice de céphalée secondaire. Choisir avec soin (Société canadienne des céphalées) compte le début après 50 ans parmi les signaux d'alarme.",
+          "pourquoi_pas": {
+            "1": "Une nouvelle céphalée après 50 ans fait d'abord rechercher une cause secondaire.",
+            "2": "Une céphalée de tension n'explique pas la douleur à la mastication chez un homme de 72 ans.",
+            "3": "Le tableau n'est pas celui d'une douleur fulgurante dans le territoire du trijumeau.",
+            "4": "On envisage ce trouble seulement après avoir exclu l'artérite, signal d'alarme urgent."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TOP-CEPH-alarme",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CEPH-imagerie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-006",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-012-02a"
+          ],
+          "enonce": "Quels examens demandez-vous ? Choisissez-en DEUX.",
+          "choix": [
+            "Une protéine C réactive",
+            "Une échographie ou une biopsie de l'artère temporale",
+            "Une radiographie des sinus",
+            "Un électroencéphalogramme",
+            "Une radiographie de la colonne cervicale",
+            "Une ponction lombaire"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon le parcours de l'Alberta sur l'artérite à cellules géantes (source provinciale, 2024), on demande des analyses sanguines comme la protéine C réactive pour rechercher une inflammation, puis une échographie de l'artère temporale ou une biopsie de l'artère temporale si l'artérite est soupçonnée.",
+          "pourquoi_pas": {
+            "2": "Une radiographie des sinus n'aide pas au diagnostic de l'artérite.",
+            "3": "L'EEG n'aide pas au diagnostic de l'artérite.",
+            "4": "La radiographie cervicale n'aide pas au diagnostic de l'artérite.",
+            "5": "La ponction lombaire ne sert pas au diagnostic de l'artérite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-ACG-examens",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-007",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-012-02c"
+          ],
+          "enonce": "Le risque d'artérite est élevé ; l'échographie aura lieu dans cinq jours. Que faites-vous maintenant ? Choisissez-en UNE.",
+          "choix": [
+            "Commencer la prednisone dès aujourd'hui",
+            "Attendre le résultat de l'échographie",
+            "Donner un AINS et réévaluer",
+            "Prescrire un triptan au besoin",
+            "Refaire la CRP dans un mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le parcours de l'Alberta sur l'artérite à cellules géantes (source provinciale, 2024), si le risque d'artérite à cellules géantes est modéré ou élevé, on commence la prednisone, et commencer le médicament tôt est très important. Le traitement n'attend pas la confirmation du diagnostic.",
+          "pourquoi_pas": {
+            "1": "Attendre la confirmation retarde un traitement qui doit commencer tôt.",
+            "2": "Un AINS ne traite pas l'artérite.",
+            "3": "Un triptan ne traite pas l'artérite.",
+            "4": "Ce délai expose à une complication pendant l'attente."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-ACG-prednisone",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-008",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-012-02c"
+          ],
+          "enonce": "Que lui enseignez-vous en commençant le traitement ? Choisissez-en UNE.",
+          "choix": [
+            "Consulter sans délai si sa vision change",
+            "Cesser la prednisone dès qu'il va mieux",
+            "Prendre la prednisone seulement s'il a mal",
+            "Attendre deux semaines avant de rappeler",
+            "Remplacer la prednisone par un AINS"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon le parcours de l'Alberta sur l'artérite à cellules géantes (source provinciale, 2024), la prednisone est très importante pour traiter l'artérite à cellules géantes, malgré ses effets indésirables possibles. Le patient doit communiquer sans délai avec son équipe s'il a un nouveau changement de la vision, comme une vision floue, une vision double ou une perte de vision.",
+          "pourquoi_pas": {
+            "1": "Le traitement ne s'arrête pas dès l'amélioration.",
+            "2": "La prednisone se prend régulièrement, pas au besoin.",
+            "3": "Un changement de la vision demande un appel immédiat.",
+            "4": "Un AINS ne traite pas l'artérite."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-AHS-ACG-vision",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-012-03",
+      "milieu": "bureau",
+      "vignette": "Mme Côté, 38 ans, a des migraines depuis l'adolescence. Depuis six mois, elle a mal à la tête 18 jours par mois. Elle prend de l'acétaminophène avec codéine environ 12 jours par mois et de l'ibuprofène les autres jours. Son examen neurologique est normal et ses céphalées ressemblent à ses migraines habituelles. Elle demande une TDM « pour être sûre ».",
+      "questions": [
+        {
+          "id": "Q-012-009",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-012-01"
+          ],
+          "enonce": "Que répondez-vous à sa demande de TDM ? Choisissez-en UNE.",
+          "choix": [
+            "Pas d'imagerie cérébrale pour l'instant",
+            "Une TDM cérébrale pour la rassurer",
+            "Une IRM cérébrale en externe",
+            "Une radiographie des sinus avant tout",
+            "Un électroencéphalogramme de base"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (Société canadienne des céphalées), on ne demande pas d'imagerie cérébrale ou des sinus chez la patiente dont l'examen est normal, qui répond aux critères de la migraine et qui n'a aucun signal d'alarme. Selon la ligne directrice canadienne de première ligne sur la céphalée de l'adulte (Toward Optimized Practice, Le Médecin de famille canadien, 2015), la neuro-imagerie n'est pas indiquée devant des céphalées récurrentes qui ont les caractères de la migraine, un examen neurologique normal et aucun signal d'alarme.",
+          "pourquoi_pas": {
+            "1": "L'imagerie a un rendement très faible et peut montrer des anomalies fortuites qui inquiètent.",
+            "2": "L'IRM n'est pas indiquée sans signal d'alarme et trouve souvent des anomalies fortuites.",
+            "3": "L'imagerie des sinus n'est pas indiquée dans la migraine typique.",
+            "4": "L'EEG n'aide pas au diagnostic de la migraine."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-CEPH-imagerie",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TOP-CEPH-imagerie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-010",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-012-03"
+          ],
+          "enonce": "Quel diagnostic s'ajoute à sa migraine ? Choisissez-en UNE.",
+          "choix": [
+            "Une céphalée par abus de médicaments",
+            "Une céphalée de tension épisodique",
+            "Une algie vasculaire de la face",
+            "Une sinusite chronique",
+            "Une hypertension intracrânienne"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne de première ligne sur la céphalée de l'adulte (Toward Optimized Practice, Le Médecin de famille canadien, 2015), il y a abus de médicaments quand le patient atteint de migraine prend des analgésiques combinés, des opioïdes ou des triptans 10 jours ou plus par mois, ou de l'acétaminophène ou des AINS 15 jours ou plus par mois. Elle prend un analgésique avec codéine 12 jours par mois.",
+          "pourquoi_pas": {
+            "1": "Ses céphalées sont fréquentes et liées à une prise excessive de médicaments.",
+            "2": "Rien n'évoque des crises courtes, unilatérales, avec signes autonomes.",
+            "3": "Rien n'évoque une sinusite ; les céphalées dites « sinusales » sont souvent des migraines.",
+            "4": "Son examen neurologique est normal et ses céphalées ressemblent à ses migraines."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TOP-CEPH-abus",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CEPH-journal",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-011",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-012-03",
+            "KE-012-05b"
+          ],
+          "enonce": "Quelles mesures lui proposez-vous ? Choisissez-en TROIS.",
+          "choix": [
+            "Sevrer graduellement la codéine",
+            "Tenir un journal de ses céphalées",
+            "Envisager un traitement préventif",
+            "Remplacer la codéine par de l'hydromorphone",
+            "Ajouter un analgésique au butalbital",
+            "Prendre de l'ibuprofène chaque jour",
+            "Arrêter la codéine du jour au lendemain",
+            "Demander une TDM des sinus",
+            "Prendre la codéine dès le réveil"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon la ligne directrice canadienne de première ligne sur la céphalée de l'adulte (Toward Optimized Practice, Le Médecin de famille canadien, 2015), la céphalée par abus de médicaments se traite par l'enseignement, un traitement préventif à envisager, un traitement efficace des crises sévères avec une limite de fréquence, et le sevrage graduel des opioïdes ou des analgésiques combinés qui contiennent un opioïde ou un barbiturique. Selon Choisir avec soin (Société canadienne des céphalées), la fréquence de prise des médicaments de crise doit être suivie avec un journal des céphalées.",
+          "pourquoi_pas": {
+            "3": "Un autre opioïde entretient l'abus de médicaments et expose à la dépendance.",
+            "4": "Les produits au butalbital sont à éviter.",
+            "5": "Les AINS 15 jours ou plus par mois entretiennent l'abus de médicaments.",
+            "6": "Les opioïdes se sèvrent graduellement.",
+            "7": "L'imagerie des sinus n'est pas indiquée.",
+            "8": "Une prise quotidienne entretient l'abus de médicaments."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TOP-CEPH-abus",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-CEPH-journal",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TOP-CEPH-global",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-SCC-AIGU-resume",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-012",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-012-05a",
+            "KE-012-03"
+          ],
+          "enonce": "Quel médicament lui proposez-vous pour ses crises modérées ou sévères ? Choisissez-en UNE.",
+          "choix": [
+            "Un triptan, comme le rizatriptan",
+            "De l'hydromorphone par la bouche",
+            "Un produit contenant du butalbital",
+            "Du tramadol avec acétaminophène",
+            "De la codéine à une dose plus forte"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon Choisir avec soin (Société canadienne des céphalées), on ne prescrit pas en première intention d'analgésiques opioïdes ni d'analgésiques combinés qui contiennent un opioïde ou un barbiturique pour la migraine ; les AINS et les triptans sont les traitements de première intention de la crise. Selon la ligne directrice de la Société canadienne des céphalées sur le traitement de la crise (2013), il faut éviter les produits au butalbital, et les produits qui contiennent du tramadol ou de la codéine ne sont pas recommandés en usage courant.",
+          "pourquoi_pas": {
+            "1": "Les opioïdes ne sont pas un traitement de première intention de la migraine.",
+            "2": "Les produits au butalbital sont à éviter.",
+            "3": "Les produits au tramadol ne sont pas recommandés en usage courant.",
+            "4": "Les opioïdes ne sont pas recommandés et entretiennent l'abus de médicaments."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-CEPH-opioides",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-SCC-AIGU-resume",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-NEURO-migraine",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-012-04",
+      "milieu": "urgence",
+      "vignette": "M. Morin, 29 ans, a des migraines connues. Il consulte pour une crise semblable aux précédentes qui dure depuis six heures, avec des vomissements répétés ; il a vomi son ibuprofène. Son examen neurologique est normal. Il a environ six crises invalidantes par mois et prend un triptan oral neuf jours par mois.",
+      "questions": [
+        {
+          "id": "Q-012-013",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-012-05a"
+          ],
+          "enonce": "Quels médicaments lui donnez-vous pour cette crise ? Choisissez-en DEUX.",
+          "choix": [
+            "Du sumatriptan sous-cutané",
+            "Du métoclopramide",
+            "De l'hydromorphone",
+            "De la mépéridine",
+            "Un produit au butalbital",
+            "De la codéine orale",
+            "Du lorazépam"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Selon la ligne directrice canadienne de première ligne sur la céphalée de l'adulte (Toward Optimized Practice, Le Médecin de famille canadien, 2015), le sumatriptan sous-cutané (6 mg) est indiqué si le patient vomit tôt dans la crise, et la dompéridone ou le métoclopramide (10 mg) traitent la nausée. Selon Choisir avec soin (Société canadienne de neurologie), on n'utilise pas d'opioïdes pour traiter la migraine.",
+          "pourquoi_pas": {
+            "2": "Les opioïdes ne sont pas recommandés pour la migraine.",
+            "3": "Les opioïdes ne sont pas recommandés pour la migraine.",
+            "4": "Les produits au butalbital sont à éviter.",
+            "5": "Il vomit, et les opioïdes ne sont pas recommandés.",
+            "6": "Une benzodiazépine ne traite pas la crise de migraine."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TOP-CEPH-aigu",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-CHOISIR-NEURO-migraine",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-012-05b"
+          ],
+          "enonce": "Au suivi, que proposez-vous pour ses six crises invalidantes par mois ? Choisissez-en UNE.",
+          "choix": [
+            "Un traitement préventif",
+            "Ajouter de la codéine aux crises",
+            "Une IRM cérébrale en externe",
+            "Prendre le triptan chaque jour",
+            "Une consultation urgente en neurologie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Selon la ligne directrice canadienne de première ligne sur la céphalée de l'adulte (Toward Optimized Practice, Le Médecin de famille canadien, 2015), un médicament préventif est indiqué quand les crises causent une incapacité importante malgré un traitement de crise optimal, ou quand la fréquence de prise des médicaments de crise approche le seuil d'abus (triptans 10 jours ou plus par mois).",
+          "pourquoi_pas": {
+            "1": "Les opioïdes ne sont pas recommandés et augmentent le risque d'abus de médicaments.",
+            "2": "Sans signal d'alarme, l'imagerie n'est pas indiquée.",
+            "3": "Un triptan pris 10 jours ou plus par mois cause un abus de médicaments.",
+            "4": "Rien n'indique une urgence ; le médecin de famille peut commencer la prévention."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-TOP-CEPH-prophylaxie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-012-015",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-012-05b"
+          ],
+          "enonce": "Quelles mesures non pharmacologiques lui recommandez-vous ? Choisissez-en TROIS.",
+          "choix": [
+            "Des repas réguliers",
+            "Un sommeil régulier et suffisant",
+            "La gestion du stress",
+            "Un repos au lit prolongé",
+            "Plus de caféine chaque jour",
+            "L'arrêt de toute activité physique",
+            "Des radiographies cervicales annuelles",
+            "Une manipulation cervicale chaque semaine",
+            "Un jeûne d'une journée par semaine"
+          ],
+          "bonnes": [
+            0,
+            1,
+            2
+          ],
+          "a_choisir": 3,
+          "explication": "Selon Choisir avec soin (Société canadienne des céphalées), il faut tenir compte du volet comportemental du traitement de la migraine : des repas réguliers et suffisants, un sommeil régulier et suffisant, et la gestion des déclencheurs, dont le stress ; l'apprentissage de la relaxation et d'autres techniques de gestion du stress est à envisager.",
+          "pourquoi_pas": {
+            "3": "Le sommeil doit être régulier, pas prolongé.",
+            "4": "Une consommation excessive de caféine fait partie des facteurs à éviter.",
+            "5": "Le manque d'exercice fait partie des facteurs à corriger.",
+            "6": "L'imagerie ne fait pas partie du traitement.",
+            "7": "Ce traitement ne fait pas partie des mesures recommandées.",
+            "8": "Les repas sautés ou irréguliers favorisent les crises."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CHOISIR-CEPH-comportement",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-TOP-CEPH-global",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-19",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    }
+  ]
+}
