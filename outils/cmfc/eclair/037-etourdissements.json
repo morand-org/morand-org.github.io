@@ -1,0 +1,718 @@
+{
+  "sujet": {
+    "rang": 37,
+    "titre": "Étourdissements"
+  },
+  "note": "Questions éclair d'après la norme canadienne d'aptitude à conduire du CCATM, les Recommandations canadiennes sur l'AVC, Cœur + AVC, Diabète Canada, l'Association des urologues du Canada et des guides de la Colombie-Britannique (sources provinciales).",
+  "questions": [
+    {
+      "id": "E-037-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-02"
+      ],
+      "enonce": "Quelle sensation caractérise le vertige ?",
+      "choix": [
+        "Une sensation de rotation",
+        "Une palpitation au repos",
+        "Une douleur à la poitrine",
+        "Une faim soudaine intense"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le vertige, signe distinctif des troubles vestibulaires, est une sensation de rotation ou de tournoiement liée à un trouble de l'équilibre.",
+      "nuance_qc": "Au Québec, selon le guide de la SAAQ, des vertiges importants sont relativement incompatibles avec la conduite d'un véhicule routier.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-vertige",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-02"
+      ],
+      "enonce": "Qu'est-ce qui distingue une syncope d'un simple étourdissement ?",
+      "choix": [
+        "Une perte de conscience",
+        "Une sensation de rotation",
+        "Un bourdonnement d'oreille",
+        "Une nausée persistante"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), la syncope est une perte de conscience partielle ou complète, habituellement due à une baisse passagère du débit sanguin cérébral, avec une récupération rapide et complète.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-syncope-def",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-02"
+      ],
+      "enonce": "Combien de temps dure habituellement une crise de vertige positionnel paroxystique bénin ?",
+      "choix": [
+        "20 à 30 secondes",
+        "20 minutes à 24 heures",
+        "Plusieurs jours à semaines",
+        "Plusieurs mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le vertige positionnel paroxystique bénin dure 20 à 30 secondes, la maladie de Ménière de 20 minutes à 24 heures et la névrite vestibulaire de quelques jours à quelques semaines.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-vestib-durees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-02"
+      ],
+      "enonce": "Combien de temps dure une crise de la maladie de Ménière ?",
+      "choix": [
+        "20 minutes à 24 heures",
+        "20 à 30 secondes",
+        "Moins de 5 secondes",
+        "Plusieurs semaines de suite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), les crises de la maladie de Ménière durent de 20 minutes à 24 heures, alors que le vertige positionnel paroxystique bénin dure 20 à 30 secondes.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-vestib-durees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-02"
+      ],
+      "enonce": "Quel trouble vestibulaire se présente souvent par une seule crise de quelques jours à quelques semaines ?",
+      "choix": [
+        "La névrite vestibulaire",
+        "Le vertige positionnel bénin",
+        "La maladie de Ménière",
+        "La migraine vestibulaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), la névrite vestibulaire (labyrinthite) tend à se présenter par une seule crise qui dure de quelques jours à quelques semaines.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-vestib-durees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-03"
+      ],
+      "enonce": "Quel est le mécanisme de la syncope posturale ?",
+      "choix": [
+        "Une chute de pression au lever",
+        "Une arythmie ventriculaire au repos",
+        "Une crise d'épilepsie",
+        "Une hypoglycémie nocturne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), la syncope posturale résulte d'une chute soudaine de la pression artérielle immédiatement après s'être levé ou assis.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-syncope-posturale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-03",
+        "KE-037-07"
+      ],
+      "enonce": "Quelles causes peuvent produire une hypotension posturale ?",
+      "choix": [
+        "Médicaments, déshydratation",
+        "Myopie et presbytie avancées",
+        "Eczéma et psoriasis étendus",
+        "Caries et gingivite chroniques"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), la syncope posturale peut être un effet secondaire de certains médicaments ou être causée par une déshydratation ou une maladie comme la maladie de Parkinson.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-syncope-posturale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-07"
+      ],
+      "enonce": "Quel est l'effet indésirable le plus fréquent des alphabloquants prescrits pour l'hypertrophie de la prostate ?",
+      "choix": [
+        "L'étourdissement",
+        "La toux sèche",
+        "La constipation",
+        "L'insomnie tenace"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon l'Association des urologues du Canada, l'effet indésirable le plus fréquent des alphabloquants est l'étourdissement.",
+      "sources": [
+        {
+          "extrait": "SRC-AUC-HBP-alpha-effets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-07"
+      ],
+      "enonce": "Quelles classes de médicaments peuvent causer une hypotension orthostatique ?",
+      "choix": [
+        "Diurétiques et antihypertenseurs",
+        "Émollients et laxatifs de lest",
+        "Collyres lubrifiants et gouttes otiques",
+        "Probiotiques et vitamines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson, les médicaments qui causent une hypotension orthostatique comprennent les diurétiques et les antihypertenseurs.",
+      "sources": [
+        {
+          "extrait": "SRC-PARK-hypotension",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-07"
+      ],
+      "enonce": "Quel symptôme peut révéler une hypoglycémie chez un patient diabétique traité ?",
+      "choix": [
+        "Des étourdissements",
+        "Une otalgie",
+        "Un prurit anal",
+        "Une diarrhée aqueuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Diabète Canada, les symptômes de l'hypoglycémie comprennent les tremblements, les palpitations, la transpiration, la confusion, la faiblesse et les étourdissements.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-HY-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-07"
+      ],
+      "enonce": "Chez un patient sous carbamazépine qui devient étourdi, quel nouveau médicament faut-il soupçonner ?",
+      "choix": [
+        "Un macrolide",
+        "Un antiacide",
+        "Un émollient",
+        "Un collyre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la monographie canadienne de la carbamazépine, les macrolides peuvent augmenter son taux et causer des étourdissements, de la somnolence, de l'ataxie et une diplopie.",
+      "sources": [
+        {
+          "extrait": "SRC-TEG-macrolides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-01",
+        "KE-037-08"
+      ],
+      "enonce": "Quels symptômes associés à un vertige doivent faire craindre une ischémie vertébrobasilaire ?",
+      "choix": [
+        "Diplopie, dysarthrie, ataxie",
+        "Acouphènes et plénitude d'oreille",
+        "Nausées lors des mouvements",
+        "Rotation brève au lever"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'ischémie vertébrobasilaire peut se manifester par une diplopie, une dysarthrie, une dysphagie, un vertige non positionnel et une ataxie, et exige une évaluation urgente.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-vertebrobasilaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-01",
+        "KE-037-08"
+      ],
+      "enonce": "Quel type de vertige oriente vers une cause vasculaire centrale ?",
+      "choix": [
+        "Non positionnel",
+        "Bref au lever",
+        "Déclenché en se tournant",
+        "Calmé par le repos"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), un vertige non positionnel accompagné de symptômes du tronc cérébral ou du cervelet évoque une ischémie vertébrobasilaire qui exige une évaluation urgente.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-vertebrobasilaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-037-08"
+      ],
+      "enonce": "Que faut-il faire devant des symptômes d'ischémie vertébrobasilaire ?",
+      "choix": [
+        "Une imagerie neurovasculaire urgente",
+        "Un antiémétique puis congé à domicile",
+        "Une manœuvre de repositionnement",
+        "Une audiométrie en clinique externe"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), ces symptômes exigent une évaluation urgente, une imagerie neurovasculaire et une prise en charge rapide, car le risque de récidive d'AVC est élevé.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-vertebrobasilaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-04"
+      ],
+      "enonce": "Quel signe neurologique recherche-t-on chez tout patient étourdi ?",
+      "choix": [
+        "Une ataxie à la marche",
+        "Un souffle abdominal",
+        "Une adénopathie inguinale",
+        "Un hippocratisme digital"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'ischémie vertébrobasilaire se manifeste notamment par une ataxie, une diplopie, une dysarthrie et une dysphagie, signes à rechercher à l'examen neurologique.",
+      "sources": [
+        {
+          "extrait": "SRC-CSBPR-vertebrobasilaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-06"
+      ],
+      "enonce": "Quel type d'étourdissement est plus typique d'un trouble vestibulaire central ?",
+      "choix": [
+        "Continu et non spécifique",
+        "Bref et positionnel",
+        "Rotatoire de 20 secondes",
+        "Lié aux crises de Ménière"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), les troubles vestibulaires centraux découlent d'affections persistantes et produisent plus souvent des étourdissements continus et non spécifiques.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-central",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-01",
+        "KE-037-06"
+      ],
+      "enonce": "Quelle maladie neurologique peut causer un trouble vestibulaire central persistant ?",
+      "choix": [
+        "La sclérose en plaques",
+        "Le canal carpien bilatéral",
+        "La névralgie d'Arnold",
+        "La neuropathie du cubital"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), les causes de trouble vestibulaire central persistant comprennent la maladie vasculaire cérébrale, l'épilepsie, la sclérose en plaques, l'hydrocéphalie à pression normale et le traumatisme craniocérébral.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-central",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-037-08"
+      ],
+      "enonce": "Quel médicament est un signal d'alarme chez un patient étourdi après un coup à la tête ?",
+      "choix": [
+        "Un anticoagulant",
+        "Un antihistaminique",
+        "Un antiacide",
+        "Un laxatif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice de la Colombie-Britannique sur la commotion (source provinciale), la prise récente ou chronique d'un anticoagulant ou d'un antiplaquettaire est un signal d'alarme après un traumatisme crânien.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-COMM-drapeaux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-01"
+      ],
+      "enonce": "Quel examen fait-on chez un patient étourdi qui décrit aussi des palpitations ?",
+      "choix": [
+        "Un ECG",
+        "Un EEG",
+        "Une audiométrie",
+        "Une spirométrie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la ligne directrice de la Colombie-Britannique, la fibrillation auriculaire peut causer des palpitations, des étourdissements ou une syncope, et son évaluation comprend un ECG.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FA-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-01"
+      ],
+      "enonce": "Quelle est la cause la plus fréquente de syncope cardiaque ?",
+      "choix": [
+        "Une arythmie cardiaque",
+        "Une péricardite aiguë",
+        "Une myocardite virale",
+        "Une endocardite infectieuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), les arythmies cardiaques sont la cause la plus fréquente de syncope cardiaque.",
+      "sources": [
+        {
+          "extrait": "SRC-CCATM-syncope-cardiaque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-05"
+      ],
+      "enonce": "Quel symptôme peut révéler un infarctus chez une femme qui n'a pas de douleur thoracique ?",
+      "choix": [
+        "Des étourdissements",
+        "Une toux grasse",
+        "Un prurit diffus",
+        "Une rhinorrhée claire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (signes de crise cardiaque), les femmes peuvent faire un infarctus sans pression thoracique et présenter un essoufflement, des étourdissements, un évanouissement, une pression dans le dos ou une fatigue extrême.",
+      "sources": [
+        {
+          "extrait": "SRC-CS-femmes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-037-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-037-05"
+      ],
+      "enonce": "Que faire devant une sensation de tête légère accompagnée d'autres signes de crise cardiaque ?",
+      "choix": [
+        "Appeler le 9-1-1",
+        "Prendre un somnifère",
+        "Attendre le lendemain",
+        "Boire un café"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon Cœur + AVC (signes de crise cardiaque), devant des signes de crise cardiaque, dont une sensation de tête légère, il faut appeler immédiatement le 9-1-1 ou le numéro d'urgence local.",
+      "sources": [
+        {
+          "extrait": "SRC-CS-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-19",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
