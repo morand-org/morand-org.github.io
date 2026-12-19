@@ -1,0 +1,808 @@
+{
+ "sujet": {
+  "rang": 78,
+  "titre": "Perte de connaissance"
+ },
+ "note": "KE-078-03 (examen du patient inconscient à la recherche de signes diagnostiques) attend une source canadienne vérifiée. La prise en charge aiguë suit la SCP (état de mal épileptique de l'enfant), la commotion suit Parachute (2024) et le guide de la Colombie-Britannique (source provinciale), la conduite suit la norme du CCATM.",
+ "cas": [
+  {
+   "id": "C-078-01",
+   "milieu": "urgence",
+   "vignette": "Simon, 15 ans, est amené à l'urgence par des amis qui l'ont trouvé inconscient dans une salle de bain lors d'une fête. Depuis l'arrivée, il fait des mouvements tonico-cloniques des quatre membres. Il a beaucoup de sécrétions, sa respiration est bruyante et sa saturation est à 88 %. Ses amis disent qu'il « a peut-être pris quelque chose ».",
+   "questions": [
+    {
+     "id": "Q-078-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-078-01"
+     ],
+     "enonce": "Quelle est votre priorité ? Choisissez-en UNE.",
+     "choix": [
+      "Le placer sur le côté et aspirer ses sécrétions",
+      "Obtenir une TDM cérébrale le plus vite possible",
+      "Faire une ponction lombaire au plus tôt",
+      "Joindre ses parents pour obtenir leur accord",
+      "Doser son alcoolémie avant de le traiter"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), le maintien inadéquat des voies respiratoires est le risque immédiat le plus grave. On place le patient sur le côté et on aspire les sécrétions facilement accessibles, sans forcer l'ouverture de la bouche, puis on donne de l'oxygène et on surveille les fonctions vitales.",
+     "pourquoi_pas": {
+      "1": "L'imagerie vient après la stabilisation des voies respiratoires.",
+      "2": "La ponction lombaire n'est pas une mesure de réanimation.",
+      "3": "Le consentement n'est pas requis pour une réanimation urgente.",
+      "4": "Un dosage ne doit pas retarder la protection des voies respiratoires."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-CSE-voies",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-002",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-078-06"
+     ],
+     "enonce": "Quelles causes réversibles recherchez-vous de façon urgente ? Choisissez-en TROIS.",
+     "choix": [
+      "Une hypoglycémie",
+      "Une intoxication",
+      "Une hyponatrémie",
+      "Une scoliose",
+      "Une otite séreuse",
+      "Une acné kystique",
+      "Une myopie",
+      "Une entorse",
+      "Une carie dentaire"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), une glycémie au chevet doit être obtenue d'emblée, et une glycémie de 3,3 mmol/L ou moins exige un bolus de dextrose. Les troubles métaboliques, dont l'hyponatrémie, font partie des causes, et une intoxication doit toujours être envisagée.",
+     "pourquoi_pas": {
+      "3": "Cette affection ne cause pas de perte de connaissance avec convulsions.",
+      "4": "Cette affection ne cause pas de perte de connaissance avec convulsions.",
+      "5": "Cette affection ne cause pas de perte de connaissance avec convulsions.",
+      "6": "Cette affection ne cause pas de perte de connaissance avec convulsions.",
+      "7": "Cette affection ne cause pas de perte de connaissance avec convulsions.",
+      "8": "Cette affection ne cause pas de perte de connaissance avec convulsions."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-CSE-glycemie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-CSE-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-CSE-observance",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-003",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-078-02"
+     ],
+     "enonce": "Il est stabilisé. Qui interrogez-vous d'abord pour reconstituer l'épisode ? Choisissez-en UNE.",
+     "choix": [
+      "Les amis qui l'ont trouvé",
+      "Le directeur de son école",
+      "Son médecin de famille",
+      "Le chauffeur de taxi",
+      "Le voisin de ses parents"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), une anamnèse détaillée doit être obtenue du patient et d'un témoin de l'événement, si possible. Les témoins renseignent sur la durée de l'épisode, les substances prises et les mouvements observés.",
+     "pourquoi_pas": {
+      "1": "Le directeur n'a pas été témoin de l'épisode.",
+      "2": "Son médecin de famille n'a pas été témoin de l'épisode.",
+      "3": "Le chauffeur n'a pas été témoin de l'épisode.",
+      "4": "Le voisin n'a pas été témoin de l'épisode."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ONT-EPI-diagnostic",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-078-02",
+   "milieu": "urgence",
+   "vignette": "Mme Morin, 72 ans, est amenée par sa fille après une perte de connaissance survenue en se levant de table. Elle s'est frappé le front sur le comptoir. Elle prend de l'apixaban pour une fibrillation auriculaire, du ramipril et de l'hydrochlorothiazide. Elle a maintenant mal à la tête, mais son examen neurologique est normal.",
+   "questions": [
+    {
+     "id": "Q-078-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-078-04",
+      "KE-078-05"
+     ],
+     "enonce": "Quel examen est indiqué maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Une TDM cérébrale",
+      "Un EEG en externe",
+      "Une IRM lombaire",
+      "Une radiographie du crâne",
+      "Un Doppler carotidien"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Choisir avec soin (Association canadienne des médecins d'urgence, 2024), on évite la TDM de la tête après une syncope simple en l'absence de facteurs de risque élevés. Ces facteurs comprennent un traumatisme au-dessus des clavicules, une céphalée, un déficit neurologique persistant, un âge de plus de 65 ans, la prise d'un anticoagulant et un cancer connu. Elle en présente plusieurs.",
+     "pourquoi_pas": {
+      "1": "L'EEG ne cherche pas une hémorragie intracrânienne.",
+      "2": "L'IRM lombaire n'a aucun lien avec son traumatisme crânien.",
+      "3": "La radiographie du crâne ne montre pas une hémorragie intracrânienne.",
+      "4": "Le Doppler carotidien ne cherche pas une hémorragie intracrânienne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CW-URG-syncope",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-COMM-drapeaux",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-078-02"
+     ],
+     "enonce": "Quels renseignements obtenez-vous de sa fille, témoin de l'épisode ? Choisissez-en TROIS.",
+     "choix": [
+      "La durée de la perte de connaissance",
+      "Des mouvements ou une confusion après",
+      "Les médicaments qu'elle prend",
+      "Ses vaccins de voyage",
+      "Son allergie au pollen",
+      "Son loisir préféré",
+      "Son dernier voyage à l'étranger",
+      "Sa pointure de chaussures",
+      "La marque de ses lunettes"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon Choisir avec soin (Association canadienne des médecins d'urgence, 2024), l'évaluation de la syncope comprend une anamnèse et un examen physique complets. Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), l'anamnèse obtenue d'un témoin aide à distinguer une crise épileptique d'une syncope. Selon la norme canadienne d'aptitude à conduire du CCATM (2021), la syncope posturale peut être un effet secondaire de certains médicaments.",
+     "pourquoi_pas": {
+      "3": "Ce renseignement n'aide pas à comprendre la perte de connaissance.",
+      "4": "Ce renseignement n'aide pas à comprendre la perte de connaissance.",
+      "5": "Ce renseignement n'aide pas à comprendre la perte de connaissance.",
+      "6": "Ce renseignement n'aide pas à comprendre la perte de connaissance.",
+      "7": "Ce renseignement n'aide pas à comprendre la perte de connaissance.",
+      "8": "Ce renseignement n'aide pas à comprendre la perte de connaissance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CW-URG-syncope",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ONT-EPI-diagnostic",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-syncope-posturale",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-078-08"
+     ],
+     "enonce": "La TDM est normale. Quelle cause de sa syncope devez-vous rechercher ensuite ? Choisissez-en UNE.",
+     "choix": [
+      "Une arythmie cardiaque",
+      "Une migraine basilaire",
+      "Une hyperventilation",
+      "Une anémie ferriprive",
+      "Une hypothyroïdie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), les arythmies cardiaques sont la cause la plus fréquente de syncope cardiaque. Selon la ligne directrice de la Colombie-Britannique, la fibrillation auriculaire peut causer des étourdissements, une présyncope ou une syncope, et son évaluation comprend un ECG.",
+     "pourquoi_pas": {
+      "1": "La migraine basilaire est rare et n'explique pas mieux son tableau.",
+      "2": "L'hyperventilation ne doit pas être retenue avant d'avoir écarté une cause cardiaque.",
+      "3": "Une anémie n'est pas la cause grave à écarter en priorité.",
+      "4": "L'hypothyroïdie n'explique pas une syncope brusque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-syncope-cardiaque",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-FA-presentation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-007",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-078-09"
+     ],
+     "enonce": "Son bilan évoque une hypotension orthostatique. Quelles mesures lui conseillez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Éviter les gros repas et l'alcool",
+      "Éviter les bains très chauds",
+      "Se lever d'un bond le matin",
+      "Boire très peu pendant la journée",
+      "Ajouter un diurétique le soir",
+      "Dormir avec la tête plus basse"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson, les mesures générales contre l'hypotension orthostatique comprennent d'éviter les facteurs aggravants : gros repas, alcool, chaleur et médicaments qui causent une hypotension orthostatique, comme les diurétiques et les antihypertenseurs. Selon la norme canadienne d'aptitude à conduire du CCATM (2021), une déshydratation peut aussi la causer.",
+     "pourquoi_pas": {
+      "2": "Cette mesure aggrave le risque d'hypotension orthostatique.",
+      "3": "Cette mesure aggrave le risque d'hypotension orthostatique.",
+      "4": "Cette mesure aggrave le risque d'hypotension orthostatique.",
+      "5": "Cette mesure aggrave le risque d'hypotension orthostatique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-hypotension",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-syncope-posturale",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-078-03",
+   "milieu": "bureau",
+   "vignette": "Julie, 24 ans, étudiante, s'est évanouie hier pendant une prise de sang, debout au comptoir du laboratoire. Elle a d'abord eu chaud, des nausées et une vision embrouillée, puis elle a perdu connaissance quelques secondes et a repris ses esprits complètement en une minute. Son examen et son ECG sont normaux. Elle conduit pour se rendre à l'université.",
+   "questions": [
+    {
+     "id": "Q-078-008",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-078-02"
+     ],
+     "enonce": "Quels éléments de son récit appuient une syncope vasovagale typique ? Choisissez-en TROIS.",
+     "choix": [
+      "Elle était debout",
+      "Des signes avant-coureurs",
+      "Une récupération rapide et complète",
+      "Une confusion prolongée après",
+      "Une perte de conscience assise",
+      "Un début à l'effort intense",
+      "Des palpitations juste avant",
+      "Une douleur thoracique avant",
+      "Une céphalée persistante après"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), la syncope vasovagale typique survient en position debout et est précédée de signes avant-coureurs. Le début de la syncope est relativement rapide et la récupération est habituellement prompte, spontanée et complète. Une syncope en position assise ou sans signes avant-coureurs est dite atypique.",
+     "pourquoi_pas": {
+      "3": "Cet élément n'appuie pas une syncope vasovagale typique et doit faire chercher une autre cause.",
+      "4": "Cet élément n'appuie pas une syncope vasovagale typique et doit faire chercher une autre cause.",
+      "5": "Cet élément n'appuie pas une syncope vasovagale typique et doit faire chercher une autre cause.",
+      "6": "Cet élément n'appuie pas une syncope vasovagale typique et doit faire chercher une autre cause.",
+      "7": "Cet élément n'appuie pas une syncope vasovagale typique et doit faire chercher une autre cause.",
+      "8": "Cet élément n'appuie pas une syncope vasovagale typique et doit faire chercher une autre cause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-vasovagale",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-syncope-def",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-078-08"
+     ],
+     "enonce": "Quel examen de plus est indiqué ? Choisissez-en UNE.",
+     "choix": [
+      "Pas d'imagerie ni d'EEG",
+      "Une TDM cérébrale",
+      "Un EEG de routine en externe",
+      "Une IRM cérébrale",
+      "Un Doppler carotidien"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Choisir avec soin (Société canadienne de neurologie), la syncope typique avec un examen normal demande une investigation minimale : la neuro-imagerie et l'EEG ne sont pas indiqués chez le patient asymptomatique dont l'évaluation neurologique est normale. La Société canadienne de médecine hospitalière déconseille aussi la TDM, l'IRM et le Doppler carotidien dans la syncope simple.",
+     "pourquoi_pas": {
+      "1": "La TDM n'est pas indiquée dans la syncope simple avec un examen normal.",
+      "2": "L'EEG n'aide pas devant une syncope typique avec un examen normal.",
+      "3": "L'IRM n'est pas indiquée dans la syncope simple avec un examen normal.",
+      "4": "Le Doppler carotidien n'est pas indiqué dans la syncope simple."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CW-NEURO-syncope",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CW-HOSP-syncope",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-010",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-078-07"
+     ],
+     "enonce": "Elle demande si elle peut conduire. Que lui répondez-vous selon la norme canadienne ? Choisissez-en UNE.",
+     "choix": [
+      "Elle peut conduire sans restriction",
+      "Après une semaine sans syncope",
+      "Après trois mois sans nouvelle syncope",
+      "Après six mois sans syncope",
+      "Après un an sans syncope"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), après un seul épisode de syncope vasovagale typique, c'est-à-dire en position debout et précédée de signes avant-coureurs suffisants, le conducteur d'un véhicule non commercial est admissible au permis sans condition.",
+     "pourquoi_pas": {
+      "1": "Ce délai s'applique à une syncope inexpliquée ou atypique unique.",
+      "2": "Ce délai s'applique aux syncopes inexpliquées ou atypiques récidivantes.",
+      "3": "Ce délai s'applique à l'épilepsie, pas à la syncope vasovagale typique.",
+      "4": "La norme ne prévoit pas un tel délai pour une syncope vasovagale typique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-vasovagale",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-078-04",
+   "milieu": "bureau",
+   "vignette": "Thomas, 16 ans, joueur de hockey, a perdu connaissance environ 20 secondes après une mise en échec hier soir. Il a mal à la tête, se sent « au ralenti » et a de la difficulté à se concentrer. Il n'a pas vomi, n'a pas fait de crise et ne prend aucun médicament. Son examen neurologique est normal. Ses parents se demandent s'il doit passer une TDM.",
+   "questions": [
+    {
+     "id": "Q-078-011",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-078-04",
+      "KE-078-10"
+     ],
+     "enonce": "Que répondez-vous à ses parents au sujet de la TDM ? Choisissez-en UNE.",
+     "choix": [
+      "Seulement si une règle décisionnelle validée l'indique",
+      "Oui, dès qu'il y a eu une perte de connaissance",
+      "Oui, avant le retour à l'école, par simple prudence médicale",
+      "Oui, avec une IRM cérébrale le même jour",
+      "Oui, pour documenter la commotion au dossier"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Choisir avec soin (Association canadienne des médecins d'urgence, 2024), on évite la TDM de la tête chez l'adulte et l'enfant après un traumatisme crânien mineur, sauf si une règle décisionnelle validée l'indique. Selon la ligne directrice de la Colombie-Britannique sur la commotion cérébrale (2024, source provinciale), la neuro-imagerie de routine n'est pas recommandée sans signaux d'alarme précis, et les patients qui en présentent sont dirigés vers l'urgence.",
+     "pourquoi_pas": {
+      "1": "Une perte de connaissance brève fait partie du traumatisme crânien mineur et n'impose pas à elle seule une TDM.",
+      "2": "Le retour à l'école ne justifie pas une imagerie.",
+      "3": "L'IRM de routine n'est pas indiquée sans signal d'alarme.",
+      "4": "Le diagnostic de commotion est clinique ; l'imagerie ne le confirme pas."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CW-URG-TCC",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-COMM-alarme",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-012",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-078-10"
+     ],
+     "enonce": "Quels conseils lui donnez-vous pour les prochains jours ? Choisissez-en DEUX.",
+     "choix": [
+      "Un repos relatif pendant 24 à 48 heures",
+      "Un retour graduel même avec des symptômes légers",
+      "Un repos complet dans le noir deux semaines",
+      "Un retour au match dès la fin de semaine",
+      "Des jeux vidéo pour se changer les idées",
+      "Un entraînement intense pour récupérer"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la ligne directrice de la Colombie-Britannique sur la commotion cérébrale (2024, source provinciale), on conseille un repos relatif pendant 24 à 48 heures, puis un retour graduel aux activités même en présence de symptômes légers, à un rythme qui n'aggrave les symptômes que légèrement et brièvement. On évite les activités à risque d'un nouveau traumatisme crânien tant que la reprise n'est pas autorisée.",
+     "pourquoi_pas": {
+      "2": "Ce conseil va à l'encontre de la prise en charge recommandée.",
+      "3": "Ce conseil va à l'encontre de la prise en charge recommandée.",
+      "4": "Ce conseil va à l'encontre de la prise en charge recommandée.",
+      "5": "Ce conseil va à l'encontre de la prise en charge recommandée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-COMM-repos",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAR-repos",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-078-10"
+     ],
+     "enonce": "Que lui recommandez-vous pour sa céphalée durant les 48 premières heures ? Choisissez-en UNE.",
+     "choix": [
+      "De l'acétaminophène",
+      "De l'ibuprofène au besoin",
+      "De la codéine",
+      "De l'oxycodone",
+      "Du naproxène"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice de la Colombie-Britannique sur la commotion cérébrale (2024, source provinciale), on recommande l'acétaminophène plutôt que les anti-inflammatoires dans les 24 à 48 heures suivant la blessure, en raison du risque de saignement, et on évite les opioïdes, qui peuvent masquer les symptômes et causent des effets indésirables.",
+     "pourquoi_pas": {
+      "1": "Les anti-inflammatoires sont évités dans les 24 à 48 premières heures.",
+      "2": "Les opioïdes sont à éviter après une commotion.",
+      "3": "Les opioïdes sont à éviter après une commotion.",
+      "4": "Les anti-inflammatoires sont évités dans les 24 à 48 premières heures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-COMM-analgesie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-014",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-078-07"
+     ],
+     "enonce": "Quand pourra-t-il reprendre les activités avec contacts au hockey ? Choisissez-en UNE.",
+     "choix": [
+      "Après une autorisation médicale écrite",
+      "Dès que sa céphalée disparaît au repos",
+      "Après 48 heures de repos à la maison",
+      "Quand son entraîneur le juge prêt",
+      "Après une TDM cérébrale normale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Ligne directrice canadienne sur les commotions cérébrales dans le sport (Parachute, 2024), l'athlète doit franchir les étapes de la stratégie de retour à l'école et au sport, puis remettre à son entraîneur une lettre d'autorisation médicale avant de reprendre les activités qui comportent un risque de chute ou de contact.",
+     "pourquoi_pas": {
+      "1": "La disparition de la céphalée au repos ne suffit pas pour reprendre les contacts.",
+      "2": "Après 48 heures, on passe seulement à l'étape suivante, pas aux contacts.",
+      "3": "L'autorisation doit venir d'un médecin, pas de l'entraîneur.",
+      "4": "Une TDM normale n'autorise pas le retour aux contacts."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PAR-autorisation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-078-05",
+   "milieu": "hopital",
+   "vignette": "M. Gendron, 58 ans, vendeur, est hospitalisé après une deuxième perte de connaissance en quatre mois, survenue cette fois assis à son bureau, sans signe avant-coureur. Son ECG au repos, ses analyses et son examen neurologique sont normaux. Le monitorage cardiaque se poursuit. Il dit qu'il compte reprendre la route dès son congé pour voir ses clients.",
+   "questions": [
+    {
+     "id": "Q-078-015",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-078-08"
+     ],
+     "enonce": "La cause reste inconnue. Quels diagnostics poursuivez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Une arythmie transitoire",
+      "Une crise épileptique",
+      "Une hypotension orthostatique",
+      "Une otite moyenne",
+      "Une entorse cervicale",
+      "Un eczéma de contact",
+      "Une gingivite",
+      "Une conjonctivite",
+      "Une lombalgie"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), les arythmies sont la cause la plus fréquente de syncope cardiaque, et la syncope posturale découle d'une chute de pression au lever. Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), la syncope et la crise épileptique peuvent être confondues au premier contact. Sans diagnostic clair, l'investigation se poursuit.",
+     "pourquoi_pas": {
+      "3": "Cette affection ne cause pas de perte de connaissance.",
+      "4": "Cette affection ne cause pas de perte de connaissance.",
+      "5": "Cette affection ne cause pas de perte de connaissance.",
+      "6": "Cette affection ne cause pas de perte de connaissance.",
+      "7": "Cette affection ne cause pas de perte de connaissance.",
+      "8": "Cette affection ne cause pas de perte de connaissance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-syncope-cardiaque",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ONT-EPI-imitateurs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-syncope-posturale",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-016",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-078-07"
+     ],
+     "enonce": "Selon la norme canadienne, quand pourra-t-il conduire sa voiture si la cause reste inconnue ? Choisissez-en UNE.",
+     "choix": [
+      "Trois mois après le dernier épisode",
+      "Une semaine après le dernier épisode",
+      "Dès la fin des examens prévus",
+      "Un an après le dernier épisode",
+      "Dès son congé, en évitant l'autoroute"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), la norme sur la syncope inexpliquée ou vasovagale atypique récidivante (deux épisodes ou plus en 12 mois) permet au conducteur d'un véhicule non commercial de conduire s'il s'est écoulé au moins trois mois depuis le dernier épisode. Il doit aviser l'autorité et son médecin s'il fait un autre épisode.",
+     "pourquoi_pas": {
+      "1": "Une semaine s'applique à un épisode unique de syncope inexpliquée.",
+      "2": "La fin des examens ne remplace pas le délai prévu.",
+      "3": "Un an dépasse le délai prévu pour un véhicule non commercial.",
+      "4": "Éviter l'autoroute ne réduit pas le risque d'une syncope au volant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-syncope-delais",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-078-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-078-11"
+     ],
+     "enonce": "Au suivi, il conduit encore malgré votre avis. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le signaler à l'autorité des permis",
+      "Garder le secret professionnel",
+      "Attendre un accident avant d'agir",
+      "Aviser directement son employeur par écrit",
+      "Aviser son assureur automobile"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon l'ACPM, dans la plupart des provinces et territoires, le médecin doit signaler à l'autorité un patient dont l'état de santé peut rendre la conduite dangereuse. Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le conducteur doit aussi aviser l'autorité et son médecin s'il fait un nouvel épisode de syncope.",
+     "pourquoi_pas": {
+      "1": "Le secret professionnel cède devant l'obligation ou la justification de signaler un risque grave.",
+      "2": "Attendre un accident expose le public à un risque grave.",
+      "3": "L'employeur n'est pas l'autorité responsable des permis.",
+      "4": "L'assureur n'est pas l'autorité responsable des permis."
+     },
+     "nuance_qc": "Au Québec, le signalement à la SAAQ est discrétionnaire ; le Collège des médecins précise toutefois qu'il s'impose si le médecin a des raisons de croire que le patient continue de conduire contre l'avis médical et représente un risque grave pour la sécurité du public (ACPM).",
+     "sources": [
+      {
+       "extrait": "SRC-ACPM-COND-provinces",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-syncope-delais",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
