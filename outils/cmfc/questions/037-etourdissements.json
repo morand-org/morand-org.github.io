@@ -1,0 +1,640 @@
+{
+ "sujet": {
+  "rang": 37,
+  "titre": "Étourdissements"
+ },
+ "note": "Aucune ligne directrice canadienne nationale lisible ne porte sur les étourdissements en première ligne : les cas s'appuient sur la norme canadienne d'aptitude à conduire du CCATM (définitions), les Recommandations canadiennes sur l'AVC, Cœur + AVC, Diabète Canada et des guides de la Colombie-Britannique (sources provinciales). KE-037-05 n'est couvert que pour l'infarctus du myocarde.",
+ "cas": [
+  {
+   "id": "C-037-01",
+   "milieu": "bureau",
+   "vignette": "M. Bergeron, 77 ans, consulte pour des étourdissements depuis trois semaines. Ils surviennent surtout quand il se lève du lit ou d'une chaise et durent moins d'une minute. Hier, il a failli tomber. Il prend de l'hydrochlorothiazide et de l'amlodipine pour son hypertension, et son urologue a commencé la tamsulosine il y a un mois pour une hypertrophie bénigne de la prostate.",
+   "questions": [
+    {
+     "id": "Q-037-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-037-02"
+     ],
+     "enonce": "Que lui demandez-vous d'abord pour préciser la nature de ses étourdissements ? Choisissez-en UNE.",
+     "choix": [
+      "S'il sent une rotation ou un début d'évanouissement",
+      "S'il a déjà eu la varicelle dans son enfance",
+      "S'il porte des lunettes pour lire le journal",
+      "S'il dort plutôt sur le dos ou sur le côté la nuit",
+      "S'il boit du café décaféiné le matin"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le vertige est une sensation de rotation liée à un trouble de l'équilibre, alors que la syncope est une perte de conscience partielle ou complète, habituellement due à une baisse passagère du débit sanguin cérébral. L'anamnèse doit d'abord distinguer un vertige d'une présyncope ou d'une syncope.",
+     "pourquoi_pas": {
+      "1": "Cet antécédent n'aide pas à préciser la nature des étourdissements.",
+      "2": "Le port de lunettes ne distingue pas un vertige d'une présyncope.",
+      "3": "La position de sommeil ne précise pas le type d'étourdissement.",
+      "4": "Le café décaféiné n'aide pas à distinguer les types d'étourdissement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-vertige",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-syncope-def",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-037-03"
+     ],
+     "enonce": "Quelle mesure faites-vous à l'examen ? Choisissez-en UNE.",
+     "choix": [
+      "La pression artérielle couchée puis debout",
+      "La pression artérielle aux deux bras, assis",
+      "Le pouls radial au repos, assis",
+      "La température buccale au repos",
+      "La saturation en oxygène au doigt"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), la syncope posturale résulte d'une chute soudaine de la pression artérielle immédiatement après s'être levé ou assis ; elle peut être un effet secondaire de certains médicaments ou être causée par une déshydratation ou une maladie comme la maladie de Parkinson. Des étourdissements au lever font rechercher une hypotension orthostatique.",
+     "pourquoi_pas": {
+      "1": "Une mesure assise aux deux bras ne détecte pas la baisse de pression au lever.",
+      "2": "Le pouls au repos ne montre pas la baisse de pression au changement de position.",
+      "3": "La température n'explique pas des étourdissements au lever.",
+      "4": "La saturation ne montre pas la baisse de pression au changement de position."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-syncope-posturale",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-003",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-037-07"
+     ],
+     "enonce": "Quels de ses médicaments peuvent causer ses étourdissements ? Choisissez-en TROIS.",
+     "choix": [
+      "La tamsulosine",
+      "L'hydrochlorothiazide",
+      "L'amlodipine",
+      "Un supplément de vitamine D",
+      "Des larmes artificielles",
+      "Un shampooing antipelliculaire",
+      "Une crème hydratante",
+      "Un supplément de calcium",
+      "Un vaccin contre le zona"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon l'Association des urologues du Canada, l'effet indésirable le plus fréquent des alphabloquants est l'étourdissement. Selon la ligne directrice canadienne sur la maladie de Parkinson, les médicaments qui causent une hypotension orthostatique comprennent les diurétiques et les antihypertenseurs. La révision de tous ses médicaments peut révéler une cause réversible.",
+     "pourquoi_pas": {
+      "3": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
+      "4": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
+      "5": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
+      "6": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
+      "7": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
+      "8": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AUC-HBP-alpha-effets",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-hypotension",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-syncope-posturale",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-037-02",
+   "milieu": "urgence",
+   "vignette": "Mme Paquette, 69 ans, hypertendue et diabétique, consulte à l'urgence pour un vertige continu depuis 36 heures, présent même immobile, avec des nausées. Elle a de la difficulté à marcher depuis hier, voit double par moments et sa fille trouve qu'elle « parle drôlement » ce matin. Sa pression est à 168/92 mm Hg.",
+   "questions": [
+    {
+     "id": "Q-037-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-037-01",
+      "KE-037-08"
+     ],
+     "enonce": "Quel diagnostic devez-vous écarter en priorité ? Choisissez-en UNE.",
+     "choix": [
+      "Une ischémie vertébrobasilaire",
+      "Une névrite vestibulaire virale",
+      "Un vertige positionnel paroxystique",
+      "Une maladie de Ménière tardive",
+      "Une otite moyenne aiguë"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'ischémie vertébrobasilaire peut se manifester par des symptômes fluctuants du tronc cérébral ou du cervelet (diplopie, dysarthrie, dysphagie, vertige non positionnel, ataxie), parfois sur plus de 48 heures. Elle peut être confondue avec un imitateur de l'AVC, mais exige une évaluation urgente, une imagerie neurovasculaire et une prise en charge rapide.",
+     "pourquoi_pas": {
+      "1": "La névrite vestibulaire n'explique pas la diplopie et la dysarthrie.",
+      "2": "Le vertige positionnel est bref et déclenché par les mouvements de la tête.",
+      "3": "La maladie de Ménière n'explique pas la diplopie et la dysarthrie.",
+      "4": "Une otite n'explique pas ces signes neurologiques."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-vertebrobasilaire",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-037-04"
+     ],
+     "enonce": "Quels signes recherchez-vous à l'examen neurologique ? Choisissez-en TROIS.",
+     "choix": [
+      "Une ataxie",
+      "Une dysarthrie",
+      "Une diplopie",
+      "Une hyperlaxité du pouce",
+      "Un souffle abdominal",
+      "Un érythème malaire",
+      "Une adénopathie inguinale",
+      "Une onychomycose",
+      "Une sensibilité de l'épaule"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'ischémie vertébrobasilaire se manifeste par des symptômes du tronc cérébral et du cervelet comme la diplopie, la dysarthrie, la dysphagie, le vertige non positionnel et l'ataxie. L'examen neurologique minutieux recherche ces signes chez tout patient étourdi.",
+     "pourquoi_pas": {
+      "3": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
+      "4": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
+      "5": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
+      "6": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
+      "7": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
+      "8": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-vertebrobasilaire",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-037-08"
+     ],
+     "enonce": "Quelle conduite est indiquée ? Choisissez-en UNE.",
+     "choix": [
+      "Une évaluation urgente avec imagerie neurovasculaire",
+      "Un congé avec du dimenhydrinate au besoin et un suivi",
+      "Une manœuvre de repositionnement et un congé",
+      "Un rendez-vous en ORL dans un mois",
+      "Une audiométrie tonale en externe"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), les symptômes d'ischémie vertébrobasilaire exigent une évaluation urgente, une imagerie neurovasculaire et une prise en charge rapide, car ces AVC ont un risque élevé de récidive. Une personne vue dans les 48 heures suivant des symptômes d'AVC ou d'ICT est à risque le plus élevé et doit être évaluée immédiatement.",
+     "pourquoi_pas": {
+      "1": "Traiter les symptômes et donner congé manque un AVC du tronc cérébral.",
+      "2": "Une manœuvre de repositionnement traite le vertige positionnel, pas une ischémie.",
+      "3": "Un délai d'un mois est dangereux devant des signes centraux.",
+      "4": "L'audiométrie ne cherche pas une cause vasculaire centrale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-vertebrobasilaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-ICT-48h",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-037-03",
+   "milieu": "bureau",
+   "vignette": "M. Ouellet, 66 ans, a une maladie de Ménière connue : des crises de vertige rotatoire de une à trois heures, avec acouphènes et baisse auditive. Depuis trois semaines, il décrit plutôt un déséquilibre continu, non rotatoire, et il a fait deux chutes. Il prend de l'apixaban pour une fibrillation auriculaire. Il y a un mois, il s'est cogné la tête sur une armoire.",
+   "questions": [
+    {
+     "id": "Q-037-007",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-037-06"
+     ],
+     "enonce": "Quel élément de son histoire fait craindre une nouvelle maladie ? Choisissez-en UNE.",
+     "choix": [
+      "Un déséquilibre continu depuis trois semaines",
+      "Des crises rotatoires qui durent d'une à trois heures",
+      "Des acouphènes pendant les crises",
+      "Une baisse auditive qui fluctue",
+      "Des nausées pendant les crises"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), les crises de la maladie de Ménière durent de 20 minutes à 24 heures. Les troubles vestibulaires centraux découlent plutôt d'une affection persistante et produisent plus souvent des étourdissements continus et non spécifiques. Un changement du type de symptômes justifie une réévaluation complète.",
+     "pourquoi_pas": {
+      "1": "Des crises d'une à trois heures sont typiques de sa maladie connue.",
+      "2": "Les acouphènes font partie de la maladie de Ménière.",
+      "3": "La baisse auditive fluctuante fait partie de la maladie de Ménière.",
+      "4": "Les nausées accompagnent souvent les crises de vertige connues."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCATM-vestib-durees",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-central",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-008",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-037-08"
+     ],
+     "enonce": "Quels éléments justifient une investigation plus poussée ? Choisissez-en DEUX.",
+     "choix": [
+      "Sa prise d'apixaban",
+      "Son coup à la tête il y a un mois",
+      "Ses acouphènes déjà connus",
+      "Sa maladie de Ménière ancienne",
+      "Son allergie au pollen",
+      "Sa myopie corrigée"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la ligne directrice de la Colombie-Britannique sur la commotion cérébrale (source provinciale), la prise d'un anticoagulant ou d'un antiplaquettaire est un signal d'alarme après un traumatisme crânien. Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le traumatisme craniocérébral fait partie des causes de trouble vestibulaire central persistant.",
+     "pourquoi_pas": {
+      "2": "Cet élément ne laisse pas soupçonner une cause grave sous-jacente.",
+      "3": "Cet élément ne laisse pas soupçonner une cause grave sous-jacente.",
+      "4": "Cet élément ne laisse pas soupçonner une cause grave sous-jacente.",
+      "5": "Cet élément ne laisse pas soupçonner une cause grave sous-jacente."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-COMM-drapeaux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-central",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-037-08"
+     ],
+     "enonce": "Quel examen demandez-vous maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Une imagerie cérébrale",
+      "Une audiométrie tonale",
+      "Une radiographie des sinus",
+      "Une échographie carotidienne",
+      "Un test de l'équilibre debout"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice de la Colombie-Britannique sur la commotion cérébrale, la neuro-imagerie de routine n'est pas recommandée, sauf en présence de signaux d'alarme précis, comme la prise d'un anticoagulant ; ces patients sont dirigés vers l'urgence. Un déséquilibre nouveau et continu chez un patient anticoagulé après un coup à la tête fait craindre un hématome sous-dural.",
+     "pourquoi_pas": {
+      "1": "L'audiométrie évalue sa maladie de Ménière, pas une lésion intracrânienne.",
+      "2": "La radiographie des sinus ne cherche pas une hémorragie intracrânienne.",
+      "3": "L'échographie carotidienne ne montre pas un saignement intracrânien.",
+      "4": "Un test clinique de l'équilibre ne remplace pas l'imagerie devant un signal d'alarme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-COMM-alarme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-COMM-drapeaux",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-037-01"
+     ],
+     "enonce": "Il signale aussi des palpitations pendant certains étourdissements. Quel examen faites-vous au bureau ? Choisissez-en UNE.",
+     "choix": [
+      "Un électrocardiogramme",
+      "Une radiographie pulmonaire",
+      "Un électroencéphalogramme",
+      "Une spirométrie",
+      "Une échographie abdominale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice de la Colombie-Britannique sur la fibrillation auriculaire, celle-ci peut être asymptomatique ou causer des palpitations, une dyspnée, des étourdissements, une présyncope ou une syncope ; l'évaluation comprend une anamnèse ciblée, un examen physique, un ECG et des analyses. Selon la norme canadienne d'aptitude à conduire du CCATM (2021), les arythmies sont la cause la plus fréquente de syncope cardiaque.",
+     "pourquoi_pas": {
+      "1": "La radiographie pulmonaire ne documente pas une arythmie.",
+      "2": "L'EEG ne documente pas une arythmie.",
+      "3": "La spirométrie ne documente pas une arythmie.",
+      "4": "L'échographie abdominale ne documente pas une arythmie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-FA-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCATM-syncope-cardiaque",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-037-04",
+   "milieu": "domicile",
+   "vignette": "Vous êtes appelé au domicile de Mme Fournier, 71 ans, diabétique de type 2 traitée par gliclazide et hypertendue. Depuis ce matin, elle a des étourdissements, des nausées, une fatigue extrême et une pression entre les omoplates. Elle n'a pas de douleur thoracique. Sa pression est à 86/52 mm Hg et son pouls à 108/min.",
+   "questions": [
+    {
+     "id": "Q-037-011",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-037-05"
+     ],
+     "enonce": "Quelle cause grave évoquez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Un infarctus du myocarde",
+      "Un vertige positionnel bénin",
+      "Une labyrinthite virale",
+      "Une otite moyenne aiguë",
+      "Un trouble anxieux aigu"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Cœur + AVC (signes de crise cardiaque), le signe le plus fréquent de la crise cardiaque est une douleur ou un malaise thoracique, mais les femmes peuvent faire un infarctus sans pression thoracique ; elles peuvent présenter un essoufflement, une douleur au haut de l'abdomen, des étourdissements, un évanouissement, une pression dans le haut du dos ou une fatigue extrême. Chez une patiente étourdie et hypotendue, il faut écarter les causes graves.",
+     "pourquoi_pas": {
+      "1": "Le vertige positionnel n'explique pas l'hypotension ni la pression dorsale.",
+      "2": "La labyrinthite n'explique pas l'hypotension et la tachycardie.",
+      "3": "Une otite n'explique pas ce tableau.",
+      "4": "Attribuer ce tableau à l'anxiété risque de manquer un infarctus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CS-femmes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-037-07"
+     ],
+     "enonce": "Quel examen faites-vous au chevet en attendant les secours ? Choisissez-en UNE.",
+     "choix": [
+      "Une glycémie capillaire",
+      "Une mesure de la température",
+      "Un test d'acuité visuelle",
+      "Un test de Romberg",
+      "Une bandelette urinaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Diabète Canada, l'hypoglycémie peut causer des étourdissements, de la confusion, de la faiblesse et des nausées. Chez une patiente traitée par une sulfonylurée comme le gliclazide, une glycémie capillaire permet de reconnaître rapidement cette cause médicamenteuse réversible.",
+     "pourquoi_pas": {
+      "1": "La température ne révèle pas une cause médicamenteuse réversible.",
+      "2": "L'acuité visuelle n'explique pas son état.",
+      "3": "Le test de Romberg n'est pas indiqué chez une patiente hypotendue.",
+      "4": "La bandelette urinaire n'est pas la priorité devant ce tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-HY-symptomes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-037-05"
+     ],
+     "enonce": "Sa glycémie est à 8,2 mmol/L. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Appeler le 9-1-1 sans attendre",
+      "La revoir demain à la clinique",
+      "Lui donner un antiémétique",
+      "La laisser aller seule à l'urgence",
+      "Lui conseiller le repos au lit"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon Cœur + AVC (signes de crise cardiaque), devant des signes de crise cardiaque, comme une sensation de tête légère, des nausées ou un malaise du haut du corps, il faut appeler immédiatement le 9-1-1 ou le numéro d'urgence local.",
+     "pourquoi_pas": {
+      "1": "Attendre au lendemain retarde le traitement d'un infarctus possible.",
+      "2": "Un antiémétique masque les symptômes sans traiter la cause.",
+      "3": "Une patiente hypotendue ne doit pas se rendre seule à l'urgence.",
+      "4": "Le repos retarde la prise en charge d'une urgence possible."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CS-signes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-037-05"
+     ],
+     "enonce": "En attendant l'ambulance, quelles mesures recommandez-vous selon Cœur + AVC ? Choisissez-en DEUX.",
+     "choix": [
+      "Cesser toute activité",
+      "Mâcher de l'AAS en l'absence d'allergie",
+      "Prendre une douche chaude",
+      "Manger un repas copieux",
+      "Monter l'escalier pour se réchauffer",
+      "Prendre un somnifère"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon Cœur + AVC (signes de crise cardiaque), devant des signes de crise cardiaque, on appelle le 9-1-1, on cesse toute activité et on mâche et avale de l'AAS (un comprimé de 325 mg ou deux de 81 mg) si on n'y est pas allergique ou intolérant.",
+     "pourquoi_pas": {
+      "2": "Cette mesure n'est pas recommandée et peut aggraver son état.",
+      "3": "Cette mesure n'est pas recommandée et peut aggraver son état.",
+      "4": "Cette mesure n'est pas recommandée et peut aggraver son état.",
+      "5": "Cette mesure n'est pas recommandée et peut aggraver son état."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CS-gestes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

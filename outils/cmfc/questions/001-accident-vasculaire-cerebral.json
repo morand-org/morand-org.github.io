@@ -1,0 +1,701 @@
+{
+ "sujet": {
+  "rang": 1,
+  "titre": "Accident vasculaire cérébral (AVC)"
+ },
+ "note": "Cas rédigés d'après les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC). Les doses de thrombolytiques ne sont pas évaluées.",
+ "cas": [
+  {
+   "id": "C-001-01",
+   "milieu": "urgence",
+   "vignette": "M. Côté, 68 ans, diabétique de type 2 traité par gliclazide, est amené à l'urgence par sa conjointe à 10 h. Au déjeuner, vers 9 h, il a soudainement laissé tomber sa tasse et parlait de façon incompréhensible. À l'examen, il a une faiblesse du bras droit et une aphasie. Sa pression artérielle est à 172/94 mm Hg et son rythme cardiaque est irrégulier à 96/min.",
+   "questions": [
+    {
+     "id": "Q-001-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-001-03"
+     ],
+     "enonce": "Quelle information obtenez-vous en priorité de sa conjointe ? Choisissez-en UNE.",
+     "choix": [
+      "L'heure où il a été vu normal la dernière fois",
+      "La date de son dernier examen complet de la vue",
+      "Le nom de son pharmacien habituel",
+      "Ses antécédents familiaux de cancer",
+      "La date de son dernier vaccin antigrippal"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'évaluation initiale tient compte de l'heure du début des symptômes. L'admissibilité à la thrombolyse se calcule à partir de l'heure du début ou, à défaut, de la dernière fois où la personne a été vue normale (4,5 heures pour la thrombolyse intraveineuse).",
+     "pourquoi_pas": {
+      "1": "Cette information n'influence pas le traitement de la phase aiguë.",
+      "2": "Le nom du pharmacien est utile plus tard, mais il ne détermine pas l'admissibilité aux traitements urgents.",
+      "3": "Les antécédents familiaux de cancer ne changent rien à la prise en charge immédiate.",
+      "4": "La vaccination ne modifie pas la décision de traitement de la phase aiguë."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-thrombolyse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-imiteurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-001-01"
+     ],
+     "enonce": "Quel examen faites-vous au chevet dès son arrivée pour écarter un imitateur de l'AVC ? Choisissez-en UNE.",
+     "choix": [
+      "Une glycémie capillaire",
+      "Une ponction lombaire",
+      "Un dosage de la troponine",
+      "Une radiographie pulmonaire",
+      "Un dosage de l'alcoolémie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), il faut reconnaître les imitateurs de l'AVC. Tout patient chez qui on soupçonne un AVC aigu doit avoir une glycémie dès son arrivée à l'urgence, et l'hypoglycémie doit être corrigée immédiatement. Chez ce patient qui prend du gliclazide, l'hypoglycémie est une hypothèse à écarter d'emblée.",
+     "pourquoi_pas": {
+      "1": "La ponction lombaire n'est pas un examen initial de l'AVC soupçonné.",
+      "2": "La troponine ne permet pas d'écarter un imitateur neurologique.",
+      "3": "La radiographie pulmonaire n'explique pas un déficit neurologique focal.",
+      "4": "L'alcoolémie ne fait pas partie de l'évaluation de base recommandée au chevet."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-glycemie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-imitateurs-justif",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-001-02",
+      "KE-001-03"
+     ],
+     "enonce": "Sa glycémie est à 7,4 mmol/L. Quel examen d'imagerie demandez-vous immédiatement ? Choisissez-en UNE.",
+     "choix": [
+      "Une TDM sans contraste et une angio-TDM tête et cou",
+      "Une IRM cérébrale complète avec gadolinium seulement",
+      "Une échographie Doppler des carotides",
+      "Une TDM cérébrale avec contraste seulement",
+      "Une radiographie du crâne et du cou"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), le patient qui arrive dans les 6 heures et qui pourrait recevoir une thrombolyse ou une thrombectomie doit avoir immédiatement une TDM cérébrale sans contraste combinée à une angio-TDM de la tête et du cou. La TDM distingue l'AVC hémorragique de l'AVC ischémique, ce qui change le traitement.",
+     "pourquoi_pas": {
+      "1": "L'IRM retarde souvent la décision et la séquence recommandée est la TDM avec angio-TDM.",
+      "2": "Le Doppler n'exclut pas une hémorragie cérébrale et retarde la décision.",
+      "3": "Une TDM avec contraste seule ne remplace pas la TDM sans contraste pour exclure l'hémorragie.",
+      "4": "La radiographie n'a aucune utilité dans l'AVC aigu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-imagerie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-001-03"
+     ],
+     "enonce": "La TDM exclut une hémorragie. Il est 10 h 25. Quelle est la conduite indiquée ? Choisissez-en UNE.",
+     "choix": [
+      "Le faire évaluer sans délai pour une thrombolyse",
+      "Lui donner 160 mg d'AAS et l'observer",
+      "Attendre une IRM avant de décider",
+      "Abaisser d'abord sa pression artérielle sous 120/80",
+      "Commencer une héparine intraveineuse"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), tout patient avec un AVC ischémique invalidant traitable dans les délais doit être évalué sans délai par un médecin qui a l'expertise de l'AVC. La thrombolyse intraveineuse doit être offerte si elle peut être donnée dans les 4,5 heures suivant le début des symptômes ou la dernière fois où le patient a été vu normal.",
+     "pourquoi_pas": {
+      "1": "L'AAS est évité dans les 24 heures suivant une thrombolyse ; il ne remplace pas l'évaluation pour la thrombolyse.",
+      "2": "Attendre une IRM fait perdre un temps précieux alors qu'il est dans le délai de la thrombolyse.",
+      "3": "Abaisser la PA à ce point n'est pas l'étape prioritaire et retarde le traitement.",
+      "4": "L'héparine n'est pas un traitement de reperfusion de l'AVC aigu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-thrombolyse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-AAS-aigu",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-001-02"
+     ],
+     "enonce": "Quels examens aident à préciser la cause de son AVC ischémique ? Choisissez-en DEUX.",
+     "choix": [
+      "Un ECG à 12 dérivations",
+      "Un monitorage cardiaque d'au moins 24 heures",
+      "Un électroencéphalogramme",
+      "Une ponction lombaire",
+      "Un dosage de la TSH",
+      "Une radiographie de la colonne cervicale"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), tout patient chez qui on soupçonne un AVC ischémique ou un ICT doit avoir un ECG à 12 dérivations pour rechercher une fibrillation auriculaire, un infarctus ou une cardiopathie structurelle. Si on soupçonne un AVC embolique, un monitorage ECG de 24 heures ou plus est recommandé. Son rythme irrégulier oriente vers une cause embolique.",
+     "pourquoi_pas": {
+      "2": "Cet examen ne précise pas la cause cardioembolique ou artérielle d'un AVC ischémique.",
+      "3": "Cet examen ne précise pas la cause cardioembolique ou artérielle d'un AVC ischémique.",
+      "4": "Cet examen ne précise pas la cause cardioembolique ou artérielle d'un AVC ischémique.",
+      "5": "Cet examen ne précise pas la cause cardioembolique ou artérielle d'un AVC ischémique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-ECG",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-FA",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-001-02",
+   "milieu": "hopital",
+   "vignette": "Mme Lavoie, 79 ans, est hospitalisée depuis trois jours pour un AVC ischémique de l'hémisphère droit. Elle a une hémiparésie gauche et une dysarthrie, et elle reste surtout au lit. L'infirmière rapporte qu'elle tousse pendant les repas. Sa fille, présente chaque jour, trouve que sa mère « ne voit pas » les objets placés à sa gauche et qu'elle oublie ce qu'on lui a dit la veille.",
+   "questions": [
+    {
+     "id": "Q-001-006",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-001-09"
+     ],
+     "enonce": "Que faites-vous en premier au sujet de la toux pendant les repas ? Choisissez-en UNE.",
+     "choix": [
+      "Faire évaluer sa déglutition avant toute prise orale",
+      "Lui prescrire un antibiotique en prévention",
+      "Écraser ses comprimés dans du jus",
+      "Lui donner un antitussif avant les repas",
+      "Lui prescrire un inhibiteur de la pompe à protons le soir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), le dépistage des troubles de la déglutition par un professionnel formé, avec un outil validé, est recommandé avant toute prise orale (médicaments, aliments, liquides). La toux pendant les repas fait craindre une dysphagie et une pneumonie d'aspiration.",
+     "pourquoi_pas": {
+      "1": "Un antibiotique préventif ne règle pas le risque d'aspiration.",
+      "2": "Les comprimés font partie des prises orales à suspendre jusqu'à l'évaluation de la déglutition.",
+      "3": "Un antitussif masque un signe d'aspiration sans en réduire le risque.",
+      "4": "Réduire l'acidité gastrique ne prévient pas l'aspiration liée à la dysphagie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-deglutition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-complications",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-007",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-001-09"
+     ],
+     "enonce": "Quelles complications son plan de soins individualisé doit-il chercher à prévenir ? Choisissez-en TROIS.",
+     "choix": [
+      "Une pneumonie d'aspiration",
+      "Une infection urinaire",
+      "Une thromboembolie veineuse",
+      "Une hypothyroïdie",
+      "Une crise de goutte",
+      "Une cataracte",
+      "Un zona",
+      "Une lithiase biliaire",
+      "Une anémie pernicieuse"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), le plan de soins individualisé porte sur la nutrition, les soins de la bouche, la mobilisation et l'incontinence, et vise à réduire les complications comme l'infection urinaire, la pneumonie d'aspiration et la thromboembolie veineuse, plus fréquentes chez la personne alitée après un AVC.",
+     "pourquoi_pas": {
+      "3": "Cette affection n'est pas une complication attendue de l'AVC et de l'alitement.",
+      "4": "Cette affection n'est pas une complication attendue de l'AVC et de l'alitement.",
+      "5": "Cette affection n'est pas une complication attendue de l'AVC et de l'alitement.",
+      "6": "Cette affection n'est pas une complication attendue de l'AVC et de l'alitement.",
+      "7": "Cette affection n'est pas une complication attendue de l'AVC et de l'alitement.",
+      "8": "Cette affection n'est pas une complication attendue de l'AVC et de l'alitement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-complications",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-001-06"
+     ],
+     "enonce": "Que faites-vous au sujet des observations de sa fille ? Choisissez-en UNE.",
+     "choix": [
+      "Faire un dépistage cognitif avant son congé",
+      "Reporter l'évaluation cognitive à la visite d'un an",
+      "Commencer le donépézil dès maintenant",
+      "Demander un électroencéphalogramme",
+      "Doser la vitamine B12 et attendre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), toute personne qui a eu un AVC ou un ICT doit faire l'objet d'un dépistage des changements cognitifs par rapport à son état antérieur, avant son congé des soins aigus et de la réadaptation, puis aux transitions et aux suivis. L'évaluation tient compte des effets des déficits sur la sécurité et les activités quotidiennes.",
+     "pourquoi_pas": {
+      "1": "Le dépistage est recommandé avant le congé, pas un an plus tard.",
+      "2": "Aucun traitement n'est indiqué avant d'avoir dépisté et évalué le déficit.",
+      "3": "L'EEG ne dépiste pas les troubles cognitifs après un AVC.",
+      "4": "Une analyse isolée ne remplace pas le dépistage cognitif recommandé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-cognition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-cognition-fonction",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-001-05"
+     ],
+     "enonce": "L'évaluation montre qu'elle ne peut pas avaler de façon sécuritaire. Comment décidez-vous d'une alimentation par sonde ? Choisissez-en UNE.",
+     "choix": [
+      "Avec elle et sa famille, selon ses valeurs",
+      "Selon l'avis de l'équipe soignante seule",
+      "Selon le protocole habituel de l'unité",
+      "Après avoir attendu qu'elle devienne inapte",
+      "Selon le souhait de sa fille uniquement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'alimentation entérale est recommandée chez la personne qui ne peut pas avaler de façon sécuritaire, en collaboration avec elle et sa famille. La planification préalable des soins tient compte de ses valeurs, de ses préférences et de son pronostic, et l'équipe y invite la personne et ses proches.",
+     "pourquoi_pas": {
+      "1": "La décision se prend avec la patiente et ses proches, pas par l'équipe seule.",
+      "2": "Un protocole ne tient pas compte de ses valeurs et de ses préférences.",
+      "3": "La planification se fait pendant qu'elle peut encore y participer.",
+      "4": "La patiente doit participer à la décision tant qu'elle en est capable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-deglutition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-PPS",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-001-03",
+   "milieu": "domicile",
+   "vignette": "Vous voyez à domicile M. Bouchard, 72 ans, rentré chez lui il y a quatre jours après un AVC ischémique gauche. Il a une hémiparésie droite, il marche lentement avec une canne et a besoin d'aide pour s'habiller. Sa conjointe de 75 ans, qui a mal au dos, s'occupe de tout. Elle vous demande s'il va récupérer et trouve qu'il « n'est plus le même ».",
+   "questions": [
+    {
+     "id": "Q-001-010",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-001-04",
+      "KE-001-08"
+     ],
+     "enonce": "Quelles ressources mettez-vous en place pour son autonomie ? Choisissez-en DEUX.",
+     "choix": [
+      "Une réadaptation à domicile par une équipe spécialisée",
+      "Une évaluation du domicile par une ergothérapeute",
+      "Un hébergement en CHSLD dès maintenant",
+      "Le repos au lit jusqu'à la fin de la récupération",
+      "L'arrêt de la physiothérapie après le congé",
+      "Une consultation en chirurgie vasculaire"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), la personne qui a encore des objectifs de réadaptation doit avoir accès à des services spécialisés après l'hôpital, en externe ou à domicile, idéalement dans les 48 heures suivant le congé. L'équipe de base comprend notamment des ergothérapeutes et des physiothérapeutes, et le plan de transition tient compte du domicile et du soutien des proches.",
+     "pourquoi_pas": {
+      "2": "Cette option ne répond pas à ses besoins de réadaptation et de soutien à domicile.",
+      "3": "Cette option ne répond pas à ses besoins de réadaptation et de soutien à domicile.",
+      "4": "Cette option ne répond pas à ses besoins de réadaptation et de soutien à domicile.",
+      "5": "Cette option ne répond pas à ses besoins de réadaptation et de soutien à domicile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-externe",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-equipe",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-plan",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-001-07"
+     ],
+     "enonce": "Comment répondez-vous à sa question sur la récupération ? Choisissez-en UNE.",
+     "choix": [
+      "Par une information fiable, reprise à chaque rencontre",
+      "En évitant le sujet pour ne pas l'inquiéter",
+      "En lui promettant une récupération rapide",
+      "En lui disant d'attendre l'avis écrit du neurologue traitant",
+      "En lui conseillant de chercher sur Internet"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'enseignement à la personne, à sa famille et à ses proches aidants fait partie intégrante de la réadaptation et doit être offert à chaque rencontre et lors des transitions. Les équipes offrent une information à jour, validée et fiable, qui facilite l'autogestion.",
+     "pourquoi_pas": {
+      "1": "Éviter le sujet prive la famille d'une information dont elle a besoin.",
+      "2": "Une promesse sans fondement ne constitue pas une information fiable.",
+      "3": "L'information sur le pronostic fait partie de chaque rencontre, pas seulement de l'avis spécialisé.",
+      "4": "Une recherche non guidée ne remplace pas une information validée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-enseignement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-012",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-001-06"
+     ],
+     "enonce": "Quels changements demandez-vous à sa conjointe pour dépister un déclin cognitif ? Choisissez-en DEUX.",
+     "choix": [
+      "S'il oublie de prendre ses médicaments",
+      "S'il oublie ses rendez-vous médicaux",
+      "S'il ronfle plus qu'avant",
+      "S'il a pris du poids depuis l'AVC",
+      "S'il préfère regarder la télévision",
+      "S'il se couche plus tôt le soir"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), le dépistage peut commencer en demandant à la personne et à un proche s'il y a des changements cognitifs ou fonctionnels, par exemple des doses de médicaments oubliées ou des rendez-vous manqués. On évalue ensuite l'effet des déficits sur la sécurité et les activités quotidiennes.",
+     "pourquoi_pas": {
+      "2": "Ce changement n'est pas un indice de déclin cognitif proposé pour le dépistage.",
+      "3": "Ce changement n'est pas un indice de déclin cognitif proposé pour le dépistage.",
+      "4": "Ce changement n'est pas un indice de déclin cognitif proposé pour le dépistage.",
+      "5": "Ce changement n'est pas un indice de déclin cognitif proposé pour le dépistage."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-cognition-fonction",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-001-04",
+   "milieu": "bureau",
+   "vignette": "Mme Roy, 66 ans, a eu il y a deux mois un ICT (aphasie pendant 20 minutes). L'enquête a révélé une fibrillation auriculaire paroxystique au Holter. Elle prend de l'AAS 81 mg par jour depuis. Elle fume dix cigarettes par jour. Sa pression artérielle est à 152/88 mm Hg et son cholestérol LDL à 2,9 mmol/L. Son conjoint, 70 ans, hypertendu, l'accompagne.",
+   "questions": [
+    {
+     "id": "Q-001-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-001-10",
+      "KE-001-11"
+     ],
+     "enonce": "Quel traitement antithrombotique lui recommandez-vous maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Un anticoagulant oral direct",
+      "L'AAS et le clopidogrel au long cours",
+      "La poursuite de l'AAS 81 mg seul",
+      "Le clopidogrel 75 mg seul",
+      "Une héparine de bas poids moléculaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), après un AVC ischémique ou un ICT chez une personne atteinte de fibrillation auriculaire, l'anticoagulation orale est fortement recommandée, et un anticoagulant oral direct est préféré à la warfarine. Les antiplaquettaires servent à la prévention secondaire sans indication d'anticoagulation.",
+     "pourquoi_pas": {
+      "1": "La double antiplaquettaire n'est pas le traitement d'un ICT lié à la fibrillation auriculaire.",
+      "2": "L'AAS seul ne suffit pas quand la fibrillation auriculaire exige une anticoagulation.",
+      "3": "Le clopidogrel seul ne remplace pas l'anticoagulation en fibrillation auriculaire.",
+      "4": "L'héparine de bas poids moléculaire n'est pas le traitement au long cours recommandé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-FA",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-antiplaquettaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-014",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-001-10"
+     ],
+     "enonce": "Quelles cibles visez-vous pour réduire son risque de récidive ? Choisissez-en TROIS.",
+     "choix": [
+      "Une PA constamment sous 140/90 mm Hg",
+      "Un cholestérol LDL sous 1,8 mmol/L",
+      "L'arrêt du tabac",
+      "Une HbA1c sous 5 %",
+      "Une PA sous 105/65 mm Hg",
+      "Un cholestérol LDL sous 3,5 mmol/L",
+      "Un IMC sous 20 kg/m²",
+      "Une fréquence cardiaque sous 50/min",
+      "Une glycémie à jeun sous 3,5 mmol/L"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), après un AVC ou un ICT, le traitement antihypertenseur vise une pression constamment inférieure à 140/90 mm Hg, la statine vise un cholestérol LDL inférieur à 1,8 mmol/L, et les habitudes de vie (dont le tabagisme et l'alcool) doivent être évaluées et prises en charge.",
+     "pourquoi_pas": {
+      "3": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
+      "4": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
+      "5": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
+      "6": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
+      "7": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
+      "8": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-PA",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-lipides",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CSBPR-habitudes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-001-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-001-11"
+     ],
+     "enonce": "Son conjoint, qui n'a jamais eu d'événement vasculaire, demande s'il devrait prendre de l'AAS. Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "L'AAS n'est pas recommandée dans son cas",
+      "L'AAS 81 mg par jour lui est recommandée",
+      "L'AAS 325 mg par jour lui est recommandée",
+      "Le clopidogrel lui est recommandé",
+      "L'AAS et le clopidogrel lui sont recommandés"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'AAS est fortement recommandée en prévention secondaire chez les personnes qui ont une maladie cardiovasculaire, vasculaire cérébrale ou artérielle périphérique symptomatique, mais elle n'est pas recommandée en prévention primaire d'un premier événement vasculaire chez les personnes qui ont seulement des facteurs de risque.",
+     "pourquoi_pas": {
+      "1": "L'AAS n'est pas recommandée en prévention primaire, même à faible dose.",
+      "2": "Une dose plus forte n'est pas indiquée sans événement vasculaire.",
+      "3": "Aucun antiplaquettaire n'est recommandé en prévention primaire.",
+      "4": "La double antiplaquettaire est réservée à certains ICT ou AVC mineurs récents."
+     },
+     "perle": "L'objectif du CMFC mentionne l'antithrombotique chez la personne asymptomatique à risque élevé ; la recommandation canadienne actuelle (Cœur + AVC) déconseille l'AAS en prévention primaire.",
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-AAS-primaire",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,651 @@
+{
+ "sujet": {
+  "rang": 75,
+  "titre": "Parkinsonisme"
+ },
+ "note": "Cas rédigés d'après la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019, 2e édition).",
+ "cas": [
+  {
+   "id": "C-075-01",
+   "milieu": "bureau",
+   "vignette": "M. Pelletier, 71 ans, consulte avec sa conjointe. Depuis un an, il « traîne les pieds », a du mal à boutonner sa chemise et sa main droite tremble quand elle repose sur ses cuisses. Il est traité depuis six mois par rispéridone pour des idées délirantes. Il n'a pas chuté. Vous observez un tremblement de repos de la main droite et une lenteur des mouvements alternés.",
+   "questions": [
+    {
+     "id": "Q-075-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-075-04"
+     ],
+     "enonce": "Quel signe d'examen confirme qu'il s'agit d'un parkinsonisme ? Choisissez-en UNE.",
+     "choix": [
+      "Une lenteur du mouvement (bradykinésie)",
+      "Un tremblement qui augmente nettement au geste",
+      "Un réflexe rotulien vif et symétrique",
+      "Une perte de la sensibilité vibratoire",
+      "Une faiblesse proximale des membres"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), on soupçonne un parkinsonisme en présence d'une bradykinésie : il faut trouver une lenteur du mouvement accompagnée d'un tremblement de repos ou d'une rigidité. La maladie se caractérise par la bradykinésie, le tremblement de repos, la rigidité et l'instabilité posturale.",
+     "pourquoi_pas": {
+      "1": "Un tremblement qui augmente au geste oriente plutôt vers un tremblement essentiel ou d'action.",
+      "2": "Les réflexes ostéotendineux ne définissent pas le parkinsonisme.",
+      "3": "La sensibilité vibratoire relève d'une atteinte périphérique, pas du parkinsonisme.",
+      "4": "Une faiblesse proximale évoque une myopathie, pas un parkinsonisme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-figure2",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-soupcon",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-075-01"
+     ],
+     "enonce": "Quelle cause de parkinsonisme évoquez-vous d'abord chez lui ? Choisissez-en UNE.",
+     "choix": [
+      "Un parkinsonisme causé par la rispéridone",
+      "Une maladie de Parkinson idiopathique",
+      "Une hydrocéphalie à pression normale débutante",
+      "Une maladie de Wilson tardive",
+      "Une atrophie multisystémique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), la maladie de Parkinson typique doit être distinguée d'un parkinsonisme secondaire, par exemple après une exposition à un neuroleptique ou à cause d'une lésion cérébrale structurelle. Une exposition à un médicament est un signal d'alarme qui oriente vers une cause secondaire, dont le traitement est différent.",
+     "pourquoi_pas": {
+      "1": "La maladie idiopathique n'est retenue qu'après avoir écarté une cause médicamenteuse évidente.",
+      "2": "L'hydrocéphalie est une cause structurelle possible, mais la rispéridone est l'explication la plus probable ici.",
+      "3": "La maladie de Wilson survient chez le jeune et n'explique pas ce tableau tardif sous neuroleptique.",
+      "4": "Rien n'évoque une atteinte autonome marquée ou une évolution rapide."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-secondaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-figure2",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-003",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-075-01"
+     ],
+     "enonce": "Quels éléments recherchez-vous parce qu'ils feraient douter d'une maladie de Parkinson typique ? Choisissez-en TROIS.",
+     "choix": [
+      "Des chutes précoces",
+      "Une progression rapide",
+      "Une atteinte autonome ou cognitive marquée",
+      "Une perte de l'odorat ancienne",
+      "Une constipation de longue date",
+      "Un début à droite seulement",
+      "Des rêves agités la nuit",
+      "Une écriture devenue petite",
+      "Une voix plus basse qu'avant"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), certains signaux d'alarme évoquent une maladie atypique ou un parkinsonisme secondaire : une mauvaise réponse au traitement, des chutes précoces, une progression rapide et une atteinte autonome ou cognitive marquée. Le patient qui présente ces signaux devrait être vu par un clinicien qui a l'expertise des troubles du mouvement.",
+     "pourquoi_pas": {
+      "3": "Cet élément est compatible avec une maladie de Parkinson typique et n'est pas un signal d'alarme.",
+      "4": "Cet élément est compatible avec une maladie de Parkinson typique et n'est pas un signal d'alarme.",
+      "5": "Cet élément est compatible avec une maladie de Parkinson typique et n'est pas un signal d'alarme.",
+      "6": "Cet élément est compatible avec une maladie de Parkinson typique et n'est pas un signal d'alarme.",
+      "7": "Cet élément est compatible avec une maladie de Parkinson typique et n'est pas un signal d'alarme.",
+      "8": "Cet élément est compatible avec une maladie de Parkinson typique et n'est pas un signal d'alarme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-figure2",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-orientation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-075-01"
+     ],
+     "enonce": "Quel examen demandez-vous de façon systématique pour confirmer une maladie de Parkinson soupçonnée ? Choisissez-en UNE.",
+     "choix": [
+      "Un diagnostic clinique, sans imagerie de routine",
+      "Une IRM cérébrale avant toute décision de traitement",
+      "Une TDM cérébrale de base dès la visite",
+      "Un électroencéphalogramme de dépistage",
+      "Un dosage sanguin de la dopamine"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), la maladie de Parkinson peut se diagnostiquer avec les critères cliniques de la MDS, et la TDM ou l'IRM ne sont pas recommandées de routine. La spécificité du diagnostic clinique est faible au début, d'où l'importance du suivi et de l'orientation vers un expert devant des signaux d'alarme.",
+     "pourquoi_pas": {
+      "1": "L'IRM n'est pas recommandée de routine pour poser le diagnostic.",
+      "2": "La TDM n'est pas recommandée de routine pour poser le diagnostic.",
+      "3": "L'EEG n'aide pas au diagnostic de la maladie de Parkinson.",
+      "4": "Ce dosage n'existe pas comme outil diagnostique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-orientation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-soupcon",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-075-02",
+   "milieu": "domicile",
+   "vignette": "Lors d'une visite à domicile, Mme Gauthier, 82 ans, vous dit qu'elle n'arrive plus à préparer ses repas et qu'elle a peur de tomber. Sa fille attribue ce déclin à « la vieillesse ». Elle marche à petits pas, se lève difficilement de sa chaise et son visage est peu expressif. Vous notez une rigidité du poignet gauche. Elle ne prend aucun neuroleptique.",
+   "questions": [
+    {
+     "id": "Q-075-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-075-03"
+     ],
+     "enonce": "Quelle hypothèse devez-vous rechercher activement devant ce déclin ? Choisissez-en UNE.",
+     "choix": [
+      "Une maladie de Parkinson",
+      "Une polymyalgia rheumatica",
+      "Une sténose spinale lombaire",
+      "Une hypothyroïdie fruste",
+      "Une myasthénie oculaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), on doit soupçonner une maladie de Parkinson chez la personne qui présente un tremblement, une raideur, une lenteur, des troubles de l'équilibre ou de la marche. Ici, la marche à petits pas, la lenteur, le faciès peu expressif et la rigidité orientent vers cette cause traitable du déclin fonctionnel.",
+     "pourquoi_pas": {
+      "1": "La polymyalgie donne des douleurs des ceintures, pas une rigidité avec lenteur et petits pas.",
+      "2": "La sténose spinale n'explique pas le faciès peu expressif ni la rigidité du poignet.",
+      "3": "L'hypothyroïdie n'explique pas la rigidité focale et la marche à petits pas.",
+      "4": "La myasthénie oculaire touche les paupières et les yeux, pas la marche."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-soupcon",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-006",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-075-02"
+     ],
+     "enonce": "Le diagnostic est confirmé. Quels professionnels sollicitez-vous pour son autonomie ? Choisissez-en TROIS.",
+     "choix": [
+      "Une physiothérapeute",
+      "Une ergothérapeute",
+      "Une orthophoniste",
+      "Une chirurgienne orthopédiste",
+      "Une dermatologue",
+      "Une ophtalmologiste",
+      "Une rhumatologue",
+      "Une gastro-entérologue",
+      "Une psychologue scolaire"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), on offre une physiothérapie propre à la maladie de Parkinson pour les troubles de l'équilibre ou de la motricité, une ergothérapie pour les difficultés dans les activités quotidiennes et une orthophonie en cas de troubles de la communication, de la déglutition ou de la salive.",
+     "pourquoi_pas": {
+      "3": "Ce professionnel ne répond pas aux besoins fonctionnels décrits.",
+      "4": "Ce professionnel ne répond pas aux besoins fonctionnels décrits.",
+      "5": "Ce professionnel ne répond pas aux besoins fonctionnels décrits.",
+      "6": "Ce professionnel ne répond pas aux besoins fonctionnels décrits.",
+      "7": "Ce professionnel ne répond pas aux besoins fonctionnels décrits.",
+      "8": "Ce professionnel ne répond pas aux besoins fonctionnels décrits."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-readaptation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-075-02"
+     ],
+     "enonce": "Comment transmettez-vous l'information sur la maladie à elle et à sa fille ? Choisissez-en UNE.",
+     "choix": [
+      "Verbalement et par écrit, tout au long de la maladie",
+      "Verbalement, une seule fois, lors de la visite du diagnostic",
+      "Par écrit, seulement si elle le demande",
+      "Par sa fille, pour ne pas l'inquiéter",
+      "Par le pharmacien, à la première ordonnance"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), comme les personnes atteintes peuvent présenter un déclin cognitif, un trouble de la communication ou une dépression, l'information doit être donnée verbalement et par écrit tout au long de la maladie. Les familles et les proches aidants reçoivent aussi de l'information sur la maladie et les services de soutien.",
+     "pourquoi_pas": {
+      "1": "Une seule discussion verbale ne suffit pas tout au long de la maladie.",
+      "2": "L'information écrite est recommandée d'emblée, pas seulement sur demande.",
+      "3": "La patiente doit recevoir elle-même l'information.",
+      "4": "L'information fait partie du suivi médical et ne peut pas se limiter au pharmacien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-communication",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-075-03",
+   "milieu": "bureau",
+   "vignette": "M. Fortin, 74 ans, a une maladie de Parkinson depuis cinq ans. Il prend de la lévodopa-carbidopa et, depuis un an, du pramipexole. Sa conjointe rapporte qu'il dépense de grosses sommes au casino en ligne, qu'il s'endort parfois au volant à l'arrêt et qu'il voit « des enfants dans le salon » sans en être troublé. Il est constipé et a fait une chute le mois dernier en se levant la nuit.",
+   "questions": [
+    {
+     "id": "Q-075-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-075-05",
+      "KE-075-06"
+     ],
+     "enonce": "Quel médicament explique le mieux ses dépenses au jeu ? Choisissez-en UNE.",
+     "choix": [
+      "Le pramipexole",
+      "La lévodopa-carbidopa",
+      "Un laxatif osmotique",
+      "Un antihypertenseur",
+      "Un supplément de vitamine D"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), les agonistes dopaminergiques sont associés à plus d'effets indésirables que la lévodopa : hallucinations, œdème des jambes, somnolence diurne excessive et troubles du contrôle des impulsions. Les troubles des impulsions peuvent survenir avec tout traitement dopaminergique, mais ils sont plus fréquents avec les agonistes. Chez les plus de 70 ans, les agonistes sont à utiliser avec prudence, sinon à éviter.",
+     "pourquoi_pas": {
+      "1": "La lévodopa peut causer ces troubles, mais l'agoniste dopaminergique en est la cause la plus probable.",
+      "2": "Un laxatif ne cause pas de trouble du contrôle des impulsions.",
+      "3": "Un antihypertenseur ne cause pas de trouble du contrôle des impulsions.",
+      "4": "La vitamine D ne cause pas de trouble du contrôle des impulsions."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-agonistes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-impulsions",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-075-05"
+     ],
+     "enonce": "Il veut arrêter tous ses médicaments dès ce soir. Que lui expliquez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un arrêt brusque peut causer un syndrome malin",
+      "Un arrêt brusque est sans danger à son âge",
+      "Il peut arrêter, puis tout reprendre au besoin",
+      "Il peut arrêter seulement la lévodopa ce soir",
+      "L'arrêt brusque améliore le sommeil la nuit"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), les antiparkinsoniens ne doivent pas être arrêtés brusquement, ni manquer soudainement (par exemple lors d'une gastroentérite ou d'une chirurgie abdominale), pour éviter une akinésie aiguë ou un syndrome malin des neuroleptiques. Les changements se font graduellement, sous supervision.",
+     "pourquoi_pas": {
+      "1": "L'arrêt brusque comporte un risque grave, quel que soit l'âge.",
+      "2": "Un arrêt suivi d'une reprise expose au même risque d'akinésie aiguë.",
+      "3": "Arrêter brusquement la lévodopa expose au syndrome malin.",
+      "4": "L'arrêt brusque n'est pas une mesure pour le sommeil et comporte un risque grave."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-arret",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-010",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-075-05",
+      "KE-075-06"
+     ],
+     "enonce": "Quelles conduites sont indiquées devant ses autres symptômes ? Choisissez-en TROIS.",
+     "choix": [
+      "Lui conseiller de ne pas conduire pour le moment",
+      "Laisser sans traitement les hallucinations bien tolérées",
+      "Appliquer les mesures générales contre la constipation",
+      "Lui prescrire de l'halopéridol au coucher",
+      "Augmenter le pramipexole pour la somnolence",
+      "Lui prescrire de la rispéridone pour les visions",
+      "Lui conseiller un grand verre de vin au souper",
+      "Ajouter un diurétique pour l'œdème éventuel",
+      "Suspendre ses laxatifs habituels"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), la personne qui a une somnolence diurne ou des endormissements soudains doit être avisée de ne pas conduire, et ses médicaments doivent être ajustés. Les hallucinations bien tolérées par la personne et ses proches ne sont pas traitées, et les antipsychotiques autres que la quétiapine et la clozapine sont à éviter. Les mesures générales contre la constipation s'appliquent.",
+     "pourquoi_pas": {
+      "3": "Cette conduite risque d'aggraver ses symptômes ou n'est pas recommandée.",
+      "4": "Cette conduite risque d'aggraver ses symptômes ou n'est pas recommandée.",
+      "5": "Cette conduite risque d'aggraver ses symptômes ou n'est pas recommandée.",
+      "6": "Cette conduite risque d'aggraver ses symptômes ou n'est pas recommandée.",
+      "7": "Cette conduite risque d'aggraver ses symptômes ou n'est pas recommandée.",
+      "8": "Cette conduite risque d'aggraver ses symptômes ou n'est pas recommandée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-somnolence",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-psychose",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-constipation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-011",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-075-06"
+     ],
+     "enonce": "Pour comprendre sa chute, que recherchez-vous d'abord à l'anamnèse et à l'examen ? Choisissez-en UNE.",
+     "choix": [
+      "Une hypotension orthostatique",
+      "Une otite moyenne aiguë récente",
+      "Une hypothyroïdie ancienne",
+      "Une allergie aux arachides",
+      "Une hernie inguinale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), l'hypotension orthostatique est fréquente dans la maladie de Parkinson ; elle est aggravée par les gros repas, l'alcool, la chaleur et les médicaments comme les diurétiques et les antihypertenseurs, et la lévodopa et les agonistes dopaminergiques peuvent aussi l'aggraver. Une chute en se levant la nuit doit la faire rechercher.",
+     "pourquoi_pas": {
+      "1": "Une otite n'explique pas une chute au lever chez un patient parkinsonien traité.",
+      "2": "Une hypothyroïdie ancienne n'explique pas une chute au changement de position.",
+      "3": "Une allergie alimentaire n'explique pas la chute.",
+      "4": "Une hernie inguinale n'explique pas la chute."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-hypotension",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-075-04",
+   "milieu": "domicile",
+   "vignette": "M. Thibault, 80 ans, vit avec une maladie de Parkinson depuis quatorze ans. Il est de plus en plus lent, chute souvent malgré l'aide de sa conjointe et a du mal à avaler. Il oublie des conversations récentes et semble triste depuis quelques mois. Il demande à parler de « ce qui s'en vient ».",
+   "questions": [
+    {
+     "id": "Q-075-012",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-075-06"
+     ],
+     "enonce": "Quels problèmes associés évaluez-vous lors de ce suivi ? Choisissez-en DEUX.",
+     "choix": [
+      "Une dépression",
+      "Une démence associée à la maladie",
+      "Une sclérose en plaques",
+      "Une maladie de Lyme",
+      "Une épilepsie temporale",
+      "Une migraine avec aura"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), le clinicien doit avoir un seuil bas pour diagnostiquer une dépression, dont les signes se confondent avec les symptômes moteurs. La démence et le trouble cognitif léger associés à la maladie se diagnostiquent avec les critères cliniques de la MDS ; un inhibiteur de la cholinestérase peut être ajouté en cas de démence.",
+     "pourquoi_pas": {
+      "2": "Rien dans ce tableau n'oriente vers ce diagnostic.",
+      "3": "Rien dans ce tableau n'oriente vers ce diagnostic.",
+      "4": "Rien dans ce tableau n'oriente vers ce diagnostic.",
+      "5": "Rien dans ce tableau n'oriente vers ce diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-depression",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PARK-demence",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-075-02"
+     ],
+     "enonce": "À quel moment abordez-vous ses besoins en soins palliatifs ? Choisissez-en UNE.",
+     "choix": [
+      "Dès maintenant, puis au fil de la maladie",
+      "Seulement dans les dernières semaines de vie",
+      "Seulement s'il cesse de répondre à la lévodopa",
+      "Seulement après une hospitalisation",
+      "Seulement à la demande de sa conjointe"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), les besoins en soins palliatifs des personnes atteintes de la maladie de Parkinson doivent être considérés à toutes les phases de la maladie, ce qui comprend l'option de l'aide médicale à mourir. Sa demande de parler de l'avenir est une occasion de les aborder.",
+     "pourquoi_pas": {
+      "1": "Attendre les dernières semaines prive le patient d'une planification au moment où il peut y participer.",
+      "2": "La réponse au traitement n'est pas la condition pour aborder les soins palliatifs.",
+      "3": "Une hospitalisation n'est pas un préalable.",
+      "4": "C'est le patient lui-même qui demande d'en parler."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-palliatif",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-075-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-075-02",
+      "KE-075-06"
+     ],
+     "enonce": "Quelles interventions lui offrez-vous pour ses chutes et ses difficultés à avaler ? Choisissez-en DEUX.",
+     "choix": [
+      "Une physiothérapie propre à la maladie de Parkinson",
+      "Une orthophonie pour la déglutition et la salive",
+      "Une contention au fauteuil pendant la journée",
+      "Un repos au lit prolongé pour éviter les chutes",
+      "Un collier cervical souple porté le jour",
+      "Une diète liquide sans évaluation préalable"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), on offre une physiothérapie propre à la maladie de Parkinson aux personnes qui ont des troubles de l'équilibre ou de la motricité, et une orthophonie à celles qui ont des troubles de la communication, de la déglutition ou de la salive.",
+     "pourquoi_pas": {
+      "2": "Cette mesure ne fait pas partie des interventions recommandées et peut nuire à son autonomie.",
+      "3": "Cette mesure ne fait pas partie des interventions recommandées et peut nuire à son autonomie.",
+      "4": "Cette mesure ne fait pas partie des interventions recommandées et peut nuire à son autonomie.",
+      "5": "Cette mesure ne fait pas partie des interventions recommandées et peut nuire à son autonomie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PARK-readaptation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-19",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -78,11 +78,11 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 19 déc. 2026 : 204 cas et 788 questions, plus 935 questions éclair (anémie 25, antibiotiques 23, anxiété 28, asthme 24, cardiopathie ischémique 24, céphalée 28, cessation du
-tabagisme 24, démence 20, dépression 20, diabète 21, douleur chronique 19, douleur thoracique 15, enfants 15, examen médical périodique et dépistage 25, faux croup 19, fibrillation
+État au 19 déc. 2026 : 225 cas et 866 questions, plus 1066 questions éclair (accident vasculaire cérébral 27, anémie 25, antibiotiques 23, anxiété 28, asthme 24, cardiopathie ischémique 24, céphalée 28, cessation du
+tabagisme 24, convulsions 31, démence 20, dépression 20, diabète 21, douleur chronique 19, douleur thoracique 15, enfants 15, étourdissements 22, examen médical périodique et dépistage 25, faux croup 19, fibrillation
 auriculaire 24, fièvre 28, grossesse 20, hépatite 26, hyperlipidémie 25, hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25,
 infections transmises sexuellement 24, insomnie 26, insuffisance cardiaque 22, insuffisance rénale 26, masse au sein 33, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27,
-personnes âgées 19, pneumonie 27, prostate 30, soins du nourrisson 33, soins palliatifs 15, suicide 15, thyroïde 26, usage de substances et addiction 27). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
+parkinsonisme 25, personnes âgées 19, perte de connaissance 26, pneumonie 27, prostate 30, soins du nourrisson 33, soins palliatifs 15, suicide 15, thyroïde 26, usage de substances et addiction 27). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
 7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24, insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et
 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et
 11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16, antibiotiques 4 et 15,
@@ -90,10 +90,11 @@ infections des voies respiratoires supérieures 4 et 17, infections transmises s
 pneumonie 4 et 18, cessation du tabagisme 4 et 17, examen médical périodique et dépistage 4 et 20, masse au sein 6 et 27,
 ostéoporose 4 et 17, prostate 5 et 22, anémie 6 et 22, hépatite 6 et 22,
 hyperlipidémie 4 et 15, insuffisance rénale 5 et 18, thyroïde 4 et 14, anxiété 4 et 14, céphalée 4 et 15, douleur chronique 3 et 11,
-insomnie 3 et 13, usage de substances et addiction 4 et 14), aucune relue ; 152 sources, 1025 extraits vérifiés. Répartition par rapport au plan
-directeur : milieux bureau 57 %, hôpital 12 %, urgence 14 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %,
-diagnostic 32 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic
-31 %, prise en charge 36 %, prévention 15 %. Le lot 2 (diabète, démence,
+insomnie 3 et 13, usage de substances et addiction 4 et 14, accident vasculaire cérébral 4 et 15, convulsions 4 et 18,
+étourdissements 4 et 14, parkinsonisme 4 et 14, perte de connaissance 5 et 17), aucune relue ; 164 sources, 1125 extraits vérifiés. Répartition par rapport au plan
+directeur : milieux bureau 56 %, hôpital 12 %, urgence 16 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 18 %,
+diagnostic 32 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 17 %, diagnostic
+32 %, prise en charge 36 %, prévention 15 %. Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -205,6 +206,20 @@ avec soin (médecine des toxicomanies, 2022) et, la ligne directrice nationale d
 source canadienne lisible : KE-005-04b pour la violence et KE-005-07 pour les ressources communautaires, KE-012-02d, KE-028-01a,
 01b, 02, 03a, 03b, 07, 08a, 08b et 09 (et KE-028-06 pour les ordonnances multiples), KE-058-02b. KE-101-06a, 07a et 07b
 (opioïdes au long cours ou nouvelle ordonnance) sont traités dans le sujet Douleur chronique, avec les mêmes extraits.
+Lot 9 (neurologie : accident vasculaire cérébral, convulsions, étourdissements, parkinsonisme, perte de connaissance ; choisi
+selon la recommandation, publication sans consultation, parce que des lignes directrices nationales se lisent d'ici ; la santé
+des femmes attend, les directives de la SOGC refusant le téléchargement). AVC : Recommandations canadiennes pour les pratiques
+optimales de soins de l'AVC (Cœur + AVC : soins de l'AVC aigu, prévention secondaire, réadaptation). Parkinsonisme : ligne
+directrice canadienne (Grimes et coll., JAMC 2019). Convulsions : document de principes de la Société canadienne de pédiatrie
+sur l'état de mal épileptique (aucune source nationale lisible pour la crise aiguë de l'adulte), lignes directrices ontariennes
+sur l'épilepsie (2015, remplacées ; le PDF de 2020 est illisible, ses polices étant mal encodées), source provinciale signalée,
+monographie canadienne de la carbamazépine (rang 3) et Choisir avec soin (neurologie 2022). Étourdissements et perte de
+connaissance : normes canadiennes d'aptitude à conduire du CCATM (2021, rang 3 ; nuance de la SAAQ pour le Québec), Choisir
+avec soin (médecine d'urgence et médecine hospitalière, 2024), ACPM (signalement), Parachute (lignes directrices canadiennes
+sur la commotion dans le sport, 2024) et ligne directrice de la Colombie-Britannique sur la commotion (2024), source provinciale
+signalée. Sans source : KE-078-03 (examen du patient inconscient à la recherche de signes diagnostiques) ; KE-037-05 n'est
+couvert que pour l'infarctus (signes de crise cardiaque de Cœur + AVC). KE-001-11 : la source canadienne déconseille l'AAS en
+prévention primaire ; une perle de Q-001-015 le précise.
 
 ## Page `/cmfc/` (prototype caché)
 
