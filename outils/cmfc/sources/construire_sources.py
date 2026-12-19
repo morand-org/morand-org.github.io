@@ -3272,6 +3272,13 @@ ajouter_extraits("SRC-BC-ALCOOL-2024",
 )
 
 
+ajouter_extraits("SRC-KATZMAN-ANXIETE-2014",
+  E("SRC-KATZ-suivi", "Suivi", ["Pharmacological treatment is often associated with a delay of about two to eight weeks in onset of symptom relief, with full response taking up to 12 weeks or more.", "therapy should be continued for at least 12-24 months for most patients", "Medication should be initiated at low doses and titrated to the recommended dosage range at one- to two-week intervals over four to six weeks.", "Follow-up should occur at two-week intervals for the first six weeks and monthly thereafter"], ["KE-005-07", "KE-005-08"], L8 + "katzman/katzman.txt"),
+  E("SRC-KATZ-effets", "Effets indésirables des médicaments", ["Patients report that the most common bothersome side effects are sexual dysfunction, drowsiness, fatigue, and weight gain", "Abrupt discontinuation of SSRIs or SNRIs can lead to a discontinuation syndrome with gastrointestinal, psychiatric, vasomotor, and other symptoms", "atypical antipsychotics are generally recommended as second-line, third-line, or adjunctive therapies"], ["KE-005-07"], L8 + "katzman/katzman.txt"),
+  E("SRC-KATZ-tcc-durable", "Traitements psychologiques", ["CBT has been shown to be helpful in facilitating benzodiazepine discontinuation", "Some reports suggest that after treatment discontinuation, gains achieved with CBT may persist longer than those achieved with pharmacotherapy"], ["KE-005-08"], L8 + "katzman/katzman.txt"),
+  E("SRC-KATZ-prevalence", "Épidémiologie", ["Anxiety and related disorders are among the most common mental disorders, with lifetime prevalence reportedly as high as 31%.", "The estimated 12-month prevalence of GAD ranges from 1-4%, and the lifetime prevalence is approximately 6%"], ["KE-005-01"], L8 + "katzman/katzman.txt"),
+)
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
