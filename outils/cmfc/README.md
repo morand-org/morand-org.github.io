@@ -78,19 +78,20 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 18 déc. 2026 : 138 cas et 527 questions, plus 540 questions éclair (antibiotiques 23, asthme 24, cardiopathie ischémique 24, démence 20,
-dépression 20, diabète 21, douleur thoracique 15, enfants 15, faux croup 19, fibrillation auriculaire 24, fièvre 28, grossesse 20,
-hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25, infections transmises sexuellement 24,
-insuffisance cardiaque 22, méningite 15, MPOC 22, nouveau-né 28, personnes âgées 19, pneumonie 27, soins du nourrisson 33,
-soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
+État au 19 déc. 2026 : 161 cas et 630 questions, plus 679 questions éclair (antibiotiques 23, asthme 24, cardiopathie ischémique 24, cessation du
+tabagisme 24, démence 20, dépression 20, diabète 21, douleur thoracique 15, enfants 15, examen médical périodique et dépistage 25, faux croup 19, fibrillation
+auriculaire 24, fièvre 28, grossesse 20, hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25, infections transmises sexuellement 24,
+insuffisance cardiaque 22, masse au sein 33, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27, personnes âgées 19,
+pneumonie 27, prostate 30, soins du nourrisson 33, soins palliatifs 15, suicide 15). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
 7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24, insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et
 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et
 11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16, antibiotiques 4 et 15,
 infections des voies respiratoires supérieures 4 et 17, infections transmises sexuellement 4 et 18, infection urinaire 4 et 19,
-pneumonie 4 et 18), aucune relue ; 106 sources, 680 extraits vérifiés. Répartition par rapport au plan directeur : milieux
-bureau 54 %, hôpital 14 %, urgence 15 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 19 %, diagnostic 31 %, prise en
-charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 17 %, diagnostic 32 %, prise en charge 36 %,
-prévention 15 %. Le lot 2 (diabète, démence,
+pneumonie 4 et 18, cessation du tabagisme 4 et 17, examen médical périodique et dépistage 4 et 20, masse au sein 6 et 27,
+ostéoporose 4 et 17, prostate 5 et 22), aucune relue ; 122 sources, 829 extraits vérifiés. Répartition par rapport au plan
+directeur : milieux bureau 55 %, hôpital 13 %, urgence 14 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 19 %,
+diagnostic 30 %, prise en charge 34 %, prévention 16 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic
+32 %, prise en charge 33 %, prévention 17 %. Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -156,6 +157,20 @@ Non lus : le guide canadien des ITS de l'ASPC et les normes canadiennes de lutte
 connexion). Sans source : KE-054-06 (mononucléose), KE-080-04a (traiter les comorbidités en même temps) et KE-080-11
 (recherche des contacts de tuberculose) ; l'infection urinaire de la grossesse n'est pas couverte (l'INESSS l'exclut et la
 SOGC ne se lit pas).
+Lot 6 (prévention et dépistage : cessation du tabagisme, examen médical périodique et dépistage, masse au sein, ostéoporose,
+prostate ; choisi selon la recommandation, publication sans consultation demandée par le propriétaire le 18 déc. 2026) :
+GÉCSSP (cancer colorectal, poumon, anévrisme de l'aorte abdominale, prostate 2014, fractures de fragilité 2023, cancer du sein,
+tabac 2025), Ostéoporose Canada (ligne directrice 2023, d'après la présentation officielle aux cliniciens), Association des
+urologues du Canada (hyperplasie bénigne de la prostate, 2022), Choisir avec soin (médecine familiale 2026) et le guide canadien
+de déprescription des benzodiazépines (2018). Sources provinciales signalées (`source_regionale`) : INESSS, Québec.ca (PQDCS) et
+la brochure du MSSS sur les examens complémentaires après une mammographie (26-243-01F), qui couvre KE-065-02b (soutien pendant
+l'attente) ; lignes directrices de la Colombie-Britannique (tabac 2013, cancer du sein 2020, cancer de la prostate 2024). Écarts
+traités : dépistage de l'ostéoporose (GÉCSSP, évaluation du risque d'abord chez la femme de 65 ans et plus, pas chez l'homme ;
+Ostéoporose Canada, autres âges et hommes) : les questions évitent ce qui dépend de l'écart ou nomment la source ; APS (GÉCSSP :
+ne pas dépister ; Colombie-Britannique : décision éclairée de 55 à 69 ans), en `nuance_qc`. La mise à jour 2024 du GÉCSSP sur le
+cancer du sein est un projet non entériné par l'ASPC (page archivée) : les âges de dépistage suivent le PQDCS (50 à 74 ans). Les
+travaux du GÉCSSP ont été mis en pause en mars 2025 ; ses lignes directrices restent publiées. Tous les objectifs du lot ont une
+source vérifiée.
 
 ## Page `/cmfc/` (prototype caché)
 
