@@ -3251,8 +3251,18 @@ for _eid, _objs in [
     ("SRC-BZRA-entretien", ["KE-058-04a", "KE-058-05"]),
     ("SRC-BZRA-sevrage", ["KE-058-04c"]),
     ("SRC-BZRA-tcc", ["KE-058-03b"]),
+    ("SRC-BZRA-definition", ["KE-058-01"]),
+    ("SRC-BZRA-mefaits", ["KE-058-04a"]),
+    ("SRC-BZRA-suivi", ["KE-058-04c"]),
 ]:
     ajouter_objectifs(_eid, _objs)
+
+ajouter_extraits("SRC-DEPRESCRIPTION-BZRA-2018",
+  E("SRC-BZRA-comorbidites", "Qu'est-ce qui cause l'insomnie ?", ["Insomnia might occur on its own, might be related to a psychiatric illness (eg, an anxiety disorder or major depressive disorder)", "Other comorbid medical conditions such as respiratory diseases or pain disorders", "might also initiate or exacerbate insomnia (such as nocturia, nocturnal pruritus).", "Contributory comorbid mental health conditions need to be considered as part of a comprehensive diagnostic evaluation before initiating treatment or considering deprescribing."], ["KE-058-01", "KE-058-02c"], AG + "pmc5951648-page.txt"),
+  E("SRC-BZRA-negocier", "Comment engager les patients", ["The rationale for deprescribing should be clearly explained, a tapering plan should be negotiated"], ["KE-058-04c", "KE-058-05"], AG + "pmc5951648-page.txt"),
+  E("SRC-BZRA-algo-admissibles", "Algorithme (2019), patients admissibles", ["For those ≥ 65 years of age: taking BZRA regardless of duration (avoid as first line therapy in older people)", "For those 18-64 years of age: taking BZRA > 4 weeks", "If unsure, find out if history of anxiety, past psychiatrist consult, whether may have been started in hospital for"], ["KE-058-05"], L8 + "insomnie/algo-bzra-en-brut.txt"),
+  E("SRC-BZRA-algo-institution", "Algorithme (2019), conseils sur le sommeil en établissement", ["1. Pull up curtains during the day to obtain bright light", "activity & discourage daytime sleeping", "7. Have the resident toilet before going to bed", "8. Encourage regular bedtime and rising times", "9. Avoid waking at night to provide direct care", "2. Keep alarm to a minimum", "6. Restrict food, caffeine, smoking before bedtime", "number of naps", "no naps after 2 pm)"], ["KE-058-03d"], L8 + "insomnie/algo-bzra-en-brut.txt"),
+)
 
 
 A_VERIFIER = [
