@@ -3279,6 +3279,10 @@ ajouter_extraits("SRC-KATZMAN-ANXIETE-2014",
   E("SRC-KATZ-prevalence", "Épidémiologie", ["Anxiety and related disorders are among the most common mental disorders, with lifetime prevalence reportedly as high as 31%.", "The estimated 12-month prevalence of GAD ranges from 1-4%, and the lifetime prevalence is approximately 6%"], ["KE-005-01"], L8 + "katzman/katzman.txt"),
 )
 
+ajouter_extraits("SRC-OPIOIDES-DCNC-2025",
+  E("SRC-OPI25-multi", "Remarque, soutien multidisciplinaire", ["Multidisciplinary support may include alternate analgesia; behavior change and active medication management.", "a physical therapist, a chiropractor, a kinesiologist, an occupational therapist, a substance use disorder specialist, a psychiatrist, and a psychologist."], ["KE-028-04b"], L8 + "douleur/opioides-2025-brut.txt"),
+)
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
