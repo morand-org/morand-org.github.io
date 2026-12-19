@@ -3938,7 +3938,9 @@
             "Bien que le signalement soit discrétionnaire au Québec, le Collège des médecins précise que celui-ci s'impose si la ou le médecin a des raisons de croire qu'un·e patient·e continue de conduire contre un avis médical et représente par conséquent un risque grave pour la sécurité du public."
           ],
           "objectifs": [
-            "KE-018-09"
+            "KE-018-09",
+            "KE-078-11",
+            "KE-015-06a"
           ]
         }
       ]
@@ -3988,6 +3990,38 @@
           "objectifs": [
             "KE-018-07b",
             "KE-018-09"
+          ]
+        },
+        {
+          "id": "SRC-SAAQ-epilepsie",
+          "lieu": "Règlement, article 33",
+          "citation": [
+            "L'épilepsie, s'il s'est écoulé une période de moins de six mois depuis la dernière crise, est essentiellement incompatible avec la conduite d'un véhicule routier de l'une des classes 5, 6 et 8"
+          ],
+          "objectifs": [
+            "KE-015-06a",
+            "KE-078-11"
+          ]
+        },
+        {
+          "id": "SRC-SAAQ-crise-unique",
+          "lieu": "Règlement, article 37",
+          "citation": [
+            "Une seule crise convulsive sans cause évidente après une investigation neurologique et cardiaque, incluant un électroencéphalogramme qui ne montre pas d'activité épileptique, est essentiellement incompatible avec la conduite d'un véhicule routier de l'une des classes 5, 6 et 8 s'il s'est écoulé une période de moins de trois mois sans crise ou perte de conscience."
+          ],
+          "objectifs": [
+            "KE-015-06a",
+            "KE-078-07"
+          ]
+        },
+        {
+          "id": "SRC-SAAQ-vertiges",
+          "lieu": "Règlement, article 54",
+          "citation": [
+            "Des vertiges importants sont relativement incompatibles avec la conduite d'un véhicule routier."
+          ],
+          "objectifs": [
+            "KE-037-02"
           ]
         }
       ]
@@ -6533,7 +6567,9 @@
             "Assessment requires a targeted history, physical examination, ECG, and laboratory investigations."
           ],
           "objectifs": [
-            "KE-042-01"
+            "KE-042-01",
+            "KE-037-01",
+            "KE-078-08"
           ]
         },
         {
@@ -13216,7 +13252,8 @@
             "Floppy iris syndrome has been reported in patients on alpha-blockers, particularly tamsulosin,"
           ],
           "objectifs": [
-            "KE-083-06"
+            "KE-083-06",
+            "KE-037-07"
           ]
         },
         {
@@ -15362,6 +15399,41 @@
             "KE-028-03c",
             "KE-028-06"
           ]
+        },
+        {
+          "id": "SRC-CW-NEURO-imagerie-epi",
+          "lieu": "Recommandation 1",
+          "citation": [
+            "Don't routinely perform brain imaging after acute seizure in patients with established epilepsy.",
+            "Seizures in these patients are unlikely a result of new structural changes."
+          ],
+          "objectifs": [
+            "KE-015-03",
+            "KE-015-05b"
+          ]
+        },
+        {
+          "id": "SRC-CW-NEURO-valproate",
+          "lieu": "Recommandation 2",
+          "citation": [
+            "Don't treat women of childbearing potential with Valproic acid if other effective treatments are available.",
+            "Valproic acid is teratogenic for a developing fetus and should be avoided.",
+            "If valproic acid treatment is deemed necessary, patients should be counselled regarding contraception"
+          ],
+          "objectifs": [
+            "KE-015-06c"
+          ]
+        },
+        {
+          "id": "SRC-CW-NEURO-syncope",
+          "lieu": "Recommandation 4",
+          "citation": [
+            "Don't order neuroimaging or EEG in asymptomatic patients in the emergency department with syncope and a normal neurological evaluation.",
+            "Typical syncope with a normal examination requires minimal investigation."
+          ],
+          "objectifs": [
+            "KE-078-08"
+          ]
         }
       ]
     },
@@ -16235,6 +16307,1395 @@
           ],
           "objectifs": [
             "KE-101-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CSBPR-AIGU",
+      "titre": "Canadian Stroke Best Practice Recommendations: Acute Stroke Management",
+      "titre_fr": "Recommandations canadiennes pour les pratiques optimales de soins de l'AVC : prise en charge de l'AVC en phase aiguë",
+      "organisme": "Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada)",
+      "reference": "7e édition, mise à jour 2022 ; mise à jour intérimaire 2025 sur la thrombectomie endovasculaire",
+      "annee": 2022,
+      "rang": 2,
+      "type": "Recommandations nationales d'un organisme canadien (GRADE)",
+      "liens": {
+        "en": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management"
+      },
+      "statut": "actuel",
+      "statut_note": "Modules consultés le 19 décembre 2026 : sensibilisation, évaluation à l'urgence, traitement de l'AVC ischémique aigu, antithrombotiques, complications à l'hôpital, planification préalable des soins. Les doses de thrombolytiques ne sont pas évaluées : cela relève de l'équipe d'AVC.",
+      "portee": "Adultes avec un AVC ou un ICT soupçonné, du préhospitalier au congé de l'hôpital.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Pages complètes des modules sur le site des Recommandations canadiennes (version anglaise)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CSBPR-urgence-public",
+          "lieu": "Section 1, sensibilisation",
+          "citation": [
+            "All members of the public and all healthcare providers should be educated that stroke is a medical emergency",
+            "including the use of an acronym such as FAST (Face, Arms, Speech, Time)",
+            "The public and healthcare providers should respond immediately when witnessing someone experiencing signs or symptoms of stroke by calling 9-1-1 or their local emergency number",
+            "even if the signs or symptoms resolve."
+          ],
+          "objectifs": [
+            "KE-001-03"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-imiteurs",
+          "lieu": "Section 4, évaluation initiale à l'urgence",
+          "citation": [
+            "Initial assessment should include consideration of time of stroke symptom onset, stroke mimics, development of a plan for further management, and establishment of goals for care",
+            "Patients with suspected acute stroke should undergo an assessment of heart rate and rhythm, blood pressure, temperature, oxygen saturation, point-of-care glucose, and presence of seizure activity"
+          ],
+          "objectifs": [
+            "KE-001-01"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-glycemie",
+          "lieu": "Section 4.5, anomalies de la glycémie",
+          "citation": [
+            "All patients with suspected acute stroke should have their blood glucose concentration checked on arrival to the emergency department",
+            "Hypoglycemia should be corrected immediately using local protocols"
+          ],
+          "objectifs": [
+            "KE-001-01"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-imitateurs-justif",
+          "lieu": "Justification, évaluation à l'urgence",
+          "citation": [
+            "It is also important to identify patients with stroke “mimics,”"
+          ],
+          "objectifs": [
+            "KE-001-01"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-imagerie",
+          "lieu": "Section 4.2, imagerie",
+          "citation": [
+            "All patients with suspected acute ischemic stroke who arrive at hospital within 6 hours who are potentially eligible for intravenous thrombolysis and/or EVT should undergo immediate non-contrast CT (NCCT) combined with CT angiography (CTA) of the head and neck",
+            "Note: If initial brain imaging reveals a hemorrhagic stroke, refer to CSBPR Management of Intracerebral Hemorrhage module for additional information."
+          ],
+          "objectifs": [
+            "KE-001-02",
+            "KE-001-03"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-thrombolyse",
+          "lieu": "Section 5, traitement de l'AVC ischémique aigu",
+          "citation": [
+            "All patients with disabling acute ischemic stroke who can be treated within the indicated time windows must be screened without delay by a physician with stroke expertise",
+            "All eligible patients with disabling ischemic stroke, who can receive intravenous thrombolysis with either alteplase or tenecteplase within 4.5 hours of stroke symptom onset time or last known well time should be offered intravenous thrombolysis",
+            "All eligible patients should receive intravenous thrombolysis as soon as possible after hospital arrival"
+          ],
+          "objectifs": [
+            "KE-001-03"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-24h",
+          "lieu": "Section 5, au-delà de 6 heures",
+          "citation": [
+            "All patients with disabling acute ischemic stroke who are between 6 and 24 hours of stroke symptom onset or last known well should be rapidly screened to determine eligibility for urgent advanced neurovascular imaging and acute stroke treatments"
+          ],
+          "objectifs": [
+            "KE-001-03"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-AAS-aigu",
+          "lieu": "Section 6, antithrombotiques en phase aiguë",
+          "citation": [
+            "All patients with acute ischemic stroke or transient ischemic attack (TIA) who are not already on an antiplatelet agent should be treated with at least 160 mg of acetylsalicylic acid (ASA) immediately as a one-time loading dose after brain imaging has excluded intracranial hemorrhage",
+            "For patients receiving intravenous thrombolysis therapy, antiplatelet therapy should be avoided within the first 24 hours"
+          ],
+          "objectifs": [
+            "KE-001-11"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-DAPT",
+          "lieu": "Section 6.2, double antiplaquettaire",
+          "citation": [
+            "For patients with an acute high-risk TIA or minor ischemic stroke of non-cardioembolic origin (National Institutes of Health Stroke Scale [NIHSS] 0-3), who are not at high bleeding risk, dual antiplatelet therapy (DAPT) is recommended",
+            "ASA 162 mg loading dose followed by ASA 81 mg daily plus clopidogrel 300-600 mg loading dose followed by clopidogrel 75 mg daily, for 21 days",
+            "following a TIA or minor stroke is not recommended unless there is a specific indication (e.g., arterial stent; symptomatic intracranial artery stenosis), due to an increased risk of bleeding"
+          ],
+          "objectifs": [
+            "KE-001-11"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-complications",
+          "lieu": "Section 7, prise en charge à l'hôpital",
+          "citation": [
+            "Individualized care plans should address nutrition, oral care, mobilization, and incontinence, and reduce the risk of complications such as urinary tract infection (UTI), aspiration pneumonia, and venous thromboembolism",
+            "Patients should undergo an initial screening for depression, including screening for a history of depression",
+            "Patients should undergo an initial screening for vascular cognitive impairment when indicated"
+          ],
+          "objectifs": [
+            "KE-001-09",
+            "KE-001-06"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-ECG",
+          "lieu": "Section 7, investigations cardiaques",
+          "citation": [
+            "Patients with suspected ischemic stroke or TIA should have a 12-lead electrocardiogram (ECG) to assess for atrial fibrillation, concurrent myocardial infarction, or structural heart disease (e.g., left ventricular hypertrophy) as potential causes of or risk factors for stroke",
+            "For patients being investigated for an acute embolic ischemic stroke or TIA, ECG monitoring for 24 hours or more is recommended as part of the initial stroke work-up to detect paroxysmal atrial fibrillation"
+          ],
+          "objectifs": [
+            "KE-001-02"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-PPS",
+          "lieu": "Section 9, planification préalable des soins",
+          "citation": [
+            "Persons with stroke, as well as their families and informal caregivers, should be approached by the interdisciplinary stroke team to participate in advance care planning (ACP)",
+            "Respectful advance care planning should be integrated as part of a comprehensive care plan, taking into consideration values and preferences with information regarding the patient’s illness, understanding, prognosis, medically appropriate treatments and future medical care.",
+            "Advance care planning may include identifying a substitute decision-maker (proxy, agent, or power of attorney)"
+          ],
+          "objectifs": [
+            "KE-001-05",
+            "KE-001-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CSBPR-PREVENTION",
+      "titre": "Canadian Stroke Best Practice Recommendations: Secondary Prevention of Stroke",
+      "titre_fr": "Recommandations canadiennes pour les pratiques optimales de soins de l'AVC : prévention secondaire de l'AVC",
+      "organisme": "Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada)",
+      "reference": "7e édition, mise à jour 2020 ; module sur l'AAS en prévention des événements vasculaires",
+      "annee": 2020,
+      "rang": 2,
+      "type": "Recommandations nationales d'un organisme canadien",
+      "liens": {
+        "en": "https://www.strokebestpractices.ca/recommendations/secondary-prevention-of-stroke",
+        "aas": "https://www.strokebestpractices.ca/recommendations/asa-for-prevention/acetylsalicylic-acid-for-prevention-of-vascular-events"
+      },
+      "statut": "actuel",
+      "statut_note": "Modules consultés le 19 décembre 2026 (triage de l'ICT, antiplaquettaires, anticoagulation et FA, pression artérielle, lipides, habitudes de vie, AAS en prévention).",
+      "portee": "Personnes ayant eu un AVC ischémique ou un ICT, et personnes à risque d'AVC (AAS en prévention primaire).",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Pages complètes des modules sur le site des Recommandations canadiennes (version anglaise)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CSBPR-ICT-48h",
+          "lieu": "Section 1.1, risque élevé de récidive",
+          "citation": [
+            "Individuals presenting within 48 hours of symptoms consistent with a new acute stroke or transient ischemic attack event (especially transient focal motor or speech symptoms, or persistent stroke symptoms) are at the highest risk for recurrent stroke and should be immediately sent to an emergency department",
+            "Urgent brain imaging (CT or MRI) with concurrent neurovascular imaging (e.g., CT angiography [CTA]) should be completed as soon as possible and before discharge from the Emergency Department"
+          ],
+          "objectifs": [
+            "KE-001-02",
+            "KE-001-03"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-vertebrobasilaire",
+          "lieu": "Section 1.1, considérations cliniques",
+          "citation": [
+            "Patients presenting with symptoms of vertebrobasilar ischemia may present with fluctuating brainstem/cerebellar type symptoms (e.g., diplopia, dysarthria, dysphagia, non-positional vertigo, ataxia; rarely as isolated symptoms) over a longer time course (i.e., more than 48 hours) and can be mistaken for stroke mimics; however, they also require urgent assessment, neurovascular imaging and management as these types of strokes can have a high morbidity."
+          ],
+          "objectifs": [
+            "KE-001-01",
+            "KE-037-01",
+            "KE-037-08"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-carotide",
+          "lieu": "Section 1.2, imagerie vasculaire",
+          "citation": [
+            "Neurovascular imaging is recommended to identify patients with significant symptomatic extracranial carotid artery stenosis (i.e., 50-99% stenosis), which should trigger an urgent referral for potential carotid revascularization"
+          ],
+          "objectifs": [
+            "KE-001-02"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-antiplaquettaire",
+          "lieu": "Section 6, antiplaquettaires",
+          "citation": [
+            "For patients with ischemic stroke or transient ischemic attack, antiplatelet therapy is recommended for long-term secondary stroke prevention to reduce the risk of recurrent stroke and other vascular events unless there is an indication for anticoagulant therapy",
+            "For long-term secondary stroke prevention, either acetylsalicylic acid (80 mg – 325 mg daily), or clopidogrel (75 mg daily), or combined acetylsalicylic acid and extended-release dipyridamole (25mg/200 mg BID), are all appropriate treatment options"
+          ],
+          "objectifs": [
+            "KE-001-11"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-FA",
+          "lieu": "Section 7, fibrillation auriculaire",
+          "citation": [
+            "Patients with suspected ischemic stroke or transient ischemic attack should have a 12-lead ECG to assess for atrial fibrillation, myocardial infarction, or structural heart disease (e.g., left ventricular hypertrophy) as potential causes or risk factors of stroke",
+            "For patients with an ischemic stroke or transient ischemic attack and atrial fibrillation, oral anticoagulant therapy is strongly recommended",
+            "It is recommended over acetylsalicylic acid",
+            "For most patients requiring anticoagulants for atrial fibrillation, a direct oral anticoagulant (DOAC) such as apixaban, dabigatran, edoxaban, or rivaroxaban should be prescribed in preference over warfarin"
+          ],
+          "objectifs": [
+            "KE-001-02",
+            "KE-001-10",
+            "KE-001-11"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-pouls",
+          "lieu": "Section 7, dépistage de la FA",
+          "citation": [
+            "For patients aged >65 years with ischemic stroke or transient ischemic attack, routine pulse palpation is recommended to screen for undiagnosed atrial fibrillation"
+          ],
+          "objectifs": [
+            "KE-001-10"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-PA",
+          "lieu": "Section 3, pression artérielle",
+          "citation": [
+            "Blood pressure should be assessed and managed in all persons with stroke or transient ischemic attack",
+            "Strong consideration should be given to the initiation of antihypertensive therapy after the acute phase of a stroke or transient ischemic attack",
+            "blood pressure lowering treatment is recommended to achieve a target of consistently lower than 140/90 mm Hg"
+          ],
+          "objectifs": [
+            "KE-001-10"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-lipides",
+          "lieu": "Section 4, lipides",
+          "citation": [
+            "Statin pharmacotherapy should be prescribed for secondary prevention of stroke in individuals who have had a non-cardioembolic ischemic stroke or transient ischemic attack,",
+            "A target LDL cholesterol level of < 1.8 mmol/L is recommended",
+            "Statin therapy should not be initiated for secondary prevention of intracerebral hemorrhage"
+          ],
+          "objectifs": [
+            "KE-001-10"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-habitudes",
+          "lieu": "Section 2, habitudes de vie",
+          "citation": [
+            "should be assessed for vascular disease risk factors, lifestyle management issues (diet, sodium intake, exercise, weight, alcohol intake, smoking), as well as use of oral contraceptives or hormone replacement therapy",
+            "Counsel and educate individuals with transient ischemic attack or stroke to avoid heavy alcohol use as excessive alcohol intake increases the risk of hypertension, ischemic stroke and intracerebral hemorrhage."
+          ],
+          "objectifs": [
+            "KE-001-10"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-AAS-primaire",
+          "lieu": "AAS en prévention des événements vasculaires",
+          "citation": [
+            "is strongly recommended for secondary prevention in individuals with symptomatic cardiovascular, cerebrovascular or peripheral arterial disease",
+            "The use of ASA is not recommended for the primary prevention of a first vascular event",
+            "This recommendation pertains to individuals with vascular risk factors who have not had a vascular event",
+            "The net benefit of ASA in individuals with asymptomatic atherosclerosis is uncertain"
+          ],
+          "objectifs": [
+            "KE-001-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CSBPR-READAPTATION",
+      "titre": "Canadian Stroke Best Practice Recommendations: Rehabilitation, Recovery and Community Participation; Vascular Cognitive Impairment",
+      "titre_fr": "Recommandations canadiennes pour les pratiques optimales de soins de l'AVC : réadaptation et participation communautaire ; troubles cognitifs d'origine vasculaire",
+      "organisme": "Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada)",
+      "reference": "Modules de réadaptation (mise à jour 2025) et des troubles cognitifs d'origine vasculaire (7e édition)",
+      "annee": 2025,
+      "rang": 2,
+      "type": "Recommandations nationales d'un organisme canadien (GRADE)",
+      "liens": {
+        "planification": "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-planning",
+        "readaptation": "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery",
+        "cognition": "https://www.strokebestpractices.ca/recommendations/vascular-cognitive-impairment"
+      },
+      "statut": "actuel",
+      "statut_note": "Modules consultés le 19 décembre 2026 : évaluation initiale, réadaptation externe et à domicile, plan de soins interdisciplinaire, enseignement, déglutition, chutes, dépistage des troubles cognitifs.",
+      "portee": "Personnes ayant eu un AVC, de la phase aiguë au retour dans la communauté, et leurs proches.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Pages complètes des modules sur le site des Recommandations canadiennes (version anglaise)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CSBPR-equipe",
+          "lieu": "Planification, section 1, équipe de réadaptation",
+          "citation": [
+            "All individuals with acute stroke should be assessed to determine the severity of stroke and early rehabilitation needs",
+            "The core rehabilitation professional team should include physicians (i.e., physiatrist, neurologist, or other physicians with training in stroke rehabilitation), nurses, physiotherapists, occupational therapists, speech-language pathologists, social workers, and dietitians"
+          ],
+          "objectifs": [
+            "KE-001-04"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-externe",
+          "lieu": "Planification, section 4, réadaptation externe et à domicile",
+          "citation": [
+            "Individuals with stroke who have ongoing rehabilitation goals should continue to have access to specialized stroke services after leaving hospital",
+            "This should include healthcare facility-based outpatient services and/or in-home rehabilitation services, and virtual stroke rehabilitation",
+            "Services should ideally begin within 48 hours of discharge from an acute hospital (emergency department or inpatient) or within 72 hours of discharge from inpatient rehabilitation"
+          ],
+          "objectifs": [
+            "KE-001-04",
+            "KE-001-08"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-plan",
+          "lieu": "Planification, section 7, plan de soins et transitions",
+          "citation": [
+            "The individual with stroke, their family and caregivers should be actively engaged in development of a care plan, and regular updates as recovery progresses",
+            "Identification of and addressing possible transition issues for the individual with stroke and their family, including those factors that may delay discharge (such as home environment concerns, unique responsibilities, social supports including caregiver engagement, transportation issues, and equipment needs)",
+            "Assessment of caregiver ability to meet the specific needs of the individual with stroke"
+          ],
+          "objectifs": [
+            "KE-001-05",
+            "KE-001-08"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-enseignement",
+          "lieu": "Planification, section 9, enseignement",
+          "citation": [
+            "Education for individuals with stroke, their family and caregivers, is an integral part of stroke rehabilitation and recovery that should be included as part of all healthcare encounters, and during transitions",
+            "Rehabilitation teams should offer updated, validated and reliable information and resources to individuals with stroke, their family and caregivers, facilitating easier self-management and navigation of community-based health and social systems following discharge"
+          ],
+          "objectifs": [
+            "KE-001-07",
+            "KE-001-08"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-deglutition",
+          "lieu": "Réadaptation, section 6, déglutition et nutrition",
+          "citation": [
+            "Screening for swallowing impairment in individuals with stroke is recommended before any oral intake (e.g. medications, food, liquid) by an appropriately trained health professional, using a valid screening tool",
+            "Enteral nutrition support (i.e., tube feeding) is recommended for individuals with stroke who cannot safely swallow or meet their nutrient and fluid needs orally",
+            "in collaboration with the individual with stroke, family (or substitute decision maker), and the interdisciplinary team",
+            "Individuals with stroke, their family and caregivers should receive interdisciplinary education on swallowing, prevention of aspiration, and feeding recommendations"
+          ],
+          "objectifs": [
+            "KE-001-09",
+            "KE-001-05"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-chutes",
+          "lieu": "Réadaptation, section 5, chutes",
+          "citation": [
+            "All individuals with stroke should be screened for fall risk, including fall history at admission, at all transition points, after a fall, and whenever there is a change in health status, using validated tools"
+          ],
+          "objectifs": [
+            "KE-001-09"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-cognition",
+          "lieu": "Troubles cognitifs d'origine vasculaire, section 1",
+          "citation": [
+            "Individuals presenting with stroke or TIA should be screened for any changes in cognition following stroke compared to their pre-stroke cognitive status.",
+            "Individuals who have experienced a stroke or TIA should be screened for cognitive impairment prior to discharge from acute care and inpatient rehabilitation setting",
+            "Ongoing screening should also take place at transition points and follow-up visits with healthcare professionals",
+            "When screening for cognition and function, validated screening tools should be used"
+          ],
+          "objectifs": [
+            "KE-001-06"
+          ]
+        },
+        {
+          "id": "SRC-CSBPR-cognition-fonction",
+          "lieu": "Troubles cognitifs d'origine vasculaire, section 1",
+          "citation": [
+            "Screening may be initiated by asking the individual and informant (if available) about cognitive or functional changes that could indicate cognitive decline, such as missing medication doses, forgetting medical appointments",
+            "Assessment of VCI should include the impact of cognitive deficits on function and safety in activities of daily living, driving, instrumental activities of daily living"
+          ],
+          "objectifs": [
+            "KE-001-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-PARKINSON-2019",
+      "titre": "Canadian guideline for Parkinson disease (2nd edition)",
+      "titre_fr": "Ligne directrice canadienne sur la maladie de Parkinson (2e édition)",
+      "organisme": "Parkinson Canada (comité canadien d'experts)",
+      "auteurs": "Grimes D, Fitzpatrick M, Gordon J, Miyasaki J, Fon EA, Schlossmacher M, et al.",
+      "reference": "CMAJ 2019;191(36):E989-E1004 ; texte intégral publié en annexe",
+      "doi": "10.1503/cmaj.181504",
+      "annee": 2019,
+      "rang": 2,
+      "type": "Ligne directrice canadienne de pratique clinique",
+      "liens": {
+        "article": "https://www.cmaj.ca/content/191/36/E989",
+        "texte_integral": "https://www.uwo.ca/fhs/csd/smdl/docs/canadian-guideline-for-parkinson-disease-full.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Deuxième édition (2019), toujours la référence canadienne ; aucune mise à jour publiée trouvée en décembre 2026. Le texte intégral (annexe du JAMC) a été lu dans la copie de l'Université Western, le site du JAMC refusant le téléchargement.",
+      "portee": "Personnes atteintes de la maladie de Parkinson, du diagnostic aux soins palliatifs ; destinée à tous les professionnels de la santé.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF du texte intégral (annexe de l'article du JAMC)",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-PARK-soupcon",
+          "lieu": "Diagnostic, C7 et C8",
+          "citation": [
+            "Parkinson disease is characterized by a constellation of clinical manifestations, which include slowness of movement (bradykinesia), rest tremor, rigidity and postural instability.",
+            "C7 Parkinson disease should be suspected in people presenting with tremor, stiffness, slowness, balance problems or gait disorders",
+            "C8 Parkinson disease can be diagnosed using the MDS Clinical Diagnostic Criteria"
+          ],
+          "objectifs": [
+            "KE-075-01",
+            "KE-075-03",
+            "KE-075-04"
+          ]
+        },
+        {
+          "id": "SRC-PARK-secondaire",
+          "lieu": "Diagnostic, parkinsonisme secondaire",
+          "citation": [
+            "typical Parkinson disease must be differentiated from secondary parkinsonism or tremor — for example, that resulting from neuroleptic drug exposure or structural changes in the brain (such as from normal pressure hydrocephalus, multiple small vessel"
+          ],
+          "objectifs": [
+            "KE-075-01"
+          ]
+        },
+        {
+          "id": "SRC-PARK-figure2",
+          "lieu": "Figure 2, diagnostic et pronostic",
+          "citation": [
+            "Suspect parkinsonism (i.e., have bradykinesia)",
+            "Find slowness with rest tremor or stiffness.",
+            "Presence of red flags may suggest atypical disease or secondary parkinsonism",
+            "Poor treatment response, early falls, rapid progression, marked autonomic or cognitive loss",
+            "Secondary illness from prescription exposure or structural changes (e.g., NPH, tumour, multiple strokes)"
+          ],
+          "objectifs": [
+            "KE-075-01",
+            "KE-075-04"
+          ]
+        },
+        {
+          "id": "SRC-PARK-orientation",
+          "lieu": "Diagnostic, C9, C12, C13 et C18",
+          "citation": [
+            "C9 Clinicians should be aware of the poor specificity of a clinical diagnosis of Parkinson disease in the early stages of the disease",
+            "C12 Patients with suspected Parkinson disease, with substantial disability or exclusion criteria or red flags as per the MDS diagnostic criteria, should be seen by a clinician with sufficient expertise in movement disorders to make the diagnosis",
+            "Patients with suspected Parkinson disease should be considered for a trial of chronic levodopa treatment",
+            "C18 Computed tomography or magnetic resonance imaging (MRI) brain scanning should not be routinely applied in the diagnosis of idiopathic Parkinson disease"
+          ],
+          "objectifs": [
+            "KE-075-01"
+          ]
+        },
+        {
+          "id": "SRC-PARK-suivi",
+          "lieu": "Diagnostic, C10",
+          "citation": [
+            "Patients should be offered long-term, regular follow-up to review the diagnosis of Parkinson disease. This should include a review of the ongoing benefits in those started on dopamine replacement therapy"
+          ],
+          "objectifs": [
+            "KE-075-06"
+          ]
+        },
+        {
+          "id": "SRC-PARK-communication",
+          "lieu": "Communication, C3 à C5",
+          "citation": [
+            "Because people with Parkinson disease may develop impaired cognitive ability, a communication deficit or depression, they should be provided with both verbal and written communication throughout the course of the disease",
+            "Families and caregivers should be given information about the condition, their entitlements to care assessment and the support services available",
+            "People with Parkinson disease should have a comprehensive care plan agreed upon between the individual, their family and caregivers and all health care providers"
+          ],
+          "objectifs": [
+            "KE-075-02"
+          ]
+        },
+        {
+          "id": "SRC-PARK-arret",
+          "lieu": "Traitement, C24",
+          "citation": [
+            "Antiparkinsonian medication should not be withdrawn abruptly or allowed to fail suddenly owing to poor absorption (e.g., gastroenteritis, abdominal surgery), to avoid the potential for acute akinesia or neuroleptic malignant syndrome"
+          ],
+          "objectifs": [
+            "KE-075-05"
+          ]
+        },
+        {
+          "id": "SRC-PARK-levodopa",
+          "lieu": "Traitement des symptômes moteurs, C31 et C32",
+          "citation": [
+            "Levodopa remains the most effective medication for the treatment of motor symptoms.",
+            "C31 Levodopa may be used as a symptomatic treatment for people with early Parkinson disease",
+            "C32 The dose of levodopa should be kept as low as possible to maintain good function in order to reduce the development of motor complications"
+          ],
+          "objectifs": [
+            "KE-075-05"
+          ]
+        },
+        {
+          "id": "SRC-PARK-agonistes",
+          "lieu": "Traitement des symptômes moteurs, agonistes dopaminergiques",
+          "citation": [
+            "effects during upward titration may include nausea, lightheadedness, sleepiness and, in some cases, hallucinations.",
+            "Dopamine agonists are also associated with a higher prevalence of adverse effects (hallucinations, leg edema, excessive daytime somnolence, impulse control disorders) and are more expensive than levodopa.",
+            "In patients older than 70 years, dopamine agonists should be used with caution, if not avoided."
+          ],
+          "objectifs": [
+            "KE-075-05",
+            "KE-075-06"
+          ]
+        },
+        {
+          "id": "SRC-PARK-impulsions",
+          "lieu": "Traitement, C28 et C29",
+          "citation": [
+            "When starting dopamine agonist therapy, people and their family members and caregivers (as appropriate) should be given verbal and written information about the following",
+            "It should be recognized that impulse control disorders can develop in a person with Parkinson disease who is on any dopaminergic therapy at any stage in the disease course"
+          ],
+          "objectifs": [
+            "KE-075-05",
+            "KE-075-06"
+          ]
+        },
+        {
+          "id": "SRC-PARK-tremblement-postural",
+          "lieu": "Traitement, C41",
+          "citation": [
+            "Although the classic tremor seen in Parkinson disease is a resting tremor, some patients have an associated postural tremor."
+          ],
+          "objectifs": [
+            "KE-075-04"
+          ]
+        },
+        {
+          "id": "SRC-PARK-readaptation",
+          "lieu": "Réadaptation, C56 à C60",
+          "citation": [
+            "Physiotherapy specific to Parkinson disease should be offered to people who are experiencing balance or motor function problems",
+            "Occupational therapy specific to Parkinson should be offered to people who are having difficulties with activities of daily living",
+            "Speech and language therapy should be offered to people with Parkinson disease who are experiencing problems with communication, swallowing or saliva."
+          ],
+          "objectifs": [
+            "KE-075-02",
+            "KE-075-03"
+          ]
+        },
+        {
+          "id": "SRC-PARK-hypotension",
+          "lieu": "Symptômes non moteurs, C69",
+          "citation": [
+            "For orthostatic hypotension general measures would include the following",
+            "such as large meals, alcohol, exposure to a warm environment and drugs known to cause orthostatic hypotension, such as diuretics or antihypertensive drugs. Levodopa and dopamine agonists may also worsen orthostatic hypotension."
+          ],
+          "objectifs": [
+            "KE-075-05",
+            "KE-075-06",
+            "KE-037-03",
+            "KE-037-07",
+            "KE-078-09"
+          ]
+        },
+        {
+          "id": "SRC-PARK-constipation",
+          "lieu": "Symptômes non moteurs, C71",
+          "citation": [
+            "For gastrointestinal motility problems in Parkinson disease, general measures for treating constipation should be applied"
+          ],
+          "objectifs": [
+            "KE-075-06"
+          ]
+        },
+        {
+          "id": "SRC-PARK-demence",
+          "lieu": "Démence, C73 et C74",
+          "citation": [
+            "The diagnoses of dementia associated with Parkinson disease and of mild cognitive impairment in Parkinson disease can be made using the MDS Clinical Diagnostic Criteria.",
+            "For Parkinson disease dementia, cholinesterase inhibitors could be added"
+          ],
+          "objectifs": [
+            "KE-075-06"
+          ]
+        },
+        {
+          "id": "SRC-PARK-somnolence",
+          "lieu": "Sommeil, C81",
+          "citation": [
+            "People with Parkinson disease who have daytime sleepiness or sudden onset of sleep should be advised not to drive, and to consider any occupational hazards. Their medicines should be adjusted to reduce its occurrence"
+          ],
+          "objectifs": [
+            "KE-075-05",
+            "KE-075-06"
+          ]
+        },
+        {
+          "id": "SRC-PARK-depression",
+          "lieu": "Dépression, C83 et C84",
+          "citation": [
+            "Clinicians should have a low threshold for diagnosing depression in Parkinson disease",
+            "Clinicians should be aware that there are difficulties in diagnosing mild depression in people with Parkinson disease because the clinical features of depression overlap with the motor features of PD"
+          ],
+          "objectifs": [
+            "KE-075-06"
+          ]
+        },
+        {
+          "id": "SRC-PARK-psychose",
+          "lieu": "Psychose, C87, C89 et C91",
+          "citation": [
+            "All people with Parkinson disease and psychosis should receive a general medical evaluation and treatment for any precipitating condition",
+            "Hallucinations and delusions should not be treated if they are well tolerated by the person with Parkinson disease and their family members and caregivers (as appropriate).",
+            "With the exception of quetiapine and clozapine as described in C90, all other antipsychotics should be avoided in Parkinson disease psychosis",
+            "Olanzapine (grade: A), risperidone (grade: C) and aripiprazole (grade: GPP) can worsen parkinsonism (harmful)"
+          ],
+          "objectifs": [
+            "KE-075-01",
+            "KE-075-05",
+            "KE-075-06"
+          ]
+        },
+        {
+          "id": "SRC-PARK-palliatif",
+          "lieu": "Soins palliatifs, C97",
+          "citation": [
+            "Palliative care requirements of people with Parkinson disease should be considered throughout all phases of the disease; this includes an option of medical assistance in dying"
+          ],
+          "objectifs": [
+            "KE-075-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-SCP-ETAT-DE-MAL-2021",
+      "titre": "Emergency management of the paediatric patient with convulsive status epilepticus",
+      "organisme": "Société canadienne de pédiatrie (comité des soins aigus)",
+      "auteurs": "McKenzie KC, Hahn CD, Friedman JN ; mise à jour par Chauvin-Kimoff L",
+      "reference": "Document de principes publié le 1er février 2021, mis à jour le 15 octobre 2026, reconduit le 24 octobre 2026",
+      "annee": 2026,
+      "rang": 2,
+      "type": "Ligne directrice d'une société médicale canadienne",
+      "liens": {
+        "en": "https://cps.ca/en/documents/position/emergency-management-of-the-paediatric-patient-with-convulsive-status-epilepticus"
+      },
+      "statut": "actuel",
+      "statut_note": "Mis à jour le 15 octobre 2026. Aucune ligne directrice canadienne nationale lisible ne porte sur la crise convulsive de l'adulte : les principes (voies respiratoires, glycémie, benzodiazépine d'abord) servent ici aux cas d'enfants.",
+      "portee": "Enfants et adolescents en état de mal épileptique convulsif, du préhospitalier à l'urgence.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Page complète de la SCP (version anglaise)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-SCP-CSE-definition",
+          "lieu": "Introduction",
+          "citation": [
+            "the terms ‘early’ or ‘impending’ status epilepticus have been defined as continuous or intermittent seizures lasting longer than 5 minutes without full recovery of consciousness between seizures"
+          ],
+          "objectifs": [
+            "KE-015-01b"
+          ]
+        },
+        {
+          "id": "SRC-SCP-CSE-voies",
+          "lieu": "1. Voies respiratoires, respiration, circulation",
+          "citation": [
+            "Inadequate airway maintenance is the most critical immediate risk to the child or youth with CSE.",
+            "Managing the airway includes positioning the child on their side and suctioning easily accessible secretions.",
+            "The mouth should not be pried open."
+          ],
+          "objectifs": [
+            "KE-015-01a",
+            "KE-078-01"
+          ]
+        },
+        {
+          "id": "SRC-SCP-CSE-glycemie",
+          "lieu": "1. et 3. Glycémie au chevet",
+          "citation": [
+            "A bedside blood glucose level should be obtained.",
+            "If the blood glucose (BG) level is ≤3.3 mmol/L, the recommended management is a bolus of 0.5 g/kg of dextrose"
+          ],
+          "objectifs": [
+            "KE-015-01c",
+            "KE-078-06"
+          ]
+        },
+        {
+          "id": "SRC-SCP-CSE-benzo",
+          "lieu": "2. Traitement de première intention",
+          "citation": [
+            "Benzodiazepines are the first-line drugs of choice",
+            "if no IV access is available, benzodiazepines should be given by an alternate route while IV access is being obtained",
+            "For pre-hospital treatment, midazolam is the preferred first-line medication for treatment of seizures in children without IV access"
+          ],
+          "objectifs": [
+            "KE-015-01b"
+          ]
+        },
+        {
+          "id": "SRC-SCP-CSE-2e-dose",
+          "lieu": "2. Doses répétées et deuxième intention",
+          "citation": [
+            "If the seizure has not stopped within 5 minutes after a single dose of benzodiazepine, a second dose should be administered.",
+            "If the seizure persists after 2 doses of benzodiazepine, including doses given before arrival at the hospital, initiating second-line medications is recommended.",
+            "Current evidence suggests that fosphenytoin and phenytoin, levetiracetam, and valproate are equally effective for managing seizures that are refractory to benzodiazepines"
+          ],
+          "objectifs": [
+            "KE-015-01b"
+          ]
+        },
+        {
+          "id": "SRC-SCP-CSE-causes",
+          "lieu": "4. Causes à traiter",
+          "citation": [
+            "Diagnose and initiate therapy for life-threatening causes of CSE (e.g., hypoglycemia, meningitis, and cerebral space-occupying lesions).",
+            "Investigations should be individualized based on clinical scenario",
+            "The same may apply to children with a known seizure disorder who are already on anticonvulsant therapy.",
+            "Intoxication should always be considered."
+          ],
+          "objectifs": [
+            "KE-015-01c",
+            "KE-015-03",
+            "KE-078-06"
+          ]
+        },
+        {
+          "id": "SRC-SCP-CSE-observance",
+          "lieu": "Tableau 1, causes de l'état de mal",
+          "citation": [
+            "Metabolic derangement (hypoglycemia, hyperglycemia, hyponatremia, hypocalcemia)",
+            "Antiepileptic drug non-compliance or withdrawal"
+          ],
+          "objectifs": [
+            "KE-015-01c",
+            "KE-015-05a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-ONTARIO-EPILEPSIE-2015",
+      "titre": "Provincial Guidelines for the Management of Epilepsy in Adults and Children",
+      "organisme": "Critical Care Services Ontario (ministère de la Santé de l'Ontario)",
+      "reference": "Lignes directrices provinciales, janvier 2015",
+      "annee": 2015,
+      "rang": 4,
+      "source_regionale": true,
+      "type": "Ligne directrice provinciale",
+      "liens": {
+        "en": "https://epilepsyontario.org/wp-content/uploads/2015/02/Provincial-Guidelines-for-the-Management-of-Epilepsy-in-Adults-and-Children_Janurary-2015.pdf"
+      },
+      "statut": "remplacé",
+      "statut_note": "Version de 2015, remplacée par la version 2.0 de 2020, dont le PDF n'a pas de texte lisible (police encodée). Aucune ligne directrice canadienne nationale lisible sur le diagnostic et le suivi de l'épilepsie : seules les recommandations stables (anamnèse avec témoin, examen neurologique, contraception, suivi des inducteurs enzymatiques) sont utilisées.",
+      "portee": "Adultes et enfants avec une première crise ou une épilepsie, en première ligne et en milieu spécialisé. Source provinciale de rang 4, version remplacée.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF complet",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-ONT-EPI-diagnostic",
+          "lieu": "Diagnostic clinique des crises épileptiques",
+          "citation": [
+            "The diagnosis of epilepsy should not be based on the presence or absence of single features.",
+            "The clinical decision as to whether an epileptic seizure has occurred should be based on the combination of the description of the event, associated symptoms and ancillary information.",
+            "A detailed history should be taken from the child, young person or adult and an eyewitness to the clinical event, where possible, to determine whether or not an epileptic seizure is likely to have occurred"
+          ],
+          "objectifs": [
+            "KE-015-02",
+            "KE-015-03",
+            "KE-078-02"
+          ]
+        },
+        {
+          "id": "SRC-ONT-EPI-imitateurs",
+          "lieu": "Diagnostic clinique des crises épileptiques",
+          "citation": [
+            "Episodic disorders including but not limited to: syncope, migraine, drug reaction or intoxication, and mental disorders such as psychogenic seizures may be confounders at first contact",
+            "When psychogenic seizure is suspected, suitable referral should be made to psychological or psychiatric services for further investigation and treatment."
+          ],
+          "objectifs": [
+            "KE-015-02",
+            "KE-078-08"
+          ]
+        },
+        {
+          "id": "SRC-ONT-EPI-examen",
+          "lieu": "Examen",
+          "citation": [
+            "A clinical examination that includes a neurologic examination is essential, since an abnormal examination after a first seizure also predicts recurrence"
+          ],
+          "objectifs": [
+            "KE-015-04"
+          ]
+        },
+        {
+          "id": "SRC-ONT-EPI-TDM",
+          "lieu": "Tomodensitométrie",
+          "citation": [
+            "Given the potential for intracranial bleeds, strokes, and brain tumors to present with seizures in adults, an emergent CT scan may be considered in adults with first seizure.",
+            "The clinical and historical features of an abnormal neurologic examination or a focal seizure onset are probably predictive of an abnormal CT study for patients presenting with seizures in the emergency department."
+          ],
+          "objectifs": [
+            "KE-015-03",
+            "KE-015-04",
+            "KE-015-05b"
+          ]
+        },
+        {
+          "id": "SRC-ONT-EPI-dosage",
+          "lieu": "Dosage des antiépileptiques",
+          "citation": [
+            "When seizures persist despite an apparently adequate dosage.",
+            "When an alteration in pharmacokinetics (and, consequently, dose requirements) is suspected, due to age-related factors, pregnancy, associated disease, or drug-drug interactions."
+          ],
+          "objectifs": [
+            "KE-015-03",
+            "KE-015-05a",
+            "KE-015-06c"
+          ]
+        },
+        {
+          "id": "SRC-ONT-EPI-surveillance",
+          "lieu": "Analyses sanguines",
+          "citation": [
+            "Full blood count, electrolytes, liver enzymes, Vitamin D levels, and other tests of bone metabolism (for example, serum calcium and alkaline phosphatase) every 2–5 years for adults taking enzyme-inducing drugs (e.g. Phenytoin, Phenobarbital, Carbamazepine)."
+          ],
+          "objectifs": [
+            "KE-015-06b"
+          ]
+        },
+        {
+          "id": "SRC-ONT-EPI-contraception",
+          "lieu": "Contraception",
+          "citation": [
+            "There is evidence of increase failure rate in WWE taking enzyme inducing AEDs (such as Phenytoin, Carbamazepine, Phenobarbital)",
+            "Intrauterine devices do not appear to interact with AEDs."
+          ],
+          "objectifs": [
+            "KE-015-06c"
+          ]
+        },
+        {
+          "id": "SRC-ONT-EPI-valproate",
+          "lieu": "Grossesse",
+          "citation": [
+            "Exposure to valproate or valproic acid is associated with midline birth defects including spina bifida (6-10%), autism-spectrum disorder, as well as lower verbal IQ in children of mothers exposed during pregnancy."
+          ],
+          "objectifs": [
+            "KE-015-06c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CCATM-NORMES-2021",
+      "titre": "National Safety Code Standard 6: Determining Driver Fitness in Canada",
+      "organisme": "Conseil canadien des administrateurs en transport motorisé (CCATM)",
+      "reference": "Norme 6 du Code canadien de sécurité, février 2021 (chapitres 17, 19 et 21)",
+      "annee": 2021,
+      "rang": 3,
+      "type": "Norme nationale d'aptitude à conduire (organisme canadien des administrations provinciales)",
+      "liens": {
+        "en": "https://www.gov.nl.ca/motorregistration/files/determining-fitness-to-drive-in-canada.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Copie intégrale publiée par Terre-Neuve-et-Labrador, lue le 19 décembre 2026. Chaque province applique ses propres règles : au Québec, ce sont celles de la SAAQ (nuance indiquée dans les questions).",
+      "portee": "Aptitude à conduire après une crise convulsive, une syncope ou un trouble vestibulaire ; définitions de ces troubles.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF complet",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CCATM-crise-unique",
+          "lieu": "17.6.4, crise unique non provoquée (conducteurs non commerciaux)",
+          "citation": [
+            "Complete neurological assessment has been conducted to determine the cause of the seizure, and epilepsy is not diagnosed, and",
+            "CNS imaging and EEG results do not suggest an increased likelihood of seizure reoccurrence."
+          ],
+          "objectifs": [
+            "KE-015-06a",
+            "KE-078-07"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-epilepsie",
+          "lieu": "17.6.6, épilepsie (conducteurs non commerciaux)",
+          "citation": [
+            "It has been 6 months since the seizure occurred with or without medication",
+            "Waiting period may be reduced to no less than 3 months on neurologist's recommendation if rationale is provided",
+            "Routinely follows treatment regime and physician's advice regarding prevention of seizures",
+            "Driver must cease driving and report to the authority and physician if has a seizure"
+          ],
+          "objectifs": [
+            "KE-015-06a",
+            "KE-078-07",
+            "KE-078-11"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-syncope-def",
+          "lieu": "19.1, à propos de la syncope",
+          "citation": [
+            "Syncope refers to a partial or complete loss of consciousness, usually resulting from a temporary reduction in blood flow to the brain.",
+            "The onset of syncope is relatively rapid and recovery is generally prompt, spontaneous and complete."
+          ],
+          "objectifs": [
+            "KE-037-02",
+            "KE-078-02"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-syncope-posturale",
+          "lieu": "19.1, syncope posturale",
+          "citation": [
+            "Postural syncope is syncope that results from a sudden drop in blood pressure immediately after standing or sitting up. It can be a side-effect of some medications or may be caused by dehydration or medical conditions such as Parkinson's disease."
+          ],
+          "objectifs": [
+            "KE-037-03",
+            "KE-037-07",
+            "KE-078-09"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-syncope-cardiaque",
+          "lieu": "19.1, syncope cardiaque",
+          "citation": [
+            "Cardiac arrhythmias are the most common cause of cardiac syncope."
+          ],
+          "objectifs": [
+            "KE-037-01",
+            "KE-078-08"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-vasovagale",
+          "lieu": "19.6.1, syncope vasovagale typique",
+          "citation": [
+            "Typical vasovagal syncope is a vasovagal syncope that occurs when standing and is preceded by warning signs that are sufficient to allow a driver to pull off the road before losing consciousness."
+          ],
+          "objectifs": [
+            "KE-078-07",
+            "KE-078-02"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-syncope-delais",
+          "lieu": "19.6.2 et 19.6.7, syncope inexpliquée",
+          "citation": [
+            "it has been at least 1 week since the last episode of syncope, and",
+            "Report to the authority and your physician if you have another episode of syncope",
+            "This guideline applies to non-commercial drivers who have had two or more episodes of atypical vasovagal syncope, or unexplained syncope within a 12 month period.",
+            "it has been at least three months since the last episode of syncope"
+          ],
+          "objectifs": [
+            "KE-078-07",
+            "KE-078-11"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-vertige",
+          "lieu": "21.1, troubles vestibulaires",
+          "citation": [
+            "A hallmark of vestibular disorders is vertigo, a term that refers to the sensation of spinning or whirling resulting from a disturbance in balance (equilibrium)."
+          ],
+          "objectifs": [
+            "KE-037-02"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-vestib-durees",
+          "lieu": "21.1, durée des troubles vestibulaires périphériques",
+          "citation": [
+            "benign paroxysmal positioning vertigo (BPPV) 20-30 seconds",
+            "vestibular neuronitis (labyrinthitis) Tends to be single attack lasting days to weeks",
+            "Meniere's Disease 20 minutes – 24 hours"
+          ],
+          "objectifs": [
+            "KE-037-02"
+          ]
+        },
+        {
+          "id": "SRC-CCATM-central",
+          "lieu": "21.1, troubles vestibulaires centraux",
+          "citation": [
+            "Central vestibular disorders generally arise from underlying persistent medical conditions. Because of this, they are more likely to produce prolonged continuous nonspecific dizziness.",
+            "cerebrovascular disease cervical vertigo epilepsy multiple sclerosis normal pressure hydrocephalus"
+          ],
+          "objectifs": [
+            "KE-037-01",
+            "KE-037-06",
+            "KE-037-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-TEGRETOL-MP-2026",
+      "titre": "Tegretol (carbamazepine) Product Monograph",
+      "organisme": "Novartis Pharma Canada ; monographie autorisée par Santé Canada",
+      "reference": "Monographie de produit, date d'autorisation le 31 juillet 2026",
+      "annee": 2026,
+      "rang": 3,
+      "type": "Monographie de produit autorisée par Santé Canada",
+      "liens": {
+        "en": "https://pdf.hres.ca/dpd_pm/00085662.PDF"
+      },
+      "statut": "actuel",
+      "statut_note": "Monographie en vigueur dans la Base de données sur les produits pharmaceutiques de Santé Canada le 19 décembre 2026.",
+      "portee": "Effets indésirables, surveillance et interactions de la carbamazépine, prototype des antiépileptiques inducteurs enzymatiques.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF complet",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-TEG-hemato",
+          "lieu": "7, Mises en garde, hématologie",
+          "citation": [
+            "Agranulocytosis and aplastic anemia, with a fatal outcome, have occurred very rarely.",
+            "TEGRETOL should be discontinued if any evidence of significant bone marrow depression appears."
+          ],
+          "objectifs": [
+            "KE-015-06b"
+          ]
+        },
+        {
+          "id": "SRC-TEG-os",
+          "lieu": "7, Mises en garde, troubles osseux",
+          "citation": [
+            "Long-term use of antiepileptics such as carbamazepine, phenobarbital, phenytoin, primidone, oxcarbazepine, lamotrigine and sodium valproate is associated with a risk of decreased bone mineral density that may lead to weakened or brittle bones."
+          ],
+          "objectifs": [
+            "KE-015-06b"
+          ]
+        },
+        {
+          "id": "SRC-TEG-contraception",
+          "lieu": "9, Interactions, contraceptifs hormonaux",
+          "citation": [
+            "TEGRETOL, like other anticonvulsants, may adversely affect the reliability of hormonal contraceptives; breakthrough bleeding may occur.",
+            "Accordingly, patients should be advised to use some alternative, non-hormonal method of contraception while taking TEGRETOL."
+          ],
+          "objectifs": [
+            "KE-015-06c"
+          ]
+        },
+        {
+          "id": "SRC-TEG-macrolides",
+          "lieu": "9, Interactions, agents qui augmentent les taux",
+          "citation": [
+            "Since an increase in carbamazepine and/or carbamazepine-10,11-epoxide plasma levels may result in adverse reactions (e.g., dizziness, drowsiness, ataxia, diplopia), the dosage of TEGRETOL should be adjusted accordingly and the blood levels monitored when used concomitantly with the substances described below",
+            "Antibiotics: macrolide antibiotics (e.g. erythromycin, troleandomycin, josamycin, clarithromycin, telithromycin), ciprofloxacine."
+          ],
+          "objectifs": [
+            "KE-015-06c",
+            "KE-037-07"
+          ]
+        },
+        {
+          "id": "SRC-TEG-conduite",
+          "lieu": "7, Mises en garde, conduite",
+          "citation": [
+            "Patients should be advised not to drive or use complex machines, or engage in other hazardous activities, until they have gained sufficient experience on carbamazepine to gauge whether it affects their mental and/or motor performance adversely."
+          ],
+          "objectifs": [
+            "KE-015-06a"
+          ]
+        },
+        {
+          "id": "SRC-TEG-suicide",
+          "lieu": "7, Mises en garde, idées suicidaires",
+          "citation": [
+            "All patients treated with antiepileptic drugs, irrespective of indication, should be monitored for signs of suicidal ideation and behaviour and appropriate treatment should be considered."
+          ],
+          "objectifs": [
+            "KE-015-06a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CHOISIR-URGENCE-2024",
+      "titre": "Emergency Medicine: Recommendations",
+      "organisme": "Choisir avec soin (Choosing Wisely Canada) et Association canadienne des médecins d'urgence",
+      "reference": "Recommandations de la Association canadienne des médecins d'urgence, dernière mise à jour en September 2024",
+      "annee": 2024,
+      "rang": 2,
+      "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/emergency-medicine/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page indiquant « Last updated: September 2024 » (en anglais), consultée le 19 décembre 2026.",
+      "portee": "Examens à éviter à l'urgence : tomodensitométrie de la tête après un traumatisme crânien mineur ou une syncope simple.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Page des recommandations sur le site de Choisir avec soin",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CW-URG-TCC",
+          "lieu": "Recommandation 1",
+          "citation": [
+            "Don't order CT head scans in adults and children who have suffered minor head injuries (unless positive for a validated head injury clinical decision rule).",
+            "Minor head injury is characterized by: Glasgow Coma Scale (GCS) 13– 15, an event that is associated with either witnessed loss of consciousness, definite amnesia, or witnessed disorientation."
+          ],
+          "objectifs": [
+            "KE-078-04",
+            "KE-078-10"
+          ]
+        },
+        {
+          "id": "SRC-CW-URG-syncope",
+          "lieu": "Recommandation 6",
+          "citation": [
+            "Don't order CT head scans in adult patients with simple syncope in the absence of high-risk predictors.",
+            "Syncope is a transient loss of consciousness followed by a spontaneous return to baseline neurologic function that does not require resuscitation.",
+            "The evaluation of syncope should include a thorough history and physical exam to identify high-risk clinical predictors for CT head abnormalities.",
+            "These high-risk predictors include, but are not limited to: trauma above the clavicles, headache, persistent neurologic deficit, age over 65, patients taking anticoagulants, or known malignancies."
+          ],
+          "objectifs": [
+            "KE-078-02",
+            "KE-078-04",
+            "KE-078-05",
+            "KE-078-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CHOISIR-MED-HOSP-2024",
+      "titre": "Hospital Medicine: Recommendations",
+      "organisme": "Choisir avec soin (Choosing Wisely Canada) et Société canadienne de médecine hospitalière",
+      "reference": "Recommandations de la Société canadienne de médecine hospitalière, dernière mise à jour en September 2024",
+      "annee": 2024,
+      "rang": 2,
+      "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/hospital-medicine/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page indiquant « Last updated: September 2024 » (en anglais), consultée le 19 décembre 2026.",
+      "portee": "Investigation de la syncope simple chez le patient hospitalisé.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Page des recommandations sur le site de Choisir avec soin",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CW-HOSP-syncope",
+          "lieu": "Recommandation 4",
+          "citation": [
+            "Don't routinely obtain neuro-imaging studies (CT, MRI scans, or carotid Doppler ultrasonography) in the evaluation of simple syncope in patients with a normal neurological examination.",
+            "Syncope is common and has been defined as transient loss of consciousness, associated with inability to maintain postural tone and with immediate, spontaneous and complete recovery."
+          ],
+          "objectifs": [
+            "KE-078-08",
+            "KE-078-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-COMMOTION-2024",
+      "titre": "Concussion / Mild Traumatic Brain Injury (mTBI)",
+      "organisme": "Guidelines & Protocols Advisory Committee, Colombie-Britannique",
+      "reference": "BC Guidelines, en vigueur le 19 septembre 2024, révisé le 21 mai 2025",
+      "annee": 2025,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "source_regionale": true,
+      "liens": {
+        "en": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/concussion-mild-traumatic-brain-injury-mtbi",
+        "pdf": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/concussion-mbti-full-guideline.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Guide provincial retenu pour la prise en charge en première ligne (signaux d'alarme, repos relatif, retour graduel) ; la ligne directrice nationale lisible (Parachute, 2024) porte sur la commotion liée au sport.",
+      "portee": "Évaluation et prise en charge de la commotion cérébrale (traumatisme craniocérébral léger) en première ligne, à tout âge. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF complet",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-BC-COMM-alarme",
+          "lieu": "Points clés, évaluation",
+          "citation": [
+            "Triage patients with red flags for emergency department evaluation.",
+            "Routine neuroimaging is not recommended unless specific red flags are present."
+          ],
+          "objectifs": [
+            "KE-078-04",
+            "KE-078-10"
+          ]
+        },
+        {
+          "id": "SRC-BC-COMM-drapeaux",
+          "lieu": "Tableau 1, signaux d'alarme d'un traumatisme crânien",
+          "citation": [
+            "Chronic/recent use of anticoagulant or antiplatelet medications",
+            "Severe/worsening headache (especially for adults with risk factors like anticoagulant use)",
+            "Repetitive vomiting (>3 episodes in children, >2 episodes in adults)"
+          ],
+          "objectifs": [
+            "KE-078-04",
+            "KE-078-05"
+          ]
+        },
+        {
+          "id": "SRC-BC-COMM-repos",
+          "lieu": "Points clés, prise en charge",
+          "citation": [
+            "Counsel all patients to observe relative rest for 24-48 hours.",
+            "Advise patients that they can gradually return to activities even in the presence of mild symptoms.",
+            "Advise patients to avoid activities that risk reoccurrence of head trauma until medical readiness has been determined."
+          ],
+          "objectifs": [
+            "KE-078-10",
+            "KE-078-07"
+          ]
+        },
+        {
+          "id": "SRC-BC-COMM-24h",
+          "lieu": "Prise en charge, premières 24 à 48 heures",
+          "citation": [
+            "Observe relative physical/cognitive rest, including minimizing screen time and not driving."
+          ],
+          "objectifs": [
+            "KE-078-07",
+            "KE-078-10"
+          ]
+        },
+        {
+          "id": "SRC-BC-COMM-analgesie",
+          "lieu": "Prise en charge des symptômes, céphalée",
+          "citation": [
+            "Recommend acetaminophen over NSAIDs within 24-48 hours of injury",
+            "Avoid opioids (may mask concussion symptoms and associated with adverse events, e.g., drowsiness and risk of dependence)."
+          ],
+          "objectifs": [
+            "KE-078-10"
+          ]
+        },
+        {
+          "id": "SRC-BC-COMM-travail",
+          "lieu": "Retour aux activités, travail",
+          "citation": [
+            "Modifications to the work environment and/or demands are often necessary to support an effective return to work."
+          ],
+          "objectifs": [
+            "KE-078-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-PARACHUTE-COMMOTION-2024",
+      "titre": "Canadian Guideline on Concussion in Sport, 2nd edition",
+      "organisme": "Parachute (financement de l'Agence de la santé publique du Canada)",
+      "reference": "Ligne directrice canadienne, 2e édition, mars 2024",
+      "annee": 2024,
+      "rang": 2,
+      "type": "Ligne directrice nationale d'un organisme canadien",
+      "liens": {
+        "en": "https://parachute.ca/wp-content/uploads/2019/06/Concussion-Guideline-2024.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "2e édition (mars 2024), lue le 19 décembre 2026.",
+      "portee": "Enfants, adolescents et adultes ayant subi une commotion cérébrale liée au sport ; retour à l'école et au sport.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "PDF complet",
+        "methode": "Citations comparées automatiquement au texte du PDF"
+      },
+      "extraits": [
+        {
+          "id": "SRC-PAR-retrait",
+          "lieu": "2, reconnaissance du traumatisme crânien",
+          "citation": [
+            "the player should be immediately removed from the field of play"
+          ],
+          "objectifs": [
+            "KE-078-10"
+          ]
+        },
+        {
+          "id": "SRC-PAR-repos",
+          "lieu": "Stratégie de retour à l'école, étape 1",
+          "citation": [
+            "Activities of daily living and relative rest (first 24 to 48 hours)",
+            "After a maximum of 24 to 48 hours after injury, progress to step 2."
+          ],
+          "objectifs": [
+            "KE-078-10",
+            "KE-078-07"
+          ]
+        },
+        {
+          "id": "SRC-PAR-autorisation",
+          "lieu": "7, retour au sport",
+          "citation": [
+            "provide their coach with a Medical Clearance Letter indicating they have been medically cleared to return to activities with risk of falling or contact"
+          ],
+          "objectifs": [
+            "KE-078-07",
+            "KE-078-10"
+          ]
+        },
+        {
+          "id": "SRC-PAR-pronostic",
+          "lieu": "6, soins interdisciplinaires",
+          "citation": [
+            "Most athletes who sustain a concussion while participating in sport will make a complete recovery and be able to return to full school without any concussion-related accommodations and full sport participation without restrictions within four weeks"
+          ],
+          "objectifs": [
+            "KE-078-10"
           ]
         }
       ]
