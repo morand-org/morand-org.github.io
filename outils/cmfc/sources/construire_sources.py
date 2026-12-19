@@ -2437,7 +2437,7 @@ SOURCES += [
   GEC("SRC-GECSSP-AAA-2017", "Abdominal Aortic Aneurysm (2017)", "Anévrisme de l'aorte abdominale (2017)", 2017, "abdominal-aortic-aneurysm",
       "Adultes asymptomatiques ; dépistage échographique de l'anévrisme de l'aorte abdominale.",
       [
-        E("SRC-GECSSP-AAA-recommandations", "Recommandations", ["We recommend one-time screening with ultrasound for abdominal aortic aneurysm for men aged 65 to 80.", "We recommend not screening men older than 80 years of age for abdominal aortic aneurysm."], ["KE-038-02"], L6 + "ctf-abdominal-aortic-aneurysm.txt"),
+        E("SRC-GECSSP-AAA-recommandations", "Recommandations", ["We recommend one-time screening with ultrasound for abdominal aortic aneurysm for men aged 65 to 80.", "We recommend not screening men older than 80 years of age for abdominal aortic aneurysm.", "We recommend not screening women for abdominal aortic aneurysm.", "the importance of the primary care provider and patient discussing patient preferences for screening."], ["KE-038-02"], L6 + "ctf-abdominal-aortic-aneurysm.txt"),
         E("SRC-GECSSP-AAA-fumeurs", "Résumé", "Despite evidence showing increased risk of AAA among smokers, the Canadian Task Force on Preventive Health Care did not make a separate recommendation on screening this population because there is no evidence on outcomes of screening smokers for AAA.", ["KE-038-02"], L6 + "ctf-abdominal-aortic-aneurysm.txt"),
       ]),
   GEC("SRC-GECSSP-PROSTATE-2014", "Prostate Cancer (2014)", "Cancer de la prostate (2014)", 2014, "prostate-cancer",
@@ -2700,6 +2700,9 @@ for ex, objs in [
     ("SRC-BZRA-recommandation", ["KE-073-05"]),
     ("SRC-BZRA-sevrage", ["KE-073-05"]),
     ("SRC-BC-PROS-mefaits", ["KE-083-01"]),
+    ("SRC-GECSSP-FRAG-femmes", ["KE-038-02"]),
+    ("SRC-GECSSP-FRAG-contre", ["KE-038-02"]),
+    ("SRC-QC-SEIN-autoexamen", ["KE-038-02"]),
     ("SRC-INESSS-IU-complique", ["KE-083-07b"]),
     ("SRC-INESSS-IU-culture-compliquee", ["KE-083-07b"]),
 ]:
