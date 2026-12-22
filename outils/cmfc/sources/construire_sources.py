@@ -6076,6 +6076,198 @@ SOURCES += [
      ]),
 ]
 
+# --- Lot 19 : apprentissage, counseling, deuil, famille, mauvaises nouvelles, patient difficile ---
+L19 = "lot19/"
+RES19 = "Document en ligne le 22 décembre 2026. Seul le résumé est lisible sans abonnement au téléchargement."
+VRES19 = {"date": D12, "acces": "Résumé officiel (API de PubMed Central)", "methode": "Citations comparées automatiquement au texte téléchargé"}
+_ld, _di, _co, _bo = L19+"cps-learnd.txt", L19+"cmpa-disc.txt", L19+"cmpa-comm2.txt", L19+"b2.txt"
+_ps, _cb, _gr, _gc = L19+"camh-psy.txt", L19+"camh-cbt.txt", L17+"hl-grief.txt", L19+"hl-compl.txt"
+_go, _gt, _en = L19+"hl-goldgrief.txt", L19+"hl-gteen.txt", L17+"cmpa-end.txt"
+def RC(id, titre, ref, annee, pmc, portee, extraits):
+    return SX(id, titre, "Le Médecin de famille canadien (Collège des médecins de famille du Canada)", ref, annee, 5, "Article de synthèse canadien", "https://pmc.ncbi.nlm.nih.gov/articles/"+pmc+"/", portee, extraits, note=RES19, verif=VRES19)
+SOURCES += [
+  SPD("SRC-SCP-APPRENTISSAGE-2023", "Evaluating and caring for children with a suspected learning disorder in community practice", "", "Point de pratique, Comité de la pédiatrie communautaire", 2023, "learning-disorder", "Enfants d'âge scolaire.", [
+     E("SRC-APP-frequence", "Abstract", ["with 5% to 10% meeting criteria for a specific learning disorder"], ["KE-006-01"], _ld),
+     E("SRC-APP-presentation", "Abstract", ["Learning disorders can present in community practice settings as behaviour challenges, school avoidance, or as symptoms of a mental health problem."], ["KE-006-01", "KE-006-02"], _ld),
+     E("SRC-APP-drapeaux", "Red flags", ["school avoidance, mood disorder symptoms, specific anxiety about attending school, or a significant disparity between effort put into schoolwork and objective academic achievement"], ["KE-006-01", "KE-006-02"], _ld),
+     E("SRC-APP-comorbidites", "Comorbidity", ["attention-deficit hyperactivity disorder (ADHD), oppositional defiant disorder (ODD), anxiety disorder"], ["KE-006-02"], _ld),
+     E("SRC-APP-diagnostic", "SLD assessment and diagnosis", ["SLD is a clinical diagnosis, usually made by a psychologist via a psychoeducational assessment"], ["KE-006-02"], _ld),
+     E("SRC-APP-absences", "Role of the health care provider", ["Ask about school absences (frequency, duration, reasons) to identify any barriers to attendance and evaluate the effects of absence."], ["KE-006-01", "KE-006-02"], _ld),
+     E("SRC-APP-psychosocial", "Role of the health care provider", ["screen for psychosocial factors impeding learning, such as bullying, maltreatment at home, and inadequate sleep or nutrition."], ["KE-006-02"], _ld),
+     E("SRC-APP-audition", "Medical overview", ["Vision and hearing tests are recommended to rule out medical factors contributing to learning issues"], ["KE-006-02"], _ld),
+     E("SRC-APP-famille", "Medical overview", ["Family history may reveal a genetic predisposition for an SLD."], ["KE-006-02"], _ld),
+     E("SRC-APP-langue", "SLD assessment and diagnosis", ["the child who misses a substantial amount of school or who is learning English as a second language must be supported in an optimal learning environment before it can be determined that they are not meeting expectations."], ["KE-006-02"], _ld),
+     E("SRC-APP-attendre", "SLD assessment and diagnosis", ["Providing support as soon as a learning delay is observed rather than waiting for specific test results"], ["KE-006-04", "KE-006-03"], _ld),
+     E("SRC-APP-plaidoyer", "Advocacy", ["Support families by helping them advocate for early school-based interventions, which often require a letter, phone call, or a school-based meeting."], ["KE-006-04"], _ld),
+     E("SRC-APP-estime", "Counselling families", ["Focus on child and family strengths and abilities, to support functioning and promote self-esteem"], ["KE-006-03"], _ld),
+     E("SRC-APP-routines", "Counselling families", ["Reinforce healthy routines at home: sleep hygiene, screen-time limits, nutrition, and family mealtimes as bases for effective learning."], ["KE-006-03"], _ld),
+     E("SRC-APP-ressources", "Best practice points", ["Recommend local or community-based resources to support families and children, such as tutoring, library programs, and shared networking and information forums and opportunities."], ["KE-006-04"], _ld),
+     E("SRC-APP-revision", "Best practice points", ["Review a psychoeducational assessment with families and help interpret results to optimize supports for children with an SLD at home and in school."], ["KE-006-03", "KE-006-04"], _ld),
+     ]),
+  SX("SRC-ACPM-COMMUNICATION-2021", "Patient-centred communication", "Association canadienne de protection médicale (ACPM)", "Bonnes pratiques, mars 2021", 2021, 3, "Guide de bonnes pratiques national", "https://www.cmpa-acpm.ca/en/education-events/good-practices/physician-patient/patient-centred-communication", "Médecins du Canada.", [
+     E("SRC-COM-litteratie", "Health literacy", ["Health literacy is the degree to which individuals have the capacity to obtain, process, and understand basic health information needed to make appropriate health decisions."], ["KE-006-05b", "KE-006-05a"], _co),
+     E("SRC-COM-simple", "Health literacy", ["use plain language", "check patients’ understanding frequently", "invite patients to voice their questions"], ["KE-006-05b", "KE-066-04"], _co),
+     E("SRC-COM-imprime", "Health literacy", ["provide printed information (handouts) and illustrations when possible"], ["KE-006-05b"], _co),
+     E("SRC-COM-interprete", "Language factors", ["In such circumstances, it may be appropriate to use a trusted interpreter to assist with language impediments."], ["KE-066-02", "KE-006-05b"], _co),
+     E("SRC-COM-proche", "Language factors", ["exercise caution when relying on friends or family members for this purpose, whose interpretation may be influenced by their own views of the discussion."], ["KE-066-02"], _co),
+     E("SRC-COM-interrompre", "Time and urgency factors", ["letting patients express themselves uninterrupted for the first few minutes may help build a sense of cooperation and engagement"], ["KE-016-01b", "KE-016-01g", "KE-076-08"], _co),
+     E("SRC-COM-colere", "Anger", ["seek out the reason behind the anger and trying to address it"], ["KE-076-02", "KE-076-08"], _co),
+     E("SRC-COM-peur", "Anger", ["When patients are angry, it may reflect their fear of the diagnosis."], ["KE-076-02", "KE-076-03"], _co),
+     E("SRC-COM-emotions", "Manipulation", ["reflecting on your own emotional triggers arising from the interaction is a good first step to understanding the nature of the problem."], ["KE-076-05", "KE-016-01d"], _co),
+     E("SRC-COM-non", "Manipulation", ["recognizing it may be appropriate to stay firm in saying “no.”"], ["KE-076-06", "KE-076-08"], _co),
+     E("SRC-COM-avis", "Manipulation", ["Obtaining a second opinion may help to reinforce appropriate therapeutic boundaries."], ["KE-076-06"], _co),
+     E("SRC-COM-biais", "Attitude", ["Being mindful of one’s biases, triggers, and fervently held beliefs can be helpful to manage personality clashes."], ["KE-016-01e", "KE-076-05"], _co),
+     E("SRC-COM-dogme", "Attitude", ["Dogmatic stances and paternalism on the part of physicians may come across as arrogance and may inhibit a patient’s ability to provide important information."], ["KE-016-01e", "KE-016-01f"], _co),
+     E("SRC-COM-contexte", "Communication tips", ["Try to understand patients’ behaviour in the context of their overall life situation, mental health, and medical condition."], ["KE-076-02", "KE-076-03", "KE-039-01"], _co),
+     E("SRC-COM-partage", "Attitude", ["Shared decision-making requires a genuine desire to facilitate a patient’s ability to communicate their needs based on their desires and beliefs."], ["KE-016-01f", "KE-016-01a"], _co),
+     ]),
+  SX("SRC-ACPM-LIMITES-2021", "Boundaries: Preserving the therapeutic relationship by respecting professional boundaries", "Association canadienne de protection médicale (ACPM)", "Bonnes pratiques, janvier 2021", 2021, 3, "Guide de bonnes pratiques national", "https://www.cmpa-acpm.ca/en/education-events/good-practices/professionalism-ethics-and-wellness/boundaries", "Médecins du Canada.", [
+     E("SRC-LIM-definition", "What is a boundary?", ["define the limits of the therapeutic relationship."], ["KE-016-01d", "KE-076-06"], _bo),
+     E("SRC-LIM-distance", "What is a boundary?", ["it creates a consistent, predictable structure for how the physician will interact with the patient."], ["KE-076-06", "KE-016-01d"], _bo),
+     E("SRC-LIM-pente", "Boundary transgressions", ["successive boundary crossings may create a slippery slope of transgressions that can unintentionally alter the nature of the physician-patient relationship over time"], ["KE-016-01d"], _bo),
+     E("SRC-LIM-violations", "Boundary transgressions", ["excessive self-disclosure", "giving or accepting inappropriate or elaborate gifts", "entering a business or financial relationship with a patient"], ["KE-016-01d", "KE-076-06"], _bo),
+     E("SRC-LIM-question", "Boundary transgressions", ["Asking the question “Is this in the patient’s best interest?” when crossing a boundary may be a helpful way to remain mindful of this important principle."], ["KE-016-01d"], _bo),
+     E("SRC-LIM-confiance", "Introduction", ["A successful physician-patient relationship is built on trust."], ["KE-016-01g"], _bo),
+     ]),
+  SX("SRC-ACPM-CAS-LIMITES-2022", "Boundary crossings in patient care", "Association canadienne de protection médicale (ACPM)", "Ressource d'enseignement, novembre 2022", 2022, 3, "Cas d'enseignement national", "https://www.cmpa-acpm.ca/en/education-events/teaching-resources/professionalism-ethics-and-wellness/boundary-crossings-in-patient-care", "Médecins du Canada.", [
+     E("SRC-LIC-attente", "Case scenario", ["The psychiatrist finds himself looking forward to their next appointments; he is gratified to see her improving under his care."], ["KE-016-01d"], L19+"cmpa-cross.txt"),
+     E("SRC-LIC-confidences", "Case scenario", ["shares his feelings around his own difficult relationship with his spouse"], ["KE-016-01d"], L19+"cmpa-cross.txt"),
+     ]),
+  SX("SRC-ACPM-DIVULGATION-2017", "Disclosing harm from healthcare delivery: Open and honest communication with patients", "Association canadienne de protection médicale (ACPM)", "Guide, version 3, mars 2017", 2017, 3, "Guide de bonnes pratiques national", "https://www.cmpa-acpm.ca/en/advice-publications/handbooks/disclosing-harm-from-healthcare-delivery-open-and-honest-communication-with-patients", "Rencontres difficiles avec un patient et ses proches.", [
+     E("SRC-DVG-lieu", "Address the patient's information needs", ["everyone should sit at eye level in a private area with the patient, free from interruptions."], ["KE-066-01", "KE-066-02"], _di),
+     E("SRC-DVG-absorber", "Address the patient's information needs", ["Physicians must be sensitive to how much information is being provided, and what the patient can absorb."], ["KE-066-02", "KE-006-05b", "KE-006-05a"], _di),
+     E("SRC-DVG-compassion", "Demonstrate compassion and empathy", ["The discussion should begin with an expression of sympathy and compassion for the circumstances."], ["KE-066-02"], _di),
+     E("SRC-DVG-jargon", "Demonstrate compassion and empathy", ["keeping the explanation factual and avoiding the use of medical jargon."], ["KE-066-02", "KE-006-05b"], _di),
+     E("SRC-DVG-ecouter", "Demonstrate compassion and empathy", ["more listening than talking: patients need to feel they have been heard."], ["KE-066-02", "KE-016-01g"], _di),
+     E("SRC-DVG-temps", "Demonstrate compassion and empathy", ["allow time for the patient to absorb and understand what is being said. Information may need to be repeated."], ["KE-066-02", "KE-066-04"], _di),
+     E("SRC-DVG-traducteur", "Who should be present", ["a healthcare translator, not a family member, is preferred to ensure the best possible communication."], ["KE-066-02"], _di),
+     E("SRC-DVG-participants", "Who should be present", ["The patient’s wishes regarding the participants should be considered."], ["KE-066-03", "KE-066-01"], _di),
+     E("SRC-DVG-soutien", "Who should be present", ["A counsellor, social worker, spiritual advisor, or those familiar with the disclosure process can help support the patient."], ["KE-066-04"], _di),
+     E("SRC-DVG-abandon", "Address the patient's information needs", ["Physicians should ensure the patient does not feel abandoned. The name of a contact person"], ["KE-066-04"], _di),
+     E("SRC-DVG-suivi", "Follow-up", ["Patients should be provided information on the likely timing of follow-up discussions."], ["KE-066-04"], _di),
+     E("SRC-DVG-emotions", "Planning the initial disclosure", ["Physicians should anticipate and prepare for emotional reactions, questions, and responses from patients and families."], ["KE-066-01", "KE-066-02"], _di),
+     E("SRC-DVG-colere", "Address the patient's emotional needs", ["Strong emotions such as anger need to be dealt with empathically."], ["KE-066-02"], _di),
+     E("SRC-DVG-preparer", "Planning the initial disclosure", ["physicians should gather the facts, consider who should be present, establish the meeting time and place, and organize what to say and how to say it."], ["KE-066-01"], _di),
+     ]),
+  SX("SRC-ACPM-FIN-RELATION", "Ending the doctor-patient relationship", "Association canadienne de protection médicale (ACPM)", "Article révisé en octobre 2026", 2026, 3, "Conseil médicolégal national", "https://www.cmpa-acpm.ca/en/advice-publications/browse-articles/2006/ending-the-doctor-patient-relationship", "Médecins du Canada.", [
+     E("SRC-FIN-motifs", "Reasonable grounds", ["Colleges also generally expect a physician to have reasonable grounds to end the relationship."], ["KE-076-07"], _en),
+     E("SRC-FIN-efforts", "Before ending", ["you should make reasonable efforts prior to ending the relationship to resolve the situation with the patient."], ["KE-076-07", "KE-076-06"], _en),
+     E("SRC-FIN-attentes", "Before ending", ["Communicate behavioural expectations and how their behaviour is affecting your ability to provide care and the potential consequences."], ["KE-076-06", "KE-076-07"], _en),
+     E("SRC-FIN-urgent", "When it is appropriate", ["the patient does not need urgent or emergent care; and you have given the patient reasonable notice to find another healthcare provider."], ["KE-076-07"], _en),
+     E("SRC-FIN-discrimination", "Reasonable grounds", ["prohibit discrimination in the provision of medical services"], ["KE-076-07"], _en),
+     E("SRC-FIN-dossier", "Steps in ending the relationship", ["Include the rationale for ending the relationship, transition arrangements, and interim care plans."], ["KE-076-07"], _en),
+     ]),
+  SX("SRC-CAMH-PSYCHOTHERAPIE", "Psychotherapy", "Centre de toxicomanie et de santé mentale (CAMH)", "Index des maladies mentales et des dépendances", 2026, 3, "Page d'information clinique", "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/psychotherapy", "Adultes qui envisagent une psychothérapie.", [
+     E("SRC-PSY-but", "What is psychotherapy", ["The aim is to relieve distress by discussing and expressing feelings; to help change attitudes, behaviour and habits that may be unhelpful"], ["KE-016-02"], _ps),
+     E("SRC-PSY-relation", "What is psychotherapy", ["Successful psychotherapy depends on a supportive, comfortable relationship with a trusted therapist."], ["KE-016-01g", "KE-016-02"], _ps),
+     E("SRC-PSY-duree", "Types", ["Psychotherapy can be short-term (up to 16 sessions) dealing with immediate issues or long-term dealing with more longstanding complex issues."], ["KE-016-02"], _ps),
+     E("SRC-PSY-seance", "Types", ["Individual sessions generally last between 20 to 50 minutes."], ["KE-016-02"], _ps),
+     E("SRC-PSY-cout", "Cost", ["If psychotherapists work in a private practice, their services will not be covered and you will be charged a fee."], ["KE-016-02"], _ps),
+     E("SRC-PSY-medecin", "Cost", ["Psychotherapy from a psychiatrist or any other medical doctor is covered by provincial health plans and will thus not cost you anything."], ["KE-016-02"], _ps),
+     E("SRC-PSY-demander", "Choosing a therapist", ["it's a good idea to find out how many sessions the therapist will provide and how much the therapy will cost."], ["KE-016-02"], _ps),
+     E("SRC-PSY-buts", "Goals", ["It also involves following clear goals you have discussed and decided on with your therapist."], ["KE-016-01a", "KE-016-02"], _ps),
+     E("SRC-PSY-progres", "Goals", ["If you find that you are meeting these goals over time, chances are the therapy is making a difference."], ["KE-016-01a", "KE-016-02"], _ps),
+     ]),
+  SX("SRC-CAMH-TCC", "Cognitive behavioural therapy", "Centre de toxicomanie et de santé mentale (CAMH)", "Index des maladies mentales et des dépendances", 2026, 3, "Page d'information clinique", "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/cognitive-behavioural-therapy", "Adultes.", [
+     E("SRC-TCC-definition", "What is CBT", ["structured, time-limited, problem-focused and goal oriented form of psychotherapy."], ["KE-016-02", "KE-016-01a"], _cb),
+     E("SRC-TCC-devoirs", "Is CBT right for you", ["you are interested in practicing change strategies (\"homework\") between sessions to consolidate improvement."], ["KE-016-02"], _cb),
+     E("SRC-TCC-seances", "How long", ["For problems such as anxiety and depression, CBT usually involves 12 to 20 sessions."], ["KE-016-02"], _cb),
+     ]),
+  RC("SRC-MFC-THERAPIE-SOLUTIONS-2001", "Solution-focused therapy. Counseling model for busy family physicians", "Can Fam Physician 2001;47:2289-95", 2001, "PMC2018451", "Counseling au bureau.", [
+     E("SRC-SOL-forces", "Résumé", ["collaborative identification and amplification of patient strengths is the foundation upon which solutions to an array of problems are built."], ["KE-016-01a", "KE-016-01g", "KE-016-01f"], L19+"soltx.txt"),
+     E("SRC-SOL-expert", "Résumé", ["In recognizing patients as experts in self-care, family physicians support and accentuate patient-driven change"], ["KE-016-01f"], L19+"soltx.txt"),
+     E("SRC-SOL-fardeau", "Résumé", ["are freed from the hopelessness and burnout that can accompany misplaced feelings of responsibility."], ["KE-016-01d", "KE-016-01f"], L19+"soltx.txt"),
+     ]),
+  RC("SRC-MFC-COUNSELING-1995", "Counseling tips, techniques, and caveats", "Can Fam Physician 1995;41:817-24", 1995, "PMC2146598", "Counseling au bureau.", [
+     E("SRC-COU-habiletes", "Résumé", ["Every family physician, therefore, should have counseling skills despite constraints of time and training."], ["KE-016-01c", "KE-016-01b"], L19+"couns.txt"),
+     ]),
+  HL("SRC-HL-DEUIL", "Grief and Grieving", "grief-and-grieving", "Personnes en deuil et proches.", [
+     E("SRC-DEU-physique", "Symptoms", ["Physical expressions of grief may include crying or sighing, headaches, loss of appetite, difficulty sleeping, weakness, fatigue, feelings of heaviness, aches, pains, or other stress-related ailments."], ["KE-022-01", "KE-022-05"], _gr),
+     E("SRC-DEU-emotions", "What Happens", ["Don't be surprised if you experience conflicting feelings while grieving."], ["KE-022-01"], _gr),
+     E("SRC-DEU-ordre", "What Happens", ["The grieving process does not happen in a step-by-step or orderly fashion. Grieving can't be predicted."], ["KE-022-01", "KE-022-03"], _gr),
+     E("SRC-DEU-anniversaire", "Cause", ["old feelings of grief from past loss can be triggered by current experiences or anniversaries of that loss."], ["KE-022-04", "KE-022-01"], _gr),
+     E("SRC-DEU-anticipe", "Cause", ["Anticipatory grief happens in advance of an impending loss."], ["KE-022-04", "KE-022-01"], _gr),
+     E("SRC-DEU-perte", "What are grief and grieving?", ["Grief is a natural response to the loss of someone or something very important to you."], ["KE-022-04", "KE-022-01"], _gr),
+     E("SRC-DEU-culture", "Symptoms", ["How you express grief is influenced in part by the cultural, religious, and social rules of your community."], ["KE-022-03"], _gr),
+     E("SRC-DEU-avant7", "Children younger than age 7", ["they tend to act out their feelings through behaviours, such as having trouble following directions, having temper tantrums, or role-playing their lives in pretend play."], ["KE-022-03"], _gr),
+     E("SRC-DEU-2a5", "Children younger than age 7", ["Children between the ages of 2 and 5 may develop eating, sleeping, or toileting and bedwetting problems."], ["KE-022-03"], _gr),
+     E("SRC-DEU-7a12", "Children ages 7 to 12", ["Children in this age group need to be reassured that they are not responsible for the death they are grieving."], ["KE-022-03"], _gr),
+     E("SRC-DEU-ecole", "Children ages 7 to 12", ["A grieving child may have problems concentrating on schoolwork, following directions, and doing daily tasks."], ["KE-022-05", "KE-022-03", "KE-006-02"], _gr),
+     E("SRC-DEU-ado", "Teens", ["They may do things that are dangerous, such as reckless driving, smoking cigarettes, drinking alcohol, taking illegal drugs, or having unprotected sex."], ["KE-022-03", "KE-022-05", "KE-022-02a"], _gr),
+     E("SRC-DEU-consulter", "When to Call a Doctor", ["You are concerned that you're using substances to avoid emotions and thoughts, such as drinking more alcohol than you normally do."], ["KE-022-02a", "KE-022-05"], _gr),
+     E("SRC-DEU-naturel", "Treatment Overview", ["Grief itself is a natural response that doesn't require medical treatment. Social support and good self-care may help."], ["KE-022-01", "KE-022-02b"], _gr),
+     E("SRC-DEU-aide", "Treatment Overview", ["if you find that your grief is making it difficult to function, contact a grief counsellor, bereavement support group, or your doctor."], ["KE-022-02b"], _gr),
+     ]),
+  HL("SRC-HL-DEUIL-COMPLICATIONS", "Complications of Grief", "complications-grief", "Personnes en deuil.", [
+     E("SRC-DEC-liste", "Overview", ["Health problems that can develop from grieving include depression, anxiety, suicidal thoughts, and physical illness."], ["KE-022-02a", "KE-022-05"], _gc),
+     E("SRC-DEC-depression", "Depression", ["Depression is the most common condition that can develop when a person is grieving."], ["KE-022-02a"], _gc),
+     E("SRC-DEC-chronique", "Physical illness", ["People who have chronic medical conditions may have a recurrence or their symptoms may get worse when they are grieving."], ["KE-022-05", "KE-022-01"], _gc),
+     E("SRC-DEC-prolonge", "Prolonged grief", ["Longing and yearning for the loved one.", "Trouble doing everyday things without the loved one."], ["KE-022-02a", "KE-022-02b"], _gc),
+     E("SRC-DEC-specialise", "Prolonged grief", ["seek help from a doctor or professional counsellor specializing in grief counselling."], ["KE-022-02b"], _gc),
+     E("SRC-DEC-suicide", "Suicidal thoughts", ["If you have been depressed or have had thoughts of suicide in the past, you may be at risk of having suicidal thoughts while grieving."], ["KE-022-02a"], _gc),
+     E("SRC-DEC-trauma", "Post-traumatic stress disorder", ["People who experience a traumatic loss are at risk for post-traumatic stress disorder (PTSD)."], ["KE-022-02a", "KE-022-02b"], _gc),
+     ]),
+  HL("SRC-HL-DEUIL-AINES", "Grief: Helping Older Adults With Grief", "grief-helping-older-adults-grief", "Aînés en deuil et proches.", [
+     E("SRC-DEA-pertes", "Overview", ["Older adults often have many major losses within a short period of time."], ["KE-022-03"], _go),
+     E("SRC-DEA-ancien", "Overview", ["What is considered a minor loss may bring memories and feelings about a previous greater loss."], ["KE-022-04", "KE-022-03"], _go),
+     E("SRC-DEA-conjoint", "Overview", ["an older adult who loses a partner may suffer many losses, including financial security, a best friend, and social contacts."], ["KE-022-03", "KE-039-01"], _go),
+     ], date="March 27, 2023"),
+  HL("SRC-HL-DEUIL-ADOS", "Grief: Helping Teens With Grief", "grief-helping-teens-grief", "Adolescents en deuil et parents.", [
+     E("SRC-DAD-conseil", "Overview", ["Resist the urge to offer advice or to try to solve your teen's problems."], ["KE-022-03", "KE-016-01f"], _gt),
+     E("SRC-DAD-reactions", "Overview", ["Some teens are naturally quiet and may only express their grief in private. Some may react strongly, even showing rage."], ["KE-022-03", "KE-022-01"], _gt),
+     ]),
+  RC("SRC-MFC-DEUIL-1984", "Loss, Grief, Mourning: What to Do", "Can Fam Physician 1984;30:669-72", 1984, "PMC2154195", "Patients en deuil.", [
+     E("SRC-DEM-signes", "Résumé", ["no apparent emotional reaction to the loss, noticeable weight loss and malnutrition, grossly inappropriate dress, extreme changes in appearance, substance abuse, and lost work time that jeopardizes the patient's job."], ["KE-022-02a", "KE-022-02b"], L19+"lossg.txt"),
+     E("SRC-DEM-legitime", "Résumé", ["The physician should reassure them that their feelings are legitimate and perhaps encourage them to cry and to reminisce."], ["KE-022-01"], L19+"lossg.txt"),
+     ]),
+  RC("SRC-MFC-DEUIL-PATHOLOGIQUE-1984", "Pathological Grief: Causes, Recognition, and Treatment", "Can Fam Physician 1984;30:914-20", 1984, "PMC2154087", "Patients en deuil.", [
+     E("SRC-DEP-cache", "Résumé", ["patients may avoid sharing grief with the family physician, who may then fail to recognize pathological grief."], ["KE-022-05"], L19+"pathg.txt"),
+     E("SRC-DEP-maladie", "Résumé", ["Failure to grieve may also lead to a higher incidence of physical disease and various forms of mental illness."], ["KE-022-05"], L19+"pathg.txt"),
+     E("SRC-DEP-culpabilite", "Résumé", ["reassure him that his anger and guilt are a normal reaction to loss"], ["KE-022-01"], L19+"pathg.txt"),
+     ]),
+  RC("SRC-MFC-DEUIL-COUNSELING-1995", "Grief counseling", "Can Fam Physician 1995;41:1207-11", 1995, "PMC2146191", "Patients en deuil.", [
+     E("SRC-DEG-pertes", "Résumé", ["Patients grieve the loss of loved ones, jobs, marriages, or even functioning."], ["KE-022-04"], L19+"griefc.txt"),
+     ]),
+  RC("SRC-MFC-GENOGRAMME", "Genograms. Practical tools for family physicians", "Can Fam Physician 1994;40:282-7", 1994, "PMC2380035", "Soins de famille.", [
+     E("SRC-GEN-contexte", "Résumé", ["to have a better understanding of the context of the presenting symptoms."], ["KE-039-01"], L19+"geno.txt"),
+     E("SRC-GEN-outil", "Résumé", ["A genogram allows a physician to obtain medical and psychosocial information from a patient easily"], ["KE-039-01", "KE-039-02"], L19+"geno.txt"),
+     ]),
+  RC("SRC-MFC-ENTREVUE-FAMILIALE-1980", "Structuring a Family Assessment Interview", "Can Fam Physician 1980;26:1534-7", 1980, "PMC2383833", "Soins de famille.", [
+     E("SRC-ENF-modele", "Résumé", ["the McMaster Model of Family Functioning on which it is based have been used by family physicians and a variety of health professionals."], ["KE-039-01", "KE-039-02"], L19+"famass.txt"),
+     ]),
+  RC("SRC-MFC-AIDANTS-2000", "Caregivers for people with dementia. What is the family physician's role?", "Can Fam Physician 2000;46:376-80", 2000, "PMC1987706", "Proches aidants.", [
+     E("SRC-AID-morbidite", "Résumé", ["Caring for people with dementia causes substantial psychological and physical morbidity."], ["KE-039-01"], L19+"caregd.txt"),
+     E("SRC-AID-suivi", "Résumé", ["following caregivers longitudinally to assess their physical and emotional health and coping skills"], ["KE-039-01", "KE-039-02"], L19+"caregd.txt"),
+     E("SRC-AID-repit", "Résumé", ["in-home respite and individual psychological interventions"], ["KE-039-01"], L19+"caregd.txt"),
+     E("SRC-AID-reseau", "Résumé", ["to assist caregivers in mobilizing family and friends, and to facilitate referrals to appropriate services and resources."], ["KE-039-01"], L19+"caregd.txt"),
+     ]),
+  RC("SRC-MFC-PATIENT-DIFFICILE-1986", "Working with the Difficult Patient", "Can Fam Physician 1986;32:1899-905", 1986, "PMC2328148", "Relation médecin-patient.", [
+     E("SRC-DIF-emotions", "Résumé", ["Patients who evoke emotional reactions in the family physician tend to be labelled “difficult”."], ["KE-076-05"], L19+"diff86.txt"),
+     E("SRC-DIF-inapproprie", "Résumé", ["who demands that the physician provide something inappropriate, like drugs or an unjustifiable letter."], ["KE-076-06", "KE-076-08"], L19+"diff86.txt"),
+     ]),
+  RC("SRC-MFC-TRAUMA-ENFANCE-2018", "Primary care experiences of women with a history of childhood trauma and chronic disease", "Can Fam Physician 2018;64:204-11", 2018, "PMC5851399", "Femmes ayant une maladie chronique.", [
+     E("SRC-TRE-demander", "Résumé", ["Most participants believed that their history of ACEs was important to their health and that providers should ask about childhood experiences."], ["KE-076-02"], L19+"trauma.txt"),
+     E("SRC-TRE-continuite", "Résumé", ["the importance of continuity of care"], ["KE-076-02", "KE-076-03"], L19+"trauma.txt"),
+     ]),
+  HL("SRC-HL-CYCLE-FAMILIAL", "Family life cycle", "family-life-cycle", "Population générale.", [
+     E("SRC-CYC-etapes", "Family life cycle", ["The family life cycle consists of several developmental stages: Independence Coupling or marriage Parenting Launching adult children Retirement or senior stage of life"], ["KE-039-02"], L19+"hl-family.txt"),
+     ], date="March 1, 2023"),
+  SX("SRC-CMFC-APPRENTISSAGE-LIE", "Linking Learning", "Collège des médecins de famille du Canada (CMFC)", "Exercices « Linking Learning », Mainpro+", 2026, 3, "Programme national de formation continue", "https://www.cfpc.ca/en/education-professional-development/cpd-at-cfpc/linking-learning-exercises", "Médecins de famille.", [
+     E("SRC-LLE-critique", "Linking Learning steps", ["Critically appraise the information provided by using additional resources"], ["KE-006-07"], L19+"cfpc-ll.txt"),
+     E("SRC-LLE-decision", "Linking Learning steps", ["Make a decision about your practice based the new information"], ["KE-006-08"], L19+"cfpc-ll.txt"),
+     E("SRC-LLE-evaluer", "Linking Learning steps", ["Evaluate the impact of your decision"], ["KE-006-08"], L19+"cfpc-ll.txt"),
+     E("SRC-LLE-question", "Linking Learning to Research", ["“Which recommendations apply best to my patients, and how can I be sure that all of my eligible patients are being screened by either myself or the local program?”"], ["KE-006-06", "KE-006-07"], L19+"cfpc-ll.txt"),
+     ]),
+  SX("SRC-CMFC-PLAN-APPRENTISSAGE", "Professional Learning Plan (PLP)", "Collège des médecins de famille du Canada (CMFC)", "Activité Mainpro+", 2026, 3, "Programme national de formation continue", "https://www.cfpc.ca/en/professional-learning-plan", "Médecins de famille.", [
+     E("SRC-PLA-besoin", "Professional Learning Plan", ["helps family physicians identify an area for practice growth, by helping create a focused goal and turning it into practical change."], ["KE-006-06", "KE-006-07", "KE-006-08"], L19+"cfpc-plp.txt"),
+     E("SRC-PLA-plan", "Outcomes", ["Develop a clear, outcome-based goal", "Build and implement a practical action plan", "Evaluate the impact of your changes using reflection and feedback"], ["KE-006-07", "KE-006-08"], L19+"cfpc-plp.txt"),
+     E("SRC-PLA-pair", "Peer-supported pathway", ["Receive feedback and perspective"], ["KE-006-06"], L19+"cfpc-plp.txt"),
+     ]),
+]
+AO("SRC-", {"TPL-relations": ["KE-076-01"], "TPL-abandon": ["KE-076-01"], "TPX-adaptation": ["KE-076-01"], "TPL-impulsif": ["KE-076-01"], "TPL-automutilation": ["KE-076-01", "KE-076-04"], "TPG-stigma": ["KE-076-01", "KE-076-05"], "TPG-autres": ["KE-076-04"],
+  "CDA-biais": ["KE-076-05", "KE-016-01e"], "CDA-reformuler": ["KE-076-08", "KE-016-01g", "KE-006-05b"], "CDA-jugement": ["KE-076-08"], "CDA-inacceptable": ["KE-076-06"], "CDA-dossier": ["KE-076-06"], "CDA-fin": ["KE-076-07"], "AGA-calme": ["KE-076-08"], "AGA-ecoute": ["KE-076-08", "KE-016-01g"], "AGA-preavis": ["KE-076-07"], "AGA-collegue": ["KE-076-08"],
+  "SSR-limites": ["KE-076-06"], "NIN-forme": ["KE-066-02"], "NIN-enfants": ["KE-066-02"], "NIN-proches": ["KE-066-02"], "ACD-confidentialite": ["KE-066-03"], "ACD-collateral": ["KE-066-03"], "CER-proches": ["KE-066-03"], "CCC3-PEC-annonce": ["KE-066-01", "KE-066-02", "KE-066-04"], "CCC3-PEC-aidants": ["KE-039-01"], "CCC3-SEV-aidants": ["KE-039-01", "KE-039-02"], "CCC5-fardeau": ["KE-039-01", "KE-039-02"], "CCSMH-DEP-cibles": ["KE-022-02a"], "TIP-reconnaitre": ["KE-076-02"], "SCP-CONF-limites": ["KE-066-01"], "HED-causes": ["KE-022-05"], "COR-queue": ["KE-076-04"]})
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],

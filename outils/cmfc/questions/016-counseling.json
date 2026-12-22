@@ -1,0 +1,901 @@
+{
+ "sujet": {
+  "rang": 16,
+  "titre": "Counseling"
+ },
+ "note": "Lot 19. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-016-01",
+   "milieu": "bureau",
+   "vignette": "Une femme de 34 ans vous consulte pour de la tristesse et de l'irritabilité depuis une réorganisation au travail. Elle dort et mange bien, n'a pas d'idées suicidaires et garde du plaisir avec ses enfants. Elle voudrait « juste en parler » avec vous. Il reste cinq minutes à la visite, et trois patients attendent.",
+   "questions": [
+    {
+     "id": "Q-016-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01b"
+     ],
+     "enonce": "Que faites-vous aujourd'hui ? Choisissez-en UNE.",
+     "choix": [
+      "Fixer bientôt une visite plus longue",
+      "L'écouter en remplissant le dossier",
+      "Lui dire que ça passera",
+      "Lui prescrire un antidépresseur",
+      "Faire tout le counseling en cinq minutes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le counseling demande du temps. Elle est en sécurité : on reconnaît sa demande et on réserve une visite prévue pour cela.",
+     "pourquoi_pas": {
+      "1": "Une écoute partagée nuit à la relation.",
+      "2": "La réponse minimise sa détresse.",
+      "3": "Elle n'a pas les critères d'une dépression.",
+      "4": "Une séance bâclée la laisserait sans aide réelle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-interrompre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COU-habiletes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01a"
+     ],
+     "enonce": "À la visite suivante, par quoi commencez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Convenir avec elle d'un but précis",
+      "Lui dire quel but elle devrait viser",
+      "Analyser son enfance en détail",
+      "Écrire à son employeur",
+      "Lui remettre un livre de psychologie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On établit ensemble des objectifs clairs, qui permettent de suivre les progrès.",
+     "pourquoi_pas": {
+      "1": "Un but imposé la mobilise peu.",
+      "2": "Son problème actuel est lié au travail.",
+      "3": "On n'écrit pas à l'employeur sans demande ni consentement.",
+      "4": "Un livre ne remplace pas un plan commun."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PSY-buts",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOL-forces",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01f"
+     ],
+     "enonce": "Elle demande : « Devrais-je démissionner ? » Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "« Regardons vos options et leurs effets »",
+      "« Oui, votre santé passe en premier »",
+      "« Non, attendez une autre offre »",
+      "« À votre place, je resterais »",
+      "« Je ne parle pas de travail ici »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un conseil direct engage le médecin et prive la patiente de sa décision. On explore les options avec elle.",
+     "pourquoi_pas": {
+      "1": "Vous décidez pour elle, sans connaître les conséquences.",
+      "2": "Vous décidez pour elle, dans l'autre sens.",
+      "3": "Votre situation n'est pas la sienne.",
+      "4": "Le refus ferme la discussion."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOL-expert",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-partage",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-004",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01a",
+      "KE-016-01g"
+     ],
+     "enonce": "Après trois visites, que vérifiez-vous avec elle ? Choisissez-en DEUX.",
+     "choix": [
+      "Le progrès vers le but choisi",
+      "Si elle se sent écoutée et comprise",
+      "Si elle vous trouve sympathique",
+      "Si elle suit vos conseils à la lettre",
+      "Si son mari est d'accord avec vous",
+      "Si elle a parlé de vous à ses amis"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "On suit les objectifs et la qualité de l'alliance, qui influencent le résultat.",
+     "pourquoi_pas": {
+      "2": "Le but est une alliance utile, pas la sympathie.",
+      "3": "Elle fait ses propres choix.",
+      "4": "L'accord du mari n'est pas un but du suivi.",
+      "5": "Cette question sert le médecin, pas la patiente."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PSY-progres",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PSY-relation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-016-02",
+   "milieu": "bureau",
+   "vignette": "Vous suivez depuis cinq mois une femme de 41 ans pour du counseling après son divorce. Elle va mieux. Vous remarquez que vous attendez ses visites avec plaisir et que vous les placez à la fin de la journée pour qu'elles durent plus longtemps. La semaine dernière, vous lui avez parlé de vos propres difficultés de couple. Aujourd'hui, elle vous offre une montre et propose de prendre un café.",
+   "questions": [
+    {
+     "id": "Q-016-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-016-01d"
+     ],
+     "enonce": "Comment comprenez-vous vos propres réactions ? Choisissez-en UNE.",
+     "choix": [
+      "Un contre-transfert qui brouille les limites",
+      "Une empathie normale en counseling",
+      "Un signe que le traitement réussit",
+      "Une amitié sans conséquence",
+      "Un épuisement professionnel"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Attendre ses visites, les prolonger et se confier sont des signes que vos sentiments influencent les soins.",
+     "pourquoi_pas": {
+      "1": "L'empathie ne mène pas à modifier l'horaire pour soi.",
+      "2": "Son progrès n'explique pas vos confidences.",
+      "3": "La relation de soins comporte un déséquilibre de pouvoir.",
+      "4": "Vous êtes trop investi, plutôt que détaché."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-LIC-attente",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-LIM-pente",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-006",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-016-01d"
+     ],
+     "enonce": "Quels gestes ont déjà franchi une limite ou risquent de le faire ? Choisissez-en TROIS.",
+     "choix": [
+      "Vos confidences sur votre couple",
+      "Les visites prolongées sans raison clinique",
+      "La montre, si vous l'acceptez",
+      "Le suivi de cinq mois",
+      "Vos questions sur son humeur",
+      "Son amélioration",
+      "La tenue d'un dossier",
+      "Le choix de la vouvoyer",
+      "Le sujet du divorce"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Les confidences excessives, un traitement de faveur et un cadeau de valeur changent peu à peu la nature de la relation.",
+     "pourquoi_pas": {
+      "3": "La durée du suivi convient à son besoin.",
+      "4": "Ces questions font partie des soins.",
+      "5": "Le progrès est le but recherché.",
+      "6": "La tenue du dossier est une obligation.",
+      "7": "Le vouvoiement maintient plutôt la distance.",
+      "8": "C'est la raison de la consultation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-LIM-violations",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-LIC-confidences",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-LIM-pente",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01d"
+     ],
+     "enonce": "Que faites-vous devant la montre et l'invitation ? Choisissez-en UNE.",
+     "choix": [
+      "Refuser avec tact et rappeler le cadre des soins",
+      "Accepter la montre et refuser le café",
+      "Accepter les deux pour ne pas la blesser",
+      "Cesser de lui répondre dès aujourd'hui",
+      "Lui dire que son geste est inacceptable"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On nomme les limites de façon claire et respectueuse, dans l'intérêt de la patiente.",
+     "pourquoi_pas": {
+      "1": "Un cadeau de valeur franchit aussi une limite.",
+      "2": "Le lien deviendrait personnel.",
+      "3": "Une rupture brusque serait un abandon.",
+      "4": "Le blâme l'humilie ; les limites relèvent de vous."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-LIM-definition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-LIM-question",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01c",
+      "KE-016-01d"
+     ],
+     "enonce": "Vous doutez de votre objectivité pour la suite. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "En parler à un collègue, puis la transférer",
+      "Continuer en vous surveillant davantage",
+      "Espacer les visites sans explication",
+      "Lui avouer vos sentiments",
+      "Attendre que cette attirance passe seule"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Quand la relation dépasse vos limites, on demande un regard extérieur et on organise un transfert respectueux.",
+     "pourquoi_pas": {
+      "1": "Se surveiller seul ne suffit plus quand l'objectivité est en doute.",
+      "2": "Elle pourrait se croire rejetée.",
+      "3": "L'aveu déplace votre problème sur elle.",
+      "4": "La pente continue pendant que vous attendez."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-emotions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-LIM-question",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-016-03",
+   "milieu": "bureau",
+   "vignette": "Une femme de 29 ans, enceinte de 9 semaines, vient discuter de ses options. Elle hésite entre poursuivre et interrompre sa grossesse. Vos convictions personnelles sont fortes à ce sujet. Vous remarquez que vous lui parlez surtout de l'option que vous préférez et que vous l'interrompez quand elle mentionne l'autre.",
+   "questions": [
+    {
+     "id": "Q-016-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-016-01e"
+     ],
+     "enonce": "Qu'est-ce qui nuit au counseling dans cette situation ? Choisissez-en UNE.",
+     "choix": [
+      "Vos croyances, qui orientent l'information",
+      "Son hésitation, qui ralentit la visite",
+      "Le stade de sa grossesse",
+      "Un manque de documentation",
+      "Son absence de conjoint à la visite"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Parler d'une seule option et interrompre la patiente montre que vos convictions dirigent l'échange.",
+     "pourquoi_pas": {
+      "1": "L'hésitation est la raison du counseling.",
+      "2": "À 9 semaines, les options restent ouvertes.",
+      "3": "L'information existe, mais elle est présentée de façon inégale.",
+      "4": "La décision lui appartient."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-biais",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-dogme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01e",
+      "KE-016-01f"
+     ],
+     "enonce": "Comment vous reprenez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Présenter chaque option et écouter ses valeurs",
+      "Lui expliquer pourquoi vous avez raison",
+      "Lui dire de revenir quand elle aura choisi",
+      "Laisser l'infirmière décider avec elle",
+      "Lui recommander ce que font la plupart"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On offre une information complète et neutre, puis on aide la patiente à décider selon ses valeurs.",
+     "pourquoi_pas": {
+      "1": "Vos convictions ne sont pas un argument clinique.",
+      "2": "Elle a besoin d'aide maintenant.",
+      "3": "La décision appartient à la patiente.",
+      "4": "Le choix des autres ne tient pas compte de ses valeurs."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-partage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOL-expert",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01c",
+      "KE-016-01e"
+     ],
+     "enonce": "Malgré vos efforts, vous ne pouvez pas rester neutre. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "La diriger sans délai vers un collègue",
+      "Lui demander de se chercher un médecin",
+      "Lui cacher votre malaise et continuer",
+      "Reporter la discussion de six semaines",
+      "Lui donner seulement un dépliant"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Reconnaître ses limites oblige à assurer un accès rapide à une autre personne, sans jugement ni retard.",
+     "pourquoi_pas": {
+      "1": "La laisser chercher seule serait un abandon.",
+      "2": "L'information resterait orientée.",
+      "3": "Un délai réduit ses options.",
+      "4": "Un dépliant ne remplace pas une discussion."
+     },
+     "nuance_qc": "Au Québec, le médecin qui invoque ses convictions doit informer la patiente et lui offrir de l'aide pour trouver un autre médecin.",
+     "sources": [
+      {
+       "extrait": "SRC-CDA-biais",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-biais",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-012",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-016-01g",
+      "KE-016-01e"
+     ],
+     "enonce": "Avant de parler des options, que cherchez-vous à savoir ? Choisissez-en DEUX.",
+     "choix": [
+      "Ce qu'elle ressent devant cette grossesse",
+      "Si quelqu'un fait pression sur elle",
+      "Pourquoi elle n'a pas utilisé de condom",
+      "Ce que ses parents voudraient",
+      "Si elle pratique une religion précise",
+      "Combien elle gagne par année"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "On part de son vécu et on s'assure que son choix est libre.",
+     "pourquoi_pas": {
+      "2": "La question sonne comme un reproche.",
+      "3": "La décision lui revient.",
+      "4": "On peut parler de ses valeurs sans exiger cette précision.",
+      "5": "On demande plutôt si elle a du soutien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-ecouter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AGA-ecoute",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-016-04",
+   "milieu": "bureau",
+   "vignette": "Un homme de 38 ans a une anxiété généralisée. Il hésite à consulter en psychothérapie : « Mon cousin y va depuis dix ans et rien ne change. » Il a une assurance collective, travaille de jour et craint que ses collègues l'apprennent. Vous lui expliquez la thérapie cognitivo-comportementale.",
+   "questions": [
+    {
+     "id": "Q-016-013",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-016-02"
+     ],
+     "enonce": "Que faites-vous avant de lui donner de l'information ? Choisissez-en UNE.",
+     "choix": [
+      "Lui demander ce qu'il craint et espère",
+      "Le rassurer sur le cas de son cousin",
+      "Lui donner la liste des psychologues",
+      "Lui prescrire un antidépresseur",
+      "Lui rappeler qu'il a peu de choix"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On clarifie d'abord ses inquiétudes : la durée, l'utilité et la confidentialité semblent le retenir.",
+     "pourquoi_pas": {
+      "1": "Vous ne connaissez pas la situation du cousin.",
+      "2": "Une liste ne répond pas à ses craintes.",
+      "3": "Il n'a pas demandé de médicament, et ses craintes restent.",
+      "4": "Il a des choix, et la phrase nuit à l'alliance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PSY-but",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-ecouter",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-02"
+     ],
+     "enonce": "Quels renseignements réalistes lui donnez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Environ 12 à 20 séances sont prévues",
+      "Il aura des exercices à faire entre les séances",
+      "Les frais au privé varient ; son assurance peut aider",
+      "La guérison est garantie en un mois",
+      "Les séances durent trois heures",
+      "Le thérapeute prescrira ses médicaments",
+      "Il devra raconter toute son enfance",
+      "Son employeur recevra un rapport",
+      "Il devra cesser de travailler"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "La thérapie cognitivo-comportementale est structurée et limitée dans le temps, avec des exercices entre les séances. Au privé, les frais varient.",
+     "pourquoi_pas": {
+      "3": "Le progrès varie d'une personne à l'autre.",
+      "4": "Une séance dure habituellement de 20 à 50 minutes.",
+      "5": "Un psychologue ne prescrit pas.",
+      "6": "Cette thérapie porte surtout sur le problème actuel.",
+      "7": "Le contenu est confidentiel.",
+      "8": "Il peut continuer à travailler."
+     },
+     "nuance_qc": "Au Québec, la psychothérapie est réservée aux psychologues, aux médecins et aux titulaires d'un permis de psychothérapeute.",
+     "sources": [
+      {
+       "extrait": "SRC-TCC-seances",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TCC-devoirs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PSY-cout",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-016-02"
+     ],
+     "enonce": "Après deux séances, il ne se sent pas à l'aise avec son thérapeute. Que lui conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "En parler au thérapeute, et changer au besoin",
+      "Terminer les vingt séances sans rien dire",
+      "Abandonner la psychothérapie",
+      "Doubler la fréquence des séances",
+      "Se faire remplacer par sa conjointe"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le succès dépend d'une relation de confiance. Un malaise se discute, et un changement est possible.",
+     "pourquoi_pas": {
+      "1": "Un malaise caché nuit au traitement.",
+      "2": "Une autre personne peut mieux lui convenir.",
+      "3": "Plus de séances ne règlent pas un manque de confiance.",
+      "4": "Le traitement est le sien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PSY-relation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-016-05",
+   "milieu": "domicile",
+   "vignette": "Vous visitez un homme de 72 ans atteint de la maladie de Parkinson. Sa conjointe dit qu'il est découragé. Durant la visite, il vous confie avoir subi des agressions sexuelles dans un pensionnat à l'âge de 9 ans. C'est la première fois qu'il en parle. Sa conjointe est dans la pièce voisine. Vous avez une autre visite dans vingt minutes.",
+   "questions": [
+    {
+     "id": "Q-016-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01g",
+      "KE-016-01b"
+     ],
+     "enonce": "Que faites-vous dans l'immédiat ? Choisissez-en UNE.",
+     "choix": [
+      "L'écouter et le remercier de sa confiance",
+      "Lui demander un récit détaillé",
+      "Changer de sujet, car le temps manque",
+      "Appeler sa conjointe pour qu'elle entende",
+      "Lui dire que c'est loin derrière lui"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un premier dévoilement demande une écoute calme, au rythme de la personne.",
+     "pourquoi_pas": {
+      "1": "Un récit détaillé forcé peut raviver le trauma.",
+      "2": "Le changement de sujet lui dit de se taire.",
+      "3": "Il n'a pas consenti à le dire à sa conjointe.",
+      "4": "La phrase nie sa souffrance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-ecouter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-LIM-confiance",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01c"
+     ],
+     "enonce": "Vous n'avez pas de formation en psychotraumatologie. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une aide spécialisée, sans cesser votre suivi",
+      "Une thérapie d'exposition avec vous",
+      "Un transfert complet de ses soins",
+      "Un silence respectueux à ce sujet",
+      "Une lecture sur les effets des traumas"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On reconnaît les limites de ses habiletés et on oriente, tout en restant présent pour que la personne ne se sente pas abandonnée.",
+     "pourquoi_pas": {
+      "1": "Une exposition mal menée peut nuire.",
+      "2": "Il perdrait le médecin à qui il s'est confié.",
+      "3": "Le silence le laisserait seul.",
+      "4": "Une lecture ne suffit pas pour un tel trauma."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COU-habiletes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-abandon",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-018",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-016-01c",
+      "KE-016-01g"
+     ],
+     "enonce": "Que vérifiez-vous avant de partir ? Choisissez-en DEUX.",
+     "choix": [
+      "S'il pense au suicide",
+      "Comment il se sent après s'être confié",
+      "Le nom complet de son agresseur",
+      "Si sa conjointe s'en doutait",
+      "S'il a gardé des documents de l'époque",
+      "S'il veut poursuivre l'établissement"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un dévoilement peut réveiller une détresse : on évalue la sécurité et l'état de la personne avant de la quitter.",
+     "pourquoi_pas": {
+      "2": "Ce détail peut attendre et relève de son choix.",
+      "3": "La question risque de briser la confidentialité.",
+      "4": "La preuve n'est pas un enjeu de soins aujourd'hui.",
+      "5": "Il pourra y réfléchir plus tard, avec du soutien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AGA-ecoute",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-emotions",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-016-019",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-016-01b"
+     ],
+     "enonce": "Comment organisez-vous la suite avec lui ? Choisissez-en UNE.",
+     "choix": [
+      "Fixer une visite longue dans quelques jours",
+      "Attendre le prochain rendez-vous de six mois",
+      "Lui dire d'appeler s'il en a envie",
+      "Annuler les visites de l'après-midi",
+      "Demander à sa conjointe de vous appeler"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On réserve bientôt un temps suffisant, pour montrer que son récit compte.",
+     "pourquoi_pas": {
+      "1": "Six mois sans nouvelles serait vécu comme un rejet.",
+      "2": "Il n'osera peut-être pas appeler.",
+      "3": "Les autres patients ont aussi besoin de soins, et il est en sécurité.",
+      "4": "Il n'a pas consenti à l'informer."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-interrompre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-suivi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

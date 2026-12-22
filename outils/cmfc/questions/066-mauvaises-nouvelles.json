@@ -1,0 +1,853 @@
+{
+ "sujet": {
+  "rang": 66,
+  "titre": "Mauvaises nouvelles"
+ },
+ "note": "Lot 19. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-066-01",
+   "milieu": "hopital",
+   "vignette": "Une femme de 47 ans est hospitalisée pour une masse abdominale. La biopsie montre un cancer de l'ovaire avancé. Elle partage une chambre avec deux autres patientes. Sa voisine reçoit des visiteurs. Votre téléavertisseur sonne souvent. Sa sœur est dans le corridor. Une résidente propose de lui annoncer la nouvelle durant la tournée, avec toute l'équipe.",
+   "questions": [
+    {
+     "id": "Q-066-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-01"
+     ],
+     "enonce": "Que répondez-vous à la résidente ? Choisissez-en UNE.",
+     "choix": [
+      "Trouver une pièce privée, à un moment réservé",
+      "Tirer le rideau et parler à voix basse",
+      "L'annoncer vite, avant la fin de la tournée",
+      "Laisser une note écrite à la patiente",
+      "Demander à la voisine de se boucher les oreilles"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une mauvaise nouvelle s'annonce dans un lieu privé, assis, sans interruption.",
+     "pourquoi_pas": {
+      "1": "Un rideau ne protège pas la confidentialité.",
+      "2": "Une tournée laisse peu de temps et beaucoup de témoins.",
+      "3": "Une note la laisse seule avec la nouvelle.",
+      "4": "La mesure est déplacée et ne protège pas la patiente."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-lieu",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-002",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-01"
+     ],
+     "enonce": "Que préparez-vous avant de la rencontrer ? Choisissez-en TROIS.",
+     "choix": [
+      "Les faits confirmés et les prochaines étapes",
+      "Un collègue pour répondre à votre téléavertisseur",
+      "Son choix de la personne présente",
+      "Un pronostic en nombre de jours",
+      "Une ordonnance de sédatif",
+      "La liste des erreurs de son médecin",
+      "Un formulaire de fin de vie à signer",
+      "Un exposé complet sur la chimiothérapie",
+      "Une salle avec toute l'équipe"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On rassemble les faits, on évite les interruptions et on lui demande qui elle veut près d'elle.",
+     "pourquoi_pas": {
+      "3": "Un chiffre précis serait trompeur.",
+      "4": "On répond d'abord à ses émotions.",
+      "5": "Blâmer un collègue n'aide pas la patiente.",
+      "6": "Le niveau de soins se discute, mais pas en même temps que l'annonce.",
+      "7": "Elle ne pourra pas retenir tous ces détails.",
+      "8": "Un groupe nombreux intimide."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-preparer",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-lieu",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-participants",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-03"
+     ],
+     "enonce": "Sa sœur vous arrête : « Dites-moi ce que montre la biopsie. » Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Demander d'abord l'accord de la patiente",
+      "Lui donner le résultat en privé",
+      "Lui dire que tout est normal",
+      "Lui demander de l'annoncer à la patiente",
+      "Refuser de lui parler et partir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le résultat appartient à la patiente. On obtient son accord avant d'informer la famille.",
+     "pourquoi_pas": {
+      "1": "La confidentialité s'applique même en privé.",
+      "2": "Un mensonge brise la confiance.",
+      "3": "L'annonce revient au médecin.",
+      "4": "On peut expliquer la règle avec gentillesse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACD-confidentialite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-participants",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-066-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 68 ans, arrivé du Vietnam il y a trois ans, vient chercher le résultat d'une imagerie des poumons. Elle montre des métastases. Il parle peu français. Son petit-fils de 13 ans l'accompagne pour traduire. L'homme sourit et hoche la tête à tout ce que vous dites. Vous n'avez pas prévu d'interprète.",
+   "questions": [
+    {
+     "id": "Q-066-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-02"
+     ],
+     "enonce": "Comment organisez-vous l'annonce ? Choisissez-en UNE.",
+     "choix": [
+      "Joindre un interprète professionnel par téléphone",
+      "Faire traduire son petit-fils, phrase par phrase",
+      "Lui parler lentement en français",
+      "Lui remettre le rapport de radiologie",
+      "Attendre qu'il apprenne le français"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un interprète formé assure l'exactitude et protège l'enfant, qui ne doit pas porter une telle nouvelle.",
+     "pourquoi_pas": {
+      "1": "La nouvelle est trop lourde pour un enfant, et la traduction serait incertaine.",
+      "2": "Il ne comprendrait pas, malgré ses signes de tête.",
+      "3": "Le rapport est technique et dans une langue qu'il lit mal.",
+      "4": "Le délai nuirait à ses soins."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-traducteur",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NIN-enfants",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-005",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-066-02",
+      "KE-066-01"
+     ],
+     "enonce": "L'interprète est en ligne et l'enfant attend dehors. Par quoi commencez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Ce qu'il sait déjà et veut savoir",
+      "Le nom exact de la maladie",
+      "Les statistiques de survie",
+      "Le plan de chimiothérapie",
+      "La liste complète de ses médicaments"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On part de sa compréhension et de ses préférences ; certaines personnes veulent peu de détails ou la présence d'un proche.",
+     "pourquoi_pas": {
+      "1": "On prépare la personne avant de nommer la maladie.",
+      "2": "Les chiffres ne sont donnés que s'il les demande.",
+      "3": "Le plan vient après l'annonce.",
+      "4": "Ce n'est pas la priorité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-absorber",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-ecouter",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-066-02",
+      "KE-066-04"
+     ],
+     "enonce": "Il sourit et hoche encore la tête après l'annonce. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Lui faire dire en ses mots ce qu'il a compris",
+      "Conclure qu'il accepte la nouvelle avec sérénité",
+      "Répéter la même phrase plus fort",
+      "Passer aux rendez-vous d'oncologie",
+      "Demander à l'interprète s'il a compris"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un signe de tête peut être une politesse. La reformulation permet de vérifier la compréhension.",
+     "pourquoi_pas": {
+      "1": "Le sourire peut cacher l'incompréhension ou le choc.",
+      "2": "Le volume n'améliore pas la compréhension.",
+      "3": "La suite dépend de ce qu'il a compris.",
+      "4": "L'interprète ne peut pas répondre à sa place."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-simple",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-reformuler",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-03"
+     ],
+     "enonce": "Sa fille appelle le lendemain et demande qu'on lui cache la vérité, comme dans leur coutume. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Que vous suivrez le souhait de son père",
+      "Que vous lui cacherez tout, par respect",
+      "Que cette coutume est interdite au Canada",
+      "Que vous refusez de parler à la famille",
+      "Que son père sait déjà tout"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On respecte la culture en demandant au patient lui-même ce qu'il veut savoir et qui doit l'entendre.",
+     "pourquoi_pas": {
+      "1": "Le choix revient au patient apte.",
+      "2": "La réponse est fausse et blessante.",
+      "3": "On peut lui parler si son père y consent.",
+      "4": "Révéler ce qu'il sait serait un bris de confidentialité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACD-confidentialite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-participants",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-018",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-066-04",
+      "KE-066-01"
+     ],
+     "enonce": "Il dit vouloir en parler à sa femme ce soir. Que lui demandez-vous avant son départ ? Choisissez-en UNE.",
+     "choix": [
+      "Quel soutien il aura à la maison ce soir",
+      "S'il accepte une chimiothérapie",
+      "S'il a déjà choisi son lieu de décès",
+      "Combien de cigarettes il fumait par jour",
+      "S'il veut une copie des images"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On s'assure qu'il n'est pas seul avec la nouvelle, puis on fixe un suivi.",
+     "pourquoi_pas": {
+      "1": "La décision viendra après la consultation en oncologie.",
+      "2": "La question est prématurée et brutale.",
+      "3": "Le tabac peut attendre et sonnerait comme un reproche.",
+      "4": "Les images ne l'aident pas ce soir."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-soutien",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-suivi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-066-03",
+   "milieu": "urgence",
+   "vignette": "Un homme de 22 ans est mort après un accident de moto malgré 40 minutes de réanimation. Ses parents viennent d'arriver, conduits par un policier. Ils demandent où il est. La salle d'attente est pleine. Vous avez du sang sur votre blouse. Une travailleuse sociale est disponible.",
+   "questions": [
+    {
+     "id": "Q-066-008",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-01",
+      "KE-066-02"
+     ],
+     "enonce": "Que faites-vous avant de leur parler ? Choisissez-en DEUX.",
+     "choix": [
+      "Changer de blouse",
+      "Les conduire dans une pièce privée avec la travailleuse sociale",
+      "Leur annoncer la nouvelle dans le corridor",
+      "Demander au policier de le leur dire",
+      "Attendre une heure pour les ménager",
+      "Leur téléphoner depuis le poste"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un lieu calme, une tenue propre et une personne pour les soutenir préparent l'annonce.",
+     "pourquoi_pas": {
+      "2": "Le corridor ne protège ni leur intimité ni leur peine.",
+      "3": "L'annonce revient au médecin.",
+      "4": "L'attente ajoute à l'angoisse.",
+      "5": "Ils sont sur place ; on leur parle en personne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-lieu",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-soutien",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-02"
+     ],
+     "enonce": "Comment leur annoncez-vous le décès ? Choisissez-en UNE.",
+     "choix": [
+      "« J'ai une très mauvaise nouvelle. Votre fils est mort »",
+      "« Votre fils nous a quittés pour un monde meilleur »",
+      "« Son activité cardiaque n'est pas revenue »",
+      "« Il ne portait pas de casque, malheureusement »",
+      "« Son état est critique, préparez-vous »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On avertit, puis on emploie un mot clair. Les détours créent de la confusion.",
+     "pourquoi_pas": {
+      "1": "L'expression est floue et présume de leurs croyances.",
+      "2": "Le jargon peut laisser un espoir.",
+      "3": "La phrase blâme leur fils.",
+      "4": "Ce serait faux : il est mort."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-jargon",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-compassion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-02"
+     ],
+     "enonce": "Le père crie : « Vous l'avez laissé mourir ! » Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Rester calme, accueillir sa colère et écouter",
+      "Lui énumérer chaque geste posé par l'équipe",
+      "Lui répondre que c'est injuste",
+      "Quitter la pièce aussitôt",
+      "Appeler la sécurité par précaution"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La colère est une réaction au choc. On y répond avec empathie, sans se défendre.",
+     "pourquoi_pas": {
+      "1": "La justification sonne comme une défense ; elle viendra s'il la demande.",
+      "2": "L'argument attise la colère.",
+      "3": "Il se sentirait abandonné.",
+      "4": "Il crie, mais ne menace personne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-colere",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-emotions",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-04"
+     ],
+     "enonce": "Que leur offrez-vous avant leur départ ? Choisissez-en UNE.",
+     "choix": [
+      "Le nom d'une personne à joindre et un suivi",
+      "Un dépliant sur la sécurité à moto",
+      "Une ordonnance de sédatif pour chacun des deux",
+      "Une copie du dossier complet",
+      "Un rappel des heures de visite"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Ils auront des questions plus tard. Une personne-ressource et un suivi évitent qu'ils se sentent abandonnés.",
+     "pourquoi_pas": {
+      "1": "Le moment est cruel pour un conseil de prévention.",
+      "2": "La sédation n'est pas nécessaire d'emblée.",
+      "3": "Le dossier brut ajoute à la détresse.",
+      "4": "L'information est sans objet."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-abandon",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-soutien",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-066-04",
+   "milieu": "bureau",
+   "vignette": "Il y a dix jours, vous avez annoncé à une enseignante de 39 ans qu'elle avait une sclérose en plaques. Elle avait dit : « D'accord, merci », et était partie rapidement. Elle revient aujourd'hui, comme prévu. Elle n'a pas pris rendez-vous à la clinique spécialisée et a lu sur Internet qu'elle serait « en fauteuil roulant dans un an ». Elle dort trois heures par nuit.",
+   "questions": [
+    {
+     "id": "Q-066-012",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-066-04"
+     ],
+     "enonce": "Par quoi commencez-vous la visite ? Choisissez-en UNE.",
+     "choix": [
+      "« Qu'avez-vous retenu de notre rencontre ? »",
+      "« Pourquoi n'avez-vous pas pris rendez-vous ? »",
+      "« Il ne faut pas lire Internet »",
+      "« Voici les traitements offerts »",
+      "« Avez-vous informé votre employeur ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le suivi sert à vérifier ce que la personne a compris et l'effet de la nouvelle.",
+     "pourquoi_pas": {
+      "1": "La question sonne comme un reproche.",
+      "2": "La phrase juge sa recherche d'information.",
+      "3": "Elle ne peut pas l'entendre avant d'être comprise.",
+      "4": "L'emploi n'est pas la première urgence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-simple",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-temps",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-013",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-066-04"
+     ],
+     "enonce": "Quels effets de la nouvelle évaluez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Son humeur et ses idées suicidaires",
+      "Son sommeil et son fonctionnement",
+      "Le soutien autour d'elle",
+      "Ses réflexes ostéotendineux",
+      "Son taux de vitamine D",
+      "Sa connaissance de la maladie, notée sur dix",
+      "Les sites qu'elle consulte, un par un",
+      "Son choix de traitement définitif",
+      "Ses antécédents de chirurgie"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On évalue la détresse, le sommeil, le fonctionnement et le soutien, qui dictent l'aide à offrir.",
+     "pourquoi_pas": {
+      "3": "Le bilan neurologique se fera à la clinique spécialisée.",
+      "4": "Il n'éclaire pas l'effet de la nouvelle.",
+      "5": "On cherche ce qu'elle a compris, sans l'évaluer.",
+      "6": "Ce qu'elle a compris compte plus que la liste.",
+      "7": "Il est trop tôt ; elle n'a pas vu la clinique spécialisée.",
+      "8": "Ils n'aident pas à mesurer sa détresse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-suivi",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-DVG-soutien",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-04",
+      "KE-066-02"
+     ],
+     "enonce": "Comment corrigez-vous sa crainte du fauteuil roulant ? Choisissez-en UNE.",
+     "choix": [
+      "Reconnaître sa peur, puis donner des faits",
+      "Lui garantir qu'elle marchera à 80 ans",
+      "Lui dire de penser à autre chose",
+      "Lui lire les statistiques d'une étude",
+      "Lui dire de voir avec le spécialiste"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On accueille l'émotion avant l'information, donnée par petites portions et en mots clairs.",
+     "pourquoi_pas": {
+      "1": "Une promesse impossible brise la confiance.",
+      "2": "La phrase nie sa peur.",
+      "3": "Les chiffres bruts sont difficiles à interpréter.",
+      "4": "Elle resterait seule avec sa peur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-compassion",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-absorber",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-066-05",
+   "milieu": "domicile",
+   "vignette": "Une femme de 81 ans reçoit des soins à domicile. Son bilan révèle une leucémie aiguë. Elle entend mal et porte un appareil. Elle est apte. À votre arrivée, le téléviseur est allumé, trois petits-enfants jouent au salon et son fils veut enregistrer la discussion. Elle vous dit : « Docteur, vous avez l'air sérieux. »",
+   "questions": [
+    {
+     "id": "Q-066-015",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-01"
+     ],
+     "enonce": "Que faites-vous avant de lui parler ? Choisissez-en TROIS.",
+     "choix": [
+      "Éteindre le téléviseur",
+      "Vérifier qu'elle entend bien",
+      "Lui demander qui elle veut près d'elle",
+      "Demander au fils de l'annoncer",
+      "Parler depuis la porte",
+      "Commencer par l'examen physique complet",
+      "Remettre l'annonce à la visite suivante",
+      "Faire venir les petits-enfants",
+      "Expliquer d'abord la leucémie au fils"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Même à domicile, on crée un lieu calme, on compense la surdité et on respecte son choix des personnes présentes.",
+     "pourquoi_pas": {
+      "3": "L'annonce revient au médecin.",
+      "4": "On s'assoit près d'elle, à sa hauteur.",
+      "5": "L'examen retarde l'annonce qu'elle attend.",
+      "6": "Elle a deviné que c'est sérieux.",
+      "7": "Elle décidera de leur présence.",
+      "8": "Le fils ne doit pas le savoir avant elle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-lieu",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-participants",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-02"
+     ],
+     "enonce": "Vous lui annoncez la maladie. Elle se tait et regarde par la fenêtre. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Rester en silence et lui laisser du temps",
+      "Enchaîner avec les options de traitement offertes",
+      "Lui demander si elle a bien entendu",
+      "Lui dire que d'autres vivent pire",
+      "Changer de sujet pour l'apaiser"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un silence permet d'absorber la nouvelle. On reste présent et on attend qu'elle parle.",
+     "pourquoi_pas": {
+      "1": "Elle ne retiendrait rien pour l'instant.",
+      "2": "Vous avez déjà vérifié son audition.",
+      "3": "La comparaison banalise sa peine.",
+      "4": "Le changement de sujet la laisse seule avec la nouvelle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-temps",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-ecouter",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-066-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-066-04"
+     ],
+     "enonce": "Comment terminez-vous la visite ? Choisissez-en UNE.",
+     "choix": [
+      "Fixer une visite et laisser un numéro direct",
+      "Lui remettre un article de revue sur la leucémie",
+      "Attendre un appel de sa part",
+      "Transférer tout le suivi à l'oncologue",
+      "Lui faire signer un refus de traitement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un suivi précis et rapproché permet de reprendre l'information et de mesurer l'effet de la nouvelle.",
+     "pourquoi_pas": {
+      "1": "Un article ne répond pas à ses questions.",
+      "2": "Elle pourrait se croire abandonnée.",
+      "3": "Elle a besoin de son médecin de famille.",
+      "4": "Elle n'a pris aucune décision."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-suivi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-abandon",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
