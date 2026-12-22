@@ -60,9 +60,9 @@
      "choix": [
       "Une glycémie capillaire",
       "Une saturation en oxygène",
-      "Un dosage de la vitamine B12",
-      "Un bilan lipidique",
-      "Une spirométrie",
+      "Un dosage de la TSH",
+      "Une radiographie du crâne",
+      "Un électroencéphalogramme",
       "Un dosage de la ferritine"
      ],
      "bonnes": [
@@ -72,9 +72,9 @@
      "a_choisir": 2,
      "explication": "L'hypoglycémie et l'hypoxie sont des causes rapides à trouver et à corriger. On prend aussi les signes vitaux avec la température.",
      "pourquoi_pas": {
-      "2": "Une carence n'explique pas une agitation soudaine à traiter sur l'heure.",
-      "3": "Les lipides n'aident pas ici.",
-      "4": "La spirométrie exige une collaboration et n'aide pas.",
+      "2": "Le résultat est lent et n'aide pas dans l'immédiat.",
+      "3": "Elle ne montre pas un saignement ; une tomodensitométrie serait le bon examen.",
+      "4": "Il est difficile chez un homme agité et ne passe pas avant la glycémie.",
       "5": "La ferritine n'a pas d'utilité immédiate."
      },
      "sources": [
@@ -209,7 +209,7 @@
       "Sa première visite",
       "L'heure du rendez-vous",
       "Le motif de sa douleur",
-      "Sa carte d'assurance maladie périmée"
+      "Son dossier introuvable"
      ],
      "bonnes": [
       0,
@@ -224,7 +224,7 @@
       "5": "Une première visite n'est pas un signe.",
       "6": "L'heure n'est pas un signe.",
       "7": "Le motif seul n'indique pas de violence.",
-      "8": "Ce détail administratif est sans rapport."
+      "8": "C'est un problème administratif, pas un signe d'escalade."
      },
      "sources": [
       {
@@ -435,12 +435,12 @@
       "Une hypoxie",
       "Une infection",
       "Un effet de ses médicaments",
-      "Une hypercholestérolémie",
-      "Une arthrose cervicale",
-      "Une insuffisance veineuse",
-      "Une hernie hiatale",
-      "Une cataracte",
-      "Une carence en vitamine D"
+      "Une démence de longue date",
+      "Une schizophrénie tardive",
+      "Une opposition volontaire",
+      "Un trouble de la personnalité",
+      "Une dépression saisonnière",
+      "Une phobie des hôpitaux"
      ],
      "bonnes": [
       0,
@@ -450,12 +450,12 @@
      "a_choisir": 3,
      "explication": "La respiration rapide évoque une hypoxie ou une pneumonie. L'opioïde et l'antihistaminique sédatif peuvent aussi causer un delirium.",
      "pourquoi_pas": {
-      "3": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
-      "4": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
-      "5": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
-      "6": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
-      "7": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
-      "8": "Cette affection chronique n'explique pas une confusion apparue en une nuit."
+      "3": "Il était calme et orienté hier.",
+      "4": "Un début brusque après une opération évoque un delirium.",
+      "5": "Il est confus ; le croire méchant retarde le traitement.",
+      "6": "Il n'apparaît pas en une nuit.",
+      "7": "Elle ne cause pas un changement aussi brusque.",
+      "8": "Elle n'explique ni la peau chaude ni la respiration rapide."
      },
      "sources": [
       {

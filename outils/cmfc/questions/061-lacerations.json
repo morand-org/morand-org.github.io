@@ -24,7 +24,7 @@
       "L'amplitude du coude et de l'épaule",
       "La pression artérielle aux deux bras",
       "La flexion de chaque articulation contre résistance",
-      "La couleur des ongles de l'autre main"
+      "La mobilité du poignet du côté droit"
      ],
      "bonnes": [
       0,
@@ -36,7 +36,7 @@
       "1": "Cette mesure globale peut manquer un tendon coupé.",
       "2": "Ces articulations sont loin de la plaie.",
       "3": "Elle n'évalue pas la main.",
-      "5": "La comparaison utile est la perfusion des doigts blessés."
+      "5": "La main droite n'est pas blessée."
      },
      "sources": [
       {
@@ -512,10 +512,10 @@
      "enonce": "Quels autres renseignements cherchez-vous ? Choisissez-en DEUX.",
      "choix": [
       "Un diabète ou une immunosuppression",
-      "Le motif précis de la dispute",
+      "Une fracture passée de la même main",
       "Le statut de l'autre homme pour le VIH et les hépatites",
-      "La main qu'il utilise pour écrire son nom",
-      "Le nombre de témoins de la dispute",
+      "Un diabète chez un de ses parents",
+      "Le type d'analgésique pris hier",
       "L'heure de son dernier repas"
      ],
      "bonnes": [
@@ -525,9 +525,9 @@
      "a_choisir": 2,
      "explication": "Le diabète et l'immunosuppression augmentent le risque d'infection. Le sang et la salive exposent aux hépatites et, plus rarement, au VIH : on évalue le risque et la vaccination contre l'hépatite B.",
      "pourquoi_pas": {
-      "1": "Le motif ne change pas les soins immédiats.",
-      "3": "Elle est utile au pronostic fonctionnel, mais moins urgente.",
-      "4": "Il n'influence pas le risque.",
+      "1": "Elle ne change pas le risque d'infection de cette plaie.",
+      "3": "C'est son propre diabète qui augmenterait le risque.",
+      "4": "Il ne change ni le risque d'infection ni le traitement.",
       "5": "Cette information n'aide pas."
      },
      "sources": [
@@ -744,10 +744,10 @@
      "enonce": "Que cherchez-vous dans la bouche avant de fermer la lèvre ? Choisissez-en DEUX.",
      "choix": [
       "Une dent brisée ou mobile",
-      "Une carence en fer sur la langue",
-      "Un reflux au fond de la gorge",
+      "Une gencive tachée par le tabac",
+      "Un frein de la langue trop court",
       "Un fragment de dent dans la plaie",
-      "Une paralysie du voile du palais",
+      "Une langue sèche ou fendillée",
       "Une candidose sous la prothèse"
      ],
      "bonnes": [
@@ -757,9 +757,9 @@
      "a_choisir": 2,
      "explication": "Un choc sur la bouche peut briser une dent, et le fragment se loge dans la lèvre. Un corps étranger oublié augmente le risque d'infection et empêche la guérison.",
      "pourquoi_pas": {
-      "1": "Elle ne modifie pas la réparation.",
-      "2": "Il n'a pas de lien avec la chute.",
-      "4": "Un choc sur la lèvre ne la cause pas.",
+      "1": "Elle n'influence pas la réparation de la lèvre.",
+      "2": "C'est une variante de naissance, sans lien avec la chute.",
+      "4": "Elle renseigne sur l'hydratation, pas sur la plaie.",
       "5": "Elle se traite, mais n'est pas la priorité avant la fermeture."
      },
      "sources": [

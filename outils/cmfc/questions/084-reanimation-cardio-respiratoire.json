@@ -596,14 +596,14 @@
      "enonce": "Quels sujets explorez-vous avec lui pour établir son niveau de soins ? Choisissez-en TROIS.",
      "choix": [
       "Sa compréhension de sa maladie",
-      "Ses goûts en matière de musique",
+      "L'accord de son fils pour chaque soin",
       "Ses valeurs et ses craintes",
-      "Le métier de son fils",
-      "Le nom de son ancien médecin",
+      "Sa technique d'inhalation",
+      "Sa dose de furosémide",
       "Les soins qu'il refuserait",
-      "Le prix de sa résidence",
-      "Le montant de ses économies",
-      "La taille de son appartement"
+      "Son dernier résultat de spirométrie",
+      "Le coût d'une hospitalisation",
+      "Son ancien formulaire, à garder tel quel"
      ],
      "bonnes": [
       0,
@@ -613,12 +613,12 @@
      "a_choisir": 3,
      "explication": "Le niveau de soins traduit les valeurs et les volontés du patient en objectifs de soins, après une discussion. On vérifie sa compréhension, ses priorités et les interventions qu'il refuse.",
      "pourquoi_pas": {
-      "1": "Ce sujet crée un lien, sans fixer les objectifs.",
-      "3": "Il n'influence pas les volontés du patient.",
-      "4": "Il ne sert pas à cette décision.",
-      "6": "Il ne doit pas orienter les soins.",
-      "7": "Il ne relève pas de cette discussion.",
-      "8": "Elle concerne le milieu de vie."
+      "1": "Il est apte : la décision lui appartient.",
+      "3": "C'est utile au traitement, pas au niveau de soins.",
+      "4": "C'est un détail de traitement.",
+      "6": "Un chiffre ne dit pas ce qui compte pour lui.",
+      "7": "Il ne doit pas orienter son choix.",
+      "8": "Il date de trois ans et ne reflète plus sa volonté."
      },
      "sources": [
       {

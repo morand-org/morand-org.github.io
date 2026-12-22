@@ -21,14 +21,14 @@
      "enonce": "Quelles questions servent à distinguer une infection virale simple d'une cause plus grave ? Choisissez-en TROIS.",
      "choix": [
       "Avez-vous eu des contacts malades autour de vous ?",
-      "Votre toux est-elle pire quand il pleut ?",
+      "Votre toux est-elle pire la nuit ?",
       "Avez-vous craché du sang ?",
       "De quelle couleur exacte sont vos crachats ?",
       "Avez-vous une douleur au thorax en inspirant ?",
-      "Prenez-vous des vitamines l'hiver ?",
-      "Avez-vous déjà eu une otite ?",
-      "Dormez-vous avec une fenêtre ouverte ?",
-      "Buvez-vous beaucoup de produits laitiers ?"
+      "Le miel vous soulage-t-il ?",
+      "Avez-vous mal au ventre à force de tousser ?",
+      "Votre voix est-elle enrouée depuis le rhume ?",
+      "Votre toux vous gêne-t-elle au travail ?"
      ],
      "bonnes": [
       0,
@@ -38,12 +38,12 @@
      "a_choisir": 3,
      "explication": "Le contexte viral (rhume, contacts malades) appuie une bronchite aiguë. Une hémoptysie ou une douleur pleurale font penser à une embolie, à un pneumothorax ou à une pneumonie.",
      "pourquoi_pas": {
-      "1": "La météo n'aide pas au diagnostic.",
+      "1": "C'est fréquent dans une bronchite virale et peu spécifique.",
       "3": "La couleur ne distingue pas le virus de la bactérie.",
-      "5": "Elles ne changent pas la probabilité.",
-      "6": "Cet antécédent n'oriente pas ici.",
-      "7": "Elle n'aide pas au diagnostic.",
-      "8": "Ils ne causent pas la toux."
+      "5": "La réponse à un remède ne distingue pas les causes.",
+      "6": "C'est une douleur musculaire banale.",
+      "7": "L'enrouement est courant dans une infection virale.",
+      "8": "La gêne ne mesure pas la gravité."
      },
      "sources": [
       {
@@ -354,15 +354,15 @@
      ],
      "enonce": "Quelles questions aident à préciser la cause ? Choisissez-en TROIS.",
      "choix": [
-      "A-t-elle déjà eu une fracture ?",
+      "A-t-elle eu des coliques bébé ?",
       "S'est-elle étouffée au début ?",
-      "Quel était son poids à la naissance ?",
-      "Reconnaît-elle les couleurs ?",
+      "Quel antibiotique a-t-elle reçu d'abord ?",
+      "A-t-elle marché avant un an ?",
       "A-t-elle des quintes et vomit-elle ?",
-      "Mange-t-elle des légumes chaque jour ?",
+      "A-t-elle fait de la fièvre après un vaccin ?",
       "A-t-elle le nez bouché ou qui pique ?",
-      "Dort-elle avec une veilleuse ?",
-      "A-t-elle appris à faire du vélo ?"
+      "A-t-elle mal aux jambes le soir ?",
+      "Un parent a-t-il eu une pneumonie ?"
      ],
      "bonnes": [
       1,
@@ -372,12 +372,12 @@
      "a_choisir": 3,
      "explication": "Devant une toux persistante chez l'enfant, on cherche un étouffement (corps étranger), des quintes émétisantes (coqueluche), une rhinite, un reflux et des signes d'asthme.",
      "pourquoi_pas": {
-      "0": "Elle n'a pas de lien avec la toux.",
-      "2": "Il est peu utile quand la croissance est normale.",
-      "3": "Cette question évalue le développement.",
-      "5": "L'alimentation n'explique pas la toux.",
-      "7": "Elle n'aide pas au diagnostic.",
-      "8": "Cette question évalue la motricité."
+      "0": "Elles n'expliquent pas une toux à 4 ans.",
+      "2": "Les deux cures n'ont rien changé ; le nom n'oriente pas.",
+      "3": "Son développement moteur n'explique pas la toux.",
+      "5": "C'est une réaction courante, sans lien avec la toux.",
+      "7": "Des douleurs de croissance n'expliquent pas la toux.",
+      "8": "Une pneumonie passée chez un parent n'oriente pas."
      },
      "sources": [
       {
