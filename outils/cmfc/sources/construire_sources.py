@@ -4614,6 +4614,353 @@ SOURCES += [
      ], date="November 9, 2022", annee=2022),
 ]
 
+# --- Lot 14 : essoufflement, toux, thrombose, réanimation, empoisonnement, infections, dysurie ---
+L14 = "lot14/"; TCP = "https://thrombosiscanada.ca/clinical_guides/pdfs/"; BC14 = "https://handbook.bcehs.ca/clinical-practice-guidelines/"
+BCO14 = "BC Emergency Health Services, Provincial Health Services Authority (Colombie-Britannique)"
+BCR14 = "BCEHS Handbook, consulté le 22 décembre 2026"
+def TC(id, titre, fic, version, annee, portee, extraits):
+    return SX(id, titre, "Thrombose Canada (Thrombosis Canada)", "Guide clinique, version du " + version, annee, 2, "Guide clinique d'un organisme national", TCP + fic, portee, extraits, verif=VERIF_PDF11)
+def BH(id, titre, chemin, portee, extraits):
+    return SX(id, titre, BCO14, BCR14, 2026, 4, "Ligne directrice provinciale", BC14 + chemin + "/", portee, extraits)
+def JA(id, titre, ref, annee, doi, portee, extraits):
+    return SX(id, titre, "Journal de l'Association médicale canadienne (JAMC)", ref, annee, 5, "Synthèse clinique canadienne", "https://doi.org/" + doi, portee, extraits, verif=VERIF_PMC11)
+SOURCES += [
+  TC("SRC-TC-TVP-DIAGNOSTIC", "Deep Vein Thrombosis (DVT): Diagnosis", "DEEPVEINTHROMBOSISDIAGNOSIS_60.pdf", "7 mai 2025", 2025, "Adultes chez qui on soupçonne une TVP des membres inférieurs.", [
+     E("SRC-TVD-wells", "Diagnosis, 1", ["It is recommended that a validated clinical decision rule be used to characterize pre-test probability of DVT."], ["KE-094-01", "KE-094-04"], L14+"tc-dx.txt"),
+     E("SRC-TVD-anamnese", "Diagnostic Strategy", ["Patients with suspected DVT should first undergo a history and physical exam focused on the components of the Wells' Score, as well as symptoms and signs of PE"], ["KE-094-01"], L14+"tc-dx.txt"),
+     E("SRC-TVD-ddimeres", "D-dimer", ["they can also be elevated in a variety of other common conditions, including inflammatory diseases, malignancy, pregnancy, surgery", "This renders the test useful to help rule out DVT when negative but of little diagnostic value when positive."], ["KE-094-04"], L14+"tc-dx.txt"),
+     E("SRC-TVD-improbable", "Diagnostic Strategy", ["Patients with an unlikely PTP for DVT should then undergo D-dimer testing"], ["KE-094-04", "KE-094-01"], L14+"tc-dx.txt"),
+     E("SRC-TVD-probable", "Diagnostic Strategy", ["Patients with a likely PTP should have either a proximal CUS or whole leg CUS as the recommended first-line test."], ["KE-094-04", "KE-094-01"], L14+"tc-dx.txt"),
+     E("SRC-TVD-repeter", "Diagnostic Strategy", ["repeat proximal CUS in 5-7 days to exclude the possibility of distal DVT that has extended proximally", "Those with a negative whole leg CUS do not require D-dimer or repeat CUS."], ["KE-094-04"], L14+"tc-dx.txt"),
+     E("SRC-TVD-femorale", "Anatomy", ["the superficial femoral vein, also known as the femoral vein, is in fact a deep vein and not a superficial vein"], ["KE-094-04", "KE-094-05"], L14+"tc-dx.txt"),
+     E("SRC-TVD-attente", "Background", ["initiation of anticoagulation should be considered prior to confirmation of DVT while awaiting diagnostic tests, unless contraindications exist"], ["KE-094-02"], L14+"tc-dx.txt"),
+     ]),
+  TC("SRC-TC-TVP-TRAITEMENT", "Deep Vein Thrombosis (DVT): Treatment", "DEEPVEINTHROMBOSISTREATMENT_80.pdf", "2 novembre 2025", 2025, "Adultes atteints de TVP.", [
+     E("SRC-TVT-attente", "General measures", ["patients with moderate-to-high suspicion of DVT (except those with a high risk of bleeding) should start anticoagulant therapy before the diagnosis is confirmed"], ["KE-094-02"], L14+"tc-tx.txt"),
+     E("SRC-TVT-externe", "General measures", ["Outpatient management is preferred over hospital-based treatment except for patients with limb threatening DVT, patients with high risk of bleeding or patients who have additional indication for hospitalization."], ["KE-094-05", "KE-094-02"], L14+"tc-tx.txt"),
+     E("SRC-TVT-initial", "General measures", ["Initial treatment should have an immediate anticoagulant effect. Therefore, warfarin monotherapy or unfractionated heparin are not appropriate as a initial treatments."], ["KE-094-05", "KE-094-02"], L14+"tc-tx.txt"),
+     E("SRC-TVT-saignement", "General measures", ["For patients who cannot be therapeutically anticoagulated due to active bleeding or high bleeding risks", "Management may include placement of a retrievable inferior vena cava filter"], ["KE-094-02", "KE-094-05"], L14+"tc-tx.txt"),
+     E("SRC-TVT-choix", "Anticoagulant Agents", ["Guidelines recommend direct oral anticoagulant (DOAC) therapy (apixaban or rivaroxaban)", "EXCEPT for patients with a diagnosis of antiphospholipid syndrome, drug interactions (concomitant medications metabolized through the CYP3A4 enzyme or P-glycoprotein)"], ["KE-094-05"], L14+"tc-tx.txt"),
+     E("SRC-TVT-grossesse", "Anticoagulant Agents", ["LMWH is the option to be used as monotherapy for the full duration of treatment in patients with DVT in pregnancy. DOACs are contraindicated during pregnancy and in breastfeeding women"], ["KE-094-05"], L14+"tc-tx.txt"),
+     E("SRC-TVT-duree", "Anticoagulant Agents", ["All patients should be treated with anticoagulation for at least 3 months"], ["KE-094-05"], L14+"tc-tx.txt"),
+     E("SRC-TVT-apixaban", "Apixaban", ["apixaban is dosed at 10 mg PO twice daily for the first 7 days, followed by 5 mg PO twice daily for the duration of treatment"], ["KE-094-05"], L14+"tc-tx.txt"),
+     E("SRC-TVT-rivaroxaban", "Rivaroxaban", ["Rivaroxaban is dosed at 15 mg PO twice daily for the first 21 days, followed by 20 mg PO once daily for the duration of treatment."], ["KE-094-05"], L14+"tc-tx.txt"),
+     E("SRC-TVT-facteurs", "Background", ["Active malignancy, surgery, immobilization, and estrogen use/pregnancy are common transient provoking factors."], ["KE-094-01", "KE-094-06"], L14+"tc-tx.txt"),
+     ]),
+  TC("SRC-TC-PROPHYLAXIE", "Thromboprophylaxis: Hospitalized Medical Patients", "THROMBOPROPHYLAXISINHOSPITALIZ_45.pdf", "1er mai 2025", 2025, "Adultes hospitalisés pour un problème médical.", [
+     E("SRC-TPR-risque", "Background", ["Patients admitted with stroke, admitted to the intensive care unit or those with active cancer are at higher risk of VTE.", "age >60 years, reduced mobility, history of congestive heart failure, previous VTE, known thrombophilia"], ["KE-094-03"], L14+"tc-pro.txt"),
+     E("SRC-TPR-indication", "Recommendations", ["Acutely ill hospitalized medical patients at increased risk of VTE who are not bleeding or at high risk of bleeding should receive anticoagulant thromboprophylaxis, typically with a low molecular weight heparin (LMWH)."], ["KE-094-03"], L14+"tc-pro.txt"),
+     E("SRC-TPR-faible", "Recommendations", ["thromboprophylaxis for acutely ill hospitalized medical patients at low risk of VTE is not warranted"], ["KE-094-03"], L14+"tc-pro.txt"),
+     E("SRC-TPR-mecanique", "Recommendations", ["Patients with active bleeding or at high risk of bleeding should not receive pharmacologic thromboprophylaxis. In this latter situation, intermittent pneumatic compression (IPC) devices should be used."], ["KE-094-03"], L14+"tc-pro.txt"),
+     E("SRC-TPR-duree", "Duration", ["Anticoagulant thromboprophylaxis should generally continue until acute care hospital discharge and not be extended beyond the period of hospitalization."], ["KE-094-03"], L14+"tc-pro.txt"),
+     ]),
+  TC("SRC-TC-SPT", "Post Thrombotic Syndrome (PTS)", "79_37.pdf", "15 octobre 2025", 2025, "Personnes ayant eu une TVP.", [
+     E("SRC-SPT-definition", "Background", ["PTS is a chronic condition that develops in 20% to 50% of patients after DVT."], ["KE-094-07"], L14+"tc-spt.txt"),
+     E("SRC-SPT-bas-prevention", "Prevention", ["routine use of ECS for two years to prevent PTS in DVT patients is no longer recommended"], ["KE-094-07"], L14+"tc-spt.txt"),
+     E("SRC-SPT-bas-symptomes", "Prevention", ["In patients with significant DVT-related swelling, ECS should be tried to relieve symptoms and used for as long as the patient finds them to be effective."], ["KE-094-07"], L14+"tc-spt.txt"),
+     E("SRC-SPT-traitement", "Treatment", ["Regular daily use of good-quality ECS as well as exercise may reduce leg swelling and discomfort."], ["KE-094-07"], L14+"tc-spt.txt"),
+     E("SRC-SPT-recidive", "Prevention", ["As ipsilateral DVT recurrence is a strong risk factor for PTS, preventing recurrent DVT by providing therapeutic and adequate duration of anticoagulation for the initial DVT is important."], ["KE-094-07", "KE-094-05"], L14+"tc-spt.txt"),
+     E("SRC-SPT-genou", "Compression", ["Knee-length ECS and thigh-length ECS have been shown to have similar physiologic effects but knee-length are easier to apply, more comfortable and less costly."], ["KE-094-07"], L14+"tc-spt.txt"),
+     ]),
+  TC("SRC-TC-THROMBOPHILIE", "Thrombophilia: Deficiencies in Protein C, Protein S and Antithrombin", "DEFICIENCIESINPROTEINCPROTEINS_38.pdf", "10 novembre 2025", 2025, "Personnes chez qui on envisage une recherche de thrombophilie.", [
+     E("SRC-THP-provoquee", "Testing", ["Testing is generally not advised after VTE provoked by a strong trigger"], ["KE-094-06"], L14+"tc-pc.txt"),
+     E("SRC-THP-anticoagulant", "Testing", ["Testing while a patient is on anticoagulants can significantly skew results"], ["KE-094-06"], L14+"tc-pc.txt"),
+     E("SRC-THP-specialiste", "Testing", ["Specialist advice should be sought before considering thrombophilia testing in patients with DVT or PE."], ["KE-094-06"], L14+"tc-pc.txt"),
+     ]),
+  TC("SRC-TC-DUREE", "Venous Thromboembolism: Duration of Treatment", "DURATIONOFANTICOAGULANTTHERAPY_101.pdf", "9 avril 2026", 2026, "Adultes traités pour une thromboembolie veineuse.", [
+     E("SRC-DUR-provoquee", "Provoked VTE", ["Patients with VTE provoked by a major transient risk factor which has resolved should receive only 3 months of anticoagulation"], ["KE-094-05"], L14+"tc-duree.txt"),
+     E("SRC-DUR-prolongee", "Extended therapy", ["Extended anticoagulation is generally recommended for patients with persistent risk factors (e.g., cancer, ongoing immobility, antiphospholipid syndrome, high-risk thrombophilia) and for those with recurrent unprovoked VTE."], ["KE-094-05", "KE-094-06"], L14+"tc-duree.txt"),
+     E("SRC-DUR-revision", "Extended therapy", ["For patients receiving extended therapy beyond 3 months, the decision should be revisited annually"], ["KE-094-05"], L14+"tc-duree.txt"),
+     E("SRC-DUR-thrombophilie", "Thrombophilia", ["Consultation with a Thrombosis specialist or Hematologist is suggested to complete thrombophilia testing in patients with weakly provoked or unprovoked VTE."], ["KE-094-06"], L14+"tc-duree.txt"),
+     E("SRC-DUR-hereditaire", "Risk factors", ["Patients with antithrombin, protein C or protein S deficiency or who are homozygous or compound heterozygous for factor V Leiden and/or prothrombin G20210A with a history of VTE have a high risk of recurrent VTE."], ["KE-094-06"], L14+"tc-duree.txt"),
+     ]),
+  TC("SRC-TC-AOD", "DOACs: Comparison and Frequently Asked Questions", "COMPARISONOFNEWORALANTICOAGULA_77.pdf", "29 janvier 2024", 2024, "Personnes qui prennent un anticoagulant oral direct.", [
+     E("SRC-AOD-suivi", "Monitoring", ["It is prudent to perform routine follow-up at least every 6-12 months in patients who are receiving long-term treatment with a DOAC.", "perform a complete count (CBC) and assessment of kidney function (creatinine), and review medication interactions (prescription, over the counter, herbal supplements)"], ["KE-094-05"], L14+"tc-doac.txt"),
+     E("SRC-AOD-adhesion", "Monitoring", ["periodic follow-up is useful to check for adherence to DOAC treatment, and to plan for treatment interruptions for upcoming procedures"], ["KE-094-05"], L14+"tc-doac.txt"),
+     ]),
+  TC("SRC-TC-WARFARINE", "Warfarin", "WARFARIN_48.pdf", "5 juillet 2026", 2026, "Personnes traitées par la warfarine.", [
+     E("SRC-WAR-chevauchement", "Initial Treatment of Acute VTE", ["Initial treatment of acute VTE with warfarin should be combined with an immediate-acting parenteral anticoagulant such as low molecular weight heparin (LMWH) for at least 5 days"], ["KE-094-05"], L14+"tc-war.txt"),
+     E("SRC-WAR-alimentation", "Special Considerations", ["Patients should be encouraged to maintain a regular and consistent diet"], ["KE-094-05"], L14+"tc-war.txt"),
+     ]),
+  TC("SRC-TC-RNI", "Warfarin: Management of Out-of-Range INRs", "45_57.pdf", "5 février 2024", 2024, "Personnes traitées par la warfarine.", [
+     E("SRC-RNI-interactions", "Table 2", ["Antibiotics: sulfamethoxazole/trimethoprim, metronidazole, quinolones", "Acetaminophen >1 g/day"], ["KE-094-05"], L14+"tc-inr.txt"),
+     ]),
+  JA("SRC-JAMC-TVS-2026", "Superficial vein thrombosis in a 45-year-old woman", "CMAJ 2026;198:E1615-E1617", 2026, "10.1503/cmaj.261286", "Adultes atteints de thrombose veineuse superficielle.", [
+     E("SRC-TVS-echo", "Investigation", ["characterizing the thrombus length and proximity to the deep system guides anticoagulation dose and duration"], ["KE-094-01", "KE-094-04"], L14+"tvs.txt"),
+     E("SRC-TVS-jonction", "Risque", ["An SVT within 3 cm of the saphenofemoral junction is at higher risk of progression to a DVT than an SVT more than 3 cm from the saphenofemoral junction."], ["KE-094-01", "KE-094-04"], L14+"tvs.txt"),
+     E("SRC-TVS-courte", "Traitement", ["Anticoagulation is not routinely indicated for patients with a short, localized SVT", "Management focuses on symptom relief using topical or oral nonsteroidal anti-inflammatory drugs (NSAIDs) and warm compresses."], ["KE-094-01"], L14+"tvs.txt"),
+     ]),
+  JA("SRC-JAMC-TOUX-2024", "Postinfectious cough in adults", "CMAJ 2024;196:E157", 2024, "10.1503/cmaj.231523", "Adultes.", [
+     E("SRC-TPI-definition", "Définition", ["Postinfectious cough is defined as a subacute cough, with symptoms lasting between 3 and 8 weeks."], ["KE-096-01b", "KE-096-03a"], L14+"postinf.txt"),
+     E("SRC-TPI-exclusion", "Diagnostic", ["This clinical diagnosis requires a preceding respiratory infection, absence of concerning physical examination findings, and exclusion of other subacute cough mimics (e.g., asthma, chronic obstructive pulmonary disease [COPD], gastroesophageal reflux disease, or angiotensin-converting enzyme inhibitor use)."], ["KE-096-01b", "KE-096-03a", "KE-096-04"], L14+"postinf.txt"),
+     E("SRC-TPI-coqueluche", "Diagnostic", ["Pertussis should be considered in patients with a paroxysmal cough, post-tussive vomiting, and inspiratory whoop."], ["KE-096-01b", "KE-096-02", "KE-096-03a"], L14+"postinf.txt"),
+     E("SRC-TPI-alarme", "Signaux d'alarme", ["The presence of hemoptysis, systemic symptoms, dysphagia, excessive dyspnea, or hoarseness warrants investigations such as a chest radiograph.", "Other red flags include a history of recurrent pneumonia or an extended history of smoking."], ["KE-096-03a", "KE-096-03b", "KE-096-04"], L14+"postinf.txt"),
+     E("SRC-TPI-chronique", "Toux prolongée", ["Coughs that last longer than 8 weeks are considered chronic and require further assessment, such as a pulmonary function test to rule out asthma or COPD."], ["KE-096-03b", "KE-096-05", "KE-096-04"], L14+"postinf.txt"),
+     E("SRC-TPI-traitement", "Traitement", ["Most trials found cough symptoms improve without medication, highlighting the self-limiting nature of postinfectious cough."], ["KE-096-01c"], L14+"postinf.txt"),
+     E("SRC-TPI-rassurer", "Traitement", ["Reassuring patients that postinfectious cough is time limited and self resolving can reduce unnecessary prescriptions, including of antibiotics."], ["KE-096-01c"], L14+"postinf.txt"),
+     ]),
+  CW7("SRC-CWC-SCT-2026", "Respiratory Medicine: tests and treatments to question", "Canadian Thoracic Society", "August 2026", 2026, "respiratory-medicine", "Adultes surtout.", [
+     E("SRC-CWS-toux", "Recommandation sur la toux", ["treat adult cough with antibiotics even if it lasts more than 1 week, unless bacterial pneumonia is suspected (mean viral cough duration is 18 days)"], ["KE-096-01c", "KE-053-02a"], L14+"cwc-sct.txt"),
+     E("SRC-CWS-mpoc", "Recommandation 1", ["A diagnosis of COPD should be considered in any patient who has dyspnea, chronic cough, and/or sputum production and an appropriate history of exposure to noxious stimuli."], ["KE-096-05", "KE-036-01"], L14+"cwc-sct.txt"),
+     ]),
+  HL("SRC-HL-TOUX-ADULTE", "Coughs, Age 12 and Older", "coughs-age-12-and-older", "Personnes de 12 ans et plus.", [
+     E("SRC-HTA-aspiration", "Causes", ["Blockage of the airway by an inhaled object, such as food or a pill."], ["KE-096-01a"], L14+"hl-toux12.txt"),
+     E("SRC-HTA-travail", "Causes", ["Exposure to dust, fumes, and chemicals in the workplace."], ["KE-096-03a"], L14+"hl-toux12.txt"),
+     ], date="March 1, 2023"),
+  SX("SRC-HL-TOUX-ENFANT", "Coughs, Age 11 and Younger", "HealthLink BC (gouvernement de la Colombie-Britannique)", "Page consultée le 22 décembre 2026", 2026, 4, "Information clinique provinciale", "https://www.healthlinkbc.ca/healthwise/coughs-age-11-and-younger", "Enfants de 11 ans et moins. Source provinciale de rang 4.", [
+     E("SRC-HTE-rgo", "Causes", ["This type of coughing may be a symptom of gastroesophageal reflux disease (GERD) . It may awaken your child from sleep."], ["KE-096-02"], L14+"hl-toux11.txt"),
+     E("SRC-HTE-asthme", "Causes", ["A chronic dry cough may be a sign of mild asthma."], ["KE-096-02"], L14+"hl-toux11.txt"),
+     E("SRC-HTE-corps-etranger", "Causes", ["Blockage of the airway by an inhaled object, such as food, a piece of a balloon, or a small toy."], ["KE-096-02", "KE-036-02"], L14+"hl-toux11.txt"),
+     E("SRC-HTE-rhinorrhee", "Causes", ["This can cause a productive cough or make your child feel the need to clear their throat often."], ["KE-096-02"], L14+"hl-toux11.txt"),
+     E("SRC-HTE-antibiotique", "Traitement", ["Antibiotics aren't used to treat viral illnesses. They don't change the course of viral infections."], ["KE-096-01c", "KE-053-02a"], L14+"hl-toux11.txt"),
+     E("SRC-HTE-miel", "Soins", ["Honey or lemon juice in warm water or tea may help a dry, hacking cough.", "give honey to children younger than 1 year of age"], ["KE-096-01c"], L14+"hl-toux11.txt"),
+     ]),
+  SX("SRC-HL-COQUELUCHE", "Whooping Cough (Pertussis)", "HealthLink BC (gouvernement de la Colombie-Britannique)", "Page consultée le 22 décembre 2026", 2026, 4, "Information clinique provinciale", "https://www.healthlinkbc.ca/healthwise/whooping-cough-pertussis", "Tous les âges. Source provinciale de rang 4.", [
+     E("SRC-HCQ-phases", "Symptômes", ["Early symptoms of whooping cough are similar to a common cold and can last for 1 to 2 weeks.", "Later-stage symptoms happen after 1 or 2 weeks and can last for 10 weeks or more."], ["KE-096-02", "KE-096-01b"], L14+"hl-coqueluche.txt"),
+     E("SRC-HCQ-apnee", "Symptômes", ["Apnea in babies. This is a slight pause in breathing."], ["KE-096-02"], L14+"hl-coqueluche.txt"),
+     ]),
+  HL("SRC-HL-CANCER-POUMON", "Lung Cancer", "lung-cancer", "Adultes.", [
+     E("SRC-HCP-toux", "Symptômes", ["A new cough or a cough that doesn't go away. In smokers who have a chronic cough, a change in how severe their cough is or how much they cough.", "Hoarseness."], ["KE-096-03a", "KE-096-05"], L14+"hl-poumon.txt"),
+     ], date="March 1, 2023"),
+  HL("SRC-HL-PNEUMOTHORAX", "Collapsed Lung (Pneumothorax)", "collapsed-lung-pneumothorax", "Adultes et adolescents.", [
+     E("SRC-HPT-symptomes", "Symptômes", ["Sudden, severe, and sharp chest pain on the same side as the collapsed lung."], ["KE-096-01a", "KE-036-02"], L14+"hl-pneumothorax.txt"),
+     E("SRC-HPT-diagnostic", "Diagnostic", ["A pneumothorax usually is diagnosed through a physical examination and a chest X-ray."], ["KE-096-01a", "KE-036-02"], L14+"hl-pneumothorax.txt"),
+     E("SRC-HPT-tabac", "Facteurs", ["People who smoke cigarettes are more likely to develop a pneumothorax than those who don't."], ["KE-096-01a"], L14+"hl-pneumothorax.txt"),
+     ], date="November 14, 2022", annee=2022),
+  HL("SRC-HL-HYPERVENTILATION", "Hyperventilation", "hyperventilation", "Adultes et adolescents.", [
+     E("SRC-HYV-definition", "Aperçu", ["It also can lead to numbness or tingling in your hands or feet, anxiety , fainting, and sore chest muscles."], ["KE-036-04", "KE-036-01"], L14+"hl-hyperv.txt"),
+     E("SRC-HYV-autre-cause", "Aperçu", ["Symptoms can be like ones from another more serious medical problem, such as a lung problem."], ["KE-036-04", "KE-036-03b"], L14+"hl-hyperv.txt"),
+     ], date="November 14, 2022", annee=2022),
+  BH("SRC-BCEHS-EP", "B06: Pulmonary Embolism", "b-airway-and-breathing/b06-pulmonary-embolism", "Adultes chez qui on soupçonne une embolie pulmonaire.", [
+     E("SRC-BEP-facteurs", "General Information", ["Malignancy Pregnancy or other hormonal change (e.g., birth control) Recent stroke Recent hospitalization or restriction of movement"], ["KE-036-02", "KE-096-01a", "KE-094-01", "KE-036-04"], L14+"eh-b06.txt"),
+     E("SRC-BEP-signes", "General Information", ["Sudden onset shortness of breath at rest or on exertion Pleuritic chest pain Cough"], ["KE-036-02", "KE-096-01a", "KE-096-03a", "KE-036-04"], L14+"eh-b06.txt"),
+     E("SRC-BEP-variable", "General Information", ["The severity of symptoms caused by a pulmonary embolism can be extremely variable. Patients can be asymptomatic or near death."], ["KE-036-02", "KE-096-01a"], L14+"eh-b06.txt"),
+     ]),
+  BH("SRC-BCEHS-OAP", "C06: Acute Pulmonary Edema", "c-cardiovascular/c06-acute-pulmonary-edema", "Adultes atteints d'œdème pulmonaire aigu.", [
+     E("SRC-BOA-origine", "Essentials", ["differentiate between cardiogenic pulmonary edema, asthma, pneumonia, or chronic obstructive pulmonary disease"], ["KE-036-02", "KE-036-03c"], L14+"eh-c06.txt"),
+     E("SRC-BOA-position", "Essentials", ["many patients with pulmonary edema will be unable to tolerate a supine or semi-recumbent position"], ["KE-036-02"], L14+"eh-c06.txt"),
+     ]),
+  BH("SRC-BCEHS-OBSTRUCTION", "B02: Airway Obstruction", "b-airway-and-breathing/b02-airway-obstruction", "Tous les âges.", [
+     E("SRC-BOB-partielle", "Essentials", ["patients with a partial airway obstruction and signs of poor air exchange – stridor, weak cough, and/or cyanosis – must be treated as a complete airway obstruction"], ["KE-036-02", "KE-084-05"], L14+"eh-b02.txt"),
+     E("SRC-BOB-poussees", "Additional Treatment Information", ["Abdominal or chest thrusts are indicated for complete airway obstructions in conscious patients. Use chest thrusts in pregnant or obese patients"], ["KE-036-02", "KE-084-05"], L14+"eh-b02.txt"),
+     E("SRC-BOB-inconscient", "Essentials", ["If in doubt as to the ability to ventilate an unconscious patient, begin chest compressions."], ["KE-084-05"], L14+"eh-b02.txt"),
+     ]),
+  BH("SRC-BCEHS-VOIES", "B01: Airway Management", "b-airway-and-breathing/b01-airway-management", "Tous les âges.", [
+     E("SRC-BVO-moins-invasif", "Essentials", ["Airway interventions progress from minimally to maximally invasive."], ["KE-084-05"], L14+"eh-b01.txt"),
+     E("SRC-BVO-subluxation", "General Information", ["Jaw thrust is the most effective manual maneuver to open an airway when airway muscle tone is lost."], ["KE-084-05", "KE-032-07b"], L14+"eh-b01.txt"),
+     E("SRC-BVO-efficacite", "Essentials", ["Chest rise, breath sounds, and consciousness are all important clinical assessments of effective ventilation."], ["KE-084-05", "KE-032-07c"], L14+"eh-b01.txt"),
+     ]),
+  BH("SRC-BCEHS-ARRET", "N02: Adult Cardiac Arrest", "n-cardiac-arrest-management/n02-adult-cardiac-arrest", "Adultes en arrêt cardiorespiratoire.", [
+     E("SRC-BAR-priorites", "General Information", ["rapid defibrillation are the primary goals"], ["KE-084-02"], L14+"eh-n02.txt"),
+     E("SRC-BAR-ratio", "Essentials", ["a ratio of 30:2 for compressions and ventilations when ventilating with a pharyngeal airway and bag-valve mask only"], ["KE-084-05"], L14+"eh-n02.txt"),
+     E("SRC-BAR-causes", "Essentials", ["Recognition & correction of reversible causes: Hypovolemia Hypoxia Hydrogen ion (acidosis) Hypo/Hyperkalemia Hypothermia"], ["KE-084-04"], L14+"eh-n02.txt"),
+     E("SRC-BAR-rythmes", "Introduction", ["neither VF nor pVT have any meaningful cardiac output"], ["KE-084-02", "KE-084-03"], L14+"eh-n02.txt"),
+     E("SRC-BAR-abandonnes", "General Information", ["should no longer be used routinely: Atropine during PEA Sodium bicarbonate Calcium Magnesium"], ["KE-084-03", "KE-084-01"], L14+"eh-n02.txt"),
+     ]),
+  BH("SRC-BCEHS-BRADY", "C02: Bradycardia", "c-cardiovascular/c02-bradycardia", "Adultes.", [
+     E("SRC-BBR-atropine", "Additional Treatment Information", ["Although atropine remains the first-line therapy in adult symptomatic bradycardia"], ["KE-084-03"], L14+"eh-c02.txt"),
+     E("SRC-BBR-asymptomatique", "Essentials", ["Patients with adequate perfusion and a low heart rate may require monitoring and conveyance, but no treatment."], ["KE-084-03"], L14+"eh-c02.txt"),
+     E("SRC-BBR-hyperkaliemie", "Additional Treatment Information", ["Renal failure can precipitate hyperkalemia, which can cause a dangerous accumulation of AV node blocking agents (calcium channel blockers or beta blockers), producing significant bradycardia and hypoperfusion"], ["KE-084-04"], L14+"eh-c02.txt"),
+     ]),
+  BH("SRC-BCEHS-TSV", "C03: Narrow Complex Tachycardia", "c-cardiovascular/c03-narrow-complex-tachycardia", "Adultes.", [
+     E("SRC-BTS-compensatrice", "Essentials", ["if the tachycardia is believed to be compensatory (e.g., pain, hypovolemia, fever, hypoxia)"], ["KE-084-03", "KE-084-04"], L14+"eh-c03.txt"),
+     E("SRC-BTS-adenosine", "Essentials", ["Adenosine is the preferred treatment option for patients experiencing mild to moderate symptoms believed to be associated with a supraventricular tachycardia and whose dysrhythmias cannot be terminated through a modified Valsalva maneuver."], ["KE-084-03"], L14+"eh-c03.txt"),
+     E("SRC-BTS-cardioversion", "Essentials", ["Electrical cardioversion should be reserved for those patients with severe symptoms or who show signs of significant hemodynamic instability"], ["KE-084-03"], L14+"eh-c03.txt"),
+     E("SRC-BTS-FA", "General Information", ["The rhythm in atrial fibrillation is irregularly irregular and there are no discernable P-waves on the ECG."], ["KE-084-03"], L14+"eh-c03.txt"),
+     ]),
+  BH("SRC-BCEHS-TV", "C04: Wide Complex Tachycardia", "c-cardiovascular/c04-wide-complex-tachycardia", "Adultes.", [
+     E("SRC-BTV-instable", "Essentials", ["Altered or rapidly falling level of consciousness Systolic blood pressure < 90 mmHg Ischemic chest pain Significant shortness of breath or signs of cardiogenic pulmonary edema"], ["KE-084-03"], L14+"eh-c04.txt"),
+     E("SRC-BTV-synchronisee", "Additional Treatment Information", ["Unstable patients should be cardioverted as soon as possible.", "Synchronized cardioversion is the preferred choice in monomorphic WCT."], ["KE-084-03"], L14+"eh-c04.txt"),
+     E("SRC-BTV-polymorphe", "Additional Treatment Information", ["Unstable polymorphic WCT should be defibrillated (unsynchronized cardioversion)"], ["KE-084-03", "KE-084-02"], L14+"eh-c04.txt"),
+     E("SRC-BTV-presumer", "General Information", ["the vast majority are, and should be managed as, ventricular tachycardia"], ["KE-084-03"], L14+"eh-c04.txt"),
+     ]),
+  BH("SRC-BCEHS-HYPERK", "E03: Hyperkalemia", "e-medical-emergencies/e03-hyperkalemia", "Adultes.", [
+     E("SRC-BHK-ecg", "General Information", ["Tall, tented T-waves Flattened or absent P-waves Prolonged PR Interval Wide QRS Bradycardia"], ["KE-084-04"], L14+"eh-e03.txt"),
+     E("SRC-BHK-empirique", "Introduction", ["In rare cases with signs of hemodynamic compromise and potentially life-threatening arrhythmias, a clinical suspicion of hyperkalemia may be sufficient for initiating treatment."], ["KE-084-04"], L14+"eh-e03.txt"),
+     E("SRC-BHK-stabiliser", "Essentials", ["This can be accomplished by stabilizing the myocardium, shifting potassium back into the intracellular space, and removing excess potassium from the body."], ["KE-084-04"], L14+"eh-e03.txt"),
+     E("SRC-BHK-causes", "General Information", ["Decreased excretion, caused by acute or end-stage chronic renal failure, or by some drugs (such as nonsteroidal anti-inflammatory drugs, cyclosporine, potassium-sparing diuretics, and ACE inhibitors)"], ["KE-084-04"], L14+"eh-e03.txt"),
+     ]),
+  BH("SRC-BCEHS-ARRET-PED", "M06: Pediatrics - Cardiac Arrest", "m-pediatric-and-neonatal-emergencies/m06-pediatrics-cardiac-arrest", "Enfants de 11 ans et moins, avant la puberté.", [
+     E("SRC-BAP-ratio", "Essentials", ["Chest compression to ventilation ratio 15:2 (two-rescuer) or 30:2 (single-rescuer)"], ["KE-084-05", "KE-084-09"], L14+"eh-m06.txt"),
+     E("SRC-BAP-hypoxemie", "Essentials", ["Hypoxemia particularly remains a common cause of cardiac arrest in pediatrics."], ["KE-084-04", "KE-084-05"], L14+"eh-m06.txt"),
+     E("SRC-BAP-epinephrine", "Essentials", ["For initial non-shockable rhythms, administering epinephrine as soon as possible."], ["KE-084-09", "KE-084-03"], L14+"eh-m06.txt"),
+     ]),
+  BH("SRC-BCEHS-PEDIATRIE-GEN", "M00: Pediatrics - General", "m-pediatric-and-neonatal-emergencies/m00-pediatrics-general", "Enfants.", [
+     E("SRC-BPG-poids", "Calculating Weight", ["Parent or primary caregiver estimation is most accurate", "Use of length-based measurements (eg, Broselow, Handtevy, PAWPER, or Mercy tapes)"], ["KE-084-09"], L14+"eh-m00.txt"),
+     E("SRC-BPG-age", "Calculating Weight", ["Age-based methods can be used but will often be highly inaccurate."], ["KE-084-09"], L14+"eh-m00.txt"),
+     ]),
+  BH("SRC-BCEHS-CESSATION", "R02: Resuscitation Decision Making", "r-resuscitation-decision-making/r02-resuscitation-decision-making", "Adultes en arrêt cardiorespiratoire hors de l'hôpital.", [
+     E("SRC-BCE-temoin", "Essentials", ["30-minute minimum resuscitation criteria are for patients with witnessed arrests, who may have had transient ROSC, but whose initial rhythm was non-shockable."], ["KE-084-06"], L14+"eh-r02.txt"),
+     E("SRC-BCE-defibrillable", "Essentials", ["40-minute minimum resuscitation criteria is an extended effort for patients whose initial rhythm was shockable."], ["KE-084-06"], L14+"eh-r02.txt"),
+     E("SRC-BCE-futile", "Essentials", ["patients who have a very low likelihood of meaningful survival, where resuscitation of a futile patient may be distressing for patient, family, and health care personnel"], ["KE-084-06"], L14+"eh-r02.txt"),
+     ]),
+  BH("SRC-BCEHS-DIRECTIVES", "R04: Advance Directives, MOST, and No CPR Orders", "r-resuscitation-decision-making/r04-advance-directives-most-and-no-cpr-orders", "Adultes ; cadre légal de la Colombie-Britannique.", [
+     E("SRC-BDI-apte", "Overriding an Advance Directive", ["A competent patient can always make decisions regarding their own care."], ["KE-084-07", "KE-084-06"], L14+"eh-r04.txt"),
+     E("SRC-BDI-inapte", "Overriding an Advance Directive", ["in the event they are either unable, or not considered competent to communicate them"], ["KE-084-07", "KE-084-06"], L14+"eh-r04.txt"),
+     ]),
+  SX("SRC-SCSI-FAMILLE-2015", "Family presence during resuscitation: A Canadian Critical Care Society position paper", "Société canadienne de soins intensifs", "Can Respir J 2015;22:201 (résumé)", 2015, 2, "Énoncé de position d'une société nationale", "https://doi.org/10.1155/2015/532721", "Familles d'adultes en réanimation.", [
+     E("SRC-FAM-issues", "Résumé", ["patient outcomes are not affected by the offering of family presence during resuscitation (FPDR), and that psychological outcomes are neutral or improved in family members of adult patients"], ["KE-084-08"], L14+"famille.txt"),
+     E("SRC-FAM-accompagnateur", "Résumé", ["Experienced chaperones should accompany and support family members in the resuscitation area."], ["KE-084-08"], L14+"famille.txt"),
+     E("SRC-FAM-composante", "Résumé", ["FPDR should be considered to be an important component of patient and family-centred care."], ["KE-084-08"], L14+"famille.txt"),
+     ], note="Seul le résumé a pu être lu.", verif=VERIF_PMC11),
+  CW7("SRC-CWC-SLD", "Long-Term Care: tests and treatments to question", "Canadian Society for Long-Term Care Medicine", "September 2025", 2025, "long-term-care", "Personnes vivant en soins de longue durée.", [
+     E("SRC-CWL-urine", "Recommandation sur l'urine", ["do a urine dip or urine culture unless there are clear signs and symptoms of a urinary tract infection (UTI)"], ["KE-053-01b", "KE-031-01", "KE-053-04"], L14+"cwc-ssld.txt"),
+     E("SRC-CWL-sonde", "Recommandation sur l'alimentation", ["Inserting a feeding tube does not prolong or improve the quality of life in patients with advanced dementia."], ["KE-084-07"], L14+"cwc-ssld.txt"),
+     E("SRC-CWL-pneumonie", "Recommandation sur l'alimentation", ["tube feeding is associated with higher mortality and risk of pneumonia"], ["KE-084-07"], L14+"cwc-ssld.txt"),
+     ]),
+  CW7("SRC-CWC-MICRO", "Medical Microbiology: tests and treatments to question", "Canadian Association of Medical Microbiologists", "June 2021", 2021, "medical-microbiology", "Tous les milieux.", [
+     E("SRC-CWM-urine", "Recommandation 1", ["Cloudy or malodorous urine are not specific findings of urinary tract infection and should not prompt culture unless acute urinary tract symptoms are present."], ["KE-053-01b", "KE-031-01"], L14+"cwc-micro.txt"),
+     E("SRC-CWM-cdiff", "Recommandation 2", ["Only liquid stool specimens should be collected or processed for C. difficile detection"], ["KE-053-01a", "KE-053-01b"], L14+"cwc-micro.txt"),
+     E("SRC-CWM-ulcere", "Recommandation 3", ["obtain swabs from superficial ulcers for culture as they are prone to both false positive and false negative results with respect to the cause of the infection", "All wounds are colonized with microorganisms."], ["KE-053-01a", "KE-053-01b"], L14+"cwc-micro.txt"),
+     ]),
+  HL("SRC-HL-CULTURE-URINE", "Urine Culture", "urine-culture", "Tous les âges.", [
+     E("SRC-HCU-jet", "Technique", ["This method helps protect the urine sample from germs that are normally found on the penis or vagina."], ["KE-053-01a"], L14+"hl-ecbu.txt"),
+     E("SRC-HCU-matin", "Technique", ["The first urine of the day is best because bacterial levels will be higher."], ["KE-053-01a"], L14+"hl-ecbu.txt"),
+     ], date="September 8, 2022", annee=2022),
+  HL("SRC-HL-CULTURE-GORGE", "Throat Culture", "throat-culture", "Tous les âges.", [
+     E("SRC-HCG-technique", "Technique", ["A clean cotton swab will be rubbed over the back of your throat, around your tonsils, and over any red areas or sores to collect a sample."], ["KE-053-01a"], L14+"hl-culture.txt"),
+     ], date="September 8, 2022", annee=2022),
+  BH("SRC-BCEHS-SEPSIS", "K02: Sepsis", "k-infectious-diseases/k02-sepsis", "Adultes.", [
+     E("SRC-BSE-age", "General Information", ["Elderly individuals with sepsis frequently do not present with a fever.", "In all patients, the absence of fever does not exclude sepsis."], ["KE-053-04", "KE-053-03"], L14+"eh-k02.txt"),
+     E("SRC-BSE-facteurs", "General Information", ["Age > 65 Immunosuppression Diabetes Obesity Current diagnosis of cancer Hospitalization within the preceding 90 days"], ["KE-053-04", "KE-053-05"], L14+"eh-k02.txt"),
+     E("SRC-BSE-hypothermie", "General Information", ["Hypothermia, where it is present, is an ominous sign in sepsis."], ["KE-053-04", "KE-053-05"], L14+"eh-k02.txt"),
+     ]),
+  SX("SRC-TREKK-SEPSIS", "Bottom Line Recommendations: Severe Sepsis", "TREKK (Translating Emergency Knowledge for Kids)", "TREKK, page consultée le 22 décembre 2026", 2026, 3, "Recommandations pédiatriques canadiennes", "https://trekk.ca/resources/bottom-line-recommendations-sepsis/", "Enfants vus à l'urgence.", [
+     E("SRC-TKS-hypotension", "Reconnaissance", ["Hypotension is a late finding in pediatric shock and a critical sign of decompensation."], ["KE-053-05", "KE-053-06"], L14+"trekk-sepsis.txt"),
+     E("SRC-TKS-liquides", "Liquides", ["boluses of 10 to 20 mL/kg over 5 to 10 minutes"], ["KE-053-06"], L14+"trekk-sepsis.txt"),
+     E("SRC-TKS-antibiotique", "Antibiotiques", ["Broad spectrum antibiotics should be administered within 1 hour of recognition of septic shock"], ["KE-053-03", "KE-053-06"], L14+"trekk-sepsis.txt"),
+     E("SRC-TKS-cultures", "Antibiotiques", ["Antibiotics should NEVER be delayed to obtain cultures."], ["KE-053-03", "KE-053-01b"], L14+"trekk-sepsis.txt"),
+     ]),
+  JA("SRC-JAMC-INTM-2024", "Necrotizing soft-tissue infections caused by invasive group A Streptococcus", "CMAJ 2024;196:E1291", 2024, "10.1503/cmaj.240267", "Tous les âges.", [
+     E("SRC-NTM-douleur", "Présentation", ["Pain out of proportion to findings on physical examination should raise suspicion for NSTI", "Crepitus and bullae are infrequent, late signs; the absence of cutaneous findings does not exclude NSTI."], ["KE-053-04", "KE-053-05"], L14+"ntsi.txt"),
+     E("SRC-NTM-imagerie", "Investigation", ["In patients with clinical signs of NSTI, imaging adds little value and is associated with delays in diagnosis and management"], ["KE-053-05", "KE-053-06"], L14+"ntsi.txt"),
+     E("SRC-NTM-chirurgie", "Traitement", ["Once NSTI is suspected, urgent consultation with a surgeon based on the site of infection is critical."], ["KE-053-06", "KE-053-05"], L14+"ntsi.txt"),
+     E("SRC-NTM-antibiotique", "Traitement", ["Empiric broad-spectrum β-lactam antibiotics (e.g., piperacillin–tazobactam) and clindamycin should be started immediately"], ["KE-053-03", "KE-053-06"], L14+"ntsi.txt"),
+     E("SRC-NTM-contacts", "Santé publique", ["Close contacts must monitor for symptoms and may require postexposure prophylaxis based on risk assessment by public health."], ["KE-053-05"], L14+"ntsi.txt"),
+     E("SRC-NTM-facteurs", "Facteurs de risque", ["soft-tissue trauma, immunosuppression, cardiac or renal dysfunction, cancer, and recent pharyngitis"], ["KE-053-04", "KE-053-05"], L14+"ntsi.txt"),
+     ]),
+  JA("SRC-JAMC-IU-MENOPAUSE-2025", "Urinary tract infections after menopause", "CMAJ 2025;197:E96", 2025, "10.1503/cmaj.241258", "Personnes ménopausées.", [
+     E("SRC-IUM-delirium", "Diagnostic", ["symptoms of delirium or lethargy with positive culture should not be assumed to indicate UTI in absence of urinary symptoms or systemic signs of infection"], ["KE-053-04", "KE-031-01", "KE-053-01b"], L14+"itumeno.txt"),
+     E("SRC-IUM-sgum", "Diagnostic", ["Urinary frequency or dysuria without positive culture may indicate genitourinary syndrome of menopause, affecting up to 84% of this population."], ["KE-031-05", "KE-031-03"], L14+"itumeno.txt"),
+     E("SRC-IUM-estrogene", "Prévention", ["Vaginal estrogen reduces recurrence by improving mucosal thickness, immune function, and vaginal flora, and should be recommended."], ["KE-031-05"], L14+"itumeno.txt"),
+     E("SRC-IUM-postcoital", "Prévention", ["Single-dose prophylaxis", "is appropriate for postcoital UTIs"], ["KE-031-05"], L14+"itumeno.txt"),
+     E("SRC-IUM-controle", "Suivi", ["Test of cure and periodic surveillance through routine urine cultures should not be performed."], ["KE-031-05", "KE-053-01b", "KE-031-02"], L14+"itumeno.txt"),
+     E("SRC-IUM-culture-recidive", "Suivi", ["Urinalysis and urine culture should be obtained for each symptomatic episode."], ["KE-031-05"], L14+"itumeno.txt"),
+     ]),
+  HL("SRC-HL-DYSURIE", "Urinary Problems and Injuries, Age 12 and Older", "urinary-problems-and-injuries-age-12-and-older", "Personnes de 12 ans et plus.", [
+     E("SRC-HDY-savon", "Irritation", ["If urinary pain or vaginal burning and redness occur in a young girl, she may have an allergy to bubble bath or soap."], ["KE-031-03"], L14+"hl-dysurie.txt"),
+     E("SRC-HDY-prostate", "Hommes", ["In men, trouble urinating or not being able to urinate is often caused by prostate enlargement"], ["KE-031-05"], L14+"hl-dysurie.txt"),
+     ], date="March 1, 2023"),
+  HL("SRC-HL-PROSTATITE", "Prostatitis", "prostatitis", "Hommes et personnes ayant une prostate.", [
+     E("SRC-HPR-aigue", "Symptômes", ["Symptoms usually start suddenly and include severe pain and fever."], ["KE-031-03"], L14+"hl-prostatite.txt"),
+     E("SRC-HPR-chronique", "Symptômes", ["Often causes repeated urinary tract infections."], ["KE-031-05", "KE-031-03"], L14+"hl-prostatite.txt"),
+     ], date="March 1, 2023"),
+  HL("SRC-HL-VAGINITE", "Vaginitis", "vaginitis", "Femmes et personnes ayant un vagin.", [
+     E("SRC-HVA-brulure", "Symptômes", ["Vaginitis may also cause burning when you urinate and pain or bleeding when you have sex."], ["KE-031-03"], L14+"hl-vaginite.txt"),
+     ], date="August 2, 2022", annee=2022),
+  SX("SRC-PARACHUTE-POISON", "Poisoning", "Parachute (organisme national de prévention des traumatismes)", "Page revue le 29 décembre 2025", 2025, 3, "Information d'un organisme national", "https://parachute.ca/en/injury-topic/poisoning/", "Familles et grand public.", [
+     E("SRC-PAP-numero", "Suspect a poisoning?", ["If you suspect a poisoning, call 1-844-POISON-X (1-844-764-7669).", "If you are located in Québec, call 1-800-463-5060."], ["KE-032-01", "KE-032-05"], L14+"par-poison.txt"),
+     E("SRC-PAP-rangement", "Medications", ["Always store medicine packages, bottles of pills or syrups locked up high, out of sight and out of reach of children."], ["KE-032-01"], L14+"par-poison.txt"),
+     E("SRC-PAP-bouchon", "Medications", ["a small percentage of children are still able to open medication containers"], ["KE-032-01"], L14+"par-poison.txt"),
+     E("SRC-PAP-visiteurs", "Medications", ["When visitors come to your home, make sure they keep their purses or bags out of your child’s reach."], ["KE-032-01"], L14+"par-poison.txt"),
+     E("SRC-PAP-contenant", "Medications", ["Keep products in their original containers, to help you remember the medication and the dosage."], ["KE-032-01"], L14+"par-poison.txt"),
+     E("SRC-PAP-911", "Suspect a poisoning?", ["If the person loses consciousness or has difficulty breathing, call 911."], ["KE-032-01", "KE-032-07a"], L14+"par-poison.txt"),
+     E("SRC-PAP-bonbon", "Medications", ["Never refer to medicine as candy."], ["KE-032-01"], L14+"par-poison.txt"),
+     ]),
+  SX("SRC-CAPQ-PREMIERS-SOINS", "Premiers soins", "Centre antipoison du Québec", "Page consultée le 22 décembre 2026", 2026, 4, "Information d'un centre provincial", "https://www.ciusss-capitalenationale.gouv.qc.ca/antipoison/premiers-soins", "Grand public ; Québec.", [
+     E("SRC-CPS-avale", "Produit avalé", ["Ne faites pas vomir la personne. N'essayez pas de neutraliser le produit (le lait n'est pas un antidote)."], ["KE-032-01", "KE-032-05"], L14+"cap-premiers.txt"),
+     E("SRC-CPS-yeux", "Produit dans les yeux", ["Faites couler de l'eau tiède dans les yeux pendant au moins 15 minutes"], ["KE-032-01", "KE-032-05"], L14+"cap-premiers.txt"),
+     E("SRC-CPS-peau", "Produit sur la peau", ["Enlevez tout vêtement couvrant la région atteinte. Lavez à grande eau"], ["KE-032-01", "KE-032-05"], L14+"cap-premiers.txt"),
+     E("SRC-CPS-respire", "Produit respiré", ["Sortez la victime de l'endroit d'où se dégage le produit toxique et assurez-vous qu'elle respire."], ["KE-032-07a", "KE-032-01"], L14+"cap-premiers.txt"),
+     ], langue="français"),
+  SX("SRC-CAPQ-NAC", "Protocole de N-acétylcystéine", "Centre antipoison du Québec", "Page consultée le 22 décembre 2026", 2026, 4, "Protocole d'un centre provincial", "https://www.ciusss-capitalenationale.gouv.qc.ca/antipoison/protocole-de-N-acetylcysteine", "Intoxication à l'acétaminophène ; Québec.", [
+     E("SRC-CNA-deux", "Protocole", ["Protocole à deux perfusions IV totalisant 12 ou 21 heures de traitement"], ["KE-032-06"], L14+"cap-nac2.txt"),
+     E("SRC-CNA-guide", "Ressources", ["Consulter le Guide canadien des antidotes en toxicologie d'urgence ou contacter le Centre antipoison du Québec"], ["KE-032-06", "KE-032-05"], L14+"cap-nac2.txt"),
+     ], langue="français"),
+  SX("SRC-CAPQ-CO", "Guide d'intervention : monoxyde de carbone", "Centre antipoison du Québec", "Page consultée le 22 décembre 2026", 2026, 4, "Guide d'un centre provincial", "https://www.ciusss-capitalenationale.gouv.qc.ca/antipoison/professionnels-de-la-sante/guide-d-intervention-monoxyde-de-carbone", "Personnes exposées au monoxyde de carbone ; Québec.", [
+     E("SRC-CCO-oxygene", "Traitement initial", ["Administrer de l'O2 à 100%", "Ne pas attendre le résultat de COHb avant d'initier un traitement à l'oxygène"], ["KE-032-07b", "KE-032-06"], L14+"cap-co.txt"),
+     E("SRC-CCO-mado", "Déclaration", ["Déclarer à la santé publique tout cas d'intoxication au CO confirmé (MADO)"], ["KE-032-05", "KE-032-06"], L14+"cap-co.txt"),
+     E("SRC-CCO-hyperbare", "Traitement hyperbare", ["Altération de l’état de conscience persistante ou coma", "Évidence de détresse foetale"], ["KE-032-06"], L14+"cap-co.txt"),
+     E("SRC-CCO-suivi", "Suivi", ["Idéalement les patients exposés devraient être réévalués dans les 4 à 6 semaines suivant l’intoxication pour mettre en évidence l’apparition de séquelles neurologiques tardives."], ["KE-032-05", "KE-032-06"], L14+"cap-co.txt"),
+     ], langue="français"),
+  BH("SRC-BCEHS-CO", "J02: Carbon Monoxide", "j-poisonings-and-toxic-exposures/j02-carbon-monoxide", "Personnes exposées au monoxyde de carbone.", [
+     E("SRC-BCO-saturometre", "Essentials", ["Standard pulse oximetry can be misleading in patients who have been exposed to CO"], ["KE-032-07a", "KE-032-04", "KE-032-05"], L14+"eh-j02.txt"),
+     E("SRC-BCO-signes", "Clinical effects", ["throbbing temporal headache; dizziness; nausea and vomiting; blurred vision"], ["KE-032-04", "KE-032-05"], L14+"eh-j02.txt"),
+     E("SRC-BCO-sources", "Introduction", ["flue gas from furnaces or stoves, exhaust gas produced by outboard motors, ice-resurfacing machines, and barbecues used in poorly ventilated areas"], ["KE-032-03", "KE-032-05"], L14+"eh-j02.txt"),
+     ]),
+  JA("SRC-JAMC-ACETAMINOPHENE-2022", "Treating acetaminophen overdose", "CMAJ 2022;194:E554", 2022, "10.1503/cmaj.210703", "Surdose d'acétaminophène.", [
+     E("SRC-JAA-empirique", "Traitement", ["Because the efficacy of acetylcysteine is highly time-dependent, it can be started for any acetaminophen overdose."], ["KE-032-06"], L14+"aceta.txt"),
+     E("SRC-JAA-nomogramme", "Traitement", ["For acute overdoses that occurred at a reliably known time, acetylcysteine is not needed provided that the patient’s peak acetaminophen concentration is below the Rumack–Matthew nomogram treatment line."], ["KE-032-03", "KE-032-06"], L14+"aceta.txt"),
+     E("SRC-JAA-tardif", "Pronostic", ["Most fatalities result from delayed presentation after deliberate overdose, or from excessive dosing for fever or pain over several days."], ["KE-032-03", "KE-032-05"], L14+"aceta.txt"),
+     E("SRC-JAA-arret", "Arrêt du traitement", ["Acetylcysteine can be safely stopped when the patient’s acetaminophen concentration is undetectable, liver function tests are improving, and the patient is not encephalopathic"], ["KE-032-06"], L14+"aceta.txt"),
+     E("SRC-JAA-massive", "Surdose massive", ["it causes coma, acidosis and hypothermia"], ["KE-032-06", "KE-032-04"], L14+"aceta.txt"),
+     E("SRC-JAA-toxicologue", "Consultation", ["A medical toxicologist should be consulted for the most current recommendations"], ["KE-032-06"], L14+"aceta.txt"),
+     ]),
+  BH("SRC-BCEHS-ACETAMINOPHENE", "J10: Acetaminophen Toxicity", "j-poisonings-and-toxic-exposures/j10-acetaminophen-toxicity", "Surdose d'acétaminophène.", [
+     E("SRC-BAC-silencieux", "Essentials", ["In early stages, acetaminophen has no readily observable toxidrome."], ["KE-032-04", "KE-032-03", "KE-032-05"], L14+"eh-j10.txt"),
+     E("SRC-BAC-coingestion", "Essentials", ["Always consider the possibility of co-ingestion of other drugs or substances."], ["KE-032-02"], L14+"eh-j10.txt"),
+     E("SRC-BAC-anamnese", "Essentials", ["acetaminophen overdose is most likely diagnosed through history taking, both from the patient and collaterally"], ["KE-032-03"], L14+"eh-j10.txt"),
+     E("SRC-BAC-charbon", "Additional Treatment Information", ["Administration of activated charcoal within four hours of ingestion may help reduce the need for N-acetylcysteine treatment"], ["KE-032-06", "KE-032-03"], L14+"eh-j10.txt"),
+     ]),
+  JA("SRC-JAMC-SURDOSE-2022", "A 53-year-old woman with a suspected drug overdose", "CMAJ 2022;194:E163-E166", 2022, "10.1503/cmaj.211620", "Adultes chez qui on soupçonne une surdose.", [
+     E("SRC-SUR-toxidromes", "Tableau 1", ["Dry mucous membranes and skin, urinary retention", "Hyperreflexia, clonus, tremor, seizures", "Tremor, seizures, diaphoresis"], ["KE-032-04"], L14+"surdose53.txt"),
+     E("SRC-SUR-bilan", "Investigation", ["should include an arterial or venous blood gas, lactate, electrolytes, blood glucose, serum osmolality, urea, urine or serum ketones, and creatinine; the anion gap and osmole gap should be calculated"], ["KE-032-02", "KE-032-07a"], L14+"surdose53.txt"),
+     E("SRC-SUR-alcools", "Investigation", ["The finding of a simultaneously elevated anion gap and osmole gap should raise suspicion for the presence of toxic alcohols."], ["KE-032-02", "KE-032-05"], L14+"surdose53.txt"),
+     E("SRC-SUR-attente", "Traitement", ["these tests take time and treatment should be initiated before the results become available"], ["KE-032-06"], L14+"surdose53.txt"),
+     ]),
+  BH("SRC-BCEHS-OPIOIDES", "J12: Opioids", "j-poisonings-and-toxic-exposures/j12-opioids", "Surdose d'opioïdes.", [
+     E("SRC-BOP-soupcon", "Essentials", ["Opioid toxicity should be suspected in any individual with a decreased level of consciousness and depressed respirations or apnea."], ["KE-032-04"], L14+"eh-j12.txt"),
+     E("SRC-BOP-ventilation", "Essentials", ["Assisted ventilation is the cornerstone of management.", "this must supersede any pharmaceutical interventions"], ["KE-032-07b", "KE-032-07c", "KE-084-05"], L14+"eh-j12.txt"),
+     E("SRC-BOP-but", "Essentials", ["The goal of naloxone administration is the restoration of adequate respirations – a return of full consciousness is not necessary."], ["KE-032-07b", "KE-032-07c", "KE-032-06"], L14+"eh-j12.txt"),
+     E("SRC-BOP-glycemie", "Essentials", ["Assess for and treat hypoglycemia."], ["KE-032-07a"], L14+"eh-j12.txt"),
+     E("SRC-BOP-arret", "Additional Treatment Information", ["Cardiac arrests related to opioid use are primarily hypoxic. Naloxone is unlikely to benefit these patients"], ["KE-084-04", "KE-084-05", "KE-032-07b"], L14+"eh-j12.txt"),
+     ]),
+  BH("SRC-BCEHS-TRICYCLIQUES", "J08: Tricyclic Antidepressant Toxicity", "j-poisonings-and-toxic-exposures/j08-tricyclic-antidepressant-toxicity", "Surdose d'antidépresseurs tricycliques.", [
+     E("SRC-BTR-deterioration", "General Information", ["Patients may initially appear well, but deteriorate rapidly and without warning."], ["KE-032-07c", "KE-032-05"], L14+"eh-j08.txt"),
+     E("SRC-BTR-bicarbonate", "Additional Treatment Information", ["Sodium bicarbonate should be considered, in consultation with CliniCall, when the QRS interval exceeds 100 ms"], ["KE-032-06", "KE-084-04"], L14+"eh-j08.txt"),
+     E("SRC-BTR-signes", "General Information", ["Anticholinergic effects, such as hyperthermia, flushing, and dilated pupils are common."], ["KE-032-04"], L14+"eh-j08.txt"),
+     E("SRC-BTR-coingestion", "Essentials", ["Consider the possibility of co-ingestion of other medications or substances. Care more generally for the patient than for any particular poison."], ["KE-032-02", "KE-032-07c"], L14+"eh-j08.txt"),
+     ]),
+  BH("SRC-BCEHS-TOXIQUES", "J01: Approach to Chemical or Toxic Exposures", "j-poisonings-and-toxic-exposures/j01-approach-to-chemical-or-toxic-exposures", "Expositions chimiques ou toxiques.", [
+     E("SRC-BTO-soutien", "Essentials", ["Supportive basic care (airway control, support for oxygenation and ventilation, and management of hypotension) are often more important than antidote administration."], ["KE-032-07b", "KE-032-07c", "KE-032-07a"], L14+"eh-j01.txt"),
+     E("SRC-BTO-melange", "Pulmonary Irritants", ["Mixing of household cleaning products, such as bleach and toilet bowl cleaners, can result in the production of irritant gases."], ["KE-032-01", "KE-032-05"], L14+"eh-j01.txt"),
+     ]),
+  BH("SRC-BCEHS-ORGANOPHOSPHORES", "J05: Organophosphates and Carbamates", "j-poisonings-and-toxic-exposures/j05-organophosphates-and-carbamates", "Exposition aux organophosphorés.", [
+     E("SRC-BOR-signes", "Toxidrome", ["Salivation Lacrimation Urination Defecation GI upset Emesis Miosis Bronchorrhea Bronchospasm Bradycardia"], ["KE-032-04"], L14+"eh-j05.txt"),
+     ]),
+  BH("SRC-BCEHS-PILE", "J13: Button Battery Ingestion", "j-poisonings-and-toxic-exposures/j13-button-battery-ingestion", "Enfants surtout.", [
+     E("SRC-BPI-urgence", "Essentials", ["A battery lodged in the esophagus is a medical emergency even if asymptomatic."], ["KE-032-05"], L14+"eh-j13.txt"),
+     E("SRC-BPI-presentation", "Essentials", ["Non-specific symptoms can include nausea, pain, coughing, fever, and tachycardia."], ["KE-032-05", "KE-032-04"], L14+"eh-j13.txt"),
+     E("SRC-BPI-vomir", "Essentials", ["Do not induce vomiting"], ["KE-032-05"], L14+"eh-j13.txt"),
+     ]),
+]
+def AO(p, d):
+    for k, v in d.items(): ajouter_objectifs(p + k, v)
+AO("SRC-", {
+  "SCT-ASTH-mauvaise-maitrise": ["KE-036-03a"], "SCT-ASTH-diagnostic": ["KE-036-03b", "KE-096-02", "KE-096-03b"], "SCT-ASTH-prescolaire": ["KE-096-02"],
+  "SCT-MPOC-spirometrie": ["KE-096-05", "KE-096-03b", "KE-036-03b"], "SCT-MPOC-sous-diagnostic": ["KE-096-05"], "SCT-MPOC-readaptation": ["KE-036-03c"], "CHOISIR-SCT-MPOC": ["KE-096-05", "KE-036-03b"],
+  "CS-signes": ["KE-036-02"], "ANA-epinephrine": ["KE-036-02"], "ANA-asthme": ["KE-036-02", "KE-036-03b"],
+  "BC-IC-presentation": ["KE-036-01", "KE-096-03a", "KE-036-03c"], "BC-IC-BNP": ["KE-036-01", "KE-096-03b"], "BC-IC-zones": ["KE-036-03a"], "BC-IC-suivi-labo": ["KE-084-04"],
+  "BC-FER-cas": ["KE-036-01"], "BC-FER-menorragie": ["KE-036-01"], "BC-FER-ferritine": ["KE-036-01"],
+  "KATZ-panique-medical": ["KE-036-04"], "KATZ-differentiel": ["KE-036-04"],
+  "RHI-asthme": ["KE-036-03a", "KE-096-02"], "RHI-symptomes": ["KE-096-02", "KE-096-03a"], "HLD-rgo": ["KE-096-03a", "KE-036-01"],
+  "BC-TEV-wells": ["KE-094-01", "KE-094-04", "KE-036-02"], "BC-TEV-empirique": ["KE-094-02"], "BC-TEV-ddimeres": ["KE-094-04"], "BC-TEV-hospitalises": ["KE-094-04"], "BC-TEV-T3": ["KE-036-02", "KE-096-01a", "KE-036-04"], "BC-TEV-F2": ["KE-094-02"],
+  "INESSS-BR-virale": ["KE-096-01c", "KE-053-02a"], "INESSS-BR-symptomes": ["KE-096-01b"], "INESSS-BR-coqueluche": ["KE-096-01b", "KE-096-02"], "INESSS-BR-tests": ["KE-096-01b", "KE-053-01b"],
+  "INESSS-PAC-radiographie": ["KE-096-03b", "KE-036-03c"], "INESSS-PAC-controle": ["KE-096-03b", "KE-053-05"], "INESSS-PAC-suivi": ["KE-053-05"], "INESSS-PAC-2e-intention": ["KE-053-05"], "INESSS-PAC-comorbidites": ["KE-053-02b"], "INESSS-PAC-signes": ["KE-036-03c", "KE-053-04"], "INESSS-PAC-culture": ["KE-053-01b"],
+  "GECSSP-POUMON-radiographie": ["KE-096-05"], "GECSSP-POUMON-TDM": ["KE-096-05"],
+  "INESSS-IU-bandelette": ["KE-031-01"], "INESSS-IU-culture-facultative": ["KE-031-02", "KE-053-01b", "KE-031-01"], "INESSS-IU-culture-compliquee": ["KE-031-04", "KE-053-01b"], "INESSS-IU-complique": ["KE-031-04"], "INESSS-IU-cystite-femme": ["KE-031-02", "KE-053-03"], "INESSS-IU-differentiel": ["KE-031-03"], "INESSS-IU-homme-differentiel": ["KE-031-03"], "INESSS-IU-homme-fievre": ["KE-031-03"], "INESSS-IU-recidivante": ["KE-031-05"], "INESSS-IU-imagerie": ["KE-031-05", "KE-031-04"], "INESSS-IU-prevention": ["KE-031-05"], "INESSS-IU-personne-agee": ["KE-053-04", "KE-031-01"], "INESSS-IU-choix": ["KE-053-02b"], "INESSS-IU-duree": ["KE-053-02b", "KE-031-02"], "INESSS-IU-hopital": ["KE-031-04"], "INESSS-IU-pyelo": ["KE-031-04"], "INESSS-IU-bacteriurie-differe": ["KE-053-02a", "KE-031-01"], "INESSS-IU-fluoroquinolones": ["KE-053-02b"],
+  "INESSS-SY-manifestations": ["KE-031-03"], "INESSS-SY-evaluation": ["KE-031-03"], "INESSS-SY-traitement": ["KE-053-03"], "INESSS-SY-persistance": ["KE-053-05"], "INESSS-ME-SGUM": ["KE-031-05", "KE-031-03"], "INESSS-ME-local": ["KE-031-05"],
+  "INESSS-PV-antibiotique": ["KE-053-03"], "INESSS-PV-tableau": ["KE-031-03"], "INESSS-PV-recidive": ["KE-053-05"],
+  "INESSS-PH-algorithme": ["KE-053-01b"], "INESSS-PH-attendre": ["KE-053-01b", "KE-053-02a"], "INESSS-PH-centor": ["KE-053-01b"],
+  "SCP-IU-presentation": ["KE-031-03", "KE-031-04"], "SCP-IU-empirique": ["KE-053-02b"],
+  "SCP-ATB-antibiogramme": ["KE-053-02b"], "SCP-ATB-desescalade": ["KE-053-02b"], "SCP-ATB-attente": ["KE-053-02a"], "SCP-ATB-reevaluation": ["KE-053-05"],
+  "SCP-SEP-cultures": ["KE-053-03", "KE-053-01b"], "SCP-SEP-une-heure": ["KE-053-06", "KE-053-03"], "SCP-SEP-nourrisson": ["KE-053-04"], "SCP-SEP-pneumonie": ["KE-053-05"],
+  "SCP-OMA-observation": ["KE-053-02a"], "SCP-OMA-analgesie": ["KE-053-06"], "SCP-OMA-mastoidite": ["KE-053-05"],
+  "INESSS-CEL-culture": ["KE-053-01a", "KE-053-01b"], "INESSS-CEL-fasciite": ["KE-053-04", "KE-053-05"], "HLF-douleur": ["KE-053-04"], "HLX-source": ["KE-053-06"],
+  "CHOISIR-AMMI-penicilline": ["KE-053-02b"], "CHOISIR-AMMI-sac": ["KE-053-01a"], "CHOISIR-AMMI-oral": ["KE-053-02b"],
+  "INESSS-NIV-definition": ["KE-084-07"], "INESSS-NIV-revision": ["KE-084-07"], "SCP-PRN-validite": ["KE-084-01"],
+})
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],

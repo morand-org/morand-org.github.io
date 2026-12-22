@@ -1,0 +1,937 @@
+{
+ "sujet": {
+  "rang": 84,
+  "titre": "Réanimation cardio-respiratoire"
+ },
+ "note": "Lot 14. Cas rédigés selon le guide de rédaction des SAMP du CMFC.",
+ "cas": [
+  {
+   "id": "C-084-01",
+   "milieu": "hopital",
+   "vignette": "Vous êtes de garde à l'unité de médecine d'un hôpital régional. Une infirmière vous appelle pour une femme de 72 ans, hospitalisée pour une pneumonie, qui vient de s'effondrer dans sa chambre. Elle ne répond pas et ne respire pas normalement. Vous ne sentez pas de pouls. Son dossier indique qu'elle désire une réanimation. Sa fille est assise à côté du lit. Le moniteur du défibrillateur montre un tracé chaotique, sans complexe QRS reconnaissable.",
+   "questions": [
+    {
+     "id": "Q-084-001",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-02",
+      "KE-084-05"
+     ],
+     "enonce": "Quels gestes sont prioritaires dans les premières minutes ? Choisissez-en DEUX.",
+     "choix": [
+      "Commencer des compressions thoraciques",
+      "Obtenir une radiographie pulmonaire",
+      "Défibriller dès que l'appareil est prêt",
+      "Poser une voie veineuse centrale",
+      "Demander des gaz artériels",
+      "Donner du bicarbonate de sodium"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Le tracé est une fibrillation ventriculaire. Des compressions de qualité et une défibrillation rapide sont les gestes prioritaires. L'accès veineux et les médicaments viennent ensuite, sans interrompre les compressions.",
+     "pourquoi_pas": {
+      "1": "Elle interromprait les compressions.",
+      "3": "Un accès périphérique ou intraosseux suffit, plus tard.",
+      "4": "Ils ne changent pas les premiers gestes.",
+      "5": "Il n'est plus recommandé de façon systématique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BAR-priorites",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BAR-rythmes",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BAR-abandonnes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-05"
+     ],
+     "enonce": "Vous ventilez au ballon-masque, sans voie aérienne avancée. Quel rapport entre compressions et ventilations l'équipe utilise-t-elle ? Choisissez-en UNE.",
+     "choix": [
+      "15 compressions pour 2 ventilations",
+      "15 compressions pour 1 ventilation",
+      "5 compressions pour 1 ventilation",
+      "30 compressions pour 2 ventilations"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Chez l'adulte, le rapport est de 30 pour 2 avec un ballon-masque. Avec un tube ou un masque laryngé en place, les compressions peuvent être continues.",
+     "pourquoi_pas": {
+      "0": "C'est le rapport à deux sauveteurs chez l'enfant.",
+      "1": "Ce rapport n'est pas recommandé.",
+      "2": "C'est un ancien rapport abandonné."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BAR-ratio",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BAP-ratio",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-08"
+     ],
+     "enonce": "La fille demande à rester dans la pièce. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Lui demander de sortir jusqu'à la fin de la réanimation",
+      "Lui offrir de rester avec un accompagnateur désigné",
+      "L'autoriser à rester si elle garde le silence",
+      "Lui confier une tâche simple pour l'occuper"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La présence de la famille ne nuit pas au patient, et ses effets psychologiques sont neutres ou favorables. Une personne d'expérience accompagne le proche, explique et le soutient.",
+     "pourquoi_pas": {
+      "0": "L'exclusion systématique n'est pas justifiée par les données.",
+      "2": "Elle a besoin d'explications et de soutien.",
+      "3": "Un proche n'a pas à participer aux soins."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FAM-issues",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FAM-accompagnateur",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-021",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-084-06"
+     ],
+     "enonce": "Après 20 minutes, un interne suggère de cesser. Quel élément justifie le plus de prolonger la réanimation ? Choisissez-en UNE.",
+     "choix": [
+      "L'âge de la patiente",
+      "La présence de sa fille",
+      "Le rythme initial défibrillable",
+      "Le diagnostic de pneumonie"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "On tient compte du rythme initial, de la présence de témoins, des causes réversibles, de la durée et des volontés. Un rythme initial défibrillable a un meilleur pronostic et justifie un effort plus long, par exemple au moins 40 minutes dans le protocole de la Colombie-Britannique.",
+     "pourquoi_pas": {
+      "0": "L'âge seul ne fixe pas la durée.",
+      "1": "Elle ne modifie pas le pronostic.",
+      "3": "Il ne justifie pas à lui seul de prolonger."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCE-defibrillable",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCE-temoin",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-08",
+      "KE-084-06"
+     ],
+     "enonce": "Malgré 45 minutes de réanimation bien conduite, la patiente décède. Comment terminez-vous votre intervention auprès de la fille ? Choisissez-en UNE.",
+     "choix": [
+      "Lui remettre un dépliant et le numéro de la morgue",
+      "Laisser l'infirmière l'informer pendant que vous écrivez la note",
+      "L'informer vous-même, dans un endroit calme, et prévoir un soutien",
+      "Lui expliquer en détail le protocole avant de dire le décès"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "L'accompagnement de la famille fait partie de la réanimation. On annonce clairement le décès, on laisse place aux émotions, on répond aux questions et on offre un suivi.",
+     "pourquoi_pas": {
+      "0": "Le soutien doit être humain et immédiat.",
+      "1": "L'annonce relève de votre responsabilité.",
+      "3": "Retarder l'annonce augmente la détresse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FAM-composante",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-084-02",
+   "milieu": "urgence",
+   "vignette": "Un homme de 66 ans en hémodialyse a manqué ses deux derniers traitements. Il prend du bisoprolol et de la spironolactone. Il se dit très faible et a failli perdre connaissance. Pouls : 34 ; tension artérielle : 78/46 mmHg ; saturation : 95 %. Il est pâle et somnolent. L'électrocardiogramme montre des complexes QRS larges, une absence d'ondes P et des ondes T hautes et pointues. Le laboratoire annonce un délai de 40 minutes.",
+   "questions": [
+    {
+     "id": "Q-084-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-084-04"
+     ],
+     "enonce": "Quelle est la cause la plus probable de cette arythmie ? Choisissez-en UNE.",
+     "choix": [
+      "Une hyperkaliémie",
+      "Une hypocalcémie",
+      "Un infarctus inférieur",
+      "Une maladie du sinus"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Dialyses manquées, spironolactone, QRS larges, ondes P absentes et ondes T pointues évoquent une hyperkaliémie. Le bêtabloquant qui s'accumule aggrave la bradycardie.",
+     "pourquoi_pas": {
+      "1": "Elle allonge l'intervalle QT sans pointer les ondes T.",
+      "2": "Il donnerait un sus-décalage du segment ST.",
+      "3": "Elle n'explique pas les QRS larges ni les ondes T."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BHK-ecg",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BBR-hyperkaliemie",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BHK-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-04"
+     ],
+     "enonce": "Que faites-vous avant le retour du laboratoire ? Choisissez-en UNE.",
+     "choix": [
+      "Attendre la kaliémie sous surveillance cardiaque",
+      "Donner du furosémide et répéter le tracé dans une heure",
+      "Donner du calcium intraveineux sans attendre",
+      "Donner un second bêtabloquant pour protéger le cœur"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Avec une arythmie menaçante et une forte suspicion clinique, on traite avant la confirmation. Le calcium stabilise la membrane du myocarde ; on fait ensuite entrer le potassium dans les cellules, puis on l'élimine par dialyse.",
+     "pourquoi_pas": {
+      "0": "Un arrêt cardiaque peut survenir avant le résultat.",
+      "1": "Il agit peu chez un patient dialysé.",
+      "3": "Il aggraverait la bradycardie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BHK-empirique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BHK-stabiliser",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-007",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-084-04"
+     ],
+     "enonce": "Quels médicaments, ajoutés récemment, auraient pu contribuer au problème ? Choisissez-en DEUX.",
+     "choix": [
+      "La lévothyroxine",
+      "Le périndopril",
+      "L'acétaminophène",
+      "Le naproxène",
+      "L'oméprazole",
+      "L'acide folique"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Les inhibiteurs de l'enzyme de conversion, les anti-inflammatoires, les diurétiques d'épargne potassique et la cyclosporine diminuent l'excrétion du potassium.",
+     "pourquoi_pas": {
+      "0": "Elle ne retient pas le potassium.",
+      "2": "Il n'a pas cet effet aux doses usuelles.",
+      "4": "Il cause plutôt une baisse du magnésium.",
+      "5": "Il n'a pas d'effet sur le potassium."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BHK-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-IC-suivi-labo",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-084-03"
+     ],
+     "enonce": "Un autre patient a un pouls à 44, un bloc du deuxième degré, une peau chaude, une tension de 126/74 mmHg et aucun symptôme. Quelle conduite convient ? Choisissez-en UNE.",
+     "choix": [
+      "De l'atropine intraveineuse",
+      "Une cardioversion synchronisée",
+      "Une perfusion d'épinéphrine",
+      "Une surveillance et un bilan"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une bradycardie bien tolérée se surveille. On traite les symptômes et la perfusion, et non le chiffre. L'atropine est le premier choix quand la bradycardie est symptomatique.",
+     "pourquoi_pas": {
+      "0": "Elle est réservée à la bradycardie symptomatique.",
+      "1": "Elle traite une tachycardie instable.",
+      "2": "Elle sert en cas d'instabilité grave."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BBR-asymptomatique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BBR-atropine",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-084-03",
+   "milieu": "urgence",
+   "vignette": "Un homme de 63 ans qui a eu un infarctus il y a cinq ans a des palpitations depuis 30 minutes. Il est moite et confus. Pouls : 178, régulier ; tension artérielle : 76/40 mmHg ; saturation : 91 %. Il a un pouls carotidien. Le moniteur montre une tachycardie régulière à QRS larges (0,16 s), tous de même forme. Une voie veineuse est en place. Dans la salle voisine, une femme de 28 ans a une tachycardie régulière à QRS fins à 190 ; elle est alerte et sa tension est de 118/70 mmHg.",
+   "questions": [
+    {
+     "id": "Q-084-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-084-03"
+     ],
+     "enonce": "Comment considérez-vous le rythme de cet homme ? Choisissez-en UNE.",
+     "choix": [
+      "Comme une tachycardie sinusale compensatrice",
+      "Comme une tachycardie ventriculaire",
+      "Comme une fibrillation auriculaire rapide",
+      "Comme une torsade de pointes"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une tachycardie régulière à QRS larges est traitée comme une tachycardie ventriculaire jusqu'à preuve du contraire, surtout après un infarctus.",
+     "pourquoi_pas": {
+      "0": "Elle aurait des QRS fins et une cause évidente.",
+      "2": "Le rythme serait irrégulier.",
+      "3": "La forme des QRS changerait à chaque battement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTV-presumer",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BTS-FA",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-03"
+     ],
+     "enonce": "Quel traitement lui donnez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "De l'adénosine en bolus rapide",
+      "Du métoprolol intraveineux",
+      "Une cardioversion synchronisée",
+      "Une manœuvre de Valsalva"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Confusion, hypotension et mauvaise perfusion définissent l'instabilité. Avec un pouls et des QRS de même forme, on choisit une cardioversion électrique synchronisée, avec sédation si possible.",
+     "pourquoi_pas": {
+      "0": "Elle ne traite pas une tachycardie ventriculaire.",
+      "1": "Il aggraverait l'hypotension.",
+      "3": "Elle s'adresse à une tachycardie supraventriculaire stable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTV-synchronisee",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BTV-instable",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-02",
+      "KE-084-03"
+     ],
+     "enonce": "Avant le choc, il perd son pouls ; le moniteur montre toujours une tachycardie ventriculaire. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Défibriller immédiatement sans synchroniser",
+      "Synchroniser et choquer à faible énergie",
+      "Donner de l'amiodarone avant tout choc",
+      "Intuber avant de poursuivre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une tachycardie ventriculaire sans pouls se traite comme une fibrillation ventriculaire : défibrillation immédiate non synchronisée et compressions.",
+     "pourquoi_pas": {
+      "1": "La synchronisation retarde le choc.",
+      "2": "Le médicament vient après les chocs initiaux.",
+      "3": "L'intubation ne doit pas retarder la défibrillation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BAR-priorites",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BAR-rythmes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-012",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-03"
+     ],
+     "enonce": "Pour la femme de 28 ans, quelles interventions sont indiquées dans l'ordre habituel ? Choisissez-en DEUX.",
+     "choix": [
+      "Une défibrillation immédiate",
+      "Une manœuvre de Valsalva modifiée",
+      "De l'atropine intraveineuse",
+      "De l'épinéphrine intramusculaire",
+      "De l'adénosine si la manœuvre échoue",
+      "Une réanimation liquidienne de trois litres"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Une tachycardie supraventriculaire stable se traite d'abord par la manœuvre de Valsalva modifiée (effort de 15 secondes, puis jambes levées), ensuite par l'adénosine en bolus rapide.",
+     "pourquoi_pas": {
+      "0": "Elle est réservée à l'arrêt cardiaque.",
+      "2": "Elle accélère le cœur.",
+      "3": "Elle aggraverait la tachycardie.",
+      "5": "Elle n'est pas en choc."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTS-adenosine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BTS-cardioversion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-084-04",
+   "milieu": "domicile",
+   "vignette": "Vous visitez en résidence pour aînés un homme de 81 ans atteint d'une insuffisance cardiaque avancée et d'une maladie pulmonaire obstructive chronique. Il a été hospitalisé trois fois en six mois. Il est apte et dit : « Je ne veux pas finir branché. » Son dossier indique encore « tous les soins, réanimation incluse », inscrit il y a trois ans. Son fils unique, qui habite à Vancouver, insiste au téléphone pour « qu'on fasse tout ».",
+   "questions": [
+    {
+     "id": "Q-084-013",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-084-07"
+     ],
+     "enonce": "Quels sujets explorez-vous avec lui pour établir son niveau de soins ? Choisissez-en TROIS.",
+     "choix": [
+      "Sa compréhension de sa maladie",
+      "Ses goûts en matière de musique",
+      "Ses valeurs et ses craintes",
+      "Le métier de son fils",
+      "Le nom de son ancien médecin",
+      "Les soins qu'il refuserait",
+      "Le prix de sa résidence",
+      "Le montant de ses économies",
+      "La taille de son appartement"
+     ],
+     "bonnes": [
+      0,
+      2,
+      5
+     ],
+     "a_choisir": 3,
+     "explication": "Le niveau de soins traduit les valeurs et les volontés du patient en objectifs de soins, après une discussion. On vérifie sa compréhension, ses priorités et les interventions qu'il refuse.",
+     "pourquoi_pas": {
+      "1": "Ce sujet crée un lien, sans fixer les objectifs.",
+      "3": "Il n'influence pas les volontés du patient.",
+      "4": "Il ne sert pas à cette décision.",
+      "6": "Il ne doit pas orienter les soins.",
+      "7": "Il ne relève pas de cette discussion.",
+      "8": "Elle concerne le milieu de vie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-NIV-definition",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-07"
+     ],
+     "enonce": "Il refuse clairement la réanimation et l'intubation. Le fils s'y oppose. Quelle décision prenez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Maintenir la réanimation tant que le fils n'est pas d'accord",
+      "Suivre la volonté du père, qui est apte",
+      "Demander au tribunal de trancher le désaccord",
+      "Choisir une réanimation limitée à cinq minutes"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une personne apte décide de ses soins. On inscrit sa décision et on propose, avec son accord, une rencontre avec le fils pour l'expliquer.",
+     "pourquoi_pas": {
+      "0": "Un proche ne décide pas à la place d'une personne apte.",
+      "2": "Aucun litige n'existe : le patient est apte.",
+      "3": "Une réanimation symbolique ne respecte pas son refus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BDI-apte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-NIV-definition",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-084-07"
+     ],
+     "enonce": "Quand prévoyez-vous réviser ce niveau de soins ? Choisissez-en UNE.",
+     "choix": [
+      "Dans cinq ans, au renouvellement du dossier",
+      "Seulement si son fils en fait la demande",
+      "Au moment où il devient inapte",
+      "À tout changement de son état ou à sa demande"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le niveau de soins se révise lors d'un changement de l'état de santé, à la demande du patient et périodiquement. Celui de cet homme, vieux de trois ans, ne correspondait plus à ses volontés.",
+     "pourquoi_pas": {
+      "0": "Ce délai est trop long pour une maladie avancée.",
+      "1": "La demande peut venir du patient, et l'équipe doit aussi la prévoir.",
+      "2": "Il serait alors trop tard pour l'entendre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-NIV-revision",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-07"
+     ],
+     "enonce": "Il demande ce que vous proposeriez à sa voisine atteinte d'une démence avancée, qui n'avale presque plus. Quel énoncé est juste ? Choisissez-en UNE.",
+     "choix": [
+      "L'alimentation à la main, pour le confort",
+      "Une sonde gastrique pour prolonger la vie",
+      "Une sonde nasale pour prévenir la pneumonie",
+      "Un soluté sous-cutané permanent pour la nutrition"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Dans la démence avancée, une sonde ne prolonge pas la vie et n'améliore pas sa qualité. Elle est associée à plus de décès et de pneumonies. On privilégie l'alimentation à la main, selon le confort.",
+     "pourquoi_pas": {
+      "1": "Elle ne prolonge pas la vie dans cette situation.",
+      "2": "Elle est associée à plus de pneumonies.",
+      "3": "Il ne nourrit pas."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWL-sonde",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWL-pneumonie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-084-05",
+   "milieu": "urgence",
+   "vignette": "Dans une urgence rurale, on vous annonce l'arrivée d'une fillette trouvée sans vie dans une piscine. Elle semble avoir environ 5 ans. Personne ne connaît son poids. À l'arrivée, elle est inerte, cyanosée et sans pouls. Deux infirmières expérimentées sont avec vous. Le moniteur montre une asystolie. La mère arrive en même temps que l'ambulance.",
+   "questions": [
+    {
+     "id": "Q-084-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-05",
+      "KE-084-04"
+     ],
+     "enonce": "Quelle mesure corrige la cause la plus probable de cet arrêt ? Choisissez-en UNE.",
+     "choix": [
+      "Une défibrillation à dose pédiatrique",
+      "Une injection intraveineuse de calcium",
+      "Une ventilation efficace avec oxygène",
+      "Un remplissage liquidien massif"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Chez l'enfant, l'hypoxémie est une cause fréquente d'arrêt, surtout après une noyade. La ventilation avec oxygène accompagne des compressions de qualité.",
+     "pourquoi_pas": {
+      "0": "L'asystolie ne se défibrille pas.",
+      "1": "Il n'est pas utile ici.",
+      "3": "Elle n'a pas perdu de volume."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BAP-hypoxemie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BVO-efficacite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-018",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-09"
+     ],
+     "enonce": "Sur quoi vous basez-vous pour estimer rapidement son poids ? Choisissez-en DEUX.",
+     "choix": [
+      "L'estimation donnée par la mère",
+      "Le tour de sa tête",
+      "Un ruban fondé sur la taille",
+      "Une pesée sur le pèse-personne",
+      "Le poids moyen des enfants de la région",
+      "Une formule fondée sur l'âge seul"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "L'estimation du parent est la plus précise, suivie des rubans fondés sur la taille, comme celui de Broselow, qui indiquent aussi les doses et la grosseur du matériel.",
+     "pourquoi_pas": {
+      "1": "Elle n'est pas validée.",
+      "3": "Elle interromprait la réanimation.",
+      "4": "Il ne tient pas compte de l'enfant.",
+      "5": "Elle est souvent très imprécise."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BPG-poids",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BPG-age",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-019",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-084-09",
+      "KE-084-03"
+     ],
+     "enonce": "Quel médicament donnez-vous dès qu'un accès est obtenu ? Choisissez-en UNE.",
+     "choix": [
+      "De l'atropine",
+      "De l'épinéphrine",
+      "De l'amiodarone",
+      "De l'adénosine"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Dans un rythme non défibrillable, l'épinéphrine se donne le plus tôt possible. Une administration précoce est associée à de meilleurs résultats chez l'enfant.",
+     "pourquoi_pas": {
+      "0": "Elle n'est plus utilisée dans l'arrêt cardiaque.",
+      "2": "Elle sert dans les rythmes défibrillables réfractaires.",
+      "3": "Elle traite une tachycardie supraventriculaire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BAP-epinephrine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BAR-abandonnes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-084-020",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-084-01"
+     ],
+     "enonce": "Après l'événement, l'équipe réalise que plusieurs compétences n'étaient plus à jour. Quelle action améliore le plus la réponse au prochain arrêt ? Choisissez-en UNE.",
+     "choix": [
+      "Afficher le protocole sur la porte de la salle",
+      "Confier les réanimations au médecin le plus âgé",
+      "Transférer chaque enfant sans réanimation initiale",
+      "Planifier des simulations et renouveler les cours"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Les attestations de réanimation expirent, et les protocoles changent : atropine, bicarbonate et calcium ne sont plus systématiques. Le maintien des compétences est une responsabilité professionnelle.",
+     "pourquoi_pas": {
+      "0": "Une affiche ne maintient pas l'habileté.",
+      "1": "L'âge ne garantit pas des compétences à jour.",
+      "2": "Le délai avant la réanimation serait fatal."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-PRN-validite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BAR-abandonnes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,746 @@
+{
+  "sujet": {
+    "rang": 94,
+    "titre": "Thrombose veineuse profonde"
+  },
+  "note": "Lot 14, questions éclair.",
+  "questions": [
+    {
+      "id": "E-094-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-094-01"
+      ],
+      "enonce": "Quel outil estime la probabilité d'une thrombose veineuse profonde avant les examens ?",
+      "choix": [
+        "Score de Wells",
+        "Score de Centor",
+        "Score CHADS-65",
+        "Score de Glasgow"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une règle de décision validée, comme le score de Wells, oriente le choix des examens.",
+      "sources": [
+        {
+          "extrait": "SRC-TVD-wells",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-094-04"
+      ],
+      "enonce": "Thrombose veineuse jugée improbable selon le score de Wells : quel examen vient en premier ?",
+      "choix": [
+        "D-dimères",
+        "Phlébographie",
+        "Angiographie pulmonaire",
+        "Doppler artériel"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Quand la probabilité est faible, un résultat négatif des D-dimères écarte la thrombose.",
+      "sources": [
+        {
+          "extrait": "SRC-TVD-improbable",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-094-04"
+      ],
+      "enonce": "Thrombose veineuse jugée probable selon le score de Wells : quel examen vient en premier ?",
+      "choix": [
+        "Dosage des D-dimères",
+        "Échographie de compression",
+        "Bilan de thrombophilie",
+        "Radiographie de la jambe"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'imagerie se fait directement, car des D-dimères négatifs ne suffiraient pas.",
+      "sources": [
+        {
+          "extrait": "SRC-TVD-probable",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-094-04"
+      ],
+      "enonce": "Quelle situation courante élève les D-dimères sans thrombose ?",
+      "choix": [
+        "Hypothyroïdie",
+        "Migraine",
+        "Grossesse",
+        "Ostéoporose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'inflammation, le cancer, la grossesse et la chirurgie élèvent aussi les D-dimères.",
+      "sources": [
+        {
+          "extrait": "SRC-TVD-ddimeres",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-094-04"
+      ],
+      "enonce": "Échographie proximale négative, mais thrombose jugée probable : quand répéter l'examen ?",
+      "choix": [
+        "Le lendemain",
+        "Après 5 à 7 jours",
+        "Après un mois",
+        "Après trois mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un caillot distal peut s'étendre vers les veines proximales en quelques jours.",
+      "sources": [
+        {
+          "extrait": "SRC-TVD-repeter",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-094-02"
+      ],
+      "enonce": "Forte suspicion de thrombose et échographie retardée : que faire d'ici là ?",
+      "choix": [
+        "Aspirine",
+        "Repos au lit",
+        "Bas de compression",
+        "Anticoagulant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On anticoagule avant la confirmation si la suspicion est modérée ou forte, sauf en cas de risque élevé de saignement.",
+      "sources": [
+        {
+          "extrait": "SRC-TVT-attente",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-094-04"
+      ],
+      "enonce": "La veine fémorale superficielle appartient à quel réseau ?",
+      "choix": [
+        "Réseau superficiel",
+        "Réseau perforant",
+        "Réseau profond",
+        "Réseau lymphatique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Malgré son nom, c'est une veine profonde : un caillot à cet endroit s'anticoagule.",
+      "sources": [
+        {
+          "extrait": "SRC-TVD-femorale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-094-05"
+      ],
+      "enonce": "Quelle est la durée minimale d'anticoagulation d'une thrombose veineuse profonde ?",
+      "choix": [
+        "Trois mois",
+        "Deux semaines",
+        "Un mois",
+        "Douze mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Tous les patients reçoivent au moins trois mois de traitement ; la suite dépend du facteur déclenchant.",
+      "sources": [
+        {
+          "extrait": "SRC-TVT-duree",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-094-05"
+      ],
+      "enonce": "Quel anticoagulant choisir pour une thrombose pendant la grossesse ?",
+      "choix": [
+        "Apixaban",
+        "Warfarine",
+        "Rivaroxaban",
+        "Héparine de bas poids moléculaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les anticoagulants oraux directs sont contre-indiqués pendant la grossesse et l'allaitement.",
+      "sources": [
+        {
+          "extrait": "SRC-TVT-grossesse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-094-05"
+      ],
+      "enonce": "Quelle maladie fait éviter les anticoagulants oraux directs après une thrombose ?",
+      "choix": [
+        "Hypertension artérielle",
+        "Syndrome des antiphospholipides",
+        "Asthme persistant",
+        "Diabète de type 2"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les lignes directrices excluent ces médicaments chez les personnes atteintes d'un syndrome des antiphospholipides.",
+      "sources": [
+        {
+          "extrait": "SRC-TVT-choix",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-094-05"
+      ],
+      "enonce": "Quelle dose d'apixaban prescrire les sept premiers jours d'une thrombose ?",
+      "choix": [
+        "10 mg deux fois par jour",
+        "5 mg deux fois par jour",
+        "15 mg deux fois par jour",
+        "20 mg une fois par jour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On passe ensuite à 5 mg deux fois par jour.",
+      "sources": [
+        {
+          "extrait": "SRC-TVT-apixaban",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-094-05"
+      ],
+      "enonce": "Combien de temps chevaucher la warfarine avec une héparine au début ?",
+      "choix": [
+        "Une seule journée",
+        "Deux jours",
+        "Cinq jours au moins",
+        "Trente jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La warfarine n'agit pas tout de suite : on poursuit l'héparine jusqu'à ce que le RNI soit thérapeutique.",
+      "sources": [
+        {
+          "extrait": "SRC-WAR-chevauchement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-094-05"
+      ],
+      "enonce": "Quel antibiotique récent peut expliquer un RNI trop élevé sous warfarine ?",
+      "choix": [
+        "Pénicilline V",
+        "Fosfomycine",
+        "Nitrofurantoïne",
+        "Triméthoprime-sulfaméthoxazole"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le métronidazole et les quinolones ont aussi cet effet.",
+      "sources": [
+        {
+          "extrait": "SRC-RNI-interactions",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-094-05"
+      ],
+      "enonce": "Quel analgésique régulier, à plus de 1 g par jour, élève le RNI ?",
+      "choix": [
+        "Acétaminophène",
+        "Capsaïcine topique",
+        "Lidocaïne topique",
+        "Diclofénac topique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On resserre le suivi du RNI si l'acétaminophène est pris régulièrement.",
+      "sources": [
+        {
+          "extrait": "SRC-RNI-interactions",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-094-05"
+      ],
+      "enonce": "Quel examen surveiller au moins une fois par an sous anticoagulant oral direct ?",
+      "choix": [
+        "RNI",
+        "Créatinine",
+        "D-dimères",
+        "Fibrinogène"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On fait un suivi au moins tous les 6 à 12 mois : formule sanguine, créatinine et interactions.",
+      "sources": [
+        {
+          "extrait": "SRC-AOD-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-094-03"
+      ],
+      "enonce": "Quelle prophylaxie donner au patient hospitalisé à haut risque de thrombose, sans risque hémorragique ?",
+      "choix": [
+        "Aspirine à faible dose",
+        "Bas de compression seuls",
+        "Héparine de bas poids moléculaire",
+        "Warfarine à dose fixe"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La prophylaxie pharmacologique est réservée aux patients à risque élevé qui ne saignent pas.",
+      "sources": [
+        {
+          "extrait": "SRC-TPR-indication",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-094-03"
+      ],
+      "enonce": "Quelle prophylaxie choisir chez un patient alité qui saigne activement ?",
+      "choix": [
+        "Héparine à demi-dose",
+        "Compression pneumatique intermittente",
+        "Aspirine en suppositoire",
+        "Apixaban à faible dose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On évite l'anticoagulant tant que le saignement persiste.",
+      "sources": [
+        {
+          "extrait": "SRC-TPR-mecanique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-094-03",
+        "KE-094-01"
+      ],
+      "enonce": "Quel antécédent augmente le plus le risque de thrombose lors d'une hospitalisation ?",
+      "choix": [
+        "Embolie pulmonaire",
+        "Appendicite",
+        "Migraine",
+        "Lithiase biliaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une thrombose antérieure, un cancer actif, un âge de plus de 60 ans et l'immobilité augmentent le risque.",
+      "sources": [
+        {
+          "extrait": "SRC-TPR-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-094-03"
+      ],
+      "enonce": "Quand cesse-t-on habituellement la prophylaxie chez un patient médical hospitalisé ?",
+      "choix": [
+        "Un mois après",
+        "Trois mois après",
+        "Au troisième jour",
+        "Au congé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La prolonger après le congé n'est généralement pas recommandé.",
+      "sources": [
+        {
+          "extrait": "SRC-TPR-duree",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-094-06"
+      ],
+      "enonce": "Thrombose après une chirurgie majeure : quelle place pour un bilan de thrombophilie ?",
+      "choix": [
+        "Avant tout traitement",
+        "Il n'est généralement pas conseillé",
+        "À la première semaine",
+        "À répéter chaque année"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le facteur déclenchant fort explique la thrombose et le résultat ne changerait pas la conduite.",
+      "sources": [
+        {
+          "extrait": "SRC-THP-provoquee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-094-06"
+      ],
+      "enonce": "Qu'est-ce qui fausse un bilan de thrombophilie ?",
+      "choix": [
+        "Un repas gras",
+        "Un exercice léger",
+        "La prise d'un anticoagulant",
+        "Un vaccin récent"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'anticoagulation peut modifier beaucoup les résultats ; on demande l'avis d'un spécialiste.",
+      "sources": [
+        {
+          "extrait": "SRC-THP-anticoagulant",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-094-07"
+      ],
+      "enonce": "Quelle mesure soulage l'enflure du syndrome post-thrombotique ?",
+      "choix": [
+        "Furosémide",
+        "Bas de compression",
+        "Immobilisation",
+        "Antibiotique oral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les bas de bonne qualité et l'exercice réduisent l'enflure et l'inconfort.",
+      "sources": [
+        {
+          "extrait": "SRC-SPT-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-094-023",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-094-07"
+      ],
+      "enonce": "Quelle mesure prévient le mieux le syndrome post-thrombotique ?",
+      "choix": [
+        "Une anticoagulation adéquate",
+        "Des bas pendant deux ans",
+        "Un repos prolongé",
+        "Un diurétique quotidien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une récidive du même côté est un facteur de risque important ; on la prévient par un traitement bien fait.",
+      "sources": [
+        {
+          "extrait": "SRC-SPT-recidive",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

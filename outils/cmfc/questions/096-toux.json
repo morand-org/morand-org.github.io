@@ -1,0 +1,655 @@
+{
+ "sujet": {
+  "rang": 96,
+  "titre": "Toux"
+ },
+ "note": "Lot 14. Cas rédigés selon le guide de rédaction des SAMP du CMFC.",
+ "cas": [
+  {
+   "id": "C-096-01",
+   "milieu": "bureau",
+   "vignette": "Une avocate de 34 ans, non fumeuse, tousse depuis neuf jours. Au début, elle avait un mal de gorge et le nez qui coule. Ses expectorations sont jaunes. Elle demande un antibiotique, car elle plaide dans trois jours. Pouls : 76 ; fréquence respiratoire : 14 ; température : 36,9 °C ; saturation : 99 %. L'auscultation est normale. Elle n'a pas de maladie chronique et n'est pas enceinte.",
+   "questions": [
+    {
+     "id": "Q-096-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-096-01b",
+      "KE-096-01a"
+     ],
+     "enonce": "Quelles questions servent à distinguer une infection virale simple d'une cause plus grave ? Choisissez-en TROIS.",
+     "choix": [
+      "Avez-vous eu des contacts malades autour de vous ?",
+      "Votre toux est-elle pire quand il pleut ?",
+      "Avez-vous craché du sang ?",
+      "De quelle couleur exacte sont vos crachats ?",
+      "Avez-vous une douleur au thorax en inspirant ?",
+      "Prenez-vous des vitamines l'hiver ?",
+      "Avez-vous déjà eu une otite ?",
+      "Dormez-vous avec une fenêtre ouverte ?",
+      "Buvez-vous beaucoup de produits laitiers ?"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Le contexte viral (rhume, contacts malades) appuie une bronchite aiguë. Une hémoptysie ou une douleur pleurale font penser à une embolie, à un pneumothorax ou à une pneumonie.",
+     "pourquoi_pas": {
+      "1": "La météo n'aide pas au diagnostic.",
+      "3": "La couleur ne distingue pas le virus de la bactérie.",
+      "5": "Elles ne changent pas la probabilité.",
+      "6": "Cet antécédent n'oriente pas ici.",
+      "7": "Elle n'aide pas au diagnostic.",
+      "8": "Ils ne causent pas la toux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-BR-symptomes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BEP-signes",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-TPI-alarme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-096-01c"
+     ],
+     "enonce": "Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "De l'azithromycine pendant cinq jours",
+      "Un corticostéroïde inhalé pendant un mois",
+      "Une radiographie, puis de l'amoxicilline",
+      "Des explications et un traitement de soutien"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Plus de 90 % des bronchites aiguës sont virales. Un antibiotique n'est pas indiqué, même après une semaine, sauf si l'on soupçonne une pneumonie bactérienne.",
+     "pourquoi_pas": {
+      "0": "Il n'agit pas sur un virus.",
+      "1": "Aucun bénéfice n'est démontré dans ce contexte.",
+      "2": "Des signes vitaux et une auscultation normaux n'exigent ni l'une ni l'autre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWS-toux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-BR-virale",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-003",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-096-01c",
+      "KE-096-01b"
+     ],
+     "enonce": "Combien de temps lui annoncez-vous que la toux peut durer en moyenne ? Choisissez-en UNE.",
+     "choix": [
+      "Environ cinq jours",
+      "Environ dix-huit jours",
+      "Environ huit semaines",
+      "Environ trois mois"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La toux virale dure en moyenne 18 jours et peut se prolonger jusqu'à six semaines. L'annoncer réduit les consultations et les demandes d'antibiotique.",
+     "pourquoi_pas": {
+      "0": "Cette attente mènerait à une demande d'antibiotique.",
+      "2": "À huit semaines, la toux est chronique et exige un bilan.",
+      "3": "Une telle durée demande une investigation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWS-toux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPI-rassurer",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-INESSS-BR-symptomes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-096-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 61 ans tousse depuis trois mois. Il prend du ramipril depuis quatre ans et un collègue lui a dit que « c'est la pilule ». Il fume un paquet par jour depuis 40 ans et tousse le matin depuis des années, mais la toux a changé : elle est plus forte et dure toute la journée. Sa voix est rauque depuis un mois. Il a perdu 5 kg. Tension artérielle : 128/78 mmHg ; saturation : 95 %. L'examen pulmonaire montre un sifflement localisé à gauche.",
+   "questions": [
+    {
+     "id": "Q-096-004",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-096-03a",
+      "KE-096-04"
+     ],
+     "enonce": "Quels éléments du tableau vous font chercher une cause grave ? Choisissez-en TROIS.",
+     "choix": [
+      "La prise de ramipril depuis quatre ans",
+      "Le changement récent de la toux",
+      "La tension artérielle à 128/78 mmHg",
+      "La voix rauque depuis un mois",
+      "La toux surtout le matin auparavant",
+      "La perte de 5 kg",
+      "L'opinion de son collègue",
+      "La saturation à 95 %",
+      "L'âge de moins de 65 ans"
+     ],
+     "bonnes": [
+      1,
+      3,
+      5
+     ],
+     "a_choisir": 3,
+     "explication": "Chez un fumeur, un changement de la toux, une voix rauque persistante, une perte de poids ou un sifflement localisé évoquent un cancer du poumon.",
+     "pourquoi_pas": {
+      "0": "Ce médicament est une cause possible, mais bénigne.",
+      "2": "Elle est normale.",
+      "4": "Elle évoque plutôt une bronchite chronique.",
+      "6": "Elle ne constitue pas une donnée clinique.",
+      "7": "Elle est peu spécifique chez un fumeur.",
+      "8": "Le cancer du poumon est fréquent à cet âge."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCP-toux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPI-alarme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-096-03b",
+      "KE-096-04"
+     ],
+     "enonce": "Quel examen demandez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie pulmonaire",
+      "Une culture des expectorations",
+      "Une gastroscopie",
+      "Un test cutané d'allergie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Ces signaux d'alarme justifient une radiographie sans tarder. Si elle est normale, on poursuit par une tomodensitométrie, car le soupçon reste élevé.",
+     "pourquoi_pas": {
+      "1": "Elle chercherait une infection, peu probable ici.",
+      "2": "Un reflux n'explique pas la perte de poids ni le sifflement localisé.",
+      "3": "Une allergie ne donne pas ce tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPI-alarme",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-096-04"
+     ],
+     "enonce": "Quelle place donnez-vous à l'arrêt du ramipril ? Choisissez-en UNE.",
+     "choix": [
+      "Le cesser et revoir le patient dans trois mois",
+      "Le garder à dose double pendant l'investigation",
+      "Le remplacer, sans retarder l'investigation",
+      "Le cesser et annuler les examens si la toux diminue"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un inhibiteur de l'enzyme de conversion peut causer une toux et peut être remplacé. Il ne faut toutefois pas lui attribuer la toux avant d'avoir cherché les autres causes, surtout avec des signaux d'alarme.",
+     "pourquoi_pas": {
+      "0": "Ce délai retarderait le diagnostic d'un cancer.",
+      "1": "Augmenter la dose n'a pas d'utilité diagnostique.",
+      "3": "Une amélioration ne règle pas les signaux d'alarme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPI-exclusion",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPI-alarme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-096-05"
+     ],
+     "enonce": "La radiographie et la tomodensitométrie montrent une tumeur, qui est prise en charge. Quel examen précise la cause de sa toux matinale de longue date ? Choisissez-en UNE.",
+     "choix": [
+      "Une oxymétrie de nuit à domicile",
+      "Une spirométrie avec bronchodilatateur",
+      "Une échographie des sinus de la face",
+      "Une mesure répétée du débit de pointe"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une toux chronique chez un fumeur n'est pas une simple « toux du fumeur ». La spirométrie confirme ou écarte une maladie pulmonaire obstructive chronique, souvent non diagnostiquée.",
+     "pourquoi_pas": {
+      "0": "Elle explore l'apnée ou l'hypoxémie nocturne.",
+      "2": "Elle n'explique pas une toux matinale de fumeur.",
+      "3": "Il ne permet pas de poser ce diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCT-MPOC-spirometrie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWS-mpoc",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-SCT-MPOC-sous-diagnostic",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-096-03",
+   "milieu": "bureau",
+   "vignette": "Une fillette de 4 ans tousse depuis dix semaines. La mère dit qu'elle a « toujours une bronchite ». La toux est sèche, plus forte la nuit et quand elle court. Elle a eu deux cures d'antibiotiques sans effet. Elle fait de l'eczéma. La famille a adopté un chat il y a trois mois. La croissance est normale. Température : 36,8 °C ; fréquence respiratoire : 22 ; saturation : 98 %. L'auscultation est normale aujourd'hui.",
+   "questions": [
+    {
+     "id": "Q-096-008",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-096-02"
+     ],
+     "enonce": "Quelles questions aident à préciser la cause ? Choisissez-en TROIS.",
+     "choix": [
+      "A-t-elle déjà eu une fracture ?",
+      "S'est-elle étouffée au début ?",
+      "Quel était son poids à la naissance ?",
+      "Reconnaît-elle les couleurs ?",
+      "A-t-elle des quintes et vomit-elle ?",
+      "Mange-t-elle des légumes chaque jour ?",
+      "A-t-elle le nez bouché ou qui pique ?",
+      "Dort-elle avec une veilleuse ?",
+      "A-t-elle appris à faire du vélo ?"
+     ],
+     "bonnes": [
+      1,
+      4,
+      6
+     ],
+     "a_choisir": 3,
+     "explication": "Devant une toux persistante chez l'enfant, on cherche un étouffement (corps étranger), des quintes émétisantes (coqueluche), une rhinite, un reflux et des signes d'asthme.",
+     "pourquoi_pas": {
+      "0": "Elle n'a pas de lien avec la toux.",
+      "2": "Il est peu utile quand la croissance est normale.",
+      "3": "Cette question évalue le développement.",
+      "5": "L'alimentation n'explique pas la toux.",
+      "7": "Elle n'aide pas au diagnostic.",
+      "8": "Cette question évalue la motricité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HTE-corps-etranger",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-BR-coqueluche",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-RHI-symptomes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-096-02"
+     ],
+     "enonce": "Vos questions n'ajoutent rien de nouveau. Quel diagnostic est le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un asthme",
+      "Une pneumonie bactérienne",
+      "Une coqueluche",
+      "Une fibrose kystique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Toux sèche nocturne et à l'effort, eczéma et exposition récente à un chat évoquent l'asthme. Une toux sèche chronique peut en être le seul signe.",
+     "pourquoi_pas": {
+      "1": "Elle n'a ni fièvre ni signe à l'auscultation.",
+      "2": "Elle donne des quintes émétisantes.",
+      "3": "La croissance normale et l'absence d'infections graves la rendent peu probable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HTE-asthme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCT-ASTH-prescolaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-096-02",
+      "KE-096-03b"
+     ],
+     "enonce": "Comment confirmez-vous ce diagnostic à son âge ? Choisissez-en UNE.",
+     "choix": [
+      "Par une tomodensitométrie du thorax",
+      "Par une spirométrie obligatoire",
+      "Par une culture des sécrétions nasales",
+      "Par la réponse à un essai de traitement"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Avant 6 ans, la spirométrie est rarement fiable. Le diagnostic repose sur une histoire compatible, l'examen et la réponse à un essai de traitement.",
+     "pourquoi_pas": {
+      "0": "Elle irradie sans aider au diagnostic.",
+      "1": "L'enfant de 4 ans la réussit peu.",
+      "2": "Elle n'explore pas les bronches."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCT-ASTH-prescolaire",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-096-04",
+   "milieu": "urgence",
+   "vignette": "Un étudiant de 21 ans, grand et mince, fumeur, se présente à l'urgence parce qu'il tousse et est essoufflé depuis ce matin. La toux sèche a commencé en même temps qu'une douleur vive au côté gauche du thorax, alors qu'il lisait. Il n'a pas eu de rhume. Pouls : 98 ; fréquence respiratoire : 22 ; tension artérielle : 124/70 mmHg ; saturation : 95 %. Le murmure vésiculaire est diminué à gauche. Ses mollets sont normaux.",
+   "questions": [
+    {
+     "id": "Q-096-011",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-096-01a"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Une bronchite aiguë",
+      "Une péricardite aiguë",
+      "Un pneumothorax spontané",
+      "Une fracture de côte"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une douleur thoracique soudaine et unilatérale avec toux, dyspnée et murmure diminué évoque un pneumothorax. Le tabac et une stature longiligne en augmentent le risque.",
+     "pourquoi_pas": {
+      "0": "Il n'a pas eu de symptômes viraux.",
+      "1": "La douleur changerait avec la position et l'auscultation serait symétrique.",
+      "3": "Il n'a subi aucun traumatisme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HPT-symptomes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HPT-tabac",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-096-01a",
+      "KE-096-03b"
+     ],
+     "enonce": "Quel examen confirme le diagnostic ? Choisissez-en UNE.",
+     "choix": [
+      "Un dosage des D-dimères",
+      "Une radiographie pulmonaire",
+      "Une spirométrie d'urgence",
+      "Un électrocardiogramme"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Chez un patient stable, l'examen clinique et la radiographie suffisent habituellement au diagnostic. Un patient instable serait décompressé sans attendre l'image.",
+     "pourquoi_pas": {
+      "0": "Ils orientent vers une embolie, moins probable.",
+      "2": "Elle est contre-indiquée et inutile ici.",
+      "3": "Il ne montre pas un pneumothorax."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HPT-diagnostic",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-013",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-096-01a"
+     ],
+     "enonce": "Si la radiographie était normale, quels éléments augmenteraient la probabilité d'une embolie pulmonaire ? Choisissez-en DEUX.",
+     "choix": [
+      "Une immobilisation plâtrée récente",
+      "Une toux grasse depuis l'enfance",
+      "Une rhinite allergique saisonnière",
+      "Une douleur reproduite par la palpation",
+      "Une thrombose veineuse antérieure",
+      "Une exposition au froid ce matin"
+     ],
+     "bonnes": [
+      0,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "L'immobilisation de plus de trois jours, la chirurgie récente, un antécédent de thrombose, le cancer, l'hémoptysie et une fréquence cardiaque élevée comptent dans le score de Wells.",
+     "pourquoi_pas": {
+      "1": "Elle évoque une maladie bronchique ancienne.",
+      "2": "Elle n'augmente pas le risque de thrombose.",
+      "3": "Elle suggère une douleur de la paroi.",
+      "5": "Elle n'augmente pas ce risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-TEV-T3",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BEP-facteurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-096-014",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-096-01a"
+     ],
+     "enonce": "Le pneumothorax est traité et guéri. Quel conseil réduit le plus le risque de récidive ? Choisissez-en UNE.",
+     "choix": [
+      "Prendre un antitussif au moindre rhume",
+      "Faire des exercices de respiration profonde",
+      "Recevoir un antibiotique chaque hiver",
+      "Cesser de fumer du tabac et du cannabis"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le tabagisme augmente le risque de pneumothorax. L'arrêt diminue le risque d'un autre épisode.",
+     "pourquoi_pas": {
+      "0": "La toux n'est pas la cause principale.",
+      "1": "Ils n'ont pas montré cet effet.",
+      "2": "Une infection n'est pas en cause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HPT-tabac",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

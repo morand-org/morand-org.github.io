@@ -1,0 +1,669 @@
+{
+ "sujet": {
+  "rang": 31,
+  "titre": "Dysurie"
+ },
+ "note": "Lot 14. Cas rédigés selon le guide de rédaction des SAMP du CMFC.",
+ "cas": [
+  {
+   "id": "C-031-01",
+   "milieu": "bureau",
+   "vignette": "Une étudiante de 24 ans consulte un vendredi. Depuis hier, elle a des brûlures en urinant, va aux toilettes chaque heure et a un inconfort au bas du ventre. Elle a eu une cystite il y a deux ans. Elle n'a ni fièvre, ni frissons, ni douleur au flanc, ni pertes vaginales. Son test de grossesse est négatif. Elle a un seul partenaire et prend un contraceptif oral. Température : 36,7 °C ; pouls : 72. L'abdomen est souple et les flancs sont indolores. La bandelette montre des leucocytes et des nitrites.",
+   "questions": [
+    {
+     "id": "Q-031-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-031-01",
+      "KE-031-03"
+     ],
+     "enonce": "Quelles réponses négatives appuient ici une cystite non compliquée ? Choisissez-en TROIS.",
+     "choix": [
+      "Pas de fièvre ni de frissons",
+      "Pas d'allergie saisonnière",
+      "Pas de pertes vaginales inhabituelles",
+      "Pas de voyage récent",
+      "Pas de douleur au flanc",
+      "Pas de maux de tête",
+      "Pas de constipation",
+      "Pas de perte d'appétit",
+      "Pas de vaccin récent"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Des symptômes urinaires typiques sans perte vaginale, sans fièvre ni douleur au flanc rendent la cystite simple très probable. La bandelette confirme cette impression.",
+     "pourquoi_pas": {
+      "1": "Elle n'a pas de lien avec la dysurie.",
+      "3": "Ce fait n'écarte pas les autres causes.",
+      "5": "Elles n'orientent pas ici.",
+      "6": "Elle peut favoriser une cystite, sans la définir.",
+      "7": "Elle est peu spécifique.",
+      "8": "Il n'influence pas le diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-IU-differentiel",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-culture-facultative",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-031-02"
+     ],
+     "enonce": "Que faites-vous maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Attendre la culture avant de traiter",
+      "Traiter sans attendre de culture",
+      "Demander une échographie rénale",
+      "Traiter le partenaire en même temps"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La probabilité de cystite simple est élevée : la culture est facultative et on traite aujourd'hui pour soulager la patiente.",
+     "pourquoi_pas": {
+      "0": "L'attente prolonge les symptômes sans bénéfice.",
+      "2": "Elle n'est pas indiquée dans une cystite simple.",
+      "3": "Une cystite n'est pas une infection transmissible sexuellement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-IU-culture-facultative",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-duree",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-031-02"
+     ],
+     "enonce": "Quel antibiotique est un premier choix ? Choisissez-en UNE.",
+     "choix": [
+      "La ciprofloxacine",
+      "L'amoxicilline",
+      "L'azithromycine",
+      "La nitrofurantoïne"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La nitrofurantoïne pendant cinq jours est un premier choix ; la fosfomycine en une dose en est un autre. On réserve les fluoroquinolones à des situations particulières.",
+     "pourquoi_pas": {
+      "0": "Ses effets indésirables et la résistance limitent son emploi.",
+      "1": "La résistance d'E. coli est trop fréquente.",
+      "2": "Elle ne traite pas une cystite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-IU-cystite-femme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-fluoroquinolones",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-031-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 26 ans, serveur, a des brûlures en urinant depuis quatre jours et une petite tache dans son sous-vêtement le matin. Il n'a pas de fièvre. Il a eu trois partenaires, hommes et femmes, dans les deux derniers mois et utilise le condom « la plupart du temps ». Température : 36,6 °C. L'examen montre un écoulement clair au méat. Les testicules et les ganglions sont normaux. La bandelette montre des leucocytes, sans nitrites.",
+   "questions": [
+    {
+     "id": "Q-031-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-031-03"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Une cystite bactérienne simple",
+      "Une prostatite aiguë",
+      "Une urétrite infectieuse",
+      "Une lithiase urinaire"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un écoulement urétral avec dysurie chez un homme jeune ayant plusieurs partenaires évoque une urétrite à Chlamydia trachomatis ou à Neisseria gonorrhoeae.",
+     "pourquoi_pas": {
+      "0": "Elle est rare chez l'homme jeune et ne cause pas d'écoulement.",
+      "1": "Elle donnerait de la fièvre et une douleur périnéale.",
+      "3": "Elle donnerait une douleur au flanc."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-SY-manifestations",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-homme-differentiel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-031-03"
+     ],
+     "enonce": "Quel examen confirme le mieux la cause ? Choisissez-en UNE.",
+     "choix": [
+      "Un test d'amplification des acides nucléiques",
+      "Une culture d'urine à mi-jet",
+      "Une échographie de la prostate",
+      "Une cystoscopie sous anesthésie locale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La recherche de C. trachomatis et de N. gonorrhoeae se fait par un test d'amplification des acides nucléiques, aux sites exposés, avec les autres dépistages indiqués.",
+     "pourquoi_pas": {
+      "1": "Elle ne détecte pas ces bactéries.",
+      "2": "Elle n'aide pas à trouver une infection de l'urètre.",
+      "3": "Elle est invasive et inutile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-SY-evaluation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-006",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-031-03"
+     ],
+     "enonce": "Il partira ensuite en région éloignée et son suivi est incertain. Quelles mesures prenez-vous aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "Donner de la nitrofurantoïne pendant cinq jours",
+      "Donner de la ceftriaxone et de la doxycycline",
+      "Attendre les résultats avant tout traitement",
+      "Conseiller une bonne hydratation seulement",
+      "Prescrire un anticholinergique vésical",
+      "L'aider à prévenir ses partenaires"
+     ],
+     "bonnes": [
+      1,
+      5
+     ],
+     "a_choisir": 2,
+     "explication": "Devant un syndrome évocateur, on peut traiter avant les résultats : ceftriaxone en dose unique et doxycycline pendant sept jours. Les partenaires doivent être avisés, évalués et traités.",
+     "pourquoi_pas": {
+      "0": "Elle ne traite pas une urétrite.",
+      "2": "Il risquerait de ne pas revenir et de transmettre l'infection.",
+      "3": "Elle ne traite pas l'infection.",
+      "4": "Il masquerait les symptômes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-SY-traitement",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-INESSS-SY-evaluation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-007",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-031-03"
+     ],
+     "enonce": "Quel symptôme vous aurait plutôt orienté vers une prostatite aiguë ? Choisissez-en UNE.",
+     "choix": [
+      "Une tache dans le sous-vêtement",
+      "Une fièvre avec douleur périnéale",
+      "Une démangeaison du gland",
+      "Une urine foncée le matin"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La prostatite aiguë commence brusquement, avec une douleur intense et de la fièvre. Chez un homme fiévreux, on examine la prostate et les testicules.",
+     "pourquoi_pas": {
+      "0": "Elle évoque une urétrite.",
+      "2": "Elle évoque une balanite.",
+      "3": "Elle montre surtout une urine concentrée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HPR-aigue",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-homme-fievre",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-031-03",
+   "milieu": "bureau",
+   "vignette": "Une femme de 63 ans consulte pour des brûlures en urinant, pour la cinquième fois en un an. Elle a reçu quatre cures d'antibiotiques dans des cliniques sans rendez-vous. Vous retrouvez les résultats : trois cultures négatives sur quatre. Elle a aussi une sécheresse vaginale et des douleurs lors des relations. Ses dernières règles remontent à 11 ans. Elle n'a pas de fièvre ni de sang dans les urines. Elle n'a jamais eu de cancer. La muqueuse vulvaire est pâle, mince et sèche.",
+   "questions": [
+    {
+     "id": "Q-031-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-031-05"
+     ],
+     "enonce": "Quelle cause explique le mieux ses symptômes ? Choisissez-en UNE.",
+     "choix": [
+      "Une cystite résistante aux antibiotiques",
+      "Une infection à Chlamydia trachomatis",
+      "Un cancer de la vessie",
+      "Un syndrome génito-urinaire de la ménopause"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une dysurie récidivante à cultures négatives, avec sécheresse, dyspareunie et muqueuse mince, évoque le syndrome génito-urinaire de la ménopause.",
+     "pourquoi_pas": {
+      "0": "Les cultures négatives vont contre cette hypothèse.",
+      "1": "Rien dans l'histoire ne l'évoque.",
+      "2": "Il faudrait y penser devant une hématurie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IUM-sgum",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-ME-SGUM",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-031-05"
+     ],
+     "enonce": "Quel traitement proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un œstrogène par voie vaginale",
+      "Un antibiotique quotidien pendant un an",
+      "Un antifongique par voie orale",
+      "Un corticostéroïde topique puissant"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'œstrogène vaginal traite la cause et réduit les infections urinaires récidivantes. À action locale, il n'exige pas l'ajout d'un progestatif.",
+     "pourquoi_pas": {
+      "1": "Les cultures sont surtout négatives.",
+      "2": "Elle n'a pas de candidose.",
+      "3": "Il amincirait davantage la muqueuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IUM-estrogene",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-ME-local",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-010",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-031-05",
+      "KE-031-02"
+     ],
+     "enonce": "Quelles consignes lui donnez-vous pour la suite ? Choisissez-en DEUX.",
+     "choix": [
+      "Faire une culture d'urine chaque mois",
+      "Garder un antibiotique à prendre au moindre inconfort",
+      "Faire une culture à chaque épisode symptomatique",
+      "Refaire une culture après chaque traitement réussi",
+      "Éviter les cultures si elle se sent bien",
+      "Prendre un antibiotique avant chaque sortie"
+     ],
+     "bonnes": [
+      2,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "On cultive l'urine à chaque épisode symptomatique. Les cultures de contrôle et la surveillance sans symptôme mènent à traiter une bactériurie asymptomatique.",
+     "pourquoi_pas": {
+      "0": "La surveillance sans symptôme n'est pas recommandée.",
+      "1": "Elle a déjà reçu des cures inutiles.",
+      "3": "Un contrôle n'est pas nécessaire si elle va bien.",
+      "5": "Rien ne justifie cette prise."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IUM-culture-recidive",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-IUM-controle",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-011",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-031-05"
+     ],
+     "enonce": "Sa fille de 29 ans a eu trois cystites confirmées en six mois. Quelle question est la plus utile ? Choisissez-en UNE.",
+     "choix": [
+      "Buvez-vous du café le matin ?",
+      "Prenez-vous des bains ou des douches ?",
+      "Est-ce après les relations sexuelles ?",
+      "Portez-vous des sous-vêtements en coton ?"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Des cystites qui suivent les relations sexuelles peuvent être prévenues par une dose unique d'antibiotique après la relation. On cherche aussi l'emploi de spermicides et une vidange incomplète.",
+     "pourquoi_pas": {
+      "0": "Le café peut irriter la vessie, sans causer d'infection.",
+      "1": "Cette habitude n'a pas d'effet démontré.",
+      "3": "Ce conseil n'a pas d'effet démontré."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IUM-postcoital",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-prevention",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-031-04",
+   "milieu": "hopital",
+   "vignette": "Vous êtes médecin de garde à l'unité de médecine. On vous demande d'évaluer une femme de 58 ans, diabétique (HbA1c à 10,8 %), admise hier pour une fracture de la cheville. Elle a des brûlures en urinant depuis deux jours. Elle a eu un calcul rénal il y a quatre mois. Température : 38,7 °C ; pouls : 104 ; tension artérielle : 126/74 mmHg. Le flanc droit est douloureux à la percussion. Elle n'a pas de sonde urinaire.",
+   "questions": [
+    {
+     "id": "Q-031-012",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-031-04"
+     ],
+     "enonce": "Quels éléments font de cet épisode une infection urinaire à risque de complication ? Choisissez-en DEUX.",
+     "choix": [
+      "Le diabète mal maîtrisé",
+      "La fracture de la cheville",
+      "L'antécédent récent de calcul rénal",
+      "L'âge de 58 ans",
+      "L'absence de sonde urinaire",
+      "La durée de deux jours"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Un diabète mal maîtrisé, une anomalie ou un obstacle des voies urinaires (dont un calcul), la grossesse et l'immunosuppression augmentent le risque de complication.",
+     "pourquoi_pas": {
+      "1": "Elle ne modifie pas les voies urinaires.",
+      "3": "Cet âge n'est pas un facteur en soi.",
+      "4": "Une sonde serait un facteur ; son absence n'en est pas un.",
+      "5": "Elle est courte et non spécifique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-IU-complique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-031-04"
+     ],
+     "enonce": "Quel examen est obligatoire avant la première dose d'antibiotique ? Choisissez-en UNE.",
+     "choix": [
+      "Une bandelette urinaire seule",
+      "Une culture d'urine",
+      "Une cystoscopie",
+      "Un dosage des D-dimères"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une culture est recommandée dans toute infection compliquée ou à risque de l'être et dans la pyélonéphrite. La bandelette seule ne suffit pas.",
+     "pourquoi_pas": {
+      "0": "Elle n'indique ni le germe ni sa sensibilité.",
+      "2": "Elle n'a pas sa place dans la phase aiguë.",
+      "3": "Ils n'aident pas au diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-IU-culture-compliquee",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-031-04",
+      "KE-031-05"
+     ],
+     "enonce": "Après 72 heures d'antibiotique adapté, elle est encore fiévreuse et a plus mal au flanc. Que demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une nouvelle bandelette urinaire",
+      "Une imagerie des voies urinaires",
+      "Une cystoscopie en urgence",
+      "Un test d'allergie à l'antibiotique"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une fièvre qui persiste malgré un traitement adapté fait chercher un obstacle ou un abcès, surtout avec un antécédent de calcul. Une obstruction infectée est une urgence urologique.",
+     "pourquoi_pas": {
+      "0": "Elle ne montrerait pas un obstacle.",
+      "2": "Elle est à éviter pendant une infection fébrile et montre mal le rein.",
+      "3": "Rien n'évoque une allergie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-IU-imagerie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-hopital",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-031-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-031-04"
+     ],
+     "enonce": "Quelle autre patiente ayant une dysurie exige aussi une culture et un suivi étroit ? Choisissez-en UNE.",
+     "choix": [
+      "Une femme de 22 ans sans maladie, à son premier épisode",
+      "Une femme de 35 ans traitée pour une cystite il y a trois ans",
+      "Une femme de 40 ans qui prend un contraceptif oral",
+      "Une femme de 30 ans enceinte de 14 semaines"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La grossesse fait partie des situations à risque de complication. La culture guide le traitement, et le suivi en vérifie l'efficacité.",
+     "pourquoi_pas": {
+      "0": "La culture y est facultative.",
+      "1": "Un épisode ancien n'est pas un facteur de risque.",
+      "2": "Ce médicament n'augmente pas le risque de complication."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-IU-complique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-culture-compliquee",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

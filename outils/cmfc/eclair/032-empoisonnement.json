@@ -1,0 +1,833 @@
+{
+  "sujet": {
+    "rang": 32,
+    "titre": "Empoisonnement"
+  },
+  "note": "Lot 14, questions éclair.",
+  "questions": [
+    {
+      "id": "E-032-001",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-032-01"
+      ],
+      "enonce": "Où ranger les médicaments quand un jeune enfant vit à la maison ?",
+      "choix": [
+        "Dans un sac à main",
+        "Sous l'évier",
+        "En hauteur et sous clé",
+        "Sur la table de nuit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On les garde hors de la vue et de la portée des enfants.",
+      "sources": [
+        {
+          "extrait": "SRC-PAP-rangement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-002",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-032-01"
+      ],
+      "enonce": "Que valent les bouchons de sécurité contre l'empoisonnement ?",
+      "choix": [
+        "Une protection partielle",
+        "Une protection totale",
+        "Un effet nul",
+        "Un risque accru"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un petit pourcentage d'enfants réussissent à les ouvrir.",
+      "sources": [
+        {
+          "extrait": "SRC-PAP-bouchon",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-003",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-032-01"
+      ],
+      "enonce": "Quel mot éviter pour convaincre un enfant de prendre un médicament ?",
+      "choix": [
+        "Sirop",
+        "Comprimé",
+        "Goutte",
+        "Bonbon"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'enfant pourrait chercher à en prendre d'autres.",
+      "sources": [
+        {
+          "extrait": "SRC-PAP-bonbon",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-01",
+        "KE-032-05"
+      ],
+      "enonce": "Enfant éveillé qui a avalé un produit ménager : quel premier geste conseiller ?",
+      "choix": [
+        "Le faire vomir",
+        "Appeler le Centre antipoison",
+        "Lui donner du lait",
+        "Le coucher"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le lait n'est pas un antidote, et vomir peut aggraver les lésions.",
+      "sources": [
+        {
+          "extrait": "SRC-CPS-avale",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PAP-numero",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-07a"
+      ],
+      "enonce": "Quand appeler le 911 plutôt que le Centre antipoison ?",
+      "choix": [
+        "Produit non identifié",
+        "Enfant de moins d'un an",
+        "Difficulté à respirer",
+        "Ingestion il y a une heure"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La perte de conscience est l'autre motif d'appel immédiat au 911.",
+      "sources": [
+        {
+          "extrait": "SRC-PAP-911",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-01"
+      ],
+      "enonce": "Projection d'un produit chimique dans l'œil : que faire d'abord ?",
+      "choix": [
+        "Rincer pendant 15 minutes",
+        "Couvrir d'un pansement",
+        "Mettre un collyre antibiotique",
+        "Neutraliser avec du vinaigre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On rince à l'eau tiède pendant au moins 15 minutes, avant tout autre geste.",
+      "sources": [
+        {
+          "extrait": "SRC-CPS-yeux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-01"
+      ],
+      "enonce": "Produit toxique sur la peau : quel premier geste ?",
+      "choix": [
+        "Appliquer une crème grasse",
+        "Frotter avec de l'alcool",
+        "Couvrir la région",
+        "Retirer les vêtements touchés"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On lave ensuite à grande eau.",
+      "sources": [
+        {
+          "extrait": "SRC-CPS-peau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-04"
+      ],
+      "enonce": "Pupilles serrées, coma et respiration lente : quel toxique soupçonner ?",
+      "choix": [
+        "Cocaïne",
+        "Opioïde",
+        "Amitriptyline",
+        "Atropine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un état de conscience diminué et une respiration faible évoquent un opioïde.",
+      "sources": [
+        {
+          "extrait": "SRC-BOP-soupcon",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-04"
+      ],
+      "enonce": "Salivation, larmes, diarrhée et bradycardie : quel toxidrome reconnaître ?",
+      "choix": [
+        "Anticholinergique",
+        "Sympathomimétique",
+        "Cholinergique",
+        "Sérotoninergique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les organophosphorés causent aussi un myosis et des sécrétions bronchiques.",
+      "sources": [
+        {
+          "extrait": "SRC-BOR-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-04"
+      ],
+      "enonce": "Peau sèche, rétention urinaire et confusion : quel toxidrome reconnaître ?",
+      "choix": [
+        "Anticholinergique",
+        "Cholinergique",
+        "Opioïde",
+        "Sédatif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La peau sèche le distingue du toxidrome sympathomimétique, où le patient transpire.",
+      "sources": [
+        {
+          "extrait": "SRC-SUR-toxidromes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-04"
+      ],
+      "enonce": "Hyperréflexie, clonus et tremblements : quel syndrome évoquer ?",
+      "choix": [
+        "Opioïde",
+        "Cholinergique",
+        "Anticholinergique",
+        "Sérotoninergique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le clonus et l'hyperréflexie sont caractéristiques.",
+      "sources": [
+        {
+          "extrait": "SRC-SUR-toxidromes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-07b"
+      ],
+      "enonce": "Surdose d'opioïde avec apnée : quel geste passe avant la naloxone ?",
+      "choix": [
+        "Glycémie capillaire",
+        "Ventilation assistée",
+        "Électrocardiogramme",
+        "Lavage gastrique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La ventilation est la base du traitement et prime sur les médicaments.",
+      "sources": [
+        {
+          "extrait": "SRC-BOP-ventilation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-07c",
+        "KE-032-07b"
+      ],
+      "enonce": "Quel est le but de la naloxone ?",
+      "choix": [
+        "Un réveil complet",
+        "Des pupilles normales",
+        "Une respiration adéquate",
+        "Une tension élevée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un réveil complet n'est pas nécessaire et peut provoquer un sevrage brutal.",
+      "sources": [
+        {
+          "extrait": "SRC-BOP-but",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-07a"
+      ],
+      "enonce": "Patient inconscient, surdose soupçonnée : quel dosage capillaire faire au chevet ?",
+      "choix": [
+        "Glycémie",
+        "Lactate",
+        "Hémoglobine",
+        "Cétonémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypoglycémie se corrige vite et peut imiter ou accompagner une surdose.",
+      "sources": [
+        {
+          "extrait": "SRC-BOP-glycemie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-015",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-032-02"
+      ],
+      "enonce": "Surdose intentionnelle d'un médicament connu : que présumer ?",
+      "choix": [
+        "Une dose exagérée",
+        "Un oubli de dose",
+        "Une allergie",
+        "Une coingestion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On cherche les autres substances par l'histoire, l'entourage et le bilan.",
+      "sources": [
+        {
+          "extrait": "SRC-BAC-coingestion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-032-03",
+        "KE-032-05"
+      ],
+      "enonce": "Surdose d'acétaminophène : quelle donnée permet d'utiliser le nomogramme ?",
+      "choix": [
+        "Le poids exact",
+        "L'heure fiable d'ingestion",
+        "Le dernier repas",
+        "L'âge du patient"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sans heure fiable, on ne peut pas s'y fier pour s'abstenir de traiter.",
+      "sources": [
+        {
+          "extrait": "SRC-JAA-nomogramme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-04",
+        "KE-032-05"
+      ],
+      "enonce": "Quels signes attendre dans les premières heures d'une surdose d'acétaminophène ?",
+      "choix": [
+        "Un ictère",
+        "Un coma",
+        "Peu ou pas",
+        "Un myosis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Aucun toxidrome n'est visible au début ; l'histoire et le dosage sont essentiels.",
+      "sources": [
+        {
+          "extrait": "SRC-BAC-silencieux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-06"
+      ],
+      "enonce": "Quel est l'antidote de l'acétaminophène ?",
+      "choix": [
+        "N-acétylcystéine",
+        "Naloxone",
+        "Flumazénil",
+        "Glucagon"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Son efficacité dépend du délai : on le commence tôt, sans attendre si le doute est sérieux.",
+      "sources": [
+        {
+          "extrait": "SRC-JAA-empirique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-03"
+      ],
+      "enonce": "Jusqu'à quand le charbon activé aide-t-il après une surdose d'acétaminophène ?",
+      "choix": [
+        "24 heures",
+        "12 heures",
+        "8 heures",
+        "4 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Donné tôt à un patient éveillé, il peut réduire le recours à la N-acétylcystéine.",
+      "sources": [
+        {
+          "extrait": "SRC-BAC-charbon",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-02"
+      ],
+      "enonce": "Trous anionique et osmolaire élevés ensemble : quel toxique soupçonner ?",
+      "choix": [
+        "Opioïde",
+        "Méthanol",
+        "Digoxine",
+        "Fer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Cette combinaison évoque un alcool toxique ; on traite avant les résultats spécifiques.",
+      "sources": [
+        {
+          "extrait": "SRC-SUR-alcools",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SUR-attente",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-06"
+      ],
+      "enonce": "Surdose d'un antidépresseur tricyclique avec QRS élargi : quel traitement donner ?",
+      "choix": [
+        "Amiodarone",
+        "Naloxone",
+        "Bicarbonate de sodium",
+        "Flumazénil"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On l'envisage quand le QRS dépasse 100 ms.",
+      "sources": [
+        {
+          "extrait": "SRC-BTR-bicarbonate",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-032-07c"
+      ],
+      "enonce": "Surdose de tricyclique et patient encore alerte : quelle conduite adopter ?",
+      "choix": [
+        "Le surveiller étroitement",
+        "Le laisser partir",
+        "Le revoir demain",
+        "Le faire vomir"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il peut se détériorer rapidement et sans avertissement.",
+      "sources": [
+        {
+          "extrait": "SRC-BTR-deterioration",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-05"
+      ],
+      "enonce": "Maux de tête chez toute la famille l'hiver : quel gaz soupçonner ?",
+      "choix": [
+        "Radon",
+        "Dioxyde de soufre",
+        "Ammoniac",
+        "Monoxyde de carbone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une fournaise, un poêle ou un barbecue mal ventilés en sont des sources.",
+      "sources": [
+        {
+          "extrait": "SRC-BCO-signes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BCO-sources",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-024",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-07a"
+      ],
+      "enonce": "Quel appareil peut faussement rassurer lors d'une intoxication au monoxyde de carbone ?",
+      "choix": [
+        "Le thermomètre",
+        "Le saturomètre",
+        "Le tensiomètre",
+        "Le glucomètre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On donne de l'oxygène à 100 % sans attendre la carboxyhémoglobine.",
+      "sources": [
+        {
+          "extrait": "SRC-BCO-saturometre",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CCO-oxygene",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-032-025",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-032-05"
+      ],
+      "enonce": "Pile bouton coincée dans l'œsophage, enfant sans symptôme : quel degré d'urgence ?",
+      "choix": [
+        "Urgence immédiate",
+        "Rendez-vous sous une semaine",
+        "Simple observation",
+        "Suivi téléphonique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C'est une urgence même sans symptôme ; on ne fait pas vomir.",
+      "sources": [
+        {
+          "extrait": "SRC-BPI-urgence",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BPI-vomir",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
