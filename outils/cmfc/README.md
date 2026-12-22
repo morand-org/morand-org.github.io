@@ -82,7 +82,7 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 99 sujets sur 105, 457 cas et 1772 questions, plus 2324 questions éclair, aucune relue ; 505 sources, 2642 extraits vérifiés.
+État au 2026-12-22 : 105 sujets sur 105, 487 cas et 1876 questions, plus 2451 questions éclair, aucune relue ; 530 sources, 2769 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|
@@ -91,6 +91,7 @@ node outils/cmfc/verifier-banque.mjs
 | Anémie | 6 | 22 | 25 |
 | Antibiotiques | 4 | 15 | 23 |
 | Anxiété | 4 | 14 | 28 |
+| Apprentissage | 5 | 16 | 23 |
 | Aptitude mentale | 5 | 21 | 25 |
 | Arthropathie | 5 | 19 | 24 |
 | Asthme | 7 | 26 | 24 |
@@ -100,11 +101,13 @@ node outils/cmfc/verifier-banque.mjs
 | Cessation du tabagisme | 4 | 17 | 24 |
 | Contraception | 4 | 15 | 25 |
 | Convulsions | 4 | 18 | 31 |
+| Counseling | 5 | 19 | 23 |
 | Crise | 5 | 18 | 27 |
 | Démence | 7 | 29 | 20 |
 | Dépression | 7 | 28 | 20 |
 | Dermatologie | 5 | 19 | 26 |
 | Déshydratation | 4 | 16 | 22 |
+| Deuil | 5 | 18 | 23 |
 | Diabète | 7 | 28 | 21 |
 | Diarrhée | 4 | 16 | 24 |
 | Douleur | 5 | 21 | 27 |
@@ -121,6 +124,7 @@ node outils/cmfc/verifier-banque.mjs
 | Essoufflement | 4 | 14 | 20 |
 | Étourdissements | 4 | 14 | 22 |
 | Examen médical périodique et dépistage | 4 | 20 | 25 |
+| Famille | 5 | 16 | 15 |
 | Fatigue | 4 | 16 | 19 |
 | Faux croup | 4 | 15 | 19 |
 | Fibrillation auriculaire | 6 | 24 | 24 |
@@ -148,6 +152,7 @@ node outils/cmfc/verifier-banque.mjs
 | Maladie chronique | 4 | 16 | 21 |
 | Maladie pulmonaire obstructive chronique (MPOC) | 5 | 20 | 22 |
 | Masse au sein | 6 | 27 | 33 |
+| Mauvaises nouvelles | 5 | 18 | 20 |
 | Médecine des voyages | 4 | 16 | 27 |
 | Méningite | 7 | 23 | 15 |
 | Ménopause | 4 | 15 | 23 |
@@ -156,6 +161,7 @@ node outils/cmfc/verifier-banque.mjs
 | Ostéoporose | 4 | 17 | 27 |
 | Otalgie | 4 | 17 | 23 |
 | Parkinsonisme | 4 | 14 | 25 |
+| Patient difficile | 5 | 17 | 23 |
 | Personnes âgées | 6 | 22 | 19 |
 | Perte de connaissance | 5 | 17 | 26 |
 | Perte de poids | 3 | 12 | 15 |
@@ -186,7 +192,7 @@ node outils/cmfc/verifier-banque.mjs
 | Violence familiale (sexuelle, physique, psychologique) | 5 | 22 | 25 |
 | Violence/patient agressif | 5 | 21 | 25 |
 
-Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 12 %, urgence 21 %, domicile 14 % (plan 55, 15, 15, 15) ; phases anamnèse 18 %, diagnostic 32 %, prise en charge 37 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 33 %, prévention 15 %.
+Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 12 %, urgence 20 %, domicile 13 % (plan 55, 15, 15, 15) ; phases anamnèse 18 %, diagnostic 31 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 33 %, prévention 15 %.
 
 Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
@@ -390,6 +396,14 @@ Health Services. Limites : quatre articles et la ligne directrice sur la dysfonc
 la SOGC sur la violence date de 2005 et le guide du MSSS sur l'agression sexuelle, de 2011 (la prophylaxie contre le VIH suit le guide de
 2024) ; la conduite devant l'agitation suit un guide préhospitalier de la Colombie-Britannique ; plusieurs questions de communication
 reposent sur le jugement clinique.
+
+Lot 19, dernier lot : les 105 sujets sont couverts (apprentissage, counseling, deuil, famille et maladie, mauvaises nouvelles, patient
+difficile ; choisi selon la recommandation, publication sans consultation). Sources nationales ou canadiennes : Société canadienne de
+pédiatrie, Association canadienne de protection médicale, Collège des médecins de famille du Canada, CAMH, conférences canadiennes sur la
+démence, Le Médecin de famille canadien. Source provinciale signalée dans la page : HealthLink BC. Limites : plusieurs articles du Médecin
+de famille canadien n'ont été lus qu'en résumé, et certains sont anciens (1980 à 2001) ; l'annonce d'une mauvaise nouvelle suit surtout le
+guide de l'ACPM sur la divulgation d'un préjudice, appliqué aux mauvaises nouvelles en général ; l'autoapprentissage du médecin repose sur
+les pages des programmes du CMFC ; plusieurs questions de communication reposent sur le jugement clinique.
 
 ## Relecture des distracteurs (22 décembre 2026)
 
