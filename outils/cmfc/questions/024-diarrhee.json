@@ -629,12 +629,12 @@
      ],
      "enonce": "En attendant l'examen, quels autres éléments précisez-vous pour élargir le diagnostic différentiel de cette diarrhée prolongée ? Choisissez-en DEUX.",
      "choix": [
-      "La présence de calculs biliaires chez son père",
+      "Un antécédent de calculs biliaires chez son père",
       "La date de début de l'oméprazole",
       "L'eau non traitée bue en camping",
-      "La fréquence de ses migraines",
-      "Son apport quotidien en sodium",
-      "Les piqûres d'insectes subies en camping"
+      "La date de début de l'amlodipine",
+      "Sa consommation de fibres en camping",
+      "Un vaccin contre l'hépatite A avant le voyage"
      ],
      "bonnes": [
       1,
@@ -643,10 +643,10 @@
      "a_choisir": 2,
      "explication": "Les inhibiteurs de la pompe à protons font partie des médicaments qui causent une diarrhée. Une diarrhée de plus de deux semaines après avoir bu de l'eau non traitée justifie une recherche de parasites.",
      "pourquoi_pas": {
-      "0": "Cet antécédent n'explique pas une diarrhée prolongée.",
-      "3": "Elle n'a pas de lien avec le tableau.",
-      "4": "Il compte pour la tension artérielle, pas pour la diarrhée.",
-      "5": "Les piqûres orientent vers d'autres infections, comme la maladie de Lyme."
+      "0": "Il n'augmente pas le risque de diarrhée chez lui.",
+      "3": "Ce médicament cause plutôt une constipation ou un œdème.",
+      "4": "Quelques jours de fibres n'expliquent pas dix semaines de diarrhée.",
+      "5": "Il ne protège pas des parasites et n'explique pas la diarrhée."
      },
      "sources": [
       {

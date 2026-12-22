@@ -20,14 +20,14 @@
      "enonce": "Quelles questions repèrent le mieux un risque d'empoisonnement chez cet enfant ? Choisissez-en TROIS.",
      "choix": [
       "Où rangez-vous les produits dangereux ?",
-      "Combien d'heures dort-il la nuit ?",
-      "À quel âge a-t-il fait ses premiers pas ?",
+      "Avez-vous une barrière dans l'escalier ?",
+      "À quelle température est réglée l'eau chaude ?",
       "Avez-vous un avertisseur de monoxyde ?",
-      "Combien de mots différents dit-il ?",
-      "Mange-t-il à table avec vous ?",
+      "Est-il attaché dans sa chaise haute ?",
+      "Coupez-vous les raisins en quatre ?",
       "Où les visiteurs posent-ils leur sac ?",
-      "Aime-t-il regarder des livres ?",
-      "Porte-t-il encore des couches ?"
+      "Le siège d'auto est-il vers l'arrière ?",
+      "Le laissez-vous seul dans le bain ?"
      ],
      "bonnes": [
       0,
@@ -37,12 +37,12 @@
      "a_choisir": 3,
      "explication": "L'enfant explore avec la bouche. On demande où sont rangés les produits dangereux, y compris chez les grands-parents et dans les sacs des visiteurs, et si la maison a un avertisseur de monoxyde de carbone.",
      "pourquoi_pas": {
-      "1": "Le sommeil n'indique pas un risque d'empoisonnement.",
-      "2": "Cette question évalue le développement moteur.",
-      "4": "Cette question évalue le langage.",
-      "5": "Elle porte sur les habitudes alimentaires.",
-      "7": "Elle porte sur la stimulation.",
-      "8": "Elle porte sur la propreté."
+      "1": "Elle prévient les chutes, pas les empoisonnements.",
+      "2": "Ce réglage prévient les brûlures.",
+      "4": "Cela prévient les chutes.",
+      "5": "Cela prévient l'étouffement.",
+      "7": "Cela protège lors d'une collision.",
+      "8": "Cette question vise la noyade."
      },
      "sources": [
       {
@@ -175,15 +175,15 @@
      ],
      "enonce": "Quelles informations changent le plus la conduite ? Choisissez-en TROIS.",
      "choix": [
-      "La marque exacte de la bouteille",
+      "La douleur au foie qu'elle ressent en ce moment",
       "L'heure de la première et de la dernière prise",
-      "Le motif précis de la rupture",
+      "Le motif précis de sa rupture amoureuse",
       "Les autres substances prises en même temps",
-      "L'endroit où la bouteille a été achetée",
+      "La date d'expiration de la bouteille",
       "La quantité maximale manquante",
-      "Le programme d'études qu'elle suit",
-      "L'heure de son dernier repas",
-      "Le nom de son pharmacien"
+      "Son usage habituel de l'acétaminophène",
+      "L'heure de son dernier repas complet",
+      "Son regret d'avoir pris les comprimés"
      ],
      "bonnes": [
       1,
@@ -193,12 +193,12 @@
      "a_choisir": 3,
      "explication": "Le moment, la quantité et les coingestions déterminent l'interprétation du dosage et le traitement. On vérifie auprès des proches, car l'histoire initiale est souvent incomplète.",
      "pourquoi_pas": {
-      "0": "La teneur compte, mais elle est déjà connue.",
-      "2": "Il sera exploré plus tard dans l'évaluation du risque suicidaire.",
-      "4": "Il n'influence pas la prise en charge.",
-      "6": "Il n'influence pas la prise en charge.",
-      "7": "Il modifie peu la conduite.",
-      "8": "Il peut aider, mais ne change pas les premières décisions."
+      "0": "Les premiers signes sont absents ou trompeurs ; son absence ne rassure pas.",
+      "2": "Il compte pour le soutien, pas pour le traitement immédiat.",
+      "4": "Un produit périmé reste toxique à cette dose.",
+      "6": "Une dose courante passée ne change pas la conduite devant une prise massive.",
+      "7": "Elle modifie un peu l'absorption, mais ne guide pas l'antidote.",
+      "8": "Il compte pour l'évaluation du risque suicidaire, pas pour la toxicité."
      },
      "sources": [
       {
@@ -498,10 +498,10 @@
      "choix": [
       "Le dosage quotidien de l'amitriptyline",
       "La ventilation et l'état de conscience",
-      "La lipase sérique",
+      "La lipase et l'amylase sériques",
       "L'électrocardiogramme et la tension",
-      "La fonction thyroïdienne",
-      "La vitesse de sédimentation"
+      "Les enzymes hépatiques aux deux heures",
+      "La radiographie des poumons aux quatre heures"
      ],
      "bonnes": [
       1,
@@ -511,9 +511,9 @@
      "explication": "L'évolution est imprévisible : ces patients peuvent se détériorer brusquement après avoir semblé stables. On répète l'évaluation de l'ABC et de l'électrocardiogramme.",
      "pourquoi_pas": {
       "0": "Il ne prédit pas bien la gravité ; on suit le patient et le QRS.",
-      "2": "Rien n'évoque une pancréatite.",
-      "4": "Elle ne change pas à court terme.",
-      "5": "Elle n'est pas utile."
+      "2": "Ce surdosage n'atteint pas le pancréas.",
+      "4": "La toxicité à craindre est cardiaque et neurologique.",
+      "5": "Elle n'est utile que devant un signe d'aspiration."
      },
      "sources": [
       {
@@ -677,11 +677,11 @@
      "enonce": "L'intoxication est confirmée à l'hôpital. Quelles mesures prévoyez-vous ? Choisissez-en DEUX.",
      "choix": [
       "Une déclaration à la santé publique",
-      "Un antibiotique préventif de sept jours",
-      "Un lavage gastrique au charbon activé",
+      "Une spirométrie dans les deux jours",
+      "Une dose unique de charbon activé",
       "Une réévaluation neurologique dans 4 à 6 semaines",
-      "Une radiographie du crâne avant le congé",
-      "Une diète sans sel pendant un mois"
+      "Une surveillance de la saturation à domicile",
+      "Une corticothérapie orale pendant un mois"
      ],
      "bonnes": [
       0,
@@ -690,10 +690,10 @@
      "a_choisir": 2,
      "explication": "L'intoxication confirmée est une maladie à déclaration obligatoire au Québec. Des séquelles neurologiques tardives peuvent apparaître : on revoit les patients quelques semaines plus tard.",
      "pourquoi_pas": {
-      "1": "Il n'y a pas d'infection.",
-      "2": "Le toxique est inhalé, et non avalé.",
-      "4": "Elle n'apporte rien.",
-      "5": "Elle n'a pas de rôle ici."
+      "1": "Le monoxyde de carbone n'atteint pas la fonction ventilatoire.",
+      "2": "Il n'agit pas sur un gaz inhalé.",
+      "4": "L'oxymètre courant ne distingue pas la carboxyhémoglobine.",
+      "5": "Elle ne prévient pas les séquelles neurologiques tardives."
      },
      "sources": [
       {

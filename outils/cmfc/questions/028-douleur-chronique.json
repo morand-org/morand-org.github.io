@@ -62,11 +62,11 @@
             "Un trouble lié à une substance",
             "Une surdose d'opioïdes",
             "Un trouble de santé mentale",
-            "Un ulcère gastrique ancien",
+            "Un reflux gastro-œsophagien",
             "Une hypothyroïdie traitée",
-            "Une fracture de fragilité",
+            "Une allergie à la pénicilline",
             "Une dyslipidémie",
-            "Un diabète de grossesse",
+            "Une hypertension de grossesse",
             "Une hernie discale opérée"
           ],
           "bonnes": [
@@ -77,11 +77,11 @@
           "a_choisir": 3,
           "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, un essai d'opioïdes se discute chez la personne sans trouble lié à une substance, sans autre trouble psychiatrique et sans antécédent de surdose d'opioïdes. On le déconseille après une surdose d'opioïdes ou en présence d'un trouble actif lié à l'alcool, et on suggère de ne pas l'offrir en cas d'antécédent de trouble lié à une substance ou de trouble de santé mentale.",
           "pourquoi_pas": {
-            "3": "Cet antécédent ne figure pas parmi ceux qui font déconseiller un essai d'opioïdes.",
+            "3": "Il ne change pas le risque lié aux opioïdes.",
             "4": "Cet antécédent ne figure pas parmi ceux qui font déconseiller un essai d'opioïdes.",
-            "5": "Cet antécédent ne figure pas parmi ceux qui font déconseiller un essai d'opioïdes.",
+            "5": "Elle n'a pas de lien avec les opioïdes.",
             "6": "Cet antécédent ne figure pas parmi ceux qui font déconseiller un essai d'opioïdes.",
-            "7": "Cet antécédent ne figure pas parmi ceux qui font déconseiller un essai d'opioïdes.",
+            "7": "Elle ne modifie pas le risque de dépendance ou de surdose.",
             "8": "Cet antécédent ne figure pas parmi ceux qui font déconseiller un essai d'opioïdes."
           },
           "sources": [
@@ -299,7 +299,7 @@
             "Accélérer la diminution prévue",
             "Arrêter l'opioïde d'un coup",
             "Ajouter une benzodiazépine le soir",
-            "Doubler la dose de départ"
+            "Remplacer par du fentanyl en timbre"
           ],
           "bonnes": [
             0,
@@ -311,7 +311,7 @@
             "2": "Accélérer aggrave la douleur et la perte de fonction.",
             "3": "Un arrêt brusque expose au sevrage et à une diminution forcée.",
             "4": "Une benzodiazépine ajoutée à un opioïde augmente les risques.",
-            "5": "Rien ne justifie de revenir au-delà de la dose de départ."
+            "5": "Ce changement augmente le risque et ne règle pas la difficulté."
           },
           "sources": [
             {
@@ -470,8 +470,8 @@
             "Un trouble de santé mentale",
             "Une dyslipidémie",
             "Une hypothyroïdie",
-            "Une maladie cœliaque",
-            "Une hyperuricémie",
+            "Une radiculopathie cervicale",
+            "Une goutte récidivante",
             "Une ostéopénie",
             "Une anémie ferriprive"
           ],
@@ -485,8 +485,8 @@
           "pourquoi_pas": {
             "3": "Cette affection ne pèse pas dans la décision de prescrire un opioïde pour la douleur chronique.",
             "4": "Cette affection ne pèse pas dans la décision de prescrire un opioïde pour la douleur chronique.",
-            "5": "Cette affection ne pèse pas dans la décision de prescrire un opioïde pour la douleur chronique.",
-            "6": "Cette affection ne pèse pas dans la décision de prescrire un opioïde pour la douleur chronique.",
+            "5": "Elle ne s'accorde pas avec une douleur du pied après une chirurgie.",
+            "6": "Rien n'évoque une crise de goutte à son pied.",
             "7": "Cette affection ne pèse pas dans la décision de prescrire un opioïde pour la douleur chronique.",
             "8": "Cette affection ne pèse pas dans la décision de prescrire un opioïde pour la douleur chronique."
           },

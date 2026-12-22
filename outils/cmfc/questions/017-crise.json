@@ -110,12 +110,12 @@
       "Des idées de se tuer",
       "Des idées de violence",
       "La sécurité de ses enfants",
-      "Le motif de la fermeture",
-      "Le nom de l'avocat",
-      "Le montant de son salaire",
-      "L'âge de sa conjointe",
-      "Le prix de sa maison",
-      "Son poste au travail"
+      "Le motif du divorce",
+      "Ses chances de retrouver un emploi",
+      "Ses souvenirs d'enfance difficiles",
+      "Le partage prévu de la garde",
+      "Son opinion sur une médication",
+      "Le montant de ses dettes"
      ],
      "bonnes": [
       0,
@@ -125,12 +125,12 @@
      "a_choisir": 3,
      "explication": "On évalue le danger pour soi et pour autrui, et on pense aux autres personnes touchées par la crise, dont les enfants.",
      "pourquoi_pas": {
-      "3": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
-      "4": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
-      "5": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
-      "6": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
-      "7": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
-      "8": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres."
+      "3": "Il ne renseigne pas sur le danger immédiat.",
+      "4": "C'est une question pour les prochaines semaines.",
+      "5": "Les explorer maintenant pourrait le déstabiliser.",
+      "6": "C'est important, mais non urgent.",
+      "7": "Rien ne justifie un médicament avant d'avoir évalué le danger.",
+      "8": "Le soutien financier s'organise plus tard."
      },
      "sources": [
       {
@@ -344,9 +344,9 @@
      "choix": [
       "Info-Social, jour et nuit",
       "Le centre de crise local",
-      "Le bureau du coroner",
-      "Le Collège des médecins",
-      "Un huissier de justice",
+      "Une hospitalisation en psychiatrie",
+      "Un centre d'hébergement pour itinérants",
+      "Une cure de désintoxication",
       "Une clinique du sommeil"
      ],
      "bonnes": [
@@ -356,10 +356,10 @@
      "a_choisir": 2,
      "explication": "Info-Social offre une consultation psychosociale en tout temps et l'intervention de crise dans le milieu est accessible jour et nuit.",
      "pourquoi_pas": {
-      "2": "Le coroner enquête sur les décès.",
-      "3": "Le Collège encadre la profession ; il n'offre pas d'aide en crise.",
-      "4": "Un huissier signifie des documents.",
-      "5": "Une clinique du sommeil ne répond pas à une crise."
+      "2": "Elle n'a ni idées suicidaires ni désorganisation qui la justifie.",
+      "3": "Elle est logée chez sa sœur.",
+      "4": "Deux semaines de lorazépam prescrit se règlent par un sevrage suivi au bureau.",
+      "5": "Son insomnie est liée à la crise ; une polysomnographie n'aide pas."
      },
      "sources": [
       {
@@ -437,9 +437,9 @@
       "Le rideau tiré sans explication",
       "L'ordre de s'étendre",
       "La mesure de la glycémie",
-      "Le numéro du dossier",
-      "L'heure de son arrivée",
-      "La prise de la saturation"
+      "Le saignement de sa plaie",
+      "Les questions posées au triage",
+      "Le choc de sa tête sur la porte"
      ],
      "bonnes": [
       0,
@@ -448,10 +448,10 @@
      "a_choisir": 2,
      "explication": "Les situations qui rappellent l'impuissance et la perte de contrôle ravivent un trauma : se sentir isolée, recevoir un ordre, devoir s'étendre.",
      "pourquoi_pas": {
-      "2": "Ce geste courant n'est pas celui qui a précédé sa réaction.",
-      "3": "Ce geste courant n'est pas celui qui a précédé sa réaction.",
-      "4": "Ce geste courant n'est pas celui qui a précédé sa réaction.",
-      "5": "Ce geste courant n'est pas celui qui a précédé sa réaction."
+      "2": "Cette mesure rapide ne reproduit pas une perte de contrôle.",
+      "3": "Il était faible et elle répondait bien avant l'ordre reçu.",
+      "4": "Elle y répondait clairement quelques minutes plus tôt.",
+      "5": "Elle n'a pas perdu connaissance et allait bien jusqu'au rideau."
      },
      "sources": [
       {
@@ -620,12 +620,12 @@
       "L'infirmière parmi les passagers",
       "L'oxygène et la trousse de bord",
       "Le soutien médical au sol, par radio",
-      "Les médicaments d'un autre passager",
+      "La nitroglycérine d'un autre passager",
       "Les conseils des passagers voisins",
-      "Un appel vidéo à son employeur",
-      "Le repas chaud de l'équipage",
-      "Un manuel de pilotage",
-      "Les valises de la soute"
+      "Un appel à son médecin de famille",
+      "Les bagages de la soute",
+      "Une application médicale en ligne",
+      "Un atterrissage immédiat en terrain dégagé"
      ],
      "bonnes": [
       0,
@@ -635,12 +635,12 @@
      "a_choisir": 3,
      "explication": "On repère les personnes compétentes et le matériel disponible, et on demande de l'aide tôt.",
      "pourquoi_pas": {
-      "3": "Le médicament d'autrui est inconnu et risqué ; la trousse de bord est contrôlée.",
-      "4": "Les curieux gênent les soins.",
-      "5": "L'employeur ne peut pas aider et la confidentialité s'applique.",
-      "6": "Un patient avec douleur thoracique reste à jeun en attendant l'évaluation.",
-      "7": "Le manuel n'a pas d'utilité clinique.",
-      "8": "La soute est inaccessible en vol."
+      "3": "Un médicament d'autrui n'est ni vérifié ni sûr ; on utilise la trousse de bord.",
+      "4": "Ils nuisent au calme et à la confidentialité.",
+      "5": "Il est injoignable en vol et retarde les soins.",
+      "6": "Ils sont inaccessibles en vol.",
+      "7": "Le service au sol, joint par radio, donne un avis adapté à la situation.",
+      "8": "La décision de dérouter revient au commandant, vers une piste."
      },
      "sources": [
       {

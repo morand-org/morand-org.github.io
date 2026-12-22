@@ -22,12 +22,12 @@
             "Un médicament commencé récemment",
             "Un usage de drogues par injection",
             "Des relations sexuelles non protégées",
-            "Une vaccination contre la grippe",
-            "Des antécédents familiaux de diabète",
-            "Des antécédents familiaux de cancer du côlon",
+            "Une intolérance au lactose de longue date",
+            "Des calculs biliaires chez sa sœur",
+            "Une hépatite alcoolique chez son père",
             "Un tabagisme cessé il y a 10 ans",
-            "Un reflux gastro-œsophagien ancien",
-            "Une colique néphrétique ancienne"
+            "Un reflux traité par antiacide au besoin",
+            "Une vaccination récente contre la grippe"
           ],
           "bonnes": [
             0,
@@ -37,12 +37,12 @@
           "a_choisir": 3,
           "explication": "Selon le guide de la Colombie-Britannique sur les anomalies des enzymes hépatiques (2011), tout médicament commencé récemment ou dont la dose a été augmentée doit être considéré comme la cause d'une nouvelle hausse des enzymes jusqu'à preuve du contraire. Selon le guide québécois de prophylaxie postexposition (MSSS, 2025), les expositions qui comportent le plus grand risque de transmission des hépatites B et C dans la communauté sont les relations sexuelles non protégées et le partage de matériel d'injection.",
           "pourquoi_pas": {
-            "3": "La vaccination contre la grippe ne cause pas d'hépatite.",
-            "4": "Ces antécédents familiaux n'expliquent pas une hépatite aiguë.",
-            "5": "Ces antécédents familiaux n'expliquent pas une hépatite aiguë.",
-            "6": "Un tabagisme ancien n'oriente pas l'étiologie d'une hépatite aiguë.",
-            "7": "Le reflux n'oriente pas l'étiologie d'une hépatite aiguë.",
-            "8": "La lithiase rénale n'oriente pas l'étiologie d'une hépatite."
+            "3": "Elle n'explique pas une hépatite aiguë.",
+            "4": "Le profil est hépatocellulaire, pas obstructif.",
+            "5": "Elle n'est pas héréditaire et n'explique pas son atteinte.",
+            "6": "Il n'est pas une cause d'hépatite.",
+            "7": "Un antiacide ne cause pas de hausse des enzymes à ce niveau.",
+            "8": "Elle ne cause pas d'hépatite."
           },
           "sources": [
             {
@@ -728,10 +728,10 @@
             "Partager des drogues",
             "Travailler dans le même édifice",
             "Croiser le cas à l'épicerie",
-            "Prendre le même autobus",
-            "Parler au cas au téléphone",
+            "S'asseoir près du cas en réunion",
+            "Serrer la main du cas une fois",
             "Suivre le même cours",
-            "Habiter le même quartier"
+            "Partager le bureau du cas"
           ],
           "bonnes": [
             0,
@@ -743,10 +743,10 @@
           "pourquoi_pas": {
             "3": "Travailler dans le même édifice ne figure pas parmi les expositions significatives.",
             "4": "Un contact bref dans un lieu public ne figure pas parmi les expositions significatives.",
-            "5": "Un contact bref dans un lieu public ne figure pas parmi les expositions significatives.",
-            "6": "Une conversation téléphonique ne comporte pas de contact.",
+            "5": "Le virus se transmet par voie fécale-orale, pas par une présence brève.",
+            "6": "Un contact bref et sans soin intime n'est pas une exposition significative.",
             "7": "Suivre le même cours ne figure pas parmi les expositions significatives.",
-            "8": "Habiter le même quartier ne figure pas parmi les expositions significatives."
+            "8": "Un contact de travail ordinaire n'est pas une exposition significative."
           },
           "sources": [
             {
