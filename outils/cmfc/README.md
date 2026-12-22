@@ -43,7 +43,9 @@ le 15 déc. 2026 (choix du propriétaire).
 
 - Un fichier par sujet, même rang que le registre : `{ sujet, note, cas: [...] }`.
 - **Cas** (`C-<rang>-<numéro>`) : une vignette de 300 mots au plus, puis 2 à 5 questions (5 à 10 réponses attendues par cas),
-  et son `milieu` : `bureau`, `hopital`, `urgence` ou `domicile` (domicile ou soins de longue durée). Les renseignements
+  et son `milieu` : `bureau`, `hopital`, `urgence` ou `domicile` (domicile ou soins de longue durée). Vignettes d'environ 90 à
+  130 mots depuis le 22 déc. 2026 (choix du propriétaire), comme les cas officiels du CMFC : antécédents, médicaments, signes
+  vitaux, examen et résultats, dont des détails sans lien avec la réponse, sans jamais la trahir. Les renseignements
   nouveaux d'une question vont au début de son énoncé (« Le LCR montre… ») ; une question ne doit pas trahir la réponse d'une
   question précédente du cas.
 - **Question** (`Q-<rang>-<numéro>`, numérotée à la suite dans le sujet) : sa `phase` (`anamnese`, `diagnostic`,
