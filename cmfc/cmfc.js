@@ -23,7 +23,7 @@
   const typo = t => String(t).replace(/ (?=[?!:;%»])/g, "\u00a0").replace(/« /g, "«\u00a0");
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = typo(txt); return e; };
   const SVG = "http://www.w3.org/2000/svg";
-  const icone = (id, cls) => { const s = document.createElementNS(SVG, "svg"); s.setAttribute("viewBox", id.startsWith("cm-e-") ? "0 0 64 64" : "0 0 24 24");
+  const icone = (id, cls) => { const s = document.createElementNS(SVG, "svg"); s.setAttribute("viewBox", "0 0 24 24");
     s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false"); if (cls) s.setAttribute("class", cls);
     const u = document.createElementNS(SVG, "use"); u.setAttribute("href", "#" + id); s.append(u); return s; };
   const pourcent = (pts, max) => `${Math.round(pts / max * 100)}\u00a0%`;
@@ -113,6 +113,35 @@
   const cleRecord = (mode, duree, sujet) => [mode, duree || "", sujet || "tous"].join("|");
 
   /* ---------- Accueil ---------- */
+  // Les 105 sujets en huit domaines, pour l'affichage seulement (l'icône d'une question suit « domaine », dans la banque).
+  const DOMAINES = [
+    ["Cardiovasculaire et métabolique", ["001", "011", "023", "029", "042", "048", "049", "059", "060", "071", "078", "084", "094", "095"]],
+    ["Respiratoire, ORL et infections", ["002", "004", "009", "034", "036", "041", "043", "051", "053", "054", "064", "067", "068", "072", "074", "080", "096"]],
+    ["Digestif, urinaire et hématologie", ["003", "010", "021", "024", "026", "030", "031", "047", "056", "079", "083", "085"]],
+    ["Locomoteur, peau et neurologie", ["008", "012", "015", "020", "025", "027", "028", "032", "035", "037", "044", "061", "062", "073", "075", "097"]],
+    ["Santé mentale", ["005", "013", "017", "019", "022", "058", "087", "091", "092", "093", "098", "099", "100", "101"]],
+    ["Santé reproductive et sexuelle", ["014", "045", "055", "057", "065", "069", "082", "086", "088", "102", "103", "104"]],
+    ["Enfants et personnes âgées", ["007", "018", "033", "052", "070", "077", "089"]],
+    ["Relation, prévention et pratique", ["006", "016", "038", "039", "040", "046", "050", "063", "066", "076", "081", "090", "105"]]
+  ];
+  let filtre = "tous";
+  const sansAccent = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").trim();
+  const filtrage = () => filtre !== "tous" || !!sansAccent($("#cm-cherche").value);
+  // Recherche et filtre : les domaines où il reste un sujet s'ouvrent ; sans filtre, chacun reprend son état.
+  function filtrerSujets() {
+    const q = sansAccent($("#cm-cherche").value), actif = filtrage(); let total = 0;
+    for (const d of $("#cm-sujets").children) {
+      let n = 0;
+      for (const li of d.querySelectorAll(".cm-sujet-l")) {
+        const garde = li.dataset.cherche.includes(q) && (filtre === "tous" || li.dataset.etat === (filtre === "neufs" ? "neuf" : "revoir"));
+        li.hidden = !garde; if (garde) n++;
+      }
+      d.hidden = !n; d.open = actif || d.dataset.ouvert === "1"; d.querySelector(".cm-domaine-nb").textContent = pluriel(n, "sujet"); total += n;
+    }
+    for (const b of document.querySelectorAll(".cm-filtres button")) b.setAttribute("aria-pressed", String(b.dataset.filtre === filtre));
+    $("#cm-sujets-vide").textContent = total ? "" : filtre === "revoir" && !q ? "Rien à revoir aujourd'hui." : "Aucun sujet ne correspond. Essayez un autre mot ou le filtre « Tous ».";
+  }
+  const reviserSujet = id => { ouvrirReglage("revision"); $("#cm-sujet").value = id; majReglage(); };
   function majAccueil() {
     const m = lire(), jour = aujourdhui(), d = defis(m, format)[jour], eclair = format === "eclair";
     document.querySelector(`input[name="cm-format"][value="${format}"]`).checked = true;
@@ -126,7 +155,7 @@
     if (se.n) { p.classList.toggle("cp-serie-a-garder", !se.faitAuj); p.append(flamme(), el("span", "", "Série : "), el("b", "", pluriel(se.n, "jour"))); }
     const r = aReviser(m, "", format);
     $("#cm-revision-etat").textContent = r.dues.length || r.nouvelles.length ? [r.dues.length ? `${r.dues.length} à revoir` : "", r.nouvelles.length ? pluriel(r.nouvelles.length, "nouvelle") : ""].filter(Boolean).join(" · ") : "Rien à revoir aujourd'hui";
-    // II. L'examen blanc (vignettes) ou les jeux contre la montre (éclair), puis les duels et statistiques, puis les sujets.
+    // L'examen blanc (vignettes) ou les jeux contre la montre (éclair), puis le duel et les statistiques, puis les sujets.
     $("#cm-section-montre").hidden = !eclair; $("#cm-section-examen").hidden = eclair;
     const ex = examenEnCours(m), dernier = m.examens[m.examens.length - 1];
     $("#cm-examen-etat").textContent = ex ? `En pause : ${Object.keys(ex.rep).length} / ${ex.ids.length} réponses · reste ${minutes(ex.reste)}` : dernier ? `Dernier : ${points(dernier.pts, dernier.max)} · ${pourcent(dernier.pts, dernier.max)}` : "Correction et bilan à la fin";
@@ -141,18 +170,29 @@
       $("#cm-chrono-etat").textContent = c2 || c5 ? `Records : ${[c2 ? `${c2} en 2 min` : "", c5 ? `${c5} en 5 min` : ""].filter(Boolean).join(" · ")}` : "2 ou 5 minutes";
       $("#cm-serie-etat").textContent = se2 ? `Record : ${pluriel(se2, "bonne réponse")} de suite` : "Jusqu'à la première erreur";
     }
-    const liste = $("#cm-sujets"); liste.replaceChildren();
-    for (const s of B.sujets) {
-      const enCas = B.questions.filter(q => q.sujet === s.id), ecl = B.eclair.filter(q => q.sujet === s.id), qs = [...enCas, ...ecl];
-      const vues = l => l.filter(q => m.rep[q.id]).length;
-      const dues = qs.filter(q => m.rep[q.id] && m.rep[q.id].due && m.rep[q.id].due <= jour).length;
-      const maitrise = qs.reduce((a, q) => a + (m.rep[q.id] ? m.rep[q.id].boite : 0), 0) / (MAITRISEE * qs.length);
-      const li = el("li", "cm-sujet-l"), j = el("div", "cp-jauge"), i = el("i");
-      j.setAttribute("aria-hidden", "true"); i.style.setProperty("--maitrise", Math.round(maitrise * 100) + "%"); j.append(i);
-      const etat = [enCas.length ? `${vues(enCas)} / ${enCas.length} en cas` : "", ecl.length ? `${vues(ecl)} / ${ecl.length} éclair` : "", dues ? `${dues} à revoir` : ""].filter(Boolean).join(" · ");
-      li.append(icone("cm-i-" + s.domaine, "cm-ico"), el("h3", "", s.titre), el("p", "cm-sujet-etat", etat), j);
-      liste.append(li);
+    // Les sujets, par domaine (repliés, sauf le premier) ; un domaine ouvert le reste quand l'accueil se met à jour.
+    const liste = $("#cm-sujets"), avant = new Map([...liste.children].map(d => [d.dataset.domaine, d.dataset.ouvert === "1"]));
+    const ranges = new Set(DOMAINES.flatMap(d => d[1])), reste = B.sujets.filter(s => !ranges.has(s.id)).map(s => s.id);
+    liste.replaceChildren();
+    for (const [nom, ids] of reste.length ? [...DOMAINES, ["Autres sujets", reste]] : DOMAINES) {
+      const boite = el("details", "cm-domaine"), tete = el("summary"), ul = el("ul");
+      boite.dataset.domaine = nom; boite.dataset.ouvert = (avant.has(nom) ? avant.get(nom) : !liste.children.length) ? "1" : "";
+      tete.append(el("span", "cm-domaine-nom", nom), el("span", "cm-domaine-nb"));
+      tete.addEventListener("click", () => { if (!filtrage()) boite.dataset.ouvert = boite.open ? "" : "1"; });
+      for (const s of ids.map(id => S.get(id)).filter(Boolean).sort((a, b) => a.titre.localeCompare(b.titre, "fr"))) {
+        const enCas = B.questions.filter(q => q.sujet === s.id), ecl = B.eclair.filter(q => q.sujet === s.id), qs = [...enCas, ...ecl];
+        const vues = l => l.filter(q => m.rep[q.id]).length;
+        const dues = qs.filter(q => m.rep[q.id] && m.rep[q.id].due && m.rep[q.id].due <= jour).length;
+        const li = el("li", "cm-sujet-l"), h = el("h3"), go = el("button", "", s.titre), e = el("p", "cm-sujet-etat");
+        const etat = [enCas.length ? `${vues(enCas)} / ${enCas.length} en cas` : "", ecl.length ? `${vues(ecl)} / ${ecl.length} éclair` : ""].filter(Boolean).join(" · ");
+        li.dataset.cherche = sansAccent(s.titre); li.dataset.etat = dues ? "revoir" : vues(qs) ? "vu" : "neuf";
+        go.type = "button"; e.id = "cm-etat-" + s.id; go.setAttribute("aria-describedby", e.id); go.addEventListener("click", () => reviserSujet(s.id));
+        e.append(document.createTextNode(etat)); if (dues) e.append(document.createTextNode(" · "), el("b", "", `${dues} à revoir`));
+        h.append(go); li.append(h, e); ul.append(li);
+      }
+      boite.append(tete, ul); liste.append(boite);
     }
+    filtrerSujets();
     const avenir = B.total_sujets - B.sujets.length; $("#cm-sujets-note").textContent = avenir ? `${pluriel(avenir, "autre sujet")} à venir.` : "";
   }
   function flamme() {
@@ -177,15 +217,15 @@
 
   // Réglage : révision (sujet), contre-la-montre (durée, sujet) ou série (sujet).
   const REGLAGES = {
-    revision: { embleme: "cm-e-revision", titre: "Révision du jour" },
-    chrono: { embleme: "cm-e-chrono", titre: "Contre-la-montre", tag: "Questions éclair" },
-    serie: { embleme: "cm-e-serie", titre: "Série sans faute", tag: "Questions éclair" },
-    examen: { embleme: "cm-e-examen", titre: "Examen blanc", tag: "10 cas · 1 heure" },
+    revision: { embleme: "revision", titre: "Révision du jour" },
+    chrono: { embleme: "chrono", titre: "Contre-la-montre", tag: "Questions éclair" },
+    serie: { embleme: "serie", titre: "Série sans faute", tag: "Questions éclair" },
+    examen: { embleme: "examen", titre: "Examen blanc", tag: "10 cas · 1 heure" },
   };
   function ouvrirReglage(mode) {
     reglage = mode; const R = REGLAGES[mode], sel = $("#cm-sujet");
     if (sel.options.length === 1) for (const s of B.sujets) { const o = el("option", "", s.titre); o.value = s.id; sel.append(o); }
-    $("#cm-reglage-embleme").setAttribute("href", "#" + R.embleme);
+    $("#cm-reglage-embleme").dataset.grav = R.embleme;
     $("#cm-reglage-tag").textContent = R.tag || (format === "eclair" ? "Répétition espacée · éclair" : "Répétition espacée");
     $("#cm-reglage-titre").textContent = R.titre;
     $("#cm-r-duree").hidden = mode !== "chrono"; $("#cm-r-sujet").hidden = mode === "examen";
@@ -708,7 +748,7 @@
 
   /* ---------- Démarrage ---------- */
   $("#cm-defi-go").addEventListener("click", demarrerDefi);
-  $("#cm-revision-go").addEventListener("click", () => ouvrirReglage("revision"));
+  $("#cm-revision-go").addEventListener("click", () => reviserSujet(""));   // tous les sujets, comme le compte de la carte
   $("#cm-chrono-go").addEventListener("click", () => ouvrirReglage("chrono"));
   $("#cm-serie-go").addEventListener("click", () => ouvrirReglage("serie"));
   $("#cm-examen-go").addEventListener("click", () => examenEnCours(lire()) ? demarrerExamen() : ouvrirReglage("examen"));
@@ -725,6 +765,8 @@
   for (const i of document.querySelectorAll('input[name="cm-format"]')) i.addEventListener("change", () => changerFormat(i.value));
   for (const i of document.querySelectorAll('input[name="cm-duree"]')) i.addEventListener("change", majReglage);
   $("#cm-sujet").addEventListener("change", majReglage);
+  $("#cm-cherche").addEventListener("input", filtrerSujets);
+  for (const b of document.querySelectorAll(".cm-filtres button")) b.addEventListener("click", () => { filtre = b.dataset.filtre; filtrerSujets(); });
   $("#cm-commencer").addEventListener("click", demarrer);
   $("#cm-valider").addEventListener("click", () => { const q = Q.get(partie.ids[partie.i]); if (partie.choisi.length === q.a_choisir) repondre(q, partie.choisi.slice()); });
   $("#cm-suivante").addEventListener("click", suivante);
@@ -752,6 +794,6 @@
     majAccueil();
     // Depuis les statistiques : « Réviser » un sujet (/cmfc/#reviser-049).
     const h = /^#reviser-(.+)$/.exec(location.hash);
-    if (h && S.has(decodeURIComponent(h[1]))) { history.replaceState(null, "", location.pathname + location.search); ouvrirReglage("revision"); $("#cm-sujet").value = decodeURIComponent(h[1]); majReglage(); }
+    if (h && S.has(decodeURIComponent(h[1]))) { history.replaceState(null, "", location.pathname + location.search); reviserSujet(decodeURIComponent(h[1])); }
   }).catch(() => { $("#cm-chargement").textContent = "Les questions n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page."; });
 })();
