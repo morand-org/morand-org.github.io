@@ -1,0 +1,650 @@
+{
+  "sujet": {
+    "rang": 36,
+    "titre": "Essoufflement"
+  },
+  "note": "Lot 14, questions éclair.",
+  "questions": [
+    {
+      "id": "E-036-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-01"
+      ],
+      "enonce": "Femme essoufflée, pâle, avec des règles abondantes : quelle cause chercher d'abord ?",
+      "choix": [
+        "Asthme d'effort",
+        "Embolie pulmonaire",
+        "Carence en fer",
+        "Bronchite aiguë"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les règles abondantes sont la cause la plus fréquente de carence en fer avant la ménopause.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-menorragie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-01"
+      ],
+      "enonce": "Quel examen confirme une carence en fer chez un patient essoufflé et pâle ?",
+      "choix": [
+        "Fer sérique",
+        "Ferritine",
+        "Transferrine",
+        "Réticulocytes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La ferritine est l'examen de choix.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-ferritine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-04"
+      ],
+      "enonce": "Quel signe rend une crise de panique insuffisante pour expliquer une dyspnée ?",
+      "choix": [
+        "Tremblements",
+        "Peur de mourir",
+        "Picotements des doigts",
+        "Saturation basse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hyperventilation n'abaisse pas la saturation : il faut chercher une autre cause.",
+      "sources": [
+        {
+          "extrait": "SRC-HYV-autre-cause",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-036-04"
+      ],
+      "enonce": "Quel symptôme est typique de l'hyperventilation ?",
+      "choix": [
+        "Picotements des mains",
+        "Expectorations rouillées",
+        "Œdème des chevilles",
+        "Fièvre avec frissons"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La baisse du gaz carbonique cause aussi des étourdissements et une oppression.",
+      "sources": [
+        {
+          "extrait": "SRC-HYV-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-04"
+      ],
+      "enonce": "Quel trouble endocrinien peut imiter une crise de panique ?",
+      "choix": [
+        "Hypogonadisme",
+        "Acromégalie",
+        "Hyperthyroïdie",
+        "Diabète insipide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hyperthyroïdie, l'hypoglycémie et des maladies cardiaques peuvent donner ces symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-panique-medical",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Dyspnée soudaine et douleur pleurale après une chirurgie récente : quel diagnostic écarter ?",
+      "choix": [
+        "Reflux gastro-œsophagien",
+        "Embolie pulmonaire",
+        "Costochondrite",
+        "Bronchite virale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dyspnée soudaine, la douleur pleurale et la toux sont les signes classiques.",
+      "sources": [
+        {
+          "extrait": "SRC-BEP-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Quel fait récent augmente le risque d'embolie chez un patient essoufflé ?",
+      "choix": [
+        "Vaccin contre la grippe",
+        "Changement d'inhalateur",
+        "Repas copieux",
+        "Hospitalisation"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le cancer, la grossesse, les hormones et la mobilité réduite comptent aussi.",
+      "sources": [
+        {
+          "extrait": "SRC-BEP-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Que peut-on dire de la gravité apparente d'une embolie pulmonaire ?",
+      "choix": [
+        "Elle varie beaucoup",
+        "Elle reflète la taille",
+        "Elle reste stable",
+        "Elle suit la fièvre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le patient peut être asymptomatique ou mourant, ce qui rend le diagnostic difficile.",
+      "sources": [
+        {
+          "extrait": "SRC-BEP-variable",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Enfant qui siffle d'un seul côté après un étouffement : quelle cause ?",
+      "choix": [
+        "Asthme",
+        "Laryngite",
+        "Corps étranger",
+        "Bronchiolite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'histoire d'un étouffement suffit à faire chercher un corps étranger.",
+      "sources": [
+        {
+          "extrait": "SRC-HTE-corps-etranger",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Obstruction partielle, stridor, toux faible et cyanose : comment la traiter ?",
+      "choix": [
+        "Par l'observation",
+        "Comme une obstruction complète",
+        "Par un antihistaminique",
+        "Par une radiographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "De mauvais échanges gazeux exigent les manœuvres de désobstruction sans délai.",
+      "sources": [
+        {
+          "extrait": "SRC-BOB-partielle",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Adulte conscient étouffé, enceinte de 34 semaines : quelle manœuvre choisir ?",
+      "choix": [
+        "Poussées thoraciques",
+        "Poussées abdominales",
+        "Balayage du doigt",
+        "Position latérale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les poussées thoraciques remplacent les poussées abdominales pendant la grossesse et en cas d'obésité.",
+      "sources": [
+        {
+          "extrait": "SRC-BOB-poussees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Dyspnée, urticaire et vomissements après un repas : quel premier traitement ?",
+      "choix": [
+        "Diphenhydramine orale",
+        "Prednisone orale",
+        "Salbutamol inhalé",
+        "Épinéphrine intramusculaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'épinéphrine se donne immédiatement dès qu'une anaphylaxie est soupçonnée.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-epinephrine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Œdème aigu du poumon : quelle position le patient tolère-t-il le mieux ?",
+      "choix": [
+        "Assise, jambes pendantes",
+        "Couchée sur le dos",
+        "Semi-couchée à 30 degrés",
+        "Couchée sur le ventre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Beaucoup de patients ne tolèrent ni la position couchée ni la position semi-couchée.",
+      "sources": [
+        {
+          "extrait": "SRC-BOA-position",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-036-03c",
+        "KE-036-02"
+      ],
+      "enonce": "Quel changement de sommeil évoque une insuffisance cardiaque ?",
+      "choix": [
+        "Rêves plus fréquents",
+        "Réveil matinal précoce",
+        "Besoin d'oreillers supplémentaires",
+        "Endormissement tardif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'orthopnée, la prise de poids et l'œdème accompagnent la surcharge.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-03c"
+      ],
+      "enonce": "Quels examens confirment une insuffisance cardiaque soupçonnée en clinique ?",
+      "choix": [
+        "Troponines et spirométrie",
+        "Peptide natriurétique et échographie cardiaque",
+        "D-dimères et scintigraphie",
+        "Ferritine et radiographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le soupçon clinique est confirmé par le dosage d'un peptide natriurétique et l'échocardiographie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-036-03a"
+      ],
+      "enonce": "Asthme mal maîtrisé malgré le traitement : que vérifier avant d'augmenter la dose ?",
+      "choix": [
+        "Le groupe sanguin",
+        "La vision",
+        "La technique d'inhalation",
+        "Le taux de fer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On vérifie aussi l'observance et les expositions à la maison ou au travail.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-mauvaise-maitrise",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-03b"
+      ],
+      "enonce": "Quel résultat confirme une maladie pulmonaire obstructive chronique ?",
+      "choix": [
+        "VEMS/CVF inférieur à 0,70",
+        "Saturation inférieure à 92 %",
+        "Distension à la radiographie",
+        "Débit de pointe abaissé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le rapport se mesure après un bronchodilatateur.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-spirometrie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-03b"
+      ],
+      "enonce": "Essoufflement traité comme une MPOC sans spirométrie : que faire ensuite ?",
+      "choix": [
+        "Ajouter un corticostéroïde inhalé",
+        "Prescrire un macrolide au long cours",
+        "Augmenter la dose d'entretien",
+        "Confirmer le diagnostic par spirométrie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il faut une obstruction prouvée avant de poursuivre des inhalateurs à long terme.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-SCT-MPOC",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-036-02"
+      ],
+      "enonce": "Jeune fumeur avec douleur thoracique soudaine et dyspnée : quel examen demander ?",
+      "choix": [
+        "Radiographie pulmonaire",
+        "Spirométrie",
+        "Échographie abdominale",
+        "Test d'effort"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le pneumothorax se diagnostique par l'examen physique et la radiographie.",
+      "sources": [
+        {
+          "extrait": "SRC-HPT-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-036-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-036-03c"
+      ],
+      "enonce": "Quelle intervention réduit l'essoufflement d'une MPOC en plus des inhalateurs ?",
+      "choix": [
+        "Repos prolongé",
+        "Réadaptation pulmonaire",
+        "Prednisone quotidienne",
+        "Théophylline"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La combinaison de la pharmacothérapie et de la réadaptation est la meilleure option contre la dyspnée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-MPOC-readaptation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

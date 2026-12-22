@@ -1,0 +1,734 @@
+{
+ "sujet": {
+  "rang": 94,
+  "titre": "Thrombose veineuse profonde"
+ },
+ "note": "Lot 14. Cas rédigés selon le guide de rédaction des SAMP du CMFC.",
+ "cas": [
+  {
+   "id": "C-094-01",
+   "milieu": "bureau",
+   "vignette": "Vendredi, 16 h, à votre clinique. Une enseignante de 41 ans a le mollet droit enflé et douloureux depuis deux jours. Elle prend un contraceptif oral combiné et revient d'un vol de 11 heures. Pas de dyspnée ni de douleur thoracique. Tension artérielle : 124/76 mmHg ; pouls : 78 ; saturation : 98 %. Le mollet droit mesure 4 cm de plus que le gauche, avec un œdème à godet et une sensibilité sur le trajet des veines profondes.",
+   "questions": [
+    {
+     "id": "Q-094-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-094-01"
+     ],
+     "enonce": "Quels éléments de l'histoire augmentent la probabilité d'une thrombose veineuse profonde ? Choisissez-en TROIS.",
+     "choix": [
+      "Un cancer traité depuis trois mois",
+      "Une anémie ferriprive ancienne",
+      "Une thrombose confirmée il y a six ans",
+      "Un asthme stable depuis l'enfance",
+      "Une chirurgie du genou il y a trois semaines",
+      "Une hypercholestérolémie traitée",
+      "Une entorse de la cheville il y a deux ans",
+      "Un reflux gastro-œsophagien",
+      "Une migraine sans aura mensuelle"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "L'anamnèse vise les composantes du score de Wells : cancer, chirurgie ou immobilisation récentes, thrombose antérieure. Les œstrogènes et la grossesse sont aussi des facteurs passagers fréquents.",
+     "pourquoi_pas": {
+      "1": "Elle n'entre pas dans l'évaluation du risque.",
+      "3": "Un asthme stable n'immobilise pas.",
+      "5": "Elle concerne surtout le risque artériel.",
+      "6": "Une blessure ancienne et guérie n'est plus un facteur.",
+      "7": "Il n'augmente pas le risque de thrombose.",
+      "8": "Elle ne modifie pas la probabilité de thrombose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TVD-anamnese",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TVT-facteurs",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BEP-facteurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-094-04",
+      "KE-094-01"
+     ],
+     "enonce": "Le score de Wells classe la thrombose comme probable. Quel examen demandez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Un dosage des D-dimères",
+      "Une échographie de compression",
+      "Une phlébographie par résonance",
+      "Un bilan de thrombophilie"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Quand la probabilité clinique est élevée, l'échographie de compression est l'examen de première ligne. Un résultat négatif des D-dimères ne suffirait pas à écarter le diagnostic.",
+     "pourquoi_pas": {
+      "0": "Ils servent d'abord quand la thrombose est improbable.",
+      "2": "Elle n'est pas le premier examen.",
+      "3": "Il ne confirme pas une thrombose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TVD-probable",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-TEV-wells",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-094-02"
+     ],
+     "enonce": "L'échographie n'est possible que lundi matin. La patiente ne présente pas de risque hémorragique. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Donner de l'aspirine jusqu'à l'examen",
+      "Prescrire le repos au lit jusqu'à lundi",
+      "Commencer l'apixaban ce soir",
+      "Commencer la warfarine seule ce soir"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Quand la suspicion est modérée ou forte et que l'imagerie tarde, on anticoagule avant la confirmation, sauf si le risque hémorragique est élevé.",
+     "pourquoi_pas": {
+      "0": "L'aspirine ne traite pas une thrombose aiguë.",
+      "1": "Le repos au lit n'empêche pas l'embolie.",
+      "3": "Son effet n'est pas immédiat."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TVT-attente",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-TEV-empirique",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-TVT-initial",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-094-04"
+     ],
+     "enonce": "Lundi, l'échographie limitée aux veines proximales est négative, mais les D-dimères sont élevés. Quelle est la suite ? Choisissez-en UNE.",
+     "choix": [
+      "Conclure à une élongation musculaire",
+      "Répéter les D-dimères dans 48 heures",
+      "Demander une angiographie pulmonaire",
+      "Répéter l'échographie dans 5 à 7 jours"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une échographie proximale peut manquer un caillot du mollet qui s'étendra. Si la probabilité est élevée, on la répète 5 à 7 jours plus tard. Une échographie négative de toute la jambe n'aurait pas à être répétée.",
+     "pourquoi_pas": {
+      "0": "Une thrombose distale demeure possible.",
+      "1": "Leur valeur diagnostique est faible quand ils sont élevés.",
+      "2": "La patiente n'a aucun symptôme d'embolie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TVD-repeter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TVD-ddimeres",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-094-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 58 ans, chauffeur de camion, a une thrombose de la veine fémorale gauche confirmée par échographie ce matin. Il n'a eu ni chirurgie, ni voyage, ni immobilisation. Il prend de la carbamazépine pour une épilepsie et de l'ibuprofène au besoin. Hémoglobine : 148 g/L ; plaquettes : 230 × 10⁹/L ; clairance de la créatinine : 85 mL/min. Sa conjointe s'inquiète : « Son frère a fait deux caillots avant 40 ans. »",
+   "questions": [
+    {
+     "id": "Q-094-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-094-05"
+     ],
+     "enonce": "Quel élément du dossier limite le plus le recours à un anticoagulant oral direct ? Choisissez-en UNE.",
+     "choix": [
+      "La carbamazépine",
+      "Son âge de 58 ans",
+      "Son métier de chauffeur",
+      "Le siège fémoral du caillot"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les anticoagulants oraux directs sont métabolisés par le CYP3A4 ou transportés par la glycoprotéine P. Un inducteur comme la carbamazépine peut en réduire l'effet. Une autre option doit être choisie.",
+     "pourquoi_pas": {
+      "1": "Cet âge ne change pas le choix.",
+      "2": "Le métier ne contre-indique pas ces médicaments.",
+      "3": "La veine fémorale est une veine profonde, que ces médicaments traitent."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TVT-choix",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TVD-femorale",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-094-05"
+     ],
+     "enonce": "Vous optez pour la warfarine. Comment amorcez-vous le traitement ? Choisissez-en UNE.",
+     "choix": [
+      "Warfarine seule, à double dose pendant deux jours",
+      "Warfarine et aspirine pendant deux semaines",
+      "Warfarine avec une héparine de bas poids moléculaire",
+      "Warfarine à compter du deuxième mois seulement"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La warfarine n'a pas d'effet immédiat. On la chevauche avec une héparine de bas poids moléculaire au moins 5 jours et jusqu'à ce que le RNI atteigne la cible.",
+     "pourquoi_pas": {
+      "0": "Une dose de charge ne protège pas les premiers jours.",
+      "1": "L'aspirine augmente le saignement sans traiter le caillot.",
+      "3": "Le patient resterait sans traitement efficace."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-WAR-chevauchement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TVT-initial",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-007",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-094-05"
+     ],
+     "enonce": "Quels conseils lui donnez-vous sur la warfarine ? Choisissez-en DEUX.",
+     "choix": [
+      "Garder une alimentation stable en vitamine K",
+      "Éliminer les légumes verts de son assiette",
+      "Vérifier le RNI après la prise d'un antibiotique",
+      "Doubler la dose suivante après un oubli",
+      "Préférer l'ibuprofène à l'acétaminophène",
+      "Cesser le médicament dès que l'enflure disparaît"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Une alimentation régulière stabilise le RNI. Plusieurs antibiotiques, dont le triméthoprime-sulfaméthoxazole, et plus de 1 g par jour d'acétaminophène peuvent l'augmenter.",
+     "pourquoi_pas": {
+      "1": "On vise la régularité, pas l'élimination.",
+      "3": "Doubler la dose expose à un saignement.",
+      "4": "L'ibuprofène augmente le risque de saignement.",
+      "5": "Le traitement dure au moins trois mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-WAR-alimentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-RNI-interactions",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-TVT-duree",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-094-06"
+     ],
+     "enonce": "Quelle conduite adoptez-vous au sujet d'une thrombophilie ? Choisissez-en UNE.",
+     "choix": [
+      "Doser les protéines C et S dès aujourd'hui",
+      "Demander l'avis d'un spécialiste de la thrombose",
+      "Traiter son frère et ses enfants par précaution",
+      "Écarter l'hypothèse, car il a plus de 50 ans"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une thrombose non provoquée avec une histoire familiale précoce fait évoquer une thrombophilie. La recherche se planifie avec un spécialiste, car le caillot récent et l'anticoagulant faussent les dosages.",
+     "pourquoi_pas": {
+      "0": "La warfarine et la phase aiguë faussent ces dosages.",
+      "2": "On ne traite pas des proches sans thrombose.",
+      "3": "L'absence de facteur déclenchant et la famille justifient la question."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DUR-thrombophilie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-THP-anticoagulant",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-THP-specialiste",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-094-03",
+   "milieu": "hopital",
+   "vignette": "Vous admettez une femme de 76 ans pour une insuffisance cardiaque décompensée et une pneumonie. Elle a eu une embolie pulmonaire à 60 ans. Depuis quatre jours, elle ne se lève que pour aller aux toilettes. Poids : 68 kg ; clairance de la créatinine : 62 mL/min ; plaquettes : 210 × 10⁹/L ; hémoglobine : 121 g/L. Elle ne prend pas d'anticoagulant et n'a jamais saigné.",
+   "questions": [
+    {
+     "id": "Q-094-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-094-03"
+     ],
+     "enonce": "Quels renseignements déterminent si elle doit recevoir une thromboprophylaxie ? Choisissez-en TROIS.",
+     "choix": [
+      "L'embolie pulmonaire antérieure",
+      "La date de son dernier vaccin contre la grippe",
+      "Ses antécédents de saignement ou d'ulcère",
+      "Son groupe sanguin et son rhésus",
+      "Sa mobilité réduite",
+      "La couleur de ses expectorations",
+      "Son taux de cholestérol LDL",
+      "Son allergie à la pénicilline",
+      "Son niveau de scolarité"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "La décision met en balance le risque de thrombose (âge, immobilité, insuffisance cardiaque, embolie antérieure) et le risque de saignement (ulcère, saignement récent, plaquettes basses).",
+     "pourquoi_pas": {
+      "1": "Il protège des infections, sans orienter cette décision.",
+      "3": "Il ne figure pas parmi les critères.",
+      "5": "Elle aide peu, même pour la pneumonie.",
+      "6": "Il n'influence pas ce risque.",
+      "7": "Elle guide l'antibiotique, pas l'anticoagulant.",
+      "8": "Il guide l'enseignement, pas l'indication."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPR-risque",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPR-indication",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-010",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-094-03"
+     ],
+     "enonce": "Que prescrivez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "De l'aspirine à faible dose",
+      "Une héparine de bas poids moléculaire",
+      "Du rivaroxaban à dose complète",
+      "Des bas de compression seulement"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une patiente à risque élevé de thrombose et à faible risque de saignement reçoit une prophylaxie pharmacologique, habituellement une héparine de bas poids moléculaire.",
+     "pourquoi_pas": {
+      "0": "Elle ne convient pas à cette prévention chez la patiente alitée.",
+      "2": "C'est une dose de traitement, avec plus de saignements.",
+      "3": "Une prévention pharmacologique est possible et plus efficace."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPR-indication",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPR-risque",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-011",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-094-03"
+     ],
+     "enonce": "Au troisième jour, elle fait un méléna et son hémoglobine chute à 84 g/L. Comment prévenez-vous la thrombose maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Réduire de moitié la dose d'héparine",
+      "Remplacer l'héparine par la warfarine",
+      "Arrêter toute forme de prévention",
+      "Passer à la compression pneumatique"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "En cas de saignement actif, l'anticoagulant est contre-indiqué et on utilise la compression pneumatique intermittente. On reprend le médicament quand le risque de saignement diminue.",
+     "pourquoi_pas": {
+      "0": "Une dose réduite entretient le saignement.",
+      "1": "Elle aggraverait aussi le saignement.",
+      "2": "Son risque de thrombose reste élevé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPR-mecanique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-012",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-094-03"
+     ],
+     "enonce": "Plus tard, le saignement est réglé, l'héparine est reprise et elle marche seule. Que faites-vous au congé ? Choisissez-en UNE.",
+     "choix": [
+      "Cesser la prophylaxie au départ",
+      "Poursuivre l'héparine 30 jours",
+      "Passer à l'apixaban pour trois mois",
+      "Prescrire la warfarine à vie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Chez un patient médical, la prophylaxie dure habituellement jusqu'au congé et ne se prolonge pas à domicile.",
+     "pourquoi_pas": {
+      "1": "La prolongation augmente le saignement sans bénéfice net.",
+      "2": "Elle n'a pas de thrombose à traiter.",
+      "3": "Aucune indication ne la justifie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPR-duree",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-094-04",
+   "milieu": "domicile",
+   "vignette": "Vous visitez à domicile une femme de 69 ans qui se déplace peu depuis une fracture de la hanche. Une thrombose fémoropoplitée gauche a été diagnostiquée il y a sept mois. Elle a pris de l'apixaban pendant trois mois, puis l'a cessé comme prévu. Depuis, sa jambe gauche est lourde et enfle en fin de journée. La cheville est brune, avec des varicosités nouvelles, sans rougeur ni chaleur. Les pouls des pieds sont normaux. Une échographie récente exclut un nouveau caillot.",
+   "questions": [
+    {
+     "id": "Q-094-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-094-07"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Une cellulite chronique",
+      "Une insuffisance artérielle",
+      "Un syndrome post-thrombotique",
+      "Un lymphœdème primaire"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Lourdeur, œdème vespéral, pigmentation et varicosités après une thrombose évoquent un syndrome post-thrombotique, qui touche de 20 à 50 % des patients. Le diagnostic est clinique, au moins trois à six mois après la thrombose.",
+     "pourquoi_pas": {
+      "0": "La peau n'est ni chaude ni rouge.",
+      "1": "Les pouls sont normaux.",
+      "3": "Il ne donne pas de pigmentation ni de varicosités."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SPT-definition",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-094-07"
+     ],
+     "enonce": "Quelles mesures proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Des bas de compression pour soulager l'enflure",
+      "Un antibiotique oral pendant dix jours",
+      "Un programme de marche et d'exercices",
+      "Un diurétique de l'anse chaque matin",
+      "Un repos strict avec la jambe pendante",
+      "La reprise de l'apixaban pour l'œdème"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Les bas de compression de bonne qualité et l'exercice peuvent réduire l'enflure et l'inconfort. On garde les bas tant que la patiente en tire un bénéfice.",
+     "pourquoi_pas": {
+      "1": "Il n'y a pas d'infection.",
+      "3": "L'œdème vient de l'obstruction veineuse, pas d'une surcharge.",
+      "4": "L'immobilité et la position déclive aggravent la stase.",
+      "5": "Il prévient un caillot, mais ne traite pas l'œdème."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SPT-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SPT-bas-symptomes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-094-07"
+     ],
+     "enonce": "Sa sœur vient d'avoir une thrombose, sans enflure notable. Elle demande si des bas portés deux ans préviendraient ce problème. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Oui, s'ils montent jusqu'à la cuisse",
+      "Non, cet usage systématique n'est plus recommandé",
+      "Oui, s'ils sont portés jour et nuit",
+      "Non, car ils provoquent de nouveaux caillots"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un grand essai n'a pas montré de bénéfice des bas portés deux ans pour prévenir le syndrome. La meilleure prévention est d'anticoaguler correctement, à la bonne dose et assez longtemps, pour éviter une récidive.",
+     "pourquoi_pas": {
+      "0": "La hauteur ne change pas l'efficacité.",
+      "2": "Le port nocturne n'ajoute rien.",
+      "3": "Ils ne causent pas de thrombose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SPT-bas-prevention",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SPT-recidive",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-SPT-genou",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-094-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-094-05"
+     ],
+     "enonce": "La patiente demande si l'arrêt de l'apixaban après trois mois était approprié. Quel fait appuie cette décision ? Choisissez-en UNE.",
+     "choix": [
+      "Son âge de moins de 70 ans",
+      "L'absence d'embolie pulmonaire",
+      "La localisation dans la jambe gauche",
+      "La fracture qui a causé le caillot"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une thrombose provoquée par un facteur majeur et passager, maintenant réglé, se traite trois mois. Un cancer actif, un syndrome des antiphospholipides ou une récidive non provoquée justifieraient de prolonger.",
+     "pourquoi_pas": {
+      "0": "L'âge seul ne fixe pas la durée.",
+      "1": "La durée dépend surtout du facteur déclenchant.",
+      "2": "Le côté n'a pas d'influence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DUR-provoquee",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DUR-prolongee",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

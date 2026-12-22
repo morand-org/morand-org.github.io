@@ -1,0 +1,640 @@
+{
+ "sujet": {
+  "rang": 36,
+  "titre": "Essoufflement"
+ },
+ "note": "Lot 14. Cas rédigés selon le guide de rédaction des SAMP du CMFC.",
+ "cas": [
+  {
+   "id": "C-036-01",
+   "milieu": "bureau",
+   "vignette": "Une femme de 38 ans, technicienne en laboratoire, consulte pour un essoufflement à l'effort depuis deux mois. Elle doit s'arrêter après deux étages. Elle n'a jamais fumé et n'a pas de maladie connue. Elle n'a ni toux, ni sifflement, ni douleur thoracique. Tension artérielle : 112/68 mmHg ; pouls : 96, régulier ; saturation : 99 % ; température : 36,7 °C. L'auscultation cardiaque et pulmonaire est normale. Elle est pâle.",
+   "questions": [
+    {
+     "id": "Q-036-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-036-01"
+     ],
+     "enonce": "Quelles questions aident le plus à trouver une cause autre que cardiaque ou respiratoire ? Choisissez-en TROIS.",
+     "choix": [
+      "Avez-vous des règles abondantes ?",
+      "Avez-vous déjà eu les oreillons ?",
+      "Portez-vous des lunettes pour lire ?",
+      "Suivez-vous un régime végétarien ?",
+      "Avez-vous des frères et sœurs ?",
+      "Préférez-vous dormir sur le côté ?",
+      "Avez-vous réduit vos activités physiques ?",
+      "Avez-vous des allergies saisonnières ?",
+      "Prenez-vous de la vitamine C ?"
+     ],
+     "bonnes": [
+      0,
+      3,
+      6
+     ],
+     "a_choisir": 3,
+     "explication": "La pâleur sans anomalie du cœur ni des poumons oriente vers l'anémie : règles abondantes et régime végétarien en sont des causes fréquentes avant la ménopause. Le déconditionnement doit aussi être exploré.",
+     "pourquoi_pas": {
+      "1": "Cette infection ancienne n'explique pas la dyspnée.",
+      "2": "Ce renseignement n'oriente pas la recherche.",
+      "4": "Le nombre de frères et sœurs n'apporte rien.",
+      "5": "Une orthopnée se cherche autrement.",
+      "7": "Elle mènerait à une cause respiratoire.",
+      "8": "Elle ne cause pas d'essoufflement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-FER-cas",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-FER-menorragie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-036-01"
+     ],
+     "enonce": "Hémoglobine : 82 g/L ; volume globulaire moyen : 71 fL. Quel dosage confirme le mieux la cause ? Choisissez-en UNE.",
+     "choix": [
+      "Le fer sérique",
+      "La ferritine",
+      "La vitamine B12",
+      "L'haptoglobine"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La ferritine est l'examen de choix pour diagnostiquer une carence en fer. Une anémie microcytaire doit être confirmée avant de prescrire du fer, puis sa cause recherchée.",
+     "pourquoi_pas": {
+      "0": "Il varie d'un jour à l'autre.",
+      "2": "Son manque donne plutôt de gros globules.",
+      "3": "Elle explore une hémolyse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-FER-ferritine",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-036-01",
+      "KE-036-02"
+     ],
+     "enonce": "Quel nouveau renseignement vous ferait suspecter plutôt une insuffisance cardiaque ? Choisissez-en UNE.",
+     "choix": [
+      "Une envie de manger de la glace",
+      "Une chute de cheveux récente",
+      "Un besoin de dormir presque assise",
+      "Une fatigue plus forte l'après-midi"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Le besoin d'oreillers supplémentaires ou de dormir dans un fauteuil, avec une prise de poids rapide et de l'œdème, évoque une insuffisance cardiaque. La fatigue et la dyspnée seules ne sont pas spécifiques.",
+     "pourquoi_pas": {
+      "0": "Ce signe évoque une carence en fer.",
+      "1": "Elle se voit dans l'anémie et l'hypothyroïdie.",
+      "3": "Elle n'est pas spécifique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-IC-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-IC-zones",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-036-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 29 ans connu pour un trouble panique consulte pour un essoufflement apparu brusquement hier soir. Il dit : « C'est encore une crise, mais celle-ci ne passe pas. » Il est essoufflé même assis. Il a eu une réparation du ligament croisé il y a 16 jours. Il a mal au côté droit en inspirant. Pouls : 112 ; fréquence respiratoire : 24 ; saturation : 92 % ; tension artérielle : 118/74 mmHg ; température : 37,4 °C. L'auscultation est normale.",
+   "questions": [
+    {
+     "id": "Q-036-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-036-04",
+      "KE-036-02"
+     ],
+     "enonce": "Quel diagnostic devez-vous écarter en priorité ? Choisissez-en UNE.",
+     "choix": [
+      "Une crise de panique prolongée",
+      "Une bronchite virale débutante",
+      "Une anémie postopératoire légère",
+      "Une embolie pulmonaire"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Chirurgie récente, tachycardie, saturation basse et douleur pleurale évoquent une embolie. Une anxiété connue ne doit pas clore la réflexion.",
+     "pourquoi_pas": {
+      "0": "L'anxiété n'abaisse pas la saturation.",
+      "1": "Il n'a ni toux ni symptôme viral.",
+      "2": "Elle n'explique ni la douleur pleurale ni la saturation basse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEP-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BEP-facteurs",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BC-TEV-T3",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-036-04"
+     ],
+     "enonce": "Quelles données de l'évaluation vont contre une crise de panique comme seule cause ? Choisissez-en DEUX.",
+     "choix": [
+      "La saturation à 92 %",
+      "Les antécédents d'anxiété",
+      "L'apparition brusque des symptômes",
+      "La douleur pleurale unilatérale",
+      "La fréquence respiratoire élevée",
+      "L'inquiétude du patient"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une hypoxémie et une douleur pleurale localisée exigent une autre explication. L'hyperventilation donne plutôt des picotements, des étourdissements et une saturation normale.",
+     "pourquoi_pas": {
+      "1": "Ils ne protègent pas d'une maladie grave.",
+      "2": "Elle se voit dans les deux situations.",
+      "4": "Elle se voit aussi pendant une crise de panique.",
+      "5": "Elle accompagne les deux situations."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HYV-autre-cause",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-KATZ-panique-medical",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-HYV-definition",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-036-02"
+     ],
+     "enonce": "Quelle est votre conduite à partir de la clinique ? Choisissez-en UNE.",
+     "choix": [
+      "Le transférer à l'urgence en ambulance",
+      "Lui donner un benzodiazépine sur place",
+      "Demander une spirométrie cette semaine",
+      "Le revoir demain avec des D-dimères"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une embolie probable avec hypoxémie demande un transfert immédiat pour l'imagerie et l'anticoagulation. La gravité varie beaucoup et peut changer rapidement.",
+     "pourquoi_pas": {
+      "1": "Il masquerait l'état du patient et peut déprimer la respiration.",
+      "2": "Elle retarde le diagnostic.",
+      "3": "Quand l'embolie est probable, on passe à l'imagerie sans délai."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEP-variable",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-TEV-wells",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-007",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-036-04",
+      "KE-036-01"
+     ],
+     "enonce": "L'embolie est écartée lors d'un épisode différent, deux ans plus tard. Quelle information appuierait alors une hyperventilation anxieuse ? Choisissez-en UNE.",
+     "choix": [
+      "Un réveil avec une toux sèche nocturne",
+      "Des picotements autour de la bouche et des mains",
+      "Une enflure progressive des deux chevilles",
+      "Un sifflement après l'effort au froid"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La baisse du gaz carbonique cause des engourdissements ou picotements, une sensation de tête légère et une oppression. On vérifie quand même qu'une autre maladie n'est pas en cause.",
+     "pourquoi_pas": {
+      "0": "Elle fait penser à l'asthme ou au reflux.",
+      "2": "Elle fait penser à une insuffisance cardiaque.",
+      "3": "Il fait penser à un asthme d'effort."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HYV-definition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-KATZ-differentiel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-036-03",
+   "milieu": "domicile",
+   "vignette": "Vous visitez à domicile un homme de 74 ans suivi pour une maladie pulmonaire obstructive chronique. Il est plus essoufflé depuis trois semaines. Un médecin joint par téléphone lui a prescrit de la prednisone et un antibiotique il y a dix jours, sans effet. Il n'a ni fièvre ni changement de ses expectorations. Il dort maintenant dans son fauteuil. Pouls : 104, irrégulier ; tension artérielle : 148/86 mmHg ; saturation : 91 %. Vous entendez des crépitants aux deux bases. Il a un œdème des chevilles. Il a pris 4 kg.",
+   "questions": [
+    {
+     "id": "Q-036-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-036-03c",
+      "KE-036-03b"
+     ],
+     "enonce": "Quelle est l'explication la plus probable de cette aggravation ? Choisissez-en UNE.",
+     "choix": [
+      "Une résistance à l'antibiotique reçu",
+      "Une progression naturelle de la maladie pulmonaire",
+      "Une insuffisance cardiaque coexistante",
+      "Un effet secondaire de l'inhalateur"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Orthopnée, crépitants aux bases, œdème, prise de poids et rythme irrégulier évoquent une insuffisance cardiaque, peut-être déclenchée par une fibrillation auriculaire. Un échec thérapeutique doit faire chercher une maladie coexistante.",
+     "pourquoi_pas": {
+      "0": "Rien n'indique une infection bactérienne.",
+      "1": "Elle n'explique ni l'œdème ni la prise de poids.",
+      "3": "Il ne cause pas de surcharge liquidienne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-IC-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-IC-zones",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-036-03a"
+     ],
+     "enonce": "Que vérifiez-vous d'autre à domicile pour expliquer l'aggravation ? Choisissez-en TROIS.",
+     "choix": [
+      "La technique d'inhalation",
+      "La marque de son téléviseur",
+      "La prise réelle de ses médicaments",
+      "La présence de tapis dans l'entrée",
+      "Un nouvel animal ou une nouvelle source de fumée",
+      "La date de ses dernières lunettes",
+      "Le nombre de ses petits-enfants",
+      "La hauteur de ses armoires",
+      "La température de son réfrigérateur"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Quand le traitement échoue, on vérifie l'observance, la technique d'inhalation (parfois l'inhalateur est vide) et l'exposition à l'environnement avant d'augmenter les médicaments.",
+     "pourquoi_pas": {
+      "1": "Elle n'a pas de lien avec les symptômes.",
+      "3": "Ils concernent surtout le risque de chute.",
+      "5": "Elle n'explique pas l'essoufflement.",
+      "6": "Ce fait social n'oriente pas la recherche.",
+      "7": "Elle concerne la sécurité du domicile.",
+      "8": "Elle concerne la salubrité alimentaire."
+     },
+     "perle": "La visite à domicile montre ce que le bureau cache : inhalateurs vides, piluliers intacts, fumée, animaux.",
+     "sources": [
+      {
+       "extrait": "SRC-SCT-ASTH-mauvaise-maitrise",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-036-03b"
+     ],
+     "enonce": "Son dossier ne contient aucune spirométrie. Que faites-vous de ce fait, une fois l'épisode aigu réglé ? Choisissez-en UNE.",
+     "choix": [
+      "Accepter le diagnostic d'après l'histoire de tabagisme",
+      "Demander une radiographie pour confirmer le diagnostic",
+      "Faire un essai de six mois d'un second inhalateur",
+      "Demander une spirométrie avec bronchodilatateur"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le diagnostic de maladie pulmonaire obstructive chronique exige une obstruction après bronchodilatateur, avec un rapport VEMS/CVF inférieur à 0,70. Sans cette preuve, le diagnostic initial peut être faux.",
+     "pourquoi_pas": {
+      "0": "L'exposition oriente, mais ne prouve pas la maladie.",
+      "1": "Une radiographie ne mesure pas l'obstruction.",
+      "2": "On évite les inhalateurs à long terme sans confirmation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCT-MPOC-spirometrie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-SCT-MPOC",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-036-04",
+   "milieu": "urgence",
+   "vignette": "Un garçon de 2 ans est amené par son père. Il jouait à quatre pattes pendant que son frère mangeait des arachides. Il s'est étouffé, est devenu rouge, puis a toussé pendant quelques minutes. Depuis deux heures, il a la respiration bruyante. Il n'a pas de fièvre ni de rhume. Il est rose et pleure avec force. Fréquence respiratoire : 36 ; saturation : 95 %. Le murmure vésiculaire est diminué à droite, avec un sifflement du même côté. Il n'a ni urticaire ni enflure.",
+   "questions": [
+    {
+     "id": "Q-036-011",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-036-02"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Une crise d'asthme",
+      "Un corps étranger bronchique",
+      "Une anaphylaxie aux arachides",
+      "Une laryngite virale"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un étouffement soudain, suivi d'un sifflement et d'un murmure diminué d'un seul côté, évoque l'inhalation d'un corps étranger, même si l'enfant va mieux.",
+     "pourquoi_pas": {
+      "0": "Les signes seraient bilatéraux et sans étouffement.",
+      "2": "Il n'a ni atteinte cutanée ni autre signe général.",
+      "3": "Elle donne un stridor et une toux aboyante."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HTE-corps-etranger",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-036-02"
+     ],
+     "enonce": "Que faites-vous pendant qu'on organise une bronchoscopie ? Choisissez-en UNE.",
+     "choix": [
+      "Le laisser calme avec son père et le surveiller",
+      "Faire des poussées abdominales répétées",
+      "Retirer l'objet à l'aveugle avec le doigt",
+      "Lui donner un sirop pour le faire vomir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'obstruction est partielle et les échanges sont bons : on évite d'agiter l'enfant et on reste prêt à intervenir. Un stridor, une toux faible ou une cyanose se traiteraient comme une obstruction complète.",
+     "pourquoi_pas": {
+      "1": "Elles sont réservées à l'obstruction complète.",
+      "2": "Ce geste peut enfoncer l'objet.",
+      "3": "Vomir expose à une nouvelle aspiration."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BOB-partielle",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BOB-poussees",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-036-02"
+     ],
+     "enonce": "Son frère de 6 ans, allergique, a mangé les mêmes arachides. Il siffle, vomit et a de l'urticaire. Quel médicament lui donnez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Du salbutamol en aérosol",
+      "De la cétirizine par la bouche",
+      "De l'épinéphrine intramusculaire",
+      "De la prednisone par la bouche"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Plusieurs systèmes sont atteints : c'est une anaphylaxie. L'épinéphrine intramusculaire se donne immédiatement. Le salbutamol s'ajoute, mais ne la remplace pas.",
+     "pourquoi_pas": {
+      "0": "Il ne traite que le bronchospasme.",
+      "1": "Elle soulage la peau, sans traiter la réaction grave.",
+      "3": "Elle ne doit pas retarder l'épinéphrine."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-epinephrine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-asthme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-036-014",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-036-02"
+     ],
+     "enonce": "Quels aliments ou objets conseillez-vous de tenir loin du garçon de 2 ans ? Choisissez-en DEUX.",
+     "choix": [
+      "Les morceaux de ballon éclaté",
+      "Les compotes de fruits lisses",
+      "Les livres cartonnés",
+      "Les petites pièces de jouets",
+      "Les bananes bien écrasées",
+      "Les gobelets à bec verseur"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Les aliments ronds ou durs, les morceaux de ballon et les petites pièces de jouets peuvent bloquer les voies respiratoires du jeune enfant.",
+     "pourquoi_pas": {
+      "1": "Une texture lisse pose peu de risque.",
+      "2": "Ils n'entrent pas dans les voies respiratoires.",
+      "4": "Écrasées, elles s'avalent sans risque particulier.",
+      "5": "Ils sont trop gros pour être inhalés."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HTE-corps-etranger",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

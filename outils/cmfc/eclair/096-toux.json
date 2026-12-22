@@ -1,0 +1,661 @@
+{
+  "sujet": {
+    "rang": 96,
+    "titre": "Toux"
+  },
+  "note": "Lot 14, questions éclair.",
+  "questions": [
+    {
+      "id": "E-096-001",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-096-01c"
+      ],
+      "enonce": "Combien de temps dure en moyenne une toux virale chez l'adulte ?",
+      "choix": [
+        "5 jours",
+        "10 jours",
+        "18 jours",
+        "45 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Annoncer cette durée évite des antibiotiques inutiles.",
+      "sources": [
+        {
+          "extrait": "SRC-CWS-toux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-096-01c"
+      ],
+      "enonce": "Toux depuis dix jours, examen normal : quand un antibiotique serait-il justifié ?",
+      "choix": [
+        "Si les crachats sont verts",
+        "Si la toux dure deux semaines",
+        "Si le patient insiste",
+        "Si une pneumonie est soupçonnée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La durée et la couleur des expectorations ne prouvent pas une infection bactérienne.",
+      "sources": [
+        {
+          "extrait": "SRC-CWS-toux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-096-01b"
+      ],
+      "enonce": "Quel antécédent récent définit une toux postinfectieuse ?",
+      "choix": [
+        "Infection respiratoire",
+        "Voyage en avion",
+        "Changement d'emploi",
+        "Chirurgie dentaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La toux dure de trois à huit semaines après une infection, avec un examen normal.",
+      "sources": [
+        {
+          "extrait": "SRC-TPI-definition",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TPI-exclusion",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-03b"
+      ],
+      "enonce": "À partir de quelle durée une toux de l'adulte est-elle chronique ?",
+      "choix": [
+        "Deux semaines",
+        "Quatre semaines",
+        "Huit semaines",
+        "Six mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle demande alors un bilan, dont des épreuves de fonction respiratoire.",
+      "sources": [
+        {
+          "extrait": "SRC-TPI-chronique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-01a",
+        "KE-096-02"
+      ],
+      "enonce": "Quintes de toux suivies de vomissements : quelle infection chercher ?",
+      "choix": [
+        "Mononucléose",
+        "Coqueluche",
+        "Rougeole",
+        "Scarlatine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les quintes, les vomissements après la toux et le chant du coq évoquent la coqueluche.",
+      "sources": [
+        {
+          "extrait": "SRC-TPI-coqueluche",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-096-03a"
+      ],
+      "enonce": "Quel symptôme associé à la toux justifie une radiographie rapide ?",
+      "choix": [
+        "Mal de gorge",
+        "Nez qui coule",
+        "Voix rauque persistante",
+        "Fatigue légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hémoptysie, la dysphagie, les symptômes généraux et un long passé de tabagisme sont aussi des signaux d'alarme.",
+      "sources": [
+        {
+          "extrait": "SRC-TPI-alarme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-096-03a",
+        "KE-096-05"
+      ],
+      "enonce": "Chez un fumeur qui tousse, quel changement évoque un cancer du poumon ?",
+      "choix": [
+        "Une toux plus forte ou différente",
+        "Une toux surtout matinale",
+        "Des crachats blanchâtres stables",
+        "Une toux l'hiver"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un changement de l'intensité ou de la fréquence de la toux doit être investigué.",
+      "sources": [
+        {
+          "extrait": "SRC-HCP-toux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-04"
+      ],
+      "enonce": "Quelle classe d'antihypertenseurs cause une toux sèche ?",
+      "choix": [
+        "Inhibiteurs calciques",
+        "Diurétiques thiazidiques",
+        "Bêtabloquants",
+        "Inhibiteurs de l'enzyme de conversion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On écarte aussi l'asthme, le reflux et la MPOC avant de conclure.",
+      "sources": [
+        {
+          "extrait": "SRC-TPI-exclusion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-04"
+      ],
+      "enonce": "Toux sous périndopril : que faut-il faire avant d'accuser le médicament ?",
+      "choix": [
+        "Doubler la dose",
+        "Chercher les autres causes",
+        "Prescrire un antitussif",
+        "Mesurer le potassium"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le médicament est une cause parmi d'autres ; un signal d'alarme garde la priorité.",
+      "sources": [
+        {
+          "extrait": "SRC-TPI-exclusion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-05"
+      ],
+      "enonce": "Fumeur qui tousse et crache depuis des années : quel examen demander ?",
+      "choix": [
+        "Spirométrie",
+        "Gastroscopie",
+        "Test de sueur",
+        "Audiogramme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une exposition au tabac avec toux chronique fait chercher une MPOC.",
+      "sources": [
+        {
+          "extrait": "SRC-CWS-mpoc",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-02"
+      ],
+      "enonce": "Enfant avec toux sèche chronique la nuit : quelle maladie chercher ?",
+      "choix": [
+        "Appendicite",
+        "Scarlatine",
+        "Asthme",
+        "Mononucléose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une toux sèche chronique peut être le signe d'un asthme léger.",
+      "sources": [
+        {
+          "extrait": "SRC-HTE-asthme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-02"
+      ],
+      "enonce": "Enfant qui se racle la gorge et a le nez qui coule : quel mécanisme ?",
+      "choix": [
+        "Reflux gastro-œsophagien",
+        "Écoulement nasal postérieur",
+        "Hyperréactivité bronchique",
+        "Spasme de l'œsophage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'écoulement donne une toux grasse ou un besoin de se racler la gorge.",
+      "sources": [
+        {
+          "extrait": "SRC-HTE-rhinorrhee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-02",
+        "KE-096-03a"
+      ],
+      "enonce": "Quelle cause digestive de toux peut réveiller un enfant ?",
+      "choix": [
+        "Maladie cœliaque",
+        "Constipation",
+        "Intolérance au lactose",
+        "Reflux gastro-œsophagien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La toux du reflux peut survenir pendant le sommeil.",
+      "sources": [
+        {
+          "extrait": "SRC-HTE-rgo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-096-02"
+      ],
+      "enonce": "Quelle question vise un corps étranger chez l'enfant qui tousse ?",
+      "choix": [
+        "S'est-il étouffé ?",
+        "Dort-il bien ?",
+        "A-t-il de la fièvre ?",
+        "Va-t-il à la garderie ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un aliment, un morceau de ballon ou un petit jouet peut être inhalé.",
+      "sources": [
+        {
+          "extrait": "SRC-HTE-corps-etranger",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-096-01c"
+      ],
+      "enonce": "À partir de quel âge peut-on offrir du miel contre la toux ?",
+      "choix": [
+        "3 mois",
+        "6 mois",
+        "1 an",
+        "4 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On évite le miel avant un an.",
+      "sources": [
+        {
+          "extrait": "SRC-HTE-miel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-02",
+        "KE-096-01a"
+      ],
+      "enonce": "Quel signe de coqueluche est dangereux chez le nourrisson ?",
+      "choix": [
+        "Éternuements",
+        "Pauses respiratoires",
+        "Hoquet",
+        "Rougeur des joues"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le jeune bébé peut faire des apnées, parfois sans quinte typique.",
+      "sources": [
+        {
+          "extrait": "SRC-HCQ-apnee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-096-03a"
+      ],
+      "enonce": "Quelle exposition au travail peut expliquer une toux chronique ?",
+      "choix": [
+        "Bruit",
+        "Vibrations",
+        "Lumière vive",
+        "Poussières et vapeurs"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On demande au patient ce qu'il respire au travail.",
+      "sources": [
+        {
+          "extrait": "SRC-HTA-travail",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-096-01a"
+      ],
+      "enonce": "Toux et douleur pleurale soudaines : quel diagnostic grave envisager ?",
+      "choix": [
+        "Embolie pulmonaire",
+        "Rhinite allergique",
+        "Laryngite virale",
+        "Reflux gastro-œsophagien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dyspnée soudaine, la douleur pleurale et la toux sont des signes d'embolie.",
+      "sources": [
+        {
+          "extrait": "SRC-BEP-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-096-01c"
+      ],
+      "enonce": "Quel est l'effet des médicaments sur la toux postinfectieuse ?",
+      "choix": [
+        "Guérison en deux jours",
+        "Prévention des récidives",
+        "Peu de bénéfice démontré",
+        "Réduction des complications"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La toux guérit d'elle-même ; rassurer évite des ordonnances inutiles.",
+      "sources": [
+        {
+          "extrait": "SRC-TPI-traitement",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TPI-rassurer",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-096-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-096-01a"
+      ],
+      "enonce": "Quel accident banal peut causer une toux soudaine chez l'aîné ?",
+      "choix": [
+        "Une ecchymose",
+        "L'inhalation d'un comprimé",
+        "Une entorse",
+        "Un saignement de nez"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un aliment ou un comprimé inhalé peut bloquer une bronche.",
+      "sources": [
+        {
+          "extrait": "SRC-HTA-aspiration",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

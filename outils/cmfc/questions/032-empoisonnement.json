@@ -1,0 +1,719 @@
+{
+ "sujet": {
+  "rang": 32,
+  "titre": "Empoisonnement"
+ },
+ "note": "Lot 14. Cas rédigés selon le guide de rédaction des SAMP du CMFC.",
+ "cas": [
+  {
+   "id": "C-032-01",
+   "milieu": "bureau",
+   "vignette": "Vous faites le suivi de 18 mois d'un garçon en bonne santé. Il marche, grimpe et met tout dans sa bouche. Ses grands-parents gardent l'enfant deux jours par semaine et prennent plusieurs médicaments, rangés dans un pilulier sur la table. La mère dit : « Nos bouteilles ont des bouchons de sécurité, alors ça va. » La famille vit à Longueuil et chauffe au gaz.",
+   "questions": [
+    {
+     "id": "Q-032-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-032-01"
+     ],
+     "enonce": "Quelles questions repèrent le mieux un risque d'empoisonnement chez cet enfant ? Choisissez-en TROIS.",
+     "choix": [
+      "Où rangez-vous les produits dangereux ?",
+      "Combien d'heures dort-il la nuit ?",
+      "À quel âge a-t-il fait ses premiers pas ?",
+      "Avez-vous un avertisseur de monoxyde ?",
+      "Combien de mots différents dit-il ?",
+      "Mange-t-il à table avec vous ?",
+      "Où les visiteurs posent-ils leur sac ?",
+      "Aime-t-il regarder des livres ?",
+      "Porte-t-il encore des couches ?"
+     ],
+     "bonnes": [
+      0,
+      3,
+      6
+     ],
+     "a_choisir": 3,
+     "explication": "L'enfant explore avec la bouche. On demande où sont rangés les produits dangereux, y compris chez les grands-parents et dans les sacs des visiteurs, et si la maison a un avertisseur de monoxyde de carbone.",
+     "pourquoi_pas": {
+      "1": "Le sommeil n'indique pas un risque d'empoisonnement.",
+      "2": "Cette question évalue le développement moteur.",
+      "4": "Cette question évalue le langage.",
+      "5": "Elle porte sur les habitudes alimentaires.",
+      "7": "Elle porte sur la stimulation.",
+      "8": "Elle porte sur la propreté."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PAP-rangement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAP-visiteurs",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BCO-sources",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-002",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-032-01"
+     ],
+     "enonce": "Que répondez-vous au sujet des bouchons de sécurité ? Choisissez-en UNE.",
+     "choix": [
+      "Ils suffisent si l'enfant a moins de 5 ans",
+      "Ils sont inutiles et peuvent être retirés",
+      "Ils ralentissent l'enfant, mais ne le bloquent pas",
+      "Ils protègent si le flacon est transparent"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un petit nombre d'enfants réussissent à ouvrir ces contenants. On range les produits en hauteur, sous clé, hors de la vue, dans leur contenant d'origine.",
+     "pourquoi_pas": {
+      "0": "Certains enfants de cet âge les ouvrent.",
+      "1": "Ils réduisent le risque et doivent rester en place.",
+      "3": "La transparence n'a pas d'effet protecteur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PAP-bouchon",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAP-rangement",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-PAP-contenant",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-003",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-032-01",
+      "KE-032-05"
+     ],
+     "enonce": "Si l'enfant avale un produit ménager et reste éveillé, que doit faire la mère en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Le faire vomir avec du sirop",
+      "Lui donner un grand verre de lait",
+      "Attendre l'apparition de symptômes",
+      "Appeler le Centre antipoison"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "On ne fait pas vomir et on ne cherche pas à neutraliser le produit. On appelle immédiatement le Centre antipoison, ou le 911 si l'enfant perd connaissance ou respire mal.",
+     "pourquoi_pas": {
+      "0": "Vomir peut causer de nouvelles brûlures ou une aspiration.",
+      "1": "Le lait n'est pas un antidote.",
+      "2": "L'absence de symptômes ne rassure pas."
+     },
+     "nuance_qc": "Au Québec, le numéro est le 1 800 463-5060. Dans le reste du pays, le numéro national est le 1-844-POISON-X.",
+     "sources": [
+      {
+       "extrait": "SRC-CPS-avale",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAP-numero",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-PAP-911",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-032-02",
+   "milieu": "urgence",
+   "vignette": "Une étudiante de 19 ans est amenée par sa colocataire à 22 h. Elle dit avoir pris « une poignée de Tylenol » après une rupture. Elle est calme, éveillée et n'a aucun symptôme. Pouls : 84 ; tension artérielle : 116/72 mmHg ; température : 36,8 °C ; saturation : 99 % ; glycémie : 5,1 mmol/L. L'examen est normal. Elle hésite sur l'heure : « Cet après-midi... ou ce midi, je ne sais plus. » La colocataire a trouvé une bouteille vide de 100 comprimés de 500 mg.",
+   "questions": [
+    {
+     "id": "Q-032-004",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-032-03",
+      "KE-032-02"
+     ],
+     "enonce": "Quelles informations changent le plus la conduite ? Choisissez-en TROIS.",
+     "choix": [
+      "La marque exacte de la bouteille",
+      "L'heure de la première et de la dernière prise",
+      "Le motif précis de la rupture",
+      "Les autres substances prises en même temps",
+      "L'endroit où la bouteille a été achetée",
+      "La quantité maximale manquante",
+      "Le programme d'études qu'elle suit",
+      "L'heure de son dernier repas",
+      "Le nom de son pharmacien"
+     ],
+     "bonnes": [
+      1,
+      3,
+      5
+     ],
+     "a_choisir": 3,
+     "explication": "Le moment, la quantité et les coingestions déterminent l'interprétation du dosage et le traitement. On vérifie auprès des proches, car l'histoire initiale est souvent incomplète.",
+     "pourquoi_pas": {
+      "0": "La teneur compte, mais elle est déjà connue.",
+      "2": "Il sera exploré plus tard dans l'évaluation du risque suicidaire.",
+      "4": "Il n'influence pas la prise en charge.",
+      "6": "Il n'influence pas la prise en charge.",
+      "7": "Il modifie peu la conduite.",
+      "8": "Il peut aider, mais ne change pas les premières décisions."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BAC-anamnese",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BAC-coingestion",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-JAA-nomogramme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-032-04",
+      "KE-032-05"
+     ],
+     "enonce": "Comment interprétez-vous son examen normal ? Choisissez-en UNE.",
+     "choix": [
+      "Il n'exclut pas une intoxication grave",
+      "Il confirme une dose non toxique",
+      "Il indique une prise récente de sédatifs",
+      "Il permet un congé dans une heure"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Au début, l'acétaminophène ne donne pas de toxidrome. L'atteinte du foie apparaît plus tard, d'où l'importance de l'histoire et du dosage.",
+     "pourquoi_pas": {
+      "1": "Une dose toxique peut ne donner aucun symptôme pendant des heures.",
+      "2": "Elle est éveillée et calme.",
+      "3": "Un congé précoce serait dangereux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BAC-silencieux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-JAA-tardif",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-032-06",
+      "KE-032-03"
+     ],
+     "enonce": "Le dosage de l'acétaminophène est élevé, mais l'heure reste inconnue. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Répéter le dosage le lendemain matin",
+      "Reporter la valeur sur le nomogramme",
+      "Commencer la N-acétylcystéine",
+      "Donner du charbon toutes les heures"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Le nomogramme exige une heure fiable. L'efficacité de la N-acétylcystéine dépend du temps : on la commence sans attendre et on communique avec le Centre antipoison pour le protocole à jour.",
+     "pourquoi_pas": {
+      "0": "Ce délai réduit l'efficacité de l'antidote.",
+      "1": "Il ne s'applique pas quand l'heure est inconnue.",
+      "3": "Il aide surtout dans les quatre premières heures."
+     },
+     "nuance_qc": "Le Centre antipoison du Québec propose un protocole à deux perfusions (21 heures de traitement quand l'heure d'ingestion est inconnue).",
+     "sources": [
+      {
+       "extrait": "SRC-JAA-empirique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-JAA-nomogramme",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BAC-charbon",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-032-02"
+     ],
+     "enonce": "Quel résultat vous ferait chercher une autre substance que l'acétaminophène ? Choisissez-en UNE.",
+     "choix": [
+      "Une légère élévation des transaminases",
+      "Des trous anionique et osmolaire élevés",
+      "Une hémoglobine à la limite inférieure",
+      "Un test de grossesse urinaire négatif"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une élévation simultanée des trous anionique et osmolaire évoque un alcool toxique (méthanol, éthylène glycol). Dans un empoisonnement intentionnel, on présume des coingestions.",
+     "pourquoi_pas": {
+      "0": "Elle s'explique par l'acétaminophène.",
+      "2": "Elle est normale.",
+      "3": "Il n'indique pas une coingestion."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SUR-alcools",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SUR-bilan",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BAC-coingestion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-032-03",
+   "milieu": "urgence",
+   "vignette": "Un homme de 44 ans est trouvé inconscient chez lui. Sur place : un flacon vide d'amitriptyline et des canettes de bière. À l'arrivée, il répond à la douleur. Pouls : 128 ; tension artérielle : 92/54 mmHg ; fréquence respiratoire : 10 ; saturation : 88 % ; température : 38,4 °C. La peau est rouge, chaude et sèche. Les pupilles mesurent 7 mm. La vessie est palpable et il n'y a pas de bruits intestinaux. L'électrocardiogramme montre un QRS de 134 ms.",
+   "questions": [
+    {
+     "id": "Q-032-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-032-07a",
+      "KE-032-07b"
+     ],
+     "enonce": "Quelle est votre première intervention ? Choisissez-en UNE.",
+     "choix": [
+      "Chercher le comprimé dans l'estomac par lavage",
+      "Appeler la famille pour l'histoire complète",
+      "Donner un antidote par voie intraveineuse",
+      "Soutenir les voies respiratoires et la ventilation"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "On traite le patient avant le poison. Une respiration à 10 et une saturation à 88 % exigent d'abord d'ouvrir les voies respiratoires, d'oxygéner et de ventiler, puis de soutenir la circulation.",
+     "pourquoi_pas": {
+      "0": "Il expose à une aspiration et retarde l'essentiel.",
+      "1": "Cette étape est utile, une fois l'ABC assuré.",
+      "2": "L'antidote ne remplace pas le soutien des fonctions vitales."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTO-soutien",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BTR-coingestion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-032-04"
+     ],
+     "enonce": "Quel toxidrome reconnaissez-vous à l'examen ? Choisissez-en UNE.",
+     "choix": [
+      "Cholinergique",
+      "Anticholinergique",
+      "Opioïde",
+      "Sympathomimétique"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Peau rouge, chaude et sèche, mydriase, rétention urinaire et iléus définissent le toxidrome anticholinergique, fréquent avec les tricycliques.",
+     "pourquoi_pas": {
+      "0": "Il donne un myosis, des larmes et une salivation.",
+      "2": "Il donne un myosis et une fréquence respiratoire basse sans fièvre.",
+      "3": "Il donne une mydriase, mais avec une peau moite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SUR-toxidromes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BTR-signes",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BOR-signes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-032-06"
+     ],
+     "enonce": "Quel traitement visez-vous pour l'anomalie de l'électrocardiogramme ? Choisissez-en UNE.",
+     "choix": [
+      "Du bicarbonate de sodium",
+      "De l'amiodarone",
+      "De la procaïnamide",
+      "Du flumazénil"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un QRS de plus de 100 ms témoigne du blocage des canaux sodiques. Le bicarbonate est indiqué, avec l'aide du Centre antipoison. Les antiarythmiques sont en général évités.",
+     "pourquoi_pas": {
+      "1": "Les antiarythmiques ont des effets imprévisibles ici.",
+      "2": "Elle bloque aussi les canaux sodiques.",
+      "3": "Il peut provoquer des convulsions."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTR-bicarbonate",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-032-07c"
+     ],
+     "enonce": "Une heure plus tard, il va mieux et son QRS mesure 98 ms. Quels éléments réévaluez-vous régulièrement ? Choisissez-en DEUX.",
+     "choix": [
+      "Le dosage quotidien de l'amitriptyline",
+      "La ventilation et l'état de conscience",
+      "La lipase sérique",
+      "L'électrocardiogramme et la tension",
+      "La fonction thyroïdienne",
+      "La vitesse de sédimentation"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "L'évolution est imprévisible : ces patients peuvent se détériorer brusquement après avoir semblé stables. On répète l'évaluation de l'ABC et de l'électrocardiogramme.",
+     "pourquoi_pas": {
+      "0": "Il ne prédit pas bien la gravité ; on suit le patient et le QRS.",
+      "2": "Rien n'évoque une pancréatite.",
+      "4": "Elle ne change pas à court terme.",
+      "5": "Elle n'est pas utile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTR-deterioration",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BVO-efficacite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-032-04",
+   "milieu": "domicile",
+   "vignette": "En février, vous visitez un couple d'aînés dans un chalet, après une panne d'électricité de deux jours. Ils se chauffent avec un appareil au propane d'appoint. La femme de 77 ans a mal à la tête, des nausées et des étourdissements depuis ce matin. Son mari a les mêmes symptômes et leur chien est somnolent. Elle va mieux quand elle sort chercher du bois. Pouls : 102 ; tension artérielle : 138/80 mmHg ; saturation affichée : 98 % ; température : 36,5 °C.",
+   "questions": [
+    {
+     "id": "Q-032-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-032-05",
+      "KE-032-04"
+     ],
+     "enonce": "Quelle cause expliquerait le mieux ces symptômes ? Choisissez-en UNE.",
+     "choix": [
+      "Une gastro-entérite virale",
+      "Une intoxication alimentaire",
+      "Une intoxication au monoxyde de carbone",
+      "Une grippe saisonnière"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Céphalée, nausées et étourdissements touchant toute la maisonnée, avec une amélioration à l'extérieur et un appareil à combustion, évoquent le monoxyde de carbone.",
+     "pourquoi_pas": {
+      "0": "Elle ne s'améliore pas en sortant de la maison.",
+      "1": "Le chien et le soulagement à l'extérieur vont contre cette cause.",
+      "3": "Elle donnerait de la fièvre et de la toux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCO-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCO-sources",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-032-07a",
+      "KE-032-07b"
+     ],
+     "enonce": "Que faites-vous immédiatement ? Choisissez-en UNE.",
+     "choix": [
+      "Ouvrir une fenêtre et terminer l'examen",
+      "Faire sortir tout le monde et appeler le 911",
+      "Éteindre l'appareil et rappeler demain",
+      "Conduire le couple à la pharmacie voisine"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "On évacue d'abord, y compris soi-même, puis on appelle les secours. On vérifie que chacun respire bien et on donne de l'oxygène dès qu'il est disponible.",
+     "pourquoi_pas": {
+      "0": "L'exposition continuerait pour tous, y compris le médecin.",
+      "2": "Les symptômes exigent une évaluation immédiate.",
+      "3": "Ils doivent être évalués à l'urgence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CPS-respire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAP-911",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-032-07a",
+      "KE-032-05"
+     ],
+     "enonce": "Comment interprétez-vous la saturation de 98 % ? Choisissez-en UNE.",
+     "choix": [
+      "Elle exclut une intoxication importante",
+      "Elle montre que l'oxygène n'est pas nécessaire",
+      "Elle confirme que les poumons sont sains",
+      "Elle peut être faussement normale"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le saturomètre usuel ne distingue pas la carboxyhémoglobine de l'oxyhémoglobine. On dose la carboxyhémoglobine, sans attendre le résultat pour donner de l'oxygène à 100 %.",
+     "pourquoi_pas": {
+      "0": "L'appareil peut induire en erreur.",
+      "1": "L'oxygène à 100 % est le traitement de base.",
+      "2": "Elle ne renseigne pas sur l'état des poumons."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCO-saturometre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCO-oxygene",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-032-015",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-032-06",
+      "KE-032-05"
+     ],
+     "enonce": "L'intoxication est confirmée à l'hôpital. Quelles mesures prévoyez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Une déclaration à la santé publique",
+      "Un antibiotique préventif de sept jours",
+      "Un lavage gastrique au charbon activé",
+      "Une réévaluation neurologique dans 4 à 6 semaines",
+      "Une radiographie du crâne avant le congé",
+      "Une diète sans sel pendant un mois"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "L'intoxication confirmée est une maladie à déclaration obligatoire au Québec. Des séquelles neurologiques tardives peuvent apparaître : on revoit les patients quelques semaines plus tard.",
+     "pourquoi_pas": {
+      "1": "Il n'y a pas d'infection.",
+      "2": "Le toxique est inhalé, et non avalé.",
+      "4": "Elle n'apporte rien.",
+      "5": "Elle n'a pas de rôle ici."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCO-mado",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCO-suivi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

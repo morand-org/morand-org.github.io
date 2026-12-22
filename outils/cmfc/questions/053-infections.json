@@ -1,0 +1,840 @@
+{
+ "sujet": {
+  "rang": 53,
+  "titre": "Infections"
+ },
+ "note": "Lot 14. Cas rédigés selon le guide de rédaction des SAMP du CMFC.",
+ "cas": [
+  {
+   "id": "C-053-01",
+   "milieu": "domicile",
+   "vignette": "Une infirmière d'un centre d'hébergement vous appelle au sujet d'un homme de 84 ans atteint de démence. Depuis hier, il est somnolent, mange peu et ne reconnaît plus sa fille. Température : 36,1 °C ; pouls : 108 ; fréquence respiratoire : 26 ; tension artérielle : 98/56 mmHg ; saturation : 90 %. Elle ajoute : « Son urine sent fort. » Il reçoit de l'acétaminophène trois fois par jour. Son niveau de soins prévoit des traitements curatifs, y compris un transfert à l'hôpital.",
+   "questions": [
+    {
+     "id": "Q-053-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-053-04"
+     ],
+     "enonce": "Que demandez-vous à l'infirmière pour préciser la source d'une infection ? Choisissez-en TROIS.",
+     "choix": [
+      "Tousse-t-il ou s'étouffe-t-il en mangeant ?",
+      "Quel est son plat préféré ?",
+      "A-t-il de la douleur en urinant ?",
+      "Depuis quand vit-il dans ce centre ?",
+      "A-t-il une plaie ou une rougeur ?",
+      "A-t-il perdu ses lunettes récemment ?",
+      "Quel métier exerçait-il ?",
+      "Combien pesait-il à son admission ?",
+      "Dort-il avec une lumière allumée ?"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Une confusion et une perte d'appétit récentes peuvent être les seuls signes d'une infection chez l'aîné. On cherche une source pulmonaire, urinaire ou cutanée.",
+     "pourquoi_pas": {
+      "1": "Il aide aux soins, pas au diagnostic.",
+      "3": "Cette durée n'indique pas la source.",
+      "5": "Cela n'explique pas la baisse de l'état général.",
+      "6": "Il n'oriente pas la recherche.",
+      "7": "Il sert à évaluer la nutrition à long terme.",
+      "8": "Cela n'oriente pas la recherche."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-PAC-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-IU-personne-agee",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-053-04"
+     ],
+     "enonce": "Comment interprétez-vous l'absence de fièvre ? Choisissez-en UNE.",
+     "choix": [
+      "Elle écarte une infection bactérienne",
+      "Elle n'exclut pas un sepsis à son âge",
+      "Elle oriente vers une cause psychiatrique",
+      "Elle confirme un effet de la démence"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La personne âgée atteinte d'un sepsis n'a souvent pas de fièvre, et l'acétaminophène peut la masquer. Une température basse serait même un signe inquiétant.",
+     "pourquoi_pas": {
+      "0": "L'acétaminophène régulier et l'âge peuvent la masquer.",
+      "2": "Un changement aigu avec des signes vitaux anormaux a une cause physique.",
+      "3": "La démence ne change pas en une journée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BSE-age",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BSE-hypothermie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-053-01b",
+      "KE-053-04"
+     ],
+     "enonce": "L'infirmière propose une culture d'urine à cause de l'odeur. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Oui, l'odeur indique une infection urinaire",
+      "Oui, chaque changement de comportement l'exige",
+      "Non, une bandelette suffit pour traiter",
+      "Non, l'odeur seule ne justifie pas ce test"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une urine trouble ou malodorante n'est pas un signe d'infection. Sans symptôme urinaire, une culture positive montre souvent une bactériurie asymptomatique et peut détourner du vrai foyer, ici probablement pulmonaire.",
+     "pourquoi_pas": {
+      "0": "Cette odeur a plusieurs causes bénignes.",
+      "1": "Sans symptôme urinaire, on cherche d'abord un autre foyer.",
+      "2": "Une bandelette positive ne prouve pas une infection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWM-urine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWL-urine",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-IUM-delirium",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-053-03",
+      "KE-053-06"
+     ],
+     "enonce": "Quelle est la conduite appropriée ? Choisissez-en UNE.",
+     "choix": [
+      "Le transférer maintenant pour un traitement immédiat",
+      "Prescrire un antibiotique oral et le revoir dans 72 heures",
+      "Attendre le résultat d'une culture des expectorations",
+      "Cesser l'acétaminophène et surveiller la température"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Hypotension, tachypnée, hypoxémie et confusion évoquent un sepsis. Son niveau de soins permet le transfert. L'antibiotique et les liquides se donnent sans attendre un diagnostic confirmé.",
+     "pourquoi_pas": {
+      "1": "La gravité dépasse ce que permet un traitement oral.",
+      "2": "L'attente augmente le risque de décès.",
+      "3": "Le problème n'est pas la mesure de la température."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-SEP-cultures",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BSE-age",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-053-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 52 ans, diabétique, est revu à votre clinique. Il y a deux jours, on lui a prescrit de la céfalexine pour une cellulite de la jambe après une égratignure. Il prend ses comprimés comme prescrit. Aujourd'hui, il dit que la douleur est « insupportable, même sans y toucher ». La rougeur dépasse le trait de crayon de 3 cm. Il n'y a ni bulle ni crépitement. Température : 38,6 °C ; pouls : 122 ; tension artérielle : 96/60 mmHg. Il est moins alerte que d'habitude.",
+   "questions": [
+    {
+     "id": "Q-053-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-053-05",
+      "KE-053-04"
+     ],
+     "enonce": "Quels éléments font craindre une infection nécrosante ? Choisissez-en TROIS.",
+     "choix": [
+      "La prise fidèle des comprimés",
+      "La douleur hors de proportion",
+      "L'absence de bulle",
+      "La progression rapide de la rougeur",
+      "L'origine traumatique mineure",
+      "L'absence de crépitement",
+      "L'altération de l'état de conscience",
+      "La durée de deux jours",
+      "La localisation à la jambe"
+     ],
+     "bonnes": [
+      1,
+      3,
+      6
+     ],
+     "a_choisir": 3,
+     "explication": "Une douleur disproportionnée, une extension rapide malgré l'antibiotique et des signes de choc font craindre une fasciite nécrosante. Les bulles et les crépitements sont tardifs et inconstants.",
+     "pourquoi_pas": {
+      "0": "Elle rend l'échec plus inquiétant, sans être un signe en soi.",
+      "2": "Son absence ne rassure pas, mais n'est pas un signe.",
+      "4": "Elle est fréquente dans une cellulite simple.",
+      "5": "Son absence n'exclut pas le diagnostic.",
+      "7": "Elle n'est pas spécifique.",
+      "8": "C'est le siège habituel d'une cellulite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NTM-douleur",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-CEL-fasciite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-053-05",
+      "KE-053-06"
+     ],
+     "enonce": "Que faites-vous à partir de la clinique ? Choisissez-en UNE.",
+     "choix": [
+      "Doubler la dose de céfalexine et le revoir demain",
+      "Demander une résonance magnétique cette semaine",
+      "Le transférer en urgence et joindre un chirurgien",
+      "Prélever la peau intacte et attendre la culture"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une infection nécrosante est une urgence chirurgicale : la mortalité dépend du délai avant le débridement. L'échec d'un traitement ne doit pas être attribué au temps de réponse.",
+     "pourquoi_pas": {
+      "0": "Ce délai peut être mortel.",
+      "1": "L'imagerie ajoute peu et retarde le traitement.",
+      "3": "Cette culture est peu utile et ferait perdre du temps."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NTM-chirurgie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NTM-imagerie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-053-03"
+     ],
+     "enonce": "Quel traitement antibiotique empirique convient à son arrivée à l'hôpital ? Choisissez-en UNE.",
+     "choix": [
+      "Céfalexine orale à plus forte dose",
+      "Pipéracilline-tazobactam et clindamycine",
+      "Ciprofloxacine intraveineuse seule",
+      "Doxycycline et métronidazole oraux"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "On commence immédiatement une bêta-lactamine à large spectre avec de la clindamycine. Les cultures prises au bloc opératoire permettent ensuite de cibler le traitement.",
+     "pourquoi_pas": {
+      "0": "Elle a échoué et la voie orale ne convient pas.",
+      "2": "Elle couvre mal le streptocoque.",
+      "3": "Ces médicaments ne couvrent pas bien une infection grave à streptocoque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NTM-antibiotique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-008",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-053-05"
+     ],
+     "enonce": "Les cultures montrent un streptocoque du groupe A. Que prévoyez-vous pour ses proches ? Choisissez-en UNE.",
+     "choix": [
+      "Une antibiothérapie de dix jours pour toute la rue",
+      "Un vaccin contre le streptocoque pour la famille",
+      "Une hospitalisation préventive de sa conjointe",
+      "Une évaluation des contacts étroits par la santé publique"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "L'infection invasive à streptocoque du groupe A se déclare. Les contacts étroits surveillent leurs symptômes et peuvent recevoir une prophylaxie, selon l'évaluation de la santé publique.",
+     "pourquoi_pas": {
+      "0": "Seuls certains contacts étroits sont visés.",
+      "1": "Il n'existe pas de vaccin homologué.",
+      "2": "Elle n'est pas malade."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NTM-contacts",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-053-03",
+   "milieu": "bureau",
+   "vignette": "Une enseignante de 45 ans consulte pour un ulcère superficiel de 2 cm à la cheville, présent depuis trois semaines. Elle a une insuffisance veineuse connue. L'ulcère est rose, peu douloureux et suinte un peu. Il n'y a ni rougeur autour, ni chaleur, ni pus. Elle est afébrile. Elle demande « un frottis et un antibiotique pour être certaine ». Elle dit être allergique à la pénicilline depuis l'enfance, car elle a eu « quelques boutons ».",
+   "questions": [
+    {
+     "id": "Q-053-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-053-01a",
+      "KE-053-01b"
+     ],
+     "enonce": "Que répondez-vous à sa demande de frottis ? Choisissez-en UNE.",
+     "choix": [
+      "Une plaie non infectée ne doit pas être cultivée",
+      "Un frottis est utile avant tout pansement",
+      "Un frottis doit être fait au bord de la plaie",
+      "Une culture est requise après deux semaines"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Chaque plaie est colonisée par des microorganismes. Sans signe d'infection, un frottis donne des résultats trompeurs et mène à des antibiotiques inutiles.",
+     "pourquoi_pas": {
+      "1": "Le pansement ne dépend pas d'une culture.",
+      "2": "Un résultat positif montrerait une colonisation.",
+      "3": "La durée seule n'est pas une indication."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWM-ulcere",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-CEL-culture",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-010",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-053-02b"
+     ],
+     "enonce": "Quelles questions précisent son allergie à la pénicilline ? Choisissez-en TROIS.",
+     "choix": [
+      "Dans quelle ville était-ce arrivé ?",
+      "Quand les boutons sont-ils apparus ?",
+      "Quel était le goût du médicament ?",
+      "Avez-vous eu de la difficulté à respirer ?",
+      "Vos amis sont-ils allergiques ?",
+      "Avez-vous repris de l'amoxicilline depuis ?",
+      "Le flacon était-il au réfrigérateur ?",
+      "Aviez-vous peur de l'injection ?",
+      "Quel médecin l'avait prescrit ?"
+     ],
+     "bonnes": [
+      1,
+      3,
+      5
+     ],
+     "a_choisir": 3,
+     "explication": "La plupart des allergies rapportées ne sont pas confirmées. Le délai, la gravité et la tolérance ultérieure permettent de savoir si l'antibiotique de première ligne reste possible.",
+     "pourquoi_pas": {
+      "0": "Le lieu n'aide pas.",
+      "2": "Il n'a pas de lien avec une allergie.",
+      "4": "L'allergie de ses amis n'influence pas la sienne.",
+      "6": "La conservation n'explique pas la réaction.",
+      "7": "La peur ne renseigne pas sur l'allergie.",
+      "8": "Le nom ne précise pas la réaction."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHOISIR-AMMI-penicilline",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-PH-allergie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-053-02a",
+      "KE-053-02b"
+     ],
+     "enonce": "Quel facteur doit orienter le choix d'un antibiotique, si elle développait plus tard une infection ? Choisissez-en UNE.",
+     "choix": [
+      "La nouveauté du médicament",
+      "Le spectre le plus large possible",
+      "La résistance locale et le germe probable",
+      "La préférence pour une forme injectable"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "On choisit l'antibiotique au spectre le plus étroit qui soit efficace, selon le germe probable, la résistance locale, les comorbidités, les allergies et le coût. On réduit le spectre dès que le germe est connu.",
+     "pourquoi_pas": {
+      "0": "Un médicament récent n'est pas meilleur et coûte plus cher.",
+      "1": "Il favorise la résistance et les effets indésirables.",
+      "3": "Une forme orale bien absorbée suffit souvent."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-ATB-antibiogramme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-ATB-desescalade",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CHOISIR-AMMI-oral",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-053-04",
+   "milieu": "hopital",
+   "vignette": "Vous revoyez à l'unité de pédiatrie d'un hôpital régional un garçon de 5 ans (18 kg), hospitalisé depuis hier pour une pneumonie. Il reçoit de l'ampicilline. Ce matin, il se plaint surtout de mal au ventre et refuse de jouer. Température : 39,8 °C ; pouls : 168 ; fréquence respiratoire : 48 ; tension artérielle : 94/52 mmHg ; saturation : 92 % sous oxygène. Le remplissage capillaire est de 4 secondes. Le murmure est absent à la base droite.",
+   "questions": [
+    {
+     "id": "Q-053-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-053-05"
+     ],
+     "enonce": "Quelle est l'interprétation la plus juste ? Choisissez-en UNE.",
+     "choix": [
+      "La pneumonie met simplement du temps à répondre",
+      "L'enfant a une appendicite sans lien avec la pneumonie",
+      "L'enfant réagit mal à l'ampicilline",
+      "La pneumonie se complique, avec un sepsis"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Fièvre qui persiste, tachycardie, mauvaise perfusion et murmure absent évoquent un empyème et un sepsis. La pneumonie du lobe inférieur peut aussi donner une douleur abdominale.",
+     "pourquoi_pas": {
+      "0": "L'état se détériore : on ne peut pas se contenter d'attendre.",
+      "1": "La douleur abdominale s'explique par l'atteinte de la base du poumon.",
+      "2": "Une réaction au médicament ne cause pas un murmure absent."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-SEP-pneumonie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKS-hypotension",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-053-05",
+      "KE-053-06"
+     ],
+     "enonce": "Que signifie sa tension artérielle encore normale ? Choisissez-en UNE.",
+     "choix": [
+      "Elle écarte un choc septique",
+      "Elle peut précéder un effondrement",
+      "Elle montre que les liquides sont inutiles",
+      "Elle indique une déshydratation légère"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Chez l'enfant, l'hypotension est un signe tardif de choc. La tachycardie, le remplissage capillaire lent et le changement de comportement apparaissent avant.",
+     "pourquoi_pas": {
+      "0": "Le choc peut être compensé.",
+      "2": "La mauvaise perfusion justifie un bolus.",
+      "3": "Le tableau est celui d'un sepsis."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKS-hypotension",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-053-06",
+      "KE-053-03"
+     ],
+     "enonce": "Quelles mesures prenez-vous dans l'heure ? Choisissez-en TROIS.",
+     "choix": [
+      "Un bolus de cristalloïde de 10 à 20 mL/kg",
+      "Un antitussif contenant de la codéine",
+      "Une hémoculture, sans retarder le traitement",
+      "Un corticostéroïde inhalé à forte dose",
+      "Un antibiotique intraveineux à plus large spectre",
+      "Une diète riche en fibres",
+      "Un jeûne sans soluté jusqu'à demain",
+      "Un diurétique pour l'épanchement",
+      "Une physiothérapie respiratoire intensive"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Le sepsis se traite dans l'heure : bolus de cristalloïde rapides et répétés avec réévaluation, antibiotique à large spectre et cultures qui ne retardent pas la première dose. Le drainage d'un empyème est discuté ensuite.",
+     "pourquoi_pas": {
+      "1": "La codéine est à éviter chez l'enfant.",
+      "3": "Il ne traite pas une infection grave.",
+      "5": "Elle n'est pas pertinente dans l'immédiat.",
+      "6": "Il serait privé des liquides dont il a besoin.",
+      "7": "Il réduirait encore la perfusion.",
+      "8": "Elle n'est pas prioritaire et peut l'épuiser."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKS-liquides",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKS-antibiotique",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-SCP-SEP-cultures",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-053-05",
+   "milieu": "bureau",
+   "vignette": "Une caissière de 27 ans vous joint en téléconsultation. Elle a terminé hier une cure d'amoxicilline-clavulanate de sept jours pour une morsure de chat. Depuis deux jours, elle a une démangeaison vulvaire intense et des pertes blanches, épaisses, sans odeur. Elle a eu les mêmes symptômes après un antibiotique il y a deux ans, avec un diagnostic confirmé. Elle n'a ni fièvre ni douleur pelvienne. Elle n'a pas de nouveau partenaire. Son test de grossesse est négatif.",
+   "questions": [
+    {
+     "id": "Q-053-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-053-03"
+     ],
+     "enonce": "Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un traitement antifongique empirique",
+      "Une culture vaginale avant tout traitement",
+      "Du métronidazole par voie orale",
+      "Une seconde cure d'amoxicilline"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Prurit, pertes épaisses sans odeur après un antibiotique et épisode semblable confirmé : une candidose vulvovaginale peut être traitée sans analyse.",
+     "pourquoi_pas": {
+      "1": "Elle n'est pas nécessaire quand le tableau est typique.",
+      "2": "Il traite la vaginose et la trichomonase.",
+      "3": "Elle aggraverait la candidose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-PV-antibiotique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-PV-tableau",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-016",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-053-03",
+      "KE-053-05"
+     ],
+     "enonce": "Quels renseignements vous auraient fait exiger un examen en personne ? Choisissez-en DEUX.",
+     "choix": [
+      "Une démangeaison depuis deux jours",
+      "Une douleur abdominale basse",
+      "Un épisode semblable il y a deux ans",
+      "Une prise récente d'antibiotique",
+      "De la fièvre",
+      "Des pertes sans odeur"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Une douleur pelvienne, une dyspareunie profonde ou de la fièvre évoquent une infection compliquée. Un risque d'infection transmissible sexuellement exige aussi un examen.",
+     "pourquoi_pas": {
+      "0": "Elle est typique de la candidose.",
+      "2": "Il appuie un traitement sans examen.",
+      "3": "Elle est un facteur prédisposant.",
+      "5": "Elles sont typiques de la candidose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-PV-compliquee",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-INESSS-PV-antibiotique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-PV-examen",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-017",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-053-05"
+     ],
+     "enonce": "Dix jours plus tard, elle vous rappelle : les symptômes ont empiré malgré le traitement. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Renouveler le même traitement",
+      "Doubler la durée du traitement",
+      "L'examiner et faire des prélèvements",
+      "La rassurer et attendre un mois"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Quand les symptômes empirent ou persistent, on revoit le diagnostic : examen physique et analyses de laboratoire avant un nouveau traitement.",
+     "pourquoi_pas": {
+      "0": "Un échec remet le diagnostic en question.",
+      "1": "Le diagnostic doit être vérifié d'abord.",
+      "3": "L'attente retarderait le bon diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-PV-recidive",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-053-018",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-053-01a"
+     ],
+     "enonce": "Vous demandez aussi une culture d'urine. Quelle consigne améliore la qualité du prélèvement ? Choisissez-en UNE.",
+     "choix": [
+      "Recueillir les premières gouttes d'urine",
+      "Vider le flacon à moitié dans un second contenant",
+      "Laisser l'échantillon au soleil une heure",
+      "Nettoyer la région et recueillir l'urine à mi-jet"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "L'urine à mi-jet, après un nettoyage, réduit la contamination par les germes de la peau et du vagin. La première urine du matin est préférable.",
+     "pourquoi_pas": {
+      "0": "Elles contiennent les germes de l'urètre.",
+      "1": "Cette manipulation contamine l'échantillon.",
+      "2": "La chaleur multiplie les bactéries."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCU-jet",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCU-matin",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
