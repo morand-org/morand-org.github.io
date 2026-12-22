@@ -5965,7 +5965,7 @@ SOURCES += [
      E("SRC-ABU-frequence", "Résumé", ["98% had experienced at least 1 incident of minor abuse, 75% had experienced at least 1 incident of major abuse, and 39% had experienced at least 1 incident of severe abuse."], ["KE-105-01a", "KE-105-04"], L18+"abus.txt"),
      E("SRC-ABU-auteurs", "Résumé", ["Patients were the most common perpetrators of abuse."], ["KE-105-01a", "KE-105-04"], L18+"abus.txt"),
      ]),
-  CF("SRC-MFC-SUBSTANCES-2014", "Abuse of family physicians by patients seeking controlled substances", "Can Fam Physician 2014;60:e131-e136 (résumé)", 2014, "https://pubmed.ncbi.nlm.nih.gov/24627397/", "Médecins de famille au Canada.", [
+  CF("SRC-MFC-SUBSTANCES-2014", "Abuse of family physicians by patients seeking controlled substances", "Can Fam Physician 2014;60:e131-e136 (résumé)", 2014, "https://pubmed.ncbi.nlm.nih.gov/24522691/", "Médecins de famille au Canada.", [
      E("SRC-ABS-risque", "Résumé", ["Family physicians who prescribe controlled substances are at risk of being subjected to minor, major, or even severe abuse."], ["KE-105-01a"], L18+"agr2.txt"),
      E("SRC-ABS-antecedents", "Résumé", ["Most (82%) of the abusers were male with a history of addiction (85%) and mental illness (39%)."], ["KE-105-01a"], L18+"agr2.txt"),
      ]),
