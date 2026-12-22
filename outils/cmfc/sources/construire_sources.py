@@ -3585,6 +3585,297 @@ ajouter_objectifs("SRC-CS-signes", ["KE-037-05"])
 ajouter_objectifs("SRC-CS-gestes", ["KE-037-05"])
 ajouter_objectifs("SRC-DC-HY-symptomes", ["KE-037-07"])
 
+# --- Lot 10 : santé des femmes (contraception, infertilité, ménopause, saignement vaginal, vaginite) ---
+D11 = "2026-12-22"  # lot 10
+L10 = "lot10/"
+PCQ = L10 + "pcq/3466-protocole-contraception-quebec-2024-brut.txt"
+PCQL = L10 + "pcq/ci-chc-layout.txt"
+IHT = L10 + "inesss-hormono-brut.txt"
+IPV = L10 + "inesss-pertes-brut.txt"
+CWG = L10 + "cw-obgyn.txt"
+FCO, FME, FIN, FGY, FVU = (L10 + "web/fmpe-" + x + "-brut.txt" for x in ("contraception", "menopause", "infert", "gyn", "vulv"))
+VERIF_PAGE10 = {"date": D11, "acces": "Page complète", "methode": "Citations comparées automatiquement au texte téléchargé"}
+VERIF_PDF10 = {"date": D11, "acces": "PDF complet", "methode": "Citations comparées automatiquement au texte du PDF"}
+
+def FMPE(id, titre, reference, annee, fichier, portee, extraits, note=""):
+    return {"id": id, "titre": titre, "organisme": "Fondation pour l'éducation médicale continue (FMPE), programme d'apprentissage en petits groupes",
+            "reference": reference, "annee": annee, "rang": 5, "type": "Synthèse canadienne de formation continue pour médecins de famille",
+            "liens": {"fr": "https://trouvetaclinique.ca/guides/fmpe/" + fichier}, "statut": "actuel",
+            "statut_note": "Synthèse canadienne (rang 5) retenue parce que les lignes directrices de la SOGC, sur lesquelles elle s'appuie, ne se téléchargent pas depuis cette session ; ce n'est pas une ligne directrice." + note,
+            "portee": portee, "langue": "français", "verification": VERIF_PDF10, "extraits": extraits}
+
+def SOGCP(id, titre, site, url, portee, extraits):
+    return {"id": id, "titre": titre, "organisme": "Société des obstétriciens et gynécologues du Canada (SOGC)",
+            "reference": f"Site public {site} de la SOGC, consulté le 22 décembre 2026", "annee": 2026, "rang": 3,
+            "type": "Information publique d'une société médicale canadienne", "liens": {"en": url}, "statut": "actuel",
+            "statut_note": "Page destinée au public, retenue parce que les directives cliniques de la SOGC ne se téléchargent pas depuis cette session.",
+            "portee": portee, "langue": "anglais", "verification": VERIF_PAGE10, "extraits": extraits}
+
+def HLBC(id, titre, slug, portee, extraits):
+    return {"id": id, "titre": titre, "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+            "reference": "Page « Current as of: November 9, 2022 », consultée le 22 décembre 2026", "annee": 2022, "rang": 4,
+            "type": "Information clinique provinciale", "source_regionale": True, "liens": {"en": "https://www.healthlinkbc.ca/healthwise/" + slug},
+            "statut": "actuel", "statut_note": "Source provinciale retenue faute de directive de la SOGC lisible depuis cette session.",
+            "portee": portee + " Source provinciale de rang 4.", "langue": "anglais", "verification": VERIF_PAGE10, "extraits": extraits}
+
+SOURCES += [
+  {"id": "SRC-INSPQ-PCQ-2024", "titre": "Protocole de contraception du Québec, mise à jour 2024", "organisme": "Institut national de santé publique du Québec (INSPQ)",
+   "reference": "INSPQ, publication 3466, juin 2024", "annee": 2024, "rang": 4, "type": "Protocole provincial fondé sur une revue systématique",
+   "source_regionale": True, "liens": {"fr": "https://www.inspq.qc.ca/sites/default/files/2024-06/3466-protocole-contraception-quebec-2024.pdf"},
+   "statut": "actuel", "statut_note": "Protocole provincial retenu parce que le Consensus canadien sur la contraception (SOGC) ne se télécharge pas depuis cette session. Il s'adresse d'abord aux infirmières ; ses recommandations cliniques valent pour toute la première ligne.",
+   "portee": "Personnes en âge de procréer qui demandent une contraception régulière ou d'urgence. Source provinciale de rang 4.", "langue": "français",
+   "verification": VERIF_PDF10,
+   "extraits": [
+     E("SRC-PCQ-counseling", "Chapitre 2, p. 6", ["Pour les adolescentes et jeunes adultes, la confidentialité et l’autonomie revêtent une importance considérable, en plus de la sécurité de la méthode", "les méthodes contraceptives les plus efficaces comprennent le stérilet et l’implant, ainsi que la stérilisation féminine et la vasectomie."], ["KE-014-01", "KE-014-03d"], PCQ),
+     E("SRC-PCQ-barrieres", "Chapitre 2, p. 6", ["Quoique moins efficaces, les méthodes barrières peuvent constituer des méthodes d’appoint lors d’utilisation d’autres méthodes contraceptives et assurer une double protection vis-à-vis de la grossesse et des infections transmissibles sexuellement."], ["KE-014-03b", "KE-014-01"], PCQ),
+     E("SRC-PCQ-decision", "Chapitre 2, p. 5", ["même si les personnes veulent avoir le contrôle sur la sélection finale de leur contraceptif, elles désirent que leur fournisseur de soins participe au processus de décision", "Le counseling contraceptif et, en particulier, l’approche de décision partagée sont associés à la satisfaction des personnes"], ["KE-014-01", "KE-014-03c"], PCQ),
+     E("SRC-PCQ-ajustement", "Chapitre 2, p. 4", ["d’effectuer un test de triage pour éliminer l’infection à Chlamydia trachomatis et Neisseria gonorrhoeae avant tout ajustement."], ["KE-014-04", "KE-014-03b"], PCQ),
+     E("SRC-PCQ-consentement", "Chapitre 4, p. 18", ["Le mineur de 14 ans et plus peut, néanmoins, consentir seul à ces soins"], ["KE-014-03c", "KE-014-05"], PCQ),
+     E("SRC-PCQ-CU-cuivre", "Chapitre 4, p. 20 à 22", ["Le stérilet au cuivre d’urgence est la méthode de contraception d’urgence la plus efficace", "Le stérilet au cuivre d’urgence est la méthode contraceptive d’urgence la plus efficace quel que soit l’IMC"], ["KE-014-05"], PCQ),
+     E("SRC-PCQ-CU-delai-cuivre", "Chapitre 4, p. 21", ["Insérer le stérilet au cuivre d’urgence jusqu’à 7 jours après une RSNP, en présence d’un test de grossesse urinaire négatif avant l’insertion"], ["KE-014-06", "KE-014-05"], PCQ),
+     E("SRC-PCQ-CU-delai-oral", "Chapitre 4, p. 22", ["Offrir l’UPA ou le LNG lorsque la COU sera utilisée ≤ 72 heures suivant une RSNP", "Favoriser l’UPA lorsque la COU sera utilisée > 72 et ≤ 120 heures suivant une RSNP"], ["KE-014-06", "KE-014-05"], PCQ),
+     E("SRC-PCQ-CU-IMC", "Chapitre 4, p. 22", ["Favoriser l’UPA pour les personnes qui demandent une COU et dont l’IMC est ≥ 30 kg/m2"], ["KE-014-05"], PCQ),
+     E("SRC-PCQ-CU-allaitement", "Chapitre 4, p. 23", ["Offrir la COU-LNG en première ligne sans arrêt de l’allaitement."], ["KE-014-05"], PCQ),
+     E("SRC-PCQ-CU-vomissement", "Chapitre 4, p. 24", ["si une personne vomit la COU dans les 3 heures qui suivent l’ingestion, une autre dose de COU doit être administrée", "L’absence de menstruations habituelles à la date attendue peut être un signe de grossesse et nécessite de passer un test de grossesse dès que possible."], ["KE-014-05", "KE-014-06"], PCQ),
+     E("SRC-PCQ-CU-reprise", "Chapitre 4, p. 24", ["Commencer la méthode le jour même de la COU-LNG et utiliser des condoms à toutes les relations sexuelles pendant les 7 premiers jours d’utilisation.", "la contraception hormonale doit être amorcée le 6e jour après la prise de la COU-UPA"], ["KE-014-05", "KE-014-03d"], PCQ),
+     E("SRC-PCQ-implant-inducteurs", "Chapitre 5, p. 39", ["il est possible que certains d’entre eux puissent en affecter l’efficacité"], ["KE-014-02"], PCQ),
+     E("SRC-PCQ-AMPR-avis", "Chapitre 8, p. 106", ["Les personnes désirant utiliser l’injection contraceptive à l’AMPR doivent être avisées, à l’avance, de la survenue possible d’effets indésirables", "La survenue d’une aménorrhée est fréquente, dans des proportions de 12 %, 25 %, 37 % et 46 % après 3, 6, 9 et 12 mois d’utilisation"], ["KE-014-04", "KE-014-03d"], PCQ),
+     E("SRC-PCQ-AMPR-fertilite", "Chapitre 8, p. 107", ["Le counseling contraceptif pour l’AMPR doit faire état du délai de retour de la fertilité"], ["KE-014-04", "KE-014-03d"], PCQ),
+     E("SRC-PCQ-AMPR-saignements", "Chapitre 8, p. 108", ["Continuer d’utiliser l’injection contraceptive.", "Rassurer la personne et lui dire que cet effet indésirable se réduira avec le temps.", "Le rapprochement des injections n’est pas justifié par les données probantes."], ["KE-014-04"], PCQ),
+     E("SRC-PCQ-AMPR-retard", "Chapitre 8, p. 110", ["Faire un test de grossesse, en particulier si signes et symptômes de grossesse et si délai ≥ 14 semaines entre les injections"], ["KE-014-02", "KE-014-04"], PCQ),
+     E("SRC-PCQ-CHC-migraine", "Chapitre 9, tableau 1, contre-indications des contraceptifs hormonaux combinés", ["Migraine AVEC aura 4"], ["KE-014-03a"], PCQL),
+     E("SRC-PCQ-CHC-HTA", "Chapitre 9, tableau 1, p. 125", ["HTA avec systolique ≥ 160 ou diastolique ≥ 100 mm 4 Hg"], ["KE-014-03a"], PCQL),
+     E("SRC-PCQ-CHC-efficacite", "Chapitre 9, p. 128", ["Le risque de grossesse lors d’une utilisation parfaite de la méthode (utilisation contrôlée dans les projets de recherche) est de 0,3 % au cours de la première année d’utilisation, tandis qu’il est de 9 % lors d’une utilisation typique de la méthode"], ["KE-014-03d", "KE-014-02"], PCQ),
+     E("SRC-PCQ-CHC-vomissements", "Chapitre 9, p. 131", ["Des épisodes répétitifs de vomissements ou de diarrhées peuvent affecter l’efficacité des COC de façon transitoire", "Une contraception d’appoint devrait être recommandée pendant de telles périodes et pendant les 7 jours suivant ces épisodes."], ["KE-014-02"], PCQ),
+     E("SRC-PCQ-CHC-interactions", "Chapitre 9, p. 131", ["Les médicaments et produits mentionnés dans le tableau 3 peuvent réduire l’efficacité des CHC; un autre type de contraceptif est alors suggéré.", "sont considérés comme une contre-indication de catégorie 3: barbituriques, carbamazépine, eslicarbazépine, oxcarbazépine, perampanel, phénobarbital, phénytoïne, primidone, rufinamide, topiramate"], ["KE-014-02", "KE-014-03a"], PCQ),
+     E("SRC-PCQ-CHC-postpartum", "Chapitre 9, p. 132", ["le risque de TEV inhérent au statut post-partum est 60 fois plus élevé que celui des femmes dans la population générale, particulièrement dans les 3 premières semaines"], ["KE-014-03a", "KE-014-01"], PCQ),
+     E("SRC-PCQ-CHC-nausees", "Chapitre 9, p. 134", ["Faire un test de grossesse", "Lui recommander de prendre les contraceptifs oraux avec de la nourriture ou le soir au coucher."], ["KE-014-04"], PCQ),
+     E("SRC-PCQ-CHC-saignements", "Chapitre 9, p. 135", ["Si les saignements arrivent au cours des 3 premiers mois, continuer avec le même CHC, rassurer la personne et lui dire que cet effet indésirable se réduira avec le temps.", "Faire un counseling anti-tabagique si indiqué."], ["KE-014-04", "KE-014-03d"], PCQ),
+     E("SRC-PCQ-CHC-demarrage", "Chapitre 9, p. 130", ["il est possible de débuter à n’importe quel jour du cycle, selon la méthode Quick Start (démarrage rapide)"], ["KE-014-02", "KE-014-01"], PCQ),
+   ]},
+
+  FMPE("SRC-FMPE-CONTRACEPTION-2023", "Mise à jour sur les méthodes contraceptives", "FMPE, volume 31 (8), août 2023", 2023, "pabp-contraception.pdf",
+    "Contraception régulière et d'urgence en première ligne.", [
+     E("SRC-FMPE-CO-CI", "Contraceptifs oraux combinés, contre-indications formelles", ["Âge ≥ 35 ans et tabagisme ≥ 15 cigarettes/ jour.", "TEV : aiguë, ou en cas de risque accru de récidive"], ["KE-014-03a"], FCO),
+     E("SRC-FMPE-CO-migraine", "Contraceptifs oraux combinés, contre-indications formelles", ["La migraine avec aura est une contre-indication formelle des COC."], ["KE-014-03a"], FCO),
+     E("SRC-FMPE-CO-suivi-CU", "Contraception d'urgence, étapes suivantes", ["Envisager un test de grossesse trois semaines après la prise d’un contraceptif d’urgence, quel que soit le statut des prochaines menstruations", "en retard de plus de 7 jours; • plus légères que d’habitude; • associées à des douleurs abdominales ne concordant pas avec la dysménorrhée de la patiente (reflétant la possibilité d’une grossesse extra-utérine)."], ["KE-014-05"], FCO),
+     E("SRC-FMPE-CO-bariatrique", "Contraceptifs oraux combinés", ["Chez les patientes ayant subi une chirurgie bariatrique par une technique chirurgicale malabsorptive, l’efficacité réduite des COC l’emporte sur ses avantages."], ["KE-014-02"], FCO),
+     E("SRC-FMPE-CO-lamotrigine", "Interactions médicamenteuses", ["Les CHC peuvent réduire les concentrations de lamotrigine."], ["KE-014-03a"], FCO),
+     E("SRC-FMPE-CO-fils", "Dispositifs intra-utérins, fils non visibles", ["Une fois qu’une grossesse a été écartée, il est possible d’explorer le canal cervical"], ["KE-014-04"], FCO),
+     E("SRC-FMPE-CO-placebo", "Effets secondaires des contraceptifs oraux combinés", ["Les effets secondaires courants des COC (p. ex., métrorragie, nausée, sensibilité mammaire) peuvent en limiter l’utilisation et l’observance."], ["KE-014-04", "KE-014-03d"], FCO),
+     E("SRC-FMPE-CO-postpartum", "Contraceptifs oraux combinés en post-partum", ["Les femmes en post-partum peuvent commencer leur COC 3 semaines après l’accouchement si elles n’allaitent pas et ne présentent pas d’autres facteurs de risque de thromboembolie veineuse (TEV)"], ["KE-014-03a", "KE-014-01"], FCO),
+     E("SRC-FMPE-CO-avantages", "Contraceptifs oraux combinés", ["Les COC procurent plusieurs avantages non contraceptifs, notamment la régulation du cycle menstruel, la réduction des saignements menstruels, de l’acné et des symptômes liés à l’endométriose"], ["KE-014-03d", "KE-014-01"], FCO),
+    ]),
+
+  FMPE("SRC-FMPE-INFERTILITE-2024", "Infertilité", "FMPE, volume 32 (5), mai 2024", 2024, "pabp-infertilite.pdf",
+    "Couples et personnes qui consultent pour des difficultés à concevoir.", [
+     E("SRC-FMPE-IN-delai", "Moment de l'évaluation", ["le bilan doit commencer après 12 mois si la partenaire féminine a moins de 35 ans et après 6 mois si la partenaire féminine a 35 ans ou plus.", "Chez les patientes de plus de 40 ans aux prises avec des problèmes d’infertilité, le bilan doit commencer le plus tôt possible"], ["KE-057-01b", "KE-057-03"], FIN),
+     E("SRC-FMPE-IN-precoce", "Moment de l'évaluation", ["si elle a des antécédents de chimiothérapie ou de radiothérapie, d’anovulation ou de facteurs de risque d’affections", "Il n’y a aucune raison de retarder les examens du bilan d’infertilité chez les personnes présentant un SOPK avéré ou une irrégularité du cycle évoquant un SOPK."], ["KE-057-01b", "KE-057-06"], FIN),
+     E("SRC-FMPE-IN-age", "Déclin de la fertilité", ["elle commence à s’accélérer à l’âge de 32 ans et devient plus rapide à l’âge de 35 ans", "plusieurs techniques de procréation assistée sont moins efficaces entre la fin de la trentaine et la quarantaine"], ["KE-057-03"], FIN),
+     E("SRC-FMPE-IN-deux", "Évaluation des deux partenaires", ["Lorsqu’un couple se soumet à des examens de fertilité, il est préférable que l’évaluation et les examens se déroulent en même temps."], ["KE-057-04"], FIN),
+     E("SRC-FMPE-IN-anamnese", "Anamnèse", ["les dysfonctionnements sexuels et la durée de l’infertilité. Un historique complet de la reproduction, des troubles gynécologiques, des menstruations et des grossesses doit être consigné", "Il faudrait interroger les patients sur leur consommation d’alcool, de nicotine, de cannabis et d’autres substances", "il faut déterminer si une activité physique excessive ou une restriction calorique peut être à l’origine d’une oligoménorrhée ou d’une aménorrhée."], ["KE-057-01a"], FIN),
+     E("SRC-FMPE-IN-education", "Encadré 3, éducation sexuelle", ["On présume souvent que les adultes comprennent les principes fondamentaux de la sexualité et de la conception, mais la qualité de l’éducation sexuelle formelle varie considérablement"], ["KE-057-02", "KE-057-01a"], FIN),
+     E("SRC-FMPE-IN-ovulation", "Confirmation de l'ovulation", ["Les menstruations régulières et cycliques (± 5 jours) associées à des symptômes prémenstruels permettent de confirmer l’ovulation", "Le relevé de la température basale, qui peut devenir fastidieux, ne permet pas d’établir le moment de l’ovulation de manière fiable."], ["KE-057-02"], FIN),
+     E("SRC-FMPE-IN-progesterone", "Confirmation de l'ovulation", ["un taux de progestérone > 10 nmol/L mesuré en phase lutéale (7 jours avant la date prévue des menstruations) permet de confirmer l’ovulation"], ["KE-057-02", "KE-057-06"], FIN),
+     E("SRC-FMPE-IN-LH", "Tests d'ovulation à domicile", ["Les tests de prévision de l’ovulation à domicile peuvent être très utiles à cet égard. Ils consistent à surveiller l’excrétion urinaire de LH", "On peut avoir des relations sexuelles le jour où le résultat du test est positif et le lendemain."], ["KE-057-02"], FIN),
+     E("SRC-FMPE-IN-sperme", "Spermogramme", ["l’évaluation d’une personne produisant des spermatozoïdes devrait toujours comporter un spermogramme, qui doit être refait si les résultats font état d’une anomalie", "S’abstenir d’éjaculer pendant au moins deux jours avant le prélèvement mais pas plus de cinq jours."], ["KE-057-04"], FIN),
+     E("SRC-FMPE-IN-sperme-delai", "Spermogramme anormal", ["recommandent un intervalle d’au moins un mois", "Des facteurs transitoires tels qu’une maladie récente peuvent affecter les caractéristiques des spermatozoïdes jusqu’à trois mois après le rétablissement."], ["KE-057-04"], FIN),
+     E("SRC-FMPE-IN-steroides", "Médicaments et stérilité masculine", ["L’utilisation de stéroïdes anabolisants et androgéniques à des fins récréatives peut réduire les taux sériques de gonadotrophine et de testostérone endogène."], ["KE-057-04", "KE-057-01a"], FIN),
+     E("SRC-FMPE-IN-SOPK", "Encadré 7, diagnostic du SOPK", ["Le diagnostic du SOPK repose sur la présence de deux des trois critères de Rotterdam suivants", "Oligo-ovulation ou anovulation (cycles menstruels de < 21 ou > 35 jours; ou < 8 cycles par an) • Signes cliniques ou biochimiques d’hyperandrogénie", "Morphologie ovarienne polykystique à l’échographie"], ["KE-057-06"], FIN),
+     E("SRC-FMPE-IN-prolactine", "Dosage de la prolactine", ["Le dosage de la prolactine doit être effectué dans le cadre d’une évaluation exhaustive du SOPK chez les femmes présentant une oligoménorrhée ou une aménorrhée.", "Le dosage de la prolactine peut également être envisagé en cas de signes d’hyperprolactinémie (p. ex., galactorrhée)."], ["KE-057-06"], FIN),
+     E("SRC-FMPE-IN-TSH", "Examen physique et tests", ["l’évaluation de la fonction thyroïdienne (notamment la TSH)"], ["KE-057-06"], FIN),
+     E("SRC-FMPE-IN-poids", "SOPK et poids", ["une perte pondérale de seulement 5 % a été associée à la reprise de l’ovulation."], ["KE-057-02", "KE-057-06"], FIN),
+     E("SRC-FMPE-IN-folique", "Acide folique", ["La prise d’acide folique avant la conception, à raison d’au moins 0,4 mg par jour, est recommandée lorsque le risque d’anomalies du tube neural est faible."], ["KE-057-02"], FIN),
+     E("SRC-FMPE-IN-soutien", "Répercussions psychologiques", ["Les sentiments de chagrin, de tristesse et de colère sont fréquents.", "le stress du coït programmé peut représenter un fardeau supplémentaire sur le plan de la santé mentale."], ["KE-057-01a", "KE-057-04"], FIN),
+     E("SRC-FMPE-IN-tabac", "Tabagisme", ["Le tabagisme a des répercussions négatives directes sur les spermatozoïdes"], ["KE-057-04", "KE-057-01a"], FIN),
+    ]),
+
+  FMPE("SRC-FMPE-MENOPAUSE-2022", "La ménopause", "FMPE, volume 30 (6), mai 2022", 2022, "pabp-menopause.pdf",
+    "Femmes en périménopause ou en postménopause.", [
+     E("SRC-FMPE-ME-diagnostic", "Diagnostic", ["peuvent être diagnostiqués chez les femmes de plus de 45 ans en bonne santé, en l’absence d’analyses de laboratoire", "La ménopause peut être diagnostiquée chez les femmes qui n’ont pas eu de menstruations depuis au moins 12 mois, et qui ne prennent pas de contraceptif hormonal"], ["KE-069-02", "KE-069-04"], FME),
+     E("SRC-FMPE-ME-FSH", "Diagnostic", ["les taux de FSH ne sont pas une source de renseignements fiable chez les femmes de plus de 45 ans, car ces taux fluctuent considérablement sur de courtes périodes"], ["KE-069-04", "KE-069-02"], FME),
+     E("SRC-FMPE-ME-hysterectomie", "Diagnostic", ["Elle peut également être diagnostiquée sur la base des seuls symptômes vasomoteurs chez les femmes qui ont subi une hystérectomie"], ["KE-069-02"], FME),
+     E("SRC-FMPE-ME-sueurs", "Symptômes vasomoteurs", ["Il est important de distinguer les sueurs nocturnes ménopausiques des sueurs nocturnes causées par d’autres affections telles que les maladies thyroïdiennes, les cancers hématologiques et autres cancers, les infections ou le diabète"], ["KE-069-03"], FME),
+     E("SRC-FMPE-ME-declencheurs", "Symptômes vasomoteurs", ["notons le tabagisme, les aliments épicés, les boissons chaudes, l’alcool, la chaleur et le stress"], ["KE-069-05", "KE-069-01"], FME),
+     E("SRC-FMPE-ME-CI", "Tableau 1, contre-indications absolues des œstrogènes", ["Saignement vaginal inexpliqué. • Maladie ou insuffisance chronique du foie. • Antécédents ou présence d’un cancer du sein. • Antécédents ou présence d’un cancer œstrogénodépendant (de l’endomètre ou des ovaires). • Antécédents de coronaropathie. • Antécédents ou présence d’une thrombo-embolie."], ["KE-069-08"], FME),
+     E("SRC-FMPE-ME-nonhormonal", "Autres options pharmacologiques", ["Les ISRS/IRSN, la gabapentine, la clonidine ou l’oxybutynine pourraient convenir aux patientes cherchant à soulager les symptômes vasomoteurs sans recourir à l’hormonothérapie ménopausique, ou à celles pour qui cette hormonothérapie est contre-indiquée"], ["KE-069-05"], FME),
+     E("SRC-FMPE-ME-effets", "Tableau 3, autres options pharmacologiques", ["Effets secondaires : étourdissements et somnolence", "Effets secondaires : sécheresse buccale, hypotension, étourdissements."], ["KE-069-05"], FME),
+     E("SRC-FMPE-ME-naturels", "Médecine parallèle et complémentaire", ["phyto-œstrogènes à base de soja ou de trèfle rouge, cimicaire à grappes, dong quai, huile d’onagre, ginseng, ginkgo biloba et acupuncture", "Les revues systématiques n’ont pas fait état de l’efficacité d’un produit unique ou d’une association de produits contre les bouffées de chaleur modérées à sévères."], ["KE-069-06a", "KE-069-06b", "KE-069-05"], FME),
+     E("SRC-FMPE-ME-magistrales", "Hormones bio-identiques", ["Les préparations magistrales d’hormones bioidentiques (non réglementées) ne sont pas recommandées en raison du manque de contrôle de la qualité et des données probantes insuffisantes à l’appui de leur innocuité et de leur efficacité"], ["KE-069-06a", "KE-069-06b", "KE-069-08"], FME),
+     E("SRC-FMPE-ME-calcium", "Prévention des fractures", ["Toute personne de plus de 50 ans devrait également consommer 1 200 mg de calcium par jour, de préférence d’origine alimentaire, et de 800 à 2 000 UI/jour de vitamine D pour prévenir les fractures", "L’activité physique doit comprendre des exercices avec mise en charge"], ["KE-069-07"], FME),
+     E("SRC-FMPE-ME-precoce", "Âge d'apparition", ["Une ménopause précoce augmente le risque de maladie cardiovasculaire et d’ostéoporose."], ["KE-069-07"], FME),
+     E("SRC-FMPE-ME-local", "Syndrome génito-urinaire", ["les femmes qui ne présentent que des symptômes locaux devraient recevoir un traitement local.", "Les symptômes moins graves peuvent être soulagés à l’aide de lubrifiants vulvaires et vaginaux non hormonaux ou d’hydratants vaginaux."], ["KE-069-05", "KE-069-01"], FME),
+     E("SRC-FMPE-ME-risque", "Conseil pour la pratique, décision de prescrire", ["Avant de prescrire une hormonothérapie ménopausique, il convient d’évaluer le risque initial de cancer du sein, d’AVC"], ["KE-069-08"], FME),
+    ]),
+
+  FMPE("SRC-FMPE-GYNECO-2017", "Santé gynécologique : cas complexes", "FMPE, volume 25 (7), août 2017", 2017, "pabp-sante-gynecologique.pdf",
+    "Vulvovaginite avec complications, fibromes et saignements utérins anormaux.", [
+     E("SRC-FMPE-GY-noninfectieux", "Causes non infectieuses", ["sécrétions physiologiques excessives, atrophie vaginale, corps étranger, vaginite inflammatoire desquamative"], ["KE-102-01", "KE-102-02"], FGY),
+     E("SRC-FMPE-GY-prurit", "Causes non infectieuses", ["Prurit sans écoulement vaginal : dermatite irritante ou allergique, troubles cutanés qui pourraient exiger une biopsie pour le diagnostic – p. ex. lichen scléreux, lichen plan, psoriasis"], ["KE-102-01"], FGY),
+     E("SRC-FMPE-GY-anamnese", "Anamnèse", ["Utilisation d’irritants tels que des savons, des parfums, des protège-dessous parfumés, des spermicides, des douches vaginales et des produits contenant des allergènes", "Traitements antérieurs : type, mode d’administration, durée et réponse"], ["KE-102-01"], FGY),
+     E("SRC-FMPE-GY-autodiagnostic", "Autodiagnostic", ["le diagnostic réel était juste dans 33,7 % des cas seulement"], ["KE-102-01"], FGY),
+     E("SRC-FMPE-GY-diabete", "Tableau 1, candidose vulvovaginale", ["Affections médicales ou autres états : grossesse, diabète, antécédent de CVV, immunosuppression", "Des tests additionnels de dépistage du VIH et du diabète pourraient être justifiés chez les patientes présentant des facteurs de risque de ces affections."], ["KE-102-05", "KE-102-01"], FGY, note="Texte écrit pour les femmes ; aucune source canadienne lisible ne traite de la candidose chez l'enfant."),
+     E("SRC-FMPE-GY-culture", "Tableau 1, tests", ["En cas de CVV avec complications, prélever une culture vaginale afin d’identifier des espèces spécifiques et d’orienter le traitement approprié"], ["KE-102-01"], FGY),
+     E("SRC-FMPE-GY-biopsie", "Saignement utérin anormal", ["âgées de > 40 ans, ou qui présentent des facteurs de risque de cancer de l’endomètre (obésité, nulliparité, diabète, antécédents de syndrome des ovaires polykystiques ou de cancer colorectal sans polypose héréditaire) devraient subir une biopsie de l’endomètre"], ["KE-086-03a"], FGY),
+     E("SRC-FMPE-GY-aigu", "Saignement utérin aigu grave", ["un soluté physiologique pour maintenir la stabilité hémodynamique;", "l’œstrogène par voie i.v. (25 mg i.v., toutes les 4 à 6 heures pendant 24 heures);", "l’acide tranexamique (1 g par voie i.v. en 10 minutes"], ["KE-086-03b"], FGY),
+     E("SRC-FMPE-GY-association", "Saignement utérin aigu grave", ["L’association de l’acide tranexamique et des CHC doit être évitée car il n’existe aucune preuve de son avantage, et à cause du risque accru d’accidents thromboemboliques."], ["KE-086-03b", "KE-086-03c"], FGY),
+     E("SRC-FMPE-GY-traitements", "Fibromes et saignement utérin anormal", ["le dispositif intra-utérin à base de lévonorgestrel et les analogues de l’hormone de libération des gonadotrophines (GnRH) tels que le leuprolide, le danazol et l’acide tranexamique servent à la prise en charge des saignements utérins anormaux dus à des fibromes."], ["KE-086-03c"], FGY),
+     E("SRC-FMPE-GY-AINS", "Prise en charge non aiguë", ["Les AINS sont couramment prescrits pour les saignements utérins anormaux, notamment en l’absence d’une pathologie organique."], ["KE-086-03c"], FGY),
+     E("SRC-FMPE-GY-tranexamique", "Annexe 2", ["Il s’agit du meilleur choix si l’hormonothérapie est contre-indiquée ou si une grossesse est souhaitée dans l’immédiat."], ["KE-086-03c"], FGY),
+     E("SRC-FMPE-GY-echo", "Imagerie", ["L’échographie (transabdominale, transvaginale) est l’examen d’imagerie le plus utilisé"], ["KE-086-03a"], FGY),
+     E("SRC-FMPE-GY-asymptomatique", "Fibromes", ["En général, les fibromes asymptomatiques ne nécessitent pas de traitement."], ["KE-086-03c"], FGY),
+    ], note=" Son contenu sur l'ulipristal pour les fibromes est périmé et n'est pas utilisé."),
+
+  FMPE("SRC-FMPE-VULVE-2017", "Troubles vulvaires", "FMPE, volume 25 (13), novembre 2017", 2017, "pabp-troubles-vulvaires.pdf",
+    "Symptômes vulvaires chroniques ou récurrents.", [
+     E("SRC-FMPE-VU-differentiel", "Diagnostic différentiel", ["Étant donné que les symptômes vulvaires peuvent ressembler à ceux d’infections vaginales, ils peuvent générer des dépenses se chiffrant à des millions de dollars pour l’achat de produits vaginaux et de traitements anti-levures inutiles", "Il est important de distinguer ces dermatoses des maladies infectieuses ou néoplasiques qui peuvent avoir des tableaux cliniques similaires"], ["KE-102-01"], FVU),
+     E("SRC-FMPE-VU-lichen", "Lichen scléreux", ["Inspection visuelle à la recherche d’une hypopigmentation, d’un amincissement en « papier sulfurisé » de la peau; forme classique en « 8 »"], ["KE-102-01"], FVU),
+     E("SRC-FMPE-VU-lichen-enfant", "Lichen scléreux", ["peut se produire dans n’importe quel groupe d’âge, plus souvent chez des filles d’âge prépubère et les femmes de > 50 ans"], ["KE-102-01", "KE-102-04"], FVU),
+     E("SRC-FMPE-VU-lichen-suivi", "Lichen scléreux, suivi", ["il existe un faible risque d’évolution vers une néoplasie."], ["KE-102-01"], FVU),
+     E("SRC-FMPE-VU-biopsie", "Diagnostic", ["Lorsque le diagnostic ne peut être établi sur le plan clinique, une biopsie vulvaire serait considérée comme la méthode de référence"], ["KE-102-01"], FVU),
+     E("SRC-FMPE-VU-autotraitement", "Autotraitement", ["Les femmes présentant une récurrence des symptômes quelques mois après un autotraitement doivent être encouragées à consulter en personne pour une évaluation clinique."], ["KE-102-01"], FVU),
+    ]),
+
+  INS("SRC-INESSS-MENOPAUSE-2024", "Prise en charge des manifestations cliniques liées à la ménopause par l'hormonothérapie", "INESSS, outil d'aide à la prise en charge, septembre 2024, révisé le 24 février 2026", 2026,
+    "/fileadmin/doc/INESSS/Rapports/Usage_optimal/Hormonotherapie/INESSS_Hormono_Outil_prise_charge_FRANCAIS_VF.pdf", "Outil révisé le 24 février 2026.", "Femmes en périménopause ou en postménopause chez qui une hormonothérapie est envisagée.", [
+     E("SRC-INESSS-ME-tests", "Évaluation clinique", ["Analyses biochimiques généralement non requises pour confirmer le statut méno- pausique si 45 ans ou plus.", "aménorrhée qui persiste depuis plus de 3 mois, sans prise de contraceptif hormonal"], ["KE-069-02", "KE-069-04"], IHT),
+     E("SRC-INESSS-ME-manifestations", "Manifestations cliniques", ["persistent en moyenne de 4 à 7 ans, mais elles peuvent durer jusqu’à 15 ans"], ["KE-069-01"], IHT),
+     E("SRC-INESSS-ME-decision", "Principes de traitement", ["de la sévérité des manifestations cliniques et de leur impact sur la qualité de vie; • des antécédents et des facteurs de risque; • des valeurs et des préférences des femmes"], ["KE-069-08", "KE-069-05"], IHT),
+     E("SRC-INESSS-ME-age", "Amorce, âge", ["L’amorce de l’hormonothérapie avant 60 ans n’augmenterait pas le risque d’AVC", "L’amorce de l’hormonothérapie à 60 ans ou plus augmenterait le risque de cancer du sein, de l’ovaire, d’AVC et de maladie d’Alzheimer."], ["KE-069-08"], IHT),
+     E("SRC-INESSS-ME-nonhomologuees", "Choix du traitement", ["L’usage des préparations d’hormonothérapie non homologuées par Santé Canada n’est pas recommandé"], ["KE-069-06b", "KE-069-06a", "KE-069-08"], IHT),
+     E("SRC-INESSS-ME-differer", "Algorithme d'amorce", ["Différer l'amorce de l'hormonothérapie jusqu'à investigation ou stabilisation"], ["KE-069-08", "KE-069-03"], IHT),
+     E("SRC-INESSS-ME-antecedents", "Algorithme d'amorce, antécédents à vérifier", ["Cancer du sein, ovaire ou endomètre • AVC, IM ou MCV • Mutation génétique à haut risque thromboembolique • TEV • Hypertriglycéridémie familiale"], ["KE-069-08"], IHT),
+     E("SRC-INESSS-ME-transdermique", "Algorithme d'amorce, comorbidités", ["Diabète de type 2 • Dyslipidémie • HTA • Migraines avec ou sans aura • Tabagisme", "Envisager le 17β-estradiol transdermique"], ["KE-069-08"], IHT),
+     E("SRC-INESSS-ME-progesterone", "Algorithme d'amorce, hystérectomie", ["Combiner à la progestérone micronisée"], ["KE-069-08"], IHT),
+     E("SRC-INESSS-ME-local", "Algorithme d'amorce, manifestations génito-urinaires isolées", ["Envisager l'hormonothérapie à action locale N'a pas à être combinée à une progestagène"], ["KE-069-08", "KE-069-01"], IHT),
+     E("SRC-INESSS-ME-SGUM", "Annexe II, syndrome génito-urinaire", ["dyspareunie, dysurie, sensation d’inconfort ou sécheresse vaginale, incontinence urinaire, infections urinaires récurrentes, urgence mictionnelle", "Questionner les femmes sur la présence de manifestations cliniques du SGUM."], ["KE-069-01"], IHT),
+     E("SRC-INESSS-ME-delai", "Suivi", ["Délai d’efficacité pour symptômes vasomoteurs : de 1 à 4 semaines, mais peut prendre jusqu’à 6 à 8 semaines"], ["KE-069-08"], IHT),
+     E("SRC-INESSS-ME-saignement", "Suivi, saignements", ["Aucune intervention ou investigation nécessaire si saignements utérins imprévus de légers à modérés au cours des 6 premiers mois de l’hormonothérapie.", "pendant la postménopause, de saignements utérins qui persistent 6 mois après le début de l’hormonothérapie ou qui apparaissent plusieurs mois ou années après l’amorce."], ["KE-086-04", "KE-069-08"], IHT),
+     E("SRC-INESSS-ME-saignement-avant", "Annexe III, saignements", ["Les saignements anormaux présents avant l’amorce de l’hormonothérapie requièrent un examen gynécologique ainsi qu’une investigation de l’endomètre."], ["KE-086-04", "KE-069-08"], IHT),
+     E("SRC-INESSS-ME-avant45", "Annexe I, ménopause avant 45 ans", ["Facteur de risque significatif de fracture de fragilisation et de maladie cardiovasculaire."], ["KE-069-07"], IHT),
+     E("SRC-INESSS-ME-contraception", "Annexe I, périménopause", ["discuter des besoins en contraception"], ["KE-014-01"], IHT),
+     E("SRC-INESSS-ME-preventive", "Annexe I, ménopause avant 40 ans", ["l’insuffisance ovarienne prématurée requiert une prise en charge différente."], ["KE-069-02", "KE-069-04"], IHT),
+     E("SRC-INESSS-ME-salivaire", "Annexe II, dosage des hormones", ["Le dosage salivaire ou urinaire des hormones n’est pas recommandé."], ["KE-069-04"], IHT),
+    ]),
+
+  INS("SRC-INESSS-PERTES-2025", "Pertes vaginales inhabituelles", "INESSS, protocole médical national 628001, janvier 2025", 2025,
+    "/fileadmin/doc/INESSS/Ordonnances_collectives/Vaginite/INESSS_Protocole_medical_national_pertes-vaginales-inhabituelles_Final.pdf", "Protocole de janvier 2025.", "Personnes de 14 ans et plus ayant des pertes vaginales inhabituelles.", [
+     E("SRC-INESSS-PV-anamnese", "Histoire", ["utilisation d’une méthode contraceptive;", "nombre d’épisodes antérieurs, présence ou absence de confirmation par un professionnel habilité ou par analyses de laboratoire"], ["KE-102-01"], IPV),
+     E("SRC-INESSS-PV-examen", "Examen physique", ["il devrait toujours être effectué si la présence d’une ITSS ne peut pas être exclue à la suite d’une évaluation des facteurs de risque d’ITSS."], ["KE-102-01"], IPV),
+     E("SRC-INESSS-PV-grossesse", "Prélèvements et analyses", ["Possibilité de grossesse ou microrragies prémenstruelles ou postmenstruelles ou saignements postcoïtaux • un test de grossesse"], ["KE-086-01", "KE-102-01"], IPV),
+     E("SRC-INESSS-PV-cervicite", "Prélèvements, exsudat purulent", ["un prélèvement vaginal ou endocervical pour la recherche de C. trachomatis et N. gonorrhoeae par test d’amplification des acides nucléiques (TAAN)2 et un prélèvement endocervical pour une culture de N. gonorrhoeae"], ["KE-102-01"], IPV),
+     E("SRC-INESSS-PV-amsel", "3.1, critères d'Amsel", ["Pertes vaginales homogènes, texture laiteuse; • pH vaginal > 4,5; • Dégagement d’une odeur d’amine à la suite de l’ajout d’hydroxyde de potassium (KOH)."], ["KE-102-01", "KE-102-03"], IPV),
+     E("SRC-INESSS-PV-recidive", "3.2, candidose", ["Si les symptômes empirent ou s’ils persistent ou réapparaissent après le traitement, un examen physique et des analyses de laboratoire doivent être effectués avant de proposer un nouveau traitement."], ["KE-102-01"], IPV),
+     E("SRC-INESSS-PV-asymptomatique", "3.7, personne asymptomatique au moment des résultats", ["Résultat obtenu compatible avec une vaginose bactérienne* ou une candidose vulvovaginale : informer la personne du résultat, mais ne pas proposer de nouveau traitement."], ["KE-102-03"], IPV),
+     E("SRC-INESSS-PV-enceinte", "3.7, note", ["Chez une personne enceinte : toujours traiter la vaginose bactérienne, que la personne soit symptomatique ou non au moment de l’obtention des résultats."], ["KE-102-03"], IPV),
+     E("SRC-INESSS-PV-metro-T1", "3.1, grossesse", ["sauf lors du premier trimestre au cours duquel le métronidazole devrait être évité."], ["KE-102-03"], IPV),
+     E("SRC-INESSS-PV-controle", "5, suivi", ["Un test de contrôle n’est pas recommandé en présence de pertes vaginales inhabituelles compatibles avec la vaginose bactérienne ou la candidose vulvovaginale."], ["KE-102-03"], IPV),
+     E("SRC-INESSS-PV-quatre", "6.1, attention particulière", ["Quatre épisodes ou plus de vaginose bactérienne ou de candidose vulvovaginale au cours des 12 derniers mois (à la suite d’une évaluation à chacun des épisodes)"], ["KE-102-01"], IPV),
+     E("SRC-INESSS-PV-compliquee", "6.1, infection compliquée", ["Symptômes d’une infection compliquée : douleur abdominale basse, dyspareunie profonde ou altération de l’état général avec fièvre"], ["KE-102-01"], IPV),
+     E("SRC-INESSS-PV-condom", "4, information à transmettre", ["De nombreux agents topiques et intravaginaux sont à base d'huile et peuvent réduire l’efficacité des condoms et diaphragmes en latex"], ["KE-102-01", "KE-014-02"], IPV),
+    ]),
+
+  CW7("SRC-CHOISIR-OBGYN", "Obstétrique et gynécologie : recommandations", "Société des obstétriciens et gynécologues du Canada", "August 2021", 2021, "obstetrics-and-gynaecology", "Soins obstétricaux et gynécologiques.", [
+     E("SRC-CW-GY-hormones", "Recommandation 6", ["Don’t routinely order hormone levels including estradiol, progesterone, follicle-stimulating hormone and luteinizing hormone in postmenopausal women or after a hysterectomy, either to diagnose menopause or to manage hormone therapy.", "The frequency and severity of menopausal symptoms do not correlate to the levels of either follicle-stimulating hormone (FSH) or serum estradiol."], ["KE-069-04", "KE-069-02"], CWG),
+     E("SRC-CW-GY-chirurgie", "Recommandation 9", ["for abnormal uterine bleeding until medical management (including the progesterone intra-uterine system) has been offered and either declined or found unsuccessful."], ["KE-086-03c"], CWG),
+    ]),
+
+  SOGCP("SRC-SOGC-MENOPAUSE", "Menopause and U", "menopauseandu.ca", "https://www.menopauseandu.ca/", "Femmes en périménopause ou en postménopause.", [
+     E("SRC-SOGC-ME-saignement", "Post-menopausal bleeding", ["If you experience any bleeding from the vagina after 12 months or more of not having a period, you need to contact your healthcare provider as soon as possible. Certain tests, such as an ultrasound, blood tests, a speculum exam, and an HPV test, may be recommended.", "your healthcare provider will need to investigate to rule out a serious condition such as endometrial or uterine cancer."], ["KE-086-04", "KE-069-03"], L10 + "sogc/mu-pmb.txt"),
+     E("SRC-SOGC-ME-saignement-causes", "Post-menopausal bleeding", ["This bleeding could be caused by something benign, such as fibroids, vaginal atrophy, or cervical polyps"], ["KE-086-04"], L10 + "sogc/mu-pmb.txt"),
+     E("SRC-SOGC-ME-urgence", "Post-menopausal bleeding", ["If you are bleeding so heavily that you are soaking through one or more pads in under an hour, you should go to your local emergency room right away."], ["KE-086-04", "KE-086-03b"], L10 + "sogc/mu-pmb.txt"),
+     E("SRC-SOGC-ME-perimenopause", "Perimenopause", ["Speak to your doctor if you experience bleeding between periods, or after intercourse, or very heavy bleeding."], ["KE-069-03", "KE-086-03a"], L10 + "sogc/mu-perimeno.txt"),
+     E("SRC-SOGC-ME-10ans", "The safety of HT", ["for women within ten years of menopause, the benefits of hormone therapy outweigh the risks.", "Anyone taking hormone therapy should consult with their health care provider each year to review dosage, reasons for taking HT, and risks and benefits."], ["KE-069-08"], L10 + "sogc/mu-ht-safety.txt"),
+     E("SRC-SOGC-ME-nonhormonal", "Non-hormonal therapy", ["Venlafaxine is the first antidepressant drug to undergo clinical trials for the treatment of hot flashes", "It is particularly effective for night sweats if taken before bed."], ["KE-069-05"], L10 + "sogc/mu-nonhorm.txt"),
+     E("SRC-SOGC-ME-magistrales", "Bioidentical hormone therapy", ["These medications do not have FDA or Health Canada approval because individually mixed recipes have not been tested", "There is concern regarding the presence of impurities, lack of sterility, lack of efficacy, and lack of safety data of these preparations."], ["KE-069-06b", "KE-069-06a"], L10 + "sogc/mu-bioid.txt"),
+     E("SRC-SOGC-ME-urinaire", "Bladder health", ["Local estrogen therapy (e.g., cream, vaginal tablet) can be useful to avoid recurrent infections"], ["KE-069-01"], L10 + "sogc/mu-bladder.txt"),
+    ]),
+
+  SOGCP("SRC-SOGC-PERTE-GROSSESSE", "Pregnancy Info: Pregnancy Loss", "pregnancyinfo.ca", "https://www.pregnancyinfo.ca/your-pregnancy/special-consideration/miscarriage/", "Personnes enceintes de moins de 20 semaines qui saignent.", [
+     E("SRC-SOGC-PG-frequence", "Saignement en début de grossesse", ["About one-third of pregnancies have some bleeding before the 20 th week, and about half of these continue without further issues."], ["KE-086-02a"], L10 + "web/pi-misc.txt"),
+     E("SRC-SOGC-PG-Rh", "Saignement et groupe sanguin", ["If you have bleeding during pregnancy and have Rhesus negative blood, you may need an Rh antibody injection to avoid Rh problems in later pregnancy or future pregnancies."], ["KE-086-02b"], L10 + "web/pi-misc.txt"),
+     E("SRC-SOGC-PG-traitement", "Fausse couche", ["There is no treatment that can stop a miscarriage"], ["KE-086-02a"], L10 + "web/pi-misc.txt"),
+     E("SRC-SOGC-PG-alarme", "Fausse couche, signes d'alarme", ["If you have signs of infection like fever or heavy bleeding, you should see your care provider right away."], ["KE-086-02c", "KE-086-02a"], L10 + "web/pi-misc.txt"),
+     E("SRC-SOGC-PG-recidive", "Pertes récurrentes", ["A person who experiences two or more pregnancy losses should consult their health care provider to see what potential investigations or treatments might be recommended for them."], ["KE-086-02a"], L10 + "web/pi-misc.txt"),
+    ]),
+
+  SOGCP("SRC-SOGC-REGLES", "Your Period: Heavy Menstrual Bleeding", "yourperiod.ca", "https://www.yourperiod.ca/abnormal-pain-and-menstrual-bleeding/heavy-menstrual-bleeding/", "Règles abondantes.", [
+     E("SRC-SOGC-RE-definition", "Définition", ["Bleeding that lasts more than 7 days. Bleeding that soaks through one or more tampons or pads every hour for several hours in a row.", "Menstrual flow with blood clots that are as big as a quarter or larger.", "your perception of your bleeding is more important than the actual amount of blood loss."], ["KE-086-03a"], L10 + "web/yp-heavy.txt"),
+     E("SRC-SOGC-RE-anamnese", "Causes et anamnèse", ["Your doctor will also want to know if you have a family history of HMB.", "Hormonal causes Bleeding disorders Structural changes"], ["KE-086-03a"], L10 + "web/yp-heavy.txt"),
+     E("SRC-SOGC-RE-anemie", "Anémie", ["Anemia can result from the excess blood loss."], ["KE-086-03a", "KE-086-03c"], L10 + "web/yp-heavy.txt"),
+    ]),
+
+  {"id": "SRC-CIUSSSOIM-T1-2019", "titre": "Saignement vaginal de premier trimestre de grossesse (algorithme de l'Accueil clinique)", "organisme": "CIUSSS de l'Ouest-de-l'Île-de-Montréal",
+   "reference": "Algorithme révisé le 7 novembre 2019", "annee": 2019, "rang": 4, "type": "Algorithme clinique régional", "source_regionale": True,
+   "liens": {"fr": "https://cdn.ciusss-ouestmtl.gouv.qc.ca/Fichiers_Sante_Quebec_ODIM/Zone_des_professionnels/Accueil_clinique/LaSalle/Algorithme_SAIGNEMENT_VAGINAL_1ER_TRIMESTRE_GROSSESSE_FR.pdf"}, "statut": "actuel",
+   "statut_note": "Algorithme régional retenu faute de directive de la SOGC lisible depuis cette session ; le seuil de β-hCG est celui de l'établissement.",
+   "portee": "Personnes enceintes de moins de 13 semaines qui saignent. Source régionale de rang 4.", "langue": "français", "verification": VERIF_PDF10,
+   "extraits": [
+     E("SRC-T1-exclusion", "Critères d'exclusion", ["1 serviette sanitaire/ heure - Hémodynamiquement instable", "Douleur abdominale non soulagée par analgésie PO"], ["KE-086-02c"], L10 + "web/algo-1ertrim-brut.txt"),
+     E("SRC-T1-prelevements", "Prélèvements sanguins", ["Prélèvements sanguins : FSC, βhCG quantitatif, typé-croisé"], ["KE-086-02a", "KE-086-02b"], L10 + "web/algo-1ertrim-brut.txt"),
+     E("SRC-T1-Rh", "Rh négatif", ["Administrer Winrho 300mcg IM X 1"], ["KE-086-02b"], L10 + "web/algo-1ertrim-brut.txt"),
+     E("SRC-T1-echo", "Sac gestationnel absent", ["Sac gestationnel ABSENT avec βhCG>2000 mIU/ml"], ["KE-086-02a"], L10 + "web/algo-1ertrim-brut.txt"),
+     E("SRC-T1-repeter", "β-hCG sous 2000", ["Répéter βhCG quantitatif", "Délai = 48 à 72h"], ["KE-086-02a"], L10 + "web/algo-1ertrim-brut.txt"),
+   ]},
+
+  HLBC("SRC-HLBC-ECTOPIQUE", "Ectopic Pregnancy", "ectopic-pregnancy", "Grossesse ectopique.", [
+     E("SRC-HLBC-EC-signes", "Symptômes", ["Belly, pelvic, or shoulder pain. It most often starts 6 to 8 weeks after a missed period. The belly pain may be sharp on one side at first and then may spread. Vaginal bleeding. It may be light."], ["KE-086-02a"], L10 + "web/hlbc-ect.txt"),
+     E("SRC-HLBC-EC-risques", "Causes et facteurs de risque", ["Fallopian tube damage may be caused by things like pelvic inflammatory disease or smoking.", "Surgery on the fallopian tubes or in the pelvic area. Fertility treatments such as in vitro fertilization"], ["KE-086-02a"], L10 + "web/hlbc-ect.txt"),
+     E("SRC-HLBC-EC-hcg", "Examens", ["Low or slowly increasing levels suggest a problem, such as an ectopic pregnancy."], ["KE-086-02a"], L10 + "web/hlbc-ect.txt"),
+     E("SRC-HLBC-EC-traitement", "Traitement", ["In most cases, an ectopic pregnancy is treated right away to avoid rupture and severe blood loss. Treatment may be medicine or surgery."], ["KE-086-02a", "KE-086-02c"], L10 + "web/hlbc-ect.txt"),
+     E("SRC-HLBC-EC-echo", "Examens, échographie", ["With ultrasound, a doctor can usually see a pregnancy in the uterus 6 weeks after your last menstrual period."], ["KE-086-02a"], L10 + "web/hlbc-ect.txt"),
+    ]),
+  HLBC("SRC-HLBC-DECOLLEMENT", "Placental Abruption", "placental-abruption", "Décollement placentaire.", [
+     E("SRC-HLBC-DE-definition", "Définition", ["separation of the placenta from the wall of the uterus before the fetus is delivered. This can cause serious problems, including bleeding."], ["KE-086-02a"], L10 + "web/hlbc-abr.txt"),
+    ]),
+  HLBC("SRC-HLBC-SUA", "Abnormal Uterine Bleeding", "abnormal-uterine-bleeding", "Saignement utérin anormal hors grossesse.", [
+     E("SRC-HLBC-SU-evaluation", "Diagnostic", ["You may also have a pelvic examination , a urine test, blood tests, and possibly an ultrasound. Your doctor may also take a tiny sample ( biopsy ) of tissue from your uterus for testing."], ["KE-086-03a"], L10 + "web/hlbc-pmb.txt"),
+    ]),
+
+  SCP5("SRC-SCP-ABUS-2020", "The medical evaluation of pre-pubertal children with suspected sexual abuse", "Comité des soins aigus et section de la maltraitance", "Smith T, Chauvin-Kimoff L, Baird B, Ornstein A", "Document de principes, 14 avril 2020, reconduit le 12 janvier 2026", 2020, "Document de principes d'une société médicale canadienne",
+    "the-medical-evaluation-of-pre-pubertal-children-with-suspected-sexual-abuse", "Reconduit le 12 janvier 2026.", "Enfants prépubères chez qui un abus sexuel est soupçonné.", [
+     E("SRC-SCP-AB-presentation", "Présentation", ["genital discharge, pain, or bleeding are common, and may also raise concerns around sexual abuse.", "All health care providers are obligated to report any CSA concern to the child welfare agency"], ["KE-102-04"], L10 + "w2/cps-abus.txt"),
+     E("SRC-SCP-AB-speculum", "Examen", ["An internal speculum examination of the pre-pubescent vagina should only be performed in exceptional circumstances (e.g., when bleeding is present)."], ["KE-102-04"], L10 + "w2/cps-abus.txt"),
+     E("SRC-SCP-AB-ITS", "ITS", ["An STI from sexual abuse is rare in prepubescent children in Canada", "testing for STIs should be considered on a case-by-case basis"], ["KE-102-04"], L10 + "w2/cps-abus.txt"),
+     E("SRC-SCP-AB-examen", "Examen", ["Force, coercion, and/or restraint must never be used. If the child expresses reluctance or distress concerning examination, it should be deferred."], ["KE-102-04"], L10 + "w2/cps-abus.txt"),
+    ]),
+  {"id": "SRC-SICKKIDS-VULVO-2024", "titre": "Vulvovaginitis", "organisme": "AboutKidsHealth, Hospital for Sick Children (Toronto)",
+   "reference": "Page mise à jour le 11 avril 2024", "annee": 2024, "rang": 4, "type": "Information clinique d'un hôpital pédiatrique canadien", "source_regionale": True,
+   "liens": {"en": "https://www.aboutkidshealth.ca/vulvovaginitis"}, "statut": "actuel",
+   "statut_note": "Page d'un hôpital pédiatrique ontarien, retenue faute de ligne directrice canadienne lisible sur la vulvovaginite de l'enfant.",
+   "portee": "Filles prépubères. Source institutionnelle de rang 4.", "langue": "anglais", "verification": VERIF_PAGE10,
+   "extraits": [
+     E("SRC-SK-causes", "Causes", ["Most often, vulvovaginitis is caused when the vulvar and vaginal skin become irritated.", "Rarely, discharge and irritation can be caused by an object such as toilet paper that is stuck in the vagina."], ["KE-102-04"], L10 + "web/akh-vulvo.txt"),
+     E("SRC-SK-peau", "Peau prépubère", ["In young children, before puberty, the skin in the vaginal area is thin and delicate."], ["KE-102-04"], L10 + "web/akh-vulvo.txt"),
+     E("SRC-SK-alarme", "Quand consulter", ["If there has been any bleeding or if there is green discharge, your child's health-care provider may need to examine further."], ["KE-102-04"], L10 + "web/akh-vulvo.txt"),
+     E("SRC-SK-hygiene", "Mesures", ["Children should wipe themselves from front to back.", "Soaps, bubble baths and perfumes can irritate a child's skin.", "Do not use soaps in the vulvar region."], ["KE-102-04"], L10 + "web/akh-vulvo.txt"),
+   ]},
+  {"id": "SRC-QC-ADOPTION", "titre": "Adoption au Québec : cadre légal", "organisme": "Gouvernement du Québec",
+   "reference": "Page Québec.ca consultée le 22 décembre 2026", "annee": 2026, "rang": 4, "type": "Information gouvernementale provinciale", "source_regionale": True,
+   "liens": {"fr": "https://www.quebec.ca/famille-et-soutien-aux-personnes/grossesse-parentalite/adoption/adoption-au-quebec/adoption-quebec-cadre-legal"},
+   "statut": "actuel", "statut_note": "L'adoption relève des provinces : le processus décrit est celui du Québec.",
+   "portee": "Personnes qui souhaitent adopter un enfant né au Québec.", "langue": "français", "verification": VERIF_PAGE10,
+   "extraits": [
+     E("SRC-QC-AD-evaluation", "Inscription", ["Une évaluation psychosociale est obligatoire pour toute demande d’inscription."], ["KE-057-05"], L10 + "w2/qc-adopt.txt"),
+     E("SRC-QC-AD-delais", "Délais", ["Les délais d’attente sont variables selon les régions du Québec. De plus, ils sont généralement plus importants lorsqu’il s’agit d’une adoption régulière."], ["KE-057-05"], L10 + "w2/qc-adopt.txt"),
+   ]},
+  {"id": "SRC-EDUCALOI-ADOPTION", "titre": "Adopter un enfant au Québec", "organisme": "Éducaloi",
+   "reference": "Page consultée le 22 décembre 2026", "annee": 2026, "rang": 5, "type": "Information juridique vulgarisée (Québec)", "source_regionale": True,
+   "liens": {"fr": "https://educaloi.qc.ca/capsules/adopter-un-enfant-au-quebec/"},
+   "statut": "actuel", "statut_note": "Source juridique québécoise, en complément de Québec.ca.",
+   "portee": "Personnes qui souhaitent adopter au Québec.", "langue": "français", "verification": VERIF_PAGE10,
+   "extraits": [
+     E("SRC-EDUCALOI-delai", "Délais", ["Pour une adoption régulière, vous pourriez attendre plusieurs années.", "Pour une adoption en banque mixte les délais sont moins longs."], ["KE-057-05"], L10 + "w2/educ.txt"),
+   ]},
+]
+
+ajouter_objectifs("SRC-QC-SEIN-PQDCS", ["KE-069-07"])
+ajouter_objectifs("SRC-OC-densitometrie", ["KE-069-07"])
+ajouter_objectifs("SRC-OC-facteurs", ["KE-069-07"])
+ajouter_objectifs("SRC-OC-evaluation", ["KE-069-07"])
+ajouter_objectifs("SRC-AAPA-medicaments", ["KE-069-06a", "KE-069-06b"])
+ajouter_objectifs("SRC-AAPA-histoire", ["KE-069-06a"])
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
@@ -3607,8 +3898,8 @@ A_VERIFIER = [
    "rang": 2, "objectifs_vises": ["KE-029-05a", "KE-029-05b"],
    "raison": "Le site de Thrombosis Canada ne livre pas ses guides au téléchargement automatique ; remplacé pour l'instant par le guide de la Colombie-Britannique qui en reprend les recommandations."},
   {"id": "SOGC", "titre": "Lignes directrices de la SOGC (complications du travail, troubles hypertensifs, rupture des membranes, saignements)",
-   "rang": 2, "objectifs_vises": ["KE-045-07a", "KE-045-07b", "KE-045-09a", "KE-045-09b"],
-   "raison": "Le JOGC bloque le téléchargement automatique. Les chapitres de l'ASPC couvrent le reste de la grossesse ; ils renvoient à la SOGC pour la dystocie des épaules, le décollement placentaire, la rupture utérine, le tracé fœtal anormal et la prééclampsie."},
+   "rang": 2, "objectifs_vises": ["KE-045-07a", "KE-045-07b", "KE-045-09a", "KE-045-09b", "KE-086-02a", "KE-086-02c", "KE-086-03b", "KE-102-05"],
+   "raison": "Le JOGC bloque le téléchargement automatique. Les chapitres de l'ASPC couvrent le reste de la grossesse ; ils renvoient à la SOGC pour la dystocie des épaules, le décollement placentaire, la rupture utérine, le tracé fœtal anormal et la prééclampsie. Lot 10 : la contraception, l'infertilité, la ménopause et les saignements s'appuient sur les sites publics de la SOGC, les synthèses de la FMPE, l'INSPQ, l'INESSS et HealthLink BC, signalés ; aucune source canadienne lisible sur la candidose de la fillette (KE-102-05)."},
   {"id": "SRC-SCC-LIGNES-DIRECTRICES", "titre": "Lignes directrices de la Société canadienne de cardiologie : fibrillation auriculaire (SCC et SCRC 2020), insuffisance cardiaque (2017, 2021 et mise à jour 2023 avec la SCIC), syndromes coronariens chroniques et aigus",
    "rang": 2, "objectifs_vises": ["KE-011-03", "KE-011-06", "KE-042-02a", "KE-042-02b", "KE-059-05a", "KE-059-08"],
    "raison": "Le site ccs.ca présente une chaîne de certificats incomplète et le Canadian Journal of Cardiology refuse le téléchargement automatique (403). Leurs recommandations de cabinet sont citées par C-CHANGE 2022 et adaptées par les lignes directrices de la C.-B. (2023), retenues à défaut (choix du propriétaire, 17 décembre 2026). KE-011-03 (tests de sensibilité limitée) et KE-059-08 (absence de réponse au traitement comme signe de mauvais pronostic) restent sans source lisible."},
