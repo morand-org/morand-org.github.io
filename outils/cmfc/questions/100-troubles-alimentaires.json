@@ -1,0 +1,664 @@
+{
+ "sujet": {
+  "rang": 100,
+  "titre": "Troubles alimentaires"
+ },
+ "note": "Lot 17. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-100-01",
+   "milieu": "bureau",
+   "vignette": "Un garçon de 15 ans vient pour son examen annuel avec son père. Il s'entraîne deux heures par jour et veut « être plus découpé ». Son indice de masse corporelle est de 21 kg/m², alors qu'il était de 26 kg/m² il y a dix mois. Son père le félicite d'avoir maigri. Le jeune évite votre regard quand on parle de nourriture.",
+   "questions": [
+    {
+     "id": "Q-100-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-100-01"
+     ],
+     "enonce": "Quel raisonnement s'applique à sa perte de poids ? Choisissez-en UNE.",
+     "choix": [
+      "Un trouble alimentaire est possible malgré un poids normal",
+      "Son poids normal exclut un trouble alimentaire",
+      "Le sexe masculin rend ce trouble improbable",
+      "Cette perte reflète une poussée de croissance attendue à cet âge",
+      "Son désir de muscles écarte un trouble de l'image"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les troubles alimentaires touchent tous les genres et toutes les tailles. Les garçons et les jeunes de poids moyen sont souvent diagnostiqués en retard, et l'anorexie atypique donne des complications semblables.",
+     "pourquoi_pas": {
+      "1": "Une perte importante avec un poids normal peut être une anorexie atypique, aussi risquée.",
+      "2": "Les garçons sont atteints et souvent manqués, justement à cause de cette idée.",
+      "3": "La croissance augmente le poids à 15 ans ; une chute de l'indice est anormale.",
+      "4": "La quête de muscle peut être une forme d'insatisfaction corporelle chez le garçon."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-manques",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIE-garcons",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-TCA-atypique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-100-03"
+     ],
+     "enonce": "Seul avec lui, que cherchez-vous à préciser à propos de sa perte de poids ? Choisissez-en TROIS.",
+     "choix": [
+      "Sa façon de manger au quotidien",
+      "La prise de laxatifs ou de caféine",
+      "Des gestes d'automutilation",
+      "Ses allergies saisonnières",
+      "Une fracture à cinq ans",
+      "Son dernier examen de la vue",
+      "Le sport pratiqué par son père",
+      "Ses vaccins du secondaire",
+      "Un antécédent d'asthme"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "L'histoire porte sur les habitudes alimentaires, l'exercice, les produits utilisés pour maigrir ou pour la performance, la santé mentale, le trauma et l'automutilation.",
+     "pourquoi_pas": {
+      "3": "Cette question n'éclaire ni le comportement alimentaire ni les risques associés.",
+      "4": "Cette question n'éclaire ni le comportement alimentaire ni les risques associés.",
+      "5": "Cette question n'éclaire ni le comportement alimentaire ni les risques associés.",
+      "6": "Cette question n'éclaire ni le comportement alimentaire ni les risques associés.",
+      "7": "Cette question n'éclaire ni le comportement alimentaire ni les risques associés.",
+      "8": "Cette question n'éclaire ni le comportement alimentaire ni les risques associés."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-produits",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TCA-comorbides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-003",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-100-01"
+     ],
+     "enonce": "Que dites-vous au père, qui complimente encore son fils sur son poids ? Choisissez-en UNE.",
+     "choix": [
+      "D'éviter les commentaires sur le poids et de parler de santé",
+      "De continuer, car les encouragements soutiennent l'estime",
+      "De peser son fils chaque matin devant toute la famille",
+      "De suivre lui aussi un régime pour motiver son fils",
+      "De retirer les aliments « mauvais » du garde-manger"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La SCP demande d'éviter de féliciter une perte de poids et de détourner les parents des discussions de régime. On parle de repas équilibrés et réguliers.",
+     "pourquoi_pas": {
+      "1": "Ces compliments peuvent renforcer des conduites dangereuses.",
+      "2": "Une pesée publique augmente l'honte et l'obsession du poids.",
+      "3": "Le régime d'un parent est un facteur de risque pour l'adolescent.",
+      "4": "Classer les aliments en bons et mauvais nourrit la restriction."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DIE-feliciter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIE-poids",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-100-02",
+   "milieu": "bureau",
+   "vignette": "Une étudiante de 20 ans vous consulte pour une fatigue et des palpitations. Elle n'a pas eu ses règles depuis cinq mois. Son indice de masse corporelle est de 22 kg/m². Vous notez une érosion de l'émail dentaire, des callosités sur les jointures de la main droite et un gonflement des joues. Le test de grossesse est négatif.",
+   "questions": [
+    {
+     "id": "Q-100-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-100-06"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Une boulimie avec vomissements",
+      "Une hyperthyroïdie",
+      "Une anorexie restrictive",
+      "Une hyperphagie boulimique",
+      "Un reflux gastro-œsophagien"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'érosion dentaire, les callosités des jointures et le gonflement des joues trahissent des vomissements provoqués. La plupart des personnes atteintes de boulimie ont un poids normal.",
+     "pourquoi_pas": {
+      "1": "L'hyperthyroïdie donne des palpitations, mais n'explique ni les dents ni les callosités.",
+      "2": "L'anorexie restrictive s'accompagne d'un poids bas ou d'une perte importante, sans signes de vomissements.",
+      "3": "L'hyperphagie boulimique ne comporte pas de vomissements provoqués.",
+      "4": "Le reflux peut user l'émail, mais n'explique pas les callosités des jointures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HBN-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HBN-poids",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-HBN-dents",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-100-04a"
+     ],
+     "enonce": "Quels examens demandez-vous aujourd'hui, vu ses palpitations ? Choisissez-en DEUX.",
+     "choix": [
+      "Un dosage du potassium",
+      "Un électrocardiogramme",
+      "Une radiographie des sinus",
+      "Une épreuve d'effort",
+      "Un dosage de l'amylase",
+      "Une échographie cervicale"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les vomissements répétés abaissent le potassium et exposent aux arythmies. Les électrolytes et l'électrocardiogramme font partie du bilan initial.",
+     "pourquoi_pas": {
+      "2": "Le gonflement des joues vient des glandes salivaires, pas des sinus.",
+      "3": "Un effort est à éviter tant que les électrolytes sont inconnus.",
+      "4": "L'amylase peut monter, mais n'évalue pas le risque d'arythmie.",
+      "5": "L'examen ne montre pas de masse cervicale ; les glandes salivaires se palpent."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-bilan",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HBN-potassium",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-100-05d"
+     ],
+     "enonce": "Ses examens sont normaux et elle veut de l'aide. L'attente en clinique spécialisée est de six mois. Que commencez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Des éléments simples de thérapie cognitivo-comportementale",
+      "Un jeûne intermittent encadré de près par une nutritionniste",
+      "Un médicament coupe-faim pour réduire les crises",
+      "Un antipsychotique à faible dose le soir",
+      "Un journal du poids mesuré matin et soir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des techniques simples (repas réguliers, repérage des déclencheurs, stratégies de rechange) peuvent débuter en première ligne pendant l'attente.",
+     "pourquoi_pas": {
+      "1": "Le jeûne déclenche les crises ; on vise trois repas et deux collations.",
+      "2": "Un coupe-faim entretient la restriction et peut provoquer des arythmies.",
+      "3": "Un antipsychotique n'est pas un traitement de première intention de la boulimie.",
+      "4": "Les pesées fréquentes augmentent la préoccupation du poids."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HBN-tcc",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HBN-traitement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-007",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-100-03",
+      "KE-100-02"
+     ],
+     "enonce": "Quelle question devez-vous lui poser avant son départ ? Choisissez-en UNE.",
+     "choix": [
+      "Vous arrive-t-il de vous blesser ou de penser à mourir ?",
+      "Avez-vous déjà pensé à changer de programme d'études ?",
+      "Avez-vous déjà eu une allergie à un aliment courant ?",
+      "Depuis combien de temps utilisez-vous un dentifrice blanchissant ?",
+      "Votre mère a-t-elle eu ses règles à un âge tardif ?"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les troubles de l'humeur, l'anxiété, l'usage de substances, l'automutilation et le suicide accompagnent souvent un trouble alimentaire ; on les cherche directement.",
+     "pourquoi_pas": {
+      "1": "Les études peuvent être une source de stress, mais la sécurité passe d'abord.",
+      "2": "Une allergie n'explique pas ses signes et n'évalue pas le danger.",
+      "3": "Un dentifrice n'explique ni les callosités ni le gonflement des joues.",
+      "4": "L'histoire de la mère n'éclaire pas une aménorrhée apparue il y a cinq mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-comorbides",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-100-03",
+   "milieu": "urgence",
+   "vignette": "Une adolescente de 16 ans s'évanouit pendant un entraînement de gymnastique. Elle a perdu 14 kg en cinq mois et refuse de manger depuis trois jours. Elle dit que « tout va bien ». Sa température est de 35,2 °C, son pouls au repos de 42/min et sa pression de 84/50 mmHg. Ses analyses sanguines sont normales.",
+   "questions": [
+    {
+     "id": "Q-100-008",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-100-04b"
+     ],
+     "enonce": "Quels éléments appuient une hospitalisation ? Choisissez-en TROIS.",
+     "choix": [
+      "Son pouls à 42/min",
+      "Sa température à 35,2 °C",
+      "Son refus aigu de manger",
+      "Ses analyses normales",
+      "Son âge de 16 ans",
+      "Sa pratique de la gymnastique",
+      "Le déni de son problème",
+      "Son sexe féminin",
+      "La durée de cinq mois"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "La bradycardie de moins de 50/min le jour, la température de moins de 35,6 °C, l'hypotension, la syncope et le refus aigu de s'alimenter appuient l'hospitalisation.",
+     "pourquoi_pas": {
+      "3": "Des analyses normales n'écartent pas une maladie grave et n'appuient pas l'admission.",
+      "4": "L'âge seul n'est pas un critère d'admission.",
+      "5": "La gymnastique est un milieu à risque, pas un critère d'instabilité.",
+      "6": "Le déni est fréquent, mais n'indique pas une instabilité.",
+      "7": "Le sexe n'est pas un critère d'admission.",
+      "8": "C'est la rapidité et l'ampleur de la perte qui comptent, pas la durée seule."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-hospit",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TCA-malnutrition",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-TCA-hospit-psy",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-100-04a"
+     ],
+     "enonce": "Le résident propose un congé, puisque les analyses sont normales. Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Des analyses normales n'écartent pas une atteinte grave",
+      "Les analyses suffisent si on les répète le lendemain",
+      "Des analyses normales excluent une complication cardiaque",
+      "Des analyses normales prouvent qu'elle s'alimente en cachette",
+      "Des analyses normales rendent inutile un suivi rapproché"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Dans les troubles restrictifs, les examens de laboratoire sont souvent normaux même quand l'atteinte médicale est sévère. Les signes vitaux guident la décision.",
+     "pourquoi_pas": {
+      "1": "Répéter les analyses ne change rien à l'instabilité déjà présente.",
+      "2": "Elle a déjà une bradycardie et une syncope.",
+      "3": "Cette conclusion est fausse et briserait la confiance.",
+      "4": "Le suivi médical rapproché reste nécessaire, quels que soient les résultats."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-normaux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TCA-malnutrition",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-100-05a"
+     ],
+     "enonce": "Elle nie avoir un problème. Comment abordez-vous la suite avec elle ? Choisissez-en UNE.",
+     "choix": [
+      "Lui expliquer les effets sur son cœur et ses os, sans exiger qu'elle admette",
+      "Attendre qu'elle reconnaisse son trouble avant d'en parler",
+      "Lui montrer des photos de patientes décédées pour la convaincre",
+      "Lui promettre un congé si elle mange un repas complet",
+      "Lui dire que son attitude fait souffrir inutilement ses parents"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le déni fait partie de la maladie. On nomme les conséquences médicales avec respect et on agit pour la sécurité, sans attendre l'accord sur le diagnostic.",
+     "pourquoi_pas": {
+      "1": "Attendre retarde des soins urgents ; le déni est habituel.",
+      "2": "La peur nuit à l'alliance et n'améliore pas l'alimentation.",
+      "3": "Un repas ne corrige pas l'instabilité ; cette promesse serait trompeuse.",
+      "4": "Culpabiliser l'adolescente aggrave la honte et le secret."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-deni",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAN-complications",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-100-04",
+   "milieu": "hopital",
+   "vignette": "Une fille de 13 ans atteinte d'anorexie restrictive est hospitalisée depuis deux semaines. Son pouls et sa pression sont maintenant normaux et son poids augmente. Le congé est prévu dans trois jours. Ses parents, séparés mais engagés, ont peur de mal faire. Le lieu de résidence est à deux heures du centre spécialisé.",
+   "questions": [
+    {
+     "id": "Q-100-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-100-05c"
+     ],
+     "enonce": "Quel traitement psychologique est de première intention pour elle ? Choisissez-en UNE.",
+     "choix": [
+      "Une thérapie basée sur la famille",
+      "Une thérapie de groupe entre pairs",
+      "Une psychanalyse individuelle",
+      "Une hypnose de relaxation",
+      "Une thérapie d'exposition au miroir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La thérapie basée sur la famille est l'approche de première intention des troubles restrictifs chez l'enfant et l'adolescent.",
+     "pourquoi_pas": {
+      "1": "Cette approche n'est pas le traitement de première intention des troubles restrictifs en pédiatrie.",
+      "2": "Cette approche n'est pas le traitement de première intention des troubles restrictifs en pédiatrie.",
+      "3": "Cette approche n'est pas le traitement de première intention des troubles restrictifs en pédiatrie.",
+      "4": "Cette approche n'est pas le traitement de première intention des troubles restrictifs en pédiatrie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-tbf",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MAN-traitement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-100-05b"
+     ],
+     "enonce": "Quel rôle confiez-vous aux parents au retour à la maison ? Choisissez-en UNE.",
+     "choix": [
+      "Choisir, servir et superviser les repas",
+      "Laisser leur fille préparer ses propres repas",
+      "Éviter de parler de nourriture à la maison",
+      "Compter les calories devant elle à table",
+      "Manger à part pour réduire la tension"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Dans ce modèle, les parents prennent en charge le choix et la supervision des repas jusqu'au retour à un poids santé. L'autonomie revient ensuite par étapes.",
+     "pourquoi_pas": {
+      "1": "Elle ne devrait pas choisir ni préparer ses repas avant d'avoir atteint un poids santé.",
+      "2": "Le silence laisse la maladie décider.",
+      "3": "Compter les calories nourrit l'obsession.",
+      "4": "Les repas en famille permettent la supervision."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-parents",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-013",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-100-05e"
+     ],
+     "enonce": "Que mesurez-vous à chacune de ses visites de suivi ? Choisissez-en DEUX.",
+     "choix": [
+      "Les signes vitaux",
+      "L'évolution du poids",
+      "L'échographie cardiaque",
+      "La densité osseuse",
+      "La radiographie du poignet",
+      "La thyroglobuline"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Des visites régulières avec la famille sont la base des soins : signes vitaux, poids, complications médicales et fonctionnement.",
+     "pourquoi_pas": {
+      "2": "L'échographie se demande selon les signes, pas à chaque visite.",
+      "3": "La densité osseuse se mesure dans des cas précis, pas à chaque visite.",
+      "4": "L'âge osseux s'évalue si la puberté tarde, pas à chaque visite.",
+      "5": "Ce dosage sert au suivi d'un cancer de la thyroïde."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-complications",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TCA-suivi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-014",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-100-05c"
+     ],
+     "enonce": "Quels suppléments prescrivez-vous pour protéger ses os durant la reprise du poids ? Choisissez-en UNE.",
+     "choix": [
+      "Calcium, vitamine D et multivitamine",
+      "Magnésium, vitamine E et capsules d'oméga-3",
+      "Fer, acide folique et vitamine C",
+      "Protéines en poudre et créatine",
+      "Vitamine K, zinc et sélénium"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La SCP recommande une multivitamine, du calcium et de la vitamine D chaque jour à tout jeune atteint d'un trouble restrictif.",
+     "pourquoi_pas": {
+      "1": "Cette combinaison n'est pas celle qui est recommandée pour optimiser la santé osseuse.",
+      "2": "Cette combinaison n'est pas celle qui est recommandée pour optimiser la santé osseuse.",
+      "3": "Cette combinaison n'est pas celle qui est recommandée pour optimiser la santé osseuse.",
+      "4": "Cette combinaison n'est pas celle qui est recommandée pour optimiser la santé osseuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TCA-vitamines",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -5535,6 +5535,329 @@ AO("SRC-", {
 
 AO("SRC-", {"TKF-loges": ["KE-025-03a"]})
 
+# --- Lot 17 : schizophrénie, crise, stress, somatisation, comportement, personnalité, troubles alimentaires ---
+L17 = "lot17/"
+RESUME17 = "Document en ligne le 22 décembre 2026. Seul le résumé est lisible sans abonnement au téléchargement."
+VERIF_RES17 = {"date": D12, "acces": "Résumé officiel (API de PubMed Central)", "methode": "Citations comparées automatiquement au texte téléchargé"}
+def SPD(id, titre, titre_fic, ref, annee, chemin, portee, extraits):
+    return SX(id, titre, "Société canadienne de pédiatrie", ref, annee, 2, "Document de principes national", "https://cps.ca/en/documents/position/" + chemin, portee, extraits)
+def CJP(id, titre, pages, pmc, portee, extraits):
+    return SX(id, titre, "Canadian Schizophrenia Guidelines", "Can J Psychiatry 2017;62(9):" + pages + " (résumé)", 2017, 2, "Ligne directrice nationale (résumé)", "https://www.ncbi.nlm.nih.gov/pmc/articles/" + pmc + "/", portee, extraits, note=RESUME17, verif=VERIF_RES17)
+def AP17(id, titre, ref, annee, url, portee, extraits):
+    return SX(id, titre, "Association canadienne de protection médicale (ACPM)", ref, annee, 3, "Conseils professionnels nationaux", "https://www.cmpa-acpm.ca/en/" + url, portee, extraits)
+_cs, _sm, _tc, _mj = L17+"cps-ssrd.txt", L17+"cps-mh.txt", L17+"cps-eating.txt", L17+"cps-ed.txt"
+SOURCES += [
+  CJP("SRC-CJP-EVALUATION-2017", "Canadian Guidelines for the Assessment and Diagnosis of Patients with Schizophrenia Spectrum and Other Psychotic Disorders", "594-603", "PMC5593247", "Personnes atteintes d'un trouble psychotique.", [
+     E("SRC-SZE-moments", "Résumé", ["The focus may be on acute exacerbations of illness, residual symptoms, levels of function, or changes in the response to treatment."], ["KE-087-02", "KE-087-01b", "KE-087-06"], L17+"sz-assess.txt"),
+     E("SRC-SZE-famille", "Résumé", ["cover a range of assessment situations from diagnosis to the involvement of families in assessments"], ["KE-087-03", "KE-087-02"], L17+"sz-assess.txt"),
+     ]),
+  CJP("SRC-CJP-SECURITE-2017", "Physical Health and Drug Safety in Individuals with Schizophrenia", "673-683", "PMC5593246", "Personnes traitées par un antipsychotique.", [
+     E("SRC-SZM-dose", "Résumé", ["Prescribers are encouraged to use the lowest effective dose and to avoid the routine use of multiple antipsychotics."], ["KE-087-08", "KE-087-05"], L17+"sz-pharm.txt"),
+     E("SRC-SZM-suivi", "Résumé", ["Scheduled monitoring of body mass index, waist circumference, blood pressure, glucose, lipids, prolactin, electrocardiograms, and extrapyramidal symptoms is recommended."], ["KE-087-08", "KE-087-02"], L17+"sz-pharm.txt"),
+     E("SRC-SZM-poids", "Résumé", ["Lifestyle interventions are recommended to mitigate antipsychotic-induced weight gain."], ["KE-087-08"], L17+"sz-pharm.txt"),
+     ]),
+  CJP("SRC-CJP-PSYCHOSOCIAL-2017", "Canadian Treatment Guidelines on Psychosocial Treatment of Schizophrenia in Adults", "617-623", "PMC5593243", "Adultes atteints de schizophrénie.", [
+     E("SRC-SZP-interventions", "Résumé", ["There is evidence strongly supporting the use of family interventions, supported employment programs, and cognitive-behavioural therapy."], ["KE-087-09"], L17+"sz-psy.txt"),
+     E("SRC-SZP-education", "Résumé", ["It is important that all patients and families be provided with education about the nature of schizophrenia and its treatment."], ["KE-087-09", "KE-087-07b"], L17+"sz-psy.txt"),
+     ]),
+  CJP("SRC-CJP-SUBSTANCES-2017", "Canadian Schizophrenia Guidelines: Schizophrenia and Other Psychotic Disorders with Coexisting Substance Use Disorders", "624-634", "PMC5593250", "Personnes atteintes d'un trouble psychotique et d'un trouble lié à l'usage de substances.", [
+     E("SRC-SZS-frequent", "Résumé", ["Persons with schizophrenia and other psychotic disorders frequently have coexisting substance use disorders that require modifications to treatment approaches for best outcomes."], ["KE-087-04", "KE-087-06"], L17+"sz-sud.txt"),
+     E("SRC-SZS-integre", "Résumé", ["The programs should integrate psychosis and substance use treatments, emphasizing ongoing monitoring of both substance use and patterns and symptoms."], ["KE-087-04", "KE-087-05", "KE-087-06"], L17+"sz-sud.txt"),
+     E("SRC-SZS-combine", "Résumé", ["The best outcomes are achieved with combined use of antipsychotic medications and addiction-based psychosocial interventions."], ["KE-087-06", "KE-087-09"], L17+"sz-sud.txt"),
+     ]),
+  SX("SRC-MSSS-PPEP-2025", "Programmes pour premiers épisodes psychotiques : cadre de référence", "Ministère de la Santé et des Services sociaux du Québec", "Publication no 25-914-03W, 2025", 2025, 4, "Cadre de référence provincial", "https://publications.msss.gouv.qc.ca/msss/fichiers/2025/25-914-03W.pdf", "Jeunes vivant un premier épisode psychotique au Québec.", [
+     E("SRC-PEP-duree", "Objectifs cliniques", ["Diminuer la durée de psychose non traitée."], ["KE-087-05", "KE-087-01a"], L17+"ppep.txt"),
+     E("SRC-PEP-delai", "Analyse de la demande", ["Un intervenant du PPEP doit être disponible pour faire l’analyse de la situation, dans un délai de 24 à 72 heures (jours calendaires) suivant la demande."], ["KE-087-05"], L17+"ppep.txt"),
+     E("SRC-PEP-rechute", "Traitement pharmacologique", ["Le taux de rechute suivant l’interruption de la médication est extrêmement élevé, soit de 77 % à un an et de 90 % à deux ans"], ["KE-087-06", "KE-087-05"], L17+"ppep.txt"),
+     E("SRC-PEP-metabolique", "Traitement pharmacologique", ["Un suivi des effets indésirables, notamment un suivi métabolique protocolisé et systématisé, doit être impérativement être mis en place."], ["KE-087-08"], L17+"ppep.txt"),
+     E("SRC-PEP-proches", "Implication des proches", ["Le PPEP vise l’implication des proches, dans le respect des décisions du jeune et des principes de confidentialité."], ["KE-087-03"], L17+"ppep.txt"),
+     E("SRC-PEP-reparler", "Échange avec les proches", ["reparler au jeune de l’échange d’informations avec les proches lorsqu’il refuse initialement ces communications"], ["KE-087-03"], L17+"ppep.txt"),
+     E("SRC-PEP-emploi", "Philosophie", ["la valorisation de la reprise (ou du maintien) de la scolarisation et de l’emploi"], ["KE-087-09"], L17+"ppep.txt"),
+     ], langue="français", verif=VERIF_PDF11),
+  SX("SRC-QC-PSYCHOSE", "Troubles psychotiques", "Gouvernement du Québec", "Page mise à jour le 25 juillet 2024", 2024, 4, "Information provinciale", "https://www.quebec.ca/sante/sante-mentale/s-informer-sur-sante-mentale-et-troubles-mentaux/mieux-comprendre-troubles-mentaux/troubles-psychotiques", "Grand public au Québec.", [
+     E("SRC-QPS-prodrome", "Signes et symptômes", ["ses activités habituelles, son travail, ses études ou ses amis ne l’intéressent plus comme avant", "elle paraît indifférente aux personnes de son entourage, détachée ou coupée du monde"], ["KE-087-01a"], L17+"qc-psychose.txt"),
+     E("SRC-QPS-induit", "Types de troubles", ["la perte de contact avec la réalité est apparue pendant ou peu de temps après la consommation de substances comme l’alcool, les drogues ou les médicaments"], ["KE-087-04", "KE-087-01b"], L17+"qc-psychose.txt"),
+     E("SRC-QPS-drogues", "Facteurs de risque", ["la consommation de drogues comme le cannabis, la cocaïne et les amphétamines augmente également le risque de vivre un épisode psychotique"], ["KE-087-04"], L17+"qc-psychose.txt"),
+     E("SRC-QPS-bref", "Types de troubles", ["les symptômes de l’épisode psychotique bref sont les mêmes que ceux de la schizophrénie"], ["KE-087-01b"], L17+"qc-psychose.txt"),
+     ], langue="français"),
+  HL("SRC-HL-SCHIZOPHRENIE", "Schizophrenia", "schizophrenia", "Adultes atteints de schizophrénie et leurs proches.", [
+     E("SRC-HSZ-debut", "Symptoms", ["Early signs of schizophrenia may include doing worse in school, thinking that people are trying to harm you, or having changes in your personality, such as not wanting to see people."], ["KE-087-01a"], L17+"hl-schizo.txt"),
+     E("SRC-HSZ-arret", "Treatment", ["People who have schizophrenia often stop treatment.", "This may be because they don't understand that they have an illness or because the medicines cause side effects."], ["KE-087-06", "KE-087-02"], L17+"hl-schizo.txt"),
+     E("SRC-HSZ-rechute", "Treatment", ["When treatment stops, symptoms usually come back (relapse) or get worse.", "A relapse might happen right after treatment is stopped or months later."], ["KE-087-06"], L17+"hl-schizo.txt"),
+     E("SRC-HSZ-suicide", "Special concerns", ["Watch these areas for problems: Thoughts of suicide or thoughts about harming yourself or others."], ["KE-087-02", "KE-087-07a"], L17+"hl-schizo.txt"),
+     E("SRC-HSZ-declencheurs", "What Happens", ["Symptoms are sometimes triggered by stress or changes, such as going away to school, starting to use drugs or alcohol, or going through a severe illness or a death in the family."], ["KE-087-06", "KE-087-04"], L17+"hl-schizo.txt"),
+     E("SRC-HSZ-negatifs", "Remission and relapse", ["other symptoms, such as feeling less interested in caring for yourself, may get worse"], ["KE-087-02"], L17+"hl-schizo.txt"),
+     ], date="October 20, 2022", annee=2022),
+  HL("SRC-HL-SMN", "Neuroleptic malignant syndrome", "neuroleptic-malignant-syndrome", "Personnes prenant un antipsychotique.", [
+     E("SRC-NMS-signes", "Page", ["The first signs of neuroleptic malignant syndrome include high fever and changes in a person's heart and breathing patterns.", "People who take antipsychotic medicines and develop these symptoms need to be seen immediately by a doctor."], ["KE-087-08"], L17+"hl-nms.txt"),
+     ], date="October 20, 2022", annee=2022),
+  HL("SRC-HL-DYSKINESIE", "Tardive dyskinesia", "tardive-dyskinesia", "Personnes prenant un antipsychotique.", [
+     E("SRC-TDY-signes", "Page", ["The most common ones include sticking out the tongue, smacking the lips, or grimacing.", "These symptoms often go away after the medicines are reduced or changed."], ["KE-087-08"], L17+"hl-td.txt"),
+     E("SRC-TDY-risque", "Page", ["Tardive dyskinesia is more common in adults who have been on higher doses of these medicines for a longer time."], ["KE-087-08"], L17+"hl-td.txt"),
+     ], date="August 25, 2022", annee=2022),
+  SPD("SRC-SCP-SOMATISATION-2024", "Somatic symptom and related disorders: Guidance on assessment and management for paediatric health care providers", "", "Paediatr Child Health 30(4):331-337, publié le 20 novembre 2024", 2024, "somatic-symptom-and-related-disorders", "Enfants et adolescents ; les principes s'appliquent aussi à l'adulte.", [
+     E("SRC-SSR-criteres", "Tableau 1", ["Excessive thoughts, feelings, or behaviours related to somatic symptoms, manifested as one or more of the following: Disproportionate and persistent thoughts about the seriousness of one’s symptoms."], ["KE-091-02"], _cs),
+     E("SRC-SSR-temps", "Tableau 1", ["Excessive time and energy devoted to these symptoms."], ["KE-091-02"], _cs),
+     E("SRC-SSR-anxiete", "Tableau 1", ["High anxiety about health status, resulting in excessive health-related behaviours or maladaptive avoidance."], ["KE-091-02"], _cs),
+     E("SRC-SSR-conversion", "Tableau 1", ["One or more symptoms of altered voluntary motor or sensory function without evidence of a neurological diagnosis"], ["KE-091-02"], _cs),
+     E("SRC-SSR-judicieux", "Considerations for investigation", ["Clinicians must consider how to use testing judiciously and the urgency with which to investigate symptoms."], ["KE-091-05a", "KE-091-01a"], _cs),
+     E("SRC-SSR-parallele", "Walk a parallel journey", ["consider and share the contribution of physical and mental health conditions toward the differential diagnosis"], ["KE-091-01a", "KE-091-05b", "KE-091-04"], _cs),
+     E("SRC-SSR-evolution", "Walk a parallel journey", ["will not necessarily preclude further testing for additional physical causes, especially as symptoms evolve"], ["KE-091-01b", "KE-091-03", "KE-091-06"], _cs),
+     E("SRC-SSR-limites", "Set limits on investigations", ["Set limits on investigations and share your rationale."], ["KE-091-05a", "KE-091-04"], _cs),
+     E("SRC-SSR-alarme", "Set limits on investigations", ["share which signs or symptoms (e.g., unexplained weight loss or anemia) to watch for that might indicate further investigations are needed"], ["KE-091-01b", "KE-091-05a", "KE-091-03"], _cs),
+     E("SRC-SSR-cycle", "Set limits on investigations", ["For the child, the cycle can lead to inappropriate testing, heightened anxiety, possible complications, and further delays in mental health treatment."], ["KE-091-05a"], _cs),
+     E("SRC-SSR-meneur", "Quarterback care and communication", ["having one clinician take the lead for care coordination can be immensely helpful when multiple health care providers are involved"], ["KE-091-04", "KE-091-08"], _cs),
+     E("SRC-SSR-nommer", "Share diagnostic impressions", ["by not giving such a diagnosis when present or suspected, the family’s confusion over what is going on is perpetuated"], ["KE-091-04", "KE-091-05b"], _cs),
+     E("SRC-SSR-corps-esprit", "Provide psychoeducation", ["Explain the mind-body connection and normalize somatization.", "Emphasize that symptoms may be understood as a problem with ‘software’ rather than ‘hardware’"], ["KE-091-05b"], _cs),
+     E("SRC-SSR-comorbidites", "Treat co-occurring psychiatric conditions", ["Many children or adolescents with an SSRD have co-occurring psychiatric disorders with or without overlapping symptoms, such as anxiety, depression, or an eating disorder"], ["KE-091-02", "KE-091-08"], _cs),
+     E("SRC-SSR-readaptation", "Engage in rehabilitation", ["helping families to shift toward a rehabilitation model, where they take part in activities even when symptoms are present, is preferable"], ["KE-091-08"], _cs),
+     E("SRC-SSR-tcc", "Refer for psychotherapy", ["The most widely available psychotherapeutic modality for children and adolescents with SSRDs is cognitive behaviour therapy"], ["KE-091-08"], _cs),
+     ]),
+  AP17("SRC-ACPM-CENTREE", "Patient-centred communication (Bonnes pratiques de l'ACPM)", "Publié en mars 2021, consulté le 22 décembre 2026", 2021, "education-events/good-practices/physician-patient/patient-centred-communication", "Médecins au Canada.", [
+     E("SRC-APC-somatisation", "Somatization", ["Patients with somatization may seek care from multiple physicians and may feel unheard or dismissed."], ["KE-091-04"], L17+"cmpa-pcc.txt"),
+     E("SRC-APC-sources", "Somatization", ["symptoms, which may instead have anxiety, depression, or other underlying mental health issues as a source"], ["KE-091-02"], L17+"cmpa-pcc.txt"),
+     E("SRC-APC-tests", "Somatization", ["psychiatric diagnoses be identified and addressed and to resist the urge to order more tests, unless clinically indicated"], ["KE-091-05a", "KE-091-02"], L17+"cmpa-pcc.txt"),
+     E("SRC-APC-biais", "Somatization", ["be mindful of cognitive biases and affective biases that may interfere with reasoning and decision-making"], ["KE-091-07", "KE-091-03", "KE-091-06", "KE-099-03", "KE-099-05"], L17+"cmpa-pcc.txt"),
+     E("SRC-APC-suivi", "Somatization", ["Special attention to follow up may help reassure patients, decrease their fears and allow for the monitoring of symptoms for clinically relevant changes."], ["KE-091-08", "KE-091-01b", "KE-091-03"], L17+"cmpa-pcc.txt"),
+     E("SRC-APC-colere", "Anger", ["Physicians too may become angry and defensive, especially if feeling stressed or even burnt out by situations beyond their control."], ["KE-091-07", "KE-099-03"], L17+"cmpa-pcc.txt"),
+     ]),
+  SX("SRC-CAMH-ENTREVUE", "Brief Psychiatric Interviewing in Primary Care: Interview Tips", "Centre de toxicomanie et de santé mentale (CAMH)", "Page consultée le 22 décembre 2026", 2026, 3, "Outil clinique", "https://www.camh.ca/en/professionals/treating-conditions-and-disorders/brief-psychiatric-interviewing-in-primary-care/brief-psychiatric-interviewing---interview-tips", "Médecins de première ligne.", [
+     E("SRC-CAI-reel", "Mind-body connection", ["In your first interview, assure the patient that the complaints are “real” and “not all in your head.”"], ["KE-091-04", "KE-091-05b"], L17+"camh-interv.txt"),
+     E("SRC-CAI-bilan", "Mind-body connection", ["Indicate that you will do the necessary physical work-up to look at possible physical origins of these complaints, but also explain that emotional factors may be a possible cause of the symptoms."], ["KE-091-01a", "KE-091-05b", "KE-092-01"], L17+"camh-interv.txt"),
+     E("SRC-CAI-exemples", "Mind-body connection", ["You can use the examples of tension headache or butterflies in the stomach as illustrations of a pain that is “real” but due to emotional rather than organic underpinnings."], ["KE-091-05b", "KE-092-01"], L17+"camh-interv.txt"),
+     E("SRC-CAI-temps", "Interview tips", ["it is essential to allow the patient time to speak"], ["KE-017-01a", "KE-017-01b"], L17+"camh-interv.txt"),
+     E("SRC-CAI-urgent", "Interview tips", ["if the issue is urgent, for example, suicidal ideation, this discussion cannot be put off and you will have to extend the interview"], ["KE-017-01a", "KE-017-03a"], L17+"camh-interv.txt"),
+     E("SRC-CAI-agendas", "Interview tips", ["This “meshing of agendas” helps patients feel that they are being listened to and their complaints validated."], ["KE-017-01b", "KE-091-04"], L17+"camh-interv.txt"),
+     ]),
+  SX("SRC-CAMH-TPL", "Trouble de la personnalité limite", "Centre de toxicomanie et de santé mentale (CAMH)", "Page consultée le 22 décembre 2026", 2026, 3, "Information clinique", "https://www.camh.ca/fr/health-info/mental-illness-and-addiction-index/borderline-personality-disorder", "Personnes atteintes et leurs proches.", [
+     E("SRC-TPL-relations", "Signes et symptômes", ["relations interpersonnelles volatiles et houleuses caractérisées par des attitudes envers les autres qui peuvent passer de l’idéalisation à la colère"], ["KE-099-01a", "KE-099-02b"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-impulsif", "Signes et symptômes", ["comportements impulsifs et dangereux, comme la consommation problématique d’alcool et de drogues, l’hyperphagie, le jeu compulsif ou les comportements sexuels à risque élevé"], ["KE-099-01a"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-automutilation", "Signes et symptômes", ["automutilation sans idée de suicide, comme se couper, se brûler avec une cigarette ou prendre une surdose pour soulager une douleur émotionnelle intense"], ["KE-099-01a", "KE-099-04a"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-suicide", "Signes et symptômes", ["environ 10 pour cent des personnes atteintes de TPL se donnent la mort"], ["KE-099-04d", "KE-099-05"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-abandon", "Signes et symptômes", ["peur intense d’être seul ou abandonné, agitation même en cas d’une brève séparation de la famille, des amis ou du thérapeute"], ["KE-099-01a", "KE-099-04d", "KE-099-02a", "KE-099-04c"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-sensible", "Aperçu", ["Elles sont extrêmement sensibles à ce qui se passe autour d’elles et peuvent réagir avec des émotions intenses aux menus changements dans leur milieu."], ["KE-099-02a", "KE-099-04c"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-concomitants", "Aperçu", ["il peut être difficile de diagnostiquer le TPL parce que les symptômes de troubles concomitants imitent ou cachent les symptômes du TPL"], ["KE-099-01b", "KE-099-01c", "KE-099-05", "KE-099-06"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-medicaments", "Diagnostic et traitement", ["Si les médicaments peuvent réduire la gravité des symptômes, ils ne guérissent pas le TPL"], ["KE-099-04b"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-duree", "Diagnostic et traitement", ["les personnes atteintes du TPL ont souvent besoin d’un traitement de longue durée, souvent pendant plusieurs années"], ["KE-099-04b", "KE-099-04d"], L17+"camh-tpl.txt"),
+     E("SRC-TPL-tcd", "Diagnostic et traitement", ["la thérapie comportementale dialectique; la thérapie cognitivo-comportementale"], ["KE-099-04b"], L17+"camh-tpl.txt"),
+     ], langue="français"),
+  SX("SRC-CAMH-PERSONNALITE", "Troubles de la personnalité", "Centre de toxicomanie et de santé mentale (CAMH)", "Page consultée le 22 décembre 2026", 2026, 3, "Information clinique", "https://www.camh.ca/fr/health-info/mental-illness-and-addiction-index/personality-disorders", "Personnes atteintes et leurs proches.", [
+     E("SRC-TPX-adaptation", "Aperçu", ["Les troubles de la personnalité entraînent un manque d’adaptabilité et un registre limité de réactions d’adaptation"], ["KE-099-01a"], L17+"camh-tp.txt"),
+     E("SRC-TPX-saine", "Aperçu", ["une personne ayant une personnalité « saine » dispose d’un large éventail de réactions et mécanismes d’adaptation lorsqu’elle fait face à une situation stressante"], ["KE-099-01a", "KE-099-01c"], L17+"camh-tp.txt"),
+     ], langue="français"),
+  SX("SRC-CAMH-TPL-GUIDE", "Le trouble de la personnalité limite : guide d'information à l'intention des familles", "Centre de toxicomanie et de santé mentale (CAMH)", "Guide d'information (PDF), consulté le 22 décembre 2026", 2009, 3, "Guide d'information", "https://www.camh.ca/-/media/health-info-files/publications-french/borderline-guide-fr.pdf", "Familles de personnes atteintes.", [
+     E("SRC-TPG-stigma", "Le trouble de la personnalité limite, qu'est-ce que c'est ?", ["le trouble est souvent stigmatisé et les services d’aide peuvent hésiter à accepter des clients chez qui un tpl a été diagnostiqué"], ["KE-099-02b", "KE-099-01c"], L17+"camh-tplg.txt"),
+     E("SRC-TPG-autres", "Diagnostic", ["Il arrive très souvent qu’une personne ayant un trouble de la personnalité limite ait d’autres problèmes de santé mentale qui peuvent compliquer le diagnostic de tpl."], ["KE-099-05", "KE-099-01b", "KE-099-06"], L17+"camh-tplg.txt"),
+     E("SRC-TPG-medecin", "Diagnostic", ["Le premier point de contact du processus de diagnostic est souvent le médecin de famille ou l’urgence d’un hôpital."], ["KE-099-06", "KE-099-02b"], L17+"camh-tplg.txt"),
+     ], langue="français", verif=VERIF_PDF11),
+  AP17("SRC-ACPM-DESAMORCER", "Challenging patient encounters: How to safely manage and de-escalate", "Publié en juin 2021, révisé en octobre 2025", 2025, "advice-publications/browse-articles/2021/challenging-patient-encounters-how-to-safely-manage-and-de-escalate", "Médecins au Canada.", [
+     E("SRC-CDA-biais", "Emotions", ["you may be affected by stressors such as time pressures during patient appointments, unconscious and conscious biases that may influence your view of a situation, or personal matters"], ["KE-099-03", "KE-091-07"], L17+"cmpa-chal.txt"),
+     E("SRC-CDA-reformuler", "Listening and communicating", ["Restate what patients have told you, using their words."], ["KE-099-02a", "KE-017-01b", "KE-091-04"], L17+"cmpa-chal.txt"),
+     E("SRC-CDA-intentions", "Listening and communicating", ["Be clear about your intentions and the clinical reasons for your actions, such as when asking personal questions or performing a physical examination."], ["KE-099-02a", "KE-017-08c"], L17+"cmpa-chal.txt"),
+     E("SRC-CDA-jugement", "Listening and communicating", ["avoid arguing, talking over the patient, or making judgmental statements"], ["KE-099-04a", "KE-017-01b", "KE-098-06"], L17+"cmpa-chal.txt"),
+     E("SRC-CDA-inacceptable", "Escalating threatening behaviour", ["tell the individual their behaviour is unacceptable and outline the consequences of continuing or repeating the behaviour"], ["KE-099-04a", "KE-099-04c"], L17+"cmpa-chal.txt"),
+     E("SRC-CDA-equipe", "Be proactive", ["Develop a workplace security policy that outlines how you and your staff will respond to offensive language and aggressive behaviour."], ["KE-099-04c", "KE-017-06"], L17+"cmpa-chal.txt"),
+     E("SRC-CDA-danger", "Imminent violence or threats", ["move away from harm and prioritize protecting yourself, your patients, and your staff", "Call security or 9-1-1, as appropriate in the circumstances."], ["KE-098-05a", "KE-017-07d", "KE-017-03b", "KE-017-03c"], L17+"cmpa-chal.txt"),
+     E("SRC-CDA-fin", "Be proactive", ["there is a breakdown in the trust relationship that cannot be resolved, assess if it is necessary to terminate the patient from your practice"], ["KE-099-04d"], L17+"cmpa-chal.txt"),
+     E("SRC-CDA-dossier", "Listening and communicating", ["In a factual and non-judgmental way, document in patients’ medical records any inappropriate statements or behaviour by patients toward you or your staff."], ["KE-099-04c"], L17+"cmpa-chal.txt"),
+     ]),
+  AP17("SRC-ACPM-CONFLIT", "How to manage conflict and aggressive behaviour in medical practice", "Publié en janvier 2017, révisé en novembre 2025", 2025, "advice-publications/browse-articles/2017/how-to-manage-conflict-and-aggressive-behaviour-in-medical-practice", "Médecins au Canada.", [
+     E("SRC-AGA-calme", "Communication", ["Remain calm and professional when speaking to patients and families, even when facing an angry patient or undeserved criticism."], ["KE-017-07a", "KE-099-04a", "KE-017-01b"], L17+"cmpa-agr.txt"),
+     E("SRC-AGA-ecoute", "Communication", ["Making an effort to connect with the patient, listening actively, conveying empathy, and communicating clearly can help physicians understand and address patients' motivations, emotions, and expectations."], ["KE-017-01b", "KE-099-02a", "KE-017-01c"], L17+"cmpa-agr.txt"),
+     E("SRC-AGA-espace", "Maintaining a safe environment", ["Physicians should maintain some physical space between themselves and aggressive patients and should try not to interrupt or talk over them."], ["KE-098-05a", "KE-017-07d"], L17+"cmpa-agr.txt"),
+     E("SRC-AGA-collegue", "Maintaining a safe environment", ["may want to ask a staff member or colleague to join them"], ["KE-017-07c", "KE-017-07b"], L17+"cmpa-agr.txt"),
+     E("SRC-AGA-debreffage", "Maintaining a safe environment", ["debriefs with the team after an occurrence may contribute to the overall positive culture for physicians and their staff"], ["KE-017-06"], L17+"cmpa-agr.txt"),
+     E("SRC-AGA-preavis", "Ending a relationship", ["The patient generally requires adequate notice to find another physician."], ["KE-099-04d"], L17+"cmpa-agr.txt"),
+     ]),
+  AP17("SRC-ACPM-SECURITE-CABINET", "The office safety plan", "Publié en mars 2017, révisé en février 2025", 2025, "advice-publications/browse-articles/2017/the-office-safety-plan", "Cabinets et cliniques au Canada.", [
+     E("SRC-OSP-procedures", "Steps", ["establishing and documenting emergency response procedures, and ensuring employees are properly trained"], ["KE-017-06"], L17+"cmpa-osp.txt"),
+     E("SRC-OSP-sortie", "Steps", ["placing office furniture, such as chairs and desks, close to a door or exit to avoid anyone from being cornered and to allow a rapid exit"], ["KE-017-06"], L17+"cmpa-osp.txt"),
+     E("SRC-OSP-alarme", "Steps", ["having security alarms, including a system to summon assistance (e.g. panic button, personal alarm)"], ["KE-017-06", "KE-017-07c"], L17+"cmpa-osp.txt"),
+     ]),
+  AP17("SRC-ACPM-SAMARITAIN", "Are there risks to acting as a good Samaritan?", "Publié en 2015, consulté le 22 décembre 2026", 2015, "advice-publications/browse-articles/2015/are-there-risks-to-acting-as-a-good-samaritan", "Médecins au Canada.", [
+     E("SRC-GSM-base", "Introduction", ["The care that physicians can provide in an emergency may be far different from what is expected of them under normal circumstances and is more basic than what can be provided in an office, clinic or hospital."], ["KE-017-07d", "KE-017-07b"], L17+"cmpa-gs.txt"),
+     E("SRC-GSM-ressources", "Ethical obligations", ["address imminent threats to life, limb, or health, using the resources available at the time"], ["KE-017-07b", "KE-017-07d", "KE-017-07a"], L17+"cmpa-gs.txt"),
+     E("SRC-GSM-releve", "Ethical obligations", ["Once emergency services arrive and care has been transferred to emergency responders, physicians can generally leave the scene."], ["KE-017-07c", "KE-017-07d"], L17+"cmpa-gs.txt"),
+     E("SRC-GSM-quebec", "Legal obligations", ["Québec is the exception: its Charter of human rights and freedoms requires"], ["KE-017-07d"], L17+"cmpa-gs.txt"),
+     ]),
+  SX("SRC-CEP-RISQUE-2017", "Keeping Your Patients Safe: A Guide to Primary Care Management of Mental Health and Addictions-related Risks and Functional Impairments", "Centre for Effective Practice (CEP)", "Version de février 2017", 2017, 3, "Outil clinique", "https://cep.health/media/uploaded/CEP_MHA_V1.pdf", "Adultes suivis en première ligne.", [
+     E("SRC-CER-autrui", "Harm to others", ["Is the patient verbalizing or thinking about harm to others?", "Has the patient caused others to fear for their safety?"], ["KE-017-03a", "KE-087-02", "KE-087-07a"], L17+"cep-mha.txt"),
+     E("SRC-CER-protection", "Protective factors", ["Probe to assess the presence and strength of protective factors"], ["KE-017-02a", "KE-017-03a"], L17+"cep-mha.txt"),
+     E("SRC-CER-exemples", "Protective factors", ["Strong perceived relationships with loved ones", "Using or connected to community services"], ["KE-017-02a", "KE-017-02b"], L17+"cep-mha.txt"),
+     E("SRC-CER-urgence", "Level of risk", ["High-Immediate Risk Send patient to ED for further assessment"], ["KE-017-03c", "KE-087-07a"], L17+"cep-mha.txt"),
+     E("SRC-CER-hallucination", "Likelihood", ["command delusion or hallucination has been identified or suspected"], ["KE-087-07a", "KE-017-03a"], L17+"cep-mha.txt"),
+     E("SRC-CER-suivi", "Interventions", ["Short-term monitoring (e.g. book a follow-up visit within two weeks)"], ["KE-017-02c"], L17+"cep-mha.txt"),
+     E("SRC-CER-communautaire", "Interventions", ["Refer to community supports (e.g. support groups, crisis lines, and other health services)"], ["KE-017-02b", "KE-092-04b"], L17+"cep-mha.txt"),
+     E("SRC-CER-fonction", "Functional impairments", ["poor work/school attendance, poor financial management"], ["KE-092-02", "KE-087-02"], L17+"cep-mha.txt"),
+     E("SRC-CER-proches", "Level of risk", ["With the patient’s consent, include family and/or other caregivers as part of this discussion."], ["KE-017-02a", "KE-087-03"], L17+"cep-mha.txt"),
+     E("SRC-CER-partage", "After the emergency visit", ["maintain regular communication with hospital or community mental health and addictions services to foster an ongoing shared care relationship"], ["KE-087-07c", "KE-087-05"], L17+"cep-mha.txt"),
+     E("SRC-CER-accompagner", "Transport", ["contact a family member or caregiver to go with patient to the ED"], ["KE-017-03c", "KE-087-07c"], L17+"cep-mha.txt"),
+     ], verif=VERIF_PDF11),
+  SX("SRC-CEWH-TRAUMA-2013", "Trauma-Informed Practice Guide", "BC Provincial Mental Health and Substance Use Planning Council et Centre of Excellence for Women's Health", "Guide provincial, mai 2013", 2013, 4, "Guide provincial", "https://cewh.ca/wp-content/uploads/2022/01/2013_TIP-Guide.pdf", "Intervenants en santé mentale et dépendances.", [
+     E("SRC-TIP-principes", "Principes", ["trauma awareness; safety; trustworthiness, choice and collaboration; and building of strengths and skills"], ["KE-017-08c", "KE-017-01c"], L17+"tip.txt"),
+     E("SRC-TIP-retrauma", "Services", ["events that reflect earlier experiences of powerlessness and loss of control"], ["KE-017-08a"], L17+"tip.txt"),
+     E("SRC-TIP-manifestations", "Effets du trauma", ["hyperarousal and hypervigilence", "listlessness and dissociation"], ["KE-017-08b"], L17+"tip.txt"),
+     E("SRC-TIP-reconnaitre", "Annexe 6", ["recognizing an individual’s emotional reactivity, aggression, withdrawal, isolation, and silence as possible trauma responses"], ["KE-017-08b", "KE-098-03b", "KE-099-03"], L17+"tip.txt"),
+     E("SRC-TIP-ancrage", "Annexe 6", ["Reconnect the individual to the present/orient the individual to the here and now"], ["KE-017-08c"], L17+"tip.txt"),
+     E("SRC-TIP-mots", "Annexe 6", ["some phrases or words may be triggering for survivors of interpersonal violence (e.g., “relax,” “you’re safe”)"], ["KE-017-08a"], L17+"tip.txt"),
+     E("SRC-TIP-yeux", "Annexe 6", ["It is also suggested that individuals keep their eyes open during the grounding exercises, to support connection to the present moment."], ["KE-017-08c"], L17+"tip.txt"),
+     E("SRC-TIP-respiration", "Annexe 6", ["breathing exercises can trigger intrusive memories of past events"], ["KE-017-08a"], L17+"tip.txt"),
+     E("SRC-TIP-ressources", "Annexe 6", ["Begin with resource-mapping by asking the individual what they are already doing in real life situations that is helpful"], ["KE-017-02a", "KE-092-04b"], L17+"tip.txt"),
+     E("SRC-TIP-details", "Annexe 4", ["Questions should be limited to a ‘need to know’ basis as they relate to current care."], ["KE-017-08c", "KE-017-08a"], L17+"tip.txt"),
+     E("SRC-TIP-forces", "Annexe 4", ["“How have you managed to get through the tough times in your life?”"], ["KE-017-02a"], L17+"tip.txt"),
+     E("SRC-TIP-promesses", "Annexe 4", ["Making promises you can’t keep"], ["KE-017-02d"], L17+"tip.txt"),
+     E("SRC-TIP-confidentialite", "Annexe 4", ["Review the extent of confidentiality."], ["KE-017-02d", "KE-017-01c"], L17+"tip.txt"),
+     E("SRC-TIP-contention", "Contentions", ["the use of restraints can be unsafe, harmful, and traumatizing, especially for clients with histories of trauma"], ["KE-017-08a"], L17+"tip.txt"),
+     ], verif=VERIF_PDF11),
+  SX("SRC-MSSS-SSG", "Services sociaux généraux : offre de service", "Ministère de la Santé et des Services sociaux du Québec", "Publication no 12-803-01F, 2012", 2012, 4, "Offre de service provinciale", "https://publications.msss.gouv.qc.ca/msss/fichiers/2012/12-803-01F.pdf", "Population du Québec.", [
+     E("SRC-SSG-crise", "Intervention de type crise", ["L’intervention de crise consiste en une intervention immédiate, brève et directive"], ["KE-017-01c", "KE-017-01a"], L17+"ssg.txt"),
+     E("SRC-SSG-stabiliser", "Intervention de type crise", ["Elle vise à stabiliser l’état de la personne ou de son environnement en lien avec la situation de crise."], ["KE-017-01c", "KE-017-02c"], L17+"ssg.txt"),
+     E("SRC-SSG-services", "Services", ["consultation téléphonique psychosociale 24/7 (Info-Social)", "intervention de crise dans le milieu 24/7"], ["KE-017-02b", "KE-092-04b"], L17+"ssg.txt"),
+     ], langue="français", verif=VERIF_PDF11),
+  HL("SRC-HL-STRESS", "Stress Management", "stress-management", "Adultes vivant du stress.", [
+     E("SRC-STR-physiques", "Effects of Stress", ["Common symptoms of stress include: A fast heartbeat. A headache. A stiff neck and/or tight shoulders. Back pain."], ["KE-092-01"], L17+"hl-stress.txt"),
+     E("SRC-STR-digestif", "Effects of Stress", ["If you have stomach problems, such as gastroesophageal reflux disease (GERD) or irritable bowel syndrome, stress can make your symptoms worse."], ["KE-092-01"], L17+"hl-stress.txt"),
+     E("SRC-STR-asthme", "Effects of Stress", ["Stress can make symptoms of asthma and chronic obstructive pulmonary disease (COPD) worse."], ["KE-092-01"], L17+"hl-stress.txt"),
+     E("SRC-STR-emotions", "Effects of Stress", ["Find it hard to focus on tasks."], ["KE-092-02", "KE-092-01"], L17+"hl-stress.txt"),
+     E("SRC-STR-relations", "Topic Overview", ["Your relationships may suffer, and you may not do well at work or school."], ["KE-092-02"], L17+"hl-stress.txt"),
+     E("SRC-STR-adaptation", "Effects of Stress", ["Some people who face a lot of stress react by smoking, drinking too much alcohol, eating poorly, or not exercising."], ["KE-092-05", "KE-017-05"], L17+"hl-stress.txt"),
+     E("SRC-STR-soutien", "Topic Overview", ["People who have a strong network of family and friends manage stress better."], ["KE-092-04b", "KE-017-02a"], L17+"hl-stress.txt"),
+     E("SRC-STR-journal", "Ways to Relieve Stress", ["This helps you find out what is causing your stress and how much stress you feel."], ["KE-092-04a"], L17+"hl-stress.txt"),
+     E("SRC-STR-relaxation", "Ways to Relieve Stress", ["This can include breathing exercises, muscle relaxation exercises, massage, aromatherapy, yoga, or relaxing exercises like tai chi and qi gong."], ["KE-092-04b"], L17+"hl-stress.txt"),
+     E("SRC-STR-chronique", "Causes of Stress", ["Long-term (chronic) stress is caused by stressful situations or events that last over a long period of time, like problems at work or conflicts in your family."], ["KE-092-04a"], L17+"hl-stress.txt"),
+     E("SRC-STR-panique", "Effects of Stress", ["An extreme reaction to stress is a panic attack"], ["KE-092-03"], L17+"hl-stress.txt"),
+     ], date="October 20, 2022", annee=2022),
+  SX("SRC-CCHST-STRESS", "Workplace Stress: General", "Centre canadien d'hygiène et de sécurité au travail (CCHST)", "Fiche d'information, consultée le 22 décembre 2026", 2026, 3, "Information nationale", "https://www.ccohs.ca/oshanswers/psychosocial/stress.html", "Milieux de travail au Canada.", [
+     E("SRC-CST-controle", "Definition", ["the combination of high demands in a job and a low amount of control over the situation can lead to stress"], ["KE-092-04a"], L17+"ccohs-stress.txt"),
+     E("SRC-CST-ressources", "Definition", ["We usually feel stressed when we think that the demands of the situation are greater than our resources to deal with that situation."], ["KE-092-04a", "KE-092-04b"], L17+"ccohs-stress.txt"),
+     E("SRC-CST-causes", "Employers", ["do not forget to look for the root causes of the stress and to address these causes as quickly as possible"], ["KE-092-04a", "KE-092-04b"], L17+"ccohs-stress.txt"),
+     E("SRC-CST-pae", "Employers", ["Provide access to Employee Assistance Programs (EAPs) for those who wish to attend."], ["KE-092-04b"], L17+"ccohs-stress.txt"),
+     E("SRC-CST-sources", "Definition", ["Common sources of stress may include major life events, like moving or changing jobs."], ["KE-092-04a", "KE-092-01"], L17+"ccohs-stress.txt"),
+     ]),
+  CW7("SRC-CHOISIR-PSY-CRISE", "Psychiatry: recommandations sur les benzodiazépines et le TDAH préscolaire", "Association des psychiatres du Canada, avec l'Académie canadienne de psychiatrie de l'enfant et de l'adolescent et l'Académie canadienne de gérontopsychiatrie", "Page consultée le 22 décembre 2026", 2026, "psychiatry", "Patients suivis au Canada.", [
+     E("SRC-CWP-benzo", "Recommandation 6", ["Don’t routinely continue benzodiazepines initiated during an acute episode of care without a careful review and plan of tapering and discontinuing once the acute episode is resolved"], ["KE-017-04", "KE-092-05"], L17+"cc-psy.txt"),
+     E("SRC-CWP-plan", "Recommandation 6", ["A plan for tapering and discontinuing benzodiazepines should be completed and specified early on in treatment planning and should be discussed with the patient."], ["KE-017-04"], L17+"cc-psy.txt"),
+     E("SRC-CWP-insomnie", "Recommandation 5", ["Don’t routinely use antipsychotics to treat primary insomnia in any age group."], ["KE-017-04", "KE-092-04b"], L17+"cc-psy.txt"),
+     E("SRC-CWP-prescolaire", "Recommandation 2", ["Preschool children with ADHD need to be assessed for other neurodevelopmental disorders and consideration given to environmental stressors such as neglect, abuse or exposure to domestic violence."], ["KE-098-01a", "KE-098-04a"], L17+"cc-psy.txt"),
+     ]),
+  SPD("SRC-SCP-SANTE-MENTALE-2023", "Promoting optimal mental health outcomes for children and youth", "", "Paediatr Child Health 28(7):417-425, publié le 4 mai 2023", 2023, "promoting-optimal-mental-health-outcomes-for-children-and-youth", "Enfants et adolescents.", [
+     E("SRC-SMJ-visite", "Assessment", ["At every visit, ask about changes in sleep or eating patterns, weight gain or loss, substance use, academic performance and school or work life"], ["KE-098-01a", "KE-098-02", "KE-098-03a"], _sm),
+     E("SRC-SMJ-pairs", "Assessment", ["engagement in extracurricular or social activities and with peers that may indicate an underlying mental health problem"], ["KE-098-02", "KE-098-03b"], _sm),
+     E("SRC-SMJ-environnement", "Assessment", ["family history of psychiatric disorders or substance use, trauma, and material deprivation, including food insecurity"], ["KE-098-01a", "KE-098-02", "KE-098-03b"], _sm),
+     E("SRC-SMJ-collateral", "Assessment", ["Consider whether collateral information (with consent) from the child’s teacher, therapist, or other informant would be useful."], ["KE-098-01c"], _sm),
+     E("SRC-SMJ-insuffisant", "Screening", ["the use of parent or teacher report alone, without child assessment, is insufficient for the determination of ADHD, mood, anxiety, or substance use disorders among older children and adolescents"], ["KE-098-01c", "KE-098-01d", "KE-098-04a"], _sm),
+     E("SRC-SMJ-outil", "Screening", ["Use an appropriate screening tool as part of focused history-taking and to guide assessment."], ["KE-098-01b"], _sm),
+     E("SRC-SMJ-choix-outil", "Screening", ["Identify an appropriate screening tool based on the age, developmental stage, and the informant."], ["KE-098-01b"], _sm),
+     E("SRC-SMJ-autorapport", "Screening", ["self-report measures can facilitate the disclosure of sensitive information and help identify symptoms not previously considered"], ["KE-098-01d", "KE-098-01b", "KE-098-03b"], _sm),
+     E("SRC-SMJ-opposition", "Assessment", ["anxiety symptoms in a child presenting with oppositional behaviour"], ["KE-098-03b", "KE-098-04a", "KE-098-01a"], _sm),
+     E("SRC-SMJ-stigma", "Office settings", ["Educational materials and posters that are safe, affirming, and inclusive to decrease mental health stigma."], ["KE-098-03c"], _sm),
+     E("SRC-SMJ-traitements", "Treatment", ["Evidence-based treatments such as psychotherapies, behavioural interventions, pharmacotherapy, educational accommodations, and specialized mental health services can mitigate functional impairments"], ["KE-098-05b"], _sm),
+     E("SRC-SMJ-forces", "Preventive care", ["This type of care elicits and enlists each family’s strengths to help address the specific psychosocial, developmental, or behavioural needs of a child or youth"], ["KE-098-04b", "KE-098-05b", "KE-098-06"], _sm),
+     E("SRC-SMJ-confidentialite", "Treatment", ["It is important to balance privacy and confidentiality, and maintain open communication among individuals, families, and service providers."], ["KE-098-01c", "KE-098-02", "KE-098-06"], _sm),
+     ]),
+  SX("SRC-SCP-TDAH-GUIDE", "ADHD clinician guide: key points and non-pharmacological interventions", "Société canadienne de pédiatrie", "Guide du clinicien (PDF), d'après les documents de principes de 2018", 2018, 2, "Guide clinique national", "https://cps.ca/uploads/tools/ADHD-EN-clinician-guide.pdf", "Enfants et adolescents ayant un TDAH.", [
+     E("SRC-ADG-comorbidite", "Key points", ["More than half of children with ADHD have psychiatric and developmental comorbidities."], ["KE-098-01a", "KE-098-04a"], L17+"cps-adhdg.txt"),
+     E("SRC-ADG-nonpharmaco", "Key points", ["Non-pharmacological interventions should be routinely considered as part of comprehensive care."], ["KE-098-05b"], L17+"cps-adhdg.txt"),
+     E("SRC-ADG-prescolaire", "Key points", ["For children with ADHD < 6 years of age, the first-line intervention should be parent behavior training (PBT)."], ["KE-098-05b"], L17+"cps-adhdg.txt"),
+     E("SRC-ADG-organisation", "Interventions", ["showed improvements in organization, time management and planning"], ["KE-098-05b"], L17+"cps-adhdg.txt"),
+     E("SRC-ADG-carnet", "Interventions", ["An RCT of daily report cards and psychological consultation showed improved compliance with classroom rules, academic productivity and classroom behaviours."], ["KE-098-05b"], L17+"cps-adhdg.txt"),
+     E("SRC-ADG-medicament", "Key points", ["Medication works primarily on core ADHD symptoms."], ["KE-098-05b"], L17+"cps-adhdg.txt"),
+     ], verif=VERIF_PDF11),
+  SX("SRC-MFC-TDAH-2020", "Approach to diagnosis and management of childhood attention deficit hyperactivity disorder", "Le Médecin de famille canadien", "Can Fam Physician 2020;66(10):732-736 (résumé)", 2020, 5, "Synthèse canadienne (résumé)", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7571664/", "Enfants suivis en première ligne.", [
+     E("SRC-MTD-echelles", "Résumé", ["is supplemented by validated rating scales"], ["KE-098-01b"], L17+"adhd.txt"),
+     E("SRC-MTD-comportement", "Résumé", ["Behavioural management is first-line management in all patients, and stimulant medications are first-line management in patients 6 years of age and older."], ["KE-098-05b"], L17+"adhd.txt"),
+     E("SRC-MTD-chronique", "Résumé", ["It is a chronic condition that requires ongoing follow-up."], ["KE-098-06", "KE-098-04b"], L17+"adhd.txt"),
+     ], note=RESUME17, verif=VERIF_RES17),
+  SPD("SRC-SCP-PARENTALITE-2019", "Relationships matter: How clinicians can support positive parenting in the early years", "", "Paediatr Child Health 2019;24(5):340-347", 2019, "positive-parenting", "Familles de jeunes enfants.", [
+     E("SRC-POP-raisons", "Clinician's role", ["Accept that there are reasons for all behaviours, whether positive or negative."], ["KE-098-03b", "KE-098-06"], L17+"cps-parenting.txt"),
+     E("SRC-POP-question", "Ask questions", ["Has anything stressful happened to you (your child) or your family since the last time I saw you?"], ["KE-098-01a", "KE-098-04b", "KE-092-01"], L17+"cps-parenting.txt"),
+     E("SRC-POP-sans-jugement", "Build on strengths", ["Be nonjudgmental, express confidence in parental choices, ask about feelings, and try to reframe negative exchanges"], ["KE-098-03c", "KE-098-06"], L17+"cps-parenting.txt"),
+     E("SRC-POP-stress", "Early toxic stress", ["Early toxic stress puts children at risk for physical, mental, and behavioural problems"], ["KE-098-03b", "KE-098-01a"], L17+"cps-parenting.txt"),
+     ]),
+  HL("SRC-HL-CONDUITES", "Conduct disorder", "conduct-disorder", "Enfants et adolescents.", [
+     E("SRC-HCD-criteres", "Page", ["behave in defiant and disruptive ways, such as violating social rules or hurting other people, for a period of 6 months or longer"], ["KE-098-04a"], L17+"hl-conduct.txt"),
+     E("SRC-HCD-traitement", "Page", ["Treatment may include training for parents on how to handle the child or teen's behaviour, counselling for the child or teen, family counselling, and a special treatment plan in school."], ["KE-098-05b"], L17+"hl-conduct.txt"),
+     E("SRC-HCD-autres", "Page", ["have other conditions such as attention deficit hyperactivity disorder (ADHD), depression, or anxiety, which also may need to be identified and treated"], ["KE-098-01a", "KE-098-03b"], L17+"hl-conduct.txt"),
+     ], date="October 20, 2022", annee=2022),
+  SPD("SRC-SCP-TCA-2024", "A guide to the community management of paediatric eating disorders", "", "Publié le 6 juin 2024", 2024, "eating-disorders", "Enfants et adolescents.", [
+     E("SRC-TCA-tous", "Prevalence", ["EDs affect youth of all ages, genders, sexual orientations, racial/ethnic identities, and socioeconomic backgrounds."], ["KE-100-01"], _tc),
+     E("SRC-TCA-manques", "Prevalence", ["Missed or delayed diagnoses often occur in populations that do not fit the classic ED phenotype, such as males, sexual or racial minorities, pre-pubertal children, or individuals perceived to be of average or above average weight"], ["KE-100-01"], _tc),
+     E("SRC-TCA-atypique", "Prevalence", ["individuals with atypical AN experience similar rates of medical instability and complications"], ["KE-100-04a", "KE-100-01"], _tc),
+     E("SRC-TCA-arfid", "Prevalence", ["Young people may also present with restrictive EDs that are unrelated to weight or body image concerns."], ["KE-100-01"], _tc),
+     E("SRC-TCA-vagues", "Community HCPs", ["sometimes with vague symptoms such as abdominal pain, fatigue, or menstrual abnormalities"], ["KE-100-02", "KE-100-06"], _tc),
+     E("SRC-TCA-annuel", "Timely screening", ["all adolescents should be screened for EDs at yearly health supervision visit"], ["KE-100-01"], _tc),
+     E("SRC-TCA-scoff", "Tableau 1", ["Scoring ≥2 indicates higher risk of anorexia nervosa or bulimia"], ["KE-100-01"], _tc),
+     E("SRC-TCA-signes", "Timely screening", ["Concerning behaviours for EDs include serious body image concerns, desire for weight loss, fear of weight gain, restrictive or binging eating patterns, purging behaviours, excessive exercise"], ["KE-100-01", "KE-100-03", "KE-100-02"], _tc),
+     E("SRC-TCA-produits", "Tableau 2", ["Have you ever used medications or supplements to lose weight or suppress your appetite (e.g., laxatives, caffeine, stimulants, diet pills, diabetes medications, herbal supplements)?"], ["KE-100-03"], _tc),
+     E("SRC-TCA-comorbides", "Tableau 2", ["Have you ever struggled with issues related to mood, anxiety, or substance use?", "Have you ever tried to hurt yourself?"], ["KE-100-03", "KE-100-02"], _tc),
+     E("SRC-TCA-collateral", "Diagnosis", ["obtaining a collateral history from a parent or caregiver regarding behaviours may help toward formulating an ED diagnosis"], ["KE-100-05b", "KE-100-03"], _tc),
+     E("SRC-TCA-croissance", "Diagnosis", ["who present with significant unexplained weight changes, who have not reached their expected weight or height, or who show signs of bradycardia, hypotension, or pubertal delay, should receive a comprehensive medical assessment"], ["KE-100-06", "KE-100-01"], _tc),
+     E("SRC-TCA-malnutrition", "Diagnosis", ["changes consistent with malnutrition may include bradycardia (daytime heart rate <50 bpm), hypotension (systolic blood pressure <90), hypothermia (core body temperature <35.6°C), and orthostatic variations"], ["KE-100-04a", "KE-100-04b"], _tc),
+     E("SRC-TCA-mimes", "Investigations", ["Diseases that may mimic EDs in youth include celiac disease, inflammatory bowel disease, hyperthyroidism, type 1 diabetes mellitus, adrenal insufficiency"], ["KE-100-04a", "KE-100-06"], _tc),
+     E("SRC-TCA-normaux", "Investigations", ["laboratory investigations of individuals with restrictive EDs reveal no abnormalities, even when medical and psychological morbidity are severe"], ["KE-100-04a", "KE-100-04b"], _tc),
+     E("SRC-TCA-bilan", "Tableau 3", ["Creatinine, urea, sodium, potassium, chloride, bicarbonate, calcium, phosphate, magnesium, glucose"], ["KE-100-04a", "KE-100-06"], _tc),
+     E("SRC-TCA-suivi", "Ongoing medical care", ["regular check-ins with the patient and family to monitor clinical evolution become the cornerstone of care"], ["KE-100-05e", "KE-100-05b"], _tc),
+     E("SRC-TCA-complications", "Follow-up", ["Medical follow-up of patients with EDs should include documentation of vital signs and changes in weight, and evaluation for medical complications."], ["KE-100-05e", "KE-100-04a"], _tc),
+     E("SRC-TCA-vitamines", "Follow-up", ["A daily multivitamin and elemental calcium (1300 mg/day for patients 9 to 18 years of age) and vitamin D (600 IU/day) supplementation are recommended for all youth with restrictive EDs"], ["KE-100-05c"], _tc),
+     E("SRC-TCA-specialise", "Ongoing medical care", ["Individuals with severe malnutrition should be followed more closely (e.g., biweekly to weekly) for medical complications"], ["KE-100-05c", "KE-100-05e"], _tc),
+     E("SRC-TCA-hospit", "Tableau 6", ["Bradycardia: Daytime HR <50 beats/minute, nighttime HR <45 beats/minute"], ["KE-100-04b"], _tc),
+     E("SRC-TCA-hospit-ecg", "Tableau 6", ["Prolonged QTc (i.e., > 450 ms)"], ["KE-100-04b", "KE-100-06"], _tc),
+     E("SRC-TCA-hospit-psy", "Tableau 6", ["Acute psychiatric emergencies (e.g., suicidal ideation, acute psychosis)", "Acute food refusal"], ["KE-100-04b"], _tc),
+     E("SRC-TCA-decision", "Follow-up", ["Decisions around admission should be based on a comprehensive clinical assessment of an individual’s physical and psychological health, available and accessible outpatient resources, and level of family support."], ["KE-100-04b"], _tc),
+     E("SRC-TCA-tbf", "Family-based treatment", ["family-based treatment (FBT), is the first-line approach for restrictive EDs in paediatrics"], ["KE-100-05c", "KE-100-05b"], _tc),
+     E("SRC-TCA-parents", "Family-based treatment", ["HCPs should request that parents or caregivers assume full control over meal selection until a healthy weight is achieved"], ["KE-100-05b", "KE-100-05c"], _tc),
+     E("SRC-TCA-post-repas", "Family-based treatment", ["Parental supervision may include post-meal observation (for 30 minutes to 1 hour) of children who engage in purging behaviours."], ["KE-100-05b", "KE-100-05c"], _tc),
+     E("SRC-TCA-deni", "Community HCPs", ["Adolescents with EDs may deny the symptoms and severity of their illness, or avoid care, making diagnosis more challenging"], ["KE-100-05a", "KE-100-05b"], _tc),
+     E("SRC-TCA-precoce", "Community HCPs", ["slow disease progression by educating and counselling to implement behavioural changes early in the course of illness"], ["KE-100-05a", "KE-100-05c"], _tc),
+     ]),
+  SPD("SRC-SCP-REGIMES-2025", "The dangers of dieting in adolescence", "", "Paediatr Child Health 31(3):258-265, publié le 23 octobre 2025", 2025, "dieting-in-adolescence", "Adolescents.", [
+     E("SRC-DIE-amenorrhee", "Physical consequences", ["Disordered eating, even in the absence of substantial weight loss, has been found to be associated with menstrual irregularity, including secondary amenorrhea"], ["KE-100-06", "KE-100-04a"], _mj),
+     E("SRC-DIE-garcons", "Age and gender", ["Dieting in adolescent males may be under-recognized because there may not be a history of weight loss due to the tendency to focus on gaining muscle mass."], ["KE-100-01"], _mj),
+     E("SRC-DIE-depister", "Recommendations", ["Screen routinely for recent changes in eating habits as part of quality preventative care for adolescents, regardless of body size."], ["KE-100-01"], _mj),
+     E("SRC-DIE-feliciter", "Recommendations", ["explore the method(s) used and take care not to inadvertently praise or encourage unhealthy weight control behaviours"], ["KE-100-03", "KE-100-01", "KE-100-02"], _mj),
+     E("SRC-DIE-poids", "Recommendations", ["encourage healthy, safe, and sustainable lifestyle behaviours, rather than focusing on weight"], ["KE-100-05c", "KE-100-01"], _mj),
+     ]),
+  HL("SRC-HL-ANOREXIE", "Anorexia Nervosa", "anorexia-nervosa", "Personnes atteintes et leurs proches.", [
+     E("SRC-HAN-complications", "What Happens", ["Starvation and malnourishment from anorexia can cause complications, such as osteoporosis or an irregular heartbeat"], ["KE-100-04a", "KE-100-05a", "KE-100-06"], L17+"hl-an.txt"),
+     E("SRC-HAN-deni", "What Happens", ["People who have anorexia tend to strongly deny that they have a problem and are secretive about their eating."], ["KE-100-05a", "KE-100-05b"], L17+"hl-an.txt"),
+     E("SRC-HAN-appel", "When to call", ["Have a pounding heartbeat, skipping heartbeats, or a slower-than-normal heart rate.", "Have been fainting."], ["KE-100-04b", "KE-100-05a"], L17+"hl-an.txt"),
+     ], date="October 20, 2022", annee=2022),
+  HL("SRC-HL-BOULIMIE", "Bulimia Nervosa", "bulimia-nervosa", "Personnes atteintes et leurs proches.", [
+     E("SRC-HBN-signes", "Symptoms", ["Teeth marks on the backs of the hands or calluses on the knuckles from self-induced vomiting."], ["KE-100-06", "KE-100-03"], L17+"hl-bn.txt"),
+     E("SRC-HBN-potassium", "Symptoms", ["Has low levels of potassium or other blood electrolyte imbalances."], ["KE-100-06", "KE-100-04a"], L17+"hl-bn.txt"),
+     E("SRC-HBN-poids", "Symptoms", ["But most people with bulimia are in their normal weight range."], ["KE-100-01", "KE-100-06"], L17+"hl-bn.txt"),
+     E("SRC-HBN-dents", "Topic Overview", ["Acid in the mouth from vomiting can cause tooth decay, gum disease, and loss of tooth enamel"], ["KE-100-04a", "KE-100-06"], L17+"hl-bn.txt"),
+     E("SRC-HBN-traitement", "Treatment", ["Bulimia can be treated with psychological counselling and sometimes medicines, such as antidepressants."], ["KE-100-05d", "KE-100-05c"], L17+"hl-bn.txt"),
+     E("SRC-HBN-tcc", "Counselling", ["To use nutritional counselling to help you learn how to eat three meals and two snacks a day and avoid unhealthy diets.", "To develop a plan to learn proper coping skills to prevent future relapses"], ["KE-100-05d"], L17+"hl-bn.txt"),
+     ], date="October 20, 2022", annee=2022),
+  SX("SRC-MFC-ANOREXIE-2023", "Approach to anorexia nervosa and atypical anorexia nervosa in adolescents", "Le Médecin de famille canadien", "Can Fam Physician 2023;69(6):387-391 (résumé)", 2023, 5, "Synthèse canadienne (résumé)", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10266399/", "Adolescents suivis en première ligne.", [
+     E("SRC-MAN-traitement", "Résumé", ["Treatment primarily involves a combination of renourishment and psychotherapy, generally through family-based therapy, with pharmacotherapy playing a lesser role."], ["KE-100-05c"], L17+"ta-an.txt"),
+     E("SRC-MAN-biais", "Résumé", ["High rates of atypical anorexia nervosa indicate a need for providers to have awareness of weight biases and stigmas."], ["KE-100-01"], L17+"ta-an.txt"),
+     ], note=RESUME17, verif=VERIF_RES17),
+]
+AO("SRC-", {
+  "EDU-critere": ["KE-087-07a", "KE-017-03c"], "EDU-72": ["KE-087-07a"], "EDU-soins": ["KE-087-07b", "KE-087-07a"],
+  "MGA-proches": ["KE-087-03"], "ACD-confidentialite": ["KE-087-03"], "ACD-collateral": ["KE-087-03"],
+  "KATZ-somatique": ["KE-092-01", "KE-092-03"], "KATZ-differentiel": ["KE-092-03"], "KATZ-comorbidite": ["KE-092-03"],
+  "BC-ALC-depistage": ["KE-092-05", "KE-017-05"], "SCP-SUI-plan": ["KE-017-03a"], "SCP-SUI-externe": ["KE-017-03c"], "SCP-SUI-confidentialite": ["KE-017-03c"], "ACPM-avertir": ["KE-017-03b", "KE-017-03c", "KE-087-03"], "MGA-volontaire": ["KE-087-07a", "KE-087-07b"], "MGA-informer": ["KE-087-07b"], "MGA-exception": ["KE-087-07a"],
+})
+
+AO("SRC-", {"HSZ-debut": ["KE-098-01a"], "QPS-induit": ["KE-098-01a"]})
+
+SOURCES += [
+  SX("SRC-CAMH-THYMOREGULATEURS", "Mood Stabilizing Medication", "Centre de toxicomanie et de santé mentale (CAMH)", "Page consultée le 22 décembre 2026", 2026, 3, "Information clinique", "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/mood-stabilizing-medication", "Personnes prenant un stabilisateur de l'humeur.", [
+     E("SRC-THR-toxicite", "Lithium", ["Signs that the amount of lithium in the body is higher than it should be include severe nausea, vomiting and diarrhea, shaking and twitching, loss of balance, slurred speech, double vision and weakness."], ["KE-091-06"], "lot17/lith-camh2.txt"),
+     E("SRC-THR-deshydratation", "Lithium", ["Lithium blood levels can increase to dangerous levels when a person becomes severely dehydrated."], ["KE-091-06"], "lot17/lith-camh2.txt"),
+     E("SRC-THR-rein", "Lithium", ["Thyroid and kidney function can be affected by lithium in some people and must be monitored regularly by your doctor."], ["KE-091-06"], "lot17/lith-camh2.txt"),
+     ]),
+]
+
+SOURCES += [
+  SX("SRC-CAMH-BENZO", "Anti-Anxiety Medications (Benzodiazepines)", "Centre de toxicomanie et de santé mentale (CAMH)", "Page consultée le 22 décembre 2026", 2026, 3, "Information clinique", "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/anti-anxiety-medications-benzodiazepines", "Personnes prenant une benzodiazépine.", [
+     E("SRC-CBZ-alcool", "Alcool", ["Benzodiazepines can be dangerous when combined with alcohol.", "Both alcohol and benzodiazepines slow down the central nervous system, which controls breathing."], ["KE-017-04", "KE-092-05"], "lot17/camh-bzd.txt"),
+     ]),
+]
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],

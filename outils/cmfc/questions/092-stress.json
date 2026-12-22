@@ -1,0 +1,481 @@
+{
+ "sujet": {
+  "rang": 92,
+  "titre": "Stress"
+ },
+ "note": "Lot 17. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-092-01",
+   "milieu": "bureau",
+   "vignette": "Un homme de 45 ans consulte pour des maux de tête en étau et une raideur du cou depuis deux mois. Il est superviseur dans un entrepôt où trois postes sont vacants. Il a une maladie du côlon irritable, qui a empiré. Son examen neurologique et sa pression artérielle sont normaux. Il ne parle pas de stress.",
+   "questions": [
+    {
+     "id": "Q-092-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-092-01"
+     ],
+     "enonce": "Quelle question ouvre le mieux la discussion sur la cause ? Choisissez-en UNE.",
+     "choix": [
+      "Que se passe-t-il dans votre vie ces temps-ci ?",
+      "Vous n'êtes pas stressé au travail, je suppose ?",
+      "Votre employeur accepterait-il un arrêt ?",
+      "Avez-vous passé une résonance du cerveau ?",
+      "Prenez-vous assez de vacances chaque année ?"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une question ouverte et neutre permet d'explorer le stress comme cause ou facteur contributif d'une céphalée, d'une douleur ou d'une fatigue.",
+     "pourquoi_pas": {
+      "1": "Une question négative et suggestive invite à répondre non.",
+      "2": "Parler d'arrêt de travail saute l'évaluation.",
+      "3": "L'examen est normal et rien n'indique une imagerie.",
+      "4": "La question est fermée et présume la solution."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-POP-question",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-STR-physiques",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-092-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-092-02"
+     ],
+     "enonce": "Il se dit débordé au travail. Comment évaluez-vous l'effet du stress sur son fonctionnement ? Choisissez-en TROIS.",
+     "choix": [
+      "Sa concentration au travail",
+      "Ses relations à la maison",
+      "Son sommeil et son énergie",
+      "Le nombre de ses employés",
+      "Son ancienneté dans l'entreprise",
+      "Son salaire de superviseur",
+      "La superficie de l'entrepôt",
+      "Son mode de transport",
+      "Le nom de son syndicat"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On cherche à savoir s'il arrive à gérer le stress ou s'il est en détresse : concentration, relations, rendement, sommeil.",
+     "pourquoi_pas": {
+      "3": "Ce renseignement décrit son emploi, pas l'effet du stress sur son fonctionnement.",
+      "4": "Ce renseignement décrit son emploi, pas l'effet du stress sur son fonctionnement.",
+      "5": "Ce renseignement décrit son emploi, pas l'effet du stress sur son fonctionnement.",
+      "6": "Ce renseignement décrit son emploi, pas l'effet du stress sur son fonctionnement.",
+      "7": "Ce renseignement décrit son emploi, pas l'effet du stress sur son fonctionnement.",
+      "8": "Ce renseignement décrit son emploi, pas l'effet du stress sur son fonctionnement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-STR-relations",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-STR-emotions",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-092-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-092-01"
+     ],
+     "enonce": "Son côlon irritable s'est aggravé en même temps que ses maux de tête. Comment l'expliquez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le stress peut aggraver une maladie déjà présente",
+      "Le côlon irritable est la cause directe de ses céphalées",
+      "Deux maladies nouvelles sont apparues ensemble",
+      "Une tumeur cérébrale explique les deux tableaux",
+      "Le stress agit seulement sur les muscles du cou"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le stress peut causer des symptômes et aggraver des maladies existantes, comme le côlon irritable, le reflux, l'asthme ou la maladie pulmonaire obstructive chronique.",
+     "pourquoi_pas": {
+      "1": "Le côlon irritable ne provoque pas de céphalée de tension.",
+      "2": "Le côlon irritable est ancien ; il s'est aggravé.",
+      "3": "L'examen neurologique est normal et la céphalée est typique d'une tension.",
+      "4": "Le stress touche aussi le système digestif, le cœur et les poumons."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-STR-digestif",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAI-exemples",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-092-02",
+   "milieu": "bureau",
+   "vignette": "Une femme de 36 ans, monoparentale, consulte par vidéo d'une communauté éloignée. Depuis six semaines, elle pleure chaque jour, n'a plus d'intérêt pour ses activités et s'isole. Elle doit s'occuper de sa mère malade et craint de perdre son logement. Elle boit quatre verres de vin chaque soir « pour décrocher ». Elle veut un médicament pour dormir.",
+   "questions": [
+    {
+     "id": "Q-092-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-092-03"
+     ],
+     "enonce": "Que faut-il rechercher en priorité ? Choisissez-en UNE.",
+     "choix": [
+      "Un épisode dépressif caractérisé",
+      "Une réaction normale au stress",
+      "Un syndrome de fatigue chronique",
+      "Une apnée obstructive du sommeil",
+      "Une ménopause précoce"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des pleurs quotidiens, une perte d'intérêt et un retrait depuis plus de deux semaines dépassent un simple stress. On cherche une maladie mentale chez la personne qui n'arrive plus à gérer.",
+     "pourquoi_pas": {
+      "1": "La durée, la perte d'intérêt et l'isolement dépassent une réaction attendue.",
+      "2": "La fatigue chronique exige des mois de symptômes et n'explique pas la tristesse.",
+      "3": "Rien n'évoque un ronflement ni une somnolence.",
+      "4": "La ménopause précoce n'explique pas l'ensemble du tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-KATZ-comorbidite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-KATZ-differentiel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-092-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-092-05"
+     ],
+     "enonce": "Comment interprétez-vous son vin quotidien ? Choisissez-en UNE.",
+     "choix": [
+      "Un mécanisme d'adaptation nuisible à évaluer",
+      "Une habitude sociale sans conséquence",
+      "Une aide acceptable jusqu'à la fin de la crise",
+      "Un signe que son sommeil est naturellement léger",
+      "Un sujet à garder pour une visite en personne"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Boire pour « décrocher » est une stratégie inadaptée, comme fumer ou trop manger. On dépiste l'usage risqué et on aborde le lien avec le stress.",
+     "pourquoi_pas": {
+      "1": "Elle boit seule chaque soir pour calmer sa détresse ; c'est un usage à risque.",
+      "2": "L'alcool aggrave l'humeur et le sommeil.",
+      "3": "L'alcool fragmente le sommeil ; il n'en révèle pas la nature.",
+      "4": "Le sujet peut et doit être abordé en vidéo, surtout en région éloignée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-STR-adaptation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-ALC-depistage",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-092-006",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-092-04b"
+     ],
+     "enonce": "Quelles ressources lui proposez-vous dès aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "Le service Info-Social 811",
+      "Du répit pour sa mère",
+      "Une cure de vitamines",
+      "Un déménagement rapide",
+      "Un deuxième emploi",
+      "Un antipsychotique au coucher"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les solutions visent la source du stress : une consultation psychosociale accessible jour et nuit et une aide pour la proche malade.",
+     "pourquoi_pas": {
+      "2": "Les vitamines n'agissent pas sur la cause de sa détresse.",
+      "3": "Un déménagement précipité ajoute un stress majeur.",
+      "4": "Un deuxième emploi augmente la charge.",
+      "5": "Les antipsychotiques sont déconseillés pour l'insomnie primaire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSG-services",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CER-communautaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-092-007",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-092-05"
+     ],
+     "enonce": "Pourquoi évitez-vous de prescrire une benzodiazépine pour dormir ? Choisissez-en UNE.",
+     "choix": [
+      "L'association à l'alcool est dangereuse",
+      "Le médicament met des semaines à agir",
+      "Le médicament entraîne une prise de poids",
+      "Le médicament exige un suivi du foie",
+      "Le médicament retarde l'endormissement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'alcool et les benzodiazépines ralentissent tous deux le système nerveux central, qui commande la respiration. Leur association est dangereuse, et l'usage prolongé expose à la dépendance.",
+     "pourquoi_pas": {
+      "1": "Ce délai est celui des antidépresseurs ; une benzodiazépine agit vite.",
+      "2": "La prise de poids concerne plutôt certains antipsychotiques.",
+      "3": "Aucun suivi hépatique courant n'est exigé ; le problème est ailleurs.",
+      "4": "Elle raccourcit l'endormissement ; ce sont ses risques qui posent problème."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CBZ-alcool",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWP-benzo",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-092-03",
+   "milieu": "domicile",
+   "vignette": "Vous visitez à domicile un homme de 78 ans atteint de la maladie de Parkinson. Sa conjointe de 74 ans, votre patiente, se plaint de fatigue et de palpitations. Elle dort quatre heures par nuit, ne voit plus ses amies et a haussé le ton contre son mari hier. Son électrocardiogramme et sa thyréostimuline étaient normaux le mois dernier.",
+   "questions": [
+    {
+     "id": "Q-092-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-092-04a"
+     ],
+     "enonce": "Quel facteur contribue le plus à son état ? Choisissez-en UNE.",
+     "choix": [
+      "Une charge d'aidante trop lourde",
+      "Une hyperthyroïdie non traitée",
+      "Un vieillissement normal à son âge",
+      "Une arythmie non diagnostiquée",
+      "Un trouble de la personnalité"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On se sent stressé quand les exigences dépassent les ressources. Ici, les soins de nuit, l'isolement et l'absence de relève s'additionnent.",
+     "pourquoi_pas": {
+      "1": "Sa thyréostimuline était normale le mois dernier.",
+      "2": "L'épuisement et la perte de contacts ne sont pas normaux avec l'âge.",
+      "3": "L'électrocardiogramme est normal et le contexte explique les palpitations.",
+      "4": "Un comportement isolé sous tension n'est pas un trouble de la personnalité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CST-ressources",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-STR-chronique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-092-009",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-092-05"
+     ],
+     "enonce": "Que devez-vous lui demander à propos de la dispute d'hier ? Choisissez-en UNE.",
+     "choix": [
+      "S'il y a déjà eu des gestes brusques ou de la peur",
+      "Si son mari a mérité d'être réprimandé",
+      "Si les voisins ont entendu leur discussion par la fenêtre",
+      "Si elle regrette de prendre soin de lui",
+      "Si le couple a déjà consulté un avocat"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La violence peut être une réponse inadaptée au stress. On pose la question avec respect, pour la sécurité des deux personnes.",
+     "pourquoi_pas": {
+      "1": "La question blâme le patient et justifie le geste.",
+      "2": "L'avis des voisins n'évalue pas le danger.",
+      "3": "La question culpabilise l'aidante et ferme la discussion.",
+      "4": "Un volet juridique n'aide pas à évaluer le risque immédiat."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-STR-adaptation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CER-autrui",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-092-010",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-092-04b"
+     ],
+     "enonce": "Quelles solutions lui proposez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Du répit à domicile",
+      "Un groupe d'aidants",
+      "La reprise de ses sorties",
+      "Un sédatif chaque nuit",
+      "Un tonique à la caféine",
+      "Une cure de sommeil",
+      "Un jeûne d'une semaine",
+      "Un test d'effort annuel",
+      "Une coupure avec ses enfants"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Les mesures utiles réduisent la charge et renforcent le réseau : une personne bien entourée gère mieux le stress.",
+     "pourquoi_pas": {
+      "3": "Un sédatif ne réduit pas la charge et augmente le risque de chute.",
+      "4": "La caféine aggrave les palpitations et l'insomnie.",
+      "5": "Une cure de sommeil n'est pas un traitement reconnu et laisse la cause intacte.",
+      "6": "Un jeûne aggraverait la fatigue.",
+      "7": "Ce test n'est pas indiqué et n'agit pas sur la cause.",
+      "8": "Elle a besoin de plus de soutien, pas de moins."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-STR-soutien",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CER-communautaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

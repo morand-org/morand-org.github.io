@@ -1,0 +1,854 @@
+{
+ "sujet": {
+  "rang": 17,
+  "titre": "Crise"
+ },
+ "note": "Lot 17. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-017-01",
+   "milieu": "bureau",
+   "vignette": "Un homme de 42 ans arrive sans rendez-vous en fin d'après-midi. Il vient d'apprendre que son employeur ferme et que sa conjointe demande le divorce. Il tremble et répète « je ne sais plus quoi faire ». Vous avez trois patients en attente. Il est suivi chez vous depuis dix ans et n'a pas d'antécédent psychiatrique.",
+   "questions": [
+    {
+     "id": "Q-017-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-01a"
+     ],
+     "enonce": "Que faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Le voir maintenant et prévenir les patients en attente",
+      "Lui donner un long rendez-vous pour la semaine prochaine",
+      "Le diriger vers une clinique sans rendez-vous",
+      "Lui remettre une ordonnance par la secrétaire",
+      "Lui demander d'écrire ses problèmes et de revenir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une crise ne se planifie pas. On prend le temps nécessaire, même sans rendez-vous, surtout pour évaluer le danger.",
+     "pourquoi_pas": {
+      "1": "Un délai d'une semaine laisse une personne en crise sans évaluation du risque.",
+      "2": "Vous le connaissez depuis dix ans ; l'envoyer ailleurs brise la continuité.",
+      "3": "Un médicament sans évaluation est risqué.",
+      "4": "La consigne retarde l'évaluation et le laisse seul."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSG-crise",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAI-urgent",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-01b",
+      "KE-017-01c"
+     ],
+     "enonce": "Quelle réponse l'aide le plus au début de l'entretien ? Choisissez-en UNE.",
+     "choix": [
+      "« C'est beaucoup d'un seul coup ; racontez-moi. »",
+      "« Vous trouverez un meilleur emploi, c'est certain. »",
+      "« D'autres ont vécu bien pire et s'en sont sortis. »",
+      "« Calmez-vous, sinon je ne pourrai pas vous aider. »",
+      "« Votre conjointe a sûrement ses raisons, non ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'écoute active, l'empathie et la validation de l'émotion diminuent la détresse et permettent d'explorer la situation.",
+     "pourquoi_pas": {
+      "1": "Une réassurance prématurée ferme la discussion.",
+      "2": "La comparaison minimise sa souffrance.",
+      "3": "Cette condition ajoute de la pression.",
+      "4": "La question prend parti et le met sur la défensive."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AGA-ecoute",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-reformuler",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-003",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-017-03a",
+      "KE-017-03b"
+     ],
+     "enonce": "Il s'apaise un peu. Que devez-vous demander avant son départ ? Choisissez-en TROIS.",
+     "choix": [
+      "Des idées de se tuer",
+      "Des idées de violence",
+      "La sécurité de ses enfants",
+      "Le motif de la fermeture",
+      "Le nom de l'avocat",
+      "Le montant de son salaire",
+      "L'âge de sa conjointe",
+      "Le prix de sa maison",
+      "Son poste au travail"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On évalue le danger pour soi et pour autrui, et on pense aux autres personnes touchées par la crise, dont les enfants.",
+     "pourquoi_pas": {
+      "3": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
+      "4": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
+      "5": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
+      "6": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
+      "7": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres.",
+      "8": "Ce détail de la situation ne renseigne pas sur la sécurité du patient ni sur celle des autres."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CER-autrui",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-SUI-plan",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-004",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-02a",
+      "KE-017-02c"
+     ],
+     "enonce": "Il n'a pas d'idées suicidaires. Que prévoyez-vous avec lui avant qu'il parte ? Choisissez-en DEUX.",
+     "choix": [
+      "Un proche à appeler ce soir",
+      "Une visite de suivi dans la semaine",
+      "Un congé d'un an de son métier",
+      "Une décision ferme sur le divorce",
+      "Un déménagement avant la fin du mois",
+      "Une cure fermée de désintoxication"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Le plan s'appuie sur ses ressources personnelles et comporte un suivi rapide, convenu ensemble.",
+     "pourquoi_pas": {
+      "2": "La durée est arbitraire et il perd déjà son emploi.",
+      "3": "On évite les grandes décisions en pleine crise.",
+      "4": "Un déménagement ajoute un stress majeur.",
+      "5": "Rien n'indique une dépendance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CER-suivi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CER-exemples",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-017-02",
+   "milieu": "bureau",
+   "vignette": "Vous revoyez une femme de 39 ans, deux semaines après l'incendie de son logement. Elle dort mal et se dit « à bout ». Un médecin de l'urgence lui a prescrit du lorazépam trois fois par jour, sans date de fin. Elle passe ses soirées à jouer en ligne « pour ne pas penser ». Elle vous demande de lui prêter 300 $ jusqu'à l'arrivée de l'assurance.",
+   "questions": [
+    {
+     "id": "Q-017-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-04"
+     ],
+     "enonce": "Que faites-vous du lorazépam ? Choisissez-en UNE.",
+     "choix": [
+      "Convenir dès maintenant d'un plan de baisse et d'arrêt",
+      "Le renouveler pour un an, puisqu'elle dort encore si mal",
+      "L'arrêter aujourd'hui, sans autre mesure",
+      "Le remplacer par de la quétiapine au coucher",
+      "Doubler la dose du soir jusqu'à son relogement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une benzodiazépine commencée durant une crise ne se poursuit pas sans révision. Le plan de diminution et d'arrêt se discute tôt avec la personne.",
+     "pourquoi_pas": {
+      "1": "Une ordonnance longue favorise la dépendance.",
+      "2": "Après deux semaines de prise régulière, un arrêt brusque peut causer un rebond.",
+      "3": "Un antipsychotique est déconseillé pour l'insomnie primaire.",
+      "4": "Une hausse augmente la sédation et la dépendance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWP-plan",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWP-benzo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWP-insomnie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-006",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-017-05"
+     ],
+     "enonce": "Que vous inspirent ses soirées de jeu en ligne ? Choisissez-en UNE.",
+     "choix": [
+      "Une stratégie d'adaptation à explorer sans jugement",
+      "Un loisir utile à encourager jusqu'à son relogement complet",
+      "Une preuve qu'elle se remet bien de l'incendie",
+      "Un sujet privé qui ne concerne pas ses soins",
+      "Un trouble de la personnalité à confirmer"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Après une crise, on cherche les façons nuisibles de s'adapter : jeu, alcool, drogues, tabac, alimentation. On demande aussi combien elle y dépense.",
+     "pourquoi_pas": {
+      "1": "Le jeu utilisé pour fuir peut devenir problématique, surtout avec un manque d'argent.",
+      "2": "Elle se dit à bout et dort mal.",
+      "3": "Les conduites d'adaptation font partie de l'évaluation.",
+      "4": "Un comportement récent après un sinistre ne pose pas ce diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-STR-adaptation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-02d"
+     ],
+     "enonce": "Que répondez-vous à sa demande d'argent ? Choisissez-en UNE.",
+     "choix": [
+      "Refuser avec tact et l'aider à joindre un service d'aide",
+      "Lui prêter la somme, mais en lui demandant un reçu bien signé",
+      "Lui donner l'argent, sans l'inscrire au dossier",
+      "Demander à la secrétaire de lui avancer la somme",
+      "Lui offrir de travailler à la clinique en échange"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Prêter de l'argent franchit les limites professionnelles et transforme la relation. On oriente vers les ressources communautaires.",
+     "pourquoi_pas": {
+      "1": "Un reçu ne rend pas le prêt acceptable.",
+      "2": "Le geste brouille la relation et le cacher aggrave le problème.",
+      "3": "Déléguer le prêt au personnel franchit la même limite.",
+      "4": "Un échange de services crée une double relation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-promesses",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CER-communautaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-008",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-02b"
+     ],
+     "enonce": "Quelles ressources du réseau québécois lui proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Info-Social, jour et nuit",
+      "Le centre de crise local",
+      "Le bureau du coroner",
+      "Le Collège des médecins",
+      "Un huissier de justice",
+      "Une clinique du sommeil"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Info-Social offre une consultation psychosociale en tout temps et l'intervention de crise dans le milieu est accessible jour et nuit.",
+     "pourquoi_pas": {
+      "2": "Le coroner enquête sur les décès.",
+      "3": "Le Collège encadre la profession ; il n'offre pas d'aide en crise.",
+      "4": "Un huissier signifie des documents.",
+      "5": "Une clinique du sommeil ne répond pas à une crise."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSG-services",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-017-03",
+   "milieu": "urgence",
+   "vignette": "Vous êtes de garde à l'urgence. Une femme de 27 ans, agressée il y a plusieurs années, consulte pour une lacération du cuir chevelu. Quand on tire le rideau et qu'un agent lui demande de s'étendre, elle se fige, fixe le mur et ne répond plus. Son pouls est à 110/min. Sa glycémie et sa saturation sont normales.",
+   "questions": [
+    {
+     "id": "Q-017-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-017-08b"
+     ],
+     "enonce": "Comment interprétez-vous sa réaction ? Choisissez-en UNE.",
+     "choix": [
+      "Une dissociation liée à un trauma ravivé",
+      "Un refus de collaborer avec le personnel",
+      "Une crise d'épilepsie généralisée",
+      "Une demande déguisée de sédatifs",
+      "Une intoxication grave aux opioïdes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le silence, le retrait, l'agressivité ou l'état figé peuvent être des réponses à un trauma ravivé.",
+     "pourquoi_pas": {
+      "1": "La voir comme non coopérative conduit à la brusquer.",
+      "2": "Il n'y a ni mouvements ni perte de tonus.",
+      "3": "Elle n'a rien demandé ; ce jugement retarde l'aide.",
+      "4": "Une intoxication grave ralentit la respiration et abaisse la saturation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-reconnaitre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TIP-manifestations",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-010",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-017-08a"
+     ],
+     "enonce": "Quels éléments de la visite ont pu raviver le trauma ? Choisissez-en DEUX.",
+     "choix": [
+      "Le rideau tiré sans explication",
+      "L'ordre de s'étendre",
+      "La mesure de la glycémie",
+      "Le numéro du dossier",
+      "L'heure de son arrivée",
+      "La prise de la saturation"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les situations qui rappellent l'impuissance et la perte de contrôle ravivent un trauma : se sentir isolée, recevoir un ordre, devoir s'étendre.",
+     "pourquoi_pas": {
+      "2": "Ce geste courant n'est pas celui qui a précédé sa réaction.",
+      "3": "Ce geste courant n'est pas celui qui a précédé sa réaction.",
+      "4": "Ce geste courant n'est pas celui qui a précédé sa réaction.",
+      "5": "Ce geste courant n'est pas celui qui a précédé sa réaction."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-retrauma",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-08c"
+     ],
+     "enonce": "Que faites-vous maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Vous présenter et l'aider à se situer ici et maintenant",
+      "Lui demander de raconter toute l'agression passée en détail",
+      "Lui dire de fermer les yeux et de se détendre",
+      "La maintenir en place pour fermer la plaie",
+      "Lui administrer un sédatif avant tout échange"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'ancrage ramène l'attention au présent : dire qui on est, où elle est, lui faire nommer ce qu'elle voit, les yeux ouverts.",
+     "pourquoi_pas": {
+      "1": "Le récit détaillé peut aggraver la détresse ; on se limite à ce qui est utile aux soins.",
+      "2": "Le mot « détendez-vous » et les yeux fermés peuvent être eux-mêmes déclencheurs.",
+      "3": "La contention est traumatisante, surtout pour une personne déjà agressée.",
+      "4": "La sédation sans consentement enlève encore du contrôle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-ancrage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TIP-yeux",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-TIP-mots",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-08c"
+     ],
+     "enonce": "Elle répond de nouveau. Comment poursuivez-vous la réparation de la plaie ? Choisissez-en UNE.",
+     "choix": [
+      "Lui offrir des choix et expliquer chaque étape",
+      "Agir vite, sans parler, pour abréger la visite",
+      "Reporter la réparation à la semaine suivante",
+      "Demander à l'agent de rester près du lit",
+      "Lui promettre qu'elle n'aura plus peur ici"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La sécurité, la confiance, le choix et la collaboration sont les principes des soins qui tiennent compte des traumas.",
+     "pourquoi_pas": {
+      "1": "Le silence et la rapidité renforcent la perte de contrôle.",
+      "2": "Une plaie se ferme dans les heures qui suivent.",
+      "3": "L'agent est associé à l'élément déclencheur.",
+      "4": "On évite les promesses qu'on ne peut pas tenir."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-principes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-intentions",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-017-04",
+   "milieu": "urgence",
+   "vignette": "Vous êtes en vol vers une communauté du Nord, à deux heures de la piste la plus proche. L'agent de bord demande un médecin : un passager de 61 ans a une douleur thoracique, transpire et est très inquiet. Une dizaine de passagers se lèvent pour regarder. Une infirmière voyage aussi à bord.",
+   "questions": [
+    {
+     "id": "Q-017-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-07a"
+     ],
+     "enonce": "Quelle est votre première action ? Choisissez-en UNE.",
+     "choix": [
+      "Vous présenter, garder votre calme et évaluer le passager",
+      "Exiger un atterrissage immédiat avant d'avoir vu le passager",
+      "Attendre de voir si un autre médecin se propose",
+      "Demander au passager s'il a une assurance médicale",
+      "Lui faire signer une décharge de responsabilité"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "En situation imprévue, on agit avec calme et méthode : se présenter, sécuriser les lieux, évaluer, puis décider.",
+     "pourquoi_pas": {
+      "1": "La décision se prend avec l'équipage, à partir d'une évaluation.",
+      "2": "Attendre retarde des soins peut-être vitaux ; au Québec, l'aide est même une obligation légale.",
+      "3": "L'assurance n'a pas de place dans une urgence.",
+      "4": "Une décharge n'est pas exigée et fait perdre du temps."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GSM-ressources",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GSM-quebec",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-07b",
+      "KE-017-07c"
+     ],
+     "enonce": "Quelles ressources mobilisez-vous à bord ? Choisissez-en TROIS.",
+     "choix": [
+      "L'infirmière parmi les passagers",
+      "L'oxygène et la trousse de bord",
+      "Le soutien médical au sol, par radio",
+      "Les médicaments d'un autre passager",
+      "Les conseils des passagers voisins",
+      "Un appel vidéo à son employeur",
+      "Le repas chaud de l'équipage",
+      "Un manuel de pilotage",
+      "Les valises de la soute"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On repère les personnes compétentes et le matériel disponible, et on demande de l'aide tôt.",
+     "pourquoi_pas": {
+      "3": "Le médicament d'autrui est inconnu et risqué ; la trousse de bord est contrôlée.",
+      "4": "Les curieux gênent les soins.",
+      "5": "L'employeur ne peut pas aider et la confidentialité s'applique.",
+      "6": "Un patient avec douleur thoracique reste à jeun en attendant l'évaluation.",
+      "7": "Le manuel n'a pas d'utilité clinique.",
+      "8": "La soute est inaccessible en vol."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GSM-ressources",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AGA-collegue",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-07d"
+     ],
+     "enonce": "Jusqu'où vont vos soins dans ce contexte ? Choisissez-en UNE.",
+     "choix": [
+      "Des soins de base, jusqu'au relais aux secours",
+      "Les mêmes soins que dans une salle d'urgence",
+      "Une surveillance à distance, sans intervenir",
+      "Des gestes invasifs, vu l'éloignement de la piste",
+      "Un avis verbal, sans toucher au passager"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les soins possibles hors d'un milieu clinique sont plus simples. On répond au danger immédiat avec ce qui est disponible, puis on transfère les soins aux secours.",
+     "pourquoi_pas": {
+      "1": "Les moyens d'une salle d'urgence n'existent pas à bord.",
+      "2": "S'abstenir d'agir ne répond pas au danger.",
+      "3": "Un geste invasif sans matériel ni surveillance expose à un tort.",
+      "4": "L'évaluation demande un examen, avec son accord."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GSM-base",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GSM-releve",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-017-05",
+   "milieu": "hopital",
+   "vignette": "Vous dirigez un groupe de médecine familiale rattaché à un hôpital. Hier, un homme de 50 ans, en crise après un congédiement, a menacé la secrétaire puis s'est mis à pleurer. Il a dit vouloir « en finir » et a montré des comprimés. Un collègue l'a accompagné à l'urgence, où il est maintenant hospitalisé. Le personnel est secoué ; il n'existe pas de procédure écrite.",
+   "questions": [
+    {
+     "id": "Q-017-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-017-03c"
+     ],
+     "enonce": "Pourquoi l'accompagnement à l'urgence était-il le bon choix ? Choisissez-en UNE.",
+     "choix": [
+      "Le risque suicidaire était élevé et immédiat",
+      "Le personnel ne voulait plus lui parler",
+      "La clinique fermait dans l'heure suivante",
+      "Le congédiement exigeait un certificat",
+      "Les menaces méritaient une sanction"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une intention exprimée avec un moyen à portée constitue un risque élevé et immédiat : on envoie à l'urgence, accompagné.",
+     "pourquoi_pas": {
+      "1": "Le malaise du personnel se traite autrement.",
+      "2": "L'horaire ne détermine pas le niveau de risque.",
+      "3": "Un certificat ne demande pas l'urgence.",
+      "4": "L'urgence sert à protéger, pas à punir."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CER-urgence",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CER-accompagner",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-017",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-017-06"
+     ],
+     "enonce": "Que mettez-vous en place avec toute l'équipe ? Choisissez-en TROIS.",
+     "choix": [
+      "Une procédure d'urgence écrite",
+      "Une formation du personnel",
+      "Un bouton d'alarme à l'accueil",
+      "Un refus des patients en crise",
+      "Une porte barrée de l'intérieur",
+      "Un seul employé sur place le soir",
+      "Des chaises entre lui et la sortie",
+      "Un silence sur l'incident d'hier",
+      "Une fouille de chaque patient"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Un plan de sécurité écrit, connu du personnel, avec un moyen d'appeler à l'aide et des sorties dégagées, prépare le milieu aux crises.",
+     "pourquoi_pas": {
+      "3": "Refuser ces patients les prive de soins.",
+      "4": "Une porte barrée empêche de fuir ou de recevoir de l'aide.",
+      "5": "Un employé seul est plus vulnérable.",
+      "6": "Les meubles ne doivent pas bloquer la sortie.",
+      "7": "Une rencontre après l'événement aide l'équipe.",
+      "8": "La fouille systématique est disproportionnée et stigmatisante."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OSP-procedures",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OSP-alarme",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-AGA-debreffage",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-017-018",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-017-06"
+     ],
+     "enonce": "Comment disposez-vous les bureaux de consultation ? Choisissez-en UNE.",
+     "choix": [
+      "Le personnel près de la sortie, sans meuble pour la bloquer",
+      "Le bureau contre la porte pour décourager les départs",
+      "Le patient et le médecin assis face à face, dans le coin du fond",
+      "Des objets lourds sur le bureau pour pouvoir se défendre",
+      "Une porte verrouillée dès le début de chaque consultation"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une sortie rapide et dégagée évite que quelqu'un soit coincé.",
+     "pourquoi_pas": {
+      "1": "Un meuble devant la porte empêche de sortir.",
+      "2": "Le coin du fond coince les deux personnes.",
+      "3": "Un objet lourd peut devenir une arme.",
+      "4": "Une porte verrouillée empêche la fuite et l'arrivée d'aide."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OSP-sortie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,791 @@
+{
+ "sujet": {
+  "rang": 87,
+  "titre": "Schizophrénie"
+ },
+ "note": "Lot 17. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-087-01",
+   "milieu": "bureau",
+   "vignette": "Un étudiant de 19 ans vous consulte à la demande de sa mère. Depuis huit mois, ses notes chutent, il ne voit plus ses amis et il néglige son hygiène. Il parle peu et semble détaché. Il s'est mis à recouvrir de carton la caméra de son ordinateur. Il fume du cannabis chaque soir depuis deux ans. Son examen physique est normal.",
+   "questions": [
+    {
+     "id": "Q-087-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-087-01a"
+     ],
+     "enonce": "Quelle hypothèse expliquerait le mieux l'ensemble du tableau ? Choisissez-en UNE.",
+     "choix": [
+      "Un début de schizophrénie",
+      "Un trouble d'anxiété sociale",
+      "Un trouble de l'adaptation",
+      "Une dépendance aux écrans",
+      "Un trouble du déficit de l'attention"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le déclin scolaire, le retrait social, la perte d'intérêt et la méfiance chez un jeune adulte sont des signes précoces de schizophrénie. Il faut y penser devant un changement durable de comportement, même sans hallucination.",
+     "pourquoi_pas": {
+      "1": "L'anxiété sociale explique le retrait, mais ni la négligence de l'hygiène ni la méfiance envers la caméra.",
+      "2": "Aucun facteur de stress déclencheur n'est décrit et le tableau s'aggrave depuis huit mois.",
+      "3": "Il cache sa caméra par méfiance ; rien n'indique un usage excessif des écrans.",
+      "4": "Ce trouble débute dans l'enfance et n'entraîne ni détachement affectif ni idées de surveillance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSZ-debut",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-QPS-prodrome",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-087-04",
+      "KE-087-02"
+     ],
+     "enonce": "Quels éléments devez-vous rechercher à l'entrevue de ce jeune homme ? Choisissez-en TROIS.",
+     "choix": [
+      "L'usage d'amphétamines ou de cocaïne",
+      "Des hallucinations auditives",
+      "Des idées de se faire du mal",
+      "Des allergies saisonnières",
+      "Le nombre de portions de légumes",
+      "Un antécédent d'asthme léger",
+      "Son dernier examen de la vue",
+      "Une entorse durant l'été",
+      "Des rhumes à répétition"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Devant une psychose possible, on précise les symptômes psychotiques, le danger pour soi ou pour autrui et l'usage de toutes les substances. Le cannabis, la cocaïne et les amphétamines augmentent le risque d'épisode psychotique.",
+     "pourquoi_pas": {
+      "3": "Cette question ne précise ni les symptômes psychotiques, ni le danger, ni une cause toxique.",
+      "4": "Cette question ne précise ni les symptômes psychotiques, ni le danger, ni une cause toxique.",
+      "5": "Cette question ne précise ni les symptômes psychotiques, ni le danger, ni une cause toxique.",
+      "6": "Cette question ne précise ni les symptômes psychotiques, ni le danger, ni une cause toxique.",
+      "7": "Cette question ne précise ni les symptômes psychotiques, ni le danger, ni une cause toxique.",
+      "8": "Cette question ne précise ni les symptômes psychotiques, ni le danger, ni une cause toxique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-QPS-drogues",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSZ-suicide",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-087-05"
+     ],
+     "enonce": "Il entend des voix depuis trois semaines et accepte d'être aidé ; il n'a aucune idée de se blesser ou de blesser autrui. Quelle est la meilleure conduite ? Choisissez-en UNE.",
+     "choix": [
+      "Le diriger rapidement vers un programme de premiers épisodes psychotiques",
+      "Le revoir dans trois mois, après un arrêt complet du cannabis",
+      "Demander une évaluation neuropsychologique avant toute référence",
+      "Commencer un antidépresseur et réévaluer la réponse à six semaines",
+      "Demander une garde en établissement pour débuter le traitement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le but est de réduire la durée de psychose non traitée. Au Québec, un intervenant du programme analyse la situation dans un délai de 24 à 72 heures suivant la demande.",
+     "pourquoi_pas": {
+      "1": "Attendre l'arrêt du cannabis prolonge la psychose non traitée ; les deux problèmes se traitent ensemble.",
+      "2": "Cette évaluation n'est pas nécessaire pour référer et retarderait le traitement.",
+      "3": "Un antidépresseur ne traite pas la psychose et retarde les soins spécialisés.",
+      "4": "Il accepte l'aide et ne présente pas de danger grave et immédiat."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PEP-duree",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PEP-delai",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-087-03"
+     ],
+     "enonce": "Sa mère vous téléphone le lendemain pour connaître le diagnostic ; il a refusé que vous lui parliez. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Écouter ses observations sans divulguer d'information",
+      "Lui donner le diagnostic, puisqu'il habite encore chez elle",
+      "Refuser l'appel et noter le refus au dossier",
+      "Lui envoyer le résumé du dossier par la poste",
+      "Lui dire de consulter elle-même un psychiatre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un adulte apte décide de ce qui est transmis à ses proches. On peut recevoir ce que la famille a observé et reparler plus tard au patient des avantages de cet échange.",
+     "pourquoi_pas": {
+      "1": "Habiter chez un parent ne remplace pas le consentement d'un adulte apte.",
+      "2": "Refuser l'appel prive l'équipe d'observations utiles ; écouter ne brise pas le secret.",
+      "3": "Envoyer le dossier sans consentement est un bris de confidentialité.",
+      "4": "Cette réponse n'aide pas la mère et ne règle pas la question de la confidentialité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACD-confidentialite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PEP-reparler",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-087-02",
+   "milieu": "bureau",
+   "vignette": "Vous suivez une femme de 34 ans atteinte de schizophrénie, stable depuis quatre ans sous olanzapine. Elle vit en appartement supervisé. Elle vient pour sa visite semestrielle et dit que tout va bien. Son poids a augmenté de 9 kg en un an. Son indice de masse corporelle est de 32 kg/m².",
+   "questions": [
+    {
+     "id": "Q-087-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-087-02"
+     ],
+     "enonce": "Que devez-vous explorer pour juger de l'évolution de sa schizophrénie, même si elle se dit bien ? Choisissez-en TROIS.",
+     "choix": [
+      "Son fonctionnement au quotidien",
+      "La prise réelle de son médicament",
+      "Ses idées de se nuire ou de nuire",
+      "Son âge au premier épisode",
+      "Son dernier test Pap",
+      "Ses antécédents familiaux",
+      "Ses allergies saisonnières",
+      "Son niveau de scolarité",
+      "Ses opérations passées"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Le suivi d'une personne stable est structuré : symptômes positifs et négatifs, fonctionnement, danger, adhésion, effets indésirables, substances. L'arrêt du traitement est fréquent et n'est pas forcément dit spontanément.",
+     "pourquoi_pas": {
+      "3": "Cette donnée ne change pas d'une visite à l'autre ou concerne un autre volet de sa santé ; elle ne dit rien de l'évolution actuelle.",
+      "4": "Cette donnée ne change pas d'une visite à l'autre ou concerne un autre volet de sa santé ; elle ne dit rien de l'évolution actuelle.",
+      "5": "Cette donnée ne change pas d'une visite à l'autre ou concerne un autre volet de sa santé ; elle ne dit rien de l'évolution actuelle.",
+      "6": "Cette donnée ne change pas d'une visite à l'autre ou concerne un autre volet de sa santé ; elle ne dit rien de l'évolution actuelle.",
+      "7": "Cette donnée ne change pas d'une visite à l'autre ou concerne un autre volet de sa santé ; elle ne dit rien de l'évolution actuelle.",
+      "8": "Cette donnée ne change pas d'une visite à l'autre ou concerne un autre volet de sa santé ; elle ne dit rien de l'évolution actuelle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SZE-moments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSZ-arret",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-006",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-087-08"
+     ],
+     "enonce": "Quels examens font partie de la surveillance périodique de son traitement ? Choisissez-en DEUX.",
+     "choix": [
+      "Une glycémie",
+      "Un bilan lipidique",
+      "Un dosage de la vitamine B12",
+      "Une échographie thyroïdienne",
+      "Une radiographie des poumons",
+      "Un dosage du fer sérique"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La ligne directrice canadienne recommande un suivi planifié du poids, du tour de taille, de la pression, de la glycémie, des lipides, de la prolactine, de l'électrocardiogramme et des symptômes extrapyramidaux.",
+     "pourquoi_pas": {
+      "2": "Cet examen ne dépiste aucun effet indésirable habituel des antipsychotiques.",
+      "3": "Cet examen ne dépiste aucun effet indésirable habituel des antipsychotiques.",
+      "4": "Cet examen ne dépiste aucun effet indésirable habituel des antipsychotiques.",
+      "5": "Cet examen ne dépiste aucun effet indésirable habituel des antipsychotiques."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SZM-suivi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PEP-metabolique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-087-08"
+     ],
+     "enonce": "Vous remarquez qu'elle claque des lèvres et sort la langue sans s'en rendre compte. Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Une dyskinésie tardive",
+      "Une akathisie",
+      "Un syndrome malin des neuroleptiques",
+      "Une dystonie aiguë",
+      "Un tic moteur transitoire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des mouvements répétés de la langue, des lèvres ou du visage après une longue exposition évoquent une dyskinésie tardive. La diminution ou le changement du médicament améliore souvent les symptômes.",
+     "pourquoi_pas": {
+      "1": "L'akathisie est un besoin de bouger, surtout des jambes, avec une agitation ressentie.",
+      "2": "Ce syndrome donne une fièvre élevée et une instabilité cardiaque et respiratoire.",
+      "3": "La dystonie aiguë est une contraction soutenue qui survient au début du traitement.",
+      "4": "Un tic transitoire débute dans l'enfance et n'est pas lié à un antipsychotique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TDY-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TDY-risque",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-087-09"
+     ],
+     "enonce": "Elle aimerait travailler à temps partiel. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un programme de soutien à l'emploi",
+      "Un arrêt de travail prolongé",
+      "Une année complète sans symptômes d'abord",
+      "Un emploi de nuit, plus calme",
+      "Une hausse préventive de la dose"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les programmes de soutien à l'emploi, les interventions familiales et la thérapie cognitivo-comportementale sont fortement appuyés par les données canadiennes.",
+     "pourquoi_pas": {
+      "1": "L'inactivité imposée nuit au rétablissement et contredit son projet.",
+      "2": "Attendre une année sans symptômes prive la patiente d'une intervention efficace.",
+      "3": "Le travail de nuit perturbe le sommeil et peut déstabiliser la maladie.",
+      "4": "On vise la plus petite dose efficace ; une hausse préventive ajoute des effets indésirables."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SZP-interventions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PEP-emploi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-087-03",
+   "milieu": "urgence",
+   "vignette": "Un homme de 28 ans atteint de schizophrénie est amené à l'urgence par sa sœur. Depuis une semaine, il ne dort plus et entend une voix qui lui ordonne de frapper son voisin. Il a un couteau de cuisine dans son sac. Il refuse de rester. Il était stable sous rispéridone depuis deux ans.",
+   "questions": [
+    {
+     "id": "Q-087-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-087-06"
+     ],
+     "enonce": "Quelles causes de décompensation recherchez-vous auprès de lui et de sa sœur ? Choisissez-en TROIS.",
+     "choix": [
+      "L'arrêt de son médicament",
+      "La consommation de drogues",
+      "La perte d'un soutien proche",
+      "Son âge au premier épisode",
+      "Ses antécédents familiaux",
+      "Un tabagisme stable",
+      "Un vaccin reçu à l'automne",
+      "Une prise de poids lente",
+      "Son niveau de scolarité"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Devant une décompensation, on cherche l'arrêt du traitement (souvent à cause d'effets indésirables), l'usage de substances et un changement dans le soutien ou un événement stressant.",
+     "pourquoi_pas": {
+      "3": "C'est une donnée stable ou sans lien avec la maladie ; elle n'explique pas une rechute apparue en une semaine.",
+      "4": "C'est une donnée stable ou sans lien avec la maladie ; elle n'explique pas une rechute apparue en une semaine.",
+      "5": "C'est une donnée stable ou sans lien avec la maladie ; elle n'explique pas une rechute apparue en une semaine.",
+      "6": "C'est une donnée stable ou sans lien avec la maladie ; elle n'explique pas une rechute apparue en une semaine.",
+      "7": "C'est une donnée stable ou sans lien avec la maladie ; elle n'explique pas une rechute apparue en une semaine.",
+      "8": "C'est une donnée stable ou sans lien avec la maladie ; elle n'explique pas une rechute apparue en une semaine."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSZ-declencheurs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSZ-arret",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-087-07a"
+     ],
+     "enonce": "Quel élément justifie le mieux une garde préventive ? Choisissez-en UNE.",
+     "choix": [
+      "La voix qui lui ordonne de frapper, avec un couteau",
+      "Son diagnostic de schizophrénie depuis deux ans",
+      "Son insomnie qui dure depuis une semaine",
+      "La demande insistante de sa sœur inquiète",
+      "Son refus de reprendre la rispéridone"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le critère est un danger grave et immédiat pour soi ou pour autrui lié à l'état mental. Un ordre hallucinatoire visant une personne, avec une arme à portée, y répond.",
+     "pourquoi_pas": {
+      "1": "Un diagnostic psychiatrique ne suffit pas ; il faut un danger grave et immédiat.",
+      "2": "L'insomnie est un signe de rechute, sans établir un danger.",
+      "3": "L'inquiétude d'un proche est utile, mais ne remplace pas le critère de danger.",
+      "4": "Refuser un médicament est un droit et ne justifie pas à lui seul une garde."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EDU-critere",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CER-hallucination",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-087-07b"
+     ],
+     "enonce": "Il est gardé contre son gré et vous demande ce qui l'attend. Que lui expliquez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le motif de la garde et son droit d'appeler un avocat",
+      "Que la garde permet à l'équipe de le traiter malgré son refus",
+      "Que sa sœur décidera du moment de son congé",
+      "Que la garde préventive durera au moins un mois",
+      "Que ses droits sont suspendus durant la garde"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La personne gardée doit connaître le lieu et le motif de sa garde ainsi que son droit de communiquer avec ses proches et un avocat. L'explication claire aide aussi à préserver le lien.",
+     "pourquoi_pas": {
+      "1": "La garde retient la personne ; elle n'autorise pas à traiter sans consentement.",
+      "2": "Un proche ne décide pas de la fin de la garde.",
+      "3": "Sans l'autorisation d'un juge, la garde préventive dure au plus 72 heures.",
+      "4": "Elle conserve ses droits, dont celui de consulter un avocat."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MGA-informer",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EDU-72",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-EDU-soins",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-087-07c"
+     ],
+     "enonce": "Il sera hospitalisé en psychiatrie. Quel est votre rôle comme médecin de famille ? Choisissez-en UNE.",
+     "choix": [
+      "Garder le contact avec l'équipe et prévoir un suivi rapide",
+      "Fermer son dossier jusqu'à un congé définitif",
+      "Laisser la psychiatrie s'occuper aussi de toute sa santé physique",
+      "Attendre qu'il vous rappelle s'il en a besoin",
+      "Lui conseiller un autre médecin de famille"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les soins partagés supposent une communication régulière avec les services de santé mentale et un rôle clair pour le médecin de famille après le congé.",
+     "pourquoi_pas": {
+      "1": "Fermer le dossier brise la continuité au moment où le risque de rechute est élevé.",
+      "2": "La santé physique de ces patients reste une responsabilité de première ligne.",
+      "3": "Après une décompensation, l'absence de rendez-vous fixé mène à une perte de suivi.",
+      "4": "Changer de médecin rompt le lien sans motif."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CER-partage",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-087-04",
+   "milieu": "hopital",
+   "vignette": "Une femme de 41 ans est hospitalisée en médecine pour une pneumonie. Elle a reçu un diagnostic de schizophrénie il y a trois mois, après un seul épisode de dix jours survenu dans les jours suivant une forte consommation d'amphétamines. Elle n'a plus de symptômes. On lui a prescrit deux antipsychotiques. Ce matin, sa température est à 40,1 °C, son pouls à 138/min et sa respiration à 32/min ; elle est rigide et confuse.",
+   "questions": [
+    {
+     "id": "Q-087-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-087-08"
+     ],
+     "enonce": "Quel diagnostic lié à ses médicaments devez-vous envisager sans délai ? Choisissez-en UNE.",
+     "choix": [
+      "Un syndrome malin des neuroleptiques",
+      "Une dyskinésie tardive avec rigidité",
+      "Un parkinsonisme médicamenteux",
+      "Une akathisie avec agitation",
+      "Une dystonie aiguë généralisée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une fièvre élevée avec des changements du rythme cardiaque et de la respiration chez une personne sous antipsychotique impose d'évoquer un syndrome malin, qui met la vie en danger. La rigidité et la confusion l'appuient.",
+     "pourquoi_pas": {
+      "1": "La dyskinésie tardive donne des mouvements répétés, sans fièvre ni instabilité.",
+      "2": "Le parkinsonisme donne une rigidité, sans fièvre élevée ni confusion.",
+      "3": "L'akathisie est une agitation des jambes, sans fièvre ni rigidité.",
+      "4": "La dystonie est une contraction soutenue, sans fièvre ni confusion."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NMS-signes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-087-08"
+     ],
+     "enonce": "Que faites-vous immédiatement ? Choisissez-en UNE.",
+     "choix": [
+      "Cesser les antipsychotiques et demander les soins intensifs",
+      "Doubler l'antibiotique et réévaluer le lendemain",
+      "Ajouter un anticholinergique et poursuivre le reste",
+      "Donner un antipsychotique injectable contre l'agitation",
+      "Garder un seul des deux antipsychotiques à demi-dose"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "C'est une urgence : le médicament en cause est arrêté et la patiente est évaluée tout de suite dans un milieu où elle peut être surveillée et soutenue.",
+     "pourquoi_pas": {
+      "1": "La pneumonie peut donner de la fièvre, mais la rigidité et la confusion ne doivent pas attendre à demain.",
+      "2": "Poursuivre l'antipsychotique entretient la réaction.",
+      "3": "Un antipsychotique injectable aggraverait la réaction.",
+      "4": "Une dose réduite maintient l'exposition au médicament en cause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NMS-signes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-015",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-087-01b"
+     ],
+     "enonce": "Elle se rétablit et demande si elle a vraiment une schizophrénie. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "L'épisode a pu être causé par la drogue ; il faut le réévaluer",
+      "Le diagnostic est définitif, puisqu'il a été posé par un psychiatre",
+      "L'absence de symptômes prouve que les médicaments agissent",
+      "La maladie est guérie et le suivi n'a plus d'utilité",
+      "Un scanner cérébral permettra de confirmer la maladie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une psychose apparue peu après la prise d'une substance peut être un trouble induit. Un diagnostic posé tôt se révise selon l'évolution.",
+     "pourquoi_pas": {
+      "1": "Un diagnostic psychiatrique repose sur l'évolution et se révise à la lumière de nouveaux éléments.",
+      "2": "La disparition des symptômes s'explique aussi par l'arrêt de la drogue.",
+      "3": "Un suivi reste nécessaire pour préciser le diagnostic et prévenir une rechute.",
+      "4": "L'imagerie écarte une cause organique ; elle ne confirme pas une schizophrénie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-QPS-induit",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SZE-moments",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-017",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-087-04",
+      "KE-087-01b"
+     ],
+     "enonce": "Que vérifiez-vous avec elle pour distinguer une psychose causée par la drogue d'une schizophrénie ? Choisissez-en DEUX.",
+     "choix": [
+      "Le moment de la prise de drogue",
+      "Des symptômes avant la drogue",
+      "Le nom de son fournisseur",
+      "Le coût de sa consommation",
+      "Sa réaction à la pneumonie",
+      "Son tabagisme à l'adolescence"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La chronologie tranche : une psychose qui débute pendant ou peu après la prise oriente vers un trouble induit, alors que des symptômes antérieurs orientent vers une maladie primaire.",
+     "pourquoi_pas": {
+      "2": "Cette donnée ne renseigne pas sur l'ordre d'apparition de la consommation et des symptômes.",
+      "3": "Cette donnée ne renseigne pas sur l'ordre d'apparition de la consommation et des symptômes.",
+      "4": "Cette donnée ne renseigne pas sur l'ordre d'apparition de la consommation et des symptômes.",
+      "5": "Cette donnée ne renseigne pas sur l'ordre d'apparition de la consommation et des symptômes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-QPS-induit",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SZS-frequent",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-087-016",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-087-08"
+     ],
+     "enonce": "Si un antipsychotique redevient nécessaire, quel principe suivez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un seul médicament, à la plus petite dose efficace",
+      "Deux médicaments, chacun à demi-dose",
+      "Une dose élevée d'emblée, puis une baisse",
+      "Une prise au besoin, selon les symptômes",
+      "Une rotation entre plusieurs médicaments chaque trimestre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La ligne directrice canadienne recommande la plus petite dose efficace et déconseille l'association systématique de plusieurs antipsychotiques.",
+     "pourquoi_pas": {
+      "1": "Associer deux antipsychotiques additionne les effets indésirables sans avantage établi.",
+      "2": "Une dose élevée d'emblée augmente le risque de réaction grave.",
+      "3": "Une prise au besoin ne prévient pas les rechutes.",
+      "4": "Changer sans motif expose à une nouvelle instabilité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SZM-dose",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
