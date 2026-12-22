@@ -103,11 +103,11 @@
      "enonce": "L'évaluation est faite et la suite organisée. Il reste cinq minutes. Que proposez-vous pour les autres points ? Choisissez-en DEUX.",
      "choix": [
       "Convenir ensemble des deux prochaines priorités",
-      "Lui dire de choisir un autre médecin",
+      "La diriger vers l'urgence pour le reste",
       "Traiter les six points en une minute chacun",
       "Inscrire la liste au dossier et fixer un suivi",
-      "Jeter la liste pour repartir à neuf",
-      "Lui demander de ne plus faire de liste"
+      "Lui remettre un dépliant sur chaque point",
+      "Demander à son mari de choisir les points"
      ],
      "bonnes": [
       0,
@@ -116,10 +116,10 @@
      "a_choisir": 2,
      "explication": "On dresse avec la personne une liste par priorité, on trouve un terrain d'entente et on planifie la suite.",
      "pourquoi_pas": {
-      "1": "Un rejet qui rompt la continuité.",
+      "1": "Les autres points ne sont pas urgents.",
       "2": "Une revue éclair fait manquer des problèmes.",
-      "4": "La liste est une source utile d'information.",
-      "5": "La liste aide à préparer la visite."
+      "4": "L'information seule ne fixe ni priorité ni suivi.",
+      "5": "Les priorités sont celles de la patiente."
      },
      "sources": [
       {

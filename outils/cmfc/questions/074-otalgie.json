@@ -347,11 +347,11 @@
      "enonce": "Quels autres renseignements utiles demandez-vous au père ? Choisissez-en DEUX.",
      "choix": [
       "Si elle réagit moins aux sons à la maison",
-      "Si elle a eu la roséole",
-      "Si elle préfère dormir sur le ventre",
+      "Si elle a réagi à ses derniers vaccins",
+      "Si elle frotte son oreille gauche",
       "Ce qu'elle reçoit contre la douleur",
-      "Si elle mange des arachides",
-      "Si elle a eu des coliques"
+      "Si elle a eu un rhume l'été dernier",
+      "Si elle tousse après avoir couru"
      ],
      "bonnes": [
       0,
@@ -360,10 +360,10 @@
      "a_choisir": 2,
      "explication": "La réaction aux sons et à la parole précise le besoin d'évaluer l'audition. Le médicament donné, la dose et l'horaire montrent si la douleur est bien soulagée.",
      "pourquoi_pas": {
-      "1": "Cette infection passée n'influence pas l'oreille.",
-      "2": "Cette position n'explique pas l'otite à cet âge.",
-      "4": "Une allergie alimentaire ne cause pas d'otites.",
-      "5": "Elles ne sont pas liées aux otites."
+      "1": "Cela ne guide pas le traitement de l'otite.",
+      "2": "Ce geste est peu fiable, et le tympan gauche est normal.",
+      "4": "Un rhume ancien n'explique pas l'épisode actuel.",
+      "5": "Cette question cherche un asthme."
      },
      "sources": [
       {
@@ -438,11 +438,11 @@
      "enonce": "Quelles régions examinez-vous avec soin aujourd'hui ? Choisissez-en DEUX.",
      "choix": [
       "La bouche et l'oropharynx",
-      "Les ganglions du creux de l'aine",
+      "Les ganglions des aisselles",
       "Les ganglions du cou",
-      "Les réflexes des jambes",
+      "La sensibilité des pieds",
       "Le fond d'œil",
-      "La paroi de l'abdomen"
+      "Les pouls des jambes"
      ],
      "bonnes": [
       0,
@@ -451,10 +451,10 @@
      "a_choisir": 2,
      "explication": "Un cancer de la tête et du cou, une cause dentaire, l'articulation temporomandibulaire et le rachis cervical peuvent projeter une douleur à l'oreille. On palpe la langue, les amygdales et le cou.",
      "pourquoi_pas": {
-      "1": "Ils ne drainent pas la tête et le cou.",
-      "3": "Rien n'évoque une atteinte de la moelle.",
+      "1": "Une lésion de la bouche ou de la gorge se draine d'abord vers le cou.",
+      "3": "Elle cherche une neuropathie, sans lien avec l'otalgie.",
       "4": "Il ne montre pas la cause de cette otalgie.",
-      "5": "Elle n'explique pas la douleur."
+      "5": "Le tabac les rend utiles un jour, mais ils n'expliquent pas l'otalgie."
      },
      "sources": [
       {
@@ -647,8 +647,8 @@
      "enonce": "Quels facteurs de cette histoire augmentaient son risque ? Choisissez-en DEUX.",
      "choix": [
       "Le diabète",
-      "L'heure des douleurs",
-      "Le côté atteint",
+      "La prise de metformine",
+      "L'absence de fièvre",
       "L'âge avancé",
       "La vie en groupe",
       "L'usage de gouttes"
@@ -660,8 +660,8 @@
      "a_choisir": 2,
      "explication": "Les personnes âgées, immunosupprimées ou diabétiques sont les plus à risque.",
      "pourquoi_pas": {
-      "1": "La douleur nocturne est un indice, pas un facteur de risque.",
-      "2": "Le côté n'a pas d'influence.",
+      "1": "C'est le diabète, pas son traitement, qui augmente le risque.",
+      "2": "Elle est fréquente dans cette maladie et n'est pas un facteur de risque.",
       "4": "L'infection ne se transmet pas entre résidents.",
       "5": "Elles sont le traitement habituel de l'otite externe."
      },

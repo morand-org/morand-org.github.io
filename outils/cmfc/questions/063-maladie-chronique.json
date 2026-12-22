@@ -71,8 +71,8 @@
       "Avez-vous mangé plus sucré hier ?",
       "Avez-vous des signes d'infection ?",
       "Votre mère a-t-elle un diabète ?",
-      "Vos lunettes sont-elles à jour ?",
-      "Prenez-vous un multivitamine ?"
+      "Quel âge aviez-vous au diagnostic ?",
+      "Avez-vous changé de lecteur récemment ?"
      ],
      "bonnes": [
       0,
@@ -83,8 +83,8 @@
      "pourquoi_pas": {
       "1": "Un écart alimentaire élève la glycémie, mais ne cause pas une cétose si l'insuline est prise.",
       "3": "L'histoire familiale n'explique pas la décompensation.",
-      "4": "Le suivi des yeux compte à long terme, pas pour cet épisode.",
-      "5": "Un multivitamine ne déclenche pas une acidocétose."
+      "4": "La durée du diabète est connue et ne déclenche pas l'épisode.",
+      "5": "L'appareil de mesure ne cause pas l'acidocétose."
      },
      "sources": [
       {
@@ -467,7 +467,7 @@
       "Un programme d'activité physique adapté",
       "Une attelle rigide portée jour et nuit",
       "Une thérapie cognitivo-comportementale",
-      "Une cure de jeûne",
+      "Une diète sans gluten",
       "Un arrêt de toute activité sociale"
      ],
      "bonnes": [
@@ -479,7 +479,7 @@
      "pourquoi_pas": {
       "0": "Le repos prolongé affaiblit les muscles.",
       "2": "L'immobilisation continue raidit les articulations.",
-      "4": "Le jeûne n'a pas de place ici.",
+      "4": "Sans maladie cœliaque, elle n'est pas un traitement reconnu de la douleur.",
       "5": "L'isolement aggrave la douleur et l'humeur."
      },
      "sources": [

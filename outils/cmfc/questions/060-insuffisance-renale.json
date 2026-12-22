@@ -386,12 +386,12 @@
             "Une déplétion volémique",
             "Une obstruction urinaire",
             "Un médicament néphrotoxique",
-            "Une carence en vitamine B12",
-            "Une hypercholestérolémie",
-            "Une ostéoporose",
-            "Une cataracte",
-            "Une hypoacousie",
-            "Une migraine"
+            "Une néphropathie diabétique ancienne",
+            "Une hyperkaliémie",
+            "Une anémie d'origine rénale",
+            "Un vieillissement du rein",
+            "Une polykystose rénale",
+            "Une néphroangiosclérose"
           ],
           "bonnes": [
             0,
@@ -401,12 +401,12 @@
           "a_choisir": 3,
           "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on corrige les facteurs déclenchants réversibles (p. ex. déplétion volémique, maladie fébrile, médicaments). Une insuffisance rénale aiguë sans cause facilement réversible (comme une déplétion volémique ou des AINS) justifie une consultation. L'échographie est indiquée devant des symptômes urinaires obstructifs.",
           "pourquoi_pas": {
-            "3": "La carence en vitamine B12 n'est pas une cause d'insuffisance rénale aiguë.",
-            "4": "L'hypercholestérolémie n'est pas un facteur réversible d'insuffisance rénale aiguë.",
-            "5": "L'ostéoporose n'est pas un facteur réversible d'insuffisance rénale aiguë.",
-            "6": "La cataracte n'a pas de lien avec la fonction rénale.",
-            "7": "L'hypoacousie n'a pas de lien avec la fonction rénale.",
-            "8": "La migraine n'a pas de lien avec la fonction rénale."
+            "3": "Elle évolue lentement et ne se corrige pas.",
+            "4": "C'est une conséquence de l'atteinte rénale, pas sa cause.",
+            "5": "C'est une conséquence d'une maladie rénale chronique.",
+            "6": "Il n'est pas réversible et n'explique pas une hausse en trois jours.",
+            "7": "C'est une maladie héréditaire et irréversible.",
+            "8": "Elle vient de l'hypertension de longue date et n'est pas réversible."
           },
           "sources": [
             {

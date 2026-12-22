@@ -395,14 +395,14 @@
      "enonce": "Quels renseignements déterminent si elle doit recevoir une thromboprophylaxie ? Choisissez-en TROIS.",
      "choix": [
       "L'embolie pulmonaire antérieure",
-      "La date de son dernier vaccin contre la grippe",
+      "Le germe trouvé dans ses expectorations",
       "Ses antécédents de saignement ou d'ulcère",
-      "Son groupe sanguin et son rhésus",
+      "Sa saturation avec l'oxygène",
       "Sa mobilité réduite",
-      "La couleur de ses expectorations",
+      "Sa dose quotidienne de furosémide",
       "Son taux de cholestérol LDL",
       "Son allergie à la pénicilline",
-      "Son niveau de scolarité"
+      "Sa pression artérielle de 118/70 mmHg"
      ],
      "bonnes": [
       0,
@@ -412,12 +412,12 @@
      "a_choisir": 3,
      "explication": "La décision met en balance le risque de thrombose (âge, immobilité, insuffisance cardiaque, embolie antérieure) et le risque de saignement (ulcère, saignement récent, plaquettes basses).",
      "pourquoi_pas": {
-      "1": "Il protège des infections, sans orienter cette décision.",
-      "3": "Il ne figure pas parmi les critères.",
-      "5": "Elle aide peu, même pour la pneumonie.",
+      "1": "Il guide l'antibiotique, pas la prophylaxie.",
+      "3": "Elle guide le traitement respiratoire.",
+      "5": "Elle ne change pas la décision d'anticoaguler.",
       "6": "Il n'influence pas ce risque.",
       "7": "Elle guide l'antibiotique, pas l'anticoagulant.",
-      "8": "Il guide l'enseignement, pas l'indication."
+      "8": "Elle est normale et ne change pas la décision."
      },
      "sources": [
       {
