@@ -21,9 +21,9 @@
           "choix": [
             "Le sexe et le nombre de ses partenaires",
             "Le moment de la dernière relation à risque",
-            "L'âge de ses premières règles",
+            "La durée habituelle de ses règles",
             "Ses antécédents familiaux de cancer",
-            "Son groupe sanguin et son facteur Rh",
+            "La marque de sa pilule contraceptive",
             "Le nombre de ses grossesses"
           ],
           "bonnes": [
@@ -33,10 +33,10 @@
           "a_choisir": 2,
           "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), l'évaluation du niveau de risque détermine les infections à rechercher, les analyses et la pertinence d'un dépistage périodique, et oriente le counseling. Elle porte sur les comportements sexuels (sexe et nombre des partenaires, pratiques), les habitudes de vie (alcool, drogues et voie de consommation) et le moment de la dernière activité à risque.",
           "pourquoi_pas": {
-            "2": "L'âge des premières règles ne renseigne pas sur le risque d'ITSS.",
-            "3": "Les antécédents familiaux de cancer ne font pas partie de l'évaluation du risque d'ITSS.",
-            "4": "Le groupe sanguin n'a pas de lien avec le risque d'ITSS.",
-            "5": "Le nombre de grossesses ne détermine pas les infections à rechercher."
+            "2": "Ce renseignement ne fait pas partie de l'évaluation du niveau de risque d'ITSS du guide québécois.",
+            "3": "Ce renseignement ne fait pas partie de l'évaluation du niveau de risque d'ITSS du guide québécois.",
+            "4": "Ce renseignement ne fait pas partie de l'évaluation du niveau de risque d'ITSS du guide québécois.",
+            "5": "Ce renseignement ne fait pas partie de l'évaluation du niveau de risque d'ITSS du guide québécois."
           },
           "sources": [
             {
@@ -206,9 +206,9 @@
             "Ses pratiques sexuelles orales et anales",
             "Le sexe de ses partenaires",
             "La couleur de l'écoulement",
-            "Ses antécédents de varicelle",
-            "Sa consommation de café",
-            "Son vaccin contre la grippe"
+            "L'intensité des brûlures",
+            "Ses antécédents d'ITSS",
+            "Son statut vaccinal contre le VPH"
           ],
           "bonnes": [
             0,
@@ -218,9 +218,9 @@
           "explication": "Selon l'INESSS (syndromes associés aux ITSS, 2024), les analyses microbiologiques doivent être faites à tous les sites exposés. Le Guide québécois de dépistage des ITSS (MSSS) précise que l'évaluation du risque porte sur le sexe et le nombre des partenaires et sur les pratiques sexuelles.",
           "pourquoi_pas": {
             "2": "La couleur de l'écoulement n'indique pas les sites exposés.",
-            "3": "La varicelle n'a pas de lien avec les sites à prélever.",
-            "4": "La consommation de café n'oriente pas les prélèvements.",
-            "5": "La vaccination contre la grippe n'oriente pas les prélèvements."
+            "3": "L'intensité des brûlures n'indique pas les sites exposés.",
+            "4": "Une ITSS passée modifie l'évaluation du risque, mais n'indique pas les sites exposés cette fois-ci.",
+            "5": "Le statut vaccinal guide la prévention, pas le choix des sites."
           },
           "sources": [
             {

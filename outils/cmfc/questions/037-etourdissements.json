@@ -20,20 +20,20 @@
      "enonce": "Que lui demandez-vous d'abord pour préciser la nature de ses étourdissements ? Choisissez-en UNE.",
      "choix": [
       "S'il sent une rotation ou un début d'évanouissement",
-      "S'il a déjà eu la varicelle dans son enfance",
-      "S'il porte des lunettes pour lire le journal",
-      "S'il dort plutôt sur le dos ou sur le côté la nuit",
-      "S'il boit du café décaféiné le matin"
+      "S'il entend des bourdonnements dans une oreille",
+      "S'il se sent anxieux pendant ses étourdissements",
+      "Si un parent a déjà souffert de vertiges",
+      "S'il a déjà eu des étourdissements par le passé"
      ],
      "bonnes": [
       0
      ],
      "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le vertige est une sensation de rotation liée à un trouble de l'équilibre, alors que la syncope est une perte de conscience partielle ou complète, habituellement due à une baisse passagère du débit sanguin cérébral. L'anamnèse doit d'abord distinguer un vertige d'une présyncope ou d'une syncope.",
      "pourquoi_pas": {
-      "1": "Cet antécédent n'aide pas à préciser la nature des étourdissements.",
-      "2": "Le port de lunettes ne distingue pas un vertige d'une présyncope.",
-      "3": "La position de sommeil ne précise pas le type d'étourdissement.",
-      "4": "Le café décaféiné n'aide pas à distinguer les types d'étourdissement."
+      "1": "Les acouphènes orientent vers une cause otologique, mais ne distinguent pas un vertige d'une présyncope.",
+      "2": "L'anxiété peut accompagner tout type d'étourdissement et ne le caractérise pas.",
+      "3": "Les antécédents familiaux ne précisent pas ce que le patient ressent.",
+      "4": "Les épisodes passés ne précisent pas ce qu'il ressent maintenant."
      },
      "sources": [
       {
@@ -104,12 +104,12 @@
       "La tamsulosine",
       "L'hydrochlorothiazide",
       "L'amlodipine",
-      "Un supplément de vitamine D",
-      "Des larmes artificielles",
-      "Un shampooing antipelliculaire",
-      "Une crème hydratante",
+      "L'atorvastatine",
+      "Le pantoprazole",
+      "L'acétaminophène",
       "Un supplément de calcium",
-      "Un vaccin contre le zona"
+      "La lévothyroxine",
+      "Un corticostéroïde nasal"
      ],
      "bonnes": [
       0,
@@ -119,12 +119,12 @@
      "a_choisir": 3,
      "explication": "Selon l'Association des urologues du Canada, l'effet indésirable le plus fréquent des alphabloquants est l'étourdissement. Selon la ligne directrice canadienne sur la maladie de Parkinson, les médicaments qui causent une hypotension orthostatique comprennent les diurétiques et les antihypertenseurs. La révision de tous ses médicaments peut révéler une cause réversible.",
      "pourquoi_pas": {
-      "3": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
-      "4": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
-      "5": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
-      "6": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
-      "7": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements.",
-      "8": "Ce produit ne cause pas d'hypotension orthostatique ni d'étourdissements."
+      "3": "Ce médicament ne cause pas d'hypotension orthostatique ; une prise chez lui n'expliquerait pas ses symptômes au lever.",
+      "4": "Ce médicament ne cause pas d'hypotension orthostatique ; une prise chez lui n'expliquerait pas ses symptômes au lever.",
+      "5": "Ce médicament ne cause pas d'hypotension orthostatique ; une prise chez lui n'expliquerait pas ses symptômes au lever.",
+      "6": "Ce médicament ne cause pas d'hypotension orthostatique ; une prise chez lui n'expliquerait pas ses symptômes au lever.",
+      "7": "Ce médicament ne cause pas d'hypotension orthostatique ; une prise chez lui n'expliquerait pas ses symptômes au lever.",
+      "8": "Ce médicament ne cause pas d'hypotension orthostatique ; une prise chez lui n'expliquerait pas ses symptômes au lever."
      },
      "sources": [
       {
@@ -207,12 +207,12 @@
       "Une ataxie",
       "Une dysarthrie",
       "Une diplopie",
-      "Une hyperlaxité du pouce",
-      "Un souffle abdominal",
-      "Un érythème malaire",
-      "Une adénopathie inguinale",
-      "Une onychomycose",
-      "Une sensibilité de l'épaule"
+      "Un signe de Tinel",
+      "Un signe de Lasègue",
+      "Un signe de Kernig",
+      "Une bradykinésie",
+      "Un tremblement de repos",
+      "Une amyotrophie des mains"
      ],
      "bonnes": [
       0,
@@ -222,12 +222,12 @@
      "a_choisir": 3,
      "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'ischémie vertébrobasilaire se manifeste par des symptômes du tronc cérébral et du cervelet comme la diplopie, la dysarthrie, la dysphagie, le vertige non positionnel et l'ataxie. L'examen neurologique minutieux recherche ces signes chez tout patient étourdi.",
      "pourquoi_pas": {
-      "3": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
-      "4": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
-      "5": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
-      "6": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
-      "7": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet.",
-      "8": "Ce signe ne fait pas partie de la recherche d'une atteinte du tronc cérébral ou du cervelet."
+      "3": "Ce signe ne témoigne pas d'une atteinte du tronc cérébral ou du cervelet.",
+      "4": "Ce signe ne témoigne pas d'une atteinte du tronc cérébral ou du cervelet.",
+      "5": "Ce signe ne témoigne pas d'une atteinte du tronc cérébral ou du cervelet.",
+      "6": "Ce signe ne témoigne pas d'une atteinte du tronc cérébral ou du cervelet.",
+      "7": "Ce signe ne témoigne pas d'une atteinte du tronc cérébral ou du cervelet.",
+      "8": "Ce signe ne témoigne pas d'une atteinte du tronc cérébral ou du cervelet."
      },
      "sources": [
       {
@@ -348,9 +348,9 @@
       "Sa prise d'apixaban",
       "Son coup à la tête il y a un mois",
       "Ses acouphènes déjà connus",
-      "Sa maladie de Ménière ancienne",
-      "Son allergie au pollen",
-      "Sa myopie corrigée"
+      "Sa baisse auditive connue",
+      "Ses crises de trois heures",
+      "Son âge de 66 ans, à lui seul"
      ],
      "bonnes": [
       0,
@@ -359,10 +359,10 @@
      "a_choisir": 2,
      "explication": "Selon la ligne directrice de la Colombie-Britannique sur la commotion cérébrale (source provinciale), la prise d'un anticoagulant ou d'un antiplaquettaire est un signal d'alarme après un traumatisme crânien. Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le traumatisme craniocérébral fait partie des causes de trouble vestibulaire central persistant.",
      "pourquoi_pas": {
-      "2": "Cet élément ne laisse pas soupçonner une cause grave sous-jacente.",
-      "3": "Cet élément ne laisse pas soupçonner une cause grave sous-jacente.",
-      "4": "Cet élément ne laisse pas soupçonner une cause grave sous-jacente.",
-      "5": "Cet élément ne laisse pas soupçonner une cause grave sous-jacente."
+      "2": "Cet élément appartient au tableau habituel de sa maladie de Ménière.",
+      "3": "Cet élément appartient au tableau habituel de sa maladie de Ménière.",
+      "4": "Ces crises correspondent à sa maladie de Ménière connue ; c'est le déséquilibre continu qui est nouveau.",
+      "5": "L'âge seul ne justifie pas ici une investigation plus poussée."
      },
      "sources": [
       {
@@ -603,10 +603,10 @@
      "choix": [
       "Cesser toute activité",
       "Mâcher de l'AAS en l'absence d'allergie",
-      "Prendre une douche chaude",
-      "Manger un repas copieux",
-      "Monter l'escalier pour se réchauffer",
-      "Prendre un somnifère"
+      "Prendre de l'ibuprofène",
+      "Marcher pour garder la circulation",
+      "Prendre un antiacide et attendre",
+      "Prendre l'antihypertenseur d'un proche"
      ],
      "bonnes": [
       0,
@@ -615,10 +615,10 @@
      "a_choisir": 2,
      "explication": "Selon Cœur + AVC (signes de crise cardiaque), devant des signes de crise cardiaque, on appelle le 9-1-1, on cesse toute activité et on mâche et avale de l'AAS (un comprimé de 325 mg ou deux de 81 mg) si on n'y est pas allergique ou intolérant.",
      "pourquoi_pas": {
-      "2": "Cette mesure n'est pas recommandée et peut aggraver son état.",
-      "3": "Cette mesure n'est pas recommandée et peut aggraver son état.",
-      "4": "Cette mesure n'est pas recommandée et peut aggraver son état.",
-      "5": "Cette mesure n'est pas recommandée et peut aggraver son état."
+      "2": "Cette mesure n'est pas recommandée devant des signes de crise cardiaque.",
+      "3": "Cette mesure n'est pas recommandée devant des signes de crise cardiaque.",
+      "4": "Cette mesure n'est pas recommandée devant des signes de crise cardiaque.",
+      "5": "Cette mesure n'est pas recommandée devant des signes de crise cardiaque."
      },
      "sources": [
       {

@@ -247,10 +247,10 @@
           "choix": [
             "Une valvulopathie",
             "Une tachyarythmie",
-            "Un reflux gastro-œsophagien",
-            "Une arthrose des genoux",
-            "Une hyperplasie de la prostate",
-            "Une rhinite allergique"
+            "Une dyslipidémie isolée",
+            "Une insuffisance veineuse",
+            "Une péricardite ancienne",
+            "Un asthme mal contrôlé"
           ],
           "bonnes": [
             0,
@@ -288,20 +288,20 @@
           "enonce": "Quel dosage ajoutez-vous pour chercher une maladie systémique qui peut causer ou aggraver l'insuffisance cardiaque ? Choisissez-en UN.",
           "choix": [
             "La thyréostimuline (TSH)",
-            "L'antigène prostatique spécifique",
+            "Le cortisol du matin",
             "Le facteur rhumatoïde",
             "La vitamine B12",
-            "La sérologie de Lyme"
+            "Les anticorps antitransglutaminase"
           ],
           "bonnes": [
             0
           ],
           "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), le bilan initial vise à confirmer ou à exclure l'insuffisance cardiaque et à trouver une maladie systémique qui pourrait influer sur son apparition ou son évolution, comme une dysfonction thyroïdienne.",
           "pourquoi_pas": {
-            "1": "La ligne directrice donne la dysfonction thyroïdienne comme exemple de maladie systémique à rechercher ; ce dosage n'est pas proposé.",
-            "2": "La ligne directrice donne la dysfonction thyroïdienne comme exemple de maladie systémique à rechercher ; ce dosage n'est pas proposé.",
-            "3": "La ligne directrice donne la dysfonction thyroïdienne comme exemple de maladie systémique à rechercher ; ce dosage n'est pas proposé.",
-            "4": "La ligne directrice donne la dysfonction thyroïdienne comme exemple de maladie systémique à rechercher ; ce dosage n'est pas proposé."
+            "1": "Ce dosage ne cherche pas une maladie systémique qui cause habituellement l'insuffisance cardiaque.",
+            "2": "Ce dosage ne cherche pas une maladie systémique qui cause habituellement l'insuffisance cardiaque.",
+            "3": "Ce dosage ne cherche pas une maladie systémique qui cause habituellement l'insuffisance cardiaque.",
+            "4": "Ce dosage ne cherche pas une maladie systémique qui cause habituellement l'insuffisance cardiaque."
           },
           "sources": [
             {
@@ -1032,12 +1032,12 @@
             "Son sexe féminin",
             "Son âge de 71 ans",
             "Son obésité",
-            "Sa vaccination contre la grippe",
-            "Son allergie à la pénicilline",
             "L'absence de fièvre",
             "Son pouls régulier",
             "Sa pression de 146/84 mmHg",
-            "Sa saturation de 93 %"
+            "Sa saturation de 93 %",
+            "L'absence de douleur",
+            "Son hypertension connue"
           ],
           "bonnes": [
             0,
@@ -1047,12 +1047,12 @@
           "a_choisir": 3,
           "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), l'œdème, la fatigue et la dyspnée sont des symptômes typiques mais non spécifiques de l'insuffisance cardiaque, et il faut envisager des présentations atypiques, surtout chez les femmes, les personnes âgées et les personnes obèses.",
           "pourquoi_pas": {
-            "3": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
-            "4": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
-            "5": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
-            "6": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
-            "7": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité.",
-            "8": "La ligne directrice ne nomme pas cet élément parmi ceux qui rendent la présentation atypique : ce sont le sexe féminin, l'âge avancé et l'obésité."
+            "3": "Cet élément ne rend pas l'insuffisance cardiaque plus difficile à reconnaître.",
+            "4": "Cet élément ne rend pas l'insuffisance cardiaque plus difficile à reconnaître.",
+            "5": "Cet élément ne rend pas l'insuffisance cardiaque plus difficile à reconnaître.",
+            "6": "Cet élément ne rend pas l'insuffisance cardiaque plus difficile à reconnaître.",
+            "7": "Cet élément ne rend pas l'insuffisance cardiaque plus difficile à reconnaître.",
+            "8": "Cet élément ne rend pas l'insuffisance cardiaque plus difficile à reconnaître."
           },
           "sources": [
             {
