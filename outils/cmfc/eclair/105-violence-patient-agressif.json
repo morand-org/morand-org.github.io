@@ -1,0 +1,814 @@
+{
+  "sujet": {
+    "rang": 105,
+    "titre": "Violence/patient agressif"
+  },
+  "note": "Lot 18, questions éclair.",
+  "questions": [
+    {
+      "id": "E-105-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-105-01a"
+      ],
+      "enonce": "Quel antécédent cherche-t-on d'abord pour prévoir un risque de violence ?",
+      "choix": [
+        "Des gestes violents",
+        "Une chirurgie récente",
+        "Un diabète ancien",
+        "Une allergie grave"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une histoire de violence est le premier élément à repérer.",
+      "sources": [
+        {
+          "extrait": "SRC-WSI-antecedents",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-105-01a"
+      ],
+      "enonce": "Quelle demande expose le plus souvent le médecin de famille à des abus ?",
+      "choix": [
+        "Une substance contrôlée",
+        "Un vaccin",
+        "Un billet d'école",
+        "Une prise de sang"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les médecins qui prescrivent des substances contrôlées risquent des abus, parfois graves.",
+      "sources": [
+        {
+          "extrait": "SRC-ABS-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-105-01a"
+      ],
+      "enonce": "Qui commet le plus souvent les abus envers les médecins de famille ?",
+      "choix": [
+        "Des patients",
+        "Des collègues",
+        "Des employés",
+        "Des fournisseurs"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les patients sont les auteurs les plus fréquents, devant leurs proches.",
+      "sources": [
+        {
+          "extrait": "SRC-ABU-auteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-105-01a"
+      ],
+      "enonce": "Que sait-on du profil d'une personne violente ?",
+      "choix": [
+        "Ce profil type n'existe pas",
+        "C'est un homme jeune",
+        "C'est une personne psychotique",
+        "C'est une personne sans emploi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On se fie aux comportements et aux antécédents, pas à l'apparence.",
+      "sources": [
+        {
+          "extrait": "SRC-WSI-profil",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-01b"
+      ],
+      "enonce": "Quel signe physique annonce une perte de contrôle ?",
+      "choix": [
+        "Des poings serrés",
+        "Un bâillement",
+        "Un regard distrait",
+        "Une toux sèche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les poings ou les mâchoires serrés et l'agitation motrice sont des signes d'alerte.",
+      "sources": [
+        {
+          "extrait": "SRC-WSI-corps",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-01b"
+      ],
+      "enonce": "Quel changement de la voix doit alerter ?",
+      "choix": [
+        "Un ton plus fort",
+        "Un léger enrouement",
+        "Un accent",
+        "Un chuchotement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une voix qui change, forte, et une respiration rapide annoncent une escalade.",
+      "sources": [
+        {
+          "extrait": "SRC-WSI-voix",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-01b"
+      ],
+      "enonce": "Que signifie le geste d'un patient en colère qui s'approche à 20 cm de vous ?",
+      "choix": [
+        "Un signe d'alerte",
+        "Un signe de confiance",
+        "Un trouble de la vue",
+        "Une demande de soutien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'intrusion dans l'espace personnel est un signe d'alerte.",
+      "sources": [
+        {
+          "extrait": "SRC-WSI-espace",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-01b"
+      ],
+      "enonce": "Que cherche-t-on parmi plusieurs signes d'alerte ?",
+      "choix": [
+        "Une escalade",
+        "Une allergie",
+        "Une simulation",
+        "Un oubli"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On surveille l'accumulation de signes et leur aggravation.",
+      "sources": [
+        {
+          "extrait": "SRC-WSI-escalade",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-01c"
+      ],
+      "enonce": "Où place-t-on sa chaise devant un patient à risque ?",
+      "choix": [
+        "Près de la sortie",
+        "Au fond de la pièce",
+        "Derrière lui",
+        "Contre le mur opposé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les meubles se placent pour permettre une sortie rapide.",
+      "sources": [
+        {
+          "extrait": "SRC-OSP-sortie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-01c"
+      ],
+      "enonce": "Qui invite-t-on à l'entrevue d'un patient menaçant ?",
+      "choix": [
+        "Un collègue",
+        "Un autre patient",
+        "Son enfant",
+        "Le livreur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un membre du personnel ou un collègue peut se joindre à la rencontre.",
+      "sources": [
+        {
+          "extrait": "SRC-AGA-collegue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-01c",
+        "KE-105-04"
+      ],
+      "enonce": "Quel dispositif permet de demander de l'aide depuis la salle d'examen ?",
+      "choix": [
+        "Un bouton d'alarme",
+        "Un interphone public",
+        "Une caméra éteinte",
+        "Un sablier"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un bouton panique ou une alarme personnelle permet d'appeler du renfort.",
+      "sources": [
+        {
+          "extrait": "SRC-OSP-alarme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-02"
+      ],
+      "enonce": "Agitation soudaine chez un patient qui sent l'alcool : quelle cause cherche-t-on aussitôt ?",
+      "choix": [
+        "Une hypoglycémie",
+        "Une hypothyroïdie",
+        "Une hyperlipidémie",
+        "Une carence en fer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypoglycémie et l'hypoxie sont rapides à trouver et à corriger.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-02"
+      ],
+      "enonce": "Que craint-on chez un homme ivre et agressif qui a une plaie à la tête ?",
+      "choix": [
+        "Un trauma crânien",
+        "Une migraine",
+        "Une sinusite aiguë",
+        "Une otite moyenne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un traumatisme crânien est une cause d'agitation à chercher sans attendre la sobriété.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-02"
+      ],
+      "enonce": "Quand évalue-t-on un patient agité et intoxiqué ?",
+      "choix": [
+        "Dès que c'est sécuritaire",
+        "Une fois sobre",
+        "Le lendemain matin",
+        "Après son congé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On n'attend pas la sobriété pour chercher et traiter une cause sous-jacente.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-02"
+      ],
+      "enonce": "Quel signe vital oublie-t-on facilement chez le patient agité ?",
+      "choix": [
+        "La température",
+        "La taille",
+        "Le poids",
+        "Le périmètre abdominal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On surveille les signes vitaux, avec une attention à la température.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-signes-vitaux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-105-02"
+      ],
+      "enonce": "Quel diagnostic est le plus probable chez un aîné opéré qui devient agressif en une nuit ?",
+      "choix": [
+        "Un delirium",
+        "Une démence",
+        "Une dépression",
+        "Une manie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un changement soudain évoque un delirium, dont on cherche la cause.",
+      "sources": [
+        {
+          "extrait": "SRC-CCC3-DIAG-delirium",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-BEA-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-03"
+      ],
+      "enonce": "Quelle est la place de la contention physique ?",
+      "choix": [
+        "Le dernier recours",
+        "Le premier geste",
+        "Une punition",
+        "Une routine de nuit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La contention physique ou chimique vient en dernier recours, dans le respect de la dignité.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-dernier",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-03"
+      ],
+      "enonce": "Quand envisage-t-on une contention ?",
+      "choix": [
+        "En cas de danger important",
+        "En cas d'insulte",
+        "En cas de refus de soins",
+        "En cas d'attente"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On l'envisage quand la personne risque de blesser quelqu'un ou elle-même.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-contention",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-03"
+      ],
+      "enonce": "Que surveille-t-on de près chez une personne sous contention ?",
+      "choix": [
+        "La respiration",
+        "Le poids",
+        "La glycosurie",
+        "La force de préhension"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On surveille la conscience, le pouls et la respiration.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-position",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-03"
+      ],
+      "enonce": "Quel médicament le guide de la C.-B. propose-t-il pour une agitation légère à modérée ?",
+      "choix": [
+        "Le midazolam",
+        "Le propranolol",
+        "La sertraline",
+        "Le lithium"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "En soins préhospitaliers, le midazolam est utilisé quand l'apaisement échoue.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-sedation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-03"
+      ],
+      "enonce": "Quelle attitude aide à désamorcer la colère d'un patient ?",
+      "choix": [
+        "Parler calmement",
+        "Hausser le ton",
+        "L'interrompre",
+        "Lui toucher le bras"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On garde une distance, on parle clairement et calmement.",
+      "sources": [
+        {
+          "extrait": "SRC-BEA-distance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-03"
+      ],
+      "enonce": "Que fait-on devant une menace imminente de coups ?",
+      "choix": [
+        "On s'éloigne",
+        "On argumente",
+        "On signe l'ordonnance",
+        "On ferme la porte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On s'éloigne du danger, on protège les autres et on appelle la sécurité ou le 911.",
+      "sources": [
+        {
+          "extrait": "SRC-CDA-danger",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-023",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-105-04"
+      ],
+      "enonce": "Que doit avoir chaque clinique contre l'agressivité ?",
+      "choix": [
+        "Un plan connu du personnel",
+        "Un agent armé",
+        "Une liste noire publique",
+        "Une salle verrouillée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le milieu établit une politique et le personnel sait quoi faire.",
+      "sources": [
+        {
+          "extrait": "SRC-CDA-equipe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-105-04"
+      ],
+      "enonce": "Que fait l'équipe après un incident violent ?",
+      "choix": [
+        "Un retour en groupe",
+        "Une enquête secrète",
+        "Un silence convenu",
+        "Un renvoi du témoin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un retour en équipe soutient le personnel et améliore le plan.",
+      "sources": [
+        {
+          "extrait": "SRC-AGA-debreffage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-105-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-105-04"
+      ],
+      "enonce": "Comment inscrit-on un comportement agressif au dossier ?",
+      "choix": [
+        "De façon factuelle",
+        "Avec ironie",
+        "En lettres rouges",
+        "Avec un diagnostic présumé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On décrit les paroles et les gestes sans jugement.",
+      "sources": [
+        {
+          "extrait": "SRC-CDA-dossier",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

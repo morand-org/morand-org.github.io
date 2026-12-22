@@ -5858,6 +5858,224 @@ SOURCES += [
      ]),
 ]
 
+# --- Lot 18 : agression sexuelle, violence familiale, patient agressif, sexualité, genre ---
+L18 = "lot18/"
+RES18 = "Document en ligne le 22 décembre 2026. Seul le résumé est lisible sans abonnement au téléchargement."
+VRES18 = {"date": D12, "acces": "Résumé officiel (API de PubMed Central)", "methode": "Citations comparées automatiquement au texte téléchargé"}
+_gi, _pp, _ca, _vp = L17+"gims.txt", L17+"ppe.txt", L18+"ipv-caep.txt", L17+"vc-peri.txt"
+_ik, _tr, _ab, _ch = L17+"cps-ipvkids.txt", L17+"cps-trans.txt", L17+"hl-abuse.txt", L17+"cmpa-chap.txt"
+_ds, _he, _hf, _g1 = L18+"dc-sex.txt", L18+"hl-ed.txt", L18+"hl-fsp.txt", L18+"g01.txt"
+_ws, _sx, _so = L18+"cchst-viol3.txt", L18+"sexu-prob.txt", L18+"sogc-ipv.txt"
+SOURCES += [
+  SX("SRC-MSSS-GIMS-2011", "Guide d'intervention médicosociale pour répondre aux besoins des victimes d'agression sexuelle", "Gouvernement du Québec, avec le ministère de la Santé et des Services sociaux (MSSS)", "Publication 11-850-01, révision 2010", 2011, 4, "Guide provincial", "https://publications.msss.gouv.qc.ca/msss/fichiers/2011/11-850-01.pdf", "Personnes victimes d'agression sexuelle, au Québec.", [
+     E("SRC-GIM-croire", "Accueil de la victime", ["n’a pas à faire la preuve qu’il y a eu agression sexuelle."], ["KE-103-01", "KE-103-05"], _gi),
+     E("SRC-GIM-trousses", "Conditions d'utilisation des 2 trousses", ["Les renseignements recueillis, soit le temps écoulé depuis l’agression sexuelle, le désir de porter plainte à la police et l’indication d’effectuer des prélèvements médicolégaux, déterminent quelle trousse sera utilisée au cours de l’intervention médicosociale."], ["KE-103-01", "KE-103-02"], _gi),
+     E("SRC-GIM-sans-plainte", "Conditions d'utilisation des 2 trousses", ["l’examen médical et les tests nécessaires pour la santé (dépistage des ITS, par exemple) seront effectués et consignés sur les formulaires de la trousse médicosociale sans prélèvements médicolégaux."], ["KE-103-01", "KE-103-02"], _gi),
+     E("SRC-GIM-14jours", "Déclaration à la police", ["la victime qui ne sait pas si elle veut porter plainte a 14 jours pour consentir à la remise de la trousse médicolégale à la police."], ["KE-103-01"], _gi),
+     E("SRC-GIM-arreter", "Examen médical", ["Il est important de rassurer la victime et de l’aviser qu’elle peut arrêter l’examen en tout temps."], ["KE-103-01"], _gi),
+     E("SRC-GIM-5jours", "Délai depuis l'agression", ["Si l’agression sexuelle remonte à 5 jours ou moins, on peut encore déceler des lésions importantes ou subtiles, et faire une prophylaxie de grossesse, si nécessaire."], ["KE-103-02"], _gi),
+     E("SRC-GIM-grossesse", "Test de grossesse", ["Chez toute adolescente ou adulte victime d’agression sexuelle ayant eu sa ménarche, on effectue un premier test de grossesse au moment de l’évaluation initiale."], ["KE-103-02"], _gi),
+     E("SRC-GIM-21jours", "Suivi", ["Si les menstruations ne sont pas de retour après 21 jours, il est bon de faire un test de grossesse."], ["KE-103-02", "KE-103-06"], _gi),
+     E("SRC-GIM-prophylaxie", "Prophylaxie", ["il se peut qu’un traitement prophylactique contre la gonorrhée, la chlamydia, l’hépatite B ou, très rarement, contre le VIH soit offert."], ["KE-103-02", "KE-103-04"], _gi),
+     E("SRC-GIM-serologie", "Hépatite B", ["Les sérologies pour l’hépatite B (HBsAg et anti-HBs) sont faites d’emblée."], ["KE-103-04"], _gi),
+     E("SRC-GIM-minimum", "Formulaires", ["Pour des raisons médicolégales, l’information à inscrire sur ces formulaires est limitée au minimum."], ["KE-103-03"], _gi),
+     E("SRC-GIM-guillemets", "Histoire médicosociale", ["On noterait cette information entre guillemets en expliquant brièvement le contexte."], ["KE-103-03"], _gi),
+     E("SRC-GIM-pertinents", "Formulaires", ["ne permettent de recueillir que les renseignements pertinents pour évaluer l’état médical de la victime et pour orienter l’examen physique et les prélèvements médicaux et médicolégaux."], ["KE-103-03"], _gi),
+     E("SRC-GIM-proches", "Parents et proches", ["Les proches ont un rôle important à jouer auprès de la victime."], ["KE-103-05"], _gi),
+     E("SRC-GIM-relance", "Suivi", ["En général, une visite médicale de relance sera proposée à toutes les victimes d’agression sexuelle."], ["KE-103-06"], _gi),
+     E("SRC-GIM-suicide", "Suivi", ["Ainsi, des idées suicidaires, une dépression, un état anxieux important peuvent surgir à la suite d’une agression sexuelle."], ["KE-103-06", "KE-103-07"], _gi),
+     E("SRC-GIM-hommes", "Hommes victimes", ["Peu d’hommes dévoilent les agressions sexuelles dont ils sont victimes."], ["KE-103-07"], _gi),
+     E("SRC-GIM-stimulation", "Mythes", ["Peu importe la stimulation sexuelle ressentie, elle ne signifie pas que la victime était consentante au moment de l’agression sexuelle."], ["KE-103-05", "KE-103-01"], _gi),
+     E("SRC-GIM-marques", "Mythes", ["il n’est pas nécessaire qu’il y ait des marques physiques pour prouver une agression sexuelle"], ["KE-103-01", "KE-103-03"], _gi),
+     ], langue="français", verif=VERIF_PDF11),
+  SX("SRC-MSSS-PPE-2024", "Guide pour la prophylaxie et le suivi après une exposition au VIH, au VHB et au VHC", "Ministère de la Santé et des Services sociaux (MSSS)", "Publication 24-338-01W", 2024, 4, "Guide provincial", "https://publications.msss.gouv.qc.ca/msss/document-000652/", "Personnes exposées au VIH, au VHB ou au VHC, au Québec.", [
+     E("SRC-PPX-agression", "Agression sexuelle et PPE anti-VIH", ["La PPE anti-VIH est généralement recommandée pour toute personne ayant subi une agression sexuelle, selon le type d’exposition (orale, vaginale anale), sauf dans les cas où il est peu probable que la source soit porteuse du VIH."], ["KE-103-04"], _pp),
+     E("SRC-PPX-72h", "PPE anti-VIH", ["Il n’y a pas d’indication concernant la prescription de la thérapie antirétrovirale plus de 72 heures après une exposition sexuelle, muqueuse ou percutanée."], ["KE-103-04"], _pp),
+     E("SRC-PPX-28j", "Recommandations", ["La PPE anti-VIH consiste en l’administration d’antirétroviraux durant une période de 28 jours."], ["KE-103-04"], _pp),
+     E("SRC-PPX-centre", "Agression sexuelle et PPE anti-VIH", ["Il est important de diriger la victime vers un centre désigné pour l’intervention médicosociale auprès des victimes d’agression sexuelle de la région."], ["KE-103-01", "KE-103-04"], _pp),
+     E("SRC-PPX-hbig", "Immunoglobulines contre l'hépatite B (HBIg)", ["Les HBIg sont recommandées pour", "les personnes non immunes", "victimes d’agression sexuelle"], ["KE-103-04"], _pp),
+     ], langue="français", verif=VERIF_PDF11),
+  SX("SRC-CAEP-VPI-2022", "CAEP Position Statement Executive Summary: Where is the love? Intimate partner violence (IPV) in the Emergency Department", "Association canadienne des médecins d'urgence (ACMU)", "CJEM 2022;24(7):691-694", 2022, 2, "Énoncé de position national", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9579564/", "Personnes victimes de violence entre partenaires intimes, à l'urgence.", [
+     E("SRC-CAV-separation", "Risque", ["There is an increased risk of homicide after separation; leaving is the riskiest action patients take"], ["KE-104-02b", "KE-104-03"], _ca),
+     E("SRC-CAV-wast", "Dépistage", ["using numerous validated screening tools such as the Woman Abuse Screening Tool (WAST)."], ["KE-104-01"], _ca),
+     E("SRC-CAV-strangulation", "Examen", ["Patients presenting with a possible strangulation injury need evaluation for any signs of significant force, such as a loss of consciousness, vascular injury signs, neurological injury or changes in phonation that may indicate an airway injury."], ["KE-104-02a", "KE-104-02b"], _ca),
+     E("SRC-CAV-police", "Confidentialité", ["In Canada, you cannot call the Police without the express consent of the patient, even if you are concerned for their safety."], ["KE-104-03"], _ca),
+     E("SRC-CAV-exceptions", "Confidentialité", ["The only way you are allowed to break confidentiality is in cases where children are in the home (even if they are not victims of the abuse), elder abuse in a long-term care setting or gunshot wounds."], ["KE-104-02a"], _ca),
+     E("SRC-CAV-dossier", "Documentation", ["Using words like ‘patient states’ or ‘patient reports’ remain factual and non-judgmental."], ["KE-104-02a", "KE-103-03"], _ca),
+     E("SRC-CAV-formes", "Introduction", ["it can encompass things like stalking, threats to take away their children, workplace sabotage, or blackmail."], ["KE-104-01", "KE-104-04"], _ca),
+     E("SRC-CAV-examen", "Examen sensible au trauma", ["informing the patient of what you will be doing for each step of your exam, never approaching a patient from behind, and allowing the patient full control to halt the examination at any time"], ["KE-088-06c", "KE-103-01", "KE-082-04"], _ca),
+     ], verif=VERIF_PMC11),
+  SX("SRC-SOGC-VPI-2005", "Intimate Partner Violence Consensus Statement", "Société des obstétriciens et gynécologues du Canada (SOGC)", "Directive clinique no 157, avril 2005", 2005, 1, "Déclaration de consensus nationale", "https://www.sexandu.ca/wp-content/uploads/2016/09/157E-CPG-April2005.pdf", "Femmes victimes de violence entre partenaires intimes.", [
+     E("SRC-SOI-reveler", "Énoncés sommaires", ["Most women do not disclose IPV spontaneously because of multiple perceived barriers; however, they often choose to disclose when asked (III)."], ["KE-104-01", "KE-082-02"], _so),
+     E("SRC-SOI-enfants", "Énoncés sommaires", ["Children whose mothers experience IPV are at greater risk of developmental difficulties and may themselves be abused (III)."], ["KE-104-02a", "KE-104-04"], _so),
+     E("SRC-SOI-sante", "Énoncés sommaires", ["Women experiencing violence have an increased risk for substance abuse, mental disorders, chronic physical disorders, and sexual health complaints (II-2)."], ["KE-104-01", "KE-082-02"], _so),
+     E("SRC-SOI-reponse", "Énoncés sommaires", ["Essential elements of health sector response include documentation, risk assessment, addressing the safety of children present in the home, facilitation of a safety plan, and effective referral and follow-up (B)."], ["KE-104-02a", "KE-104-03"], _so),
+     E("SRC-SOI-outil", "Énoncés sommaires", ["the nature of the clinician–patient relationship and how questions are asked seem more important than the screening tool (III)."], ["KE-104-01", "KE-082-02"], _so),
+     E("SRC-SOI-attitude", "Énoncés sommaires", ["Providers should be caring, nonjudgmental and respectful in their approach to asking about IPV (B)."], ["KE-104-01", "KE-082-02"], _so),
+     ], verif=VERIF_PDF11),
+  SX("SRC-INSPQ-VC-PERINATALE", "Violence conjugale et grossesse : fiche complète", "Institut national de santé publique du Québec (INSPQ)", "Portail d'information périnatale", 2023, 4, "Fiche d'information provinciale", "https://www.inspq.qc.ca/information-perinatale/fiches/violence-conjugale/fiche-complete", "Personnes enceintes et familles, au Québec.", [
+     E("SRC-VCP-cycle", "Cycle de la violence conjugale", ["La violence conjugale exercée par le partenaire sur sa victime est marquée par l’emprise et le contrôle, qui font partie du cycle de la violence."], ["KE-104-04", "KE-104-02b"], _vp),
+     E("SRC-VCP-separation", "Séparation", ["Pour plusieurs personnes, la violence conjugale se poursuit malgré la séparation ou l’arrêt des fréquentations."], ["KE-104-02b"], _vp),
+     E("SRC-VCP-anterieure", "Grossesse", ["Le principal facteur qui prédit la présence de la violence conjugale pendant la grossesse est la présence antérieure de violence au sein de la relation"], ["KE-104-01"], _vp),
+     E("SRC-VCP-conflits", "Conflit ou violence", ["ils peuvent se régler sans violence, par la négociation, le compromis et la médiation"], ["KE-104-04"], _vp),
+     E("SRC-VCP-sac", "Scénario de protection", ["Gardez une valise, une boîte ou un sac dans un endroit auquel vous pouvez avoir accès rapidement et facilement."], ["KE-104-03"], _vp),
+     E("SRC-VCP-motdepasse", "Scénario de protection", ["convenir d’un mot de passe avec une personne de confiance pour qu’elle contacte la police en cas de danger"], ["KE-104-03"], _vp),
+     E("SRC-VCP-revoir", "Scénario de protection", ["Revoyez et vérifiez votre plan de sécurité régulièrement."], ["KE-104-03"], _vp),
+     ], langue="français"),
+  SPD("SRC-SCP-VPI-ENFANTS-2023", "Recognizing and responding to children with suspected exposure to intimate partner violence between caregivers", "", "Paediatr Child Health 2024;29(3):174-180, publié le 14 novembre 2023", 2023, "recognizing-and-responding-to-children-with-suspected-exposure-to-intimate-partner-violence-between-caregivers", "Enfants et adolescents exposés à la violence entre leurs parents.", [
+     E("SRC-IPC-signalement", "Signalement", ["In Canada, suspecting CEIPV meets the threshold for a report to child welfare authorities as its own type of maltreatment or as a form of child emotional abuse or neglect"], ["KE-104-02a"], _ik),
+     E("SRC-IPC-danger", "Sécurité", ["Consider asking whether the IPV has become more severe or frequent and whether the individual using violence owns a gun, has ever tried to strangle the non-offending caregiver(s), or has threatened to use a weapon to harm a caregiver, youth, or child."], ["KE-104-02a", "KE-104-02b"], _ik),
+     E("SRC-IPC-peur", "Sécurité", ["Evaluating safety can begin with asking a caregiver whether they are afraid for their own (or a child’s) safety."], ["KE-104-02a"], _ik),
+     E("SRC-IPC-seul", "Entretien", ["do not ask about CEIPV with other family members present."], ["KE-104-01", "KE-104-02a"], _ik),
+     E("SRC-IPC-signes", "Signes", ["Unexplained caregiver behaviours may also signal IPV, such as repeatedly cancelling appointments or deferring to a partner when direct questions are asked."], ["KE-104-01"], _ik),
+     E("SRC-IPC-arret", "Après le dévoilement", ["As soon as a clinician suspects CEIPV or has received a disclosure, no further inquiry regarding CEIPV should occur"], ["KE-104-02a"], _ik),
+     E("SRC-IPC-exposition", "Définition", ["any incident of a child or youth witnessing, hearing, being involved in, or being aware of any form of violence involving their caregivers"], ["KE-104-04", "KE-104-02a"], _ik),
+     E("SRC-IPC-ressources", "Soutien", ["consider safety planning, housing options, legal and financial services, and mental health supports."], ["KE-104-03"], _ik),
+     E("SRC-IPC-interprete", "Interprète", ["be used as interpreters, especially during conversations about potential IPV"], ["KE-104-01"], _ik),
+     ]),
+  HL("SRC-HLBC-VIOLENCE", "Domestic Violence", "domestic-violence", "Public général.", [
+     E("SRC-HAB-escalade", "Signs of Domestic Violence", ["Domestic violence often starts with threats, name-calling, and slamming doors or breaking dishes, and it can build up to pushing, slapping, and other violent acts."], ["KE-104-02b"], _ab),
+     E("SRC-HAB-cycle", "Why Victims Stay", ["Abusers use verbal, emotional, and physical violence along with apologies, promises, and affection to control their victims."], ["KE-104-04"], _ab),
+     E("SRC-HAB-honte", "Why Victims Stay", ["Victims often feel tremendous shame and embarrassment and use denial as a way of coping with the abuse."], ["KE-104-04"], _ab),
+     E("SRC-HAB-enfants", "How It Affects Children", ["Children who live in homes where domestic violence occurs are more likely to have depression, anxiety, poor school performance, behaviour problems, trouble sleeping, or chronic health problems."], ["KE-104-04", "KE-104-02a"], _ab),
+     E("SRC-HAB-quitter", "How to Help", ["The most dangerous time for a victim of domestic violence can be when the person is leaving an abusive relationship, so any advice about leaving must be knowledgeable and practical."], ["KE-104-02b", "KE-104-03"], _ab),
+     E("SRC-HAB-code", "Safety Plan", ["Create a code word or sign that can be used to alert family and friends that you need help."], ["KE-104-03"], _ab),
+     E("SRC-HAB-sac", "Safety Plan", ["Have a packed bag ready with copies of your car and house keys, money or credit cards, and important papers"], ["KE-104-03"], _ab),
+     E("SRC-HAB-blessure", "Signs", ["Often the seriousness of the injury does not match up with the explanation."], ["KE-104-01", "KE-082-02"], _ab),
+     E("SRC-HAB-coupables", "How It Affects Children", ["When abuse happens, your children may feel scared and ashamed, or they may even think that they caused the problem."], ["KE-104-04"], _ab),
+     ]),
+  SX("SRC-BCEHS-COMPORTEMENT", "Clinical Practice Guideline G01: Behavioral Emergencies", "BC Emergency Health Services", "BCEHS Handbook, G01", 2026, 4, "Guide de pratique provincial", "https://handbook.bcehs.ca/clinical-practice-guidelines/g-mental-health-emergencies/g01-behavioral-emergencies/", "Personnes agitées ou agressives, en soins préhospitaliers.", [
+     E("SRC-BEA-causes", "Essentials", ["Consider and treat underlying causes Hypoxia", "Hypoglycemia", "Head injury", "Drug actions or withdrawal Infection (pneumonia, sepsis)", "Electrolyte imbalances"], ["KE-105-02"], _g1),
+     E("SRC-BEA-dernier", "Introduction", ["pharmacological and mechanical restraint should be considered as a last resort, with a focus on minimizing harm and respecting the individual's dignity."], ["KE-105-03", "KE-105-01c"], _g1),
+     E("SRC-BEA-distance", "Introduction", ["assessing the situation, maintaining a safe distance, using calm and clear communication, and understanding potential triggers."], ["KE-105-03", "KE-105-01c"], _g1),
+     E("SRC-BEA-position", "Interventions", ["ensure patient is ¾-prone if possible", "Monitor patient for changes in level of responsiveness, pulse and respiration"], ["KE-105-03"], _g1),
+     E("SRC-BEA-signes-vitaux", "Interventions", ["Monitor vital signs closely, with attention to temperature"], ["KE-105-02", "KE-105-03"], _g1),
+     E("SRC-BEA-contention", "Interventions", ["Consider restraint where patient poses significant harm to self or BCEHS clinician"], ["KE-105-03"], _g1),
+     E("SRC-BEA-sedation", "Interventions", ["If Agitation Assessment = Mild to Moderate IM or IV Midazolam"], ["KE-105-03", "KE-105-01c"], _g1),
+     ]),
+  SX("SRC-CCHST-SIGNES", "Violence and Harassment in the Workplace: Warning Signs", "Centre canadien d'hygiène et de sécurité au travail (CCHST)", "Fiche d'information Réponses SST", 2026, 3, "Fiche d'information nationale", "https://www.ccohs.ca/oshanswers/psychosocial/violence/violence_warning_signs.html", "Milieux de travail.", [
+     E("SRC-WSI-corps", "Signes physiques", ["Flushed or pale face.", "Pacing, restless, or repetitive movements.", "Clenched jaws or fists."], ["KE-105-01b"], _ws),
+     E("SRC-WSI-voix", "Signes physiques", ["Change in voice. Loud talking or chanting. Shallow, rapid breathing."], ["KE-105-01b"], _ws),
+     E("SRC-WSI-espace", "Signes physiques", ["Violating your personal space (they get too close)."], ["KE-105-01b"], _ws),
+     E("SRC-WSI-antecedents", "Autres signes", ["a potentially violent person may exhibit any or all of the following characteristics: History of violence"], ["KE-105-01a"], _ws),
+     E("SRC-WSI-profil", "Autres signes", ["there is no specific profile of a potentially violent person."], ["KE-105-01a"], _ws),
+     E("SRC-WSI-escalade", "Signes d'escalade", ["Look for multiple warning signs and for signs of escalation (the behaviours are getting worse)."], ["KE-105-01b"], _ws),
+     ]),
+  CF("SRC-MFC-ABUS-2010", "Prevalence of abusive encounters in the workplace of family physicians", "Can Fam Physician 2010;56:e101-e108 (résumé)", 2010, "https://pubmed.ncbi.nlm.nih.gov/20228289/", "Médecins de famille au Canada.", [
+     E("SRC-ABU-frequence", "Résumé", ["98% had experienced at least 1 incident of minor abuse, 75% had experienced at least 1 incident of major abuse, and 39% had experienced at least 1 incident of severe abuse."], ["KE-105-01a", "KE-105-04"], L18+"abus.txt"),
+     E("SRC-ABU-auteurs", "Résumé", ["Patients were the most common perpetrators of abuse."], ["KE-105-01a", "KE-105-04"], L18+"abus.txt"),
+     ]),
+  CF("SRC-MFC-SUBSTANCES-2014", "Abuse of family physicians by patients seeking controlled substances", "Can Fam Physician 2014;60:e131-e136 (résumé)", 2014, "https://pubmed.ncbi.nlm.nih.gov/24627397/", "Médecins de famille au Canada.", [
+     E("SRC-ABS-risque", "Résumé", ["Family physicians who prescribe controlled substances are at risk of being subjected to minor, major, or even severe abuse."], ["KE-105-01a"], L18+"agr2.txt"),
+     E("SRC-ABS-antecedents", "Résumé", ["Most (82%) of the abusers were male with a history of addiction (85%) and mental illness (39%)."], ["KE-105-01a"], L18+"agr2.txt"),
+     ]),
+]
+SOURCES += [
+  SPD("SRC-SCP-GENRE-2023", "An affirming approach to caring for transgender and gender-diverse youth", "", "Paediatr Child Health 2023;28(7):437-448, publié le 20 juin 2023", 2023, "an-affirming-approach-to-caring-for-transgender-and-gender-diverse-youth", "Jeunes trans et de la diversité de genre.", [
+     E("SRC-TRN-pronoms", "Table 2", ["Consistently use an adolescent’s preferred name and appropriate pronouns"], ["KE-088-05a"], _tr),
+     E("SRC-TRN-neutre", "Table 2", ["Phrase questions in neutral terms during history-taking to avoid assumptions"], ["KE-088-05a", "KE-088-01"], _tr),
+     E("SRC-TRN-personnel", "Table 2", ["Train all staff interacting with youth in inclusive language"], ["KE-088-05a", "KE-088-05b"], _tr),
+     E("SRC-TRN-identite", "Table 1", ["this is an individual’s internal, psychological sense of their own gender"], ["KE-088-05c"], _tr),
+     E("SRC-TRN-dysphorie", "Table 1", ["Refers to the distress that can arise from the incongruence between an individual’s experienced gender and their sex assigned at birth."], ["KE-088-05c"], _tr),
+     E("SRC-TRN-conversion", "Principes", ["are harmful and unethical and should not be undertaken"], ["KE-088-05b"], _tr),
+     E("SRC-TRN-orienter", "Orientation", ["HCPs who feel they lack the knowledge or skills to prescribe GAHT should ensure timely referral of interested adolescents to colleagues who can offer such care."], ["KE-088-05d", "KE-088-05b"], _tr),
+     E("SRC-TRN-ressources", "Orientation", ["they must refer TGD children and youth to relevant resources to support optimal care."], ["KE-088-05e", "KE-088-05d", "KE-088-05b"], _tr),
+     E("SRC-TRN-risques", "Santé mentale", ["TGD youth are at elevated risk for adverse health outcomes, including depression, anxiety, eating disorders, self-harm, and suicide"], ["KE-088-05a", "KE-088-05d"], _tr),
+     E("SRC-TRN-confidentiel", "Recommandations", ["designating some time for confidential care at all visits"], ["KE-088-03"], _tr),
+     E("SRC-TRN-attenuer", "Santé mentale", ["inclusive and non-judgmental interactions with the health care system"], ["KE-088-05a", "KE-088-05b"], _tr),
+     E("SRC-TRN-communaute", "Recommandations", ["community supports for parents and adolescents"], ["KE-088-05e"], _tr),
+     ]),
+  CF("SRC-MFC-TRANS-2019", "Trans individuals' experiences in primary care", "Can Fam Physician 2019;65:e147-e154 (résumé)", 2019, "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6467676/", "Personnes trans, en première ligne, au Canada.", [
+     E("SRC-TRX-role", "Résumé", ["The expected role of the family physician for trans patients includes hormone assessment and prescription and referrals for gender-affirming surgeries."], ["KE-088-05d", "KE-088-05b"], L18+"transexp.txt"),
+     E("SRC-TRX-besoins", "Résumé", ["The trans community has several physical and mental health needs that are not being met by the current health care system."], ["KE-088-05b", "KE-088-05e"], L18+"transexp.txt"),
+     ]),
+  SX("SRC-DC-SEXUEL-2018", "Sexual Dysfunction and Hypogonadism in Men With Diabetes", "Diabète Canada", "Lignes directrices de pratique clinique 2018, chapitre 33", 2018, 1, "Ligne directrice nationale", "https://guidelines.diabetes.ca/cpg/chapter33", "Hommes atteints de diabète.", [
+     E("SRC-DCS-depister", "Messages clés", ["All adult men with diabetes should be regularly screened for erectile dysfunction with a sexual function history."], ["KE-088-01"], _ds),
+     E("SRC-DCS-pde5", "Messages clés", ["should be offered as first-line therapy to men with diabetes wishing treatment for erectile dysfunction."], ["KE-088-04"], _ds),
+     E("SRC-DCS-hypogonadisme", "Messages clés", ["Screening for symptomatic hypogonadism in men with type 2 diabetes is recommended."], ["KE-088-04"], _ds),
+     E("SRC-DCS-testosterone", "Messages clés", ["Symptoms of low testosterone can include: diminished interest in sex, erectile dysfunction, reduced lean body mass, depressed mood and lack of energy."], ["KE-088-04"], _ds),
+     E("SRC-DCS-frequence", "Dysfonction érectile", ["affects approximately 34% to 45% of men with diabetes"], ["KE-088-01"], _ds),
+     ]),
+  SX("SRC-CUA-DE-2021", "Canadian Urological Association guideline: Erectile dysfunction", "Association des urologues du Canada (AUC)", "Can Urol Assoc J 2021;15(10):310-322 (résumé)", 2021, 1, "Ligne directrice nationale (résumé)", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8525522/", "Hommes ayant une dysfonction érectile.", [
+     E("SRC-UDE-facteurs", "Résumé", ["An evaluation focused on the identification of reversible and irreversible underlying factors is recommended for patients presenting with ED."], ["KE-088-04"], L18+"cua-ed.txt"),
+     E("SRC-UDE-decision", "Résumé", ["Through a shared decision-making model framework, the goal of ED treatment is to improve functional outcomes and enhance sexual satisfaction while minimizing adverse effects associated with treatment."], ["KE-088-04"], L18+"cua-ed.txt"),
+     ], note=RES18, verif=VRES18),
+  HL("SRC-HLBC-DE", "Erection Problems (Erectile Dysfunction)", "erection-problems-erectile-dysfunction", "Public général.", [
+     E("SRC-HED-causes", "Condition Basics", ["Other health problems, such as low testosterone levels, diabetes, or high blood pressure.", "Mental health issues, such as depression, anxiety, stress, or grief."], ["KE-088-04"], _he),
+     E("SRC-HED-anxiete", "What Happens", ["When you have them often, \"performance anxiety\" can make the problem worse."], ["KE-088-04"], _he),
+     E("SRC-HED-alcool", "Prevention", ["Even small amounts of alcohol can cause erection problems."], ["KE-088-04"], _he),
+     ]),
+  HL("SRC-HLBC-SEXUEL-FEMMES", "Female Sexual Problems", "female-sexual-problems", "Public général.", [
+     E("SRC-HFS-detresse", "Condition Basics", ["But your symptoms are only a sexual problem if they bother you or cause problems in your relationship."], ["KE-088-04", "KE-088-01"], _hf),
+     E("SRC-HFS-abus", "Cause", ["Other causes include relationship problems, fear, and a history of sexual or physical abuse."], ["KE-088-04"], _hf),
+     E("SRC-HFS-medicaments", "Cause", ["These include certain medicines for depression, anxiety, and seizures."], ["KE-088-04", "KE-088-01"], _hf),
+     E("SRC-HFS-histoire", "Condition Basics", ["You'll be asked about your sexual history and for details about your sexual problem."], ["KE-088-04"], _hf),
+     ]),
+  HL("SRC-HLBC-SEXE-AGE", "Sexuality and Physical Changes With Aging", "sexuality-and-physical-changes-aging", "Public général.", [
+     E("SRC-HAG-nitro", "Cardiopathie", ["If you are using nitroglycerin, do not use erection-enhancing medicine such as sildenafil (Viagra), tadalafil (Cialis), and vardenafil (Levitra)."], ["KE-088-04", "KE-088-01"], L18+"hl-diabsex.txt"),
+     E("SRC-HAG-infarctus", "Cardiopathie", ["Most doctors recommend that you abstain from sex for only a brief time following a heart attack."], ["KE-088-01", "KE-088-02"], L18+"hl-diabsex.txt"),
+     E("SRC-HAG-itss", "Infections transmissibles sexuellement", ["Older people may think of STIs as a problem that affects only young people."], ["KE-088-02", "KE-088-01"], L18+"hl-diabsex.txt"),
+     E("SRC-HAG-condom", "Infections transmissibles sexuellement", ["this means always using condoms and lubricants until you are in a monogamous relationship and know your partner's sexual history and HIV status."], ["KE-088-02"], L18+"hl-diabsex.txt"),
+     ]),
+  SX("SRC-SOGC-SEXUEL", "Concerns & Sexual Problems", "Société des obstétriciens et gynécologues du Canada (SOGC), Le sexe et moi", "Page d'information Sex & U", 2026, 3, "Page d'information nationale", "https://www.sexandu.ca/sexual-activity/concerns-sexual-problems/", "Public général.", [
+     E("SRC-SXP-medicaments", "Erectile Dysfunction", ["Certain medications, such as drugs used to treat high blood pressure, and those prescribed for depression or insomnia."], ["KE-088-04", "KE-088-01"], _sx),
+     E("SRC-SXP-douleur", "Painful Sex", ["Painful sex can be a result of health conditions, psychological and physical factors, or a combination of both."], ["KE-088-04"], _sx),
+     E("SRC-SXP-desir", "Low Libido", ["can be affected by other aspects of their life like medical conditions, hormonal changes, stresses and distractions."], ["KE-088-04"], _sx),
+     ]),
+  SX("SRC-ACPM-CHAPERON", "Is it time to rethink your use of chaperones?", "Association canadienne de protection médicale (ACPM)", "Article de l'ACPM, 2019", 2019, 3, "Conseils professionnels nationaux", "https://www.cmpa-acpm.ca/en/advice-publications/browse-articles/2019/is-it-time-to-rethink-your-use-of-chaperones", "Médecins au Canada.", [
+     E("SRC-CHP-envisager", "En bref", ["Consider using a chaperone for some or all physical examinations, regardless of the gender of the patient or the long-term nature of the doctor-patient relationship."], ["KE-082-04"], _ch),
+     E("SRC-CHP-consentement", "Consentement", ["Patient consent is always necessary for a chaperone to be present."], ["KE-082-04"], _ch),
+     E("SRC-CHP-noter", "Dossier", ["If the patient does not consent to a chaperone, you should also document this in the medical record."], ["KE-082-04"], _ch),
+     E("SRC-CHP-malaise", "Examen", ["Encourage the patient to ask questions and to speak up immediately if they feel uncomfortable or are in distress."], ["KE-082-04", "KE-088-06b", "KE-088-06c"], _ch),
+     E("SRC-CHP-apres", "Examen", ["After the examination is complete and the patient is given an opportunity to get dressed in private, it can be helpful to ask the patient if they have any questions or concerns."], ["KE-088-06d", "KE-088-06e", "KE-082-04"], _ch),
+     E("SRC-CHP-intimite", "Examen", ["Always provide a private space for patients to dress and undress"], ["KE-082-04", "KE-088-06d"], _ch),
+     E("SRC-CHP-expliquer", "Examen", ["Explain what body parts will be examined and why."], ["KE-082-04"], _ch),
+     E("SRC-CHP-colleges", "Attentes des collèges", ["Some Colleges recommend that physicians have a chaperone, or at least offer to have one, for sensitive examinations such as pelvic (rectal, vaginal, testicular) or breast exams."], ["KE-082-04"], _ch),
+     ]),
+  SX("SRC-CSMC-HOMMES-2022", "Mental Health and Suicide Prevention in Men: Evidence Brief", "Commission de la santé mentale du Canada (CSMC)", "Synthèse de données probantes, juin 2022", 2022, 3, "Synthèse nationale", "https://mentalhealthcommission.ca/wp-content/uploads/2022/06/Mental-Health-and-Suicide-Prevention-in-Men.pdf", "Hommes au Canada.", [
+     E("SRC-MHM-externalise", "Dépression chez l'homme", ["which is characterized by externalizing symptoms, ‡ including irritability, anger, substance use, risk taking, and impulsivity."], ["KE-082-01"], L18+"mhcc-men.txt"),
+     E("SRC-MHM-outils", "Dépistage", ["are based on the prototypic depressive symptoms outlined in DSM-5 and do not include the externalizing symptoms many men are thought to exhibit."], ["KE-082-01"], L18+"mhcc-men.txt"),
+     E("SRC-MHM-suicide", "Risque", ["men who reported externalizing symptoms were at significantly increased risk of mental health problems and current suicide risk, compared to those reporting prototypic symptoms only."], ["KE-082-01"], L18+"mhcc-men.txt"),
+     ], verif=VERIF_PDF11),
+  SX("SRC-CSMC-AVC-FEMMES-2023", "System failure: Women's heart and brain health are at risk", "Cœur + AVC", "Communiqué du rapport, 1er février 2023", 2023, 3, "Rapport national (communiqué)", "https://www.heartandstroke.ca/what-we-do/media-centre/news-releases/system-failure-womens-heart-and-brain-health-are-at-risk", "Femmes au Canada.", [
+     E("SRC-HSW-essais", "Recherche", ["Two-thirds of participants in clinical trials on heart disease and stroke have been men and when women are included, an analysis based on sex and gender is not always done."], ["KE-082-05"], L18+"hs-system.txt"),
+     E("SRC-HSW-non-reconnus", "Diagnostic", ["Half of women who experience heart attacks have their symptoms go unrecognized, and they are less likely than men to receive the treatments and medications they need or get them in a timely way."], ["KE-082-01", "KE-082-05"], L18+"hs-system.txt"),
+     E("SRC-HSW-erreurs", "Témoignage", ["I was told I had anxiety, depression, menopause, a cold, flu, pneumonia"], ["KE-082-01"], L18+"hs-system.txt"),
+     ]),
+  CF("SRC-MFC-CORO-FEMMES-1998", "Coronary artery disease in women", "Can Fam Physician 1998;44:2709-2717 (résumé)", 1998, "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2277786/", "Femmes atteintes ou à risque de coronaropathie.", [
+     E("SRC-CDF-atypique", "Résumé", ["Women with CAD are more likely to have atypical symptoms, including nonexertional chest pain; pain in other locations, such as jaw, arms, shoulder, back, and epigastrium; and angina-equivalents, such as dyspnea, palpitations, and presyncope."], ["KE-082-01"], L18+"cadw98.txt"),
+     E("SRC-CDF-suspicion", "Résumé", ["Because women have atypical symptoms, physicians should maintain a high level of suspicion."], ["KE-082-01"], L18+"cadw98.txt"),
+     E("SRC-CDF-epreuve", "Résumé", ["the tests are still less accurate for women."], ["KE-082-05", "KE-082-01"], L18+"cadw98.txt"),
+     ]),
+  SX("SRC-IJEH-FEMMES-ESSAIS-2019", "Women in clinical trials: a review of policy development and health equity in the Canadian context", "International Journal for Equity in Health", "Int J Equity Health 2019;18:56", 2019, 5, "Synthèse canadienne", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6466649/", "Politiques de recherche clinique au Canada.", [
+     E("SRC-WTR-exclues", "Résumé", ["Historically, women have been excluded from participating in clinical research leading to a lack of knowledge regarding drug effects and their consequences."], ["KE-082-05"], L18+"trials.txt"),
+     E("SRC-WTR-biologie", "Différences biologiques", ["Proper generalizations of drug outcomes to both men and women require researchers to consider the biological differences between the sexes."], ["KE-082-05"], L18+"trials.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-CCHST-CONCILIATION", "Work-Life Balance", "Centre canadien d'hygiène et de sécurité au travail (CCHST)", "Fiche d'information Réponses SST", 2026, 3, "Fiche d'information nationale", "https://www.ccohs.ca/oshanswers/psychosocial/worklife_balance.html", "Travailleurs et travailleuses.", [
+     E("SRC-WLB-surcharge", "Catégories", ["This form of work-life conflict occurs when the total demands on time and energy associated with the prescribed activities of multiple roles are too great to"], ["KE-082-03"], L18+"cchst-wlb.txt"),
+     E("SRC-WLB-travail-famille", "Catégories", ["This type of role conflict occurs when work demands and responsibilities make it more difficult to fulfill family-role responsibilities"], ["KE-082-03"], L18+"cchst-wlb.txt"),
+     E("SRC-WLB-famille-travail", "Catégories", ["This type of role conflict occurs when family demands and responsibilities make it more difficult to fulfill work-role responsibilities"], ["KE-082-03"], L18+"cchst-wlb.txt"),
+     E("SRC-WLB-effets", "Effets", ["Fatigue Burnout Poor mental health effects"], ["KE-082-03"], L18+"cchst-wlb.txt"),
+     ]),
+]
+AO("SRC-", {"PCQ-CU-cuivre": ["KE-103-02"], "CS-femmes": ["KE-082-01"], "CS-angine-femmes": ["KE-082-01"], "CSBPR-AAS-primaire": ["KE-082-05"], "SCP-SEX-sans-invitation": ["KE-088-03", "KE-088-01"], "SCP-DEC-quebec": ["KE-088-03"], "SCP-CONF-counseling": ["KE-088-03"], "SCP-CONF-limites": ["KE-088-03"], "ASPC-CH3-violence": ["KE-104-01", "KE-082-02"],
+  "CDA-biais": ["KE-088-05b"], "CDA-jugement": ["KE-105-03"], "CDA-inacceptable": ["KE-105-03", "KE-105-04"], "CDA-equipe": ["KE-105-04"], "CDA-danger": ["KE-105-03"], "CDA-dossier": ["KE-105-04"], "CDA-fin": ["KE-105-04"], "AGA-calme": ["KE-105-03"], "AGA-espace": ["KE-105-03", "KE-105-01c"], "AGA-collegue": ["KE-105-01c"], "AGA-debreffage": ["KE-105-04"], "OSP-procedures": ["KE-105-04"], "OSP-sortie": ["KE-105-01c", "KE-105-04"], "OSP-alarme": ["KE-105-04", "KE-105-01c"],
+  "TIP-reconnaitre": ["KE-088-06b", "KE-103-07"], "TIP-manifestations": ["KE-088-06b"], "TIP-ancrage": ["KE-088-06d", "KE-088-06b"], "TIP-retrauma": ["KE-088-06b"], "TIP-mots": ["KE-088-06d"], "TIP-details": ["KE-103-03"], "TIP-principes": ["KE-088-06e", "KE-103-01"], "TIP-contention": ["KE-105-03"]})
+SOURCES += [
+  SX("SRC-CA-RISQUES-FEMMES", "Women's risk factors", "Cœur + AVC", "Page d'information", 2026, 3, "Page d'information nationale", "https://www.heartandstroke.ca/women/womens-risk-factors", "Femmes au Canada.", [
+     E("SRC-HSR-grossesse", "Années de procréation", ["pregnancy-related disorders, such as high blood pressure or gestational diabetes, can affect a woman’s risk."], ["KE-082-05", "KE-082-01"], L18+"hs-risk.txt"),
+     ]),
+]
+AO("SRC-", {"KATZ-effets": ["KE-088-04"]})
+
+SOURCES += [
+  SX("SRC-SOGC-CONSENTEMENT", "What is Consent?", "Société des obstétriciens et gynécologues du Canada (SOGC), Le sexe et moi", "Page d'information Sex & U", 2026, 3, "Page d'information nationale", "https://www.sexandu.ca/consent/what-is-consent/", "Public général.", [
+     E("SRC-WIC-libre", "What is Consent?", ["Consent for any sexual activity must be freely given."], ["KE-088-02"], L18+"sexu-consent.txt"),
+     E("SRC-WIC-retrait", "What is Consent?", ["Consent can be withdrawn at any time, and this can be indicated with either words or actions."], ["KE-088-02"], L18+"sexu-consent.txt"),
+     E("SRC-WIC-inapte", "What is Consent?", ["Consent cannot be given by someone who is intoxicated, unconscious, or otherwise considered incapable of giving their consent."], ["KE-088-02"], L18+"sexu-consent.txt"),
+     ]),
+]
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],

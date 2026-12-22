@@ -1,0 +1,1160 @@
+{
+ "sujet": {
+  "rang": 88,
+  "titre": "Sexualité"
+ },
+ "note": "Lot 18. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-088-01",
+   "milieu": "bureau",
+   "vignette": "Un homme de 56 ans vient six semaines après un infarctus. Il a un diabète de type 2 depuis dix ans. Il prend du métoprolol, du ramipril, de l'atorvastatine, de l'AAS, de la metformine et de la nitroglycérine au besoin. Il dit que « tout va bien », puis demande, en regardant le plancher, si son cœur peut « tenir le coup ».",
+   "questions": [
+    {
+     "id": "Q-088-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-01"
+     ],
+     "enonce": "Comment abordez-vous la question ? Choisissez-en UNE.",
+     "choix": [
+      "« Plusieurs se posent des questions sur la sexualité. Et vous ? »",
+      "« Vous n'avez sûrement plus d'activité sexuelle, n'est-ce pas ? »",
+      "« Votre femme se plaint-elle de quelque chose ? »",
+      "« Votre cœur va bien, il n'y a rien à craindre. »",
+      "« Avez-vous un problème d'impuissance ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Après un infarctus et avec un diabète, le risque de dysfonction sexuelle est élevé. Normaliser le sujet, sans rien présumer, aide le patient à parler.",
+     "pourquoi_pas": {
+      "1": "On présume qu'il est inactif et on ferme la discussion.",
+      "2": "On présume du sexe de la partenaire et on cherche un reproche.",
+      "3": "On rassure sans avoir compris sa demande.",
+      "4": "Le mot est stigmatisant et la question, trop directe."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DCS-depister",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-SEX-sans-invitation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-04"
+     ],
+     "enonce": "Il a de la difficulté à maintenir une érection depuis un an. Que cherchez-vous à l'histoire ? Choisissez-en TROIS.",
+     "choix": [
+      "Le lien avec un nouveau médicament",
+      "Une humeur triste ou de l'anxiété",
+      "Sa consommation d'alcool",
+      "Ses vaccins d'enfance",
+      "Son groupe sanguin",
+      "Une allergie à la pénicilline",
+      "Une chirurgie des dents",
+      "Son rang dans la famille",
+      "Un ancien voyage dans le Sud"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Les causes sont souvent multiples : vaisseaux, nerfs, hormones, médicaments, alcool, humeur et relation de couple.",
+     "pourquoi_pas": {
+      "3": "Cet élément n'aide pas à trouver la cause d'une dysfonction érectile.",
+      "4": "Cet élément n'aide pas à trouver la cause d'une dysfonction érectile.",
+      "5": "Cet élément n'aide pas à trouver la cause d'une dysfonction érectile.",
+      "6": "Cet élément n'aide pas à trouver la cause d'une dysfonction érectile.",
+      "7": "Cet élément n'aide pas à trouver la cause d'une dysfonction érectile.",
+      "8": "Cet élément n'aide pas à trouver la cause d'une dysfonction érectile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HED-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SXP-medicaments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HED-alcool",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-088-04"
+     ],
+     "enonce": "Il demande du sildénafil. Quel élément de son dossier s'y oppose ? Choisissez-en UNE.",
+     "choix": [
+      "La nitroglycérine",
+      "La metformine",
+      "L'atorvastatine",
+      "Le ramipril",
+      "L'AAS"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un inhibiteur de la phosphodiestérase de type 5 avec un dérivé nitré peut causer une chute grave de la tension artérielle.",
+     "pourquoi_pas": {
+      "1": "La metformine n'interagit pas avec le sildénafil.",
+      "2": "La statine peut être poursuivie.",
+      "3": "Un inhibiteur de l'enzyme de conversion n'est pas une contre-indication.",
+      "4": "L'AAS n'est pas en cause."
+     },
+     "perle": "Sans dérivé nitré, un inhibiteur de la phosphodiestérase de type 5 est le premier choix chez l'homme diabétique qui veut un traitement.",
+     "sources": [
+      {
+       "extrait": "SRC-HAG-nitro",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-088-04"
+     ],
+     "enonce": "Il ajoute une perte de désir, une fatigue et une fonte musculaire. Quel test demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une testostérone totale, le matin",
+      "Un dosage du PSA, chaque mois",
+      "Une échographie du pénis",
+      "Un spermogramme",
+      "Un dosage de l'œstradiol"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une baisse du désir, de l'énergie et de la masse musculaire évoque un hypogonadisme, fréquent dans le diabète de type 2.",
+     "pourquoi_pas": {
+      "1": "Le PSA n'explique pas ses symptômes.",
+      "2": "L'échographie est réservée à des cas choisis.",
+      "3": "Il n'a pas de projet d'enfant.",
+      "4": "L'œstradiol n'est pas le premier test."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DCS-testosterone",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DCS-hypogonadisme",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-088-02",
+   "milieu": "bureau",
+   "vignette": "Une adolescente de 15 ans vient avec sa mère pour des « maux de ventre ». Dès que sa mère sort, elle demande un test de grossesse. Elle fréquente une personne de 20 ans rencontrée en ligne, qui lui offre des cadeaux. Elle craint que sa mère l'apprenne. Elle dit : « Des fois, je ne veux pas, mais je me force. »",
+   "questions": [
+    {
+     "id": "Q-088-005",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-03"
+     ],
+     "enonce": "Que précisez-vous avant de poursuivre ? Choisissez-en UNE.",
+     "choix": [
+      "Ce qui reste confidentiel et les limites de cette règle",
+      "Que sa mère recevra un résumé de la visite",
+      "Que tout restera secret, quoi qu'elle dise",
+      "Qu'elle doit d'abord tout dire à sa mère",
+      "Que vous ne parlez de sexualité qu'à 18 ans"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les adolescents parlent peu de sexualité sans une garantie de confidentialité. On la nomme, avec ses limites, comme un danger grave.",
+     "pourquoi_pas": {
+      "1": "On perdrait sa confiance.",
+      "2": "Une promesse absolue ne peut être tenue s'il y a un danger.",
+      "3": "Exiger un aveu l'éloignerait des soins.",
+      "4": "Elle a besoin de soins maintenant."
+     },
+     "nuance_qc": "Au Québec, le mineur de 14 ans et plus peut consentir seul aux soins requis par son état de santé ; avant 14 ans, le consentement du parent ou du tuteur est nécessaire (Code civil du Québec, résumé par la SCP).",
+     "sources": [
+      {
+       "extrait": "SRC-SCP-SEX-sans-invitation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-CONF-limites",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-006",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-05a",
+      "KE-088-01"
+     ],
+     "enonce": "Comment l'interrogez-vous sur la personne qu'elle fréquente ? Choisissez-en UNE.",
+     "choix": [
+      "« Parle-moi de la personne que tu fréquentes »",
+      "« Ton chum est-il gentil avec toi ? »",
+      "« Pourquoi choisir un homme si vieux ? »",
+      "« Tu as un copain ou une copine sérieuse ? »",
+      "« Tes parents approuvent-ils ce garçon ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un mot neutre et une question ouverte évitent de présumer du sexe ou de juger.",
+     "pourquoi_pas": {
+      "1": "« Chum » présume du sexe du partenaire.",
+      "2": "On présume et on juge.",
+      "3": "La question demeure fermée et ajoute un jugement sur le sérieux.",
+      "4": "On présume du sexe et on menace la confidentialité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TRN-neutre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-SEX-sans-invitation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-007",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-088-02"
+     ],
+     "enonce": "Que lui expliquez-vous sur le consentement ? Choisissez-en UNE.",
+     "choix": [
+      "Se forcer n'est pas consentir ; elle peut dire non",
+      "Un cadeau accepté crée une obligation",
+      "Dire oui une fois vaut pour les fois suivantes",
+      "Le silence équivaut à un accord",
+      "Une relation stable remplace le consentement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On utilise des mots simples, adaptés à son âge. L'écart d'âge et les cadeaux font craindre une exploitation, à évaluer et à signaler au besoin.",
+     "pourquoi_pas": {
+      "1": "Un cadeau ne donne aucun droit.",
+      "2": "Le consentement se donne chaque fois et se retire.",
+      "3": "L'absence de refus n'est pas un accord.",
+      "4": "Il est requis aussi dans un couple stable."
+     },
+     "nuance_qc": "Au Canada, une personne de 14 ou 15 ans ne peut consentir à une activité sexuelle avec un partenaire de cinq ans ou plus son aîné, ou en situation d'autorité ou d'exploitation.",
+     "sources": [
+      {
+       "extrait": "SRC-WIC-libre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WIC-retrait",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-023",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-02",
+      "KE-088-03"
+     ],
+     "enonce": "Quels éléments font craindre une exploitation ? Choisissez-en DEUX.",
+     "choix": [
+      "L'écart d'âge de cinq ans",
+      "Les cadeaux offerts",
+      "Le mal de ventre",
+      "La demande d'un test",
+      "La présence de sa mère",
+      "Son âge scolaire"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un partenaire plus âgé, rencontré en ligne, qui offre des cadeaux et obtient des gestes non voulus, fait craindre une exploitation. Un accord obtenu ainsi n'est pas donné librement.",
+     "pourquoi_pas": {
+      "2": "Il a permis la visite, sans indiquer d'exploitation.",
+      "3": "Demander un test est un geste responsable.",
+      "4": "Sa mère l'accompagne, ce qui est courant.",
+      "5": "Fréquenter l'école ne distingue pas les victimes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-WIC-libre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-CONF-limites",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-088-03",
+   "milieu": "bureau",
+   "vignette": "Une personne de 26 ans, nouvelle à votre clinique, a été appelée « Monsieur Tremblay » dans la salle d'attente. Sa carte indique le sexe masculin. Elle dit : « Je suis une femme, je m'appelle Maude. » Elle vit avec sa conjointe. Elle aimerait commencer une hormonothérapie. Elle est anxieuse et a peu de soutien. Vous n'avez jamais prescrit ce traitement.",
+   "questions": [
+    {
+     "id": "Q-088-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-088-05a"
+     ],
+     "enonce": "Que faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "S'excuser et utiliser son nom et ses pronoms",
+      "Expliquer que la carte dicte le nom à utiliser",
+      "Attendre une preuve légale de changement",
+      "Éviter de la nommer pendant la visite",
+      "Lui demander si elle en est certaine"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Utiliser le nom et les pronoms de la personne est un geste de soin. On les inscrit au dossier et on forme le personnel.",
+     "pourquoi_pas": {
+      "1": "La carte sert à la facturation, pas à la relation.",
+      "2": "Le respect ne dépend pas d'un document.",
+      "3": "L'évitement se perçoit et blesse.",
+      "4": "La question remet en doute son identité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TRN-pronoms",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TRN-personnel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-088-05c"
+     ],
+     "enonce": "Votre stagiaire conclut qu'elle est « un homme hétérosexuel, puisqu'elle aime une femme ». Que corrigez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "L'identité de genre et l'orientation sont distinctes",
+      "L'orientation dépend du sexe inscrit à la naissance",
+      "Son couple prouve qu'elle doute de son genre",
+      "Son identité dépend de l'hormonothérapie",
+      "Sa fonction sexuelle définit son genre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'identité de genre est le sentiment intime de son genre. L'orientation décrit l'attirance. La fonction sexuelle est une troisième question.",
+     "pourquoi_pas": {
+      "1": "On part du genre de la personne, pas du sexe assigné.",
+      "2": "Aimer une femme ne remet pas son genre en cause.",
+      "3": "L'identité existe avec ou sans traitement.",
+      "4": "La fonction sexuelle ne définit pas le genre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TRN-identite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TRN-dysphorie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-088-05d",
+      "KE-088-05b"
+     ],
+     "enonce": "Comment répondez-vous à sa demande d'hormonothérapie ? Choisissez-en UNE.",
+     "choix": [
+      "La diriger sans délai vers un collègue compétent",
+      "Lui dire de revenir quand elle sera moins anxieuse",
+      "Refuser, car ce soin ne relève pas de vous",
+      "Prescrire le jour même, sans formation ni appui",
+      "Lui proposer une thérapie pour changer d'idée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un médecin qui n'a pas la formation oriente rapidement vers une personne qui l'a, et continue le suivi général.",
+     "pourquoi_pas": {
+      "1": "L'anxiété se traite en parallèle ; attendre peut l'aggraver.",
+      "2": "Refuser sans orienter prive de soins.",
+      "3": "Prescrire sans compétence expose à des erreurs.",
+      "4": "Les efforts pour changer l'identité de genre sont nuisibles et contraires à l'éthique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TRN-orienter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TRN-conversion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-088-05e",
+      "KE-088-05a"
+     ],
+     "enonce": "Que lui offrez-vous d'autre aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "Le nom d'un organisme communautaire",
+      "Une évaluation du risque suicidaire",
+      "Un caryotype pour confirmer son sexe",
+      "Une imagerie du cerveau et de l'hypophyse",
+      "Un examen génital de routine dès aujourd'hui",
+      "Un rendez-vous de discussion avec ses parents"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les personnes trans ont un risque accru de dépression et de suicide, que le soutien et des soins respectueux réduisent.",
+     "pourquoi_pas": {
+      "2": "Le caryotype n'est pas utile.",
+      "3": "Aucun signe neurologique ne le justifie.",
+      "4": "Sans symptôme, l'examen est inutile et peut être pénible.",
+      "5": "Elle est adulte ; ce choix lui appartient."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TRN-ressources",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TRN-risques",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-088-04",
+   "milieu": "bureau",
+   "vignette": "Une femme de 41 ans consulte parce qu'elle « n'a plus envie de rien » avec son conjoint depuis huit mois. Les relations sont devenues douloureuses. Elle prend de la sertraline depuis dix mois et son humeur est bonne. Elle a un nourrisson d'un an, boit deux verres de vin chaque soir et se dit épuisée. La situation la préoccupe beaucoup.",
+   "questions": [
+    {
+     "id": "Q-088-012",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-04"
+     ],
+     "enonce": "Quels éléments de son histoire peuvent contribuer au problème ? Choisissez-en TROIS.",
+     "choix": [
+      "La sertraline",
+      "L'épuisement",
+      "Le vin chaque soir",
+      "Son âge de 41 ans",
+      "Le sexe du nourrisson",
+      "Son humeur stable",
+      "Le lieu de l'accouchement",
+      "Son emploi du passé",
+      "Ses vaccins à jour"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Les antidépresseurs, la fatigue, l'alcool, la douleur et la vie de couple agissent ensemble sur le désir.",
+     "pourquoi_pas": {
+      "3": "L'âge seul n'explique pas un changement en huit mois.",
+      "4": "Le sexe de l'enfant est sans rapport.",
+      "5": "Une bonne humeur rend la dépression moins probable.",
+      "6": "Le lieu n'a pas d'influence.",
+      "7": "Un ancien emploi n'explique rien.",
+      "8": "Les vaccins sont sans rapport."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFS-medicaments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SXP-desir",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-088-04"
+     ],
+     "enonce": "Qu'est-ce qui fait de sa baisse de désir un problème à traiter ? Choisissez-en UNE.",
+     "choix": [
+      "La détresse qu'elle en ressent",
+      "La fréquence de ses relations",
+      "Le désir plus élevé du conjoint",
+      "Une norme établie pour son âge",
+      "La durée de son mariage"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une baisse du désir devient un problème sexuel quand elle dérange la personne ou nuit à sa relation.",
+     "pourquoi_pas": {
+      "1": "Il n'existe pas de fréquence normale.",
+      "2": "Un écart de désir ne suffit pas.",
+      "3": "On ne se fie pas à une norme d'âge.",
+      "4": "La durée du couple n'est pas un critère."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFS-detresse",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-014",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-04"
+     ],
+     "enonce": "Quelle question délicate faut-il poser avant l'examen ? Choisissez-en UNE.",
+     "choix": [
+      "A-t-elle déjà vécu un geste sexuel imposé ?",
+      "A-t-elle déjà trompé son conjoint ?",
+      "Combien de fois refuse-t-elle par mois ?",
+      "A-t-elle honte de son corps depuis la grossesse ?",
+      "Son conjoint menace-t-il de la quitter ?"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un antécédent d'agression peut causer de la douleur et une baisse du désir. Le savoir change la façon de faire l'examen.",
+     "pourquoi_pas": {
+      "1": "La question juge et n'oriente pas l'examen.",
+      "2": "Compter les refus la culpabilise.",
+      "3": "La formulation suggère la honte ; on demande plutôt comment elle se sent.",
+      "4": "La question suggère une menace sans aider l'examen."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFS-abus",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SXP-douleur",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-088-04"
+     ],
+     "enonce": "Elle songe à cesser la sertraline seule. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Revoir ensemble la dose ou le choix du médicament",
+      "L'arrêter ce soir pour vérifier l'effet",
+      "La continuer et accepter la baisse du désir",
+      "Ajouter de la testostérone sans autre évaluation",
+      "Doubler la dose pour réduire la fatigue"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un antidépresseur peut réduire le désir. On discute des choix avec elle, sans arrêt brusque, et on traite aussi la douleur et la fatigue.",
+     "pourquoi_pas": {
+      "1": "Un arrêt brusque cause un sevrage et risque une rechute.",
+      "2": "Sa détresse mérite une réponse.",
+      "3": "On cherche d'abord les causes réversibles.",
+      "4": "Une dose plus forte aggraverait l'effet sexuel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFS-medicaments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-KATZ-effets",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-088-05",
+   "milieu": "urgence",
+   "vignette": "Une femme de 30 ans consulte à l'urgence pour des pertes vaginales. Elle accepte un examen gynécologique et la présence de l'infirmière. À l'insertion du spéculum, elle ferme les yeux, respire vite, puis devient immobile et ne répond plus à vos questions. Ses signes vitaux étaient normaux.",
+   "questions": [
+    {
+     "id": "Q-088-016",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-088-06b"
+     ],
+     "enonce": "Comment comprenez-vous sa réaction ? Choisissez-en UNE.",
+     "choix": [
+      "Une réaction de détresse, liée peut-être à un trauma",
+      "Un signe qu'elle tolère bien l'examen",
+      "Une façon d'obtenir plus d'attention",
+      "Une crise d'épilepsie à traiter d'urgence",
+      "Une douleur normale au moment de l'insertion"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le retrait et le silence sont des réactions possibles à un trauma. L'immobilité n'est pas un consentement à poursuivre.",
+     "pourquoi_pas": {
+      "1": "Une personne figée ne va pas bien.",
+      "2": "On jugerait une réaction involontaire.",
+      "3": "La respiration rapide puis le retrait, liés à l'examen, orientent ailleurs.",
+      "4": "Une douleur ordinaire ne coupe pas le contact."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-reconnaitre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TIP-manifestations",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-088-06c"
+     ],
+     "enonce": "Que faites-vous immédiatement ? Choisissez-en UNE.",
+     "choix": [
+      "Retirer le spéculum et la couvrir",
+      "Finir le prélèvement en dix secondes",
+      "Lui demander d'ouvrir les genoux davantage",
+      "Lui tenir la main et continuer",
+      "Changer de taille de spéculum"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On met fin à l'examen dès que la détresse apparaît. On retire l'instrument, on recouvre la patiente et on le lui dit.",
+     "pourquoi_pas": {
+      "1": "Même bref, un geste sans accord aggrave la détresse.",
+      "2": "La demande ignore son état.",
+      "3": "Un contact non demandé et la poursuite ajoutent au malaise.",
+      "4": "L'instrument n'est pas le problème."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAV-examen",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHP-malaise",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-018",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-088-06d",
+      "KE-088-06b"
+     ],
+     "enonce": "Elle reprend contact. Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "« C'est arrêté. Vous êtes à l'urgence avec nous »",
+      "« Détendez-vous, ce n'était rien de grave »",
+      "« Que vous est-il arrivé dans le passé ? »",
+      "« Vous auriez dû me le dire avant l'examen »",
+      "« On recommence quand vous serez prête »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On nomme ce qui s'est passé et on ramène la personne au moment présent, sans exiger de récit.",
+     "pourquoi_pas": {
+      "1": "« Détendez-vous » peut rappeler une agression.",
+      "2": "Demander des détails est prématuré.",
+      "3": "La phrase la blâme.",
+      "4": "On présume qu'elle veut reprendre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-ancrage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TIP-mots",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-019",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-088-06e"
+     ],
+     "enonce": "Comment décidez-vous de la suite pour ses pertes vaginales ? Choisissez-en UNE.",
+     "choix": [
+      "En choisissant avec elle, une fois rhabillée",
+      "En refaisant l'examen après un sédatif",
+      "En lui donnant un antibiotique sans explication",
+      "En la laissant partir sans autre soin",
+      "En demandant à un collègue de finir l'examen"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On propose des options, comme un prélèvement vaginal qu'elle fait elle-même, et on décide ensemble du moment et de la personne.",
+     "pourquoi_pas": {
+      "1": "Un sédatif réduit encore son contrôle.",
+      "2": "On traiterait sans diagnostic ni discussion.",
+      "3": "Son problème de départ demeure.",
+      "4": "Changer d'examinateur sans son avis ne règle rien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHP-apres",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TIP-principes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-024",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-088-06e",
+      "KE-088-06d"
+     ],
+     "enonce": "Avec son accord, qu'inscrivez-vous pour les prochains soins ? Choisissez-en UNE.",
+     "choix": [
+      "Ce qui l'aide à se sentir à l'aise",
+      "Le récit détaillé de son passé",
+      "La mention « patiente peu collaborante »",
+      "Un refus de tout examen futur",
+      "Un diagnostic de vaginisme"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Noter ses préférences, comme la position, le rythme et la personne présente, évite de répéter l'expérience.",
+     "pourquoi_pas": {
+      "1": "On se limite à ce qui sert aux soins actuels.",
+      "2": "L'étiquette juge une réaction involontaire.",
+      "3": "Elle a réagi aujourd'hui ; elle décidera pour la suite.",
+      "4": "Un seul examen interrompu ne permet pas ce diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-principes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TIP-details",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-088-06",
+   "milieu": "domicile",
+   "vignette": "Vous visitez une veuve de 76 ans dans son logement de résidence pour aînés. Elle a une arthrose et une hypertension traitée par l'hydrochlorothiazide. Elle sourit en parlant d'un voisin, « un bon ami ». Le préposé vous a confié en riant qu'« à son âge, ça ne compte plus ».",
+   "questions": [
+    {
+     "id": "Q-088-020",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-01"
+     ],
+     "enonce": "Que faites-vous de cette information ? Choisissez-en UNE.",
+     "choix": [
+      "Lui demander si elle a des questions à ce sujet",
+      "Changer de sujet pour éviter de la gêner",
+      "Présumer qu'il s'agit d'une simple amitié",
+      "En parler d'abord avec ses deux enfants",
+      "Demander au préposé de les surveiller"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La sexualité se poursuit avec l'âge. Les médecins en parlent peu aux aînés ; une question ouverte et respectueuse suffit.",
+     "pourquoi_pas": {
+      "1": "La gêne est plus celle du soignant que la sienne.",
+      "2": "On présume l'inactivité.",
+      "3": "Elle est apte ; ses enfants n'ont pas à être informés.",
+      "4": "On brimerait sa vie privée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAG-itss",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TRN-neutre",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-021",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-088-02"
+     ],
+     "enonce": "Elle est active sexuellement avec lui depuis un mois. Que lui conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le condom, et un dépistage pour les deux",
+      "Rien, car une grossesse est impossible",
+      "D'attendre l'accord de ses enfants",
+      "De cesser, à cause de sa tension",
+      "Une contraception hormonale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les infections transmissibles sexuellement touchent aussi les aînés, qui se croient peu à risque.",
+     "pourquoi_pas": {
+      "1": "La ménopause ne protège pas des infections.",
+      "2": "Une adulte apte décide seule.",
+      "3": "Une hypertension maîtrisée n'empêche pas l'activité sexuelle.",
+      "4": "Elle n'a pas besoin de contraception."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAG-condom",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAG-itss",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-022",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-088-05b",
+      "KE-088-02"
+     ],
+     "enonce": "Que répondez-vous au préposé ? Choisissez-en UNE.",
+     "choix": [
+      "L'intimité des aînés mérite le respect",
+      "Son commentaire est sans conséquence",
+      "Il devrait en informer la famille",
+      "Il faut séparer les deux résidents",
+      "Il vaut mieux en rire avec elle aussi"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les préjugés du personnel nuisent aux soins. On reconnaît les siens et on aide l'équipe à faire de même.",
+     "pourquoi_pas": {
+      "1": "Une moquerie peut l'empêcher de demander de l'aide.",
+      "2": "Ce serait un bris de confidentialité.",
+      "3": "Deux adultes aptes et consentants choisissent.",
+      "4": "La blague banalise le préjugé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-biais",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAG-itss",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-088-025",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-088-01",
+      "KE-088-04"
+     ],
+     "enonce": "Elle a mal pendant les relations. Que lui demandez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Si elle a une sécheresse vaginale",
+      "Si l'arthrose limite ses positions",
+      "Si elle a encore du désir à son âge",
+      "Si son ami est plus jeune",
+      "Si ses enfants le savent",
+      "Si elle regrette son mari"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La sécheresse après la ménopause et la douleur articulaire sont des causes fréquentes, qui se traitent.",
+     "pourquoi_pas": {
+      "2": "La question sous-entend que le désir serait anormal.",
+      "3": "L'âge de l'ami n'explique pas la douleur.",
+      "4": "Cela relève de sa vie privée.",
+      "5": "La question est hors sujet et peut blesser."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SXP-douleur",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TRN-neutre",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

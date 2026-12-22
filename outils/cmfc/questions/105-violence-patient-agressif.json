@@ -1,0 +1,974 @@
+{
+ "sujet": {
+  "rang": 105,
+  "titre": "Violence/patient agressif"
+ },
+ "note": "Lot 18. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-105-01",
+   "milieu": "urgence",
+   "vignette": "Les policiers amènent à l'urgence un homme de 32 ans trouvé dans un parc. Il sent l'alcool, crie, transpire et frappe dans le vide. Le personnel le connaît pour ses intoxications. Il a une abrasion au cuir chevelu. Un collègue dit : « Laissez-le dégriser, vous le verrez demain. »",
+   "questions": [
+    {
+     "id": "Q-105-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-105-02"
+     ],
+     "enonce": "Que répondez-vous à votre collègue ? Choisissez-en UNE.",
+     "choix": [
+      "Une cause grave est possible ; je l'évalue ce soir",
+      "Son odeur d'alcool suffit à expliquer son agitation",
+      "Je le verrai lorsque son alcoolémie sera basse",
+      "Ses visites passées indiquent le même problème",
+      "Il relève de la police jusqu'au matin"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On n'attend pas la sobriété pour chercher une hypoxie, une hypoglycémie, un trauma crânien ou une infection.",
+     "pourquoi_pas": {
+      "1": "L'alcool peut coexister avec une hypoglycémie ou un hématome.",
+      "2": "Attendre peut laisser évoluer une hémorragie.",
+      "3": "Les visites passées créent un biais.",
+      "4": "Une altération de l'état mental est un problème médical."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEA-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-002",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-105-02"
+     ],
+     "enonce": "Quels tests rapides faites-vous dès que c'est possible ? Choisissez-en DEUX.",
+     "choix": [
+      "Une glycémie capillaire",
+      "Une saturation en oxygène",
+      "Un dosage de la vitamine B12",
+      "Un bilan lipidique",
+      "Une spirométrie",
+      "Un dosage de la ferritine"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "L'hypoglycémie et l'hypoxie sont des causes rapides à trouver et à corriger. On prend aussi les signes vitaux avec la température.",
+     "pourquoi_pas": {
+      "2": "Une carence n'explique pas une agitation soudaine à traiter sur l'heure.",
+      "3": "Les lipides n'aident pas ici.",
+      "4": "La spirométrie exige une collaboration et n'aide pas.",
+      "5": "La ferritine n'a pas d'utilité immédiate."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEA-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BEA-signes-vitaux",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-105-01c"
+     ],
+     "enonce": "Que faites-vous avant d'entrer dans la salle ? Choisissez-en UNE.",
+     "choix": [
+      "Prévoir l'équipe, la sortie et la contention",
+      "Entrer seul pour éviter de l'intimider",
+      "Fermer la porte à clé derrière vous",
+      "Lui retirer ses vêtements par surprise",
+      "Attendre dans le corridor qu'il se calme"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On s'entend sur un plan avant l'évaluation : du renfort, une sortie libre et une contention physique ou chimique prête au besoin.",
+     "pourquoi_pas": {
+      "1": "Rester seul augmente le risque.",
+      "2": "La sortie doit rester accessible.",
+      "3": "Un geste brusque peut déclencher la violence.",
+      "4": "Attendre retarde les soins sans préparer l'équipe."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEA-distance",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OSP-sortie",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-AGA-collegue",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-105-03"
+     ],
+     "enonce": "Malgré des mots calmes, il frappe un préposé. Comment utilisez-vous la contention ? Choisissez-en UNE.",
+     "choix": [
+      "En dernier recours, brève et sous surveillance étroite",
+      "Couché sur le ventre jusqu'à ce qu'il cesse de crier",
+      "Dès le début, pour éviter toute discussion",
+      "Pour la nuit entière, sans réévaluation",
+      "Comme conséquence de son geste"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La contention sert à protéger quand le danger est réel et que l'apaisement échoue. On surveille la conscience, le pouls et la respiration, et on évite la position ventrale.",
+     "pourquoi_pas": {
+      "1": "La position ventrale peut entraver la respiration.",
+      "2": "On essaie d'abord l'apaisement.",
+      "3": "Elle se réévalue souvent et cesse dès que possible.",
+      "4": "La contention n'est pas une punition."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEA-dernier",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BEA-position",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-105-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 39 ans, vu pour la première fois à votre clinique sans rendez-vous, demande un renouvellement d'hydromorphone. Vous expliquez que vous devez d'abord l'évaluer. Il hausse la voix, marche de long en large, serre les poings et s'approche à 30 cm de vous. Votre bureau est au fond de la pièce, loin de la porte.",
+   "questions": [
+    {
+     "id": "Q-105-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-105-01b"
+     ],
+     "enonce": "Quels signes annoncent un passage à l'acte ? Choisissez-en TROIS.",
+     "choix": [
+      "Ses poings serrés",
+      "Ses allées et venues",
+      "Son approche à 30 cm",
+      "Son âge",
+      "Sa demande d'un opioïde",
+      "Sa première visite",
+      "L'heure du rendez-vous",
+      "Le motif de sa douleur",
+      "Sa carte d'assurance maladie périmée"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Les poings serrés, l'agitation motrice, la voix forte et l'intrusion dans l'espace personnel sont des signes d'alerte. Leur accumulation indique une escalade.",
+     "pourquoi_pas": {
+      "3": "L'âge ne prédit pas l'agressivité.",
+      "4": "La demande crée une situation à risque ; ce n'est pas un signe d'escalade.",
+      "5": "Une première visite n'est pas un signe.",
+      "6": "L'heure n'est pas un signe.",
+      "7": "Le motif seul n'indique pas de violence.",
+      "8": "Ce détail administratif est sans rapport."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-WSI-corps",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WSI-espace",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WSI-escalade",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-105-03"
+     ],
+     "enonce": "Que faites-vous à cet instant ? Choisissez-en UNE.",
+     "choix": [
+      "Garder une distance et parler calmement",
+      "Hausser le ton pour garder le contrôle",
+      "Lui toucher l'épaule pour l'apaiser",
+      "Lui tourner le dos pour écrire",
+      "Discuter point par point ses arguments"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On garde un espace entre soi et la personne, on parle calmement et on évite de l'interrompre. On se rapproche aussi de la sortie.",
+     "pourquoi_pas": {
+      "1": "Hausser le ton alimente l'escalade.",
+      "2": "Un contact peut être perçu comme une menace.",
+      "3": "On perd de vue la personne.",
+      "4": "L'argumentation nourrit la colère."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AGA-espace",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-jugement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-105-03"
+     ],
+     "enonce": "Il crie : « Signe, ou je te casse la figure ! » Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Quitter la pièce et appeler la sécurité ou le 911",
+      "Signer une ordonnance pour qu'il parte",
+      "Rester pour lui montrer que vous n'avez pas peur",
+      "Lui demander de répéter devant un témoin",
+      "Continuer l'entrevue comme prévu"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Devant une menace imminente, on s'éloigne et on protège le personnel et les autres patients.",
+     "pourquoi_pas": {
+      "1": "Céder expose à un tort et encourage la menace.",
+      "2": "Rester augmente le risque de blessure.",
+      "3": "Un témoin serait aussi mis en danger.",
+      "4": "La sécurité passe avant l'évaluation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-danger",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-008",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-105-01a"
+     ],
+     "enonce": "Que retenez-vous pour les prochaines consultations de ce type ? Choisissez-en UNE.",
+     "choix": [
+      "Prévoir le risque quand un opioïde est demandé",
+      "Refuser tout patient qui a une douleur chronique",
+      "Reconnaître un agresseur à son apparence",
+      "Réserver ces demandes aux médecins hommes",
+      "Présumer que l'incident restera isolé"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Prescrire des substances contrôlées expose à l'agressivité. L'anticiper permet de placer les chaises, de prévenir un collègue et de tenir une limite claire.",
+     "pourquoi_pas": {
+      "1": "Le refus général est discriminatoire et prive de soins.",
+      "2": "Il n'y a pas de profil type.",
+      "3": "Le sexe du médecin ne protège pas.",
+      "4": "Ces incidents sont fréquents en médecine de famille."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ABS-risque",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WSI-profil",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-105-03",
+   "milieu": "hopital",
+   "vignette": "Un homme de 78 ans, opéré d'une hanche il y a deux jours, frappe une infirmière à 3 h du matin. Il arrache sa perfusion et croit être à la ferme. Hier, il était calme et orienté. Sa respiration est rapide. Il prend de l'oxycodone et de la diphenhydramine depuis l'opération. L'infirmière demande des attaches aux poignets.",
+   "questions": [
+    {
+     "id": "Q-105-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-105-02"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un delirium",
+      "Une démence avancée",
+      "Un trouble de la personnalité",
+      "Une réaction de deuil",
+      "Une schizophrénie tardive"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une confusion soudaine et fluctuante chez un homme lucide la veille est un delirium. L'agressivité en est un symptôme.",
+     "pourquoi_pas": {
+      "1": "Une démence s'installe sur des mois.",
+      "2": "La personnalité ne change pas en une nuit.",
+      "3": "Un deuil ne désoriente pas.",
+      "4": "Un début à cet âge, en une nuit, est très improbable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEA-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCC3-DIAG-delirium",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-010",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-105-02"
+     ],
+     "enonce": "Quelles causes cherchez-vous sans attendre ? Choisissez-en TROIS.",
+     "choix": [
+      "Une hypoxie",
+      "Une infection",
+      "Un effet de ses médicaments",
+      "Une hypercholestérolémie",
+      "Une arthrose cervicale",
+      "Une insuffisance veineuse",
+      "Une hernie hiatale",
+      "Une cataracte",
+      "Une carence en vitamine D"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "La respiration rapide évoque une hypoxie ou une pneumonie. L'opioïde et l'antihistaminique sédatif peuvent aussi causer un delirium.",
+     "pourquoi_pas": {
+      "3": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
+      "4": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
+      "5": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
+      "6": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
+      "7": "Cette affection chronique n'explique pas une confusion apparue en une nuit.",
+      "8": "Cette affection chronique n'explique pas une confusion apparue en une nuit."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEA-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AAPA-delirium",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-105-03"
+     ],
+     "enonce": "Que répondez-vous à la demande d'attaches ? Choisissez-en UNE.",
+     "choix": [
+      "Essayer d'abord une présence et des mots calmes",
+      "Accepter des attaches jusqu'à son congé",
+      "Attacher aussi les chevilles pour plus de sécurité",
+      "Donner du lorazépam avant toute évaluation",
+      "Le laisser seul, porte fermée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les contentions physiques aggravent le delirium et ses complications. On assure la sécurité par la présence, l'orientation et le traitement de la cause.",
+     "pourquoi_pas": {
+      "1": "Une contention prolongée cause des plaies et une perte de mobilité.",
+      "2": "Le risque de blessure augmente.",
+      "3": "Une benzodiazépine peut aggraver le delirium.",
+      "4": "Seul, il risque de tomber."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEA-dernier",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-GER-contentions",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-012",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-105-04"
+     ],
+     "enonce": "L'infirmière frappée hésite à déclarer l'événement, « car il est malade ». Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le déclarer aide à protéger l'équipe et le patient",
+      "Le taire évite des ennuis à la famille",
+      "Le noter sur une feuille gardée au vestiaire",
+      "Le régler avec le patient demain matin",
+      "L'oublier, car rien n'a été brisé"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le plan du milieu prévoit de consigner les événements et d'en faire un retour en équipe. La maladie explique le geste ; elle n'efface pas le besoin de prévenir.",
+     "pourquoi_pas": {
+      "1": "Une déclaration ne pénalise pas la famille.",
+      "2": "Une note privée ne sert pas à prévenir.",
+      "3": "Le patient n'en aura peut-être pas de souvenir.",
+      "4": "Une agression compte, même sans bris."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AGA-debreffage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OSP-procedures",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-105-04",
+   "milieu": "bureau",
+   "vignette": "Dans votre clinique, un homme a insulté la réceptionniste et renversé une chaise parce qu'il attendait depuis une heure. Il est parti sans blesser personne. La réceptionniste ignorait qui prévenir et n'avait pas de bouton d'alarme. L'homme, suivi depuis dix ans pour un diabète, a un rendez-vous la semaine prochaine.",
+   "questions": [
+    {
+     "id": "Q-105-013",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-105-04"
+     ],
+     "enonce": "Quelle est la première leçon de cet événement ? Choisissez-en UNE.",
+     "choix": [
+      "La clinique a besoin d'un plan connu du personnel",
+      "La réceptionniste manque de fermeté",
+      "La salle d'attente devrait être fermée",
+      "Les patients diabétiques sont plus agressifs",
+      "Un événement sans blessé est sans importance"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Chaque milieu doit avoir un plan écrit, connu et répété par le personnel, pour répondre à l'agressivité.",
+     "pourquoi_pas": {
+      "1": "Blâmer une personne cache un défaut d'organisation.",
+      "2": "Fermer la salle ne règle pas la réponse à l'agressivité.",
+      "3": "Le diabète ne rend pas agressif, sauf en hypoglycémie.",
+      "4": "C'est un signal à traiter avant une blessure."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-equipe",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OSP-procedures",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-014",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-105-04",
+      "KE-105-01c"
+     ],
+     "enonce": "Que mettez-vous dans le plan ? Choisissez-en DEUX.",
+     "choix": [
+      "Un moyen d'appeler de l'aide",
+      "Une formation de tout le personnel",
+      "Un gardien armé à l'entrée",
+      "Un refus des patients en retard",
+      "Une salle d'attente sans sortie",
+      "Un numéro personnel remis aux patients"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un bouton d'alarme, une sortie libre et un personnel formé rendent le plan utilisable au bon moment.",
+     "pourquoi_pas": {
+      "2": "La mesure est disproportionnée et peut intimider.",
+      "3": "Le refus crée des conflits de plus.",
+      "4": "La sortie doit rester libre.",
+      "5": "Donner un numéro personnel expose le personnel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OSP-alarme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OSP-procedures",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-105-04",
+      "KE-105-03"
+     ],
+     "enonce": "Que faites-vous avec le patient à la prochaine visite ? Choisissez-en UNE.",
+     "choix": [
+      "Nommer le geste, sa limite et ses conséquences",
+      "Éviter le sujet pour préserver la relation",
+      "Annuler son suivi sans préavis",
+      "Lui faire présenter des excuses en public",
+      "Doubler son temps d'attente"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On dit clairement que le comportement est inacceptable et ce qui suivra s'il se répète, tout en cherchant ce qui l'a provoqué.",
+     "pourquoi_pas": {
+      "1": "Le silence laisse croire que le geste est toléré.",
+      "2": "Une fin de suivi exige des tentatives, un motif et un préavis.",
+      "3": "L'humiliation nuit à la relation.",
+      "4": "Une punition provoque une nouvelle crise."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-inacceptable",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-fin",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-016",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-105-02"
+     ],
+     "enonce": "Il dit qu'il tremblait et transpirait ce jour-là, après avoir sauté un repas. Que cherchez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une hypoglycémie",
+      "Une hyperthyroïdie",
+      "Un trouble bipolaire",
+      "Une crise de panique",
+      "Un sevrage de nicotine"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Chez une personne traitée pour un diabète, une hypoglycémie peut causer de l'irritabilité et de l'agressivité. On revoit ses médicaments et ses glycémies.",
+     "pourquoi_pas": {
+      "1": "Les symptômes seraient constants, sans lien avec un repas sauté.",
+      "2": "Un épisode isolé d'une heure ne suffit pas.",
+      "3": "La panique est possible, mais le repas sauté oriente ailleurs.",
+      "4": "Rien n'indique un arrêt du tabac."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BEA-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-105-05",
+   "milieu": "domicile",
+   "vignette": "Vous devez visiter à domicile une femme de 81 ans en perte d'autonomie. Son fils de 50 ans vit avec elle. Il a une schizophrénie et a cessé son traitement il y a un mois. L'an dernier, il a menacé une travailleuse sociale avec un couteau. La nièce vous dit qu'il « parle fort aux murs » depuis hier.",
+   "questions": [
+    {
+     "id": "Q-105-017",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-105-01a"
+     ],
+     "enonce": "Quel élément prédit le mieux un risque de violence ? Choisissez-en UNE.",
+     "choix": [
+      "Ses menaces passées",
+      "Son âge de 50 ans",
+      "Sa vie avec sa mère",
+      "Son absence d'emploi",
+      "La perte d'autonomie de sa mère"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les antécédents de violence sont l'élément à chercher d'abord. Ici, l'arrêt du traitement et la psychose active s'y ajoutent.",
+     "pourquoi_pas": {
+      "1": "L'âge renseigne peu.",
+      "2": "Vivre avec un parent n'est pas un facteur.",
+      "3": "Le chômage ne suffit pas à craindre un geste.",
+      "4": "Sa condition compte pour les soins, pas pour le risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-WSI-antecedents",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-018",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-105-01c"
+     ],
+     "enonce": "Comment organisez-vous la visite ? Choisissez-en UNE.",
+     "choix": [
+      "La faire à deux, après un appel à la nièce",
+      "Y aller seul, sans prévenir pour ne pas l'inquiéter",
+      "Y aller en soirée, quand il dort",
+      "Garer la voiture au fond de la cour",
+      "Demander au fils de préparer sa mère"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On prépare la visite : information à jour, accompagnement, sortie rapide et moyen d'appeler de l'aide.",
+     "pourquoi_pas": {
+      "1": "Une visite seul et imprévue augmente le risque.",
+      "2": "Rien ne garantit qu'il dormira.",
+      "3": "La voiture doit pouvoir partir vite.",
+      "4": "On lui confierait une tâche alors qu'il est en psychose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AGA-collegue",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OSP-sortie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-019",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-105-01b"
+     ],
+     "enonce": "À la porte, quel signe vous fait renoncer à entrer ? Choisissez-en UNE.",
+     "choix": [
+      "Il respire vite, le visage rouge, et bloque le passage",
+      "Il vous salue sans vous regarder dans les yeux",
+      "Il porte un manteau d'hiver dans la maison",
+      "Il vous demande une pièce d'identité",
+      "Il parle d'une émission de télévision"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un visage rouge, une respiration rapide et un passage bloqué annoncent un danger. On se retire et on demande de l'aide.",
+     "pourquoi_pas": {
+      "1": "Un regard fuyant est courant dans la schizophrénie.",
+      "2": "Une tenue inhabituelle n'est pas une menace.",
+      "3": "La demande est raisonnable.",
+      "4": "Ce propos n'est pas menaçant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-WSI-corps",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WSI-voix",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-020",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-105-03",
+      "KE-105-02"
+     ],
+     "enonce": "Vous êtes de retour à la voiture. Que faites-vous ensuite ? Choisissez-en UNE.",
+     "choix": [
+      "Demander de l'aide pour lui et pour sa mère",
+      "Reporter la visite d'un mois et avertir la nièce",
+      "Envoyer une ordonnance à la pharmacie pour lui",
+      "Laisser une note sous la porte de la maison",
+      "Retourner seul après dix minutes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La mère vulnérable est seule avec un homme en psychose. On appelle les services d'urgence, puis on organise l'évaluation du fils.",
+     "pourquoi_pas": {
+      "1": "Un mois est trop long ; la mère est en danger.",
+      "2": "Il a cessé son traitement et doit être évalué.",
+      "3": "Une note ne protège personne.",
+      "4": "Le danger est inchangé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-danger",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BEA-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-105-021",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-105-04",
+      "KE-105-01a"
+     ],
+     "enonce": "Que prévoit votre équipe pour les prochaines visites à cette adresse ? Choisissez-en DEUX.",
+     "choix": [
+      "Une alerte factuelle au dossier",
+      "Une visite à deux personnes",
+      "Un arrêt définitif des soins à la mère",
+      "Un message d'avertissement aux voisins",
+      "Une visite sans téléphone",
+      "Un changement d'infirmière chaque semaine"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Le plan de l'équipe permet de continuer les soins de la mère en réduisant le risque pour le personnel.",
+     "pourquoi_pas": {
+      "2": "La mère a besoin de soins et n'est pas en cause.",
+      "3": "Ce serait un bris de confidentialité.",
+      "4": "Le téléphone sert à appeler de l'aide.",
+      "5": "Une personne connue facilite plutôt le contact."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OSP-procedures",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-dossier",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-AGA-collegue",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

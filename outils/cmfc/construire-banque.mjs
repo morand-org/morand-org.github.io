@@ -24,7 +24,7 @@ const DOMAINES = { "009": "respi", "011": "cardio", "042": "cardio", "059": "car
   "010": "prevention", "079": "endo", "040": "mentale", "071": "endo", "046": "prevention", "063": "geriatrie", "081": "geriatrie",
   "031": "rein", "032": "prevention", "036": "respi", "053": "infect", "084": "cardio", "094": "sang", "096": "respi",
   "051": "infect", "067": "infect", "050": "prevention", "007": "mentale", "052": "msk", "025": "neuro",
-  "017": "mentale", "087": "mentale", "091": "mentale", "092": "mentale", "098": "mentale", "099": "mentale", "100": "mentale" };
+  "017": "mentale", "087": "mentale", "091": "mentale", "092": "mentale", "098": "mentale", "099": "mentale", "100": "mentale", "082": "femme", "088": "homme", "103": "mentale", "104": "mentale", "105": "mentale" };
 const ORDRE_LIENS = ["fr", "texte_integral", "article", "pdf"];
 
 const sujetsOfficiels = lireJSON(path.join(ICI, "registre", "sujets.json")).sujets;

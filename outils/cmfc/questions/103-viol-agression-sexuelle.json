@@ -1,0 +1,936 @@
+{
+ "sujet": {
+  "rang": 103,
+  "titre": "Viol/agression sexuelle"
+ },
+ "note": "Lot 18. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-103-01",
+   "milieu": "urgence",
+   "vignette": "Une femme de 24 ans consulte à l'urgence d'un petit hôpital. Hier soir, il y a 20 heures, une connaissance l'a forcée à avoir une relation vaginale sans condom. Elle raconte les faits d'un ton neutre et ne pleure pas. Elle ne prend pas de contraceptif et ne sait pas si elle est vaccinée contre l'hépatite B. Elle ne veut pas porter plainte ni subir de prélèvements médicolégaux.",
+   "questions": [
+    {
+     "id": "Q-103-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-01"
+     ],
+     "enonce": "Que lui offrez-vous, compte tenu de son refus ? Choisissez-en UNE.",
+     "choix": [
+      "Les mêmes soins médicaux et le même soutien",
+      "Les seuls soins pour ses blessures visibles",
+      "Un rendez-vous si elle change d'avis d'ici 14 jours",
+      "Un transfert obligatoire vers le poste de police",
+      "Une nuit d'observation pour la faire réfléchir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les soins ne dépendent pas de la plainte ni des prélèvements. L'examen et les tests utiles à sa santé sont faits avec la trousse sans prélèvements médicolégaux.",
+     "pourquoi_pas": {
+      "1": "La grossesse, les infections et la détresse doivent aussi être prises en charge.",
+      "2": "Les soins sont pressants ; ils ne peuvent attendre une décision sur la plainte.",
+      "3": "L'adulte décide elle-même de porter plainte ou non.",
+      "4": "Exercer une pression ajoute une perte de contrôle."
+     },
+     "nuance_qc": "Au Québec, la personne indécise a 14 jours pour consentir à la remise de la trousse médicolégale à la police.",
+     "sources": [
+      {
+       "extrait": "SRC-GIM-sans-plainte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-trousses",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-002",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-103-01"
+     ],
+     "enonce": "L'externe doute de son récit, car elle est calme et n'a pas de blessure. Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Notre rôle est de la croire et de la soigner",
+      "Nous devons d'abord vérifier les faits avec un témoin",
+      "Son calme rend le récit moins vraisemblable",
+      "Il faut chercher une lésion avant de poursuivre",
+      "Un policier devrait mener l'entrevue avec nous"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le soignant n'a pas à faire la preuve de l'agression. L'absence de marques physiques n'écarte rien, et les réactions varient d'une personne à l'autre.",
+     "pourquoi_pas": {
+      "1": "L'enquête revient à la police, si la victime le souhaite.",
+      "2": "Un ton détaché est une réaction possible après un trauma.",
+      "3": "Les lésions manquent dans bien des agressions.",
+      "4": "Elle ne souhaite pas la présence de la police."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-croire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-marques",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-003",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-103-02",
+      "KE-103-04"
+     ],
+     "enonce": "Quels tests demandez-vous dès cette visite ? Choisissez-en TROIS.",
+     "choix": [
+      "Un test de grossesse",
+      "Le HBsAg et l'anti-HBs",
+      "Un test pour la chlamydia et la gonorrhée",
+      "Une échographie pelvienne",
+      "Un dosage de la FSH",
+      "Une culture d'urine",
+      "Un bilan de coagulation",
+      "Un test du virus du papillome humain",
+      "Un dosage de la prolactine"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "L'évaluation initiale comprend un test de grossesse, les sérologies de l'hépatite B et le dépistage des infections transmissibles sexuellement (ITS).",
+     "pourquoi_pas": {
+      "3": "Une échographie est inutile sans douleur ni saignement anormal.",
+      "4": "La FSH n'a pas d'utilité ici.",
+      "5": "Elle n'a pas de symptôme urinaire.",
+      "6": "Aucun saignement n'est décrit.",
+      "7": "Ce test sert au dépistage du cancer du col, pas à l'exposition récente.",
+      "8": "La prolactine n'oriente pas les soins après une agression."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-grossesse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-serologie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-sans-plainte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-04"
+     ],
+     "enonce": "On ignore tout de l'agresseur sur le plan des infections. Que proposez-vous contre le VIH ? Choisissez-en UNE.",
+     "choix": [
+      "Commencer des antirétroviraux pour 28 jours",
+      "Attendre le résultat du premier test de dépistage",
+      "Donner une dose unique d'antirétroviral",
+      "Refaire un test dans trois mois, sans traitement",
+      "Traiter seulement si une ulcération est visible"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La prophylaxie est généralement recommandée après une agression sexuelle, sauf si la source a peu de chances d'être porteuse. Elle dure 28 jours et doit débuter dans les 72 heures.",
+     "pourquoi_pas": {
+      "1": "Le test de base ne dit rien de l'exposition d'hier ; attendre fait perdre du temps.",
+      "2": "Une seule dose ne protège pas.",
+      "3": "Un suivi sans prophylaxie laisse passer la période utile.",
+      "4": "Une ulcération n'est pas exigée ; le type d'exposition guide la décision."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PPX-agression",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PPX-28j",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-PPX-72h",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-103-02",
+   "milieu": "bureau",
+   "vignette": "Une étudiante de 19 ans vient à votre bureau « pour une pilule ». En parlant, elle dit qu'un homme l'a agressée lors d'une fête, il y a 96 heures. Il y a eu pénétration vaginale sans condom. Elle n'a pas de contraception. Elle n'a pas été vaccinée contre l'hépatite B. Vous êtes à deux heures du centre désigné le plus proche.",
+   "questions": [
+    {
+     "id": "Q-103-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-02"
+     ],
+     "enonce": "Quelle est votre approche au bureau ? Choisissez-en UNE.",
+     "choix": [
+      "Offrir les mêmes éléments de soins qu'à l'urgence",
+      "Prescrire la pilule et prévoir un suivi dans trois mois",
+      "La diriger à l'urgence sans évaluation ni explication",
+      "Reporter l'examen, car le délai utile est écoulé",
+      "Remplir d'abord un rapport destiné à la police"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les principes sont les mêmes en clinique : évaluation médicale, prévention de la grossesse, prise en charge des infections et soutien. Jusqu'à cinq jours, on peut encore trouver des lésions et prévenir une grossesse.",
+     "pourquoi_pas": {
+      "1": "On laisserait de côté la grossesse, les infections et la détresse.",
+      "2": "Le centre désigné est un allié, mais les soins pressants commencent ici.",
+      "3": "À 96 heures, plusieurs gestes sont encore utiles.",
+      "4": "La plainte dépend de sa volonté et passe après les soins."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-5jours",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PPX-centre",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-02"
+     ],
+     "enonce": "Quelle contraception d'urgence est la plus efficace pour elle ? Choisissez-en UNE.",
+     "choix": [
+      "Le stérilet au cuivre",
+      "Le lévonorgestrel oral",
+      "Une double dose de pilules combinées",
+      "L'anneau vaginal, dès aujourd'hui",
+      "L'injection de médroxyprogestérone"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le stérilet au cuivre est la méthode d'urgence la plus efficace, quel que soit l'indice de masse corporelle. On en discute avec elle, car la pose peut être difficile après une agression.",
+     "pourquoi_pas": {
+      "1": "Le lévonorgestrel perd de l'efficacité avec le temps, surtout après 72 heures.",
+      "2": "Cette ancienne méthode est moins efficace et donne des nausées.",
+      "3": "L'anneau n'est pas une contraception d'urgence.",
+      "4": "L'injection protège pour la suite, pas pour l'exposition passée."
+     },
+     "perle": "Si elle refuse un geste gynécologique, l'ulipristal par voie orale est une option jusqu'à cinq jours.",
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-CU-cuivre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-5jours",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-007",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-04"
+     ],
+     "enonce": "Que décidez-vous au sujet du VIH et de l'hépatite B ? Choisissez-en DEUX.",
+     "choix": [
+      "S'abstenir de la prophylaxie contre le VIH",
+      "Donner les immunoglobulines et le vaccin contre l'hépatite B",
+      "Commencer 28 jours d'antirétroviraux",
+      "Donner seulement le vaccin contre l'hépatite B dans six mois",
+      "Prescrire un antiviral contre l'hépatite B",
+      "Attendre une jaunisse avant d'agir"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Après 72 heures, la prophylaxie contre le VIH n'est plus indiquée ; le suivi sérologique reste nécessaire. Une victime non immune reçoit les immunoglobulines contre l'hépatite B avec le vaccin.",
+     "pourquoi_pas": {
+      "2": "À 96 heures, le délai de 72 heures est dépassé.",
+      "3": "Un vaccin tardif ne protège pas de cette exposition.",
+      "4": "Un antiviral ne sert pas de prophylaxie dans ce contexte.",
+      "5": "Attendre des symptômes fait perdre l'occasion de prévenir."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PPX-72h",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PPX-hbig",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-008",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-103-03"
+     ],
+     "enonce": "Elle dit : « Je pense qu'il a mis quelque chose dans mon verre. » Comment l'inscrivez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Entre guillemets, en ses mots et avec le contexte",
+      "Comme un diagnostic d'intoxication volontaire",
+      "Comme un fait établi, sans préciser qui le dit",
+      "Avec les mots « la patiente prétend que »",
+      "Dans une lettre distincte destinée à l'agresseur"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On note les paroles de la patiente entre guillemets, avec un bref contexte. Le dossier reste factuel et neutre.",
+     "pourquoi_pas": {
+      "1": "Rien n'indique une prise volontaire.",
+      "2": "Présenter une hypothèse comme un fait nuit à la crédibilité du dossier.",
+      "3": "« Prétend » laisse entendre un doute.",
+      "4": "Aucune communication avec l'agresseur ne revient au médecin."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-guillemets",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAV-dossier",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-103-03",
+   "milieu": "bureau",
+   "vignette": "Un homme de 34 ans consulte pour la quatrième fois en trois mois : maux de ventre, céphalées et insomnie. Les examens sont normaux. Il a cessé d'aller au gymnase et sursaute quand on ferme la porte. Son humeur est basse. Il dit : « Il s'est passé quelque chose avec un entraîneur, mais ça n'arrive pas aux hommes. »",
+   "questions": [
+    {
+     "id": "Q-103-009",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-103-07"
+     ],
+     "enonce": "Quelle question posez-vous maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "« Vous a-t-on imposé un geste sexuel ? »",
+      "« Pourquoi ne pas en avoir parlé plus tôt ? »",
+      "« Aviez-vous bu ce jour-là ? »",
+      "« Votre entraîneur est-il homosexuel ? »",
+      "« Avez-vous essayé de vous défendre ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une dépression, une anxiété ou des symptômes physiques inexpliqués doivent faire penser à une agression non dévoilée. Peu d'hommes la révèlent d'eux-mêmes : on pose la question simplement.",
+     "pourquoi_pas": {
+      "1": "« Pourquoi » suggère un reproche.",
+      "2": "Cette question déplace la responsabilité vers lui.",
+      "3": "L'orientation de l'agresseur est sans rapport.",
+      "4": "La question sous-entend qu'il aurait dû résister."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-hommes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-suicide",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-05",
+      "KE-103-01"
+     ],
+     "enonce": "Il confirme l'agression et ajoute, honteux, qu'il a eu une érection. Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une réaction du corps ne veut pas dire un consentement",
+      "Cette réaction montre un doute sur votre orientation",
+      "Ce détail serait à taire si vous portez plainte",
+      "Il vaut mieux ne plus y penser et reprendre le sport",
+      "Une érection est impossible lors d'une agression"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une stimulation sexuelle ressentie ne signifie pas que la victime consentait. Le dire clairement allège la honte.",
+     "pourquoi_pas": {
+      "1": "Une réaction physique ne révèle pas l'orientation.",
+      "2": "Lui demander de cacher un fait renforce la honte.",
+      "3": "Éviter le sujet entretient les symptômes.",
+      "4": "C'est une réaction réflexe connue ; la nier ferait douter le patient."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-stimulation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-croire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-011",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-103-07",
+      "KE-103-06"
+     ],
+     "enonce": "Que cherchez-vous en priorité aujourd'hui ? Choisissez-en TROIS.",
+     "choix": [
+      "Des idées suicidaires",
+      "Un usage accru d'alcool ou de drogues",
+      "Un contact actuel avec l'agresseur",
+      "Une intolérance au gluten",
+      "Une hernie inguinale",
+      "Une allergie saisonnière",
+      "Une myopathie",
+      "Une apnée du sommeil familiale",
+      "Une carence en vitamine B12"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Des idées suicidaires, une dépression ou une anxiété importante peuvent suivre une agression. On vérifie aussi l'usage de substances et sa sécurité actuelle.",
+     "pourquoi_pas": {
+      "3": "Cette recherche ne répond pas au risque immédiat et retarde l'aide.",
+      "4": "Cette recherche ne répond pas au risque immédiat et retarde l'aide.",
+      "5": "Cette recherche ne répond pas au risque immédiat et retarde l'aide.",
+      "6": "Cette recherche ne répond pas au risque immédiat et retarde l'aide.",
+      "7": "Cette recherche ne répond pas au risque immédiat et retarde l'aide.",
+      "8": "Cette recherche ne répond pas au risque immédiat et retarde l'aide."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-suicide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TIP-reconnaitre",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-103-04",
+   "milieu": "hopital",
+   "vignette": "Une femme de 45 ans est hospitalisée pour une fracture du poignet et des contusions, à la suite d'une agression sexuelle par un inconnu il y a deux jours. Les soins de prophylaxie sont commencés. Son conjoint dort mal, crie contre le personnel et répète : « J'aurais dû aller la chercher. » Leur fille de 16 ans ne parle plus. Un étudiant remplit le dossier.",
+   "questions": [
+    {
+     "id": "Q-103-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-05"
+     ],
+     "enonce": "Comment répondez-vous à la réaction du conjoint ? Choisissez-en UNE.",
+     "choix": [
+      "Reconnaître sa détresse et lui offrir un soutien",
+      "Lui interdire les visites jusqu'au congé",
+      "Lui expliquer que seule sa conjointe est touchée",
+      "Lui prescrire un sédatif pour les prochaines nuits",
+      "Lui demander de se calmer devant sa fille"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'agression touche aussi les proches. Leur offrir un counselling les aide et leur permet de soutenir la victime.",
+     "pourquoi_pas": {
+      "1": "La patiente perdrait un appui sans l'avoir choisi.",
+      "2": "Le conjoint et la fille sont aussi affectés.",
+      "3": "Un sédatif ne répond pas à sa culpabilité.",
+      "4": "Un reproche ferme la porte à l'aide."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-proches",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-croire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-05"
+     ],
+     "enonce": "Le conjoint demande les détails de l'agression. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Demander d'abord à la patiente ce qu'elle accepte de dire",
+      "Lui raconter les faits pour qu'il comprenne sa détresse",
+      "Lui remettre une copie du dossier d'hospitalisation",
+      "Lui dire que rien de grave ne s'est produit",
+      "Le diriger vers l'étudiant qui a rempli le dossier"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La confidentialité demeure, même avec le conjoint. La patiente choisit ce qu'elle partage.",
+     "pourquoi_pas": {
+      "1": "On dévoilerait ses renseignements sans son accord.",
+      "2": "Le dossier ne se remet pas à un tiers sans consentement.",
+      "3": "Un mensonge briserait la confiance de la famille.",
+      "4": "L'étudiant est tenu à la même confidentialité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACD-confidentialite",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-GIM-proches",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-014",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-103-03"
+     ],
+     "enonce": "Quelle note de l'étudiant faut-il corriger ? Choisissez-en UNE.",
+     "choix": [
+      "« L'agresseur serait connu du quartier, selon une voisine »",
+      "« Ecchymose violacée de 4 cm à l'avant-bras gauche »",
+      "« La patiente dit avoir été retenue par le poignet »",
+      "« Douleur à la palpation du radius distal »",
+      "« Dernières menstruations il y a dix jours »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On se limite aux observations et aux renseignements utiles aux soins. Les ouï-dire n'ont pas leur place au dossier.",
+     "pourquoi_pas": {
+      "1": "Une lésion décrite avec sa taille et son siège est une observation utile.",
+      "2": "Les paroles de la patiente sont rapportées de façon neutre.",
+      "3": "C'est une constatation d'examen.",
+      "4": "Cette donnée sert à la prévention de la grossesse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-pertinents",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-minimum",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-01"
+     ],
+     "enonce": "Pendant l'examen des contusions, elle se raidit. Que faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Arrêter et lui rappeler qu'elle décide de la suite",
+      "Terminer vite pour éviter un second examen",
+      "Lui demander de regarder ailleurs et continuer",
+      "Faire entrer le conjoint pour la rassurer",
+      "Reporter l'examen au jour du congé"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La patiente peut arrêter l'examen en tout temps. Lui redonner le contrôle fait partie des soins.",
+     "pourquoi_pas": {
+      "1": "Poursuivre reproduit une perte de contrôle.",
+      "2": "La distraire sans son accord ne respecte pas son signal.",
+      "3": "Elle n'a pas demandé la présence du conjoint.",
+      "4": "On convient du moment avec elle ; un report d'office peut nuire aux soins."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-arreter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAV-examen",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-020",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-103-05",
+      "KE-103-06"
+     ],
+     "enonce": "Que prévoyez-vous pour l'adolescente avant le congé de sa mère ? Choisissez-en UNE.",
+     "choix": [
+      "Lui offrir un moment seule et un suivi",
+      "Lui demander d'être forte pour sa mère",
+      "Lui cacher ce qui s'est passé",
+      "Lui donner les soins de sa mère à faire",
+      "Attendre qu'elle recommence à parler"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le silence d'une adolescente peut exprimer une détresse. On lui offre un counselling à elle aussi et on revoit ses besoins.",
+     "pourquoi_pas": {
+      "1": "La demande l'empêche d'exprimer sa peine.",
+      "2": "Elle perçoit déjà le drame ; le secret l'isole.",
+      "3": "La charge est trop lourde pour elle.",
+      "4": "Attendre laisse la détresse s'installer."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-proches",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-103-05",
+   "milieu": "bureau",
+   "vignette": "Vous revoyez une femme de 28 ans, trois semaines après une agression sexuelle prise en charge au centre désigné. Elle avait refusé l'aide psychologique, disant que « tout allait bien ». Elle a pris le lévonorgestrel. Ses menstruations ne sont pas revenues. Elle dort peu, évite ses amis et demande « quelque chose de fort pour dormir ».",
+   "questions": [
+    {
+     "id": "Q-103-016",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-103-02",
+      "KE-103-06"
+     ],
+     "enonce": "Quel test faites-vous aujourd'hui ? Choisissez-en UNE.",
+     "choix": [
+      "Un test de grossesse",
+      "Un dosage de la TSH",
+      "Une échographie pelvienne",
+      "Un dosage des androgènes",
+      "Un frottis vaginal"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Sans retour des menstruations après 21 jours, on fait un test de grossesse, même si une contraception d'urgence a été prise.",
+     "pourquoi_pas": {
+      "1": "Une maladie thyroïdienne est possible, mais la grossesse passe d'abord.",
+      "2": "L'échographie suit un test positif.",
+      "3": "Des androgènes n'expliquent pas un retard isolé et récent.",
+      "4": "Elle n'a pas de pertes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-21jours",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-grossesse",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-06"
+     ],
+     "enonce": "Que faites-vous de son refus initial d'aide psychologique ? Choisissez-en UNE.",
+     "choix": [
+      "Lui offrir de nouveau l'aide aujourd'hui",
+      "Respecter son choix et ne plus en parler",
+      "Attendre qu'elle en fasse elle-même la demande",
+      "Lui imposer une évaluation en psychiatrie",
+      "Conclure que l'aide lui serait inutile"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les besoins évoluent. On réévalue à chaque suivi le besoin de counselling, même après un refus.",
+     "pourquoi_pas": {
+      "1": "Un refus passé ne vaut pas pour la suite.",
+      "2": "L'évitement l'empêche de demander.",
+      "3": "Une évaluation forcée n'est pas justifiée sans danger.",
+      "4": "Ses symptômes montrent au contraire un besoin."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-relance",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-suicide",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-018",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-103-06",
+      "KE-103-07"
+     ],
+     "enonce": "Avant de parler d'un somnifère, que faites-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Évaluer le risque suicidaire",
+      "Demander ce qui la tient éveillée",
+      "Prescrire 90 comprimés avec renouvellement",
+      "Demander une étude du sommeil",
+      "Suggérer un verre de vin au coucher",
+      "Lui conseiller de dormir le jour"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Des idées suicidaires et une anxiété marquée peuvent suivre une agression. On les cherche avant toute ordonnance, qui doit rester de courte durée.",
+     "pourquoi_pas": {
+      "2": "Une grande quantité est dangereuse s'il y a un risque suicidaire.",
+      "3": "L'insomnie a une cause évidente ; l'étude n'aiderait pas.",
+      "4": "L'alcool aggrave le sommeil et l'humeur.",
+      "5": "Dormir le jour entretient l'insomnie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-suicide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GIM-relance",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-103-019",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-103-06"
+     ],
+     "enonce": "Comment organisez-vous la suite ? Choisissez-en UNE.",
+     "choix": [
+      "Fixer une visite rapprochée avant son départ",
+      "Lui dire de rappeler si cela s'aggrave",
+      "La revoir à son prochain examen annuel",
+      "Confier tout le suivi au centre désigné",
+      "Fermer l'épisode si le test est négatif"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une visite de relance est proposée à toute victime. Un rendez-vous fixé d'avance évite que l'évitement coupe le suivi.",
+     "pourquoi_pas": {
+      "1": "Elle évite le sujet ; elle risque de ne pas rappeler.",
+      "2": "Un an est trop long avec ces symptômes.",
+      "3": "Le médecin de famille garde un rôle dans la durée.",
+      "4": "Un test négatif ne règle pas sa détresse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GIM-relance",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
