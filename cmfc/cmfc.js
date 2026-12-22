@@ -441,7 +441,7 @@
       const src = B.sources[id], li = el("li", "cm-source"), t = el("div");
       t.append(el("p", "cm-source-role", g.role === "principale" ? "Source principale" : "Source complémentaire"), el("span", "cm-source-titre", src.titre));
       const meta = el("p"); const rang = el("span", "cm-rang" + (src.regionale ? " cm-regionale" : ""), `Rang ${src.rang}${src.regionale ? " · source régionale" : ""}`);
-      rang.title = RANGS[src.rang] || ""; meta.append(rang, document.createTextNode(`${src.organisme} · ${src.annee}`)); t.append(meta);
+      rang.title = RANGS[src.rang] || ""; meta.append(rang, document.createTextNode(typo(`${src.organisme} · ${src.annee}`))); t.append(meta);
       const det = el("details"); det.append(el("summary", "", g.extraits.length > 1 ? `Passages cités (${g.extraits.length})` : "Passage cité"));
       for (const e of g.extraits) { det.append(el("p", "", e.lieu)); for (const c of e.citation) det.append(el("blockquote", "", `« ${c} »`)); }
       t.append(det);

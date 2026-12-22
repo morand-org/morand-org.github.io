@@ -1,0 +1,917 @@
+{
+ "sujet": {
+  "rang": 10,
+  "titre": "Cancer"
+ },
+ "note": "Lot 15. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-010-01",
+   "milieu": "bureau",
+   "vignette": "Gilles, 62 ans, camionneur, consulte pour un renouvellement de médicament contre l'hypertension. Il fume un paquet de cigarettes par jour depuis 40 ans. Il n'a ni toux, ni symptôme digestif, ni antécédent familial de cancer. Il n'a pas eu de dépistage depuis dix ans. Il dit : « Je suis venu pour mes pilules, pas pour le reste. »",
+   "questions": [
+    {
+     "id": "Q-010-001",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-010-01"
+     ],
+     "enonce": "Il vous reste quelques minutes. Que faites-vous au sujet du tabac ? Choisissez-en UNE.",
+     "choix": [
+      "Noter le tabagisme et l'aborder à l'examen périodique",
+      "Conseiller l'arrêt et offrir une aide dès aujourd'hui",
+      "Attendre qu'il exprime lui-même le désir d'arrêter",
+      "Proposer d'abord une radiographie pour le motiver",
+      "Remplacer la cigarette par la cigarette électronique"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Le Groupe d'étude canadien recommande d'encourager toute personne qui fume à cesser et de lui offrir une ou plusieurs interventions reconnues. Une consultation pour un autre motif est une occasion.",
+     "pourquoi_pas": {
+      "0": "Reporter fait perdre l'occasion ; il n'a pas consulté pour prévention depuis dix ans.",
+      "2": "Le conseil s'adresse à toute personne qui fume, pas seulement à celles qui le demandent.",
+      "3": "La radiographie ne sert pas au dépistage du cancer du poumon.",
+      "4": "La cigarette électronique n'est pas une option de première intention selon le Groupe d'étude."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GECSSP-TABAC-recommandation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCH22-tabac",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-002",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-010-02"
+     ],
+     "enonce": "Il accepte de parler de dépistage. Quels examens lui offrez-vous, selon les lignes directrices canadiennes ? Choisissez-en DEUX.",
+     "choix": [
+      "Radiographie pulmonaire chaque année",
+      "Tomodensitométrie thoracique à faible dose",
+      "Coloscopie de dépistage aux 10 ans",
+      "Recherche de sang occulte dans les selles",
+      "Cytologie des expectorations",
+      "Dosage de l'antigène carcinoembryonnaire"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "De 55 à 74 ans, avec au moins 30 paquets-années et un tabagisme actif, le dépistage annuel par tomodensitométrie à faible dose est recommandé (jusqu'à trois fois). De 60 à 74 ans, la recherche de sang occulte tous les deux ans est recommandée pour le cancer colorectal.",
+     "pourquoi_pas": {
+      "0": "Recommandation explicite de ne pas dépister par radiographie.",
+      "2": "Le Groupe d'étude recommande de ne pas utiliser la coloscopie comme test de dépistage à risque moyen.",
+      "4": "La cytologie n'est pas recommandée, avec ou sans radiographie.",
+      "5": "Ce marqueur sert au suivi d'un cancer colorectal traité, pas au dépistage."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GECSSP-POUMON-TDM",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GECSSP-CCR-recommandations",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GECSSP-POUMON-radiographie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-003",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-010-02"
+     ],
+     "enonce": "Il demande aussi « la prise de sang pour la prostate ». Il n'a pas de symptôme urinaire. Comment répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le test est recommandé chaque année dès l'âge de 50 ans",
+      "Le toucher rectal seul remplace le test à son âge",
+      "Le test devient utile seulement après 70 ans",
+      "Le test n'est pas recommandé d'office ; en discuter",
+      "Le tabagisme rend le test nécessaire à son âge"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "De 55 à 69 ans, le Groupe d'étude canadien fait une recommandation faible contre le dépistage par l'antigène prostatique spécifique : une discussion des bienfaits et des risques s'impose pour l'homme qui le demande.",
+     "pourquoi_pas": {
+      "0": "Aucune recommandation canadienne du Groupe d'étude n'appuie un test annuel systématique.",
+      "1": "Le toucher rectal n'est pas une solution de rechange validée au dépistage.",
+      "2": "Après 70 ans, la recommandation contre le dépistage est forte.",
+      "4": "Le tabagisme ne change pas la recommandation sur ce test."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GECSSP-PROSTATE-recommandations",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-010-01"
+     ],
+     "enonce": "Il est prêt à cesser de fumer le mois prochain et refuse les groupes. Quel plan a les meilleures chances de réussite ? Choisissez-en UNE.",
+     "choix": [
+      "Un dépliant et un rappel téléphonique dans un an",
+      "L'hypnothérapie en deux séances rapprochées",
+      "Un médicament et du counseling au cabinet",
+      "Un médicament seul, renouvelé par la pharmacie",
+      "L'acuponcture chaque semaine pendant un mois"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La combinaison du counseling et d'un médicament est plus efficace que l'un ou l'autre seul.",
+     "pourquoi_pas": {
+      "0": "L'information seule, sans suivi, aide peu.",
+      "1": "Le Groupe d'étude déconseille l'hypnothérapie comme aide à l'arrêt.",
+      "3": "Sans soutien, l'effet du médicament est moindre.",
+      "4": "Le Groupe d'étude déconseille aussi l'acuponcture."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH22-combinaison",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GECSSP-TABAC-contre",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-010-02",
+   "milieu": "bureau",
+   "vignette": "Sonia, 51 ans, enseignante, a terminé il y a huit mois le traitement d'un cancer du sein (chirurgie, chimiothérapie avec un taxane, radiothérapie). Elle prend du tamoxifène. L'oncologue l'a retournée à vos soins. Elle vient pour renouveler son congé de maladie et dit que tout va bien. En la voyant se rasseoir, vous notez qu'elle cherche son équilibre et qu'elle boutonne son manteau avec peine.",
+   "questions": [
+    {
+     "id": "Q-010-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-010-05"
+     ],
+     "enonce": "Quels effets du traitement cherchez-vous activement à l'anamnèse, vu ce traitement ? Choisissez-en TROIS.",
+     "choix": [
+      "Engourdissements des mains et des pieds",
+      "Perte d'audition d'un côté",
+      "Saignements vaginaux anormaux",
+      "Gonflement du bras opéré",
+      "Diplopie en fin de journée",
+      "Douleur à la mastication",
+      "Urine foncée après l'effort",
+      "Raideur du cou",
+      "Éruption en ailes de papillon"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "a_choisir": 3,
+     "explication": "La chimiothérapie peut léser les nerfs périphériques, le tamoxifène expose à des saignements vaginaux anormaux et au cancer de l'endomètre, et le lymphœdème est fréquent après le traitement du sein. La patiente ne les mentionne pas toujours d'elle-même.",
+     "pourquoi_pas": {
+      "1": "Une surdité unilatérale évoque une cause otologique, pas ce traitement.",
+      "4": "La diplopie fluctuante évoque la myasthénie.",
+      "5": "La claudication de la mâchoire évoque l'artérite temporale.",
+      "6": "Des urines foncées après l'effort évoquent une rhabdomyolyse.",
+      "7": "La raideur du cou n'est pas un effet attendu de ce traitement.",
+      "8": "L'éruption malaire évoque le lupus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLN-chimio",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-SUIVI-tamoxifene",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SSE-effets",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-010-05"
+     ],
+     "enonce": "Elle décrit des fourmillements symétriques des pieds et des doigts depuis la chimiothérapie, sans faiblesse progressive. L'examen montre une baisse de la sensibilité « en gants et chaussettes ». Quelle est la cause la plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Métastase cérébrale",
+      "Compression médullaire",
+      "Neuropathie liée à la chimiothérapie",
+      "Syndrome du canal carpien bilatéral",
+      "Sclérose en plaques"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un déficit sensitif distal et symétrique apparu avec la chimiothérapie évoque une neuropathie périphérique due au traitement.",
+     "pourquoi_pas": {
+      "0": "Une métastase cérébrale donne plutôt un déficit focal, une céphalée ou une convulsion.",
+      "1": "Une compression médullaire donne une faiblesse, un niveau sensitif ou des troubles sphinctériens.",
+      "3": "Le canal carpien n'explique pas l'atteinte des pieds.",
+      "4": "La sclérose en plaques donne des déficits centraux, rarement en gants et chaussettes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLN-chimio",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLN-symptomes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-010-03"
+     ],
+     "enonce": "Elle demande quels examens réguliers vous ferez pour détecter une récidive. Elle n'a pas de symptôme. Que prévoyez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une scintigraphie osseuse chaque année",
+      "Des marqueurs tumoraux tous les six mois",
+      "Une tomodensitométrie thoracique annuelle",
+      "Une échographie du foie aux six mois",
+      "Une mammographie chaque année"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Chez la patiente sans symptôme, la surveillance d'une récidive repose sur la mammographie annuelle. Les autres examens n'améliorent pas la survie.",
+     "pourquoi_pas": {
+      "0": "La scintigraphie se réserve aux symptômes osseux.",
+      "1": "Les marqueurs chez une patiente sans symptôme n'améliorent pas le pronostic.",
+      "2": "L'imagerie systématique apporte des faux positifs et de l'inquiétude.",
+      "3": "L'échographie du foie se justifie par des symptômes ou des anomalies."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSE-mammographie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-ONCO-recidive",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-010-03"
+     ],
+     "enonce": "Elle craint d'être « abandonnée » entre l'oncologue et vous. Quelle mesure répond le mieux à cette crainte ? Choisissez-en UNE.",
+     "choix": [
+      "Diriger toute question vers le centre d'oncologie",
+      "Convenir par écrit de qui coordonne quoi",
+      "La revoir seulement si un symptôme apparaît",
+      "Demander un second avis en oncologie",
+      "Prévoir une visite unique dans cinq ans"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Le suivi après un cancer comprend la surveillance, le traitement des effets tardifs, la promotion de la santé et la coordination des soins. Le médecin de famille y tient une place centrale ; chacun doit savoir qui fait quoi.",
+     "pourquoi_pas": {
+      "0": "Un suivi au centre spécialisé n'est pas nécessaire pour ce qui se fait aussi bien en première ligne.",
+      "2": "Elle ne signale pas ses symptômes d'elle-même : un suivi prévu est nécessaire.",
+      "3": "Un second avis ne règle pas la coordination.",
+      "4": "Un délai de cinq ans laisse passer les effets tardifs et une récidive."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSE-taches",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-ONCO-premiere-ligne",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-010-03",
+   "milieu": "urgence",
+   "vignette": "Robert, 69 ans, a été traité il y a trois ans pour un cancer du poumon et se croit guéri. Il se présente à l'urgence d'un hôpital régional pour une douleur au milieu du dos qui empire depuis trois semaines. La douleur le réveille la nuit et l'ibuprofène ne le soulage plus. Depuis hier, ses jambes « ne suivent plus » dans l'escalier. Signes vitaux normaux.",
+   "questions": [
+    {
+     "id": "Q-010-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-010-06"
+     ],
+     "enonce": "Quels renseignements cherchez-vous en priorité pour juger de l'urgence ? Choisissez-en DEUX.",
+     "choix": [
+      "Difficulté à uriner ou à retenir ses selles",
+      "Port de charges lourdes au travail",
+      "Engourdissement du tronc ou de la région génitale",
+      "Type de matelas utilisé",
+      "Antécédent familial de lombalgie",
+      "Raideur matinale soulagée par l'exercice"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Un trouble sphinctérien et un déficit sensitif évoquent une atteinte de la moelle ou de la queue de cheval, qui impose une imagerie urgente.",
+     "pourquoi_pas": {
+      "1": "Une cause mécanique ne doit pas être présumée chez un patient qui a eu un cancer.",
+      "3": "Le matelas n'aide pas à juger de la gravité.",
+      "4": "L'histoire familiale de lombalgie ne change pas la conduite.",
+      "5": "La raideur soulagée par l'exercice évoque une cause inflammatoire, chronique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-irm",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWU-lombaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-010-06"
+     ],
+     "enonce": "Il n'a pas uriné depuis douze heures. L'examen montre une faiblesse des deux jambes et des réflexes vifs. Quel diagnostic faut-il écarter d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Hernie discale simple",
+      "Sténose lombaire dégénérative",
+      "Compression médullaire par une métastase",
+      "Polyneuropathie liée à la chimiothérapie",
+      "Fracture de fatigue du sacrum"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Chez un patient ayant déjà eu un cancer, un nouveau symptôme fait envisager une récidive ou une métastase, et l'os est un site fréquent. Une paraparésie avec réflexes vifs et rétention urinaire indique une atteinte de la moelle.",
+     "pourquoi_pas": {
+      "0": "Une hernie lombaire donne une atteinte radiculaire, sans réflexes vifs.",
+      "1": "La sténose donne une claudication lente, soulagée en se penchant.",
+      "3": "La polyneuropathie donne des réflexes diminués et un déficit distal.",
+      "4": "Une fracture du sacrum n'explique pas les signes neurologiques."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLRC-delai",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLME-sites",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-irm",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-011",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-010-06"
+     ],
+     "enonce": "Quel examen demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie de la colonne, puis réévaluation",
+      "Une imagerie par résonance magnétique urgente",
+      "Une scintigraphie osseuse cette semaine",
+      "Un électromyogramme en externe",
+      "Une densitométrie osseuse"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un déficit neurologique progressif avec suspicion de compression exige une résonance magnétique en urgence.",
+     "pourquoi_pas": {
+      "0": "Une radiographie normale n'écarte pas une compression médullaire.",
+      "2": "La scintigraphie est trop lente et ne montre pas la moelle.",
+      "3": "L'électromyogramme étudie les nerfs périphériques et retarde la conduite.",
+      "4": "La densitométrie mesure la masse osseuse, sans plus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-irm",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-nifti",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-010-06"
+     ],
+     "enonce": "Sa conjointe rappelle qu'il était « guéri depuis trois ans ». Que lui expliquez-vous au sujet du délai ? Choisissez-en UNE.",
+     "choix": [
+      "Une récidive est exclue après deux ans sans signe",
+      "Une récidive reste locale quand elle est tardive",
+      "Un nouveau cancer est la seule explication possible",
+      "Une récidive peut survenir des années plus tard",
+      "Une métastase aurait donné des symptômes plus tôt"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une récidive peut apparaître peu après le traitement ou des mois, voire des années plus tard, au même endroit ou à distance.",
+     "pourquoi_pas": {
+      "0": "Aucun délai de deux ans n'exclut une récidive.",
+      "1": "Une récidive tardive peut être à distance.",
+      "2": "Un second cancer est possible, mais il n'est pas la seule cause.",
+      "4": "Une métastase peut rester longtemps silencieuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLRC-delai",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-010-04",
+   "milieu": "hopital",
+   "vignette": "Vous êtes le médecin hospitaliste de Marie-Ève, 44 ans, hospitalisée pour une ascite. Son cancer du côlon traité il y a deux ans a récidivé au foie et au péritoine. Elle travaille à son compte et a deux enfants de 7 et 14 ans, qui croient qu'elle est hospitalisée pour une infection. Elle a demandé à vous parler seule. Elle dit : « Dites-moi la vérité. Est-ce que je serai là à Noël ? » Noël est dans sept mois.",
+   "questions": [
+    {
+     "id": "Q-010-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-010-07"
+     ],
+     "enonce": "Que répondez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Vous assurer que le traitement fera reculer la maladie",
+      "Lui donner une date précise fondée sur les statistiques",
+      "Demander ce qu'elle veut savoir, puis répondre franchement",
+      "Attendre que ses enfants et son conjoint soient présents",
+      "Diriger la question vers l'oncologue qui la connaît mieux"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une discussion honnête du pronostic part de ce que la personne comprend et veut savoir. Connaître ce qui l'attend l'aide à se fixer des buts réalistes. Dites-le quand vous ne savez pas.",
+     "pourquoi_pas": {
+      "0": "Un faux espoir trahit la confiance et nuit à la planification.",
+      "1": "Une date précise donne une fausse certitude ; mieux vaut une fourchette et l'aveu de l'incertitude.",
+      "3": "Elle a choisi de parler seule ; attendre ignore sa demande.",
+      "4": "L'oncologue peut compléter, mais renvoyer la question laisse la patiente sans réponse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLRE-honnete",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-CARDIO-pronostic",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-014",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-010-04"
+     ],
+     "enonce": "Elle pleure, puis se calme. Quelles conséquences de la maladie explorez-vous en priorité avec elle ? Choisissez-en DEUX.",
+     "choix": [
+      "Ses antécédents obstétricaux",
+      "La perte de revenu",
+      "Son alimentation avant le diagnostic",
+      "Les rôles et l'aide à la maison",
+      "Ses vaccins de voyage",
+      "Le choix de sa première chimiothérapie"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Le cancer touche la famille : le travail perdu, le coût des soins et le changement des rôles créent du stress. Ces enjeux orientent l'aide à offrir.",
+     "pourquoi_pas": {
+      "0": "Sans effet sur sa situation actuelle.",
+      "2": "Cette question risque de nourrir la culpabilité sans aider.",
+      "4": "Non pertinent pour l'instant.",
+      "5": "Revenir sur un traitement passé ne répond pas à ses besoins actuels."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLFA-impact",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-010-04"
+     ],
+     "enonce": "Elle demande comment parler à ses enfants. Que conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Attendre que l'état s'aggrave pour ne pas les inquiéter",
+      "Garder la version de l'infection jusqu'au congé",
+      "Informer l'adolescent seulement, sous le sceau du secret",
+      "Leur parler tôt, avec des mots adaptés à l'âge de chacun",
+      "Laisser l'école leur annoncer la nouvelle"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "On conseille de parler aux enfants le plus tôt possible après l'annonce, en adaptant l'information à leur âge, pour qu'ils l'apprennent de leur parent.",
+     "pourquoi_pas": {
+      "0": "Les enfants perçoivent le changement ; l'attente nourrit la peur.",
+      "1": "Une fausse explication mine la confiance quand la vérité ressort.",
+      "2": "Le secret charge l'adolescent d'un poids indu.",
+      "4": "L'école peut soutenir, mais l'annonce revient aux parents."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLFA-enfants",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-010-03"
+     ],
+     "enonce": "Elle envisage une nouvelle chimiothérapie. Elle a mal et vomit. Quand proposez-vous les soins palliatifs ? Choisissez-en UNE.",
+     "choix": [
+      "Après l'échec de la chimiothérapie",
+      "Dans les dernières semaines de vie",
+      "Quand elle refusera tout traitement",
+      "Dès que la douleur résistera aux opioïdes",
+      "Dès maintenant, avec le traitement du cancer"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Les soins palliatifs ajoutent un soutien à toute étape d'une maladie grave ; ils n'attendent pas la fin du traitement du cancer.",
+     "pourquoi_pas": {
+      "0": "Attendre l'échec prive la patiente d'un soulagement immédiat.",
+      "1": "Les soins palliatifs ne se limitent pas à la fin de vie.",
+      "2": "Il n'est pas nécessaire de renoncer au traitement du cancer.",
+      "3": "Ses symptômes présents suffisent à justifier l'aide."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHOISIR-PAL-precoce",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-010-05",
+   "milieu": "domicile",
+   "vignette": "Vous visitez Antoine, 73 ans, à domicile en région éloignée. Il reçoit de la radiothérapie du bassin et une chimiothérapie pour un cancer du rectum. Son infirmière mentionne seulement qu'il est « fatigué ». Il prend du lisinopril et de l'hydromorphone. En l'interrogeant, vous apprenez qu'il a six selles liquides par jour depuis quatre jours. Il n'en avait parlé à personne : « Je pensais que c'était normal. »",
+   "questions": [
+    {
+     "id": "Q-010-017",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-010-05"
+     ],
+     "enonce": "Quelles questions servent à repérer une diarrhée grave ? Choisissez-en DEUX.",
+     "choix": [
+      "Y a-t-il du sang dans les selles ?",
+      "Avez-vous changé de marque de pain ?",
+      "Avez-vous de la fièvre ?",
+      "Aimez-vous les repas épicés ?",
+      "Dormez-vous après le dîner ?",
+      "Avez-vous déjà eu des hémorroïdes ?"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Du sang dans les selles ou une fièvre élevée font craindre une complication grave et contre-indiquent l'automédication antidiarrhéique.",
+     "pourquoi_pas": {
+      "1": "Un détail alimentaire ne mesure pas la gravité.",
+      "3": "Les préférences alimentaires servent au conseil, pas au tri.",
+      "4": "La sieste n'aide pas à juger de la gravité.",
+      "5": "Un antécédent d'hémorroïdes peut faussement rassurer."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDI-dire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLDI-loperamide",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-018",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-010-05"
+     ],
+     "enonce": "Il n'a ni sang ni fièvre. Avant ces selles liquides, il n'avait pas eu de selle pendant neuf jours, et l'abdomen est ballonné. Quelle cause devez-vous écarter avant de traiter la diarrhée ? Choisissez-en UNE.",
+     "choix": [
+      "Intolérance acquise au lactose",
+      "Constipation avec débordement",
+      "Syndrome de l'intestin irritable",
+      "Hyperthyroïdie méconnue",
+      "Maladie cœliaque tardive"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une constipation sévère, ici favorisée par l'opioïde, peut donner des selles liquides qui passent autour du fécalome. L'antidiarrhéique l'aggraverait.",
+     "pourquoi_pas": {
+      "0": "Rien n'oriente vers une intolérance au lactose.",
+      "2": "Ce diagnostic ne se pose pas devant un symptôme nouveau à 73 ans sous traitement.",
+      "3": "L'hyperthyroïdie n'explique pas les neuf jours sans selle.",
+      "4": "La maladie cœliaque ne donne pas ce tableau aigu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDI-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AHS-constipation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-019",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-010-05"
+     ],
+     "enonce": "Le toucher rectal est normal et la radiographie écarte un fécalome : la diarrhée vient du traitement. Il boit peu. Quelle mesure est prioritaire ? Choisissez-en UNE.",
+     "choix": [
+      "Doubler la dose régulière d'hydromorphone",
+      "Prescrire un antibiotique à large spectre",
+      "Conseiller le jeûne complet pendant deux jours",
+      "Réhydrater et suspendre le lisinopril",
+      "Commencer un supplément quotidien de fibres"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La priorité est de remplacer les liquides perdus pour prévenir la déshydratation. Pendant une déplétion, on suspend temporairement l'inhibiteur de l'enzyme de conversion pour protéger le rein.",
+     "pourquoi_pas": {
+      "0": "Augmenter l'opioïde expose à la sédation, surtout si le rein souffre.",
+      "1": "Sans signe d'infection, un antibiotique n'aide pas.",
+      "2": "Le jeûne aggrave la dénutrition et la déshydratation.",
+      "4": "Les fibres peuvent augmenter le volume des selles et l'inconfort."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDI-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DC-JM-liste",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-010-020",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-010-05"
+     ],
+     "enonce": "La diarrhée cesse, mais la fatigue persiste. Ses analyses sont stables et sa douleur est maîtrisée. Que conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Alterner repos et activité physique légère",
+      "Rester au lit jusqu'à la fin du traitement",
+      "Prendre un psychostimulant chaque matin",
+      "Boire du café à chaque repas",
+      "Reporter la radiothérapie d'un mois"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La fatigue est un effet courant du traitement. Alterner repos et activité, en augmentant doucement l'effort, peut la réduire.",
+     "pourquoi_pas": {
+      "1": "Le repos au lit prolongé aggrave le déconditionnement.",
+      "2": "Un psychostimulant n'est pas une première mesure.",
+      "3": "La caféine nuit au sommeil et peut accentuer la fatigue.",
+      "4": "Reporter le traitement pour une fatigue attendue nuit au contrôle du cancer."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLK-activite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLK-frequent",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

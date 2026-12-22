@@ -1,0 +1,689 @@
+{
+  "sujet": {
+    "rang": 63,
+    "titre": "Maladie chronique"
+  },
+  "note": "Lot 15, questions éclair.",
+  "questions": [
+    {
+      "id": "E-063-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-063-01"
+      ],
+      "enonce": "Que soupçonner d'abord chez une personne diabétique de type 1 qui vomit et respire vite ?",
+      "choix": [
+        "Une acidocétose",
+        "Une gastroentérite virale",
+        "Une crise de panique",
+        "Une pneumonie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On y pense chez toute personne diabétique malade.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-messages",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-063-01"
+      ],
+      "enonce": "Quelle classe d'antidiabétiques peut causer une acidocétose avec une glycémie peu élevée ?",
+      "choix": [
+        "Inhibiteurs du SGLT2",
+        "Inhibiteurs de la DPP-4",
+        "Biguanides",
+        "Inhibiteurs de l'alpha-glucosidase"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On cherche l'acidocétose même si la glycémie n'est pas élevée.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-isglt2",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-DC-URG-cetones",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-063-01"
+      ],
+      "enonce": "Quel résultat ne suffit pas à écarter une acidocétose ?",
+      "choix": [
+        "Des cétones urinaires négatives",
+        "Un bêta-hydroxybutyrate normal",
+        "Un trou anionique normal",
+        "Un pH veineux normal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On mesure plutôt le bêta-hydroxybutyrate sanguin.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-cetones",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-063-01"
+      ],
+      "enonce": "Quel facteur déclenchant chercher chez une personne diabétique en acidocétose ?",
+      "choix": [
+        "Une infection",
+        "Une migraine",
+        "Une allergie",
+        "Une anémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'infection, l'omission d'insuline et l'infarctus sont des déclencheurs reconnus.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-063-01"
+      ],
+      "enonce": "Que considérer quand un nouveau symptôme suit de peu un nouveau médicament ?",
+      "choix": [
+        "Un effet indésirable",
+        "Une nouvelle maladie",
+        "Une simulation",
+        "Un trouble anxieux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le prendre pour une nouvelle maladie déclenche une cascade d'ordonnances.",
+      "sources": [
+        {
+          "extrait": "SRC-CAS-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-063-02"
+      ],
+      "enonce": "Que vérifier avant d'ajouter un médicament à une tension mal maîtrisée ?",
+      "choix": [
+        "L'observance",
+        "La TSH",
+        "Les cortisols",
+        "La ferritine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'observance s'évalue régulièrement, et surtout si la cible n'est pas atteinte.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2020-observance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-063-02"
+      ],
+      "enonce": "Que vérifier avant d'intensifier le traitement d'un asthme mal maîtrisé ?",
+      "choix": [
+        "La technique d'inhalation",
+        "La radiographie pulmonaire",
+        "Le dosage du fer",
+        "L'électrocardiogramme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On corrige d'abord les raisons d'une mauvaise maîtrise, dont l'observance et la technique.",
+      "sources": [
+        {
+          "extrait": "SRC-SCT-ASTH-mauvaise-maitrise",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-063-02"
+      ],
+      "enonce": "Pour quel traitement l'observance est-elle réputée faible ?",
+      "choix": [
+        "Contre l'ostéoporose",
+        "Contre la migraine aiguë",
+        "Contre une otite",
+        "Contre la gale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'observance faible y est bien connue ; on la vérifie à chaque suivi.",
+      "sources": [
+        {
+          "extrait": "SRC-OC-observance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-063-03a"
+      ],
+      "enonce": "Après quelle durée une douleur est-elle dite chronique ?",
+      "choix": [
+        "3 mois",
+        "2 semaines",
+        "4 semaines",
+        "2 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Au-delà de 3 mois, on parle de douleur chronique.",
+      "sources": [
+        {
+          "extrait": "SRC-HLC-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-063-03a"
+      ],
+      "enonce": "Que demander, outre l'intensité, à une personne qui a une douleur chronique ?",
+      "choix": [
+        "L'effet sur ses activités",
+        "Le nom de sa physiothérapeute",
+        "Ses fractures d'enfance",
+        "Ses allergies"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On demande si la douleur nuit aux activités, au sommeil et à l'humeur.",
+      "sources": [
+        {
+          "extrait": "SRC-HLC-questions",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-063-03a"
+      ],
+      "enonce": "Comment considérer une douleur persistante chez un aîné ?",
+      "choix": [
+        "Un problème à évaluer",
+        "Une étape normale de l'âge",
+        "Un signe de démence",
+        "Une plainte à ignorer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La douleur est plus fréquente avec l'âge, mais n'en fait pas partie normalement.",
+      "sources": [
+        {
+          "extrait": "SRC-HLC-vieillissement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-012",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-063-03b"
+      ],
+      "enonce": "Quelle mesure est à la base du traitement de l'arthrose et de la lombalgie chronique ?",
+      "choix": [
+        "L'activité physique",
+        "Le repos au lit",
+        "Les opioïdes",
+        "Le corset rigide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle est la fondation, avec ou sans médicament.",
+      "sources": [
+        {
+          "extrait": "SRC-PEER-activite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-063-03b"
+      ],
+      "enonce": "Quelle classe analgésique éviter dans la maladie rénale chronique avec hypertension ?",
+      "choix": [
+        "Anti-inflammatoires non stéroïdiens",
+        "Analgésiques simples à dose usuelle",
+        "Anesthésiques locaux en timbre",
+        "Analgésiques topiques au menthol"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ils réduisent l'effet des antihypertenseurs et aggravent la fonction rénale.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-NEP-AINS",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-063-03b"
+      ],
+      "enonce": "Quelle psychothérapie proposer contre la douleur chronique ?",
+      "choix": [
+        "Cognitivo-comportementale",
+        "Psychanalyse de longue durée",
+        "Hypnose de régression",
+        "Thérapie primale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle compte parmi les options suggérées, comme la réduction du stress par la pleine conscience.",
+      "sources": [
+        {
+          "extrait": "SRC-PEER-tcc",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-063-03b"
+      ],
+      "enonce": "Quel médicament a des torts qui dépassent probablement les bienfaits dans la douleur chronique ?",
+      "choix": [
+        "Un opioïde",
+        "Un topique",
+        "La duloxétine",
+        "Un corticoïde injecté"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les synthèses canadiennes placent les opioïdes et les cannabinoïdes dans cette catégorie.",
+      "sources": [
+        {
+          "extrait": "SRC-PEER-opioides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-063-04"
+      ],
+      "enonce": "Quel trouble chercher périodiquement après un infarctus ?",
+      "choix": [
+        "Une dépression",
+        "Une psychose",
+        "Une manie",
+        "Une phobie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Environ une personne sur six atteinte d'une maladie cardiovasculaire a une dépression majeure.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH22-depression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-063-04"
+      ],
+      "enonce": "Que demander directement à une personne malade et déprimée ?",
+      "choix": [
+        "Ses idées suicidaires",
+        "Ses regrets passés",
+        "Ses croyances",
+        "Ses projets de voyage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On demande l'idéation, l'intention et le plan, sans détour.",
+      "sources": [
+        {
+          "extrait": "SRC-CCSMH-DEP-suicide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-063-05"
+      ],
+      "enonce": "Comment aborder l'oubli des médicaments ?",
+      "choix": [
+        "Chercher l'obstacle ensemble",
+        "Rappeler les complications",
+        "Menacer d'arrêter le suivi",
+        "Augmenter les doses"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Connaître ce qui nuit à la prise permet de choisir la bonne solution.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-raisons",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-063-05"
+      ],
+      "enonce": "Que proposer quand le prix empêche la prise d'un médicament ?",
+      "choix": [
+        "Un générique",
+        "Une demi-dose",
+        "Une pause",
+        "Un échantillon unique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un générique ou une option moins chère règle souvent le problème.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-cout",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-063-05"
+      ],
+      "enonce": "Que proposer à une personne qui oublie ses doses du midi ?",
+      "choix": [
+        "Une prise par jour",
+        "Une dose double le soir",
+        "Une prise de plus",
+        "Un arrêt du traitement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un médicament à longue action réduit le nombre de prises.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-longue-action",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLO-pilulier",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-063-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-063-05"
+      ],
+      "enonce": "Que rappeler à une personne qui cesse son antihypertenseur parce qu'elle se sent bien ?",
+      "choix": [
+        "La maladie est silencieuse",
+        "La maladie est guérie",
+        "Le risque a disparu",
+        "Le traitement est fini"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypertension et l'hypercholestérolémie ne donnent habituellement pas de symptôme.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-asymptomatique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

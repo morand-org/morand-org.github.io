@@ -1,0 +1,499 @@
+{
+  "sujet": {
+    "rang": 79,
+    "titre": "Perte de poids"
+  },
+  "note": "Lot 15, questions éclair.",
+  "questions": [
+    {
+      "id": "E-079-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-02",
+        "KE-079-01"
+      ],
+      "enonce": "Quelle perte involontaire en 6 à 12 mois mérite une évaluation ?",
+      "choix": [
+        "5 % du poids",
+        "1 % du poids",
+        "15 % du poids",
+        "25 % du poids"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une perte de 4,5 kg ou de 5 % du poids en 6 à 12 mois peut signaler un problème.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-seuil",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-02"
+      ],
+      "enonce": "Quel outil confirme le mieux une perte de poids rapportée par la famille ?",
+      "choix": [
+        "Les poids au dossier",
+        "La taille des vêtements",
+        "Le souvenir du patient",
+        "Une photo récente"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La comparaison avec les poids notés précise l'ampleur et le début de la perte.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-seuil",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BCG-poids",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-01"
+      ],
+      "enonce": "Quelle cause évoquer devant une perte de poids avec appétit augmenté et tremblement ?",
+      "choix": [
+        "Hyperthyroïdie",
+        "Hypothyroïdie",
+        "Dépression",
+        "Insuffisance surrénale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une thyroïde trop active fait maigrir malgré un bon appétit.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-01"
+      ],
+      "enonce": "Quelle cause évoquer devant une perte de poids avec soif et polyurie ?",
+      "choix": [
+        "Diabète",
+        "Maladie cœliaque",
+        "Dépression",
+        "Cirrhose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le diabète est une cause fréquente et facile à confirmer.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-079-01"
+      ],
+      "enonce": "Quelle question précède toute investigation d'une perte de poids ?",
+      "choix": [
+        "Est-elle voulue ?",
+        "Est-elle familiale ?",
+        "Est-elle estivale ?",
+        "Est-elle visible ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une perte liée à un régime ou à plus d'exercice est attendue ; la perte involontaire demande une évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-volontaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-079-01"
+      ],
+      "enonce": "Que vérifier à la bouche d'un aîné qui maigrit ?",
+      "choix": [
+        "Une difficulté à mâcher",
+        "Une langue plicaturée",
+        "Une haleine d'ail",
+        "Des dents jaunies"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les problèmes de bouche ou de gorge qui gênent l'alimentation causent une perte de poids.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-079-01"
+      ],
+      "enonce": "Quelle liste réviser d'abord chez un aîné qui perd l'appétit ?",
+      "choix": [
+        "Ses médicaments",
+        "Ses vaccins",
+        "Ses allergies",
+        "Ses chirurgies"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les médicaments sur ordonnance ou en vente libre peuvent faire maigrir.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-medicaments",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-01"
+      ],
+      "enonce": "Quelle maladie cognitive peut se révéler par une perte de poids chez un aîné ?",
+      "choix": [
+        "Une démence",
+        "Une aphasie",
+        "Une anosognosie",
+        "Une amnésie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les troubles de la mémoire, comme la démence, peuvent mener à une perte de poids.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-medicaments",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-03",
+        "KE-079-01"
+      ],
+      "enonce": "Chez quelle proportion des aînés une perte de poids reste-t-elle sans cause trouvée ?",
+      "choix": [
+        "Jusqu'au quart",
+        "Moins de 1 %",
+        "Les trois quarts",
+        "Environ 95 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Aucune cause n'est trouvée chez jusqu'au quart des patients, d'où l'importance du suivi.",
+      "sources": [
+        {
+          "extrait": "SRC-ALI-cause",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-079-03"
+      ],
+      "enonce": "Que faire quand le bilan d'une perte de poids est normal ?",
+      "choix": [
+        "Suivre et réévaluer",
+        "Clore le dossier",
+        "Répéter l'imagerie chaque mois",
+        "Prescrire un laxatif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La perte de poids est associée à une mortalité accrue en un an : elle demande un suivi.",
+      "sources": [
+        {
+          "extrait": "SRC-ALI-mortalite",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ALI-cause",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-03"
+      ],
+      "enonce": "À quoi la perte de poids involontaire de l'aîné est-elle associée dans l'année ?",
+      "choix": [
+        "Une mortalité accrue",
+        "Une meilleure mobilité",
+        "Une baisse des chutes",
+        "Une tension plus élevée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une étude canadienne rapporte une hausse de la mortalité sur 12 mois.",
+      "sources": [
+        {
+          "extrait": "SRC-ALI-mortalite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-012",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-079-03"
+      ],
+      "enonce": "À qui adresser un aîné qui maigrit et mange peu, sans cause trouvée ?",
+      "choix": [
+        "Une diététiste",
+        "Un podiatre",
+        "Une audiologiste",
+        "Un chirurgien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La diététiste adapte les repas et l'apport à la personne.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-dietetiste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-079-03"
+      ],
+      "enonce": "Quelle approche nutritionnelle éviter pour reprendre du poids ?",
+      "choix": [
+        "Les suppléments coûteux",
+        "Les collations fréquentes",
+        "Les repas enrichis",
+        "Les repas partagés"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On évite les suppléments coûteux qui promettent un gain rapide.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-dietetiste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-01"
+      ],
+      "enonce": "Quelle maladie pulmonaire figure parmi les causes fréquentes de perte de poids ?",
+      "choix": [
+        "La maladie pulmonaire obstructive chronique",
+        "L'asthme intermittent bien maîtrisé",
+        "Le pneumothorax spontané primaire",
+        "L'apnée obstructive du sommeil"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle figure parmi les causes, avec le cancer, la dépression, le diabète et les infections chroniques.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-079-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-079-01"
+      ],
+      "enonce": "Que faire chercher par la perte de poids associée à une lombalgie nocturne ?",
+      "choix": [
+        "Une tumeur",
+        "Une scoliose",
+        "Une entorse",
+        "Une arthrose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La perte de poids inexpliquée et la douleur nocturne font soupçonner une tumeur.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-nifti",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,753 @@
+{
+ "sujet": {
+  "rang": 81,
+  "titre": "Problèmes médicaux multiples"
+ },
+ "note": "Lot 15. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-081-01",
+   "milieu": "bureau",
+   "vignette": "Monique, 68 ans, sort une feuille de son sac : maux de dos, étourdissements, renouvellement de neuf médicaments, formulaire de la Société de l'assurance automobile, ongle épais, sommeil et « une petite chose à la poitrine ». La visite dure 20 minutes. Elle a une hypertension, un diabète et une arthrose. Elle commence par l'ongle.",
+   "questions": [
+    {
+     "id": "Q-081-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-081-01"
+     ],
+     "enonce": "Comment commencez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Traiter les points dans l'ordre de la feuille",
+      "Demander un rendez-vous par problème",
+      "Lire la liste et demander ce qui l'inquiète",
+      "Remplir le formulaire, qui a une date limite",
+      "Commencer par les renouvellements"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Voir toute la liste d'emblée permet de trouver la raison principale de la visite, souvent glissée à la fin.",
+     "pourquoi_pas": {
+      "0": "L'ordre écrit n'est pas l'ordre d'importance.",
+      "1": "Trop rigide ; une urgence pourrait attendre.",
+      "3": "Un formulaire passe après un symptôme possible à la poitrine.",
+      "4": "Les renouvellements peuvent se faire autrement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLR-symptomes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLR-partenaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-081-01",
+      "KE-081-02"
+     ],
+     "enonce": "Elle précise : une pression dans la poitrine à la marche depuis deux semaines, qui cède au repos. Que faites-vous de l'ordre du jour ? Choisissez-en UNE.",
+     "choix": [
+      "Évaluer la douleur thoracique dès maintenant",
+      "Garder dix minutes pour la douleur à la fin",
+      "Consacrer la visite aux étourdissements",
+      "Remettre la douleur à la semaine prochaine",
+      "Partager le temps à parts égales"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une pression à l'effort de début récent chez une femme diabétique et hypertendue peut être un syndrome coronarien. Elle passe avant le reste.",
+     "pourquoi_pas": {
+      "1": "Le temps risque de manquer pour le problème le plus grave.",
+      "2": "Les étourdissements comptent, mais la poitrine presse davantage.",
+      "3": "Un délai d'une semaine est dangereux.",
+      "4": "La gravité dicte l'ordre, pas l'équité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLR-symptomes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-003",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-081-02"
+     ],
+     "enonce": "L'évaluation est faite et la suite organisée. Il reste cinq minutes. Que proposez-vous pour les autres points ? Choisissez-en DEUX.",
+     "choix": [
+      "Convenir ensemble des deux prochaines priorités",
+      "Lui dire de choisir un autre médecin",
+      "Traiter les six points en une minute chacun",
+      "Inscrire la liste au dossier et fixer un suivi",
+      "Jeter la liste pour repartir à neuf",
+      "Lui demander de ne plus faire de liste"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "On dresse avec la personne une liste par priorité, on trouve un terrain d'entente et on planifie la suite.",
+     "pourquoi_pas": {
+      "1": "Un rejet qui rompt la continuité.",
+      "2": "Une revue éclair fait manquer des problèmes.",
+      "4": "La liste est une source utile d'information.",
+      "5": "La liste aide à préparer la visite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLR-partenaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCG-objectifs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-081-02"
+     ],
+     "enonce": "À la visite suivante, elle tient au sommeil ; vous tenez à l'hémoglobine glyquée à 8,9 %. Quelle conduite choisir ? Choisissez-en UNE.",
+     "choix": [
+      "Imposer le diabète, plus grave à long terme",
+      "Traiter le sommeil et taire le diabète",
+      "L'adresser à deux spécialistes",
+      "Aborder le sommeil, puis le diabète avec elle",
+      "La laisser revenir quand elle sera prête"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le terrain d'entente respecte son but et le vôtre. Répondre à sa priorité ouvre la porte à la seconde.",
+     "pourquoi_pas": {
+      "0": "Ignorer sa priorité nuit à l'alliance et à l'observance.",
+      "1": "Taire un risque prive la patiente d'un choix éclairé.",
+      "2": "Ces deux problèmes relèvent de la première ligne.",
+      "4": "Attendre passivement laisse le diabète mal maîtrisé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCG-objectifs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLR-partenaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-081-02",
+   "milieu": "domicile",
+   "vignette": "Vous visitez Laurent, 83 ans, en résidence. Il a une hypertension, une arthrose, une insuffisance cardiaque et un reflux. Il prend douze médicaments. En mars, l'amlodipine a été ajoutée. En avril, ses chevilles ont enflé et on a ajouté du furosémide. En mai, le potassium. En juin, de l'oxybutynine pour des envies pressantes. Depuis, il est constipé et confus le soir.",
+   "questions": [
+    {
+     "id": "Q-081-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-081-05"
+     ],
+     "enonce": "Quel phénomène explique le mieux cette suite d'ordonnances ? Choisissez-en UNE.",
+     "choix": [
+      "Une progression de l'insuffisance cardiaque",
+      "Une cascade médicamenteuse",
+      "Une démence à corps de Lewy",
+      "Une mauvaise observance",
+      "Un rejet du traitement"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une cascade survient quand un effet indésirable est pris pour une nouvelle maladie et traité par un autre médicament : l'amlodipine donne un œdème, traité par un diurétique, et ainsi de suite.",
+     "pourquoi_pas": {
+      "0": "L'œdème a suivi l'amlodipine, sans autre signe de décompensation.",
+      "2": "La confusion a suivi l'oxybutynine, un anticholinergique.",
+      "3": "Il prend ses médicaments ; c'est l'accumulation qui nuit.",
+      "4": "Rien n'indique un refus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAS-definition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAS-exemple",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-006",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-081-05"
+     ],
+     "enonce": "Quelles questions posez-vous pour chaque médicament de la liste ? Choisissez-en DEUX.",
+     "choix": [
+      "Traite-t-il l'effet d'un autre médicament ?",
+      "Est-il de marque ou générique ?",
+      "Est-il encore utile, avec un but clair ?",
+      "A-t-il été prescrit par un spécialiste ?",
+      "Est-il pris depuis plus de dix ans ?",
+      "Existe-t-il en association avec un autre ?"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "La révision vérifie l'indication, le but et la possibilité qu'un médicament ait été prescrit pour l'effet d'un autre.",
+     "pourquoi_pas": {
+      "1": "La marque influe sur le coût, pas sur l'indication.",
+      "3": "La source de l'ordonnance ne prouve pas qu'il est encore utile.",
+      "4": "La durée seule ne justifie ni l'arrêt ni la poursuite.",
+      "5": "Une association simplifie la prise sans régler l'indication."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAS-questions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCG-liste",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-081-05"
+     ],
+     "enonce": "Sa tension est à 118/66. Par où commencez-vous la simplification ? Choisissez-en UNE.",
+     "choix": [
+      "Ajouter un laxatif et de la mélatonine",
+      "Cesser les douze médicaments d'un coup",
+      "Ajouter un neuroleptique le soir",
+      "Attendre la prochaine hospitalisation",
+      "Cesser l'oxybutynine et réévaluer l'amlodipine"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "On remonte la cascade : retirer l'anticholinergique en cause dans la confusion, puis revoir le médicament qui a tout déclenché, une étape à la fois.",
+     "pourquoi_pas": {
+      "0": "Ajouter prolonge la cascade.",
+      "1": "Un arrêt global est dangereux et empêche de juger de l'effet.",
+      "2": "Le neuroleptique traiterait un effet indésirable et expose à des torts.",
+      "3": "L'attente expose à une chute ou à un délirium."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCG-simplifier",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAS-questions",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-081-05"
+     ],
+     "enonce": "Quelle fréquence de révision des médicaments prévoyez-vous pour lui ? Choisissez-en UNE.",
+     "choix": [
+      "Seulement s'il en fait la demande",
+      "Une fois tous les cinq ans",
+      "Régulière et à chaque changement d'état",
+      "À l'expiration de l'ordonnance",
+      "À son entrée en soins palliatifs"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La révision périodique des médicaments, et lors de tout changement d'état ou de milieu de soins, prévient la polypharmacie et les interactions.",
+     "pourquoi_pas": {
+      "0": "Les patients signalent peu les effets indésirables.",
+      "1": "Trop espacé avec douze médicaments.",
+      "3": "L'ordonnance se renouvelle souvent sans révision.",
+      "4": "Trop tard pour prévenir les torts."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCG-revue",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-GER-revision",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-081-03",
+   "milieu": "bureau",
+   "vignette": "Isabelle, 43 ans, consulte pour la cinquième fois en trois mois. Elle décrit des maux de tête, des serrements à la poitrine, des ballonnements, des fourmillements des mains et une grande fatigue. L'examen, l'électrocardiogramme et le bilan de base étaient normaux. Elle dort mal depuis sa séparation. Elle prend « un peu de vin pour décrocher ». Elle a peur d'avoir une maladie que vous auriez manquée.",
+   "questions": [
+    {
+     "id": "Q-081-009",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-081-03"
+     ],
+     "enonce": "Quels diagnostics devez-vous explorer activement ? Choisissez-en TROIS.",
+     "choix": [
+      "Un trouble anxieux",
+      "Une hémochromatose",
+      "Une dépression",
+      "Une narcolepsie",
+      "Un usage problématique d'alcool",
+      "Un trouble bipolaire de type I",
+      "Une schizophrénie",
+      "Une anorexie mentale",
+      "Une maladie de Wilson"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Des symptômes multiples touchant plusieurs systèmes font penser à la dépression, à l'anxiété et à l'abus de substances, sans fermer la porte à une maladie organique.",
+     "pourquoi_pas": {
+      "1": "Sans anomalie du fer ni histoire familiale, ce n'est pas prioritaire.",
+      "3": "Elle dort mal, sans accès de sommeil irrésistibles.",
+      "5": "Aucun épisode de manie.",
+      "6": "Aucun symptôme psychotique.",
+      "7": "Aucune restriction alimentaire ni perte de poids.",
+      "8": "Rare, et sans atteinte du foie ni signe neurologique objectif."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLD-associee",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLD-anxiete",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GOD-psychosocial",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-081-03"
+     ],
+     "enonce": "Elle répond aux critères d'un trouble anxieux. Quelle attitude garder envers ses symptômes physiques ? Choisissez-en UNE.",
+     "choix": [
+      "Les attribuer dorénavant à l'anxiété",
+      "Rester attentif à un symptôme nouveau",
+      "Refaire le même bilan chaque mois",
+      "Lui demander de ne plus en parler",
+      "Attendre un symptôme objectif pour l'examiner"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un diagnostic psychiatrique n'exclut pas une maladie organique. On traite l'un en demeurant vigilant pour l'autre.",
+     "pourquoi_pas": {
+      "0": "L'étiquette fait manquer une maladie ultérieure.",
+      "2": "La répétition sans indice entretient l'inquiétude.",
+      "3": "La faire taire rompt la confiance.",
+      "4": "Bien des maladies débutent par des symptômes subjectifs."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLD-hormones",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NIJ-somatique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-081-06"
+     ],
+     "enonce": "Elle appelle maintenant la clinique chaque jour. Quelles limites sont utiles et respectueuses ? Choisissez-en DEUX.",
+     "choix": [
+      "Des visites brèves à intervalles réguliers",
+      "Un refus de la recevoir pendant six mois",
+      "Une durée de visite convenue d'avance",
+      "Des visites d'une heure sur demande",
+      "Un transfert à l'urgence pour ses appels",
+      "Un changement de médecin à chaque visite"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Fixer d'avance la fréquence et la durée des visites encadre la demande et maintient la relation.",
+     "pourquoi_pas": {
+      "1": "L'abandon accroît la détresse.",
+      "3": "Des visites sans borne renforcent le recours.",
+      "4": "L'urgence n'est pas le bon lieu et multiplie les examens.",
+      "5": "La continuité protège des examens inutiles."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOL-frequent",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOL-proportion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-012",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-081-06",
+      "KE-081-03"
+     ],
+     "enonce": "Quel facteur social est à explorer chez cette personne qui consulte très souvent ? Choisissez-en UNE.",
+     "choix": [
+      "Le niveau de ses études",
+      "Le statut de son logement",
+      "Le nombre de ses enfants",
+      "L'isolement depuis sa séparation",
+      "La distance jusqu'à la clinique"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Dans une étude canadienne, plus de la moitié des personnes qui consultent très souvent étaient isolées. L'isolement se traite autrement que par des examens.",
+     "pourquoi_pas": {
+      "0": "Utile pour adapter l'information, mais rien n'indique un obstacle ici.",
+      "1": "À connaître, sans indice d'un problème de logement.",
+      "2": "Ne dit rien du soutien qu'elle reçoit.",
+      "4": "La distance n'explique pas des visites plus fréquentes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOL-proportion",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOL-frequent",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-081-04",
+   "milieu": "hopital",
+   "vignette": "Vous prenez en charge Gérald, 74 ans, à l'unité de médecine pour une chute. Il a un diabète, une cardiopathie ischémique, une insuffisance cardiaque et une arthrose. Il vit seul depuis un infarctus il y a six mois. Il prend onze médicaments, dont de la zopiclone et du glyburide. Il parle peu et répond : « À quoi bon ? » La tomodensitométrie de la tête est normale. Sa glycémie était à 3,2 mmol/L à l'arrivée.",
+   "questions": [
+    {
+     "id": "Q-081-013",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-081-05"
+     ],
+     "enonce": "Quels médicaments ont le plus probablement contribué à la chute ? Choisissez-en DEUX.",
+     "choix": [
+      "L'atorvastatine",
+      "Le glyburide",
+      "L'aspirine",
+      "La vitamine D",
+      "La zopiclone",
+      "L'acétaminophène"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Le glyburide cause des hypoglycémies prolongées chez l'aîné, et la zopiclone, de la sédation et des chutes.",
+     "pourquoi_pas": {
+      "0": "N'est pas une cause habituelle de chute aiguë.",
+      "2": "Augmente le saignement, pas la chute.",
+      "3": "À dose usuelle, elle ne fait pas tomber.",
+      "5": "À dose usuelle, il n'est pas sédatif."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCG-liste",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCG-effets",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-081-04"
+     ],
+     "enonce": "Que faites-vous devant son « À quoi bon ? » ? Choisissez-en UNE.",
+     "choix": [
+      "Dépister la dépression pendant ce séjour",
+      "L'attribuer à la commotion",
+      "Attendre le suivi en cardiologie",
+      "Lui remonter le moral avec humour",
+      "Le noter comme trait de caractère"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La dépression est fréquente après un infarctus et dans la maladie chronique ; on la cherche périodiquement, et sûrement quand un indice paraît.",
+     "pourquoi_pas": {
+      "1": "La tomodensitométrie est normale et ses propos datent d'avant.",
+      "2": "Le risque après un infarctus justifie d'agir maintenant.",
+      "3": "L'humour contourne la détresse.",
+      "4": "Banaliser retarde un traitement utile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH-depression",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CANMAT-facteurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-081-04",
+      "KE-081-05"
+     ],
+     "enonce": "Une dépression modérée est confirmée. Quel principe guide le choix du traitement ? Choisissez-en UNE.",
+     "choix": [
+      "Le produit le plus récent sur le marché",
+      "Le produit le plus sédatif pour le sommeil",
+      "Le risque d'interaction avec ses onze médicaments",
+      "Le produit le moins cher du formulaire",
+      "Un tricyclique, à cause de l'arthrose"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Avec la polypharmacie, on choisit un antidépresseur selon les comorbidités et les interactions, puis on suit de près.",
+     "pourquoi_pas": {
+      "0": "La nouveauté n'est pas un gage de sécurité.",
+      "1": "La sédation augmenterait le risque de chute.",
+      "3": "Le coût compte, mais la sécurité passe avant.",
+      "4": "Un tricyclique est à éviter après un infarctus et chez l'aîné."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLV-interactions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCSMH-DEP-comorbidite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-081-016",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-081-05",
+      "KE-081-02"
+     ],
+     "enonce": "Quelles mesures préparent un congé sûr ? Choisissez-en DEUX.",
+     "choix": [
+      "Remettre la liste d'avant l'hospitalisation",
+      "Remplacer la zopiclone par du lorazépam",
+      "Remettre une liste à jour des médicaments",
+      "Doubler les suivis en spécialité",
+      "Fixer avec lui ses priorités de soins",
+      "Renouveler les onze médicaments pour un an"
+     ],
+     "bonnes": [
+      2,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Une liste à jour, remise au patient, et des buts convenus avec lui guident la suite et évitent les reprises par erreur.",
+     "pourquoi_pas": {
+      "0": "L'ancienne liste contient les médicaments en cause.",
+      "1": "Une benzodiazépine expose au même risque de chute.",
+      "3": "Multiplier les suivis fragmente les soins.",
+      "5": "Il faut au contraire réviser et simplifier."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCG-liste",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCG-objectifs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,666 @@
+{
+  "sujet": {
+    "rang": 46,
+    "titre": "Habitudes de vie"
+  },
+  "note": "Lot 15, questions éclair.",
+  "questions": [
+    {
+      "id": "E-046-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-01"
+      ],
+      "enonce": "Combien d'activité aérobie par semaine recommander à un adulte de 45 ans ?",
+      "choix": [
+        "150 minutes",
+        "60 minutes",
+        "75 minutes",
+        "400 minutes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ajoute du renforcement musculaire au moins deux fois par semaine.",
+      "sources": [
+        {
+          "extrait": "SRC-MVA-activite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-01"
+      ],
+      "enonce": "Combien de fois par semaine recommander des exercices de renforcement à un adulte ?",
+      "choix": [
+        "2 fois ou plus",
+        "1 fois au plus",
+        "1 fois par mois",
+        "7 fois au moins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ils visent les grands groupes musculaires.",
+      "sources": [
+        {
+          "extrait": "SRC-MVA-activite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-01"
+      ],
+      "enonce": "Quelle limite quotidienne de temps sédentaire proposer à un adulte ?",
+      "choix": [
+        "8 heures",
+        "4 heures",
+        "12 heures",
+        "14 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "De ce total, au plus 3 heures d'écran de loisir.",
+      "sources": [
+        {
+          "extrait": "SRC-MVA-sedentaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-01"
+      ],
+      "enonce": "Quel maximum quotidien d'écran de loisir proposer à un adulte ?",
+      "choix": [
+        "3 heures",
+        "1 heure",
+        "5 heures",
+        "6 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La cible adulte est de 3 heures ; chez l'enfant, elle est de 2 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-MVA-sedentaire",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-MVE-ecran",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-01"
+      ],
+      "enonce": "Quelle habitude réduire pour abaisser la tension d'une personne qui boit quatre verres par jour ?",
+      "choix": [
+        "L'alcool",
+        "Le potassium",
+        "Les fibres",
+        "Le café décaféiné"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Réduire l'alcool abaisse la pression systolique, surtout chez les grands buveurs.",
+      "sources": [
+        {
+          "extrait": "SRC-HC-2025-R4-alcool-poids",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-046-02"
+      ],
+      "enonce": "Que chercher à savoir avant de conseiller un changement d'habitude ?",
+      "choix": [
+        "Si la personne est prête",
+        "Si la famille est d'accord",
+        "Si le bilan est normal",
+        "Si l'assurance couvre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La personne qui n'est pas prête peut tout de même y réfléchir et planifier.",
+      "sources": [
+        {
+          "extrait": "SRC-HLG-pret",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-OBA-5a",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-046-02"
+      ],
+      "enonce": "Quelle raison de changer soutient le mieux l'effort ?",
+      "choix": [
+        "Celle de la personne",
+        "Celle du médecin",
+        "Celle du conjoint",
+        "Celle de l'employeur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La motivation propre à la personne est la plus importante.",
+      "sources": [
+        {
+          "extrait": "SRC-HLG-raison",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-008",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-046-02"
+      ],
+      "enonce": "Combien de buts fixer à la fois pour changer une habitude ?",
+      "choix": [
+        "Un seul",
+        "Trois",
+        "Cinq",
+        "Dix"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un but précis à la fois mène à d'autres succès.",
+      "sources": [
+        {
+          "extrait": "SRC-HLG-precis",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-009",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-046-02"
+      ],
+      "enonce": "Quel but est assez précis pour être suivi ?",
+      "choix": [
+        "Marcher 10 minutes au dîner",
+        "Bouger davantage",
+        "Être en meilleure forme",
+        "Manger mieux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un bon but dit quoi, quand et combien.",
+      "sources": [
+        {
+          "extrait": "SRC-HLG-precis",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLG-petits",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-02",
+        "KE-046-01"
+      ],
+      "enonce": "Qui gagne le plus en santé en se mettant à bouger un peu ?",
+      "choix": [
+        "La personne inactive",
+        "Le coureur assidu",
+        "La nageuse d'élite",
+        "Le travailleur forestier"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Passer de l'inactivité à une activité, même faible, donne le plus grand bienfait.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH22-debut",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-046-03"
+      ],
+      "enonce": "Quelle question dépiste la pauvreté en consultation ?",
+      "choix": [
+        "Finissez-vous le mois avec peine ?",
+        "Quel est votre salaire exact ?",
+        "Êtes-vous propriétaire du logement ?",
+        "Avez-vous un compte d'épargne ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une question clé posée à chaque patient prédit bien la pauvreté.",
+      "sources": [
+        {
+          "extrait": "SRC-PAU-depister",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-046-03"
+      ],
+      "enonce": "Chez qui dépister la pauvreté ?",
+      "choix": [
+        "Chez chaque patient",
+        "Chez les sans-emploi",
+        "Chez les nouveaux arrivants",
+        "Chez les aînés"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La pauvreté n'est pas toujours apparente.",
+      "sources": [
+        {
+          "extrait": "SRC-PAU-pas-apparente",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PAU-depister",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-046-03"
+      ],
+      "enonce": "Quelle démarche augmente souvent le revenu d'une personne pauvre ?",
+      "choix": [
+        "Produire sa déclaration de revenus",
+        "Demander une marge de crédit",
+        "Regrouper ses dettes à la banque",
+        "Changer d'assurance maladie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La déclaration donne accès aux prestations gouvernementales.",
+      "sources": [
+        {
+          "extrait": "SRC-PAU-prestations",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-046-03"
+      ],
+      "enonce": "Quelle maladie est plus fréquente chez les personnes à faible revenu ?",
+      "choix": [
+        "Le diabète",
+        "La mucoviscidose",
+        "L'hémochromatose",
+        "Le vitiligo"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La pauvreté est un facteur de risque de plusieurs maladies chroniques.",
+      "sources": [
+        {
+          "extrait": "SRC-PAU-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-04"
+      ],
+      "enonce": "Quand mettre à jour le statut tabagique d'un patient ?",
+      "choix": [
+        "Régulièrement",
+        "À la première visite",
+        "Au diagnostic d'un cancer",
+        "Après 50 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le statut est mis à jour périodiquement, avec un conseil clair de cesser.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH22-tabac",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-04"
+      ],
+      "enonce": "Que faire des habitudes de vie déjà discutées il y a deux ans ?",
+      "choix": [
+        "Les revoir",
+        "Les archiver",
+        "Les confier au pharmacien",
+        "Attendre une maladie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les comportements changent ; un suivi répété soutient la motivation.",
+      "sources": [
+        {
+          "extrait": "SRC-OBA-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-046-05"
+      ],
+      "enonce": "Comment réagir à la rechute d'un patient qui avait cessé de fumer ?",
+      "choix": [
+        "Revoir le plan avec lui",
+        "Clore le suivi",
+        "Le réprimander",
+        "Attendre un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La rechute est fréquente ; on ajuste le plan et on encourage un nouvel essai.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-TABAC-rechute",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-046-05"
+      ],
+      "enonce": "Que demander après un recul dans un changement d'habitude ?",
+      "choix": [
+        "Ce qui a aidé ou nui",
+        "Qui est responsable",
+        "Pourquoi il a échoué",
+        "S'il veut abandonner"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un recul est normal ; en analyser les causes prépare l'essai suivant.",
+      "sources": [
+        {
+          "extrait": "SRC-HLG-recul",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-046-05"
+      ],
+      "enonce": "Quelle combinaison est la plus efficace pour cesser de fumer ?",
+      "choix": [
+        "Counseling et médicament",
+        "Hypnose et acuponcture",
+        "Laser et volonté seule",
+        "Dépliant et rappel annuel"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle dépasse chacun des deux employé seul.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH22-combinaison",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-046-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-046-01"
+      ],
+      "enonce": "Combien d'heures de sommeil recommander à un adulte de 30 ans ?",
+      "choix": [
+        "7 à 9",
+        "4 à 5",
+        "5 à 6",
+        "10 à 12"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les heures de coucher et de lever devraient être régulières.",
+      "sources": [
+        {
+          "extrait": "SRC-MVA-sommeil",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

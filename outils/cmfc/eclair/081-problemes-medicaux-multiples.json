@@ -1,0 +1,601 @@
+{
+  "sujet": {
+    "rang": 81,
+    "titre": "Problèmes médicaux multiples"
+  },
+  "note": "Lot 15, questions éclair.",
+  "questions": [
+    {
+      "id": "E-081-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-081-01"
+      ],
+      "enonce": "Que faire d'une liste de huit problèmes apportée par un patient ?",
+      "choix": [
+        "La lire en entier",
+        "Traiter le premier",
+        "Reporter la visite",
+        "La garder pour plus tard"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le problème le plus important se cache souvent à la fin.",
+      "sources": [
+        {
+          "extrait": "SRC-HLR-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-081-01"
+      ],
+      "enonce": "Quelle question repère la raison principale d'une visite ?",
+      "choix": [
+        "Que craignez-vous le plus ?",
+        "Depuis quand avez-vous mal ?",
+        "Qui vous a envoyé ici ?",
+        "Avez-vous passé des examens ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle fait ressortir la crainte principale parmi plusieurs plaintes.",
+      "sources": [
+        {
+          "extrait": "SRC-HLR-symptomes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLR-trois",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-003",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-081-02"
+      ],
+      "enonce": "Qui fixe l'ordre des priorités quand les problèmes sont multiples ?",
+      "choix": [
+        "Patient et médecin ensemble",
+        "Le médecin selon la gravité",
+        "Le patient selon ses goûts",
+        "Le spécialiste consulté"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le plan de soins se construit à deux, à partir d'une compréhension commune.",
+      "sources": [
+        {
+          "extrait": "SRC-BCG-objectifs",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLR-partenaire",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-004",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-081-02"
+      ],
+      "enonce": "Que demander au patient d'écrire avant une visite chargée ?",
+      "choix": [
+        "Ses trois questions principales",
+        "Son histoire médicale complète",
+        "Ses antécédents familiaux",
+        "Ses repas du dernier mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Trois questions choisies d'avance aident à fixer l'ordre du jour.",
+      "sources": [
+        {
+          "extrait": "SRC-HLR-trois",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-081-03"
+      ],
+      "enonce": "Quel trouble chercher devant des symptômes multiples touchant plusieurs systèmes ?",
+      "choix": [
+        "Un trouble anxieux",
+        "Un trouble bipolaire",
+        "Une schizophrénie",
+        "Un autisme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dépression, l'anxiété et l'abus de substances se présentent souvent ainsi.",
+      "sources": [
+        {
+          "extrait": "SRC-HLD-anxiete",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLD-associee",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-081-03"
+      ],
+      "enonce": "Quelle maladie physique peut imiter une dépression ?",
+      "choix": [
+        "L'hypothyroïdie",
+        "L'hyperlipidémie",
+        "L'ostéoporose",
+        "L'hémochromatose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypothyroïdie et le syndrome de Cushing en sont des exemples.",
+      "sources": [
+        {
+          "extrait": "SRC-HLD-hormones",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-081-03"
+      ],
+      "enonce": "Que garder à l'esprit après un diagnostic d'anxiété chez une personne aux symptômes multiples ?",
+      "choix": [
+        "Une maladie organique reste possible",
+        "Le suivi devient superflu",
+        "Les symptômes sont volontaires",
+        "Un bilan mensuel devient nécessaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On écarte une cause médicale par l'histoire et l'examen, puis on demeure vigilant.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-bilan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-081-04"
+      ],
+      "enonce": "Que dépister périodiquement chez une personne atteinte de plusieurs maladies chroniques ?",
+      "choix": [
+        "La dépression",
+        "La scoliose",
+        "La maladie de Paget",
+        "L'hypercorticisme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les maladies physiques chroniques augmentent le risque de dépression.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-facteurs",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLV-depression",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-081-04"
+      ],
+      "enonce": "Quelle proportion des personnes ayant subi un accident vasculaire cérébral vivent une dépression ou une anxiété ?",
+      "choix": [
+        "20 à 50 %",
+        "1 à 2 %",
+        "5 à 8 %",
+        "90 à 95 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Cette fréquence justifie un dépistage lors du suivi.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH22-avc",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-081-05"
+      ],
+      "enonce": "Comment nomme-t-on un médicament prescrit pour traiter l'effet indésirable d'un autre ?",
+      "choix": [
+        "Une cascade",
+        "Une synergie",
+        "Une tolérance",
+        "Une potentialisation"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'effet indésirable est pris à tort pour une nouvelle maladie.",
+      "sources": [
+        {
+          "extrait": "SRC-CAS-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-081-05"
+      ],
+      "enonce": "Quel médicament explique le mieux un œdème des chevilles récent chez un patient hypertendu ?",
+      "choix": [
+        "L'amlodipine",
+        "Le candésartan",
+        "L'indapamide",
+        "Le périndopril"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un diurétique ajouté pour cet œdème serait une cascade médicamenteuse.",
+      "sources": [
+        {
+          "extrait": "SRC-CAS-exemple",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-081-05"
+      ],
+      "enonce": "Que faut-il ajouter à la liste des médicaments d'ordonnance ?",
+      "choix": [
+        "Les produits de santé naturels",
+        "Les médicaments du conjoint",
+        "Les vaccins de l'enfance",
+        "Les aliments enrichis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une liste complète comprend la vente libre et les produits naturels.",
+      "sources": [
+        {
+          "extrait": "SRC-BCG-liste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-081-05"
+      ],
+      "enonce": "Quand revoir les médicaments d'un aîné ?",
+      "choix": [
+        "Au congé de l'hôpital",
+        "À son anniversaire",
+        "Tous les cinq ans",
+        "À sa demande seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On les revoit aussi en présence de maladies chroniques ou de plusieurs prescripteurs.",
+      "sources": [
+        {
+          "extrait": "SRC-BCG-revue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-081-05"
+      ],
+      "enonce": "Quelle proportion des aînés prend cinq médicaments ou plus de façon régulière ?",
+      "choix": [
+        "Environ 27 %",
+        "Environ 3 %",
+        "Environ 75 %",
+        "Environ 95 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Près de la moitié d'entre eux ont eu un effet indésirable qui a exigé des soins.",
+      "sources": [
+        {
+          "extrait": "SRC-BCG-effets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-081-05"
+      ],
+      "enonce": "Quel but viser dans la révision d'une polypharmacie ?",
+      "choix": [
+        "Simplifier le traitement",
+        "Uniformiser les marques",
+        "Remplacer par des sirops",
+        "Ajouter un supplément"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On retire ou on réduit les médicaments inappropriés et on simplifie l'horaire.",
+      "sources": [
+        {
+          "extrait": "SRC-BCG-simplifier",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-081-05"
+      ],
+      "enonce": "Que faire avant de prescrire un nouveau médicament à un aîné ?",
+      "choix": [
+        "Un bilan comparatif",
+        "Une radiographie",
+        "Un test d'allergie",
+        "Une densitométrie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le bilan comparatif des médicaments repère les doublons et ceux à déprescrire.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-GER-revision",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-081-06"
+      ],
+      "enonce": "Quel problème social est fréquent chez les aînés qui consultent très souvent ?",
+      "choix": [
+        "L'isolement",
+        "L'illettrisme",
+        "Le chômage",
+        "L'endettement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dans une étude canadienne, 57,5 % étaient isolés selon au moins un indicateur.",
+      "sources": [
+        {
+          "extrait": "SRC-SOL-proportion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-081-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-081-06"
+      ],
+      "enonce": "Comment encadrer les visites d'une personne qui consulte sans cesse ?",
+      "choix": [
+        "Visites brèves et planifiées",
+        "Visites longues sur demande",
+        "Refus de rendez-vous",
+        "Transfert à l'urgence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un horaire convenu, avec une aide pour les besoins sociaux, répond mieux que des visites imprévues.",
+      "sources": [
+        {
+          "extrait": "SRC-SOL-frequent",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
