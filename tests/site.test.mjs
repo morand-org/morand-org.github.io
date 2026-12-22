@@ -42,6 +42,9 @@ async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = fals
   await ctx.addInitScript(s => { try { sessionStorage.setItem("morand.ouverture", "1"); if (s) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } }, stockage);
   await ctx.route("**/*", r => r.request().url().startsWith(BASE) ? r.continue() : r.abort());
   const p = await ctx.newPage(), erreurs = [];
+  // CMFC : la page met des espaces insécables (« ? », « : »…) que la banque n'a pas ; les textes lus sont comparés sans cette différence.
+  if (chemin === "/cmfc/") for (const m of ["evaluate", "textContent", "$$eval"]) { const f = p[m].bind(p);
+    p[m] = async (...a) => { const v = await f(...a); return v === undefined || v === null ? v : JSON.parse(JSON.stringify(v).replace(/\u00a0/g, " ")); }; }
   if (horloge && installer) await p.clock.install({ time: new Date(horloge) });   // horloge factice : Date, performance.now et minuteries (runFor, fastForward)
   else if (horloge) await p.clock.setFixedTime(new Date(horloge));   // heure figée (Date seulement ; les minuteries tournent)
   // Les appels bloqués vers d'autres sites (fond de carte) ne comptent pas comme des erreurs de la page.
@@ -1118,6 +1121,36 @@ async function palette(nav) {
 }
 
 /* Capitales, carte : Pratique (sans fin, indices illimités) · 10 capitales · Série (toucher le pays de la capitale demandée, jusqu'à la première erreur). */
+/* CMFC, plein écran (demande du propriétaire, 22 déc. 2026) : la page ne défile jamais pendant une partie. La question et ses choix
+   tiennent dans l'écran (un long cas se lit d'abord seul, puis « Voir les choix ») ; après la réponse, « Question suivante » est
+   dans l'écran sans défiler. Les menus de 9 choix et plus peuvent défiler dans leur liste sur un petit téléphone. */
+async function cmfcEcran(nav) {
+  await Promise.all([[375, 667], [390, 664], [1280, 720]].flatMap(([largeur, hauteur]) => ["cas", "eclair"].map(async format => {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur, hauteur });
+    if (format === "eclair") await p.check('input[name="cm-format"][value="eclair"]', { force: true });
+    await p.click("#cm-defi-go"); await p.waitForTimeout(150);
+    const ecarts = []; let n = 0, deuxTemps = 0;
+    const etat = quoi => p.evaluate(q => { const vu = e => { if (!e || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth; };
+      const d = document.documentElement, z = document.querySelector("#cm-zone"), choix = [...document.querySelectorAll("#cm-choix .cm-option")];
+      return { quoi: q, id: document.querySelector("#cm-partie").dataset.question, page: d.scrollHeight <= innerHeight && d.scrollWidth <= innerWidth && scrollY === 0, nb: choix.length, choix: choix.every(vu), zone: z.scrollHeight <= z.clientHeight + 1,
+        enonce: vu(document.querySelector("#cm-enonce")), voir: vu(document.querySelector("#cm-voir")), valider: vu(document.querySelector("#cm-valider")), suivante: vu(document.querySelector("#cm-suivante")), signeSeul: / [?!:;%»]|« /.test(["#cm-vignette", "#cm-enonce", "#cm-choix", "#cm-corr-corps"].map(s => document.querySelector(s).textContent).join("\n")), verdict: vu(document.querySelector("#cm-verdict")) }; }, quoi);
+    while (await p.isVisible("#cm-partie") && n < 12) {
+      n++;
+      if (await p.isVisible("#cm-voir")) { deuxTemps++; const e = await etat("cas"); if (!(e.page && e.zone && e.voir)) ecarts.push(e); await p.click("#cm-voir"); }
+      const e = await etat("choix"); if (!(e.page && e.enonce && !e.signeSeul && (e.nb >= 9 || (e.choix && e.zone)))) ecarts.push(e);
+      for (let k = 0; k < e.nb && await p.isHidden("#cm-corr"); k++) { await p.click(`#cm-choix .cm-option >> nth=${k}`);
+        if (await p.isVisible("#cm-valider") && await p.isEnabled("#cm-valider")) { const v = await etat("valider"); if (!v.valider) ecarts.push(v); await p.click("#cm-valider"); } }
+      await p.waitForTimeout(260);   // le panneau monte
+      const c = await etat("correction"); if (!(c.page && c.suivante && c.verdict && !c.signeSeul)) ecarts.push(c);
+      if (n === 1 && largeur < 1000) { await p.click("#cm-replier"); const m = await etat("mes choix"); if (!(m.suivante && m.nb && await p.isHidden("#cm-corr-corps"))) ecarts.push(m); }
+      await p.click("#cm-suivante"); await p.waitForTimeout(40);
+    }
+    verifier(`CMFC, plein écran ${largeur} × ${hauteur} (${format === "cas" ? "vignettes" : "éclair"}) : 10 questions sans faire défiler la page, choix et « Question suivante » dans l'écran`,
+      n === 10 && !ecarts.length && !erreurs.length && await p.isVisible("#cm-fin") && await p.evaluate(() => !document.body.classList.contains("cm-en-question")), { n, deuxTemps, ecarts: ecarts.slice(0, 3), erreurs });
+    await ctx.close();
+  })));
+}
+
 /* Téléphone (iPhone SE dans Safari, 375 × 553) : chaque jeu tient dans l'écran, sans défiler. Pendant une partie, l'en-tête du site
    s'efface ; « ‹ Géographie » et « Terminer » partagent la barre du haut ; après une réponse, « Question suivante » est dans l'écran. */
 async function telephone(nav) {
@@ -1909,6 +1942,7 @@ async function cmfc(nav) {
   const JOUR = "2026-12-15T15:00:00Z", DEMAIN = "2026-12-16T15:00:00Z";
   const maxDe = q => q.format === "menu" ? q.a_choisir : 1, nbCas = Object.keys(B.cas).length;
   const infosAvant = q => { const c = B.cas[q.cas]; return c.questions.slice(0, c.questions.indexOf(q.id)).map(id => Q.get(id).info).filter(Boolean); };
+  const voirChoix = async p => { if (await p.isVisible("#cm-voir")) await p.click("#cm-voir"); };   // long cas : il s'affiche d'abord seul
   // Le cas affiché au-dessus de la question : vignette, milieu, rang dans le cas, et ce que les questions précédentes ont appris.
   const casAffiche = async (p, q) => { const v = await p.evaluate(() => ({ cas: document.querySelector("#cm-cas").dataset.cas, tete: document.querySelector("#cm-cas-tete").textContent,
       vignette: document.querySelector("#cm-vignette").textContent, suiteCachee: document.querySelector("#cm-cas-suite").hidden,
@@ -1933,6 +1967,7 @@ async function cmfc(nav) {
     const ordre = await p.$$eval("#cm-choix .cm-option", bs => bs.map(b => Number(b.dataset.k)));
     if (q.format === "qcm" && ordre[0] !== q.bonnes[0]) mele = true;
     if (!(await casAffiche(p, q))) { casOk = false; console.error("  cas affiché :", id); }
+    await voirChoix(p);
     vues.push(id); maxi.push(maxDe(q));
     if (q.format === "qcm") { const k = i % 2 === 0 ? q.bonnes[0] : q.choix.findIndex((_, j) => !q.bonnes.includes(j)); attendu.push(i % 2 === 0 ? 1 : 0);
       await p.click(`#cm-choix .cm-option[data-k="${k}"]`); }
@@ -1963,7 +1998,7 @@ async function cmfc(nav) {
     cases: document.querySelectorAll("#cm-fin-cases .cp-case").length, partielles: document.querySelectorAll("#cm-fin-cases .cp-case-partiel").length,
     questions: document.querySelectorAll("#cm-fin-liste li.cm-f-q").length, cas: document.querySelectorAll("#cm-fin-liste li.cm-f-cas").length }));
   const total = attendu.reduce((x, y) => x + y, 0), totalMax = maxi.reduce((x, y) => x + y, 0), menus = vues.filter(id => Q.get(id).format === "menu").length;
-  const scoreTexte = `${total} / ${totalMax} points · ${Math.round(total / totalMax * 100)} %`;
+  const scoreTexte = `${total} / ${totalMax} points · ${Math.round(total / totalMax * 100)} %`;
   verifier("CMFC, défi : fin avec le score en points du CMFC (un menu de trois vaut 3 points) et en pourcentage ; une case par question ; la liste par cas",
     fin.titre === "Défi du jour terminé" && fin.score === scoreTexte && fin.cases === 10 && fin.partielles === menus && fin.questions === 10 && fin.cas === groupes.length, { ...fin, attendu: scoreTexte });
 
@@ -2000,6 +2035,7 @@ async function cmfc(nav) {
   while (!(await p.isHidden("#cm-partie")) && n < 30) {
     const q = Q.get(await p.getAttribute("#cm-partie", "data-question")); sujetsRev.add(q.sujet); n++; rev.push(q.id);
     if (!(await casAffiche(p, q))) casRevOk = false;
+    await voirChoix(p);
     if (q.format === "qcm") await p.click(`#cm-choix .cm-option[data-k="${q.bonnes[0]}"]`);
     else { for (const k of q.bonnes) await p.click(`#cm-choix .cm-option[data-k="${k}"]`); await p.click("#cm-valider"); }
     await p.waitForTimeout(50); await p.click("#cm-suivante"); await p.waitForTimeout(50);
@@ -2028,6 +2064,7 @@ async function cmfc(nav) {
   for (let i = 0; i < manquees.length; i++) {
     const q = Q.get(await lend.p.getAttribute("#cm-partie", "data-question")); dues.push(q.id);
     if (!(await casAffiche(lend.p, q))) duesOk = false;
+    await voirChoix(lend.p);
     if (q.format === "qcm") await lend.p.click(`#cm-choix .cm-option[data-k="${q.bonnes[0]}"]`);
     else { for (const k of q.bonnes) await lend.p.click(`#cm-choix .cm-option[data-k="${k}"]`); await lend.p.click("#cm-valider"); }
     await lend.p.waitForTimeout(50); await lend.p.click("#cm-suivante"); await lend.p.waitForTimeout(50);
@@ -2088,7 +2125,7 @@ async function cmfcEclair(nav) {
   const fin = await p.evaluate(() => ({ titre: document.querySelector("#cm-fin-titre").textContent, score: document.querySelector("#cm-fin-score").textContent,
     cases: document.querySelectorAll("#cm-fin-cases .cp-case").length, questions: document.querySelectorAll("#cm-fin-liste li.cm-f-q").length, cas: document.querySelectorAll("#cm-fin-liste li.cm-f-cas").length }));
   verifier("CMFC éclair, défi : fin « Défi éclair terminé », score en points et en pourcentage, une case et une ligne par question, sans cas",
-    fin.titre === "Défi éclair terminé" && fin.score === "5 / 10 points · 50\u00a0%" && fin.cases === 10 && fin.questions === 10 && fin.cas === 0, fin);
+    fin.titre === "Défi éclair terminé" && fin.score === "5 / 10 points · 50 %" && fin.cases === 10 && fin.questions === 10 && fin.cas === 0, fin);
   const m = await p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE);
   verifier("CMFC éclair, révision espacée : réussie au défi, la question revient dans 3 jours ; manquée, le lendemain",
     vues.every((id, i) => { const r = m.rep[id]; return attendu[i] ? r.boite === 1 && r.due === "2026-12-18" : r.boite === 0 && r.due === "2026-12-16"; }), Object.fromEntries(vues.map(id => [id, m.rep[id]])));
@@ -2795,7 +2832,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcEclair, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

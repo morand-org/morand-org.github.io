@@ -37,51 +37,76 @@
 .cm-sujets-note { margin: 12px 0 0; text-align: center; font: 500 0.78rem/1.4 var(--sans); color: var(--cp-encre-2); }
 .cm-ico { fill: none; stroke: var(--cm-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Question */
-.cm-partie.ml-jeu { max-width: 760px; box-sizing: border-box; margin-left: auto; margin-right: auto; padding: 18px 20px 20px; border-color: var(--cp-bord);
-  background: radial-gradient(120% 60% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
-.cm-sur { justify-content: space-between; align-items: center; text-align: left; }
+/* Question : plein écran, la page ne défile pas. La carte prend la hauteur qui reste ; sa zone centrale (cas, énoncé, choix) rétrécit
+   par crans pour tenir (--cm-t, le texte ; --cm-e, les espaces : ajuster() dans cmfc.js). Si rien ne suffit (texte agrandi, téléphone
+   à l'horizontale), seule cette zone défile : « Valider » et « Question suivante » restent toujours dans l'écran. */
+.cm-en-question { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.cm-en-question .cr-pied { display: none; }
+.cm-en-question .cr-tete { flex: none; }
+.cm-en-question main.ml-page.cp-page { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; box-sizing: border-box; padding: 12px 0 calc(16px + env(safe-area-inset-bottom)); }
+.cm-corps.cp-en-jeu .cp-vers-accueil { flex: none; display: flex; justify-content: space-between; gap: 10px; width: 100%; max-width: 760px; margin: 0 auto; }
+.cm-corps.cp-en-jeu:not(.cm-en-question) .cp-vers-accueil { max-width: 620px; }   /* réglage et fin : la largeur de leur carte */
+.cm-corps .cp-vers-accueil .cm-terminer { padding: 4px 14px; }
+.cm-partie.ml-jeu { flex: 0 1 auto; display: flex; flex-direction: column; width: 100%; max-width: 760px; min-height: 0; box-sizing: border-box; margin: 10px auto 0; padding: 16px 20px 18px;
+  border-color: var(--cp-bord); background: radial-gradient(120% 60% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
+.cm-carte { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.cm-carte > * { flex: none; }
+.cm-zone { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -3px; padding: 0 3px; }
+.cm-zone > * { flex: none; }
+/* Ce qui continue sous le bord (choix trop longs, correction) se fond au lieu d'être coupé */
+.cm-deborde .cm-zone, .cm-corr-corps { padding-bottom: 22px; -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
+.cm-insecable { white-space: nowrap; }
+/* Long cas sur petit écran : le cas d'abord, puis les choix */
+.cm-relire { flex: none; min-height: 30px; margin: -5px 0; padding: 2px 12px; border: 1px solid var(--cp-bandeau-bord); border-radius: 999px; background: var(--cp-carte); color: var(--cm-accent);
+  font: 600 0.76rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; cursor: pointer; }
+.cm-relire:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 1px; }
+.cm-vue-cas .cm-choix, .cm-vue-cas.cm-court .cm-enonce, .cm-vue-choix .cm-ligne, .cm-vue-choix .cm-cas-tete, .cm-vue-choix .cm-vignette, .cm-vue-choix .cm-cas:has(.cm-cas-suite[hidden]), .cm-vue-choix.cm-court .cm-cas { display: none; }
+.cm-vue-choix .cm-cas-suite { margin: 0; padding: 0; border: 0; }
+.cm-sur { flex-wrap: nowrap; justify-content: space-between; align-items: center; min-height: 24px; margin: 0; text-align: left; }
 .cm-sur-droite { display: inline-flex; align-items: center; gap: 8px; }
 .cm-chrono { padding: 2px 10px; border: 1px solid var(--cp-bandeau-bord); border-radius: 999px; font: 700 0.9rem/1.3 var(--sans); font-variant-numeric: tabular-nums;
   letter-spacing: 0.03em; color: var(--cp-encre); }
 .cm-chrono.cm-urgent { border-color: var(--cm-erreur); color: var(--cm-erreur); }
-.cm-statut-q { padding: 2px 9px; border-radius: 999px; background: var(--cp-jauge); color: var(--cp-encre-2); font: 600 0.66rem/1.5 var(--sans); letter-spacing: 0.04em; text-transform: none; }
+.cm-statut-q { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--cp-jauge); color: var(--cp-encre-2); font: 600 0.66rem/1.5 var(--sans); letter-spacing: 0.04em; text-transform: none; }
 .cm-statut-q.cm-relue { background: var(--cm-ok-fond); color: var(--cm-ok); }
-.cm-progres { height: 4px; margin: 10px 0 14px; border-radius: 99px; background: var(--cp-jauge); overflow: hidden; }
+.cm-progres { height: 4px; margin: 8px 0 calc(6px + 6px * var(--cm-e, 1)); border-radius: 99px; background: var(--cp-jauge); overflow: hidden; }
 .cm-progres i { display: block; width: var(--avance, 0%); height: 100%; background: linear-gradient(90deg, var(--cp-or), var(--cp-or-survol)); transition: width 0.3s ease; }
-.cm-sujet { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 4px 12px 4px 8px; border: 1px solid var(--cp-bandeau-bord); border-radius: 999px;
+.cm-ligne { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 calc(4px + 8px * var(--cm-e, 1)); }
+.cm-sujet { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 3px 12px 3px 8px; border: 1px solid var(--cp-bandeau-bord); border-radius: 999px;
   background: var(--cp-bandeau); font: 600 0.78rem/1.3 var(--sans); color: var(--cp-encre); }
 .cm-sujet .cm-ico { width: 16px; height: 16px; }
 /* Cas : vignette (comme une fiche de dossier, filet vert à gauche) et ce que les questions précédentes du cas ont appris */
-.cm-cas { margin: 0 0 16px; padding: 12px 14px 12px 16px; border: 1px solid var(--cp-bandeau-bord); border-left: 3px solid var(--cm-accent); border-radius: 6px 12px 12px 6px;
+.cm-cas { margin: 0 0 calc(4px + 12px * var(--cm-e, 1)); padding: calc(5px + 7px * var(--cm-e, 1)) 14px calc(5px + 7px * var(--cm-e, 1)) 16px; border: 1px solid var(--cp-bandeau-bord); border-left: 3px solid var(--cm-accent); border-radius: 6px 12px 12px 6px;
   background: var(--cp-bandeau); }
-.cm-cas-tete { margin: 0 0 6px; font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-accent); }
-.cm-vignette { margin: 0; font: 400 1rem/1.6 var(--serif); color: var(--cp-encre); text-wrap: pretty; }
-.cm-cas-suite { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--cp-bandeau-bord); }
+.cm-cas-tete { margin: 0 0 calc(2px + 4px * var(--cm-e, 1)); font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-accent); }
+.cm-vignette { margin: 0; font: 400 calc(1rem * var(--cm-t, 1))/1.5 var(--serif); color: var(--cp-encre); text-wrap: pretty; }
+.cm-cas-suite { margin: calc(4px + 6px * var(--cm-e, 1)) 0 0; padding: calc(4px + 6px * var(--cm-e, 1)) 0 0; border-top: 1px dashed var(--cp-bandeau-bord); }
 .cm-cas-suite-titre { margin: 0 0 4px; font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cp-encre-2); }
-.cm-cas-suite-liste { display: grid; gap: 4px; margin: 0; padding: 0 0 0 18px; font: 400 0.94rem/1.5 var(--serif); color: var(--cp-encre); }
+.cm-cas-suite-liste { display: grid; gap: 4px; margin: 0; padding: 0 0 0 18px; font: 400 calc(0.94rem * var(--cm-t, 1))/1.45 var(--serif); color: var(--cp-encre); }
 .cm-cas-suite-liste li::marker { color: var(--cm-accent); }
-.cm-enonce { margin: 0 0 14px; font: 400 1.12rem/1.6 var(--serif); color: var(--cp-encre); text-wrap: pretty; }
+.cm-enonce { margin: 0 0 calc(5px + 9px * var(--cm-e, 1)); font: 400 calc(1.12rem * var(--cm-t, 1))/1.45 var(--serif); color: var(--cp-encre); text-wrap: pretty; }
 .cm-enonce:focus { outline: none; }
 /* Question éclair : pas de vignette ; l'énoncé, plus court, est un peu plus grand */
-.cm-p-eclair .cm-enonce { margin: 4px 0 16px; font-size: 1.24rem; line-height: 1.5; }
-.cm-consigne { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin: 0 0 10px; font: 600 0.84rem/1.4 var(--sans); color: var(--cp-encre); }
+.cm-p-eclair .cm-enonce { margin: 4px 0 calc(6px + 10px * var(--cm-e, 1)); font-size: calc(1.24rem * var(--cm-t, 1)); }
+.cm-consigne { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin: 0; font: 600 0.84rem/1.4 var(--sans); color: var(--cp-encre); }
 .cm-consigne:empty { display: none; }
 .cm-consigne span { color: var(--cm-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cm-choix { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.cm-option { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--cp-bandeau-bord); border-radius: 12px;
-  background: var(--cp-sec); color: var(--cp-encre); font: 400 0.96rem/1.45 var(--sans); text-align: left; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
-.cm-option:hover:not(:disabled), .cm-option:focus-visible { border-color: var(--cp-or); outline: none; }
+.cm-choix { display: grid; gap: calc(4px + 6px * var(--cm-e, 1)); margin: 0; padding: 0; list-style: none; }
+.cm-choix li { display: grid; }
+.cm-option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: calc(36px + 16px * var(--cm-e, 1)); padding: calc(3px + 8px * var(--cm-e, 1)) 14px; border: 1px solid var(--cp-bandeau-bord); border-radius: 12px;
+  background: var(--cp-sec); color: var(--cp-encre); font: 400 calc(0.96rem * var(--cm-t, 1))/1.38 var(--sans); text-align: left; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.cm-option:focus-visible { border-color: var(--cp-or); outline: none; }
+@media (hover: hover) { .cm-option:hover:not(:disabled) { border-color: var(--cp-or); } }
 .cm-option:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cp-or) 45%, transparent); }
 .cm-option:disabled { cursor: default; }
-.cm-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: -1px; border-radius: 50%; background: var(--cp-jauge); color: var(--cp-encre-2);
+.cm-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--cp-jauge); color: var(--cp-encre-2);
   font: 700 0.75rem/1 var(--sans); font-variant-numeric: tabular-nums; }
 .cm-t { flex: 1 1 0; min-width: 0; }
 .cm-marque { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; font: 600 0.75rem/1.5 var(--sans); }
 .cm-marque svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 /* Menu : case à cocher */
 .cm-menu .cm-n { border-radius: 5px; }
-.cm-option[aria-pressed="true"] { border-color: var(--cm-accent); background: var(--cm-accent-pale); font-weight: 600; }
+.cm-option[aria-pressed="true"] { border-color: var(--cm-accent); background: var(--cm-accent-pale); }
 .cm-option[aria-pressed="true"] .cm-n { background: var(--cm-accent); color: var(--cp-fond); }
 /* Après la réponse */
 .cm-option.cm-bonne { border-color: var(--cm-ok); background: var(--cm-ok-fond); }
@@ -92,15 +117,17 @@
 .cm-option.cm-mauvaise .cm-marque { color: var(--cm-erreur); }
 .cm-option.cm-oubliee { border-style: dashed; border-color: var(--cm-ok); }
 .cm-option.cm-oubliee .cm-marque { color: var(--cm-ok); }
-.cm-valider { margin: 14px 0 0; text-align: center; }
+.cm-valider { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 0; padding: 12px 0 0; }
 .cm-partie .lo-bouton.cm-or, .cm-fin .lo-bouton { min-width: 200px; min-height: 44px; padding: 8px 24px; border: 1px solid var(--cp-or-survol); border-radius: 10px; color: #1a1815;
   font: 600 0.98rem var(--sans); background: linear-gradient(135deg, #d4b475 0%, #c5a059 55%, #b89146 100%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 2px 8px rgba(176, 139, 67, 0.22); }
 .cm-partie .lo-bouton.cm-or:hover:not(:disabled), .cm-fin .lo-bouton:hover { border-color: #b08b43; background: #b08b43; color: #1a1815; }
 .cm-partie .lo-bouton.cm-or:disabled { opacity: 0.45; cursor: default; }
-.cm-partie .cp-bas { margin: 16px 0 0; text-align: center; }
 
 /* Correction : verdict, explication, pourquoi pas, perle, nuance québécoise, élément clé du CMFC, sources, statuts */
-.cm-corr { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--cp-bandeau-bord); }
+.cm-corr { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.cm-corr > * { flex: none; }
+.cm-corr-corps { flex: 1 1 auto !important; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.cm-corr-corps > h3:first-child { margin-top: 4px; }
 .cm-corr .cm-verdict { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font: 400 1.55rem/1.2 var(--serif); }
 .cm-verdict:focus { outline: none; }
 .cm-verdict svg { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -144,9 +171,31 @@
 .cm-statut { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font: 600 0.72rem/1.6 var(--sans); }
 .cm-statut.cm-oui { background: var(--cm-ok-fond); color: var(--cm-ok); }
 .cm-statut.cm-non { background: var(--cp-jauge); color: var(--cp-encre-2); }
-/* « Question suivante » reste à portée de main pendant la lecture de la correction */
-.cm-suite { position: sticky; bottom: 0; z-index: 2; margin: 18px -20px -20px; padding: 10px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--cp-bandeau-bord);
-  border-radius: 0 0 18px 18px; background: var(--cp-carte-2); text-align: center; box-shadow: 0 -6px 14px color-mix(in srgb, var(--cp-encre) 8%, transparent); }
+.cm-corr .cm-suite { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--cp-bandeau-bord); }
+.cm-replier { flex: none; min-height: 44px; border-color: var(--cp-bandeau-bord); border-radius: 10px; background: var(--cp-carte); color: var(--cp-encre); }
+
+/* Ordinateur : la correction à droite de la question, chacune dans l'écran */
+@media (min-width: 1000px) {
+  .cm-corps:has(.cm-corrigee:not([hidden])).cp-en-jeu .cp-vers-accueil { max-width: 1120px; }
+  .cm-partie.cm-corrigee { flex-direction: row; gap: 26px; max-width: 1120px; }
+  .cm-corrigee .cm-carte { flex: 1 1 0; }
+  .cm-corrigee .cm-corr { flex: 0 0 460px; padding-left: 26px; border-left: 1px solid var(--cp-bandeau-bord); }
+  .cm-replier { display: none; }
+}
+/* Menu : choix sur deux colonnes dès que la carte est assez large */
+@media (min-width: 700px) { .cm-choix.cm-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Marque d'un choix (✓ ou ✗) : l'icône seule aux menus et sur petit écran, pour ne pas agrandir le choix ; le texte reste pour les lecteurs d'écran */
+.cm-menu .cm-marque span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 999px) {
+  .cm-marque span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Correction : un panneau au bas de l'écran ; « Mes choix » le replie sur le verdict */
+  .cm-corr { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-width: 760px; max-height: 68vh; max-height: 68dvh; box-sizing: border-box; margin: 0 auto; padding: 14px 18px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--cp-bord); border-radius: 18px 18px 0 0; background: var(--cp-carte-2); box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.2); animation: cp-monte 0.2s ease-out; }
+  .cm-repliee .cm-corr-corps { display: none; }
+  .cm-corrigee .cm-carte { padding-bottom: 104px; }
+  .cm-corr .cm-suite { padding-top: 10px; }
+  .cm-corr .cm-suite .lo-bouton { flex: 1 1 auto; min-width: 0; max-width: 340px; }
+}
 
 /* Fin */
 .cm-fin.ml-jeu { max-width: 620px; box-sizing: border-box; margin-left: auto; margin-right: auto; border-color: var(--cp-bord); background: radial-gradient(120% 90% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
@@ -179,15 +228,19 @@
 .cm-fin-liste small { font: 600 0.74rem/1.3 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 560px) {
-  .cm-partie.ml-jeu { padding: 14px 14px 16px; }
-  .cm-enonce { font-size: 1.06rem; }
-  .cm-cas { padding: 10px 12px 10px 13px; }
-  .cm-vignette { font-size: 0.97rem; }
-  .cm-option { flex-wrap: wrap; row-gap: 4px; padding: 11px 12px; }
-  .cm-marque { order: 3; flex-basis: 100%; margin-left: 36px; }
-  .cm-suite { margin: 16px -14px -16px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .cm-en-question main.ml-page.cp-page { width: calc(100% - 16px); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .cm-partie.ml-jeu { flex: 1 1 auto; margin-top: 8px; padding: 12px 13px 13px; }
+  .cm-enonce { font-size: calc(1.06rem * var(--cm-t, 1)); line-height: 1.4; }
+  .cm-cas { padding-left: 13px; padding-right: 12px; }
+  .cm-cas-tete { font-size: 0.66rem; letter-spacing: 0.04em; }
+  .cm-vignette { font-size: calc(0.97rem * var(--cm-t, 1)); line-height: 1.45; }
+  .cm-option { gap: 10px; padding-left: 10px; padding-right: 10px; }
+  /* Les choix au bas de la carte, sous le pouce ; l'énoncé court d'une question éclair, au milieu de la place libre */
+  .cm-choix { margin-top: auto; }
+  .cm-p-eclair .cm-enonce { margin-top: auto; margin-bottom: auto; padding: 6px 0 12px; }
+  .cm-valider { padding-top: 9px; }
   .cm-sujet-l { padding: 10px 12px; }
-  .cm-p-eclair .cm-enonce { font-size: 1.14rem; }
+  .cm-p-eclair .cm-enonce { font-size: calc(1.2rem * var(--cm-t, 1)); }
   .cm-format .cp-segment span { padding: 8px 12px; font-size: 0.84rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cm-progres i, .cm-option { transition: none; } }
