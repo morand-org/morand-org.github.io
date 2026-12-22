@@ -1,0 +1,911 @@
+{
+ "sujet": {
+  "rang": 61,
+  "titre": "Lacérations"
+ },
+ "note": "Lot 13. Plaie de la main, plaie de l'enfant, morsure humaine, plaie souillée et plaies du visage.",
+ "cas": [
+  {
+   "id": "C-061-01",
+   "milieu": "urgence",
+   "vignette": "Un cuisinier de 38 ans s'est coupé la paume de la main gauche avec un verre brisé il y a deux heures. La plaie mesure 3 cm et le saignement a cessé sous pression. Il est droitier. Il pense qu'un morceau de verre « est resté dedans ». Il dit que le bout de son index est engourdi. Son dernier vaccin contre le tétanos remonte à sept ans et il a eu sa vaccination de base complète.",
+   "questions": [
+    {
+     "id": "Q-061-001",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-061-02"
+     ],
+     "enonce": "Que vérifiez-vous avant d'infiltrer l'anesthésique ? Choisissez-en DEUX.",
+     "choix": [
+      "La sensibilité de la pulpe de chaque doigt",
+      "La force de préhension avec un dynamomètre",
+      "L'amplitude du coude et de l'épaule",
+      "La pression artérielle aux deux bras",
+      "La flexion de chaque articulation contre résistance",
+      "La couleur des ongles de l'autre main"
+     ],
+     "bonnes": [
+      0,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "On documente la sensibilité avant l'anesthésie, qui la masquerait, et on teste chaque tendon contre résistance : une déchirure partielle bouge, mais fait mal ou manque de force.",
+     "pourquoi_pas": {
+      "1": "Cette mesure globale peut manquer un tendon coupé.",
+      "2": "Ces articulations sont loin de la plaie.",
+      "3": "Elle n'évalue pas la main.",
+      "5": "La comparaison utile est la perfusion des doigts blessés."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCO-nerf",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCO-serieuses",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-061-02"
+     ],
+     "enonce": "Comment cherchez-vous le corps étranger ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie et une exploration de la plaie",
+      "Une palpation à travers la peau",
+      "Une résonance magnétique de la main",
+      "Une observation pendant 48 heures"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le verre est habituellement visible à la radiographie. On explore ensuite la plaie sous anesthésie, à la recherche du fragment et d'une lésion profonde.",
+     "pourquoi_pas": {
+      "1": "Elle est peu sensible et douloureuse.",
+      "2": "Elle n'est pas l'examen initial.",
+      "3": "Un fragment laissé en place augmente le risque d'infection."
+     },
+     "perle": "Le bois peut être invisible à la radiographie : l'échographie aide alors.",
+     "sources": [
+      {
+       "extrait": "SRC-HCP-infection",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCP-bois",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-02"
+     ],
+     "enonce": "Le bout de l'index n'a pas de discrimination à deux points. Quelle conduite choisissez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Refermer la plaie et revoir la sensibilité à un mois",
+      "Prescrire de la gabapentine et un suivi",
+      "Nettoyer la plaie et appeler le chirurgien de la main",
+      "Poser une attelle en extension pour six semaines"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une perte de sensibilité distale signale une section du nerf digital. Le chirurgien décide du moment de la réparation ; on nettoie et on protège la plaie d'ici là.",
+     "pourquoi_pas": {
+      "0": "Le délai diminue les chances de récupération.",
+      "1": "Elle ne répare pas le nerf.",
+      "3": "Elle ne corrige pas une section nerveuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCO-nerf",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCO-serieuses",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-061-07a",
+      "KE-061-07b"
+     ],
+     "enonce": "Quelle prophylaxie du tétanos convient s'il s'agit d'une plaie propre et mineure ? Choisissez-en UNE.",
+     "choix": [
+      "Un vaccin et des immunoglobulines",
+      "Des immunoglobulines seules",
+      "Un vaccin seul aujourd'hui",
+      "Pas de prophylaxie aujourd'hui"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Avec une vaccination de base complète, le rappel est indiqué si la dernière dose date de 10 ans ou plus pour une plaie propre et mineure, et de plus de 5 ans pour une plaie profonde ou souillée.",
+     "pourquoi_pas": {
+      "0": "Les immunoglobulines visent les personnes peu ou pas vaccinées.",
+      "1": "Il a reçu sa vaccination de base.",
+      "2": "Le seuil est de 10 ans pour une plaie propre et mineure."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TET-mineure",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TDB-cinq",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-061-02",
+   "milieu": "urgence",
+   "vignette": "Une fillette de 4 ans est tombée sur le coin d'une table. Elle a une plaie de 2 cm au front, verticale, peu profonde, dont les bords se rejoignent facilement. Elle n'a pas perdu connaissance et joue avec son frère. Elle hurle dès qu'on approche et s'accroche à son père. Une collègue propose de l'immobiliser dans un drap. Ses vaccins sont à jour.",
+   "questions": [
+    {
+     "id": "Q-061-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-05",
+      "KE-061-06"
+     ],
+     "enonce": "Quelle méthode de fermeture privilégiez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Des points profonds sous anesthésie générale",
+      "Une colle cutanée après nettoyage",
+      "Des agrafes posées rapidement",
+      "Une cicatrisation sans fermeture"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La colle convient à une plaie petite, superficielle, propre et sans tension. Le résultat esthétique est comparable à celui des points, avec moins d'anxiété et sans retrait de fils.",
+     "pourquoi_pas": {
+      "0": "C'est disproportionné pour cette plaie.",
+      "2": "Elles laissent plus de marques au visage.",
+      "3": "La cicatrice serait plus large."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COL-choix",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COL-resultat",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-006",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-05"
+     ],
+     "enonce": "Comment réduisez-vous sa détresse ? Choisissez-en DEUX.",
+     "choix": [
+      "La garder contre son père pendant le soin",
+      "Demander au père de sortir de la salle",
+      "Lui dire que cela ne fait pas mal",
+      "Appliquer un anesthésique topique avant de nettoyer",
+      "La maintenir dans un drap serré",
+      "Faire le soin par surprise"
+     ],
+     "bonnes": [
+      3,
+      0
+     ],
+     "a_choisir": 2,
+     "explication": "Un anesthésique topique sans aiguille, la présence du parent, la distraction et une explication honnête évitent la contention.",
+     "pourquoi_pas": {
+      "1": "La présence du parent rassure l'enfant.",
+      "2": "Une fausse promesse brise la confiance.",
+      "4": "La contention est traumatisante et évitable.",
+      "5": "La surprise augmente la peur aux soins suivants."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DLA-topique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COL-resultat",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-05",
+      "KE-061-06"
+     ],
+     "enonce": "Si des points avaient été nécessaires, comment réduiriez-vous la douleur de l'injection ? Choisissez-en UNE.",
+     "choix": [
+      "Injecter vite avec une grosse aiguille",
+      "Refroidir l'anesthésique au réfrigérateur",
+      "Diluer l'anesthésique dans l'alcool",
+      "Tamponner, réchauffer et injecter lentement"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Ajouter du bicarbonate à la lidocaïne, la réchauffer et l'injecter lentement réduit la douleur. On passe par les bords de la plaie, après l'anesthésique topique.",
+     "pourquoi_pas": {
+      "0": "La vitesse et le calibre augmentent la douleur.",
+      "1": "Un liquide froid fait plus mal.",
+      "2": "L'alcool irrite les tissus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DLA-injection",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DLA-topique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-008",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-061-06"
+     ],
+     "enonce": "Quel conseil donnez-vous au père pour la cicatrice ? Choisissez-en UNE.",
+     "choix": [
+      "Mettre de l'onguent antibiotique sur la colle",
+      "Protéger la cicatrice du soleil cet été",
+      "Gratter la colle après deux jours",
+      "Appliquer de la vitamine E dès ce soir"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La protection solaire limite la coloration de la cicatrice. La colle tombe d'elle-même en cinq à dix jours et les onguents la dissolvent.",
+     "pourquoi_pas": {
+      "0": "L'onguent dissout la colle et rouvre la plaie.",
+      "2": "La plaie peut se rouvrir.",
+      "3": "Elle n'aide pas et peut irriter."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFE-visage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COL-resultat",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-061-03",
+   "milieu": "bureau",
+   "vignette": "Un homme de 23 ans consulte à la clinique pour une plaie sur la jointure du troisième doigt droit. Il dit s'être « cogné » il y a 30 heures, puis admet avoir frappé un homme à la bouche. La plaie mesure 6 mm. La jointure est rouge et enflée, et l'extension du doigt est douloureuse. Il a immigré à 15 ans et ne sait pas s'il a été vacciné. Il voudrait un point de suture.",
+   "questions": [
+    {
+     "id": "Q-061-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-061-02",
+      "KE-061-04"
+     ],
+     "enonce": "Quel est le principal danger de cette blessure ? Choisissez-en UNE.",
+     "choix": [
+      "Une cicatrice chéloïde sur la jointure",
+      "Une réaction allergique à la salive",
+      "Une infection de l'articulation et du tendon",
+      "Un hématome sous l'ongle"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une morsure par coup de poing peut ouvrir la capsule articulaire ou la gaine du tendon. Rougeur, œdème et douleur à l'extension font craindre une infection profonde.",
+     "pourquoi_pas": {
+      "0": "Elle est possible, mais n'est pas urgente.",
+      "1": "Elle n'explique pas ce tableau.",
+      "3": "L'ongle n'est pas touché."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HMO-poing",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCO-serieuses",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-04",
+      "KE-061-03"
+     ],
+     "enonce": "Que faites-vous de la plaie ? Choisissez-en UNE.",
+     "choix": [
+      "La fermer avec un point lâche",
+      "La coller après l'avoir désinfectée",
+      "La couvrir d'un pansement étanche",
+      "L'irriguer et la laisser ouverte"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une morsure humaine de la main, vue tard et déjà enflammée, ne se referme pas. On irrigue abondamment, on débride au besoin et on demande un avis chirurgical.",
+     "pourquoi_pas": {
+      "0": "La suture emprisonne les bactéries.",
+      "1": "La colle ferme la plaie et favorise l'abcès.",
+      "2": "Il garde l'humidité et retarde le traitement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFE-differee",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HPP-fermer",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-07b",
+      "KE-061-07a"
+     ],
+     "enonce": "Quelle prophylaxie du tétanos lui donnez-vous aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "Un vaccin contenant l'anatoxine tétanique",
+      "Un sérum sanguin d'anticorps avant de décider",
+      "De la pénicilline pendant dix jours",
+      "Des immunoglobulines à un autre site",
+      "Une dose de vaccin dans un mois seulement",
+      "Un rappel seulement si la plaie s'infecte"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Son statut vaccinal est inconnu et une morsure est une plaie à risque : on donne le vaccin et les immunoglobulines, à deux sites différents, et on planifie la suite de la série.",
+     "pourquoi_pas": {
+      "1": "Le dosage retarde la protection.",
+      "2": "Elle ne remplace pas la prophylaxie.",
+      "4": "La première dose se donne aujourd'hui.",
+      "5": "On n'attend pas l'infection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TET-tig",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TET-risque",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-TET-site",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-012",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-061-02",
+      "KE-061-07a"
+     ],
+     "enonce": "Quels autres renseignements cherchez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Un diabète ou une immunosuppression",
+      "Le motif précis de la dispute",
+      "Le statut de l'autre homme pour le VIH et les hépatites",
+      "La main qu'il utilise pour écrire son nom",
+      "Le nombre de témoins de la dispute",
+      "L'heure de son dernier repas"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Le diabète et l'immunosuppression augmentent le risque d'infection. Le sang et la salive exposent aux hépatites et, plus rarement, au VIH : on évalue le risque et la vaccination contre l'hépatite B.",
+     "pourquoi_pas": {
+      "1": "Le motif ne change pas les soins immédiats.",
+      "3": "Elle est utile au pronostic fonctionnel, mais moins urgente.",
+      "4": "Il n'influence pas le risque.",
+      "5": "Cette information n'aide pas."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HMO-poing",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TET-tig",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-061-04",
+   "milieu": "urgence",
+   "vignette": "Un agriculteur de 61 ans arrive à l'urgence rurale huit heures après s'être déchiré la jambe sur une pièce de machinerie. La plaie mesure 9 cm, contient de la terre et du fumier, et ses bords sont écrasés et violacés. Il n'y a pas de fracture. Les pouls sont bons et la sensibilité est normale. Il prend de la metformine. Il a reçu trois doses de vaccin contre le tétanos dans l'enfance et son dernier rappel date de 12 ans.",
+   "questions": [
+    {
+     "id": "Q-061-013",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-03",
+      "KE-061-04"
+     ],
+     "enonce": "Comment traitez-vous la plaie ? Choisissez-en DEUX.",
+     "choix": [
+      "Irriguer à grande eau sous pression",
+      "Verser du peroxyde dans la plaie",
+      "Suturer serré pour arrêter le suintement",
+      "Exciser les tissus dévitalisés",
+      "Appliquer un garrot pendant le nettoyage",
+      "Remplir la plaie d'onguent antibiotique"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une irrigation abondante et le débridement des tissus morts sont les gestes les plus utiles contre l'infection. Le peroxyde abîme les tissus sains.",
+     "pourquoi_pas": {
+      "1": "Il est toxique pour les tissus.",
+      "2": "Une plaie souillée ne se referme pas d'emblée.",
+      "4": "Il n'y a pas de saignement menaçant.",
+      "5": "L'onguent ne remplace pas le nettoyage."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TET-nettoyage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HFE-differee",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-04"
+     ],
+     "enonce": "Quand prévoyez-vous de fermer cette plaie ? Choisissez-en UNE.",
+     "choix": [
+      "Immédiatement, avec des points profonds",
+      "Dans quelques jours, si elle reste propre",
+      "Dans six semaines, avec une greffe d'emblée",
+      "Ce soir, avec des agrafes temporaires"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une plaie écrasée et contaminée se laisse ouverte. On la réévalue et on la ferme de façon différée, vers le troisième au cinquième jour, si elle n'est pas infectée.",
+     "pourquoi_pas": {
+      "0": "Le risque d'infection est trop élevé.",
+      "2": "Une greffe n'est pas prévue d'avance.",
+      "3": "Les agrafes emprisonnent aussi les bactéries."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFE-differee",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCO-ecrasement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-061-07a",
+      "KE-061-07b"
+     ],
+     "enonce": "Quelle prophylaxie du tétanos convient à cet homme ? Choisissez-en UNE.",
+     "choix": [
+      "Un rappel du vaccin seulement",
+      "Des immunoglobulines seulement",
+      "Un vaccin et des immunoglobulines",
+      "Pas de prophylaxie, vu ses trois doses"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Il a sa vaccination de base et n'est pas immunodéprimé : un rappel suffit, car la plaie est à risque et la dernière dose date de plus de cinq ans.",
+     "pourquoi_pas": {
+      "1": "Il a déjà ses trois doses et a besoin d'un rappel.",
+      "2": "Les immunoglobulines visent les personnes avec moins de trois doses ou un statut inconnu.",
+      "3": "Son dernier rappel date de 12 ans."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TDB-cinq",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TET-tig",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-016",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-061-04",
+      "KE-061-02"
+     ],
+     "enonce": "Quelle consigne lui donnez-vous avant son départ ? Choisissez-en UNE.",
+     "choix": [
+      "Garder le même pansement pendant dix jours",
+      "Prendre des bains de jambe chaque soir",
+      "Revenir seulement pour le retrait des fils",
+      "Revenir à 48 heures, ou avant s'il a de la fièvre"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une plaie à haut risque se réévalue dans les 48 heures. Une fièvre, une rougeur qui s'étend ou une douleur disproportionnée le ramènent plus tôt.",
+     "pourquoi_pas": {
+      "0": "Un pansement souillé favorise l'infection.",
+      "1": "Le trempage macère la plaie.",
+      "2": "Une infection passerait inaperçue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCO-ecrasement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HFE-differee",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-061-05",
+   "milieu": "hopital",
+   "vignette": "Un homme de 81 ans, hospitalisé pour un ajustement de son traitement d'insuffisance cardiaque, tombe dans la salle de bain. Il a une plaie de la lèvre supérieure qui traverse le bord rouge et une petite coupure au bord de la paupière inférieure, près du coin interne de l'œil. Il prend de l'apixaban. La tomodensitométrie de la tête est normale. Il saigne peu. Son dernier rappel contre le tétanos date de onze ans, après une vaccination de base complète.",
+   "questions": [
+    {
+     "id": "Q-061-017",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-061-02"
+     ],
+     "enonce": "Que cherchez-vous dans la bouche avant de fermer la lèvre ? Choisissez-en DEUX.",
+     "choix": [
+      "Une dent brisée ou mobile",
+      "Une carence en fer sur la langue",
+      "Un reflux au fond de la gorge",
+      "Un fragment de dent dans la plaie",
+      "Une paralysie du voile du palais",
+      "Une candidose sous la prothèse"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Un choc sur la bouche peut briser une dent, et le fragment se loge dans la lèvre. Un corps étranger oublié augmente le risque d'infection et empêche la guérison.",
+     "pourquoi_pas": {
+      "1": "Elle ne modifie pas la réparation.",
+      "2": "Il n'a pas de lien avec la chute.",
+      "4": "Un choc sur la lèvre ne la cause pas.",
+      "5": "Elle se traite, mais n'est pas la priorité avant la fermeture."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCP-infection",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCO-serieuses",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-018",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-01"
+     ],
+     "enonce": "Que faites-vous de la plaie de la paupière ? Choisissez-en UNE.",
+     "choix": [
+      "Vous la collez avec prudence",
+      "Vous demandez un avis en ophtalmologie",
+      "Vous la laissez guérir sans suivi",
+      "Vous la suturez avec du fil 4-0"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une plaie du bord de la paupière, surtout près du canal lacrymal, touche la fonction et l'apparence. Elle se répare par un spécialiste.",
+     "pourquoi_pas": {
+      "0": "La colle peut léser l'œil et mal aligner le bord.",
+      "2": "Une encoche ou un larmoiement peut rester.",
+      "3": "Le fil est trop gros et la réparation est spécialisée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFE-visage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCO-serieuses",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-019",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-061-06",
+      "KE-061-01"
+     ],
+     "enonce": "Pour la lèvre, quelle étape compte le plus pour le résultat esthétique ? Choisissez-en UNE.",
+     "choix": [
+      "Fermer la peau avant la muqueuse",
+      "Infiltrer une grande quantité d'anesthésique",
+      "Aligner le bord rouge avec le premier point",
+      "Retirer les fils après trois semaines"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un décalage d'un millimètre du bord rouge se voit. On marque la ligne avant l'anesthésie ou on fait un bloc nerveux, qui ne déforme pas la lèvre, et on prend le temps nécessaire.",
+     "pourquoi_pas": {
+      "0": "L'ordre habituel va de la profondeur vers la surface.",
+      "1": "Le gonflement déforme les repères.",
+      "3": "Les fils du visage se retirent vers le cinquième jour."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HFE-visage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCO-serieuses",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-061-020",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-061-07a",
+      "KE-061-07b"
+     ],
+     "enonce": "Les plaies sont propres et mineures. Quelle prophylaxie du tétanos lui donnez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un rappel du vaccin",
+      "Des immunoglobulines",
+      "Un vaccin et des immunoglobulines",
+      "Pas de prophylaxie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Après une vaccination de base complète, une plaie propre et mineure demande un rappel si la dernière dose remonte à dix ans ou plus.",
+     "pourquoi_pas": {
+      "1": "Elles visent une plaie à risque chez une personne peu ou pas vaccinée.",
+      "2": "Sa vaccination de base est complète.",
+      "3": "Son dernier rappel date de onze ans."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TET-mineure",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TDB-rappel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

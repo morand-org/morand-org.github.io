@@ -1,0 +1,680 @@
+{
+ "sujet": {
+  "rang": 27,
+  "titre": "Douleur au cou"
+ },
+ "note": "Lot 13. Myélopathie, traumatisme et règle canadienne, douleur référée, cervicalgie mécanique chronique.",
+ "cas": [
+  {
+   "id": "C-027-01",
+   "milieu": "bureau",
+   "vignette": "Un homme de 63 ans, menuisier à la retraite, consulte pour une raideur du cou depuis un an. Depuis quatre mois, il échappe ses clés, boutonne mal ses chemises et trébuche sur les trottoirs. Il n'a pas eu d'accident. On lui a parlé d'un syndrome du tunnel carpien. Ses réflexes rotuliens sont vifs et sa démarche est instable.",
+   "questions": [
+    {
+     "id": "Q-027-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-027-02"
+     ],
+     "enonce": "Quelles questions précisent le risque d'une atteinte de la moelle ? Choisissez-en DEUX.",
+     "choix": [
+      "Avez-vous de la difficulté à retenir vos urines ?",
+      "Travaillez-vous à l'ordinateur ?",
+      "Vos jambes sont-elles faibles ou engourdies ?",
+      "Avez-vous mal au cou en conduisant ?",
+      "Votre douleur change-t-elle avec la météo ?",
+      "Avez-vous déjà vu un massothérapeute ?"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Une faiblesse des jambes, un trouble de l'équilibre et une perte de contrôle de la vessie ou de l'intestin signalent une compression de la moelle.",
+     "pourquoi_pas": {
+      "1": "Cela oriente vers une cause posturale.",
+      "3": "Une douleur mécanique ne renseigne pas sur la moelle.",
+      "4": "Cette variation n'a pas de valeur diagnostique.",
+      "5": "Cette question ne change pas l'évaluation neurologique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCE-neuro",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HST-signes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-027-02"
+     ],
+     "enonce": "Quel diagnostic explique le mieux l'ensemble du tableau ? Choisissez-en UNE.",
+     "choix": [
+      "Un syndrome du tunnel carpien bilatéral",
+      "Une cervicalgie mécanique d'origine posturale",
+      "Une radiculopathie C6 isolée du côté droit",
+      "Une myélopathie cervicale dégénérative"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Maladresse des mains, démarche instable et réflexes vifs indiquent une atteinte de la moelle. La myélopathie cervicale dégénérative est la cause la plus fréquente de dysfonction de la moelle chez l'adulte et son diagnostic est souvent tardif.",
+     "pourquoi_pas": {
+      "0": "Il n'explique ni la démarche ni les réflexes vifs.",
+      "1": "Elle ne donne pas de déficit neurologique.",
+      "2": "Elle causerait une atteinte d'un seul bras, avec un réflexe diminué."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MYE-frequente",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HST-signes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-027-02"
+     ],
+     "enonce": "Quel examen demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une résonance magnétique du rachis cervical",
+      "Une électromyographie des deux bras",
+      "Une radiographie du cou en flexion",
+      "Une scintigraphie osseuse"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La résonance magnétique montre la compression de la moelle et guide la décision chirurgicale. Elle se demande rapidement, sans attendre d'autres examens.",
+     "pourquoi_pas": {
+      "1": "Elle évalue les nerfs périphériques et retarderait le diagnostic.",
+      "2": "Elle ne montre pas la moelle.",
+      "3": "Elle ne montre pas la compression."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MYE-evolution",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-027-02"
+     ],
+     "enonce": "La résonance magnétique confirme la compression. Quelle est la prochaine étape ? Choisissez-en UNE.",
+     "choix": [
+      "De la physiothérapie pendant six mois",
+      "Des manipulations cervicales chaque semaine",
+      "Une consultation en chirurgie du rachis",
+      "Un suivi annuel de l'examen neurologique"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Toute personne qui a des symptômes et des signes de myélopathie doit voir un chirurgien du rachis, même si l'atteinte est légère. L'évolution se fait par paliers, souvent sans récupération.",
+     "pourquoi_pas": {
+      "0": "Elle ne doit pas retarder l'avis chirurgical.",
+      "1": "Elles sont dangereuses en présence d'une compression.",
+      "3": "Une aggravation entre deux visites serait irréversible."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MYE-chirurgie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MYE-evolution",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-027-02",
+   "milieu": "urgence",
+   "vignette": "Une femme de 29 ans arrive en ambulance avec un collet cervical, trois heures après un accident. Sa voiture était arrêtée à un feu quand elle a été heurtée à l'arrière à basse vitesse. Elle est sortie seule et a marché. La douleur au cou est apparue une heure plus tard. Elle est éveillée, sobre et assise sur la civière. Elle n'a ni engourdissement ni autre blessure. Le collet lui donne la nausée.",
+   "questions": [
+    {
+     "id": "Q-027-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-027-04"
+     ],
+     "enonce": "Selon la règle canadienne, quels éléments imposeraient une imagerie d'emblée ? Choisissez-en TROIS.",
+     "choix": [
+      "Un âge de 65 ans ou plus",
+      "Une douleur apparue plusieurs heures après",
+      "Des paresthésies aux extrémités",
+      "Un collet posé par les ambulanciers",
+      "Un mécanisme dangereux",
+      "Un mal de tête léger",
+      "Une douleur dans les trapèzes",
+      "Une collision arrière à basse vitesse",
+      "Une grossesse de moins de 12 semaines"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "La règle canadienne du rachis cervical compte trois critères de risque élevé : 65 ans et plus, mécanisme dangereux, paresthésies aux extrémités.",
+     "pourquoi_pas": {
+      "1": "C'est un critère de faible risque.",
+      "3": "Le collet ne prédit pas une lésion.",
+      "5": "Il ne fait pas partie de la règle.",
+      "6": "Une douleur musculaire latérale est rassurante.",
+      "7": "C'est un critère de faible risque.",
+      "8": "Elle influence le choix d'imagerie, pas son indication."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCI-risque-eleve",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCI-risque-faible",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-027-04"
+     ],
+     "enonce": "Elle n'a pas de critère de risque élevé. Que faites-vous maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Demander une tomodensitométrie du cou",
+      "Vérifier la rotation active de la tête",
+      "Laisser le collet et réévaluer dans 24 heures",
+      "Demander des clichés en flexion et en extension"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Quand un critère de faible risque est présent (collision arrière simple, marche, position assise, douleur tardive), on vérifie la rotation active. Si elle tourne la tête à 45 degrés des deux côtés, la radiographie est inutile.",
+     "pourquoi_pas": {
+      "0": "Elle irradie sans avantage chez cette patiente.",
+      "2": "Le collet cause de la douleur et des complications.",
+      "3": "Ils n'ont pas de place dans l'évaluation initiale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCI-risque-faible",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWU-cervical",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-027-03",
+      "KE-027-04"
+     ],
+     "enonce": "Elle tourne la tête sans difficulté. Quel plan de congé convient le mieux ? Choisissez-en UNE.",
+     "choix": [
+      "Un collet mou pendant trois semaines",
+      "Un opioïde régulier et un repos au lit",
+      "Des mouvements graduels et un analgésique simple",
+      "Une résonance magnétique avant le retour au travail"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une cervicalgie sans signe de gravité guérit surtout avec le mouvement, un analgésique simple et le retour aux activités.",
+     "pourquoi_pas": {
+      "0": "L'immobilisation prolonge la douleur et la raideur.",
+      "1": "Le repos au lit et les opioïdes retardent le rétablissement.",
+      "3": "Elle ne change rien sans signe neurologique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCE-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWU-cervical",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-008",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-027-04",
+      "KE-027-02"
+     ],
+     "enonce": "Quels signes doivent la ramener rapidement à l'urgence ? Choisissez-en DEUX.",
+     "choix": [
+      "Une raideur au réveil le lendemain",
+      "Un engourdissement des mains ou des jambes",
+      "Une douleur en tournant la tête",
+      "Une faiblesse d'un bras",
+      "Un mal de tête en fin de journée",
+      "Une sensibilité des muscles du haut du dos"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Un engourdissement ou une faiblesse des membres peut révéler une lésion plus grave. La raideur et la sensibilité musculaire des premiers jours sont attendues.",
+     "pourquoi_pas": {
+      "0": "Elle est attendue après ce type d'accident.",
+      "2": "Elle est habituelle au début.",
+      "4": "Il est fréquent et habituellement bénin.",
+      "5": "Elle est attendue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HWH-grave",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HWH-delai",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-027-03",
+   "milieu": "urgence",
+   "vignette": "Un homme de 58 ans consulte à l'urgence d'un petit hôpital pour une douleur au cou et à la mâchoire depuis deux heures. Elle a commencé pendant qu'il pelletait. Il pense s'être étiré un muscle. Il fume et a un diabète. Il est moite et nauséeux. La palpation et la mobilisation du cou ne reproduisent pas la douleur. Tension artérielle : 148/90 mmHg aux deux bras.",
+   "questions": [
+    {
+     "id": "Q-027-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-027-01"
+     ],
+     "enonce": "Quel examen faites-vous dans les dix premières minutes ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie du rachis cervical",
+      "Un électrocardiogramme",
+      "Une échographie des carotides",
+      "Une ponction lombaire"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une douleur au cou et à la mâchoire à l'effort, avec sueurs et nausées, est un syndrome coronarien aigu jusqu'à preuve du contraire. L'absence de douleur à la mobilisation renforce le doute.",
+     "pourquoi_pas": {
+      "0": "Elle retarde le diagnostic d'un infarctus.",
+      "2": "Une dissection est possible, mais vient après l'électrocardiogramme.",
+      "3": "Rien n'évoque une méningite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCE-urgence",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-010",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-027-01"
+     ],
+     "enonce": "L'électrocardiogramme initial est normal. Quelle question cherche le plus directement une dissection aortique ? Choisissez-en UNE.",
+     "choix": [
+      "La douleur augmente-t-elle quand vous avalez ?",
+      "Avez-vous eu mal au cou l'an dernier ?",
+      "Avez-vous une douleur semblable après le repas ?",
+      "La douleur était-elle maximale dès le début ?"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une douleur soudaine, d'emblée maximale et décrite comme une déchirure fait craindre une dissection. Une douleur du cou avec des symptômes thoraciques demande une évaluation urgente.",
+     "pourquoi_pas": {
+      "0": "Cela oriente vers une cause pharyngée ou œsophagienne.",
+      "1": "Un épisode ancien n'écarte pas une urgence.",
+      "2": "Cela oriente vers un reflux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCE-urgence",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-011",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-027-01"
+     ],
+     "enonce": "Vous enseignez à une externe les causes graves d'une cervicalgie sans traumatisme. Quelles associations sont justes ? Choisissez-en TROIS.",
+     "choix": [
+      "Fièvre, raideur de la nuque et confusion : méningite",
+      "Douleur à la rotation après une nuit courte : fracture",
+      "Masse ferme, sueurs nocturnes et perte de poids : lymphome",
+      "Tension des trapèzes au bureau : abcès épidural",
+      "Douleur nocturne et cancer connu : métastase",
+      "Craquements sans douleur : dissection vertébrale",
+      "Douleur au cou après la peinture d'un plafond : ostéomyélite",
+      "Raideur au froid : arthrite septique",
+      "Point sensible au trapèze : tumeur de la moelle"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "La fièvre avec raideur de la nuque, les symptômes constitutionnels et la douleur nocturne chez une personne atteinte d'un cancer sont des signaux d'alarme.",
+     "pourquoi_pas": {
+      "1": "Une fracture suppose un traumatisme ou un os fragile.",
+      "3": "Elle évoque une douleur posturale.",
+      "5": "Les craquements isolés sont bénins.",
+      "6": "C'est une surcharge musculaire.",
+      "7": "Elle est peu spécifique.",
+      "8": "Il évoque une douleur musculaire locale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCE-urgence",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCE-benin",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-027-04",
+   "milieu": "bureau",
+   "vignette": "Une commis comptable de 47 ans a mal au cou depuis huit mois. La douleur augmente devant l'ordinateur et diminue le week-end. Elle n'a ni fièvre, ni perte de poids, ni déficit neurologique, et la force et les réflexes sont normaux. Elle dort mal et craint d'« user » son cou en bougeant. L'acétaminophène l'aide peu. Elle demande une ordonnance d'oxycodone, qui a soulagé sa sœur.",
+   "questions": [
+    {
+     "id": "Q-027-012",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-027-03"
+     ],
+     "enonce": "Quelles mesures forment la base de votre plan ? Choisissez-en DEUX.",
+     "choix": [
+      "Un arrêt de travail de trois mois",
+      "Un programme d'exercices supervisé",
+      "Un collet cervical pour la nuit",
+      "Une adaptation de son poste de travail",
+      "Des infiltrations cervicales répétées",
+      "Un opioïde à libération prolongée"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une cervicalgie mécanique chronique répond à une approche combinée : exercices, thérapie manuelle au besoin, correction des postures et des habitudes de travail, soutien du sommeil.",
+     "pourquoi_pas": {
+      "0": "L'inactivité entretient la douleur.",
+      "2": "L'immobilisation affaiblit les muscles.",
+      "4": "Elles ne conviennent pas à une douleur mécanique simple.",
+      "5": "Le bienfait à long terme n'est pas démontré et les risques sont réels."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCE-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWS-opioides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-013",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-027-03"
+     ],
+     "enonce": "Quelle question vous aide le plus à prévoir une évolution difficile ? Choisissez-en UNE.",
+     "choix": [
+      "Que craignez-vous qu'il arrive si vous bougez le cou ?",
+      "De quel côté dormez-vous le mieux ?",
+      "Quelle marque de chaise avez-vous au bureau ?",
+      "À quel âge avez-vous commencé à travailler ?"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La peur du mouvement, la baisse de l'humeur et l'attente d'un traitement passif prédisent la chronicité. Les aborder fait partie du traitement.",
+     "pourquoi_pas": {
+      "1": "La position de sommeil a peu de valeur pronostique.",
+      "2": "L'ajustement compte plus que la marque.",
+      "3": "Cette information ne prédit pas l'évolution."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCE-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-jaunes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-027-03"
+     ],
+     "enonce": "Que répondez-vous à la demande d'oxycodone ? Choisissez-en UNE.",
+     "choix": [
+      "Vous la prescrivez pour un essai de trois mois",
+      "Vous lui dites que sa douleur ne justifie pas un médicament",
+      "Vous expliquez ses limites et proposez un autre plan",
+      "Vous prescrivez plutôt une benzodiazépine pour la nuit"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "On reconnaît sa douleur, on explique le peu de bienfait et les risques des opioïdes pour une douleur rachidienne chronique, et on convient d'objectifs fonctionnels et d'un suivi.",
+     "pourquoi_pas": {
+      "0": "Le bienfait durable n'est pas démontré.",
+      "1": "Cette réponse nie sa douleur et rompt le lien.",
+      "3": "Elle ajoute un risque de dépendance sans traiter la douleur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWS-opioides",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCE-traitement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-027-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-027-03",
+      "KE-027-02"
+     ],
+     "enonce": "Quel changement devrait la faire consulter plus tôt que prévu ? Choisissez-en UNE.",
+     "choix": [
+      "Une douleur après une longue journée",
+      "Une nouvelle faiblesse dans une main",
+      "Une raideur le lundi matin",
+      "Une douleur au début des exercices"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un nouveau déficit moteur ou sensitif peut révéler une compression d'une racine ou de la moelle et demande une réévaluation rapide.",
+     "pourquoi_pas": {
+      "0": "Elle est attendue avec une douleur mécanique.",
+      "2": "Elle est fréquente et sans gravité.",
+      "3": "Un inconfort léger au début est normal."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCE-neuro",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCE-examen",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

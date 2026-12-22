@@ -78,7 +78,7 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 61 sujets sur 105, 291 cas et 1120 questions, plus 1443 questions éclair, aucune relue ; 247 sources, 1536 extraits vérifiés.
+État au 2026-12-22 : 67 sujets sur 105, 318 cas et 1224 questions, plus 1586 questions éclair, aucune relue ; 302 sources, 1730 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|
@@ -87,6 +87,7 @@ node outils/cmfc/verifier-banque.mjs
 | Anémie | 6 | 22 | 25 |
 | Antibiotiques | 4 | 15 | 23 |
 | Anxiété | 4 | 14 | 28 |
+| Arthropathie | 5 | 19 | 24 |
 | Asthme | 7 | 26 | 24 |
 | Cardiopathie ischémique | 6 | 25 | 24 |
 | Céphalée | 4 | 15 | 28 |
@@ -100,6 +101,7 @@ node outils/cmfc/verifier-banque.mjs
 | Diabète | 7 | 28 | 21 |
 | Diarrhée | 4 | 16 | 24 |
 | Douleur abdominale | 4 | 15 | 22 |
+| Douleur au cou | 4 | 15 | 21 |
 | Douleur chronique | 3 | 11 | 19 |
 | Douleur thoracique | 4 | 11 | 15 |
 | Dyspepsie | 4 | 16 | 20 |
@@ -111,6 +113,7 @@ node outils/cmfc/verifier-banque.mjs
 | Faux croup | 4 | 15 | 19 |
 | Fibrillation auriculaire | 6 | 24 | 24 |
 | Fièvre | 4 | 16 | 28 |
+| Fractures | 4 | 16 | 24 |
 | Grossesse | 12 | 37 | 20 |
 | Hépatite | 6 | 22 | 26 |
 | Hyperlipidémie | 4 | 15 | 25 |
@@ -123,6 +126,8 @@ node outils/cmfc/verifier-banque.mjs
 | Insomnie | 3 | 13 | 26 |
 | Insuffisance cardiaque | 6 | 25 | 22 |
 | Insuffisance rénale | 5 | 18 | 26 |
+| Lacérations | 5 | 20 | 25 |
+| Lombalgie | 4 | 15 | 22 |
 | Maladie pulmonaire obstructive chronique (MPOC) | 5 | 20 | 22 |
 | Masse au sein | 6 | 27 | 33 |
 | Méningite | 7 | 23 | 15 |
@@ -141,10 +146,11 @@ node outils/cmfc/verifier-banque.mjs
 | Soins palliatifs | 6 | 22 | 15 |
 | Suicide | 4 | 13 | 15 |
 | Thyroïde | 4 | 14 | 26 |
+| Traumatisme | 5 | 19 | 27 |
 | Usage de substances et addiction | 4 | 14 | 27 |
 | Vaginite | 5 | 16 | 25 |
 
-Répartition par rapport au plan directeur : milieux bureau 56 %, hôpital 11 %, urgence 18 %, domicile 15 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 34 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 34 %, prévention 14 %.
+Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 11 %, urgence 21 %, domicile 14 % (plan 55, 15, 15, 15) ; phases anamnèse 16 %, diagnostic 34 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 34 %, prévention 14 %.
 
 Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
@@ -299,6 +305,13 @@ JAMC (épistaxis antérieure 2022, otite externe 2026), Le Médecin de famille c
 répercussions psychosociales : résumés seulement), Société canadienne de pédiatrie, Agence de la santé publique du Canada,
 Choisir avec soin (dermatologie), INESSS (cellulite). Sources provinciales signalées dans la page : HealthLink BC
 (cancer de la peau, urgences cutanées, œil rouge), faute de ligne directrice nationale lisible sur ces points.
+
+Lot 13 (arthropathie, douleur au cou, fractures, lacérations, lombalgie, traumatisme ; choisi selon la recommandation,
+publication sans consultation). Sources nationales ou canadiennes : Choisir avec soin (rhumatologie, orthopédie, médecine
+d'urgence, rachis), JAMC (goutte, polymyalgie rhumatismale, règle canadienne du rachis cervical, myélopathie), TREKK
+(fractures et polytraumatisme de l'enfant), CORE Back Tool, Société canadienne de pédiatrie. Sources provinciales signalées dans la page :
+Protocole d'immunisation du Québec (tétanos), SAAQ, BC Emergency Health Services (traumatisme de l'adulte, choc, hypothermie)
+et HealthLink BC. Sans source canadienne lisible : KE-027-05 (toutes les vertèbres visibles à la radiographie), laissé de côté.
 
 ## Relecture des distracteurs (22 décembre 2026)
 

@@ -1,0 +1,686 @@
+{
+  "sujet": {
+    "rang": 27,
+    "titre": "Douleur au cou"
+  },
+  "note": "Lot 13, questions éclair.",
+  "questions": [
+    {
+      "id": "E-027-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-02"
+      ],
+      "enonce": "Quelle est la cause la plus fréquente de dysfonction de la moelle chez l'adulte ?",
+      "choix": [
+        "La myélopathie cervicale dégénérative",
+        "La sclérose latérale amyotrophique",
+        "La carence en vitamine B12",
+        "La tumeur de la moelle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Son diagnostic est souvent manqué ou tardif.",
+      "sources": [
+        {
+          "extrait": "SRC-MYE-frequente",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-MYE-evolution",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-027-02"
+      ],
+      "enonce": "Quel changement de la marche fait craindre une atteinte de la moelle cervicale ?",
+      "choix": [
+        "Des trébuchements fréquents",
+        "Une douleur au talon",
+        "Une boiterie après l'effort",
+        "Un pied qui enfle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Raideur du cou, maladresse des mains et trouble de l'équilibre évoquent une myélopathie.",
+      "sources": [
+        {
+          "extrait": "SRC-HST-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-027-02"
+      ],
+      "enonce": "À qui adresser une personne avec des signes de myélopathie cervicale ?",
+      "choix": [
+        "À un chirurgien du rachis",
+        "À un chiropraticien",
+        "À une clinique du sommeil",
+        "À un rhumatologue"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Toute personne symptomatique doit être évaluée pour une chirurgie.",
+      "sources": [
+        {
+          "extrait": "SRC-MYE-chirurgie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-02"
+      ],
+      "enonce": "Comment évolue le plus souvent une myélopathie cervicale dégénérative ?",
+      "choix": [
+        "Par paliers, avec aggravation",
+        "Vers une guérison spontanée",
+        "De façon stable toute la vie",
+        "Par poussées de fièvre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le déclin par paliers va de la faiblesse à la paralysie.",
+      "sources": [
+        {
+          "extrait": "SRC-MYE-evolution",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-027-02"
+      ],
+      "enonce": "Quel symptôme urinaire demande une évaluation urgente avec une cervicalgie ?",
+      "choix": [
+        "Une perte de contrôle",
+        "Une urine foncée au réveil",
+        "Une urine mousseuse",
+        "Une odeur forte des urines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Perdre le contrôle de la vessie ou de l'intestin évoque une compression de la moelle.",
+      "sources": [
+        {
+          "extrait": "SRC-HCE-neuro",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-027-01"
+      ],
+      "enonce": "Quel antécédent rend suspecte une nouvelle douleur au cou qui réveille la nuit ?",
+      "choix": [
+        "Un cancer",
+        "Une migraine",
+        "Un reflux gastrique",
+        "Une rhinite allergique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un cancer ou une infection par le VIH avec une douleur nouvelle ou nocturne demande une évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-HCE-urgence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-01"
+      ],
+      "enonce": "Quelle urgence peut se présenter par une douleur au cou avec sueurs et oppression ?",
+      "choix": [
+        "Un infarctus du myocarde",
+        "Une thyroïdite subaiguë",
+        "Un torticolis congénital",
+        "Une sinusite aiguë"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une douleur au cou avec des symptômes thoraciques est traitée comme une urgence cardiaque.",
+      "sources": [
+        {
+          "extrait": "SRC-HCE-urgence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-01"
+      ],
+      "enonce": "Quelle maladie évoque une raideur douloureuse des deux épaules et du cou au réveil à 70 ans ?",
+      "choix": [
+        "La polymyalgie rhumatismale",
+        "La capsulite rétractile",
+        "La spondylite ankylosante",
+        "La hernie discale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle débute de façon aiguë, avec une raideur matinale et sans gonflement articulaire.",
+      "sources": [
+        {
+          "extrait": "SRC-PMR-tableau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "À partir de quel âge la règle canadienne impose-t-elle une radiographie du cou après un traumatisme ?",
+      "choix": [
+        "65 ans",
+        "45 ans",
+        "55 ans",
+        "75 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un âge de 65 ans ou plus est un critère de risque élevé.",
+      "sources": [
+        {
+          "extrait": "SRC-CCI-risque-eleve",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "Quel symptôme impose une radiographie du cou selon la règle canadienne ?",
+      "choix": [
+        "Des paresthésies aux extrémités",
+        "Une douleur apparue plus tard",
+        "Un mal de tête léger",
+        "Une fatigue inhabituelle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les paresthésies aux extrémités sont un critère de risque élevé.",
+      "sources": [
+        {
+          "extrait": "SRC-CCI-risque-eleve",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "Quel élément est un critère de faible risque selon la règle canadienne du rachis cervical ?",
+      "choix": [
+        "Une douleur d'apparition tardive",
+        "Une chute dans l'escalier",
+        "Un accident à haute vitesse",
+        "Un âge de 70 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Collision arrière simple, position assise, marche, douleur tardive et absence de douleur médiane sont rassurantes.",
+      "sources": [
+        {
+          "extrait": "SRC-CCI-risque-faible",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "À quels patients s'applique la règle canadienne du rachis cervical ?",
+      "choix": [
+        "Ceux éveillés et stables",
+        "Ceux en état de choc",
+        "Ceux sous sédation",
+        "Ceux qui sont intubés"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle repère, chez les blessés éveillés et stables, ceux qui n'ont pas besoin de radiographie.",
+      "sources": [
+        {
+          "extrait": "SRC-CWU-cervical",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "Quelle règle a la meilleure exactitude pour écarter une lésion du rachis cervical ?",
+      "choix": [
+        "La règle canadienne",
+        "La règle NEXUS",
+        "L'échelle de Glasgow",
+        "Le score de Wells"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une règle canadienne négative réduit davantage la probabilité d'une lésion importante.",
+      "sources": [
+        {
+          "extrait": "SRC-CCR-comparaison",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "Qu'est-ce qui rend peu fiable l'examen du cou après un accident ?",
+      "choix": [
+        "Une intoxication",
+        "Une tension élevée",
+        "Un âge de 30 ans",
+        "Une douleur légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'intoxication, l'altération de la conscience, la barrière de langue et une blessure qui distrait faussent l'évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-BRA-confusion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "Quel risque entraîne une immobilisation spinale prolongée ?",
+      "choix": [
+        "Des plaies de pression",
+        "Une perte osseuse",
+        "Une baisse de l'audition",
+        "Une rétention urinaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle peut aussi nuire à la respiration, favoriser l'aspiration et augmenter la pression intracrânienne.",
+      "sources": [
+        {
+          "extrait": "SRC-BRA-risques",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "Quand la douleur d'une entorse cervicale peut-elle apparaître après un accident ?",
+      "choix": [
+        "Le lendemain",
+        "Six mois plus tard",
+        "Un an plus tard",
+        "À la guérison des plaies"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il est fréquent de ne rien ressentir avant le lendemain de la blessure.",
+      "sources": [
+        {
+          "extrait": "SRC-HWH-delai",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-027-04",
+        "KE-027-02"
+      ],
+      "enonce": "Quel symptôme demande une évaluation rapide après une entorse cervicale ?",
+      "choix": [
+        "Une faiblesse des mains",
+        "Une raideur au réveil",
+        "Une sensibilité du trapèze",
+        "Une fatigue en soirée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un engourdissement ou une faiblesse des membres peut révéler une atteinte neurologique.",
+      "sources": [
+        {
+          "extrait": "SRC-HWH-grave",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-027-03"
+      ],
+      "enonce": "Quelle approche convient à une cervicalgie mécanique chronique ?",
+      "choix": [
+        "Exercices et thérapie manuelle",
+        "Repos et collet rigide",
+        "Opioïde à longue action",
+        "Infiltrations chaque mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On combine exercices, thérapie manuelle et correction des habitudes.",
+      "sources": [
+        {
+          "extrait": "SRC-HCE-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-027-03"
+      ],
+      "enonce": "Que montrent les données sur les opioïdes à long terme pour une douleur rachidienne chronique ?",
+      "choix": [
+        "Pas de bienfait clair",
+        "Un gain fonctionnel net",
+        "Une meilleure qualité de vie",
+        "Une guérison plus rapide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il n'y a pas de preuve claire d'un bienfait sur la douleur, la fonction ou la qualité de vie.",
+      "sources": [
+        {
+          "extrait": "SRC-CWS-opioides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-027-03"
+      ],
+      "enonce": "Quelle habitude modifier d'abord chez une personne avec une cervicalgie au bureau ?",
+      "choix": [
+        "Sa posture assise",
+        "Son horaire de pauses",
+        "Son sac à main",
+        "Sa vitesse de frappe"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Changer sa façon de s'asseoir ou de dormir évite d'aggraver la blessure.",
+      "sources": [
+        {
+          "extrait": "SRC-HCE-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-027-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-027-04"
+      ],
+      "enonce": "Quel accident banal peut causer une fracture du rachis chez une personne de 80 ans ?",
+      "choix": [
+        "Une chute de sa hauteur",
+        "Un éternuement léger",
+        "Une marche rapide",
+        "Un étirement du matin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dès 65 ans, une force faible suffit parfois à causer une fracture.",
+      "sources": [
+        {
+          "extrait": "SRC-BRA-age",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

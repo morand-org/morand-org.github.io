@@ -4303,6 +4303,317 @@ SOURCES += [
      ]),
 ]
 
+# --- Lot 13 : appareil locomoteur et traumatismes ---
+L13 = "lot13/"; BC13 = "https://handbook.bcehs.ca/clinical-practice-guidelines/"
+BCO = "BC Emergency Health Services, Provincial Health Services Authority (Colombie-Britannique)"
+BCR = "BCEHS Handbook, consulté le 22 décembre 2026"
+SOURCES += [
+  CW7("SRC-CWC-RHUMATO", "Rheumatology: tests and treatments to question", "Canadian Rheumatology Association", "May 2024", 2024, "rheumatology", "Adultes.", [
+     E("SRC-CWR-ana", "Recommandation 1", ["ANA testing should not be used to screen people without specific symptoms", "ANA reactivity is present in many non-rheumatic conditions and even in “healthy” individuals (up to 20%)"], ["KE-008-02", "KE-008-06"], L13+"cw-rhum.txt"),
+     E("SRC-CWR-b27", "Recommandation 2", ["HLA-B27 testing is not useful as a single diagnostic test in a patient with low back pain without further spondyloarthritis (SpA) signs or symptoms (e.g., inflammatory back pain ≥3 months duration with age of onset <45 years, peripheral synovitis, enthesitis, dactylitis, psoriasis or uveitis)"], ["KE-062-02a", "KE-062-01a", "KE-008-02"], L13+"cw-rhum.txt"),
+     E("SRC-CWR-opioides", "Recommandation 6", ["Optimize non-opioid pharmacotherapy and non-pharmacologic therapy. Opioids are not superior to non-opioid medications for pain-related function over 12 months in moderate to severe hip or knee osteoarthritis, or mechanical back pain."], ["KE-008-09b", "KE-062-03", "KE-008-07b"], L13+"cw-rhum.txt"),
+     E("SRC-CWR-suspecte", "Recommandation 9", ["Avoid ordering these autoantibodies in patients with arthralgia (joint pain) but who do not meet the CSA criteria or have arthritis (>one swollen joint) on physical exam.", "symptoms located in metacarpophalangeal (MCP) joints, morning stiffness >60 min", "difficulty making a fist and positive MCP squeeze test on physical exam"], ["KE-008-02", "KE-008-10"], L13+"cw-rhum.txt"),
+     ]),
+  CW7("SRC-CWC-RACHIS", "Spine: tests and treatments to question", "Canadian Spine Society", "September 2021", 2021, "spine", "Adultes.", [
+     E("SRC-CWS-opioides", "Recommandation 8", ["Don’t use opioid analgesic medication in the ongoing treatment of chronic, non-malignant back pain.", "There is no clear evidence for the benefits of long-term opioid medication on pain, function or quality of life."], ["KE-062-03", "KE-027-03"], L13+"cw-spine.txt"),
+     ]),
+  CW7("SRC-CWC-ORTHO", "Orthopaedics: tests and treatments to question", "Canadian Orthopaedic Association", "August 2026", 2026, "orthopaedics", "Adultes.", [
+     E("SRC-CWO-irm", "Recommandation 2", ["Don’t order a knee MRI when weight-bearing x-rays demonstrate osteoarthritis and symptoms are suggestive of osteoarthritis as the MRI rarely adds useful information to guide diagnosis or treatment."], ["KE-008-02"], L13+"cw-ortho.txt"),
+     E("SRC-CWO-opioides", "Recommandation 4", ["Don’t prescribe opioids for management of osteoarthritis before optimizing the use of non-opioid approaches to pain management."], ["KE-008-09b"], L13+"cw-ortho.txt"),
+     ]),
+  CW7("SRC-CWC-URGENCE-LOCO", "Emergency medicine: tests and treatments to question", "Canadian Association of Emergency Physicians", "September 2024", 2024, "emergency-medicine", "Patients vus à l'urgence.", [
+     E("SRC-CWU-lombaire", "Recommandation 3", ["Don’t order lumbosacral (low back) spinal imaging in patients with non-traumatic low back pain who have no red flags/pathologic indicators.", "features of cauda equina syndrome, weight loss, history of cancer, fever, night sweats, chronic use of systemic corticosteroids, chronic use of illicit intravenous drugs, patients with first episode of low back pain over 50 years of age and especially if over 65"], ["KE-062-02a", "KE-062-01a"], L13+"cw-em.txt"),
+     E("SRC-CWU-cervical", "Recommandation 4", ["Don’t order neck radiographs in patients who have a negative examination using the Canadian C-spine rules.", "can identify alert and stable trauma patients who do not have cervical spinal injuries and therefore do not need radiography", "may cause increased pain and adverse outcomes (from prolonged spinal board immobilization)"], ["KE-027-04", "KE-044-08"], L13+"cw-em.txt"),
+     E("SRC-CWU-cheville", "Recommandation 9", ["Don’t order ankle and/or foot X-rays in patients who have a negative examination using the Ottawa ankle rules.", "In alert, cooperative and sensate patients with blunt ankle and/or foot trauma within the previous ten days and who are not distracted by other injuries"], ["KE-044-08", "KE-008-05"], L13+"cw-em.txt"),
+     ]),
+  SX("SRC-JAMC-GOUTTE-2021", "Gout", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2021;193:E171", 2021, 5, "Synthèse clinique canadienne", "https://doi.org/10.1503/cmaj.201392", "Adultes.", [
+     E("SRC-GOU-crise", "Présentation", ["Gout flares are typically monoarticular, reaching maximal intensity within hours", "usually target distal joints (e.g., first metatarsophalangeal joint)", "Periarticular erythema, warmth and overlying desquamation may mimic infection."], ["KE-008-02", "KE-008-01"], L13+"gout.txt"),
+     E("SRC-GOU-facteurs", "Facteurs de risque", ["Risk factors for gout include male sex, increasing age, chronic kidney disease, dehydration (including diuretic use)"], ["KE-008-02", "KE-008-07a"], L13+"gout.txt"),
+     E("SRC-GOU-ponction", "Diagnostic", ["Synovial fluid crystal analysis is the diagnostic gold standard", "needle-shaped monosodium urate crystals with negative birefringence", "Gout and septic arthritis can co-occur; therefore, it is important to rule out infection with Gram staining and cultures."], ["KE-008-01", "KE-008-02"], L13+"gout.txt"),
+     E("SRC-GOU-urate", "Diagnostic", ["Although serum uric acid can be elevated, normal levels do not preclude gout."], ["KE-008-02"], L13+"gout.txt"),
+     E("SRC-GOU-differentiel", "Diagnostic différentiel", ["septic arthritis, traumatic arthritis and hemarthrosis, especially among patients on anticoagulants"], ["KE-008-01", "KE-008-07a"], L13+"gout.txt"),
+     E("SRC-GOU-traitement", "Traitement de la crise", ["Acute pharmacotherapy depends on patient comorbidities. Nonsteroidal anti-inflammatory drugs, colchicine and corticosteroids are first-line therapies", "Gout treatment within 24 hours of symptom onset reduces flare intensity and duration"], ["KE-008-07b", "KE-008-07a", "KE-008-09b"], L13+"gout.txt"),
+     E("SRC-GOU-hypouricemiant", "Traitement hypouricémiant", ["Pre-existing urate-lowering therapy (ULTs) should be continued during flares.", "ULTs should be started in patients with tophaceous disease, radiographic damage from gout or ≥ 2 gout attacks/year", "should be titrated to serum urate < 360 μmol/L"], ["KE-008-07b", "KE-008-02"], L13+"gout.txt"),
+     E("SRC-GOU-prophylaxie", "Traitement hypouricémiant", ["Acute gout prophylaxis with colchicine, naproxen or prednisone should be prescribed during the initial 3–6 months of ULT"], ["KE-008-07b"], L13+"gout.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-JAMC-POLYMYALGIE-2021", "Polymyalgia rheumatica", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2021;193:E1770", 2021, 5, "Synthèse clinique canadienne", "https://doi.org/10.1503/cmaj.210541", "Adultes de 50 ans et plus.", [
+     E("SRC-PMR-tableau", "Présentation", ["Polymyalgia rheumatica is characterized by acute-onset bilateral shoulder pain with morning stiffness.", "Active joint range of motion may be restricted, without observable joint inflammation or weakness."], ["KE-008-02", "KE-027-01"], L13+"pmr.txt"),
+     E("SRC-PMR-marqueurs", "Diagnostic", ["elevated erythrocyte sedimentation rate (ESR) or C-reactive protein (CRP) or both, and response to glucocorticoids"], ["KE-008-02"], L13+"pmr.txt"),
+     E("SRC-PMR-prednisone", "Traitement", ["The treatment is long-term prednisone started at 12.5–25 mg orally daily"], ["KE-008-07b"], L13+"pmr.txt"),
+     E("SRC-PMR-arterite", "Complication", ["All patients with polymyalgia rheumatica should be checked for symptoms and signs of giant cell arteritis", "Its features include headache, vision changes, jaw claudication and temporal artery tenderness.", "Patients with these symptoms should start prednisone at the higher dose of 40–60 mg/d and be referred urgently for temporal artery biopsy."], ["KE-008-08", "KE-008-06", "KE-027-01"], L13+"pmr.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-BC-POLYARTHRITE", "Rheumatoid Arthritis: Diagnosis, Management and Monitoring", "BC Guidelines (Colombie-Britannique)", "BC Guidelines, page consultée le 22 décembre 2026", 2012, 4, "Ligne directrice provinciale", "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/rheumatoid-arthritis", "Personnes de 16 ans et plus.", [
+     E("SRC-PRB-inflammatoire", "Diagnostic", ["Joint pain With activity and at rest With activity Joint swelling Soft tissue Bony", "Morning stiffness >30 minutes <30 minutes"], ["KE-008-02"], L13+"bc-ra.txt"),
+     E("SRC-PRB-criteres", "Polyarthrite probable", ["Painful swelling of 3 or more joints", "Symmetric involvement of hands and feet (especially metacarpophalangeal and metatarsophalangeal joints)"], ["KE-008-02", "KE-008-10"], L13+"bc-ra.txt"),
+     E("SRC-PRB-autres", "Diagnostic différentiel", ["Mucosal ulcers, photosensitivity, psoriasis, skin rashes • Raynaud’s • Ocular inflammation – iritis/uveitis • Urethritis • Inflammatory bowel disease • Infectious diarrhea • Nephritis"], ["KE-008-06", "KE-008-02", "KE-008-08", "KE-008-03"], L13+"bc-ra.txt"),
+     E("SRC-PRB-clinique", "Investigations", ["RA is a clinical diagnosis.", "There are no tests that can reliably make the diagnosis of RA."], ["KE-008-02"], L13+"bc-ra.txt"),
+     E("SRC-PRB-ponction", "Investigations", ["Joint aspiration indicated if infection or crystal arthropathy is suspected. Antibiotics may be started only after aspiration."], ["KE-008-01", "KE-008-03"], L13+"bc-ra.txt"),
+     E("SRC-PRB-precoce", "Introduction", ["Disease modifying anti-rheumatic drugs (DMARDs), particularly when used early, change the course of the disease and are proven to reduce damage and associated disability."], ["KE-008-10"], L13+"bc-ra.txt"),
+     E("SRC-PRB-demarrage", "Prise en charge précoce", ["Referrals to specialists should indicate “ Urgent: new-onset RA ”.", "Before patient’s specialist appointment initiate treatment as follows", "Hydroxychloroquine 5-7 until diagnosis of RA is confirmed"], ["KE-008-10"], L13+"bc-ra.txt"),
+     E("SRC-PRB-reeducation", "Prise en charge précoce", ["Referral to Physiotherapist (PT) and/or Occupational Therapist (OT) with expertise in RA"], ["KE-008-09c", "KE-008-09a"], L13+"bc-ra.txt"),
+     E("SRC-PRB-cardio", "Introduction", ["The risk of cardiovascular mortality is twice that of the general population."], ["KE-008-08", "KE-008-06"], L13+"bc-ra.txt"),
+     E("SRC-PRB-chronique", "Maladie chronique", ["Immunizations (flu vaccine, pneumococcal polysaccharide vaccine (PPSV) ), Osteoporosis assessment and preventive measures."], ["KE-008-08"], L13+"bc-ra.txt"),
+     ]),
+  SX("SRC-FIBROMYALGIE-2012", "2012 Canadian Guidelines for the diagnosis and management of fibromyalgia syndrome: executive summary", "Comité canadien des lignes directrices sur la fibromyalgie", "Pain Res Manag 2013;18:119-126", 2013, 3, "Ligne directrice canadienne (résumé seulement)", "https://doi.org/10.1155/2013/918216", "Adultes.", [
+     E("SRC-FIB-definition", "Résumé", ["fluctuating, diffuse body pain and the frequent symptoms of sleep disturbance, fatigue, mood and cognitive changes", "without any defining physical abnormality or biological marker"], ["KE-008-02"], L13+"fibro.txt"),
+     E("SRC-FIB-traitement", "Résumé", ["aimed at reducing global complaints and enhancing function", "Healthy lifestyle practices with active patient participation in health care forms the cornerstone of care.", "pharmacological treatments provide only modest benefit"], ["KE-008-09a", "KE-008-02"], L13+"fibro.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-CEP-LOMBALGIE", "Clinically Organized Relevant Exam (CORE) Back Tool", "Centre for Effective Practice (Ontario)", "Outil CORE, mars 2016", 2016, 4, "Outil clinique provincial", "https://cep.health/media/uploaded/CEP_CORE_Back_Tool_2016.pdf", "Adultes avec une lombalgie, en première ligne.", [
+     E("SRC-COR-queue", "Drapeaux rouges", ["Acute Cauda Equina syndrome is a surgical emergency.", "Urinary retention followed by insensible urinary overflow", "Unrecognized fecal incontinence", "Distinct loss of saddle/perineal sensation"], ["KE-062-01a", "KE-062-04"], L13+"cep-core2.txt"),
+     E("SRC-COR-irm", "Drapeaux rouges", ["diffuse motor/sensory loss, progressive neurological deficits, cauda equina syndrome Urgent MRI indicated"], ["KE-062-01a", "KE-062-04"], L13+"cep-core2.txt"),
+     E("SRC-COR-nifti", "Drapeaux rouges", ["Infection: fever, IV drug use, immune suppressed X-ray and MRI", "Fracture: trauma, osteoporosis risk/ fragility fracture X-ray and may require CT scan", "Tumour: hx of cancer, unexplained weight loss, significant unexpected night pain, severe fatigue X-ray and MRI"], ["KE-062-01a"], L13+"cep-core2.txt"),
+     E("SRC-COR-inflammation", "Drapeaux rouges", ["age of onset < 45, morning Consultation and Guidelines stiffness > 30 minutes, improves with exercise, disproportionate night pain"], ["KE-062-01a", "KE-008-02"], L13+"cep-core2.txt"),
+     E("SRC-COR-radiculaire", "Examen physique", ["Referred leg pain will have a normal neurological exam", "Radicular (nerve) pain will have a positive straight leg raise (SLR) with reproduction of leg pain and possible abnormal neurological signs"], ["KE-062-01b"], L13+"cep-core2.txt"),
+     E("SRC-COR-niveaux", "Examen physique", ["Heel Walking (L4-5) Toe Walking (S1)", "Great toe extension power (L5)", "Ankle reflex (S1)"], ["KE-062-01b", "KE-062-04"], L13+"cep-core2.txt"),
+     E("SRC-COR-jaunes", "Drapeaux jaunes", ["Belief that back pain is harmful or potentially severely disabling.", "Fear and avoidance of activity or movement.", "Tendency to low mood and withdrawal from social interaction.", "Expectation of passive treatment(s) rather than a belief that active participation will help."], ["KE-062-02b", "KE-062-05"], L13+"cep-core2.txt"),
+     E("SRC-COR-jaunes-plan", "Drapeaux jaunes", ["A patient with a positive yellow flag will benefit from education and reassurance to reduce risk of chronicity."], ["KE-062-02b", "KE-062-05"], L13+"cep-core2.txt"),
+     E("SRC-COR-imagerie", "Message pour le patient", ["are not helpful for recovery or management of acute or recurring low back pain unless there are signs of serious pathology", "if your symptoms persist for > 6 weeks, schedule a follow-up appointment"], ["KE-062-02a", "KE-062-02b"], L13+"cep-core2.txt"),
+     E("SRC-COR-mouvement", "Prise en charge initiale", ["Frequent movement in small doses recommended", "Goals may include “to reduce pain” and “to increase activity”"], ["KE-062-02b", "KE-062-05", "KE-062-03"], L13+"cep-core2.txt"),
+     E("SRC-COR-stenose", "Profils mécaniques", ["Symptomatic Spinal Stenosis (Neurogenic Claudication)", "Rest in a seated or other flexed position to relieve the leg pain"], ["KE-062-01b"], L13+"cep-core2.txt"),
+     E("SRC-COR-vessie", "Question 5", ["Have you had any unexpected accidents with your bowel or bladder function since this episode of your low back pain started?"], ["KE-062-01a", "KE-062-04"], L13+"cep-core2.txt"),
+     ], verif=VERIF_PDF11),
+  SX("SRC-MFC-MYELOPATHIE-2019", "Degenerative cervical myelopathy: Diagnosis and management in primary care", "Le Médecin de famille canadien", "Can Fam Physician 2019;65:619-624", 2019, 5, "Synthèse clinique canadienne (résumé seulement)", "https://pubmed.ncbi.nlm.nih.gov/31515310/", "Adultes.", [
+     E("SRC-MYE-evolution", "Résumé", ["the diagnosis of DCM is often missed or delayed", "stepwise decline, with symptoms ranging from muscle weakness to complete paralysis"], ["KE-027-02"], L13+"dcmcfp.txt"),
+     E("SRC-MYE-chirurgie", "Résumé", ["All individuals with signs and symptoms should be referred to a spine surgeon for consideration of surgery"], ["KE-027-02"], L13+"dcmcfp.txt"),
+     E("SRC-MYE-frequente", "Résumé", ["Degenerative cervical myelopathy is the most common cause of spinal cord dysfunction in adults."], ["KE-027-02"], L13+"dcmcfp.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-JAMC-CERVICAL-2012", "Accuracy of the Canadian C-spine rule and NEXUS to screen for clinically important cervical spine injury in patients following blunt trauma: a systematic review", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2012;184:E867-E876", 2012, 5, "Revue systématique (résumé seulement)", "https://doi.org/10.1503/cmaj.120675", "Traumatisme contondant.", [
+     E("SRC-CCR-comparaison", "Résultats", ["the Canadian C-spine rule had better accuracy", "For the Canadian C-spine rule, sensitivity ranged from 0.90 to 1.00", "a negative test was more informative for reducing the probability of a clinically important cervical spine injury"], ["KE-027-04", "KE-044-08"], L13+"ccr.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-BMJ-CERVICAL-2009", "Implementation of the Canadian C-Spine Rule: prospective 12 centre cluster randomised trial", "Équipe canadienne de l'Institut de recherche de l'Hôpital d'Ottawa", "BMJ 2009;339:b4146", 2009, 5, "Essai canadien", "https://doi.org/10.1136/bmj.b4146", "Adultes éveillés et stables, dans 12 urgences canadiennes.", [
+     E("SRC-CCI-risque-eleve", "Tableau 4", ["High risk", "Age ≥65 years", "Dangerous mechanism of injury", "Paraesthesias in extremities"], ["KE-027-04", "KE-044-08"], L13+"bmjccr.txt"),
+     E("SRC-CCI-risque-faible", "Tableau 4", ["Simple rear end motor vehicle collision", "Sitting position in emergency department", "Walking at any time", "Delayed onset neck pain", "Absence of midline tenderness"], ["KE-027-04", "KE-044-08"], L13+"bmjccr.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-TREKK-FRACTURES", "Bottom Line Recommendations: Fractures", "TREKK (Translating Emergency Knowledge for Kids)", "TREKK, avril 2025", 2025, 3, "Recommandations pédiatriques canadiennes", "https://trekk.ca/resources/bottom-line-recommendations-fractures/", "Enfants vus à l'urgence.", [
+     E("SRC-TKF-douleur", "Prise en charge initiale", ["Provide analgesia early and allow adequate time to take effect (depending on route of administration) before imaging or examination.", "Intranasal fentanyl is commonly used for pediatric patients with moderate/severe pain."], ["KE-044-06"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-examen", "Évaluer la blessure", ["For extremity injuries, examine above and below the injury on the same limb, compare with uninjured opposite limb, examine neurovascular status and assess for an open fracture.", "Use a splint to immobilize joints above and below the injury."], ["KE-044-02", "KE-044-07", "KE-044-05"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-maltraitance", "Maltraitance", ["Ensure that the developmental abilities of the child and the reported mechanism align with the fracture location and morphology."], ["KE-097-12", "KE-044-02"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-manquees", "Imagerie", ["Approximately 10% of pediatric fractures are not identified on the initial ED visit.", "Growth plate fractures, Tillaux fractures, bowing forearm fractures, slipped capital femoral epiphysis and Monteggia fractures"], ["KE-044-03"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-radio-normale", "Imagerie", ["If the physical exam findings do not align with a negative radiograph", "immobilize the injury and refer to Orthopedic Surgery for prompt reassessment of a possible occult fracture"], ["KE-044-03"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-loges", "Orthopédie, délais", ["Emergent Orthopedic Consultation** (within 1 hour) Significant vascular compromise (pulselessness) Signs/symptoms of compartment syndrome"], ["KE-044-07", "KE-044-05"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-ouverte", "Orthopédie, délais", ["Open fracture or impending open fracture (skin tenting) Nerve injury"], ["KE-044-07"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-boucle", "Suivi en première ligne", ["Manage these injuries with a removable supportive device and return to activity as tolerated.", "Distal radius buckle fracture"], ["KE-044-05"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-ibuprofene", "Congé", ["Ibuprofen PO every 6-8 hours as needed is as effective as morphine in children."], ["KE-044-06"], L13+"trekk-fx.txt"),
+     E("SRC-TKF-retour", "Congé", ["Return to the ED if increased pain, swelling, fever, cold fingers/toes, cast too tight or other concerns."], ["KE-044-07"], L13+"trekk-fx.txt"),
+     ]),
+  SX("SRC-TREKK-POLYTRAUMA", "Bottom Line Recommendations: Pediatric Multisystem Trauma", "TREKK (Translating Emergency Knowledge for Kids)", "TREKK, octobre 2024", 2024, 3, "Recommandations pédiatriques canadiennes", "https://trekk.ca/resources/bottom-line-recommendations-multisystem-trauma/", "Enfants polytraumatisés.", [
+     E("SRC-TKP-choc", "Circulation", ["Beware of tachycardia and signs of peripheral vasoconstriction (delayed capillary refill, cool extremities, thready peripheral pulses) as early signs of shock. DO NOT wait for hypotension"], ["KE-097-05a"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-compense", "Physiologie", ["blood pressure remains normal until rapid decompensation and cardiac arrest"], ["KE-097-05a", "KE-097-05b"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-osseuse", "Circulation", ["Place intraosseous (IO) lines early if no IV access after 2 attempts"], ["KE-097-05c"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-sang", "Circulation", ["If active bleeding/hypotension , transfuse uncrossmatched PRBCs 10-20 mL/kg STAT.", "minimize crystalloid", "within 3 hours of injury, consider administering tranexamic acid"], ["KE-097-05c"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-axe", "Voies respiratoires", ["Manual in-line stabilization or blocks/sandbags with tape across forehead are better than an ill-fitting cervical collar."], ["KE-097-04"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-masque", "Respiration", ["is a key skill for managing pediatric trauma, and often more valuable than tracheal intubation"], ["KE-097-04"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-sonde", "Respiration", ["Avoid NG tube in patients with facial injuries or significant head trauma."], ["KE-097-04", "KE-097-01"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-echo", "Circulation", ["If hemodynamically unstable, use eFAST to identify potentially reversible causes (e.g., pericardial effusion, pneumo/ hemothorax, abdominal free fluid)."], ["KE-097-02", "KE-097-08", "KE-097-05b"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-tdm", "Imagerie", ["CT Imaging : Should not delay transport; usually best to allow Pediatric Trauma Center to perform CT imaging."], ["KE-097-08", "KE-097-09"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-glycemie", "Neurologique", ["Check blood glucose if decreased LOC and in infants/young children to rule out hypoglycemia."], ["KE-097-07", "KE-097-01"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-exposition", "Exposition", ["Document temperature and keep warm using warm blankets, overhead heaters, forced air warmers", "Ensure full exposure and careful examination including anogenital region."], ["KE-097-06", "KE-097-01"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-transfert", "Transport", ["Early communication with receiving Pediatric Trauma Center. Airway controlled & equipment well-secured. IV or IO access in place and secured. Ongoing analgesia", "Life-threatening injuries identified and addressed."], ["KE-097-10", "KE-097-09"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-ouverte", "Transport", ["Splint fractures, administer antibiotics and tetanus prophylaxis for open fractures as indicated."], ["KE-044-07", "KE-044-01"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-famille", "Présence de la famille", ["Have a dedicated support person remain with family if they choose to be present for the resuscitation."], ["KE-097-01"], L13+"trekk-trauma.txt"),
+     E("SRC-TKP-surface", "Anatomie", ["Small body mass with large surface area results in increased heat loss"], ["KE-097-06"], L13+"trekk-trauma.txt"),
+     ]),
+  SX("SRC-MFC-FRACTURE-TOUTPETIT-2018", "Management of toddler's fractures", "Le Médecin de famille canadien", "Can Fam Physician 2018;64:740-741", 2018, 5, "Synthèse clinique canadienne (résumé seulement)", "https://pubmed.ncbi.nlm.nih.gov/30315017/", "Jeunes enfants qui marchent.", [
+     E("SRC-FTP-clinique", "Résumé", ["Children usually present limping or refusing to walk.", "Toddler’s fracture is diagnosed clinically and frequently can be documented with radiographs."], ["KE-044-03"], L13+"toddler.txt"),
+     E("SRC-FTP-traitement", "Résumé", ["Treatment of both confirmed TF and presumed TF is conservative with immobilization. A controlled ankle motion boot or a short leg back slab are preferred", "For most children, no orthopedic follow-up is needed."], ["KE-044-03", "KE-044-05"], L13+"toddler.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-MFC-DOULEUR-LACERATION-2018", "Pain management for children needing laceration repair", "Le Médecin de famille canadien", "Can Fam Physician 2018;64:900-902", 2018, 5, "Synthèse clinique canadienne (résumé seulement)", "https://pubmed.ncbi.nlm.nih.gov/30541804/", "Enfants.", [
+     E("SRC-DLA-topique", "Résumé", ["Using needle-free anesthesia, such as the lidocaine-adrenaline-tetracaine combination, might be effective to anesthetize the area."], ["KE-061-05"], L13+"lacped.txt"),
+     E("SRC-DLA-injection", "Résumé", ["Buffering lidocaine with bicarbonate, warming the lidocaine ampule, and injecting the compound slowly at a perpendicular angle to the skin will reduce pain associated with the injection."], ["KE-061-05", "KE-061-06"], L13+"lacped.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-MFC-COLLE-2021", "Topical skin adhesives for laceration repair in children", "Le Médecin de famille canadien", "Can Fam Physician 2021;67:260-262", 2021, 5, "Synthèse clinique canadienne (résumé seulement)", "https://doi.org/10.46747/cfp.6704260", "Enfants.", [
+     E("SRC-COL-choix", "Résumé", ["Appropriate lacerations are small, superficial, appropriately cleaned, and have well approximated edges that are not under tension."], ["KE-061-06", "KE-061-05"], L13+"colle.txt"),
+     E("SRC-COL-resultat", "Résumé", ["cosmetic outcomes are comparable to sutures. Using TSAs can also save time, minimize patient anxiety, and eliminate the need for suture removal."], ["KE-061-05", "KE-061-06"], L13+"colle.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-PIQ-TETANOS-PLAIES", "TIg : immunoglobulines contre le tétanos, prophylaxie dans le traitement des plaies", "Ministère de la Santé, de la Prévention et des Aînés (Québec)", "Protocole d'immunisation du Québec, 18 novembre 2019", 2019, 4, "Protocole provincial", "https://www.msss.gouv.qc.ca/professionnels/vaccination/piq-immunoglobulines/tig-immunoglobulines-contre-le-tetanos/", "Tous les âges.", [
+     E("SRC-TET-risque", "Indications", ["Plaie contaminée par de la poussière, de la salive humaine ou animale, des selles ou de la terre. Plaie pénétrante (due, par exemple, à une morsure ou à un clou rouillé). Plaie contenant des tissus dévitalisés, plaie nécrotique ou gangreneuse. Engelure, brûlure ou avulsion."], ["KE-061-07a", "KE-061-07b", "KE-061-04"], L13+"qc-tig.txt"),
+     E("SRC-TET-tig", "Indications", ["si la personne a reçu moins de 3 doses de vaccin contre le tétanos ou encore si son statut vaccinal est inconnu"], ["KE-061-07b", "KE-061-07a"], L13+"qc-tig.txt"),
+     E("SRC-TET-nettoyage", "Indications", ["Le nettoyage et le débridement de la plaie sont indispensables."], ["KE-061-03"], L13+"qc-tig.txt"),
+     E("SRC-TET-site", "Administration", ["Administrer au besoin un vaccin contenant le composant tétanique en même temps, mais à un site différent."], ["KE-061-07b"], L13+"qc-tig.txt"),
+     E("SRC-TET-delai", "Administration", ["Administrer la prophylaxie même si le délai de 3 jours est dépassé, car la période d’incubation du tétanos peut être longue"], ["KE-061-07b"], L13+"qc-tig.txt"),
+     E("SRC-TET-mineure", "Plaie mineure propre, 4 ans et plus", ["10 ans ou plus si la personne a reçu 1 dose de vaccin après l'âge de 4 ans ou plus"], ["KE-061-07b", "KE-061-07a"], L13+"qc-tig.txt"),
+     ], langue="français"),
+  SX("SRC-BC-TD-PLAIES", "Tetanus and diphtheria (Td) vaccine (HealthLinkBC File 18a)", "HealthLink BC (Colombie-Britannique)", "HealthLinkBC File 18a, 5 juin 2026", 2026, 4, "Fiche provinciale", "https://www.healthlinkbc.ca/healthlinkbc-files/tetanus-and-diphtheria-td-vaccine", "Personnes de 7 ans et plus.", [
+     E("SRC-TDB-cinq", "Indications", ["The vaccine may also be given to people with serious cuts or deep wounds if their last tetanus vaccine was given more than 5 years ago."], ["KE-061-07b", "KE-061-07a"], L13+"bccdc-tet.txt"),
+     E("SRC-TDB-rappel", "Indications", ["should get a booster dose of the Td vaccine every 10 years"], ["KE-061-07b", "KE-061-07a"], L13+"bccdc-tet.txt"),
+     ]),
+  SX("SRC-JAMC-RAGE-2026", "Fatal rabies in a child", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2026;198:E969", 2026, 5, "Observation clinique canadienne", "https://doi.org/10.1503/cmaj.251933", "Exposition à une chauve-souris.", [
+     E("SRC-RAG-chauvesouris", "Discussion", ["Any direct human contact with a bat is an indication for rabies postexposure prophylaxis and should be discussed with the regional public health authority."], ["KE-061-02", "KE-061-04"], L13+"rage.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-JCA-AIRWAY1-2021", "Canadian Airway Focus Group updated consensus-based recommendations for management of the difficult airway: part 1", "Canadian Airway Focus Group", "Can J Anaesth 2021;68:1373-1404", 2021, 3, "Consensus canadien", "https://doi.org/10.1007/s12630-021-02007-0", "Voies respiratoires difficiles, patient inconscient.", [
+     E("SRC-AIR-cvco", "Impossible de ventiler et d'oxygéner", ["The CVCO situation has occurred if attempts to ventilate the patient with all three of tracheal intubation, FMV, and an SGA have failed"], ["KE-097-04"], L13+"air1.txt"),
+     E("SRC-AIR-front", "Accès d'urgence au cou", ["failure to perform timely emergency front-of-neck airway access (eFONA) when indicated"], ["KE-097-04"], L13+"air1.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-JCA-AIRWAY2-2021", "Canadian Airway Focus Group updated consensus-based recommendations for management of the difficult airway: part 2", "Canadian Airway Focus Group", "Can J Anaesth 2021;68:1405-1436", 2021, 3, "Consensus canadien", "https://doi.org/10.1007/s12630-021-02008-z", "Voies respiratoires difficiles prévues.", [
+     E("SRC-AIR-prevoir", "Évaluation", ["Bedside examination should seek predictors of difficulty with face-mask ventilation (FMV), tracheal intubation using video- or direct laryngoscopy (VL or DL), supraglottic airway use, as well as emergency front of neck airway access."], ["KE-097-04"], L13+"air2.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-CJS-INTERVENTIONS-2023", "A Canadian consensus-based list of urgent and specialized in-hospital trauma care interventions", "Journal canadien de chirurgie", "Can J Surg 2023;66:E181", 2023, 5, "Consensus canadien (méthode Delphi)", "https://doi.org/10.1503/cjs.019920", "Tri préhospitalier en traumatologie.", [
+     E("SRC-INT-liste", "Résultats", ["endotracheal intubation, blood product administration, angioembolization, abdominal, thoracic, neurosurgical, spinal and/or orthopedic operations"], ["KE-097-09"], L13+"urgtr.txt"),
+     E("SRC-INT-hanche", "Encadré 1", ["patients do NOT need to be t ransported directly to the highest-level designated trauma c entre", "Orthopedic surgery for hip fracture within 24 h"], ["KE-097-09"], L13+"urgtr.txt"),
+     E("SRC-INT-direct", "Introduction", ["Identifying patients who should be transported directly to a designated trauma centre from the field is a critical component of the development and evaluation of trauma systems."], ["KE-097-09"], L13+"urgtr.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-CATASTROPHE-2021", "A Guide to Mass Casualty Incidents for Radiology Residents: Strategies, Ethics, Directions", "Université de la Colombie-Britannique et Vancouver General Hospital", "Curr Probl Diagn Radiol 2021;50:555-559", 2021, 5, "Synthèse canadienne", "https://doi.org/10.1067/j.cpradiol.2020.08.003", "Afflux massif de victimes.", [
+     E("SRC-CAT-couleurs", "Triage", ["Red markers signify patients who require urgent immediate lifesaving intervention. Yellow markers denote an intermediate category requiring intervention in 2-4 hours. Green markers denote patients who are stable but still require medical attention."], ["KE-097-03"], L13+"mci.txt"),
+     E("SRC-CAT-norme", "Principes", ["The threshold of care shifts from the best possible care for a single patient to the minimum acceptable care for the maximum number of patients."], ["KE-097-03"], L13+"mci.txt"),
+     E("SRC-CAT-definition", "Définition", ["An MCI is a situation when the number of patients requiring hospital care exceeds the immediately available structural and technological resources."], ["KE-097-03"], L13+"mci.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-BCEHS-TRAUMA", "H01: Principles of Major Trauma", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"h-traumatic-injuries/h01-principles-of-major-trauma/", "Traumatisme majeur.", [
+     E("SRC-BTR-essentiels", "Essentiels", ["Rapidly obtain definitive hemorrhage control. Maximize tissue oxygenation. Prevent or limit the development of hypothermia. Minimize the use of crystalloid fluid for volume replacement."], ["KE-097-05c", "KE-097-06", "KE-044-01", "KE-097-01"], L13+"bc-h01.txt"),
+     E("SRC-BTR-abcde", "Généralités", ["Assessment and stabilization should follow the CABCDE pattern: Circulation, airway, breathing, circulation, disability (neurologic status), exposure."], ["KE-097-01", "KE-044-01"], L13+"bc-h01.txt"),
+     E("SRC-BTR-destination", "Essentiels", ["Initiate rapid conveyance to an appropriate lead trauma hospital"], ["KE-097-09"], L13+"bc-h01.txt"),
+     E("SRC-BTR-mortalite", "Introduction", ["trauma is the leading cause of death in people under age 45"], ["KE-097-11"], L13+"bc-h01.txt"),
+     ]),
+  SX("SRC-BCEHS-CHOC", "D01: Shock", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"d-circulatory/d01-shock/", "Choc de toute cause.", [
+     E("SRC-BCH-signes", "Introduction", ["hypotension, altered mental status, tachypnea, cool and clammy skin, oliguria, and metabolic acidosis"], ["KE-097-05a"], L13+"bc-d01.txt"),
+     E("SRC-BCH-obstructif", "Choc obstructif", ["pericardial tamponade, tension pneumothorax, and excessive PEEP are examples that lead to a reduction in blood returning to the ventricle. Treatment consists of removal of the offending pressure."], ["KE-097-02", "KE-097-05b", "KE-097-05c"], L13+"bc-d01.txt"),
+     E("SRC-BCH-neurogenique", "Choc distributif", ["Characterized by the loss of vascular resistance Differentiation can start immediately with a pulse pressure and skin temperature. Further delineation can be identified with heart rate (bradycardia) as in the case of neurogenic."], ["KE-097-05b"], L13+"bc-d01.txt"),
+     E("SRC-BCH-sang", "Choc hypovolémique", ["Replace blood with a balanced blood product administration. Stop further blood loss."], ["KE-097-05c"], L13+"bc-d01.txt"),
+     ]),
+  SX("SRC-BCEHS-HEMORRAGIE", "D02: Bleeding", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"d-circulatory/d02-bleeding/", "Hémorragie.", [
+     E("SRC-BHE-classes", "Généralités", ["significant drops in blood pressure are generally not manifested until Class III hemorrhage develops and up to 30% of a patient's blood volume can be lost before this occurs"], ["KE-097-05b", "KE-097-05a"], L13+"bc-d02.txt"),
+     E("SRC-BHE-classe2", "Généralités", ["Class II hemorrhage occurs when there is a 15-30% blood volume loss and is manifested clinically as tachycardia (heart rate of 100-120 beats/minute), tachypnea (respiratory rate of 20-24 breaths/minute), and a decreased pulse pressure."], ["KE-097-05b", "KE-097-05a"], L13+"bc-d02.txt"),
+     E("SRC-BHE-triade", "Essentiels", ["Strive to mitigate the lethal triad of trauma (hypothermia, acidosis, and coagulopathy)."], ["KE-097-06", "KE-097-05c"], L13+"bc-d02.txt"),
+     E("SRC-BHE-pression", "Essentiels", ["Control compressible and extremity bleeding with direct pressure."], ["KE-097-05c", "KE-061-02", "KE-061-01"], L13+"bc-d02.txt"),
+     E("SRC-BHE-cause", "Introduction", ["loss of circulating blood volume from hemorrhage is the most common cause of shock"], ["KE-097-05b"], L13+"bc-d02.txt"),
+     ]),
+  SX("SRC-BCEHS-THORAX", "H06: Chest Trauma", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"h-traumatic-injuries/h06-chest-trauma/", "Traumatisme thoracique.", [
+     E("SRC-BTH-decompression", "Traitement", ["Decompression of a suspected tension pneumothorax should be rapidly performed in patients with deteriorating respiratory and hemodynamic status"], ["KE-097-02", "KE-097-08", "KE-097-05c"], L13+"bc-h06.txt"),
+     E("SRC-BTH-pression", "Traitement", ["Positive pressure ventilation may worsen clinical status in patients with an untreated tension pneumothorax."], ["KE-097-02"], L13+"bc-h06.txt"),
+     E("SRC-BTH-pansement", "Traitement", ["Sealing of open chest wounds may place patients at risk for a tension pneumothorax. Monitor these patients closely and relieve pressure by lifting the chest seal"], ["KE-097-02"], L13+"bc-h06.txt"),
+     E("SRC-BTH-stable", "Introduction", ["many patients may present with initially stable vital signs"], ["KE-097-01", "KE-097-02"], L13+"bc-h06.txt"),
+     ]),
+  SX("SRC-BCEHS-RACHIS", "H05: Spinal Cord and Neck Trauma", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"h-traumatic-injuries/h05-spinal-cord-and-neck-trauma/", "Traumatisme du rachis.", [
+     E("SRC-BRA-confusion", "Essentiels", ["Factors such as intoxication, altered levels of consciousness, language barriers, and major distracting injuries can all confound the assessment of spinal injuries."], ["KE-027-04", "KE-097-04", "KE-044-07"], L13+"bc-h05.txt"),
+     E("SRC-BRA-nexus", "Critères NEXUS", ["Does the patient have midline tenderness of the cervical spine?", "Are there new focal neurological deficits?", "Is the patient intoxicated?"], ["KE-027-04", "KE-044-08"], L13+"bc-h05.txt"),
+     E("SRC-BRA-age", "Traitement", ["Elderly patients (age ≥ 65) are at greater risk for spinal fractures from lower force injuries."], ["KE-027-04", "KE-044-07"], L13+"bc-h05.txt"),
+     E("SRC-BRA-dorsolombaire", "Atteinte dorsolombaire", ["Fall from height > 3m Axial loading to head or base of spine High speed MVC > 100 km/h Rollover MVC"], ["KE-062-01a", "KE-044-07"], L13+"bc-h05.txt"),
+     E("SRC-BRA-risques", "Restriction des mouvements", ["airway compromise; respiratory restriction; pressure ulcers; decreased cardiac output; vomiting/aspiration; increased intracranial pressure; pain"], ["KE-027-04", "KE-097-04"], L13+"bc-h05.txt"),
+     ]),
+  SX("SRC-BCEHS-MEMBRES", "H09: Extremity Trauma", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"h-traumatic-injuries/h09-extremity-trauma/", "Traumatisme des membres.", [
+     E("SRC-BME-perfusion", "Traitement", ["Altered sensation, loss of a pulse, or cold and dusky skin in a limb distal to a fracture or dislocation is an indicator of neurological or vascular compromise. This is a limb threatening injury and is time critical."], ["KE-044-02", "KE-044-05", "KE-044-07"], L13+"bc-h09.txt"),
+     E("SRC-BME-reduction", "Essentiels", ["If a limb is pulseless and severely angulated, it should be repositioned to allow for the restoration of pulses."], ["KE-044-05"], L13+"bc-h09.txt"),
+     E("SRC-BME-analgesie", "Principes de réduction", ["Provide procedural analgesia", "Splint the limb following reduction"], ["KE-044-06", "KE-044-05"], L13+"bc-h09.txt"),
+     E("SRC-BME-genou", "Luxations", ["assume that a significant underlying arterial injury exists requiring careful management"], ["KE-044-02", "KE-044-07"], L13+"bc-h09.txt"),
+     E("SRC-BME-cheville", "Règle d'Ottawa pour la cheville", ["Bone tenderness at the posterior edge, or tip, of either the lateral or medial malleolus", "An inability to bear weight for four steps (both immediately after injury and in the emergency department)", "Bone tenderness at the base of the fifth metatarsal", "Bone tenderness at the navicular"], ["KE-044-08", "KE-008-05"], L13+"bc-h09.txt"),
+     E("SRC-BME-regle-genou", "Règle d'Ottawa pour le genou", ["Patient age ≥ 55", "Tenderness of the head of the fibula", "The patient is unable to flex the knee to 90 degrees"], ["KE-044-08", "KE-008-05"], L13+"bc-h09.txt"),
+     E("SRC-BME-garrot", "Interventions", ["Rapid application of tourniquet for catastrophic extremity injury or significant bleeding uncontrollable through direct pressure"], ["KE-097-05c", "KE-061-01"], L13+"bc-h09.txt"),
+     E("SRC-BME-amputation", "Amputation", ["should be rinsed with cool sterile saline prior to being wrapped in loose, saline-moistened sterile gauze", "do not place directly on ice"], ["KE-061-02", "KE-097-10"], L13+"bc-h09.txt"),
+     ]),
+  SX("SRC-BCEHS-TISSUS", "H13: Soft Tissue Trauma", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"h-traumatic-injuries/h13-soft-tissue-trauma/", "Traumatisme des tissus mous.", [
+     E("SRC-BTI-loges", "Syndrome des loges", ["The anterior compartment of the lower leg is the most common site for development of compartment syndrome The 6 P’s of compartment syndrome are a late sign"], ["KE-044-07"], L13+"bc-h13.txt"),
+     E("SRC-BTI-fracture", "Essentiels", ["In acute injuries, maintain a high index of suspicion for an associated fracture or dislocation."], ["KE-008-05", "KE-044-02"], L13+"bc-h13.txt"),
+     ]),
+  SX("SRC-BCEHS-HYPOTHERMIE", "I01: Hypothermia", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"i-environmental-emergencies/i01-hypothermia/", "Hypothermie.", [
+     E("SRC-BHY-definition", "Définition", ["Hypothermia is defined as a drop in body core temperature below 35°C."], ["KE-097-06"], L13+"bc-i01.txt"),
+     E("SRC-BHY-moderee", "Stades", ["Moderate hypothermia features a core temperature between 28°C and 32°C. Patients present with an altered mental status and are no longer shivering."], ["KE-097-06"], L13+"bc-i01.txt"),
+     E("SRC-BHY-mortalite", "Traitement", ["Hypothermia is a significant contributor to mortality in trauma"], ["KE-097-06"], L13+"bc-i01.txt"),
+     E("SRC-BHY-rechauffement", "Traitement", ["“Passive rewarming,” through the use of blankets around the body and the head, coupled with “active rewarming” using heated IV solutions, offers an effective initial strategy"], ["KE-097-06"], L13+"bc-i01.txt"),
+     E("SRC-BHY-causes", "Causes associées", ["behavioural or psychiatric problems, prolonged seizures, alcohol or drug intoxication, strokes and cerebrovascular accidents, and diabetic or other metabolic emergencies"], ["KE-097-07", "KE-097-06"], L13+"bc-i01.txt"),
+     E("SRC-BHY-domicile", "Causes associées", ["Elderly or frail individuals who are “found down” in their homes are at significant risk for developing hypothermia."], ["KE-097-06"], L13+"bc-i01.txt"),
+     ]),
+  SX("SRC-BCEHS-PEDIATRIE", "M05: Pediatrics - Trauma", BCO, BCR, 2026, 4, "Ligne directrice provinciale", BC13+"m-pediatric-and-neonatal-emergencies/m05-pediatrics-trauma/", "Enfants.", [
+     E("SRC-BPE-bassin", "Généralités", ["If hemodynamic instability exists in what appears to be an isolated pelvic fracture, look for other causes of blood loss."], ["KE-097-05b"], L13+"bc-m05.txt"),
+     E("SRC-BPE-frequence", "Essentiels", ["Heart rate is a more useful guide to resuscitation than blood pressure."], ["KE-097-05a"], L13+"bc-m05.txt"),
+     ]),
+  SX("SRC-SAAQ-CEINTURE", "Seat Belts", "Société de l'assurance automobile du Québec", "SAAQ, 3 juin 2022", 2022, 4, "Page d'information provinciale", "https://saaq.gouv.qc.ca/en/road-safety/behaviours/seat-belts", "Population générale.", [
+     E("SRC-SAA-moitie", "Ceinture", ["A seat belt reduces by half the risk of being killed or seriously injured in an accident."], ["KE-097-11"], L13+"qc-ceinture.txt"),
+     E("SRC-SAA-enceinte", "Grossesse", ["keep pregnant women and their unborn children securely buckled in"], ["KE-097-11"], L13+"qc-ceinture.txt"),
+     E("SRC-SAA-enfant", "Enfants", ["they must be placed in child safety seats that are appropriate for their weight and height"], ["KE-097-11"], L13+"qc-ceinture.txt"),
+     ]),
+  SX("SRC-SCP-ECCHYMOSES", "The medical assessment of bruising in suspected child maltreatment cases: A clinical perspective", "Société canadienne de pédiatrie", "Paediatr Child Health 2013;18:433-437", 2013, 3, "Point de pratique", "https://cps.ca/en/documents/position/medical-assessment-of-bruising", "Enfants.", [
+     E("SRC-ECC-drapeaux", "Encadré 1", ["Bruises in babies who are not yet cruising Bruises on the ears, neck, feet, buttocks or torso", "Bruises that are clustered or patterned", "Bruises that do not fit with the causal mechanism described"], ["KE-097-12"], L13+"cps-maltr2.txt"),
+     E("SRC-ECC-accident", "Ecchymoses accidentelles", ["located above or near bony prominences on the front of the body (often the forehead, knees or shins)"], ["KE-097-12"], L13+"cps-maltr2.txt"),
+     E("SRC-ECC-coagulation", "Diagnostic différentiel", ["Coagulation disorders such as hemophilia, von Willebrand disease and platelet abnormalities may present only with bruising"], ["KE-097-12"], L13+"cps-maltr2.txt"),
+     ]),
+  HL("SRC-HL-ARTHRITE-SEPTIQUE", "Septic Arthritis", "septic-arthritis", "Tous les âges.", [
+     E("SRC-HAS-urgence", "Traitement", ["Early treatment with antibiotics is important to prevent permanent damage to the joint. Surgery is sometimes needed to clean the joint and repair any damage."], ["KE-008-01", "KE-008-03"], L13+"hl-septic.txt"),
+     E("SRC-HAS-portes", "Causes", ["The joint may become infected with bacteria, fungus, or a virus after an injury or surgery. Also, an infection from somewhere else in the body may travel through the bloodstream to the joint."], ["KE-008-01", "KE-008-03"], L13+"hl-septic.txt"),
+     ], date="October 31, 2022", annee=2022),
+  HL("SRC-HL-SPONDYLITE", "Ankylosing Spondylitis", "ankylosing-spondylitis", "Adultes.", [
+     E("SRC-HSP-iritis", "Complications", ["inflammation of the coloured part of the eye (iris), called iritis"], ["KE-008-08"], L13+"hl-ankspon.txt"),
+     E("SRC-HSP-age", "Présentation", ["Ankylosing spondylitis usually affects people younger than about 35."], ["KE-062-01a", "KE-008-02"], L13+"hl-ankspon.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-LUPUS", "Lupus (Systemic Lupus Erythematosus)", "lupus-systemic-lupus-erythematosus", "Adultes.", [
+     E("SRC-HLUP-symptomes", "Symptômes", ["feeling very tired and having joint pain or swelling (arthritis) , a fever, and a skin rash", "You may have mouth sores and hair loss."], ["KE-008-06"], L13+"hl-lupus.txt"),
+     E("SRC-HLUP-organes", "Atteinte", ["Lupus may cause problems with your skin, kidneys, heart, lungs, nerves, or blood cells."], ["KE-008-06", "KE-008-08"], L13+"hl-lupus.txt"),
+     ], date="September 8, 2022", annee=2022),
+  HL("SRC-HL-ARTHROSE", "Osteoarthritis", "osteoarthritis", "Adultes.", [
+     E("SRC-HAR-base", "Traitement", ["Self-care includes exercise and activity, staying at a healthy weight, putting ice or heat on a sore joint, and resting. You may also use devices and tools designed to make everyday tasks easier on your joint."], ["KE-008-09c", "KE-008-09a"], L13+"hl-oa.txt"),
+     ], date="September 8, 2022", annee=2022),
+  HL("SRC-HL-CERVICALGIE", "Neck Pain", "neck-pain", "Adultes.", [
+     E("SRC-HCE-urgence", "Quand consulter", ["Neck pain occurs with chest pain or other symptoms of a heart attack", "You have a history of cancer or HIV infection, and you have new or increased neck pain. Pain wakes you from sleep."], ["KE-027-01"], L13+"hl-neck.txt"),
+     E("SRC-HCE-neuro", "Quand consulter", ["You have new or worse numbness in your arms, buttocks or legs. You have new or worse weakness in your arms or legs.", "You lose control of your bladder or bowels."], ["KE-027-02"], L13+"hl-neck.txt"),
+     E("SRC-HCE-traitement", "Traitement", ["Work with a physiotherapist, chiropractor, or osteopathic doctor for exercises or manual therapy", "Avoid more neck injury by changing some habits, such as how you sit or sleep."], ["KE-027-03"], L13+"hl-neck.txt"),
+     E("SRC-HCE-benin", "Quand consulter", ["Most neck pain doesn't require a visit to a doctor."], ["KE-027-01", "KE-027-03"], L13+"hl-neck.txt"),
+     E("SRC-HCE-examen", "Examen", ["your doctor will check how well you can move your neck. He or she will also look for tenderness or numbness, tingling, or weakness in your arms or hands"], ["KE-027-02"], L13+"hl-neck.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-STENOSE-CERVICALE", "Cervical Spinal Stenosis", "cervical-spinal-stenosis", "Adultes de plus de 50 ans.", [
+     E("SRC-HST-signes", "Symptômes", ["Stiffness, pain, numbness, or weakness in the neck, shoulders, arms, hands, or legs. Balance and coordination problems, such as shuffling or tripping while walking."], ["KE-027-02"], L13+"hl-cervst.txt"),
+     E("SRC-HST-progressif", "Symptômes", ["Symptoms usually develop gradually over a long period of time"], ["KE-027-02"], L13+"hl-cervst.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-WHIPLASH", "Whiplash", "whiplash", "Adultes.", [
+     E("SRC-HWH-delai", "Symptômes", ["You may not have any symptoms until the day after your injury."], ["KE-027-04"], L13+"hl-whip.txt"),
+     E("SRC-HWH-grave", "Symptômes", ["Pain down one or both arms.", "Numbness or tingling in your hands, arms, chest, or legs. Weakness in your arms, hands, or legs."], ["KE-027-04", "KE-027-02"], L13+"hl-whip.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-LOMBALGIE", "Low Back Pain", "low-back-pain", "Adultes.", [
+     E("SRC-HLO-evolution", "Traitement", ["Most low back pain improves with self-care. This includes ice or heat and light activity such as walking."], ["KE-062-02b", "KE-062-05", "KE-062-03"], L13+"hl-lbp.txt"),
+     E("SRC-HLO-tests", "Diagnostic", ["Most people don't need any tests right away. But if your pain lasts more than 6 weeks, your doctor may order an X-ray, a CT scan, or an MRI."], ["KE-062-02a", "KE-062-02b"], L13+"hl-lbp.txt"),
+     E("SRC-HLO-alarmes", "Quand consulter", ["You have new or worse weakness in your legs.", "You have a new loss of bowel or bladder control. You have new or increased back pain with fever, painful urination, or other signs of a urinary tract infection."], ["KE-062-04", "KE-062-01a"], L13+"hl-lbp.txt"),
+     E("SRC-HLO-prevention", "Prévention", ["Exercise and be active to keep your back healthy and strong. Learn how to lift objects safely to protect your back."], ["KE-062-05"], L13+"hl-lbp.txt"),
+     E("SRC-HLO-persistante", "Traitement", ["For severe symptoms or pain that continues after 2 weeks of self-care, see your doctor."], ["KE-062-02b", "KE-062-03", "KE-062-04"], L13+"hl-lbp.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-STENOSE-LOMBAIRE", "Lumbar Spinal Stenosis", "lumbar-spinal-stenosis", "Adultes.", [
+     E("SRC-HSL-claudication", "Symptômes", ["The most common symptom of lumbar spinal stenosis is leg pain that happens when you walk or stand but feels better when you sit."], ["KE-062-01b"], L13+"hl-steno.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-HANCHE", "Hip Fracture", "hip-fracture", "Personnes âgées surtout.", [
+     E("SRC-HHA-occulte", "Diagnostic", ["You may need another test if your doctor thinks that you have a fracture but can't see it on an X-ray.", "It can show hairline fractures, where the bone is cracked but the pieces are still in place."], ["KE-044-04", "KE-044-03"], L13+"hl-hip.txt"),
+     E("SRC-HHA-atypique", "Symptômes", ["In rare cases, people have only thigh or knee pain. They may be able to walk."], ["KE-044-04"], L13+"hl-hip.txt"),
+     E("SRC-HHA-chirurgie", "Traitement", ["Surgery is done as soon as possible after a hip fracture is diagnosed, often within 24 hours."], ["KE-044-05", "KE-044-04"], L13+"hl-hip.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-SCAPHOIDE", "Scaphoid Fracture of the Wrist", "scaphoid-fracture-wrist", "Adultes et adolescents.", [
+     E("SRC-HSC-radio", "Diagnostic", ["Because fractures can't always be seen right away, you may need a follow-up X-ray in 1 to 2 weeks. In the meantime, to prevent possible long-term problems, you will be treated as if you do have a fracture."], ["KE-044-03"], L13+"hl-scaph.txt"),
+     E("SRC-HSC-irrigation", "Présentation", ["healing can be slow and difficult because parts of the scaphoid bone don't have a good blood supply"], ["KE-044-03", "KE-044-07"], L13+"hl-scaph.txt"),
+     E("SRC-HSC-signes", "Symptômes", ["Pain, tenderness, or swelling on the thumb side of your wrist.", "occur when you stretch your hand out in front of you to protect yourself from a fall"], ["KE-044-03"], L13+"hl-scaph.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-LOGES", "Compartment Syndrome", "compartment-syndrome", "Tous les âges.", [
+     E("SRC-HLG2-urgence", "Définition", ["Pressure on arteries, veins, and nerves causes extreme pain", "Compartment syndrome is a medical emergency. It requires immediate treatment to prevent tissue death and permanent dysfunction."], ["KE-044-07"], L13+"hl-comp.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-FRACTURE-STRESS", "Stress Fracture", "stress-fracture", "Sportifs surtout.", [
+     E("SRC-HFS-radio", "Définition", ["the crack may be so small that it is not visible on an X-ray", "caused by repeated stress on a bone rather than by a specific injury"], ["KE-044-03"], L13+"hl-stress2.txt"),
+     E("SRC-HFS-repos", "Traitement", ["If the activity that caused the stress fracture is stopped, the bone will heal", "The activity can then be resumed gradually"], ["KE-044-03", "KE-044-05"], L13+"hl-stress2.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-CROISSANCE", "Growth Plate", "growth-plate", "Enfants et adolescents.", [
+     E("SRC-HCR-entorse", "Définition", ["An injury that would cause a sprain in an adult can cause a growth plate injury in a child."], ["KE-044-03", "KE-008-04"], L13+"hl-salter.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-ENTORSE", "Ankle Sprain", "ankle-sprain", "Adultes et enfants.", [
+     E("SRC-HEN-clinique", "Diagnostic", ["Then the doctor will carefully move your foot and ankle to see if the ligaments work and what causes pain."], ["KE-008-05"], L13+"hl-ankle.txt"),
+     E("SRC-HEN-reeducation", "Traitement", ["Most people can start rehab right away.", "A combination of stretching, strength, and balance exercises may help the ankle heal totally and may prevent further injury."], ["KE-008-05", "KE-008-09c"], L13+"hl-ankle.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-COUPURES", "Cuts", "cuts", "Tous les âges.", [
+     E("SRC-HCO-serieuses", "Types de coupures", ["A cut on an eyelid or lip that doesn't heal well may cause problems with function or leave a noticeable scar.", "Injuries to nerves, tendons, or joints are more common with cuts on the hands or feet."], ["KE-061-01", "KE-061-02"], L13+"hl-cuts.txt"),
+     E("SRC-HCO-fracture", "Types de coupures", ["Bacteria can get into a cut over a broken bone and infect the bone."], ["KE-061-02", "KE-044-07"], L13+"hl-cuts.txt"),
+     E("SRC-HCO-ecrasement", "Types de coupures", ["Crush injuries have a high risk of infection."], ["KE-061-04", "KE-061-02"], L13+"hl-cuts.txt"),
+     E("SRC-HCO-nerf", "Évaluation", ["is there any numbness, tingling, or loss of feeling around the wound or below the wound (farther down the arm or leg)? This may mean that a nerve was damaged."], ["KE-061-02"], L13+"hl-cuts.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-FERMETURE", "Cuts: When Stitches Are Needed", "cuts-when-stitches-are-needed", "Tous les âges.", [
+     E("SRC-HFE-delai", "Délai", ["Your risk of infection increases the longer the wound remains open.", "within 6 to 8 hours after the injury. Some wounds that require treatment can be closed as long as 24 hours after the injury."], ["KE-061-04", "KE-061-06"], L13+"hl-suture.txt"),
+     E("SRC-HFE-differee", "Plaie à risque", ["Occasionally a wound that has an increased risk of infection will not be closed until after 24 hours, or may not be stitched at all, so that adequate cleaning and antibiotic treatment can be done initially to prevent infection."], ["KE-061-04", "KE-061-03"], L13+"hl-suture.txt"),
+     E("SRC-HFE-visage", "Emplacement", ["Wounds on the face, lips, or any area where you are worried about scarring (for cosmetic reasons). Wounds on the eyelids often need treatment for both functional and cosmetic reasons."], ["KE-061-01", "KE-061-06"], L13+"hl-suture.txt"),
+     E("SRC-HFE-antiseptique", "Préparation", ["do not use an antiseptic until after a doctor has examined the wound"], ["KE-061-03"], L13+"hl-suture.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-PLAIE-PENETRANTE", "Puncture Wounds: Stitches, Staples, and Skin Adhesives", "puncture-wounds-stitches-staples-and-skin-adhesives", "Tous les âges.", [
+     E("SRC-HPP-fermer", "Fermeture", ["Sealing bacteria into a wound when it is stitched increases the risk of infection.", "Puncture wounds tend to be deeper, narrower, and harder to clean than cuts."], ["KE-061-04"], L13+"hl-adhesif.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-CORPS-ETRANGER", "Removing an Object From a Wound", "removing-object-wound", "Tous les âges.", [
+     E("SRC-HCP-bois", "Imagerie", ["Objects made of organic material, such as wood, may not be visible on X-ray and can be hard to remove, even by a doctor."], ["KE-061-02"], L13+"hl-objet.txt"),
+     E("SRC-HCP-infection", "Complication", ["When an object is left in a wound, the chance of infection increases and the wound may not heal."], ["KE-061-02"], L13+"hl-objet.txt"),
+     ]),
+  HL("SRC-HL-MORSURES", "Animal and Human Bites", "animal-and-human-bites", "Tous les âges.", [
+     E("SRC-HMO-chat", "Morsures", ["Cat bites usually cause deeper puncture wounds than dog bites. They have a high risk of bacterial infection because they can be hard to clean well."], ["KE-061-02", "KE-061-04"], L13+"hl-bites.txt"),
+     E("SRC-HMO-poing", "Morsures humaines", ["A clenched fist striking another person in the mouth and teeth can cut or puncture the skin over the knuckles.", "Tissues under the skin may be damaged, and an infection can develop."], ["KE-061-02", "KE-061-04"], L13+"hl-bites.txt"),
+     ], date="November 9, 2022", annee=2022),
+]
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
