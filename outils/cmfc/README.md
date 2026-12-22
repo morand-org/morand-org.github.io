@@ -82,7 +82,7 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 74 sujets sur 105, 348 cas et 1337 questions, plus 1736 questions éclair, aucune relue ; 358 sources, 1926 extraits vérifiés.
+État au 2026-12-22 : 81 sujets sur 105, 377 cas et 1453 questions, plus 1876 questions éclair, aucune relue ; 394 sources, 2079 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|
@@ -93,6 +93,7 @@ node outils/cmfc/verifier-banque.mjs
 | Anxiété | 4 | 14 | 28 |
 | Arthropathie | 5 | 19 | 24 |
 | Asthme | 7 | 26 | 24 |
+| Cancer | 5 | 20 | 23 |
 | Cardiopathie ischémique | 6 | 25 | 24 |
 | Céphalée | 4 | 15 | 28 |
 | Cessation du tabagisme | 4 | 17 | 24 |
@@ -117,11 +118,13 @@ node outils/cmfc/verifier-banque.mjs
 | Essoufflement | 4 | 14 | 20 |
 | Étourdissements | 4 | 14 | 22 |
 | Examen médical périodique et dépistage | 4 | 20 | 25 |
+| Fatigue | 4 | 16 | 19 |
 | Faux croup | 4 | 15 | 19 |
 | Fibrillation auriculaire | 6 | 24 | 24 |
 | Fièvre | 4 | 16 | 28 |
 | Fractures | 4 | 16 | 24 |
 | Grossesse | 12 | 37 | 20 |
+| Habitudes de vie | 4 | 16 | 20 |
 | Hépatite | 6 | 22 | 26 |
 | Hyperlipidémie | 4 | 15 | 25 |
 | Hypertension | 8 | 27 | 19 |
@@ -136,17 +139,21 @@ node outils/cmfc/verifier-banque.mjs
 | Insuffisance rénale | 5 | 18 | 26 |
 | Lacérations | 5 | 20 | 25 |
 | Lombalgie | 4 | 15 | 22 |
+| Maladie chronique | 4 | 16 | 21 |
 | Maladie pulmonaire obstructive chronique (MPOC) | 5 | 20 | 22 |
 | Masse au sein | 6 | 27 | 33 |
 | Méningite | 7 | 23 | 15 |
 | Ménopause | 4 | 15 | 23 |
 | Nouveau-né | 4 | 19 | 28 |
+| Obésité | 5 | 20 | 24 |
 | Ostéoporose | 4 | 17 | 27 |
 | Otalgie | 4 | 17 | 23 |
 | Parkinsonisme | 4 | 14 | 25 |
 | Personnes âgées | 6 | 22 | 19 |
 | Perte de connaissance | 5 | 17 | 26 |
+| Perte de poids | 3 | 12 | 15 |
 | Pneumonie | 4 | 18 | 27 |
+| Problèmes médicaux multiples | 4 | 16 | 18 |
 | Prostate | 5 | 22 | 30 |
 | Réanimation cardio-respiratoire | 5 | 21 | 24 |
 | Saignement gastro-intestinal | 4 | 15 | 22 |
@@ -161,7 +168,7 @@ node outils/cmfc/verifier-banque.mjs
 | Usage de substances et addiction | 4 | 14 | 27 |
 | Vaginite | 5 | 16 | 25 |
 
-Répartition par rapport au plan directeur : milieux bureau 53 %, hôpital 11 %, urgence 21 %, domicile 15 % (plan 55, 15, 15, 15) ; phases anamnèse 16 %, diagnostic 34 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 35 %, prise en charge 34 %, prévention 14 %.
+Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 11 %, urgence 20 %, domicile 15 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 33 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 35 %, prise en charge 32 %, prévention 15 %.
 
 Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
@@ -330,6 +337,13 @@ TREKK, Choisir avec soin, Parachute (prévention des intoxications), Société c
 sociétés canadiennes déjà citées. Sources provinciales signalées dans la page : Centre antipoison du Québec, INESSS,
 BC Emergency Health Services (réanimation, intoxications) et HealthLink BC. Sans source canadienne lisible : les protocoles propres
 à la digitale et à la cocaïne (KE-084-04 est couvert par l'hyperkaliémie, les causes réversibles, les opioïdes et les tricycliques).
+
+Lot 15 (cancer, fatigue, habitudes de vie, maladie chronique, obésité, perte de poids, problèmes médicaux multiples ;
+choisi selon la recommandation, publication sans consultation). Sources nationales ou canadiennes : Obésité Canada (ligne directrice
+de l'adulte, mise à jour 2025 sur les médicaments), ligne directrice canadienne sur l'obésité pédiatrique, JAMC, Directives
+canadiennes en matière de mouvement, Le Médecin de famille canadien, Groupe d'étude canadien, Choisir avec soin, Diabète Canada.
+Sources provinciales signalées dans la page : BC Guidelines et HealthLink BC. Limites : KE-081-06 (limites aux consultations) ne
+repose que sur le résumé d'une étude canadienne ; plusieurs articles (fatigue, perte de poids, suivi du cancer du sein) n'ont été lus qu'en résumé.
 
 ## Relecture des distracteurs (22 décembre 2026)
 
