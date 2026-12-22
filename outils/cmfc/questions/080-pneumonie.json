@@ -287,10 +287,10 @@
           "choix": [
             "Une complication comme un empyème",
             "Une autre cause, comme la tuberculose",
-            "La couleur de ses expectorations",
-            "Son taux de cholestérol",
-            "Son vaccin contre le zona",
-            "Sa consommation de café"
+            "Une hyperréactivité bronchique postinfectieuse",
+            "Un reflux gastro-œsophagien associé",
+            "Une réaction tardive à un vaccin antigrippal",
+            "Un délai de réponse normal de deux semaines"
           ],
           "bonnes": [
             0,
@@ -299,10 +299,10 @@
           "a_choisir": 2,
           "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), l'absence d'amélioration après 72 heures mène à un changement d'antibiotique ou à une hospitalisation selon la sévérité. La SCP (pneumonie chez l'enfant, 2024) recommande, devant l'absence de réponse en 48 à 72 heures, une radiographie et une réévaluation pour rechercher un empyème ou une autre complication, une cause moins fréquente (p. ex. la tuberculose) ou une cause non infectieuse.",
           "pourquoi_pas": {
-            "2": "La couleur des expectorations n'aide pas à expliquer l'échec du traitement.",
-            "3": "Le cholestérol n'explique pas l'échec du traitement.",
-            "4": "La vaccination contre le zona n'explique pas l'échec du traitement.",
-            "5": "Le café n'explique pas l'échec du traitement."
+            "2": "Une toux qui persiste quelques semaines n'explique pas une absence d'amélioration à 72 heures.",
+            "3": "Un reflux peut entretenir une toux, mais n'explique pas l'absence de réponse d'une pneumonie.",
+            "4": "Le vaccin antigrippal n'explique pas l'absence de réponse au traitement.",
+            "5": "Une amélioration est attendue en 72 heures ; son absence mène à une réévaluation."
           },
           "sources": [
             {

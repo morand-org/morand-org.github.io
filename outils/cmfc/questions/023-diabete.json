@@ -23,11 +23,11 @@
             "Accouchement d'un bébé macrosomique",
             "Épisode dépressif traité",
             "Hypothyroïdie traitée",
-            "Varices des membres inférieurs",
+            "Endométriose opérée",
             "Migraine sans aura",
-            "Lombalgie mécanique chronique",
-            "Rhinite allergique saisonnière",
-            "Arthrose des genoux"
+            "Fibromes utérins connus",
+            "Ménopause à 51 ans",
+            "Lithiase rénale ancienne"
           ],
           "bonnes": [
             0,
@@ -37,12 +37,12 @@
           "a_choisir": 3,
           "explication": "Diabète Canada recommande d'évaluer chaque année le risque de diabète de type 2 à partir de critères démographiques et cliniques. Parmi les facteurs de risque : âge de 40 ans ou plus, parent du premier degré atteint, population à risque élevé (dont les personnes d'origine sud-asiatique), antécédent de prédiabète, de diabète gestationnel ou d'accouchement d'un bébé macrosomique, syndrome des ovaires polykystiques et troubles psychiatriques (trouble bipolaire, dépression, schizophrénie).",
           "pourquoi_pas": {
-            "3": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
-            "4": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
-            "5": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
-            "6": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
-            "7": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada.",
-            "8": "Ne fait pas partie des facteurs de risque du diabète de type 2 retenus par Diabète Canada."
+            "3": "Cette affection n'augmente pas le risque de diabète de type 2 selon les facteurs retenus par Diabète Canada.",
+            "4": "Cette affection n'augmente pas le risque de diabète de type 2 selon les facteurs retenus par Diabète Canada.",
+            "5": "Cette affection n'augmente pas le risque de diabète de type 2 selon les facteurs retenus par Diabète Canada.",
+            "6": "Cette affection n'augmente pas le risque de diabète de type 2 selon les facteurs retenus par Diabète Canada.",
+            "7": "Cette affection n'augmente pas le risque de diabète de type 2 selon les facteurs retenus par Diabète Canada.",
+            "8": "Cette affection n'augmente pas le risque de diabète de type 2 selon les facteurs retenus par Diabète Canada."
           },
           "sources": [
             {
@@ -514,12 +514,12 @@
             "Fréquence et circonstances des épisodes antérieurs",
             "Baisse récente de sa fonction rénale",
             "Dernière A1C inférieure à 7,0 %",
+            "Hausse récente de son LDL-C",
+            "Rétinopathie traitée au laser",
             "Antécédent de cholécystectomie",
-            "Vaccination antigrippale de l'automne",
             "Résultat de sa dernière densitométrie",
-            "Constipation depuis quelques semaines",
-            "Cataracte opérée l'an dernier",
-            "Bilan lipidique de l'an dernier"
+            "Pression artérielle de sa dernière visite",
+            "Neuropathie sensitive aux pieds"
           ],
           "bonnes": [
             0,
@@ -529,12 +529,12 @@
           "a_choisir": 3,
           "explication": "Après un épisode, on revoit les hypoglycémies récentes : facteurs contributifs, fréquence, symptômes, reconnaissance, gravité et traitement. Sous sulfonylurée ou insuline, les facteurs de risque d'hypoglycémie comprennent un épisode grave antérieur, une A1C basse (sous 7,0 %), une hypoglycémie non ressentie, une maladie rénale chronique, la fragilité et l'âge avancé, et les troubles cognitifs. Une baisse de la fonction rénale réduit aussi l'élimination des sulfonylurées.",
           "pourquoi_pas": {
-            "3": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
-            "4": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
-            "5": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
-            "6": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
-            "7": "Ce renseignement n'aide pas à expliquer une hypoglycémie.",
-            "8": "Ce renseignement n'aide pas à expliquer une hypoglycémie."
+            "3": "Ce renseignement n'aide pas à expliquer un épisode d'hypoglycémie.",
+            "4": "Ce renseignement n'aide pas à expliquer un épisode d'hypoglycémie.",
+            "5": "Ce renseignement n'aide pas à expliquer un épisode d'hypoglycémie.",
+            "6": "Ce renseignement n'aide pas à expliquer un épisode d'hypoglycémie.",
+            "7": "Ce renseignement n'aide pas à expliquer un épisode d'hypoglycémie.",
+            "8": "Ce renseignement n'aide pas à expliquer un épisode d'hypoglycémie."
           },
           "sources": [
             {
@@ -631,12 +631,12 @@
             "Capacité à boire et à garder les liquides",
             "Nausées, douleur abdominale ou souffle rapide",
             "Glycémies capillaires des dernières heures",
-            "Date de son dernier vaccin contre le zona",
-            "Antécédents familiaux de cancer du côlon",
-            "Résultat de son dernier dépistage auditif",
-            "Qualité de son sommeil le mois dernier",
-            "Date de sa dernière visite chez le dentiste",
-            "Nombre de marches à l'entrée du domicile"
+            "Date de son dernier examen des yeux",
+            "Antécédents familiaux de diabète",
+            "Valeur de sa dernière hémoglobine glyquée",
+            "Âge au diagnostic de son diabète",
+            "Résultat de son dernier bilan lipidique",
+            "Suivi avec une nutritionniste l'an dernier"
           ],
           "bonnes": [
             0,
@@ -646,12 +646,12 @@
           "a_choisir": 3,
           "explication": "Chez une personne diabétique malade, on pense à l'acidocétose et à l'état hyperosmolaire. Les symptômes d'acidocétose comprennent la polyurie, la polydipsie, la faiblesse, la faim d'air, les nausées, les vomissements et la douleur abdominale. La capacité à boire décide des médicaments à cesser temporairement, et la glycémie se mesure plus souvent les jours de maladie (par exemple aux 2 à 4 heures).",
           "pourquoi_pas": {
-            "3": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
-            "4": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
-            "5": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
-            "6": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
-            "7": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie.",
-            "8": "Ce renseignement n'aide pas à évaluer aujourd'hui la déshydratation, l'acidocétose ou la glycémie."
+            "3": "Ce renseignement n'est pas prioritaire pour juger de la gravité de l'épisode actuel.",
+            "4": "Ce renseignement n'est pas prioritaire pour juger de la gravité de l'épisode actuel.",
+            "5": "Ce renseignement n'est pas prioritaire pour juger de la gravité de l'épisode actuel.",
+            "6": "Ce renseignement n'est pas prioritaire pour juger de la gravité de l'épisode actuel.",
+            "7": "Ce renseignement n'est pas prioritaire pour juger de la gravité de l'épisode actuel.",
+            "8": "Ce renseignement n'est pas prioritaire pour juger de la gravité de l'épisode actuel."
           },
           "sources": [
             {
@@ -1254,11 +1254,11 @@
             "Coût de ses médicaments et couverture d'assurance",
             "Ses croyances et préférences au sujet du traitement",
             "Antécédents familiaux de cancer du côlon",
-            "Statut vaccinal contre le zona et la grippe",
-            "Antécédent de varicelle pendant l'enfance",
+            "Âge de son père au diagnostic de diabète",
+            "Résultat de sa dernière coloscopie",
             "Exposition professionnelle à l'amiante",
-            "Résultats de sa dernière coloscopie",
-            "Groupe sanguin et facteur rhésus"
+            "Date de son dernier électrocardiogramme",
+            "Antécédent personnel de lithiase rénale"
           ],
           "bonnes": [
             0,
@@ -1301,12 +1301,12 @@
             "Sensibilité au monofilament de 10 g",
             "Pouls pédieux et température de la peau",
             "Callosités, déformations, mobilité des orteils",
-            "Test de Lachman au genou",
+            "Manœuvre de McMurray au genou",
             "Signe de Homans au mollet",
             "Réflexe cutané plantaire",
             "Test de Thompson au tendon d'Achille",
-            "Manœuvre de Phalen aux poignets",
-            "Mesure de la longueur des jambes"
+            "Mesure de la circonférence du mollet",
+            "Manœuvre du tiroir antérieur de la cheville"
           ],
           "bonnes": [
             0,
@@ -1316,12 +1316,12 @@
           "a_choisir": 3,
           "explication": "L'examen des pieds, au moins une fois par année et plus souvent chez les personnes à risque élevé, recherche la neuropathie (monofilament de 10 g ou diapason au gros orteil), les changements de la peau (callosités, ulcères, infection), la maladie artérielle périphérique (pouls pédieux, température de la peau) et les anomalies structurales (mobilité des chevilles et des orteils, déformations osseuses).",
           "pourquoi_pas": {
-            "3": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
-            "4": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
-            "5": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
-            "6": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
-            "7": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique.",
-            "8": "Cet examen ne fait pas partie de l'examen des pieds de la personne diabétique."
+            "3": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
+            "4": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
+            "5": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
+            "6": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
+            "7": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
+            "8": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique."
           },
           "sources": [
             {

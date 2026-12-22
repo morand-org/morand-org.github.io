@@ -221,6 +221,17 @@ signalée. Sans source : KE-078-03 (examen du patient inconscient à la recherch
 couvert que pour l'infarctus (signes de crise cardiaque de Cœur + AVC). KE-001-11 : la source canadienne déconseille l'AAS en
 prévention primaire ; une perle de Q-001-015 le précise.
 
+## Relecture des distracteurs (22 décembre 2026)
+
+Documents officiels relus : lignes directrices de rédaction des SAMP (août 2026), plan directeur (juin 2026) et les cinq
+cas types à choix multiples publiés en décembre 2026 (contraception, ostéoporose, thrombose veineuse profonde). Constat :
+des distracteurs de remplissage, sans lien avec le problème, rendaient certaines questions trop faciles. Environ 120 questions
+ont reçu des distracteurs de la même catégorie que la bonne réponse, qu'un candidat peu préparé pourrait choisir. La question
+E-078-025 confondait la première crise et l'épilepsie connue : son énoncé est corrigé.
+
+Règles pour les prochaines questions : chaque distracteur reflète une erreur de raisonnement qu'on peut nommer ; même catégorie
+que la bonne réponse ; pas de renseignement sans rapport (le vérificateur bloque les mots de remplissage connus, `REMPLISSAGE`).
+
 ## Page `/cmfc/` (prototype caché)
 
 Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site ; depuis le 19 déc. 2026, seul un petit lien de
