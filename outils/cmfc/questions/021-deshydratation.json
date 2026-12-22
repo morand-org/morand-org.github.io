@@ -1,0 +1,710 @@
+{
+ "sujet": {
+  "rang": 21,
+  "titre": "Déshydratation"
+ },
+ "note": "Lot 11. Déshydratation reconnue dans une maladie grave, évaluée chez l'aîné, l'enfant et la femme enceinte, causes non digestives.",
+ "cas": [
+  {
+   "id": "C-021-01",
+   "milieu": "hopital",
+   "vignette": "Un homme de 84 ans, qui vit en résidence, est admis pour une pneumonie traitée depuis quatre jours. Il mange et boit peu depuis une semaine. Il prend du périndopril, de l'hydrochlorothiazide, de la metformine et de l'acétaminophène. Ce matin, l'infirmière le trouve somnolent et désorienté, ce qui est nouveau. Sa température est de 38,1 °C.",
+   "questions": [
+    {
+     "id": "Q-021-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-021-01",
+      "KE-021-02"
+     ],
+     "enonce": "Vous soupçonnez une déshydratation en plus de la pneumonie. Quels éléments cherchez-vous à préciser auprès du personnel et des proches pour en estimer la gravité ? Choisissez-en DEUX.",
+     "choix": [
+      "Le délai écoulé depuis la dernière miction",
+      "La couleur des expectorations",
+      "Sa capacité à se tenir debout sans étourdissement",
+      "Le nombre d'oreillers utilisés la nuit",
+      "La date de son dernier vaccin antigrippal",
+      "La durée de la toux avant l'admission"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Une miction absente depuis 12 heures ou plus, une vigilance altérée et une faiblesse ou un étourdissement qui empêche de se tenir debout indiquent une déshydratation grave.",
+     "pourquoi_pas": {
+      "1": "La couleur des expectorations oriente vers l'infection, pas vers l'état d'hydratation.",
+      "3": "L'orthopnée évoque plutôt une insuffisance cardiaque.",
+      "4": "Le statut vaccinal ne renseigne pas sur l'état volémique actuel.",
+      "5": "La durée de la toux décrit la pneumonie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDH-grave",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLDH-aines",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-021-02"
+     ],
+     "enonce": "L'infirmière signale que le patient n'a pas demandé à boire. Comment interprétez-vous cette information chez lui ? Choisissez-en UNE.",
+     "choix": [
+      "Elle rend une déshydratation peu probable",
+      "La soif est un signe peu fiable à son âge",
+      "Elle suggère une surcharge volémique",
+      "Elle confirme une dysphagie sous-jacente"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Les personnes âgées boivent parfois peu parce qu'elles ne ressentent pas la soif. Son absence ne rassure donc pas ; on se fie aux signes vitaux, à la diurèse, à l'état de conscience et au bilan.",
+     "pourquoi_pas": {
+      "0": "L'absence de soif n'écarte pas une déshydratation chez une personne âgée.",
+      "2": "Rien dans le tableau n'indique une surcharge.",
+      "3": "Une dysphagie est possible, mais l'absence de demande ne la confirme pas."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDH-aines",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SQCN-groupes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-003",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-021-05a",
+      "KE-021-05b"
+     ],
+     "enonce": "La créatinine est passée de 95 à 190 µmol/L et le patient n'arrive pas à boire. Quels médicaments suspendez-vous pour l'instant ? Choisissez-en TROIS.",
+     "choix": [
+      "Le périndopril",
+      "L'acétaminophène",
+      "L'hydrochlorothiazide",
+      "L'antibiotique de la pneumonie",
+      "La metformine",
+      "L'oxygène par lunettes nasales",
+      "L'héparine prophylactique",
+      "Le salbutamol au besoin",
+      "La vitamine D"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Quand une personne ne peut plus maintenir un apport liquidien ou que sa fonction rénale chute, on suspend les médicaments qui aggravent l'atteinte rénale (inhibiteur de l'enzyme de conversion, diurétique) et ceux qui s'accumulent (metformine).",
+     "pourquoi_pas": {
+      "1": "L'acétaminophène ne figure pas parmi les médicaments à suspendre ; les anti-inflammatoires, oui.",
+      "3": "Il traite la maladie déclenchante ; on en ajuste plutôt la dose au besoin.",
+      "5": "Il répond à un besoin respiratoire distinct.",
+      "6": "La prophylaxie garde son indication ; l'agent et la dose se révisent selon la fonction rénale.",
+      "7": "Il n'a pas d'effet sur la volémie.",
+      "8": "Elle n'explique pas l'atteinte aiguë et ne fait pas partie de la liste."
+     },
+     "perle": "Aide-mémoire SADMANS : sulfonylurées, IECA, diurétiques, metformine, ARA, AINS, inhibiteurs du SGLT2.",
+     "sources": [
+      {
+       "extrait": "SRC-DC-JM-liste",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-021-05a"
+     ],
+     "enonce": "Au congé, vous cherchez à réduire le risque de récidive. Sa fille mentionne qu'il refuse de boire l'après-midi. Quelle cause fréquente à cet âge explorez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Un diabète insipide central",
+      "Une potomanie en rémission",
+      "La crainte de l'incontinence",
+      "Une intolérance au goût de l'eau"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Certaines personnes âgées choisissent de boire moins parce qu'elles maîtrisent mal leur vessie. Aborder l'incontinence et la mobilité prévient de nouveaux épisodes.",
+     "pourquoi_pas": {
+      "0": "Le diabète insipide cause une polyurie et une polydipsie, pas un refus de boire.",
+      "1": "La potomanie est un excès d'apport.",
+      "3": "Un goût désagréable peut jouer, mais la crainte de l'incontinence est une cause reconnue et modifiable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDH-aines",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-021-02",
+   "milieu": "urgence",
+   "vignette": "Un garçon de 14 mois est amené à l'urgence d'un hôpital régional. Il vomit depuis 10 heures et a eu quatre selles liquides. Il a mouillé une couche dans les 12 dernières heures. Il est irritable quand on le touche, ses yeux sont légèrement creux, sa langue est collante et il pleure avec peu de larmes. Le remplissage capillaire est de 2 secondes et la tension artérielle est normale pour l'âge. L'abdomen est souple.",
+   "questions": [
+    {
+     "id": "Q-021-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-021-02"
+     ],
+     "enonce": "Vous utilisez l'échelle clinique de déshydratation de l'enfant. Quels sont les quatre éléments qu'elle cote ? Choisissez-en UNE.",
+     "choix": [
+      "Apparence, yeux, muqueuses et larmes",
+      "Pouls, tension, diurèse et poids",
+      "Fontanelle, pli cutané, fièvre et soif",
+      "Selles, vomissements, apport et diurèse"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'échelle cote l'apparence générale, les yeux, les muqueuses et les larmes, de 0 à 2 chacun. Un total de 1 à 4 correspond à une certaine déshydratation, de 5 à 8 à une déshydratation modérée à grave.",
+     "pourquoi_pas": {
+      "1": "Ces mesures sont utiles, mais elles ne composent pas cette échelle.",
+      "2": "La fontanelle et le pli cutané n'en font pas partie.",
+      "3": "Ces éléments relèvent de l'anamnèse des pertes et des apports."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDS-echelle",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-021-03b"
+     ],
+     "enonce": "Une solution de réhydratation orale a été essayée à la maison et vomie aussitôt. Quelle est la prochaine étape ? Choisissez-en UNE.",
+     "choix": [
+      "Un bolus intraveineux de soluté isotonique",
+      "De l'ondansétron oral, puis la réhydratation orale",
+      "Du jus dilué offert à volonté pendant 4 heures",
+      "Un repos digestif de 12 heures sous surveillance"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Chez l'enfant de 6 mois et plus qui vomit et présente une déshydratation légère à modérée, ou chez qui la réhydratation orale a échoué, une dose unique d'ondansétron oral est à envisager. On reprend la solution de réhydratation 15 à 30 minutes après.",
+     "pourquoi_pas": {
+      "0": "La voie intraveineuse est réservée au choc, à la déshydratation grave ou à l'échec de la voie orale assistée.",
+      "2": "Les boissons sucrées n'ont pas la bonne composition et peuvent aggraver la diarrhée.",
+      "3": "Le jeûne prolonge le déficit."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OND-indication",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OND-suite",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CFKD-eviter",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-021-03a"
+     ],
+     "enonce": "Il tolère maintenant de petites gorgées. Quel débit de solution de réhydratation orale visez-vous pendant les quatre premières heures ? Choisissez-en UNE.",
+     "choix": [
+      "5 à 15 mL par heure",
+      "20 à 40 mL par heure",
+      "90 à 125 mL par heure",
+      "300 à 400 mL par heure"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Entre 6 mois et 2 ans, on vise 90 à 125 mL de solution par heure pendant les quatre premières heures d'une déshydratation légère.",
+     "pourquoi_pas": {
+      "0": "Ce volume ne comble pas le déficit ; il décrit une seule prise pendant les vomissements.",
+      "1": "C'est insuffisant à cet âge, même sous 6 mois on va jusqu'à 90 mL par heure.",
+      "3": "Ce débit dépasse la quantité proposée et risque de relancer les vomissements."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CFKD-volumes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-008",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-021-02",
+      "KE-021-03b"
+     ],
+     "enonce": "Il va mieux et retourne à la maison, à 40 minutes de l'hôpital. Quels motifs de retour immédiat donnez-vous aux parents ? Choisissez-en DEUX.",
+     "choix": [
+      "Des vomissements verts",
+      "Des selles molles pendant encore 3 jours",
+      "Un refus de boire depuis plus de 4 à 6 heures",
+      "Un appétit diminué pour les solides",
+      "Une rougeur des fesses",
+      "Un sommeil un peu plus long que d'habitude"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Des vomissements verts font craindre une obstruction, et un refus de boire de plus de 4 à 6 heures annonce une déshydratation qui s'aggrave : ces deux signes justifient un retour à l'urgence.",
+     "pourquoi_pas": {
+      "1": "La diarrhée peut durer quelques jours sans danger si l'enfant boit.",
+      "3": "L'appétit pour les solides revient plus tard ; les liquides priment.",
+      "4": "L'érythème fessier se traite avec une crème protectrice, au besoin avec le pharmacien.",
+      "5": "Un sommeil légèrement prolongé est attendu ; une somnolence difficile à interrompre inquiéterait."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-QCG-urgence-enfant",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-021-03",
+   "milieu": "urgence",
+   "vignette": "Une femme de 29 ans, enceinte de 9 semaines, consulte à l'urgence. Elle vomit huit fois par jour depuis dix jours et ne garde presque rien. Elle a perdu 4 kg. Elle se sent étourdie en se levant et a uriné une fois depuis la veille. Tension artérielle : 98/60 mmHg ; pouls : 112. Les muqueuses sont sèches. La bandelette urinaire ne montre pas de cétones.",
+   "questions": [
+    {
+     "id": "Q-021-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-021-06",
+      "KE-021-02"
+     ],
+     "enonce": "Une collègue estime que l'absence de cétones écarte une hyperémèse gravidique. Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le diagnostic exige des cétones sériques positives",
+      "Le test doit être répété après un jeûne",
+      "La cétonurie n'est pas requise pour le diagnostic",
+      "L'hyperémèse débute après 16 semaines"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La définition actuelle repose sur la gravité des nausées et des vomissements en début de grossesse et sur leur effet sur l'alimentation et la vie quotidienne. La cétonurie n'est ni nécessaire au diagnostic ni un marqueur de gravité.",
+     "pourquoi_pas": {
+      "0": "Aucune mesure de cétones n'est exigée.",
+      "1": "Un jeûne aggraverait l'état de la patiente sans changer le diagnostic.",
+      "3": "L'hyperémèse commence en début de grossesse, avant 16 semaines."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HYG-cetonurie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-010",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-021-06",
+      "KE-021-04",
+      "KE-021-05a"
+     ],
+     "enonce": "C'est sa première consultation pour ce problème et elle n'a pas encore eu d'échographie. Quelles investigations demandez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Une échographie obstétricale",
+      "Une radiographie de l'abdomen",
+      "Un dosage des électrolytes",
+      "Une gastroscopie",
+      "Un transit gastroduodénal baryté",
+      "Une calprotectine fécale"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "L'échographie recherche une grossesse multiple ou molaire, qui augmentent le risque d'hyperémèse. Les signes de déshydratation justifient la recherche d'anomalies électrolytiques.",
+     "pourquoi_pas": {
+      "1": "Elle irradie et n'explique pas des vomissements typiques du premier trimestre.",
+      "3": "La gastroscopie n'est pas un examen de départ sans signe d'alarme digestif.",
+      "4": "Cet examen irradie et n'a pas d'indication ici.",
+      "5": "Elle vise une maladie inflammatoire de l'intestin, sans indice dans ce tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HYG-molaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HYG-iv",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-021-06",
+      "KE-021-03b"
+     ],
+     "enonce": "Vous amorcez une réhydratation intraveineuse. Quel supplément administrez-vous avec les solutés pour prévenir une complication neurologique ? Choisissez-en UNE.",
+     "choix": [
+      "De la vitamine B12",
+      "De l'acide folique",
+      "De la thiamine",
+      "Du fer sucrose"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Après un apport alimentaire réduit prolongé, un soluté dextrosé sans thiamine peut déclencher une encéphalopathie de Wernicke. On ajoute 100 mg de thiamine par voie intraveineuse, surtout avant le dextrose.",
+     "pourquoi_pas": {
+      "0": "Une carence en vitamine B12 s'installe en années, pas en jours.",
+      "1": "L'acide folique prévient les anomalies du tube neural, pas l'encéphalopathie aiguë.",
+      "3": "Le fer traite une carence martiale et n'a pas d'effet sur ce risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HYG-iv",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HYG-thiamine",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-021-05b",
+      "KE-021-06"
+     ],
+     "enonce": "Elle n'a reçu aucun antiémétique jusqu'ici. Quel médicament choisissez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "L'ondansétron à dissolution orale",
+      "La doxylamine avec pyridoxine",
+      "Le dropéridol intraveineux",
+      "La prednisone par voie orale"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "L'association doxylamine et pyridoxine à libération retardée est approuvée au Canada pour les nausées et vomissements de la grossesse et son innocuité est bien documentée.",
+     "pourquoi_pas": {
+      "0": "Au premier trimestre, il est réservé aux cas où les autres antiémétiques ne suffisent pas.",
+      "2": "Il n'est pas un premier choix en grossesse.",
+      "3": "Les corticostéroïdes sont un dernier recours et sont évités en début de grossesse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HYG-doxylamine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HYG-ondansetron",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-021-04",
+   "milieu": "hopital",
+   "vignette": "Un homme de 24 ans, connu pour un diabète de type 1, est transféré d'une clinique vers votre hôpital. Depuis deux jours, il a de la fièvre et des frissons, il urine beaucoup et il est faible. Il a cessé son insuline basale parce qu'il ne mangeait plus. Il n'a ni diarrhée ni vomissement. Tension artérielle : 104/62 mmHg ; pouls : 118 ; respiration ample, 28 par minute. Les muqueuses sont sèches. La glycémie capillaire est de 27 mmol/L.",
+   "questions": [
+    {
+     "id": "Q-021-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-021-05a",
+      "KE-021-01"
+     ],
+     "enonce": "Quel mécanisme explique le mieux sa déshydratation ? Choisissez-en UNE.",
+     "choix": [
+      "Un diabète insipide lié à la fièvre",
+      "Une diurèse osmotique",
+      "Une perte digestive occulte",
+      "Une insuffisance surrénalienne"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "L'hyperglycémie avec polyurie, contraction volémique et respiration ample évoque une acidocétose : la perte de liquide est urinaire, pas digestive. L'arrêt de l'insuline et l'infection en sont des facteurs déclenchants classiques.",
+     "pourquoi_pas": {
+      "0": "La fièvre ne cause pas de diabète insipide ; l'hyperglycémie suffit à expliquer la polyurie.",
+      "2": "Il n'a ni vomissement ni diarrhée.",
+      "3": "Une insuffisance surrénalienne donne plutôt une glycémie basse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-URG-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DC-URG-facteurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-021-03a"
+     ],
+     "enonce": "L'acidocétose est confirmée ; il n'est pas en choc. Quel soluté et quel débit prescrivez-vous au départ ? Choisissez-en UNE.",
+     "choix": [
+      "NaCl 0,45 % à 100 mL/h",
+      "Dextrose 5 % à 250 mL/h",
+      "NaCl 0,9 % à 500 mL/h",
+      "Lactate Ringer à 75 mL/h"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Chez l'adulte en acidocétose, on commence par du chlorure de sodium à 0,9 %, à 500 mL/h pendant 4 heures, puis 250 mL/h pendant 4 heures. En cas de choc, le débit initial monte à 1 ou 2 L/h.",
+     "pourquoi_pas": {
+      "0": "Un soluté hypotonique à faible débit ne corrige pas le déficit volémique initial.",
+      "1": "Le dextrose s'ajoute quand la glycémie descend à 14 mmol/L.",
+      "3": "Ce débit d'entretien ne remplace pas un déficit important."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-URG-traitement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-015",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-021-04"
+     ],
+     "enonce": "Quelles analyses orientent le plus la poursuite du traitement au cours des prochaines heures ? Choisissez-en DEUX.",
+     "choix": [
+      "Les électrolytes avec trou anionique",
+      "L'hémoglobine glyquée",
+      "La glycémie plasmatique",
+      "Le bilan lipidique",
+      "La microalbuminurie",
+      "Les anticorps anti-GAD"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "La réanimation se guide par des mesures objectives répétées : glycémie, électrolytes (dont le potassium) et trou anionique, qui montre la résolution de la cétose.",
+     "pourquoi_pas": {
+      "1": "Elle reflète les trois derniers mois et ne guide pas la réhydratation.",
+      "3": "Il se mesure à distance de l'épisode aigu.",
+      "4": "Le dépistage de la néphropathie se fait hors maladie aiguë.",
+      "5": "Le type de diabète est déjà connu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-URG-bilan",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DC-URG-traitement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-021-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-021-05b"
+     ],
+     "enonce": "Sa condition s'améliore avec l'insuline et les solutés. Quel autre volet du traitement est à mener en même temps ? Choisissez-en UNE.",
+     "choix": [
+      "Chercher et traiter le foyer infectieux",
+      "Débuter un inhibiteur du SGLT2",
+      "Restreindre l'apport en sodium",
+      "Cesser l'insuline dès 14 mmol/L"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les facteurs déclenchants d'une acidocétose sont à rechercher et à traiter. Ici, la fièvre et les frissons orientent vers une infection.",
+     "pourquoi_pas": {
+      "1": "Cette classe augmente le risque d'acidocétose.",
+      "2": "Il a un déficit en eau et en sodium.",
+      "3": "À 14 mmol/L, on ajoute du dextrose et on poursuit l'insuline jusqu'à la résolution de la cétose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-URG-messages",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DC-URG-traitement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

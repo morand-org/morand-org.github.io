@@ -1,0 +1,751 @@
+{
+  "sujet": {
+    "rang": 21,
+    "titre": "Déshydratation"
+  },
+  "note": "Lot 11, questions éclair.",
+  "questions": [
+    {
+      "id": "E-021-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-02"
+      ],
+      "enonce": "Chez l'adulte déshydraté, quel signe indique une atteinte grave plutôt que légère ?",
+      "choix": [
+        "Vigilance diminuée",
+        "Soif accrue",
+        "Urine plus foncée",
+        "Fatigue légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une personne gravement déshydratée est moins alerte, trop faible pour se lever et n'urine presque plus depuis 12 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDH-grave",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-021-02"
+      ],
+      "enonce": "Quel délai sans miction suggère une déshydratation grave chez l'adulte ?",
+      "choix": [
+        "12 heures",
+        "4 heures",
+        "6 heures",
+        "36 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une miction absente ou minime depuis 12 heures ou plus est un signe de gravité ; à partir de 8 heures, l'atteinte est modérée.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDH-grave",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLDH-moderee",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-01",
+        "KE-021-02"
+      ],
+      "enonce": "Pourquoi l'absence de soif ne rassure-t-elle pas chez une personne de 85 ans ?",
+      "choix": [
+        "La soif est émoussée",
+        "Les reins compensent mieux",
+        "L'eau corporelle augmente",
+        "La sueur est plus salée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La personne âgée peut se déshydrater sans ressentir la soif.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDH-aines",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SQCN-groupes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-021-05a",
+        "KE-021-01"
+      ],
+      "enonce": "Quelle crainte amène certains aînés à boire moins et favorise la déshydratation ?",
+      "choix": [
+        "L'incontinence",
+        "L'insomnie",
+        "La prise de poids",
+        "La constipation"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Certaines personnes limitent leurs boissons parce qu'elles maîtrisent mal leur vessie ; en parler permet d'agir sur la cause.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDH-aines",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-021-05a"
+      ],
+      "enonce": "Lequel de ces médicaments augmente les pertes urinaires et favorise la déshydratation ?",
+      "choix": [
+        "L'hydrochlorothiazide",
+        "Le bisoprolol",
+        "L'amlodipine",
+        "La lévothyroxine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les diurétiques augmentent la perte d'eau et figurent parmi les médicaments à suspendre quand l'apport liquidien est insuffisant.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-JM-liste",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLDH-aines",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-021-05b",
+        "KE-021-05a"
+      ],
+      "enonce": "Quel médicament suspendre chez un diabétique qui vomit et ne garde aucun liquide ?",
+      "choix": [
+        "La metformine",
+        "L'atorvastatine",
+        "L'insuline basale",
+        "L'acétaminophène"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La metformine s'accumule quand la fonction rénale baisse ; on la suspend jusqu'à la reprise d'une hydratation normale. L'insuline basale ne s'arrête pas d'emblée.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-JM-liste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-021-05b"
+      ],
+      "enonce": "Quelle classe d'analgésiques éviter chez une personne déshydratée pour protéger ses reins ?",
+      "choix": [
+        "Les anti-inflammatoires",
+        "Les salicylates topiques",
+        "L'acétaminophène",
+        "Les anesthésiques locaux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les anti-inflammatoires non stéroïdiens augmentent le risque de déclin de la fonction rénale pendant une déshydratation.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-JM-liste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-02"
+      ],
+      "enonce": "Sur l'échelle clinique de déshydratation de l'enfant, que signifie un total de 6 ?",
+      "choix": [
+        "Atteinte modérée à grave",
+        "Hydratation normale",
+        "Atteinte légère",
+        "Score non valide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "De 1 à 4, l'enfant présente une certaine déshydratation ; de 5 à 8, elle est modérée à grave.",
+      "sources": [
+        {
+          "extrait": "SRC-CDS-echelle",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-02"
+      ],
+      "enonce": "Quel élément fait partie de l'échelle clinique de déshydratation de l'enfant ?",
+      "choix": [
+        "Les larmes",
+        "La fontanelle",
+        "Le poids",
+        "La température"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'échelle cote l'apparence générale, les yeux, les muqueuses et les larmes.",
+      "sources": [
+        {
+          "extrait": "SRC-CDS-echelle",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-04",
+        "KE-021-02"
+      ],
+      "enonce": "Quelle valeur sanguine reflète le mieux la déshydratation d'un enfant avec gastro-entérite ?",
+      "choix": [
+        "Le bicarbonate",
+        "Le calcium",
+        "La glycémie",
+        "L'albumine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dans une étude canadienne, le bicarbonate sérique et le sodium urinaire étaient les meilleurs marqueurs biologiques.",
+      "sources": [
+        {
+          "extrait": "SRC-CDS-labo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-021-03b"
+      ],
+      "enonce": "Quelle voie choisir d'abord pour réhydrater un enfant légèrement déshydraté qui tolère les gorgées ?",
+      "choix": [
+        "Orale",
+        "Intraveineuse",
+        "Sous-cutanée",
+        "Intraosseuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La solution de réhydratation orale, donnée en petites quantités fréquentes, est le premier choix.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKD-vomit",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CFKD-volumes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-021-03a"
+      ],
+      "enonce": "Quel volume horaire de solution orale viser chez un nourrisson de 4 mois légèrement déshydraté ?",
+      "choix": [
+        "30 à 90 mL",
+        "5 à 10 mL",
+        "150 à 250 mL",
+        "300 à 400 mL"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Avant 6 mois, on vise 30 à 90 mL par heure pendant les quatre premières heures ; entre 6 mois et 2 ans, 90 à 125 mL.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKD-volumes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-021-03b",
+        "KE-021-03a"
+      ],
+      "enonce": "Comment donner la solution de réhydratation à un enfant qui vomit encore ?",
+      "choix": [
+        "15 mL aux 10 minutes",
+        "250 mL aux 4 heures",
+        "À volonté au biberon",
+        "Après 8 heures de jeûne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "De petites quantités, 15 mL toutes les 10 à 15 minutes, sont mieux tolérées ; on augmente ensuite.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKD-vomit",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-021-03b",
+        "KE-021-05b"
+      ],
+      "enonce": "Quel antiémétique oral envisager à l'urgence chez un enfant de 2 ans modérément déshydraté qui vomit ?",
+      "choix": [
+        "L'ondansétron",
+        "Le dimenhydrinate",
+        "La métoclopramide",
+        "La prochlorpérazine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une dose unique d'ondansétron facilite la réhydratation orale dès l'âge de 6 mois.",
+      "sources": [
+        {
+          "extrait": "SRC-OND-indication",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-06",
+        "KE-021-02"
+      ],
+      "enonce": "Quel résultat est superflu pour diagnostiquer une hyperémèse gravidique ?",
+      "choix": [
+        "Une cétonurie",
+        "Un test de grossesse",
+        "Une perte d'appétit",
+        "Un retentissement quotidien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La cétonurie n'est ni requise au diagnostic ni un marqueur de gravité.",
+      "sources": [
+        {
+          "extrait": "SRC-HYG-cetonurie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-06",
+        "KE-021-05a"
+      ],
+      "enonce": "Quelle cause l'échographie écarte-t-elle devant une hyperémèse gravidique nouvelle ?",
+      "choix": [
+        "Une grossesse molaire",
+        "Un ulcère gastrique",
+        "Une hyperthyroïdie",
+        "Une hépatite virale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une grossesse multiple ou molaire augmente le risque d'hyperémèse et se voit à l'échographie.",
+      "sources": [
+        {
+          "extrait": "SRC-HYG-molaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-021-06"
+      ],
+      "enonce": "Que donner avant un soluté dextrosé à une femme enceinte qui vomit depuis des semaines ?",
+      "choix": [
+        "De la thiamine",
+        "De la vitamine K",
+        "Du calcium",
+        "De la biotine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La thiamine prévient l'encéphalopathie de Wernicke après un jeûne prolongé.",
+      "sources": [
+        {
+          "extrait": "SRC-HYG-thiamine",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HYG-iv",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-05a",
+        "KE-021-01"
+      ],
+      "enonce": "Quelle cause non digestive évoquer chez un jeune déshydraté avec polyurie et respiration ample ?",
+      "choix": [
+        "Une acidocétose diabétique",
+        "Une pneumonie atypique",
+        "Une crise d'asthme",
+        "Une cystite aiguë"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Polyurie, polydipsie, contraction volémique et respiration ample font chercher une acidocétose.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-021-03a",
+        "KE-021-05b"
+      ],
+      "enonce": "Quel débit initial de NaCl 0,9 % donner à un adulte en acidocétose sans choc ?",
+      "choix": [
+        "500 mL/h",
+        "50 mL/h",
+        "125 mL/h",
+        "3000 mL/h"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On donne 500 mL/h pendant 4 heures, puis 250 mL/h ; en choc, 1 à 2 L/h.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-URG-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-021-05a"
+      ],
+      "enonce": "Quelle affection évoquer chez un bébé de 5 semaines déshydraté, affamé, aux vomissements en jet ?",
+      "choix": [
+        "Une sténose du pylore",
+        "Une allergie au lait",
+        "Une gastro-entérite",
+        "Un reflux simple"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La sténose du pylore débute vers 3 à 6 semaines ; le bébé a faim après avoir vomi et maigrit.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-age",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLP-signes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-021-01"
+      ],
+      "enonce": "Pendant une canicule, qui surveiller en priorité pour le risque de déshydratation ?",
+      "choix": [
+        "Un aîné vivant seul",
+        "Un cycliste entraîné",
+        "Un étudiant à la maison",
+        "Un employé de bureau"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les aînés seuls ou en hébergement et les malades chroniques perçoivent moins la soif et demandent une surveillance accrue.",
+      "sources": [
+        {
+          "extrait": "SRC-SQCN-groupes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-021-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-021-03b"
+      ],
+      "enonce": "Quelle boisson éviter chez un enfant qui a la diarrhée et risque de se déshydrater ?",
+      "choix": [
+        "Le jus de fruits",
+        "Le lait maternel",
+        "La solution de réhydratation",
+        "La formule habituelle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les boissons sucrées n'ont pas la bonne composition et peuvent aggraver la diarrhée.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKD-eviter",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CFKD-allaitement",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

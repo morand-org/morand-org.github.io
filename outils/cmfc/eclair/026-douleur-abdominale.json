@@ -1,0 +1,735 @@
+{
+  "sujet": {
+    "rang": 26,
+    "titre": "Douleur abdominale"
+  },
+  "note": "Lot 11, questions éclair.",
+  "questions": [
+    {
+      "id": "E-026-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-03a"
+      ],
+      "enonce": "Quel test demander d'abord à une femme de 32 ans avec une douleur abdominale aiguë ?",
+      "choix": [
+        "Un test de grossesse",
+        "Un CA-125",
+        "Une calprotectine",
+        "Un test d'H. pylori"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une grossesse, dont une grossesse ectopique, est à exclure chez toute personne en âge de procréer.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-06a",
+        "KE-026-06b"
+      ],
+      "enonce": "Quelle douleur associée évoque une grossesse ectopique rompue ?",
+      "choix": [
+        "À l'épaule",
+        "Au talon",
+        "À la mâchoire",
+        "À la nuque"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La douleur à l'épaule, avec douleur pelvienne et saignement, est un signe reconnu de grossesse ectopique.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-026-03b",
+        "KE-026-06a"
+      ],
+      "enonce": "Quel antécédent augmente le risque de grossesse ectopique devant une douleur pelvienne ?",
+      "choix": [
+        "Une salpingite",
+        "Une cystite",
+        "Un fibrome",
+        "Un kyste ovarien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une infection pelvienne, une chirurgie tubaire et le tabagisme endommagent les trompes.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-risques",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-06d",
+        "KE-026-06a"
+      ],
+      "enonce": "Quelle conduite s'impose devant une grossesse ectopique avec instabilité hémodynamique ?",
+      "choix": [
+        "Une chirurgie urgente",
+        "Du méthotrexate",
+        "Un nouveau dosage d'hCG",
+        "Une surveillance à domicile"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une ectopique rompue peut causer une hémorragie mortelle ; elle demande un traitement définitif immédiat.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-traitement",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-T1-exclusion",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-05"
+      ],
+      "enonce": "Quel diagnostic évoquer chez un enfant de 10 mois avec douleurs par crises et selles sanglantes ?",
+      "choix": [
+        "Une invagination",
+        "Des coliques",
+        "Un reflux",
+        "Une hernie ombilicale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les douleurs durent de une à cinq minutes, avec retour à la normale entre les crises.",
+      "sources": [
+        {
+          "extrait": "SRC-HLI-crises",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-05",
+        "KE-026-06d"
+      ],
+      "enonce": "Quelle suite donner à une invagination soupçonnée chez un bébé redevenu calme ?",
+      "choix": [
+        "Une prise en charge immédiate",
+        "Un suivi dans 24 heures",
+        "Un essai d'antiacide",
+        "Un changement de lait"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'accalmie est trompeuse ; sans traitement rapide, l'intestin peut se perforer.",
+      "sources": [
+        {
+          "extrait": "SRC-HLI-urgence",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLI-crises",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-01b",
+        "KE-026-04"
+      ],
+      "enonce": "Quelle évolution de la douleur est typique d'une appendicite ?",
+      "choix": [
+        "Du nombril vers la droite",
+        "Du flanc vers l'aine",
+        "De la droite vers le dos",
+        "Du pubis vers l'épaule"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La douleur débute souvent près du nombril, puis se fixe en bas à droite.",
+      "sources": [
+        {
+          "extrait": "SRC-HLA-douleur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-026-04"
+      ],
+      "enonce": "Quelle question d'anamnèse aide à repérer une irritation péritonéale ?",
+      "choix": [
+        "La toux augmente-t-elle la douleur ?",
+        "Le lait donne-t-il des gaz ?",
+        "La douleur revient-elle au printemps ?",
+        "Le sommeil est-il réparateur ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une douleur aggravée par la marche, le mouvement ou la toux oriente vers un abdomen chirurgical.",
+      "sources": [
+        {
+          "extrait": "SRC-HLA-douleur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-01c",
+        "KE-026-05"
+      ],
+      "enonce": "Quelle imagerie choisir d'abord devant une appendicite soupçonnée chez un enfant ?",
+      "choix": [
+        "L'échographie",
+        "La tomodensitométrie",
+        "La radiographie simple",
+        "La scintigraphie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'échographie précède la tomodensitométrie, gardée pour les cas douteux.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-appendicite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-04"
+      ],
+      "enonce": "Quel constat à l'imagerie rend une diverticulite compliquée ?",
+      "choix": [
+        "Un abcès pelvien",
+        "Un diverticule isolé",
+        "Une paroi épaissie",
+        "Des selles retenues"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un abcès ou une perforation définissent la diverticulite compliquée, qui exige une évaluation chirurgicale.",
+      "sources": [
+        {
+          "extrait": "SRC-DIV-simple",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-DIV-compliquee",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-02",
+        "KE-026-04"
+      ],
+      "enonce": "Quel traitement convient à une diverticulite non compliquée chez un adulte en santé ?",
+      "choix": [
+        "Un analgésique non opioïde",
+        "Un antibiotique intraveineux",
+        "Un drainage percutané",
+        "Une colectomie élective"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La plupart des cas se traitent en externe sans antibiotique.",
+      "sources": [
+        {
+          "extrait": "SRC-DIV-simple",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-02",
+        "KE-026-04"
+      ],
+      "enonce": "Quel patient avec une diverticulite non compliquée devrait recevoir un antibiotique ?",
+      "choix": [
+        "Un greffé immunosupprimé",
+        "Un homme de 45 ans sain",
+        "Une femme constipée",
+        "Un patient déjà opéré"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les antibiotiques sont réservés aux personnes immunosupprimées et à celles en sepsis.",
+      "sources": [
+        {
+          "extrait": "SRC-DIV-atb",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-08"
+      ],
+      "enonce": "Un œil rouge avec photophobie chez une personne atteinte de colite ulcéreuse évoque quelle atteinte ?",
+      "choix": [
+        "Une uvéite",
+        "Une blépharite",
+        "Un chalazion",
+        "Une sécheresse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'uvéite est une manifestation extra-intestinale à évaluer d'urgence, même en rémission.",
+      "sources": [
+        {
+          "extrait": "SRC-EIM-uveite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-026-08"
+      ],
+      "enonce": "Quelle lésion cutanée accompagne souvent l'uvéite d'une maladie inflammatoire de l'intestin ?",
+      "choix": [
+        "L'érythème noueux",
+        "Le lichen plan",
+        "Le vitiligo",
+        "L'impétigo"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'uvéite est plus fréquente en présence d'un érythème noueux et de douleurs articulaires.",
+      "sources": [
+        {
+          "extrait": "SRC-EIM-erytheme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-02"
+      ],
+      "enonce": "Quel traitement éviter pour maintenir la rémission d'une maladie de Crohn ?",
+      "choix": [
+        "La prednisone",
+        "L'azathioprine",
+        "L'infliximab",
+        "L'ustékinumab"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les corticostéroïdes oraux ne servent pas au traitement d'entretien, quelle que soit la gravité.",
+      "sources": [
+        {
+          "extrait": "SRC-CGA-corticoides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-07b",
+        "KE-026-02"
+      ],
+      "enonce": "Quelle classe d'analgésiques éviter à long terme pour la douleur d'une colite ulcéreuse ?",
+      "choix": [
+        "Les opioïdes",
+        "Les antispasmodiques",
+        "L'acétaminophène",
+        "Les tricycliques"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les opioïdes masquent une poussée ou une complication et exposent à la dépendance.",
+      "sources": [
+        {
+          "extrait": "SRC-CGA-opioides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-07b"
+      ],
+      "enonce": "Quelle fibre recommander pour soulager un syndrome du côlon irritable ?",
+      "choix": [
+        "Le psyllium",
+        "Le son de blé",
+        "L'inuline",
+        "La cellulose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le psyllium est recommandé ; le son de blé est déconseillé.",
+      "sources": [
+        {
+          "extrait": "SRC-SCI-fodmap",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-07b"
+      ],
+      "enonce": "Quel médicament à faible dose est recommandé contre la douleur du côlon irritable ?",
+      "choix": [
+        "Un tricyclique",
+        "Un opioïde",
+        "Une benzodiazépine",
+        "Un anti-inflammatoire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un antidépresseur tricyclique à faible dose améliore les symptômes, avec des preuves de haute qualité.",
+      "sources": [
+        {
+          "extrait": "SRC-SCI-tca",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-026-07b"
+      ],
+      "enonce": "Quelle approche psychologique proposer dans le syndrome du côlon irritable ?",
+      "choix": [
+        "La thérapie cognitivo-comportementale",
+        "L'exposition prolongée en milieu naturel",
+        "La désensibilisation oculaire",
+        "La psychanalyse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La thérapie cognitivo-comportementale et l'hypnothérapie sont suggérées par la ligne directrice canadienne.",
+      "sources": [
+        {
+          "extrait": "SRC-SCI-psy",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-07c"
+      ],
+      "enonce": "Quel âge d'apparition des symptômes de côlon irritable fait demander une coloscopie ?",
+      "choix": [
+        "50 ans",
+        "25 ans",
+        "30 ans",
+        "40 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "À partir de 50 ans, des symptômes nouveaux imposent d'exclure un cancer et d'autres causes.",
+      "sources": [
+        {
+          "extrait": "SRC-SCI-colo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-026-01b",
+        "KE-026-01a"
+      ],
+      "enonce": "Quelle cause évoquer devant une douleur de trois heures après un repas gras, en soirée ?",
+      "choix": [
+        "Une colique biliaire",
+        "Une gastrite",
+        "Une appendicite",
+        "Une constipation"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La colique biliaire dure souvent de une à cinq heures, peut réveiller la nuit et empêche de trouver une position confortable.",
+      "sources": [
+        {
+          "extrait": "SRC-HLCB-crises",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-026-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-026-06a"
+      ],
+      "enonce": "Quel dépistage repère un risque d'urgence abdominale mortelle chez un homme de 70 ans ?",
+      "choix": [
+        "Une échographie de l'aorte",
+        "Une radiographie simple",
+        "Un dosage de l'amylase",
+        "Une gastroscopie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un dépistage unique de l'anévrisme de l'aorte abdominale par échographie est recommandé de 65 à 80 ans chez l'homme.",
+      "sources": [
+        {
+          "extrait": "SRC-GECSSP-AAA-recommandations",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

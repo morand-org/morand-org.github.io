@@ -1,0 +1,655 @@
+{
+  "sujet": {
+    "rang": 30,
+    "titre": "Dyspepsie"
+  },
+  "note": "Lot 11, questions éclair.",
+  "questions": [
+    {
+      "id": "E-030-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-030-01"
+      ],
+      "enonce": "Quelle cause non digestive exclure devant une épigastralgie d'effort chez une diabétique ?",
+      "choix": [
+        "Une ischémie myocardique",
+        "Une pneumonie",
+        "Une pyélonéphrite",
+        "Une hernie discale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une femme peut avoir un infarctus avec une douleur au haut de l'abdomen, sans pression à la poitrine.",
+      "sources": [
+        {
+          "extrait": "SRC-CS-femmes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-030-01"
+      ],
+      "enonce": "Quel facteur déclenchant oriente une « indigestion » vers une angine ?",
+      "choix": [
+        "L'effort",
+        "Le café",
+        "Le jeûne",
+        "La position couchée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'angine survient à l'effort, à l'émotion ou au froid et cède au repos ; elle peut imiter une brûlure d'estomac.",
+      "sources": [
+        {
+          "extrait": "SRC-CS-angine-stable",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-030-01"
+      ],
+      "enonce": "Quel examen demander d'abord devant une épigastralgie avec sueurs et nausées à 64 ans ?",
+      "choix": [
+        "Un électrocardiogramme",
+        "Une gastroscopie",
+        "Une échographie biliaire",
+        "Un test d'H. pylori"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les sueurs, les nausées et une gêne au haut du corps font partie des signes d'infarctus.",
+      "sources": [
+        {
+          "extrait": "SRC-CS-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-030-01"
+      ],
+      "enonce": "Quel médicament faire croquer si l'indigestion s'avère un infarctus soupçonné ?",
+      "choix": [
+        "L'acide acétylsalicylique",
+        "Le carbonate de calcium",
+        "Le clopidogrel",
+        "Le métoprolol"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On fait croquer une dose de 325 mg, ou deux de 81 mg, sans allergie connue.",
+      "sources": [
+        {
+          "extrait": "SRC-CS-gestes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Quelle est la première étape devant une dyspepsie sans signe d'alarme à 35 ans ?",
+      "choix": [
+        "Un test pour H. pylori",
+        "Une gastroscopie",
+        "Un transit baryté",
+        "Une manométrie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Avant 60 ans, on recherche H. pylori par un test non invasif et on le traite s'il est présent.",
+      "sources": [
+        {
+          "extrait": "SRC-DYS-HP",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CGA-60",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-030-03"
+      ],
+      "enonce": "À partir de quel âge une dyspepsie nouvelle justifie-t-elle une endoscopie ?",
+      "choix": [
+        "60 ans",
+        "30 ans",
+        "40 ans",
+        "75 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La ligne directrice canado-américaine suggère une endoscopie haute dès 60 ans pour exclure une lésion organique.",
+      "sources": [
+        {
+          "extrait": "SRC-DYS-60",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Que proposer si le test d'H. pylori est négatif dans une dyspepsie à 40 ans ?",
+      "choix": [
+        "Un inhibiteur de la pompe",
+        "Une trithérapie d'épreuve",
+        "Un antispasmodique",
+        "Un corticostéroïde"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un essai d'inhibiteur de la pompe à protons est l'étape suivante.",
+      "sources": [
+        {
+          "extrait": "SRC-DYS-HP",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Quelle option envisager quand l'inhibiteur de la pompe à protons échoue dans une dyspepsie ?",
+      "choix": [
+        "Un tricyclique",
+        "Un opioïde",
+        "Un antibiotique",
+        "Un anti-inflammatoire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un antidépresseur tricyclique ou un procinétique peut être essayé.",
+      "sources": [
+        {
+          "extrait": "SRC-DYS-suite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-030-02",
+        "KE-030-03"
+      ],
+      "enonce": "Quel examen éviter pour investiguer une dyspepsie, faute de précision ?",
+      "choix": [
+        "Le transit baryté",
+        "La gastroscopie",
+        "Le test à l'urée",
+        "L'antigène fécal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le transit gastroduodénal donne beaucoup de faux positifs et de faux négatifs.",
+      "sources": [
+        {
+          "extrait": "SRC-CGA-serie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Quels sont les deux premiers facteurs à chercher devant un ulcère peptique ?",
+      "choix": [
+        "H. pylori et AINS",
+        "Stress et café",
+        "Alcool et épices",
+        "Tabac et jeûne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'infection à H. pylori et les anti-inflammatoires non stéroïdiens (AINS) sont les deux causes les plus fréquentes.",
+      "sources": [
+        {
+          "extrait": "SRC-HLU-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Quelle réponse à l'antiacide est typique d'une douleur ulcéreuse ?",
+      "choix": [
+        "Un soulagement temporaire",
+        "Une aggravation nette",
+        "Une guérison durable",
+        "Un effet après deux jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La douleur de l'ulcère cède souvent pour un temps après un antiacide.",
+      "sources": [
+        {
+          "extrait": "SRC-HLU-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-030-03"
+      ],
+      "enonce": "Quel symptôme est préoccupant chez une personne dyspeptique ?",
+      "choix": [
+        "Des selles goudronneuses",
+        "Des éructations",
+        "Des ballonnements",
+        "Un goût acide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des selles noires ou des vomissements en marc de café signalent un saignement.",
+      "sources": [
+        {
+          "extrait": "SRC-HLU-saignement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-030-03",
+        "KE-030-02"
+      ],
+      "enonce": "Quel élément abaisse le seuil d'endoscopie chez un dyspeptique de 48 ans ?",
+      "choix": [
+        "Un père avec cancer gastrique",
+        "Une sœur avec reflux",
+        "Un oncle avec colite",
+        "Un frère avec calculs"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un antécédent familial de cancer gastrique ou une enfance dans un pays à haut risque justifie une endoscopie plus tôt.",
+      "sources": [
+        {
+          "extrait": "SRC-DYS-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Lequel de ces médicaments peut causer une dyspepsie ?",
+      "choix": [
+        "La théophylline",
+        "La lévothyroxine",
+        "Le bisoprolol",
+        "La loratadine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'acide acétylsalicylique, les antibiotiques, les corticostéroïdes, la digoxine et la théophylline sont en cause.",
+      "sources": [
+        {
+          "extrait": "SRC-HLD-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "De combien surélever la tête du lit pour réduire les brûlures nocturnes ?",
+      "choix": [
+        "15 à 20 cm",
+        "2 à 5 cm",
+        "30 à 35 cm",
+        "50 à 60 cm"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On surélève le cadre du lit avec des blocs ; ajouter des oreillers ne fonctionne pas.",
+      "sources": [
+        {
+          "extrait": "SRC-HLD-habitudes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Quel délai respecter entre le repas du soir et le coucher en cas de reflux ?",
+      "choix": [
+        "2 à 3 heures",
+        "30 minutes",
+        "1 heure",
+        "6 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Attendre deux à trois heures avant de s'allonger réduit les symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-HLD-habitudes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Quelle perte de poids peut déjà soulager une dyspepsie chez une personne obèse ?",
+      "choix": [
+        "2,5 à 4,5 kg",
+        "0,5 à 1 kg",
+        "10 à 12 kg",
+        "15 à 20 kg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une perte modeste suffit à améliorer les symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-HLD-habitudes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Que faire d'un inhibiteur de la pompe à protons pris depuis un an sans indication claire ?",
+      "choix": [
+        "Tenter l'arrêt",
+        "Doubler la dose",
+        "Ajouter un anti-H2",
+        "Passer à la voie veineuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On vérifie l'indication, la dose et la durée, et on tente l'arrêt ou la réduction chez la plupart des patients.",
+      "sources": [
+        {
+          "extrait": "SRC-CGA-ipp",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Quel examen confirme le mieux des calculs devant des crises épigastriques après repas gras ?",
+      "choix": [
+        "L'échographie",
+        "La gastroscopie",
+        "La radiographie simple",
+        "La coloscopie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'échographie abdominale est la meilleure façon de confirmer des calculs biliaires.",
+      "sources": [
+        {
+          "extrait": "SRC-HLCB-echo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-030-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-030-02"
+      ],
+      "enonce": "Quelle habitude cesser en priorité pour aider un ulcère peptique à guérir ?",
+      "choix": [
+        "Le tabagisme",
+        "Le petit-déjeuner",
+        "L'exercice",
+        "Les produits laitiers"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Cesser de fumer et limiter l'alcool favorisent la guérison.",
+      "sources": [
+        {
+          "extrait": "SRC-HLU-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

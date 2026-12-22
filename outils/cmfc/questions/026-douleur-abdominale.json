@@ -1,0 +1,665 @@
+{
+ "sujet": {
+  "rang": 26,
+  "titre": "Douleur abdominale"
+ },
+ "note": "Lot 11. Abdomen chirurgical, causes propres à l'âge et à la grossesse, maladies inflammatoires de l'intestin et suivi de la douleur chronique.",
+ "cas": [
+  {
+   "id": "C-026-01",
+   "milieu": "urgence",
+   "vignette": "Une femme de 27 ans se présente à l'urgence d'un petit hôpital sans chirurgien sur place. Elle a depuis quatre heures une douleur vive à la fosse iliaque droite et une douleur à l'épaule droite. Elle dit prendre la pilule de façon irrégulière ; ses dernières règles remontent à sept semaines. Elle a eu une salpingite à 21 ans. Elle est pâle. Tension artérielle : 92/54 mmHg ; pouls : 122. L'abdomen est tendu, avec défense.",
+   "questions": [
+    {
+     "id": "Q-026-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-026-03a",
+      "KE-026-06b",
+      "KE-026-06a"
+     ],
+     "enonce": "Quel test au chevet oriente immédiatement votre conduite ? Choisissez-en UNE.",
+     "choix": [
+      "Un test de grossesse",
+      "Un dépistage de chlamydia",
+      "Une bandelette urinaire",
+      "Une protéine C réactive"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Toute personne en âge de procréer avec une douleur abdominale a besoin d'un test de grossesse. Un retard de règles, une douleur à l'épaule et un antécédent de salpingite font craindre une grossesse ectopique.",
+     "pourquoi_pas": {
+      "1": "Il n'a pas de résultat immédiat et ne change pas la conduite d'urgence.",
+      "2": "Elle n'explique pas l'instabilité.",
+      "3": "Elle est peu spécifique et n'aide pas à décider maintenant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLBC-EC-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLBC-EC-risques",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-026-06a",
+      "KE-026-06b",
+      "KE-026-04"
+     ],
+     "enonce": "Le test est positif. Comment interprétez-vous la douleur à l'épaule ? Choisissez-en UNE.",
+     "choix": [
+      "Une colique biliaire associée",
+      "Une irritation du diaphragme par du sang",
+      "Une tendinite de la coiffe",
+      "Une pyélonéphrite ascendante"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une douleur à l'épaule est un signe reconnu de grossesse ectopique. Avec l'hypotension et la défense, elle suggère du sang dans le péritoine, donc une rupture.",
+     "pourquoi_pas": {
+      "0": "La vésicule n'explique ni le choc ni le test positif.",
+      "2": "Une cause mécanique ne donne pas d'instabilité.",
+      "3": "Il n'y a ni fièvre ni signe urinaire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLBC-EC-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLBC-EC-traitement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-003",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-026-06c",
+      "KE-026-06d"
+     ],
+     "enonce": "Quelles actions entreprenez-vous dans les prochaines minutes ? Choisissez-en TROIS.",
+     "choix": [
+      "Demander une épreuve croisée",
+      "Prescrire du méthotrexate",
+      "Amorcer un remplissage intraveineux",
+      "Répéter l'hCG dans 48 heures",
+      "Organiser un transfert en chirurgie",
+      "Demander une IRM pelvienne",
+      "Attendre l'échographie du lendemain",
+      "Donner un antibiotique contre une salpingite",
+      "Offrir un avortement médicamenteux"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "La patiente est instable : on réanime, on prépare du sang et on la dirige sans délai vers le traitement définitif, ici chirurgical. Une ectopique tubaire peut saigner au point d'être mortelle.",
+     "pourquoi_pas": {
+      "1": "Le traitement médical exige une patiente stable.",
+      "3": "Ce suivi convient à une grossesse de localisation indéterminée chez une patiente stable.",
+      "5": "Elle retarde le traitement.",
+      "6": "Attendre expose à un choc hémorragique.",
+      "7": "Une infection n'explique pas ce tableau.",
+      "8": "Il ne traite pas une grossesse ectopique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLBC-EC-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-T1-prelevements",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-T1-exclusion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-026-02",
+   "milieu": "urgence",
+   "vignette": "Un garçon de 9 mois est amené à l'urgence par son père. Depuis six heures, il a des crises de pleurs où il replie les jambes, d'une durée de deux à trois minutes, séparées par des périodes où il semble presque normal. Il a vomi trois fois. Il a eu un rhume la semaine dernière. La dernière couche contient des selles mêlées de mucus et de sang. L'abdomen est légèrement ballonné.",
+   "questions": [
+    {
+     "id": "Q-026-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-026-05",
+      "KE-026-06a"
+     ],
+     "enonce": "Quel diagnostic est le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Des coliques du nourrisson",
+      "Une invagination intestinale",
+      "Une allergie aux protéines du lait",
+      "Une sténose du pylore"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Des douleurs vives de une à cinq minutes, entrecoupées d'accalmies, des vomissements et des selles avec sang et mucus chez un jeune enfant évoquent une invagination intestinale.",
+     "pourquoi_pas": {
+      "0": "Les coliques touchent surtout les premiers mois et ne donnent pas de sang.",
+      "2": "Elle peut donner du sang, mais pas des crises aussi vives et brèves.",
+      "3": "Elle apparaît avant 3 mois et donne des vomissements en jet."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLI-crises",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-026-06d",
+      "KE-026-05"
+     ],
+     "enonce": "Il est calme au moment de votre examen et le père propose de rentrer. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un congé avec retour si la douleur reprend",
+      "Un essai de lait sans lactose pendant 48 heures",
+      "Une observation à domicile avec solution orale",
+      "Une imagerie et un avis chirurgical maintenant"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "L'accalmie fait partie du tableau. L'invagination se traite sans délai, car elle peut évoluer vers une perforation ou une péritonite.",
+     "pourquoi_pas": {
+      "0": "La reprise des crises est attendue ; attendre retarde le traitement.",
+      "1": "Le lait n'est pas en cause.",
+      "2": "La déshydratation est secondaire ; le problème est mécanique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLI-urgence",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLI-crises",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-026-01c",
+      "KE-026-05"
+     ],
+     "enonce": "Sa sœur de 10 ans, elle, a mal au ventre depuis ce matin : la douleur a commencé au nombril puis s'est déplacée à droite. Elle est stable. Quel examen d'imagerie demandez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Une échographie de l'abdomen",
+      "Une tomodensitométrie abdominale",
+      "Une radiographie simple",
+      "Un transit du grêle"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Devant une appendicite soupçonnée chez l'enfant, l'échographie est l'examen initial. La tomodensitométrie se garde pour les cas où l'échographie ne tranche pas.",
+     "pourquoi_pas": {
+      "1": "Elle irradie et ne vient pas avant l'échographie chez l'enfant.",
+      "2": "Elle est peu utile pour confirmer une appendicite.",
+      "3": "Il n'a pas de place dans une douleur aiguë de ce type."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH-appendicite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLA-douleur",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-007",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-026-04",
+      "KE-026-01a"
+     ],
+     "enonce": "Quels éléments de son histoire renforceraient l'hypothèse d'un abdomen chirurgical ? Choisissez-en DEUX.",
+     "choix": [
+      "Une douleur aggravée par la marche et la toux",
+      "Une douleur soulagée par la selle",
+      "Une douleur identique chaque dimanche soir",
+      "Une douleur continue qui s'intensifie",
+      "Des selles dures depuis un mois",
+      "Une douleur calmée par la distraction"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une douleur qui progresse et qui augmente au mouvement, à la marche ou à la toux traduit une irritation du péritoine et oriente vers une appendicite.",
+     "pourquoi_pas": {
+      "1": "Le soulagement par la défécation évoque un trouble fonctionnel.",
+      "2": "Un horaire répétitif suggère une douleur fonctionnelle.",
+      "4": "Elles orientent vers une constipation.",
+      "5": "Une douleur qui cède à la distraction est moins inquiétante."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLA-douleur",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-026-03",
+   "milieu": "bureau",
+   "vignette": "Un homme de 34 ans, atteint d'une maladie de Crohn, consulte pour un suivi. Il est en rémission depuis huit mois sous un agent biologique. Il a encore des crampes deux ou trois fois par semaine et demande de l'hydromorphone, qu'un ami lui a conseillée. Un médecin sans rendez-vous lui a aussi remis de la prednisone 10 mg « pour éviter une rechute ». Il se plaint d'un œil rouge depuis hier.",
+   "questions": [
+    {
+     "id": "Q-026-008",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-026-08"
+     ],
+     "enonce": "Quelles questions posez-vous au sujet de cet œil rouge pour reconnaître une atteinte liée à sa maladie ? Choisissez-en DEUX.",
+     "choix": [
+      "La lumière vous fait-elle mal",
+      "Portez-vous des lunettes de lecture",
+      "Un enfant a-t-il une conjonctivite",
+      "Votre vision est-elle embrouillée",
+      "Vos paupières sont-elles collées le matin",
+      "Utilisez-vous un écran le soir"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une uvéite antérieure donne un œil rouge avec photophobie, vision embrouillée ou céphalée. Elle ne suit pas toujours l'activité intestinale : la rémission ne l'écarte pas.",
+     "pourquoi_pas": {
+      "1": "Cela ne distingue pas une uvéite.",
+      "2": "Un contact malade oriente vers une conjonctivite infectieuse.",
+      "4": "Des paupières collées évoquent une conjonctivite bactérienne.",
+      "5": "La fatigue visuelle ne donne pas ce tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EIM-uveite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-026-08"
+     ],
+     "enonce": "Il a une photophobie nette et voit moins bien. Quelle est la conduite à tenir ? Choisissez-en UNE.",
+     "choix": [
+      "Des gouttes antibiotiques et un suivi dans 7 jours",
+      "Un lubrifiant oculaire et du repos visuel",
+      "Une évaluation urgente en ophtalmologie",
+      "Une augmentation de l'agent biologique"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une iritis soupçonnée demande une évaluation urgente : le traitement repose souvent sur un corticostéroïde topique après un examen à la lampe à fente.",
+     "pourquoi_pas": {
+      "0": "Elles ne traitent pas une uvéite et retardent le diagnostic.",
+      "1": "Elles soulagent une sécheresse, pas une inflammation intraoculaire.",
+      "3": "L'atteinte oculaire est d'abord à confirmer et à traiter localement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EIM-uveite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-026-02"
+     ],
+     "enonce": "Que lui recommandez-vous au sujet de la prednisone ? Choisissez-en UNE.",
+     "choix": [
+      "La garder à faible dose toute l'année",
+      "La prendre un jour sur deux en prévention",
+      "La doubler dès la moindre crampe",
+      "L'éviter comme traitement d'entretien"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Les corticostéroïdes oraux ne servent pas à maintenir la rémission d'une maladie de Crohn, quelle qu'en soit la gravité.",
+     "pourquoi_pas": {
+      "0": "Aucune dose sûre à long terme n'est établie et l'efficacité en entretien n'est pas démontrée.",
+      "1": "L'espacement ne change pas ce rapport bénéfice-risque.",
+      "2": "Des crampes en rémission ne prouvent pas une poussée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CGA-corticoides",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-026-02",
+      "KE-026-07b"
+     ],
+     "enonce": "Que lui répondez-vous au sujet de l'hydromorphone ? Choisissez-en UNE.",
+     "choix": [
+      "Un usage prolongé peut masquer une complication",
+      "Une dose fixe au coucher convient à long terme",
+      "Elle est préférable à un antispasmodique",
+      "Elle traite aussi l'inflammation de l'intestin"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'usage prolongé d'opioïdes pour la douleur abdominale est à éviter dans les maladies inflammatoires de l'intestin : il peut masquer une poussée, une perforation ou un mégacôlon.",
+     "pourquoi_pas": {
+      "1": "L'usage prolongé est justement déconseillé.",
+      "2": "Les opioïdes ralentissent le transit et exposent à la dépendance.",
+      "3": "Ils n'ont pas d'effet anti-inflammatoire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CGA-opioides",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-026-04",
+   "milieu": "hopital",
+   "vignette": "Un homme de 52 ans est évalué à l'unité d'hospitalisation brève pour une douleur à la fosse iliaque gauche apparue il y a deux jours. Température : 37,9 °C ; tension artérielle : 132/80 mmHg ; pouls : 84. L'abdomen est sensible à gauche, sans défense. Il ne prend aucun médicament. La tomodensitométrie montre une inflammation autour de diverticules du sigmoïde, sans air libre ni collection.",
+   "questions": [
+    {
+     "id": "Q-026-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-026-04",
+      "KE-026-01c"
+     ],
+     "enonce": "Comment classez-vous cette diverticulite ? Choisissez-en UNE.",
+     "choix": [
+      "Compliquée, à cause de la fièvre légère",
+      "Non compliquée, sans abcès ni perforation",
+      "Compliquée, à cause de l'âge",
+      "Indéterminée sans coloscopie immédiate"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une diverticulite est non compliquée quand l'imagerie montre des diverticules enflammés sans perforation ni abcès.",
+     "pourquoi_pas": {
+      "0": "La classification repose sur l'imagerie, pas sur une fièvre légère.",
+      "2": "L'âge n'entre pas dans la définition.",
+      "3": "La coloscopie n'est pas requise pour classer l'épisode aigu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DIV-simple",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-026-04",
+      "KE-026-02"
+     ],
+     "enonce": "Il tolère les liquides et sa douleur est modérée. Quel traitement proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un antibiotique intraveineux pendant 7 jours",
+      "Une résection élective du sigmoïde",
+      "Un congé avec analgésie non opioïde",
+      "Un opioïde à libération prolongée"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La plupart des diverticulites non compliquées se traitent en externe avec un analgésique non opioïde. Les antibiotiques sont réservés aux personnes immunosupprimées ou en sepsis.",
+     "pourquoi_pas": {
+      "0": "Les antibiotiques n'accélèrent pas la guérison d'une forme non compliquée.",
+      "1": "Une chirurgie ne se décide pas après un premier épisode simple.",
+      "3": "Il ralentit l'intestin et expose à la dépendance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DIV-simple",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIV-atb",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-014",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-026-04",
+      "KE-026-06a",
+      "KE-026-06d"
+     ],
+     "enonce": "Avant son départ, la situation change. Quelles constatations vous feraient demander un avis chirurgical urgent ? Choisissez-en DEUX.",
+     "choix": [
+      "Un abdomen rigide à l'examen",
+      "Une constipation depuis hier",
+      "De l'air libre sur un nouveau cliché",
+      "Une température de 37,6 °C",
+      "Un appétit encore faible",
+      "Une douleur à 3 sur 10 au repos"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Un abdomen rigide et de l'air libre indiquent une perforation : la diverticulite devient compliquée et exige une évaluation chirurgicale urgente et des antibiotiques.",
+     "pourquoi_pas": {
+      "1": "Elle est fréquente pendant l'épisode et se surveille.",
+      "3": "La température baisse ; c'est rassurant.",
+      "4": "Il revient en quelques jours.",
+      "5": "Une douleur faible et stable va dans le bon sens."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DIV-compliquee",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-026-015",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-026-07a",
+      "KE-026-07c"
+     ],
+     "enonce": "Au suivi, six semaines plus tard, il rapporte des selles plus étroites et 4 kg perdus. Comment interprétez-vous ces symptômes ? Choisissez-en UNE.",
+     "choix": [
+      "Une séquelle attendue de la diverticulite",
+      "Un syndrome du côlon irritable",
+      "Une adaptation à un régime sans fibres",
+      "Un cancer colorectal à exclure par coloscopie"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Un changement des habitudes intestinales et une perte de poids chez un homme de plus de 50 ans imposent d'exclure un cancer colorectal. Le suivi sert à repérer ces signes nouveaux.",
+     "pourquoi_pas": {
+      "0": "Une perte de poids tardive n'est pas une séquelle attendue.",
+      "1": "Un début après 50 ans demande d'abord une coloscopie.",
+      "2": "Un régime n'explique pas une perte de poids inexpliquée avec selles étroites."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCI-colo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCH-rsosi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

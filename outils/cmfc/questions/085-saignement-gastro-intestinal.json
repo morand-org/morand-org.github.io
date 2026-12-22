@@ -1,0 +1,674 @@
+{
+ "sujet": {
+  "rang": 85,
+  "titre": "Saignement gastro-intestinal"
+ },
+ "note": "Lot 11. Source haute ou basse, varices, faux saignements, patients à risque et causes sérieuses d'un saignement bas.",
+ "cas": [
+  {
+   "id": "C-085-01",
+   "milieu": "urgence",
+   "vignette": "Un homme de 58 ans est amené en ambulance après s'être évanoui. Il a eu deux selles rouge foncé et abondantes depuis ce matin. Il répond à vos questions. Tension artérielle : 88/50 mmHg ; pouls : 124. Il a une prothèse de hanche posée il y a six semaines et prend du naproxène depuis. Il ne boit pas d'alcool. Son foie n'est pas palpable et il n'a ni ictère ni angiome stellaire.",
+   "questions": [
+    {
+     "id": "Q-085-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-085-01"
+     ],
+     "enonce": "Quels éléments de l'histoire orienteraient vers une source haute malgré le sang rouge ? Choisissez-en DEUX.",
+     "choix": [
+      "Des selles noires les jours précédents",
+      "Une constipation de longue date",
+      "Un ulcère déjà traité",
+      "Une coloscopie normale l'an dernier",
+      "Une douleur à la défécation",
+      "Des hémorroïdes connues"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Des selles noires ou rouge foncé peuvent venir d'un ulcère. Un ulcère antérieur et la prise d'anti-inflammatoires rendent une source haute plus probable, même si le sang est rouge quand le saignement est abondant.",
+     "pourquoi_pas": {
+      "1": "Elle est associée aux diverticules et aux hémorroïdes.",
+      "3": "Elle rend une tumeur colique moins probable, sans orienter vers le haut avec certitude.",
+      "4": "Elle évoque une fissure anale.",
+      "5": "Elles donnent un sang rouge vif à la surface des selles."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU-saignement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLU-risques",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-085-04",
+      "KE-085-01"
+     ],
+     "enonce": "Il confirme des selles noires depuis trois jours. Quelle est votre priorité ? Choisissez-en UNE.",
+     "choix": [
+      "Obtenir une coloscopie d'urgence",
+      "Poser une sonde nasogastrique",
+      "Donner un antagoniste H2",
+      "Amorcer la réanimation liquidienne"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Devant une hémorragie digestive avec instabilité hémodynamique, la réanimation passe en premier ; l'endoscopie haute suit dans les 24 heures.",
+     "pourquoi_pas": {
+      "0": "L'histoire oriente vers une source haute et le patient n'est pas prêt pour cet examen.",
+      "1": "Elle est à considérer chez certains patients et ne retarde pas la réanimation.",
+      "2": "Cette classe n'est pas recommandée dans un saignement ulcéreux aigu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSD-reanimation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSD-24h",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-HSD-H2",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-085-04"
+     ],
+     "enonce": "Après deux litres de cristalloïdes, sa tension est de 112/70 mmHg. Il n'a pas de maladie cardiovasculaire. À partir de quelle hémoglobine envisagez-vous une transfusion ? Choisissez-en UNE.",
+     "choix": [
+      "Moins de 120 g/L",
+      "Moins de 100 g/L",
+      "Moins de 80 g/L",
+      "Moins de 50 g/L"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Sans maladie cardiovasculaire, on suggère de transfuser sous 80 g/L ; le seuil est plus élevé quand une maladie cardiovasculaire est présente. En hémorragie massive, on n'attend pas la valeur de l'hémoglobine.",
+     "pourquoi_pas": {
+      "0": "Ce seuil exposerait à des transfusions inutiles.",
+      "1": "Un seuil plus élevé se discute surtout en présence d'une maladie cardiovasculaire.",
+      "3": "Attendre ce niveau expose à une ischémie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSD-transfusion",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-085-03"
+     ],
+     "enonce": "Un ulcère duodénal est traité par endoscopie. Avant son congé, il demande comment soulager sa hanche. Que proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "De l'acétaminophène en premier",
+      "Du naproxène à demi-dose",
+      "De l'ibuprofène au besoin",
+      "De l'acide acétylsalicylique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les anti-inflammatoires non stéroïdiens sont une cause majeure d'ulcère et leur reprise favorise la récidive. On choisit un analgésique sans effet sur la muqueuse gastrique.",
+     "pourquoi_pas": {
+      "1": "Le risque persiste à dose réduite après un saignement récent.",
+      "2": "C'est aussi un anti-inflammatoire non stéroïdien.",
+      "3": "Il expose au même risque digestif."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLU-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-085-02",
+   "milieu": "urgence",
+   "vignette": "Un homme de 49 ans vomit du sang rouge depuis une heure. Il boit six à huit bières par jour depuis des années. Il a l'abdomen distendu, des angiomes stellaires au thorax et les paumes rouges. Tension artérielle : 102/60 mmHg ; pouls : 108. Il est orienté. Il dit prendre de l'ibuprofène pour des maux de tête, deux ou trois fois par mois.",
+   "questions": [
+    {
+     "id": "Q-085-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-085-06a",
+      "KE-085-06b"
+     ],
+     "enonce": "Quelle source de saignement est la plus probable et change la prise en charge ? Choisissez-en UNE.",
+     "choix": [
+      "Un ulcère lié à l'ibuprofène",
+      "Des varices œsophagiennes",
+      "Une déchirure de Mallory-Weiss",
+      "Une œsophagite érosive"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "L'alcool, l'ascite, les angiomes stellaires et l'érythème palmaire évoquent une cirrhose avec hypertension portale. Le saignement variqueux est plus probable et se traite différemment.",
+     "pourquoi_pas": {
+      "0": "Il reste possible, mais un usage aussi rare et les signes de cirrhose orientent ailleurs.",
+      "2": "Elle suit des efforts de vomissement ; ici, le sang est apparu d'emblée.",
+      "3": "Elle saigne plutôt peu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLV-cause",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-006",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-085-06b"
+     ],
+     "enonce": "Quel antécédent renforcerait le plus cette hypothèse ? Choisissez-en UNE.",
+     "choix": [
+      "Une cirrhose connue avec varices dépistées",
+      "Un reflux traité par oméprazole",
+      "Une chirurgie de hernie hiatale",
+      "Un ulcère traité dans l'enfance"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le risque de saignement augmente avec la gravité de la maladie du foie et la taille des varices. Un dépistage endoscopique est recommandé dès le diagnostic de cirrhose.",
+     "pourquoi_pas": {
+      "1": "Il oriente vers une œsophagite.",
+      "2": "Elle n'est pas associée à l'hypertension portale.",
+      "3": "Il oriente vers une récidive ulcéreuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLV-cause",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLV-depistage",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-085-06b"
+     ],
+     "enonce": "Vous le réanimez et appelez le gastroentérologue. Quel traitement pharmacologique ajoutez-vous, propre à ce type de saignement ? Choisissez-en UNE.",
+     "choix": [
+      "Un antagoniste H2 intraveineux",
+      "Un vasoconstricteur splanchnique",
+      "Un bêtabloquant oral immédiat",
+      "Un antiacide à forte dose"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un vasoconstricteur réduit le débit vers la veine porte et s'ajoute à la ligature endoscopique. Dans un saignement ulcéreux, au contraire, l'octréotide n'est pas recommandé de routine.",
+     "pourquoi_pas": {
+      "0": "Il n'est pas efficace contre un saignement aigu.",
+      "2": "Il sert à prévenir un saignement, pas à le traiter chez un patient tachycarde qui saigne.",
+      "3": "Il n'agit pas sur la pression portale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLV-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSD-H2",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-008",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-085-03",
+      "KE-085-06b"
+     ],
+     "enonce": "Le saignement est maîtrisé par ligature. Quelles mesures réduisent le risque de récidive à son retour à la maison ? Choisissez-en DEUX.",
+     "choix": [
+      "Un bêtabloquant",
+      "Un anticoagulant prophylactique",
+      "Un supplément de fer intraveineux",
+      "L'arrêt de l'alcool",
+      "Un repos au lit de six semaines",
+      "Un régime riche en vitamine K"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Un bêtabloquant abaisse la pression dans les varices. L'arrêt de l'alcool limite la progression de la maladie du foie, dont dépend le risque de saignement. La récidive est la plus fréquente dans les six premières semaines.",
+     "pourquoi_pas": {
+      "1": "Il augmenterait le risque de saignement.",
+      "2": "Il traite une carence, sans effet sur la récidive.",
+      "4": "Il n'a pas d'effet sur la pression portale.",
+      "5": "Il ne corrige pas une atteinte hépatique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLV-recidive",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLV-cause",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-085-03",
+   "milieu": "bureau",
+   "vignette": "Une femme de 57 ans, sous apixaban pour une fibrillation auriculaire, consulte parce qu'elle voit du sang rouge sur le papier et dans la cuvette depuis cinq semaines. Elle a des hémorroïdes depuis ses grossesses. Ses selles sont devenues plus fréquentes. Elle se sent bien. Tension artérielle : 128/76 mmHg ; pouls : 72. L'examen anal montre deux hémorroïdes externes non thrombosées. Son hémoglobine est passée de 138 à 119 g/L en un an.",
+   "questions": [
+    {
+     "id": "Q-085-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-085-05"
+     ],
+     "enonce": "Elle attribue ce sang aux hémorroïdes et à l'apixaban. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
+     "choix": [
+      "Une crème contre les hémorroïdes et un suivi",
+      "Un arrêt de l'apixaban pendant un mois",
+      "Une coloscopie pour chercher une lésion",
+      "Un test immunochimique fécal annuel"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un saignement rectal avec un changement des habitudes intestinales et une baisse de l'hémoglobine demande une coloscopie, même si des hémorroïdes ou un anticoagulant semblent l'expliquer.",
+     "pourquoi_pas": {
+      "0": "Traiter la cause évidente ferait manquer un cancer ou une maladie inflammatoire.",
+      "1": "L'arrêt expose à un accident vasculaire cérébral et n'explique pas la source du sang.",
+      "3": "Ce test s'adresse aux personnes sans symptôme ; il peut rassurer à tort."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH-rsosi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLR-anticoagulant",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-HLHD-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-010",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-085-05"
+     ],
+     "enonce": "Quels renseignements aident à évaluer une cause sérieuse chez elle ? Choisissez-en TROIS.",
+     "choix": [
+      "Un cancer colorectal chez un parent proche",
+      "La taille de ses bébés à la naissance",
+      "Une perte de poids involontaire",
+      "L'heure à laquelle elle prend l'apixaban",
+      "Des douleurs articulaires avec des aphtes",
+      "Son horaire de travail",
+      "Son apport en produits laitiers",
+      "Le nombre de ses grossesses",
+      "Sa tolérance à l'effort de marche"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Une histoire familiale et une perte de poids orientent vers un cancer. Des arthralgies et des aphtes évoquent une maladie inflammatoire de l'intestin.",
+     "pourquoi_pas": {
+      "1": "Elle n'oriente pas la cause d'un saignement actuel.",
+      "3": "L'heure de la prise compte peu ; la dose et les interactions comptent davantage.",
+      "5": "Il n'aide pas à cerner la cause.",
+      "6": "Il compte pour une intolérance, pas pour un saignement.",
+      "7": "Il explique les hémorroïdes, déjà connues.",
+      "8": "Elle aide à juger la tolérance à l'anémie, pas la cause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLHD-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EIM-liste",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-011",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-085-03"
+     ],
+     "enonce": "La coloscopie montre un polype, retiré sans complication. Un mois plus tard, elle a un ulcère duodénal traité et doit garder son anticoagulant. Que prescrivez-vous pour réduire le risque de saignement haut ? Choisissez-en UNE.",
+     "choix": [
+      "Un antiacide au besoin",
+      "Un inhibiteur de la pompe à protons",
+      "Un antagoniste H2 au coucher",
+      "Du bismuth chaque jour"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Après un ulcère qui a saigné ou à risque, une personne qui doit poursuivre un anticoagulant bénéficie d'une prophylaxie par inhibiteur de la pompe à protons.",
+     "pourquoi_pas": {
+      "0": "Il soulage sans protéger.",
+      "2": "Il protège moins bien et n'est pas l'option suggérée.",
+      "3": "Il noircit les selles et complique la surveillance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSD-prophylaxie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-085-04",
+   "milieu": "domicile",
+   "vignette": "Vous visitez à domicile un homme de 79 ans, en perte d'autonomie. Son aide familiale a remarqué des selles noires depuis quatre jours. Il ne se plaint de rien et mange bien. Il prend du sulfate ferreux depuis deux semaines pour une anémie découverte en laboratoire, de l'acide acétylsalicylique pour un infarctus ancien et du métoprolol. Tension artérielle : 124/70 mmHg assis et 118/70 debout ; pouls : 68.",
+   "questions": [
+    {
+     "id": "Q-085-012",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-085-02"
+     ],
+     "enonce": "Quelles questions posez-vous pour chercher une explication bénigne à cette couleur ? Choisissez-en DEUX.",
+     "choix": [
+      "Les selles étaient-elles noires avant le fer",
+      "A-t-il mangé beaucoup de carottes",
+      "A-t-il pris du bismuth pour l'estomac",
+      "A-t-il bu plus d'eau que d'habitude",
+      "A-t-il cessé de prendre des vitamines",
+      "A-t-il mangé plus de riz que d'habitude"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Le fer et le sous-salicylate de bismuth noircissent les selles, et les betteraves les rougissent. Le moment d'apparition par rapport au fer aide à trancher.",
+     "pourquoi_pas": {
+      "1": "Les carottes ne noircissent pas les selles.",
+      "3": "L'hydratation change la consistance, pas la couleur.",
+      "4": "Cela n'explique pas une couleur noire.",
+      "5": "Le riz pâlit plutôt les selles."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLR-couleur",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-085-03",
+      "KE-085-04"
+     ],
+     "enonce": "Les selles ont noirci deux jours avant le début du fer ; elles sont collantes et malodorantes. Son pouls est à 68. Comment interprétez-vous ce pouls ? Choisissez-en UNE.",
+     "choix": [
+      "Il écarte un saignement important",
+      "Il confirme l'effet du fer",
+      "Il indique une bonne réserve cardiaque",
+      "Le métoprolol peut masquer une tachycardie"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Un bêtabloquant empêche l'accélération du pouls : une fréquence normale ne rassure pas. Le patient âgé, sous acide acétylsalicylique, est à haut risque et peut nécessiter un traitement rapide avant tout signe de choc.",
+     "pourquoi_pas": {
+      "0": "Un pouls normal sous bêtabloquant ne permet pas de conclure.",
+      "1": "Le fer ne modifie pas le pouls et n'explique pas la chronologie.",
+      "2": "Cette mesure au repos ne renseigne pas sur la réserve."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLHD-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-085-04"
+     ],
+     "enonce": "À l'hôpital, son hémoglobine est à 84 g/L et son urée est élevée. Le résident propose un congé avec une gastroscopie en externe. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un congé convient, car sa tension est normale",
+      "Le score de Glasgow-Blatchford dépasse 1 : on l'admet",
+      "Un congé convient si le fer est cessé",
+      "L'admission dépend du résultat d'un test fécal"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un score de Glasgow-Blatchford de 1 ou moins repère les patients à très faible risque qui peuvent éviter l'hospitalisation. Avec cette hémoglobine et cette urée, il le dépasse ; on l'admet pour une endoscopie dans les 24 heures.",
+     "pourquoi_pas": {
+      "0": "La tension normale ne suffit pas à définir un faible risque.",
+      "2": "L'arrêt du fer ne change pas le risque de saignement.",
+      "3": "Ce test n'a pas de place dans un saignement évident."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSD-GBS",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSD-24h",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-085-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-085-04"
+     ],
+     "enonce": "L'endoscopie est prévue dans douze heures. Quel rôle peut jouer un inhibiteur de la pompe à protons donné d'ici là ? Choisissez-en UNE.",
+     "choix": [
+      "Réduire la gravité de la lésion à traiter",
+      "Remplacer l'endoscopie s'il cesse de saigner",
+      "Rendre la transfusion inutile",
+      "Permettre de reporter l'examen de 72 heures"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Avant l'endoscopie, un inhibiteur de la pompe à protons peut rendre la lésion moins à risque et réduire le besoin d'une intervention, mais il ne retarde pas l'examen.",
+     "pourquoi_pas": {
+      "1": "L'endoscopie reste nécessaire pour trouver et traiter la source.",
+      "2": "La transfusion dépend de l'hémoglobine et de l'état clinique.",
+      "3": "L'examen se fait dans les 24 heures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSD-ipp",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSD-24h",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
