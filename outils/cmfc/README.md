@@ -82,7 +82,7 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 81 sujets sur 105, 377 cas et 1453 questions, plus 1876 questions éclair, aucune relue ; 394 sources, 2079 extraits vérifiés.
+État au 2026-12-22 : 87 sujets sur 105, 403 cas et 1559 questions, plus 2029 questions éclair, aucune relue ; 441 sources, 2279 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|
@@ -91,6 +91,7 @@ node outils/cmfc/verifier-banque.mjs
 | Anémie | 6 | 22 | 25 |
 | Antibiotiques | 4 | 15 | 23 |
 | Anxiété | 4 | 14 | 28 |
+| Aptitude mentale | 5 | 21 | 25 |
 | Arthropathie | 5 | 19 | 24 |
 | Asthme | 7 | 26 | 24 |
 | Cancer | 5 | 20 | 23 |
@@ -105,6 +106,7 @@ node outils/cmfc/verifier-banque.mjs
 | Déshydratation | 4 | 16 | 22 |
 | Diabète | 7 | 28 | 21 |
 | Diarrhée | 4 | 16 | 24 |
+| Douleur | 5 | 21 | 27 |
 | Douleur abdominale | 4 | 15 | 22 |
 | Douleur au cou | 4 | 15 | 21 |
 | Douleur chronique | 3 | 11 | 19 |
@@ -129,6 +131,9 @@ node outils/cmfc/verifier-banque.mjs
 | Hyperlipidémie | 4 | 15 | 25 |
 | Hypertension | 8 | 27 | 19 |
 | Œil rouge | 5 | 20 | 25 |
+| Immigrants | 4 | 16 | 25 |
+| Immunisation | 5 | 20 | 25 |
+| Incapacité | 3 | 12 | 24 |
 | Infection urinaire | 4 | 19 | 23 |
 | Infections | 5 | 18 | 20 |
 | Infections des voies respiratoires supérieures | 4 | 17 | 25 |
@@ -142,6 +147,7 @@ node outils/cmfc/verifier-banque.mjs
 | Maladie chronique | 4 | 16 | 21 |
 | Maladie pulmonaire obstructive chronique (MPOC) | 5 | 20 | 22 |
 | Masse au sein | 6 | 27 | 33 |
+| Médecine des voyages | 4 | 16 | 27 |
 | Méningite | 7 | 23 | 15 |
 | Ménopause | 4 | 15 | 23 |
 | Nouveau-né | 4 | 19 | 28 |
@@ -168,7 +174,7 @@ node outils/cmfc/verifier-banque.mjs
 | Usage de substances et addiction | 4 | 14 | 27 |
 | Vaginite | 5 | 16 | 25 |
 
-Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 11 %, urgence 20 %, domicile 15 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 33 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 35 %, prise en charge 32 %, prévention 15 %.
+Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 11 %, urgence 20 %, domicile 14 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 33 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 32 %, prévention 15 %.
 
 Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
@@ -344,6 +350,15 @@ de l'adulte, mise à jour 2025 sur les médicaments), ligne directrice canadienn
 canadiennes en matière de mouvement, Le Médecin de famille canadien, Groupe d'étude canadien, Choisir avec soin, Diabète Canada.
 Sources provinciales signalées dans la page : BC Guidelines et HealthLink BC. Limites : KE-081-06 (limites aux consultations) ne
 repose que sur le résumé d'une étude canadienne ; plusieurs articles (fatigue, perte de poids, suivi du cancer du sein) n'ont été lus qu'en résumé.
+
+Lot 16 (aptitude mentale, douleur, immigrants, immunisation, incapacité, médecine des voyages ; choisi selon la
+recommandation, publication sans consultation). Sources nationales ou canadiennes : Société canadienne de pédiatrie (énoncés et
+Soins aux enfants néo-canadiens), Association canadienne de protection médicale, ISMP Canada, Choisir avec soin, Centre canadien
+d'hygiène et de sécurité au travail, voyage.gc.ca, JAMC, Le Médecin de famille canadien. Sources provinciales signalées dans la page :
+Protocole d'immunisation du Québec, Guide santé-voyage de l'INSPQ, Collège des médecins, Curateur public, MSSS, Éducaloi, BC
+Guidelines, HealthLink BC. Limites : pas de question sur les âges et les doses du calendrier vaccinal ; les effets de la perte du
+permis de conduire (KE-007-08) reposent surtout sur le jugement clinique ; les règles de garde sont celles du Québec, signalées
+comme telles ; plusieurs articles n'ont été lus qu'en résumé.
 
 ## Relecture des distracteurs (22 décembre 2026)
 
