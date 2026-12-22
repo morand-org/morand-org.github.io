@@ -31,7 +31,7 @@ const REGIONS = {
 };
 
 const sources = Object.fromEntries(process.argv.slice(2).map(a => a.split("=")));
-const tete = titre => `<!doctype html>
+const tete = (titre, description, adresse) => `<!doctype html>
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
@@ -41,7 +41,8 @@ const tete = titre => `<!doctype html>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(titre)} | MSK Morand</title>
 <!-- Produit par node outils/locomoteur/fiches-patients.mjs. -->
-<meta name="description" content="Fiches d'information et d'exercices à remettre au patient, une par pathologie, prêtes à imprimer.">
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="https://www.morand.org/${adresse}">
 <meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
@@ -100,7 +101,7 @@ for (const [region, R] of Object.entries(REGIONS)) {
     if (dx) liens[region][dx] = { u, titre: f.titre2 };
   }
   const ko = f => Math.round(fs.statSync(path.join(RACINE, f.u)).size / 1024);
-  fs.writeFileSync(path.join(dossier, "index.html"), tete(`${R.nom} : fiches patients`) + `  <nav class="hy-fil" aria-label="Fil d'Ariane"><a href="/locomoteur/">MSK Morand</a><span aria-hidden="true">›</span><a href="/locomoteur/patients/">Fiches patients</a><span aria-hidden="true">›</span><span>${esc(R.nom)}</span></nav>
+  fs.writeFileSync(path.join(dossier, "index.html"), tete(`${R.nom} : fiches patients`, `Fiches à remettre au patient, ${R.nom.toLocaleLowerCase("fr-CA")} : information et exercices, une par pathologie, prêtes à imprimer.`, `locomoteur/${region}/patients/`) + `  <nav class="hy-fil" aria-label="Fil d'Ariane"><a href="/locomoteur/">MSK Morand</a><span aria-hidden="true">›</span><a href="/locomoteur/patients/">Fiches patients</a><span aria-hidden="true">›</span><span>${esc(R.nom)}</span></nav>
   <section class="cr-intro hy-intro">
     <h1>${esc(R.nom)}</h1>
     <p class="cr-devise">Fiches patients</p>
@@ -122,7 +123,7 @@ fs.writeFileSync(path.join(RACINE, "locomoteur/fiches-patients.js"), `/* Produit
 // Page « Fiches patients » : les régions ; à l'accueil, une seule carte (entre <!-- fiches-patients --> et <!-- /fiches-patients -->).
 const total = resume.reduce((n, r) => n + r.n, 0);
 fs.mkdirSync(path.join(RACINE, "locomoteur/patients"), { recursive: true });
-fs.writeFileSync(path.join(RACINE, "locomoteur/patients/index.html"), tete("Fiches patients") + `  <nav class="hy-fil" aria-label="Fil d'Ariane"><a href="/locomoteur/">MSK Morand</a><span aria-hidden="true">›</span><span>Fiches patients</span></nav>
+fs.writeFileSync(path.join(RACINE, "locomoteur/patients/index.html"), tete("Fiches patients", "Fiches d'information et d'exercices à remettre au patient, une par pathologie, prêtes à imprimer.", "locomoteur/patients/") + `  <nav class="hy-fil" aria-label="Fil d'Ariane"><a href="/locomoteur/">MSK Morand</a><span aria-hidden="true">›</span><span>Fiches patients</span></nav>
   <section class="cr-intro hy-intro">
     <h1>Fiches patients</h1>
     <p class="cr-devise">À remettre au patient, par région</p>

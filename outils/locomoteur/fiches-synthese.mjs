@@ -13,10 +13,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { quebeciser } from "./termes-quebec.mjs";
+import { canonique } from "../canonique.mjs";
 
 const ICI = path.dirname(new URL(import.meta.url).pathname), RACINE = path.resolve(ICI, "../..");
 const SOURCES = path.join(ICI, "sources/medecine-sportive");
-const ecrire = (f, t) => { fs.mkdirSync(path.dirname(path.join(RACINE, f)), { recursive: true }); fs.writeFileSync(path.join(RACINE, f), t); };
+const ecrire = (f, t) => { fs.mkdirSync(path.dirname(path.join(RACINE, f)), { recursive: true }); fs.writeFileSync(path.join(RACINE, f), canonique(f, t)); };
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const sansAccents = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 const slug = t => sansAccents(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");

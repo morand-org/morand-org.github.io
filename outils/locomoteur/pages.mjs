@@ -3,6 +3,7 @@
      node outils/locomoteur/pages.mjs */
 import fs from "node:fs";
 import path from "node:path";
+import { canonique } from "../canonique.mjs";
 const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
 
@@ -32,7 +33,7 @@ for (const r of REGIONS) {
 
 const prets = REGIONS.filter(x => x.pret).map(x => x.id).join(",");
 const avecRegions = h => h.replace(/<body class="lo-outil" data-articulation="([a-z]+)"( data-regions="[^"]*")?>/, `<body class="lo-outil" data-articulation="$1" data-regions="${prets}">`);
-fs.writeFileSync(path.join(RACINE, "locomoteur/genou/index.html"), avecRegions(lire("locomoteur/genou/index.html")));
+fs.writeFileSync(path.join(RACINE, "locomoteur/genou/index.html"), canonique("locomoteur/genou/index.html", avecRegions(lire("locomoteur/genou/index.html"))));
 const modele = lire("locomoteur/genou/index.html");
 for (const r of REGIONS.filter(x => x.pret && x.id !== "genou")) {
   const minu = r.douleur[0].toLowerCase() + r.douleur.slice(1);
@@ -46,7 +47,7 @@ for (const r of REGIONS.filter(x => x.pret && x.id !== "genou")) {
     .replace("<p class=\"cr-lead\">Douleur au genou. Cochez", `<p class="cr-lead">${r.lead} Cochez`)
     .replace('<a class="cr-vue" href="/locomoteur/genou/" aria-current="page">Genou</a>', `<a class="cr-vue" href="/locomoteur/${r.id}/" aria-current="page">${r.nom}</a>`);
   if (h.includes("donnees-genou") || h.includes('"genou"')) throw new Error(`Page ${r.id} : remplacement incomplet`);
-  fs.writeFileSync(path.join(RACINE, `locomoteur/${r.id}/index.html`), h);
+  fs.writeFileSync(path.join(RACINE, `locomoteur/${r.id}/index.html`), canonique(`locomoteur/${r.id}/index.html`, h));
   console.log(`locomoteur/${r.id}/index.html`);
 }
 
@@ -55,13 +56,13 @@ for (const r of REGIONS.filter(x => x.pret && x.id !== "genou")) {
   const h = modele.replace("<title>Genou | MSK Morand</title>", "<title>Consultation | MSK Morand</title>")
     .replace('<script src="/locomoteur/genou/donnees-genou.js" defer></script>\n', "").replace('<script src="/locomoteur/genou/aide-memoire-genou.js" defer></script>\n', "")
     .replace('data-articulation="genou"', 'data-articulation="consultation"')
-    .replace("pour la douleur au genou : anamnèse", "pour les consultations musculosquelettiques : anamnèse")
+    .replace("Aide à la décision pour la douleur au genou : anamnèse", "Consultation musculosquelettique, une ou plusieurs plaintes à la fois : anamnèse")
     .replace('<span class="cache"> : douleur au genou</span>', '<span class="cache"> : consultation</span>')
     .replace("<p class=\"cr-lead\">Douleur au genou. Cochez", "<p class=\"cr-lead\">Touchez la zone douloureuse sur l'atlas, puis cochez")
     .replace('<a class="cr-vue" href="/locomoteur/genou/" aria-current="page">Genou</a>', '<a class="cr-vue" href="/locomoteur/consultation/" aria-current="page">Consultation</a>');
   if (h.includes("donnees-genou") || h.includes('"genou"')) throw new Error("Page consultation : remplacement incomplet");
   fs.mkdirSync(path.join(RACINE, "locomoteur/consultation"), { recursive: true });
-  fs.writeFileSync(path.join(RACINE, "locomoteur/consultation/index.html"), h);
+  fs.writeFileSync(path.join(RACINE, "locomoteur/consultation/index.html"), canonique("locomoteur/consultation/index.html", h));
   console.log("locomoteur/consultation/index.html");
 }
 
@@ -87,5 +88,5 @@ ${zones}
   <!-- /depart -->`;
 if (!hub.includes("<!-- depart -->")) throw new Error("Accueil : marqueurs <!-- depart --> absents");
 hub = hub.replace(/<!-- depart -->[\s\S]*?<!-- \/depart -->/, blocDepart);
-fs.writeFileSync(path.join(RACINE, "locomoteur/index.html"), hub);
+fs.writeFileSync(path.join(RACINE, "locomoteur/index.html"), canonique("locomoteur/index.html", hub));
 console.log(`locomoteur/index.html : ${REGIONS.filter(r => r.pret).map(r => r.id).join(", ")}`);
