@@ -1,0 +1,905 @@
+{
+  "sujet": {
+    "rang": 67,
+    "titre": "Médecine des voyages"
+  },
+  "note": "Lot 16, questions éclair.",
+  "questions": [
+    {
+      "id": "E-067-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-067-01"
+      ],
+      "enonce": "Quelle information compte le plus pour estimer le risque d'un voyage ?",
+      "choix": [
+        "L'itinéraire précis",
+        "Le type de billet",
+        "La compagnie aérienne",
+        "Le nombre d'escales"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Destination, conditions, activités et durée déterminent le risque de chaque voyageur.",
+      "sources": [
+        {
+          "extrait": "SRC-SPA-individuel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-067-01"
+      ],
+      "enonce": "Quel voyageur court le plus de risque de maladie infectieuse ?",
+      "choix": [
+        "Celui qui visite des proches",
+        "Celui du voyage d'affaires",
+        "Le croisiériste",
+        "Le client du tout-inclus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les personnes qui visitent des proches séjournent longtemps, chez l'habitant, et consultent moins avant le départ.",
+      "sources": [
+        {
+          "extrait": "SRC-VFR-risque",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-FIV-proches",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-003",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-01"
+      ],
+      "enonce": "Pourquoi consulter une source à jour avant chaque conseil sur le paludisme ?",
+      "choix": [
+        "Le risque change vite",
+        "Les noms de pays changent",
+        "Le vaccin est annuel",
+        "Les prix varient"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'épidémiologie n'est pas statique ; les recommandations suivent la situation.",
+      "sources": [
+        {
+          "extrait": "SRC-SPA-change",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-067-01"
+      ],
+      "enonce": "Une femme enceinte part six mois en zone rurale tropicale : que proposer ?",
+      "choix": [
+        "Une clinique santé-voyage",
+        "Un dépliant",
+        "Une trousse de pharmacie",
+        "Un appel au retour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On oriente les voyageurs à risque élevé vers un professionnel de la santé-voyage.",
+      "sources": [
+        {
+          "extrait": "SRC-MVO-diriger",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-005",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-02"
+      ],
+      "enonce": "Quelle est une cause majeure de blessure chez les voyageurs ?",
+      "choix": [
+        "Les collisions routières",
+        "Les morsures de serpent",
+        "Les chutes en hôtel",
+        "Les insolations"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les accidents de véhicule sont une cause importante de blessure en voyage. Ceinture et casque en réduisent la gravité.",
+      "sources": [
+        {
+          "extrait": "SRC-HVO-route",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SAC-moto",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-006",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-02"
+      ],
+      "enonce": "Quel comportement explique une bonne part des noyades de voyageurs ?",
+      "choix": [
+        "L'alcool avant la baignade",
+        "La baignade le matin",
+        "Le port de sandales",
+        "L'usage d'écran solaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'abus d'alcool et la méconnaissance des lieux augmentent les accidents, dont la noyade.",
+      "sources": [
+        {
+          "extrait": "SRC-SAC-facteurs",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SAC-noyade",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-007",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-02"
+      ],
+      "enonce": "Quel conseil ajouter pour un jeune adulte qui part faire la fête ?",
+      "choix": [
+        "Apporter des condoms",
+        "Éviter les fruits pelés",
+        "Boire des jus frais",
+        "Porter des bas de contention"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les relations non protégées, l'alcool et les accidents font partie des dangers non liés à la destination.",
+      "sources": [
+        {
+          "extrait": "SRC-VFR-conseils",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-008",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-02"
+      ],
+      "enonce": "Une famille part en voiture avec un enfant de 2 ans : qu'apporter ?",
+      "choix": [
+        "Son siège d'auto",
+        "Un coussin gonflable",
+        "Une laisse d'enfant",
+        "Un casque de vélo"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le siège d'auto n'est pas toujours offert à destination ; on l'apporte pour l'avion et l'auto.",
+      "sources": [
+        {
+          "extrait": "SRC-SAC-siege",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-067-03"
+      ],
+      "enonce": "Fièvre sans foyer à l'urgence : jusqu'où remonter pour les voyages ?",
+      "choix": [
+        "Aux douze derniers mois",
+        "À la dernière semaine",
+        "Au dernier mois",
+        "Aux trois derniers mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La Société canadienne de pédiatrie recommande de demander les voyages des douze derniers mois.",
+      "sources": [
+        {
+          "extrait": "SRC-FIV-douze-mois",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-067-03"
+      ],
+      "enonce": "Quelle maladie exclure d'abord chez un voyageur fiévreux de retour d'Afrique de l'Ouest ?",
+      "choix": [
+        "Le paludisme",
+        "La dengue",
+        "La typhoïde",
+        "L'hépatite A"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le paludisme est une urgence : une forme à falciparum peut tuer en peu de temps.",
+      "sources": [
+        {
+          "extrait": "SRC-FIV-paludisme",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SPA-falciparum",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-067-03"
+      ],
+      "enonce": "Quel examen confirme le paludisme ?",
+      "choix": [
+        "Les frottis épais et mince",
+        "L'hémoculture",
+        "La sérologie virale",
+        "La culture des selles"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les frottis sanguins ou un test rapide posent le diagnostic ; on répète si le premier est négatif.",
+      "sources": [
+        {
+          "extrait": "SRC-NPA-frottis",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-067-03"
+      ],
+      "enonce": "Au retour de l'Inde, fièvre prolongée et céphalées : quel examen vise la typhoïde ?",
+      "choix": [
+        "L'hémoculture",
+        "Le frottis de gorge",
+        "La radiographie des sinus",
+        "Le test de Mantoux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hémoculture est importante pour le diagnostic et peut devoir être répétée.",
+      "sources": [
+        {
+          "extrait": "SRC-FIV-typhoide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-067-03"
+      ],
+      "enonce": "Un enfant a un paludisme probable à P. falciparum : où le traiter ?",
+      "choix": [
+        "À l'hôpital",
+        "À la maison",
+        "À la clinique",
+        "À l'école"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Tout enfant ou adolescent chez qui on soupçonne cette espèce devrait être hospitalisé.",
+      "sources": [
+        {
+          "extrait": "SRC-FIV-admission",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-03"
+      ],
+      "enonce": "Que dire au voyageur de retour d'une zone de paludisme ?",
+      "choix": [
+        "De consulter si fièvre",
+        "De donner du sang",
+        "De se purger",
+        "De rester isolé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une fièvre dans les six mois suivant le retour demande une consultation rapide.",
+      "sources": [
+        {
+          "extrait": "SRC-HVO-retour",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-067-04"
+      ],
+      "enonce": "Quel est le premier traitement de la diarrhée du voyageur ?",
+      "choix": [
+        "La réhydratation orale",
+        "La ciprofloxacine",
+        "Le jeûne",
+        "Le métronidazole"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hydratation est la pierre angulaire et suffit dans bien des cas.",
+      "sources": [
+        {
+          "extrait": "SRC-SDI-hydratation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-067-04"
+      ],
+      "enonce": "Quel antibiotique choisir pour une dysenterie en voyage ?",
+      "choix": [
+        "L'azithromycine",
+        "L'amoxicilline",
+        "La céphalexine",
+        "La nitrofurantoïne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dysenterie est une forme grave : l'azithromycine est recommandée.",
+      "sources": [
+        {
+          "extrait": "SRC-SDI-dysenterie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SDI-severe",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-067-04"
+      ],
+      "enonce": "Pourquoi éviter l'antibiotique dans une diarrhée légère du voyageur ?",
+      "choix": [
+        "Il favorise la résistance",
+        "Il retarde l'hydratation",
+        "Il colore les selles",
+        "Il annule les vaccins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'antibiotique augmente le risque de colonisation par des bactéries multirésistantes.",
+      "sources": [
+        {
+          "extrait": "SRC-SDI-resistance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-067-04"
+      ],
+      "enonce": "À quel âge le lopéramide est-il contre-indiqué ?",
+      "choix": [
+        "Avant 2 ans",
+        "Avant 12 ans",
+        "Après 65 ans",
+        "Après 50 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il est contre-indiqué chez les enfants de moins de 2 ans.",
+      "sources": [
+        {
+          "extrait": "SRC-SDI-enfants",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-04"
+      ],
+      "enonce": "Quel médicament prévient le mal aigu des montagnes ?",
+      "choix": [
+        "L'acétazolamide",
+        "Le furosémide",
+        "La mélatonine",
+        "Le propranolol"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'acétazolamide est le premier choix quand l'ascension graduelle est impossible.",
+      "sources": [
+        {
+          "extrait": "SRC-SAL-acetazolamide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-067-04"
+      ],
+      "enonce": "Un randonneur titube et devient confus à 4 000 m : que suspecter ?",
+      "choix": [
+        "Un œdème cérébral",
+        "Un vertige bénin",
+        "Une migraine",
+        "Un coup de chaleur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ataxie et altération mentale signalent un œdème cérébral : il faut descendre sans attendre.",
+      "sources": [
+        {
+          "extrait": "SRC-SAL-ataxie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-067-04"
+      ],
+      "enonce": "Quel est le traitement définitif de l'œdème pulmonaire de haute altitude ?",
+      "choix": [
+        "La descente",
+        "Un diurétique",
+        "Un antibiotique",
+        "Le repos sur place"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La descente est le traitement définitif ; l'oxygène aide en attendant.",
+      "sources": [
+        {
+          "extrait": "SRC-SAL-descente",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-05"
+      ],
+      "enonce": "À quelle personne déconseiller un séjour en haute altitude ?",
+      "choix": [
+        "Atteinte d'anémie falciforme",
+        "Atteinte d'hypothyroïdie",
+        "Atteinte d'arthrose",
+        "Atteinte de psoriasis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypoxie peut déclencher une crise : la haute altitude est contre-indiquée.",
+      "sources": [
+        {
+          "extrait": "SRC-SAL-falciforme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-067-05"
+      ],
+      "enonce": "À partir de quel décalage horaire revoir le plan d'insuline ?",
+      "choix": [
+        "Trois fuseaux",
+        "Un fuseau",
+        "Huit fuseaux",
+        "Douze fuseaux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ajuste la dose et le moment dès que le trajet traverse trois fuseaux ou plus.",
+      "sources": [
+        {
+          "extrait": "SRC-HDV-fuseaux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-024",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-067-06"
+      ],
+      "enonce": "Un départ pour l'Europe est prévu : quel vaccin de routine vérifier ?",
+      "choix": [
+        "Celui contre la rougeole",
+        "Celui contre la rage",
+        "Celui contre le choléra",
+        "Celui contre la typhoïde"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La rougeole circule encore ailleurs, dont en Europe. Le voyage est l'occasion de mettre à jour la base.",
+      "sources": [
+        {
+          "extrait": "SRC-PRO-importation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SVA-base",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-025",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-067-07"
+      ],
+      "enonce": "Quel fait récent doit pousser un voyageur à revoir son assurance ?",
+      "choix": [
+        "Un changement de médicament",
+        "Un nouveau passeport",
+        "Un changement d'adresse",
+        "Une perte de bagage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un changement récent dans une maladie chronique peut limiter la couverture ; il faut vérifier les clauses.",
+      "sources": [
+        {
+          "extrait": "SRC-HVO-regime",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GCM-assurance",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-026",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-08"
+      ],
+      "enonce": "Où ranger les médicaments pour un vol ?",
+      "choix": [
+        "En bagage de cabine",
+        "En soute",
+        "Dans un pilulier neutre",
+        "Chez un compagnon"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La cabine protège contre la perte et les écarts de température.",
+      "sources": [
+        {
+          "extrait": "SRC-GCM-bagage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-067-027",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-067-08"
+      ],
+      "enonce": "Quel document apporter avec ses médicaments à la douane ?",
+      "choix": [
+        "Une copie de l'ordonnance",
+        "Un reçu de pharmacie",
+        "Un certificat de naissance",
+        "Une attestation d'emploi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une copie de l'ordonnance avec les noms génériques et une note du médecin évitent des ennuis.",
+      "sources": [
+        {
+          "extrait": "SRC-GCM-lettre",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GCM-etiquette",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

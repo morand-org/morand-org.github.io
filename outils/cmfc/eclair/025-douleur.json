@@ -1,0 +1,888 @@
+{
+  "sujet": {
+    "rang": 25,
+    "titre": "Douleur"
+  },
+  "note": "Lot 16, questions éclair.",
+  "questions": [
+    {
+      "id": "E-025-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-01"
+      ],
+      "enonce": "Abdomen aigu sans diagnostic : quand donner un analgésique ?",
+      "choix": [
+        "Dès maintenant",
+        "Après la chirurgie",
+        "Après l'imagerie",
+        "Après l'avis du chirurgien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Soulager la douleur facilite l'évaluation et le traitement des autres problèmes.",
+      "sources": [
+        {
+          "extrait": "SRC-BCD-evaluation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-01"
+      ],
+      "enonce": "Quelle approche soulage le mieux une douleur aiguë ?",
+      "choix": [
+        "Combiner plusieurs moyens",
+        "Un seul opioïde fort",
+        "Attendre le pic",
+        "Un placebo d'abord"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'approche multimodale associe des médicaments de classes différentes et des mesures physiques.",
+      "sources": [
+        {
+          "extrait": "SRC-BCD-multimodale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-02"
+      ],
+      "enonce": "Quels mots du patient évoquent une douleur neuropathique ?",
+      "choix": [
+        "Brûlure et décharges",
+        "Lourdeur et tension",
+        "Crampe et torsion",
+        "Pression et serrement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Brûlure, élancements, picotements et engourdissement orientent vers une atteinte nerveuse.",
+      "sources": [
+        {
+          "extrait": "SRC-HND-brulure",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HND-engourdissement",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-025-02"
+      ],
+      "enonce": "Quel antécédent oriente vers une douleur neuropathique ?",
+      "choix": [
+        "Un zona récent",
+        "Une entorse guérie",
+        "Une grippe récente",
+        "Une appendicite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le diabète, le zona et la sciatique sont des causes courantes de douleur nerveuse.",
+      "sources": [
+        {
+          "extrait": "SRC-HDG-nerfs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-02",
+        "KE-025-06"
+      ],
+      "enonce": "Quel traitement commencer pour une douleur neuropathique chronique ?",
+      "choix": [
+        "Un gabapentinoïde",
+        "Un opioïde fort",
+        "Un anti-inflammatoire",
+        "Un relaxant musculaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Gabapentinoïdes, tricycliques et inhibiteurs de la recapture de la sérotonine et de la noradrénaline viennent en premier.",
+      "sources": [
+        {
+          "extrait": "SRC-NEU-premiere",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-02",
+        "KE-025-06"
+      ],
+      "enonce": "Après une fracture guérie, la main reste gonflée et la douleur est démesurée : que suspecter ?",
+      "choix": [
+        "Une algodystrophie",
+        "Une goutte aiguë",
+        "Une arthrose",
+        "Une simulation"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une douleur plus forte et plus longue que prévu après une blessure évoque le syndrome douloureux régional complexe (algodystrophie).",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-disproportion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-03a"
+      ],
+      "enonce": "Mal de dos et perte de sensation en selle : quel diagnostic est urgent ?",
+      "choix": [
+        "Le syndrome de queue de cheval",
+        "Une sténose lombaire stable",
+        "Une entorse lombaire aiguë",
+        "Une sacro-iliite inflammatoire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le syndrome de la queue de cheval est une urgence chirurgicale : on demande une résonance magnétique sans délai.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-queue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-025-03a",
+        "KE-025-04b"
+      ],
+      "enonce": "Mal de dos et fièvre : quel antécédent augmente le plus le risque d'infection spinale ?",
+      "choix": [
+        "L'injection de drogues",
+        "Le port de charges",
+        "Le travail assis",
+        "Une scoliose légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Fièvre, injection de drogues et immunosuppression sont des drapeaux rouges d'infection.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-nifti",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-03b"
+      ],
+      "enonce": "Lombalgie avec déficit moteur qui progresse : quel examen demander ?",
+      "choix": [
+        "Une résonance urgente",
+        "Une radiographie simple",
+        "Une densitométrie",
+        "Un électromyogramme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un déficit progressif justifie une imagerie urgente.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-irm",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-03a"
+      ],
+      "enonce": "Fracture du tibia et douleur qui augmente malgré la morphine : que craindre ?",
+      "choix": [
+        "Un syndrome des loges",
+        "Une algodystrophie",
+        "Une infection de la peau",
+        "Une tolérance aux opioïdes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une douleur démesurée après une fracture demande un avis orthopédique immédiat.",
+      "sources": [
+        {
+          "extrait": "SRC-TKF-loges",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-04a"
+      ],
+      "enonce": "Vous soupçonnez une recherche d'opioïdes : quelle attitude garder ?",
+      "choix": [
+        "Maintenir le lien et évaluer",
+        "Refuser l'examen",
+        "Mettre fin au suivi",
+        "Afficher une mise en garde"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On évalue la douleur, on nomme ses inquiétudes et on offre un plan. Un arrêt brusque est dangereux.",
+      "sources": [
+        {
+          "extrait": "SRC-ISO-arret",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-04b"
+      ],
+      "enonce": "Un patient qui a un trouble de l'usage d'opioïdes a une douleur nouvelle : par quoi commencer ?",
+      "choix": [
+        "Un différentiel complet",
+        "Un test d'urine",
+        "Un contrat",
+        "Un congé rapide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'étiquette ne doit pas empêcher de chercher une cause grave.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-nifti",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-05a"
+      ],
+      "enonce": "Comment commencer un opioïde chez une aînée qui n'en a jamais pris ?",
+      "choix": [
+        "Faible dose, hausse lente",
+        "Dose habituelle d'adulte",
+        "Timbre de fentanyl",
+        "Dose de charge"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une faible dose et une hausse lente conviennent à tous, surtout aux personnes à risque.",
+      "sources": [
+        {
+          "extrait": "SRC-ISO-faible-dose",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-025-05a"
+      ],
+      "enonce": "Quel problème impose de réduire la dose d'un opioïde ?",
+      "choix": [
+        "Une insuffisance rénale",
+        "Une hypothyroïdie traitée",
+        "Une rhinite allergique",
+        "Une hernie hiatale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'atteinte rénale, hépatique ou respiratoire et l'apnée du sommeil augmentent le risque.",
+      "sources": [
+        {
+          "extrait": "SRC-ISO-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-05a"
+      ],
+      "enonce": "Quelle association avec un opioïde faut-il éviter ?",
+      "choix": [
+        "Une benzodiazépine",
+        "L'acétaminophène",
+        "Un laxatif",
+        "Un antiémétique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'association augmente le risque de dépression respiratoire.",
+      "sources": [
+        {
+          "extrait": "SRC-ISO-benzo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-025-05b"
+      ],
+      "enonce": "Quel antécédent chercher avant de prescrire un opioïde ?",
+      "choix": [
+        "Un trouble lié à l'alcool",
+        "Un rhume récent",
+        "Un diabète gestationnel",
+        "Une allergie au pollen"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un trouble de l'usage ou psychiatrique, actuel ou passé, augmente le risque de dépendance.",
+      "sources": [
+        {
+          "extrait": "SRC-ISO-addiction",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-05b"
+      ],
+      "enonce": "Combien de temps prescrire un opioïde pour une douleur aiguë, en général ?",
+      "choix": [
+        "Moins de deux semaines",
+        "Un mois",
+        "Trois mois",
+        "Jusqu'à disparition"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'ordonnance ne dépasse pas la récupération attendue, le plus souvent une à deux semaines.",
+      "sources": [
+        {
+          "extrait": "SRC-ISO-quantite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-05c"
+      ],
+      "enonce": "Pourquoi la codéine peut-elle être toxique chez certaines personnes à dose normale ?",
+      "choix": [
+        "Elles produisent trop de morphine",
+        "Elles l'éliminent par les poumons",
+        "Elles y sont allergiques",
+        "Elles l'absorbent mal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un métabolisme ultrarapide du CYP2D6 convertit plus de codéine en morphine.",
+      "sources": [
+        {
+          "extrait": "SRC-COD-ultrarapide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-025-05c"
+      ],
+      "enonce": "Quel analgésique éviter chez une mère qui allaite un nouveau-né ?",
+      "choix": [
+        "La codéine",
+        "L'acétaminophène",
+        "L'ibuprofène",
+        "Un anesthésique topique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le nouveau-né peut être exposé à une dose toxique de morphine par le lait.",
+      "sources": [
+        {
+          "extrait": "SRC-COD-nouveau-ne",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-06"
+      ],
+      "enonce": "La douleur augmente à mesure qu'on hausse l'opioïde : quelle cause envisager ?",
+      "choix": [
+        "Une hyperalgésie",
+        "Une allergie",
+        "Une carence en fer",
+        "Un sevrage alcoolique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les opioïdes peuvent accroître la sensibilité à la douleur ; on réévalue et on diminue.",
+      "sources": [
+        {
+          "extrait": "SRC-ISO-hyperalgesie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-025-07"
+      ],
+      "enonce": "Quel danger guette une personne qui prend un sirop contre le rhume et de l'acétaminophène ?",
+      "choix": [
+        "Un surdosage caché",
+        "Une somnolence bénigne",
+        "Une perte d'effet",
+        "Une hausse de tension"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Beaucoup de produits contre le rhume contiennent déjà de l'acétaminophène ; le foie est menacé.",
+      "sources": [
+        {
+          "extrait": "SRC-HAC-rhume",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-IAC-foie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-025-07"
+      ],
+      "enonce": "Que demander avant de prescrire de l'acétaminophène à dose régulière ?",
+      "choix": [
+        "Les produits en vente libre",
+        "Le dernier repas",
+        "La marque préférée",
+        "Son heure de coucher"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Près de 500 produits vendus au Canada en contiennent.",
+      "sources": [
+        {
+          "extrait": "SRC-IAC-produits",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-08"
+      ],
+      "enonce": "Quel traitement non pharmacologique a sa place dans une douleur chronique ?",
+      "choix": [
+        "L'activité physique",
+        "Le repos prolongé",
+        "Le jeûne",
+        "L'isolement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'activité physique améliore la douleur ou la fonction dans plusieurs douleurs chroniques.",
+      "sources": [
+        {
+          "extrait": "SRC-PEER-activite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-08"
+      ],
+      "enonce": "Quel outil d'autogestion proposer pour comprendre ce qui aggrave la douleur ?",
+      "choix": [
+        "Un journal de douleur",
+        "Un podomètre",
+        "Un tensiomètre",
+        "Un relevé de poids"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le journal montre l'évolution et l'effet des traitements.",
+      "sources": [
+        {
+          "extrait": "SRC-HDG-journal",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-025",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-025-09a"
+      ],
+      "enonce": "À partir de quand parle-t-on de douleur chronique ?",
+      "choix": [
+        "Trois mois",
+        "Une semaine",
+        "Trois semaines",
+        "Un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une douleur de plus de trois mois est chronique ; le plan et les attentes changent.",
+      "sources": [
+        {
+          "extrait": "SRC-HLC-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-026",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-025-09a"
+      ],
+      "enonce": "Quelle croyance annonce un passage à la chronicité ?",
+      "choix": [
+        "« Bouger va me blesser »",
+        "« Ça ira mieux bientôt »",
+        "« Je veux bouger »",
+        "« Le repos m'ennuie »"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La peur du mouvement et l'attente d'un traitement passif sont des drapeaux jaunes.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-jaunes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-025-027",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-025-09b"
+      ],
+      "enonce": "Quel but fixer pour une douleur devenue chronique ?",
+      "choix": [
+        "Améliorer la fonction",
+        "Supprimer la douleur",
+        "Trouver l'image anormale",
+        "Éviter l'effort"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On vise des activités qui comptent pour la personne, pas l'absence de douleur.",
+      "sources": [
+        {
+          "extrait": "SRC-OPI25-r1",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-COR-jaunes-plan",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

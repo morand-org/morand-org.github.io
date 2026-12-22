@@ -1,0 +1,847 @@
+{
+  "sujet": {
+    "rang": 7,
+    "titre": "Aptitude mentale"
+  },
+  "note": "Lot 16, questions éclair.",
+  "questions": [
+    {
+      "id": "E-007-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-01a"
+      ],
+      "enonce": "Une patiente a une démence légère : que dire de son aptitude à consentir ?",
+      "choix": [
+        "Elle est présumée apte",
+        "Elle est inapte",
+        "Son conjoint décide",
+        "Un juge doit trancher"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Tout majeur est présumé apte. Le diagnostic n'est pas l'élément déterminant.",
+      "sources": [
+        {
+          "extrait": "SRC-CMC-presume",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CUR-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-01a",
+        "KE-007-03"
+      ],
+      "enonce": "Quand exiger un niveau d'aptitude plus élevé ?",
+      "choix": [
+        "Quand le risque est grave",
+        "Quand la famille insiste",
+        "Quand l'âge dépasse 80 ans",
+        "Quand le temps manque"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Plus le tort attendu d'un choix est sérieux, plus la norme d'aptitude est élevée.",
+      "sources": [
+        {
+          "extrait": "SRC-CMC-seuil",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-01a"
+      ],
+      "enonce": "Une personne inapte à gérer ses biens peut-elle consentir à un vaccin ?",
+      "choix": [
+        "Oui, si elle le comprend",
+        "Non, par définition",
+        "Oui, si son tuteur signe",
+        "Non, sauf urgence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'aptitude s'évalue pour chaque décision : on peut être inapte pour l'une et apte pour l'autre.",
+      "sources": [
+        {
+          "extrait": "SRC-ACD-propre-decision",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-01b"
+      ],
+      "enonce": "Que faire avant d'évaluer l'aptitude d'un patient ?",
+      "choix": [
+        "Lui expliquer le but",
+        "Prévenir ses enfants",
+        "Prendre une prise de sang",
+        "Le changer de chambre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On explique le but de l'évaluation et on demande la permission, ce qui soutient la collaboration.",
+      "sources": [
+        {
+          "extrait": "SRC-BCC-collateral",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ACD-confidentialite",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-007-01c",
+        "KE-007-02a"
+      ],
+      "enonce": "Quelle source complète le mieux l'histoire d'un patient qui a un déclin cognitif ?",
+      "choix": [
+        "Un proche fiable",
+        "Son ancien patron",
+        "Son pharmacien d'avant",
+        "Un voisin de palier"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La personne perçoit mal ses déficits : le témoignage d'un proche est essentiel, avec son accord.",
+      "sources": [
+        {
+          "extrait": "SRC-CCC5-informant",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ACD-collateral",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-02a"
+      ],
+      "enonce": "Quel comportement récent doit faire suspecter un trouble cognitif ?",
+      "choix": [
+        "Des rendez-vous manqués",
+        "Un mot sur la langue",
+        "Une vue qui baisse",
+        "Une sieste après dîner"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Rendez-vous manqués, oublis de médicaments et baisse de l'hygiène sont des signaux d'alerte.",
+      "sources": [
+        {
+          "extrait": "SRC-CCC5-signes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BCC-indices",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-02a"
+      ],
+      "enonce": "Quel facteur fausse l'interprétation d'un test cognitif ?",
+      "choix": [
+        "La scolarité",
+        "Le groupe sanguin",
+        "La taille",
+        "La latéralité"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On tient compte de la culture et de la scolarité pour interpréter le résultat.",
+      "sources": [
+        {
+          "extrait": "SRC-BCC-culture",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-02b"
+      ],
+      "enonce": "L'aptitude d'un patient reste incertaine après votre évaluation : quel outil peut aider ?",
+      "choix": [
+        "Une grille d'aptitude structurée",
+        "Un test de personnalité",
+        "Une imagerie cérébrale",
+        "Un électroencéphalogramme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'ACPM cite l'outil Aid to Capacity Evaluation ; un autre professionnel peut aussi approfondir l'évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-APT-ace",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-03"
+      ],
+      "enonce": "À quel moment penser à évaluer l'aptitude ?",
+      "choix": [
+        "Avant une décision majeure",
+        "Après la signature",
+        "À la sortie de l'hôpital",
+        "Lors d'une plainte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une décision grave demande de vérifier que la personne la comprend et l'apprécie.",
+      "sources": [
+        {
+          "extrait": "SRC-CMC-seuil",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-APT-criteres",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-03"
+      ],
+      "enonce": "Un patient apte refuse une transfusion qui lui sauverait la vie : que faire ?",
+      "choix": [
+        "Respecter son refus",
+        "Transfuser à son insu",
+        "Demander l'accord du conjoint",
+        "Attendre le coma"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une personne apte peut refuser un traitement même vital, après une information claire.",
+      "sources": [
+        {
+          "extrait": "SRC-ACC-droit",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-007-04"
+      ],
+      "enonce": "Comment vérifier que le patient a compris votre explication ?",
+      "choix": [
+        "Lui demander de reformuler",
+        "Lui demander s'il comprend",
+        "Lui faire signer la feuille",
+        "Répéter plus fort"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un oui ne prouve rien. La reformulation montre ce qui est compris.",
+      "sources": [
+        {
+          "extrait": "SRC-APT-reformuler",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-007-04"
+      ],
+      "enonce": "Que faire dire au patient pour évaluer son appréciation d'un traitement ?",
+      "choix": [
+        "L'effet attendu sur sa vie",
+        "Le nom du traitement",
+        "La date du jour",
+        "Le nom du chirurgien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Apprécier, c'est appliquer l'information à sa propre personne.",
+      "sources": [
+        {
+          "extrait": "SRC-CMC-appreciation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-04"
+      ],
+      "enonce": "Quels sont les quatre éléments de l'aptitude décisionnelle ?",
+      "choix": [
+        "Comprendre, apprécier, raisonner, choisir",
+        "Lire, écrire, compter, signer",
+        "Voir, entendre, parler, marcher",
+        "Mémoire, attention, langage, calcul"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La personne comprend l'information, l'applique à elle-même, la soupèse et exprime un choix.",
+      "sources": [
+        {
+          "extrait": "SRC-CMC-nouvelle-ecosse",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CMC-appreciation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-05"
+      ],
+      "enonce": "Une patiente en délirium est inapte ce soir : que prévoir ?",
+      "choix": [
+        "Réévaluer après traitement",
+        "Ouvrir une tutelle",
+        "Confirmer l'inaptitude définitive",
+        "Transférer en hébergement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'aptitude fluctue. On traite la cause et on reprend l'évaluation avant toute décision non urgente.",
+      "sources": [
+        {
+          "extrait": "SRC-ACD-fluctue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-05"
+      ],
+      "enonce": "Quelle anomalie peut causer un déclin cognitif traitable ?",
+      "choix": [
+        "Une hyponatrémie",
+        "Une hypouricémie",
+        "Une hyperbilirubinémie légère",
+        "Une thrombocytose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sodium, thyroïde, calcium et vitamine B12 figurent parmi les causes corrigeables.",
+      "sources": [
+        {
+          "extrait": "SRC-BCC-reversibles",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-06a"
+      ],
+      "enonce": "Un patient refuse l'évaluation de son aptitude : quel geste est indispensable ?",
+      "choix": [
+        "Consigner le refus",
+        "Le déclarer inapte",
+        "Cesser le suivi",
+        "Appeler la police"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On note le refus et les observations, puis on cherche une autre façon d'avancer.",
+      "sources": [
+        {
+          "extrait": "SRC-ACC-refus-dossier",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-06b"
+      ],
+      "enonce": "Un patient refuse une chirurgie : que faire des autres soins ?",
+      "choix": [
+        "Les poursuivre s'il accepte",
+        "Les cesser par cohérence",
+        "Les imposer en échange",
+        "Les reporter à plus tard"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Refuser un traitement n'est pas les refuser tous.",
+      "sources": [
+        {
+          "extrait": "SRC-ACC-refus-partiel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-06d"
+      ],
+      "enonce": "Un patient est inapte et la décision peut attendre : qui consent ?",
+      "choix": [
+        "Le mandataire ou un proche",
+        "Le médecin traitant",
+        "L'infirmière-chef",
+        "Le comité d'éthique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le consentement revient à la personne qui le représente, dans son intérêt.",
+      "sources": [
+        {
+          "extrait": "SRC-ACD-substitut",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CUR-ordre",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-007-07a"
+      ],
+      "enonce": "Quel critère permet une garde préventive au Québec ?",
+      "choix": [
+        "Un danger grave et immédiat",
+        "Un diagnostic de psychose",
+        "Un refus de médicament",
+        "Une demande des proches"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'état mental doit entraîner un danger grave et immédiat pour la personne ou pour autrui.",
+      "nuance_qc": "Les critères varient selon la province.",
+      "sources": [
+        {
+          "extrait": "SRC-EDU-critere",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-07a",
+        "KE-007-07c"
+      ],
+      "enonce": "Combien de temps dure au plus une garde préventive au Québec ?",
+      "choix": [
+        "72 heures",
+        "24 heures",
+        "7 jours",
+        "30 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Au-delà, une autorisation du tribunal est nécessaire.",
+      "nuance_qc": "Durée propre au Québec ; elle diffère dans d'autres provinces.",
+      "sources": [
+        {
+          "extrait": "SRC-EDU-72",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-07d"
+      ],
+      "enonce": "Une personne est sous garde : que peut-on lui imposer comme traitement hors urgence ?",
+      "choix": [
+        "Rien sans consentement",
+        "Un antipsychotique injectable",
+        "Une sédation nocturne",
+        "Une prise de sang quotidienne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La garde ne permet pas de soigner contre le gré : la personne peut refuser les soins.",
+      "sources": [
+        {
+          "extrait": "SRC-EDU-soins",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-07c",
+        "KE-007-07d"
+      ],
+      "enonce": "De quoi informer une personne dès sa mise sous garde ?",
+      "choix": [
+        "Du motif et de ses droits",
+        "Du coût du séjour",
+        "Du nom du plaignant",
+        "De la date du congé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On l'informe du lieu, du motif et de son droit de joindre ses proches et un avocat.",
+      "sources": [
+        {
+          "extrait": "SRC-MGA-informer",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-07b"
+      ],
+      "enonce": "Quel rôle donner aux proches pendant une garde en établissement ?",
+      "choix": [
+        "Les associer à la démarche",
+        "Les tenir à l'écart",
+        "Leur confier la décision",
+        "Les laisser surveiller"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les proches sont parties prenantes et leur contribution est recherchée.",
+      "sources": [
+        {
+          "extrait": "SRC-MGA-proches",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-07e"
+      ],
+      "enonce": "Que dire à votre patient sous garde au sujet de votre rôle ?",
+      "choix": [
+        "Vous restez son médecin",
+        "Un autre vous remplace",
+        "Vous reviendrez s'il collabore",
+        "Son dossier est transféré"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Clarifier la continuité protège la relation pendant et après la garde.",
+      "sources": [
+        {
+          "extrait": "SRC-MGA-fin",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-007-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-007-08"
+      ],
+      "enonce": "Un aîné perd son permis de conduire : quel suivi prévoir d'abord ?",
+      "choix": [
+        "Son humeur et son isolement",
+        "Sa vision des couleurs",
+        "Son taux de cholestérol",
+        "Son audition des aigus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La perte du permis réduit l'autonomie, surtout en milieu rural. On prévoit transport de rechange et soutien.",
+      "sources": [
+        {
+          "extrait": "SRC-ACD-conduite",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SAAQ-demence",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

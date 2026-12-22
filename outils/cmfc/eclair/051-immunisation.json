@@ -1,0 +1,833 @@
+{
+  "sujet": {
+    "rang": 51,
+    "titre": "Immunisation"
+  },
+  "note": "Lot 16, questions éclair.",
+  "questions": [
+    {
+      "id": "E-051-001",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-01"
+      ],
+      "enonce": "Un enfant enrhumé, sans fièvre et en forme, vient pour ses vaccins : que faire ?",
+      "choix": [
+        "Le vacciner ce jour",
+        "Attendre la fin du rhume",
+        "Reporter d'un mois",
+        "Faire un bilan sanguin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une infection bénigne n'est pas une contre-indication. Reporter fait manquer une occasion.",
+      "sources": [
+        {
+          "extrait": "SRC-PCI-rhume",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-002",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-01"
+      ],
+      "enonce": "Une adulte termine demain un antibiotique pour une cystite : quand la vacciner ?",
+      "choix": [
+        "Aujourd'hui",
+        "Dans deux semaines",
+        "Après une culture négative",
+        "Dans trois mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un traitement antibiotique ou une convalescence ne justifie pas de reporter un vaccin.",
+      "sources": [
+        {
+          "extrait": "SRC-PCI-antibiotique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-051-01"
+      ],
+      "enonce": "Quel antécédent contre-indique une nouvelle dose du même vaccin ?",
+      "choix": [
+        "Une anaphylaxie",
+        "Une fièvre de 38,5 °C",
+        "Un bras enflé",
+        "Une syncope vagale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Seule une anaphylaxie au vaccin ou à un de ses composants contre-indique la dose suivante. Les réactions locales importantes ne la contre-indiquent pas.",
+      "sources": [
+        {
+          "extrait": "SRC-PIQ-anaphylaxie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PCI-reaction",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-051-01"
+      ],
+      "enonce": "L'oncle d'un nourrisson a convulsé après un vaccin : que conclure pour l'enfant ?",
+      "choix": [
+        "Le vacciner comme prévu",
+        "Retarder à un an",
+        "Omettre la coqueluche",
+        "Consulter en neurologie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une histoire familiale de convulsions liées à la vaccination n'est ni une contre-indication ni une précaution.",
+      "sources": [
+        {
+          "extrait": "SRC-PCI-familiale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-051-01"
+      ],
+      "enonce": "La mère d'un enfant de 12 mois est enceinte : que faire du vaccin de l'enfant ?",
+      "choix": [
+        "Le donner comme prévu",
+        "Attendre l'accouchement",
+        "Doser les anticorps maternels",
+        "Isoler l'enfant ensuite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le contact avec une femme enceinte ou allaitante n'est pas une contre-indication.",
+      "sources": [
+        {
+          "extrait": "SRC-PCI-enceinte",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-051-01"
+      ],
+      "enonce": "Une personne allergique aux œufs demande le vaccin contre la grippe : que faire ?",
+      "choix": [
+        "La vacciner",
+        "Refuser le vaccin",
+        "Faire un test cutané",
+        "Fractionner la dose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'allergie aux œufs, même grave, ne contre-indique pas les vaccins produits sur œufs.",
+      "sources": [
+        {
+          "extrait": "SRC-PIQ-oeufs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-051-02"
+      ],
+      "enonce": "Des parents hésitent à vacciner : quelle est votre première démarche ?",
+      "choix": [
+        "Demander leurs craintes",
+        "Remettre un dépliant",
+        "Citer les décès évités",
+        "Faire signer un refus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On répond aux craintes réelles des parents, dans le respect, avant de donner de l'information.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-HES-presomptive",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-008",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-02"
+      ],
+      "enonce": "Comment présenter le risque d'un vaccin à un parent hésitant ?",
+      "choix": [
+        "Sûr à plus de 99 %",
+        "Risqué à moins de 1 %",
+        "Un petit risque existe",
+        "Sans danger garanti"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une présentation positive et claire des données est mieux reçue que le petit pourcentage de risque.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-HES-cadrage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-051-02"
+      ],
+      "enonce": "Des parents refusent encore un vaccin après la discussion : que faites-vous ?",
+      "choix": [
+        "Poursuivre le suivi",
+        "Les retirer du service",
+        "Signaler la famille",
+        "Clore le sujet"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Retirer les soins ne convainc pas et nuit à l'enfant. On garde le lien et on rouvre la discussion.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-HES-renvoi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-02"
+      ],
+      "enonce": "Pourquoi l'immunité de groupe ne protège-t-elle pas du tétanos ?",
+      "choix": [
+        "Le germe vient du sol",
+        "Le vaccin dure un an",
+        "Il passe par l'air",
+        "Les porteurs sont nombreux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le tétanos s'attrape par une plaie contaminée, pas d'une autre personne : seule la vaccination individuelle protège.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-HES-tetanos",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-011",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-02"
+      ],
+      "enonce": "Quelle mesure diminue la douleur du vaccin chez le nourrisson ?",
+      "choix": [
+        "L'allaiter pendant l'injection",
+        "Le coucher sur le dos",
+        "Injecter très lentement",
+        "Frotter avant la piqûre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'allaitement, le contact peau à peau et la position assise réduisent la douleur, une crainte fréquente des parents.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-HES-douleur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-012",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-03"
+      ],
+      "enonce": "Quels germes visent les vaccins additionnels en cas d'asplénie ?",
+      "choix": [
+        "Les bactéries encapsulées",
+        "Les virus respiratoires",
+        "Les parasites intestinaux",
+        "Les mycobactéries"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Pneumocoque, méningocoque et Haemophilus influenzae causent le plus d'infections invasives après la perte de la rate.",
+      "sources": [
+        {
+          "extrait": "SRC-PAS-bacteries",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-051-03"
+      ],
+      "enonce": "Quelle maladie entraîne une asplénie fonctionnelle et des besoins vaccinaux particuliers ?",
+      "choix": [
+        "L'anémie falciforme",
+        "L'hypothyroïdie",
+        "La migraine",
+        "L'hémochromatose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les hémoglobinopathies altèrent la fonction de la rate et exposent aux infections invasives.",
+      "sources": [
+        {
+          "extrait": "SRC-PAS-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-03"
+      ],
+      "enonce": "Une splénectomie est planifiée : quand terminer les vaccins ?",
+      "choix": [
+        "10 à 14 jours avant",
+        "Le matin même",
+        "Un mois après",
+        "Au premier rhume"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La réponse est meilleure si la vaccination est terminée avant l'opération. En urgence, on vaccine avant le congé.",
+      "sources": [
+        {
+          "extrait": "SRC-PAS-moment",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-051-03"
+      ],
+      "enonce": "Un patient sous chimiothérapie demande le vaccin injectable contre la grippe : que faire ?",
+      "choix": [
+        "Le donner, il est inactivé",
+        "Le refuser, il est vivant",
+        "Attendre la rémission",
+        "Donner la forme nasale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un vaccin inactivé peut être donné à une personne immunodéprimée. Les vaccins vivants demandent un avis.",
+      "sources": [
+        {
+          "extrait": "SRC-PCI-inactive",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PIQ-immunodepression",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-03"
+      ],
+      "enonce": "Quels vaccins additionnels proposer d'abord à une personne atteinte de MPOC ?",
+      "choix": [
+        "Grippe et pneumocoque",
+        "Typhoïde et rage",
+        "Rotavirus et BCG",
+        "Choléra et polio"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une maladie chronique aggrave ces infections : la grippe et le pneumocoque sont les vaccins additionnels les plus souvent visés.",
+      "sources": [
+        {
+          "extrait": "SRC-PCH-vaccins",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PCH-risque",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-03"
+      ],
+      "enonce": "Que vise la vaccination contre la coqueluche pendant la grossesse ?",
+      "choix": [
+        "Protéger l'enfant avant 2 mois",
+        "Prévenir l'accouchement prématuré",
+        "Éviter la toux maternelle",
+        "Remplacer les vaccins du bébé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les anticorps maternels protègent le nourrisson trop jeune pour être vacciné.",
+      "sources": [
+        {
+          "extrait": "SRC-PCO-grossesse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-051-04"
+      ],
+      "enonce": "Où vérifier le plus sûrement les vaccins reçus par un adulte ?",
+      "choix": [
+        "Au registre de vaccination",
+        "Dans son souvenir",
+        "Auprès de sa mère",
+        "Sur une prise de sang"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le registre, le dossier et le carnet font foi. Le souvenir trompe souvent.",
+      "sources": [
+        {
+          "extrait": "SRC-PPR-verifier",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-051-04"
+      ],
+      "enonce": "Un patient refuse un vaccin recommandé : que notez-vous au dossier ?",
+      "choix": [
+        "Le refus et l'échange",
+        "Le mot « opposant »",
+        "L'absence de vaccin seulement",
+        "Rien, par discrétion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On consigne que le consentement ou le refus a été obtenu.",
+      "sources": [
+        {
+          "extrait": "SRC-PPR-refus",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-051-05"
+      ],
+      "enonce": "Fièvre, toux et conjonctivite, puis éruption au visage : quelle question est décisive ?",
+      "choix": [
+        "Son statut vaccinal",
+        "Ses allergies",
+        "Ses otites passées",
+        "Sa prise d'acétaminophène"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une personne non vaccinée exposée en voyage ou lors d'une éclosion peut avoir la rougeole.",
+      "sources": [
+        {
+          "extrait": "SRC-PRO-tableau",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PRO-importation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-051-05"
+      ],
+      "enonce": "Quel signe distingue la rougeole débutante d'un simple rhume chez un enfant non vacciné ?",
+      "choix": [
+        "La photophobie marquée",
+        "Les éternuements répétés",
+        "Le nez bouché la nuit",
+        "La voix enrouée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La rougeole commence par une fièvre élevée, une conjonctivite, de la photophobie et de la toux, avant l'éruption.",
+      "sources": [
+        {
+          "extrait": "SRC-PRO-tableau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-051-05"
+      ],
+      "enonce": "Vous soupçonnez une rougeole à la clinique : quelle est la première mesure ?",
+      "choix": [
+        "Isoler le patient",
+        "Attendre la sérologie",
+        "Donner un antibiotique",
+        "Le vacciner et le libérer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La rougeole est parmi les maladies les plus contagieuses. L'isolement précède les tests et l'appel à la santé publique.",
+      "sources": [
+        {
+          "extrait": "SRC-PRO-incubation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-051-06"
+      ],
+      "enonce": "Une adulte bien vaccinée tousse par quintes et vomit depuis trois semaines : à quoi penser ?",
+      "choix": [
+        "À la coqueluche",
+        "À un croup",
+        "À une épiglottite",
+        "À une bronchiolite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La vaccination n'empêche pas tous les cas de coqueluche ; elle en réduit la gravité.",
+      "sources": [
+        {
+          "extrait": "SRC-PCO-vaccine",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-BR-coqueluche",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-024",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-051-06"
+      ],
+      "enonce": "Que peut-on attendre du vaccin contre la coqueluche s'il n'empêche pas la maladie ?",
+      "choix": [
+        "Des symptômes moins graves",
+        "Une toux plus longue",
+        "Une contagion accrue",
+        "Une immunité à vie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il réduit la gravité des symptômes et la fréquence des complications.",
+      "sources": [
+        {
+          "extrait": "SRC-PCO-vaccine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-051-025",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-051-03"
+      ],
+      "enonce": "À quelle occasion revoir le statut vaccinal d'un adulte en bonne santé ?",
+      "choix": [
+        "À chaque suivi régulier",
+        "À 65 ans seulement",
+        "Après une infection",
+        "À sa demande"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les professionnels évaluent régulièrement le statut vaccinal et saisissent chaque consultation.",
+      "sources": [
+        {
+          "extrait": "SRC-PAD-regulier",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PAD-occasions",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

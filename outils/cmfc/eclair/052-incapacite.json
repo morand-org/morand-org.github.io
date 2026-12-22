@@ -1,0 +1,796 @@
+{
+  "sujet": {
+    "rang": 52,
+    "titre": "Incapacité"
+  },
+  "note": "Lot 16, questions éclair.",
+  "questions": [
+    {
+      "id": "E-052-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-052-01"
+      ],
+      "enonce": "Que demander à un travailleur blessé pour évaluer son incapacité ?",
+      "choix": [
+        "Ses tâches précises",
+        "Son ancienneté",
+        "Son salaire annuel",
+        "Le nom du patron"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La même blessure n'a pas le même effet selon les tâches : on demande la nature du travail.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-taches",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-052-01"
+      ],
+      "enonce": "Un pianiste et un comptable ont la même fracture du petit doigt : qu'est-ce qui diffère ?",
+      "choix": [
+        "L'incapacité fonctionnelle",
+        "L'atteinte anatomique",
+        "Le délai de guérison",
+        "Le traitement antalgique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'atteinte est la même ; l'incapacité dépend de l'activité exigée.",
+      "sources": [
+        {
+          "extrait": "SRC-MRT-fonction",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CCH-taches",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-01",
+        "KE-052-07"
+      ],
+      "enonce": "Que transmettre à l'employeur pour adapter le travail ?",
+      "choix": [
+        "Les capacités fonctionnelles",
+        "Le diagnostic",
+        "La liste des médicaments",
+        "Le résultat d'imagerie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'employeur peut demander une évaluation des capacités fonctionnelles.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-limites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-052-02"
+      ],
+      "enonce": "À quelle fréquence demander les chutes à une personne de 65 ans et plus ?",
+      "choix": [
+        "Chaque année",
+        "Aux cinq ans",
+        "Après une fracture",
+        "Sur demande"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La question se pose chaque année et après tout changement important de l'état.",
+      "sources": [
+        {
+          "extrait": "SRC-BCF-annuel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-052-02"
+      ],
+      "enonce": "Pourquoi poser d'office la question des chutes aux aînés ?",
+      "choix": [
+        "Ils en parlent peu",
+        "Ils les exagèrent",
+        "Ils les confondent",
+        "Ils les inventent"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Peu d'aînés abordent d'eux-mêmes leurs chutes, même après une blessure.",
+      "sources": [
+        {
+          "extrait": "SRC-BCF-taire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-052-02"
+      ],
+      "enonce": "Une aînée est tombée deux fois : quelle évaluation convient ?",
+      "choix": [
+        "Une évaluation multifactorielle",
+        "Une radiographie du crâne",
+        "Une densitométrie seule",
+        "Un test d'effort"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Marche, équilibre, médicaments, pression debout, vision et domicile sont passés en revue.",
+      "sources": [
+        {
+          "extrait": "SRC-BCF-multi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-052-02",
+        "KE-052-04"
+      ],
+      "enonce": "Quelle conséquence de la peur de tomber faut-il craindre ?",
+      "choix": [
+        "Un déclin fonctionnel",
+        "Une hausse d'appétit",
+        "Une perte d'audition",
+        "Une insuffisance rénale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La peur restreint les activités : déclin, dépression et isolement suivent.",
+      "sources": [
+        {
+          "extrait": "SRC-BCF-peur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-052-02"
+      ],
+      "enonce": "Quel indice à la visite suggère une perte d'autonomie débutante ?",
+      "choix": [
+        "Des factures impayées",
+        "Un ménage fait à demi",
+        "Des lunettes neuves",
+        "Une radio très forte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un déclin des activités instrumentales, comme gérer ses finances, est un signe précoce.",
+      "sources": [
+        {
+          "extrait": "SRC-CCC5-signes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BCC-indices",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-052-03"
+      ],
+      "enonce": "Une dépression va mieux au questionnaire, mais le patient ne travaille plus : que faire ?",
+      "choix": [
+        "Évaluer son fonctionnement",
+        "Conclure à la guérison",
+        "Doubler l'antidépresseur",
+        "Répéter le questionnaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le soulagement des symptômes ne garantit pas le retour des capacités.",
+      "sources": [
+        {
+          "extrait": "SRC-MRT-fonction",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-052-03"
+      ],
+      "enonce": "Chez une personne atteinte de douleur chronique, que chercher à chaque suivi ?",
+      "choix": [
+        "Les activités abandonnées",
+        "L'intensité maximale seulement",
+        "La marque du matelas",
+        "Les examens manquants"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La douleur chronique touche le sommeil, l'humeur, le travail et la famille.",
+      "sources": [
+        {
+          "extrait": "SRC-HLC-consequences",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-03",
+        "KE-052-07"
+      ],
+      "enonce": "Comment planifier un retour au travail après une dépression ?",
+      "choix": [
+        "Comme pour une blessure",
+        "Sans plan écrit",
+        "Sans avis du patient",
+        "À plein horaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le processus est le même pour les atteintes physiques et mentales.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-mental",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-052-04"
+      ],
+      "enonce": "Une mère seule est en arrêt de travail : quelle sphère explorer sans tarder ?",
+      "choix": [
+        "Ses finances",
+        "Ses loisirs",
+        "Ses vacances",
+        "Ses anciens emplois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'incapacité déborde du corps : revenu, famille, humeur et soutien social comptent.",
+      "sources": [
+        {
+          "extrait": "SRC-MRT-role",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-052-04"
+      ],
+      "enonce": "Un aîné immobilisé par une fracture devient triste et seul : que montre cette évolution ?",
+      "choix": [
+        "Une incapacité globale",
+        "Un vieillissement normal",
+        "Un effet du plâtre",
+        "Une démence débutante"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une atteinte physique entraîne des conséquences émotionnelles et sociales à évaluer.",
+      "sources": [
+        {
+          "extrait": "SRC-BCF-peur",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BCF-reevaluer",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-05"
+      ],
+      "enonce": "Quelle ressource aide une personne arthrosique à rester autonome chez elle ?",
+      "choix": [
+        "L'ergothérapie",
+        "L'homéopathie",
+        "La cure thermale",
+        "L'alitement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'ergothérapie adapte les gestes et le domicile pour préserver l'autonomie.",
+      "sources": [
+        {
+          "extrait": "SRC-HAF-ergo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-05"
+      ],
+      "enonce": "Quelle aide technique convient à une arthrose des hanches ?",
+      "choix": [
+        "Un siège surélevé",
+        "Un collier cervical",
+        "Une botte plâtrée",
+        "Un tabouret bas"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Siège surélevé, canne et orthèses réduisent la douleur et facilitent les gestes.",
+      "sources": [
+        {
+          "extrait": "SRC-HAF-aides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-05"
+      ],
+      "enonce": "Quel changement de mode de vie soulage l'arthrose du genou ?",
+      "choix": [
+        "Perdre un peu de poids",
+        "Dormir davantage",
+        "Boire plus d'eau",
+        "Éviter la marche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Même une petite perte de poids diminue la charge sur les articulations.",
+      "sources": [
+        {
+          "extrait": "SRC-HAF-poids",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-05"
+      ],
+      "enonce": "Quel rôle la conférence canadienne propose-t-elle pour l'exercice en démence ?",
+      "choix": [
+        "Le recommander",
+        "Le déconseiller",
+        "Le réserver aux jeunes",
+        "Le remplacer par le repos"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'exercice, en groupe ou seul, est recommandé aux personnes vivant avec une démence.",
+      "sources": [
+        {
+          "extrait": "SRC-CCC5-psychosocial",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-052-06"
+      ],
+      "enonce": "Quelle mesure prévient le mieux les chutes chez un aîné ?",
+      "choix": [
+        "L'exercice d'équilibre",
+        "Le port de pantoufles",
+        "Le repos l'après-midi",
+        "Un somnifère léger"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les exercices de force et d'équilibre réduisent les chutes.",
+      "sources": [
+        {
+          "extrait": "SRC-BCF-exercice",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-052-06"
+      ],
+      "enonce": "Un peintre a mal à l'épaule chaque saison : quelle prévention proposer ?",
+      "choix": [
+        "Adapter la hauteur du travail",
+        "Un anti-inflammatoire quotidien",
+        "Une attelle permanente",
+        "Un arrêt chaque printemps"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Agir sur la tâche prévient mieux la récidive qu'un médicament.",
+      "sources": [
+        {
+          "extrait": "SRC-CTR-fonction",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HAF-aides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-052-06"
+      ],
+      "enonce": "Que vérifier avant de prescrire un opioïde à un camionneur ?",
+      "choix": [
+        "Sa capacité de conduire",
+        "Son ancienneté",
+        "Son horaire de repas",
+        "Le poids de sa charge"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le travail et la conduite s'évaluent avant toute ordonnance d'opioïde.",
+      "sources": [
+        {
+          "extrait": "SRC-CTR-opioides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-07"
+      ],
+      "enonce": "Quel effet a un arrêt de travail prolongé sur la récupération ?",
+      "choix": [
+        "Il la ralentit",
+        "Il l'accélère",
+        "Il la garantit",
+        "Il est sans effet"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'absence du travail nuit à la santé et allonge l'incapacité.",
+      "sources": [
+        {
+          "extrait": "SRC-CTR-absence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-07"
+      ],
+      "enonce": "Une entorse lombaire simple : que recommander quant au travail ?",
+      "choix": [
+        "Des tâches adaptées",
+        "Un mois au lit",
+        "Un arrêt sans date",
+        "Un changement d'emploi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des restrictions inutiles créent de l'incapacité.",
+      "sources": [
+        {
+          "extrait": "SRC-CTR-restrictions",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-07"
+      ],
+      "enonce": "Comment structurer un retour au travail après six semaines d'arrêt ?",
+      "choix": [
+        "Par étapes, avec suivi",
+        "À plein horaire",
+        "Sans date de révision",
+        "À la discrétion du patron"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le plan est revu à intervalles fixes et les tâches augmentent peu à peu.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-graduel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-052-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-052-07"
+      ],
+      "enonce": "Quel avantage a un retour précoce et sécuritaire au travail ?",
+      "choix": [
+        "Garder le travailleur actif",
+        "Éviter tout suivi",
+        "Supprimer la douleur",
+        "Prouver la guérison"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Rester engagé dans son milieu favorise la récupération.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-precoce",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

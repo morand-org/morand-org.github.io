@@ -1,0 +1,765 @@
+{
+ "sujet": {
+  "rang": 67,
+  "titre": "Médecine des voyages"
+ },
+ "note": "Lot 16. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-067-01",
+   "milieu": "bureau",
+   "vignette": "Rajesh, 41 ans, né au Pendjab et établi au Canada depuis 15 ans, renouvelle son antihypertenseur. En sortant, il mentionne qu'il part dans sept semaines, avec ses enfants de 4 et 8 ans, passer six semaines chez ses parents à la campagne. « Pas besoin de clinique de voyage, je viens de là. »",
+   "questions": [
+    {
+     "id": "Q-067-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-067-01"
+     ],
+     "enonce": "Que signifie son origine pour le risque du voyage ? Choisissez-en UNE.",
+     "choix": [
+      "Il est immunisé contre le paludisme à vie",
+      "Son risque est le même qu'en hôtel",
+      "Son risque de maladie est plus élevé",
+      "Seuls ses enfants courent un risque",
+      "Le risque est nul après 15 ans au Canada"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Les voyageurs qui visitent des proches tombent plus souvent malades : séjours longs, peu de conseils avant le départ, exposition locale. L'immunité au paludisme diminue avec le temps.",
+     "pourquoi_pas": {
+      "0": "Cette immunité se perd avec les années.",
+      "1": "Le séjour rural et long expose davantage.",
+      "3": "Les adultes sont exposés aussi.",
+      "4": "Le départ du pays fait perdre l'immunité, il ne supprime pas le risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-VFR-risque",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FIV-proches",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-067-01"
+     ],
+     "enonce": "Quels renseignements orientent le plus vos conseils ? Choisissez-en TROIS.",
+     "choix": [
+      "Les régions précises visitées",
+      "Le transporteur aérien",
+      "Les activités prévues",
+      "Le coût du billet",
+      "La durée du séjour",
+      "Le type de valise",
+      "Le montant du budget",
+      "La langue parlée sur place",
+      "Le nom de l'agence"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "L'évaluation du risque est individuelle : destination, conditions et type de voyage, activités, durée.",
+     "pourquoi_pas": {
+      "1": "Sans effet sur le risque.",
+      "3": "Sans effet sur le risque.",
+      "5": "Sans effet sur le risque.",
+      "6": "Peu utile en soi ; les conditions du séjour comptent.",
+      "7": "Il la parle déjà.",
+      "8": "Sans effet sur le risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SPA-individuel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MVO-evaluation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-067-01"
+     ],
+     "enonce": "Vous connaissez mal les recommandations actuelles pour cette région. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "L'orienter vers une clinique santé-voyage",
+      "Vous fier à vos notes de résidence",
+      "Lui prescrire le traitement de son frère",
+      "Lui conseiller d'annuler le voyage",
+      "Lui dire de s'informer à l'arrivée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le risque change vite : il faut des sources à jour. Un voyageur à risque élevé gagne à voir un professionnel de la santé-voyage.",
+     "pourquoi_pas": {
+      "1": "L'épidémiologie n'est pas statique.",
+      "2": "Le choix dépend de la personne et de l'itinéraire.",
+      "3": "Le voyage est faisable avec une bonne préparation.",
+      "4": "Trop tard pour les vaccins et la prophylaxie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MVO-diriger",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SPA-change",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-067-06"
+     ],
+     "enonce": "Que devez-vous faire dès aujourd'hui pour toute la famille ? Choisissez-en UNE.",
+     "choix": [
+      "Prescrire un antibiotique à chacun",
+      "Vérifier les vaccins de routine",
+      "Doser l'hémoglobine des enfants",
+      "Faire une radiographie pulmonaire",
+      "Demander une coproculture"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un voyage est l'occasion de mettre à jour la vaccination de base, en plus des vaccins propres à la destination.",
+     "pourquoi_pas": {
+      "0": "Sans évaluation, c'est prématuré.",
+      "2": "Sans indication.",
+      "3": "Sans symptôme ni indication.",
+      "4": "Sans symptôme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-VFR-vaccins",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SVA-base",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-067-02",
+   "milieu": "bureau",
+   "vignette": "Camille, 22 ans, part trois semaines en Thaïlande avec deux amies. Elle a déjà vu la clinique santé-voyage pour ses vaccins. Elle vous consulte pour sa contraception. Elle veut louer un scooter, « sortir tous les soirs » et essayer la plongée. Elle ne prend aucun médicament.",
+   "questions": [
+    {
+     "id": "Q-067-005",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-067-02"
+     ],
+     "enonce": "Quel danger abordez-vous en premier, vu ses projets ? Choisissez-en UNE.",
+     "choix": [
+      "Les accidents de la route",
+      "La maladie de Lyme",
+      "Le mal du pays",
+      "La rage chez les singes",
+      "L'insuffisance surrénale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les blessures non intentionnelles causent une part importante des décès en voyage, et les collisions routières sont la première cause de blessure.",
+     "pourquoi_pas": {
+      "1": "Peu de risque dans cette région.",
+      "2": "Sans gravité comparable.",
+      "3": "À mentionner, mais bien moins fréquent.",
+      "4": "Aucun facteur de risque chez elle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HVO-route",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SAC-deces",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-006",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-067-02"
+     ],
+     "enonce": "Quels conseils pratiques donnez-vous sur ces dangers ? Choisissez-en TROIS.",
+     "choix": [
+      "Éviter le scooter, ou porter un casque",
+      "Boire de l'alcool seulement sur la plage",
+      "Apporter et utiliser des condoms",
+      "Garder son verre en vue et sortir en groupe",
+      "Conduire la nuit, quand il y a moins de trafic",
+      "Plonger le jour même du vol de retour",
+      "Accepter les taxis partagés avec des inconnus",
+      "Laisser son passeport au loueur de scooters",
+      "Se baigner la nuit si la mer est calme"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "a_choisir": 3,
+     "explication": "Casque, condoms, alcool modéré et prudence en groupe réduisent les dangers les plus courants chez une jeune voyageuse.",
+     "pourquoi_pas": {
+      "1": "L'alcool et la baignade augmentent le risque de noyade.",
+      "4": "La conduite de nuit est plus dangereuse.",
+      "5": "Un vol après une plongée expose au mal de décompression.",
+      "6": "Un risque pour sa sécurité.",
+      "7": "Il faut garder son passeport.",
+      "8": "Les voyageurs se noient plus que les habitants."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SAC-moto",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-VFR-conseils",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SAC-noyade",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-007",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-067-07"
+     ],
+     "enonce": "Quelle question sur ses assurances est la plus utile ? Choisissez-en UNE.",
+     "choix": [
+      "« Votre assurance couvre-t-elle vos bagages ? »",
+      "« Votre assurance exclut-elle la moto ou la plongée ? »",
+      "« Vos parents ont-ils une assurance ? »",
+      "« Votre assureur a-t-il un bureau en ville ? »",
+      "« Avez-vous payé avec votre carte ? »"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Le régime public couvre peu à l'étranger. Il faut une assurance voyage qui couvre les soins et le rapatriement, et connaître ses exclusions.",
+     "pourquoi_pas": {
+      "0": "Les soins coûtent bien plus que les bagages.",
+      "2": "Elle voyage sans eux.",
+      "3": "Sans effet sur la couverture.",
+      "4": "Une carte peut couvrir, mais ce sont les exclusions qui comptent."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HVO-regime",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SVA-assurance",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-067-04"
+     ],
+     "enonce": "Elle veut savoir quoi faire si elle a trois selles liquides, sans sang ni fièvre, avant un trajet de quatre heures. Que conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Ciprofloxacine dès la première selle",
+      "Jeûne complet jusqu'à la guérison",
+      "Réhydratation et lopéramide au besoin",
+      "Consultation à l'hôpital sans délai",
+      "Azithromycine pendant dix jours"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "L'hydratation est la base. Pour une diarrhée modérée, le lopéramide seul est à envisager ; l'antibiotique sert aux formes graves et favorise la résistance.",
+     "pourquoi_pas": {
+      "0": "Inutile pour une diarrhée non grave, et la résistance augmente.",
+      "1": "Le jeûne n'est pas recommandé.",
+      "3": "Sans signe de gravité, l'autotraitement suffit.",
+      "4": "Réservée à la dysenterie, et trop longue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SDI-hydratation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SDI-moderee",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SDI-resistance",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-067-03",
+   "milieu": "urgence",
+   "vignette": "Fatou, 29 ans, consulte à l'urgence pour une fièvre à 39,4 °C, des frissons, des maux de tête et des courbatures depuis deux jours. Un test rapide de grippe est négatif. Son cou est souple, ses poumons sont clairs. Elle a des selles un peu molles. Le triage a écrit « syndrome grippal ».",
+   "questions": [
+    {
+     "id": "Q-067-009",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-067-03"
+     ],
+     "enonce": "Quelle question posez-vous avant de conclure à un virus ? Choisissez-en UNE.",
+     "choix": [
+      "« Avez-vous mal à la gorge ? »",
+      "« Dormez-vous bien ? »",
+      "« Avez-vous voyagé récemment ? »",
+      "« Quand avez-vous mangé ? »",
+      "« Êtes-vous stressée au travail ? »"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Devant une fièvre sans foyer clair, on demande les voyages des douze derniers mois, avec les dates et les lieux.",
+     "pourquoi_pas": {
+      "0": "Ne change pas la conduite si la réponse est oui.",
+      "1": "Peu utile devant cette fièvre.",
+      "3": "Peu utile.",
+      "4": "Peu utile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FIV-douze-mois",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FIV-dates",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-067-03"
+     ],
+     "enonce": "Elle est revenue du Mali il y a trois semaines, sans avoir pris de prophylaxie. Quel examen est le plus urgent ? Choisissez-en UNE.",
+     "choix": [
+      "Un frottis sanguin pour le paludisme",
+      "Une radiographie des sinus",
+      "Une sérologie de la maladie de Lyme",
+      "Une échographie abdominale",
+      "Un test cutané à la tuberculine"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le paludisme est une urgence médicale. La fièvre au retour d'une zone endémique suffit pour le chercher sans délai.",
+     "pourquoi_pas": {
+      "1": "Aucun signe de sinusite.",
+      "2": "Peu probable au Mali.",
+      "3": "Sans signe abdominal, elle peut attendre.",
+      "4": "N'explique pas une fièvre aiguë de deux jours."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FIV-paludisme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NPA-frottis",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-011",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-067-03"
+     ],
+     "enonce": "Vous prélevez aussi des hémocultures. Quel autre diagnostic visez-vous surtout ? Choisissez-en UNE.",
+     "choix": [
+      "La dengue",
+      "L'hépatite A",
+      "La leishmaniose",
+      "La fièvre typhoïde",
+      "La giardiase"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Fièvre, céphalées et selles molles au retour : la fièvre typhoïde est à exclure. L'hémoculture en est l'examen clé, parfois répétée.",
+     "pourquoi_pas": {
+      "0": "Virale : l'hémoculture n'aide pas.",
+      "1": "Virale : on demande une sérologie.",
+      "2": "Parasitaire, d'évolution plus lente.",
+      "4": "Diarrhée sans fièvre élevée ; on examine les selles."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FIV-typhoide",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-012",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-067-03"
+     ],
+     "enonce": "Le frottis montre Plasmodium falciparum. Quels éléments de la prise en charge sont justifiés ? Choisissez-en DEUX.",
+     "choix": [
+      "Congé avec acétaminophène",
+      "Traitement antipaludique sans délai",
+      "Attente d'un second frottis dans une semaine",
+      "Hospitalisation et surveillance",
+      "Amoxicilline en attendant",
+      "Isolement respiratoire strict"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "C'est l'espèce la plus dangereuse, responsable des formes mortelles. On traite sans attendre, sous surveillance.",
+     "pourquoi_pas": {
+      "0": "Risque de décès.",
+      "2": "Une semaine de retard peut être fatale.",
+      "4": "Inefficace contre un parasite.",
+      "5": "Le paludisme se transmet par un moustique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SPA-falciparum",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FIV-admission",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-067-04",
+   "milieu": "bureau",
+   "vignette": "Gilles, 58 ans, vit avec un diabète traité par insuline basale et prandiale. Il part en trek au Pérou : vol jusqu'à Cuzco (3 400 m), puis cinq jours de marche à plus de 3 500 m. Son insuline a été changée il y a un mois. Il prend aussi un antihypertenseur. Il n'a pas encore d'assurance voyage.",
+   "questions": [
+    {
+     "id": "Q-067-013",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-067-04"
+     ],
+     "enonce": "Quel conseil réduit le plus son risque de mal aigu des montagnes ? Choisissez-en UNE.",
+     "choix": [
+      "S'entraîner davantage avant le départ",
+      "Dormir d'abord à une altitude intermédiaire",
+      "Boire un verre de vin à l'arrivée",
+      "Marcher vite pour s'acclimater",
+      "Monter le premier jour au plus haut"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "On passe au moins une nuit, idéalement deux à quatre, entre 1 500 et 2 500 m, puis on limite la hausse du coucher à 500 m par jour.",
+     "pourquoi_pas": {
+      "0": "La forme physique ne protège pas.",
+      "2": "L'alcool nuit à l'acclimatation.",
+      "3": "L'effort intense aggrave les symptômes.",
+      "4": "Une montée rapide est le principal facteur de risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SAL-paliers",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-067-04",
+      "KE-067-05"
+     ],
+     "enonce": "L'itinéraire ne peut pas changer. Vous envisagez l'acétazolamide. Quel point vérifiez-vous surtout chez lui ? Choisissez-en UNE.",
+     "choix": [
+      "Une allergie grave aux sulfamidés",
+      "Une allergie à la pénicilline",
+      "Une intolérance au lactose",
+      "Un antécédent de zona",
+      "Un groupe sanguin rare"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'acétazolamide est le premier choix en prévention. Une anaphylaxie ou un syndrome de Stevens-Johnson aux sulfamidés le contre-indique.",
+     "pourquoi_pas": {
+      "1": "Sans allergie croisée.",
+      "2": "Sans incidence.",
+      "3": "Sans incidence.",
+      "4": "Sans incidence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SAL-acetazolamide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SAL-sulfamide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SAL-glycemie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-015",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-067-05",
+      "KE-067-08"
+     ],
+     "enonce": "Que lui recommandez-vous pour son insuline et son matériel ? Choisissez-en TROIS.",
+     "choix": [
+      "Tout mettre dans la valise en soute",
+      "Apporter le double de la quantité prévue",
+      "Garder le matériel en bagage de cabine",
+      "Cesser l'insuline pendant le vol",
+      "Transférer l'insuline dans un flacon neutre",
+      "Avoir une lettre et une copie d'ordonnance",
+      "Acheter l'insuline sur place",
+      "Mesurer la glycémie une fois par semaine",
+      "Jeter les étiquettes pour gagner de la place"
+     ],
+     "bonnes": [
+      1,
+      2,
+      5
+     ],
+     "a_choisir": 3,
+     "explication": "Provisions en double, bagage de cabine et documentation protègent contre la perte, le froid de la soute et les ennuis aux douanes.",
+     "pourquoi_pas": {
+      "0": "La soute expose à la perte et au gel.",
+      "3": "Risque d'acidocétose.",
+      "4": "Le contenant d'origine étiqueté est exigé.",
+      "6": "Produits et concentrations diffèrent d'un pays à l'autre.",
+      "7": "L'effort et l'altitude demandent des mesures plus fréquentes.",
+      "8": "L'étiquette prouve l'usage médical."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HDV-provisions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GCM-bagage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GCM-lettre",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-067-016",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-067-07"
+     ],
+     "enonce": "Que lui dites-vous à propos de l'assurance ? Choisissez-en UNE.",
+     "choix": [
+      "Taire le diabète pour payer moins",
+      "Se fier à la couverture provinciale",
+      "Déclarer le changement récent d'insuline",
+      "L'acheter seulement s'il tombe malade",
+      "Attendre d'être à l'aéroport"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un changement récent de traitement peut modifier la couverture d'une maladie chronique. Il faut le déclarer et vérifier les clauses.",
+     "pourquoi_pas": {
+      "0": "Une omission peut annuler la couverture.",
+      "1": "Elle couvre peu les soins à l'étranger.",
+      "3": "Trop tard : la maladie serait exclue.",
+      "4": "Pas le temps de lire les exclusions."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HVO-regime",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GCM-assurance",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

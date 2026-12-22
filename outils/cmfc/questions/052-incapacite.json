@@ -1,0 +1,575 @@
+{
+ "sujet": {
+  "rang": 52,
+  "titre": "Incapacité"
+ },
+ "note": "Lot 16. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-052-01",
+   "milieu": "bureau",
+   "vignette": "Mélissa, 36 ans, est coiffeuse à son compte et mère seule de deux enfants. Une tendinopathie de l'épaule droite la gêne depuis deux mois. Elle demande « un papier pour arrêter trois mois ». L'examen montre une douleur à l'élévation au-dessus de 90 degrés ; la force est conservée. Elle travaille debout, les bras levés, dix heures par jour.",
+   "questions": [
+    {
+     "id": "Q-052-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-052-01"
+     ],
+     "enonce": "Quelle question aide le plus à passer de la blessure à l'incapacité ? Choisissez-en UNE.",
+     "choix": [
+      "« Combien mesurez-vous ? »",
+      "« Quelles tâches n'arrivez-vous plus à faire ? »",
+      "« Avez-vous eu une radiographie ? »",
+      "« Aimez-vous encore votre métier ? »",
+      "« Avez-vous déjà eu mal à l'autre épaule ? »"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "L'incapacité naît de la rencontre entre une atteinte et des tâches précises. On demande donc la nature du travail et ce qui est limité.",
+     "pourquoi_pas": {
+      "0": "Sans effet sur l'évaluation.",
+      "2": "L'image ne dit rien des tâches.",
+      "3": "Utile plus tard, mais ne décrit pas la limite.",
+      "4": "Précise l'atteinte, pas l'incapacité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH-taches",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MRT-fonction",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-052-04"
+     ],
+     "enonce": "Quelles autres sphères de sa vie devez-vous évaluer ? Choisissez-en DEUX.",
+     "choix": [
+      "Son revenu pendant l'arrêt",
+      "Le prix de ses coupes",
+      "Son aide pour les enfants",
+      "Le nom de ses clientes",
+      "Son opinion sur son bail",
+      "La marque de ses ciseaux"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "L'incapacité touche les finances, la famille, l'humeur et le travail. Une travailleuse autonome, seule avec deux enfants, est vulnérable.",
+     "pourquoi_pas": {
+      "1": "Sans utilité pour l'évaluation.",
+      "3": "Confidentiel et inutile.",
+      "4": "Sans utilité.",
+      "5": "Un détail d'ergonomie, pas une sphère de vie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MRT-role",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLC-consequences",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-052-07"
+     ],
+     "enonce": "Que lui proposez-vous quant au travail ? Choisissez-en UNE.",
+     "choix": [
+      "Un arrêt complet de trois mois",
+      "Un arrêt jusqu'à la disparition de la douleur",
+      "Un retour à plein horaire sans changement",
+      "Un changement de métier dès maintenant",
+      "Un travail adapté avec reprise graduelle"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Un arrêt prolongé ralentit la guérison et allonge l'incapacité. Adapter les tâches, puis les augmenter par étapes, sert mieux la patiente.",
+     "pourquoi_pas": {
+      "0": "L'arrêt total crée lui-même de l'incapacité.",
+      "1": "La douleur zéro n'est pas une condition du travail.",
+      "2": "Les bras levés dix heures par jour entretiennent la lésion.",
+      "3": "Prématuré après deux mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CTR-absence",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CTR-restrictions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCH-graduel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-052-06"
+     ],
+     "enonce": "Quel changement réduit le plus le risque de récidive ? Choisissez-en UNE.",
+     "choix": [
+      "Porter une attelle rigide au travail",
+      "Prendre un anti-inflammatoire chaque matin",
+      "Régler la chaise des clientes plus bas",
+      "Travailler plus vite pour finir tôt",
+      "Dormir sur l'épaule atteinte"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Abaisser la chaise évite les bras levés : une mesure d'ergonomie simple, à la source du problème.",
+     "pourquoi_pas": {
+      "0": "L'immobilisation enraidit l'épaule.",
+      "1": "Un médicament ne corrige pas la cause.",
+      "3": "La cadence augmente la charge.",
+      "4": "Comprime l'épaule."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CTR-fonction",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-HAF-aides",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-052-02",
+   "milieu": "domicile",
+   "vignette": "Vous visitez Huguette, 84 ans, qui vit seule au deuxième étage. Elle a une arthrose des genoux et une dégénérescence maculaire. Elle dit que « tout va bien ». Elle garde la main au mur en marchant. Le salon est encombré de tapis. Elle ne sort plus depuis l'automne : « L'escalier me fait peur. » Un bleu est visible à son avant-bras.",
+   "questions": [
+    {
+     "id": "Q-052-005",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-052-02"
+     ],
+     "enonce": "Quelle question posez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "« Êtes-vous tombée cette année ? »",
+      "« Dormez-vous bien ? »",
+      "« Mangez-vous assez de fibres ? »",
+      "« Voyez-vous vos petits-enfants ? »",
+      "« Avez-vous froid l'hiver ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les aînés parlent rarement de leurs chutes d'eux-mêmes. On pose la question chaque année et après tout changement de l'état.",
+     "pourquoi_pas": {
+      "1": "Utile, mais moins urgent devant ces indices.",
+      "2": "Secondaire ici.",
+      "3": "À explorer ensuite, pour l'isolement.",
+      "4": "Peu utile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCF-annuel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCF-taire",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-052-02",
+      "KE-052-04"
+     ],
+     "enonce": "Elle est tombée deux fois et ne l'a dit à personne. Que craignez-vous le plus de sa peur de l'escalier ? Choisissez-en UNE.",
+     "choix": [
+      "Une phobie à traiter par médicament",
+      "Un refus de vieillir",
+      "Une demande d'hébergement déguisée",
+      "Un déclin par restriction des activités",
+      "Un trouble de la vue passé inaperçu"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La peur de tomber restreint les activités, ce qui entraîne déclin fonctionnel, dépression et isolement.",
+     "pourquoi_pas": {
+      "0": "La peur est fondée ; elle demande une évaluation.",
+      "1": "Un jugement sans utilité.",
+      "2": "Rien ne l'indique.",
+      "4": "Son trouble de la vue est déjà connu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCF-peur",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-007",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-052-02"
+     ],
+     "enonce": "Quels éléments font partie de l'évaluation de son risque de chute ? Choisissez-en TROIS.",
+     "choix": [
+      "La marche et l'équilibre",
+      "Le dosage de la vitamine C",
+      "La revue des médicaments",
+      "L'électroencéphalogramme",
+      "La pression en position debout",
+      "La radiographie de la colonne",
+      "La spirométrie",
+      "L'échographie du foie",
+      "La recherche d'allergies"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Après une chute, l'évaluation porte sur plusieurs facteurs : marche, équilibre, force, médicaments, pression orthostatique, vision, domicile.",
+     "pourquoi_pas": {
+      "1": "Sans rapport avec les chutes.",
+      "3": "Seulement si une crise est suspectée.",
+      "5": "Sans signe de fracture.",
+      "6": "Sans rapport.",
+      "7": "Sans rapport.",
+      "8": "Sans rapport."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCF-multi",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-008",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-052-05",
+      "KE-052-06"
+     ],
+     "enonce": "Quelles mesures réduisent son incapacité ? Choisissez-en TROIS.",
+     "choix": [
+      "Des exercices de force et d'équilibre",
+      "Le repos au fauteuil la plupart du temps",
+      "Une évaluation en ergothérapie à domicile",
+      "Un somnifère pour mieux récupérer",
+      "Une canne ajustée à sa taille",
+      "Une ceinture lombaire rigide",
+      "Un déménagement immédiat en CHSLD",
+      "Des chaussettes épaisses à la maison",
+      "Une interdiction d'utiliser l'escalier"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "L'exercice, l'ergothérapie et les aides à la marche améliorent la mobilité et la sécurité tout en préservant l'autonomie.",
+     "pourquoi_pas": {
+      "1": "L'immobilité fait perdre de la force.",
+      "3": "Un somnifère augmente les chutes.",
+      "5": "Sans indication.",
+      "6": "Disproportionné sans avoir adapté le domicile.",
+      "7": "Elles glissent.",
+      "8": "Elle serait confinée chez elle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCF-exercice",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAF-ergo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAF-aides",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-052-03",
+   "milieu": "bureau",
+   "vignette": "Étienne, 45 ans, enseignant, est suivi pour un trouble dépressif depuis six ans et une polyarthrite rhumatoïde depuis quatre ans. À chaque visite, on ajuste ses médicaments. Aujourd'hui, son questionnaire d'humeur est meilleur et ses articulations sont peu enflées. Il dit pourtant : « Je tiens à peine. Je corrige jusqu'à minuit. »",
+   "questions": [
+    {
+     "id": "Q-052-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-052-03"
+     ],
+     "enonce": "Que retenez-vous de cet écart entre ses résultats et ses propos ? Choisissez-en UNE.",
+     "choix": [
+      "Il exagère pour obtenir un congé",
+      "Son fonctionnement reste à évaluer",
+      "Son traitement a échoué",
+      "Il a besoin d'un autre anti-inflammatoire",
+      "Le questionnaire est à refaire demain"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Contrôler les symptômes ne garantit pas le fonctionnement. Devant une maladie chronique, on cherche l'incapacité même quand les mesures s'améliorent.",
+     "pourquoi_pas": {
+      "0": "Un jugement sans fondement.",
+      "2": "Les mesures indiquent le contraire.",
+      "3": "Ses articulations sont peu enflées.",
+      "4": "Il donnerait le même résultat."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MRT-fonction",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCH-mental",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-010",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-052-04",
+      "KE-052-03"
+     ],
+     "enonce": "Quelles questions explorent le mieux ses difficultés ? Choisissez-en DEUX.",
+     "choix": [
+      "« Que laissez-vous tomber à la maison ? »",
+      "« Avez-vous passé vos vacances au soleil ? »",
+      "« Qu'est-ce qui est le plus dur au travail ? »",
+      "« Quel médicament préférez-vous ? »",
+      "« Vos élèves ont-ils de bonnes notes ? »",
+      "« Avez-vous voté aux dernières élections ? »"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "On explore les sphères physique, émotionnelle et sociale : travail, famille, loisirs, argent.",
+     "pourquoi_pas": {
+      "1": "N'explore pas les limites.",
+      "3": "Porte sur le traitement, pas sur la fonction.",
+      "4": "Porte sur les élèves.",
+      "5": "Sans rapport."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MRT-role",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCH-taches",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-052-05",
+      "KE-052-07"
+     ],
+     "enonce": "Il veut continuer à enseigner. Quel plan convient ? Choisissez-en UNE.",
+     "choix": [
+      "Un congé d'invalidité permanent",
+      "Une dose plus forte d'antidépresseur seulement",
+      "Des mesures d'adaptation au travail et un suivi",
+      "Une démission pour réduire le stress",
+      "Un congé jusqu'à la prochaine rentrée"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une approche globale joint le traitement, l'adaptation des tâches, l'activité physique et un suivi régulier avec le milieu de travail.",
+     "pourquoi_pas": {
+      "0": "Il veut et peut travailler.",
+      "1": "Ses symptômes sont déjà mieux contrôlés.",
+      "3": "Il perdrait un rôle qui compte pour lui.",
+      "4": "Une absence longue allonge l'incapacité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CTR-fonction",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCH-graduel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CANMAT-exercice",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-052-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-052-07",
+      "KE-052-01"
+     ],
+     "enonce": "L'école demande au médecin « le diagnostic et la liste des médicaments ». Que transmettez-vous, avec son accord ? Choisissez-en UNE.",
+     "choix": [
+      "Le dossier complet",
+      "Le diagnostic, sans les médicaments",
+      "Une lettre qui dit « malade »",
+      "Une réponse verbale à la direction",
+      "Ses limites et capacités de travail"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "L'employeur a besoin des capacités fonctionnelles pour adapter les tâches, pas du diagnostic.",
+     "pourquoi_pas": {
+      "0": "Bris de confidentialité.",
+      "1": "Le diagnostic n'est pas nécessaire à l'adaptation.",
+      "2": "Trop vague pour adapter les tâches.",
+      "3": "Sans trace ni limites claires."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH-limites",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
