@@ -1,0 +1,714 @@
+{
+ "sujet": {
+  "rang": 30,
+  "titre": "Dyspepsie"
+ },
+ "note": "Lot 11. Cause cardiaque, causes digestives à distinguer, signes d'alarme et usage des inhibiteurs de la pompe à protons.",
+ "cas": [
+  {
+   "id": "C-030-01",
+   "milieu": "urgence",
+   "vignette": "Une femme de 61 ans, diabétique et hypertendue, consulte à l'urgence un dimanche. Depuis deux jours, elle a une « indigestion » : une pression au creux de l'estomac, avec des nausées, qui revient quand elle monte l'escalier et cède au repos. Elle prend un antiacide sans grand effet. Ce matin, la gêne dure depuis 30 minutes. Elle est moite. Tension artérielle : 146/88 mmHg ; pouls : 94. L'abdomen est souple et indolore.",
+   "questions": [
+    {
+     "id": "Q-030-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-030-01"
+     ],
+     "enonce": "Quelle cause cherchez-vous à exclure en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Un ulcère peptique",
+      "Une cholécystite aiguë",
+      "Un syndrome coronarien aigu",
+      "Un reflux gastro-œsophagien"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une pression épigastrique à l'effort, soulagée au repos, avec nausées et sueurs, évoque une ischémie myocardique. Une femme peut faire un infarctus avec une douleur au haut de l'abdomen, sans pression à la poitrine.",
+     "pourquoi_pas": {
+      "0": "La douleur d'un ulcère n'est pas liée à l'effort et répond souvent à un antiacide.",
+      "1": "L'abdomen est indolore et il n'y a pas de fièvre.",
+      "3": "Le reflux varie avec les repas et la position, pas avec l'effort."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CS-femmes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CS-angine-stable",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-002",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-030-01"
+     ],
+     "enonce": "Quels examens demandez-vous dans l'immédiat ? Choisissez-en DEUX.",
+     "choix": [
+      "Un électrocardiogramme",
+      "Une échographie de la vésicule",
+      "Une recherche d'Helicobacter pylori",
+      "Un dosage de la troponine",
+      "Une gastroscopie",
+      "Un transit gastroduodénal"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "L'électrocardiogramme et la troponine confirment ou écartent un syndrome coronarien aigu ; les examens digestifs attendent que cette hypothèse soit écartée.",
+     "pourquoi_pas": {
+      "1": "Elle vise une cause biliaire, moins probable et moins dangereuse à court terme.",
+      "2": "Elle a sa place dans une dyspepsie, une fois la cause cardiaque exclue.",
+      "4": "Une endoscopie pendant une ischémie serait risquée.",
+      "5": "Il n'est pas recommandé pour investiguer une dyspepsie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CS-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CGA-serie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-030-01"
+     ],
+     "enonce": "Elle n'a pas d'allergie. Quel médicament donnez-vous sans attendre le résultat de la troponine ? Choisissez-en UNE.",
+     "choix": [
+      "Du pantoprazole intraveineux",
+      "De l'acide acétylsalicylique à croquer",
+      "Un antiacide avec lidocaïne",
+      "Du dimenhydrinate"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Devant un infarctus soupçonné, on fait croquer de l'acide acétylsalicylique (une dose de 325 mg ou deux de 81 mg) en l'absence d'allergie ou d'intolérance.",
+     "pourquoi_pas": {
+      "0": "Il ne traite pas une cause coronarienne.",
+      "2": "Un soulagement avec ce mélange n'exclut pas une ischémie et retarde le traitement.",
+      "3": "Il calme la nausée sans agir sur la cause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CS-gestes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-030-01"
+     ],
+     "enonce": "L'infarctus est écarté et une angine d'effort est confirmée. Quel conseil lui donnez-vous pour l'avenir ? Choisissez-en UNE.",
+     "choix": [
+      "Reprendre un antiacide et attendre une heure",
+      "Consulter sa clinique au prochain rendez-vous libre",
+      "Marcher lentement jusqu'à la fin du malaise",
+      "Appeler le 911 si la gêne survient au repos et persiste"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une douleur nouvelle, qui survient au repos ou qui persiste est une urgence médicale. Elle cesse toute activité et appelle les services d'urgence.",
+     "pourquoi_pas": {
+      "0": "L'antiacide a déjà retardé la consultation.",
+      "1": "Attendre un rendez-vous est dangereux.",
+      "2": "Il faut cesser l'activité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CS-gestes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CS-signes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-030-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 38 ans consulte pour des brûlures au creux de l'estomac et une satiété précoce, présentes trois à quatre jours par semaine depuis quatre mois. Il n'a ni perte de poids, ni vomissement, ni difficulté à avaler. Il fume dix cigarettes par jour. Il ne prend que de l'ibuprofène, « à l'occasion ». Ses parents, nés au Québec, sont en bonne santé. L'examen est normal et son hémoglobine est de 151 g/L.",
+   "questions": [
+    {
+     "id": "Q-030-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-030-02",
+      "KE-030-03"
+     ],
+     "enonce": "Quels éléments précisez-vous pour distinguer les causes de sa dyspepsie ? Choisissez-en TROIS.",
+     "choix": [
+      "La fréquence et la dose réelles d'ibuprofène",
+      "L'effet de l'effort physique sur ses migraines",
+      "La présence de selles noires",
+      "La sensation d'aliments qui bloquent",
+      "La consistance de ses selles au réveil",
+      "Son apport quotidien en fibres",
+      "Une intolérance aux fruits de mer",
+      "Un antécédent de calculs rénaux",
+      "La durée habituelle de son sommeil"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "a_choisir": 3,
+     "explication": "L'usage réel d'anti-inflammatoires oriente vers un ulcère. Des selles noires et une dysphagie sont des signes d'alarme qui changent l'investigation.",
+     "pourquoi_pas": {
+      "1": "Les migraines n'expliquent pas une dyspepsie.",
+      "4": "Elle renseigne sur le côlon, pas sur le tube digestif haut.",
+      "5": "Il compte pour la constipation.",
+      "6": "Elle donne une réaction allergique ou une diarrhée, pas quatre mois de brûlures.",
+      "7": "Ils donnent une douleur au flanc.",
+      "8": "Il influence le bien-être, sans distinguer les causes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLU-saignement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-030-02"
+     ],
+     "enonce": "Il prend de l'ibuprofène deux fois par mois et n'a pas de signe d'alarme. Quelle est la première étape ? Choisissez-en UNE.",
+     "choix": [
+      "Une gastroscopie",
+      "Un transit gastroduodénal baryté",
+      "Un test non invasif pour H. pylori",
+      "Une échographie abdominale"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Avant 60 ans, la dyspepsie sans signe d'alarme s'aborde par un test non invasif pour Helicobacter pylori, avec traitement s'il est positif, puis un essai d'inhibiteur de la pompe à protons au besoin.",
+     "pourquoi_pas": {
+      "0": "Elle n'est pas recommandée avant 60 ans sans symptôme d'alarme.",
+      "1": "Il donne trop de faux positifs et de faux négatifs.",
+      "3": "Elle vise une douleur biliaire, que rien n'évoque ici."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DYS-HP",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CGA-60",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CGA-serie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-030-02"
+     ],
+     "enonce": "Le test est négatif. Que proposez-vous maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Un essai d'inhibiteur de la pompe à protons",
+      "Une trithérapie antibiotique d'épreuve",
+      "Un antidépresseur tricyclique d'emblée",
+      "Un régime sans gluten pendant trois mois"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Quand le test est négatif, ou que les symptômes persistent après l'éradication, on propose un essai d'inhibiteur de la pompe à protons. Un antidépresseur tricyclique ou un procinétique vient ensuite, si l'essai échoue.",
+     "pourquoi_pas": {
+      "1": "Un traitement antibiotique sans infection expose à des effets indésirables sans bénéfice.",
+      "2": "Il est une option après l'échec de l'inhibiteur de la pompe à protons.",
+      "3": "Il ne fait pas partie de la prise en charge d'une dyspepsie sans indice de maladie cœliaque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DYS-HP",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DYS-suite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-008",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-030-02"
+     ],
+     "enonce": "Huit semaines plus tard, il va bien et demande une ordonnance renouvelable pour un an. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Renouveler pour un an à la même dose",
+      "Doubler la dose pour prévenir une rechute",
+      "Ajouter un antagoniste H2 au coucher",
+      "Tenter un arrêt ou une réduction de la dose"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Un inhibiteur de la pompe à protons se prescrit pour une indication précise, à la bonne dose et pour la bonne durée. Chez la plupart des patients, on tente l'arrêt ou la réduction avant de poursuivre à long terme.",
+     "pourquoi_pas": {
+      "0": "L'indication d'un usage prolongé n'est pas établie.",
+      "1": "Il n'y a pas de motif d'augmenter la dose quand les symptômes ont cédé.",
+      "2": "Un second antiacide n'a pas d'indication ici."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CGA-ipp",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-030-03",
+   "milieu": "bureau",
+   "vignette": "Un homme de 66 ans, arrivé du Chili à 30 ans, consulte pour une pesanteur après les repas, apparue il y a trois mois. Il mange de plus petites portions. Son pantalon est devenu trop grand. Il n'a pas de brûlures d'estomac. Son frère est mort d'un cancer de l'estomac à 58 ans. Il prend de l'acide acétylsalicylique à 81 mg depuis dix ans, sans avoir eu d'événement cardiovasculaire.",
+   "questions": [
+    {
+     "id": "Q-030-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-030-03"
+     ],
+     "enonce": "Quels symptômes recherchez-vous pour juger de l'urgence de l'investigation ? Choisissez-en DEUX.",
+     "choix": [
+      "Une dysphagie progressive",
+      "Des éructations après les repas",
+      "Une intolérance aux mets épicés",
+      "Des vomissements en marc de café",
+      "Une envie de grignoter le soir",
+      "Des ballonnements en soirée"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une dysphagie, un saignement digestif et une perte de poids sont des signes préoccupants. Des vomissements en marc de café traduisent un saignement haut.",
+     "pourquoi_pas": {
+      "1": "Elles sont fréquentes dans une dyspepsie bénigne.",
+      "2": "Elle est courante et peu spécifique.",
+      "4": "Elle va à l'encontre d'une anorexie.",
+      "5": "Ils sont banals et n'orientent pas vers une lésion."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU-saignement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLD-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-030-03",
+      "KE-030-02"
+     ],
+     "enonce": "Il n'a aucun de ces symptômes, mais la pesée confirme une perte de 6 kg. Quelle investigation demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un test respiratoire à l'urée, puis un suivi",
+      "Une gastroscopie dans un court délai",
+      "Un essai de pantoprazole de huit semaines",
+      "Un transit gastroduodénal baryté"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "À partir de 60 ans, une dyspepsie nouvelle justifie une endoscopie haute pour exclure une lésion organique. L'antécédent familial de cancer gastrique et la perte de poids renforcent l'indication.",
+     "pourquoi_pas": {
+      "0": "Cette stratégie s'adresse aux moins de 60 ans sans signe d'alarme.",
+      "2": "Il peut masquer les symptômes d'un cancer et retarder le diagnostic.",
+      "3": "Sa précision est inférieure à celle de l'endoscopie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DYS-60",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DYS-risque",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CGA-serie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-030-02"
+     ],
+     "enonce": "La gastroscopie montre un ulcère gastrique bénin et une infection à H. pylori. Outre l'éradication, que faites-vous de l'acide acétylsalicylique ? Choisissez-en UNE.",
+     "choix": [
+      "Le remplacer par du naproxène",
+      "Le garder et ajouter du calcium",
+      "Le cesser, faute d'indication établie",
+      "Le prendre un jour sur deux"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "L'acide acétylsalicylique et les autres anti-inflammatoires causent des ulcères et en favorisent la récidive. Sans maladie cardiovasculaire connue, le risque dépasse le bénéfice.",
+     "pourquoi_pas": {
+      "0": "Le naproxène est aussi ulcérogène.",
+      "1": "Le calcium ne protège pas la muqueuse.",
+      "3": "Le risque persiste même à dose espacée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLU-traitement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-016",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-030-02"
+     ],
+     "enonce": "Il fume et boit deux verres de vin chaque soir. Quelles habitudes l'aideront le plus à guérir son ulcère ? Choisissez-en DEUX.",
+     "choix": [
+      "Cesser de fumer",
+      "Boire du lait à chaque repas",
+      "Limiter l'alcool",
+      "Éviter les fruits acides",
+      "Manger des repas mous",
+      "Supprimer le café décaféiné"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "L'arrêt du tabac et la réduction de l'alcool aident un ulcère à guérir. Éviter les anti-inflammatoires réduit le risque de récidive.",
+     "pourquoi_pas": {
+      "1": "Le lait ne guérit pas un ulcère.",
+      "3": "Ils peuvent gêner certaines personnes, mais ne retardent pas la guérison.",
+      "4": "La texture des repas n'agit pas sur la guérison.",
+      "5": "Son effet sur la guérison n'est pas établi."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU-traitement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-030-04",
+   "milieu": "bureau",
+   "vignette": "En téléconsultation, vous parlez à une femme de 44 ans qui habite une région éloignée. Elle décrit des douleurs au creux de l'estomac depuis six semaines. Elles surviennent en soirée, une heure après un repas gras, durent deux heures et l'empêchent de rester en place, puis disparaissent. Entre les crises, elle va très bien. Elle a parfois des brûlures derrière le sternum en se couchant. Son indice de masse corporelle est de 34.",
+   "questions": [
+    {
+     "id": "Q-030-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-030-02"
+     ],
+     "enonce": "Quelle affection explique le mieux les crises du soir ? Choisissez-en UNE.",
+     "choix": [
+      "Une colique biliaire",
+      "Une dyspepsie fonctionnelle",
+      "Un ulcère duodénal",
+      "Un reflux gastro-œsophagien"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des crises intenses de quelques heures après un repas gras, avec un retour complet à la normale, évoquent une colique biliaire, qui fait partie des causes de dyspepsie.",
+     "pourquoi_pas": {
+      "1": "Elle donne une gêne plus constante, liée aux repas en général.",
+      "2": "Il donne une douleur en creux, soulagée par un antiacide ou un repas.",
+      "3": "Il explique les brûlures en position couchée, pas ces crises."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLCB-crises",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLD-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-030-02"
+     ],
+     "enonce": "Quel examen demandez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Une gastroscopie",
+      "Une échographie du haut de l'abdomen",
+      "Une sérologie de la maladie cœliaque",
+      "Une manométrie de l'œsophage"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "L'échographie est l'examen qui montre des calculs et une inflammation de la vésicule. À 44 ans et sans signe d'alarme, l'endoscopie n'est pas la première étape.",
+     "pourquoi_pas": {
+      "0": "Avant 60 ans et sans symptôme d'alarme, elle n'est pas recommandée d'emblée.",
+      "2": "Rien n'évoque une malabsorption.",
+      "3": "Elle s'adresse aux troubles moteurs de l'œsophage."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLCB-echo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CGA-60",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-030-02"
+     ],
+     "enonce": "Elle veut aussi soulager ses brûlures au coucher sans médicament. Quelles mesures lui proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Surélever la tête du lit de 15 à 20 cm",
+      "Ajouter deux coussins sous la tête",
+      "Boire un verre de lait au coucher",
+      "Attendre 2 à 3 heures avant de se coucher",
+      "Prendre un seul gros repas par jour",
+      "Porter une gaine abdominale la nuit"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Surélever la tête du lit avec des blocs et attendre deux à trois heures après le repas réduisent le reflux nocturne. Ajouter des oreillers ne fonctionne pas. Une perte de poids modeste aide aussi.",
+     "pourquoi_pas": {
+      "1": "Ils plient le tronc sans surélever l'œsophage.",
+      "2": "Une collation tardive favorise le reflux.",
+      "4": "De petits repas fréquents sont préférables.",
+      "5": "Une compression abdominale aggrave le reflux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLD-habitudes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-030-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-030-03"
+     ],
+     "enonce": "Quel symptôme nouveau justifierait une évaluation le jour même plutôt qu'un nouveau rendez-vous virtuel ? Choisissez-en UNE.",
+     "choix": [
+      "Une crise plus courte que d'habitude",
+      "Des brûlures après un repas épicé",
+      "Un goût acide au réveil",
+      "Des selles noires comme du goudron"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Des selles goudronneuses signalent un saignement digestif haut et demandent une évaluation immédiate.",
+     "pourquoi_pas": {
+      "0": "C'est plutôt rassurant.",
+      "1": "Elles cadrent avec un reflux.",
+      "2": "Il traduit une régurgitation nocturne, sans urgence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU-saignement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

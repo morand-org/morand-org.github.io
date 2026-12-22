@@ -1,0 +1,710 @@
+{
+ "sujet": {
+  "rang": 24,
+  "titre": "Diarrhée"
+ },
+ "note": "Lot 11. Étiologie par l'anamnèse, C. difficile, retour au travail, aînés, syndrome du côlon irritable et diarrhée chronique.",
+ "cas": [
+  {
+   "id": "C-024-01",
+   "milieu": "bureau",
+   "vignette": "Une femme de 36 ans, cuisinière dans une garderie, consulte pour une diarrhée apparue il y a trois jours. Elle a quatre à cinq selles liquides par jour, sans sang, avec des crampes et des nausées. Sa température est de 37,6 °C, sa tension artérielle de 118/74 mmHg et son pouls de 78. Ses muqueuses sont humides et son abdomen est souple. Elle ne prend aucun médicament.",
+   "questions": [
+    {
+     "id": "Q-024-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-024-02"
+     ],
+     "enonce": "Quelles questions d'anamnèse sont les plus utiles pour préciser l'étiologie de cette diarrhée ? Choisissez-en TROIS.",
+     "choix": [
+      "Des collègues ou des enfants sont-ils malades",
+      "La douleur irradie-t-elle dans le dos",
+      "A-t-elle voyagé récemment",
+      "A-t-elle des brûlures d'estomac la nuit",
+      "A-t-elle pris un antibiotique depuis trois mois",
+      "Ses règles sont-elles abondantes",
+      "A-t-elle déjà eu des calculs biliaires",
+      "Sa mère a-t-elle eu un ulcère",
+      "Prend-elle du calcium chaque jour"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Les contacts malades, un voyage et une exposition récente aux antibiotiques orientent vers une cause virale, bactérienne ou parasitaire, ou vers Clostridioides difficile, et déterminent les analyses à demander.",
+     "pourquoi_pas": {
+      "1": "Cette irradiation vise une cause pancréatique ou biliaire, peu probable ici.",
+      "3": "Elles évoquent un reflux, sans lien avec une diarrhée aiguë.",
+      "5": "Un saignement menstruel abondant n'explique pas la diarrhée.",
+      "6": "Des calculs donnent une douleur épisodique après les repas gras.",
+      "7": "Cet antécédent familial n'oriente pas l'étiologie d'une diarrhée aiguë.",
+      "8": "Le calcium cause plutôt de la constipation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DIA-cdiff",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIA-parasites",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIA-sante-publique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-024-02"
+     ],
+     "enonce": "Elle n'a ni voyagé ni pris d'antibiotique, mais plusieurs enfants de la garderie ont eu la même maladie, qui a duré deux jours. Quelle cause est la plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Une giardiase",
+      "Une infection à norovirus",
+      "Une salmonellose",
+      "Une colite à C. difficile"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une diarrhée légère à modérée de courte durée est le plus souvent virale. Chez l'adulte, le norovirus est la cause la plus fréquente de gastro-entérite.",
+     "pourquoi_pas": {
+      "0": "La giardiase donne plutôt une diarrhée prolongée, de plus de deux semaines.",
+      "2": "Elle s'accompagne souvent de fièvre élevée et dure plus longtemps ; rien n'évoque un aliment contaminé.",
+      "3": "Elle n'a pris aucun antibiotique et n'a pas été hospitalisée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MSG-virus",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIA-legere",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-003",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-024-04"
+     ],
+     "enonce": "Elle veut savoir quand retourner préparer les repas. Que lui conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Dès que la fièvre a disparu",
+      "Après une coproculture négative",
+      "Dès qu'elle tolère les solides",
+      "48 heures après la fin des symptômes"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une personne qui manipule des aliments attend 48 heures après la disparition de ses symptômes avant de retourner au travail.",
+     "pourquoi_pas": {
+      "0": "La contagiosité dépend des selles et des vomissements, pas de la fièvre.",
+      "1": "Aucune analyse de contrôle n'est nécessaire dans une gastro-entérite virale.",
+      "2": "La tolérance alimentaire ne dit rien de la contagiosité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MSG-48h",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIA-sante-publique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-024-04"
+     ],
+     "enonce": "Quelle mesure lui recommandez-vous en priorité pour éviter de contaminer sa famille ? Choisissez-en UNE.",
+     "choix": [
+      "Le lavage des mains",
+      "Le port d'un masque à la maison",
+      "Un probiotique pour ses proches",
+      "Un antibiotique préventif"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le lavage des mains est le moyen le plus efficace d'empêcher la transmission de personne à personne des agents de diarrhée.",
+     "pourquoi_pas": {
+      "1": "La transmission est surtout fécale-orale ; le masque n'est pas la mesure principale.",
+      "2": "Il n'empêche pas la transmission.",
+      "3": "Les antibiotiques n'agissent pas sur les virus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DIA-mains",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-024-02",
+   "milieu": "domicile",
+   "vignette": "Vous visitez une femme de 82 ans dans un centre d'hébergement. Elle a huit selles liquides par jour depuis deux jours, avec des crampes. Elle a terminé il y a dix jours une antibiothérapie pour une infection urinaire et prend du pantoprazole, du furosémide et du ramipril. Elle est lasse mais lucide. Tension artérielle : 106/64 mmHg ; pouls : 96. Son abdomen est légèrement sensible, sans défense. Deux voisines de chambre vont bien.",
+   "questions": [
+    {
+     "id": "Q-024-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-024-03"
+     ],
+     "enonce": "Quelle analyse demandez-vous en priorité ? Choisissez-en UNE.",
+     "choix": [
+      "Une recherche d'œufs et de parasites",
+      "Une recherche de C. difficile dans les selles",
+      "Une recherche de sang occulte dans les selles",
+      "Un dosage des anticorps anti-transglutaminase"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un antibiotique dans les trois derniers mois et la vie en hébergement sont deux motifs de chercher Clostridioides difficile. Le test se demande expressément, car il ne fait pas partie de la coproculture.",
+     "pourquoi_pas": {
+      "0": "Elle vise un voyage, une diarrhée de plus de deux semaines ou une exposition particulière.",
+      "2": "Ce test de dépistage n'a pas de place devant des symptômes.",
+      "3": "La maladie cœliaque ne débute pas en deux jours de cette façon."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DIA-cdiff",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLC-contexte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-006",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-024-01b"
+     ],
+     "enonce": "Elle boit peu et sa créatinine a augmenté de 40 %. Quels médicaments suspendez-vous pour l'instant ? Choisissez-en DEUX.",
+     "choix": [
+      "Le furosémide",
+      "Le pantoprazole",
+      "Le ramipril",
+      "L'acétaminophène au besoin",
+      "La vitamine D",
+      "Le timolol ophtalmique"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Quand l'apport liquidien ne suit pas ou que la fonction rénale chute, on suspend le diurétique et l'inhibiteur de l'enzyme de conversion, qui aggravent l'atteinte rénale.",
+     "pourquoi_pas": {
+      "1": "Son indication est à revoir, mais il n'aggrave pas la déshydratation.",
+      "3": "Il ne fait pas partie des médicaments à suspendre.",
+      "4": "Elle n'a pas d'effet sur la volémie.",
+      "5": "Son absorption systémique est faible et il traite un autre problème."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-JM-liste",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-024-01a"
+     ],
+     "enonce": "Quel élément nouveau vous ferait la transférer à l'hôpital aujourd'hui ? Choisissez-en UNE.",
+     "choix": [
+      "Une perte d'appétit depuis hier",
+      "Un sommeil fragmenté par les selles",
+      "Une confusion et une anurie depuis 12 heures",
+      "Une sensibilité légère à la palpation"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une altération de l'état général avec confusion et l'absence de miction depuis 12 heures signent une déshydratation grave et demandent une évaluation à l'urgence.",
+     "pourquoi_pas": {
+      "0": "Elle est fréquente dans toute diarrhée aiguë et se surveille.",
+      "1": "Il est désagréable, mais n'indique pas la gravité.",
+      "3": "Elle est déjà présente et attendue ; une défense inquiéterait."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDH-grave",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-QCG-urgence-adulte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-024-03"
+     ],
+     "enonce": "L'infection à C. difficile est confirmée. La soignante demande si l'antibiotique urinaire, qu'un confrère vient de represcrire pour une bactériurie sans symptôme, est à poursuivre. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le poursuivre en ajoutant un probiotique",
+      "Le remplacer par un autre à large spectre",
+      "Le poursuivre à demi-dose jusqu'à la fin",
+      "Le cesser et traiter l'infection à C. difficile"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La première étape du traitement est d'arrêter l'antibiotique en cause quand c'est possible, puis de donner un antibiotique actif contre C. difficile. Une bactériurie asymptomatique ne justifie pas de traitement ici.",
+     "pourquoi_pas": {
+      "0": "Un probiotique ne compense pas la poursuite de l'antibiotique.",
+      "1": "Un spectre plus large entretient le déséquilibre du microbiote.",
+      "2": "Une demi-dose garde le risque sans bénéfice."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLC-atb",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-024-03",
+   "milieu": "bureau",
+   "vignette": "Une étudiante de 23 ans consulte pour des crampes et une diarrhée qui reviennent depuis deux ans, surtout en période d'examens. La douleur survient au moins une fois par semaine et diminue après la selle. Ses selles sont tantôt molles, tantôt normales. Elle n'a pas maigri, ne se réveille pas la nuit et n'a pas vu de sang. Aucun parent n'a eu de cancer ou de maladie intestinale. L'examen est normal.",
+   "questions": [
+    {
+     "id": "Q-024-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-024-07",
+      "KE-024-02"
+     ],
+     "enonce": "Avant de conclure, quels éléments cherchez-vous encore pour repérer une cause précise ? Choisissez-en DEUX.",
+     "choix": [
+      "Une consommation importante de gomme au sorbitol",
+      "Une douleur soulagée par la défécation",
+      "Une éruption prurigineuse aux coudes et aux genoux",
+      "Un stress lié aux études",
+      "Une alternance de selles molles et normales",
+      "Des ballonnements en fin de journée"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Un excès de sorbitol ou de fructose cause une diarrhée. Une éruption vésiculeuse et prurigineuse aux coudes, aux genoux et aux fesses évoque une dermatite herpétiforme, associée à la maladie cœliaque.",
+     "pourquoi_pas": {
+      "1": "Elle est déjà rapportée et cadre avec un syndrome du côlon irritable.",
+      "3": "Il aggrave les symptômes, mais n'oriente pas vers une autre cause.",
+      "4": "Elle est déjà décrite et n'est pas un signe d'alarme.",
+      "5": "Ils sont fréquents dans le syndrome du côlon irritable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDA-sorbitol",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COE-dermatite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-024-06"
+     ],
+     "enonce": "Ces questions sont négatives. Quelle investigation est suggérée avant de confirmer un syndrome du côlon irritable ? Choisissez-en UNE.",
+     "choix": [
+      "Une coloscopie avec biopsies",
+      "Une calprotectine fécale",
+      "Une sérologie de la maladie cœliaque",
+      "Une protéine C réactive"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La ligne directrice canadienne suggère une sérologie de la maladie cœliaque et déconseille la recherche systématique d'une maladie inflammatoire par la protéine C réactive ou la calprotectine fécale. La coloscopie n'est pas indiquée avant 50 ans sans signe d'alarme.",
+     "pourquoi_pas": {
+      "0": "Avant 50 ans et sans signe d'alarme, elle n'est pas recommandée de routine.",
+      "1": "Elle n'est pas recommandée de routine en l'absence de suspicion de maladie inflammatoire.",
+      "3": "Même conclusion que pour la calprotectine : elle n'est pas recommandée de routine."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCI-coeliaque",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCI-crp",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-SCI-colo",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-011",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-024-07"
+     ],
+     "enonce": "Elle dit avoir cessé le gluten depuis deux mois et se sentir un peu mieux. Quel effet cela a-t-il sur la sérologie prévue ? Choisissez-en UNE.",
+     "choix": [
+      "Un risque de résultat faussement négatif",
+      "Un risque de résultat faussement positif",
+      "Un effet nul avant un an de régime",
+      "Un résultat ininterprétable même après reprise"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Il faut consommer assez de gluten au moment du test : un apport faible peut donner des anticorps anti-transglutaminase faussement négatifs.",
+     "pourquoi_pas": {
+      "1": "La baisse du gluten fait diminuer les anticorps, pas l'inverse.",
+      "2": "Quelques semaines à quelques mois suffisent à fausser le test.",
+      "3": "Le test redevient utile après une reprise suffisante du gluten."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COE-gluten",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-024-06"
+     ],
+     "enonce": "La sérologie faite dans de bonnes conditions est négative. Quelle est la suite la plus appropriée ? Choisissez-en UNE.",
+     "choix": [
+      "Demander une tomodensitométrie abdominale",
+      "Répéter la sérologie tous les six mois",
+      "Diriger en gastroentérologie pour une coloscopie",
+      "Nommer le diagnostic et en planifier le suivi"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Chez une jeune personne sans signe d'alarme, avec des critères cliniques remplis et une sérologie négative, on pose un diagnostic positif de syndrome du côlon irritable, sans multiplier les examens.",
+     "pourquoi_pas": {
+      "0": "Elle irradie sans rendement attendu dans ce tableau.",
+      "1": "Le test ne se répète pas sans élément nouveau.",
+      "2": "La coloscopie n'est pas recommandée de routine avant 50 ans sans signe d'alarme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCI-colo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCI-coeliaque",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-024-04",
+   "milieu": "bureau",
+   "vignette": "Un homme de 67 ans, retraité, consulte parce que ses selles sont molles trois ou quatre fois par jour depuis dix semaines. Il croyait à une gastro-entérite prise en camping. Il a perdu 5 kg sans le vouloir et se dit fatigué. Il prend de l'amlodipine et de l'oméprazole. Son dernier test de dépistage du cancer colorectal, il y a dix-huit mois, était négatif. L'examen de l'abdomen est normal ; il est pâle.",
+   "questions": [
+    {
+     "id": "Q-024-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-024-05"
+     ],
+     "enonce": "Quelle hypothèse guide votre investigation ? Choisissez-en UNE.",
+     "choix": [
+      "Un syndrome du côlon irritable",
+      "Une gastro-entérite virale prolongée",
+      "Un cancer colorectal",
+      "Un effet de l'amlodipine"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un changement des habitudes intestinales après 50 ans, avec perte de poids et pâleur, fait d'abord craindre une cause organique, dont un cancer colorectal. Un test de dépistage négatif antérieur ne l'écarte pas.",
+     "pourquoi_pas": {
+      "0": "Un début après 50 ans impose d'exclure une autre cause avant ce diagnostic.",
+      "1": "Une gastro-entérite virale dure quelques jours.",
+      "3": "L'amlodipine cause plutôt de la constipation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCI-colo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCH-rsosi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-024-05"
+     ],
+     "enonce": "L'hémoglobine est à 104 g/L avec une ferritine basse. Quel examen demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une recherche de sang occulte par test immunochimique",
+      "Une coloscopie dans un court délai",
+      "Une nouvelle numération dans trois mois",
+      "Une épreuve respiratoire au lactose"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Devant des symptômes et une anémie ferriprive, la coloscopie est l'examen indiqué. Un test immunochimique fécal chez une personne symptomatique peut rassurer à tort et retarder le diagnostic.",
+     "pourquoi_pas": {
+      "0": "Ce test sert au dépistage des personnes sans symptôme.",
+      "2": "Attendre retarde le diagnostic d'une lésion possible.",
+      "3": "Une intolérance au lactose n'explique ni la perte de poids ni l'anémie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH-rsosi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCI-colo",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-015",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-024-07",
+      "KE-024-02"
+     ],
+     "enonce": "En attendant l'examen, quels autres éléments précisez-vous pour élargir le diagnostic différentiel de cette diarrhée prolongée ? Choisissez-en DEUX.",
+     "choix": [
+      "La présence de calculs biliaires chez son père",
+      "La date de début de l'oméprazole",
+      "L'eau non traitée bue en camping",
+      "La fréquence de ses migraines",
+      "Son apport quotidien en sodium",
+      "Les piqûres d'insectes subies en camping"
+     ],
+     "bonnes": [
+      1,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Les inhibiteurs de la pompe à protons font partie des médicaments qui causent une diarrhée. Une diarrhée de plus de deux semaines après avoir bu de l'eau non traitée justifie une recherche de parasites.",
+     "pourquoi_pas": {
+      "0": "Cet antécédent n'explique pas une diarrhée prolongée.",
+      "3": "Elle n'a pas de lien avec le tableau.",
+      "4": "Il compte pour la tension artérielle, pas pour la diarrhée.",
+      "5": "Les piqûres orientent vers d'autres infections, comme la maladie de Lyme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLDA-medicaments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIA-parasites",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-024-016",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-024-02",
+      "KE-024-01a"
+     ],
+     "enonce": "La coloscopie est prévue dans dix jours. Quel changement l'amènerait à l'urgence sans attendre le rendez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une selle noire et goudronneuse",
+      "Une selle molle de plus par jour",
+      "Des gaz plus fréquents après les repas",
+      "Une fatigue semblable à celle d'aujourd'hui"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une selle noire ou une grande quantité de sang dans les selles demande une évaluation immédiate à l'urgence, encore plus chez un homme déjà anémique.",
+     "pourquoi_pas": {
+      "1": "Cette variation se discute au prochain suivi.",
+      "2": "Ils n'indiquent pas de complication.",
+      "3": "Elle est déjà connue et expliquée par l'anémie ; une aggravation ou un malaise changerait la conduite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-QCG-urgence-adulte",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

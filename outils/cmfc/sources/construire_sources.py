@@ -3887,6 +3887,199 @@ ajouter_objectifs("SRC-AAPA-histoire", ["KE-069-06a", "KE-069-06b"])
 ajouter_objectifs("SRC-DC-URG-presentation", ["KE-102-05"])
 ajouter_objectifs("SRC-FMPE-GY-biopsie", ["KE-086-04"])
 
+# ---------------------------------------------------------------- lot 11 : appareil digestif
+D12 = "2026-12-22"
+VERIF_PAGE11 = {"date": D12, "acces": "Page complète", "methode": "Citations comparées automatiquement au texte téléchargé"}
+VERIF_PDF11 = {"date": D12, "acces": "PDF complet", "methode": "Citations comparées automatiquement au texte du PDF"}
+VERIF_PMC11 = {"date": D12, "acces": "Texte intégral (API de PubMed Central)", "methode": "Citations comparées automatiquement au texte téléchargé"}
+def SX(id, titre, organisme, reference, annee, rang, type_, url, portee, extraits, note="", langue="anglais", verif=None, **k):
+    d = {"id": id, "titre": titre, "organisme": organisme, "reference": reference, "annee": annee, "rang": rang, "type": type_,
+         "liens": {"fr" if langue == "français" else "en": url} if isinstance(url, str) else url, "statut": "actuel",
+         "statut_note": note or "Document en ligne le 22 décembre 2026.", "portee": portee, "langue": langue, "verification": verif or VERIF_PAGE11, "extraits": extraits}
+    if rang == 4: d["source_regionale"] = True
+    d.update(k); return d
+def HL(id, titre, slug, portee, extraits, date="March 22, 2023", annee=2023):
+    return SX(id, titre, "HealthLink BC (gouvernement de la Colombie-Britannique)", f"Page « Current as of: {date} », consultée le 22 décembre 2026", annee, 4,
+              "Information clinique provinciale", "https://www.healthlinkbc.ca/healthwise/" + slug, portee + " Source provinciale de rang 4.", extraits,
+              note="Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.")
+L11 = "lot11/"
+SOURCES += [
+  SX("SRC-ACG-HSD-2019", "Management of Nonvariceal Upper Gastrointestinal Bleeding: Guideline Recommendations From the International Consensus Group", "Groupe de consensus international, sous l'égide de l'Association canadienne de gastroentérologie",
+     "Ann Intern Med 2019;171(11):805-822", 2019, 2, "Ligne directrice (GRADE) coordonnée au Canada", "https://doi.org/10.7326/M19-1795", "Adultes avec une hémorragie digestive haute non variqueuse.", [
+     E("SRC-HSD-reanimation", "Énoncé A1", ["For patients with acute UGIB and hemodynamic instability, resuscitation should be initiated."], ["KE-085-04", "KE-085-01", "KE-026-06c"], L11+"hsdnv.txt"),
+     E("SRC-HSD-GBS", "Énoncé A2a", ["we suggest using a Glasgow Blatchford score of 1 or less to identify patients who are at very low risk for rebleeding or mortality and thus may not require hospitalization or inpatient endoscopy."], ["KE-085-04"], L11+"hsdnv.txt"),
+     E("SRC-HSD-transfusion", "Énoncés A4 et A5", ["we suggest giving blood transfusions for those with a hemoglobin level <80 g/L", "we suggest giving blood transfusions at a higher hemoglobin threshold than for those without cardiovascular disease"], ["KE-085-04"], L11+"hsdnv.txt"),
+     E("SRC-HSD-anticoagulant", "Énoncé A6", ["In patients with acute UGIB receiving anticoagulants (vitamin K antagonists, DOACs), we suggest not delaying endoscopy"], ["KE-085-04", "KE-085-05"], L11+"hsdnv.txt"),
+     E("SRC-HSD-ipp", "Énoncé A9", ["Pre-endoscopic PPI therapy may be considered to downstage the endoscopic lesion and decrease the need for endoscopic intervention but should not delay endoscopy."], ["KE-085-04"], L11+"hsdnv.txt"),
+     E("SRC-HSD-24h", "Énoncé B3", ["we suggest performing early endoscopy (within 24 hours of presentation)"], ["KE-085-04", "KE-085-01"], L11+"hsdnv.txt"),
+     E("SRC-HSD-prophylaxie", "Énoncés D", ["prophylaxis with anticoagulant therapy (vitamin K antagonists, DOACs), we suggest using PPI therapy versus no PPI therapy."], ["KE-085-03"], L11+"hsdnv.txt"),
+     E("SRC-HSD-H2", "Énoncés C1 et C2", ["H2RAs are not recommended for patients with acute ulcer bleeding.", "Somatostatin and octreotide are not routinely recommended for patients with acute ulcer bleeding."], ["KE-085-04", "KE-085-06b"], L11+"hsdnv.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-ACG-SCI-2019", "Canadian Association of Gastroenterology Clinical Practice Guideline for the Management of Irritable Bowel Syndrome (IBS)", "Association canadienne de gastroentérologie",
+     "J Can Assoc Gastroenterol 2019;2(1):6-29", 2019, 2, "Ligne directrice d'une société médicale canadienne (GRADE)", "https://doi.org/10.1093/jcag/gwy071", "Personnes atteintes du syndrome du côlon irritable.", [
+     E("SRC-SCI-coeliaque", "Énoncé 1", ["We suggest IBS patients have serological testing to exclude celiac disease."], ["KE-024-06", "KE-024-07", "KE-026-01c"], L11+"ibs.txt"),
+     E("SRC-SCI-crp", "Énoncés 2 et 3", ["We recommend AGAINST testing for CRP in IBS patients to exclude inflammatory disorders.", "We recommend AGAINST routine testing for fecal calprotectin in IBS patients to exclude inflammatory disorders."], ["KE-024-06", "KE-026-01c"], L11+"ibs.txt"),
+     E("SRC-SCI-colo", "Énoncés 4 et 6", ["We recommend AGAINST IBS patients <50 years of age without alarm features ROUTINELY having a colonoscopy to exclude alternate diagnoses.", "We recommend patients with new-onset IBS symptoms at ≥50 years of age have colonoscopy to exclude alternative diagnoses."], ["KE-024-06", "KE-024-05", "KE-026-07c", "KE-026-01c"], L11+"ibs.txt"),
+     E("SRC-SCI-fodmap", "Énoncés 10, 12 et 13", ["We suggest offering IBS patients a low FODMAP diet to reduce IBS symptoms.", "We suggest AGAINST offering IBS patients wheat bran supplementation to improve IBS symptoms.", "We recommend offering IBS patients psyllium supplementation to improve IBS symptoms."], ["KE-026-07b", "KE-024-06"], L11+"ibs.txt"),
+     E("SRC-SCI-psy", "Énoncés 18 et 19", ["We suggest offering IBS patients cognitive behavioural therapy to improve IBS symptoms.", "We suggest offering IBS patients hypnotherapy to improve IBS symptoms."], ["KE-026-07b"], L11+"ibs.txt"),
+     E("SRC-SCI-tca", "Énoncés 20 et 21", ["We suggest offering IBS patients certain antispasmodics (such as dicyclomine, hyoscine, pinaverium) to improve IBS symptoms.", "We recommend offering IBS patients low-dose tricyclic antidepressants to improve IBS symptoms."], ["KE-026-07b"], L11+"ibs.txt"),
+     E("SRC-SCI-loperamide", "Énoncés 23 et 29", ["We suggest AGAINST offering diarrhea-predominant IBS patients continuous loperamide use to improve IBS symptoms."], ["KE-026-07b", "KE-024-06"], L11+"ibs.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-ACG-DYSPEPSIE-2017", "ACG and CAG Clinical Guideline: Management of Dyspepsia", "Association canadienne de gastroentérologie et American College of Gastroenterology", "Am J Gastroenterol 2017;112(7):988-1013 (résumé, PubMed 28631728)", 2017, 2,
+     "Ligne directrice conjointe canado-américaine (GRADE)", "https://doi.org/10.1038/ajg.2017.154", "Adultes avec une dyspepsie. Seul le résumé a pu être lu ; il énonce les recommandations principales.", [
+     E("SRC-DYS-60", "Résumé", ["We suggest that patients ≥60 years of age presenting with dyspepsia are investigated with upper gastrointestinal endoscopy to exclude organic pathology."], ["KE-030-03", "KE-030-02"], L11+"dysp-abs.txt"),
+     E("SRC-DYS-risque", "Résumé", ["patients at higher risk of malignancy (such as spending their childhood in a high risk gastric cancer country or having a positive family history) could be offered an endoscopy at a younger age.", "Alarm features should not automatically precipitate endoscopy in younger patients but this should be considered on a case-by-case basis."], ["KE-030-03", "KE-030-02"], L11+"dysp-abs.txt"),
+     E("SRC-DYS-HP", "Résumé", ["We recommend patients <60 years of age have a non-invasive test Helicobacter pylori and treatment if positive. Those that are negative or do not respond to this approach should be given a trial of proton pump inhibitor (PPI) therapy."], ["KE-030-02", "KE-026-02"], L11+"dysp-abs.txt"),
+     E("SRC-DYS-suite", "Résumé", ["If these are ineffective tricyclic antidepressants (TCA) or prokinetic therapies can be tried."], ["KE-030-02"], L11+"dysp-abs.txt"),
+     ], verif={"date": D12, "acces": "Résumé (PubMed)", "methode": "Citations comparées automatiquement au résumé téléchargé"}),
+  SX("SRC-JAMC-COELIAQUE-2025", "Diagnosis and management of celiac disease", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2025;197(38):E1258-E1265", 2025, 5, "Synthèse clinique canadienne", "https://doi.org/10.1503/cmaj.230091", "Adultes et enfants.", [
+     E("SRC-COE-gluten", "Tests diagnostiques", ["A patient’s diet must include sufficient gluten at the time of testing, as low gluten intake can result in a false-negative tTG–IgA result."], ["KE-024-07", "KE-024-06"], L11+"coel.txt"),
+     E("SRC-COE-iga", "Tests diagnostiques", ["Selective IgA deficiency, which is more common among those with celiac disease than in the general population, will result in a negative tTG–IgA test."], ["KE-024-07"], L11+"coel.txt"),
+     E("SRC-COE-dermatite", "Examen physique", ["most notably dermatitis herpetiformis, an intensely pruritic, blistering rash that often appears symmetrically on the elbows, knees, and buttocks."], ["KE-024-07"], L11+"coel.txt"),
+     E("SRC-COE-parents", "Prévalence", ["First-degree relatives of patients with celiac disease carry the highest lifetime risk, with reported prevalence ranging from 11% to 15%", "The prevalence of celiac disease is higher among people with type 1 diabetes mellitus (5% to 6%)"], ["KE-024-07"], L11+"coel.txt"),
+     E("SRC-COE-fer", "Présentation", ["most notably iron deficiency"], ["KE-024-07"], L11+"coel.txt"),
+     E("SRC-COE-dx", "Diagnostic", ["histologic findings of villous atrophy with crypt hyperplasia and intraepithelial lymphocytosis in duodenal biopsies."], ["KE-024-07"], L11+"coel.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-JAMC-HYPEREMESE-2024", "Diagnosis and treatment of hyperemesis gravidarum", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2024;196(14):E477-E485", 2024, 5, "Synthèse clinique canadienne", "https://doi.org/10.1503/cmaj.221502", "Personnes enceintes.", [
+     E("SRC-HYG-cetonurie", "Définition", ["the presence of ketonuria is not needed to diagnose hyperemesis gravidarum or determine eligibility for medication."], ["KE-021-06", "KE-021-02"], L11+"hyperemese.txt"),
+     E("SRC-HYG-molaire", "Causes", ["Multiple or molar pregnancy can be ruled out at first presentation with hyperemesis gravidarum using ultrasonography."], ["KE-021-06", "KE-021-05a"], L11+"hyperemese.txt"),
+     E("SRC-HYG-iv", "Prise en charge", ["clinicians should investigate for electrolyte disturbances and, if necessary, administer intravenous fluid therapy, which should include 100 mg intravenous thiamine supplementation."], ["KE-021-06", "KE-021-03b", "KE-021-04"], L11+"hyperemese.txt"),
+     E("SRC-HYG-thiamine", "Complications", ["Offer thiamine supplementation to patients admitted with prolonged lack of nutrient intake, especially before administration of dextrose or enteral or parenteral nutrition"], ["KE-021-06"], L11+"hyperemese.txt"),
+     E("SRC-HYG-admission", "Prise en charge", ["Hospital admission is usually necessary for those with dehydration and marked electrolyte abnormalities, and should be considered if oral and sublingual drugs are insufficiently tolerated or are ineffective"], ["KE-021-06"], L11+"hyperemese.txt"),
+     E("SRC-HYG-doxylamine", "Traitement", ["the delayed-release formulation of doxylamine succinate (10 mg) and pyridoxine hydrochloride (10 mg)"], ["KE-021-05b", "KE-021-06"], L11+"hyperemese.txt"),
+     E("SRC-HYG-ondansetron", "Traitement", ["Ondansetron should only be used in the first trimester if other antiemetics are insufficiently effective."], ["KE-021-06"], L11+"hyperemese.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-JAMC-DIVERTICULITE-2022", "Management of acute diverticulitis", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2022;194(34):E1171", 2022, 5, "Synthèse clinique canadienne", "https://doi.org/10.1503/cmaj.220139", "Adultes avec une diverticulite aiguë.", [
+     E("SRC-DIV-simple", "Diverticulite non compliquée", ["Most patients with uncomplicated diverticulitis can be treated as outpatients with nonopiate analgesia rather than antibiotics", "Cross-sectional imaging that shows inflamed colonic diverticula without perforation or abscess defines uncomplicated diverticulitis."], ["KE-026-04", "KE-026-01c", "KE-026-02"], L11+"diverticulite.txt"),
+     E("SRC-DIV-atb", "Diverticulite non compliquée", ["Updated guidelines recommend reserving antibiotics for patients taking immunosuppressive medications and those with sepsis."], ["KE-026-04", "KE-026-02"], L11+"diverticulite.txt"),
+     E("SRC-DIV-compliquee", "Diverticulite compliquée", ["Evidence of complicated diverticulitis should prompt emergent surgical assessment and antibiotic treatment"], ["KE-026-04", "KE-026-06d"], L11+"diverticulite.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-BC-DIARRHEE", "Infectious Diarrhea – Guideline for Investigation", "BC Guidelines (gouvernement de la Colombie-Britannique)", "Page consultée le 22 décembre 2026", 2026, 4, "Ligne directrice clinique provinciale", "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/infectious-diarrhea",
+     "Personnes de plus de 3 ans vues en ambulatoire pour une diarrhée infectieuse présumée ; ne vise ni les personnes immunodéprimées ni les éclosions. Source provinciale de rang 4.", [
+     E("SRC-DIA-severe", "Définition", ["Severe diarrhea (of any duration) is defined as diarrhea with one or more of the following: fever > 38.5°C bloody stools* profound systemic illness/toxicity hemodynamic instability greater than 6 diarrheal episodes per day for greater than 5 days"], ["KE-024-02", "KE-024-01a"], L11+"bc-diarr.txt"),
+     E("SRC-DIA-legere", "Investigation", ["Most cases of mild to moderate diarrhea are of viral etiology, 1 are self-limited, and generally do not require laboratory investigations."], ["KE-024-02"], L11+"bc-diarr.txt"),
+     E("SRC-DIA-tot", "Investigation", ["Earlier stool testing is warranted for patients who meet any of the following criteria: patients > 70 years-of-age severe abdominal pain if Clostridium difficile -associated disease (CDAD) is suspected"], ["KE-024-05", "KE-024-03"], L11+"bc-diarr.txt"),
+     E("SRC-DIA-cdiff", "Investigation", ["C. difficile toxin testing is not part of a routine stool culture and needs to be specifically requested 3 in the following circumstances: recent (< 3 months) or current antibiotic use recent hospitalization residence in a long-term care facility"], ["KE-024-03", "KE-024-02"], L11+"bc-diarr.txt"),
+     E("SRC-DIA-parasites", "Investigation", ["travel to or immigration from an endemic area prolonged diarrhea (> 2 weeks) consumption of unsafe food or untreated water children attending daycare swimming in unsafe water men who have sex with men"], ["KE-024-02"], L11+"bc-diarr.txt"),
+     E("SRC-DIA-sante-publique", "Santé publique", ["food handlers daycare employees and children who attend daycare or elementary school health care workers with direct patient contact"], ["KE-024-04"], L11+"bc-diarr.txt"),
+     E("SRC-DIA-mains", "Prévention", ["Hand washing is the most effective way to prevent person-to-person spread of diarrheal pathogens."], ["KE-024-04"], L11+"bc-diarr.txt"),
+     ], note="Ligne directrice provinciale retenue faute de ligne directrice canadienne nationale lisible sur la diarrhée infectieuse."),
+  SX("SRC-QC-GASTRO-2026", "Gastroenteritis (stomach flu)", "Gouvernement du Québec", "Page Québec.ca consultée le 22 décembre 2026", 2026, 4, "Information gouvernementale provinciale", "https://www.quebec.ca/en/health/health-issues/flu-cold-and-gastroenteritis/gastroenteritis", "Grand public, enfants et adultes. Source provinciale de rang 4.", [
+     E("SRC-QCG-urgence-adulte", "Quand aller à l'urgence (adulte)", ["You have a lot of blood in your stool, or your stool is black", "You have diarrhea with intense abdominal pain", "You have diarrhea, extreme thirst, have not urinated in 12 hours", "Your general health is deteriorating (weakness, drowsiness, irritability, confusion)"], ["KE-024-01a", "KE-024-02", "KE-021-02"], L11+"qc-ge-en.txt"),
+     E("SRC-QCG-urgence-enfant", "Quand aller à l'urgence (enfant)", ["has refused to drink for more than 4 to 6 hours moderate to severe signs of dehydration", "vomit is bright green"], ["KE-024-01a", "KE-021-02"], L11+"qc-ge-en.txt"),
+     E("SRC-QCG-risque", "Complications", ["Children under 2 years old People aged 65 years and over Pregnant women People with a chronic disease such as diabetes"], ["KE-024-01a", "KE-021-02", "KE-021-06"], L11+"qc-ge-en.txt"),
+     E("SRC-QCG-maison", "Symptômes", ["it is important to stay home to heal and to avoid transmitting the illness to other people, until all symptoms have disappeared."], ["KE-024-04"], L11+"qc-ge-en.txt"),
+     E("SRC-QCG-duree", "Symptômes", ["Symptoms of gastroenteritis usually last 24 to 72 hours."], ["KE-024-02", "KE-024-04"], L11+"qc-ge-en.txt"),
+     ], note="Page gouvernementale ; la version anglaise a servi à la vérification."),
+  SX("SRC-MSSS-GASTRO-AIDE-2026", "Aide à la décision : maladies respiratoires infectieuses et gastro-entérite", "Ministère de la Santé et des Services sociaux (MSSS)", "Publication 26-294-01F, 2026", 2026, 4, "Document ministériel provincial", "https://publications.msss.gouv.qc.ca/msss/fichiers/2026/26-294-01F.pdf", "Grand public. Source provinciale de rang 4.", [
+     E("SRC-MSG-48h", "Gastro-entérite", ["Si vous manipulez de la nourriture dans le cadre de votre emploi, vous devriez attendre 48 heures après la disparition de vos symptômes avant de retourner au travail."], ["KE-024-04"], L11+"msss-aide.txt"),
+     E("SRC-MSG-virus", "Gastro-entérite", ["Le norovirus cause le plus souvent la gastro‑entérite chez les adultes alors que le rotavirus est plus fréquent chez l’enfant."], ["KE-024-02"], L11+"msss-aide.txt"),
+     ], langue="français", verif=VERIF_PDF11),
+  SX("SRC-CFK-DESHYDRATATION", "Dehydration and diarrhea in children", "Société canadienne de pédiatrie (Soins de nos enfants)", "Page consultée le 22 décembre 2026", 2026, 2, "Information d'une société médicale canadienne", "https://caringforkids.cps.ca/handouts/health-conditions-and-treatments/dehydration_and_diarrhea", "Nourrissons et enfants.", [
+     E("SRC-CFKD-signes", "Signes", ["decreased urination (fewer than 4 wet diapers in 24 hours in infants and fewer than 3 wet diapers in 24 hours in older children)", "absence of tears", "sunken soft spot (fontanelle) on your baby’s head."], ["KE-021-02", "KE-024-01a"], L11+"cfk-dehyd.txt"),
+     E("SRC-CFKD-volumes", "Quatre premières heures", ["Children 6 months to 2 years of age 90 to 125 mL (3 to 4 oz.) every hour", "Babies under 6 months of age 30 to 90 mL (1 to 3 oz.) every hour"], ["KE-021-03a", "KE-024-01b"], L11+"cfk-dehyd.txt"),
+     E("SRC-CFKD-vomit", "Vomissements", ["Give 15 mL (1 tbsp.) every 10 min to 15 min until the vomiting stops."], ["KE-021-03b", "KE-021-03a", "KE-024-01b"], L11+"cfk-dehyd.txt"),
+     E("SRC-CFKD-eviter", "À éviter", ["Do not give your child sugary drinks like fruit juice or sweetened fruit drinks, carbonated drinks (pop/soda), sweetened tea, broth or rice water."], ["KE-024-01b", "KE-021-03b"], L11+"cfk-dehyd.txt"),
+     E("SRC-CFKD-allaitement", "Alimentation", ["If you are breastfeeding , keep feeding on demand.", "do not dilute the formula."], ["KE-024-01b", "KE-021-03b"], L11+"cfk-dehyd.txt"),
+     E("SRC-CFKD-hopital", "Vomissements", ["If your child continues vomiting for longer than 4 to 6 hours, take your child to the hospital."], ["KE-021-03b", "KE-024-01b"], L11+"cfk-dehyd.txt"),
+     ]),
+  SCP5("SRC-SCP-ONDANSETRON-2018", "Oral ondansetron for acute gastroenteritis-related vomiting in infants and children", "Comité des soins aigus de la SCP", "Cheng A", "Point de pratique, Société canadienne de pédiatrie", 2018, "Point de pratique d'une société médicale canadienne", "oral-ondansetron",
+     "Document en ligne le 22 décembre 2026.", "Enfants de 6 mois et plus vus à l'urgence.", [
+     E("SRC-OND-indication", "Recommandations", ["Oral ondansetron therapy, as a single dose, should be considered for infants and children age six months and older who present to the ED with vomiting related to suspected acute gastroenteritis, and who have mild to moderate dehydration or who have failed oral rehydration therapy."], ["KE-021-03b", "KE-021-05b", "KE-024-01b"], L11+"cps-ondan.txt"),
+     E("SRC-OND-diarrhee", "Recommandations", ["its use is not routinely recommended in children with gastroenteritis whose predominant symptom is moderate to severe"], ["KE-024-01b"], L11+"cps-ondan.txt"),
+     E("SRC-OND-suite", "Recommandations", ["dration therapy should be initiated 15 min to 30 min after administration of oral ondansetron."], ["KE-021-03b", "KE-024-01b"], L11+"cps-ondan.txt"),
+     ]),
+  SX("SRC-CDS-2014", "Comparison of clinical and biochemical markers of dehydration with the clinical dehydration scale in children", "Tam RK et coll. ; étude canadienne", "BMC Pediatr 2014;14:149", 2014, 5, "Étude de validation canadienne", "https://doi.org/10.1186/1471-2431-14-149", "Enfants avec une gastro-entérite.", [
+     E("SRC-CDS-echelle", "Tableau 1", ["The CDS combines scores of general appearance, eyes, mucous membranes, and tears.", "with 0 representing no dehydration; 1 to 4, some dehydration; and 5 to 8, moderate/severe dehydration."], ["KE-021-02", "KE-024-01a"], L11+"cds.txt"),
+     E("SRC-CDS-labo", "Résultats", ["The best markers for dehydration were urine Na and serum bicarbonate"], ["KE-021-04", "KE-021-02"], L11+"cds.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-CCC-EIM", "Complications of IBD and extraintestinal manifestations", "Crohn et Colite Canada", "Pages consultées le 22 décembre 2026", 2026, 3, "Information d'un organisme canadien", {"en": "https://crohnsandcolitis.ca/About-Crohn-s-Colitis/IBD-Journey/Complications-and-Extraintestinal-Manifestations/Eye-Inflammation"}, "Personnes atteintes d'une maladie inflammatoire de l'intestin.", [
+     E("SRC-EIM-liste", "Introduction", ["conditions that occur outside your gastrointestinal tract (also called 'extraintestinal manifestations') such as anemia, mouth sores, inflammation of your eyes or joints (arthritis), osteoporosis, skin conditions, liver conditions, and cancer."], ["KE-026-08", "KE-024-07"], L11+"ccc-eim.txt"),
+     E("SRC-EIM-uveite", "Uvéite", ["Symptoms include red, irritated eyes with light sensitivity, blurred vision, or headache.", "uveitis/iritis symptoms do not seem to correlate with active IBD flare.", "Iritis should be assessed urgently."], ["KE-026-08", "KE-024-07"], L11+"ccc-eye.txt"),
+     E("SRC-EIM-erytheme", "Uvéite", ["Uveitis/iritis is more common if you also have a skin complication of IBD called erythema nodosum, as well as with joint pain."], ["KE-026-08", "KE-024-07"], L11+"ccc-eye.txt"),
+     ]),
+  HL("SRC-HL-HD-CAUSES", "Causes of Bleeding in the Digestive Tract", "causes-bleeding-digestive-tract", "Adultes.", [
+     E("SRC-HLHD-causes", "Causes", ["Regular use of non-steroidal anti-inflammatory drugs (NSAIDs)", "Colon polyps or colorectal cancer , especially in older adults. It is important to find and treat these as early as possible.", "Inflammatory bowel disease"], ["KE-085-05", "KE-085-03"], L11+"hl-ugib.txt"),
+     ]),
+  HL("SRC-HL-VARICES", "Cirrhosis Complications: Variceal Bleeding", "cirrhosis-complications-variceal-bleeding", "Personnes atteintes de cirrhose.", [
+     E("SRC-HLV-cause", "Cause", ["It's caused by a condition called portal hypertension.", "The more severe the liver damage is and the larger the varices (enlarged veins) are, the greater your risk is for variceal bleeding."], ["KE-085-06a", "KE-085-06b"], L11+"hl-varices.txt"),
+     E("SRC-HLV-depistage", "Dépistage", ["Endoscopic screening for varices is recommended for anyone who has been diagnosed with cirrhosis."], ["KE-085-03", "KE-085-06a"], L11+"hl-varices.txt"),
+     E("SRC-HLV-traitement", "Traitement", ["Endoscopic variceal banding. A doctor uses an endoscope to place a rubber ring around the enlarged vein.", "Vasoconstrictor medicines. They constrict blood vessels and reduce blood flow to the portal vein."], ["KE-085-06b"], L11+"hl-varices.txt"),
+     E("SRC-HLV-recidive", "Récidive", ["The chance of bleeding again is highest right after the first bleed stops.", "Beta-blocker medicines. They lower the pressure in the veins."], ["KE-085-03", "KE-085-06b"], L11+"hl-varices.txt"),
+     ]),
+  HL("SRC-HL-ULCERE", "Peptic Ulcer Disease", "peptic-ulcer-disease", "Adultes.", [
+     E("SRC-HLU-causes", "Causes", ["The two most common causes of peptic ulcers are infection with Helicobacter pylori ( H. pylori ) bacteria and use of non-steroidal anti-inflammatory drugs (NSAIDs)"], ["KE-030-02", "KE-026-02", "KE-085-03"], L11+"hl-pud.txt"),
+     E("SRC-HLU-symptomes", "Symptômes", ["A burning, aching, or gnawing pain between the belly button (navel) and the breastbone.", "Pain that usually goes away for a while after you take an antacid or acid reducer."], ["KE-030-02", "KE-026-01b"], L11+"hl-pud.txt"),
+     E("SRC-HLU-saignement", "Symptômes", ["Vomiting blood or material that looks like coffee grounds. Passing black stools that look like tar, or stools that contain dark red blood."], ["KE-030-03", "KE-085-01"], L11+"hl-pud.txt"),
+     E("SRC-HLU-risques", "Facteurs de risque", ["Physical stress caused by a serious illness or injury. Examples are a major trauma, surgery, or the need to be on a ventilator to assist breathing.", "A personal or family history of ulcers.", "Drinking too much alcohol."], ["KE-085-03", "KE-030-02"], L11+"hl-pud.txt"),
+     E("SRC-HLU-traitement", "Traitement", ["You can help your ulcer heal by quitting smoking and limiting alcohol. Using medicines such as aspirin, ibuprofen, or naproxen may increase the chance of your ulcer returning."], ["KE-026-02", "KE-085-03"], L11+"hl-pud.txt"),
+     E("SRC-HLU-hp", "Diagnostic", ["Your doctor may do some simple tests (using your blood, breath, or stool) to look for signs of H. pylori infection."], ["KE-030-02", "KE-026-01c"], L11+"hl-pud.txt"),
+     ]),
+  HL("SRC-HL-DYSPEPSIE", "Dyspepsia", "dyspepsia", "Adultes.", [
+     E("SRC-HLD-causes", "Causes", ["Gallbladder pain (biliary colic) or inflammation (cholecystitis).", "Examples of medicines that may cause dyspepsia are aspirin and similar drugs, antibiotics, steroids, digoxin, and theophylline.", "Stomach cancer."], ["KE-030-02"], L11+"hl-dyspepsia.txt"),
+     E("SRC-HLD-rgo", "Causes", ["caused by gastroesophageal reflux disease (GERD) or a hiatal hernia"], ["KE-030-02"], L11+"hl-dyspepsia.txt"),
+     E("SRC-HLD-habitudes", "Soins personnels", ["raise the head of your bed 15 to 20 centimetres (6 to 8 inches) by putting the frame on blocks", "Adding extra pillows does not work.", "After you eat, wait 2 to 3 hours before you lie down.", "Losing just 2.5 to 4.5 kilograms (5 to 10 pounds) can help."], ["KE-030-02"], L11+"hl-dyspepsia.txt"),
+     ]),
+  HL("SRC-HL-DIVERTICULE", "Diverticular Bleeding", "diverticular-bleeding", "Adultes.", [
+     E("SRC-HLDV-symptomes", "Symptômes", ["Diverticular bleeding usually causes sudden, severe bleeding from the rectum. The blood may be dark red or bright red clots. In most cases there is no abdominal (belly) pain."], ["KE-085-01", "KE-085-05"], L11+"hl-divert.txt"),
+     E("SRC-HLDV-colo", "Diagnostic", ["is thought to be one of the most useful tests for finding the source of bleeding in the lower intestines."], ["KE-085-05", "KE-085-01"], L11+"hl-divert.txt"),
+     ]),
+  HL("SRC-HL-RECTUM", "Rectal Problems", "rectal-problems", "Enfants et adultes.", [
+     E("SRC-HLR-couleur", "Couleur des selles", ["Diarrhea medicines (such as Pepto-Bismol) and iron tablets can make the stool black. Eating lots of beets may turn the stool red."], ["KE-085-02"], L11+"hl-rectal.txt"),
+     E("SRC-HLR-anticoagulant", "Couleur des selles", ["If you take a blood thinner and have ongoing blood in your stools, call your doctor to discuss your symptoms."], ["KE-085-05"], L11+"hl-rectal.txt"),
+     ]),
+  HL("SRC-HL-APPENDICITE", "Appendicitis", "appendicitis", "Enfants et adultes.", [
+     E("SRC-HLA-douleur", "Symptômes", ["Many people feel the first pain near the belly button. Then it moves to the lower right side of the belly.", "The pain may get worse if you move, walk, or cough."], ["KE-026-04", "KE-026-01b", "KE-026-05"], L11+"hl-append.txt"),
+     E("SRC-HLA-chirurgie", "Traitement", ["your symptoms may lead your doctor to strongly suspect that you have it. In this case, your doctor probably will recommend that you have surgery"], ["KE-026-04", "KE-026-06d"], L11+"hl-append.txt"),
+     ]),
+  HL("SRC-HL-INVAGINATION", "Intussusception", "intussusception", "Jeunes enfants.", [
+     E("SRC-HLI-crises", "Symptômes", ["Have severe belly pain and cramping that last from 1 to 5 minutes. Afterward, your child may seem normal, but another period of pain may start 5 to 30 minutes later.", "Have diarrhea or stools that contain blood or mucus."], ["KE-026-05", "KE-026-06a"], L11+"hl-intus.txt"),
+     E("SRC-HLI-urgence", "Traitement", ["Intussusception needs to be treated right away. If not treated, it can cause life-threatening problems"], ["KE-026-05", "KE-026-06d", "KE-026-06a"], L11+"hl-intus.txt"),
+     ]),
+  HL("SRC-HL-PYLORE", "Pyloric Stenosis", "pyloric-stenosis", "Nourrissons.", [
+     E("SRC-HLP-age", "Âge", ["It usually starts about 3 to 6 weeks after birth."], ["KE-021-05a"], L11+"hl-pyl.txt"),
+     E("SRC-HLP-signes", "Symptômes", ["Act fussy and hungry a lot of the time.", "the vomiting may become more frequent and more forceful.", "the doctor may be able to feel a small lump in the upper part of the belly."], ["KE-021-05a"], L11+"hl-pyl.txt"),
+     ]),
+  HL("SRC-HL-DESHYDRATATION", "Dehydration", "dehydration", "Tous les âges.", [
+     E("SRC-HLDH-aines", "Personnes âgées", ["Not drink because they don't feel thirsty.", "Choose not to drink because they can't control their bladders ( incontinence ).", "Take medicines, such as antihistamines or blood pressure medicines, that increase urine output."], ["KE-021-01", "KE-021-02", "KE-021-05a"], L11+"hl-dehyd.txt"),
+     E("SRC-HLDH-choc", "Description", ["by the time you become severely dehydrated , you no longer have enough fluid in your body to get blood to your organs. You may go into shock"], ["KE-021-01", "KE-021-02", "KE-024-01a"], L11+"hl-dehyd.txt"),
+     E("SRC-HLDH-grave", "Gravité", ["You may pass little or no urine for 12 or more hours. You may not feel alert or be able to think clearly. You may be too weak or dizzy to stand."], ["KE-021-02", "KE-024-01a"], L11+"hl-dehyd.txt"),
+     E("SRC-HLDH-moderee", "Gravité", ["You may pass little or no urine for 8 or more hours. You may feel dizzy when you stand or sit up."], ["KE-021-02", "KE-024-01a"], L11+"hl-dehyd.txt"),
+     E("SRC-HLDH-causes", "Causes", ["This can happen when you stop drinking water or lose large amounts of fluid through diarrhea, vomiting, sweating, or exercise.", "an illness that causes high fever, vomiting, or diarrhea."], ["KE-021-05a", "KE-021-01"], L11+"hl-dehyd.txt"),
+     ]),
+  HL("SRC-HL-CDIFF", "Clostridioides difficile (C. diff) colitis", "clostridioides-difficile-c-diff-colitis", "Adultes.", [
+     E("SRC-HLC-atb", "Traitement", ["The first step in treatment for C. diff colitis is to stop taking the antibiotics that caused the infection, if possible. Treatment also may include taking an antibiotic that specifically kills C. diff."], ["KE-024-03"], L11+"hl-cdiff.txt"),
+     E("SRC-HLC-contexte", "Description", ["It sometimes occurs after a hospital stay or antibiotic treatment."], ["KE-024-03", "KE-024-02"], L11+"hl-cdiff.txt"),
+     ]),
+  HL("SRC-HL-DIARRHEE", "Diarrhea, Age 12 and Older", "diarrhea-age-12-and-older", "12 ans et plus.", [
+     E("SRC-HLDA-medicaments", "Causes", ["A few examples are: Antibiotics. Antidepressants. Antacids. Proton pump inhibitors, such as omeprazole (Prilosec) and lansoprazole (Prevacid). Medicines used to treat cancer (chemotherapy)."], ["KE-024-02", "KE-024-07"], L11+"hl-diar12.txt"),
+     E("SRC-HLDA-sorbitol", "Causes", ["Using too much of products that contain sorbitol (such as chewing gum) or fructose can cause diarrhea."], ["KE-024-07", "KE-024-02"], L11+"hl-diar12.txt"),
+     E("SRC-HLDA-bismuth", "Traitement", ["This ingredient has been linked to Reye syndrome , a rare but serious illness."], ["KE-024-01b"], L11+"hl-diar12.txt"),
+     ]),
+]
+ajouter_extraits("SRC-CHOISIR-GASTRO-2025",
+  E("SRC-CGA-ipp", "Recommandation 1", ["When prescribing a PPI, do always ensure an appropriate indication, the correct dose and for the correct duration."], ["KE-026-02", "KE-030-02"], L11+"cw-gastro.txt"),
+  E("SRC-CGA-serie", "Recommandation 2", ["Avoid using an upper GI series to investigate dyspepsia."], ["KE-030-02", "KE-030-03"], L11+"cw-gastro.txt"),
+  E("SRC-CGA-60", "Recommandation 3", ["Avoid performing an endoscopy for dyspepsia without alarm symptoms for patients under the age of 60 years."], ["KE-030-02", "KE-030-03"], L11+"cw-gastro.txt"),
+  E("SRC-CGA-corticoides", "Recommandation 6", ["Don’t prescribe oral corticosteroids in adults with Crohn’s disease of any severity in order to maintain complete remission."], ["KE-026-02"], L11+"cw-gastro.txt"),
+  E("SRC-CGA-opioides", "Recommandation 8", ["Don’t use opioids long-term to manage abdominal pain in inflammatory bowel disease (IBD)."], ["KE-026-02", "KE-026-07b"], L11+"cw-gastro.txt"))
+SOURCES += [CW7("SRC-CHOISIR-CHIRURGIE-2026", "General Surgery: Nine Tests and Treatments to Question", "Association canadienne des chirurgiens généraux", "mai 2026", 2026, "general-surgery", "Adultes et enfants.", [
+  E("SRC-CCH-appendicite", "Recommandation 3", ["Don’t use computed tomography (CT) for the evaluation of suspected appendicitis in pediatric patients until an ultrasound has been considered as an option."], ["KE-026-01c", "KE-026-05"], L11+"cw-chir.txt"),
+  E("SRC-CCH-rsosi", "Recommandation sur le RSOSi", ["(e.g., rectal bleeding, iron-deficiency anemia, change in bowel habits, palpable mass, or abnormal imaging) can lead to false reassurance, delayed colonoscopy, and delayed cancer diagnosis."], ["KE-085-05", "KE-026-07c", "KE-024-05"], L11+"cw-chir.txt")])]
+for _e, _o in (("SRC-CHOISIR-GAS-RSOS", ["KE-085-05", "KE-085-02", "KE-026-07c"]), ("SRC-CS-signes", ["KE-030-01"]), ("SRC-CS-femmes", ["KE-030-01"]), ("SRC-CS-angine-stable", ["KE-030-01"]), ("SRC-CS-gestes", ["KE-030-01"]),
+    ("SRC-HLBC-EC-signes", ["KE-026-03a", "KE-026-03b", "KE-026-06a", "KE-026-06b"]), ("SRC-HLBC-EC-risques", ["KE-026-03b", "KE-026-06a"]), ("SRC-HLBC-EC-traitement", ["KE-026-06d", "KE-026-06a"]), ("SRC-T1-prelevements", ["KE-026-03a", "KE-026-06b", "KE-026-06c"]), ("SRC-T1-exclusion", ["KE-026-06a", "KE-026-06d"]),
+    ("SRC-GECSSP-AAA-recommandations", ["KE-026-06a"]), ("SRC-GECSSP-AAA-fumeurs", ["KE-026-06a"]), ("SRC-DC-JM-liste", ["KE-021-05a", "KE-021-05b", "KE-024-01b"]), ("SRC-DC-URG-traitement", ["KE-021-03a", "KE-021-05b", "KE-021-03b"]), ("SRC-DC-URG-bilan", ["KE-021-04"]),
+    ("SRC-DC-URG-presentation", ["KE-021-05a", "KE-021-01", "KE-026-01b"]), ("SRC-DC-URG-messages", ["KE-021-05a", "KE-021-05b"]), ("SRC-DC-URG-facteurs", ["KE-021-05a"]), ("SRC-AAPA-presentation", ["KE-021-02", "KE-026-05"]), ("SRC-SQCN-groupes", ["KE-021-01"]), ("SRC-SQCN-risque", ["KE-021-05a"])):
+    ajouter_objectifs(_e, _o)
+
+SOURCES += [
+  HL("SRC-HL-CALCULS", "Gallstones", "gallstones", "Adultes.", [
+     E("SRC-HLCB-crises", "Symptômes", ["Continuous pain for 1 to 5 hours is common. The pain may begin at night and be severe enough to wake you. Pain often starts after eating food that is high in fat. The pain usually makes it hard to get comfortable."], ["KE-030-02", "KE-026-01b", "KE-026-01a"], L11+"hl-gall.txt"),
+     E("SRC-HLCB-echo", "Diagnostic", ["An abdominal ultrasound . This is the best way to confirm gallstones."], ["KE-030-02", "KE-026-01c"], L11+"hl-gall.txt"),
+     ]),
+]
+ajouter_objectifs("SRC-HLU-traitement", ["KE-030-02"])
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
