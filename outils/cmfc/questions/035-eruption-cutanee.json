@@ -101,9 +101,9 @@
      "enonce": "Pendant la réanimation, quelles informations demandez-vous aux amies ? Choisissez-en DEUX.",
      "choix": [
       "Le port prolongé d'un tampon",
-      "Un eczéma dans l'enfance",
+      "Une piqûre d'insecte la semaine passée",
       "Un nouveau détergent à lessive",
-      "Une histoire de psoriasis",
+      "Une allergie alimentaire dans sa famille",
       "Son statut vaccinal contre le méningocoque",
       "Un coup de soleil la semaine passée"
      ],
@@ -114,9 +114,9 @@
      "a_choisir": 2,
      "explication": "Un tampon laissé en place oriente vers un choc toxique et doit être retiré ; le statut vaccinal et la vie en résidence renseignent sur le risque de méningocoque.",
      "pourquoi_pas": {
-      "1": "Il n'explique pas un choc fébrile.",
-      "2": "Il causerait une dermatite prurigineuse, sans fièvre.",
-      "3": "Il ne donne pas de purpura fébrile.",
+      "1": "Elle n'explique pas un choc avec purpura et raideur de la nuque.",
+      "2": "Il causerait une dermatite, pas un choc.",
+      "3": "La fièvre et le purpura vont contre une anaphylaxie.",
       "5": "L'éruption solaire pâlit à la pression et suit l'exposition."
      },
      "sources": [
@@ -235,13 +235,13 @@
      "choix": [
       "Le type de gants utilisés",
       "La fréquence réelle d'application de la crème",
-      "Un voyage dans le Sud l'an dernier",
+      "Un antécédent d'eczéma chez sa sœur",
       "Les produits de lavage et cosmétiques",
-      "Sa consommation de noix",
-      "Un antécédent de zona",
+      "Une consommation de noix ou de fruits de mer",
+      "Une infection des voies respiratoires récente",
       "Une allergie aux pollens au printemps",
-      "Une infection urinaire récente",
-      "Une exposition au froid il y a un an"
+      "Une exposition des mains au soleil",
+      "Un antécédent de zona au thorax"
      ],
      "bonnes": [
       0,
@@ -251,12 +251,12 @@
      "a_choisir": 3,
      "explication": "Les gants de latex, les savons et les cosmétiques sont des causes courantes. L'usage irrégulier du traitement explique aussi une réponse partielle.",
      "pourquoi_pas": {
-      "2": "Il est trop ancien pour expliquer l'évolution.",
-      "4": "Un aliment ne cause pas une éruption limitée aux mains.",
-      "5": "Il suit un dermatome, d'un seul côté.",
-      "6": "Elle touche le nez et les yeux, pas les mains.",
-      "7": "Elle n'explique pas une éruption limitée aux mains depuis quatre mois.",
-      "8": "Elle est trop ancienne et l'éruption varie avec le travail."
+      "2": "Elle a déjà elle-même un terrain atopique connu.",
+      "4": "Un aliment n'explique pas une éruption limitée aux mains.",
+      "5": "Elle n'explique pas une éruption liée au travail.",
+      "6": "L'amélioration en congé oriente vers le travail, pas la saison.",
+      "7": "Les poignets nets orientent vers les gants plutôt que vers la lumière.",
+      "8": "Il n'a pas de lien avec cette dermatite."
      },
      "sources": [
       {

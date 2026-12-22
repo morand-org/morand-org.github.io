@@ -63,11 +63,11 @@
      "enonce": "Quelles autres sphères de sa vie devez-vous évaluer ? Choisissez-en DEUX.",
      "choix": [
       "Son revenu pendant l'arrêt",
-      "Le prix de ses coupes",
+      "Son angle maximal d'élévation",
       "Son aide pour les enfants",
-      "Le nom de ses clientes",
-      "Son opinion sur son bail",
-      "La marque de ses ciseaux"
+      "Son avis sur une infiltration",
+      "Son usage de glace à l'épaule",
+      "Ses anciennes blessures au bras"
      ],
      "bonnes": [
       0,
@@ -76,10 +76,10 @@
      "a_choisir": 2,
      "explication": "L'incapacité touche les finances, la famille, l'humeur et le travail. Une travailleuse autonome, seule avec deux enfants, est vulnérable.",
      "pourquoi_pas": {
-      "1": "Sans utilité pour l'évaluation.",
-      "3": "Confidentiel et inutile.",
-      "4": "Sans utilité.",
-      "5": "Un détail d'ergonomie, pas une sphère de vie."
+      "1": "C'est une mesure de l'examen, pas une sphère de sa vie.",
+      "3": "C'est un choix de traitement.",
+      "4": "C'est un soin de la blessure.",
+      "5": "Elles touchent le diagnostic, pas ses rôles."
      },
      "sources": [
       {
@@ -289,14 +289,14 @@
      "enonce": "Quels éléments font partie de l'évaluation de son risque de chute ? Choisissez-en TROIS.",
      "choix": [
       "La marche et l'équilibre",
-      "Le dosage de la vitamine C",
+      "Le dosage de la troponine",
       "La revue des médicaments",
-      "L'électroencéphalogramme",
+      "Une imagerie du cerveau de routine",
       "La pression en position debout",
-      "La radiographie de la colonne",
-      "La spirométrie",
-      "L'échographie du foie",
-      "La recherche d'allergies"
+      "Une radiographie des deux genoux",
+      "Un monitorage cardiaque de 14 jours",
+      "Un Doppler des carotides",
+      "Un dosage du calcium ionisé"
      ],
      "bonnes": [
       0,
@@ -306,12 +306,12 @@
      "a_choisir": 3,
      "explication": "Après une chute, l'évaluation porte sur plusieurs facteurs : marche, équilibre, force, médicaments, pression orthostatique, vision, domicile.",
      "pourquoi_pas": {
-      "1": "Sans rapport avec les chutes.",
-      "3": "Seulement si une crise est suspectée.",
-      "5": "Sans signe de fracture.",
-      "6": "Sans rapport.",
-      "7": "Sans rapport.",
-      "8": "Sans rapport."
+      "1": "Il sert devant un symptôme cardiaque.",
+      "3": "Sans signe neurologique, elle n'est pas indiquée.",
+      "5": "Elle confirmerait une arthrose déjà connue.",
+      "6": "Il se réserve à une syncope ou à des palpitations.",
+      "7": "Il n'est pas indiqué sans déficit neurologique.",
+      "8": "Il n'évalue pas le risque de chute."
      },
      "sources": [
       {
@@ -445,11 +445,11 @@
      "enonce": "Quelles questions explorent le mieux ses difficultés ? Choisissez-en DEUX.",
      "choix": [
       "« Que laissez-vous tomber à la maison ? »",
-      "« Avez-vous passé vos vacances au soleil ? »",
+      "« Prenez-vous votre venlafaxine le matin ? »",
       "« Qu'est-ce qui est le plus dur au travail ? »",
-      "« Quel médicament préférez-vous ? »",
-      "« Vos élèves ont-ils de bonnes notes ? »",
-      "« Avez-vous voté aux dernières élections ? »"
+      "« Voulez-vous augmenter le méthotrexate ? »",
+      "« Vos résultats sanguins sont-ils normaux ? »",
+      "« Votre humeur va mieux, n'est-ce pas ? »"
      ],
      "bonnes": [
       0,
@@ -458,10 +458,10 @@
      "a_choisir": 2,
      "explication": "On explore les sphères physique, émotionnelle et sociale : travail, famille, loisirs, argent.",
      "pourquoi_pas": {
-      "1": "N'explore pas les limites.",
-      "3": "Porte sur le traitement, pas sur la fonction.",
-      "4": "Porte sur les élèves.",
-      "5": "Sans rapport."
+      "1": "Elle porte sur le médicament, pas sur sa vie quotidienne.",
+      "3": "Ses articulations sont peu enflées ; la question revient aux médicaments.",
+      "4": "Elle ne dit rien de son fonctionnement.",
+      "5": "Cette question suggère la réponse et ferme la discussion."
      },
      "sources": [
       {

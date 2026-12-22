@@ -629,10 +629,10 @@
           "choix": [
             "Un épisode d'étouffement ou de suffocation",
             "Une urticaire apparue avec les symptômes",
-            "Le nombre de couches mouillées par jour",
-            "La présence d'un rhume chez ses parents",
-            "Le type de lait qu'il boit",
-            "La date de son dernier vaccin"
+            "Des régurgitations après la plupart des boires",
+            "La présence d'un rhume chez ses deux parents",
+            "Une toux plus forte la nuit que le jour",
+            "Un antécédent d'asthme chez son père"
           ],
           "bonnes": [
             0,
@@ -641,10 +641,10 @@
           "a_choisir": 2,
           "explication": "Selon la SCP (2017, mise à jour en 2026), plusieurs affections graves donnent un stridor : l'aspiration d'un corps étranger (toux croupale après un épisode d'étouffement, stridor biphasique, sibilances) et la réaction allergique aiguë (début brusque, dysphagie, sibilances, urticaire), en plus de la trachéite bactérienne, des abcès du cou et de l'épiglottite.",
           "pourquoi_pas": {
-            "2": "Cet élément évalue l'hydratation, pas une autre cause de stridor.",
-            "3": "Un rhume dans la famille oriente vers un croup viral, pas vers une autre cause.",
-            "4": "Le type de lait n'aide pas à écarter une autre cause de stridor.",
-            "5": "La date du dernier vaccin n'aide pas à écarter une autre cause de stridor."
+            "2": "Elles sont banales à cet âge s'il prend du poids.",
+            "3": "Elle appuierait un croup viral.",
+            "4": "Elle est typique du croup.",
+            "5": "L'asthme cause des sibilances, pas un stridor."
           },
           "sources": [
             {

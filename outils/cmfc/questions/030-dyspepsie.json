@@ -193,14 +193,14 @@
      "enonce": "Quels éléments précisez-vous pour distinguer les causes de sa dyspepsie ? Choisissez-en TROIS.",
      "choix": [
       "La fréquence et la dose réelles d'ibuprofène",
-      "L'effet de l'effort physique sur ses migraines",
+      "L'effet de la position assise sur la douleur",
       "La présence de selles noires",
       "La sensation d'aliments qui bloquent",
-      "La consistance de ses selles au réveil",
+      "L'heure de son café du matin",
       "Son apport quotidien en fibres",
-      "Une intolérance aux fruits de mer",
-      "Un antécédent de calculs rénaux",
-      "La durée habituelle de son sommeil"
+      "La présence de gaz en fin de journée",
+      "Un soulagement après une éructation",
+      "Un antécédent de gastro-entérite en voyage"
      ],
      "bonnes": [
       0,
@@ -210,12 +210,12 @@
      "a_choisir": 3,
      "explication": "L'usage réel d'anti-inflammatoires oriente vers un ulcère. Des selles noires et une dysphagie sont des signes d'alarme qui changent l'investigation.",
      "pourquoi_pas": {
-      "1": "Les migraines n'expliquent pas une dyspepsie.",
-      "4": "Elle renseigne sur le côlon, pas sur le tube digestif haut.",
+      "1": "Il ne distingue pas les causes d'une dyspepsie.",
+      "4": "Le café peut gêner, mais n'oriente pas vers une cause précise.",
       "5": "Il compte pour la constipation.",
-      "6": "Elle donne une réaction allergique ou une diarrhée, pas quatre mois de brûlures.",
-      "7": "Ils donnent une douleur au flanc.",
-      "8": "Il influence le bien-être, sans distinguer les causes."
+      "6": "Les gaz sont fréquents et peu spécifiques.",
+      "7": "Il est fréquent et ne sépare pas les causes.",
+      "8": "Il pourrait précéder une dyspepsie fonctionnelle, sans changer l'investigation."
      },
      "sources": [
       {

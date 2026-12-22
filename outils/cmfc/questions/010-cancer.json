@@ -618,12 +618,12 @@
      ],
      "enonce": "Elle pleure, puis se calme. Quelles conséquences de la maladie explorez-vous en priorité avec elle ? Choisissez-en DEUX.",
      "choix": [
-      "Ses antécédents obstétricaux",
+      "Le stade exact de sa première tumeur",
       "La perte de revenu",
-      "Son alimentation avant le diagnostic",
+      "Son choix de médecin pour la chimiothérapie",
       "Les rôles et l'aide à la maison",
-      "Ses vaccins de voyage",
-      "Le choix de sa première chimiothérapie"
+      "Sa préférence pour une autre ponction",
+      "Ses regrets sur le dépistage tardif"
      ],
      "bonnes": [
       1,
@@ -632,10 +632,10 @@
      "a_choisir": 2,
      "explication": "Le cancer touche la famille : le travail perdu, le coût des soins et le changement des rôles créent du stress. Ces enjeux orientent l'aide à offrir.",
      "pourquoi_pas": {
-      "0": "Sans effet sur sa situation actuelle.",
-      "2": "Cette question risque de nourrir la culpabilité sans aider.",
-      "4": "Non pertinent pour l'instant.",
-      "5": "Revenir sur un traitement passé ne répond pas à ses besoins actuels."
+      "0": "Il est connu et ne répond pas à sa détresse.",
+      "2": "Ce n'est pas ce qu'elle vit maintenant.",
+      "4": "C'est une question de traitement, pas une conséquence sociale de la maladie.",
+      "5": "Les susciter risque d'ajouter de la culpabilité."
      },
      "sources": [
       {
@@ -746,10 +746,10 @@
      "enonce": "Quelles questions servent à repérer une diarrhée grave ? Choisissez-en DEUX.",
      "choix": [
       "Y a-t-il du sang dans les selles ?",
-      "Avez-vous changé de marque de pain ?",
+      "Vos selles flottent-elles dans l'eau ?",
       "Avez-vous de la fièvre ?",
-      "Aimez-vous les repas épicés ?",
-      "Dormez-vous après le dîner ?",
+      "Avez-vous des gaz après les repas ?",
+      "Vos selles contiennent-elles du mucus ?",
       "Avez-vous déjà eu des hémorroïdes ?"
      ],
      "bonnes": [
@@ -759,10 +759,10 @@
      "a_choisir": 2,
      "explication": "Du sang dans les selles ou une fièvre élevée font craindre une complication grave et contre-indiquent l'automédication antidiarrhéique.",
      "pourquoi_pas": {
-      "1": "Un détail alimentaire ne mesure pas la gravité.",
-      "3": "Les préférences alimentaires servent au conseil, pas au tri.",
-      "4": "La sieste n'aide pas à juger de la gravité.",
-      "5": "Un antécédent d'hémorroïdes peut faussement rassurer."
+      "1": "Cela évoque une malabsorption, sans indiquer une urgence.",
+      "3": "C'est fréquent et sans gravité.",
+      "4": "Le mucus est courant pendant une radiothérapie du bassin.",
+      "5": "Cet antécédent ne mesure pas la gravité actuelle."
      },
      "sources": [
       {

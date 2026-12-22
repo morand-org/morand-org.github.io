@@ -20,14 +20,14 @@
      "enonce": "Quelles questions aident le plus à trouver une cause autre que cardiaque ou respiratoire ? Choisissez-en TROIS.",
      "choix": [
       "Avez-vous des règles abondantes ?",
-      "Avez-vous déjà eu les oreillons ?",
-      "Portez-vous des lunettes pour lire ?",
+      "Avez-vous déjà eu une pneumonie ?",
+      "Un parent a-t-il fait un infarctus ?",
       "Suivez-vous un régime végétarien ?",
-      "Avez-vous des frères et sœurs ?",
-      "Préférez-vous dormir sur le côté ?",
+      "Avez-vous un animal à la maison ?",
+      "Vos chevilles enflent-elles en soirée ?",
       "Avez-vous réduit vos activités physiques ?",
-      "Avez-vous des allergies saisonnières ?",
-      "Prenez-vous de la vitamine C ?"
+      "Toussez-vous au contact du froid ?",
+      "Avez-vous fait un long vol récemment ?"
      ],
      "bonnes": [
       0,
@@ -37,12 +37,12 @@
      "a_choisir": 3,
      "explication": "La pâleur sans anomalie du cœur ni des poumons oriente vers l'anémie : règles abondantes et régime végétarien en sont des causes fréquentes avant la ménopause. Le déconditionnement doit aussi être exploré.",
      "pourquoi_pas": {
-      "1": "Cette infection ancienne n'explique pas la dyspnée.",
-      "2": "Ce renseignement n'oriente pas la recherche.",
-      "4": "Le nombre de frères et sœurs n'apporte rien.",
-      "5": "Une orthopnée se cherche autrement.",
-      "7": "Elle mènerait à une cause respiratoire.",
-      "8": "Elle ne cause pas d'essoufflement."
+      "1": "Elle chercherait une cause respiratoire.",
+      "2": "Elle chercherait une cause cardiaque.",
+      "4": "Elle chercherait une cause allergique respiratoire.",
+      "5": "Elle chercherait une cause cardiaque.",
+      "7": "Elle chercherait un asthme.",
+      "8": "Elle chercherait une embolie pulmonaire."
      },
      "sources": [
       {
@@ -386,14 +386,14 @@
      "enonce": "Que vérifiez-vous d'autre à domicile pour expliquer l'aggravation ? Choisissez-en TROIS.",
      "choix": [
       "La technique d'inhalation",
-      "La marque de son téléviseur",
+      "La date de son dernier vaccin contre la grippe",
       "La prise réelle de ses médicaments",
-      "La présence de tapis dans l'entrée",
+      "La hauteur de ses oreillers dans la chambre",
       "Un nouvel animal ou une nouvelle source de fumée",
-      "La date de ses dernières lunettes",
-      "Le nombre de ses petits-enfants",
-      "La hauteur de ses armoires",
-      "La température de son réfrigérateur"
+      "La couleur de ses expectorations d'il y a un an",
+      "Le nombre d'années depuis son diagnostic",
+      "La présence de barres d'appui au bain",
+      "Le résultat de sa première spirométrie"
      ],
      "bonnes": [
       0,
@@ -403,12 +403,12 @@
      "a_choisir": 3,
      "explication": "Quand le traitement échoue, on vérifie l'observance, la technique d'inhalation (parfois l'inhalateur est vide) et l'exposition à l'environnement avant d'augmenter les médicaments.",
      "pourquoi_pas": {
-      "1": "Elle n'a pas de lien avec les symptômes.",
-      "3": "Ils concernent surtout le risque de chute.",
-      "5": "Elle n'explique pas l'essoufflement.",
-      "6": "Ce fait social n'oriente pas la recherche.",
-      "7": "Elle concerne la sécurité du domicile.",
-      "8": "Elle concerne la salubrité alimentaire."
+      "1": "Elle touche la prévention, pas l'aggravation actuelle.",
+      "3": "Il dort déjà dans son fauteuil ; ce détail n'explique pas la cause.",
+      "5": "Elles n'ont pas changé, et une donnée ancienne n'aide pas.",
+      "6": "Il n'explique pas une aggravation en trois semaines.",
+      "7": "Elles préviennent les chutes.",
+      "8": "Il confirme la maladie, sans expliquer l'aggravation."
      },
      "perle": "La visite à domicile montre ce que le bureau cache : inhalateurs vides, piluliers intacts, fumée, animaux.",
      "sources": [
@@ -603,9 +603,9 @@
      "choix": [
       "Les morceaux de ballon éclaté",
       "Les compotes de fruits lisses",
-      "Les livres cartonnés",
+      "Les balles de plus de 10 cm",
       "Les petites pièces de jouets",
-      "Les bananes bien écrasées",
+      "Les pâtes bien cuites en morceaux",
       "Les gobelets à bec verseur"
      ],
      "bonnes": [
@@ -615,9 +615,9 @@
      "a_choisir": 2,
      "explication": "Les aliments ronds ou durs, les morceaux de ballon et les petites pièces de jouets peuvent bloquer les voies respiratoires du jeune enfant.",
      "pourquoi_pas": {
-      "1": "Une texture lisse pose peu de risque.",
-      "2": "Ils n'entrent pas dans les voies respiratoires.",
-      "4": "Écrasées, elles s'avalent sans risque particulier.",
+      "1": "Leur texture ne bloque pas les voies respiratoires.",
+      "2": "Un objet de cette taille n'entre pas dans la bouche.",
+      "4": "Leur texture molle convient à son âge.",
       "5": "Ils sont trop gros pour être inhalés."
      },
      "sources": [

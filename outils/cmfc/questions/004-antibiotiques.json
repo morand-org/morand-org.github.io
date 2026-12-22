@@ -495,10 +495,10 @@
           "choix": [
             "Les résultats de ses cultures d'urine antérieures",
             "La ciprofloxacine reçue il y a deux mois",
-            "Le nombre de ses visites à l'urgence cette année",
-            "Son vaccin contre le zona reçu l'an dernier",
-            "Ses antécédents de chirurgie de la cataracte",
-            "Sa consommation d'alcool les fins de semaine"
+            "Son hémoglobine glyquée du dernier bilan",
+            "Le résultat de sa dernière mesure de l'APS",
+            "La dose de tamsulosine qu'il prend chaque soir",
+            "La durée de ses symptômes avant sa visite"
           ],
           "bonnes": [
             0,
@@ -507,10 +507,10 @@
           "a_choisir": 2,
           "explication": "Selon l'INESSS (2024), le choix de l'antibiotique tient compte de la résistance locale, des résultats antérieurs de culture d'urine et de la gravité de l'infection. Après une fluoroquinolone au cours des 3 à 6 derniers mois, on envisage un antibiotique d'une autre classe.",
           "pourquoi_pas": {
-            "2": "Le nombre de visites ne renseigne pas sur la résistance probable de la bactérie.",
-            "3": "La vaccination contre le zona n'influence pas le choix de l'antibiotique.",
-            "4": "Cet antécédent chirurgical n'influence pas le choix de l'antibiotique.",
-            "5": "La consommation d'alcool n'oriente pas le choix de l'antibiotique d'une pyélonéphrite."
+            "2": "Le diabète mal maîtrisé compte pour le risque, mais ce chiffre ne guide pas le choix de la molécule.",
+            "3": "L'APS ne guide pas le choix de l'antibiotique.",
+            "4": "Elle ne change pas le spectre à couvrir.",
+            "5": "Deux jours de symptômes n'orientent pas vers un germe ni une résistance."
           },
           "sources": [
             {

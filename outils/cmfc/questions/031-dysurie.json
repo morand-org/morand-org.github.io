@@ -21,14 +21,14 @@
      "enonce": "Quelles réponses négatives appuient ici une cystite non compliquée ? Choisissez-en TROIS.",
      "choix": [
       "Pas de fièvre ni de frissons",
-      "Pas d'allergie saisonnière",
+      "Pas de sang visible dans l'urine",
       "Pas de pertes vaginales inhabituelles",
-      "Pas de voyage récent",
+      "Pas de constipation récente",
       "Pas de douleur au flanc",
-      "Pas de maux de tête",
-      "Pas de constipation",
-      "Pas de perte d'appétit",
-      "Pas de vaccin récent"
+      "Pas d'antécédent familial de cystite",
+      "Pas d'inconfort après les relations",
+      "Pas d'urine malodorante",
+      "Pas d'urgence la nuit"
      ],
      "bonnes": [
       0,
@@ -38,12 +38,12 @@
      "a_choisir": 3,
      "explication": "Des symptômes urinaires typiques sans perte vaginale, sans fièvre ni douleur au flanc rendent la cystite simple très probable. La bandelette confirme cette impression.",
      "pourquoi_pas": {
-      "1": "Elle n'a pas de lien avec la dysurie.",
-      "3": "Ce fait n'écarte pas les autres causes.",
-      "5": "Elles n'orientent pas ici.",
-      "6": "Elle peut favoriser une cystite, sans la définir.",
-      "7": "Elle est peu spécifique.",
-      "8": "Il n'influence pas le diagnostic."
+      "1": "Une hématurie peut accompagner une cystite simple ; son absence ne tranche pas.",
+      "3": "Elle peut favoriser une infection, sans en changer la classe.",
+      "5": "Il touche le risque de récidive, pas la complication.",
+      "6": "Il ne sépare pas une cystite simple d'une pyélonéphrite.",
+      "7": "L'odeur n'est pas un critère fiable.",
+      "8": "Ce symptôme de cystite n'indique pas une complication."
      },
      "sources": [
       {

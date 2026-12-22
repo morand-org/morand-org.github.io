@@ -20,14 +20,14 @@
      "enonce": "Que demandez-vous à l'infirmière pour préciser la source d'une infection ? Choisissez-en TROIS.",
      "choix": [
       "Tousse-t-il ou s'étouffe-t-il en mangeant ?",
-      "Quel est son plat préféré ?",
+      "Boit-il du café ou du thé l'après-midi ?",
       "A-t-il de la douleur en urinant ?",
-      "Depuis quand vit-il dans ce centre ?",
+      "A-t-il reçu son vaccin contre le zona ?",
       "A-t-il une plaie ou une rougeur ?",
-      "A-t-il perdu ses lunettes récemment ?",
-      "Quel métier exerçait-il ?",
-      "Combien pesait-il à son admission ?",
-      "Dort-il avec une lumière allumée ?"
+      "Fait-il sa sieste comme d'habitude ?",
+      "Son urine est-elle plus foncée ce matin ?",
+      "A-t-il eu la visite de sa fille hier ?",
+      "Se réveille-t-il plus tôt la nuit ?"
      ],
      "bonnes": [
       0,
@@ -37,12 +37,12 @@
      "a_choisir": 3,
      "explication": "Une confusion et une perte d'appétit récentes peuvent être les seuls signes d'une infection chez l'aîné. On cherche une source pulmonaire, urinaire ou cutanée.",
      "pourquoi_pas": {
-      "1": "Il aide aux soins, pas au diagnostic.",
-      "3": "Cette durée n'indique pas la source.",
-      "5": "Cela n'explique pas la baisse de l'état général.",
-      "6": "Il n'oriente pas la recherche.",
-      "7": "Il sert à évaluer la nutrition à long terme.",
-      "8": "Cela n'oriente pas la recherche."
+      "1": "Cette habitude n'oriente pas vers une source.",
+      "3": "Sans éruption, ce vaccin n'aide pas à trouver la source.",
+      "5": "Sa somnolence est déjà connue.",
+      "6": "La couleur et l'odeur ne prouvent pas une infection.",
+      "7": "La visite n'indique pas une source d'infection.",
+      "8": "Ce changement est peu spécifique."
      },
      "sources": [
       {
@@ -425,15 +425,15 @@
      ],
      "enonce": "Quelles questions précisent son allergie à la pénicilline ? Choisissez-en TROIS.",
      "choix": [
-      "Dans quelle ville était-ce arrivé ?",
+      "Un parent est-il allergique à la pénicilline ?",
       "Quand les boutons sont-ils apparus ?",
-      "Quel était le goût du médicament ?",
+      "Aviez-vous des nausées avec l'antibiotique ?",
       "Avez-vous eu de la difficulté à respirer ?",
-      "Vos amis sont-ils allergiques ?",
+      "Êtes-vous allergique aux arachides ?",
       "Avez-vous repris de l'amoxicilline depuis ?",
-      "Le flacon était-il au réfrigérateur ?",
-      "Aviez-vous peur de l'injection ?",
-      "Quel médecin l'avait prescrit ?"
+      "L'antibiotique était-il en sirop ?",
+      "Avez-vous eu de l'asthme à l'adolescence ?",
+      "Aviez-vous mal à la gorge à ce moment ?"
      ],
      "bonnes": [
       1,
@@ -443,12 +443,12 @@
      "a_choisir": 3,
      "explication": "La plupart des allergies rapportées ne sont pas confirmées. Le délai, la gravité et la tolérance ultérieure permettent de savoir si l'antibiotique de première ligne reste possible.",
      "pourquoi_pas": {
-      "0": "Le lieu n'aide pas.",
-      "2": "Il n'a pas de lien avec une allergie.",
-      "4": "L'allergie de ses amis n'influence pas la sienne.",
-      "6": "La conservation n'explique pas la réaction.",
-      "7": "La peur ne renseigne pas sur l'allergie.",
-      "8": "Le nom ne précise pas la réaction."
+      "0": "Une allergie familiale n'augmente pas son risque.",
+      "2": "Une nausée est un effet indésirable, pas une allergie.",
+      "4": "Une allergie alimentaire ne renseigne pas sur la pénicilline.",
+      "6": "La forme du médicament ne juge pas la réaction.",
+      "7": "L'asthme ne confirme pas une allergie à la pénicilline.",
+      "8": "L'infection traitée ne précise pas la gravité de la réaction."
      },
      "sources": [
       {
@@ -611,14 +611,14 @@
      "enonce": "Quelles mesures prenez-vous dans l'heure ? Choisissez-en TROIS.",
      "choix": [
       "Un bolus de cristalloïde de 10 à 20 mL/kg",
-      "Un antitussif contenant de la codéine",
+      "Un antipyrétique, puis une réévaluation demain",
       "Une hémoculture, sans retarder le traitement",
-      "Un corticostéroïde inhalé à forte dose",
+      "Un bronchodilatateur en nébulisation continue",
       "Un antibiotique intraveineux à plus large spectre",
-      "Une diète riche en fibres",
-      "Un jeûne sans soluté jusqu'à demain",
+      "Une tomodensitométrie du thorax avant les liquides",
+      "Un soluté d'entretien au débit habituel",
       "Un diurétique pour l'épanchement",
-      "Une physiothérapie respiratoire intensive"
+      "Un relais de l'ampicilline par la voie orale"
      ],
      "bonnes": [
       0,
@@ -628,12 +628,12 @@
      "a_choisir": 3,
      "explication": "Le sepsis se traite dans l'heure : bolus de cristalloïde rapides et répétés avec réévaluation, antibiotique à large spectre et cultures qui ne retardent pas la première dose. Le drainage d'un empyème est discuté ensuite.",
      "pourquoi_pas": {
-      "1": "La codéine est à éviter chez l'enfant.",
-      "3": "Il ne traite pas une infection grave.",
-      "5": "Elle n'est pas pertinente dans l'immédiat.",
-      "6": "Il serait privé des liquides dont il a besoin.",
+      "1": "La fièvre n'est pas le problème principal ; le choc se traite dans l'heure.",
+      "3": "Le murmure absent à la base n'est pas un bronchospasme.",
+      "5": "L'imagerie ne doit pas retarder la réanimation.",
+      "6": "Il ne corrige pas une mauvaise perfusion.",
       "7": "Il réduirait encore la perfusion.",
-      "8": "Elle n'est pas prioritaire et peut l'épuiser."
+      "8": "Un enfant en choc a besoin d'un traitement intraveineux."
      },
      "sources": [
       {

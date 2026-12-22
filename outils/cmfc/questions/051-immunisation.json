@@ -156,11 +156,11 @@
      "enonce": "Les vaccins sont donnés. Que devez-vous consigner ? Choisissez-en DEUX.",
      "choix": [
       "Le vaccin donné, au dossier et au registre",
-      "Le nom des autres enfants vaccinés ce jour",
+      "La durée des pleurs de l'enfant",
       "Le consentement obtenu du parent",
-      "Le prix payé pour chaque dose",
-      "L'opinion du père sur les vaccins",
-      "La liste des vaccins des voisins"
+      "L'opinion de sa mère sur les vaccins",
+      "Le numéro de la chambre d'examen",
+      "La liste des vaccins reçus par sa mère"
      ],
      "bonnes": [
       0,
@@ -169,10 +169,10 @@
      "a_choisir": 2,
      "explication": "On note les vaccinations au dossier, au registre et au carnet, ainsi que le consentement ou le refus.",
      "pourquoi_pas": {
-      "1": "Un renseignement sur d'autres patients n'a pas sa place au dossier.",
-      "3": "Sans utilité clinique.",
-      "4": "Le consentement vient du parent présent.",
-      "5": "Sans lien avec le patient."
+      "1": "Des pleurs brefs sont attendus et n'ont pas à être notés de routine.",
+      "3": "C'est son consentement qui compte au dossier.",
+      "4": "Il n'a pas de valeur clinique ni légale.",
+      "5": "Elle va au dossier de la mère."
      },
      "nuance_qc": "Au Québec, l'inscription au registre provincial de vaccination est prévue par la loi pour toute vaccination ; elle ne demande pas de consentement distinct.",
      "sources": [
@@ -292,11 +292,11 @@
      "enonce": "Quels risques de ne pas vacciner discutez-vous avec cette famille ? Choisissez-en DEUX.",
      "choix": [
       "Infecter la grand-mère malade",
-      "Perdre sa place à la garderie et à l'école",
+      "Développer une allergie aux aliments",
       "Contracter le tétanos par une plaie",
-      "Perdre son médecin de famille",
+      "Transmettre un virus vaccinal à son frère",
       "Avoir un retard de croissance",
-      "Développer plus d'allergies"
+      "Souffrir d'otites après chaque rhume"
      ],
      "bonnes": [
       0,
@@ -305,10 +305,10 @@
      "a_choisir": 2,
      "explication": "Ne pas vacciner a des conséquences pour les autres, ici une personne immunodéprimée. Le tétanos vient du sol : l'immunité de groupe ne protège pas.",
      "pourquoi_pas": {
-      "1": "Inexact et vécu comme une menace.",
-      "3": "On ne retire pas les soins pour un refus.",
+      "1": "L'absence de vaccins n'y est pas liée.",
+      "3": "Ce n'est pas un risque du refus de vacciner.",
       "4": "Aucun lien établi.",
-      "5": "Aucun lien établi."
+      "5": "Ce lien n'est pas établi à ce point ; on parle des maladies visées."
      },
      "sources": [
       {

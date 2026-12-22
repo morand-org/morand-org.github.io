@@ -243,8 +243,8 @@
       "« Avez-vous de la difficulté à uriner ? »",
       "« La douleur change-t-elle avec la météo ? »",
       "« Sentez-vous le papier en vous essuyant ? »",
-      "« Avez-vous un matelas ferme ? »",
-      "« Avez-vous déjà vu un chiropraticien ? »"
+      "« Votre douleur descend-elle vers la fesse ? »",
+      "« Avez-vous déjà eu une hernie discale ? »"
      ],
      "bonnes": [
       1,
@@ -255,8 +255,8 @@
      "pourquoi_pas": {
       "0": "Évoque une douleur mécanique.",
       "2": "Sans valeur diagnostique.",
-      "4": "Sans valeur pour une urgence.",
-      "5": "Utile à l'histoire, pas à l'urgence."
+      "4": "Une irradiation est fréquente et n'indique pas à elle seule une urgence.",
+      "5": "Un antécédent ne montre pas une atteinte actuelle des racines sacrées."
      },
      "sources": [
       {
@@ -603,11 +603,11 @@
      "enonce": "Quels éléments de l'histoire augmentent son risque de problème avec l'hydromorphone ? Choisissez-en DEUX.",
      "choix": [
       "Un trouble de l'usage d'alcool passé",
-      "Une allergie saisonnière",
+      "Une douleur présente depuis cinq mois",
       "Un trouble dépressif actuel",
-      "Un antécédent de césarienne",
+      "Un tabagisme cessé il y a vingt ans",
       "Une hypothyroïdie traitée",
-      "Des migraines avec aura"
+      "Un emploi à temps plein"
      ],
      "bonnes": [
       0,
@@ -616,10 +616,10 @@
      "a_choisir": 2,
      "explication": "Un trouble de l'usage ou un trouble psychiatrique, présent ou passé, augmente le risque de dépendance.",
      "pourquoi_pas": {
-      "1": "Sans effet sur ce risque.",
-      "3": "Sans effet sur ce risque.",
-      "4": "Sans effet sur ce risque.",
-      "5": "Sans effet reconnu sur ce risque."
+      "1": "La durée de la douleur n'est pas un facteur de risque de dépendance.",
+      "3": "C'est un usage actuel qui augmenterait le risque.",
+      "4": "Elle n'augmente pas le risque de trouble de l'usage.",
+      "5": "Un travail stable est plutôt un facteur de protection."
      },
      "sources": [
       {

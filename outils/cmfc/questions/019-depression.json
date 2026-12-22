@@ -70,12 +70,12 @@
             "Sa consommation d'alcool ou de drogues",
             "Des mauvais traitements subis dans l'enfance",
             "Des troubles de l'humeur dans sa famille",
-            "Des antécédents familiaux de cancer du côlon",
+            "Des antécédents familiaux d'AVC précoce",
             "Une exposition au bruit dans son garage",
-            "Un cholestérol élevé non traité",
-            "Une allergie connue à la pénicilline",
-            "Une intervention chirurgicale mineure récente",
-            "Des antécédents familiaux d'ostéoporose"
+            "Des migraines dans sa famille",
+            "Une hypercholestérolémie connue",
+            "Une fracture du poignet dans la vingtaine",
+            "Un travail saisonnier dans sa jeunesse"
           ],
           "bonnes": [
             0,
@@ -85,12 +85,12 @@
           "a_choisir": 3,
           "explication": "Selon CANMAT, des antécédents familiaux de troubles de l'humeur augmentent nettement le risque de dépression, tout comme les mauvais traitements subis dans l'enfance et les troubles liés à l'alcool ou aux autres substances. Les mauvais traitements et les expériences traumatiques ne sont pas toujours mentionnés spontanément : on les explore avec tact. On s'informe aussi de la violence actuelle et des stress de vie (difficultés financières, victimisation), qui figurent parmi les facteurs de risque modifiables.",
           "pourquoi_pas": {
-            "3": "Cet élément ne figure pas parmi les facteurs de risque de dépression retenus par CANMAT.",
-            "4": "Cet élément ne figure pas parmi les facteurs de risque de dépression retenus par CANMAT.",
-            "5": "Cet élément ne figure pas parmi les facteurs de risque de dépression retenus par CANMAT.",
-            "6": "Cet élément ne figure pas parmi les facteurs de risque de dépression retenus par CANMAT.",
-            "7": "Cet élément ne figure pas parmi les facteurs de risque de dépression retenus par CANMAT.",
-            "8": "Cet élément ne figure pas parmi les facteurs de risque de dépression retenus par CANMAT."
+            "3": "Ils touchent le risque vasculaire, pas celui de la dépression à 46 ans.",
+            "4": "Elle menace l'audition, sans lien établi avec son tableau.",
+            "5": "Ce n'est pas un facteur de risque reconnu de dépression chez lui.",
+            "6": "Elle n'est pas un facteur de risque de dépression.",
+            "7": "Une blessure ancienne et guérie n'explique rien.",
+            "8": "Il n'est pas associé à la dépression actuelle."
           },
           "sources": [
             {
@@ -370,11 +370,11 @@
             "Un trouble anxieux",
             "Un trouble lié à l'usage de substances",
             "Un trouble bipolaire",
-            "Un mutisme sélectif",
+            "Un trouble délirant",
             "Une kleptomanie",
-            "Une trichotillomanie",
+            "Un syndrome de Tourette",
             "Un trouble de l'identité dissociative",
-            "Une énurésie nocturne",
+            "Un trouble de conversion",
             "Un trouble factice imposé à autrui"
           ],
           "bonnes": [
@@ -385,11 +385,11 @@
           "a_choisir": 3,
           "explication": "Selon CANMAT, 40 à 60 % des personnes déprimées ont un trouble anxieux, et 10 à 30 % un TDAH, un trouble lié aux substances ou un trouble de la personnalité. Il faut aussi chercher des épisodes d'hypomanie ou de manie : un trouble bipolaire méconnu est une cause d'échec du traitement, et des symptômes mixtes se prennent en charge avec un psychiatre.",
           "pourquoi_pas": {
-            "3": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
-            "4": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
-            "5": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
+            "3": "Rien ne l'évoque, et il est rare à cet âge.",
+            "4": "Elle est rare et n'accompagne pas souvent la dépression.",
+            "5": "Il n'accompagne pas souvent la dépression et débute dans l'enfance.",
             "6": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
-            "7": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
+            "7": "Il est rare et n'est pas recherché d'emblée.",
             "8": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement."
           },
           "sources": [
@@ -723,12 +723,12 @@
             "La prise réelle de son médicament chaque jour",
             "Un épisode d'hypomanie passé inaperçu",
             "Sa consommation d'alcool ou de cannabis",
-            "Ses antécédents familiaux de cancer du côlon",
+            "Ses antécédents familiaux d'hypothyroïdie",
             "La prise du comprimé le matin plutôt que le soir",
             "L'utilisation d'une forme générique du médicament",
-            "Son taux de cholestérol au dernier bilan",
+            "Son score exact au PHQ-9 avant l'épisode",
             "La prise du comprimé avec un repas léger",
-            "Ses antécédents familiaux d'hypertension"
+            "Son hydratation pendant la journée"
           ],
           "bonnes": [
             0,
@@ -738,12 +738,12 @@
           "a_choisir": 3,
           "explication": "Devant une réponse insuffisante, CANMAT demande d'abord de revoir le diagnostic (un trouble bipolaire méconnu, par exemple), les comorbidités et l'adhésion au traitement. La Coalition ajoute l'alcool, les drogues et les médicaments qui peuvent aggraver les symptômes dépressifs. Une apnée du sommeil non diagnostiquée peut aussi expliquer une insomnie, une fatigue ou un manque de motivation qui persistent.",
           "pourquoi_pas": {
-            "3": "Cet élément n'explique pas une réponse partielle au traitement antidépresseur.",
+            "3": "Un dosage de la TSH répondrait mieux qu'un antécédent familial.",
             "4": "Cet élément n'explique pas une réponse partielle au traitement antidépresseur.",
             "5": "Cet élément n'explique pas une réponse partielle au traitement antidépresseur.",
-            "6": "Cet élément n'explique pas une réponse partielle au traitement antidépresseur.",
+            "6": "Il ne change pas la conduite actuelle.",
             "7": "Cet élément n'explique pas une réponse partielle au traitement antidépresseur.",
-            "8": "Cet élément n'explique pas une réponse partielle au traitement antidépresseur."
+            "8": "Elle n'influence pas la réponse à la sertraline."
           },
           "sources": [
             {
@@ -1326,10 +1326,10 @@
           "choix": [
             "Faire de l'exercice et garder un bon sommeil",
             "Reconnaître tôt les signes d'une récidive",
-            "Prendre des probiotiques chaque jour",
-            "Se priver de sommeil une nuit par semaine",
-            "Manger plus de sucres raffinés et de gras",
-            "Passer ses soirées devant un écran"
+            "Prendre un supplément de vitamine B12",
+            "Éviter tout sujet lié à son épisode passé",
+            "Prendre de la mélatonine chaque soir",
+            "Réduire son travail à deux jours par semaine"
           ],
           "bonnes": [
             0,
@@ -1338,10 +1338,10 @@
           "a_choisir": 2,
           "explication": "Selon CANMAT, l'exercice régulier, l'évitement des substances, une alimentation saine et un sommeil de qualité jouent un rôle important dans la prévention de la dépression. En phase d'entretien, la psychoéducation sert à reconnaître tôt les premiers symptômes pour intervenir vite.",
           "pourquoi_pas": {
-            "2": "Les données sont insuffisantes pour recommander les probiotiques dans la dépression.",
-            "3": "La privation de sommeil n'est qu'un traitement de 3e intention à effet passager, et peut déclencher une hypomanie.",
-            "4": "Une alimentation riche en sucres raffinés et en gras saturés est associée à plus de symptômes dépressifs.",
-            "5": "Le temps d'écran et la sédentarité sont associés à un risque accru de dépression."
+            "2": "Sans carence, il ne prévient pas les récidives.",
+            "3": "Reconnaître ses signes précoces suppose d'en parler.",
+            "4": "Il dort bien, et elle ne prévient pas la dépression.",
+            "5": "Il a repris son travail avec succès ; une réduction n'est pas nécessaire."
           },
           "sources": [
             {

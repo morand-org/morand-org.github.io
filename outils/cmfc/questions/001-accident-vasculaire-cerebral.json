@@ -191,9 +191,9 @@
       "Un ECG à 12 dérivations",
       "Un monitorage cardiaque d'au moins 24 heures",
       "Un électroencéphalogramme",
-      "Une ponction lombaire",
+      "Un dosage des D-dimères",
       "Un dosage de la TSH",
-      "Une radiographie de la colonne cervicale"
+      "Un Doppler veineux des deux jambes"
      ],
      "bonnes": [
       0,
@@ -202,10 +202,10 @@
      "a_choisir": 2,
      "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), tout patient chez qui on soupçonne un AVC ischémique ou un ICT doit avoir un ECG à 12 dérivations pour rechercher une fibrillation auriculaire, un infarctus ou une cardiopathie structurelle. Si on soupçonne un AVC embolique, un monitorage ECG de 24 heures ou plus est recommandé. Son rythme irrégulier oriente vers une cause embolique.",
      "pourquoi_pas": {
-      "2": "Cet examen ne précise pas la cause cardioembolique ou artérielle d'un AVC ischémique.",
-      "3": "Cet examen ne précise pas la cause cardioembolique ou artérielle d'un AVC ischémique.",
+      "2": "Il sert à chercher une crise épileptique, pas la cause d'un AVC.",
+      "3": "Il aide pour une thrombose veineuse, pas pour préciser la cause de cet AVC.",
       "4": "Cet examen ne précise pas la cause cardioembolique ou artérielle d'un AVC ischémique.",
-      "5": "Cet examen ne précise pas la cause cardioembolique ou artérielle d'un AVC ischémique."
+      "5": "Il cherche une thrombose veineuse ; son rythme irrégulier oriente vers le cœur."
      },
      "sources": [
       {
@@ -288,11 +288,11 @@
       "Une infection urinaire",
       "Une thromboembolie veineuse",
       "Une endocardite",
-      "Une cholécystite aiguë",
-      "Une pancréatite aiguë",
+      "Une hypertension intracrânienne tardive",
+      "Une insuffisance rénale aiguë",
       "Une embolie graisseuse",
-      "Une péricardite",
-      "Une thyroïdite"
+      "Une hémorragie digestive haute",
+      "Un syndrome de Guillain-Barré"
      ],
      "bonnes": [
       0,
@@ -303,11 +303,11 @@
      "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), le plan de soins individualisé porte sur la nutrition, les soins de la bouche, la mobilisation et l'incontinence, et vise à réduire les complications comme l'infection urinaire, la pneumonie d'aspiration et la thromboembolie veineuse, plus fréquentes chez la personne alitée après un AVC.",
      "pourquoi_pas": {
       "3": "Cette affection ne figure pas parmi les complications que le plan de soins après un AVC cherche à prévenir.",
-      "4": "Cette affection ne figure pas parmi les complications que le plan de soins après un AVC cherche à prévenir.",
-      "5": "Cette affection ne figure pas parmi les complications que le plan de soins après un AVC cherche à prévenir.",
-      "6": "Cette affection ne figure pas parmi les complications que le plan de soins après un AVC cherche à prévenir.",
-      "7": "Cette affection ne figure pas parmi les complications que le plan de soins après un AVC cherche à prévenir.",
-      "8": "Cette affection ne figure pas parmi les complications que le plan de soins après un AVC cherche à prévenir."
+      "4": "L'œdème cérébral survient surtout les premiers jours ; ce n'est pas la cible du plan de soins courant.",
+      "5": "Elle n'est pas une complication fréquente de l'alitement après un AVC.",
+      "6": "Elle suit surtout une fracture d'un os long.",
+      "7": "Elle est possible sous AAS, mais n'est pas la cible des soins de mobilisation et d'alimentation.",
+      "8": "Il n'est pas lié à l'AVC ni à l'alitement."
      },
      "sources": [
       {
@@ -429,7 +429,7 @@
       "Une réadaptation à domicile par une équipe spécialisée",
       "Une évaluation du domicile par une ergothérapeute",
       "Un hébergement en CHSLD dès maintenant",
-      "Le repos au lit jusqu'à la fin de la récupération",
+      "Une orthèse de repos portée jour et nuit",
       "L'arrêt de la physiothérapie après le congé",
       "Une consultation en chirurgie vasculaire"
      ],
@@ -441,9 +441,9 @@
      "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), la personne qui a encore des objectifs de réadaptation doit avoir accès à des services spécialisés après l'hôpital, en externe ou à domicile, idéalement dans les 48 heures suivant le congé. L'équipe de base comprend notamment des ergothérapeutes et des physiothérapeutes, et le plan de transition tient compte du domicile et du soutien des proches.",
      "pourquoi_pas": {
       "2": "Cette option ne répond pas à ses besoins de réadaptation et de soutien à domicile.",
-      "3": "Cette option ne répond pas à ses besoins de réadaptation et de soutien à domicile.",
+      "3": "Elle ne favorise pas la reprise des activités et nuit à la mobilisation.",
       "4": "Cette option ne répond pas à ses besoins de réadaptation et de soutien à domicile.",
-      "5": "Cette option ne répond pas à ses besoins de réadaptation et de soutien à domicile."
+      "5": "Elle ne vise pas l'autonomie à la maison."
      },
      "sources": [
       {
@@ -517,10 +517,10 @@
      "choix": [
       "S'il oublie de prendre ses médicaments",
       "S'il oublie ses rendez-vous médicaux",
-      "S'il ronfle plus qu'avant",
-      "S'il a pris du poids depuis l'AVC",
-      "S'il préfère regarder la télévision",
-      "S'il se couche plus tôt le soir"
+      "S'il cherche son souffle à l'effort",
+      "S'il se fatigue plus vite qu'avant",
+      "S'il s'étouffe en buvant de l'eau",
+      "S'il échappe des objets de la main droite"
      ],
      "bonnes": [
       0,
@@ -529,10 +529,10 @@
      "a_choisir": 2,
      "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), le dépistage peut commencer en demandant à la personne et à un proche s'il y a des changements cognitifs ou fonctionnels, par exemple des doses de médicaments oubliées ou des rendez-vous manqués. On évalue ensuite l'effet des déficits sur la sécurité et les activités quotidiennes.",
      "pourquoi_pas": {
-      "2": "Ce changement n'est pas un indice de déclin cognitif proposé pour le dépistage.",
-      "3": "Ce changement n'est pas un indice de déclin cognitif proposé pour le dépistage.",
-      "4": "Ce changement n'est pas un indice de déclin cognitif proposé pour le dépistage.",
-      "5": "Ce changement n'est pas un indice de déclin cognitif proposé pour le dépistage."
+      "2": "C'est un symptôme cardiaque ou pulmonaire, pas cognitif.",
+      "3": "La fatigue est fréquente après un AVC et ne signe pas un déclin cognitif.",
+      "4": "C'est un signe de dysphagie.",
+      "5": "C'est un effet de son hémiparésie."
      },
      "sources": [
       {

@@ -142,11 +142,11 @@
      "enonce": "Quelles questions vous aident à cerner la source et les conséquences du problème ? Choisissez-en DEUX.",
      "choix": [
       "Des lutteurs ont-ils la même lésion",
-      "A-t-il eu de l'asthme dans l'enfance",
+      "A-t-il eu de l'eczéma dans l'enfance",
       "Évite-t-il l'entraînement ou les contacts",
-      "A-t-il eu la rougeole dans l'enfance",
-      "Prend-il un multivitamine le matin",
-      "Mange-t-il des produits laitiers"
+      "A-t-il pris le soleil cet été",
+      "Prend-il des suppléments protéiques",
+      "Un parent a-t-il du psoriasis"
      ],
      "bonnes": [
       0,
@@ -155,10 +155,10 @@
      "a_choisir": 2,
      "explication": "La dermatophytie se transmet par contact de peau à peau, comme à la lutte. L'effet sur le travail, les contacts et l'image de soi fait partie de l'évaluation d'un problème cutané qui persiste.",
      "pourquoi_pas": {
-      "1": "Il orienterait vers un eczéma, que l'aspect ne suggère pas.",
-      "3": "Cette infection ancienne n'a pas de lien.",
-      "4": "Il n'a pas d'effet sur l'infection.",
-      "5": "Ils n'influencent pas une infection fongique."
+      "1": "Cet antécédent n'explique ni la source ni les conséquences.",
+      "3": "Le soleil ne transmet pas une dermatophytie.",
+      "4": "Ils ne sont pas liés à une infection fongique.",
+      "5": "La réponse à la crème et le bord actif orientent vers un champignon."
      },
      "sources": [
       {
@@ -238,14 +238,14 @@
      "enonce": "Quelles régions examinez-vous aujourd'hui en plus de ses mains ? Choisissez-en TROIS.",
      "choix": [
       "Les plantes des pieds",
-      "Les conduits auditifs",
+      "Le fond d'œil des deux yeux",
       "Le cuir chevelu",
       "Les cordes vocales",
       "La muqueuse de la bouche",
-      "Le fond d'œil",
-      "Le vestibule nasal",
-      "Le col de l'utérus",
-      "Les canaux lacrymaux"
+      "Les conduits auditifs",
+      "Les fosses nasales",
+      "Le canal anal par anuscopie",
+      "Les sinus de la face"
      ],
      "bonnes": [
       0,
@@ -255,12 +255,12 @@
      "a_choisir": 3,
      "explication": "Devant une lésion suspecte, on inspecte toute la peau, y compris les zones souvent oubliées : cuir chevelu, bouche, plantes, périnée et arrière du cou.",
      "pourquoi_pas": {
-      "1": "Un mélanome y est exceptionnel et l'examen de la peau ne les comprend pas.",
-      "3": "Leur examen n'est pas indiqué ici.",
-      "5": "Un mélanome oculaire existe, mais son dépistage n'est pas indiqué sans symptôme.",
-      "6": "Il ne fait pas partie des zones ciblées.",
-      "7": "Il s'examine pour une autre indication.",
-      "8": "Ils ne sont pas visibles à l'examen."
+      "1": "Il n'est pas un site de routine sans symptôme visuel.",
+      "3": "Elle n'a pas de dysphonie ; ce n'est pas un site de dépistage.",
+      "5": "Ils ne font pas partie des zones souvent oubliées.",
+      "6": "On n'y cherche pas un mélanome sans symptôme.",
+      "7": "L'inspection du périnée suffit sans symptôme.",
+      "8": "Ils ne s'examinent pas à l'œil et ne sont pas en cause."
      },
      "sources": [
       {
@@ -556,12 +556,12 @@
      ],
      "enonce": "Quelles régions de la peau examinez-vous en priorité, même sans plainte ? Choisissez-en DEUX.",
      "choix": [
-      "Les aisselles",
+      "La nuque",
       "Le sacrum",
-      "Les paupières",
+      "Le pli de l'aine",
       "Les talons",
-      "Les avant-bras",
-      "Le cou"
+      "Les cuisses",
+      "Le thorax"
      ],
      "bonnes": [
       1,
@@ -570,10 +570,10 @@
      "a_choisir": 2,
      "explication": "Chez une personne alitée, les lésions de pression se forment sur les saillies osseuses, surtout le bas du dos, les hanches et les talons. Le diabète et l'artériopathie ajoutent un risque aux pieds.",
      "pourquoi_pas": {
-      "0": "Elles sont peu exposées à la pression.",
-      "2": "Elles ne portent pas de poids.",
-      "4": "Ils s'examinent, mais ne sont pas les plus à risque.",
-      "5": "Il est peu exposé en position couchée sur le dos."
+      "0": "Elle supporte peu de poids par rapport au sacrum et aux talons.",
+      "2": "Il peut macérer, mais ne subit pas de pression.",
+      "4": "Couchée sur le dos, elle n'appuie pas sur une saillie osseuse à cet endroit.",
+      "5": "Il ne repose pas sur le matelas en position dorsale."
      },
      "sources": [
       {
@@ -819,14 +819,14 @@
      "enonce": "Que cherchez-vous à préciser au sujet de sa vie personnelle et sociale ? Choisissez-en TROIS.",
      "choix": [
       "Son humeur et des idées suicidaires",
-      "Le nombre de lésions sur le nez",
+      "Le nombre exact de comédons sur le nez",
       "Les activités qu'il évite",
       "Son taux de testostérone",
       "Ses attentes envers le traitement",
-      "Une atteinte semblable chez son frère",
-      "La profondeur de chaque cicatrice",
-      "Son groupe de natation",
-      "Son apport en chocolat"
+      "La gravité de la maladie de peau de son père",
+      "Sa réponse à la doxycycline",
+      "La marque de son savon antiseptique",
+      "Sa consommation de produits laitiers"
      ],
      "bonnes": [
       0,
@@ -836,12 +836,12 @@
      "a_choisir": 3,
      "explication": "Une maladie de la peau peut causer de l'anxiété et une dépression. L'isolement de cet adolescent demande d'explorer son humeur, ses évitements et ses attentes.",
      "pourquoi_pas": {
-      "1": "Il gradue l'acné, sans mesurer son effet sur sa vie.",
-      "3": "Il n'est pas indiqué chez un garçon sans signe endocrinien.",
-      "5": "L'hérédité explique l'acné, pas son effet sur lui.",
-      "6": "Elle décrit la peau, pas son vécu.",
-      "7": "L'arrêt compte plus que le groupe.",
-      "8": "Il ne renseigne pas sur les répercussions de l'acné."
+      "1": "C'est une donnée d'examen, pas de sa vie sociale.",
+      "3": "Il n'est pas indiqué chez un garçon sans signe d'excès hormonal.",
+      "5": "Elle renseigne sur l'hérédité, pas sur son vécu.",
+      "6": "Elle est déjà connue et relève du traitement.",
+      "7": "C'est un détail de soins de la peau.",
+      "8": "Son rôle est incertain et ne touche pas sa vie sociale."
      },
      "sources": [
       {

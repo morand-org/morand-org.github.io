@@ -208,7 +208,7 @@
       "Le sirop pour le rhume",
       "La vitamine D",
       "Le docusate",
-      "La lotion de calamine",
+      "Le lactulose",
       "La lidocaïne topique"
      ],
      "bonnes": [
@@ -223,7 +223,7 @@
       "3": "Le calcium constipe, sans sédation à dose usuelle.",
       "5": "La vitamine D à dose usuelle ne fatigue pas.",
       "6": "Le docusate agit dans l'intestin.",
-      "7": "Un produit topique sans effet général.",
+      "7": "Il agit dans l'intestin et ne cause pas de somnolence.",
       "8": "L'absorption topique est trop faible pour causer de la fatigue."
      },
      "sources": [
@@ -254,11 +254,11 @@
      "enonce": "Quels autres symptômes cherchez-vous en priorité, vu ses antécédents ? Choisissez-en DEUX.",
      "choix": [
       "Essoufflement en position couchée",
-      "Démangeaisons du cuir chevelu",
-      "Goût métallique le matin",
+      "Démangeaisons au site du zona",
+      "Brûlures d'estomac après le repas",
       "Prise de poids rapide",
-      "Crampes des doigts à l'écriture",
-      "Vision floue de près"
+      "Raideur des genoux au réveil",
+      "Vision floue en lisant de près"
      ],
      "bonnes": [
       0,
@@ -267,10 +267,10 @@
      "a_choisir": 2,
      "explication": "La fatigue est un symptôme typique mais non spécifique de l'insuffisance cardiaque : l'orthopnée et la prise de poids rapide signalent une décompensation.",
      "pourquoi_pas": {
-      "1": "Sans lien avec les causes graves de fatigue.",
-      "2": "Symptôme peu spécifique qui n'oriente pas ici.",
-      "4": "Évoque une dystonie ou un usage excessif.",
-      "5": "La presbytie n'explique pas la fatigue."
+      "1": "Elles sont fréquentes après un zona et n'expliquent pas la dyspnée.",
+      "2": "Elles évoquent un reflux.",
+      "4": "Elle évoque une arthrose.",
+      "5": "Elle peut venir de la prégabaline, sans urgence liée au cœur."
      },
      "sources": [
       {
@@ -703,11 +703,11 @@
      "enonce": "Le bilan est normal et son poids se stabilise. Lors d'une visite, elle pleure et dit ne plus voir ses amis. Que cherchez-vous à cette visite ? Choisissez-en DEUX.",
      "choix": [
       "Une dépression associée",
-      "Un trouble de l'audition",
+      "Une apnée du sommeil",
       "Des idées suicidaires",
-      "Une carence en vitamine C",
-      "Une allergie alimentaire",
-      "Un trouble du goût"
+      "Une carence en vitamine D",
+      "Une maladie cœliaque",
+      "Un trouble de mémoire"
      ],
      "bonnes": [
       0,
@@ -716,10 +716,10 @@
      "a_choisir": 2,
      "explication": "La dépression est fréquente dans cette maladie et aggrave les autres symptômes. Devant une détresse, on demande directement s'il y a des idées suicidaires.",
      "pourquoi_pas": {
-      "1": "Sans lien avec la détresse exprimée.",
-      "3": "Rien n'oriente vers une carence.",
-      "4": "Aucun indice d'allergie.",
-      "5": "Sans lien avec la visite."
+      "1": "Elle mérite d'être écartée au bilan, mais sa détresse d'aujourd'hui passe en premier.",
+      "3": "Elle n'explique pas les pleurs ni l'isolement.",
+      "4": "Le bilan était complet et normal.",
+      "5": "Il fait partie de sa maladie, sans être la priorité aujourd'hui."
      },
      "sources": [
       {

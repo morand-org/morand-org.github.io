@@ -151,7 +151,7 @@
           "choix": [
             "La thyréostimuline (TSH)",
             "Le sodium, le potassium et le magnésium",
-            "Le cortisol salivaire du soir",
+            "Le cortisol sérique du matin",
             "L'électrophorèse des protéines",
             "La lipase et l'amylase sanguines",
             "La ferritine et la vitamine B12"
@@ -163,10 +163,10 @@
           "a_choisir": 2,
           "explication": "Le CMFC demande de rechercher une cause sous-jacente à une fibrillation auriculaire d'apparition récente. Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), l'évaluation initiale comprend les électrolytes, dont le calcium et le magnésium, et la fonction thyroïdienne. La Colombie-Britannique compte la thyrotoxicose parmi les causes réversibles.",
           "pourquoi_pas": {
-            "2": "Cette analyse ne cherche pas une cause réversible de fibrillation auriculaire.",
+            "2": "Rien n'évoque une maladie surrénalienne.",
             "3": "Cette analyse ne cherche pas une cause réversible de fibrillation auriculaire.",
             "4": "Cette analyse ne cherche pas une cause réversible de fibrillation auriculaire.",
-            "5": "Cette analyse ne cherche pas une cause réversible de fibrillation auriculaire."
+            "5": "Une carence n'est pas une cause courante de fibrillation auriculaire récente."
           },
           "sources": [
             {
@@ -208,10 +208,10 @@
           "choix": [
             "Sa consommation d'alcool",
             "Les médicaments et stimulants qu'il prend",
-            "Ses antécédents familiaux de cancer",
-            "Son apport quotidien en calcium",
-            "Ses antécédents de lithiase rénale",
-            "Sa douleur au genou à la marche"
+            "Ses antécédents familiaux d'AVC après 80 ans",
+            "Son apport quotidien en sodium",
+            "La date de sa dernière coloscopie",
+            "Sa douleur aux genoux à la marche"
           ],
           "bonnes": [
             0,
@@ -220,10 +220,10 @@
           "a_choisir": 2,
           "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), l'anamnèse d'une fibrillation auriculaire cherche les déclencheurs (stimulants, alcool, manque de sommeil, stress, effort, troubles digestifs) et les causes réversibles (chirurgie, maladie cardiaque ou pulmonaire, infection, alcool, thyrotoxicose, médicaments).",
           "pourquoi_pas": {
-            "2": "Cet élément ne fait pas partie des déclencheurs ou des causes réversibles à rechercher.",
-            "3": "Cet élément ne fait pas partie des déclencheurs ou des causes réversibles à rechercher.",
-            "4": "Cet élément ne fait pas partie des déclencheurs ou des causes réversibles à rechercher.",
-            "5": "Cet élément ne fait pas partie des déclencheurs ou des causes réversibles à rechercher."
+            "2": "Ils ne sont pas un déclencheur.",
+            "3": "Il touche sa pression, sans être un déclencheur reconnu ici.",
+            "4": "Elle comptera pour le risque de saignement, pas pour la cause.",
+            "5": "Elle n'a pas de lien avec l'arythmie."
           },
           "sources": [
             {

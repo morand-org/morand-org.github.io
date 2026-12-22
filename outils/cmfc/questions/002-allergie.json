@@ -65,12 +65,12 @@
      ],
      "enonce": "Après une première dose d'épinéphrine, elle reste à 86/50 mmHg. Que faites-vous dans les minutes qui suivent ? Choisissez-en DEUX.",
      "choix": [
-      "La faire asseoir pour vomir",
+      "L'asseoir pour soulager sa respiration",
       "Donner un bolus de cristalloïde",
       "Attendre une heure avant une autre dose",
       "Répéter l'épinéphrine après 5 à 15 minutes",
-      "Commencer un antiacide intraveineux",
-      "Demander un dosage d'IgE spécifiques"
+      "Donner un antihistaminique et attendre l'effet",
+      "Donner un corticostéroïde comme traitement principal"
      ],
      "bonnes": [
       1,
@@ -79,10 +79,10 @@
      "a_choisir": 2,
      "explication": "L'épinéphrine se répète toutes les 5 à 15 minutes au besoin et un bolus de cristalloïde corrige la fuite de liquide hors des vaisseaux.",
      "pourquoi_pas": {
-      "0": "Une patiente hypotendue garde la position couchée ; s'asseoir peut causer un collapsus.",
+      "0": "En hypotension, on la garde couchée, jambes surélevées ; s'asseoir peut causer un arrêt.",
       "2": "L'intervalle est de 5 à 15 minutes.",
-      "4": "Il ne traite pas le choc.",
-      "5": "Il se fait plus tard, chez l'allergologue."
+      "4": "Il soulage la peau, mais ne corrige ni l'hypotension ni le bronchospasme.",
+      "5": "Son effet est lent et il ne remplace pas l'épinéphrine."
      },
      "sources": [
       {
@@ -355,9 +355,9 @@
       "Une desquamation ou une fièvre prolongée",
       "Une diarrhée au deuxième jour",
       "Le délai entre la dose et les plaques",
-      "Le nombre d'otites dans l'enfance",
-      "Un rhume des foins à l'adolescence",
-      "Une allergie au pollen chez sa sœur",
+      "Le nombre d'otites traitées dans l'enfance",
+      "Une urticaire au froid à l'adolescence",
+      "Une allergie à la pénicilline chez sa mère",
       "Un eczéma dans la petite enfance"
      ],
      "bonnes": [
@@ -370,9 +370,9 @@
      "pourquoi_pas": {
       "1": "C'est un effet indésirable courant, pas une allergie.",
       "3": "C'est un effet attendu de l'amoxicilline.",
-      "5": "Il renseigne sur l'exposition, mais ne qualifie pas la réaction.",
-      "6": "L'atopie respiratoire ne qualifie pas une réaction médicamenteuse.",
-      "7": "Une allergie familiale n'augmente pas le risque d'allergie aux bêta-lactamines.",
+      "5": "Il ne dit rien de la réaction elle-même.",
+      "6": "Elle n'est pas liée à la pénicilline.",
+      "7": "Une allergie familiale à la pénicilline n'augmente pas le risque de la patiente.",
       "8": "Il ne renseigne pas sur la réaction au médicament."
      },
      "sources": [
