@@ -90,4 +90,30 @@ export const AJOUTS_GUIDES = [
     format: "algorithme",
     apres: "https://www.santelaurentides.gouv.qc.ca/fileadmin/internet/cisss_laurentides/Espace_medecins/Traumatologie/PROC_5.1.17_Procedure_de_clairance_de_la_colonne_cervicale.pdf",
   },
+  // Allergie au lait de vache : les deux échelles d'Allergies Québec (deux documents distincts, selon le mécanisme).
+  // Le site refuse les téléchargements automatiques : adresses et contenu confirmés par le texte indexé des deux PDF.
+  {
+    title: "Échelle du lait : allergie au lait de vache non induite par les IgE",
+    org: "Allergies Québec",
+    cat: "Pédiatrie",
+    tags: "échelle du lait échelle de lait milk ladder iMAP réintroduction protéines de lait de vache protéines bovines APLV allergie aux protéines bovines allergie non IgE nourrisson enfant proctocolite recettes biscuits muffins crêpes Allergies Québec",
+    url: "https://allergies-alimentaires.org/wp-content/uploads/2022/05/Echelle-de-lait.pdf",
+    desc: "Réintroduction du lait par étapes, du plus cuit au plus cru, avec recettes (mai 2022, adaptée de l’échelle iMAP). Allergie légère à modérée non induite par les IgE, après avis du médecin traitant.",
+    verifie: "2026-12-22",
+    ajoute: "2026-12-22",
+    format: "outil",
+    apres: "/guides/fmpe/pabp-allergies-alimentaires.pdf",
+  },
+  {
+    title: "Échelle du lait : allergie au lait de vache induite par les IgE",
+    org: "Allergies Québec",
+    cat: "Pédiatrie",
+    tags: "échelle du lait échelle de lait milk ladder réintroduction protéines de lait de vache protéines bovines APLV allergie IgE médiée allergologue âge préscolaire enfant Allergies Québec",
+    url: "https://allergies-alimentaires.org/wp-content/uploads/2025/09/Echelle-de-lait-pour-lallergie-induite-par-IgE-07-2025.pdf",
+    desc: "Enfants d’âge préscolaire ayant déjà eu une réaction légère au lait induite par les IgE (juillet 2025). L’allergologue confirme l’ordre des aliments à chaque étape.",
+    verifie: "2026-12-22",
+    ajoute: "2026-12-22",
+    format: "outil",
+    apres: "https://allergies-alimentaires.org/wp-content/uploads/2022/05/Echelle-de-lait.pdf",
+  },
 ];

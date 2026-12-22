@@ -140,6 +140,11 @@ async function accueil(nav) {
   verifier("recherche de l'accueil : les liens mènent aux outils, avec la recherche", tvp.liens.some(l => l.startsWith("/crds/?q=")), tvp.liens.slice(0, 3));
   const code = await chercher("15804");
   verifier("recherche de l'accueil : un code d'acte mène à Codes Morand", code.groupes.join() === "Codes" && code.liens[0] === "/codes/?q=15804", code);
+  // Outils d'aide à la décision : trouvés par sujet, molécule, marque ou vaccin, en tête des résultats.
+  const sert = await chercher("sertraline"), vrs = await chercher("vaccin VRS"), inso = await chercher("insomnie");
+  verifier("recherche de l'accueil : « sertraline », « vaccin VRS » et « insomnie » mènent aux outils d'aide à la décision, en tête des résultats",
+    [sert, vrs, inso].every(x => x.groupes[0] === "Aide à la décision") && sert.liens.includes("/antidepresseurs/choix/") && sert.liens.includes("/anxiete/choix/")
+    && vrs.liens.includes("/bilan/") && vrs.liens.includes("/grossesse/") && inso.liens[0] === "/insomnie/choix/", [sert, vrs, inso].map(x => [x.groupes[0], x.liens.slice(0, 2)]));
   const rien = await chercher("zzzzq");
   verifier("recherche de l'accueil : aucun résultat, c'est dit", rien.groupes.length === 0 && rien.etat.startsWith("Aucun résultat"), rien.etat);
   // Le bouton « Chercher » lance la recherche ; champ vide, il place le curseur dans le champ.
@@ -2457,6 +2462,11 @@ function fichiers() {
     && lire("outils/construire.mjs").includes("${catalogues}${ONGLET_AIDE}"));
   verifier("Aide à la décision : le service worker des guides lui garde sa propre copie (pas celle de /guides/)",
     /const PAGES = \[[^\]]*'\/guides\/aide-decision\/'[^\]]*\];/.test(swGuides));
+  // Les six tableaux 2026 : une ligne discrète ramène au Guide ; elle ne s'imprime pas.
+  const TABLEAUX = ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"];
+  verifier("Tableaux 2026 : « Guide Morand › Aide à la décision » au-dessus de chaque tableau, absent à l'impression",
+    TABLEAUX.every(t => lire(`${t}/index.html`).includes('<nav class="fil" aria-label="Fil d\'Ariane"><a href="/guides/">Guide Morand</a> › <a href="/guides/aide-decision/">Aide à la décision</a></nav>\n<h1 class="cache">')
+      && /@media print \{\s*\.fil \{ display: none; \}/.test(lire(`${t}/${t}.css`))), TABLEAUX.filter(t => !lire(`${t}/index.html`).includes('class="fil"')));
   verifier("Aide à la décision : la feuille de style porte l'empreinte de son contenu (cache des guides)",
     aide.includes(`/guides/aide-decision/aide-decision.css?v=${crypto.createHash("sha256").update(fs.readFileSync(path.join(RACINE, "guides/aide-decision/aide-decision.css"))).digest("hex").slice(0, 10)}"`));
   verifier("Antidépresseurs, outil : une case par ligne du tableau (46), 19 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
@@ -2777,6 +2787,9 @@ async function morandle(nav) {
     verifier(`Morandle : bandeau « Nouveau » visible à l'accueil sans défiler (${l} px)`, vu.larg > 150 && vu.bas <= vu.ecran && !(await deborde(p)), vu);
     const ad = await p.evaluate(() => { const a = document.querySelector('.promo a[href="/antidepresseurs/choix/"]'), r = a.getBoundingClientRect(), t = a.querySelector(".promo-texte");
       return { larg: r.width, bas: r.bottom, ecran: innerHeight, entier: t.scrollWidth <= t.clientWidth + 1 }; });
+    const tete = await p.evaluate(() => { const v = s => { const e = document.querySelector(s); return e && e.offsetParent ? e.getBoundingClientRect() : null; }, g = v('.tete-lien[href="/capitales/"]'), c = v(".tete-cmfc"), m = v(".marque");
+      return { ordre: !!g && !!c && m.right < g.left && g.right < c.left, rubrique: !!v(".rubrique") }; });
+    verifier(`En-tête de l'accueil : « Géographie » et « CMFC » visibles à droite du nom${l < 720 ? ", à la place de la rubrique" : ""} (${l} px)`, tete.ordre && tete.rubrique === l >= 720, tete);
     verifier(`Antidépresseurs : pastille « le comparateur » visible à l'accueil sans défiler, texte entier (${l} px)`, ad.larg > 150 && ad.bas <= ad.ecran && ad.entier, ad);
     await ctx.close();
   }

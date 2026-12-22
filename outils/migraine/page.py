@@ -182,6 +182,7 @@ def page():
 </head>
 <body>
 <main class="cadre">
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/guides/">Guide Morand</a> › <a href="/guides/aide-decision/">Aide à la décision</a></nav>
 <h1 class="cache">{titre} — Philippe Teboul M.D., décembre 2026</h1>
 {feuilles}
 <div class="bas">
@@ -230,6 +231,12 @@ def css():
 html, body {{ margin: 0; background: #fff; color: #000; }}
 body {{ font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }}
 .cadre {{ padding: 16px; }}
+/* Retour au Guide, aligné sur le bord gauche du tableau ; ne s'imprime pas. */
+@media screen {{ .cadre {{ width: fit-content; max-width: 100%; margin: 0 auto; }} }}
+.fil {{ margin: 0 0 8px; color: #595959; font-size: 12px; line-height: 1.5; }}
+@media (min-width: 950px) {{ .fil {{ width: calc(100% * 1566 / 2016); margin: 0 auto 8px; }} }}   /* le tableau de la crise, plus étroit et centré */
+.fil a {{ display: inline-block; padding: 4px 0; color: inherit; text-decoration: none; }}
+.fil a:hover {{ color: #000; text-decoration: underline; }}
 .defile {{ overflow-x: auto; }}
 .defile:focus-visible {{ outline: 2px solid currentColor; outline-offset: 4px; }}
 .defile + .defile {{ margin-top: 22px; }}
@@ -344,6 +351,7 @@ body {{ font: 13px/1.25 Arial, "Liberation Sans", Helvetica, sans-serif; }}
 /* ---------------------------------------------------------------- impression : lettre paysage, un tableau par page */
 @page {{ size: letter landscape; margin: 7mm; }}
 @media print {{
+  .fil {{ display: none; }}
   .legende .l-plus > summary {{ display: none; }}
   * {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
   .cadre {{ padding: 0; overflow: visible; }}
