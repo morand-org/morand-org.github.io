@@ -1,0 +1,705 @@
+{
+ "sujet": {
+  "rang": 91,
+  "titre": "Somatisation"
+ },
+ "note": "Lot 17. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-091-01",
+   "milieu": "bureau",
+   "vignette": "Une femme de 38 ans consulte pour la quatrième fois en trois mois pour des douleurs abdominales et une fatigue. Elle cherche des renseignements sur le cancer deux heures par jour et a cessé de travailler. Elle a déjà vu deux autres médecins et dit qu'« on ne la croit pas ». Son poids est stable. Son examen physique est normal.",
+   "questions": [
+    {
+     "id": "Q-091-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-091-01a",
+      "KE-091-02"
+     ],
+     "enonce": "Que devez-vous rechercher avant de conclure à une somatisation ? Choisissez-en TROIS.",
+     "choix": [
+      "Des symptômes dépressifs",
+      "Du sang dans les selles",
+      "Un stress ou un trauma récent",
+      "Une allergie saisonnière",
+      "Un antécédent d'otites",
+      "Une chirurgie du genou",
+      "Un vaccin en retard",
+      "Un eczéma à l'enfance",
+      "Une entorse ancienne"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On cherche d'abord les signes d'alarme d'une maladie physique, les troubles anxieux ou dépressifs et les facteurs psychosociaux. Les deux volets avancent en parallèle.",
+     "pourquoi_pas": {
+      "3": "Cet antécédent n'aide pas à écarter une maladie abdominale ni un trouble psychiatrique.",
+      "4": "Cet antécédent n'aide pas à écarter une maladie abdominale ni un trouble psychiatrique.",
+      "5": "Cet antécédent n'aide pas à écarter une maladie abdominale ni un trouble psychiatrique.",
+      "6": "Cet antécédent n'aide pas à écarter une maladie abdominale ni un trouble psychiatrique.",
+      "7": "Cet antécédent n'aide pas à écarter une maladie abdominale ni un trouble psychiatrique.",
+      "8": "Cet antécédent n'aide pas à écarter une maladie abdominale ni un trouble psychiatrique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSR-parallele",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APC-sources",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-SSR-alarme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-091-02"
+     ],
+     "enonce": "Le bilan de base est normal et elle n'est pas déprimée. Quel élément appuie le plus un trouble à symptomatologie somatique ? Choisissez-en UNE.",
+     "choix": [
+      "Le temps et l'inquiétude excessifs consacrés aux symptômes",
+      "L'absence de toute cause médicale trouvée à son bilan de base",
+      "Le nombre de médecins qu'elle a vus en trois mois",
+      "La présence de plus d'un symptôme physique à la fois",
+      "Son sexe féminin et son âge de moins de quarante ans"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le diagnostic repose sur des pensées, des émotions ou des comportements excessifs liés aux symptômes, et non sur l'absence d'explication médicale.",
+     "pourquoi_pas": {
+      "1": "Un bilan normal ne suffit pas ; le diagnostic exige des critères positifs.",
+      "2": "Consulter plusieurs médecins peut traduire un sentiment de ne pas être cru.",
+      "3": "Plusieurs symptômes peuvent venir d'une même maladie physique.",
+      "4": "L'âge et le sexe ne sont pas des critères."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSR-temps",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SSR-criteres",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-091-04",
+      "KE-091-05b"
+     ],
+     "enonce": "Quelle phrase aide le mieux à établir un terrain d'entente ? Choisissez-en UNE.",
+     "choix": [
+      "« Votre douleur est réelle ; le stress peut l'amplifier. »",
+      "« Vos tests sont normaux, vous n'avez donc rien. »",
+      "« C'est dans votre tête, mais un psychologue peut vous aider. »",
+      "« Je vais refaire le bilan pour vous rassurer. »",
+      "« Il faut arrêter de consulter autant de médecins. »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On reconnaît que les symptômes sont réels et on explique que les émotions peuvent y contribuer. Cette validation prépare l'explication du lien entre le corps et l'esprit.",
+     "pourquoi_pas": {
+      "1": "Dire qu'elle n'a rien nie son vécu et l'incite à consulter ailleurs.",
+      "2": "Cette phrase est blessante et rompt l'alliance.",
+      "3": "Des tests répétés sans motif entretiennent l'inquiétude.",
+      "4": "Le reproche renforce le sentiment d'être rejetée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAI-reel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APC-somatisation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-091-02",
+   "milieu": "bureau",
+   "vignette": "Vous suivez depuis cinq ans un homme de 52 ans atteint d'un trouble à symptomatologie somatique, avec des céphalées et des douleurs diffuses. Il vous téléphone souvent. À sa visite mensuelle, il se plaint cette fois d'un essoufflement à l'effort apparu il y a trois semaines. En voyant son nom à l'horaire, vous avez soupiré.",
+   "questions": [
+    {
+     "id": "Q-091-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-091-03"
+     ],
+     "enonce": "Comment interprétez-vous l'essoufflement ? Choisissez-en UNE.",
+     "choix": [
+      "Un nouveau symptôme à évaluer comme chez tout patient",
+      "Une autre manifestation de son trouble somatique",
+      "Un signe que ses visites mensuelles ne lui servent à rien",
+      "Une demande d'attention à ne pas encourager",
+      "Un effet attendu de ses douleurs chroniques"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un trouble somatique ne protège pas des autres maladies. Un symptôme nouveau ou différent mérite une histoire, un examen et des tests ciblés.",
+     "pourquoi_pas": {
+      "1": "Attribuer d'emblée un nouveau symptôme au trouble connu expose à manquer une maladie.",
+      "2": "Les visites régulières sont justement ce qui permet de repérer ce changement.",
+      "3": "Ce jugement reflète la réaction du médecin, pas l'état du patient.",
+      "4": "Des douleurs diffuses n'expliquent pas une dyspnée d'effort récente."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSR-evolution",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APC-suivi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-091-07"
+     ],
+     "enonce": "Que faites-vous de votre réaction à la vue de son nom ? Choisissez-en UNE.",
+     "choix": [
+      "La reconnaître pour éviter qu'elle fausse votre jugement",
+      "L'ignorer, car un médecin doit rester neutre",
+      "La lui dire pour qu'il téléphone moins",
+      "Écourter la visite pour préserver votre énergie",
+      "Transférer son dossier à un nouveau collègue"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les émotions du médecin créent des biais affectifs qui nuisent au raisonnement. Les reconnaître permet de les gérer et de rester juste.",
+     "pourquoi_pas": {
+      "1": "Nier sa réaction ne la fait pas disparaître et laisse le biais agir.",
+      "2": "Le patient n'a pas à porter la frustration du médecin.",
+      "3": "Écourter la visite aujourd'hui ferait manquer un symptôme nouveau.",
+      "4": "Le transfert rompt la continuité, qui est un élément du traitement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APC-biais",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APC-colere",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-006",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-091-05a",
+      "KE-091-03"
+     ],
+     "enonce": "Son examen montre un souffle normal et une pâleur des conjonctives. Quels tests ciblés demandez-vous aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "Une formule sanguine",
+      "Un électrocardiogramme",
+      "Une tomographie du corps entier",
+      "Un bilan de maladies auto-immunes",
+      "Une résonance du cerveau",
+      "Un test de sensibilité alimentaire"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Des tests judicieux répondent à une question clinique : une anémie et une cause cardiaque sont à écarter devant une dyspnée d'effort avec pâleur.",
+     "pourquoi_pas": {
+      "2": "Une imagerie du corps entier ne répond à aucune hypothèse et trouve des anomalies fortuites.",
+      "3": "Rien dans l'histoire n'oriente vers une maladie auto-immune.",
+      "4": "L'examen ne suggère pas d'atteinte neurologique nouvelle.",
+      "5": "Ce test n'a pas de lien avec une dyspnée d'effort."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSR-judicieux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SSR-alarme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-007",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-091-01b",
+      "KE-091-08"
+     ],
+     "enonce": "L'anémie est traitée et l'essoufflement disparaît. Quel suivi proposez-vous pour son trouble somatique ? Choisissez-en UNE.",
+     "choix": [
+      "Des visites régulières fixées d'avance avec vous",
+      "Des visites seulement quand un symptôme apparaît",
+      "Une seule visite par année, avec un bilan complet",
+      "Un suivi partagé entre quatre spécialistes",
+      "Un suivi à l'urgence en cas de nouveaux symptômes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un seul médecin qui coordonne les soins, avec des visites planifiées, rassure le patient et permet de voir les changements cliniquement importants.",
+     "pourquoi_pas": {
+      "1": "Lier les visites aux symptômes renforce la recherche de symptômes.",
+      "2": "Une visite par année est trop peu pour suivre l'évolution.",
+      "3": "Plusieurs intervenants sans meneur donnent des messages contradictoires.",
+      "4": "L'urgence fragmente les soins et multiplie les tests."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APC-suivi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SSR-meneur",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-091-03",
+   "milieu": "urgence",
+   "vignette": "Une femme de 29 ans traitée pour un trouble bipolaire se présente à l'urgence pour des tremblements, des vomissements et une démarche instable depuis deux jours. Elle prend du lithium. Au triage, on a inscrit « anxiété, patiente connue en psychiatrie ». Elle dit se sentir « comme ivre ».",
+   "questions": [
+    {
+     "id": "Q-091-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-091-06"
+     ],
+     "enonce": "Quelle est la première hypothèse à vérifier ? Choisissez-en UNE.",
+     "choix": [
+      "Une intoxication au lithium",
+      "Une crise d'anxiété aiguë",
+      "Un trouble de conversion",
+      "Un épisode maniaque débutant",
+      "Une simulation pour un congé"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Tremblements, vomissements et ataxie sous lithium évoquent une intoxication. Un diagnostic psychiatrique ne doit pas empêcher d'évaluer de nouveaux symptômes physiques.",
+     "pourquoi_pas": {
+      "1": "L'anxiété n'explique pas l'ataxie ; l'étiquette du triage peut induire en erreur.",
+      "2": "Un trouble de conversion exige d'abord d'écarter une cause médicale ou toxique.",
+      "3": "La manie donne une énergie accrue, pas une ataxie avec vomissements.",
+      "4": "Rien n'indique une simulation et cette idée retarderait un test urgent."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-THR-toxicite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APC-biais",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-009",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-091-06",
+      "KE-091-05a"
+     ],
+     "enonce": "Quels examens demandez-vous en priorité ? Choisissez-en DEUX.",
+     "choix": [
+      "Une lithémie",
+      "Une créatinine",
+      "Une prolactine",
+      "Une ferritine",
+      "Un cortisol matinal",
+      "Une vitamine D"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La lithémie confirme l'intoxication et la créatinine en cherche la cause, puisque le lithium est éliminé par le rein.",
+     "pourquoi_pas": {
+      "2": "Ce dosage n'explique pas un tableau aigu de tremblements, de vomissements et d'ataxie.",
+      "3": "Ce dosage n'explique pas un tableau aigu de tremblements, de vomissements et d'ataxie.",
+      "4": "Ce dosage n'explique pas un tableau aigu de tremblements, de vomissements et d'ataxie.",
+      "5": "Ce dosage n'explique pas un tableau aigu de tremblements, de vomissements et d'ataxie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-THR-rein",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SSR-judicieux",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-010",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-091-06"
+     ],
+     "enonce": "L'intoxication est confirmée. Quelle mesure préviendrait une autre erreur de ce type ? Choisissez-en UNE.",
+     "choix": [
+      "Évaluer tout symptôme nouveau avant de l'attribuer à la psychiatrie",
+      "Diriger d'emblée ces patients vers l'équipe de psychiatrie",
+      "Inscrire le diagnostic psychiatrique en tête du triage",
+      "Demander un bilan complet à chaque visite de ces patients",
+      "Éviter le lithium chez les patients qui consultent beaucoup"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'étiquette psychiatrique crée un biais. La prévention repose sur une évaluation clinique complète avant toute attribution.",
+     "pourquoi_pas": {
+      "1": "Ce trajet retarde l'évaluation médicale.",
+      "2": "Mettre l'étiquette en évidence renforce le biais.",
+      "3": "Un bilan systématique n'est pas judicieux ; c'est l'évaluation qui guide les tests.",
+      "4": "Le lithium est un traitement efficace ; on en surveille le taux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APC-biais",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-011",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-091-06"
+     ],
+     "enonce": "Quelle question aide le plus à trouver la cause de cette intoxication ? Choisissez-en UNE.",
+     "choix": [
+      "Avez-vous eu une diarrhée ou une fièvre récemment ?",
+      "Avez-vous déjà eu des attaques de panique semblables ?",
+      "Avez-vous mal dormi durant la semaine ?",
+      "Avez-vous un conflit avec un proche ?",
+      "Avez-vous déjà simulé une maladie ?"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une déshydratation, par exemple lors d'une diarrhée ou d'une fièvre, peut faire monter dangereusement la lithémie. Il faut chercher une cause médicale avant une cause psychologique.",
+     "pourquoi_pas": {
+      "1": "Des attaques de panique n'élèvent pas la lithémie.",
+      "2": "L'insomnie peut annoncer une manie, sans causer d'intoxication.",
+      "3": "Un conflit peut mener à une surdose, mais on commence par les causes courantes.",
+      "4": "La question est accusatrice et n'aide pas à trouver la cause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-THR-deshydratation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APC-biais",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-091-04",
+   "milieu": "hopital",
+   "vignette": "Une adolescente de 14 ans est hospitalisée pour une faiblesse de la jambe droite apparue la veille d'un examen. L'examen montre une force variable d'un moment à l'autre et des réflexes normaux. La résonance magnétique est normale. Ses parents réclament une deuxième résonance et un transfert dans une autre ville.",
+   "questions": [
+    {
+     "id": "Q-091-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-091-02"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un trouble neurologique fonctionnel",
+      "Une anxiété excessive liée à la maladie",
+      "Un syndrome de Guillain-Barré",
+      "Une simulation volontaire",
+      "Une sclérose en plaques"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une fonction motrice altérée, incompatible avec une maladie neurologique et variable à l'examen, oriente vers un trouble neurologique fonctionnel (conversion).",
+     "pourquoi_pas": {
+      "1": "L'anxiété liée à la maladie est une peur d'être malade, sans déficit moteur au premier plan.",
+      "2": "Ce syndrome donne une faiblesse progressive avec des réflexes abolis.",
+      "3": "Rien n'indique une production volontaire ; ce trouble n'est pas simulé.",
+      "4": "La résonance normale et la force variable vont contre cette hypothèse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSR-conversion",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-091-05a"
+     ],
+     "enonce": "Que répondez-vous à la demande d'une deuxième résonance ? Choisissez-en UNE.",
+     "choix": [
+      "Expliquer le motif du refus et les signes qui le feraient revoir",
+      "Accepter, puisque les parents ont besoin d'être rassurés",
+      "Refuser sans détail, car la décision est médicale",
+      "Demander à un autre service de prendre la décision",
+      "Répéter la résonance chaque mois jusqu'à la guérison"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On fixe des limites aux examens en partageant son raisonnement et en précisant les signes qui justifieraient une nouvelle recherche.",
+     "pourquoi_pas": {
+      "1": "Des tests répétés entretiennent l'anxiété et retardent le traitement.",
+      "2": "Un refus sans explication donne aux parents l'impression d'être écartés.",
+      "3": "Se décharger de la décision multiplie les messages contradictoires.",
+      "4": "Un calendrier d'examens entretient l'idée d'une maladie manquée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSR-limites",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SSR-alarme",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-SSR-cycle",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-091-08"
+     ],
+     "enonce": "Que recommandez-vous pour la suite du traitement ? Choisissez-en DEUX.",
+     "choix": [
+      "Une thérapie cognitivo-comportementale",
+      "Une réadaptation en physiothérapie",
+      "Un fauteuil roulant à la maison",
+      "Un arrêt scolaire de trois mois",
+      "Un traitement de cortisone",
+      "Un repos au lit prolongé"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La psychothérapie factuelle et la réadaptation, avec un retour rapide à l'école et aux activités, sont préférables à l'attente d'une disparition complète des symptômes.",
+     "pourquoi_pas": {
+      "2": "Une aide à la marche devient difficile à retirer.",
+      "3": "L'absence scolaire prolongée aggrave l'incapacité.",
+      "4": "La cortisone traite une maladie inflammatoire, absente ici.",
+      "5": "Le repos au lit mène au déconditionnement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSR-tcc",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SSR-readaptation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-091-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-091-05b"
+     ],
+     "enonce": "Quelle explication donnez-vous à la famille ? Choisissez-en UNE.",
+     "choix": [
+      "Un problème de logiciel plutôt que de matériel",
+      "Une maladie rare que nos tests ne savent pas détecter",
+      "Une façon d'éviter ses examens scolaires",
+      "Une lésion trop petite pour être visible",
+      "Un caprice passager lié à l'adolescence"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La SCP propose l'image du logiciel et du matériel : le système nerveux est intact, mais son fonctionnement est perturbé. L'image normalise le trouble sans blâmer.",
+     "pourquoi_pas": {
+      "1": "Parler d'une maladie rare relance la recherche d'examens.",
+      "2": "Cette interprétation accuse l'adolescente de le faire exprès.",
+      "3": "Annoncer une lésion invisible est faux et inquiétant.",
+      "4": "Le mot caprice nie la souffrance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SSR-corps-esprit",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SSR-nommer",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

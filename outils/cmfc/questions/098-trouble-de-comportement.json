@@ -1,0 +1,711 @@
+{
+ "sujet": {
+  "rang": 98,
+  "titre": "Trouble de comportement"
+ },
+ "note": "Lot 17. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-098-01",
+   "milieu": "bureau",
+   "vignette": "Les parents d'un garçon de 8 ans consultent parce que l'école le juge « opposant ». Depuis l'automne, il refuse d'entrer en classe, frappe des élèves et se plaint de maux de ventre le matin. Sa grand-mère, qui vivait avec eux, est morte en septembre. L'enseignante a suggéré un médicament. L'enfant joue calmement dans votre bureau.",
+   "questions": [
+    {
+     "id": "Q-098-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-098-01a",
+      "KE-098-01d"
+     ],
+     "enonce": "Par quoi commencez-vous l'évaluation ? Choisissez-en UNE.",
+     "choix": [
+      "Le point de vue de l'enfant sur ce qui se passe",
+      "Un essai de deux semaines d'un psychostimulant à faible dose",
+      "Un certificat pour le retirer de l'école",
+      "Une référence immédiate en pédopsychiatrie",
+      "Une consigne aux parents d'être plus fermes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On évalue d'abord les causes médicales, mentales et psychosociales, en écoutant l'enfant lui-même. L'anxiété et le deuil se présentent parfois comme de l'opposition.",
+     "pourquoi_pas": {
+      "1": "Un essai de médicament sans diagnostic expose à des effets indésirables et masque la cause.",
+      "2": "Retirer l'enfant de l'école renforce l'évitement.",
+      "3": "La référence peut venir plus tard ; l'évaluation initiale vous revient.",
+      "4": "Cette consigne présume un manque de discipline."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-insuffisant",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SMJ-opposition",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-098-01c",
+      "KE-098-01b"
+     ],
+     "enonce": "Que demandez-vous pour compléter votre évaluation ? Choisissez-en DEUX.",
+     "choix": [
+      "L'avis de l'école, avec consentement",
+      "Un questionnaire validé pour son âge",
+      "Un électroencéphalogramme de routine",
+      "Un test génétique du comportement",
+      "Un dosage des vitamines du groupe B",
+      "Une imagerie du cerveau"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Plusieurs sources d'information, avec consentement, et un outil validé adapté à l'âge améliorent l'évaluation. Aucune ne remplace la rencontre avec l'enfant.",
+     "pourquoi_pas": {
+      "2": "Sans signe à l'histoire ou à l'examen, ce test n'aide pas à évaluer un problème de comportement.",
+      "3": "Sans signe à l'histoire ou à l'examen, ce test n'aide pas à évaluer un problème de comportement.",
+      "4": "Sans signe à l'histoire ou à l'examen, ce test n'aide pas à évaluer un problème de comportement.",
+      "5": "Sans signe à l'histoire ou à l'examen, ce test n'aide pas à évaluer un problème de comportement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-collateral",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SMJ-choix-outil",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-098-04a"
+     ],
+     "enonce": "Les parents demandent s'il a un « trouble oppositionnel ». Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Il est trop tôt pour nommer un trouble",
+      "Le diagnostic est évident selon l'école",
+      "Le trouble disparaîtra avec la maturité",
+      "Le trouble est causé par leur éducation",
+      "Le diagnostic exige un test sanguin"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le changement est récent et suit un deuil. Une étiquette prématurée nuit à l'enfant et arrête la recherche de la cause.",
+     "pourquoi_pas": {
+      "1": "Le rapport d'un seul informateur ne suffit pas à établir un diagnostic.",
+      "2": "Prédire une disparition revient à dire que c'est « une phase » sans l'avoir évalué.",
+      "3": "Cette réponse blâme les parents sans preuve.",
+      "4": "Aucun test sanguin ne confirme ce trouble."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-opposition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HCD-criteres",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-098-04b"
+     ],
+     "enonce": "Quelle suite proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Des visites rapprochées tant que la cause est incertaine",
+      "Un rendez-vous dans un an, au prochain examen de routine prévu",
+      "Un congé du suivi si les notes restent bonnes",
+      "Une visite seulement si l'école téléphone",
+      "Un suivi par la famille, sans retour au bureau"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On soutient l'enfant et sa famille par un suivi régulier tant que le diagnostic et les besoins ne sont pas clairs.",
+     "pourquoi_pas": {
+      "1": "Un an est trop long pour un problème qui perturbe l'école.",
+      "2": "De bonnes notes n'excluent pas une détresse.",
+      "3": "Attendre un appel de l'école laisse la famille seule.",
+      "4": "La famille a besoin d'un soutien professionnel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-forces",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-POP-question",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-098-02",
+   "milieu": "bureau",
+   "vignette": "Une adolescente de 15 ans est amenée par sa mère, qui la trouve « insupportable » depuis quatre mois. Elle s'enferme dans sa chambre, sèche des cours et a crié contre un enseignant. Ses anciennes amies ne viennent plus à la maison. Elle garde les yeux au sol. Sa mère demande si « c'est juste l'adolescence ».",
+   "questions": [
+    {
+     "id": "Q-098-005",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-098-02",
+      "KE-098-01d"
+     ],
+     "enonce": "Quelle est votre première action ? Choisissez-en UNE.",
+     "choix": [
+      "La voir seule, après avoir expliqué la confidentialité",
+      "Poser vos questions à la mère devant elle",
+      "Demander à la mère de fouiller sa chambre",
+      "Exiger qu'elle s'excuse auprès de l'enseignant",
+      "Rassurer la mère et fixer une visite de contrôle dans six mois"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un moment seul, avec les limites de la confidentialité expliquées, permet de parler de substances, d'intimidation, d'humeur et de sécurité.",
+     "pourquoi_pas": {
+      "1": "Elle risque de taire l'essentiel devant sa mère.",
+      "2": "La fouille brise la confiance.",
+      "3": "Les excuses ne sont pas l'objet de la visite et la placent en faute.",
+      "4": "Conclure à une phase sans évaluation fait manquer un problème."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-confidentialite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SMJ-insuffisant",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-098-02"
+     ],
+     "enonce": "Seule avec vous, elle accepte de parler. Que cherchez-vous spécialement ? Choisissez-en TROIS.",
+     "choix": [
+      "La consommation de drogues",
+      "L'intimidation par ses pairs",
+      "Des idées suicidaires",
+      "Une fracture ancienne",
+      "Ses allergies connues",
+      "Ses vaccins du secondaire",
+      "Une otite récente",
+      "Son port de verres",
+      "Un asthme d'enfance"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Chez l'adolescent, on cherche spécifiquement les substances, les problèmes avec les pairs et les autres sources de stress, ainsi que le risque suicidaire.",
+     "pourquoi_pas": {
+      "3": "Cette information ne vise pas une cause fréquente d'un changement de comportement à l'adolescence.",
+      "4": "Cette information ne vise pas une cause fréquente d'un changement de comportement à l'adolescence.",
+      "5": "Cette information ne vise pas une cause fréquente d'un changement de comportement à l'adolescence.",
+      "6": "Cette information ne vise pas une cause fréquente d'un changement de comportement à l'adolescence.",
+      "7": "Cette information ne vise pas une cause fréquente d'un changement de comportement à l'adolescence.",
+      "8": "Cette information ne vise pas une cause fréquente d'un changement de comportement à l'adolescence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-visite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SMJ-pairs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-098-03b"
+     ],
+     "enonce": "Elle raconte que des photos intimes d'elle circulent à l'école. Comment comprenez-vous sa colère ? Choisissez-en UNE.",
+     "choix": [
+      "Une réaction à une détresse qu'elle n'osait pas dire",
+      "Un trouble des conduites déjà établi depuis plusieurs mois",
+      "Un trait de caractère hérité de sa mère",
+      "Un effet normal des hormones à cet âge",
+      "Une stratégie pour éviter ses examens"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La colère, le retrait et le silence peuvent être des réponses à un trauma. Explorer la détresse derrière le comportement oriente vers la vraie cause.",
+     "pourquoi_pas": {
+      "1": "Le comportement est récent et lié à un événement.",
+      "2": "Rien n'appuie cette idée, qui blâme la mère.",
+      "3": "Attribuer sa détresse aux hormones la banalise.",
+      "4": "L'absentéisme s'explique par la honte et la peur, pas par un calcul."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TIP-reconnaitre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SMJ-autorapport",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-098-03c"
+     ],
+     "enonce": "Quelle phrase déstigmatise le mieux son comportement ? Choisissez-en UNE.",
+     "choix": [
+      "« Ta réaction se comprend après ce que tu as vécu. »",
+      "« Tu devras apprendre à mieux contrôler ta colère en classe. »",
+      "« Les autres élèves ont vécu pire que toi. »",
+      "« Tu aurais dû en parler à ta mère plus tôt. »",
+      "« Il faut oublier ces photos et avancer. »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une phrase sans jugement, qui relie le comportement à l'événement, réduit la honte et ouvre la suite des soins.",
+     "pourquoi_pas": {
+      "1": "La phrase présente la colère comme un défaut.",
+      "2": "La comparaison minimise ce qu'elle a vécu.",
+      "3": "Le reproche augmente la honte.",
+      "4": "Demander d'oublier nie la gravité de l'événement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-POP-sans-jugement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-POP-raisons",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-098-03",
+   "milieu": "urgence",
+   "vignette": "Un homme de 21 ans est amené à l'urgence par des amis. Il marche de long en large, crie et a renversé une chaise. Ses amis disent qu'il n'est « plus lui-même » depuis six semaines et qu'il croit être filmé. Il n'a pas d'antécédent connu. Il serre les poings en vous voyant approcher.",
+   "questions": [
+    {
+     "id": "Q-098-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-098-05a"
+     ],
+     "enonce": "Que faites-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Garder vos distances et lui parler calmement avec du renfort",
+      "Lui prendre le bras pour le guider vers une salle",
+      "Lui dire d'un ton ferme que sa conduite est ridicule",
+      "Fermer la porte pour rester seul avec lui",
+      "Le laisser partir pour faire baisser la tension"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La sécurité passe d'abord : distance physique, ton calme, sortie accessible et équipe prévenue. On désamorce avant d'examiner.",
+     "pourquoi_pas": {
+      "1": "Un contact physique peut être vécu comme une attaque.",
+      "2": "La critique alimente l'escalade.",
+      "3": "S'enfermer seul avec une personne agitée est dangereux.",
+      "4": "Il est peut-être en danger ; il faut d'abord évaluer le risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AGA-espace",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-danger",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-010",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-098-01a"
+     ],
+     "enonce": "Il se calme et accepte l'évaluation. Quelles causes de ce changement de comportement devez-vous considérer ? Choisissez-en DEUX.",
+     "choix": [
+      "Une schizophrénie débutante",
+      "Une intoxication aux stimulants",
+      "Un trouble du langage",
+      "Un syndrome prémenstruel",
+      "Une phobie des animaux",
+      "Une énurésie secondaire"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un changement récent chez un jeune adulte, avec des idées de surveillance, impose de penser à une psychose débutante et à une cause toxique ou médicale.",
+     "pourquoi_pas": {
+      "2": "Ce trouble n'explique pas des idées de surveillance avec agitation chez ce jeune homme.",
+      "3": "Ce trouble n'explique pas des idées de surveillance avec agitation chez ce jeune homme.",
+      "4": "Ce trouble n'explique pas des idées de surveillance avec agitation chez ce jeune homme.",
+      "5": "Ce trouble n'explique pas des idées de surveillance avec agitation chez ce jeune homme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSZ-debut",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-QPS-induit",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-011",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-098-01c"
+     ],
+     "enonce": "Quelle information demandez-vous à ses amis, avec son accord ? Choisissez-en UNE.",
+     "choix": [
+      "Le début et l'évolution des changements observés",
+      "Le nom de la personne à blâmer pour la chaise",
+      "Les détails de ses relations amoureuses des dernières années",
+      "Leur opinion sur le médicament à prescrire",
+      "Une promesse de le surveiller toute la semaine"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les proches renseignent sur la chronologie, l'usage de substances et le fonctionnement antérieur, ce que le patient ne peut pas toujours faire.",
+     "pourquoi_pas": {
+      "1": "Chercher un coupable n'aide pas au diagnostic.",
+      "2": "Cette question dépasse ce qui est nécessaire aux soins.",
+      "3": "Le choix du traitement ne leur revient pas.",
+      "4": "On ne transfère pas la responsabilité de la sécurité à des amis."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-collateral",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-098-03a",
+      "KE-098-05a"
+     ],
+     "enonce": "Quelle donnée vous renseigne le plus sur la gravité de la situation ? Choisissez-en UNE.",
+     "choix": [
+      "Son danger pour lui ou pour les autres",
+      "Le volume de ses cris à l'arrivée",
+      "L'absence d'antécédents connus",
+      "Son âge au début des symptômes",
+      "Son rendement au secondaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On évalue l'effet du comportement sur sa vie et surtout le danger immédiat pour lui-même et pour autrui.",
+     "pourquoi_pas": {
+      "1": "Les cris reflètent l'agitation du moment ; un patient silencieux peut être plus dangereux.",
+      "2": "Un premier épisode peut être grave malgré l'absence d'antécédents.",
+      "3": "L'âge oriente le diagnostic, sans mesurer le danger immédiat.",
+      "4": "Le rendement passé aide à dater le déclin, sans mesurer le danger."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-visite",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CDA-danger",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-098-04",
+   "milieu": "bureau",
+   "vignette": "Vous suivez depuis trois ans un garçon de 11 ans atteint d'un trouble du déficit de l'attention avec hyperactivité. Sous méthylphénidate, il est moins agité, mais il oublie ses devoirs, se fait peu d'amis et se dispute avec sa mère. À cette visite, la mère vous reproche en haussant le ton de « ne rien régler ». Le garçon baisse la tête.",
+   "questions": [
+    {
+     "id": "Q-098-013",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-098-05b"
+     ],
+     "enonce": "Qu'ajoutez-vous au médicament ? Choisissez-en TROIS.",
+     "choix": [
+      "Un entraînement à l'organisation",
+      "Un carnet de suivi avec l'école",
+      "Un soutien parental",
+      "Un second stimulant le soir",
+      "Un régime sans sucre",
+      "Un antipsychotique le matin",
+      "Un retrait de l'école",
+      "Une punition pour chaque oubli",
+      "Une cure de magnésium"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Le médicament agit surtout sur l'attention et l'impulsivité. L'organisation, le travail avec l'école et le soutien aux parents répondent aux autres besoins.",
+     "pourquoi_pas": {
+      "3": "Ajouter un stimulant le soir nuit au sommeil sans enseigner l'organisation.",
+      "4": "Un régime sans sucre n'a pas d'effet démontré sur ces difficultés.",
+      "5": "Un antipsychotique n'est pas indiqué ici.",
+      "6": "Le retrait de l'école aggrave l'isolement.",
+      "7": "Les punitions répétées minent l'estime de soi.",
+      "8": "Le magnésium n'est pas un traitement reconnu de ce trouble."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ADG-organisation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ADG-carnet",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-ADG-nonpharmaco",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-098-06"
+     ],
+     "enonce": "Que répondez-vous à la mère ? Choisissez-en UNE.",
+     "choix": [
+      "Que vous l'entendez et que vous continuerez avec eux",
+      "Que son ton vous oblige à mettre fin à la visite d'aujourd'hui",
+      "Que le problème vient de son manque de constance",
+      "Que vous avez déjà tout essayé pour son fils",
+      "Qu'un autre médecin saurait mieux la satisfaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La frustration d'un parent est compréhensible. On évite la joute, on reconnaît l'émotion et on maintient une relation continue et sans jugement.",
+     "pourquoi_pas": {
+      "1": "Elle exprime sa détresse, sans menace ; mettre fin à la visite romprait le lien.",
+      "2": "Le blâme accroît le conflit et la honte.",
+      "3": "Cette phrase est inexacte et ferme la porte aux solutions.",
+      "4": "Transférer la famille rompt la continuité dont l'enfant a besoin."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-jugement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MTD-chronique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-098-015",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-098-03a",
+      "KE-098-03b"
+     ],
+     "enonce": "Vous voulez mesurer l'effet du trouble sur le garçon. Que lui demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Comment ça va avec tes amis et avec toi-même ?",
+      "Pourquoi oublies-tu encore tes devoirs ?",
+      "Veux-tu une dose plus forte de ton médicament ?",
+      "Aimes-tu mieux ton père ou ta mère ?",
+      "Sais-tu que ta mère est épuisée ?"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On s'intéresse aux relations, à l'estime de soi et aux émotions, pas seulement aux symptômes rapportés par les adultes.",
+     "pourquoi_pas": {
+      "1": "La question « pourquoi » sonne comme un reproche.",
+      "2": "La dose se décide selon l'évaluation, pas à la demande de l'enfant.",
+      "3": "La question met l'enfant dans un conflit de loyauté.",
+      "4": "La question le rend responsable de l'état de sa mère."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMJ-pairs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ADG-comorbidite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

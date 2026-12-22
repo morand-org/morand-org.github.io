@@ -1,0 +1,816 @@
+{
+  "sujet": {
+    "rang": 100,
+    "titre": "Troubles alimentaires"
+  },
+  "note": "Lot 17, questions éclair.",
+  "questions": [
+    {
+      "id": "E-100-001",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-100-01"
+      ],
+      "enonce": "À quelle fréquence dépister les troubles alimentaires chez les adolescents ?",
+      "choix": [
+        "À chaque visite annuelle",
+        "Une fois à 18 ans",
+        "Seulement si maigreur",
+        "Aux cinq ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La Société canadienne de pédiatrie recommande un dépistage de tous les adolescents à la visite annuelle.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-annuel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-002",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-100-01"
+      ],
+      "enonce": "Quel score au questionnaire SCOFF indique un risque accru de trouble alimentaire ?",
+      "choix": [
+        "Deux ou plus",
+        "Un ou plus",
+        "Quatre ou plus",
+        "Cinq seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Deux réponses positives ou plus indiquent un risque accru d'anorexie ou de boulimie.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-scoff",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-01"
+      ],
+      "enonce": "Chez quel groupe le trouble alimentaire est-il souvent diagnostiqué en retard ?",
+      "choix": [
+        "Les garçons",
+        "Les adolescentes minces",
+        "Les danseuses",
+        "Les mannequins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les garçons, les minorités et les jeunes de poids moyen ou élevé sont souvent manqués.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-manques",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-01"
+      ],
+      "enonce": "Quel objectif corporel masque souvent un trouble alimentaire chez l'adolescent ?",
+      "choix": [
+        "Gagner du muscle",
+        "Prendre du poids",
+        "Grandir plus vite",
+        "Bronzer davantage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La quête de masse musculaire, sans perte de poids, rend le problème moins visible.",
+      "sources": [
+        {
+          "extrait": "SRC-DIE-garcons",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-01",
+        "KE-100-04a"
+      ],
+      "enonce": "Que risque un jeune atteint d'anorexie atypique, dont le poids est normal ?",
+      "choix": [
+        "Les mêmes complications médicales",
+        "Des complications plus légères",
+        "Un simple retard scolaire",
+        "Une stabilité assurée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le taux d'instabilité médicale est semblable à celui de l'anorexie classique.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-atypique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-02"
+      ],
+      "enonce": "Quel motif de consultation vague peut révéler un trouble alimentaire ?",
+      "choix": [
+        "Des douleurs abdominales",
+        "Une otite récidivante",
+        "Une douleur au talon",
+        "Une épistaxis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Douleur abdominale, fatigue et troubles menstruels sont des présentations fréquentes.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-vagues",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-100-02",
+        "KE-100-03"
+      ],
+      "enonce": "Que demander aussi à un jeune qui a un trouble alimentaire probable ?",
+      "choix": [
+        "S'il se blesse volontairement",
+        "S'il cuisine à la maison",
+        "S'il a voyagé récemment",
+        "S'il mange au restaurant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'automutilation, l'humeur, l'anxiété et les substances se cherchent systématiquement.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-comorbides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-100-03"
+      ],
+      "enonce": "Quel produit utilisé pour maigrir faut-il chercher à l'histoire ?",
+      "choix": [
+        "Les laxatifs",
+        "L'acétaminophène",
+        "Les antihistaminiques",
+        "Les probiotiques"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On demande aussi la caféine, les stimulants, les pilules amaigrissantes et les suppléments.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-produits",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-100-03"
+      ],
+      "enonce": "Que faire quand un adolescent annonce fièrement avoir perdu 10 kg ?",
+      "choix": [
+        "Demander par quel moyen",
+        "Le féliciter",
+        "Lui fixer un nouvel objectif",
+        "Le peser devant ses parents"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On explore la méthode et on évite de renforcer une conduite nuisible.",
+      "sources": [
+        {
+          "extrait": "SRC-DIE-feliciter",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-04a"
+      ],
+      "enonce": "Que signifient des analyses normales dans l'anorexie restrictive ?",
+      "choix": [
+        "Elles n'excluent rien",
+        "Elles écartent l'anorexie",
+        "Elles permettent le congé",
+        "Elles prouvent la guérison"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les examens sont souvent normaux, même quand l'atteinte médicale et psychologique est sévère.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-normaux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-04a"
+      ],
+      "enonce": "Quelle maladie peut imiter une anorexie chez une adolescente amaigrie ?",
+      "choix": [
+        "La maladie cœliaque",
+        "L'hypothyroïdie",
+        "Le syndrome néphrotique",
+        "La mononucléose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La maladie cœliaque, la maladie inflammatoire de l'intestin, l'hyperthyroïdie et le diabète de type 1 sont à considérer.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-mimes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-04a"
+      ],
+      "enonce": "Quelle complication osseuse guette une personne atteinte d'anorexie ?",
+      "choix": [
+        "L'ostéoporose",
+        "L'ostéomyélite",
+        "La goutte",
+        "La scoliose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dénutrition peut causer une ostéoporose et un rythme cardiaque irrégulier.",
+      "sources": [
+        {
+          "extrait": "SRC-HAN-complications",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-04b"
+      ],
+      "enonce": "Quel pouls de jour justifie une hospitalisation dans l'anorexie d'un adolescent ?",
+      "choix": [
+        "Moins de 50/min",
+        "Moins de 60/min",
+        "Moins de 70/min",
+        "Plus de 90/min"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le seuil est de moins de 50/min le jour et de moins de 45/min la nuit.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-hospit",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-04b",
+        "KE-100-06"
+      ],
+      "enonce": "Quelle anomalie de l'électrocardiogramme appuie une hospitalisation dans un trouble alimentaire ?",
+      "choix": [
+        "Un QTc de 480 ms",
+        "Une arythmie sinusale",
+        "Un bloc droit incomplet",
+        "Un PR de 160 ms"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un QTc de plus de 450 ms fait partie des critères d'hospitalisation.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-hospit-ecg",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-100-04b"
+      ],
+      "enonce": "Que faire d'une adolescente anorexique qui refuse de manger et veut mourir ?",
+      "choix": [
+        "L'hospitaliser aujourd'hui",
+        "La revoir dans un mois",
+        "Lui prescrire des suppléments",
+        "La référer en diététique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les idées suicidaires et le refus aigu de s'alimenter sont des critères d'hospitalisation.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-hospit-psy",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-100-05a"
+      ],
+      "enonce": "Que faire si une patiente nie son trouble alimentaire ?",
+      "choix": [
+        "Discuter des conséquences",
+        "Attendre son aveu",
+        "Cesser le suivi",
+        "Exiger une pesée publique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le déni est courant. L'information et le soutien précoces ralentissent la maladie.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-deni",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TCA-precoce",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-100-05b"
+      ],
+      "enonce": "Qui décide des repas au début du traitement d'un enfant anorexique ?",
+      "choix": [
+        "Les parents",
+        "L'enfant",
+        "L'enseignant",
+        "L'entraîneur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les parents assument le choix des repas jusqu'à ce qu'un poids santé soit atteint.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-parents",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-100-05b"
+      ],
+      "enonce": "Que conseiller aux parents d'une adolescente qui vomit après les repas ?",
+      "choix": [
+        "La surveiller après le repas",
+        "Verrouiller le réfrigérateur",
+        "Réduire les portions",
+        "Ignorer le problème"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une présence de 30 à 60 minutes après le repas aide à prévenir les vomissements.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-post-repas",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-100-05c"
+      ],
+      "enonce": "Quel est le traitement psychologique initial de l'anorexie de l'adolescent ?",
+      "choix": [
+        "La thérapie familiale",
+        "L'hypnose",
+        "La psychanalyse",
+        "La thérapie de couple"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La thérapie basée sur la famille est l'approche de première intention des troubles restrictifs.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-tbf",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-100-05c"
+      ],
+      "enonce": "Quelle place ont les médicaments dans l'anorexie de l'adolescent ?",
+      "choix": [
+        "Un rôle secondaire",
+        "Un traitement principal",
+        "Une cure définitive",
+        "Un substitut aux repas"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La renutrition et la psychothérapie sont au centre du traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-MAN-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-100-05d"
+      ],
+      "enonce": "Que commencer contre la boulimie en attendant les soins spécialisés ?",
+      "choix": [
+        "Des techniques cognitivo-comportementales",
+        "Un jeûne intermittent supervisé",
+        "Un médicament coupe-faim quotidien",
+        "Un régime strict sans glucides"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On vise trois repas et deux collations par jour et des stratégies pour prévenir les rechutes.",
+      "sources": [
+        {
+          "extrait": "SRC-HBN-tcc",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-100-05e"
+      ],
+      "enonce": "Que mesurer à chaque suivi d'un trouble alimentaire ?",
+      "choix": [
+        "Les signes vitaux",
+        "La densité osseuse",
+        "L'échographie cardiaque",
+        "L'âge osseux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le suivi comprend les signes vitaux, le poids et la recherche de complications.",
+      "sources": [
+        {
+          "extrait": "SRC-TCA-complications",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-06"
+      ],
+      "enonce": "Quel trouble évoquer devant une hypokaliémie inexpliquée chez une femme de 22 ans ?",
+      "choix": [
+        "Une boulimie",
+        "Une dépression",
+        "Un trouble panique",
+        "Une anémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les vomissements provoqués font perdre du potassium.",
+      "sources": [
+        {
+          "extrait": "SRC-HBN-potassium",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-024",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-06"
+      ],
+      "enonce": "Que suggèrent des callosités sur les jointures d'une adolescente ?",
+      "choix": [
+        "Des vomissements provoqués",
+        "Une dermatite de contact",
+        "Un psoriasis débutant",
+        "Une arthrite juvénile"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les dents laissent des marques sur la main lors des vomissements provoqués.",
+      "sources": [
+        {
+          "extrait": "SRC-HBN-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-100-025",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-100-06"
+      ],
+      "enonce": "Quelle cause chercher devant une aménorrhée secondaire sans perte de poids importante ?",
+      "choix": [
+        "Un trouble alimentaire",
+        "Un reflux silencieux",
+        "Une carence en fluor",
+        "Une anémie légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une alimentation perturbée peut causer une aménorrhée même sans grande perte de poids.",
+      "sources": [
+        {
+          "extrait": "SRC-DIE-amenorrhee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,740 @@
+{
+ "sujet": {
+  "rang": 99,
+  "titre": "Trouble de la personnalité"
+ },
+ "note": "Lot 17. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-099-01",
+   "milieu": "bureau",
+   "vignette": "Une femme de 24 ans vous a choisi comme médecin il y a deux mois. Elle vous a d'abord qualifié de « meilleur médecin de sa vie ». Aujourd'hui, elle pleure et crie parce que vous avez 20 minutes de retard. Elle s'est fait des coupures superficielles hier, après une rupture. Depuis l'adolescence, ses relations sont intenses et brèves, et elle décrit un sentiment de vide.",
+   "questions": [
+    {
+     "id": "Q-099-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-099-01a"
+     ],
+     "enonce": "Quel élément appuie le plus un trouble de la personnalité limite ? Choisissez-en UNE.",
+     "choix": [
+      "La persistance de ces difficultés depuis l'adolescence",
+      "Sa colère d'aujourd'hui, causée par votre retard de 20 minutes",
+      "Ses pleurs au lendemain d'une rupture amoureuse",
+      "Son choix d'un nouveau médecin de famille",
+      "Son âge et le fait qu'elle soit une femme"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un trouble de la personnalité est un mode de fonctionnement établi, présent dans plusieurs contextes, et non une réaction isolée à un stress.",
+     "pourquoi_pas": {
+      "1": "Une colère isolée n'indique pas un mode de fonctionnement durable.",
+      "2": "Pleurer après une rupture est une réaction attendue.",
+      "3": "Changer de médecin est courant et sans valeur diagnostique.",
+      "4": "L'âge et le sexe ne posent pas de diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPL-relations",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPX-saine",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-099-01b",
+      "KE-099-05"
+     ],
+     "enonce": "Que devez-vous vérifier avant de retenir ce diagnostic ? Choisissez-en TROIS.",
+     "choix": [
+      "L'usage de drogues ou d'alcool",
+      "Des épisodes d'exaltation",
+      "Un trouble de stress post-traumatique",
+      "Une carence en fer",
+      "Une hernie discale",
+      "Une allergie alimentaire",
+      "Une rhinite chronique",
+      "Une dermatite de contact",
+      "Une cystite récidivante"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Les substances, le trouble bipolaire, le trauma, la dépression et certaines maladies médicales peuvent imiter ou cacher ce trouble.",
+     "pourquoi_pas": {
+      "3": "Cette affection n'imite pas une instabilité des émotions et des relations.",
+      "4": "Cette affection n'imite pas une instabilité des émotions et des relations.",
+      "5": "Cette affection n'imite pas une instabilité des émotions et des relations.",
+      "6": "Cette affection n'imite pas une instabilité des émotions et des relations.",
+      "7": "Cette affection n'imite pas une instabilité des émotions et des relations.",
+      "8": "Cette affection n'imite pas une instabilité des émotions et des relations."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPL-concomitants",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPG-autres",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-099-04a",
+      "KE-099-02a"
+     ],
+     "enonce": "Comment abordez-vous son attitude ? Choisissez-en UNE.",
+     "choix": [
+      "Reconnaître sa détresse, puis nommer les cris calmement",
+      "Ignorer les cris et passer à la mesure de la pression",
+      "Lui demander de revenir quand elle sera raisonnable",
+      "Répondre sur le même ton pour établir votre autorité",
+      "S'excuser longuement et prolonger la visite d'une heure"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On valide l'émotion et on parle du comportement directement, sans menace. Ces patients réagissent fortement aux petits changements.",
+     "pourquoi_pas": {
+      "1": "Ignorer le comportement laisse la tension en place.",
+      "2": "Le renvoi confirme sa crainte d'être rejetée, au lendemain d'une automutilation.",
+      "3": "La confrontation alimente l'escalade.",
+      "4": "Une réaction excessive rend les limites floues."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AGA-calme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPL-sensible",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-099-04a",
+      "KE-099-04d"
+     ],
+     "enonce": "Que devez-vous évaluer avant la fin de la visite ? Choisissez-en UNE.",
+     "choix": [
+      "Son risque suicidaire",
+      "Son profil lipidique",
+      "Son projet d'études",
+      "Son besoin d'un congé",
+      "Son statut vaccinal"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'automutilation peut être sans intention de mourir, mais environ 10 % des personnes atteintes se suicident. Le risque s'évalue à chaque crise.",
+     "pourquoi_pas": {
+      "1": "Ce dépistage n'est pas prioritaire en situation de crise.",
+      "2": "Ses projets sont un appui utile, mais la sécurité passe d'abord.",
+      "3": "Un arrêt de travail se discute après l'évaluation du danger.",
+      "4": "La vaccination se révise à une visite sans crise."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPL-suicide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPL-automutilation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-099-02",
+   "milieu": "bureau",
+   "vignette": "Vous suivez depuis six ans un homme de 48 ans atteint d'un trouble de la personnalité. Il téléphone chaque jour, arrive sans rendez-vous et demande à la secrétaire un renouvellement anticipé de lorazépam. La semaine dernière, un collègue remplaçant l'a renouvelé d'avance. La secrétaire dit qu'elle « ne sait plus quoi répondre ».",
+   "questions": [
+    {
+     "id": "Q-099-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-099-04c"
+     ],
+     "enonce": "Quelle est la meilleure façon de fixer des limites ? Choisissez-en UNE.",
+     "choix": [
+      "Les convenir avec lui et les transmettre à toute l'équipe",
+      "Les appliquer seulement les jours où vous êtes présent au bureau",
+      "Demander à la secrétaire de les choisir elle-même",
+      "Les annoncer après une mise en garde par huissier",
+      "Les ajuster selon l'humeur du patient ce jour-là"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des limites claires (durée, fréquence, prescriptions) sont utiles si le patient les connaît et si toute l'équipe les applique de la même façon.",
+     "pourquoi_pas": {
+      "1": "Des règles variables selon le médecin mènent au renouvellement anticipé survenu la semaine dernière.",
+      "2": "Cette responsabilité revient au médecin.",
+      "3": "Cette démarche est disproportionnée et rompt le lien.",
+      "4": "Des limites changeantes augmentent l'instabilité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-equipe",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPL-sensible",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-006",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-099-04b"
+     ],
+     "enonce": "Quels objectifs sont réalistes pour les trois prochains mois ? Choisissez-en DEUX.",
+     "choix": [
+      "Une visite fixe aux deux semaines",
+      "Une baisse graduelle du lorazépam",
+      "La disparition de son trouble",
+      "L'arrêt de ses émotions fortes",
+      "Un arrêt immédiat des appels",
+      "Un retour à temps plein au travail"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "On choisit avec le patient des objectifs petits, mesurables et atteignables. Le traitement de ce trouble dure souvent des années.",
+     "pourquoi_pas": {
+      "2": "Le trouble ne disparaît pas en trois mois.",
+      "3": "On vise à mieux gérer les émotions, pas à les supprimer.",
+      "4": "Un arrêt brusque sans solution de rechange mène à l'échec.",
+      "5": "Rien n'indique qu'il soit prêt ; l'objectif est trop ambitieux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPL-duree",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWP-plan",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-099-03"
+     ],
+     "enonce": "Vous êtes irrité dès que son nom paraît sur l'afficheur. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Reconnaître l'irritation et en parler avec un collègue",
+      "Laisser sonner le téléphone jusqu'à ce qu'il se décourage",
+      "Lui répondre brièvement pour qu'il comprenne",
+      "Augmenter sa dose pour espacer ses appels",
+      "Demander un congé de deux semaines"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La réaction du médecin fait partie de la relation. La reconnaître et la gérer évite qu'elle dicte les soins.",
+     "pourquoi_pas": {
+      "1": "Éviter ses appels expose à manquer une urgence.",
+      "2": "La froideur entretient sa peur d'être abandonné.",
+      "3": "Prescrire pour se soulager est nuisible au patient.",
+      "4": "Un congé ne règle pas la dynamique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APC-colere",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-biais",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-099-04d"
+     ],
+     "enonce": "Votre associé propose de mettre fin au suivi. Dans quelle situation serait-ce justifié ? Choisissez-en UNE.",
+     "choix": [
+      "S'il menace le personnel malgré vos avertissements",
+      "S'il continue de téléphoner une fois par jour",
+      "S'il pleure ou s'emporte durant une visite",
+      "S'il refuse la thérapie de groupe hebdomadaire proposée",
+      "S'il manque deux rendez-vous dans l'année"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On poursuit la relation thérapeutique, sauf s'il y a un risque pour soi ou pour autrui ou une rupture de confiance impossible à réparer. Un préavis suffisant est alors requis.",
+     "pourquoi_pas": {
+      "1": "Des appels fréquents se gèrent par des limites claires.",
+      "2": "L'émotion fait partie du trouble.",
+      "3": "Refuser une thérapie n'est pas un motif de rupture.",
+      "4": "Des absences se discutent et ne justifient pas une rupture d'emblée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-fin",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AGA-preavis",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-099-03",
+   "milieu": "hopital",
+   "vignette": "Un homme de 58 ans est hospitalisé après une chute. Son dossier porte la mention « trouble de la personnalité », inscrite il y a un mois par un médecin de clinique sans rendez-vous. Sa conjointe explique qu'il était un comptable réservé. Depuis cinq mois, il fait des blagues déplacées, dépense sans compter et s'emporte. Il a de nouveaux maux de tête le matin.",
+   "questions": [
+    {
+     "id": "Q-099-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-099-06",
+      "KE-099-01b"
+     ],
+     "enonce": "Que pensez-vous de l'étiquette inscrite au dossier ? Choisissez-en UNE.",
+     "choix": [
+      "Elle doit être réévaluée, car le changement est récent",
+      "Elle est exacte, puisqu'un médecin l'a déjà posée",
+      "Elle explique à elle seule ses dépenses, ses blagues et sa colère",
+      "Elle dispense de faire un examen neurologique",
+      "Elle doit être retirée du dossier par sa conjointe"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un trouble de la personnalité ne commence pas à 58 ans. On réévalue soi-même un diagnostic posé par un autre, surtout devant un changement récent.",
+     "pourquoi_pas": {
+      "1": "Une étiquette posée en une seule visite peut être erronée.",
+      "2": "Un changement net de caractère en cinq mois a une autre cause.",
+      "3": "L'étiquette crée un biais ; l'examen neurologique est essentiel.",
+      "4": "Une correction du dossier relève du médecin, après évaluation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPL-concomitants",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPG-autres",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-099-01b"
+     ],
+     "enonce": "Quel examen demandez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Une imagerie du cerveau",
+      "Un test de personnalité",
+      "Une étude du sommeil",
+      "Un dosage du cortisol",
+      "Une échographie des carotides"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un changement de personnalité tardif avec des céphalées matinales fait craindre une lésion frontale, comme une tumeur.",
+     "pourquoi_pas": {
+      "1": "Un test psychologique retarderait la recherche d'une cause organique.",
+      "2": "Une apnée peut donner des céphalées matinales, mais n'explique pas la désinhibition.",
+      "3": "Un excès de cortisol modifie l'humeur, sans céphalées nouvelles au premier plan.",
+      "4": "Une sténose carotidienne donne des déficits soudains, pas un changement graduel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPL-concomitants",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-011",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-099-05",
+      "KE-099-01b"
+     ],
+     "enonce": "Que demandez-vous à sa conjointe, avec son accord ? Choisissez-en DEUX.",
+     "choix": [
+      "Un début d'usage d'alcool ou de drogues",
+      "Des oublis ou des erreurs au travail",
+      "Ses résultats scolaires d'enfance",
+      "Ses maladies d'enfance",
+      "Une fracture à vingt ans",
+      "La profession de son père"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Une substance et une atteinte cognitive peuvent modifier le caractère. L'information d'un proche est précieuse quand le patient ne voit pas le changement.",
+     "pourquoi_pas": {
+      "2": "Cette donnée ancienne n'explique pas un changement apparu en cinq mois.",
+      "3": "Cette donnée ancienne n'explique pas un changement apparu en cinq mois.",
+      "4": "Cette donnée ancienne n'explique pas un changement apparu en cinq mois.",
+      "5": "Cette donnée ancienne n'explique pas un changement apparu en cinq mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPG-autres",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPL-concomitants",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-012",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-099-01c"
+     ],
+     "enonce": "Que retenez-vous pour prévenir ce type d'erreur ? Choisissez-en UNE.",
+     "choix": [
+      "Décrire les comportements avant de poser une étiquette",
+      "Inscrire tout diagnostic possible dès la première visite",
+      "Laisser la conjointe décider du diagnostic à inscrire",
+      "Omettre du dossier les comportements dérangeants",
+      "Réserver ces patients aux psychiatres de l'hôpital"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des traits ou une conduite dérangeante ne sont pas un trouble. Une étiquette prématurée suit le patient, le stigmatise et arrête la recherche d'une autre cause.",
+     "pourquoi_pas": {
+      "1": "Inscrire une hypothèse comme un diagnostic la transforme en certitude.",
+      "2": "La conjointe renseigne ; elle ne pose pas de diagnostic.",
+      "3": "Les faits doivent être notés de façon neutre et factuelle.",
+      "4": "L'évaluation initiale relève aussi du médecin de famille."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPG-stigma",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-dossier",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-099-04",
+   "milieu": "urgence",
+   "vignette": "Une femme de 31 ans atteinte d'un trouble de la personnalité limite consulte à l'urgence pour la sixième fois cette année. Les visites précédentes étaient pour des crises. Aujourd'hui, elle a une douleur thoracique et un essoufflement depuis ce matin. Elle prend une contraception combinée. L'infirmière soupire : « Encore elle. » La patiente dit que « personne ne veut l'aider ».",
+   "questions": [
+    {
+     "id": "Q-099-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-099-05"
+     ],
+     "enonce": "Comment abordez-vous sa douleur thoracique ? Choisissez-en UNE.",
+     "choix": [
+      "L'évaluer comme chez toute autre patiente",
+      "La traiter comme une nouvelle crise d'angoisse",
+      "La confier d'abord à l'équipe de psychiatrie",
+      "Attendre deux heures pour voir si elle cesse",
+      "Lui donner un anxiolytique et la réévaluer"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un nouveau symptôme chez une personne atteinte d'un trouble de la personnalité exige une évaluation médicale. Ici, la contraception combinée fait penser à une embolie pulmonaire.",
+     "pourquoi_pas": {
+      "1": "Le diagnostic connu crée un biais dangereux.",
+      "2": "Une évaluation psychiatrique retarderait la recherche d'une cause vitale.",
+      "3": "Attendre expose à une détérioration.",
+      "4": "Un anxiolytique peut masquer des signes et déprimer la respiration."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APC-biais",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPG-autres",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-014",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-099-05"
+     ],
+     "enonce": "Quelles données recherchez-vous d'emblée ? Choisissez-en DEUX.",
+     "choix": [
+      "Sa saturation en oxygène",
+      "Une enflure d'un mollet",
+      "Une raideur du dos",
+      "Un œdème des paupières",
+      "Une perte d'odorat",
+      "Un goitre nodulaire"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La saturation et les signes de thrombose veineuse aident à évaluer la probabilité d'une embolie pulmonaire.",
+     "pourquoi_pas": {
+      "2": "Ce signe n'aide pas à évaluer une douleur thoracique avec essoufflement.",
+      "3": "Ce signe n'aide pas à évaluer une douleur thoracique avec essoufflement.",
+      "4": "Ce signe n'aide pas à évaluer une douleur thoracique avec essoufflement.",
+      "5": "Ce signe n'aide pas à évaluer une douleur thoracique avec essoufflement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APC-biais",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-015",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-099-02b"
+     ],
+     "enonce": "Que révèle la phrase « personne ne veut l'aider » ? Choisissez-en UNE.",
+     "choix": [
+      "Son trouble peut nuire à son accès aux soins",
+      "Elle cherche à obtenir des médicaments",
+      "Elle a un délire de persécution",
+      "Elle connaît mal les services offerts",
+      "Elle refuse de consulter en clinique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La stigmatisation et des relations difficiles limitent l'accès aux soins de ces patients. L'équipe doit en tenir compte.",
+     "pourquoi_pas": {
+      "1": "Rien dans sa demande n'appuie cette hypothèse.",
+      "2": "Elle exprime un vécu de rejet, pas une conviction délirante.",
+      "3": "La phrase parle d'accueil, pas d'un manque d'information.",
+      "4": "Ses visites traduisent un besoin, sans prouver un refus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPG-stigma",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPL-relations",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-099-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-099-02a"
+     ],
+     "enonce": "Comment lui expliquez-vous l'examen à venir ? Choisissez-en UNE.",
+     "choix": [
+      "Dire ce que vous ferez et pourquoi, sans jargon",
+      "Commencer sans parler pour gagner du temps",
+      "Donner les détails de votre plan à l'infirmière seulement",
+      "Lui dire que l'examen sera sûrement normal",
+      "Lui promettre que la douleur va disparaître"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une communication claire sur vos intentions et leurs raisons bâtit la confiance et réduit les malentendus.",
+     "pourquoi_pas": {
+      "1": "Le silence inquiète et peut raviver un sentiment de perte de contrôle.",
+      "2": "Parler devant elle sans lui parler accentue l'exclusion.",
+      "3": "Annoncer un résultat d'avance minimise sa plainte.",
+      "4": "Une promesse intenable mine la confiance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-intentions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-reformuler",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
