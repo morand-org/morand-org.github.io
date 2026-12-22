@@ -442,11 +442,21 @@
       + `</dl>`;
     el.querySelector(".mc-pourcent").style.setProperty("--pct", String(b.pct));
   }
+  /* Section CMFC (/cmfc/, cmfc/suivi.js) : ses données sont à part dans la base (cmfc/progres/{uid}, cmfc/classement/{épreuve}/{uid}).
+     Effacées d'une écriture séparée : tant que les règles publiées n'ont pas « cmfc », la base la refuse, et il n'y a rien à effacer. */
+  async function effacerCmfc(uid, progres) {
+    const jours = [];
+    for (let i = 0; i < 400; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10).replace(/-/g, ""); jours.push("defi-" + d, "eclair-" + d); }
+    const maj = progres ? { [`cmfc/progres/${uid}`]: null } : {};
+    for (const e of ["chrono-120", "chrono-300", "serie", "duel-victoires", ...jours]) maj[`cmfc/classement/${e}/${uid}`] = null;
+    try { await base("PATCH", "", maj); } catch (e) { if (!e.status) throw e; }
+  }
   // Admin : retire un joueur de tout le classement et l'empêche d'y revenir.
   async function retirer(uid) {
     const maj = { [`bannis/${uid}`]: true, [`duelistes/${uid}`]: null };
     for (const e of EPREUVES.concat(joursRecents())) maj[`classement/${e}/${uid}`] = null;
     await base("PATCH", "", maj);
+    await effacerCmfc(uid, false);
   }
 
   /* ---------- Progrès : stockage local des Capitales ↔ base ---------- */
@@ -496,6 +506,7 @@
   /* ---------- Suppression du compte ---------- */
   async function supprimer() {
     const s = session(); if (!s) return;
+    await effacerCmfc(s.uid, true);
     const maj = { [`joueurs/${s.uid}`]: null, [`progres/${s.uid}`]: null, [`duelistes/${s.uid}`]: null };
     if (s.profil) maj[`pseudos/${s.profil.pseudo.toLowerCase()}`] = null;
     const loin = await base("GET", `joueurs/${s.uid}/scores`).catch(() => null);
@@ -533,6 +544,6 @@
   window.MorandCompte = {
     disponible, session, invite, assurerInvite, renommerInvite, connecter, retourGoogle, deconnecter, chargerProfil, enregistrerProfil, supprimer, synchroniser,
     soumettre, finDePartie, duel, envoyerDuels, amorcerBilan, bilan, bilanDe, fiches, texteBilan, afficherBilan, retirer, lireClassement, rang, epreuve, nomEpreuve, unite, affiche, decoderJour, DU_JOUR, EPREUVES, QUIZ, PORTRAITS,
-    avatar, avatarValide, boutonGoogle, esc, get synchroFaite() { return synchroFaite; }
+    avatar, avatarValide, boutonGoogle, esc, requete: base, get synchroFaite() { return synchroFaite; }
   };
 })();

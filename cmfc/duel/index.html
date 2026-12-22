@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Duel | Examen CMFC | Morand</title>
+<meta name="description" content="Duel à deux en questions éclair pour préparer l'examen de médecine familiale : tous les sujets ou un seul.">
+<meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/crds/crds.css">
+<link rel="stylesheet" href="/locomoteur/locomoteur.css">
+<link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
+<link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/compte/compte.css">
+<link rel="stylesheet" href="/capitales/duel/duel.css">
+<link rel="stylesheet" href="/cmfc/cmfc.css">
+<link rel="stylesheet" href="/cmfc/duel/duel.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/compte/compte.js" defer></script>
+<script src="/cmfc/suivi.js" defer></script>
+<script src="/cmfc/duel/duel.js" defer></script>
+</head>
+<body class="cp-corps cm-corps">
+<header class="cr-tete">
+  <a class="cr-marque" href="/">Morand</a>
+  <nav class="cr-onglets" aria-label="Outils Morand">
+    <a href="/wealth/">Wealth</a>
+    <a href="/guides/">Guide</a>
+    <a href="/map/">Map</a>
+    <a href="/crds/">CRDS</a>
+    <a href="/codes/">Codes</a>
+    <a href="/locomoteur/">MSK</a>
+  </nav>
+</header>
+<main class="ml-page cp-page cm-page du-page">
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><span>Duel</span></nav>
+  <svg class="cp-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="cp-or-plein" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca3"/><stop offset=".45" stop-color="#d2ad62"/><stop offset="1" stop-color="#9c7631"/></linearGradient>
+    <linearGradient id="cp-or-sombre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39a4e"/><stop offset="1" stop-color="#7d5a22"/></linearGradient>
+    <symbol id="cm-e-duel" viewBox="0 0 64 64"><circle fill="url(#cp-or-sombre)" cx="21" cy="19" r="9"/><path fill="url(#cp-or-sombre)" d="M5 47c0-10 6.5-16 16-16s16 6 16 16v3H5z"/><circle fill="url(#cp-or-plein)" cx="43" cy="24" r="9"/><path fill="url(#cp-or-plein)" d="M27 55c0-11 6.5-17 16-17s16 6 16 17v3H27z"/></symbol>
+    <symbol id="cm-i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="cm-i-non" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  </defs></svg>
+  <p class="dl-reseau" id="du-reseau" role="status" hidden></p>
+
+  <!-- Accueil : identité, créer ou rejoindre -->
+  <section class="ml-jeu du-carte" id="du-accueil" aria-labelledby="du-titre">
+    <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-duel"/></svg></span>
+    <h1 class="mc-titre" id="du-titre">Duel</h1>
+    <p class="du-sous">À deux, chacun sur son appareil. 20 secondes par question éclair : 10 points par bonne réponse, plus un bonus de vitesse jusqu'à 10.</p>
+    <p class="mc-message" id="du-config" hidden>Le duel n'est pas relié à sa base pour l'instant.</p>
+    <div class="dl-identite">
+      <span class="dl-identite-portrait" id="du-moi-portrait"></span>
+      <div class="dl-identite-texte"><p class="cp-mode-tag">Vous</p><p class="dl-identite-nom" id="du-moi-nom"></p><p class="dl-identite-bas" id="du-moi-bas"></p></div>
+    </div>
+    <div class="du-entrees">
+      <div class="du-bloc">
+        <h2 class="cp-mode-tag">Nouvelle partie</h2>
+        <p>Vous choisissez le sujet et le nombre de questions.</p>
+        <p><button type="button" class="lo-bouton cm-or" id="du-creer">Créer une partie</button></p>
+      </div>
+      <form class="du-bloc" id="du-form" autocomplete="off">
+        <h2 class="cp-mode-tag">Rejoindre</h2>
+        <label class="cache" for="du-code">Code de la partie</label>
+        <input class="dl-champ dl-champ-code" id="du-code" type="text" maxlength="4" placeholder="CODE" autocapitalize="characters" spellcheck="false" enterkeyhint="go" inputmode="text">
+        <p><button type="submit" class="lo-bouton cm-or" id="du-rejoindre">Rejoindre</button></p>
+      </form>
+    </div>
+    <p class="du-erreur" id="du-erreur" role="alert"></p>
+    <p class="du-liens"><a href="/cmfc/statistiques/#duel-victoires">Classement des duels</a> · <a href="/cmfc/">Examen CMFC</a></p>
+  </section>
+
+  <!-- Salon : code, joueurs, réglages -->
+  <section class="ml-jeu du-carte" id="du-salon" hidden aria-labelledby="du-salon-titre">
+    <h2 class="mc-titre" id="du-salon-titre">Partie <span class="dl-code-grand" id="du-code-affiche"></span></h2>
+    <p class="dl-partager"><button type="button" class="ml-btn-sec" id="du-partager">Partager le lien</button> <span class="dl-copie" id="du-copie" role="status"></span></p>
+    <ul class="dl-joueurs" id="du-joueurs"></ul>
+    <div class="cp-lignes du-reglages">
+      <div class="cp-ligne"><label class="cp-ligne-t" for="du-sujet">Sujet</label><select id="du-sujet"><option value="">Tous les sujets</option></select></div>
+      <div class="cp-ligne"><span class="cp-ligne-t" aria-hidden="true">Questions</span><fieldset class="cp-segment"><legend>Nombre de questions</legend>
+        <label><input type="radio" name="du-n" value="5"><span>5</span></label>
+        <label><input type="radio" name="du-n" value="10" checked><span>10</span></label>
+        <label><input type="radio" name="du-n" value="20"><span>20</span></label>
+      </fieldset></div>
+    </div>
+    <p class="dl-attente" id="du-attente" role="status"></p>
+    <p class="ml-actions"><button type="button" class="lo-bouton cm-or" id="du-commencer" disabled>Commencer</button><button type="button" class="ml-btn-sec" id="du-quitter-salon">Quitter</button></p>
+  </section>
+
+  <!-- Partie : décompte, question, correction -->
+  <section class="ml-jeu du-carte du-partie" id="du-partie" hidden aria-labelledby="du-enonce">
+    <p class="du-haut"><span id="du-rang"></span><button type="button" class="ml-btn-sec du-arreter" id="du-arreter">Quitter</button></p>
+    <div class="du-tableau">
+      <div class="du-camp"><span id="du-av-moi" aria-hidden="true"></span><span class="du-nom" id="du-nom-moi"></span><b id="du-pts-moi">0</b></div>
+      <div class="du-camp du-lui"><span id="du-av-lui" aria-hidden="true"></span><span class="du-nom" id="du-nom-lui"></span><b id="du-pts-lui">0</b></div>
+    </div>
+    <div class="du-temps" id="du-temps" aria-hidden="true"><i></i></div>
+    <p class="du-mise"><span id="du-mise"></span><span id="du-autre" role="status"></span></p>
+    <div class="du-decompte" id="du-decompte" hidden><p id="du-decompte-sujet"></p><b id="du-decompte-n" role="timer"></b><p>10 points par bonne réponse, plus 1 par tranche de 2 secondes qui reste.</p></div>
+    <div class="du-scene" id="du-scene">
+      <p class="du-sujet" id="du-sujet-q"></p>
+      <h2 class="cm-enonce du-enonce" id="du-enonce" tabindex="-1"></h2>
+      <ol class="cm-choix" id="du-choix"></ol>
+      <div class="du-corr" id="du-corr" hidden>
+        <p class="du-verdict" id="du-verdict" role="status"></p>
+        <p class="du-explication" id="du-explication"></p>
+        <p class="du-suite"><button type="button" class="lo-bouton cm-or" id="du-suivante">Question suivante</button><small id="du-suite-etat"></small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fin -->
+  <section class="ml-jeu du-carte du-fin" id="du-fin" hidden aria-labelledby="du-fin-titre">
+    <div class="dl-fin-portraits" id="du-fin-portraits" aria-hidden="true"></div>
+    <h2 class="mc-titre" id="du-fin-titre" tabindex="-1"></h2>
+    <p class="du-fin-score" id="du-fin-score"></p>
+    <p class="du-fin-detail" id="du-fin-detail"></p>
+    <p class="mc-fin" id="du-fin-classement" hidden></p>
+    <p class="ml-actions"><button type="button" class="lo-bouton cm-or" id="du-revanche">Revanche</button><button type="button" class="ml-btn-sec" id="du-reglages">Changer le sujet</button></p>
+    <p class="dl-attente" id="du-fin-attente" role="status"></p>
+    <h3 class="cm-fin-reprise">Récapitulatif</h3>
+    <ol class="cm-fin-liste" id="du-recap"></ol>
+    <p class="du-liens"><button type="button" class="ml-btn-sec" id="du-quitter-fin">Quitter</button></p>
+  </section>
+
+  <details class="cr-sources">
+    <summary><h2>À propos</h2></summary>
+    <p class="cr-petit">Les deux appareils passent par une base Firebase (Google) : le code, les noms, les questions et les réponses touchées y transitent. Une partie de plus d'un jour est effacée quand une autre est créée. Le temps se mesure sur l'appareil de chacun : un réseau lent ne désavantage pas.</p>
+    <p class="cr-petit">Les questions sont celles des Questions éclair, vérifiées contre leurs sources, pas encore relues par un médecin. Morand n'est pas affilié au CMFC.</p>
+  </details>
+</main>
+<footer class="cr-pied"><a href="/confidentialite/">Confidentialité</a><span>MMXXVI</span></footer>
+</body>
+</html>

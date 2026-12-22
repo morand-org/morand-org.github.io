@@ -1,0 +1,168 @@
+/* Examen CMFC (Morand) : progrès, comptes et classements, partagés par /cmfc/, /cmfc/duel/ et /cmfc/statistiques/.
+   Progrès sur l'appareil : localStorage « morand-cmfc-v2 » : rep (calendrier de révision, par question), defi et defiE (défis du
+   jour), nouvelles, records, et, depuis le 22 déc. 2026 : jours { AAAA-MM-JJ : [réponses, réussies] }, jeux { question : [réponses,
+   réussies] } (contre-la-montre, série et duels, qui ne changent pas le calendrier) et duels { partie : { r : "v" | "d" | "n", moi,
+   lui, avec, sujet, n, j } }.
+   Comptes : les mêmes que Géographie (capitales/compte/compte.js : connexion Google, pseudo, portrait). Base Firebase :
+     cmfc/progres/{uid} : { d : ce progrès (JSON), t }, lisible par son propriétaire seulement ;
+     cmfc/classement/{épreuve}/{uid} : { s, p : pseudo, a : portrait, t } ; épreuves : chrono-120, chrono-300, serie (tous les
+     sujets), defi-AAAAMMJJ (vignettes), eclair-AAAAMMJJ, duel-victoires.
+   Règles : section « cmfc » de capitales/duel/regles.json. Tant qu'elles ne sont pas publiées dans la console Firebase, la base
+   refuse ces chemins : tout reste sur l'appareil et les classements se disent « bientôt ouverts » ; rien d'autre ne change. */
+(function () {
+  "use strict";
+  const CLE = "morand-cmfc-v2", MC = window.MorandCompte || null, SV = { ".sv": "timestamp" }, PERMANENTES = ["chrono-120", "chrono-300", "serie", "duel-victoires"];
+  const DU_JOUR = /^(defi|eclair)-(20\d{2})(\d{2})(\d{2})$/;
+  const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+  const aujourdhui = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date());
+  const plusJours = (j, n) => { const d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+  /* ---------- Progrès sur l'appareil ---------- */
+  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {} });
+  const lire = () => { try { const m = JSON.parse(localStorage.getItem(CLE)); if (m && typeof m === "object") return Object.assign(vide(), m); } catch (e) { /* illisible */ } return vide(); };
+  const garder = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
+  const ecrire = m => { m.maj = Date.now(); garder(m); };
+  // Une réponse de plus aujourd'hui ; jeu : l'identifiant de la question, en contre-la-montre, en série ou en duel.
+  function compter(m, reussie, jeu) {
+    const j = aujourdhui(), a = m.jours[j] || [0, 0];
+    m.jours[j] = [a[0] + 1, a[1] + (reussie ? 1 : 0)];
+    if (jeu) { const b = m.jeux[jeu] || [0, 0]; m.jeux[jeu] = [b[0] + 1, b[1] + (reussie ? 1 : 0)]; }
+  }
+
+  /* ---------- Réunion de deux appareils ---------- */
+  const plusGrand = (a, b) => { const r = { ...(a || {}) }; for (const [k, v] of Object.entries(b || {})) if (!(r[k] >= v)) r[k] = v; return r; };
+  const plusDeReponses = (a, b) => { const r = { ...(a || {}) }; for (const [k, v] of Object.entries(b || {})) if (Array.isArray(v) && (!r[k] || v[0] > r[k][0])) r[k] = v; return r; };
+  function defis(a, b) {   // un défi fini l'emporte ; sinon, le plus avancé
+    const avance = d => (d.fini ? 1e6 : 0) + (d.scores || []).filter(s => s !== null).length, r = { ...(a || {}) };
+    for (const [j, d] of Object.entries(b || {})) if (d && (!r[j] || avance(d) > avance(r[j]))) r[j] = d;
+    return r;
+  }
+  const compteur = (a, b) => !a || (b && b.jour > a.jour) ? b : !b || a.jour > b.jour ? a : { jour: a.jour, n: Math.max(a.n, b.n) };
+  function reunir(ici, loin) {
+    const m = Object.assign(vide(), loin, ici), l = Object.assign(vide(), loin);
+    m.rep = { ...l.rep };
+    for (const [id, r] of Object.entries(ici.rep || {})) { const x = m.rep[id]; if (!x || r.n > x.n || (r.n === x.n && (r.vu || "") >= (x.vu || ""))) m.rep[id] = r; }
+    m.defi = defis(ici.defi, l.defi); m.defiE = defis(ici.defiE, l.defiE);
+    m.nouvelles = compteur(ici.nouvelles, l.nouvelles); m.nouvellesE = compteur(ici.nouvellesE, l.nouvellesE);
+    m.records = plusGrand(ici.records, l.records);
+    m.jours = plusDeReponses(ici.jours, l.jours); m.jeux = plusDeReponses(ici.jeux, l.jeux);
+    m.duels = { ...l.duels, ...(ici.duels || {}) };
+    m.maj = Math.max(ici.maj || 0, l.maj || 0);
+    return m;
+  }
+
+  /* ---------- Compte et synchronisation ---------- */
+  let ouvert = null;   // les règles publiées connaissent-elles « cmfc » ? null : pas encore su
+  const refus = e => e && (e.status === 401 || e.status === 403);
+  const session = () => MC && MC.disponible ? MC.session() : null;
+  let enCours = null, derniere = "", minuterie = null;
+  function synchroniser() {
+    if (!session()) return Promise.resolve(false);
+    if (enCours) return enCours;
+    enCours = (async () => {
+      try {
+        const uid = session().uid, loin = await MC.requete("GET", "cmfc/progres/" + uid);
+        ouvert = true;
+        let m = lire();   // relu après l'attente du réseau : une réponse donnée entre-temps n'est pas perdue
+        if (loin && loin.d) { let x = null; try { x = JSON.parse(loin.d); } catch (e) { /* illisible : on garde le progrès d'ici */ } if (x) { m = reunir(m, x); garder(m); } }
+        const d = JSON.stringify(m);
+        if (!loin || loin.d !== d) await MC.requete("PUT", "cmfc/progres/" + uid, { d, t: SV });
+        derniere = d;
+        document.dispatchEvent(new CustomEvent("morand-cmfc-synchro"));
+        await rattraper();
+        document.dispatchEvent(new CustomEvent("morand-cmfc-classements"));   // scores envoyés : la page des classements se relit
+        return true;
+      } catch (e) { if (refus(e)) ouvert = false; return false; }
+    })().finally(() => { enCours = null; });
+    return enCours;
+  }
+  // Après une partie : envoyé un peu plus tard, d'un seul coup.
+  function pousser() { if (!session() || ouvert === false) return; clearTimeout(minuterie); minuterie = setTimeout(synchroniser, 1200); }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && session() && ouvert && localStorage.getItem(CLE) !== derniere) synchroniser(); });
+
+  /* ---------- Classements ---------- */
+  // Peut-on lire les classements ? Vrai, faux (règles pas encore publiées), ou une erreur de réseau.
+  async function classementsOuverts() {
+    if (!MC || !MC.disponible) return false;
+    if (ouvert === null) try { await MC.requete("GET", "cmfc/classement/serie", undefined, { anonyme: true, params: { shallow: "true" } }); ouvert = true; }
+    catch (e) { if (!refus(e)) throw e; ouvert = false; }
+    return ouvert;
+  }
+  const peutEcrire = () => { const s = session(); return s && s.profil && s.profil.avatar && !s.banni ? s : null; };
+  const ligne = (s, score) => ({ s: score, p: s.profil.pseudo, a: s.profil.avatar, t: SV });
+  // Gardé seulement s'il bat le précédent ; renvoie le meilleur score (null : pas de compte, pas de pseudo, refus).
+  async function envoyer(e, score) {
+    const s = peutEcrire(); if (!s || !(score > 0)) return null;
+    const ancien = await MC.requete("GET", `cmfc/classement/${e}/${s.uid}`), moi = s.profil;
+    if (!ancien || score > ancien.s && !DU_JOUR.test(e)) { await MC.requete("PUT", `cmfc/classement/${e}/${s.uid}`, ligne(s, score)); return score; }
+    if (ancien.p !== moi.pseudo || ancien.a !== moi.avatar) await MC.requete("PATCH", `cmfc/classement/${e}/${s.uid}`, { p: moi.pseudo, a: moi.avatar });   // pseudo ou portrait changé
+    return ancien.s;
+  }
+  async function rang(e, score) {
+    const lireC = params => MC.requete("GET", "cmfc/classement/" + e, undefined, { anonyme: true, params });
+    const [devant, tous] = await Promise.all([lireC({ orderBy: '"s"', startAt: String(score + 1) }), lireC({ shallow: "true" })]);
+    return { rang: Object.keys(devant || {}).length + 1, total: Object.keys(tous || {}).length };
+  }
+  async function classement(e, n = 50) {
+    const d = await MC.requete("GET", "cmfc/classement/" + e, undefined, { anonyme: true, params: { orderBy: '"s"', limitToLast: String(n) } });
+    return Object.entries(d || {}).map(([uid, x]) => ({ uid, ...x })).sort((a, b) => b.s - a.s || (a.t || 0) - (b.t || 0));
+  }
+  const victoires = m => Object.values(m.duels).filter(d => d.r === "v").length;
+  const pointsDefi = d => d && d.fini ? d.scores.reduce((a, x) => a + (x || 0), 0) : 0;
+  // Ce que l'appareil a de mieux que les classements (fait hors ligne, ou avant la connexion). Victoires en duel : une par écriture,
+  // 21 s d'écart (règles de la base) ; le reste part ensuite, tant qu'une page de la section est ouverte.
+  let suite = null;
+  async function rattraper() {
+    if (!peutEcrire()) return;
+    const m = lire(), jour = aujourdhui(), hier = plusJours(jour, -1), envois = { "chrono-120": m.records["chrono|120|tous"], "chrono-300": m.records["chrono|300|tous"], serie: m.records["serie||tous"] };
+    for (const j of [jour, hier]) { envois["defi-" + j.replace(/-/g, "")] = pointsDefi(m.defi[j]); envois["eclair-" + j.replace(/-/g, "")] = pointsDefi(m.defiE[j]); }
+    for (const [e, s] of Object.entries(envois)) if (s > 0) await envoyer(e, s).catch(() => null);
+    const s = peutEcrire(), V = victoires(m); if (!s || !V) return;
+    try {
+      const x = await MC.requete("GET", `cmfc/classement/duel-victoires/${s.uid}`), v = x ? x.s : 0;
+      if (V > v) await MC.requete("PUT", `cmfc/classement/duel-victoires/${s.uid}`, ligne(s, v + 1));
+      else await envoyer("duel-victoires", v);
+      clearTimeout(suite); if (V > v + 1) suite = setTimeout(rattraper, 21000);
+    } catch (e) { if (!refus(e)) return; clearTimeout(suite); suite = setTimeout(rattraper, 21000); }
+  }
+  /* Ligne « classement » à la fin d'une partie (el : un paragraphe vide). Rien tant que les classements ne sont pas ouverts. */
+  async function finDePartie(el, e, score) {
+    el.hidden = true; el.replaceChildren();
+    if (!e || !MC || !MC.disponible) return;
+    const n = el.dataset.n = String(Math.random()), lien = `<a href="/cmfc/statistiques/#${e}">Voir le classement</a>`;
+    let html = "";
+    try {
+      if (!session()) { if (!(await classementsOuverts())) return; html = `<span>Entrez au classement :</span> ${MC.boutonGoogle("Se connecter avec Google")}`; }
+      else {
+        if (enCours) await enCours;
+        if (!(await classementsOuverts())) return;
+        if (!peutEcrire()) html = session().banni ? lien : `<a href="/capitales/compte/">Choisissez un pseudo</a> pour entrer au classement.`;
+        else { const meilleur = await envoyer(e, score); if (meilleur) { const r = await rang(e, meilleur); html = `<b>${r.rang}<sup>${r.rang === 1 ? "er" : "e"}</sup></b> sur ${r.total} au classement${score < meilleur ? ` avec votre meilleur (${meilleur})` : ""} · ${lien}`; } else html = lien; }
+      }
+    } catch (err) { return; }
+    if (el.dataset.n !== n) return;
+    el.innerHTML = html; el.hidden = false;
+  }
+
+  function nomEpreuve(e) {
+    const j = DU_JOUR.exec(e);
+    if (j) return `${j[1] === "defi" ? "Défi du jour, vignettes" : "Défi du jour, éclair"} · ${Number(j[4]) === 1 ? "1er" : Number(j[4])} ${MOIS[Number(j[3]) - 1]} ${j[2]}`;
+    return { "chrono-120": "Contre-la-montre · 2 min", "chrono-300": "Contre-la-montre · 5 min", serie: "Série sans faute", "duel-victoires": "Duels : victoires" }[e] || "";
+  }
+  const unite = (e, s) => (DU_JOUR.test(e) ? "point" : e === "duel-victoires" ? "victoire" : e === "serie" ? "de suite" : "réussie") + (e !== "serie" && s > 1 ? "s" : "");
+
+  /* ---------- Duels ---------- */
+  // Fin d'un duel, une seule fois par partie (même après un rechargement).
+  function duelFini({ id, issue, moi, lui, avec, sujet, reponses }) {
+    const m = lire(); if (m.duels[id]) return false;
+    m.duels[id] = { r: issue, moi, lui, avec: String(avec || "").slice(0, 16), sujet: sujet || "", n: reponses.length, j: aujourdhui() };
+    for (const [q, ok] of reponses) compter(m, ok, q);
+    ecrire(m); pousser();
+    return true;
+  }
+
+  if (session()) setTimeout(synchroniser, 0);
+  window.CmfcSuivi = { CLE, PERMANENTES, DU_JOUR, aujourdhui, plusJours, vide, lire, ecrire, compter, reunir, synchroniser, pousser, classementsOuverts, classement, rang, finDePartie, nomEpreuve, unite,
+    victoires, duelFini, session, compte: MC, get ouvert() { return ouvert; } };
+})();

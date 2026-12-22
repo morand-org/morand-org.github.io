@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/morand/plein-ecran.js"></script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Examen CMFC | Morand</title>
@@ -19,7 +19,11 @@
 <link rel="stylesheet" href="/locomoteur/locomoteur.css">
 <link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
 <link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/compte/compte.css">
 <link rel="stylesheet" href="/cmfc/cmfc.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/compte/compte.js" defer></script>
+<script src="/cmfc/suivi.js" defer></script>
 <script src="/cmfc/cmfc.js" defer></script>
 <script src="/morand/info.js" defer></script>
 </head>
@@ -51,6 +55,8 @@
     <symbol id="cm-e-defi" viewBox="0 0 64 64"><path fill="url(#cp-or-sombre)" d="M21 37 14.5 58l7.2-3.6L26 61l5.5-21z"/><path fill="url(#cp-or-sombre)" d="M43 37l6.5 21-7.2-3.6L38 61l-5.5-21z"/><circle fill="url(#cp-or-plein)" cx="32" cy="26" r="20"/><circle fill="none" stroke="#fbf1d3" cx="32" cy="26" r="15" stroke-width="1.3" opacity=".8"/><path fill="#fbf1d3" d="M32 15.5l3 6.2 6.8 1-4.9 4.7 1.2 6.7L32 30.9l-6.1 3.2 1.2-6.7-4.9-4.7 6.8-1z"/></symbol>
     <symbol id="cm-e-revision" viewBox="0 0 64 64"><rect fill="url(#cp-or-sombre)" x="9" y="12" width="31" height="40" rx="4" transform="rotate(-9 24.5 32)"/><rect fill="url(#cp-or-plein)" x="22" y="13" width="32" height="41" rx="4" transform="rotate(5 38 33.5)"/><path fill="none" stroke="#94702f" d="M45.5 35.5a8 8 0 1 1-2.6-6.6" stroke-width="2.6" stroke-linecap="round"/><path fill="url(#cp-or-sombre)" d="M46.6 25.3l-.4 7.6-7.2-2.4z"/><path fill="none" stroke="#94702f" d="M30 21h12M30 46h9" stroke-width="2" stroke-linecap="round" opacity=".7"/></symbol>
     <symbol id="cm-e-chrono" viewBox="0 0 64 64"><rect fill="url(#cp-or-sombre)" x="26" y="4" width="12" height="6" rx="2"/><path fill="url(#cp-or-sombre)" d="M29.5 9h5v6h-5z"/><path fill="url(#cp-or-sombre)" d="M45.6 13.2l3.6-3.6 4.3 4.3-3.6 3.6z"/><circle fill="url(#cp-or-plein)" cx="32" cy="37" r="22"/><circle fill="#fbf1d3" cx="32" cy="37" r="16.5" opacity=".9"/><path fill="none" stroke="#c39a4e" stroke-width="1.6" stroke-linecap="round" d="M32 22.5v2.4M46.5 37h-2.4M32 51.5v-2.4M17.5 37h2.4"/><path fill="none" stroke="#94702f" stroke-width="2.6" stroke-linecap="round" d="M32 37V26.5M32 37l7.5 4.3"/><circle fill="#94702f" cx="32" cy="37" r="2.3"/></symbol>
+    <symbol id="cm-e-duel" viewBox="0 0 64 64"><circle fill="url(#cp-or-sombre)" cx="21" cy="19" r="9"/><path fill="url(#cp-or-sombre)" d="M5 47c0-10 6.5-16 16-16s16 6 16 16v3H5z"/><circle fill="url(#cp-or-plein)" cx="43" cy="24" r="9"/><path fill="url(#cp-or-plein)" d="M27 55c0-11 6.5-17 16-17s16 6 16 17v3H27z"/></symbol>
+    <symbol id="cm-e-stats" viewBox="0 0 64 64"><rect fill="url(#cp-or-sombre)" x="9" y="34" width="12" height="20" rx="2"/><rect fill="url(#cp-or-plein)" x="26" y="22" width="12" height="32" rx="2"/><rect fill="url(#cp-or-sombre)" x="43" y="10" width="12" height="44" rx="2"/><rect fill="url(#cp-or-plein)" x="5" y="56" width="54" height="3.5" rx="1.75"/></symbol>
     <symbol id="cm-e-serie" viewBox="0 0 64 64"><path fill="url(#cp-or-plein)" d="M32 4c2.7 10.7 16 17.3 16 32a16 16 0 0 1-32 0c0-8 4.3-13.3 8-17.3.8 5.3 3.2 8.5 6.7 10.1C29.3 21.3 28 13.3 32 4z"/><path fill="#fbf1d3" opacity=".9" d="M32 32c1.6 5.3 8 8 8 15a8 8 0 0 1-16 0c0-4.3 2.1-6.9 4.3-9.1.5 2.7 1.9 4.3 3.7 5.1-.8-4-1.1-7.5 0-11z"/><path fill="url(#cp-or-sombre)" d="M14 58h36v3H14z"/></symbol>
     <symbol id="cm-i-cardio" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M2.5 13h5l1.6-3 2.2 6 1.7-3h8.5"/></symbol>
     <symbol id="cm-i-respi" viewBox="0 0 24 24"><path d="M12 3.2v8.3"/><path d="M12 11.5c-.9 1-2 1.6-3.2 1.8M12 11.5c.9 1 2 1.6 3.2 1.8"/><path d="M9.6 6.8C6.6 7.3 4.2 11.6 4 16.6c-.1 2.3 1 3.7 2.9 3.6 2.4-.1 3.3-1.6 3.3-3.9V8.4c0-.9-.2-1.4-.6-1.6z"/><path d="M14.4 6.8c3 .5 5.4 4.8 5.6 9.8.1 2.3-1 3.7-2.9 3.6-2.4-.1-3.3-1.6-3.3-3.9V8.4c0-.9.2-1.4.6-1.6z"/></symbol>
@@ -76,6 +82,8 @@
   <!-- Accueil : I. Chaque jour (défi, révision), II. Les sujets (maîtrise) -->
   <section class="ml-jeu cp-accueil" id="cm-accueil" aria-label="Examen CMFC">
     <p class="cm-avis" id="cm-avis"><b>Prototype.</b> Banque en construction : <span id="cm-avis-sujets">10 sujets</span> sur 105, <span id="cm-avis-questions">68 cas cliniques, 240 questions et 179 questions éclair</span>. Chaque question est vérifiée contre ses sources ; la mention « non relue » reste tant qu'un médecin ne l'a pas relue.</p>
+
+    <div class="mc-barre" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
 
     <div class="cm-format">
       <fieldset class="cp-segment" id="cm-format"><legend>Format des questions</legend>
@@ -126,8 +134,28 @@
       </div>
     </section>
 
+    <section class="cp-section" aria-labelledby="cm-g-duel">
+      <h2 class="cp-groupe" id="cm-g-duel"><span class="cp-groupe-no" id="cm-g-duel-no" aria-hidden="true">II</span> <span class="cp-groupe-nom">À deux, et votre bilan</span></h2>
+      <div class="cp-planche">
+        <div class="cp-mode cp-mode-large cm-tuile">
+          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-duel"/></svg></span>
+          <p class="cp-mode-tag">Questions éclair, à deux</p>
+          <h3 class="cp-mode-titre">Duel</h3>
+          <p class="cp-record" id="cm-duel-etat"></p>
+          <p class="cp-carte-go"><a class="lo-bouton" href="/cmfc/duel/" aria-label="Jouer un duel">Jouer</a></p>
+        </div>
+        <div class="cp-mode cp-mode-large cm-tuile">
+          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-stats"/></svg></span>
+          <p class="cp-mode-tag">Bilan et classements</p>
+          <h3 class="cp-mode-titre">Statistiques</h3>
+          <p class="cp-record" id="cm-stats-etat"></p>
+          <p class="cp-carte-go"><a class="lo-bouton" href="/cmfc/statistiques/" aria-label="Voir mes statistiques">Voir</a></p>
+        </div>
+      </div>
+    </section>
+
     <section class="cp-section" aria-labelledby="cm-g-sujets">
-      <h2 class="cp-groupe" id="cm-g-sujets"><span class="cp-groupe-no" id="cm-g-sujets-no" aria-hidden="true">II</span> <span class="cp-groupe-nom">Les sujets</span></h2>
+      <h2 class="cp-groupe" id="cm-g-sujets"><span class="cp-groupe-no" id="cm-g-sujets-no" aria-hidden="true">III</span> <span class="cp-groupe-nom">Les sujets</span></h2>
       <ul class="cm-sujets" id="cm-sujets"></ul>
       <p class="cm-sujets-note" id="cm-sujets-note"></p>
     </section>
@@ -188,6 +216,7 @@
     <p class="cp-defi-cases" id="cm-fin-cases" role="img" hidden></p>
     <p class="cp-serie cp-serie-fin" id="cm-fin-serie" hidden></p>
     <p class="cp-defi-demain" id="cm-fin-suite"></p>
+    <p class="mc-fin cm-fin-classement" id="cm-fin-classement" hidden></p>
     <h3 class="cm-fin-reprise" id="cm-fin-reprise" hidden>Questions manquées</h3>
     <ol class="cm-fin-liste" id="cm-fin-liste"></ol>
     <p class="ml-actions"><button type="button" class="lo-bouton" id="cm-fin-accueil">Retour à l'accueil</button></p>
@@ -198,7 +227,7 @@
     <p class="cr-petit">Objectifs : <i>Les objectifs d'évaluation pour la certification en médecine de famille</i>, 2e éd., Collège des médecins de famille du Canada, 2020. Le texte des éléments clés est reproduit tel quel, à des fins éducatives. Morand n'est pas affilié au CMFC.</p>
     <p class="cr-petit">Deux formats : les vignettes suivent les Lignes directrices pour la rédaction des SAMP du CMFC (une vignette, de deux à cinq questions, QCM ou menus) ; les questions éclair tiennent en une phrase, avec quatre choix courts et une correction brève. Les deux reposent sur les mêmes sources vérifiées.</p>
     <p class="cr-petit">Les questions sont rédigées pour Morand à partir de lignes directrices canadiennes. Chaque affirmation de l'explication est comparée aux passages cités, montrés sous chaque correction avec le lien vers le document. La bonne réponse suit la norme canadienne ; une particularité québécoise est signalée dans l'explication. Rang des sources : 1, recommandation canadienne officielle ; 2, société médicale canadienne ; 3, organisme national ; 4, guide provincial, régional ou institutionnel ; 5, synthèse ; 6, étude.</p>
-    <p class="cr-petit">Outil d'étude : il ne remplace pas le jugement clinique ni les documents officiels. Vos résultats restent sur cet appareil.</p>
+    <p class="cr-petit">Outil d'étude : il ne remplace pas le jugement clinique ni les documents officiels. Vos résultats restent sur cet appareil ; avec un compte (facultatif, le même que dans Géographie), ils vous suivent d'un appareil à l'autre.</p>
   </details>
 </main>
 <footer class="cr-pied"><a href="/confidentialite/">Confidentialité</a><span>MMXXVI</span></footer>

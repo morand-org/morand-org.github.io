@@ -5,10 +5,10 @@
    - Questions éclair : une phrase, quatre choix courts, une correction brève. Défi du jour, révision espacée,
      contre-la-montre et série sans faute ; ces deux derniers ne changent pas le calendrier de révision.
    La maîtrise d'un sujet compte les deux formats.
-   Progrès gardés sur l'appareil seulement (localStorage « morand-cmfc-v2 ») ; aucun compte pour l'instant. */
+   Progrès gardé sur l'appareil, et sur le compte (les mêmes comptes que Géographie) : cmfc/suivi.js (CmfcSuivi). */
 (() => {
   "use strict";
-  const CLE = "morand-cmfc-v2";   // v1 : questions isolées, numérotées autrement
+  const SU = window.CmfcSuivi, { lire, ecrire, aujourdhui, plusJours } = SU;   // progrès (localStorage « morand-cmfc-v2 »), dates de l'Est, compte et classements
   const INTERVALLES = [1, 3, 7, 14, 30];   // jours avant le retour, selon la boîte (0 : manquée ; 1 à 4 : réussie 1 à 4 fois de suite)
   const MAITRISEE = 5;                     // réussie au retour de 30 jours : maîtrisée, ne revient plus d'elle-même
   const NOUVELLES = { cas: 10, eclair: 20 };   // questions jamais vues ajoutées à la révision, par jour
@@ -31,13 +31,6 @@
   const dateLisible = j => { const [a, m, d] = j.split("-").map(Number); return `${d} ${MOIS[m - 1]} ${a}`; };
   const minutes = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-  // Jour de l'Est (comme le défi de Géographie), et calendrier en jours entiers.
-  const aujourdhui = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date());
-  const plusJours = (j, n) => { const d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-
-  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas" });
-  const lire = () => { try { const m = JSON.parse(localStorage.getItem(CLE)); if (m && typeof m === "object") return Object.assign(vide(), m); } catch (e) { /* illisible */ } return vide(); };
-  const ecrire = m => { m.maj = Date.now(); try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
   const defis = (m, f) => f === "eclair" ? m.defiE : m.defi;
   const cleNouvelles = f => f === "eclair" ? "nouvellesE" : "nouvelles";
 
@@ -58,7 +51,7 @@
     r.n++; r.vu = jour; r.dernier = pts;
     if (pts === maxDe(q)) { r.ok++; if (due) { r.boite = Math.min(MAITRISEE, r.boite + 1); r.due = r.boite >= MAITRISEE ? null : plusJours(jour, INTERVALLES[r.boite]); } }
     else { r.boite = 0; r.due = plusJours(jour, INTERVALLES[0]); }
-    m.rep[q.id] = r;
+    m.rep[q.id] = r; SU.compter(m, pts === maxDe(q));
   }
   // Les questions dues reviennent une à une (une question en cas, avec sa vignette ; celles d'un même cas gardent leur ordre).
   // Nouvelles en cas : par cas entiers, dans l'ordre du cas, jusqu'à 10 par jour (le dernier cas peut être coupé : la suite viendra).
@@ -112,7 +105,7 @@
     while (d[j] && d[j].fini) { n++; j = plusJours(j, -1); }
     return { n, faitAuj };
   }
-  const maxDe = q => q.format === "menu" ? q.a_choisir : 1;
+  const maxDe = q => q && q.format === "menu" ? q.a_choisir : 1;
   const somme = t => t.reduce((a, x) => a + (x || 0), 0);
   const maxDes = ids => somme(ids.map(id => maxDe(Q.get(id))));
   // Records du contre-la-montre (par durée) et de la série, pour tous les sujets ou un seul.
@@ -132,9 +125,13 @@
     if (se.n) { p.classList.toggle("cp-serie-a-garder", !se.faitAuj); p.append(flamme(), el("span", "", "Série : "), el("b", "", pluriel(se.n, "jour"))); }
     const r = aReviser(m, "", format);
     $("#cm-revision-etat").textContent = r.dues.length || r.nouvelles.length ? [r.dues.length ? `${r.dues.length} à revoir` : "", r.nouvelles.length ? pluriel(r.nouvelles.length, "nouvelle") : ""].filter(Boolean).join(" · ") : "Rien à revoir aujourd'hui";
-    // II. Contre la montre (éclair seulement), puis les sujets, numérotés en conséquence.
+    // II. Contre la montre (éclair seulement), puis les duels et statistiques, puis les sujets, numérotés en conséquence.
     $("#cm-section-montre").hidden = !eclair;
-    $("#cm-g-sujets-no").textContent = eclair ? "III" : "II";
+    $("#cm-g-duel-no").textContent = eclair ? "III" : "II"; $("#cm-g-sujets-no").textContent = eclair ? "IV" : "III";
+    const v = SU.victoires(m), nd = Object.keys(m.duels).length;
+    $("#cm-duel-etat").textContent = nd ? `${pluriel(nd, "duel")} · ${pluriel(v, "victoire")}` : "";
+    const rj = m.jours[jour];
+    $("#cm-stats-etat").textContent = rj ? `${pluriel(rj[0], "question")} aujourd'hui · ${pourcent(rj[1], rj[0])} de réussite` : "";
     if (eclair) {
       const rec = (mode, du) => m.records[cleRecord(mode, du, "")];
       const c2 = rec("chrono", 120), c5 = rec("chrono", 300), se2 = rec("serie");
@@ -173,7 +170,7 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   function arreter() { clearInterval(chronoId); clearTimeout(attente); chronoId = attente = null; $("#cm-chrono").hidden = true; }
-  function accueil() { arreter(); partie = null; majAccueil(); montrer("#cm-accueil"); }
+  function accueil() { arreter(); partie = null; majAccueil(); montrer("#cm-accueil"); SU.pousser(); }
 
   // Réglage : révision (sujet), contre-la-montre (durée, sujet) ou série (sujet).
   const REGLAGES = {
@@ -352,7 +349,7 @@
     partie.repondu = true; partie.choisi = choisis;
     const pts = choisis.filter(k => q.bonnes.includes(k)).length;
     partie.scores[partie.i] = pts;
-    if (rapide()) return jeuRapide(q, pts);
+    if (rapide()) { const m = lire(); SU.compter(m, pts > 0, q.id); ecrire(m); return jeuRapide(q, pts); }
     const m = lire(); noter(m, q, pts);
     if (partie.mode === "defi") { const d = defis(m, partie.format)[partie.jour]; d.scores[partie.i] = pts; d.fini = d.scores.every(s => s !== null); }
     else if (partie.nouvelles.has(q.id)) { const jour = aujourdhui(), k = cleNouvelles(partie.format); m[k] = { jour, n: (m[k].jour === jour ? m[k].n : 0) + 1 }; }
@@ -504,6 +501,7 @@
     const p = $("#cm-fin-serie"); p.replaceChildren(); p.hidden = !se.n;
     if (se.n) p.append(flamme(), el("span", "", "Série : "), el("b", "", pluriel(se.n, "jour")));
     $("#cm-fin-suite").textContent = "Prochain défi demain";
+    SU.finDePartie($("#cm-fin-classement"), `${f === "eclair" ? "eclair" : "defi"}-${jour.replace(/-/g, "")}`, pts); SU.pousser();
     listeFin(d.ids, d.scores);
     partie = null; montrer("#cm-fin"); $("#cm-fin-titre").focus();
   }
@@ -514,7 +512,7 @@
     $("#cm-fin-titre").textContent = faites.length ? "Révision terminée" : "Révision interrompue";
     $("#cm-fin-score").textContent = faites.length ? `${points(pts, max)} · ${reussies} question${reussies > 1 ? "s" : ""} réussie${reussies > 1 ? "s" : ""} sur ${faites.length}` : "";
     cases(partie.ids, partie.scores);
-    $("#cm-fin-serie").hidden = true;
+    $("#cm-fin-serie").hidden = true; SU.finDePartie($("#cm-fin-classement"), ""); SU.pousser();
     const reste = r.dues.length + r.nouvelles.length;
     $("#cm-fin-suite").textContent = reste ? `Encore aujourd'hui : ${pluriel(reste, "question")}` : "Les questions manquées reviendront demain";
     listeFin(partie.ids, partie.scores);
@@ -526,6 +524,8 @@
     arreter();
     const g = partie, m = lire(), cle = cleRecord(g.mode, g.duree, g.sujet), ancien = m.records[cle] || 0, record = g.bonnes > ancien;
     if (record) { m.records[cle] = g.bonnes; ecrire(m); }
+    // Au classement : tous les sujets seulement.
+    SU.finDePartie($("#cm-fin-classement"), g.sujet || !g.bonnes ? "" : g.mode === "chrono" ? "chrono-" + g.duree : "serie", g.bonnes); SU.pousser();
     const faites = g.ids.map((id, i) => [id, g.scores[i]]).filter(([, s]) => s !== undefined);
     const parfaite = g.mode === "serie" && !g.erreur && faites.length === g.n;
     $("#cm-fin-titre").textContent = g.mode === "chrono" ? (performance.now() >= g.fin ? "Temps écoulé" : "Contre-la-montre arrêté") : parfaite ? "Série parfaite" : "Série terminée";
@@ -575,6 +575,9 @@
   $("#cm-fin-accueil").addEventListener("click", accueil);
   $("#cm-vers-accueil").addEventListener("click", () => partie && partie.mode === "revision" && partie.scores.length ? finRevision() : partie && rapide() ? finJeu() : accueil());
 
+  // Progrès d'un autre appareil réuni à celui-ci : l'accueil se met à jour.
+  document.addEventListener("morand-cmfc-synchro", () => { if (B && !$("#cm-accueil").hidden) majAccueil(); });
+
   fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => {
     b.eclair = b.eclair || [];
     B = b; Q = new Map([...b.questions, ...b.eclair].map(q => [q.id, q])); S = new Map(b.sujets.map(s => [s.id, s]));
@@ -585,5 +588,8 @@
     for (const id of ["#cm-defi-go", "#cm-revision-go", "#cm-chrono-go", "#cm-serie-go"]) $(id).disabled = false;
     for (const i of document.querySelectorAll('input[name="cm-format"]')) i.disabled = !b.eclair.length && i.value === "eclair";
     majAccueil();
+    // Depuis les statistiques : « Réviser » un sujet (/cmfc/#reviser-049).
+    const h = /^#reviser-(.+)$/.exec(location.hash);
+    if (h && S.has(decodeURIComponent(h[1]))) { history.replaceState(null, "", location.pathname + location.search); ouvrirReglage("revision"); $("#cm-sujet").value = decodeURIComponent(h[1]); majReglage(); }
   }).catch(() => { $("#cm-chargement").textContent = "Les questions n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page."; });
 })();

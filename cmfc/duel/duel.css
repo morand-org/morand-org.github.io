@@ -1,0 +1,67 @@
+/* Duel CMFC. Chargé après duel.css (Géographie : identité, code, joueurs) et cmfc.css (choix, couleurs). */
+.du-carte.ml-jeu { max-width: 720px; box-sizing: border-box; margin: 14px auto 18px; padding: 22px 20px 20px; border-color: var(--cp-bord);
+  background: radial-gradient(120% 60% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
+#du-accueil .cp-embleme svg { margin: 0 auto; }
+.du-sous { max-width: 46ch; margin: 0 auto 16px; text-align: center; font: 400 0.94rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.du-entrees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.du-bloc { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 14px; border: 1px solid var(--cp-bandeau-bord); border-radius: 14px; background: var(--cp-carte); text-align: center; }
+.du-bloc p { margin: 0; font: 400 0.88rem/1.45 var(--sans); color: var(--cp-encre-2); }
+.du-bloc > :last-child { margin-top: auto; }
+.du-carte .lo-bouton.cm-or, .st-carte .lo-bouton.cm-or { min-height: 44px; padding: 8px 22px; border: 1px solid var(--cp-or-survol); border-radius: 10px; color: #1a1815; font: 600 0.96rem var(--sans); text-decoration: none;
+  background: linear-gradient(135deg, #d4b475 0%, #c5a059 55%, #b89146 100%); }
+.du-carte .lo-bouton.cm-or:hover:not(:disabled) { background: #b08b43; border-color: #b08b43; }
+.du-erreur { min-height: 1.3em; margin: 12px 0 0; text-align: center; font: 600 0.9rem/1.4 var(--sans); color: var(--cm-erreur); }
+.du-liens { margin: 10px 0 0; text-align: center; font: 500 0.88rem/1.4 var(--sans); color: var(--cp-encre-2); }
+.du-liens a { color: var(--cp-tag); text-underline-offset: 3px; }
+.du-reglages { margin-left: auto; margin-right: auto; }
+.du-reglages select { width: 100%; }
+
+/* Partie */
+.du-en-jeu .cr-tete, .du-en-jeu .ml-fil, .du-en-jeu .cr-sources, .du-en-jeu .cr-pied { display: none; }
+.du-partie.ml-jeu { padding: 14px 18px 18px; }
+.du-haut { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; font: 600 0.74rem/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-tag); }
+.du-arreter { min-height: 32px; padding: 3px 12px; font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+.du-tableau { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.du-camp { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 10px; border: 1px solid var(--cp-bandeau-bord); border-radius: 12px; background: var(--cp-carte); font: 600 0.9rem/1.2 var(--sans); color: var(--cp-encre); }
+.du-camp > span:empty { display: none; }
+.du-lui { flex-direction: row-reverse; text-align: right; }
+.du-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.du-camp b { font: 700 1.5rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.du-temps { height: 8px; margin: 12px 0 4px; border-radius: 99px; background: var(--cp-jauge); overflow: hidden; }
+.du-temps i { display: block; width: var(--reste, 100%); height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cp-or), var(--cp-or-survol)); }
+.du-temps.du-urgent i { background: var(--cm-erreur); }
+.du-temps.du-arrete { visibility: hidden; }
+.du-mise { display: flex; justify-content: space-between; gap: 10px; min-height: 1.4em; margin: 0 0 8px; font: 600 0.82rem/1.4 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+.du-mise #du-autre { color: var(--cm-accent); }
+.du-sujet { margin: 0 0 4px; font: 600 0.72rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-accent); }
+.du-enonce.cm-enonce { margin: 0 0 14px; font-size: 1.28rem; line-height: 1.35; }
+.du-scene .cm-choix { margin-top: 0; }
+.du-scene .cm-option { min-height: 50px; touch-action: manipulation; }
+.cm-option.du-choisi { border-color: var(--cm-accent); background: var(--cm-accent-pale); }
+.du-qui { flex: none; padding: 1px 8px; border-radius: 999px; background: var(--cp-jauge); color: var(--cp-encre); font: 600 0.72rem/1.6 var(--sans); white-space: nowrap; }
+.du-scene .cm-marque { margin-left: 0; }
+.du-corr { margin: 14px 0 0; padding: 12px 14px; border-left: 3px solid var(--cm-accent); border-radius: 4px 12px 12px 4px; background: var(--cm-accent-pale); }
+.du-verdict { margin: 0 0 4px; font: 600 0.96rem/1.4 var(--sans); }
+.du-verdict.cm-v-ok { color: var(--cm-ok); } .du-verdict.cm-v-non { color: var(--cm-erreur); }
+.du-explication { margin: 0; font: 400 0.96rem/1.55 var(--sans); color: var(--cp-encre); }
+.du-suite { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 12px 0 0; }
+.du-suite small { font: 500 0.8rem/1.4 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+.du-decompte { display: grid; justify-items: center; gap: 14px; padding: 50px 10px; text-align: center; }
+.du-decompte[hidden] { display: none; }
+.du-decompte p { max-width: 34ch; margin: 0; font: 500 0.94rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.du-decompte b { font: 400 5rem/1 var(--serif); color: var(--cp-tag); }
+
+/* Fin */
+.du-fin-score { margin: 0; text-align: center; font: 400 2.2rem/1.15 var(--serif); color: var(--cp-encre); font-variant-numeric: tabular-nums; }
+.du-fin-detail { margin: 6px 0 0; text-align: center; font: 500 0.9rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.du-fin .cm-fin-reprise { text-align: center; }
+.cm-f-reprise .cm-f-rep.du-manquee { color: var(--cm-erreur); }
+.du-fin-portraits { min-height: 0; }
+
+@media (max-width: 560px) {
+  .du-carte.ml-jeu { padding: 16px 13px 16px; }
+  .du-en-jeu main.ml-page.cp-page { width: calc(100% - 16px); padding-top: 4px; }
+  .du-partie.ml-jeu { margin-top: 6px; }
+  .du-enonce.cm-enonce { font-size: 1.16rem; }
+  .du-entrees { grid-template-columns: minmax(0, 1fr); }
+}

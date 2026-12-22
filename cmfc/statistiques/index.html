@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Statistiques | Examen CMFC | Morand</title>
+<meta name="description" content="Statistiques d'étude pour l'examen de médecine familiale : réussite par sujet, sujets à revoir, activité et classements.">
+<meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/crds/crds.css">
+<link rel="stylesheet" href="/locomoteur/locomoteur.css">
+<link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
+<link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/compte/compte.css">
+<link rel="stylesheet" href="/cmfc/cmfc.css">
+<link rel="stylesheet" href="/cmfc/statistiques/statistiques.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/compte/compte.js" defer></script>
+<script src="/cmfc/suivi.js" defer></script>
+<script src="/cmfc/statistiques/statistiques.js" defer></script>
+</head>
+<body class="cp-corps cm-corps">
+<header class="cr-tete">
+  <a class="cr-marque" href="/">Morand</a>
+  <nav class="cr-onglets" aria-label="Outils Morand">
+    <a href="/wealth/">Wealth</a>
+    <a href="/guides/">Guide</a>
+    <a href="/map/">Map</a>
+    <a href="/crds/">CRDS</a>
+    <a href="/codes/">Codes</a>
+    <a href="/locomoteur/">MSK</a>
+  </nav>
+</header>
+<main class="ml-page cp-page cm-page st-page">
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><span>Statistiques</span></nav>
+  <svg class="cp-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="cp-or-plein" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca3"/><stop offset=".45" stop-color="#d2ad62"/><stop offset="1" stop-color="#9c7631"/></linearGradient>
+    <linearGradient id="cp-or-sombre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39a4e"/><stop offset="1" stop-color="#7d5a22"/></linearGradient>
+    <symbol id="cm-e-stats" viewBox="0 0 64 64"><rect fill="url(#cp-or-sombre)" x="9" y="34" width="12" height="20" rx="2"/><rect fill="url(#cp-or-plein)" x="26" y="22" width="12" height="32" rx="2"/><rect fill="url(#cp-or-sombre)" x="43" y="10" width="12" height="44" rx="2"/><rect fill="url(#cp-or-plein)" x="5" y="56" width="54" height="3.5" rx="1.75"/></symbol>
+  </defs></svg>
+  <section class="ml-jeu st-carte" aria-labelledby="st-titre">
+    <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#cm-e-stats"/></svg></span>
+    <h1 class="mc-titre" id="st-titre">Statistiques</h1>
+    <div class="mc-barre mc-barre-classement" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
+    <p class="st-note" id="st-compte"></p>
+    <p class="ml-message" id="st-chargement" role="status">Chargement…</p>
+    <div id="st-moi" hidden>
+      <dl class="st-tuiles" id="st-tuiles"></dl>
+
+      <section class="st-bloc" aria-labelledby="st-h-activite">
+        <h2 id="st-h-activite">30 derniers jours</h2>
+        <div class="st-jours" id="st-jours"></div>
+        <p class="st-axe" id="st-axe"></p>
+        <p class="st-note" id="st-jours-note" role="status"></p>
+      </section>
+
+      <section class="st-bloc" aria-labelledby="st-h-revoir">
+        <h2 id="st-h-revoir">Sujets à revoir</h2>
+        <p class="st-note" id="st-revoir-note"></p>
+        <ul class="st-revoir" id="st-revoir"></ul>
+      </section>
+
+      <div class="st-deux">
+        <section class="st-bloc" aria-labelledby="st-h-phase">
+          <h2 id="st-h-phase">Réussite par phase</h2>
+          <ul class="st-barres" id="st-phases"></ul>
+        </section>
+        <section class="st-bloc" aria-labelledby="st-h-milieu">
+          <h2 id="st-h-milieu">Réussite par milieu</h2>
+          <ul class="st-barres" id="st-milieux"></ul>
+        </section>
+      </div>
+      <p class="st-note">Entre parenthèses, le poids de chaque phase et de chaque milieu à l'examen. Les milieux ne concernent que les vignettes.</p>
+
+      <section class="st-bloc" aria-labelledby="st-h-sujets">
+        <h2 id="st-h-sujets">Par sujet</h2>
+        <details class="st-table"><summary id="st-sujets-resume">Tous les sujets</summary>
+          <table><thead><tr><th scope="col">Sujet</th><th scope="col">Vues</th><th scope="col">Réponses</th><th scope="col">Réussite</th></tr></thead><tbody id="st-sujets"></tbody></table>
+        </details>
+      </section>
+
+      <section class="st-bloc" aria-labelledby="st-h-duels">
+        <h2 id="st-h-duels">Mes duels</h2>
+        <p class="st-note" id="st-duels-note"></p>
+        <ul class="st-duels" id="st-duels"></ul>
+        <p class="st-centre"><a class="lo-bouton cm-or" href="/cmfc/duel/">Jouer un duel</a></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="ml-jeu st-carte" aria-labelledby="st-h-classement">
+    <h2 class="mc-titre" id="st-h-classement">Classements</h2>
+    <p class="mc-message" id="st-ferme" hidden>Les classements du CMFC ouvriront bientôt. D'ici là, vos records et vos duels sont gardés sur cet appareil ; ils y entreront ensuite.</p>
+    <div id="st-classement" hidden>
+      <div class="mc-choix"><label class="cache" for="st-epreuve">Épreuve</label><select id="st-epreuve"></select></div>
+      <ol class="mc-tableau" id="st-tableau"></ol>
+      <p class="mc-message" id="st-vous" hidden></p>
+    </div>
+  </section>
+
+  <details class="cr-sources">
+    <summary><h2>À propos</h2></summary>
+    <p class="cr-petit">Vos statistiques ne sont visibles que par vous. Les classements montrent le pseudo, le portrait et le score des personnes qui ont un compte et un pseudo. Le compte est celui de Géographie : il se modifie ou se supprime dans <a href="/capitales/compte/">Mon compte</a>.</p>
+    <p class="cr-petit">Une question à menu compte comme réussie quand toutes les bonnes réponses sont choisies. L'activité par jour se compte depuis le 22 décembre 2026.</p>
+  </details>
+</main>
+<footer class="cr-pied"><a href="/confidentialite/">Confidentialité</a><span>MMXXVI</span></footer>
+</body>
+</html>

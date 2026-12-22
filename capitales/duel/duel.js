@@ -479,6 +479,7 @@
       await paysPrets;
       const v = await requete("GET", "duels/" + c), j = v && v.joueurs;
       if (!j || !j.a) erreur("Aucune partie avec ce code.");
+      else if (v.jeu === "cmfc") erreur("Ce code est celui d'un duel de la section Examen CMFC : entrez-le sur la page de ce duel.");
       else if (j.a.id === MOI) await entrer(c, "a");
       else {
         // Votre place si vous y étiez déjà, sinon une place jamais prise (b, puis c), sinon celle d'un joueur parti. Une place est
