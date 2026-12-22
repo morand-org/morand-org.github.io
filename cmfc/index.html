@@ -37,7 +37,7 @@
 </header>
 <main class="ml-page cp-page cm-page">
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><span>Examen CMFC</span></nav>
-  <p class="cp-vers-accueil"><button type="button" id="cm-vers-accueil"><span aria-hidden="true">‹</span> Examen CMFC</button></p>
+  <p class="cp-vers-accueil"><button type="button" id="cm-vers-accueil"><span aria-hidden="true">‹</span> Examen CMFC</button><button type="button" class="cm-terminer" id="cm-terminer" hidden>Terminer</button></p>
   <section class="cr-intro ml-intro">
     <figure class="cm-banniere"><img src="/cmfc/banniere-cmfc.webp" srcset="/cmfc/banniere-cmfc-960.webp 960w, /cmfc/banniere-cmfc.webp 1728w" sizes="(max-width: 1000px) 100vw, 960px" alt="Préparation à l'examen du CMFC (Collège des médecins de famille du Canada)" width="1728" height="576" fetchpriority="high" decoding="async"></figure>
     <h1 class="cp-lecteur">Examen CMFC</h1>
@@ -155,9 +155,11 @@
 
   <!-- Question et correction -->
   <section class="ml-jeu cm-partie" id="cm-partie" hidden aria-labelledby="cm-enonce">
-    <p class="ml-sur cm-sur"><span id="cm-etat"></span><span class="cm-sur-droite"><span class="cm-chrono" id="cm-chrono" role="timer" hidden></span><span class="cm-statut-q" id="cm-statut-q"></span></span></p>
+    <div class="cm-carte">
+    <p class="ml-sur cm-sur"><span id="cm-etat"></span><span class="cm-sur-droite"><span class="cm-chrono" id="cm-chrono" role="timer" hidden></span><button type="button" class="cm-relire" id="cm-relire" hidden>Relire le cas</button></span></p>
     <div class="cm-progres" aria-hidden="true"><i id="cm-progres"></i></div>
-    <p class="cm-sujet" id="cm-sujet-q"></p>
+    <div class="cm-ligne"><p class="cm-sujet" id="cm-sujet-q"></p><span class="cm-statut-q" id="cm-statut-q"></span></div>
+    <div class="cm-zone" id="cm-zone">
     <div class="cm-cas" id="cm-cas">
       <p class="cm-cas-tete" id="cm-cas-tete"></p>
       <p class="cm-vignette" id="cm-vignette"></p>
@@ -167,15 +169,16 @@
       </div>
     </div>
     <p class="cm-enonce" id="cm-enonce" tabindex="-1"></p>
-    <p class="cm-consigne" id="cm-consigne" aria-live="polite"></p>
     <ol class="cm-choix" id="cm-choix"></ol>
-    <p class="cm-valider" id="cm-valider-p" hidden><button type="button" class="lo-bouton cm-or" id="cm-valider" disabled>Valider</button></p>
+    </div>
+    <p class="cm-valider" id="cm-voir-p" hidden><button type="button" class="lo-bouton cm-or" id="cm-voir">Voir les choix</button></p>
+    <div class="cm-valider" id="cm-valider-p" hidden><p class="cm-consigne" id="cm-consigne" aria-live="polite"></p><button type="button" class="lo-bouton cm-or" id="cm-valider" disabled>Valider</button></div>
+    </div>
     <div class="cm-corr" id="cm-corr" hidden>
       <p class="cm-verdict" id="cm-verdict" tabindex="-1"></p>
-      <div id="cm-corr-corps"></div>
-      <p class="cm-suite"><button type="button" class="lo-bouton cm-or" id="cm-suivante">Question suivante</button></p>
+      <div class="cm-corr-corps" id="cm-corr-corps"></div>
+      <p class="cm-suite"><button type="button" class="ml-btn-sec cm-replier" id="cm-replier">Mes choix</button><button type="button" class="lo-bouton cm-or" id="cm-suivante">Question suivante</button></p>
     </div>
-    <p class="cp-bas"><button type="button" class="ml-btn-sec" id="cm-terminer">Terminer</button></p>
   </section>
 
   <!-- Fin du défi, de la révision, du contre-la-montre ou de la série -->
