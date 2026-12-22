@@ -72,13 +72,17 @@ vite tous les sujets. Mêmes sources vérifiées, mêmes objectifs du registre, 
   `objectifs`, `sources` et `nuance_qc` facultative comme pour les cas. Pas de `pourquoi_pas` ni de vignette.
 - Environ 15 à 20 questions par sujet, tirées seulement des extraits déjà vérifiés ; chaque nouveau lot reçoit les deux formats.
 
+Dans chaque fichier, la bonne réponse est la première option (`bonnes: [0]`) ; la page mélange l'ordre. Le vérificateur ne peut pas savoir si
+la réponse désignée est la bonne : avant chaque publication, relire la liste « question → bonne réponse » (`node outils/cmfc/lister-reponses.mjs <rang> …`).
+Au lot 14, 107 réponses éclair sur 150 étaient mal désignées ; corrigées le jour même.
+
 Vérification de cohérence (registre, sources, cas et questions, questions éclair, règles du guide, couverture, répartition par milieu et par phase) :
 
 ```bash
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 67 sujets sur 105, 318 cas et 1224 questions, plus 1586 questions éclair, aucune relue ; 302 sources, 1730 extraits vérifiés.
+État au 2026-12-22 : 74 sujets sur 105, 348 cas et 1337 questions, plus 1736 questions éclair, aucune relue ; 358 sources, 1926 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|
@@ -105,9 +109,12 @@ node outils/cmfc/verifier-banque.mjs
 | Douleur chronique | 3 | 11 | 19 |
 | Douleur thoracique | 4 | 11 | 15 |
 | Dyspepsie | 4 | 16 | 20 |
+| Dysurie | 4 | 15 | 18 |
+| Empoisonnement | 4 | 15 | 25 |
 | Enfants | 4 | 14 | 15 |
 | Épistaxis | 3 | 12 | 22 |
 | Éruption cutanée | 4 | 16 | 24 |
+| Essoufflement | 4 | 14 | 20 |
 | Étourdissements | 4 | 14 | 22 |
 | Examen médical périodique et dépistage | 4 | 20 | 25 |
 | Faux croup | 4 | 15 | 19 |
@@ -120,6 +127,7 @@ node outils/cmfc/verifier-banque.mjs
 | Hypertension | 8 | 27 | 19 |
 | Œil rouge | 5 | 20 | 25 |
 | Infection urinaire | 4 | 19 | 23 |
+| Infections | 5 | 18 | 20 |
 | Infections des voies respiratoires supérieures | 4 | 17 | 25 |
 | Infections transmises sexuellement | 4 | 18 | 24 |
 | Infertilité | 4 | 15 | 23 |
@@ -140,17 +148,20 @@ node outils/cmfc/verifier-banque.mjs
 | Perte de connaissance | 5 | 17 | 26 |
 | Pneumonie | 4 | 18 | 27 |
 | Prostate | 5 | 22 | 30 |
+| Réanimation cardio-respiratoire | 5 | 21 | 24 |
 | Saignement gastro-intestinal | 4 | 15 | 22 |
 | Saignement vaginal | 4 | 16 | 25 |
 | Soins du nourrisson | 4 | 16 | 33 |
 | Soins palliatifs | 6 | 22 | 15 |
 | Suicide | 4 | 13 | 15 |
+| Thrombose veineuse profonde | 4 | 16 | 23 |
 | Thyroïde | 4 | 14 | 26 |
+| Toux | 4 | 14 | 20 |
 | Traumatisme | 5 | 19 | 27 |
 | Usage de substances et addiction | 4 | 14 | 27 |
 | Vaginite | 5 | 16 | 25 |
 
-Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 11 %, urgence 21 %, domicile 14 % (plan 55, 15, 15, 15) ; phases anamnèse 16 %, diagnostic 34 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 34 %, prévention 14 %.
+Répartition par rapport au plan directeur : milieux bureau 53 %, hôpital 11 %, urgence 21 %, domicile 15 % (plan 55, 15, 15, 15) ; phases anamnèse 16 %, diagnostic 34 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 35 %, prise en charge 34 %, prévention 14 %.
 
 Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
@@ -312,6 +323,13 @@ d'urgence, rachis), JAMC (goutte, polymyalgie rhumatismale, règle canadienne du
 (fractures et polytraumatisme de l'enfant), CORE Back Tool, Société canadienne de pédiatrie. Sources provinciales signalées dans la page :
 Protocole d'immunisation du Québec (tétanos), SAAQ, BC Emergency Health Services (traumatisme de l'adulte, choc, hypothermie)
 et HealthLink BC. Sans source canadienne lisible : KE-027-05 (toutes les vertèbres visibles à la radiographie), laissé de côté.
+
+Lot 14 (dysurie, empoisonnement, essoufflement, infections, réanimation cardio-respiratoire, thrombose veineuse profonde, toux ;
+choisi selon la recommandation, publication sans consultation). Sources nationales ou canadiennes : Thrombose Canada, JAMC,
+TREKK, Choisir avec soin, Parachute (prévention des intoxications), Société canadienne de soins intensifs et
+sociétés canadiennes déjà citées. Sources provinciales signalées dans la page : Centre antipoison du Québec, INESSS,
+BC Emergency Health Services (réanimation, intoxications) et HealthLink BC. Sans source canadienne lisible : les protocoles propres
+à la digitale et à la cocaïne (KE-084-04 est couvert par l'hyperkaliémie, les causes réversibles, les opioïdes et les tricycliques).
 
 ## Relecture des distracteurs (22 décembre 2026)
 

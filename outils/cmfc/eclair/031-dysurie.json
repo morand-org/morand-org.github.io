@@ -1,0 +1,596 @@
+{
+  "sujet": {
+    "rang": 31,
+    "titre": "Dysurie"
+  },
+  "note": "Lot 14, questions éclair.",
+  "questions": [
+    {
+      "id": "E-031-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-031-02"
+      ],
+      "enonce": "Cystite simple typique chez une femme de 25 ans : quand traiter ?",
+      "choix": [
+        "Immédiatement",
+        "Après la culture",
+        "Après l'échographie",
+        "Après trois jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La culture est facultative quand la probabilité est élevée.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-culture-facultative",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-031-02"
+      ],
+      "enonce": "Quel antibiotique est un premier choix pour la cystite simple ?",
+      "choix": [
+        "Nitrofurantoïne",
+        "Azithromycine",
+        "Ciprofloxacine",
+        "Amoxicilline"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les fluoroquinolones sont réservées à des situations particulières.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-cystite-femme",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-INESSS-IU-fluoroquinolones",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-031-01",
+        "KE-031-03"
+      ],
+      "enonce": "Quel symptôme rend une cystite moins probable chez une femme dysurique ?",
+      "choix": [
+        "Des pertes vaginales",
+        "Une urgence mictionnelle",
+        "Une pollakiurie",
+        "Une gêne sus-pubienne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des pertes ou une irritation orientent vers une vaginite ou une cervicite.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-differentiel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-03"
+      ],
+      "enonce": "Dysurie et écoulement chez un homme jeune : quel diagnostic ?",
+      "choix": [
+        "Urétrite",
+        "Cystite",
+        "Lithiase",
+        "Prostatite chronique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chlamydia trachomatis et Neisseria gonorrhoeae sont les germes à chercher.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-SY-manifestations",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-03"
+      ],
+      "enonce": "Quel test cherche la chlamydia chez un homme dysurique ?",
+      "choix": [
+        "Test d'amplification urinaire",
+        "Culture d'urine à mi-jet",
+        "Sérologie sur sang veineux",
+        "Cytologie urinaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On teste aussi la gonorrhée et les autres sites exposés.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-SY-evaluation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-03"
+      ],
+      "enonce": "Dysurie, fièvre et douleur périnéale soudaines chez l'homme : quel diagnostic ?",
+      "choix": [
+        "Prostatite aiguë",
+        "Hyperplasie bénigne",
+        "Balanite",
+        "Hydrocèle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le début est brusque, avec une douleur intense et de la fièvre.",
+      "sources": [
+        {
+          "extrait": "SRC-HPR-aigue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-031-03"
+      ],
+      "enonce": "Fillette avec dysurie et vulve rouge, culture négative : quelle exposition chercher ?",
+      "choix": [
+        "Le bain moussant",
+        "Le lait de vache",
+        "La piscine extérieure",
+        "Un animal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le savon et le bain moussant irritent la vulve.",
+      "sources": [
+        {
+          "extrait": "SRC-HDY-savon",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-03"
+      ],
+      "enonce": "Brûlure à la miction et douleur aux relations : quelle cause non urinaire évoquer ?",
+      "choix": [
+        "Vaginite",
+        "Appendicite",
+        "Hernie inguinale",
+        "Lombalgie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La vaginite cause des brûlures au contact de l'urine et une dyspareunie.",
+      "sources": [
+        {
+          "extrait": "SRC-HVA-brulure",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-03",
+        "KE-031-05"
+      ],
+      "enonce": "Dysurie à cultures négatives après la ménopause : quelle cause évoquer ?",
+      "choix": [
+        "Syndrome génito-urinaire",
+        "Cystite résistante",
+        "Lithiase rénale",
+        "Hyperactivité vésicale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ce syndrome touche une grande proportion des femmes ménopausées.",
+      "sources": [
+        {
+          "extrait": "SRC-IUM-sgum",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-031-05"
+      ],
+      "enonce": "Quel traitement prévient les cystites récidivantes après la ménopause ?",
+      "choix": [
+        "Œstrogène vaginal",
+        "Œstrogène transdermique",
+        "Antifongique mensuel",
+        "Corticostéroïde topique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il améliore la muqueuse, l'immunité locale et la flore vaginale.",
+      "sources": [
+        {
+          "extrait": "SRC-IUM-estrogene",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-011",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-031-05"
+      ],
+      "enonce": "Cystites récidivantes après les relations sexuelles : quelle prophylaxie proposer ?",
+      "choix": [
+        "Dose unique postcoïtale",
+        "Dose quotidienne à vie",
+        "Dose hebdomadaire",
+        "Cure de dix jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On cherche aussi les facteurs favorisants, dont les spermicides.",
+      "sources": [
+        {
+          "extrait": "SRC-IUM-postcoital",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-05"
+      ],
+      "enonce": "Quand faire une culture d'urine lors de cystites récidivantes ?",
+      "choix": [
+        "À chaque épisode symptomatique",
+        "Chaque mois, sans symptôme",
+        "Après chaque traitement",
+        "Une fois par année"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les cultures de contrôle sans symptôme mènent à des traitements inutiles.",
+      "sources": [
+        {
+          "extrait": "SRC-IUM-culture-recidive",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-IUM-controle",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-031-04"
+      ],
+      "enonce": "Quel facteur rend une infection urinaire à risque de complication ?",
+      "choix": [
+        "Sonde urinaire",
+        "Contraceptif oral",
+        "Âge de 30 ans",
+        "Vie sexuelle active"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le sexe masculin, un calcul, l'immunosuppression et un diabète mal maîtrisé en sont d'autres.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-complique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-04"
+      ],
+      "enonce": "Infection urinaire à risque de complication : quel examen est indispensable ?",
+      "choix": [
+        "Culture d'urine",
+        "Cystoscopie",
+        "Hémoglobine glyquée",
+        "Débitmétrie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La culture guide le choix de l'antibiotique et se fait avant la première dose.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-culture-compliquee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-04"
+      ],
+      "enonce": "Pyélonéphrite avec antécédent de calcul et fièvre persistante : quel examen demander ?",
+      "choix": [
+        "Imagerie rénale",
+        "Bandelette urinaire",
+        "Cytologie urinaire",
+        "Débit urinaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On cherche un obstacle ou un abcès.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-imagerie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-04",
+        "KE-031-05"
+      ],
+      "enonce": "Homme avec infections urinaires répétées : quelle cause prostatique évoquer ?",
+      "choix": [
+        "Prostatite chronique",
+        "Cancer débutant",
+        "Prostatite asymptomatique",
+        "Calcification bénigne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La prostatite chronique bactérienne cause souvent des infections urinaires répétées.",
+      "sources": [
+        {
+          "extrait": "SRC-HPR-chronique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-031-05"
+      ],
+      "enonce": "Homme âgé, dysurie et jet faible : quel facteur anatomique chercher ?",
+      "choix": [
+        "Hypertrophie de la prostate",
+        "Rein en fer à cheval",
+        "Phimosis congénital",
+        "Diverticule urétral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'obstruction favorise la rétention, puis l'infection.",
+      "sources": [
+        {
+          "extrait": "SRC-HDY-prostate",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-031-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-031-04"
+      ],
+      "enonce": "Quel signe chez une femme dysurique oriente vers une pyélonéphrite ?",
+      "choix": [
+        "Douleur au flanc",
+        "Urgence mictionnelle",
+        "Urine trouble",
+        "Pollakiurie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La fièvre, les frissons et les nausées accompagnent souvent cette douleur.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-IU-pyelo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

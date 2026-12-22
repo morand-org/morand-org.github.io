@@ -1,0 +1,658 @@
+{
+  "sujet": {
+    "rang": 53,
+    "titre": "Infections"
+  },
+  "note": "Lot 14, questions éclair.",
+  "questions": [
+    {
+      "id": "E-053-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-01b"
+      ],
+      "enonce": "Ulcère superficiel sans signe d'infection : faut-il un frottis ?",
+      "choix": [
+        "Non, il serait trompeur",
+        "Oui, avant le pansement",
+        "Oui, chaque semaine",
+        "Oui, au bord de la plaie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Toute plaie est colonisée ; le résultat serait trompeur.",
+      "sources": [
+        {
+          "extrait": "SRC-CWM-ulcere",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-01b"
+      ],
+      "enonce": "Urine malodorante sans symptôme urinaire : quelle analyse demander ?",
+      "choix": [
+        "Ni bandelette ni culture",
+        "Une culture à mi-jet",
+        "Une bandelette seule",
+        "Une cytologie urinaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une urine trouble ou malodorante n'est pas un signe spécifique d'infection.",
+      "sources": [
+        {
+          "extrait": "SRC-CWM-urine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-01a"
+      ],
+      "enonce": "Quel type de selles analyser pour Clostridioides difficile ?",
+      "choix": [
+        "Selles liquides",
+        "Selles formées",
+        "Écouvillon rectal",
+        "Selles sanglantes seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une selle formée peut être positive chez un porteur sans maladie.",
+      "sources": [
+        {
+          "extrait": "SRC-CWM-cdiff",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-01a"
+      ],
+      "enonce": "Quelle partie de la miction recueillir pour une culture d'urine ?",
+      "choix": [
+        "Le milieu du jet",
+        "Les premières gouttes",
+        "La fin du jet",
+        "Toute la miction"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le mi-jet réduit la contamination par les germes de la peau.",
+      "sources": [
+        {
+          "extrait": "SRC-HCU-jet",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-01a"
+      ],
+      "enonce": "Où frotter l'écouvillon pour une culture de gorge ?",
+      "choix": [
+        "Les amygdales",
+        "La langue",
+        "Les joues",
+        "Les gencives"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On frotte le fond de la gorge, les amygdales et les lésions visibles.",
+      "sources": [
+        {
+          "extrait": "SRC-HCG-technique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-04"
+      ],
+      "enonce": "Aîné confus, sans fièvre : que peut-on dire du sepsis ?",
+      "choix": [
+        "Il demeure possible",
+        "Il est écarté",
+        "Il est confirmé",
+        "Il est improbable"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'aîné atteint d'un sepsis n'a souvent pas de fièvre.",
+      "sources": [
+        {
+          "extrait": "SRC-BSE-age",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-04"
+      ],
+      "enonce": "Quel signe est particulièrement inquiétant dans un sepsis ?",
+      "choix": [
+        "Une hypothermie",
+        "Une fièvre à 39 °C",
+        "Des frissons",
+        "Une toux sèche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une température basse annonce un mauvais pronostic.",
+      "sources": [
+        {
+          "extrait": "SRC-BSE-hypothermie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-053-04"
+      ],
+      "enonce": "Quel antécédent augmente le risque de sepsis chez l'adulte ?",
+      "choix": [
+        "Une hospitalisation récente",
+        "Une rhinite saisonnière",
+        "Une migraine avec aura",
+        "Une hypothyroïdie traitée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'âge de plus de 65 ans, le diabète, le cancer et l'immunosuppression comptent aussi.",
+      "sources": [
+        {
+          "extrait": "SRC-BSE-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-04"
+      ],
+      "enonce": "Aîné léthargique, culture d'urine positive, sans symptôme urinaire : quelle conclusion ?",
+      "choix": [
+        "Une autre cause à chercher",
+        "Une cystite prouvée",
+        "Une pyélonéphrite probable",
+        "Une prostatite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La bactériurie est fréquente à cet âge et n'explique pas à elle seule un delirium.",
+      "sources": [
+        {
+          "extrait": "SRC-IUM-delirium",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-05"
+      ],
+      "enonce": "Quelle douleur fait craindre une fasciite nécrosante ?",
+      "choix": [
+        "Une douleur disproportionnée",
+        "Une douleur soulagée au repos",
+        "Une douleur au frottement",
+        "Une démangeaison"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les bulles et les crépitements sont tardifs et inconstants.",
+      "sources": [
+        {
+          "extrait": "SRC-NTM-douleur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-053-05"
+      ],
+      "enonce": "Fasciite nécrosante soupçonnée : qui appeler en urgence ?",
+      "choix": [
+        "Le chirurgien",
+        "Le dermatologue",
+        "Le radiologiste",
+        "L'allergologue"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le débridement rapide est déterminant ; l'imagerie retarde les soins.",
+      "sources": [
+        {
+          "extrait": "SRC-NTM-chirurgie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-NTM-imagerie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-053-03"
+      ],
+      "enonce": "Quel antibiotique ajouter à la bêta-lactamine dans une infection nécrosante ?",
+      "choix": [
+        "Clindamycine",
+        "Nitrofurantoïne",
+        "Azithromycine",
+        "Fosfomycine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On commence le traitement immédiatement, avant les cultures définitives.",
+      "sources": [
+        {
+          "extrait": "SRC-NTM-antibiotique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-053-05"
+      ],
+      "enonce": "Infection invasive à streptocoque A : qui évalue la prophylaxie des contacts ?",
+      "choix": [
+        "La santé publique",
+        "Le pharmacien",
+        "L'employeur",
+        "L'école"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les contacts étroits surveillent aussi l'apparition de symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-NTM-contacts",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-053-05"
+      ],
+      "enonce": "Que signifie l'hypotension chez un enfant infecté ?",
+      "choix": [
+        "Un choc tardif",
+        "Une déshydratation légère",
+        "Une fièvre élevée",
+        "Une réaction vagale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La tachycardie et la mauvaise perfusion apparaissent avant la chute de tension.",
+      "sources": [
+        {
+          "extrait": "SRC-TKS-hypotension",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-053-03",
+        "KE-053-06"
+      ],
+      "enonce": "Choc septique chez l'enfant : dans quel délai donner l'antibiotique ?",
+      "choix": [
+        "Une heure",
+        "Trois heures",
+        "Six heures",
+        "Douze heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ne retarde jamais l'antibiotique pour obtenir les cultures.",
+      "sources": [
+        {
+          "extrait": "SRC-TKS-antibiotique",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TKS-cultures",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-053-06"
+      ],
+      "enonce": "Choc septique chez l'enfant : quel volume de bolus donner ?",
+      "choix": [
+        "10 à 20 mL/kg",
+        "2 à 5 mL/kg",
+        "50 à 60 mL/kg",
+        "80 à 100 mL/kg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On donne le bolus en 5 à 10 minutes, puis on réévalue l'enfant.",
+      "sources": [
+        {
+          "extrait": "SRC-TKS-liquides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-053-02b"
+      ],
+      "enonce": "« Allergie » à la pénicilline dans l'enfance : que faire d'abord ?",
+      "choix": [
+        "Préciser la réaction",
+        "Éviter toute bêta-lactamine",
+        "Choisir une quinolone",
+        "Donner une dose double"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La plupart de ces allergies ne sont pas confirmées à l'évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-AMMI-penicilline",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-053-02b"
+      ],
+      "enonce": "Germe identifié par la culture : comment ajuster l'antibiotique ?",
+      "choix": [
+        "Réduire le spectre",
+        "Élargir le spectre",
+        "Ajouter un second agent",
+        "Prolonger la durée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La désescalade limite la résistance et les effets indésirables.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-ATB-desescalade",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-053-02b"
+      ],
+      "enonce": "Patient stable qui tolère les comprimés : quelle voie d'antibiotique privilégier ?",
+      "choix": [
+        "Orale",
+        "Intramusculaire",
+        "Intraveineuse",
+        "Sous-cutanée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les antibiotiques oraux bien absorbés évitent les complications des cathéters.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-AMMI-oral",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-053-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-053-03"
+      ],
+      "enonce": "Candidose vaginale typique après un antibiotique : quelle conduite adopter ?",
+      "choix": [
+        "Traitement sans analyse",
+        "Culture avant de traiter",
+        "Colposcopie",
+        "Échographie pelvienne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le traitement empirique est possible quand le tableau est typique et sans complication.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PV-antibiotique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

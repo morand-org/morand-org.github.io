@@ -1,0 +1,804 @@
+{
+  "sujet": {
+    "rang": 84,
+    "titre": "Réanimation cardio-respiratoire"
+  },
+  "note": "Lot 14, questions éclair.",
+  "questions": [
+    {
+      "id": "E-084-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-02"
+      ],
+      "enonce": "Quel geste améliore le plus la survie en fibrillation ventriculaire ?",
+      "choix": [
+        "Une défibrillation rapide",
+        "Une intubation immédiate",
+        "Du bicarbonate",
+        "De l'atropine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des compressions de qualité et une défibrillation rapide sont les priorités.",
+      "sources": [
+        {
+          "extrait": "SRC-BAR-priorites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-05"
+      ],
+      "enonce": "Quel rapport compressions-ventilations utiliser chez l'adulte au ballon-masque ?",
+      "choix": [
+        "30 pour 2",
+        "15 pour 2",
+        "5 pour 1",
+        "50 pour 2"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ce rapport s'applique tant qu'il n'y a pas de voie aérienne avancée.",
+      "sources": [
+        {
+          "extrait": "SRC-BAR-ratio",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-05",
+        "KE-084-09"
+      ],
+      "enonce": "Quel rapport utiliser chez l'enfant avec deux sauveteurs ?",
+      "choix": [
+        "15 pour 2",
+        "30 pour 2",
+        "10 pour 1",
+        "3 pour 1"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un sauveteur seul utilise 30 pour 2.",
+      "sources": [
+        {
+          "extrait": "SRC-BAP-ratio",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-04"
+      ],
+      "enonce": "Laquelle est une cause réversible d'arrêt cardiaque commençant par H ?",
+      "choix": [
+        "Hypovolémie",
+        "Hypertension",
+        "Hypercholestérolémie",
+        "Hyperthyroïdie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les H comprennent aussi l'hypoxie, l'acidose, l'hypo ou hyperkaliémie et l'hypothermie.",
+      "sources": [
+        {
+          "extrait": "SRC-BAR-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-01",
+        "KE-084-03"
+      ],
+      "enonce": "Quel médicament n'est plus donné de routine en activité électrique sans pouls ?",
+      "choix": [
+        "Atropine",
+        "Épinéphrine",
+        "Oxygène",
+        "Naloxone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'atropine, le bicarbonate, le calcium et le magnésium ne sont plus systématiques.",
+      "sources": [
+        {
+          "extrait": "SRC-BAR-abandonnes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-03"
+      ],
+      "enonce": "Quel médicament est le premier choix pour une bradycardie symptomatique ?",
+      "choix": [
+        "Atropine",
+        "Adénosine",
+        "Amiodarone",
+        "Métoprolol"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une bradycardie sans signe de mauvaise perfusion se surveille.",
+      "sources": [
+        {
+          "extrait": "SRC-BBR-atropine",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BBR-asymptomatique",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-03"
+      ],
+      "enonce": "Tachycardie ventriculaire avec pouls et hypotension : quel traitement choisir ?",
+      "choix": [
+        "Cardioversion synchronisée",
+        "Manœuvre de Valsalva",
+        "Adénosine intraveineuse",
+        "Stimulation transcutanée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le patient instable reçoit une cardioversion le plus tôt possible.",
+      "sources": [
+        {
+          "extrait": "SRC-BTV-synchronisee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-03"
+      ],
+      "enonce": "Tachycardie ventriculaire polymorphe instable : quel choc donner ?",
+      "choix": [
+        "Un choc non synchronisé",
+        "Un choc synchronisé",
+        "Une stimulation transcutanée",
+        "Une stimulation œsophagienne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La synchronisation est peu fiable quand les QRS changent de forme.",
+      "sources": [
+        {
+          "extrait": "SRC-BTV-polymorphe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-03"
+      ],
+      "enonce": "Comment traiter d'emblée une tachycardie régulière à QRS larges ?",
+      "choix": [
+        "Comme une tachycardie ventriculaire",
+        "Comme une tachycardie sinusale",
+        "Comme un flutter auriculaire",
+        "Comme une crise de panique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La grande majorité de ces tachycardies sont ventriculaires.",
+      "sources": [
+        {
+          "extrait": "SRC-BTV-presumer",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-03"
+      ],
+      "enonce": "Tachycardie supraventriculaire stable : quel médicament suit l'échec de la manœuvre de Valsalva ?",
+      "choix": [
+        "Adénosine",
+        "Atropine",
+        "Épinéphrine",
+        "Lidocaïne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La cardioversion est réservée au patient instable.",
+      "sources": [
+        {
+          "extrait": "SRC-BTS-adenosine",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BTS-cardioversion",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-03"
+      ],
+      "enonce": "Quel rythme est irrégulier, sans onde P visible ?",
+      "choix": [
+        "Fibrillation auriculaire",
+        "Tachycardie sinusale",
+        "Bloc du premier degré",
+        "Tachycardie ventriculaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Son irrégularité est totale, sans motif répétitif.",
+      "sources": [
+        {
+          "extrait": "SRC-BTS-FA",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-03"
+      ],
+      "enonce": "Tachycardie sinusale à 130 chez un patient fiévreux : que traiter en premier ?",
+      "choix": [
+        "La cause",
+        "La fréquence",
+        "L'anxiété",
+        "Le rythme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La tachycardie compense la douleur, la fièvre, l'hypovolémie ou l'hypoxie.",
+      "sources": [
+        {
+          "extrait": "SRC-BTS-compensatrice",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-04"
+      ],
+      "enonce": "Ondes T pointues et QRS larges : quelle anomalie soupçonner ?",
+      "choix": [
+        "Hyperkaliémie",
+        "Hypocalcémie",
+        "Hyponatrémie",
+        "Hypokaliémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'onde P peut s'aplatir, puis la bradycardie apparaît.",
+      "sources": [
+        {
+          "extrait": "SRC-BHK-ecg",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-084-04"
+      ],
+      "enonce": "Quel médicament récent peut causer une hyperkaliémie menaçante ?",
+      "choix": [
+        "Spironolactone",
+        "Furosémide",
+        "Salbutamol",
+        "Insuline"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les anti-inflammatoires et les inhibiteurs de l'enzyme de conversion diminuent aussi l'excrétion du potassium.",
+      "sources": [
+        {
+          "extrait": "SRC-BHK-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-04"
+      ],
+      "enonce": "Arythmie menaçante et hyperkaliémie soupçonnée : quand traiter ?",
+      "choix": [
+        "Sans attendre le laboratoire",
+        "Après deux dosages",
+        "Après une échocardiographie",
+        "Après la dialyse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le soupçon clinique peut suffire quand la vie est menacée.",
+      "sources": [
+        {
+          "extrait": "SRC-BHK-empirique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-04"
+      ],
+      "enonce": "Quelle est la cause d'un arrêt cardiaque lié aux opioïdes ?",
+      "choix": [
+        "Une hypoxie",
+        "Une arythmie primaire",
+        "Une hémorragie",
+        "Une embolie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La ventilation prime ; la naloxone aide peu une fois le cœur arrêté.",
+      "sources": [
+        {
+          "extrait": "SRC-BOP-arret",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-04",
+        "KE-084-09"
+      ],
+      "enonce": "Quelle est une cause fréquente d'arrêt cardiaque chez l'enfant ?",
+      "choix": [
+        "Hypoxémie",
+        "Infarctus",
+        "Dissection aortique",
+        "Hypertension"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C'est pourquoi la ventilation est si importante chez l'enfant.",
+      "sources": [
+        {
+          "extrait": "SRC-BAP-hypoxemie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-09"
+      ],
+      "enonce": "Quelle méthode estime le mieux le poids d'un enfant en l'absence de parent ?",
+      "choix": [
+        "Un ruban fondé sur la taille",
+        "Une formule selon l'âge",
+        "Une estimation à l'œil",
+        "Une courbe de croissance"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'estimation d'un parent reste la plus exacte lorsqu'elle est possible.",
+      "sources": [
+        {
+          "extrait": "SRC-BPG-poids",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BPG-age",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-05"
+      ],
+      "enonce": "Quelle manœuvre ouvre le mieux les voies aériennes d'un patient sans tonus ?",
+      "choix": [
+        "Subluxation de la mâchoire",
+        "Pression cricoïdienne",
+        "Rotation de la tête",
+        "Élévation des jambes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On progresse ensuite du moins invasif au plus invasif.",
+      "sources": [
+        {
+          "extrait": "SRC-BVO-subluxation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BVO-moins-invasif",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-05"
+      ],
+      "enonce": "Quel signe confirme une ventilation efficace au ballon-masque ?",
+      "choix": [
+        "Soulèvement du thorax",
+        "Pupilles réactives",
+        "Peau rosée",
+        "Abdomen distendu"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On vérifie aussi le murmure vésiculaire et l'état de conscience.",
+      "sources": [
+        {
+          "extrait": "SRC-BVO-efficacite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-084-06"
+      ],
+      "enonce": "Quel facteur justifie de prolonger une réanimation ?",
+      "choix": [
+        "Un rythme initial défibrillable",
+        "Un arrêt survenu sans témoin",
+        "Une asystolie dès le départ",
+        "Un âge avancé du patient"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un arrêt devant témoin et un retour temporaire du pouls comptent aussi.",
+      "sources": [
+        {
+          "extrait": "SRC-BCE-defibrillable",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BCE-temoin",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-08"
+      ],
+      "enonce": "Quel est l'effet de la présence des proches pendant une réanimation ?",
+      "choix": [
+        "Elle ne nuit pas au patient",
+        "Elle réduit la survie",
+        "Elle prolonge les efforts",
+        "Elle augmente les poursuites"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les effets psychologiques sont neutres ou favorables ; un accompagnateur soutient la famille.",
+      "sources": [
+        {
+          "extrait": "SRC-FAM-issues",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-FAM-accompagnateur",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-084-07"
+      ],
+      "enonce": "Qui décide de la réanimation d'un patient apte ?",
+      "choix": [
+        "Le patient",
+        "Son conjoint",
+        "Le médecin de garde",
+        "Son mandataire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une personne apte prend ses propres décisions de soins.",
+      "sources": [
+        {
+          "extrait": "SRC-BDI-apte",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-084-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-084-07"
+      ],
+      "enonce": "Quand réviser un niveau de soins déjà inscrit ?",
+      "choix": [
+        "À chaque changement de santé",
+        "Au changement de médecin",
+        "Au décès du conjoint",
+        "À intervalle fixe de cinq ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On le révise aussi à la demande de la personne et périodiquement.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-NIV-revision",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
