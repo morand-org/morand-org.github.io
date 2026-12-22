@@ -40,7 +40,11 @@ def references(page, mots):
     refs = []
     for m in re.finditer(r"\[(\d+)\]\s*(.*?)(?=\s*·\s*\[\d+\]|$)", texte):
         n, t = int(m.group(1)), m.group(2).strip()
-        uri = next((l["uri"] for l in liens if l["texte"] and (l["texte"][:15] in t or t[:15] in l["texte"])), None)
+        # Le lien retenu est celui dont le texte commence comme la référence, sur la plus grande longueur : un simple nom de revue
+        # commun (« The Journal of Hand Surgery ») ou un même premier auteur donnerait le lien d'une autre référence.
+        commun = lambda l: len(os.path.commonprefix([l["texte"], t]))
+        l = max((l for l in liens if l["texte"]), key=commun, default=None)
+        uri = re.sub(r"\?utm_.*$", "", l["uri"]) if l and commun(l) >= .9 * min(len(l["texte"]), len(t)) else None
         refs.append({"n": n, "texte": t, "url": uri})
     return refs
 
