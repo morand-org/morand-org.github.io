@@ -1,0 +1,718 @@
+{
+ "sujet": {
+  "rang": 57,
+  "titre": "Infertilité"
+ },
+ "note": "Les directives de la SOGC sur l'infertilité ne se téléchargent pas depuis cette session : les questions s'appuient sur la synthèse canadienne de la FMPE (mai 2024). L'adoption relève des provinces ; l'exemple du Québec est signalé.",
+ "cas": [
+  {
+   "id": "C-057-01",
+   "milieu": "bureau",
+   "vignette": "Sofia, 31 ans, et Marc, 33 ans, tentent de concevoir depuis huit mois. Sofia a des cycles de 28 à 30 jours, avec une sensibilité des seins avant ses règles. Ils n'ont pas de problème de santé connu. Ils s'inquiètent et demandent « tous les tests ».",
+   "questions": [
+    {
+     "id": "Q-057-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-057-01a"
+     ],
+     "enonce": "Quels renseignements sont les plus utiles à cette étape ? Choisissez-en TROIS.",
+     "choix": [
+      "La fréquence et le moment des relations",
+      "Les grossesses antérieures de chacun",
+      "Une difficulté sexuelle, comme la dyspareunie",
+      "La durée totale de prise de la pilule",
+      "Les positions adoptées pendant les relations",
+      "La température basale des six derniers mois",
+      "L'usage passé d'un stérilet",
+      "Le repos de Sofia après les relations",
+      "Un vaccin reçu dans l'année"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), l'anamnèse porte sur la fréquence des relations, les dysfonctionnements sexuels, la durée de l'infertilité et l'histoire de reproduction, gynécologique et menstruelle. On présume à tort que les adultes connaissent bien les principes de la conception.",
+     "pourquoi_pas": {
+      "3": "La prise antérieure de la pilule ne cause pas d'infertilité.",
+      "4": "Aucune position n'améliore les chances de conception.",
+      "5": "La température basale ne situe pas l'ovulation de façon fiable.",
+      "6": "Un stérilet antérieur n'augmente pas le risque d'infertilité.",
+      "7": "Rester couchée après les relations n'améliore pas les chances.",
+      "8": "Un vaccin ne cause pas d'infertilité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-anamnese",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-education",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-057-01b"
+     ],
+     "enonce": "L'anamnèse et l'examen sont normaux. Quand commencez-vous le bilan d'infertilité ? Choisissez-en UNE.",
+     "choix": [
+      "Après 12 mois d'essais",
+      "Après 24 mois d'essais",
+      "Dès cette visite, pour les deux",
+      "Dès cette visite, pour elle seulement",
+      "Après trois cycles de clomifène"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), le bilan commence après 12 mois si la partenaire féminine a moins de 35 ans, en l'absence de facteur de risque. D'ici là, on conseille et on rassure.",
+     "pourquoi_pas": {
+      "1": "Attendre deux ans retarderait inutilement le bilan.",
+      "2": "À 31 ans et sans facteur de risque, huit mois d'essais ne justifient pas un bilan.",
+      "3": "Le bilan est prématuré, et il viserait les deux partenaires.",
+      "4": "On ne traite pas avant d'avoir évalué, et elle ovule probablement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-delai",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-057-02"
+     ],
+     "enonce": "Sofia note sa température chaque matin pour savoir quand avoir des relations. Quel moyen lui suggérez-vous plutôt ? Choisissez-en UNE.",
+     "choix": [
+      "Un test urinaire d'ovulation à domicile",
+      "Une relation unique au 14e jour du cycle",
+      "Un dosage sanguin d'estradiol chaque semaine",
+      "Une échographie des ovaires chaque mois",
+      "Une abstinence de dix jours avant l'ovulation"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), la température basale ne permet pas de situer l'ovulation de façon fiable. Les tests urinaires de LH sont plus utiles : les relations sont conseillées le jour du test positif et le lendemain.",
+     "pourquoi_pas": {
+      "1": "Le jour de l'ovulation varie, et la fenêtre fertile dure plusieurs jours.",
+      "2": "Ce suivi est coûteux et inutile à cette étape.",
+      "3": "Ce suivi n'est pas indiqué chez un couple sans facteur de risque.",
+      "4": "Une longue abstinence peut nuire à la qualité du sperme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-LH",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-ovulation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-057-02"
+     ],
+     "enonce": "Sofia ne prend aucun supplément et n'a pas de facteur de risque d'anomalie du tube neural. Que lui conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Acide folique, 0,4 mg par jour dès maintenant",
+      "Acide folique, 5 mg par jour dès maintenant",
+      "Acide folique, 0,4 mg dès le test positif",
+      "Acide folique, 1 mg à partir de 12 semaines",
+      "Vitamine B12, 1 mg par jour dès maintenant"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), au moins 0,4 mg d'acide folique par jour est recommandé avant la conception lorsque le risque est faible. Des doses plus fortes sont réservées aux risques modérés ou élevés.",
+     "pourquoi_pas": {
+      "1": "Les doses de 4 à 5 mg visent les personnes à risque élevé.",
+      "2": "Le tube neural se ferme tôt : il faut commencer avant la conception.",
+      "3": "À 12 semaines, le tube neural est déjà fermé.",
+      "4": "La vitamine B12 ne remplace pas l'acide folique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-folique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-057-02",
+   "milieu": "bureau",
+   "vignette": "En téléconsultation, Isabelle, 38 ans, et Yanick, 41 ans, vous disent essayer de concevoir depuis sept mois. Isabelle a des cycles réguliers et un enfant de 9 ans d'une union antérieure. Yanick s'entraîne six fois par semaine et n'a pas d'enfant. Leur village est à trois heures de la clinique de fertilité.",
+   "questions": [
+    {
+     "id": "Q-057-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-057-03",
+      "KE-057-04"
+     ],
+     "enonce": "Quelle est la meilleure conduite ? Choisissez-en UNE.",
+     "choix": [
+      "Commencer le bilan des deux maintenant",
+      "Commencer le bilan de Yanick, sans enfant",
+      "Attendre 12 mois d'essais avant tout bilan",
+      "Attendre, car Isabelle a déjà conçu",
+      "Évaluer Isabelle, puis Yanick si c'est normal"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), le bilan commence après 6 mois à partir de 35 ans, car la fertilité décline plus vite. L'évaluation des deux partenaires se fait en même temps.",
+     "pourquoi_pas": {
+      "1": "L'âge d'Isabelle compte autant : on évalue les deux.",
+      "2": "Le délai de 12 mois vaut avant 35 ans.",
+      "3": "Une grossesse passée ne garantit pas la fertilité à 38 ans.",
+      "4": "Une évaluation l'une après l'autre fait perdre du temps."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-delai",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-deux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-age",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-057-04",
+      "KE-057-01a"
+     ],
+     "enonce": "Que cherchez-vous chez Yanick qui pourrait altérer son sperme ? Choisissez-en TROIS.",
+     "choix": [
+      "La prise de stéroïdes anabolisants",
+      "Le tabagisme",
+      "Une maladie fébrile récente",
+      "Des éjaculations trop fréquentes",
+      "Une circoncision à la naissance",
+      "Un asthme traité par inhalateur",
+      "Une hernie ombilicale opérée",
+      "Une prise unique d'ibuprofène",
+      "Une course à pied modérée"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), les stéroïdes anabolisants abaissent les gonadotrophines et la testostérone endogène, le tabac nuit directement aux spermatozoïdes, et une maladie récente peut altérer le sperme jusqu'à trois mois après le rétablissement.",
+     "pourquoi_pas": {
+      "3": "L'éjaculation fréquente ne nuit pas à la fertilité ; c'est une idée reçue.",
+      "4": "La circoncision n'altère pas le sperme.",
+      "5": "L'asthme et ses inhalateurs n'altèrent pas le sperme.",
+      "6": "C'est une chirurgie inguinale, et non ombilicale, qui peut léser le canal déférent.",
+      "7": "Une prise isolée n'explique pas une infertilité.",
+      "8": "Un exercice modéré ne nuit pas au sperme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-steroides",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-tabac",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-sperme-delai",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-057-04"
+     ],
+     "enonce": "Son spermogramme montre une concentration légèrement basse. Il a eu une pneumonie trois semaines plus tôt. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Répéter l'analyse dans trois mois",
+      "Répéter l'analyse cette semaine",
+      "Prescrire de la testostérone",
+      "Demander une biopsie testiculaire",
+      "Passer d'emblée à la fécondation in vitro"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), un spermogramme anormal doit être refait, à au moins un mois d'intervalle. Une maladie récente peut fausser le résultat jusqu'à trois mois après le rétablissement.",
+     "pourquoi_pas": {
+      "1": "Une reprise si rapide refléterait encore la maladie.",
+      "2": "La testostérone exogène supprime la production de spermatozoïdes.",
+      "3": "Un examen effractif est prématuré devant une anomalie légère.",
+      "4": "On confirme l'anomalie avant d'envisager la procréation assistée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-sperme-delai",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-sperme",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-057-05"
+     ],
+     "enonce": "Le couple songe aussi à adopter un enfant au pays « si ça ne marche pas d'ici l'été ». Que leur dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Que l'attente peut durer plusieurs années",
+      "Qu'il faut finir les traitements avant de s'inscrire",
+      "Que l'enfant d'Isabelle les rend inadmissibles",
+      "Que l'évaluation psychosociale est facultative",
+      "Qu'un médecin doit attester leur infertilité"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'adoption est une option à aborder tôt, car le processus est long. Selon Éducaloi, une adoption régulière au Québec peut prendre plusieurs années, et selon Québec.ca, les délais varient d'une région à l'autre.",
+     "pourquoi_pas": {
+      "1": "Rien n'oblige à terminer les traitements ; attendre allonge le délai.",
+      "2": "Avoir déjà un enfant n'empêche pas d'adopter.",
+      "3": "Au Québec, l'évaluation psychosociale est obligatoire.",
+      "4": "L'infertilité n'est pas une condition de l'adoption."
+     },
+     "nuance_qc": "L'adoption relève des provinces. Au Québec, on s'inscrit au service d'adoption de sa région ; l'adoption en banque mixte est généralement plus rapide que l'adoption régulière.",
+     "sources": [
+      {
+       "extrait": "SRC-EDUCALOI-delai",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-QC-AD-delais",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-QC-AD-evaluation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-057-03",
+   "milieu": "bureau",
+   "vignette": "Priya, 28 ans, tente de concevoir depuis quatre mois. Ses cycles durent de 45 à 70 jours depuis l'adolescence. Elle a une pilosité foncée au menton et à l'abdomen, un IMC de 32 et des règles douloureuses. Sa mère a un diabète de type 2.",
+   "questions": [
+    {
+     "id": "Q-057-009",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-057-06"
+     ],
+     "enonce": "Quels éléments de ce tableau sont des critères du syndrome des ovaires polykystiques ? Choisissez-en DEUX.",
+     "choix": [
+      "Ses cycles de 45 à 70 jours",
+      "Sa pilosité foncée au menton",
+      "Son IMC de 32",
+      "Ses règles douloureuses",
+      "Le diabète de sa mère",
+      "Ses quatre mois d'essais"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), le diagnostic repose sur deux des trois critères de Rotterdam : oligo-ovulation ou anovulation (cycles de plus de 35 jours), hyperandrogénie clinique ou biochimique et ovaires polykystiques à l'échographie. Il faut aussi exclure les autres causes.",
+     "pourquoi_pas": {
+      "2": "L'obésité accompagne souvent le syndrome, mais n'est pas un critère.",
+      "3": "La dysménorrhée n'est pas un critère.",
+      "4": "Cet antécédent justifie un dépistage du diabète, mais n'est pas un critère.",
+      "5": "La durée des essais n'est pas un critère."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-SOPK",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-010",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-057-06",
+      "KE-057-01b"
+     ],
+     "enonce": "Quelles analyses demandez-vous d'abord pour exclure une autre cause à ses cycles longs ? Choisissez-en TROIS.",
+     "choix": [
+      "Une TSH",
+      "Une prolactine",
+      "Une β-hCG",
+      "Un CA-125",
+      "Un caryotype",
+      "Une ferritine",
+      "Une vitamine D",
+      "Un estradiol salivaire",
+      "Une AMH"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), le bilan comprend la β-hCG et la TSH, et la prolactine doit être dosée chez une femme en oligoménorrhée. Il n'y a pas de raison de retarder ce bilan quand les cycles évoquent un syndrome des ovaires polykystiques.",
+     "pourquoi_pas": {
+      "3": "Le CA-125 n'évalue pas un trouble de l'ovulation.",
+      "4": "Un caryotype n'est pas un examen de première ligne ici.",
+      "5": "La ferritine n'explique pas des cycles longs depuis l'adolescence.",
+      "6": "La vitamine D n'explique pas l'anovulation.",
+      "7": "Les dosages salivaires ne sont pas recommandés.",
+      "8": "L'AMH évalue la réserve ovarienne, pas la cause des cycles longs."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-prolactine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-TSH",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-precoce",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-057-06",
+      "KE-057-02"
+     ],
+     "enonce": "Le diagnostic est confirmé. Quel objectif réaliste pourrait suffire à rétablir son ovulation ? Choisissez-en UNE.",
+     "choix": [
+      "Perdre 5 % de son poids",
+      "Perdre 25 % de son poids",
+      "Atteindre un IMC sous 25",
+      "Suivre une diète sans gluten",
+      "Cesser toute activité physique intense"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), une perte de poids de seulement 5 % a été associée à la reprise de l'ovulation chez les femmes atteintes du syndrome des ovaires polykystiques.",
+     "pourquoi_pas": {
+      "1": "Une perte aussi importante n'est pas nécessaire.",
+      "2": "Un IMC normal n'est pas exigé pour ovuler de nouveau.",
+      "3": "Une diète sans gluten n'a pas cet effet.",
+      "4": "L'activité physique est bénéfique ; seul l'excès peut nuire à l'ovulation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-poids",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-057-04",
+   "milieu": "hopital",
+   "vignette": "Vous traitez à l'hôpital Nadine, 41 ans, admise pour une salpingite bilatérale. Elle tente de concevoir depuis trois mois avec Philippe, 45 ans. Elle a des cycles de 27 jours, précédés d'une sensibilité des seins et d'irritabilité. Elle a pris la pilule pendant dix ans. Son IMC est de 24.",
+   "questions": [
+    {
+     "id": "Q-057-012",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-057-01b",
+      "KE-057-03"
+     ],
+     "enonce": "Quels éléments justifient de devancer le bilan de fertilité ? Choisissez-en DEUX.",
+     "choix": [
+      "Son âge",
+      "Sa salpingite",
+      "Ses dix ans de pilule",
+      "Ses cycles de 27 jours",
+      "Son IMC de 24",
+      "Son irritabilité avant les règles"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), le bilan commence le plus tôt possible après 40 ans. Un facteur de risque d'obstruction tubaire, comme une infection pelvienne, justifie aussi une évaluation plus précoce.",
+     "pourquoi_pas": {
+      "2": "La pilule ne diminue pas la fertilité à long terme.",
+      "3": "Des cycles de 27 jours sont normaux.",
+      "4": "Un IMC de 24 est normal.",
+      "5": "Des symptômes prémenstruels évoquent plutôt des cycles ovulatoires."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-delai",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-precoce",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-057-02"
+     ],
+     "enonce": "Vous revoyez Nadine après sa guérison. Elle veut un dosage pour confirmer qu'elle ovule. Quand doser la progestérone ? Choisissez-en UNE.",
+     "choix": [
+      "Sept jours avant les règles prévues",
+      "Le premier jour des règles",
+      "Au troisième jour du cycle",
+      "Le jour du test de LH positif",
+      "La veille de l'ovulation prévue"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), une progestérone de plus de 10 nmol/L en phase lutéale, 7 jours avant la date prévue des règles, confirme l'ovulation. Des cycles réguliers avec symptômes prémenstruels la laissent déjà supposer.",
+     "pourquoi_pas": {
+      "1": "La progestérone est basse au début des règles.",
+      "2": "On dose la FSH et l'estradiol au 3e jour, pas la progestérone.",
+      "3": "Le pic de LH précède l'ovulation : la progestérone est encore basse.",
+      "4": "Avant l'ovulation, la progestérone est encore basse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-progesterone",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-ovulation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-057-04"
+     ],
+     "enonce": "Philippe se dit en santé et ne voit pas pourquoi on l'évaluerait. Quel examen lui proposez-vous dès maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Un spermogramme",
+      "Une échographie scrotale",
+      "Un dosage de la FSH",
+      "Un caryotype",
+      "Une biopsie testiculaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), l'évaluation d'une personne produisant des spermatozoïdes devrait comporter un spermogramme dans chaque cas, en même temps que le bilan de sa partenaire.",
+     "pourquoi_pas": {
+      "1": "L'échographie sert à préciser une masse trouvée à l'examen.",
+      "2": "La FSH vient après un spermogramme anormal persistant.",
+      "3": "Le caryotype est réservé à des anomalies marquées.",
+      "4": "La biopsie relève du spécialiste, après un bilan anormal."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-sperme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-IN-deux",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-057-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-057-01a",
+      "KE-057-04"
+     ],
+     "enonce": "Les résultats tardent. Nadine pleure et dit que leurs relations sexuelles « sont devenues une corvée ». Que faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Explorer et valider leur détresse",
+      "Prescrire un antidépresseur",
+      "Conseiller une pause d'un an",
+      "Rappeler que le stress nuit à la conception",
+      "Accélérer le bilan sans en discuter"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur l'infertilité (2024), le chagrin, la tristesse et la colère sont fréquents, et le coït programmé ajoute un fardeau à la santé mentale. On reconnaît cette détresse et on rassure : l'infertilité est un problème courant.",
+     "pourquoi_pas": {
+      "1": "Rien n'indique encore un trouble dépressif à traiter par un médicament.",
+      "2": "À 41 ans, une pause d'un an réduirait leurs chances.",
+      "3": "Cette remarque culpabilise le couple.",
+      "4": "Accélérer le bilan ne répond pas à la détresse exprimée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-IN-soutien",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

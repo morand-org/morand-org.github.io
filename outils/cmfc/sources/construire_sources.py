@@ -3631,6 +3631,8 @@ SOURCES += [
      E("SRC-PCQ-decision", "Chapitre 2, p. 5", ["même si les personnes veulent avoir le contrôle sur la sélection finale de leur contraceptif, elles désirent que leur fournisseur de soins participe au processus de décision", "Le counseling contraceptif et, en particulier, l’approche de décision partagée sont associés à la satisfaction des personnes"], ["KE-014-01", "KE-014-03c"], PCQ),
      E("SRC-PCQ-ajustement", "Chapitre 2, p. 4", ["d’effectuer un test de triage pour éliminer l’infection à Chlamydia trachomatis et Neisseria gonorrhoeae avant tout ajustement."], ["KE-014-04", "KE-014-03b"], PCQ),
      E("SRC-PCQ-consentement", "Chapitre 4, p. 18", ["Le mineur de 14 ans et plus peut, néanmoins, consentir seul à ces soins"], ["KE-014-03c", "KE-014-05"], PCQ),
+     E("SRC-PCQ-mythes", "Chapitre 2, tableau 3, p. 7", ["Donner des informations simples et limitées", "Offrir une explication alternative convaincante pour remplacer le mythe"], ["KE-014-03c", "KE-014-01"], PCQ),
+     E("SRC-PCQ-CU-anamnese", "Chapitre 4, évaluation", ["Date et heure de la dernière RSNP.", "Circonstances de la dernière RSNP (dépistage d’une agression sexuelle).", "Date du début de la dernière menstruation.", "Interaction entre l’UPA et les progestatifs pris au cours des 7 jours précédant la prise de COU : pourrait diminuer l’efficacité de l’UPA."], ["KE-014-05", "KE-014-06", "KE-014-02"], PCQ),
      E("SRC-PCQ-CU-cuivre", "Chapitre 4, p. 20 à 22", ["Le stérilet au cuivre d’urgence est la méthode de contraception d’urgence la plus efficace", "Le stérilet au cuivre d’urgence est la méthode contraceptive d’urgence la plus efficace quel que soit l’IMC"], ["KE-014-05"], PCQ),
      E("SRC-PCQ-CU-delai-cuivre", "Chapitre 4, p. 21", ["Insérer le stérilet au cuivre d’urgence jusqu’à 7 jours après une RSNP, en présence d’un test de grossesse urinaire négatif avant l’insertion"], ["KE-014-06", "KE-014-05"], PCQ),
      E("SRC-PCQ-CU-delai-oral", "Chapitre 4, p. 22", ["Offrir l’UPA ou le LNG lorsque la COU sera utilisée ≤ 72 heures suivant une RSNP", "Favoriser l’UPA lorsque la COU sera utilisée > 72 et ≤ 120 heures suivant une RSNP"], ["KE-014-06", "KE-014-05"], PCQ),
@@ -3658,6 +3660,11 @@ SOURCES += [
     "Contraception régulière et d'urgence en première ligne.", [
      E("SRC-FMPE-CO-CI", "Contraceptifs oraux combinés, contre-indications formelles", ["Âge ≥ 35 ans et tabagisme ≥ 15 cigarettes/ jour.", "TEV : aiguë, ou en cas de risque accru de récidive"], ["KE-014-03a"], FCO),
      E("SRC-FMPE-CO-migraine", "Contraceptifs oraux combinés, contre-indications formelles", ["La migraine avec aura est une contre-indication formelle des COC."], ["KE-014-03a"], FCO),
+     E("SRC-FMPE-CO-DIU-fertilite", "Dispositifs intra-utérins, risques", ["Les DIU n’augmentent pas le risque d’infertilité"], ["KE-014-03c", "KE-014-01"], FCO),
+     E("SRC-FMPE-CO-CRAP", "Contraception réversible à action prolongée", ["Il s’agit des méthodes réversibles les plus efficaces. Elles sont recommandées en première intention à la plupart des adolescentes et aux femmes"], ["KE-014-01", "KE-014-03d"], FCO),
+     E("SRC-FMPE-CO-ITS-DIU", "ITS et pose du DIU", ["le traitement standard peut être administré après l’insertion du DIU, celui-ci pouvant rester en place"], ["KE-014-03b"], FCO),
+     E("SRC-FMPE-CO-menopause", "Périménopause", ["Les femmes sexuellement actives auront besoin d’un schéma contraceptif continu jusqu’à ce que la ménopause soit confirmée (12 mois après leurs dernières menstruations)."], ["KE-014-01"], FCO),
+     E("SRC-FMPE-CO-terme", "Encadré 2, terminologie", ["Il faut éviter d’employer le terme « pilule du lendemain » avec les patientes.", "les contraceptifs d’urgence sont efficaces dans les 5 à 7 jours suivant des rapports sexuels non protégés, selon la méthode utilisée"], ["KE-014-06", "KE-014-05"], FCO),
      E("SRC-FMPE-CO-suivi-CU", "Contraception d'urgence, étapes suivantes", ["Envisager un test de grossesse trois semaines après la prise d’un contraceptif d’urgence, quel que soit le statut des prochaines menstruations", "en retard de plus de 7 jours; • plus légères que d’habitude; • associées à des douleurs abdominales ne concordant pas avec la dysménorrhée de la patiente (reflétant la possibilité d’une grossesse extra-utérine)."], ["KE-014-05"], FCO),
      E("SRC-FMPE-CO-bariatrique", "Contraceptifs oraux combinés", ["Chez les patientes ayant subi une chirurgie bariatrique par une technique chirurgicale malabsorptive, l’efficacité réduite des COC l’emporte sur ses avantages."], ["KE-014-02"], FCO),
      E("SRC-FMPE-CO-lamotrigine", "Interactions médicamenteuses", ["Les CHC peuvent réduire les concentrations de lamotrigine."], ["KE-014-03a"], FCO),
@@ -3683,7 +3690,7 @@ SOURCES += [
      E("SRC-FMPE-IN-steroides", "Médicaments et stérilité masculine", ["L’utilisation de stéroïdes anabolisants et androgéniques à des fins récréatives peut réduire les taux sériques de gonadotrophine et de testostérone endogène."], ["KE-057-04", "KE-057-01a"], FIN),
      E("SRC-FMPE-IN-SOPK", "Encadré 7, diagnostic du SOPK", ["Le diagnostic du SOPK repose sur la présence de deux des trois critères de Rotterdam suivants", "Oligo-ovulation ou anovulation (cycles menstruels de < 21 ou > 35 jours; ou < 8 cycles par an) • Signes cliniques ou biochimiques d’hyperandrogénie", "Morphologie ovarienne polykystique à l’échographie"], ["KE-057-06"], FIN),
      E("SRC-FMPE-IN-prolactine", "Dosage de la prolactine", ["Le dosage de la prolactine doit être effectué dans le cadre d’une évaluation exhaustive du SOPK chez les femmes présentant une oligoménorrhée ou une aménorrhée.", "Le dosage de la prolactine peut également être envisagé en cas de signes d’hyperprolactinémie (p. ex., galactorrhée)."], ["KE-057-06"], FIN),
-     E("SRC-FMPE-IN-TSH", "Examen physique et tests", ["l’évaluation de la fonction thyroïdienne (notamment la TSH)"], ["KE-057-06"], FIN),
+     E("SRC-FMPE-IN-TSH", "Examen physique et tests", ["l’évaluation de la fonction thyroïdienne (notamment la TSH)", "le dosage de la β-HCG"], ["KE-057-06"], FIN),
      E("SRC-FMPE-IN-poids", "SOPK et poids", ["une perte pondérale de seulement 5 % a été associée à la reprise de l’ovulation."], ["KE-057-02", "KE-057-06"], FIN),
      E("SRC-FMPE-IN-folique", "Acide folique", ["La prise d’acide folique avant la conception, à raison d’au moins 0,4 mg par jour, est recommandée lorsque le risque d’anomalies du tube neural est faible."], ["KE-057-02"], FIN),
      E("SRC-FMPE-IN-soutien", "Répercussions psychologiques", ["Les sentiments de chagrin, de tristesse et de colère sont fréquents.", "le stress du coït programmé peut représenter un fardeau supplémentaire sur le plan de la santé mentale."], ["KE-057-01a", "KE-057-04"], FIN),
@@ -3765,6 +3772,8 @@ SOURCES += [
      E("SRC-INESSS-PV-grossesse", "Prélèvements et analyses", ["Possibilité de grossesse ou microrragies prémenstruelles ou postmenstruelles ou saignements postcoïtaux • un test de grossesse"], ["KE-086-01", "KE-102-01"], IPV),
      E("SRC-INESSS-PV-cervicite", "Prélèvements, exsudat purulent", ["un prélèvement vaginal ou endocervical pour la recherche de C. trachomatis et N. gonorrhoeae par test d’amplification des acides nucléiques (TAAN)2 et un prélèvement endocervical pour une culture de N. gonorrhoeae"], ["KE-102-01"], IPV),
      E("SRC-INESSS-PV-amsel", "3.1, critères d'Amsel", ["Pertes vaginales homogènes, texture laiteuse; • pH vaginal > 4,5; • Dégagement d’une odeur d’amine à la suite de l’ajout d’hydroxyde de potassium (KOH)."], ["KE-102-01", "KE-102-03"], IPV),
+     E("SRC-INESSS-PV-tableau", "Annexes I et II, tableaux comparatifs", ["Adhérentes, homogènes, fluides", "Épaisses, grumeleuses", "Apparence écumeuse", "pH vaginal ≤ 4,5"], ["KE-102-01", "KE-102-02", "KE-102-03"], IPV),
+     E("SRC-INESSS-PV-antibiotique", "Annexe I, note 2", ["Facteur prédisposant : utilisation récente d’antibiotiques."], ["KE-102-01", "KE-102-05"], IPV),
      E("SRC-INESSS-PV-recidive", "3.2, candidose", ["Si les symptômes empirent ou s’ils persistent ou réapparaissent après le traitement, un examen physique et des analyses de laboratoire doivent être effectués avant de proposer un nouveau traitement."], ["KE-102-01"], IPV),
      E("SRC-INESSS-PV-asymptomatique", "3.7, personne asymptomatique au moment des résultats", ["Résultat obtenu compatible avec une vaginose bactérienne* ou une candidose vulvovaginale : informer la personne du résultat, mais ne pas proposer de nouveau traitement."], ["KE-102-03"], IPV),
      E("SRC-INESSS-PV-enceinte", "3.7, note", ["Chez une personne enceinte : toujours traiter la vaginose bactérienne, que la personne soit symptomatique ou non au moment de l’obtention des résultats."], ["KE-102-03"], IPV),
@@ -3822,7 +3831,7 @@ SOURCES += [
      E("SRC-HLBC-EC-signes", "Symptômes", ["Belly, pelvic, or shoulder pain. It most often starts 6 to 8 weeks after a missed period. The belly pain may be sharp on one side at first and then may spread. Vaginal bleeding. It may be light."], ["KE-086-02a"], L10 + "web/hlbc-ect.txt"),
      E("SRC-HLBC-EC-risques", "Causes et facteurs de risque", ["Fallopian tube damage may be caused by things like pelvic inflammatory disease or smoking.", "Surgery on the fallopian tubes or in the pelvic area. Fertility treatments such as in vitro fertilization"], ["KE-086-02a"], L10 + "web/hlbc-ect.txt"),
      E("SRC-HLBC-EC-hcg", "Examens", ["Low or slowly increasing levels suggest a problem, such as an ectopic pregnancy."], ["KE-086-02a"], L10 + "web/hlbc-ect.txt"),
-     E("SRC-HLBC-EC-traitement", "Traitement", ["In most cases, an ectopic pregnancy is treated right away to avoid rupture and severe blood loss. Treatment may be medicine or surgery."], ["KE-086-02a", "KE-086-02c"], L10 + "web/hlbc-ect.txt"),
+     E("SRC-HLBC-EC-traitement", "Traitement", ["a tubal ectopic pregnancy can cause fallopian tube damage and cause heavy bleeding that could be deadly.", "In most cases, an ectopic pregnancy is treated right away to avoid rupture and severe blood loss. Treatment may be medicine or surgery."], ["KE-086-02a", "KE-086-02c"], L10 + "web/hlbc-ect.txt"),
      E("SRC-HLBC-EC-echo", "Examens, échographie", ["With ultrasound, a doctor can usually see a pregnancy in the uterus 6 weeks after your last menstrual period."], ["KE-086-02a"], L10 + "web/hlbc-ect.txt"),
     ]),
   HLBC("SRC-HLBC-DECOLLEMENT", "Placental Abruption", "placental-abruption", "Décollement placentaire.", [
@@ -3874,7 +3883,9 @@ ajouter_objectifs("SRC-OC-densitometrie", ["KE-069-07"])
 ajouter_objectifs("SRC-OC-facteurs", ["KE-069-07"])
 ajouter_objectifs("SRC-OC-evaluation", ["KE-069-07"])
 ajouter_objectifs("SRC-AAPA-medicaments", ["KE-069-06a", "KE-069-06b"])
-ajouter_objectifs("SRC-AAPA-histoire", ["KE-069-06a"])
+ajouter_objectifs("SRC-AAPA-histoire", ["KE-069-06a", "KE-069-06b"])
+ajouter_objectifs("SRC-DC-URG-presentation", ["KE-102-05"])
+ajouter_objectifs("SRC-FMPE-GY-biopsie", ["KE-086-04"])
 
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",

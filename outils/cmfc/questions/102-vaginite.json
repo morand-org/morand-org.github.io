@@ -1,0 +1,761 @@
+{
+ "sujet": {
+  "rang": 102,
+  "titre": "Vaginite"
+ },
+ "note": "KE-102-05 (candidose chez la fillette) : aucune source canadienne lisible ne traite directement de ce sujet ; les questions relient l'objectif du CMFC aux facteurs de risque de candidose (FMPE, adultes) et à la présentation de l'hyperglycémie (Diabète Canada).",
+ "cas": [
+  {
+   "id": "C-102-01",
+   "milieu": "bureau",
+   "vignette": "Sylvie, 59 ans, a des démangeaisons vulvaires depuis un an. Elle a acheté cinq traitements contre les levures, sans effet durable. Elle a mal aux relations. La peau autour de la vulve et de l'anus est blanche, mince et fripée, en forme de 8. Il n'y a pas de pertes. Le pH vaginal est de 4,2.",
+   "questions": [
+    {
+     "id": "Q-102-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-102-01"
+     ],
+     "enonce": "Quelles questions sont les plus utiles pour élargir votre diagnostic ? Choisissez-en TROIS.",
+     "choix": [
+      "Quels produits utilisez-vous sur la vulve ?",
+      "Les traitements ont-ils soulagé un moment ?",
+      "Avez-vous une maladie de peau ailleurs ?",
+      "Mangez-vous beaucoup de sucre ?",
+      "Prenez-vous des probiotiques ?",
+      "Avez-vous déjà pris la pilule ?",
+      "Avez-vous voyagé cette année ?",
+      "Avez-vous eu des kystes ovariens ?",
+      "Votre mère a-t-elle eu des candidoses ?"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la synthèse canadienne de la FMPE (2017), l'anamnèse porte sur les irritants (savons, parfums, protège-dessous, douches vaginales) et sur les traitements antérieurs et leur réponse. Un psoriasis ou un lichen plan ailleurs sur la peau oriente aussi le diagnostic.",
+     "pourquoi_pas": {
+      "3": "Le sucre alimentaire n'explique pas cette atteinte de la peau.",
+      "4": "Les probiotiques ne causent ni ne traitent ce tableau.",
+      "5": "Une prise antérieure de la pilule n'explique pas ce prurit.",
+      "6": "Un voyage récent n'explique pas un prurit d'un an.",
+      "7": "Des kystes ovariens n'expliquent pas une atteinte de la peau.",
+      "8": "La candidose n'est pas héréditaire et n'explique pas la peau blanche."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-anamnese",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-GY-prurit",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-102-01"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un lichen scléreux",
+      "Une candidose récidivante",
+      "Une vaginose bactérienne",
+      "Une atrophie vaginale isolée",
+      "Une dermatite de contact"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une peau blanche et amincie, en « papier sulfurisé », avec une atteinte en forme de 8 autour de la vulve et de l'anus est typique du lichen scléreux. Selon la synthèse canadienne de la FMPE (2017), ces troubles sont fréquemment pris à tort pour une infection à levures.",
+     "pourquoi_pas": {
+      "1": "Il n'y a ni pertes grumeleuses ni soulagement durable avec cinq traitements.",
+      "2": "La vaginose cause des pertes et un pH de plus de 4,5.",
+      "3": "L'atrophie n'explique pas l'atteinte blanche autour de l'anus.",
+      "4": "Elle donnerait plutôt une peau rouge et irritée après un contact."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-VU-lichen",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-VU-differentiel",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-102-01"
+     ],
+     "enonce": "Vous notez aussi une petite plaque dure et érodée à la grande lèvre. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une biopsie de la plaque",
+      "Une culture de la plaque",
+      "Un essai de fluconazole",
+      "Une crème à l'estrogène",
+      "Un suivi dans six mois"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une plaque indurée ou érodée fait craindre un cancer de la vulve. Selon la synthèse canadienne de la FMPE (2017), le lichen scléreux comporte un faible risque d'évolution vers une néoplasie, et la biopsie est la méthode de référence quand le diagnostic clinique est incertain.",
+     "pourquoi_pas": {
+      "1": "Une culture ne permet pas d'exclure un cancer.",
+      "2": "Un sixième traitement antifongique retarderait le diagnostic.",
+      "3": "L'estrogène ne traite pas une lésion suspecte.",
+      "4": "Une lésion suspecte ne peut pas attendre six mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-VU-biopsie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-VU-lichen-suivi",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-102-02",
+   "milieu": "bureau",
+   "vignette": "Camille, 24 ans, consulte pour la quatrième fois en un an pour des pertes blanches. Elles sont claires et sans odeur, plus abondantes au milieu du cycle. Elle n'a ni prurit ni douleur. Elle a un seul partenaire depuis trois ans. Elle fait une douche vaginale chaque jour depuis l'été. L'examen est normal.",
+   "questions": [
+    {
+     "id": "Q-102-004",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-102-02",
+      "KE-102-01"
+     ],
+     "enonce": "Quels éléments appuient un écoulement physiologique ? Choisissez-en TROIS.",
+     "choix": [
+      "La variation avec le cycle",
+      "L'absence de prurit et d'odeur",
+      "Un pH vaginal de 4,2",
+      "Ses quatre consultations",
+      "La douche vaginale quotidienne",
+      "Son âge de 24 ans",
+      "Son partenaire unique",
+      "La durée de plus d'un an",
+      "La couleur blanche seule"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Un écoulement qui suit le cycle, sans prurit, odeur ni douleur, avec un pH et un examen normaux, est physiologique. Selon la synthèse canadienne de la FMPE (2017), des sécrétions physiologiques excessives font partie des causes non infectieuses de pertes.",
+     "pourquoi_pas": {
+      "3": "Le nombre de visites reflète son inquiétude, pas la cause.",
+      "4": "La douche vaginale est un irritant à cesser, pas un indice de normalité.",
+      "5": "L'âge seul ne distingue pas les causes.",
+      "6": "Un partenaire unique diminue le risque d'ITS sans l'exclure.",
+      "7": "La durée seule ne distingue pas les causes.",
+      "8": "Les pertes d'une candidose sont aussi blanches."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-noninfectieux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-PV-tableau",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-102-02"
+     ],
+     "enonce": "Les tests, dont le dépistage des ITS, sont négatifs. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Nommer l'écoulement physiologique",
+      "Répéter les cultures chaque mois",
+      "Prescrire un antifongique par précaution",
+      "Traiter son partenaire en même temps",
+      "Demander une échographie pelvienne"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On pose un diagnostic positif d'écoulement physiologique et on le lui explique. La patiente repart avec une réponse, ce qui évite des consultations, des tests et des traitements répétés.",
+     "pourquoi_pas": {
+      "1": "Répéter les cultures entretient l'inquiétude sans bénéfice.",
+      "2": "Traiter sans infection expose aux effets indésirables et à l'irritation.",
+      "3": "Il n'y a pas d'infection à traiter chez son partenaire.",
+      "4": "Rien n'évoque une atteinte pelvienne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-noninfectieux",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-006",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-102-01"
+     ],
+     "enonce": "Que lui conseillez-vous pour son hygiène ? Choisissez-en UNE.",
+     "choix": [
+      "Cesser la douche vaginale",
+      "Espacer la douche vaginale aux deux jours",
+      "Ajouter du vinaigre à la douche vaginale",
+      "Porter un protège-dessous parfumé",
+      "Laver la vulve au savon antibactérien"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE (2017), les douches vaginales, les savons, les parfums et les protège-dessous parfumés sont des irritants à rechercher dans l'anamnèse et à éviter.",
+     "pourquoi_pas": {
+      "1": "Même espacée, la douche vaginale irrite et n'a pas d'utilité.",
+      "2": "Le vinaigre n'a pas d'avantage et peut irriter.",
+      "3": "Le parfum est un irritant fréquent.",
+      "4": "Le savon antibactérien assèche et irrite la peau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-anamnese",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-102-03",
+   "milieu": "urgence",
+   "vignette": "Le même soir, vous révisez à l'urgence les résultats de deux patientes. Ève, 30 ans, a subi un prélèvement vaginal avant la pose d'un stérilet ; il montre une vaginose bactérienne. Elle n'a pas de symptôme et n'est pas enceinte. Noémie, 22 ans, attend dans la salle : elle a des pertes purulentes depuis trois jours et saigne après les relations.",
+   "questions": [
+    {
+     "id": "Q-102-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-102-03"
+     ],
+     "enonce": "Ève vous confirme au téléphone qu'elle n'a pas de symptôme. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "L'informer, sans la traiter",
+      "Lui prescrire du métronidazole oral",
+      "Lui prescrire du métronidazole vaginal",
+      "Répéter le prélèvement dans un mois",
+      "Traiter aussi son partenaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon l'INESSS (protocole sur les pertes vaginales inhabituelles, 2025), on informe une personne asymptomatique du résultat, sans proposer de traitement. La grossesse est une exception : la vaginose bactérienne y est alors traitée.",
+     "pourquoi_pas": {
+      "1": "Sans symptôme ni grossesse, le traitement n'est pas indiqué.",
+      "2": "La voie vaginale n'est pas plus indiquée que la voie orale.",
+      "3": "Un test de contrôle n'est pas recommandé.",
+      "4": "Rien ne justifie de traiter son partenaire pour ce résultat fortuit."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-PV-asymptomatique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-PV-enceinte",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-INESSS-PV-controle",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-008",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-102-01"
+     ],
+     "enonce": "Vous examinez Noémie. Quels signes évoquent une cervicite ? Choisissez-en DEUX.",
+     "choix": [
+      "Un exsudat purulent au col",
+      "Un col qui saigne au contact",
+      "Des pertes grumeleuses épaisses",
+      "Des fissures de la vulve",
+      "Un pH vaginal mesuré à 4,2",
+      "Une odeur de poisson après KOH"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon l'INESSS (protocole sur les pertes vaginales inhabituelles, 2025), la cervicite à Chlamydia trachomatis ou à Neisseria gonorrhoeae se manifeste par un exsudat endocervical purulent ou mucopurulent et un col friable, qui saigne au contact.",
+     "pourquoi_pas": {
+      "2": "Des pertes grumeleuses évoquent une candidose.",
+      "3": "Des fissures vulvaires évoquent une candidose.",
+      "4": "Un pH normal n'évoque pas une cervicite.",
+      "5": "Cette odeur évoque une vaginose bactérienne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-PV-cervicite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-PV-tableau",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-009",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-102-01"
+     ],
+     "enonce": "Quels tests demandez-vous pour Noémie ? Choisissez-en TROIS.",
+     "choix": [
+      "Un TAAN pour la chlamydia et la gonorrhée",
+      "Une culture endocervicale pour la gonorrhée",
+      "Un test de grossesse",
+      "Une sérologie de l'herpès",
+      "Une hémoculture",
+      "Une sérologie de la chlamydia",
+      "Une culture vaginale de levures",
+      "Une colposcopie immédiate",
+      "Une recherche de VPH par autoprélèvement"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon l'INESSS (protocole sur les pertes vaginales inhabituelles, 2025), un exsudat purulent demande un TAAN pour la chlamydia et la gonorrhée et une culture endocervicale de Neisseria gonorrhoeae. Des saignements après les relations justifient un test de grossesse.",
+     "pourquoi_pas": {
+      "3": "La sérologie de l'herpès n'explique pas une cervicite purulente.",
+      "4": "Sans fièvre ni atteinte générale, l'hémoculture est inutile.",
+      "5": "Le diagnostic repose sur le TAAN, pas sur la sérologie.",
+      "6": "Des pertes purulentes du col n'évoquent pas une candidose.",
+      "7": "On cherche d'abord une infection ; la colposcopie vient si le saignement persiste.",
+      "8": "Ce dépistage ne sert pas à évaluer une infection aiguë."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-PV-cervicite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-PV-grossesse",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-102-04",
+   "milieu": "bureau",
+   "vignette": "La mère de Zoé, 5 ans, trouve depuis deux semaines des pertes verdâtres et malodorantes, parfois teintées de sang, dans ses sous-vêtements. Une pharmacienne lui a conseillé une crème contre les levures, sans effet. Zoé est en bonne santé. Elle joue calmement dans la salle d'examen.",
+   "questions": [
+    {
+     "id": "Q-102-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-102-04"
+     ],
+     "enonce": "Quel diagnostic explique le mieux ces pertes ? Choisissez-en UNE.",
+     "choix": [
+      "Un corps étranger vaginal",
+      "Une candidose vulvovaginale",
+      "Une vaginose bactérienne",
+      "Une puberté précoce",
+      "Un écoulement physiologique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des pertes persistantes, malodorantes et teintées de sang chez une fillette évoquent un corps étranger, comme du papier hygiénique, selon l'hôpital SickKids. Une ITS doit aussi être envisagée. La candidose est peu probable avant la puberté.",
+     "pourquoi_pas": {
+      "1": "La candidose cause surtout du prurit, sans odeur ni sang, et la crème a échoué.",
+      "2": "Cette infection touche surtout les femmes après la puberté.",
+      "3": "Aucun autre signe pubertaire n'est décrit.",
+      "4": "Un écoulement physiologique n'est ni verdâtre ni teinté de sang."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SK-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SK-alarme",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-011",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-102-04"
+     ],
+     "enonce": "Que cherchez-vous à savoir auprès de Zoé et de sa mère ? Choisissez-en DEUX.",
+     "choix": [
+      "Si quelqu'un l'a touchée d'une façon qui la gêne",
+      "Si elle a pu insérer un objet",
+      "Si sa mère a eu des candidoses",
+      "Si elle mange beaucoup de sucre",
+      "Si elle va à la piscine publique",
+      "Si une amie de sa classe a des pertes"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la Société canadienne de pédiatrie, un écoulement ou un saignement génital est fréquent, mais peut aussi soulever une inquiétude d'abus sexuel. On pose la question avec tact, avec des mots de l'enfant, et on demande si un objet a pu être inséré.",
+     "pourquoi_pas": {
+      "2": "L'histoire de la mère n'explique pas ces pertes.",
+      "3": "Le sucre alimentaire n'explique pas des pertes teintées de sang.",
+      "4": "Le chlore peut irriter la vulve, sans causer de pertes verdâtres et sanglantes.",
+      "5": "Une vulvovaginite ne se transmet pas entre camarades de classe."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-AB-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SK-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-102-04"
+     ],
+     "enonce": "Comment l'examinez-vous au cabinet ? Choisissez-en UNE.",
+     "choix": [
+      "Une inspection externe, avec son accord",
+      "Un spéculum pédiatrique, après analgésie",
+      "Un toucher vaginal, avec sa mère présente",
+      "Une inspection rapide, en la maintenant",
+      "Un examen reporté jusqu'à la puberté"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société canadienne de pédiatrie, l'examen au spéculum chez une fillette prépubère est exceptionnel, par exemple en cas de saignement, et la contrainte est proscrite. On inspecte la vulve avec son accord ; l'exploration du vagin se fait en milieu spécialisé, au besoin sous anesthésie.",
+     "pourquoi_pas": {
+      "1": "Le spéculum est réservé à des circonstances exceptionnelles, en milieu spécialisé.",
+      "2": "Un toucher vaginal est douloureux et inutile à cet âge.",
+      "3": "La contrainte physique est à proscrire.",
+      "4": "Des pertes teintées de sang exigent une évaluation maintenant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-AB-speculum",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-AB-examen",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-102-04"
+     ],
+     "enonce": "Zoé dit qu'un voisin « a mis ses doigts là ». Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Signaler à la protection de l'enfance",
+      "Demander à la mère de vérifier l'histoire",
+      "Attendre une preuve à l'examen",
+      "Rencontrer le voisin pour l'entendre",
+      "Attendre un résultat positif d'ITS"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société canadienne de pédiatrie, tout professionnel de la santé doit signaler une inquiétude d'abus sexuel aux services de protection de l'enfance. Le signalement n'attend ni preuve ni résultat.",
+     "pourquoi_pas": {
+      "1": "Ce rôle ne revient pas au parent et retarde la protection.",
+      "2": "L'examen est fréquemment normal après un abus.",
+      "3": "Rencontrer la personne visée nuirait à l'enquête et à l'enfant.",
+      "4": "Une ITS est rare chez l'enfant, même après un abus."
+     },
+     "nuance_qc": "Au Québec, le signalement se fait à la Direction de la protection de la jeunesse (DPJ).",
+     "sources": [
+      {
+       "extrait": "SRC-SCP-AB-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-AB-ITS",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-102-05",
+   "milieu": "bureau",
+   "vignette": "Rose, 8 ans, a une candidose vulvaire confirmée par culture. C'est la deuxième en trois mois. Elle porte encore une couche la nuit depuis un mois, alors qu'elle était propre depuis des années. Sa mère remarque qu'elle boit beaucoup. Elle n'a pas pris d'antibiotique.",
+   "questions": [
+    {
+     "id": "Q-102-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-102-05"
+     ],
+     "enonce": "Quel test demandez-vous le jour même ? Choisissez-en UNE.",
+     "choix": [
+      "Une glycémie capillaire",
+      "Une culture d'urine",
+      "Une échographie rénale",
+      "Un dosage des immunoglobulines",
+      "Une recherche d'oxyures"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La candidose est inhabituelle avant la puberté : il faut chercher une maladie sous-jacente. La soif, l'énurésie nouvelle et la candidose évoquent un diabète de type 1, à confirmer le jour même en raison du risque d'acidocétose.",
+     "pourquoi_pas": {
+      "1": "Une infection urinaire n'explique pas la soif et la candidose.",
+      "2": "L'échographie n'est pas le premier examen devant une polyurie avec soif.",
+      "3": "Un déficit immunitaire est possible, mais le diabète est plus probable et plus urgent.",
+      "4": "Les oxyures causent du prurit, pas de soif ni d'énurésie nouvelle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-URG-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-GY-diabete",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-015",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-102-05"
+     ],
+     "enonce": "Que recherchez-vous d'autre comme signe d'une maladie sous-jacente ? Choisissez-en DEUX.",
+     "choix": [
+      "Une perte de poids",
+      "Des infections graves à répétition",
+      "Un eczéma léger aux coudes",
+      "Trois rhumes par hiver",
+      "Une taille au 40e percentile",
+      "Une constipation occasionnelle"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La perte de poids oriente vers le diabète, et les infections graves à répétition, vers une immunodépression. Selon la synthèse canadienne de la FMPE (2017), le diabète et l'immunosuppression sont des facteurs de risque de candidose.",
+     "pourquoi_pas": {
+      "2": "Un eczéma léger n'évoque pas une immunodépression.",
+      "3": "Quelques rhumes par hiver sont normaux à cet âge.",
+      "4": "Cette taille est normale ; c'est un ralentissement de la croissance qui inquiéterait.",
+      "5": "Une constipation occasionnelle est banale à cet âge."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-diabete",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-102-016",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-102-05"
+     ],
+     "enonce": "Sa glycémie est à 24 mmol/L et elle a vomi ce matin. Quels éléments confirmeraient une acidocétose ? Choisissez-en DEUX.",
+     "choix": [
+      "Des cétones élevées",
+      "Un pH veineux abaissé",
+      "Une hémoglobine glyquée de 9 %",
+      "Une culture positive à levures",
+      "Une créatinine normale",
+      "Une glycosurie isolée"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Des vomissements avec une hyperglycémie font craindre une acidocétose : on mesure les cétones et le pH, et on la dirige aussitôt vers l'urgence. Selon Diabète Canada, elle se manifeste par une polyurie, une soif, des vomissements et une respiration ample.",
+     "pourquoi_pas": {
+      "2": "L'hémoglobine glyquée reflète la durée, pas l'acidose.",
+      "3": "La culture explique ses symptômes vulvaires, pas l'acidose.",
+      "4": "Une créatinine normale n'indique ni n'exclut l'acidose.",
+      "5": "Une glycosurie sans cétones ne suffit pas au diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-URG-presentation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
