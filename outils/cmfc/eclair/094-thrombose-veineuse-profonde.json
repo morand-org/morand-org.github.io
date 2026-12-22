@@ -78,8 +78,8 @@
       ],
       "enonce": "Thrombose veineuse jugée probable selon le score de Wells : quel examen vient en premier ?",
       "choix": [
-        "Dosage des D-dimères",
         "Échographie de compression",
+        "Dosage des D-dimères",
         "Bilan de thrombophilie",
         "Radiographie de la jambe"
       ],
@@ -110,9 +110,9 @@
       ],
       "enonce": "Quelle situation courante élève les D-dimères sans thrombose ?",
       "choix": [
-        "Hypothyroïdie",
-        "Migraine",
         "Grossesse",
+        "Hypothyroïdie traitée",
+        "Migraine",
         "Ostéoporose"
       ],
       "bonnes": [
@@ -142,8 +142,8 @@
       ],
       "enonce": "Échographie proximale négative, mais thrombose jugée probable : quand répéter l'examen ?",
       "choix": [
-        "Le lendemain",
         "Après 5 à 7 jours",
+        "Le lendemain",
         "Après un mois",
         "Après trois mois"
       ],
@@ -174,10 +174,10 @@
       ],
       "enonce": "Forte suspicion de thrombose et échographie retardée : que faire d'ici là ?",
       "choix": [
+        "Anticoagulant",
         "Aspirine",
         "Repos au lit",
-        "Bas de compression",
-        "Anticoagulant"
+        "Bas de compression"
       ],
       "bonnes": [
         0
@@ -206,9 +206,9 @@
       ],
       "enonce": "La veine fémorale superficielle appartient à quel réseau ?",
       "choix": [
+        "Réseau profond",
         "Réseau superficiel",
         "Réseau perforant",
-        "Réseau profond",
         "Réseau lymphatique"
       ],
       "bonnes": [
@@ -270,10 +270,10 @@
       ],
       "enonce": "Quel anticoagulant choisir pour une thrombose pendant la grossesse ?",
       "choix": [
-        "Apixaban",
-        "Warfarine",
-        "Rivaroxaban",
-        "Héparine de bas poids moléculaire"
+        "Héparine de bas poids moléculaire",
+        "Warfarine dès le diagnostic",
+        "Rivaroxaban à pleine dose",
+        "Apixaban à demi-dose"
       ],
       "bonnes": [
         0
@@ -302,9 +302,9 @@
       ],
       "enonce": "Quelle maladie fait éviter les anticoagulants oraux directs après une thrombose ?",
       "choix": [
-        "Hypertension artérielle",
         "Syndrome des antiphospholipides",
-        "Asthme persistant",
+        "Hypertension artérielle traitée",
+        "Asthme persistant modéré",
         "Diabète de type 2"
       ],
       "bonnes": [
@@ -366,9 +366,9 @@
       ],
       "enonce": "Combien de temps chevaucher la warfarine avec une héparine au début ?",
       "choix": [
+        "Cinq jours au moins",
         "Une seule journée",
         "Deux jours",
-        "Cinq jours au moins",
         "Trente jours"
       ],
       "bonnes": [
@@ -398,10 +398,10 @@
       ],
       "enonce": "Quel antibiotique récent peut expliquer un RNI trop élevé sous warfarine ?",
       "choix": [
-        "Pénicilline V",
-        "Fosfomycine",
-        "Nitrofurantoïne",
-        "Triméthoprime-sulfaméthoxazole"
+        "Triméthoprime-sulfaméthoxazole",
+        "Nitrofurantoïne macrocristalline",
+        "Pénicilline V orale",
+        "Fosfomycine en dose unique"
       ],
       "bonnes": [
         0
@@ -462,8 +462,8 @@
       ],
       "enonce": "Quel examen surveiller au moins une fois par an sous anticoagulant oral direct ?",
       "choix": [
-        "RNI",
         "Créatinine",
+        "RNI",
         "D-dimères",
         "Fibrinogène"
       ],
@@ -494,9 +494,9 @@
       ],
       "enonce": "Quelle prophylaxie donner au patient hospitalisé à haut risque de thrombose, sans risque hémorragique ?",
       "choix": [
-        "Aspirine à faible dose",
-        "Bas de compression seuls",
         "Héparine de bas poids moléculaire",
+        "Bas de compression sans anticoagulant",
+        "Aspirine à faible dose",
         "Warfarine à dose fixe"
       ],
       "bonnes": [
@@ -526,10 +526,10 @@
       ],
       "enonce": "Quelle prophylaxie choisir chez un patient alité qui saigne activement ?",
       "choix": [
-        "Héparine à demi-dose",
         "Compression pneumatique intermittente",
-        "Aspirine en suppositoire",
-        "Apixaban à faible dose"
+        "Héparine sous-cutanée à demi-dose",
+        "Aspirine à faible dose quotidienne",
+        "Apixaban à dose prophylactique"
       ],
       "bonnes": [
         0
@@ -560,9 +560,9 @@
       "enonce": "Quel antécédent augmente le plus le risque de thrombose lors d'une hospitalisation ?",
       "choix": [
         "Embolie pulmonaire",
-        "Appendicite",
-        "Migraine",
-        "Lithiase biliaire"
+        "Fibrillation auriculaire",
+        "Hypertension artérielle",
+        "Diabète de type 2"
       ],
       "bonnes": [
         0
@@ -591,10 +591,10 @@
       ],
       "enonce": "Quand cesse-t-on habituellement la prophylaxie chez un patient médical hospitalisé ?",
       "choix": [
+        "Au congé",
         "Un mois après",
         "Trois mois après",
-        "Au troisième jour",
-        "Au congé"
+        "Au troisième jour"
       ],
       "bonnes": [
         0
@@ -623,10 +623,10 @@
       ],
       "enonce": "Thrombose après une chirurgie majeure : quelle place pour un bilan de thrombophilie ?",
       "choix": [
-        "Avant tout traitement",
         "Il n'est généralement pas conseillé",
-        "À la première semaine",
-        "À répéter chaque année"
+        "Il précède le premier traitement",
+        "Il est requis avant le congé",
+        "Il se répète chaque année"
       ],
       "bonnes": [
         0
@@ -655,10 +655,10 @@
       ],
       "enonce": "Qu'est-ce qui fausse un bilan de thrombophilie ?",
       "choix": [
-        "Un repas gras",
-        "Un exercice léger",
         "La prise d'un anticoagulant",
-        "Un vaccin récent"
+        "La prise d'acétaminophène",
+        "Un repas riche en gras",
+        "Un exercice physique léger"
       ],
       "bonnes": [
         0
@@ -687,8 +687,8 @@
       ],
       "enonce": "Quelle mesure soulage l'enflure du syndrome post-thrombotique ?",
       "choix": [
-        "Furosémide",
         "Bas de compression",
+        "Furosémide",
         "Immobilisation",
         "Antibiotique oral"
       ],

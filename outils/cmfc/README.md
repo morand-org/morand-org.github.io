@@ -72,6 +72,10 @@ vite tous les sujets. Mêmes sources vérifiées, mêmes objectifs du registre, 
   `objectifs`, `sources` et `nuance_qc` facultative comme pour les cas. Pas de `pourquoi_pas` ni de vignette.
 - Environ 15 à 20 questions par sujet, tirées seulement des extraits déjà vérifiés ; chaque nouveau lot reçoit les deux formats.
 
+Dans chaque fichier, la bonne réponse est la première option (`bonnes: [0]`) ; la page mélange l'ordre. Le vérificateur ne peut pas savoir si
+la réponse désignée est la bonne : avant chaque publication, relire la liste « question → bonne réponse » (`node outils/cmfc/lister-reponses.mjs <rang> …`).
+Au lot 14, 107 réponses éclair sur 150 étaient mal désignées ; corrigées le jour même.
+
 Vérification de cohérence (registre, sources, cas et questions, questions éclair, règles du guide, couverture, répartition par milieu et par phase) :
 
 ```bash
