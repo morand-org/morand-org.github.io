@@ -1,0 +1,535 @@
+{
+ "sujet": {
+  "rang": 34,
+  "titre": "Épistaxis"
+ },
+ "note": "Lot 12. Épistaxis grave sous anticoagulant, enfant avec épisodes récidivants, trouble de la coagulation en région.",
+ "cas": [
+  {
+   "id": "C-034-01",
+   "milieu": "urgence",
+   "vignette": "Un homme de 74 ans arrive à l'urgence avec un saignement du nez depuis deux heures. Il a la tête penchée vers l'arrière et tient un mouchoir. Il crache des caillots. Il prend de l'apixaban et de l'aspirine pour une fibrillation auriculaire et une endoprothèse coronarienne. Il est pâle et moite. Son épouse pleure et répète qu'il va se vider de son sang.",
+   "questions": [
+    {
+     "id": "Q-034-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-034-01"
+     ],
+     "enonce": "Quelle évaluation passe en premier ? Choisissez-en UNE.",
+     "choix": [
+      "La recherche du site à la rhinoscopie",
+      "Les voies respiratoires et les signes de choc",
+      "Le dosage de l'activité anti-Xa",
+      "La liste complète de ses médicaments"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un patient pâle et moite qui saigne depuis deux heures peut être en choc. On évalue la respiration, le pouls, la tension artérielle et la perfusion avant de chercher le site.",
+     "pourquoi_pas": {
+      "0": "Elle suit la stabilisation.",
+      "2": "Il ne change pas les premières minutes.",
+      "3": "Elle est importante, mais vient après l'évaluation de la stabilité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLN-choc",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EPI-anticoagulant",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-002",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-034-04b",
+      "KE-034-02"
+     ],
+     "enonce": "Il est stable. Que lui demandez-vous de faire pendant que vous préparez le matériel ? Choisissez-en DEUX.",
+     "choix": [
+      "Garder la tête vers l'arrière",
+      "Pencher la tête vers l'avant",
+      "Presser la racine osseuse du nez",
+      "Se moucher aux deux minutes",
+      "Pincer la partie souple du nez",
+      "S'étendre à plat sur le dos"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Une pression directe sur le tiers inférieur du nez, tête penchée vers l'avant, arrête de nombreux saignements. Expliquer cela calmement rassure aussi le couple.",
+     "pourquoi_pas": {
+      "0": "Le sang coule dans la gorge et fait vomir.",
+      "2": "L'os empêche de comprimer le vaisseau qui saigne.",
+      "3": "Un seul mouchage peut évacuer les caillots ; le répéter relance le saignement.",
+      "5": "Cette position favorise l'aspiration."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EPI-compression",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLN-duree",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-034-05"
+     ],
+     "enonce": "Vingt minutes de compression bien faite ne suffisent pas. Le sang coule des deux narines et dans la gorge, et la cloison antérieure est intacte. Que suspectez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un saignement postérieur",
+      "Une perforation de la cloison",
+      "Une rhinite atrophique",
+      "Une hémoptysie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un saignement abondant des deux narines, qui descend dans la gorge chez une personne âgée, sans site antérieur visible, évoque une origine postérieure.",
+     "pourquoi_pas": {
+      "1": "La cloison est intacte.",
+      "2": "Elle cause des croûtes et un saignement léger.",
+      "3": "Le sang serait toussé et ne sortirait pas du nez."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLN-posterieur",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EPI-meches",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-004",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-034-06"
+     ],
+     "enonce": "Quels examens de laboratoire demandez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Une vitesse de sédimentation",
+      "Une hémoglobine",
+      "Un dosage du facteur von Willebrand",
+      "Une créatinine",
+      "Un bilan lipidique",
+      "Une électrophorèse des protéines"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une perte importante sous anticoagulant justifie une hémoglobine et une créatinine, car l'apixaban s'accumule si le rein fonctionne moins bien. Un groupage s'ajoute si le saignement continue.",
+     "pourquoi_pas": {
+      "0": "Elle ne guide pas la prise en charge.",
+      "2": "Il vise une maladie hémorragique ; ses médicaments expliquent ici le saignement.",
+      "4": "Il ne change rien à l'épisode aigu.",
+      "5": "Aucun signe n'évoque une gammapathie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EPI-anticoagulant",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-034-02",
+   "milieu": "bureau",
+   "vignette": "Un garçon de 6 ans est amené par ses parents pour des saignements du nez deux ou trois fois par semaine depuis novembre. Ils durent cinq minutes et cèdent à la pression. Le chauffage est électrique et l'air est sec. Il est par ailleurs en santé, sans ecchymose ni saignement des gencives. Sa mère craint une leucémie. L'examen montre des croûtes sur la partie antérieure de la cloison.",
+   "questions": [
+    {
+     "id": "Q-034-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-034-03"
+     ],
+     "enonce": "Quels éléments de l'histoire précisez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Un grattage du nez",
+      "Une fièvre au dernier rhume",
+      "Des saignements prolongés dans la famille",
+      "Une allergie alimentaire",
+      "Un vaporisateur nasal ou un médicament",
+      "Des céphalées de tension dans la famille",
+      "Des otites dans la petite enfance",
+      "Un surplus de sucre dans l'alimentation",
+      "Une hypertension chez les grands-parents"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Le grattage, les vaporisateurs et une tendance familiale au saignement sont les causes à chercher en priorité. Un questionnaire de saignement structuré aide à décider d'un bilan.",
+     "pourquoi_pas": {
+      "1": "Un rhume simple passé n'explique pas des mois de saignements.",
+      "3": "Elle ne provoque pas d'épistaxis isolée.",
+      "5": "Elles n'orientent pas vers un trouble de la coagulation.",
+      "6": "Elles ne changent pas la cause ni le bilan.",
+      "7": "C'est une croyance courante, sans fondement.",
+      "8": "Elle n'augmente pas le risque chez un enfant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLN-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLN-coagulation",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-EPE-bilan",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-034-06"
+     ],
+     "enonce": "L'histoire personnelle et familiale de saignement est négative. Quel bilan demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une formule sanguine et un temps de Quick",
+      "Une tomodensitométrie des sinus",
+      "Un dosage du facteur VIII",
+      "Pas d'examen pour l'instant"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La plupart des épistaxis récidivantes de l'enfant sont bénignes et ne demandent pas de bilan quand l'histoire et l'examen sont rassurants.",
+     "pourquoi_pas": {
+      "0": "Le rendement est faible sans signe de maladie hémorragique.",
+      "1": "Elle irradie sans indication.",
+      "2": "Il se demande si l'histoire suggère une hémophilie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EPE-bilan",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-007",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-034-07"
+     ],
+     "enonce": "Quelle mesure préventive a le plus de chances de réduire les épisodes ? Choisissez-en UNE.",
+     "choix": [
+      "Un décongestionnant nasal chaque soir",
+      "L'hydratation de la muqueuse nasale",
+      "Un supplément de vitamine K",
+      "Une cautérisation des deux côtés de la cloison"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un émollient nasal ou l'humidification de l'air règle jusqu'à 65 % des cas. On ajoute des ongles courts et on évite le grattage.",
+     "pourquoi_pas": {
+      "0": "Un usage quotidien assèche la muqueuse et cause un rebond.",
+      "2": "Rien ne suggère une carence.",
+      "3": "Elle peut perforer la cloison."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EPE-hydratation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EPI-soins",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-008",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-034-07",
+      "KE-034-02"
+     ],
+     "enonce": "Les parents demandent quand consulter en urgence. Quel repère leur donnez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Tout saignement qui tache le pyjama",
+      "Un saignement malgré 15 minutes de pression",
+      "Un troisième épisode dans la même semaine",
+      "Un caillot expulsé quand il se mouche"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un saignement qui persiste après quinze minutes complètes de pression directe demande une évaluation. Un repère concret apaise l'inquiétude des parents.",
+     "pourquoi_pas": {
+      "0": "Une petite quantité de sang tache beaucoup.",
+      "2": "La répétition justifie un rendez-vous, pas l'urgence.",
+      "3": "Il est fréquent et sans gravité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLN-grave",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EPI-compression",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-034-03",
+   "milieu": "urgence",
+   "vignette": "Une femme de 33 ans, connue pour une maladie de von Willebrand, consulte dans un petit hôpital régional pour une épistaxis de la narine gauche depuis 40 minutes. Elle comprime correctement son nez. Tension artérielle : 122/76 mmHg ; pouls : 84. Elle a retiré une croûte ce matin. L'otorhinolaryngologiste le plus proche est à trois heures de route.",
+   "questions": [
+    {
+     "id": "Q-034-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-034-04a",
+      "KE-034-04b"
+     ],
+     "enonce": "Vous retirez les caillots. Que faites-vous pour voir le site du saignement ? Choisissez-en UNE.",
+     "choix": [
+      "Appliquer un vasoconstricteur topique",
+      "Irriguer avec du peroxyde concentré",
+      "Insérer un ballonnet postérieur",
+      "Demander une radiographie du nez"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un coton imbibé d'oxymétazoline, d'acide tranexamique ou de lidocaïne avec épinéphrine ralentit le saignement, ce qui permet de voir et de traiter le site.",
+     "pourquoi_pas": {
+      "1": "Il irrite la muqueuse.",
+      "2": "Il sert à un saignement postérieur qui persiste.",
+      "3": "Elle ne montre pas le site."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EPI-topique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-034-04b"
+     ],
+     "enonce": "Le vaisseau est visible, puis saigne de nouveau après une cautérisation chimique. Quel tamponnement convient le mieux à cette patiente ? Choisissez-en UNE.",
+     "choix": [
+      "Un ballonnet non résorbable pour sept jours",
+      "Une mèche de gaze sèche",
+      "Un matériau résorbable",
+      "Un tampon hygiénique coupé"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un matériau résorbable n'a pas à être retiré : on évite ainsi de relancer le saignement chez une personne qui a un trouble de la coagulation.",
+     "pourquoi_pas": {
+      "0": "Son retrait risque de rouvrir la muqueuse.",
+      "1": "Elle colle à la muqueuse et saigne au retrait.",
+      "3": "Il gonfle, adhère et n'est pas conçu pour cela."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EPI-meches",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EPI-topique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-034-04b"
+     ],
+     "enonce": "Un collègue propose de cautériser aussi l'autre côté de la cloison « en prévention ». Pourquoi refusez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le risque de perforer la cloison",
+      "Le risque de sinusite frontale",
+      "Le risque de méningite",
+      "Le risque de perte de l'odorat"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une cautérisation des deux côtés prive le cartilage de sa vascularisation et peut perforer la cloison.",
+     "pourquoi_pas": {
+      "1": "Le sinus frontal n'est pas touché.",
+      "2": "Ce n'est pas une complication attendue du geste.",
+      "3": "La zone olfactive est au sommet de la fosse nasale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EPI-topique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-034-012",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-034-07"
+     ],
+     "enonce": "Le saignement est maîtrisé. Quels conseils lui donnez-vous pour les prochains jours ? Choisissez-en DEUX.",
+     "choix": [
+      "Prendre de l'ibuprofène au besoin",
+      "Humidifier l'air et lubrifier la muqueuse",
+      "Se moucher fort pour dégager le nez",
+      "Garder le lit pendant une semaine",
+      "Éviter de soulever des charges lourdes",
+      "Prendre un bain chaud chaque soir"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "L'humidification, un lubrifiant nasal et l'absence de grattage, d'effort intense et de tabac réduisent les récidives.",
+     "pourquoi_pas": {
+      "0": "Un anti-inflammatoire nuit à la fonction plaquettaire.",
+      "2": "L'effort peut déloger le caillot.",
+      "3": "Le repos au lit n'est pas nécessaire.",
+      "5": "La chaleur dilate les vaisseaux de la muqueuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EPI-soins",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

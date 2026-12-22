@@ -1,0 +1,874 @@
+{
+ "sujet": {
+  "rang": 72,
+  "titre": "Œil rouge"
+ },
+ "note": "Lot 12. Corps étranger à haute vitesse, kératite sous lentilles, conjonctivite néonatale, iritis et conjonctivite allergique.",
+ "cas": [
+  {
+   "id": "C-072-01",
+   "milieu": "urgence",
+   "vignette": "Un soudeur de 32 ans consulte pour un œil droit rouge et larmoyant depuis hier. Il martelait une pièce de métal sans lunettes quand il a senti « quelque chose entrer ». Il a rincé son œil et la douleur a diminué. Il croit avoir une simple poussière. Il voit « un peu flou ». Vous voyez une rougeur diffuse, sans sécrétion.",
+   "questions": [
+    {
+     "id": "Q-072-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-072-01"
+     ],
+     "enonce": "Quel examen faites-vous avant tout autre ? Choisissez-en UNE.",
+     "choix": [
+      "Une culture des sécrétions",
+      "Un fond d'œil avec dilatation",
+      "L'acuité visuelle de chaque œil",
+      "Une pression intraoculaire"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "L'acuité visuelle se mesure chez tout patient avec un œil rouge. Une baisse signale une atteinte grave et sert de référence pour le suivi.",
+     "pourquoi_pas": {
+      "0": "Il n'y a pas de sécrétion.",
+      "1": "Il vient plus tard, et la dilatation fausse l'examen de la pupille.",
+      "3": "On évite toute pression sur un œil peut-être perforé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLL-vision",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CJA-histoire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-072-03"
+     ],
+     "enonce": "Pourquoi le mécanisme change-t-il votre évaluation, même si la douleur a diminué ? Choisissez-en UNE.",
+     "choix": [
+      "Un éclat projeté à haute vitesse peut pénétrer l'œil",
+      "Un éclat de métal cause une allergie",
+      "Un éclat de métal se dissout en 24 heures",
+      "Une lésion par éclat guérit sans séquelle"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un petit objet projeté à haute vitesse peut blesser gravement plusieurs parties du globe. La baisse de la douleur ne rassure pas.",
+     "pourquoi_pas": {
+      "1": "Le risque est une perforation, pas une allergie.",
+      "2": "Il rouille et abîme les tissus.",
+      "3": "Un corps étranger dans l'œil menace la vision."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-vitesse",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-003",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-072-02b",
+      "KE-072-03"
+     ],
+     "enonce": "Que cherchez-vous à l'examen de l'œil ? Choisissez-en DEUX.",
+     "choix": [
+      "Une pupille déformée",
+      "Des follicules à la paupière",
+      "Un ganglion devant l'oreille",
+      "Une plaie de la cornée à la fluorescéine",
+      "Des croûtes sur les cils",
+      "Une paupière qui tremble"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une pupille de forme ou de taille anormale évoque une perforation. La fluorescéine à la lampe à fente montre un fragment ou une plaie de la cornée.",
+     "pourquoi_pas": {
+      "1": "Ils évoquent une conjonctivite virale ou à chlamydia.",
+      "2": "Il accompagne une conjonctivite virale.",
+      "4": "Elles évoquent une blépharite.",
+      "5": "Elle est bénigne et sans lien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLSL-fluoresceine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLO-vitesse",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-072-03",
+      "KE-072-02d"
+     ],
+     "enonce": "La pupille est ovale et un fragment dépasse de la cornée. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le retirer avec une aiguille à la lampe à fente",
+      "Appliquer un pansement compressif",
+      "Irriguer avec un litre de salin",
+      "Protéger l'œil sans pression et référer d'urgence"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Devant un globe peut-être perforé, on laisse l'objet en place, on évite toute pression, on met une coque et on demande une évaluation ophtalmologique immédiate.",
+     "pourquoi_pas": {
+      "0": "Le retrait peut vider la chambre antérieure.",
+      "1": "La pression aggrave la perforation.",
+      "2": "L'irrigation peut pousser le fragment ou des bactéries."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-perforation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-072-02",
+   "milieu": "bureau",
+   "vignette": "Une étudiante de 22 ans consulte pour un œil gauche rouge et douloureux depuis ce matin. La lumière la gêne et sa vision est floue. Elle porte des lentilles souples et a dormi avec pendant sa fin de semaine de camping. Une pharmacie en ligne lui a déjà vendu des gouttes contenant un corticostéroïde. Son œil droit est normal.",
+   "questions": [
+    {
+     "id": "Q-072-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-072-02a",
+      "KE-072-07"
+     ],
+     "enonce": "Quels éléments de cette histoire font craindre une atteinte grave ? Choisissez-en DEUX.",
+     "choix": [
+      "Son âge de moins de 25 ans",
+      "Un séjour en camping l'été",
+      "La douleur et la vision floue",
+      "Le début des symptômes le matin",
+      "Le port de lentilles la nuit",
+      "Un œil droit d'aspect normal"
+     ],
+     "bonnes": [
+      2,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Un œil rouge et douloureux avec une vision réduite chez une porteuse de lentilles est une kératite jusqu'à preuve du contraire ; le port nocturne augmente beaucoup le risque.",
+     "pourquoi_pas": {
+      "0": "Il n'augmente pas la gravité.",
+      "1": "Le camping seul n'est pas un signal d'alarme.",
+      "3": "L'heure du début n'est pas spécifique.",
+      "5": "Une atteinte d'un seul côté est notée, mais n'indique pas la gravité à elle seule."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLL-nuit",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLL-vision",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-072-07"
+     ],
+     "enonce": "La fluorescéine montre une petite opacité qui capte le colorant. Quel antibiotique topique choisissez-vous en attendant l'ophtalmologiste ? Choisissez-en UNE.",
+     "choix": [
+      "L'érythromycine",
+      "Le sulfacétamide",
+      "L'acide fusidique",
+      "Une fluoroquinolone"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Chez une porteuse de lentilles, il faut couvrir le Pseudomonas ; une fluoroquinolone topique le fait. On cesse les lentilles et on la fait voir sans délai.",
+     "pourquoi_pas": {
+      "0": "Elle ne couvre pas le Pseudomonas.",
+      "1": "Il ne couvre pas bien le Pseudomonas.",
+      "2": "Il vise surtout les staphylocoques."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLL-signes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-072-08"
+     ],
+     "enonce": "Que faites-vous des gouttes de corticostéroïde ? Choisissez-en UNE.",
+     "choix": [
+      "Les cesser : elles peuvent aggraver l'infection",
+      "Les garder pour réduire la rougeur",
+      "En doubler la dose pour la nuit",
+      "Les alterner avec un lubrifiant oculaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un corticostéroïde topique se donne seulement si l'indication est claire et le suivi assuré, après avoir exclu une infection, dont la kératite herpétique. Il peut aussi élever la pression de l'œil.",
+     "pourquoi_pas": {
+      "1": "La rougeur diminue, mais l'infection progresse.",
+      "2": "Le risque augmente avec la dose.",
+      "3": "Les lubrifiants n'annulent pas le risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CJA-steroides",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLSL-indications",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-008",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-072-07"
+     ],
+     "enonce": "Une fois guérie, quel conseil réduit le plus son risque de récidive ? Choisissez-en UNE.",
+     "choix": [
+      "Rincer les lentilles à l'eau du robinet",
+      "Porter les lentilles un jour sur deux",
+      "Retirer les lentilles pour dormir",
+      "Mettre un antibiotique avant le coucher"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "L'infection est beaucoup plus fréquente chez les personnes qui gardent leurs lentilles la nuit.",
+     "pourquoi_pas": {
+      "0": "L'eau du robinet contient des microorganismes nuisibles à la cornée.",
+      "1": "Le port nocturne compte plus que la fréquence.",
+      "3": "Il favorise la résistance sans prévenir l'infection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLL-nuit",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-072-03",
+   "milieu": "bureau",
+   "vignette": "Vous voyez un nouveau-né de 9 jours, né par voie vaginale. Ses deux yeux sont rouges et collés par un pus jaune depuis deux jours. Il boit moins et tousse un peu. Sa mère, âgée de 20 ans, a eu peu de suivi de grossesse et n'a pas eu de dépistage d'infection transmissible sexuellement. Elle demande des gouttes antibiotiques, comme celles qu'a reçues son neveu à la garderie.",
+   "questions": [
+    {
+     "id": "Q-072-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-072-05"
+     ],
+     "enonce": "Quelle cause faut-il chercher en priorité ? Choisissez-en UNE.",
+     "choix": [
+      "Une irritation par un savon",
+      "Une infection à gonocoque ou à chlamydia",
+      "Une conjonctivite allergique",
+      "Une obstruction du canal lacrymal"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Sans traitement chez la mère, la chlamydia cause une conjonctivite du nouveau-né dans 30 à 50 % des cas et le gonocoque peut perforer la cornée en peu de temps.",
+     "pourquoi_pas": {
+      "0": "Elle ne donne pas de pus aux deux yeux pendant deux jours.",
+      "2": "Elle n'existe pratiquement pas à cet âge.",
+      "3": "Elle donne un larmoiement, avec un œil peu rouge."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CTN-neonatal",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CFKP-bebe",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-072-05"
+     ],
+     "enonce": "Pourquoi des gouttes antibiotiques seules ne suffisent-elles pas ? Choisissez-en UNE.",
+     "choix": [
+      "Elles sont toxiques avant un mois",
+      "Elles causent une dépendance",
+      "L'infection peut toucher d'autres organes",
+      "Le pus empêche leur absorption"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une conjonctivite néonatale à chlamydia ou à gonocoque peut s'accompagner d'une pneumonie ou d'une infection disséminée. La toux appuie cette crainte : il faut un traitement par voie générale.",
+     "pourquoi_pas": {
+      "0": "Certaines sont permises, mais insuffisantes.",
+      "1": "Les antibiotiques ne causent pas de dépendance.",
+      "3": "Le nettoyage des yeux règle ce problème."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CTN-neonatal",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-072-05",
+      "KE-072-02d"
+     ],
+     "enonce": "Que prévoyez-vous aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "Un rendez-vous de contrôle dans une semaine",
+      "Une évaluation hospitalière immédiate du bébé",
+      "Un antihistaminique en gouttes",
+      "Un sondage du canal lacrymal",
+      "Des prélèvements chez le bébé et la mère",
+      "L'arrêt de l'allaitement"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Un nouveau-né avec un écoulement purulent est évalué sans délai, avec des prélèvements pour la chlamydia et le gonocoque. La mère et ses partenaires sont testés et traités.",
+     "pourquoi_pas": {
+      "0": "L'attente met la vision et la vie en danger.",
+      "2": "Il n'agit pas sur une infection.",
+      "3": "Il s'envisage plus tard, si une obstruction persiste.",
+      "5": "L'allaitement reste possible."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CFKP-bebe",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CTN-neonatal",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-012",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-072-05"
+     ],
+     "enonce": "Quelle mesure pendant la grossesse aurait le mieux prévenu ce problème ? Choisissez-en UNE.",
+     "choix": [
+      "Un dépistage de la chlamydia et du gonocoque",
+      "Une échographie du troisième trimestre",
+      "Un vaccin contre la coqueluche",
+      "Une césarienne planifiée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le comité national recommande de dépister la chlamydia et le gonocoque aux premier et troisième trimestres chez toutes les personnes enceintes.",
+     "pourquoi_pas": {
+      "1": "Elle ne détecte pas ces infections.",
+      "2": "Il prévient une autre infection.",
+      "3": "Elle n'est pas indiquée pour cette raison ; on traite l'infection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CTN-depistage",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-072-04",
+   "milieu": "bureau",
+   "vignette": "Un homme de 36 ans consulte pour un troisième épisode en deux ans d'œil gauche rouge et douloureux, avec une gêne à la lumière. Il n'a pas de sécrétion. Sa vision est à 6/12 à gauche et à 6/6 à droite. La rougeur est plus marquée autour de la cornée et la pupille gauche est petite. En réponse à vos questions, il mentionne un dos raide chaque matin et des diarrhées par périodes.",
+   "questions": [
+    {
+     "id": "Q-072-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-072-02b",
+      "KE-072-02a",
+      "KE-072-09"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Une conjonctivite virale",
+      "Une hémorragie sous-conjonctivale",
+      "Une blépharite",
+      "Une iritis"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Douleur, photophobie, baisse de vision, rougeur autour de la cornée et petite pupille, sans sécrétion : c'est une iritis (uvéite antérieure).",
+     "pourquoi_pas": {
+      "0": "Elle donne un écoulement clair et une vision normale.",
+      "1": "Elle est indolore, avec une plaque rouge bien délimitée.",
+      "2": "Elle touche le bord des paupières."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EIM-uveite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLSL-indications",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-072-02d",
+      "KE-072-08"
+     ],
+     "enonce": "Quel est le meilleur moment pour l'évaluation en ophtalmologie ? Choisissez-en UNE.",
+     "choix": [
+      "Dans les 24 heures",
+      "Dans deux semaines",
+      "Dans trois mois",
+      "À la prochaine récidive"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une iritis demande une évaluation urgente : la lampe à fente confirme le diagnostic, et c'est à ce moment que les corticostéroïdes topiques sont décidés et surveillés.",
+     "pourquoi_pas": {
+      "1": "Des adhérences et une hausse de pression peuvent se former.",
+      "2": "Le délai menace la vision.",
+      "3": "L'épisode actuel doit être traité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-EIM-uveite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CJA-steroides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-015",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-072-09"
+     ],
+     "enonce": "Quelles maladies générales cherchez-vous, vu l'ensemble du tableau ? Choisissez-en DEUX.",
+     "choix": [
+      "Une hypothyroïdie",
+      "Une maladie inflammatoire de l'intestin",
+      "Une anémie ferriprive",
+      "Une insuffisance surrénalienne",
+      "Une spondylarthrite",
+      "Une goutte"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Une iritis récidivante peut accompagner une maladie inflammatoire de l'intestin ou une spondylarthrite. La diarrhée et la raideur matinale du dos orientent ici vers ces deux causes.",
+     "pourquoi_pas": {
+      "0": "Elle ne cause pas d'iritis.",
+      "2": "Elle ne cause pas d'iritis, bien qu'elle puisse accompagner une maladie intestinale.",
+      "3": "Elle n'explique ni l'œil ni le dos.",
+      "5": "Elle atteint surtout le pied et ne cause pas ce tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLU2-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EIM-uveite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-016",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-072-02c",
+      "KE-072-02a"
+     ],
+     "enonce": "Quelques années plus tard, son père de 68 ans a soudain un œil très douloureux, rouge, avec des halos et des vomissements ; la pupille est à mi-dilatation. Quel examen confirme votre hypothèse ? Choisissez-en UNE.",
+     "choix": [
+      "Une vitesse de sédimentation",
+      "Une culture conjonctivale",
+      "Une tonométrie",
+      "Un test de Schirmer"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Ce tableau évoque un glaucome aigu à angle fermé, une urgence. La tonométrie mesure la pression de l'œil et confirme l'hypothèse.",
+     "pourquoi_pas": {
+      "0": "Elle sert si on craint une artérite temporale, avec céphalée et douleur à la mâchoire.",
+      "1": "Une infection ne donne pas de halos ni de pupille fixe.",
+      "3": "Il mesure la sécrétion de larmes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLSL-tonometrie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLG-aigu",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-072-05",
+   "milieu": "bureau",
+   "vignette": "Une éducatrice en garderie de 30 ans consulte en consultation virtuelle, puis au bureau. Depuis trois jours, ses deux yeux sont roses, piquent beaucoup et coulent clair. Elle éternue chaque mois de mai. Elle n'a pas de douleur et ne porte pas de lentilles. Son acuité visuelle est normale. La directrice exige une ordonnance d'antibiotique avant son retour.",
+   "questions": [
+    {
+     "id": "Q-072-017",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-072-06"
+     ],
+     "enonce": "Quel symptôme oriente le plus vers une cause allergique plutôt qu'infectieuse ? Choisissez-en UNE.",
+     "choix": [
+      "La couleur rose des yeux",
+      "La durée de trois jours",
+      "L'absence de douleur",
+      "Le prurit marqué"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le prurit est le symptôme clé de la conjonctivite allergique. L'atteinte des deux yeux et les éternuements saisonniers l'appuient.",
+     "pourquoi_pas": {
+      "0": "Elle est commune aux deux causes.",
+      "1": "Elle ne distingue pas les causes.",
+      "2": "Une conjonctivite virale est aussi peu douloureuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CJA-histoire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-RHI-asthme",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-018",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-072-06"
+     ],
+     "enonce": "Que proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Des gouttes de corticostéroïde pour un mois",
+      "Des compresses froides",
+      "Un antibiotique topique pour la garderie",
+      "Un antiviral topique",
+      "Un antihistaminique en gouttes",
+      "Un pansement oculaire"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Les compresses froides réduisent le prurit et l'œdème ; un antihistaminique topique traite la cause. On limite aussi l'exposition au pollen.",
+     "pourquoi_pas": {
+      "0": "Ils demandent un suivi par un professionnel de la vue, vu le risque de glaucome et de cataracte.",
+      "2": "Un antibiotique n'agit pas quand l'écoulement est clair.",
+      "3": "Rien n'évoque un herpès.",
+      "5": "Il garde l'allergène au contact de l'œil."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CJA-compresses",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CFKP-virale",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CJA-steroides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-019",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-072-04"
+     ],
+     "enonce": "Une semaine plus tard, elle sent un grain de sable sous la paupière droite après une journée au carré de sable. La fluorescéine montre de fines égratignures verticales au haut de la cornée. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Éverser la paupière supérieure",
+      "Prescrire un anesthésique topique",
+      "Demander une radiographie de l'orbite",
+      "Faire un frottis de la conjonctive"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des égratignures verticales au haut de la cornée trahissent un corps étranger sous la paupière supérieure. On retourne la paupière pour le voir et l'enlever.",
+     "pourquoi_pas": {
+      "1": "Son usage à la maison retarde la guérison et cache une lésion.",
+      "2": "Elle sert si on craint un fragment de métal dans l'orbite.",
+      "3": "Il n'aide pas à trouver un corps étranger."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-paupiere",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLSL-fluoresceine",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-072-020",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-072-04",
+      "KE-072-03"
+     ],
+     "enonce": "Vous retirez le grain de sable. La vision est normale et il reste une abrasion superficielle. À quelle évolution doit-elle s'attendre ? Choisissez-en UNE.",
+     "choix": [
+      "Une guérison en deux à trois semaines",
+      "Une cicatrice visible sur la cornée",
+      "Une guérison en un ou deux jours",
+      "Une sensibilité à vie à la lumière"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La plupart des abrasions superficielles de la cornée guérissent seules en un ou deux jours. Elle reconsulte si la douleur augmente ou si la vision baisse.",
+     "pourquoi_pas": {
+      "0": "Une abrasion qui dure autant doit être réévaluée.",
+      "1": "Une lésion superficielle ne laisse pas de cicatrice.",
+      "3": "La photophobie cède avec la guérison."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-abrasion",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

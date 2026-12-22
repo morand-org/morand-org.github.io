@@ -1,0 +1,723 @@
+{
+ "sujet": {
+  "rang": 74,
+  "titre": "Otalgie"
+ },
+ "note": "Lot 12. Tympan rouge chez un enfant fébrile, otite moyenne aiguë, otalgie projetée et otite externe nécrosante.",
+ "cas": [
+  {
+   "id": "C-074-01",
+   "milieu": "urgence",
+   "vignette": "Un garçon de 20 mois est amené à l'urgence un samedi soir. Il a de la fièvre et le nez qui coule depuis deux jours et pleure beaucoup. Température : 38,7 °C. Il boit, joue par moments et a mouillé trois couches aujourd'hui. Il hurle pendant l'examen. Son tympan gauche est rouge, translucide, en position normale et bouge à la poire. Le conduit droit est rempli de cérumen. Sa mère demande de l'amoxicilline.",
+   "questions": [
+    {
+     "id": "Q-074-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-074-01",
+      "KE-074-07"
+     ],
+     "enonce": "Comment interprétez-vous le tympan gauche ? Choisissez-en UNE.",
+     "choix": [
+      "Une otite moyenne aiguë débutante",
+      "Une rougeur liée aux pleurs ou au virus",
+      "Une otite moyenne avec épanchement",
+      "Une myringite bulleuse"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un tympan peut rougir à cause des pleurs ou d'une infection virale. Sans bombement et avec une mobilité normale, on ne pose pas un diagnostic d'otite moyenne aiguë.",
+     "pourquoi_pas": {
+      "0": "Le bombement, principal critère, est absent.",
+      "2": "Un liquide réduirait la mobilité du tympan.",
+      "3": "On verrait des bulles sur le tympan."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-OMA-bombement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-OMA-diagnostic",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-074-01"
+     ],
+     "enonce": "Que faites-vous pour l'oreille droite ? Choisissez-en UNE.",
+     "choix": [
+      "Retirer le cérumen pour voir le tympan",
+      "Présumer une otite, vu la fièvre",
+      "Traiter les deux oreilles par prudence",
+      "Demander une tomodensitométrie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le diagnostic d'otite moyenne aiguë repose sur la vue d'un tympan qui bombe. On dégage donc le conduit avant de conclure.",
+     "pourquoi_pas": {
+      "1": "La fièvre et l'otalgie seules ne suffisent pas.",
+      "2": "Un antibiotique sans diagnostic expose à des effets indésirables.",
+      "3": "Elle irradie et ne remplace pas l'otoscopie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-OMA-diagnostic",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-OMA-bombement",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-003",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-074-07"
+     ],
+     "enonce": "Le tympan droit est normal. Que faites-vous pour expliquer la fièvre avant de le laisser partir ? Choisissez-en DEUX.",
+     "choix": [
+      "Examiner la gorge, les poumons et la peau",
+      "Refaire l'otoscopie toutes les heures",
+      "Évaluer le besoin d'une analyse d'urine",
+      "Demander une audiométrie",
+      "Prélever le conduit auditif",
+      "Prescrire une dose d'amoxicilline"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Un tympan rouge chez un enfant fébrile n'explique pas la fièvre. On cherche un autre foyer, comme une infection urinaire ou une pneumonie, tout en considérant une infection virale.",
+     "pourquoi_pas": {
+      "1": "Une réévaluation se fait si l'état change.",
+      "3": "Elle n'aide pas à trouver la cause de la fièvre.",
+      "4": "Il n'y a pas d'écoulement.",
+      "5": "Aucun foyer bactérien n'est établi."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-OMA-incertitude",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-074-06",
+      "KE-074-04"
+     ],
+     "enonce": "L'examen complet est rassurant. Que proposez-vous à la mère ? Choisissez-en UNE.",
+     "choix": [
+      "Des gouttes antibiotiques dans l'oreille",
+      "De l'amoxicilline pendant dix jours",
+      "Un décongestionnant oral",
+      "Un analgésique et un suivi si la fièvre dure"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le confort passe par l'acétaminophène ou l'ibuprofène à la bonne dose. On explique les signes qui doivent la ramener et on revoit l'enfant si la fièvre persiste.",
+     "pourquoi_pas": {
+      "0": "Elles traitent une otite externe.",
+      "1": "Il n'y a pas d'otite moyenne aiguë.",
+      "2": "Il est inefficace et risqué chez un jeune enfant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-OMA-analgesie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLO2-analgesie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-074-02",
+   "milieu": "bureau",
+   "vignette": "Une fillette de 3 ans consulte pour une douleur à l'oreille droite depuis 18 heures. Température : 38,2 °C. Elle mange et joue. Son tympan droit bombe nettement et est jaunâtre. C'est sa quatrième otite en dix mois ; la dernière remonte à deux mois. Son éducatrice trouve qu'elle parle moins clairement que les autres et qu'elle fait répéter. Elle n'a pas d'allergie. Son père peut revenir facilement.",
+   "questions": [
+    {
+     "id": "Q-074-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-074-04"
+     ],
+     "enonce": "Quelle prise en charge respecte le mieux les recommandations canadiennes ? Choisissez-en UNE.",
+     "choix": [
+      "Un antibiotique intramusculaire aujourd'hui",
+      "Une observation de 48 heures avec analgésie",
+      "Une myringotomie dans les 24 heures",
+      "Un antibiotique topique pendant sept jours"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Avec une fièvre de moins de 39 °C, une maladie de moins de 48 heures, un bon état général et un suivi assuré, l'observation est appropriée : beaucoup d'otites guérissent seules.",
+     "pourquoi_pas": {
+      "0": "Il se réserve aux vomissements ou aux échecs du traitement oral.",
+      "2": "Elle sert à des complications.",
+      "3": "Il n'atteint pas l'oreille moyenne si le tympan est intact."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-OMA-observation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-OMA-immediat",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-074-05"
+     ],
+     "enonce": "Deux jours plus tard, la fièvre et la douleur persistent. Quel antibiotique prescrivez-vous en première intention ? Choisissez-en UNE.",
+     "choix": [
+      "L'azithromycine",
+      "La ciprofloxacine",
+      "L'amoxicilline",
+      "La céfalexine"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "L'amoxicilline est le premier choix pour une otite moyenne aiguë chez un enfant sans allergie qui n'en a pas reçu récemment.",
+     "pourquoi_pas": {
+      "0": "La résistance du pneumocoque aux macrolides est fréquente.",
+      "1": "Elle ne convient pas en première intention chez l'enfant.",
+      "3": "Elle couvre mal l'Haemophilus et le pneumocoque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-OMA-amoxicilline",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-074-05"
+     ],
+     "enonce": "Quelle durée de traitement choisissez-vous à son âge, pour une otite sans complication ? Choisissez-en UNE.",
+     "choix": [
+      "Un jour",
+      "Deux jours",
+      "Cinq jours",
+      "Quatorze jours"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Dix jours conviennent avant l'âge de 2 ans ; cinq jours suffisent chez un enfant plus vieux dont l'otite n'est pas compliquée.",
+     "pourquoi_pas": {
+      "0": "Une dose unique d'amoxicilline est insuffisante.",
+      "1": "C'est trop court pour éradiquer la bactérie.",
+      "3": "Une durée prolongée ajoute des effets indésirables sans bénéfice."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-OMA-duree",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-074-08"
+     ],
+     "enonce": "Vu ses otites répétées et les observations de l'éducatrice, que demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un examen de l'audition",
+      "Un dosage des immunoglobulines",
+      "Une radiographie des mastoïdes",
+      "Une culture nasale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un liquide persistant dans l'oreille moyenne peut réduire l'audition et nuire au langage. Des otites répétées avec un retard de la parole justifient une audiométrie.",
+     "pourquoi_pas": {
+      "1": "Des otites isolées ne suffisent pas à suspecter un déficit immunitaire.",
+      "2": "Rien ne suggère une mastoïdite.",
+      "3": "Elle ne prédit pas la bactérie de l'oreille moyenne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO2-audition",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-074-08",
+      "KE-074-06"
+     ],
+     "enonce": "Quels autres renseignements utiles demandez-vous au père ? Choisissez-en DEUX.",
+     "choix": [
+      "Si elle réagit moins aux sons à la maison",
+      "Si elle a eu la roséole",
+      "Si elle préfère dormir sur le ventre",
+      "Ce qu'elle reçoit contre la douleur",
+      "Si elle mange des arachides",
+      "Si elle a eu des coliques"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "La réaction aux sons et à la parole précise le besoin d'évaluer l'audition. Le médicament donné, la dose et l'horaire montrent si la douleur est bien soulagée.",
+     "pourquoi_pas": {
+      "1": "Cette infection passée n'influence pas l'oreille.",
+      "2": "Cette position n'explique pas l'otite à cet âge.",
+      "4": "Une allergie alimentaire ne cause pas d'otites.",
+      "5": "Elles ne sont pas liées aux otites."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO2-audition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-OMA-analgesie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-074-03",
+   "milieu": "bureau",
+   "vignette": "Un homme de 66 ans consulte pour une douleur à l'oreille gauche depuis deux mois. Il a reçu deux traitements antibiotiques pour « une otite », sans effet. Il fume depuis 45 ans et boit trois bières par jour. Il a perdu 5 kg et avale avec difficulté les aliments solides. Il n'a ni écoulement ni perte auditive. Les deux tympans et les conduits sont normaux.",
+   "questions": [
+    {
+     "id": "Q-074-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-074-02"
+     ],
+     "enonce": "Que signifie un examen normal de l'oreille chez cet homme ? Choisissez-en UNE.",
+     "choix": [
+      "Une otite moyenne en guérison",
+      "Une douleur d'origine psychologique",
+      "Une otite externe débutante",
+      "Une douleur projetée d'une autre région"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Près de la moitié des otalgies viennent d'une autre région. Une douleur sans autre symptôme de l'oreille, avec une otoscopie normale, oriente vers une cause projetée.",
+     "pourquoi_pas": {
+      "0": "Deux mois de douleur et un tympan normal ne correspondent pas.",
+      "1": "On cherche d'abord une cause organique, surtout avec une perte de poids.",
+      "2": "La traction du pavillon et le conduit seraient douloureux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OTR-secondaire",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-011",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-074-02",
+      "KE-074-03"
+     ],
+     "enonce": "Quelles régions examinez-vous avec soin aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "La bouche et l'oropharynx",
+      "Les ganglions du creux de l'aine",
+      "Les ganglions du cou",
+      "Les réflexes des jambes",
+      "Le fond d'œil",
+      "La paroi de l'abdomen"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Un cancer de la tête et du cou, une cause dentaire, l'articulation temporomandibulaire et le rachis cervical peuvent projeter une douleur à l'oreille. On palpe la langue, les amygdales et le cou.",
+     "pourquoi_pas": {
+      "1": "Ils ne drainent pas la tête et le cou.",
+      "3": "Rien n'évoque une atteinte de la moelle.",
+      "4": "Il ne montre pas la cause de cette otalgie.",
+      "5": "Elle n'explique pas la douleur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OTR-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-074-03"
+     ],
+     "enonce": "Vous palpez un ganglion cervical gauche dur de 3 cm. Quelle est la suite ? Choisissez-en UNE.",
+     "choix": [
+      "Un troisième antibiotique et un suivi à un mois",
+      "Une référence urgente en otorhinolaryngologie",
+      "Une plaque occlusale par un dentiste",
+      "Une physiothérapie cervicale"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Otalgie projetée, dysphagie, perte de poids et ganglion dur chez un fumeur : on craint un cancer de la tête et du cou jusqu'à preuve du contraire.",
+     "pourquoi_pas": {
+      "0": "Il retarderait encore le diagnostic.",
+      "2": "Elle traite un trouble temporomandibulaire.",
+      "3": "Elle ne convient pas devant une masse du cou."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OTR-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-074-03"
+     ],
+     "enonce": "La même semaine, une femme de 77 ans a une otalgie, une douleur à la mâchoire quand elle mastique, une céphalée temporale nouvelle et un voile passager devant un œil. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un corticostéroïde et une vitesse de sédimentation",
+      "Un anti-inflammatoire et un avis en dentisterie",
+      "Un triptan et un journal des céphalées tenu un mois",
+      "Une biopsie avant de commencer un traitement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Ce tableau évoque une artérite à cellules géantes. Le corticostéroïde commence avant la confirmation du diagnostic pour prévenir la cécité.",
+     "pourquoi_pas": {
+      "1": "La claudication de la mâchoire et les symptômes visuels sont des signaux d'alarme.",
+      "2": "Une céphalée nouvelle à 77 ans n'est pas une migraine jusqu'à preuve du contraire.",
+      "3": "La biopsie suit ; l'attendre met la vision en danger."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLGC-steroides",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLGC-signes",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-HLGC-vs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-074-04",
+   "milieu": "domicile",
+   "vignette": "Vous visitez en CHSLD un homme de 81 ans, diabétique, qui porte un appareil auditif à droite. Il a une douleur intense à l'oreille droite depuis trois semaines, qui le réveille la nuit. Des gouttes de ciprofloxacine avec dexaméthasone depuis dix jours n'ont pas aidé. Le conduit est œdémateux, avec un écoulement et un tissu de granulation. La pression sur le tragus est très douloureuse. Depuis hier, le côté droit de son visage tombe.",
+   "questions": [
+    {
+     "id": "Q-074-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-074-03"
+     ],
+     "enonce": "Quel diagnostic devez-vous craindre ? Choisissez-en UNE.",
+     "choix": [
+      "Une otite moyenne séreuse",
+      "Une allergie à l'appareil auditif",
+      "Une otite externe nécrosante",
+      "Un bouchon de cérumen"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une otite externe qui résiste au traitement avec une paralysie d'un nerf crânien chez un homme âgé et diabétique est une otite externe nécrosante jusqu'à preuve du contraire.",
+     "pourquoi_pas": {
+      "0": "Elle est peu douloureuse et sans granulation.",
+      "1": "Elle pique plus qu'elle ne fait mal et n'atteint pas le nerf facial.",
+      "3": "Il réduit l'audition, sans paralysie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OEX-necrosante",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OEX-tragus",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-074-03"
+     ],
+     "enonce": "Quelle conduite proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un transfert urgent pour évaluation et imagerie",
+      "Un autre antibiotique topique pendant dix jours",
+      "Un nettoyage du conduit chaque semaine",
+      "Un antifongique topique d'essai"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'infection atteint l'os de la base du crâne. Il faut une évaluation urgente en otorhinolaryngologie, une imagerie et un antibiotique par voie générale, si cela respecte ses objectifs de soins.",
+     "pourquoi_pas": {
+      "1": "Il n'atteint pas l'os.",
+      "2": "Il aide, mais ne traite pas l'infection osseuse.",
+      "3": "Il retarderait le traitement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OEX-necrosante",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-016",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-074-03"
+     ],
+     "enonce": "Quels facteurs de cette histoire augmentaient son risque ? Choisissez-en DEUX.",
+     "choix": [
+      "Le diabète",
+      "L'heure des douleurs",
+      "Le côté atteint",
+      "L'âge avancé",
+      "La vie en groupe",
+      "L'usage de gouttes"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Les personnes âgées, immunosupprimées ou diabétiques sont les plus à risque.",
+     "pourquoi_pas": {
+      "1": "La douleur nocturne est un indice, pas un facteur de risque.",
+      "2": "Le côté n'a pas d'influence.",
+      "4": "L'infection ne se transmet pas entre résidents.",
+      "5": "Elles sont le traitement habituel de l'otite externe."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OEX-necrosante",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-074-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-074-02",
+      "KE-074-05"
+     ],
+     "enonce": "Un préposé de 30 ans vous montre au même moment une otite externe simple après la piscine ; il a déjà eu un tympan perforé. Quelle goutte évitez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "La ciprofloxacine avec dexaméthasone",
+      "La tobramycine",
+      "La ciprofloxacine seule",
+      "L'ofloxacine"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Les aminosides, comme la tobramycine, peuvent être toxiques pour l'oreille interne si le tympan est perforé. Les fluoroquinolones topiques sont sûres dans ce cas.",
+     "pourquoi_pas": {
+      "0": "Cette combinaison est sûre si on craint une perforation.",
+      "2": "Elle n'est pas ototoxique.",
+      "3": "Elle appartient aux fluoroquinolones."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OEX-topique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

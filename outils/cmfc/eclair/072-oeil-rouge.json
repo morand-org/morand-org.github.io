@@ -1,0 +1,822 @@
+{
+  "sujet": {
+    "rang": 72,
+    "titre": "Œil rouge"
+  },
+  "note": "Lot 12, questions éclair.",
+  "questions": [
+    {
+      "id": "E-072-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-01"
+      ],
+      "enonce": "Quel examen faire chez tout patient qui a un œil rouge ?",
+      "choix": [
+        "L'acuité visuelle",
+        "La culture conjonctivale",
+        "La tomodensitométrie",
+        "L'angiographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une baisse de vision signale une cause grave.",
+      "sources": [
+        {
+          "extrait": "SRC-HLL-vision",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-072-02a"
+      ],
+      "enonce": "Quel symptôme d'un œil rouge oriente vers une cause grave ?",
+      "choix": [
+        "La photophobie",
+        "Le prurit",
+        "Les paupières collées",
+        "Le larmoiement clair"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La douleur, la photophobie et la baisse de vision sont des signaux d'alarme.",
+      "sources": [
+        {
+          "extrait": "SRC-HLL-vision",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-EIM-uveite",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-072-02a",
+        "KE-072-07"
+      ],
+      "enonce": "Quelle habitude demander devant un œil rouge et douloureux chez un jeune adulte ?",
+      "choix": [
+        "Le port de lentilles",
+        "La lecture au lit",
+        "L'usage de lunettes teintées",
+        "La consommation de caféine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une kératite infectieuse est à craindre chez un porteur de lentilles.",
+      "sources": [
+        {
+          "extrait": "SRC-HLL-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-072-07"
+      ],
+      "enonce": "Quelle bactérie faut-il couvrir dans une kératite chez un porteur de lentilles ?",
+      "choix": [
+        "Le Pseudomonas",
+        "Le méningocoque",
+        "L'Escherichia coli",
+        "Le Clostridium"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les porteurs de lentilles demandent des gouttes antibiotiques qui couvrent le Pseudomonas.",
+      "sources": [
+        {
+          "extrait": "SRC-HLL-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-005",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-072-07"
+      ],
+      "enonce": "Quelle habitude augmente le plus le risque de kératite chez un porteur de lentilles ?",
+      "choix": [
+        "Dormir avec ses lentilles",
+        "Les porter pour lire",
+        "Les changer chaque mois",
+        "Les porter au travail"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'infection est beaucoup plus fréquente quand les lentilles restent en place la nuit.",
+      "sources": [
+        {
+          "extrait": "SRC-HLL-nuit",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-072-03"
+      ],
+      "enonce": "Quel mécanisme fait craindre un corps étranger à l'intérieur de l'œil ?",
+      "choix": [
+        "Marteler du métal",
+        "Balayer du sable",
+        "Couper du gazon à la main",
+        "Nager en piscine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un petit objet projeté à haute vitesse peut pénétrer le globe.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-vitesse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-03",
+        "KE-072-02b"
+      ],
+      "enonce": "Quel signe évoque une perforation du globe après un éclat de métal ?",
+      "choix": [
+        "Une pupille déformée",
+        "Une paupière enflée",
+        "Un larmoiement",
+        "Une sécrétion purulente"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un changement de forme ou de taille de la pupille évoque une plaie pénétrante.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-vitesse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-072-03",
+        "KE-072-02d"
+      ],
+      "enonce": "Que faire d'un objet planté dans l'œil avant le transfert ?",
+      "choix": [
+        "Le laisser sans pression",
+        "Le retirer à la pince",
+        "L'irriguer fortement",
+        "Le couvrir d'un pansement serré"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ne retire pas l'objet et on évite toute pression sur l'œil.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-perforation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-04"
+      ],
+      "enonce": "Que faire quand un patient sent un corps étranger qu'on ne voit pas sur la cornée ?",
+      "choix": [
+        "Éverser les paupières",
+        "Dilater la pupille",
+        "Mesurer la pression",
+        "Prélever les larmes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'objet se cache souvent sous la paupière supérieure.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-paupiere",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-02b",
+        "KE-072-04"
+      ],
+      "enonce": "Quel colorant rend visible une abrasion de la cornée ?",
+      "choix": [
+        "La fluorescéine",
+        "Le bleu de méthylène",
+        "Le lugol",
+        "L'éosine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La fluorescéine montre un corps étranger ou une lésion de la cornée à la lampe à fente.",
+      "sources": [
+        {
+          "extrait": "SRC-HLSL-fluoresceine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-011",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-072-03"
+      ],
+      "enonce": "Quelle mesure prévient le mieux les corps étrangers oculaires au travail ?",
+      "choix": [
+        "Des lunettes de protection",
+        "Des gouttes lubrifiantes",
+        "Un éclairage plus fort",
+        "Une pause chaque heure"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Lunettes, lunettes étanches ou visière sont recommandées avec les outils électriques.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-protection",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-02c"
+      ],
+      "enonce": "Quel examen mesure la pression dans l'œil ?",
+      "choix": [
+        "La tonométrie",
+        "La kératométrie",
+        "La périmétrie",
+        "La réfraction"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La tonométrie aide à diagnostiquer un glaucome aigu.",
+      "sources": [
+        {
+          "extrait": "SRC-HLSL-tonometrie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-02a",
+        "KE-072-02c"
+      ],
+      "enonce": "Quel diagnostic évoque un œil soudainement rouge, très douloureux, avec une vision embrouillée à 68 ans ?",
+      "choix": [
+        "Un glaucome à angle fermé",
+        "Une cataracte",
+        "Une conjonctivite virale",
+        "Une blépharite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le glaucome à angle fermé commence soudainement et est une urgence.",
+      "sources": [
+        {
+          "extrait": "SRC-HLG-aigu",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-072-02d"
+      ],
+      "enonce": "Quelle est la conduite devant un glaucome aigu à angle fermé ?",
+      "choix": [
+        "Une référence immédiate",
+        "Un suivi à trois mois",
+        "Un antihistaminique en gouttes",
+        "Des compresses tièdes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C'est une urgence médicale qui menace la vision.",
+      "sources": [
+        {
+          "extrait": "SRC-HLG-aigu",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-02c"
+      ],
+      "enonce": "Quel examen sanguin demander si l'œil et la céphalée évoquent une artérite temporale ?",
+      "choix": [
+        "La vitesse de sédimentation",
+        "Le dosage de la TSH",
+        "Le dosage de la ferritine",
+        "La créatine kinase"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La vitesse de sédimentation et la protéine C réactive soutiennent le diagnostic.",
+      "sources": [
+        {
+          "extrait": "SRC-HLGC-vs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-05"
+      ],
+      "enonce": "Quelle bactérie chercher devant une conjonctivite purulente au dixième jour de vie ?",
+      "choix": [
+        "La chlamydia",
+        "Le streptocoque B",
+        "Le pneumocoque",
+        "La Borrelia"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une chlamydia non traitée chez la mère donne une conjonctivite du nouveau-né dans 30 à 50 % des cas.",
+      "sources": [
+        {
+          "extrait": "SRC-CTN-neonatal",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-05"
+      ],
+      "enonce": "Quelle complication générale accompagne parfois la conjonctivite néonatale à chlamydia ?",
+      "choix": [
+        "Une pneumonie",
+        "Une hépatite",
+        "Une néphrite",
+        "Une arthrite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le risque de pneumonie est de 10 à 20 % si la mère n'est pas traitée.",
+      "sources": [
+        {
+          "extrait": "SRC-CTN-neonatal",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-072-05"
+      ],
+      "enonce": "Avant quel âge un écoulement oculaire purulent demande-t-il une évaluation médicale sans attendre ?",
+      "choix": [
+        "3 mois",
+        "2 ans",
+        "5 ans",
+        "10 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La Société canadienne de pédiatrie recommande de consulter si le bébé a moins de 3 mois.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKP-bebe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-072-05"
+      ],
+      "enonce": "À quels moments de la grossesse dépister la chlamydia et le gonocoque ?",
+      "choix": [
+        "Premier et troisième trimestres",
+        "Deuxième trimestre seulement",
+        "À l'accouchement seulement",
+        "Six semaines après la naissance"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le comité national recommande le dépistage aux premier et troisième trimestres.",
+      "sources": [
+        {
+          "extrait": "SRC-CTN-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-072-06"
+      ],
+      "enonce": "Quel symptôme est le plus typique d'une conjonctivite allergique ?",
+      "choix": [
+        "Le prurit",
+        "La douleur vive",
+        "La photophobie",
+        "La vision double"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le prurit, souvent aux deux yeux, est le symptôme clé.",
+      "sources": [
+        {
+          "extrait": "SRC-CJA-histoire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-072-06"
+      ],
+      "enonce": "Quelle mesure simple soulage le prurit d'une conjonctivite allergique ?",
+      "choix": [
+        "Des compresses froides",
+        "Des compresses chaudes",
+        "Un pansement occlusif",
+        "Un frottement doux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le froid resserre les vaisseaux et réduit la rougeur et l'œdème.",
+      "sources": [
+        {
+          "extrait": "SRC-CJA-compresses",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-06"
+      ],
+      "enonce": "Quel aspect évoque une conjonctivite bactérienne plutôt que virale ?",
+      "choix": [
+        "Un pus épais et jaune",
+        "Un écoulement clair",
+        "Une rougeur rose pâle",
+        "Une gêne légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'écoulement blanc ou jaune qui colle les paupières évoque une cause bactérienne.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKP-purulente",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-072-06"
+      ],
+      "enonce": "Quel traitement proposer pour une conjonctivite à écoulement clair avec un rhume ?",
+      "choix": [
+        "Des mesures de confort",
+        "Un antibiotique topique",
+        "Un corticostéroïde topique",
+        "Un antibiotique oral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une goutte antibiotique n'agit pas sur une conjonctivite virale.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKP-virale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-072-08"
+      ],
+      "enonce": "Quel risque impose un suivi étroit des corticostéroïdes oculaires ?",
+      "choix": [
+        "Une hausse de la pression",
+        "Une perte des cils",
+        "Une vision des couleurs altérée",
+        "Un larmoiement permanent"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une hausse de la pression et une cataracte peuvent survenir avec un usage prolongé.",
+      "sources": [
+        {
+          "extrait": "SRC-CJA-steroides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-072-025",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-072-09"
+      ],
+      "enonce": "Quelle maladie chronique faut-il chercher devant une iritis avec diarrhée récidivante ?",
+      "choix": [
+        "Une maladie de Crohn",
+        "Un syndrome de l'intestin irritable",
+        "Une intolérance au lactose",
+        "Une diverticulose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'uvéite peut accompagner une maladie inflammatoire de l'intestin, comme la maladie de Crohn.",
+      "sources": [
+        {
+          "extrait": "SRC-HLU2-causes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-EIM-uveite",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

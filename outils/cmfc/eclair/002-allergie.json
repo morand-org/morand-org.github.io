@@ -1,0 +1,851 @@
+{
+  "sujet": {
+    "rang": 2,
+    "titre": "Allergie"
+  },
+  "note": "Lot 12, questions éclair.",
+  "questions": [
+    {
+      "id": "E-002-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-07b"
+      ],
+      "enonce": "Quelle voie et quel site choisir pour l'épinéphrine dans une anaphylaxie ?",
+      "choix": [
+        "Intramusculaire, face antérolatérale de la cuisse",
+        "Sous-cutanée, face externe du bras",
+        "Intraveineuse directe, pli du coude",
+        "Intramusculaire, quadrant supérieur de la fesse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'injection intramusculaire dans la face antérolatérale de la cuisse est recommandée.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-epinephrine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-07b"
+      ],
+      "enonce": "Quelle est la dose maximale d'épinéphrine intramusculaire par injection chez un adulte en anaphylaxie ?",
+      "choix": [
+        "0,5 mg",
+        "0,05 mg",
+        "1,5 mg",
+        "5 mg"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dose est de 0,01 mg/kg, avec un maximum de 0,5 mg, répétée toutes les 5 à 15 minutes au besoin.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-epinephrine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-07b"
+      ],
+      "enonce": "Après combien de temps peut-on répéter l'épinéphrine si l'anaphylaxie persiste ?",
+      "choix": [
+        "5 à 15 minutes",
+        "30 à 45 minutes",
+        "1 à 2 heures",
+        "4 à 6 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'épinéphrine intramusculaire se répète toutes les 5 à 15 minutes selon la réponse.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-epinephrine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-002-07a"
+      ],
+      "enonce": "Quelle proportion des anaphylaxies survient sans atteinte de la peau ?",
+      "choix": [
+        "10 à 20 %",
+        "1 à 2 %",
+        "45 à 55 %",
+        "70 à 80 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "De 10 à 20 % des anaphylaxies n'ont pas d'atteinte cutanée, ce qui retarde le diagnostic.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-peau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-002-07a"
+      ],
+      "enonce": "Quel signe peut être le seul indice d'une anaphylaxie chez un nourrisson ?",
+      "choix": [
+        "Une léthargie soudaine",
+        "Une constipation récente",
+        "Un ictère progressif",
+        "Un hoquet prolongé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez le nourrisson, l'anaphylaxie peut se limiter à un changement de comportement : irritabilité excessive ou léthargie.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-peau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-002-02",
+        "KE-002-07a"
+      ],
+      "enonce": "Pendant une prise de sang, une patiente devient pâle, hypotendue et bradycarde ; quelle est la cause probable ?",
+      "choix": [
+        "Une réaction vasovagale",
+        "Une anaphylaxie",
+        "Un angiœdème héréditaire",
+        "Une crise d'asthme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Pâleur, bradycardie et hypotension évoquent une réaction vasovagale plutôt qu'une anaphylaxie.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-differentiel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-07b"
+      ],
+      "enonce": "Quel médicament envisager si un patient sous bêtabloquant répond mal à l'épinéphrine ?",
+      "choix": [
+        "Le glucagon",
+        "La naloxone",
+        "Le flumazénil",
+        "La vitamine K"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les bêtabloquants peuvent diminuer la réponse à l'épinéphrine ; le glucagon est alors une option.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-glucagon",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-07b"
+      ],
+      "enonce": "Dans quelle position placer une personne enceinte en anaphylaxie, sans détresse respiratoire ?",
+      "choix": [
+        "Couchée sur le côté gauche",
+        "Assise, jambes pendantes",
+        "Debout avec un appui",
+        "À plat ventre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La personne enceinte est placée sur le côté gauche ; les autres patients restent couchés sur le dos.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-position",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-07c"
+      ],
+      "enonce": "Quel est l'effet des corticostéroïdes sur le risque de réaction biphasique ?",
+      "choix": [
+        "Pas de bénéfice démontré",
+        "Une réduction de moitié",
+        "Une prévention certaine",
+        "Un report de 24 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les données récentes ne montrent pas de bénéfice des corticostéroïdes pour prévenir une réaction biphasique.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-adjuvants",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-002-07c"
+      ],
+      "enonce": "Jusqu'à combien de temps après la première phase peut survenir une réaction biphasique ?",
+      "choix": [
+        "48 heures",
+        "15 minutes",
+        "2 semaines",
+        "1 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La seconde phase survient après au moins une heure sans symptôme, et jusqu'à 48 heures plus tard.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-biphasique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-07c"
+      ],
+      "enonce": "Quelle surveillance minimale prévoir après une anaphylaxie grave traitée par trois doses d'épinéphrine ?",
+      "choix": [
+        "24 heures à l'hôpital",
+        "2 heures à l'urgence",
+        "6 heures à l'urgence",
+        "1 heure à la clinique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Plus de deux doses ou une réaction grave justifient une hospitalisation d'au moins 24 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-observation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-012",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-002-04"
+      ],
+      "enonce": "Quelle réaction justifie une ordonnance d'auto-injecteur d'épinéphrine ?",
+      "choix": [
+        "Urticaire généralisée après une arachide",
+        "Rhinite saisonnière aux graminées",
+        "Eczéma des plis, avec prurit intense",
+        "Nausées et vomissements à la codéine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une réaction généralisée et rapide à un aliment à risque élevé justifie un auto-injecteur.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-autoinjecteur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-002-05"
+      ],
+      "enonce": "À quelle fréquence revoir la technique de l'auto-injecteur avec le patient ?",
+      "choix": [
+        "Chaque année",
+        "Aux cinq ans",
+        "À la première réaction",
+        "Aux dix ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les directives verbales et écrites sont renforcées au moins une fois par année.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-instruction",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-002-06"
+      ],
+      "enonce": "Quel moyen signale une allergie grave aux secouristes si la personne est inconsciente ?",
+      "choix": [
+        "Un bracelet médical",
+        "Un carnet laissé à la maison",
+        "Une note chez le pharmacien",
+        "Un message au répondeur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une identification médicale portée sur soi indique l'antécédent d'anaphylaxie et la substance en cause.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-medicalert",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-002-09b"
+      ],
+      "enonce": "À qui remettre une copie du plan d'urgence d'un écolier allergique ?",
+      "choix": [
+        "À l'école et à la garderie",
+        "Au dentiste de la famille",
+        "Au centre antipoison",
+        "À la bibliothèque municipale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le plan est remis à toutes les personnes concernées, comme les éducatrices et les enseignants.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-plan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-08"
+      ],
+      "enonce": "Quelle est la suite indiquée après une anaphylaxie dont la cause reste incertaine ?",
+      "choix": [
+        "Une référence en allergologie",
+        "Un régime sans gluten",
+        "Une provocation à domicile",
+        "Un antihistaminique à vie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une évaluation par un allergologue est recommandée après une anaphylaxie pour en chercher la cause.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-specialiste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-002-08",
+        "KE-002-01"
+      ],
+      "enonce": "Quel outil est le plus utile pour trouver la cause d'une anaphylaxie ?",
+      "choix": [
+        "L'histoire clinique détaillée",
+        "Un panel d'IgE étendu",
+        "Une numération des éosinophiles",
+        "Un test épicutané"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'histoire clinique est l'outil le plus important et prime sur les tests.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-histoire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-002-08"
+      ],
+      "enonce": "Quelle question poser après une anaphylaxie survenue au jogging, une heure après un plat de pâtes ?",
+      "choix": [
+        "Le repas seul est-il toléré ?",
+        "Les pâtes étaient-elles trop salées ?",
+        "Le trajet était-il en pente ?",
+        "La montre était-elle en nickel ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dans l'anaphylaxie d'effort dépendante d'un aliment, souvent le blé, l'aliment et l'effort sont tolérés séparément.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-cofacteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-002-02"
+      ],
+      "enonce": "Quelle est la cause la plus fréquente d'une éruption maculopapuleuse chez un enfant sous amoxicilline ?",
+      "choix": [
+        "L'infection elle-même",
+        "Une allergie immédiate",
+        "Un surdosage",
+        "Une maladie auto-immune"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La plupart de ces éruptions viennent de l'infection et ne contre-indiquent pas une reprise de l'antibiotique.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-virale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-002-01"
+      ],
+      "enonce": "Quelle question distingue le mieux une allergie immédiate à un antibiotique d'une éruption bénigne ?",
+      "choix": [
+        "Le délai après la dose",
+        "Le goût du sirop",
+        "La saison de l'infection",
+        "La durée prévue du traitement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une réaction immédiate survient en général dans les deux heures qui suivent la dose.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-questions",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCP-BL-histoire",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-002-02"
+      ],
+      "enonce": "Quelle proportion des personnes étiquetées allergiques aux bêta-lactamines les tolèrent après une évaluation ?",
+      "choix": [
+        "Environ 95 %",
+        "Environ 50 %",
+        "Environ 25 %",
+        "Environ 5 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "De 94 à 96 % tolèrent l'antibiotique lors d'une épreuve de provocation supervisée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCP-BL-tolerance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-002-02"
+      ],
+      "enonce": "Quel médicament cause souvent une réaction d'allure allergique sans mécanisme immunitaire ?",
+      "choix": [
+        "Un opioïde",
+        "La lévothyroxine",
+        "Le fer oral",
+        "L'acide folique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les opioïdes, les anti-inflammatoires et les produits de contraste peuvent libérer de l'histamine sans anticorps.",
+      "sources": [
+        {
+          "extrait": "SRC-MED-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-002-10"
+      ],
+      "enonce": "Quel examen confirme le mieux une rhinite allergique ?",
+      "choix": [
+        "Les tests cutanés",
+        "La radiographie des sinus",
+        "La culture nasale",
+        "Le dosage des IgG"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les tests cutanés sont le meilleur examen ; le dosage d'IgE spécifiques est une solution de rechange.",
+      "sources": [
+        {
+          "extrait": "SRC-RHI-asthme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-024",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-002-10"
+      ],
+      "enonce": "Quel symptôme distingue une rhinite allergique de rhumes à répétition ?",
+      "choix": [
+        "Le prurit nasal",
+        "La fièvre",
+        "Le mal de gorge",
+        "La congestion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le prurit nasal, avec éternuements et rhinorrhée claire, est typique de la rhinite allergique.",
+      "sources": [
+        {
+          "extrait": "SRC-RHI-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-002-03"
+      ],
+      "enonce": "Quel est le traitement de base de l'urticaire ?",
+      "choix": [
+        "Un antihistaminique H1 non sédatif",
+        "Un corticostéroïde topique puissant",
+        "Un antibiotique oral",
+        "Un antifongique oral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les antihistaminiques H1 de deuxième génération sont la base du traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-URT-antiH1",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-002-026",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-002-05"
+      ],
+      "enonce": "Que faire après une injection réussie d'épinéphrine au restaurant, chez un patient qui se sent mieux ?",
+      "choix": [
+        "Appeler les secours",
+        "Rentrer à la maison",
+        "Marcher dehors",
+        "Terminer le repas"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les symptômes peuvent revenir : le patient est amené à l'hôpital pour évaluation et observation.",
+      "sources": [
+        {
+          "extrait": "SRC-ANA-ems",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ANA-biphasique",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

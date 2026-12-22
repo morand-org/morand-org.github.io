@@ -1,0 +1,716 @@
+{
+  "sujet": {
+    "rang": 34,
+    "titre": "Épistaxis"
+  },
+  "note": "Lot 12, questions éclair.",
+  "questions": [
+    {
+      "id": "E-034-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-034-01"
+      ],
+      "enonce": "Quelle évaluation passe avant la recherche du site chez un patient pâle avec une épistaxis abondante ?",
+      "choix": [
+        "La stabilité hémodynamique",
+        "Le bilan de coagulation",
+        "L'imagerie des sinus",
+        "La liste des allergies"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On évalue d'abord les voies respiratoires et les signes de choc.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-choc",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-034-04b"
+      ],
+      "enonce": "Quelle partie du nez faut-il comprimer pour une épistaxis antérieure ?",
+      "choix": [
+        "Le tiers inférieur, souple",
+        "La racine, entre les yeux",
+        "L'os propre du nez",
+        "La lèvre supérieure"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La pression directe sur les ailes du nez arrête de nombreux saignements.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-compression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-034-04b"
+      ],
+      "enonce": "Dans quelle position placer la tête pendant la compression du nez ?",
+      "choix": [
+        "Penchée vers l'avant",
+        "Penchée vers l'arrière",
+        "Tournée vers la gauche",
+        "À plat sur un lit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La tête vers l'avant évite que le sang coule dans la gorge.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-compression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-004",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-034-07"
+      ],
+      "enonce": "Pourquoi déconseiller de pencher la tête vers l'arrière pendant une épistaxis ?",
+      "choix": [
+        "Le sang coule dans la gorge",
+        "La pression artérielle monte",
+        "Le nez enfle davantage",
+        "Le caillot se forme trop vite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le sang avalé cause des nausées et des vomissements.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-duree",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-034-04b"
+      ],
+      "enonce": "Quel médicament topique aide à maîtriser une épistaxis antérieure ?",
+      "choix": [
+        "L'oxymétazoline",
+        "La mométasone",
+        "La mupirocine",
+        "Le cromoglycate"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'oxymétazoline, l'acide tranexamique ou la lidocaïne avec épinéphrine s'appliquent sur un coton.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-topique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-034-04b"
+      ],
+      "enonce": "Quel produit sert à la cautérisation chimique d'un vaisseau nasal visible ?",
+      "choix": [
+        "Le nitrate d'argent",
+        "L'acide salicylique",
+        "La podophylline",
+        "Le peroxyde de benzoyle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une fois le site repéré, il peut être cautérisé au nitrate d'argent.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-topique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-034-04b"
+      ],
+      "enonce": "Quelle complication craindre si on cautérise les deux côtés de la cloison nasale ?",
+      "choix": [
+        "Une perforation",
+        "Une sinusite",
+        "Une otite",
+        "Une anosmie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La cautérisation bilatérale prive le cartilage de sang et doit être évitée.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-topique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-034-04b"
+      ],
+      "enonce": "Quel tamponnement convient le mieux à un patient hémophile avec une épistaxis antérieure ?",
+      "choix": [
+        "Une mèche résorbable",
+        "Une gaze sèche",
+        "Un ballonnet postérieur",
+        "Un coton non imbibé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une mèche résorbable n'a pas à être retirée, ce qui évite de relancer le saignement.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-meches",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-034-05",
+        "KE-034-04b"
+      ],
+      "enonce": "Quelle est l'étape suivante si une épistaxis persiste malgré la compression et la cautérisation ?",
+      "choix": [
+        "Un tamponnement",
+        "Une rhinoplastie",
+        "Un antihistaminique",
+        "Une irrigation chaude"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un saignement persistant peut demander un tamponnement avec une mèche non résorbable.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-meches",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-034-05"
+      ],
+      "enonce": "Quel tableau évoque une épistaxis postérieure ?",
+      "choix": [
+        "Du sang abondant dans la gorge",
+        "Un suintement d'une seule narine",
+        "Des croûtes sur la cloison",
+        "Un filet de sang au mouchage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle touche souvent les deux narines, avec beaucoup de sang dans la gorge.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-posterieur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-034-05"
+      ],
+      "enonce": "Chez qui l'épistaxis postérieure est-elle la plus fréquente ?",
+      "choix": [
+        "Les personnes âgées",
+        "Les enfants d'âge scolaire",
+        "Les femmes enceintes",
+        "Les jeunes adultes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle survient plus souvent chez les adultes plus âgés.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-posterieur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-034-03"
+      ],
+      "enonce": "Quel médicament faut-il chercher en priorité à l'histoire d'une épistaxis grave ?",
+      "choix": [
+        "Un anticoagulant",
+        "Une statine",
+        "Un antiacide",
+        "Un laxatif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les anticoagulants et les antiplaquettaires augmentent le risque d'épistaxis grave.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-anticoagulant",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-034-03"
+      ],
+      "enonce": "Quelle habitude demander chez un jeune adulte avec des croûtes et des épistaxis à répétition ?",
+      "choix": [
+        "La cocaïne par le nez",
+        "Le café le matin",
+        "Le jeûne intermittent",
+        "La course à pied"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La cocaïne et les vaporisateurs nasaux irritent la muqueuse et la font saigner.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-034-03"
+      ],
+      "enonce": "Quelle est une cause locale fréquente d'épistaxis à chercher à l'histoire ?",
+      "choix": [
+        "Le grattage du nez",
+        "Le bruxisme",
+        "Le reflux gastrique",
+        "L'apnée du sommeil"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Se gratter le nez et se moucher font partie des causes courantes.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-015",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-034-03"
+      ],
+      "enonce": "Quelle question d'histoire familiale poser devant des épistaxis à répétition et des ménorragies ?",
+      "choix": [
+        "Des saignements prolongés",
+        "Des migraines avec aura",
+        "Des calculs rénaux",
+        "Un glaucome précoce"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ce tableau fait chercher une maladie de von Willebrand ou un autre trouble de l'hémostase.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-coagulation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-034-06"
+      ],
+      "enonce": "Quel outil aide à décider d'un bilan de coagulation chez un enfant avec des épistaxis récidivantes ?",
+      "choix": [
+        "Un score de saignement",
+        "Une rhinomanométrie",
+        "Une échographie du cou",
+        "Un test cutané"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les questionnaires de saignement standardisés aident à choisir les enfants à investiguer.",
+      "sources": [
+        {
+          "extrait": "SRC-EPE-bilan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-034-06"
+      ],
+      "enonce": "Quel bilan faire pour des épistaxis brèves chez un enfant dont l'histoire et l'examen sont rassurants ?",
+      "choix": [
+        "Pas de bilan",
+        "Un temps de Quick",
+        "Une formule sanguine",
+        "Un scanner des sinus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La plupart des cas sont bénins et ne demandent pas d'examen.",
+      "sources": [
+        {
+          "extrait": "SRC-EPE-bilan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-034-06",
+        "KE-034-03"
+      ],
+      "enonce": "Quelle maladie du sang peut se révéler par une épistaxis et des pétéchies ?",
+      "choix": [
+        "Une thrombocytopénie",
+        "Une polyglobulie",
+        "Une carence en folate",
+        "Une thalassémie mineure"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La thrombocytopénie, la leucémie et la maladie de von Willebrand sont des causes à considérer.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-coagulation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-034-07"
+      ],
+      "enonce": "Quelle mesure prévient le mieux les épistaxis récidivantes de l'enfant ?",
+      "choix": [
+        "Hydrater la muqueuse",
+        "Couper le lait",
+        "Donner de la vitamine C",
+        "Dormir assis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un émollient ou l'humidification règle jusqu'à 65 % des cas.",
+      "sources": [
+        {
+          "extrait": "SRC-EPE-hydratation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-034-07"
+      ],
+      "enonce": "Après combien de minutes de pression continue consulter si le nez saigne encore ?",
+      "choix": [
+        "15 minutes",
+        "2 minutes",
+        "60 minutes",
+        "2 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un saignement qui dure malgré 15 minutes complètes de pression demande une évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-grave",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-034-07"
+      ],
+      "enonce": "Quelle activité éviter dans les jours qui suivent une épistaxis maîtrisée ?",
+      "choix": [
+        "Soulever des charges",
+        "Marcher lentement",
+        "Lire assis",
+        "Prendre un repas tiède"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'effort intense, le grattage et le tabac favorisent les récidives.",
+      "sources": [
+        {
+          "extrait": "SRC-EPI-soins",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-034-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-034-02",
+        "KE-034-04b"
+      ],
+      "enonce": "Que dire à un parent paniqué pendant l'épistaxis de son enfant ?",
+      "choix": [
+        "La pression suffit en général",
+        "Une transfusion est probable",
+        "Une chirurgie sera nécessaire",
+        "Une leucémie est à exclure"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La plupart des saignements cèdent après 10 à 20 minutes de pression ; le dire calme l'enfant et le parent.",
+      "sources": [
+        {
+          "extrait": "SRC-HLN-duree",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
