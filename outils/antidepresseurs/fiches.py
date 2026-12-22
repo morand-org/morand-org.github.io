@@ -340,9 +340,9 @@ FICHES = {
     ci="grossesse (contraception efficace pendant la cure et 7 jours après); inhibiteurs puissants du CYP3A : 30 mg/j; inducteurs du "
        "CYP3A : éviter; autres dépresseurs du SNC (benzodiazépines, opioïdes, alcool) : prudence ou réduction",
     surveillance="somnolence, étourdissements, sédation : ne pas conduire ni utiliser de machinerie pendant au moins 12 heures après "
-                 "chaque dose; idées suicidaires; potentiel d'abus",
+                 "chaque dose; idées suicidaires; potentiel d'abus (substance ciblée à compter du 14 juin 2027)",
     arret="peut être cessée sans diminution graduelle; allaitement non recommandé pendant la cure (monographie canadienne)",
-    refs=["mono_zurzuvae", "deligiannidis2021", "deligiannidis2023", "canmat2024"]),
+    refs=["mono_zurzuvae", "deligiannidis2021", "deligiannidis2023", "canmat2024", "dors2026_260"]),
 }
 
 # Tableau récapitulatif : (départ, paliers / délai, dose habituelle, maximum)
