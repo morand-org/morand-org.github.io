@@ -38,6 +38,9 @@ a.cr-vue { display: inline-flex; align-items: center; text-decoration: none; }
 .lo-regions-titre { margin: 30px 0 12px; text-align: center; font: 600 0.72rem/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--discret); }
 .lo-regions { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; }
 .lo-regions .cr-spec { height: 100%; text-decoration: none; }
+/* Accueil MSK : rangées pleines (2 cartes par rangée ; les 4 cartes « Fiches » sur une seule dès 860 px), jamais une carte seule. */
+@media (min-width: 520px) { .lo-rangees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 860px) { .lo-rangees:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 a.cr-spec { border-color: var(--or); }
 a.cr-spec .cr-spec-sous { color: var(--or-texte); }
 .lo-region-inactive { cursor: default; }
@@ -392,7 +395,7 @@ details.lo-section > summary h2 { margin: 0 0 4px; }
 .lo-ml-nv { flex: none; padding: 5px 10px; border-radius: 999px; background: var(--or-texte); color: var(--carte); font: 600 0.66rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
 .lo-ml-texte { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; text-align: left; }
 .lo-ml-titre { font: 500 1.4rem/1.1 var(--serif); }
-.lo-ml-sous { font-size: 0.88rem; line-height: 1.4; color: var(--encre-2); }
+.lo-ml-sous { font-size: 0.88rem; line-height: 1.4; color: var(--encre-2); text-wrap: balance; }
 .lo-ml-jouer { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 20px; border-radius: 999px; background: var(--encre); color: var(--papier); font: 600 0.92rem/1 var(--sans); transition: background-color 0.2s; }
 .lo-ml:hover .lo-ml-jouer { background: var(--or-texte); }
 @media (max-width: 560px) {
