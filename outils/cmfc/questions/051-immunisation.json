@@ -1,0 +1,921 @@
+{
+ "sujet": {
+  "rang": 51,
+  "titre": "Immunisation"
+ },
+ "note": "Lot 16. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-051-01",
+   "milieu": "bureau",
+   "vignette": "Samuel, 12 mois, vient pour ses vaccins. Il a le nez qui coule depuis trois jours et une température de 37,6 °C. Il joue, boit bien et termine demain dix jours d'amoxicilline pour une otite. À sa dernière visite, sa cuisse a enflé jusqu'au genou pendant deux jours après l'injection. Sa mère, Karine, est enceinte de 20 semaines. Elle pensait reporter le rendez-vous.",
+   "questions": [
+    {
+     "id": "Q-051-001",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-051-01"
+     ],
+     "enonce": "Que faites-vous des vaccins prévus aujourd'hui ? Choisissez-en UNE.",
+     "choix": [
+      "Reporter jusqu'à la fin du rhume",
+      "Attendre la fin de l'antibiotique",
+      "Donner les vaccins prévus ce jour",
+      "Reporter après l'accouchement",
+      "Donner un seul vaccin sur les trois"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un rhume chez un enfant par ailleurs en bonne santé, un antibiotique en cours et un contact avec une femme enceinte ne sont ni des contre-indications ni des précautions.",
+     "pourquoi_pas": {
+      "0": "Une infection bénigne ne justifie pas un report.",
+      "1": "L'antibiotique ne nuit pas à ces vaccins.",
+      "3": "Le contact avec une femme enceinte n'est pas une contre-indication.",
+      "4": "Étaler les vaccins prolonge la période sans protection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCI-rhume",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCI-antibiotique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCI-enceinte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-051-01"
+     ],
+     "enonce": "Karine craint surtout que la cuisse enfle de nouveau. Quelle conduite convient ? Choisissez-en UNE.",
+     "choix": [
+      "L'adresser en allergie avant toute dose",
+      "Poursuivre la série comme prévu",
+      "Donner une demi-dose dans l'autre cuisse",
+      "Remplacer la dose par une sérologie",
+      "Prescrire une prednisone la veille"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une réaction locale importante, même un œdème de tout le membre, n'est pas une contre-indication à la dose suivante.",
+     "pourquoi_pas": {
+      "0": "L'œdème local n'est pas une allergie immédiate.",
+      "2": "Une demi-dose n'est pas une dose valide.",
+      "3": "La sérologie ne remplace pas la série.",
+      "4": "Un corticostéroïde n'a pas de place ici."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCI-reaction",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-003",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-051-01"
+     ],
+     "enonce": "Quels éléments de l'histoire de Samuel vous feraient suspendre un vaccin et pousser l'évaluation ? Choisissez-en DEUX.",
+     "choix": [
+      "Une anaphylaxie après une dose antérieure",
+      "Un oncle qui a convulsé après un vaccin",
+      "Un déficit immunitaire congénital connu",
+      "Une diarrhée légère depuis la veille",
+      "Une intolérance au lactose",
+      "Des pleurs pendant une heure après une dose"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "L'anaphylaxie à une dose antérieure contre-indique le même vaccin ; un déficit immunitaire congénital contre-indique les vaccins vivants atténués.",
+     "pourquoi_pas": {
+      "1": "Une histoire familiale de convulsions n'est pas une contre-indication.",
+      "3": "Une diarrhée bénigne n'empêche pas de vacciner.",
+      "4": "Elle ne contre-indique aucun de ces vaccins.",
+      "5": "Une réaction banale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PIQ-anaphylaxie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PIQ-immunodepression",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-PCI-familiale",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-004",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-051-04"
+     ],
+     "enonce": "Les vaccins sont donnés. Que devez-vous consigner ? Choisissez-en DEUX.",
+     "choix": [
+      "Le vaccin donné, au dossier et au registre",
+      "Le nom des autres enfants vaccinés ce jour",
+      "Le consentement obtenu du parent",
+      "Le prix payé pour chaque dose",
+      "L'opinion du père sur les vaccins",
+      "La liste des vaccins des voisins"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "On note les vaccinations au dossier, au registre et au carnet, ainsi que le consentement ou le refus.",
+     "pourquoi_pas": {
+      "1": "Un renseignement sur d'autres patients n'a pas sa place au dossier.",
+      "3": "Sans utilité clinique.",
+      "4": "Le consentement vient du parent présent.",
+      "5": "Sans lien avec le patient."
+     },
+     "nuance_qc": "Au Québec, l'inscription au registre provincial de vaccination est prévue par la loi pour toute vaccination ; elle ne demande pas de consentement distinct.",
+     "sources": [
+      {
+       "extrait": "SRC-PPR-noter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PPR-refus",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-051-02",
+   "milieu": "bureau",
+   "vignette": "Julie et Marc amènent Zoé, 2 mois, pour son examen. Née à terme, elle grandit bien. Ils disent d'emblée : « On n'est pas certains pour les vaccins. » Leur fils de 6 ans a reçu quelques doses, puis plus rien. La grand-mère maternelle, qui garde les enfants, reçoit une chimiothérapie.",
+   "questions": [
+    {
+     "id": "Q-051-005",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-051-02"
+     ],
+     "enonce": "Par quoi commencez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Leur remettre un dépliant à lire à la maison",
+      "Énumérer les risques connus de chaque vaccin",
+      "Leur faire signer un formulaire de refus",
+      "Leur demander ce qui les inquiète au juste",
+      "Leur expliquer le calendrier jusqu'à 18 ans"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "On répond d'abord aux craintes réelles des parents, sans jugement. Explorer leurs raisons guide tout le reste.",
+     "pourquoi_pas": {
+      "0": "Le dépliant ne remplace pas l'échange.",
+      "1": "On risque de leur apporter des craintes nouvelles.",
+      "2": "Prématuré : ils hésitent, ils n'ont pas refusé.",
+      "4": "L'information arrive avant d'avoir compris l'obstacle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-HES-presomptive",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-HES-nouvelles-craintes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-006",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-051-02"
+     ],
+     "enonce": "Ils craignent une réaction grave. Quelle formulation est la plus aidante ? Choisissez-en UNE.",
+     "choix": [
+      "« Il y a moins de 1 % de risque d'effet. »",
+      "« Le vaccin est sûr à plus de 99 %. »",
+      "« Il y a un risque, comme avec tout. »",
+      "« Les cas graves sont surtout sur Internet. »",
+      "« Vous prenez un plus grand risque en auto. »"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Présenter les données de façon claire et positive aide davantage que d'insister sur le petit pourcentage de risque.",
+     "pourquoi_pas": {
+      "0": "Le même chiffre, mais présenté du côté du risque.",
+      "2": "Vague, sans repère utile.",
+      "3": "Condescendant.",
+      "4": "Une comparaison qui peut braquer les parents."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-HES-cadrage",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-007",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-051-02"
+     ],
+     "enonce": "Quels risques de ne pas vacciner discutez-vous avec cette famille ? Choisissez-en DEUX.",
+     "choix": [
+      "Infecter la grand-mère malade",
+      "Perdre sa place à la garderie et à l'école",
+      "Contracter le tétanos par une plaie",
+      "Perdre son médecin de famille",
+      "Avoir un retard de croissance",
+      "Développer plus d'allergies"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Ne pas vacciner a des conséquences pour les autres, ici une personne immunodéprimée. Le tétanos vient du sol : l'immunité de groupe ne protège pas.",
+     "pourquoi_pas": {
+      "1": "Inexact et vécu comme une menace.",
+      "3": "On ne retire pas les soins pour un refus.",
+      "4": "Aucun lien établi.",
+      "5": "Aucun lien établi."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-HES-autrui",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-HES-tetanos",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-051-02",
+      "KE-051-04"
+     ],
+     "enonce": "Malgré l'échange, ils refusent aujourd'hui. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Signaler la famille à la protection de la jeunesse",
+      "Leur demander de trouver un autre médecin",
+      "Noter le refus et rouvrir la discussion au suivi",
+      "Vacciner leur fils au prochain rendez-vous sans le dire",
+      "Clore le sujet pour garder leur confiance"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Le refus se note au dossier et la relation continue. Retirer les soins ne convainc pas les parents et nuit à l'enfant.",
+     "pourquoi_pas": {
+      "0": "Un refus de vaccin n'est pas un signalement en soi.",
+      "1": "Contraire à l'intérêt de l'enfant.",
+      "3": "Sans consentement, c'est une faute.",
+      "4": "On perd les occasions futures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PPR-refus",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-HES-renvoi",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-051-03",
+   "milieu": "hopital",
+   "vignette": "Aminata, 24 ans, est hospitalisée pour une crise douloureuse d'anémie falciforme. Elle va mieux et rentre demain. Vous préparez le congé. Elle travaille en garderie et part voir sa famille au Sénégal dans deux mois. Elle ne se souvient pas de ses derniers vaccins.",
+   "questions": [
+    {
+     "id": "Q-051-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-051-03"
+     ],
+     "enonce": "Pourquoi l'anémie falciforme change-t-elle ses besoins en vaccins ? Choisissez-en UNE.",
+     "choix": [
+      "Elle rend les vaccins vivants dangereux",
+      "Elle empêche de répondre aux vaccins",
+      "Elle provoque une asplénie fonctionnelle",
+      "Elle rend les injections trop douloureuses",
+      "Elle impose un vaccin contre le zona à 24 ans"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Les hémoglobinopathies entraînent une asplénie fonctionnelle, donc un risque d'infection invasive par des bactéries encapsulées.",
+     "pourquoi_pas": {
+      "0": "Les patients aspléniques peuvent recevoir les vaccins vivants.",
+      "1": "La réponse suffit pour justifier la vaccination.",
+      "3": "Ce n'est pas l'enjeu.",
+      "4": "Le zona n'est pas la menace principale ici."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PAS-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAS-vivants",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-010",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-051-03"
+     ],
+     "enonce": "Quels vaccins visent les germes qui la menacent le plus ? Choisissez-en TROIS.",
+     "choix": [
+      "Contre le pneumocoque",
+      "Contre l'herpès zoster",
+      "Contre le méningocoque",
+      "Contre la typhoïde",
+      "Contre Haemophilus influenzae b",
+      "Contre le rotavirus",
+      "Contre les papillomavirus",
+      "Contre l'hépatite A",
+      "Contre la rougeole"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Les bactéries encapsulées (pneumocoque, méningocoque, Haemophilus influenzae) causent le plus d'infections invasives en cas d'asplénie.",
+     "pourquoi_pas": {
+      "1": "Virus, sans lien avec l'asplénie.",
+      "3": "À discuter pour le voyage, pas pour l'asplénie.",
+      "5": "Vaccin du nourrisson.",
+      "6": "Utile, mais sans lien avec l'asplénie.",
+      "7": "Lié au voyage.",
+      "8": "Virus, sans lien avec l'asplénie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PAS-bacteries",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAS-vaccins",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-051-03",
+      "KE-051-01"
+     ],
+     "enonce": "Quand commencer la mise à jour ? Choisissez-en UNE.",
+     "choix": [
+      "Au retour du Sénégal",
+      "Dès maintenant, avant le congé",
+      "Après six mois sans crise",
+      "Quand le carnet sera retrouvé",
+      "À la prochaine hospitalisation"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Son état est stable : l'hospitalisation est une occasion à saisir. On ne retarde pas la vaccination d'une personne à haut risque.",
+     "pourquoi_pas": {
+      "0": "Elle voyagerait sans protection.",
+      "2": "Une crise résolue n'est pas une contre-indication.",
+      "3": "L'absence de carnet ne justifie pas d'attendre.",
+      "4": "Ce délai l'expose sans raison."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PAD-occasions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAS-moment",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-012",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-051-04"
+     ],
+     "enonce": "Comment établir le plus sûrement ses vaccins antérieurs ? Choisissez-en UNE.",
+     "choix": [
+      "Consulter le registre et son carnet",
+      "Se fier au souvenir de sa mère",
+      "Doser les anticorps de chaque maladie",
+      "Présumer qu'elle a tout reçu à l'école",
+      "Compter les cicatrices sur ses bras"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le statut vaccinal se vérifie dans le carnet, le dossier et le registre de vaccination.",
+     "pourquoi_pas": {
+      "1": "Le souvenir n'est pas une preuve.",
+      "2": "Coûteux et peu fiable après une vaccination.",
+      "3": "Une supposition dangereuse.",
+      "4": "Peu de vaccins laissent une cicatrice."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PPR-verifier",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-051-04",
+   "milieu": "urgence",
+   "vignette": "Léo, 5 ans, est amené à l'urgence. Il a 39,8 °C, le nez qui coule, une toux, les yeux rouges et sensibles à la lumière depuis quatre jours. Ce matin, des plaques rouges sont apparues derrière les oreilles et au visage. Il est revenu de France il y a douze jours. La salle d'attente est pleine.",
+   "questions": [
+    {
+     "id": "Q-051-013",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-051-05"
+     ],
+     "enonce": "Quelle question change le plus votre diagnostic différentiel ? Choisissez-en UNE.",
+     "choix": [
+      "A-t-il pris un nouvel aliment ?",
+      "Prend-il un antibiotique à l'occasion ?",
+      "A-t-il déjà eu une otite ?",
+      "A-t-il reçu ses vaccins ?",
+      "A-t-il un animal à la maison ?"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Chez un enfant non vacciné, la rougeole passe au premier rang. Le statut vaccinal oriente le diagnostic et les mesures à prendre.",
+     "pourquoi_pas": {
+      "0": "Une allergie alimentaire n'explique pas quatre jours de fièvre.",
+      "1": "À demander, mais l'éruption suit un prodrome typique.",
+      "2": "Sans effet sur le différentiel.",
+      "4": "Peu contributif ici."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRO-importation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PPR-verifier",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-051-05"
+     ],
+     "enonce": "Il n'a reçu aucun vaccin. Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "La rougeole",
+      "La scarlatine",
+      "La roséole",
+      "La maladie de Kawasaki",
+      "Le mégalérythème épidémique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Fièvre, toux, coryza, conjonctivite et photophobie, puis une éruption qui débute au visage : le tableau de la rougeole. L'incubation de 10 à 14 jours concorde avec le voyage.",
+     "pourquoi_pas": {
+      "1": "Gorge rouge et éruption rugueuse, sans conjonctivite.",
+      "2": "L'éruption suit la chute de la fièvre, surtout avant 2 ans.",
+      "3": "Conjonctivite sans toux ni coryza, fièvre d'au moins cinq jours.",
+      "4": "Joues rouges avec peu de fièvre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRO-tableau",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PRO-incubation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-051-05"
+     ],
+     "enonce": "Quelle est la première mesure à l'urgence ? Choisissez-en UNE.",
+     "choix": [
+      "Le retourner attendre avec un masque",
+      "Commencer une amoxicilline",
+      "L'isoler sans délai des autres patients",
+      "Lui donner le vaccin et le libérer",
+      "Attendre la sérologie pour agir"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La rougeole est l'une des maladies les plus contagieuses. On isole d'abord, puis on confirme et on avise la santé publique.",
+     "pourquoi_pas": {
+      "0": "La salle d'attente resterait exposée.",
+      "1": "C'est un virus.",
+      "3": "Trop tard pour lui.",
+      "4": "L'isolement ne peut pas attendre le résultat."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRO-incubation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PRO-soutien",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-016",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-051-05"
+     ],
+     "enonce": "Parmi les personnes présentes dans la salle, lesquelles risquent le plus des complications ? Choisissez-en DEUX.",
+     "choix": [
+      "Un nourrisson de 5 mois",
+      "Un joueur de hockey de 17 ans vacciné",
+      "Une femme enceinte non vaccinée",
+      "Un homme de 60 ans avec une entorse",
+      "Une infirmière qui a reçu deux doses",
+      "Une fille de 9 ans vaccinée avec une otite"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Les nourrissons de moins de 1 an, les femmes enceintes et les personnes immunodéprimées ont plus de complications.",
+     "pourquoi_pas": {
+      "1": "Vacciné et en santé.",
+      "3": "Une entorse n'augmente pas ce risque.",
+      "4": "Protégée par deux doses.",
+      "5": "Une otite n'est pas un facteur de risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRO-complications",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-051-05",
+   "milieu": "bureau",
+   "vignette": "Nadia, 34 ans, tousse depuis trois semaines par quintes, parfois jusqu'à vomir. Elle n'a pas de fièvre. Elle a reçu tous ses vaccins d'enfance et son dernier rappel à 14 ans. Sa sœur, qui vit avec elle, a accouché il y a dix jours. Nadia dit : « Ça ne peut pas être la coqueluche, je suis vaccinée. »",
+   "questions": [
+    {
+     "id": "Q-051-017",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-051-06"
+     ],
+     "enonce": "Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Son vaccin exclut la coqueluche",
+      "Seuls les enfants ont la coqueluche",
+      "La coqueluche reste possible",
+      "L'absence de fièvre l'exclut",
+      "Le vomissement évoque un reflux"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Le vaccin n'empêche pas tous les cas ; il réduit la gravité. Une toux de trois semaines en quintes, avec vomissements, doit y faire penser.",
+     "pourquoi_pas": {
+      "0": "La protection n'est pas absolue.",
+      "1": "Les adultes l'ont et la transmettent.",
+      "3": "La coqueluche donne peu de fièvre.",
+      "4": "Un vomissement après la quinte évoque la coqueluche."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCO-vaccine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-BR-coqueluche",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-018",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-051-06",
+      "KE-051-05"
+     ],
+     "enonce": "Quelle question est la plus urgente à poser ? Choisissez-en UNE.",
+     "choix": [
+      "Si elle fume ou vapote",
+      "Si elle a un chat",
+      "Si elle ronfle la nuit",
+      "Si elle prend un inhibiteur de l'ECA",
+      "Si le nourrisson tousse aussi"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Le nourrisson risque une cyanose et des apnées. Il faut vérifier son état tout de suite.",
+     "pourquoi_pas": {
+      "0": "Utile, mais non urgent.",
+      "1": "Une allergie n'explique pas ces quintes.",
+      "2": "Sans lien avec l'urgence.",
+      "3": "À demander, mais la toux serait sèche et sans quintes émétisantes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCO-phases",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-019",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-051-03",
+      "KE-051-06"
+     ],
+     "enonce": "Quelles mesures auraient le mieux protégé ce nourrisson ? Choisissez-en DEUX.",
+     "choix": [
+      "Vacciner sa mère pendant la grossesse",
+      "Vacciner le bébé à la naissance",
+      "Mettre à jour le rappel des adultes proches",
+      "Donner un antibiotique à toute la famille chaque hiver",
+      "Éviter l'allaitement si un adulte tousse",
+      "Garder le bébé à la maison jusqu'à un an"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "La vaccination pendant la grossesse vise à protéger l'enfant de moins de 2 mois. Le rappel des proches fait partie de la prévention.",
+     "pourquoi_pas": {
+      "1": "Le vaccin ne se donne pas à la naissance.",
+      "3": "L'antibiotique systématique n'est pas une prévention.",
+      "4": "L'allaitement reste indiqué.",
+      "5": "Inutile : la source est dans la maison."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCO-grossesse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-BR-prevention",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-051-020",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-051-04"
+     ],
+     "enonce": "Vous donnez à la sœur un vaccin qui manquait. Elle a reçu les autres en Algérie et vous montre un carnet officiel. Que faites-vous du carnet ? Choisissez-en UNE.",
+     "choix": [
+      "Le lui rendre sans rien noter",
+      "Valider les doses et les inscrire",
+      "Refaire toute la série",
+      "L'envoyer au consulat",
+      "Attendre un deuxième carnet"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Les vaccins reçus ailleurs s'inscrivent au registre une fois validés par un professionnel.",
+     "pourquoi_pas": {
+      "0": "L'information serait perdue pour les suivants.",
+      "2": "Inutile si les doses sont valides et documentées.",
+      "3": "Sans utilité.",
+      "4": "Le document officiel suffit."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PPR-etranger",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PPR-noter",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

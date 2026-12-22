@@ -1,0 +1,983 @@
+{
+ "sujet": {
+  "rang": 7,
+  "titre": "Aptitude mentale"
+ },
+ "note": "Lot 16. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-007-01",
+   "milieu": "hopital",
+   "vignette": "Yvette, 81 ans, a une maladie d'Alzheimer légère. Hospitalisée pour une occlusion, elle refuse l'opération proposée : « Je veux rentrer chez moi. » Son fils demande qu'on l'opère « puisqu'elle est démente ». Le chirurgien vous demande votre avis. Sans opération, elle risque de mourir en quelques jours.",
+   "questions": [
+    {
+     "id": "Q-007-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-007-01a",
+      "KE-007-03"
+     ],
+     "enonce": "Que signifie son diagnostic pour cette décision ? Choisissez-en UNE.",
+     "choix": [
+      "Il la rend inapte à consentir",
+      "Il transfère la décision à son fils",
+      "Il ne suffit pas à conclure à l'inaptitude",
+      "Il annule son refus, mais pas un accord",
+      "Il oblige à saisir le tribunal"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Toute personne majeure est présumée apte. L'aptitude s'évalue pour une décision précise, à un moment précis ; le diagnostic seul ne tranche pas.",
+     "pourquoi_pas": {
+      "0": "Le diagnostic n'est pas l'élément déterminant.",
+      "1": "Le fils ne décide que si elle est inapte.",
+      "3": "Le refus et l'accord exigent la même aptitude.",
+      "4": "Pas à cette étape."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CUR-diagnostic",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CMC-presume",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ACD-propre-decision",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-01b"
+     ],
+     "enonce": "Comment abordez-vous l'évaluation avec elle ? Choisissez-en UNE.",
+     "choix": [
+      "L'évaluer sans le lui dire",
+      "Expliquer le but et demander son accord",
+      "Demander d'abord l'accord du fils",
+      "Commencer par un test de mémoire",
+      "Lui dire que le refus sera ignoré"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "On explique le but de l'évaluation et on cherche sa permission. Cela respecte son autonomie et favorise sa collaboration.",
+     "pourquoi_pas": {
+      "0": "Un manque de transparence qui mine la confiance.",
+      "2": "Elle est présumée apte ; c'est elle qu'on sollicite.",
+      "3": "Un test de mémoire ne mesure pas l'aptitude.",
+      "4": "Faux et menaçant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCC-collateral",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ACD-confidentialite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-003",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-007-04"
+     ],
+     "enonce": "Quelles questions évaluent directement son aptitude pour cette décision ? Choisissez-en TROIS.",
+     "choix": [
+      "« Quel est le nom du premier ministre ? »",
+      "« Dans vos mots, quel est votre problème ? »",
+      "« Quel jour sommes-nous ? »",
+      "« Que peut-il arriver sans l'opération ? »",
+      "« Pouvez-vous soustraire 7 de 100 ? »",
+      "« Comment en êtes-vous arrivée à ce choix ? »",
+      "« Quel âge a votre fils ? »",
+      "« Pouvez-vous retenir ces trois mots ? »",
+      "« Avez-vous bien dormi ? »"
+     ],
+     "bonnes": [
+      1,
+      3,
+      5
+     ],
+     "a_choisir": 3,
+     "explication": "On vérifie la compréhension, l'appréciation pour soi-même, le raisonnement et l'expression d'un choix.",
+     "pourquoi_pas": {
+      "0": "Teste la mémoire, pas la décision.",
+      "2": "Teste l'orientation.",
+      "4": "Teste l'attention.",
+      "6": "Teste la mémoire.",
+      "7": "Teste la mémoire.",
+      "8": "Utile pour chercher un délirium, pas pour la décision."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CMC-nouvelle-ecosse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CMC-appreciation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APT-criteres",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-03",
+      "KE-007-04"
+     ],
+     "enonce": "Elle explique le risque de mourir, dit qu'elle ne veut plus d'hôpital et reste constante le lendemain. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "L'opérer avec la signature du fils",
+      "Demander une garde en établissement",
+      "La sédater avant l'opération",
+      "Attendre qu'elle soit inconsciente",
+      "Respecter son refus et soulager"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Une personne apte peut refuser un traitement, même vital. On lui offre des soins de confort et on continue l'échange.",
+     "pourquoi_pas": {
+      "0": "Le fils ne remplace pas une personne apte.",
+      "1": "La garde ne sert pas à opérer.",
+      "2": "Ce serait une atteinte à son intégrité.",
+      "3": "Son refus éclairé reste valable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACC-droit",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ACC-refus-partiel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-007-02",
+   "milieu": "bureau",
+   "vignette": "Lionel, 74 ans, comptable à la retraite, vient pour son examen annuel. Il se dit en pleine forme. Son dossier indique trois rendez-vous manqués cette année et deux appels pour la même ordonnance. Aujourd'hui, sa chemise est tachée et il repose une question déjà posée. Sa fille a téléphoné hier, inquiète.",
+   "questions": [
+    {
+     "id": "Q-007-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-007-02a"
+     ],
+     "enonce": "Que faites-vous de ces indices ? Choisissez-en UNE.",
+     "choix": [
+      "Les attribuer à l'âge",
+      "Évaluer sa cognition et son fonctionnement",
+      "Attendre une plainte de sa part",
+      "Prescrire un inhibiteur de la cholinestérase",
+      "Le déclarer inapte à gérer ses biens"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Rendez-vous manqués, confusion avec les médicaments et baisse de l'hygiène sont des signaux d'alerte qui demandent une évaluation cognitive et fonctionnelle.",
+     "pourquoi_pas": {
+      "0": "Un déclin fonctionnel n'est pas normal à cet âge.",
+      "2": "Il peut ne pas percevoir ses difficultés.",
+      "3": "On ne traite pas avant le diagnostic.",
+      "4": "Prématuré, sans évaluation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCC5-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCC-indices",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-006",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-007-02a",
+      "KE-007-01c"
+     ],
+     "enonce": "Quelle source complète le mieux son histoire ? Choisissez-en UNE.",
+     "choix": [
+      "Le concierge de son immeuble",
+      "Son ancien employeur",
+      "Sa fille, avec son accord",
+      "Son profil sur les réseaux sociaux",
+      "Son voisin de palier"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Le témoignage d'un proche fiable est essentiel, car la personne perçoit mal ses déficits. On obtient son accord.",
+     "pourquoi_pas": {
+      "0": "Bris de confidentialité.",
+      "1": "Il ne le voit plus au quotidien.",
+      "3": "Ni fiable ni approprié.",
+      "4": "Bris de confidentialité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCC5-informant",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCC-collateral",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-007",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-007-05",
+      "KE-007-02a"
+     ],
+     "enonce": "Son test cognitif est anormal. Quelles causes potentiellement réversibles cherchez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Une hypothyroïdie",
+      "Une maladie à corps de Lewy",
+      "Une dépression",
+      "Une démence frontotemporale",
+      "Une carence en vitamine B12",
+      "Une maladie d'Alzheimer",
+      "Une démence vasculaire",
+      "Une maladie de Huntington",
+      "Une aphasie progressive"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "On cherche et on traite les causes contributives : dépression, délirium, thyroïde, B12, calcium, sodium, alcool, médicaments.",
+     "pourquoi_pas": {
+      "1": "Dégénérative.",
+      "3": "Dégénérative.",
+      "5": "Dégénérative.",
+      "6": "Le dommage n'est pas réversible.",
+      "7": "Génétique et dégénérative.",
+      "8": "Dégénérative."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCC-reversibles",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-02b"
+     ],
+     "enonce": "Il gère encore ses placements et deux immeubles. Les résultats sont ambigus. Quel est le meilleur choix pour préciser ses capacités ? Choisissez-en UNE.",
+     "choix": [
+      "Refaire le même test chaque semaine",
+      "Une évaluation en neuropsychologie",
+      "Une tomographie par émission de positons",
+      "Un appel à son institution financière",
+      "Une seconde opinion de sa fille"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Quand le tableau reste incertain, d'autres professionnels approfondissent l'évaluation fonctionnelle et cognitive.",
+     "pourquoi_pas": {
+      "0": "L'apprentissage du test fausse le résultat.",
+      "2": "L'imagerie ne mesure pas le fonctionnement.",
+      "3": "Bris de confidentialité.",
+      "4": "Utile, mais ce n'est pas une évaluation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APT-ace",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCC5-signes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-007-03",
+   "milieu": "domicile",
+   "vignette": "Vous visitez Armand, 77 ans, veuf, chez lui. Un AVC il y a un an a laissé des troubles de jugement. Le frigo est presque vide et un rond de cuisinière est brûlé. Vous proposez d'évaluer son aptitude à vivre seul. Il répond : « Personne ne va m'évaluer. Sortez vos papiers d'ici. » Il accepte toutefois que l'infirmière vienne pour son pansement.",
+   "questions": [
+    {
+     "id": "Q-007-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-06b"
+     ],
+     "enonce": "Que faites-vous dans l'immédiat ? Choisissez-en UNE.",
+     "choix": [
+      "Mettre fin aux services tant qu'il refuse",
+      "Le conduire de force à l'hôpital",
+      "Le déclarer inapte sur la foi du refus",
+      "Maintenir les soins qu'il accepte",
+      "Demander à l'infirmière de l'évaluer en secret"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Refuser une intervention n'est pas les refuser toutes. On maintient des soins sécuritaires et acceptables, qui préservent le lien.",
+     "pourquoi_pas": {
+      "0": "Le retrait des soins augmente le danger.",
+      "1": "Aucun danger grave et immédiat n'est démontré.",
+      "2": "Un refus d'évaluation ne prouve pas l'inaptitude.",
+      "4": "Un manque de transparence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACC-refus-partiel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CMC-presume",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-010",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-06a",
+      "KE-007-06c"
+     ],
+     "enonce": "Quelles actions complètent cette visite ? Choisissez-en DEUX.",
+     "choix": [
+      "Consigner son refus et vos observations",
+      "Lui faire promettre de ne plus cuisiner",
+      "Prévoir de réévaluer la situation bientôt",
+      "Dire à ses voisins de le surveiller",
+      "Lui remettre un formulaire de tutelle",
+      "Fermer le dossier pour refus de soins"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Le refus et vos observations vont au dossier, et l'évaluation est reprise : l'aptitude peut varier.",
+     "pourquoi_pas": {
+      "1": "Une promesse ne le protège pas.",
+      "3": "Bris de confidentialité.",
+      "4": "Prématuré.",
+      "5": "Il a encore besoin de soins."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACC-refus-dossier",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ACD-fluctue",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ACD-dossier",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-011",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-007-05"
+     ],
+     "enonce": "Deux semaines plus tard, il est plus confus et accepte d'être évalué. Quelle question aide le plus à juger si le déficit est réversible ? Choisissez-en UNE.",
+     "choix": [
+      "« A-t-il eu un nouveau médicament ? »",
+      "« Quel métier faisait-il ? »",
+      "« A-t-il des frères et sœurs ? »",
+      "« Est-il droitier ou gaucher ? »",
+      "« Depuis quand vit-il ici ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un changement rapide évoque une cause traitable : médicament, infection, trouble métabolique. On juge la sévérité, la réversibilité et la durée avant de décider.",
+     "pourquoi_pas": {
+      "1": "Utile pour interpréter un test, pas pour la réversibilité.",
+      "2": "Utile plus tard, pour un représentant.",
+      "3": "Sans effet sur la réversibilité.",
+      "4": "Peu contributif."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCC-reversibles",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CMC-tache",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-06d"
+     ],
+     "enonce": "Après traitement d'une infection, il demeure inapte à décider de son hébergement. Il n'a ni mandat ni conjointe. Il a une fille proche de lui. Qui peut consentir pour lui ? Choisissez-en UNE.",
+     "choix": [
+      "L'infirmière qui le connaît",
+      "Vous, comme médecin traitant",
+      "Le propriétaire du logement",
+      "La travailleuse sociale",
+      "Sa fille, dans son intérêt"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Quand la personne est inapte, la décision revient à un représentant légal ou, à défaut, à un proche. Les soignants ne consentent pas à sa place.",
+     "pourquoi_pas": {
+      "0": "Une soignante ne peut pas consentir.",
+      "1": "Le médecin propose, il ne consent pas.",
+      "2": "Aucun titre pour consentir.",
+      "3": "Elle accompagne la démarche."
+     },
+     "nuance_qc": "Au Québec, l'ordre est le suivant : le mandataire ou le tuteur, puis le conjoint, puis un proche parent ou une personne qui démontre un intérêt particulier. Un refus catégorique de la personne inapte demande l'autorisation du tribunal.",
+     "sources": [
+      {
+       "extrait": "SRC-ACD-substitut",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CUR-ordre",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-007-04",
+   "milieu": "urgence",
+   "vignette": "Kevin, 26 ans, est amené par sa mère. Depuis dix jours, il ne dort plus et entend une voix qui lui dit de « purifier l'appartement par le feu ». Ce matin, il a vidé un bidon d'essence dans le salon. Il est calme, mais refuse de rester : « Je ne suis pas malade. » Le dépistage toxicologique est négatif.",
+   "questions": [
+    {
+     "id": "Q-007-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-007-07a"
+     ],
+     "enonce": "Quel élément justifie de le garder malgré son refus ? Choisissez-en UNE.",
+     "choix": [
+      "Son diagnostic de psychose",
+      "L'inquiétude de sa mère",
+      "Son absence de sommeil",
+      "Le danger grave et immédiat",
+      "Son refus de médicaments"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La garde repose sur un danger grave et immédiat pour lui ou pour autrui, lié à son état mental. Le diagnostic seul ne suffit pas.",
+     "pourquoi_pas": {
+      "0": "Une psychose sans danger ne permet pas la garde.",
+      "1": "Elle informe, mais ne suffit pas.",
+      "2": "Un symptôme, pas un critère.",
+      "4": "Refuser un médicament n'est pas un danger en soi."
+     },
+     "nuance_qc": "Au Québec, un médecin peut décider d'une garde préventive d'au plus 72 heures sans autorisation d'un juge. Les critères et les formulaires diffèrent dans les autres provinces.",
+     "sources": [
+      {
+       "extrait": "SRC-EDU-critere",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MGA-exception",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-07a",
+      "KE-007-07d"
+     ],
+     "enonce": "Que tentez-vous en premier, tout en assurant la sécurité ? Choisissez-en UNE.",
+     "choix": [
+      "Le contenir avant toute discussion",
+      "Lui dire qu'il pourra partir ce soir",
+      "Chercher son accord pour rester",
+      "Demander à sa mère de signer",
+      "Injecter un antipsychotique d'office"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La première démarche est de rechercher son consentement. La garde reste une mesure d'exception.",
+     "pourquoi_pas": {
+      "0": "Il est calme ; la contention est un dernier recours.",
+      "1": "Un mensonge qui détruit la confiance.",
+      "3": "La mère ne consent pas pour un adulte dans ce cadre.",
+      "4": "La garde n'autorise pas le traitement forcé hors urgence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MGA-volontaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-EDU-soins",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-015",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-07c",
+      "KE-007-07d"
+     ],
+     "enonce": "Il refuse toujours. Vous amorcez la garde. Qu'êtes-vous tenu de faire ? Choisissez-en TROIS.",
+     "choix": [
+      "Lui dire où il est gardé et pourquoi",
+      "Attendre qu'il soit calme pour l'informer",
+      "L'aviser qu'il peut joindre un avocat",
+      "Prévenir son employeur",
+      "Noter en détail les motifs au dossier",
+      "Confisquer son téléphone d'office",
+      "Afficher son nom au poste de garde",
+      "Demander une caution à la famille",
+      "Taire la garde pour éviter la colère"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "La loi exige d'informer la personne du lieu, du motif et de son droit de communiquer avec ses proches et un avocat, et de documenter la démarche.",
+     "pourquoi_pas": {
+      "1": "L'information se donne dès la prise en charge.",
+      "3": "Bris de confidentialité.",
+      "5": "Il a droit de communiquer.",
+      "6": "Bris de confidentialité.",
+      "7": "Aucune base légale.",
+      "8": "Il doit être informé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MGA-informer",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MGA-dossier",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-07b",
+      "KE-007-07d"
+     ],
+     "enonce": "Sa mère pleure : « Je l'ai trahi. » Quelle réponse est la plus aidante ? Choisissez-en UNE.",
+     "choix": [
+      "Expliquer pourquoi la garde est nécessaire",
+      "L'inviter à rentrer et à vous laisser faire",
+      "Lui dire qu'il ne lui en voudra pas",
+      "Éviter le sujet pour la ménager",
+      "L'orienter vers le service des plaintes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les proches sont parties prenantes. On explique le but de la mesure et on les associe à la suite.",
+     "pourquoi_pas": {
+      "1": "Ses informations et sa présence comptent.",
+      "2": "Vous ne pouvez pas le promettre.",
+      "3": "Le silence nourrit la culpabilité.",
+      "4": "Ne répond pas à sa détresse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MGA-proches",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-07e"
+     ],
+     "enonce": "Vous êtes aussi son médecin de famille. Il demande : « Vous m'abandonnez à la psychiatrie ? » Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "« C'est l'équipe de psychiatrie qui décide maintenant. »",
+      "« Vous aurez un nouveau médecin. »",
+      "« On en parlera si vous guérissez. »",
+      "« Je reste votre médecin et je vous reverrai. »",
+      "« Il fallait y penser avant. »"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "On précise son rôle continu : le lien avec le médecin de famille se poursuit pendant et après la garde.",
+     "pourquoi_pas": {
+      "0": "Vrai en partie, mais se retire de son suivi.",
+      "1": "Une rupture au pire moment.",
+      "2": "Pose une condition à la relation.",
+      "4": "Blessant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MGA-fin",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-007-05",
+   "milieu": "bureau",
+   "vignette": "Raymond, 79 ans, vit à la campagne, à 18 km du village. Il a une démence légère à modérée. Sa conjointe ne conduit pas. Il a embouti deux clôtures ce printemps et s'est perdu en revenant de l'épicerie. L'évaluation sur route conclut qu'il ne doit plus conduire. Vous devez le lui annoncer aujourd'hui.",
+   "questions": [
+    {
+     "id": "Q-007-018",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-08"
+     ],
+     "enonce": "Comment annoncez-vous la nouvelle ? Choisissez-en UNE.",
+     "choix": [
+      "Par lettre, pour éviter un conflit",
+      "En demandant à sa conjointe de cacher les clés",
+      "Clairement, en accueillant sa réaction",
+      "En disant que son auto est trop vieille",
+      "En lui laissant six mois pour s'y faire"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La perte du permis touche l'autonomie et l'identité. On l'annonce clairement, avec empathie, et on prévoit la suite.",
+     "pourquoi_pas": {
+      "0": "Froid, sans soutien.",
+      "1": "Déplace le conflit dans le couple.",
+      "3": "Un faux motif.",
+      "4": "Le danger est actuel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SAAQ-demence",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ACD-conduite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-019",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-007-08"
+     ],
+     "enonce": "Quels effets de cette perte cherchez-vous à prévenir ? Choisissez-en DEUX.",
+     "choix": [
+      "L'isolement social du couple",
+      "Une hausse de la glycémie",
+      "Une humeur dépressive",
+      "Une perte d'audition",
+      "Une intolérance aux statines",
+      "Une hypothyroïdie"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "En milieu rural, l'arrêt de la conduite coupe des amis, des courses et des soins. L'isolement et la dépression en sont des suites à prévenir.",
+     "pourquoi_pas": {
+      "1": "Sans lien direct.",
+      "3": "Sans lien.",
+      "4": "Sans lien.",
+      "5": "Sans lien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACD-conduite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-020",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-007-08"
+     ],
+     "enonce": "Que mettez-vous au plan pour les prochaines semaines ? Choisissez-en UNE.",
+     "choix": [
+      "Un nouveau test de conduite chaque mois",
+      "Un rappel écrit des amendes possibles",
+      "Une ordonnance d'antidépresseur préventif",
+      "Un transport de rechange et un suivi rapproché",
+      "Une permission de conduire au village"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le plan prévoit des solutions de transport, le soutien de la conjointe et un suivi de l'humeur.",
+     "pourquoi_pas": {
+      "0": "Entretient un faux espoir.",
+      "1": "Punitif et peu utile.",
+      "2": "On traite une dépression, on ne la prévient pas ainsi.",
+      "4": "Il s'est perdu au retour de l'épicerie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ACD-conduite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-007-021",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-007-08"
+     ],
+     "enonce": "Il refuse et repart au volant. Quelle est votre obligation envers l'autorité des permis ? Choisissez-en UNE.",
+     "choix": [
+      "La vérifier selon la province où vous exercez",
+      "Attendre un accident pour agir",
+      "Demander d'abord la permission du patient",
+      "Laisser la conjointe faire l'appel",
+      "Prévenir l'assureur de son auto"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le signalement est obligatoire dans la plupart des provinces et discrétionnaire dans quelques-unes. Il faut connaître la règle qui s'applique chez vous.",
+     "pourquoi_pas": {
+      "1": "Le danger est déjà connu.",
+      "2": "La loi permet le signalement sans son accord.",
+      "3": "La responsabilité vous revient.",
+      "4": "Hors de votre rôle."
+     },
+     "nuance_qc": "Au Québec, le signalement à la Société de l'assurance automobile est discrétionnaire (article 603 du Code de la sécurité routière).",
+     "sources": [
+      {
+       "extrait": "SRC-ACPM-COND-provinces",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SAAQ-603",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

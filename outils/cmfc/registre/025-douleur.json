@@ -1,0 +1,314 @@
+{
+  "sujet": {
+    "rang": 25,
+    "titre": "Douleur",
+    "pages_imprimees": [
+      101,
+      102
+    ]
+  },
+  "source": "Les objectifs d’évaluation pour la certification en médecine de famille, 2e éd., CMFC, 2020 (PDF français, 257 p.)",
+  "verification": {
+    "methode": "extraction par colonnes (pdfplumber), puis lecture de l'image de chaque page",
+    "date": "2026-12-22",
+    "statut": "vérifié"
+  },
+  "notes_officielles": [],
+  "objectifs": [
+    {
+      "id": "KE-025-01",
+      "element": 1,
+      "texte_element": "Chez un patient qui présente une douleur aiguë, procurez l’analgésie pendant que vous cherchez un diagnostic.",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "habiletes": [
+        {
+          "libelle": "Sélectivité"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-02",
+      "element": 2,
+      "texte_element": "Lorsque vous évaluez un patient qui souffre de douleur, prenez une anamnèse détaillée pour reconnaître les signes cliniques (caractéristiques évoquant un diagnostic) qui éclairent le diagnostic (p. ex., douleur neuropathique, vasculaire, viscérale).",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Anamnèse"
+        },
+        {
+          "libelle": "Génération d’hypothèses",
+          "imprime": "Hypothèses"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-03a",
+      "element": 3,
+      "texte_element": "Chez les patients qui souffrent de douleur sans diagnostic clair,",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "sous_element": "a",
+      "texte_sous_element": "Incluez les affections potentiellement mortelles dans votre diagnostic différentiel.",
+      "habiletes": [
+        {
+          "libelle": "Sélectivité"
+        },
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses",
+          "imprime": "Hypothèses"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-03b",
+      "element": 3,
+      "texte_element": "Chez les patients qui souffrent de douleur sans diagnostic clair,",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "sous_element": "b",
+      "texte_sous_element": "Investiguez de manière appropriée et en temps opportun.",
+      "habiletes": [
+        {
+          "libelle": "Sélectivité"
+        },
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Investigation"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-04a",
+      "element": 4,
+      "texte_element": "En présence de préoccupations face à un comportement de recherche de drogue chez un patient souffrant de douleur :",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "sous_element": "a",
+      "texte_sous_element": "Maintenez une relation thérapeutique (p. ex., soyez empathique, évitez les stéréotypes, gérez vos frustrations).",
+      "habiletes": [
+        {
+          "libelle": "Approche centrée sur le patient"
+        },
+        {
+          "libelle": "Professionnalisme"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        },
+        {
+          "libelle": "Suivi"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-04b",
+      "element": 4,
+      "texte_element": "En présence de préoccupations face à un comportement de recherche de drogue chez un patient souffrant de douleur :",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "sous_element": "b",
+      "texte_sous_element": "N’attribuez pas le tableau clinique à la recherche de drogue sans avoir au préalable envisagé un diagnostic différentiel suffisamment large.",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        },
+        {
+          "libelle": "Sélectivité"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses",
+          "imprime": "Hypothèses"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-05a",
+      "element": 5,
+      "texte_element": "Lorsque vous traitez la douleur avec des opioïdes,",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "sous_element": "a",
+      "texte_sous_element": "Choisissez le dosage approprié si le patient est naïf aux opioïdes et selon sa fonction rénale.",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-05b",
+      "element": 5,
+      "texte_element": "Lorsque vous traitez la douleur avec des opioïdes,",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "sous_element": "b",
+      "texte_sous_element": "Tenez compte du risque d’addiction.",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses",
+          "imprime": "Hypothèses"
+        },
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-05c",
+      "element": 5,
+      "texte_element": "Lorsque vous traitez la douleur avec des opioïdes,",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "sous_element": "c",
+      "texte_sous_element": "Envisagez la possibilité de réponses métaboliques variables et potentiellement dangereuses (p. ex. la codéine, particulièrement chez la femme enceinte ou qui allaite, retrait soudain du stimulus douloureux)",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses",
+          "imprime": "Hypothèses"
+        },
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-06",
+      "element": 6,
+      "texte_element": "Chez un patient pour qui la douleur ne disparaît pas ou n’évolue pas de la façon prévue, réévaluez régulièrement (p. ex. diagnostic, complications, choix de médicaments, détournement de médicaments).",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses",
+          "imprime": "Hypothèses"
+        },
+        {
+          "libelle": "Suivi"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-07",
+      "element": 7,
+      "texte_element": "Lorsque vous prescrivez des médicaments contre la douleur, informez le patient qu’il ne doit pas utiliser des produits en vente libre qui contiennent le même médicament ou un médicament de la même classe (p. ex., acétaminophène, AINS).",
+      "page_imprimee": 101,
+      "page_pdf": 101,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-08",
+      "element": 8,
+      "texte_element": "Lorsque vous traitez un patient souffrant de douleur, utilisez correctement les traitements non pharmacologiques et les stratégies d’autogestion pour maîtriser la douleur et optimiser le rendement fonctionnel.",
+      "page_imprimee": 102,
+      "page_pdf": 102,
+      "habiletes": [
+        {
+          "libelle": "Approche centrée sur le patient"
+        },
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-09a",
+      "element": 9,
+      "texte_element": "Chez un patient pour lequel une douleur aiguë est maintenant chronique,",
+      "page_imprimee": 102,
+      "page_pdf": 102,
+      "sous_element": "a",
+      "texte_sous_element": "Reconnaissez la transition.",
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "KE-025-09b",
+      "element": 9,
+      "texte_element": "Chez un patient pour lequel une douleur aiguë est maintenant chronique,",
+      "page_imprimee": 102,
+      "page_pdf": 102,
+      "sous_element": "b",
+      "texte_sous_element": "Révisez en conséquence le plan thérapeutique et les attentes du patient.",
+      "habiletes": [
+        {
+          "libelle": "Approche centrée sur le patient"
+        },
+        {
+          "libelle": "Communication"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Traitement"
+        }
+      ]
+    }
+  ]
+}

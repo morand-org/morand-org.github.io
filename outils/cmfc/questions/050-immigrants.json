@@ -1,0 +1,744 @@
+{
+ "sujet": {
+  "rang": 50,
+  "titre": "Immigrants"
+ },
+ "note": "Lot 16. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-050-01",
+   "milieu": "bureau",
+   "vignette": "La famille Haddad, arrivée de Syrie par le Liban il y a deux mois, vient pour une première visite. Le père, la mère et trois enfants de 3, 7 et 14 ans ont passé l'examen médical d'immigration. Le père dit que les enfants ont « tous leurs vaccins ». Il a un document pour la plus jeune seulement. Le garçon de 14 ans parle un peu français.",
+   "questions": [
+    {
+     "id": "Q-050-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-050-03"
+     ],
+     "enonce": "Comment menez-vous l'entrevue ? Choisissez-en UNE.",
+     "choix": [
+      "Avec le garçon de 14 ans comme interprète",
+      "Avec des gestes et des dessins",
+      "Avec un interprète formé",
+      "Avec le voisin qui les accompagne",
+      "Avec le père seulement"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "On fait appel à un interprète formé dès que possible et on évite les enfants comme interprètes.",
+     "pourquoi_pas": {
+      "0": "Ce rôle pèse sur l'enfant et fausse l'échange.",
+      "1": "Trop imprécis pour une histoire médicale.",
+      "3": "Un proche peut omettre ou filtrer, et la confidentialité en souffre.",
+      "4": "La mère et les enfants perdraient leur voix."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NIN-forme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NIN-enfants",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-050-01a"
+     ],
+     "enonce": "Que concluez-vous sur les vaccins des deux aînés ? Choisissez-en UNE.",
+     "choix": [
+      "L'examen d'immigration les a mis à jour",
+      "La parole du père suffit",
+      "Ils sont à jour comme la plus jeune",
+      "Ils sont considérés comme non vaccinés",
+      "Une cicatrice au bras confirme la série"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Seul un document écrit compte. Sans preuve, on présume que l'enfant n'est pas vacciné.",
+     "pourquoi_pas": {
+      "0": "Cet examen ne comprend pas la mise à jour des vaccins.",
+      "1": "Le souvenir du parent n'est pas une preuve.",
+      "2": "Le document d'un enfant ne vaut pas pour les autres.",
+      "4": "Le BCG laisse une cicatrice, pas les autres vaccins."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NVA-ecrit",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NEV-vaccins",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NVA-examen",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-003",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-050-01b"
+     ],
+     "enonce": "Que proposez-vous aux deux aînés ? Choisissez-en UNE.",
+     "choix": [
+      "Commencer un calendrier de rattrapage",
+      "Attendre les documents du Liban",
+      "Vacciner seulement contre la grippe",
+      "Attendre l'inscription à l'école",
+      "Doser les anticorps avant d'agir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On commence tout de suite un calendrier de rattrapage adapté à l'âge.",
+     "pourquoi_pas": {
+      "1": "Ces documents pourraient ne jamais arriver.",
+      "2": "La série de base manque.",
+      "3": "Le délai les laisse sans protection.",
+      "4": "Coûteux et lent."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NVA-rattrapage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NEV-rattrapage",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-004",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-050-04c",
+      "KE-050-04b"
+     ],
+     "enonce": "La famille semble épuisée. Quels éléments cherchez-vous à cette étape ? Choisissez-en DEUX.",
+     "choix": [
+      "Le montant exact de leurs économies",
+      "Le soutien dont ils disposent ici",
+      "Les noms des passeurs",
+      "L'exposition à la guerre ou à la violence",
+      "Leur opinion politique",
+      "La date du prochain déménagement"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "On évalue le réseau de soutien de chaque famille et on garde en tête la guerre, la violence ou la torture dans son parcours.",
+     "pourquoi_pas": {
+      "0": "La précarité s'explore sans demander un montant.",
+      "2": "Sans utilité clinique et menaçant.",
+      "4": "Sans utilité clinique et risqué pour la confiance.",
+      "5": "Secondaire à cette étape."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NEV-soutien",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NEV-trauma",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-050-02",
+   "milieu": "bureau",
+   "vignette": "Farida, 31 ans, est arrivée d'Afghanistan il y a huit mois avec son mari. Elle consulte pour des douleurs au bas-ventre depuis trois semaines. Son mari parle français et répond à chaque question. Farida regarde le sol. Quand vous proposez un examen gynécologique, le mari dit : « Pas avec un homme. » Vous êtes un médecin homme.",
+   "questions": [
+    {
+     "id": "Q-050-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-050-02"
+     ],
+     "enonce": "Comment réagissez-vous au refus de l'examen ? Choisissez-en UNE.",
+     "choix": [
+      "Insister, car l'examen est indiqué",
+      "Remettre l'examen à l'an prochain",
+      "Renvoyer le couple à l'urgence",
+      "Proposer qu'une collègue l'examine",
+      "Prescrire un antibiotique sans examen"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "On adapte l'approche au contexte culturel quand c'est possible, sans renoncer au soin nécessaire.",
+     "pourquoi_pas": {
+      "0": "La pression rompt la confiance.",
+      "1": "Trois semaines de douleur demandent une évaluation.",
+      "2": "L'urgence ne règle pas l'obstacle.",
+      "4": "Un traitement à l'aveugle peut masquer la cause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMI-strategies",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NIN-culture",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-006",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-050-02",
+      "KE-050-03"
+     ],
+     "enonce": "Comment obtenir son histoire à elle ? Choisissez-en UNE.",
+     "choix": [
+      "Prévoir du temps seule avec une interprète",
+      "Demander au mari de traduire mot à mot",
+      "Lui faire remplir un questionnaire en français",
+      "Vous fier aux gestes de Farida",
+      "Demander à sa fille de 9 ans de traduire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une interprète professionnelle et un moment en privé permettent d'entendre la patiente, y compris sur la violence ou la sexualité.",
+     "pourquoi_pas": {
+      "1": "Il resterait un filtre, sans confidentialité.",
+      "2": "Elle ne lit peut-être pas le français.",
+      "3": "Trop imprécis.",
+      "4": "Un enfant ne doit pas servir d'interprète."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NIN-proches",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NIN-confidentiel",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-NIN-forme",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-050-03"
+     ],
+     "enonce": "L'interprète, ancienne infirmière, vous dit : « C'est une infection urinaire, donnez-lui un antibiotique. » Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Suivre son avis d'infirmière",
+      "Continuer sans interprète",
+      "Lui demander d'examiner la patiente",
+      "Noter son diagnostic au dossier",
+      "La ramener à la traduction des propos"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Un interprète ne dirige pas l'entrevue ; c'est un risque connu quand il a été professionnel de la santé. Le jugement clinique vous revient.",
+     "pourquoi_pas": {
+      "0": "Elle traduit ; elle n'a pas ce rôle.",
+      "1": "L'interprète reste nécessaire.",
+      "2": "Hors de son rôle.",
+      "3": "Son hypothèse n'est pas une donnée clinique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NIN-limites",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-008",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-050-06"
+     ],
+     "enonce": "Elle dit prendre « quelque chose de naturel » pour la douleur. Quelles questions sont les plus utiles ? Choisissez-en DEUX.",
+     "choix": [
+      "« Pourquoi n'avez-vous rien dit avant ? »",
+      "« Que contient ce produit, l'avez-vous ici ? »",
+      "« Savez-vous que cela ne marche pas ? »",
+      "« Qui vous l'a conseillé ou préparé ? »",
+      "« Pouvez-vous le cesser tout de suite ? »",
+      "« Combien l'avez-vous payé ? »"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "On demande sans juger quels remèdes et quels praticiens la personne utilise : produits, contenu, source.",
+     "pourquoi_pas": {
+      "0": "Un reproche qui ferme l'échange.",
+      "2": "Un jugement, avant même de savoir ce que c'est.",
+      "4": "Prématuré sans connaître le produit.",
+      "5": "Sans utilité clinique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NEV-naturels",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NEV-guerisseurs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-050-03",
+   "milieu": "bureau",
+   "vignette": "Emmanuel, 38 ans, réfugié de la République démocratique du Congo, vit seul ici depuis un an. C'est sa cinquième visite en trois mois pour des maux de tête, des maux de dos et de la fatigue. Les bilans sont normaux. Il a quitté son cours de français et dort mal. Il dit : « Mon corps est fatigué. »",
+   "questions": [
+    {
+     "id": "Q-050-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-050-04a"
+     ],
+     "enonce": "Quelle hypothèse devez-vous maintenant explorer activement ? Choisissez-en UNE.",
+     "choix": [
+      "Une simulation pour obtenir un congé",
+      "Une dépression",
+      "Un manque d'effort au cours",
+      "Une carence en vitamine D",
+      "Une migraine sans aura"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Les réfugiés ont un risque accru de détresse et de dépression. La culture façonne l'expression des symptômes, souvent corporels.",
+     "pourquoi_pas": {
+      "0": "Un jugement sans fondement.",
+      "2": "L'abandon du cours est un signe, pas une cause.",
+      "3": "N'explique pas l'ensemble.",
+      "4": "N'explique ni la fatigue ni le retrait."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMI-culture",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SMI-suivi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-010",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-050-04b"
+     ],
+     "enonce": "Comment aborder ce qu'il a vécu avant son arrivée ? Choisissez-en UNE.",
+     "choix": [
+      "Lui demander un récit détaillé d'emblée",
+      "Attendre qu'il en parle, sans rien ouvrir",
+      "Poser une question ouverte, à son rythme",
+      "Lui faire lire une liste de tortures",
+      "Demander à un compatriote de raconter"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "On s'informe de tout le parcours : avant, pendant et après la migration. La question est directe, mais la personne choisit ce qu'elle raconte.",
+     "pourquoi_pas": {
+      "0": "Un récit forcé peut raviver le trauma.",
+      "1": "Il pourrait ne jamais en parler.",
+      "3": "Brutal et sans soutien.",
+      "4": "Un bris de confidentialité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMI-trajectoire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NEV-trauma",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-050-04c",
+      "KE-050-04a"
+     ],
+     "enonce": "Il a perdu ses proches et ne connaît personne ici. Que proposez-vous en plus du traitement de la dépression ? Choisissez-en DEUX.",
+     "choix": [
+      "Un lien avec un organisme communautaire",
+      "Un déménagement dans une autre ville",
+      "Un suivi régulier de son fonctionnement",
+      "Un arrêt de tout contact avec son pays",
+      "Une benzodiazépine à long terme",
+      "Une autre série de bilans sanguins"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Le réseau de soutien et le suivi du fonctionnement social et professionnel font partie des soins.",
+     "pourquoi_pas": {
+      "1": "L'isolerait davantage.",
+      "3": "Coupe un lien peut-être précieux.",
+      "4": "Risque de dépendance, sans traiter la dépression.",
+      "5": "Les bilans sont déjà normaux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SMI-strategies",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SMI-suivi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NEV-soutien",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-016",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-050-06"
+     ],
+     "enonce": "Il mentionne des tisanes préparées par un aîné de sa communauté. Comment poursuivez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "« Ces produits sont dangereux, cessez-les. »",
+      "« Cela n'a pas d'effet sur le moral. »",
+      "« Je préfère ne pas en tenir compte. »",
+      "« Cela vous aide-t-il ? Que contiennent-elles ? »",
+      "« Votre aîné devrait suivre une formation. »"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "On s'informe des remèdes traditionnels avec respect : leur contenu, leur effet, le sens qu'ils ont pour la personne.",
+     "pourquoi_pas": {
+      "0": "Une conclusion sans information.",
+      "1": "Un jugement qui ferme l'échange.",
+      "2": "Une interaction pourrait vous échapper.",
+      "4": "Méprisant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NEV-traditionnel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NEV-naturels",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-050-04",
+   "milieu": "hopital",
+   "vignette": "Grace, 26 ans, est arrivée du Cameroun il y a deux mois. Vous l'hospitalisez pour une fièvre qui dure depuis cinq jours, avec des frissons et une grande fatigue. Sa tension est de 104/62 et son pouls de 112. Ses plaquettes sont basses. L'étudiante propose : « Probablement une influenza ; on observe. »",
+   "questions": [
+    {
+     "id": "Q-050-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-050-05"
+     ],
+     "enonce": "Quel diagnostic faut-il exclure en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Le lupus érythémateux",
+      "La mononucléose",
+      "Le paludisme",
+      "La leucémie aiguë",
+      "La sinusite aiguë"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La fièvre seule, chez une personne venue d'une zone endémique, suffit pour chercher le paludisme. Il imite une grippe.",
+     "pourquoi_pas": {
+      "0": "Possible, mais moins urgent et moins probable.",
+      "1": "Possible, mais elle ne tue pas en quelques heures.",
+      "3": "À considérer si le frottis est négatif.",
+      "4": "N'explique pas les plaquettes basses."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NPA-fievre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NPA-grippe",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-050-05"
+     ],
+     "enonce": "L'étudiante objecte : « Elle a grandi là-bas, elle est immunisée. » Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Cette immunité partielle n'exclut rien",
+      "Elle a raison, on cherche ailleurs",
+      "L'immunité dure toute la vie",
+      "Seuls les enfants font la maladie",
+      "Un épisode passé protège des suivants"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'immunité acquise est partielle et se perd en quelques mois loin de la zone endémique. Le frottis reste indiqué.",
+     "pourquoi_pas": {
+      "1": "Une erreur qui peut être mortelle.",
+      "2": "Elle diminue après 6 à 12 mois ailleurs.",
+      "3": "Les adultes aussi.",
+      "4": "On peut refaire un paludisme plusieurs fois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NPA-immunite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NPA-frottis",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-014",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-050-05"
+     ],
+     "enonce": "Le frottis est négatif trois fois. Elle précise qu'elle tousse depuis deux mois et a maigri. Quelle infection cherchez-vous alors ? Choisissez-en UNE.",
+     "choix": [
+      "La coqueluche",
+      "La tuberculose",
+      "La légionellose",
+      "L'histoplasmose",
+      "La grippe"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Les deux tiers des cas de tuberculose au Canada touchent des personnes nées à l'étranger. Toux prolongée et perte de poids la suggèrent.",
+     "pourquoi_pas": {
+      "0": "N'explique pas la perte de poids.",
+      "2": "Évolution aiguë.",
+      "3": "Liée surtout à certaines régions d'Amérique du Nord.",
+      "4": "Ne dure pas deux mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NTB-canada",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-050-015",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-050-05"
+     ],
+     "enonce": "Quelles étapes suivent logiquement ? Choisissez-en DEUX.",
+     "choix": [
+      "Radiographie pulmonaire",
+      "Congé avec un antitussif",
+      "Test d'allergie respiratoire",
+      "Déclaration à la santé publique si confirmée",
+      "Retour au pays pour le traitement",
+      "Vaccin BCG immédiat"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "La radiographie cherche une atteinte pulmonaire active ; tout cas se déclare à la santé publique.",
+     "pourquoi_pas": {
+      "1": "Risque de contagion et retard.",
+      "2": "Sans lien avec le tableau.",
+      "4": "Les soins se donnent ici, sans délai.",
+      "5": "Le vaccin ne traite pas la maladie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NTB-radio",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NTB-declaration",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -5216,6 +5216,325 @@ AO("SRC-", {
 
 AO("SRC-", {"HLV-depression": ["KE-063-04"], "BC-TEV-wells": ["KE-063-01"]})
 
+# --- Lot 16 : immunisation, voyages, immigrants, aptitude mentale, incapacité, douleur ---
+L16 = "lot16/"
+PIQU = "https://www.msss.gouv.qc.ca/professionnels/vaccination/"
+def PQ(id, titre, chemin, portee, extraits):
+    return SX(id, titre, "Ministère de la Santé, de la Prévention et des Aînés du Québec (Protocole d'immunisation du Québec)", "Page consultée le 22 décembre 2026", 2026, 4, "Protocole provincial", PIQU + chemin, portee, extraits, langue="français")
+def SV(id, titre, chemin, portee, extraits):
+    return SX(id, titre, "Institut national de santé publique du Québec, Comité consultatif québécois sur la santé des voyageurs", "Guide d'intervention santé-voyage, page consultée le 22 décembre 2026", 2026, 4, "Guide provincial", "https://www.inspq.qc.ca/sante-voyage/" + chemin, portee, extraits, langue="français")
+def KN(id, titre, chemin, portee, extraits):
+    return SX(id, titre, "Société canadienne de pédiatrie (Soins aux enfants néo-canadiens)", "Page consultée le 22 décembre 2026", 2026, 2, "Guide clinique national", "https://kidsnewtocanada.ca/" + chemin, portee, extraits)
+SOURCES += [
+  PQ("SRC-PIQ-PAS-CI", "Éléments qui ne sont pas des contre-indications ni des précautions", "piq-vaccinologie-pratique/elements-qui-ne-sont-pas-des-contre-indications-ni-des-precautions/", "Toute personne à vacciner au Québec.", [
+     E("SRC-PCI-rhume", "Liste des éléments", ["Une infection bénigne, comme le rhume, ou une diarrhée bénigne chez une personne par ailleurs en bonne santé;"], ["KE-051-01"], L16+"piq-pasci.txt"),
+     E("SRC-PCI-antibiotique", "Liste des éléments", ["Un traitement aux antibiotiques ou une maladie en phase de convalescence;"], ["KE-051-01"], L16+"piq-pasci.txt"),
+     E("SRC-PCI-reaction", "Liste des éléments", ["Les réactions locales importantes à une dose antérieure de vaccin, par exemple œdème de tout le membre"], ["KE-051-01"], L16+"piq-pasci.txt"),
+     E("SRC-PCI-enceinte", "Liste des éléments", ["Un contact avec une femme enceinte ou allaitante;"], ["KE-051-01"], L16+"piq-pasci.txt"),
+     E("SRC-PCI-familiale", "Liste des éléments", ["Une histoire familiale de convulsions liées à la vaccination;", "Une histoire familiale de syndrome de mort subite du nourrisson;"], ["KE-051-01"], L16+"piq-pasci.txt"),
+     E("SRC-PCI-inactive", "Liste des éléments", ["L’administration d’un vaccin inactivé aux personnes atteintes d’immunodépression;"], ["KE-051-01", "KE-051-03"], L16+"piq-pasci.txt"),
+     ]),
+  PQ("SRC-PIQ-ASPLENIE", "Asplénie anatomique ou fonctionnelle", "piq-vaccinologie-pratique/asplenie-anatomique-ou-fonctionnelle/", "Personnes aspléniques au Québec.", [
+     E("SRC-PAS-causes", "Causes", ["Hémoglobinopathie (anémie falciforme, thalassémie majeure, sphérocytose);", "Maladie cœliaque (entéropathie au gluten);"], ["KE-051-03"], L16+"piq-asp.txt"),
+     E("SRC-PAS-bacteries", "Bactéries en cause", ["les bactéries encapsulées : Streptococcus pneumoniæ (pneumocoque), Neisseria meningitidis (méningocoque) et Hæmophilus influenzæ"], ["KE-051-03"], L16+"piq-asp.txt"),
+     E("SRC-PAS-vaccins", "Vaccins recommandés", ["Les vaccins additionnels recommandés en plus de la vaccination de base sont :", "Vaccins Men-C-ACWY et Men-B ;"], ["KE-051-03"], L16+"piq-asp.txt"),
+     E("SRC-PAS-vivants", "Sécurité", ["Les patients aspléniques peuvent recevoir sans risque les vaccins inactivés et les vaccins vivants atténués."], ["KE-051-03", "KE-051-01"], L16+"piq-asp.txt"),
+     E("SRC-PAS-moment", "Moment de la vaccination", ["la vaccination devrait être terminée de 10 à 14 jours avant une chirurgie élective", "vacciner la personne avant son congé de l’hôpital, et ce, dès que sa condition est considérée comme assez stable pour la vaccination"], ["KE-051-03", "KE-051-01"], L16+"piq-asp.txt"),
+     ]),
+  PQ("SRC-PIQ-CHRONIQUES", "Maladies chroniques", "piq-vaccinologie-pratique/maladies-chroniques/", "Personnes atteintes d'une maladie chronique au Québec.", [
+     E("SRC-PCH-risque", "Introduction", ["risquent, si elles les contractent, de présenter une morbidité et une mortalité plus élevées"], ["KE-051-03"], L16+"piq-chron.txt"),
+     E("SRC-PCH-vaccins", "Vaccins additionnels", ["des vaccins additionnels peuvent être recommandés selon la condition médicale, particulièrement le vaccin Inf et le vaccin Pneu-C"], ["KE-051-03"], L16+"piq-chron.txt"),
+     ]),
+  PQ("SRC-PIQ-ADULTES", "Immunisation des adultes", "piq-vaccinologie-pratique/immunisation-des-adultes/", "Adultes au Québec.", [
+     E("SRC-PAD-regulier", "Rôle du professionnel", ["Les professionnels de la santé doivent évaluer régulièrement le statut vaccinal des personnes dont ils ont soin et les informer sur les vaccins à recevoir."], ["KE-051-03", "KE-067-06", "KE-050-01a"], L16+"piq-adultes.txt"),
+     E("SRC-PAD-occasions", "Obstacles", ["des occasions manquées lors de consultations à la clinique, à l’hôpital ou au CLSC"], ["KE-051-01", "KE-067-06"], L16+"piq-adultes.txt"),
+     E("SRC-PAD-adapter", "Vaccins à considérer", ["au travail, aux voyages à l’étranger, au mode de vie et à l’âge"], ["KE-051-03", "KE-067-06"], L16+"piq-adultes.txt"),
+     ]),
+  PQ("SRC-PIQ-PRATIQUE", "Pratique vaccinale et registre provincial de vaccination", "piq-responsabilites-professionnelles-et-legales/pratique-vaccinale/", "Vaccinateurs au Québec.", [
+     E("SRC-PPR-verifier", "Pratique vaccinale", ["le statut et l’histoire vaccinale de la personne à l’aide de son carnet de vaccination, de son dossier médical, de son dossier de santé ou du registre de vaccination"], ["KE-051-04", "KE-051-05"], L16+"piq-pratique.txt"),
+     E("SRC-PPR-noter", "Pratique vaccinale", ["Noter les vaccinations dans le dossier, le registre de vaccination et le carnet de vaccination"], ["KE-051-04"], L16+"piq-pratique.txt"),
+     E("SRC-PPR-refus", "Pratique vaccinale", ["Noter également dans le dossier que le consentement ou le refus de vaccination a été obtenu."], ["KE-051-04", "KE-051-02"], L16+"piq-pratique.txt"),
+     E("SRC-PPR-consentement", "Pratique vaccinale", ["Obtenir le consentement ou le refus libre et éclairé de la personne ou de son représentant légal avant de procéder à la vaccination."], ["KE-051-04", "KE-051-02"], L16+"piq-pratique.txt"),
+     E("SRC-PPR-etranger", "Registre provincial de vaccination, article 61 de la Loi sur la santé publique", ["Il en est de même de toutes les vaccinations reçues par une personne à l’extérieur du Québec lorsque ces vaccinations sont portées à la connaissance d’un professionnel de la santé"], ["KE-051-04", "KE-050-01a"], L16+"piq-registre.txt"),
+     ]),
+  PQ("SRC-PIQ-ROUGEOLE", "Rougeole", "piq-description-des-maladies-evitables-par-la-vaccination/rougeole/", "Description de la maladie, Québec.", [
+     E("SRC-PRO-tableau", "Tableau clinique", ["Elle débute par une atteinte de l’état général, une fièvre élevée, une conjonctivite, de la photophobie, de la rhinorrhée et de la toux.", "De 3 à 5 jours plus tard, une éruption cutanée maculopapulaire s’ajoute; elle débute sur le visage et le cou, puis s’étend au tronc et aux membres."], ["KE-051-05", "KE-067-03"], L16+"piq-mrougeole.txt"),
+     E("SRC-PRO-importation", "Épidémiologie", ["La maladie est éliminée des Amériques, mais elle reste présente sur d’autres continents, dont l’Europe", "Les éclosions de rougeole sont souvent associées à des communautés avec faible couverture vaccinale."], ["KE-051-05", "KE-067-06", "KE-067-03"], L16+"piq-mrougeole.txt"),
+     E("SRC-PRO-incubation", "Transmission", ["La période d’incubation de la rougeole dure de 10 à 14 jours.", "La rougeole est l’une des maladies les plus contagieuses."], ["KE-051-05"], L16+"piq-mrougeole.txt"),
+     E("SRC-PRO-complications", "Complications", ["Les complications sont plus fréquentes chez les nourrissons âgés de moins de 1 an, les femmes enceintes et les personnes malnutries, atteintes d’une maladie chronique ou immunodéprimées."], ["KE-051-05", "KE-051-02"], L16+"piq-mrougeole.txt"),
+     E("SRC-PRO-soutien", "Traitement", ["Aucun traitement spécifique n’existe pour la rougeole. Seul un traitement de soutien peut être utilisé."], ["KE-051-05", "KE-051-02"], L16+"piq-mrougeole.txt"),
+     ]),
+  PQ("SRC-PIQ-COQUELUCHE", "Coqueluche", "piq-description-des-maladies-evitables-par-la-vaccination/coqueluche/", "Description de la maladie, Québec.", [
+     E("SRC-PCO-vaccine", "Objectif du programme", ["Lorsqu’il n’empêche pas la maladie, le vaccin peut réduire la gravité des symptômes et la fréquence des complications."], ["KE-051-06"], L16+"piq-mcoq2.txt"),
+     E("SRC-PCO-phases", "Tableau clinique", ["Quintes de toux pouvant être suivies de vomissements;", "Cyanose ou apnée, en particulier chez le nourrisson;"], ["KE-051-06", "KE-051-05"], L16+"piq-mcoq2.txt"),
+     E("SRC-PCO-grossesse", "Objectif du programme", ["La vaccination des femmes enceintes vise à prévenir la coqueluche chez les enfants de moins de 2 mois."], ["KE-051-03"], L16+"piq-mcoq2.txt"),
+     ]),
+  SV("SRC-SV-ASTUCES", "Astuces pour voyager en santé", "astuces-voyager-en-sante", "Voyageurs du Québec.", [
+     E("SRC-SVA-rendezvous", "Avant le départ", ["assurez-vous d’avoir avec vous les informations sur votre itinéraire de voyage, votre carnet de vaccination, une liste de vos médicaments"], ["KE-067-01", "KE-067-06"], L16+"inspq-astuces.txt"),
+     E("SRC-SVA-assurance", "Avant le départ", ["Assurez-vous d’avoir une assurance voyage avec une clause de rapatriement."], ["KE-067-07"], L16+"inspq-astuces.txt"),
+     E("SRC-SVA-ordonnance", "Avant le départ", ["dans leur contenant d’origine avec l’étiquette de la pharmacie et ayez les ordonnances indiquant les noms génériques et commerciaux"], ["KE-067-08"], L16+"inspq-astuces.txt"),
+     E("SRC-SVA-base", "Avant le départ", ["Vérifier si vous êtes à jour dans vos vaccins de base;", "Vérifier si vous avez besoin de vaccins reliés à la destination ou aux activités prévues;"], ["KE-067-06", "KE-067-01"], L16+"inspq-astuces.txt"),
+     E("SRC-SVA-moustiques", "Moustiques et tiques", ["Adultes et enfants de 12 ans et plus : DEET 30 % ou Icaridine 20 %;", "Enfants de moins de 12 ans : Icaridine."], ["KE-067-04"], L16+"inspq-astuces.txt"),
+     ]),
+  SV("SRC-SV-ALTITUDE", "Altitude : syndromes, prévention et traitement", "guide/risques/prevention-traitement-haute-altitude", "Voyageurs qui dorment à 2 500 m ou plus.", [
+     E("SRC-SAL-ataxie", "Œdème cérébral de haute altitude", ["Ataxie / perte de coordination", "Altération mentale :"], ["KE-067-04"], L16+"inspq-alt.txt"),
+     E("SRC-SAL-falciforme", "Contre-indications", ["La haute altitude est contre-indiquée chez les personnes atteintes d’ anémie falciforme"], ["KE-067-04", "KE-067-05"], L16+"inspq-alt.txt"),
+     E("SRC-SAL-glycemie", "Diabète", ["(acétazolamide et/ou dexaméthasone) peuvent rendre le contrôle glycémique difficile"], ["KE-067-05"], L16+"inspq-alt.txt"),
+     E("SRC-SAL-paliers", "Ascension graduelle", ["dormir au moins une nuit (idéalement deux à quatre nuits) à une altitude intermédiaire (1 500 m à 2 500 m) avant de poursuivre l’ascension", "L’altitude du coucher ne doit pas augmenter de plus de 500 m par jour;"], ["KE-067-04"], L16+"inspq-altprev.txt"),
+     E("SRC-SAL-acetazolamide", "Médication préventive", ["Pour la prévention du MAM et de l’OCHA, l’acétazolamide est le médicament de 1 er choix."], ["KE-067-04"], L16+"inspq-altprev.txt"),
+     E("SRC-SAL-descente", "Traitement", ["La descente est le traitement définitif de l’OPHA.", "En cas d’OCHA, la dexaméthasone est le traitement médicamenteux de choix."], ["KE-067-04"], L16+"inspq-altprev.txt"),
+     E("SRC-SAL-sulfamide", "Médicaments utilisés pour l'altitude", ["Contre-indication si l’allergie aux sulfamidés est de type anaphylactique ou de type syndrome de Stevens-Johnson."], ["KE-067-04"], L16+"inspq-altmed.txt"),
+     ]),
+  SV("SRC-SV-DIARRHEE", "Diarrhée du voyageur : prévention et traitement", "guide/risques/diarrhee-des-voyageurs/traitement", "Voyageurs du Québec.", [
+     E("SRC-SDI-hydratation", "Traitement", ["La pierre angulaire du traitement de la DV est l’hydratation avec des solutions de réhydratation orale (SRO). Dans bien des cas, seule l’hydratation suffit."], ["KE-067-04"], L16+"inspq-diatt.txt"),
+     E("SRC-SDI-moderee", "Autotraitement", ["Pour l’autotraitement de la DV modérée , le lopéramide devrait être considéré en monothérapie."], ["KE-067-04"], L16+"inspq-diatt.txt"),
+     E("SRC-SDI-severe", "Autotraitement", ["Pour l’autotraitement de la DV sévère, les antibiotiques sont recommandés.", "Toute dysenterie est considérée sévère."], ["KE-067-04"], L16+"inspq-diatt.txt"),
+     E("SRC-SDI-dysenterie", "Antibiotiques", ["L’azithromycine est le médicament recommandé en présence de dysenterie."], ["KE-067-04"], L16+"inspq-diatt.txt"),
+     E("SRC-SDI-resistance", "Antibiotiques et résistance", ["la DV augmente le risque de colonisation par une bactérie multirésistante", "ce risque est augmenté par la prise d’antibiotiques pour traiter cette DV"], ["KE-067-04"], L16+"inspq-diatt.txt"),
+     E("SRC-SDI-enfants", "Lopéramide", ["Ils sont contre-indiqués chez les enfants de moins de 2 ans"], ["KE-067-04"], L16+"inspq-diatt.txt"),
+     E("SRC-SDI-fievre", "Quand consulter", ["En présence de fièvre, dans les régions endémiques pour le paludisme , une consultation médicale urgente est recommandée pour éliminer la maladie."], ["KE-067-04", "KE-067-03"], L16+"inspq-diatt.txt"),
+     E("SRC-SDI-mains", "Prévention", ["le lavage des mains à l’eau et au savon ou avec une solution hydroalcoolique demeure la pierre angulaire de la prévention"], ["KE-067-04"], L16+"inspq-diaprev.txt"),
+     ]),
+  SV("SRC-SV-ACCIDENTS", "Accidents", "guide/risques/blessures", "Voyageurs du Québec.", [
+     E("SRC-SAC-deces", "Introduction", ["les blessures non intentionnelles sont responsables de 18,7 % des décès associés aux voyages"], ["KE-067-02"], L16+"inspq-bless.txt"),
+     E("SRC-SAC-facteurs", "Facteurs de risque", ["une mauvaise connaissance de l’environnement, l’essai de nouvelles activités, l’abus de l’alcool et de drogues"], ["KE-067-02"], L16+"inspq-bless.txt"),
+     E("SRC-SAC-moto", "Collisions routières", ["Éviter de se déplacer à motocyclette, ou le faire avec une grande prudence et en portant un casque.", "Boucler sa ceinture de sécurité en tout temps et dans tous les véhicules motorisés."], ["KE-067-02"], L16+"inspq-bless.txt"),
+     E("SRC-SAC-siege", "Collisions routières", ["Apporter le siège d’auto des jeunes enfants pour leur sécurité en avion et en auto."], ["KE-067-02"], L16+"inspq-bless.txt"),
+     E("SRC-SAC-noyade", "Noyades", ["les voyageurs sont plus nombreux à se noyer que les habitants de l’endroit"], ["KE-067-02"], L16+"inspq-bless.txt"),
+     ]),
+  SV("SRC-SV-PALUDISME", "Paludisme : prévention et situation", "guide/risques/paludisme/prevention", "Voyageurs du Québec.", [
+     E("SRC-SPA-individuel", "Évaluation du risque", ["Cette évaluation doit être individualisée et dépend de plusieurs facteurs : la destination, le type de voyage et les conditions dans lesquelles il se déroulera, les activités pratiquées, sa durée"], ["KE-067-01", "KE-067-04"], L16+"inspq-palprev.txt"),
+     E("SRC-SPA-change", "Situation", ["l’épidémiologie n’est pas statique et le risque peut changer rapidement"], ["KE-067-01"], L16+"inspq-palsit.txt"),
+     E("SRC-SPA-falciparum", "Espèces", ["Plasmodium falciparum est l’espèce la plus dangereuse, car elle est responsable des formes mortelles."], ["KE-067-03", "KE-050-05"], L16+"inspq-palprev.txt"),
+     E("SRC-SPA-retour", "Situation", ["De nombreux voyageurs contractent le paludisme et deviennent symptomatiques au cours de leur séjour à l’étranger ou à leur retour."], ["KE-067-03", "KE-050-05"], L16+"inspq-palsit.txt"),
+     ]),
+  SX("SRC-CCMTMV-VFR-2015", "Summary of the Statement on International Travellers Who Intend to Visit Friends and Relatives", "Comité consultatif de la médecine tropicale et de la médecine des voyages (CCMTMV), Agence de la santé publique du Canada", "Relevé des maladies transmissibles au Canada, résumé de la déclaration", 2015, 1, "Déclaration d'un comité consultatif national", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5864303/", "Voyageurs qui rendent visite à des proches à l'étranger.", [
+     E("SRC-VFR-risque", "Contexte et recommandations", ["Rates of travel-related illness in VFRs tend to be higher for many conditions."], ["KE-067-01", "KE-067-03"], L16+"voy-vfr.txt"),
+     E("SRC-VFR-conseils", "Recommandations", ["be counselled on the importance of various risk reduction activities such as the use of malaria prophylaxis, safe sex practices and injury prevention"], ["KE-067-02", "KE-067-01"], L16+"voy-vfr.txt"),
+     E("SRC-VFR-vaccins", "Recommandations", ["CATMAT recommends that VFRs’ vaccinations be up-to-date"], ["KE-067-06"], L16+"voy-vfr.txt"),
+     ], note="Déclaration lue dans son résumé (API de PubMed Central) ; le texte complet n'est pas accessible à cette session.", verif=VERIF_PMC11),
+  CF("SRC-MFC-VOYAGE", "Travel medicine", "Can Fam Physician, revue clinique (résumé)", 2014, "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4264804/", "Voyageurs vus en première ligne.", [
+     E("SRC-MVO-evaluation", "Message principal", ["A comprehensive risk assessment for each individual traveler is essential in order to accurately evaluate traveler-, itinerary-, and destination-specific risks"], ["KE-067-01"], L16+"voy-ref.txt"),
+     E("SRC-MVO-diriger", "Conclusion", ["refer all high-risk travelers to travel medicine professionals whenever possible"], ["KE-067-01"], L16+"voy-ref.txt"),
+     E("SRC-MVO-vaccins", "Message principal", ["should be personalized according to the individual traveler’s immunization history, travel itinerary, and the amount of time available before departure"], ["KE-067-01", "KE-067-06"], L16+"voy-ref.txt"),
+     ]),
+  SX("SRC-SCP-FIEVRE-VOYAGE", "Fever in the returning child traveller: Approach and management", "Société canadienne de pédiatrie, Comité des maladies infectieuses et d'immunisation", "Publié le 28 juin 2018, mis à jour le 1er décembre 2023, reconfirmé le 11 janvier 2024", 2024, 1, "Énoncé d'un organisme national", "https://cps.ca/en/documents/position/fever-in-the-returning-child-traveller", "Enfants fiévreux au retour d'un voyage.", [
+     E("SRC-FIV-douze-mois", "Travel history", ["be sure to ask about travel outside of Canada in the previous 12 months"], ["KE-067-03", "KE-050-05"], L16+"cps-fievre.txt"),
+     E("SRC-FIV-dates", "Travel history", ["obtaining precise travel dates is essential for risk assessment and diagnosis"], ["KE-067-03"], L16+"cps-fievre.txt"),
+     E("SRC-FIV-paludisme", "Malaria", ["Malaria is a medical emergency", "If a febrile child has travelled in the last 6 months to an area where malaria is endemic, a malaria diagnosis must be excluded specifically."], ["KE-067-03", "KE-050-05"], L16+"cps-fievre.txt"),
+     E("SRC-FIV-admission", "Malaria", ["all children and youth with suspected P falciparum malaria should be admitted to hospital"], ["KE-067-03"], L16+"cps-fievre.txt"),
+     E("SRC-FIV-typhoide", "Typhoid fever", ["Blood culture is important for diagnosis, and more than one sample may be required to increase diagnostic yield"], ["KE-067-03"], L16+"cps-fievre.txt"),
+     E("SRC-FIV-proches", "Visiting friends and relatives", ["are less likely to seek pre-departure advice and more likely to travel for longer periods", "often underappreciate that immunity to malaria wanes over time"], ["KE-067-01", "KE-067-03", "KE-050-05"], L16+"cps-fievre.txt"),
+     E("SRC-FIV-vecteurs", "Malaria", ["Malaria is transmitted by Anopheles mosquitoes, which bite in the evening and at night."], ["KE-067-04", "KE-067-03"], L16+"cps-fievre.txt"),
+     ]),
+  SX("SRC-GC-MEDICAMENTS", "Travelling with medication", "Gouvernement du Canada (voyage.gc.ca)", "Page consultée le 22 décembre 2026", 2026, 2, "Conseils officiels aux voyageurs", "https://travel.gc.ca/travelling/health-safety/medication", "Voyageurs canadiens qui emportent des médicaments.", [
+     E("SRC-GCM-quantite", "Before you leave", ["carry a sufficient supply of their required medications for the duration of their trip"], ["KE-067-08"], L16+"hc-meds.txt"),
+     E("SRC-GCM-bagage", "Before you leave", ["Keep all medications and medical supplies in your carry-on luggage."], ["KE-067-08"], L16+"hc-meds.txt"),
+     E("SRC-GCM-lettre", "Before you leave", ["a doctor’s note explaining why you are taking the medications", "a copy of the original prescription with the generic and trade names of the medications"], ["KE-067-08", "KE-067-05"], L16+"hc-meds.txt"),
+     E("SRC-GCM-legal", "Before you leave", ["may be illegal in other countries or need pre-approval from local authorities"], ["KE-067-08"], L16+"hc-meds.txt"),
+     E("SRC-GCM-assurance", "Before you leave", ["Carry appropriate insurance to cover medical care abroad"], ["KE-067-07"], L16+"hc-meds.txt"),
+     E("SRC-GCM-etiquette", "Before you leave", ["ensure they are in their original, labelled containers"], ["KE-067-08"], L16+"hc-meds.txt"),
+     ]),
+  HL("SRC-HL-VOYAGE", "Travel Health", "travel-health", "Voyageurs.", [
+     E("SRC-HVO-tot", "Before You Go", ["see a doctor several months before you leave so you will have time for vaccines"], ["KE-067-01", "KE-067-06"], L16+"hl-voyage.txt"),
+     E("SRC-HVO-route", "Precautions", ["Motor vehicle crashes are a leading cause of injury among travellers."], ["KE-067-02"], L16+"hl-voyage.txt"),
+     E("SRC-HVO-retour", "What to do if you get ill", ["You develop these symptoms within 6 months of coming home."], ["KE-067-03"], L16+"hl-voyage.txt"),
+     E("SRC-HVO-regime", "Before You Go", ["Your provincial health plan or private health insurance may not provide coverage for out-of-country travel or may restrict the coverage provided."], ["KE-067-07"], L16+"hl-voyage.txt"),
+     ]),
+  HL("SRC-HL-DIABETE-VOYAGE", "Diabetes: Travel Tips", "diabetes-travel-tips", "Voyageurs vivant avec le diabète.", [
+     E("SRC-HDV-provisions", "General travel tips", ["Double your normal amount of needed supplies for short trips."], ["KE-067-05", "KE-067-08"], L16+"hl-diabvoyage.txt"),
+     E("SRC-HDV-fuseaux", "Plane travel", ["about changing your medicine dose and timing if you will travel across three or more time zones"], ["KE-067-05"], L16+"hl-diabvoyage.txt"),
+     E("SRC-HDV-soute", "Plane travel", ["Luggage can get lost and supplies damaged by the temperature extremes in the baggage area."], ["KE-067-05", "KE-067-08"], L16+"hl-diabvoyage.txt"),
+     E("SRC-HDV-lettre", "International travel", ["Ask for a letter stating that you have diabetes and need to carry syringes and other supplies with you at all times."], ["KE-067-05", "KE-067-08"], L16+"hl-diabvoyage.txt"),
+     E("SRC-HDV-u40", "International travel", ["In some countries, insulin is available in U-40 concentrations only."], ["KE-067-05"], L16+"hl-diabvoyage.txt"),
+     ], "March 1, 2023", 2023),
+  KN("SRC-NEO-EVALUATION", "Medical Assessment of Immigrant and Refugee Children", "assessment", "Enfants et adolescents immigrants ou réfugiés au Canada.", [
+     E("SRC-NEV-vaccins", "Immunization history", ["If a patient has no documented vaccination history, assume that they have not been immunized.", "Note that not all immunization records are accurate and valid, or meet the Canadian provincial guidelines."], ["KE-050-01a", "KE-050-01b"], L16+"knc-accueil.txt"),
+     E("SRC-NEV-rattrapage", "Immunization history", ["Determine the immunizations required either to ‘catch up’ or as a new complete series."], ["KE-050-01b", "KE-050-01a"], L16+"knc-accueil.txt"),
+     E("SRC-NEV-trauma", "Cultural background and migration experience", ["Keep in mind that a patient’s background might include war, death, violence, torture, hunger or imprisonment."], ["KE-050-04b", "KE-050-02"], L16+"knc-accueil.txt"),
+     E("SRC-NEV-naturels", "Medications", ["Ask about past and present medication use, including antimalarials and antibiotics, as well as ‘natural’ remedies and over-the-counter products."], ["KE-050-06"], L16+"knc-accueil.txt"),
+     E("SRC-NEV-traditionnel", "Present illness", ["specifically asking about any traditional treatments"], ["KE-050-06"], L16+"knc-accueil.txt"),
+     E("SRC-NEV-guerisseurs", "Past medical history", ["Did they consult a local doctor in their country of origin, use community health workers, or traditional forms of treatment?"], ["KE-050-06"], L16+"knc-accueil.txt"),
+     E("SRC-NEV-soutien", "Community supports", ["Assess the support system of each newcomer family.", "They may need to be referred to local community organizations"], ["KE-050-04c"], L16+"knc-accueil.txt"),
+     E("SRC-NEV-depistage", "Before the visit", ["Rather than assuming that the absence of results indicates a negative screen, consider repeating tests if applicable."], ["KE-050-05", "KE-050-01a"], L16+"knc-accueil.txt"),
+     ]),
+  KN("SRC-NEO-VACCINS", "Immunizations: Bringing Newcomer Children Up-to-date", "care/immunizations", "Enfants nouvellement arrivés au Canada.", [
+     E("SRC-NVA-ecrit", "Key points", ["Only accept written documentation as evidence of previous immunizations.", "Do not rely on parental recall of their child’s immunization or illness history."], ["KE-050-01a"], L16+"knc-imm.txt"),
+     E("SRC-NVA-examen", "Introduction", ["Confirming or updating childhood immunizations is not a part of the routine immigration medical examination"], ["KE-050-01a", "KE-050-01b"], L16+"knc-imm.txt"),
+     E("SRC-NVA-rattrapage", "Case, learning points", ["All the children will need to be started on a catch-up schedule appropriate for their age."], ["KE-050-01b"], L16+"knc-imm.txt"),
+     ]),
+  KN("SRC-NEO-INTERPRETES", "Using Interpreters in Health Care Settings", "care/interpreters", "Patients nouvellement arrivés qui parlent une autre langue.", [
+     E("SRC-NIN-forme", "Key points", ["Whenever possible, engage a trained cultural interpreter for your newcomer patients."], ["KE-050-03", "KE-050-02"], L16+"knc-interp.txt"),
+     E("SRC-NIN-enfants", "Key points", ["avoid the use of children and youth as interpreters"], ["KE-050-03"], L16+"knc-interp.txt"),
+     E("SRC-NIN-proches", "Key points", ["Using a patient’s family members or friends as interpreters carries certain risks."], ["KE-050-03", "KE-050-02"], L16+"knc-interp.txt"),
+     E("SRC-NIN-limites", "Roles of the cultural interpreter", ["An interpreter should not be ‘in charge’ of an interview, which is a risk if the interpreter was a health professional in their home country."], ["KE-050-03"], L16+"knc-interp.txt"),
+     E("SRC-NIN-confidentiel", "Office visit", ["provide assurance that everything to be discussed will be kept private and confidential"], ["KE-050-03"], L16+"knc-interp.txt"),
+     E("SRC-NIN-culture", "Roles of the cultural interpreter", ["Cultural interpreters can facilitate verbal and nonverbal communication and mediate concepts and cultural practices as needed."], ["KE-050-02", "KE-050-03"], L16+"knc-interp.txt"),
+     ]),
+  KN("SRC-NEO-PALUDISME", "Malaria", "conditions/malaria", "Enfants nouvellement arrivés au Canada ou de retour de voyage.", [
+     E("SRC-NPA-fievre", "Key points", ["The presence of fever alone in a person from an endemic area is reason enough to investigate for malaria."], ["KE-050-05", "KE-067-03"], L16+"knc-malaria.txt"),
+     E("SRC-NPA-frottis", "Diagnosis", ["Diagnosis of malaria is made using thick and thin malaria blood smears and/or rapid diagnostic tests."], ["KE-050-05", "KE-067-03"], L16+"knc-malaria.txt"),
+     E("SRC-NPA-immunite", "Clinical clues", ["those who have previously lived in endemic settings would be considered to have lost their immunity after a period of time away from malaria exposure"], ["KE-050-05", "KE-067-01"], L16+"knc-malaria.txt"),
+     E("SRC-NPA-grippe", "Key points", ["Symptoms of malaria can be non-specific (fever, headache, malaise) and mimic a severe flu-like illness."], ["KE-050-05", "KE-067-03"], L16+"knc-malaria.txt"),
+     ]),
+  KN("SRC-NEO-TUBERCULOSE", "Tuberculosis", "conditions/tuberculosis", "Enfants et adolescents nouvellement arrivés au Canada.", [
+     E("SRC-NTB-canada", "Key points", ["In Canada, two-thirds of reported TB cases occur in foreign-born individuals, especially refugees from high-risk countries."], ["KE-050-05"], L16+"knc-tb.txt"),
+     E("SRC-NTB-radio", "Key points", ["A positive screening test should be followed by a chest X-ray to determine if there is active pulmonary disease."], ["KE-050-05"], L16+"knc-tb.txt"),
+     E("SRC-NTB-declaration", "Key points", ["Public health authorities must be notified of cases of latent or active TB."], ["KE-050-05"], L16+"knc-tb.txt"),
+     ]),
+  JA("SRC-JAMC-SANTE-MENTALE-IMMIGRANTS", "Common mental health problems in immigrants and refugees: general approach in primary care", "CMAJ 2011;183(12):E959-E967", 2011, "10.1503/cmaj.090292", "Immigrants et réfugiés suivis en première ligne au Canada ; article lu dans son résumé.", [
+     E("SRC-SMI-trajectoire", "Résumé", ["The migration trajectory can be divided into three components: premigration, migration and postmigration resettlement. Each phase is associated with specific risks and exposures."], ["KE-050-04b", "KE-050-04a"], L16+"immsm.txt"),
+     E("SRC-SMI-strategies", "Résumé", ["These issues can be addressed through specific inquiry, the use of trained interpreters and culture brokers, meetings with families, and consultation with community organizations."], ["KE-050-04c", "KE-050-02", "KE-050-03", "KE-050-04b"], L16+"immsm.txt"),
+     E("SRC-SMI-culture", "Résumé", ["the effect of cultural shaping of symptoms and illness behaviour on diagnosis, coping and treatment"], ["KE-050-02", "KE-050-04a"], L16+"immsm.txt"),
+     E("SRC-SMI-suivi", "Résumé", ["subsequent follow-up on culturally appropriate indicators of social, vocational and family functioning over time"], ["KE-050-04a", "KE-050-04c"], L16+"immsm.txt"),
+     ]),
+  KN("SRC-NEO-DEPRESSION", "Depression in Children and Youth", "mental-health/depression", "Enfants et adolescents immigrants ou réfugiés.", [
+     E("SRC-NDE-attribution", "Culture", ["immigrant families and their children may acknowledge that symptoms of depression suggest something is wrong, but they may attribute it to a character failing rather than a disorder"], ["KE-050-04a", "KE-050-02"], L16+"knc-dep.txt"),
+     E("SRC-NDE-refugies", "Prevalence", ["refugee children, for example, have higher rates of psychological distress, including depression, than immigrant children in general"], ["KE-050-04a"], L16+"knc-dep.txt"),
+     ]),
+  SX("SRC-ACPM-APTITUDE", "Consentement éclairé et aptitude (Bonnes pratiques de l'ACPM)", "Association canadienne de protection médicale (ACPM)", "Page consultée le 22 décembre 2026", 2026, 2, "Guide médicolégal national", "https://www.cmpa-acpm.ca/en/education-events/good-practices/physician-patient/informed-consent", "Médecins au Canada ; les lois varient selon la province.", [
+     E("SRC-APT-criteres", "Capacity to consent", ["nature of the proposed investigation or treatment", "anticipated effects of the proposed treatment and alternatives", "consequences of refusing treatment"], ["KE-007-04", "KE-007-03"], L16+"cmpa-aptitude.txt"),
+     E("SRC-APT-reformuler", "Capacity to consent", ["asking the patient to re-phrase what they have just been told and inviting them to ask questions", "It is important not to rely on yes or no answers to simple questions"], ["KE-007-04"], L16+"cmpa-aptitude.txt"),
+     E("SRC-APT-ace", "Capacity to consent", ["The Aid to Capacity Evaluation tool (ACE) may be helpful in assessing your patients’ capacity to consent."], ["KE-007-04", "KE-007-02b"], L16+"cmpa-aptitude.txt"),
+     ]),
+  SX("SRC-ACPM-DECLIN", "Five things to keep in mind when treating patients with cognitive decline", "Association canadienne de protection médicale (ACPM)", "Janvier 2023, page consultée le 22 décembre 2026", 2023, 2, "Article médicolégal national", "https://www.cmpa-acpm.ca/en/advice-publications/browse-articles/2023/five-things-to-keep-in-mind-when-treating-patients-with-cognitive-decline", "Médecins qui suivent des patients atteints de déclin cognitif.", [
+     E("SRC-ACD-fluctue", "Capacity", ["A patient’s capacity to provide consent may fluctuate due to the variability of cognitive decline.", "It is important to re-evaluate previous assessments on a regular basis"], ["KE-007-05", "KE-007-06c"], L16+"cmpa-cog.txt"),
+     E("SRC-ACD-propre-decision", "Capacity", ["a person who is incapable of making decisions regarding certain matters might still have sufficient mental capacity to give valid consent to medical treatment"], ["KE-007-01a", "KE-007-05"], L16+"cmpa-cog.txt"),
+     E("SRC-ACD-collateral", "Communication", ["Where appropriate, seek collateral information from the family or caregiver(s) of the patient."], ["KE-007-02a", "KE-007-01c"], L16+"cmpa-cog.txt"),
+     E("SRC-ACD-confidentialite", "Communication", ["family members and caregivers are not entitled to information about the patient’s care without the express consent of the patient"], ["KE-007-01b", "KE-007-06b"], L16+"cmpa-cog.txt"),
+     E("SRC-ACD-substitut", "Capacity", ["the responsibility for non-urgent care generally falls to a substitute decision-maker"], ["KE-007-06d", "KE-007-05"], L16+"cmpa-cog.txt"),
+     E("SRC-ACD-dossier", "Documentation", ["Document your assessments, discussions, and advice in the medical record."], ["KE-007-06a", "KE-007-07c"], L16+"cmpa-cog.txt"),
+     E("SRC-ACD-conduite", "Driving", ["consider whether the patient’s medical condition makes it unsafe for the patient to drive, and whether a reporting obligation is therefore triggered"], ["KE-007-08", "KE-007-02a"], L16+"cmpa-cog.txt"),
+     ]),
+  SX("SRC-ACPM-CONSENTEMENT", "Consent: A guide for Canadian physicians", "Association canadienne de protection médicale (ACPM)", "4e édition, révisée en octobre 2024", 2024, 2, "Guide médicolégal national", "https://www.cmpa-acpm.ca/en/advice-publications/handbooks/consent-a-guide-for-canadian-physicians", "Médecins au Canada ; les lois varient selon la province.", [
+     E("SRC-ACC-refus-dossier", "Informed refusal", ["notes should be made about a patient's refusal to accept recommended treatment"], ["KE-007-06a"], L16+"cmpa-cons.txt"),
+     E("SRC-ACC-refus-partiel", "Informed refusal", ["Refusal of the recommended treatment does not necessarily constitute refusal for all treatments."], ["KE-007-06b"], L16+"cmpa-cons.txt"),
+     E("SRC-ACC-droit", "Informed refusal", ["Our courts have reaffirmed repeatedly a patient's right to refuse treatment even when it is clear treatment is necessary to preserve the life or health of the patient."], ["KE-007-03", "KE-007-06b"], L16+"cmpa-cons.txt"),
+     E("SRC-ACC-urgence", "Emergency treatment", ["If the substitute decision-maker is immediately available emergency treatment should proceed only with the consent of that individual."], ["KE-007-06d", "KE-007-03"], L16+"cmpa-cons.txt"),
+     E("SRC-ACC-mineur", "Age and capacity", ["The determinant of capacity in a minor has become the extent to which the young person's physical, mental, and emotional development will allow for a full appreciation of the nature and consequences of the proposed treatment"], ["KE-007-03", "KE-007-04"], L16+"cmpa-cons.txt"),
+     ]),
+  SX("SRC-CMQ-CONSENTEMENT", "Le médecin et le consentement aux soins", "Collège des médecins du Québec et Barreau du Québec", "Document de référence, septembre 2018", 2018, 4, "Guide provincial", "https://cms.cmq.org/files/documents/Guides/p-1-2018-09-11-fr-medecin-consentement-aux-soins-1.pdf", "Médecins du Québec.", [
+     E("SRC-CMC-presume", "Aptitude", ["Tout majeur est présumé apte : celui qui invoque l’inaptitude de son interlocuteur devra donc être à même de la prouver."], ["KE-007-01a", "KE-007-06b", "KE-007-06a"], L16+"cmq-cons.txt"),
+     E("SRC-CMC-nouvelle-ecosse", "Grille d'évaluation", ["La personne comprend-elle la nature de la maladie pour laquelle un traitement lui est proposé?", "La personne comprend-elle les risques et les conséquences de ne pas subir le traitement proposé?"], ["KE-007-04"], L16+"cmq-cons.txt"),
+     E("SRC-CMC-appreciation", "Grille d'évaluation", ["La personne est-elle capable de s’approprier l’information reçue sur l’ensemble des options, de l’appliquer à sa propre personne"], ["KE-007-04"], L16+"cmq-cons.txt"),
+     E("SRC-CMC-seuil", "Note sur le niveau d'aptitude", ["The more serious the expected harm to the patient from acting on a choice, the higher should be the standard of decision-making capacity"], ["KE-007-01a", "KE-007-03"], L16+"cmq-cons.txt"),
+     E("SRC-CMC-tache", "Note sur le niveau d'aptitude", ["a particular person’s capacity to perform a particular decision-making task at a particular time and under specific conditions"], ["KE-007-01a", "KE-007-05"], L16+"cmq-cons.txt"),
+     ], langue="français"),
+  SX("SRC-CURATEUR-CONSENTEMENT", "Le consentement aux soins (module 8, guide de référence)", "Curateur public du Québec", "Module de formation consulté le 22 décembre 2026", 2026, 4, "Guide provincial", "https://cdn-contenu.quebec.ca/cdn-contenu/curateur-public/pdf/guide_refer/modul/modul_08.pdf", "Majeurs inaptes et leurs représentants au Québec.", [
+     E("SRC-CUR-diagnostic", "Fondements du consentement", ["Un diagnostic n’est pas l’élément déterminant de l’inaptitude à consentir."], ["KE-007-01a", "KE-007-04"], L16+"cur-mod8.txt"),
+     E("SRC-CUR-chaque-soin", "Évaluation du consentement", ["une personne pourrait consentir à un soin, mais en refuser un autre"], ["KE-007-05", "KE-007-06b", "KE-007-01a"], L16+"cur-mod8.txt"),
+     E("SRC-CUR-ordre", "Personnes autorisées à consentir", ["Le tuteur ou le mandataire, si cette personne est représentée légalement;", "Le conjoint (marié, en union civile ou en union de fait);"], ["KE-007-06d"], L16+"cur-mod8.txt"),
+     ], langue="français"),
+  SX("SRC-MSSS-GARDE", "Cadre de référence en matière d'application de la Loi sur la protection des personnes dont l'état mental présente un danger pour elles-mêmes ou pour autrui", "Ministère de la Santé et des Services sociaux du Québec", "Publication 17-917-07W, 2018", 2018, 4, "Cadre de référence provincial", "https://publications.msss.gouv.qc.ca/msss/fichiers/2017/17-917-07W.pdf", "Garde en établissement au Québec ; les critères et les formulaires varient selon la province.", [
+     E("SRC-MGA-volontaire", "Principes", ["la première action à entreprendre auprès d’elle consiste à rechercher activement son consentement"], ["KE-007-07a", "KE-007-07d"], L16+"msss-cadre.txt"),
+     E("SRC-MGA-proches", "Principes", ["ses proches doivent être parties prenantes de la démarche et mis à contribution"], ["KE-007-07b", "KE-007-07d"], L16+"msss-cadre.txt"),
+     E("SRC-MGA-informer", "Droits de la personne", ["l’établissement doit l’informer du lieu où elle est gardée, du motif de cette garde et du droit qu’elle a de communiquer immédiatement avec ses proches et un avocat"], ["KE-007-07c", "KE-007-07d"], L16+"msss-cadre.txt"),
+     E("SRC-MGA-dossier", "Documentation", ["des notes détaillées qui permettent de démontrer que les droits de la personne ont été respectés"], ["KE-007-07c"], L16+"msss-cadre.txt"),
+     E("SRC-MGA-fin", "Fin de la garde", ["la garde prend fin sans autre formalité dès qu’un médecin conclut ou atteste qu’elle n’est plus nécessaire"], ["KE-007-07e", "KE-007-07c"], L16+"msss-cadre.txt"),
+     E("SRC-MGA-exception", "Principes", ["son application doit être exceptionnelle"], ["KE-007-07a", "KE-007-07d"], L16+"msss-cadre.txt"),
+     ], langue="français"),
+  SX("SRC-EDUCALOI-GARDE", "La garde préventive et la garde en établissement", "Éducaloi", "Pages consultées le 22 décembre 2026", 2026, 4, "Information juridique provinciale", "https://educaloi.qc.ca/capsules/garde-preventive-situation-urgente/", "Garde en établissement au Québec.", [
+     E("SRC-EDU-critere", "Garde préventive", ["L’état mental de la personne doit faire en sorte qu’elle représente un danger grave et immédiat pour elle-même ou pour les autres."], ["KE-007-07a"], L16+"educ-garde2.txt"),
+     E("SRC-EDU-72", "Durée de la garde préventive", ["Un médecin peut décider de garder la personne en établissement sans l’autorisation d’un juge pour une période maximale de 72 heures."], ["KE-007-07a", "KE-007-07c"], L16+"educ-garde2.txt"),
+     E("SRC-EDU-soins", "Garde en établissement", ["Les personnes hospitalisées de force ne sont pas obligées d’accepter les soins."], ["KE-007-07e", "KE-007-07d", "KE-007-07a"], L16+"educ-garde1.txt"),
+     ], langue="français"),
+  BG("SRC-BC-COGNITION", "Cognitive Impairment: Recognition, Diagnosis and Management in Primary Care", "cognitive-impairment", "Adultes ayant un déclin cognitif, Colombie-Britannique.", [
+     E("SRC-BCC-indices", "Signs and symptoms", ["Suspect cognitive impairment when there is a functional decline in work and usual activities.", "Calls office frequently or inappropriately; Confused, forgetful or less compliant about medications;"], ["KE-007-02a", "KE-052-02"], L16+"bc-cog.txt"),
+     E("SRC-BCC-collateral", "Assessment", ["Encourage patient to allow collateral information be obtained from family and caregivers to assist with diagnosis."], ["KE-007-02a", "KE-007-01c", "KE-007-01b"], L16+"bc-cog.txt"),
+     E("SRC-BCC-reversibles", "Investigations", ["Rule out/treat remediable contributory causes of cognitive impairment", "Hyponatremia, thyroid disorders, hypercalcemia, and cobalamin deficiency"], ["KE-007-05", "KE-007-02a"], L16+"bc-cog.txt"),
+     E("SRC-BCC-culture", "Tools", ["the patient's cultural and educational background need to be considered when administering and interpreting results of assessment tools"], ["KE-007-02a"], L16+"bc-cog.txt"),
+     ]),
+  BG("SRC-BC-CHUTES", "Fall Prevention: Risk Assessment and Management for Community-Dwelling Older Adults", "fall-prevention", "Personnes de 65 ans et plus vivant dans la communauté, Colombie-Britannique.", [
+     E("SRC-BCF-annuel", "Key recommendations", ["Annually, or with a significant change in clinical status, ask patients ≥ 65 years about their fall risk using simple one-minute screening tools"], ["KE-052-02"], L16+"bc-falls.txt"),
+     E("SRC-BCF-exercice", "Key recommendations", ["Recommend exercise to improve strength and balance and safe mobility."], ["KE-052-06", "KE-052-05"], L16+"bc-falls.txt"),
+     E("SRC-BCF-multi", "Key recommendations", ["For those evaluated as “at risk” or who have had a fall, a multifactorial risk assessment is recommended"], ["KE-052-02", "KE-052-06"], L16+"bc-falls.txt"),
+     E("SRC-BCF-taire", "Screening", ["Older adults are unlikely to initiate a conversation about fall risk, even if they have sustained injuries from falls in the past."], ["KE-052-02"], L16+"bc-falls.txt"),
+     E("SRC-BCF-peur", "Consequences", ["Fear of falling results in self-imposed activity restrictions and further functional decline, depression, feelings of helplessness, and social isolation."], ["KE-052-04", "KE-052-02"], L16+"bc-falls.txt"),
+     E("SRC-BCF-reevaluer", "Follow-up", ["Reassess for fall risk if there is a significant change in the patient’s health: physical, cognitive, mental status, behavioural, mobility, medication changes, social network or environment."], ["KE-052-02", "KE-052-04"], L16+"bc-falls.txt"),
+     ]),
+  SX("SRC-CHOISIR-TRAVAIL", "Occupational Medicine: recommendations", "Choisir avec soin Canada et Occupational Medicine Specialists of Canada", "Page consultée le 22 décembre 2026", 2026, 2, "Recommandations nationales", "https://choosingwiselycanada.org/recommendation/occupational-medicine/", "Travailleurs malades ou blessés au Canada.", [
+     E("SRC-CTR-absence", "Recommandation 1", ["Absence from work contributes to declining health, slower recovery times, and longer duration of disability."], ["KE-052-07"], L16+"cc-travail.txt"),
+     E("SRC-CTR-restrictions", "Recommandation 1", ["Supporting unnecessary restrictions or total disability (absence from work) creates disability which in turn negatively impacts upon health."], ["KE-052-07", "KE-052-01"], L16+"cc-travail.txt"),
+     E("SRC-CTR-opioides", "Recommandation 2", ["Don’t prescribe opiates for the treatment of acute or chronic non-cancer pain without first assessing side effects, work status, and capacity to drive a motor vehicle."], ["KE-052-06", "KE-025-05b", "KE-052-07"], L16+"cc-travail.txt"),
+     E("SRC-CTR-fonction", "Recommandation 1", ["Maintaining and restoring working capacity is an important function of health services which improves function and can also impact upon recovery and prognosis."], ["KE-052-07", "KE-052-05"], L16+"cc-travail.txt"),
+     ]),
+  SX("SRC-CCHST-RETOUR", "Return to Work: Program Overview", "Centre canadien d'hygiène et de sécurité au travail (CCHST)", "Fiche consultée le 22 décembre 2026", 2026, 2, "Fiche d'un organisme national", "https://www.ccohs.ca/oshanswers/psychosocial/rtw/rtw_program.html", "Travailleurs en arrêt pour blessure ou maladie.", [
+     E("SRC-CCH-taches", "Communication", ["The injured or ill worker must also communicate with the health care provider to explain the nature of their job and tasks."], ["KE-052-01", "KE-052-03", "KE-052-07"], L16+"ccohs-rtw.txt"),
+     E("SRC-CCH-precoce", "Benefits", ["Keeping the worker active and engaged in the workplace."], ["KE-052-07"], L16+"ccohs-rtw.txt"),
+     E("SRC-CCH-graduel", "Mental health", ["The plan should be reviewed by the worker at set intervals to ensure the work is still appropriate and a gradual increase to full duties can be achieved."], ["KE-052-07", "KE-052-05"], L16+"ccohs-rtw.txt"),
+     E("SRC-CCH-limites", "Medical information", ["Employers can, however, request that a worker complete a functional abilities evaluation"], ["KE-052-01", "KE-052-07"], L16+"ccohs-rtw.txt"),
+     E("SRC-CCH-mental", "Mental health", ["Workplaces should approach the return to work process similarly for both physical and mental injuries or illnesses."], ["KE-052-03", "KE-052-07"], L16+"ccohs-rtw.txt"),
+     ]),
+  CF("SRC-MFC-RETOUR-TRAVAIL", "“Can you go back to work?” Family physicians' experiences with assessing patients' functional ability to return to work after injury or illness", "Can Fam Physician 2011;57:202-209 (résumé)", 2011, "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3038819/", "Travailleurs suivis en médecine familiale.", [
+     E("SRC-MRT-role", "Conclusion", ["the role of the FP is to restore health; optimize social, psychological, and functional capabilities; and minimize the negative effects of injury"], ["KE-052-04", "KE-052-05", "KE-052-07"], L16+"travret.txt"),
+     E("SRC-MRT-fonction", "Conclusion", ["FPs are trained to focus on assessing and treating symptoms rather than on determining occupational functioning"], ["KE-052-01", "KE-052-03"], L16+"travret.txt"),
+     ]),
+  HL("SRC-HL-ARTHROSE-FONCTION", "Osteoarthritis (autosoins et aides techniques)", "osteoarthritis", "Adultes atteints d'arthrose.", [
+     E("SRC-HAF-aides", "Self-care", ["For example, raised toilet seats, doorknob covers, braces, and canes may help."], ["KE-052-05", "KE-052-06"], L16+"hl-osteo.txt"),
+     E("SRC-HAF-ergo", "Treatment", ["Occupational therapy helps you live as independently as possible."], ["KE-052-05"], L16+"hl-osteo.txt"),
+     E("SRC-HAF-poids", "Prevention", ["Losing even a little weight can take stress off your joints."], ["KE-052-05", "KE-052-06"], L16+"hl-osteo.txt"),
+     ]),
+  SX("SRC-ISMP-OPIOIDES", "Safer Decisions Save Lives: Key Opioid Prescribing Messages", "Institut pour la sécurité des médicaments aux patients du Canada (ISMP Canada)", "ISMP Canada Safety Bulletin 2016;16(8)", 2016, 2, "Bulletin de sécurité national", "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2016-08-OpioidPrescribing.pdf", "Prescripteurs d'opioïdes dans la communauté.", [
+     E("SRC-ISO-faible-dose", "Dose", ["Low doses and slow dose titration are appropriate for all patients, but are especially important for those at risk"], ["KE-025-05a"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-facteurs", "Dose", ["alcohol use, sleep apnea, and impairment of renal, hepatic, or respiratory function"], ["KE-025-05a", "KE-025-05c"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-benzo", "Dose", ["Do not prescribe benzodiazepines concurrently with opioids."], ["KE-025-05a", "KE-025-05c"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-addiction", "Sélection des patients", ["current or past history of alcohol or substance use", "current or past history of a psychiatric disorder"], ["KE-025-05b"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-mineure", "Sélection des patients", ["Do not prescribe potent opioids for minor pain."], ["KE-025-01", "KE-025-05b"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-essai", "Essai thérapeutique", ["Treat all opioid prescribing as a therapeutic trial."], ["KE-025-06", "KE-025-05b", "KE-025-09b"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-trouble", "Trouble de l'usage d'opioïdes", ["requirement for higher doses than expected for an underlying pain condition", "patient frequently runs out early; patient accesses opioids from other sources"], ["KE-025-06", "KE-025-04b", "KE-025-05b"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-arret", "Diminution", ["For patients who are taking high doses, do not stop the opioids suddenly."], ["KE-025-06", "KE-025-04a"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-conseils", "Conseils au patient", ["the requirement for secure storage of opioids", "impairment of ability to drive or operate machinery, especially after initiation of an opioid"], ["KE-025-05b"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-hyperalgesie", "Diminution", ["there is a concern that the patient is experiencing opioid-induced hyperalgesia"], ["KE-025-06"], L16+"ismp-opio.txt"),
+     E("SRC-ISO-quantite", "Sélection des patients", ["should not be prescribed for longer than the expected recovery time (usually less than 1-2 weeks)"], ["KE-025-05b", "KE-025-09a"], L16+"ismp-opio.txt"),
+     ]),
+  CF("SRC-MFC-CODEINE-2007", "Safety of codeine during breastfeeding", "Can Fam Physician 2007;53:33-35 (Motherisk, résumé)", 2007, "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1952551/", "Mères qui allaitent.", [
+     E("SRC-COD-ultrarapide", "Réponse", ["When a mother is an ultrarapid metabolizer of cytochrome P450 2D6, she produces much more morphine when taking codeine than most people do."], ["KE-025-05c"], L16+"cod07.txt"),
+     E("SRC-COD-nouveau-ne", "Réponse", ["newborns might be exposed to toxic levels of morphine when breastfeeding"], ["KE-025-05c"], L16+"cod07.txt"),
+     ]),
+  CF("SRC-MFC-NEUROPATHIQUE-2017", "Pharmacologic management of chronic neuropathic pain: Review of the Canadian Pain Society consensus statement", "Can Fam Physician 2017;63:844-852 (résumé)", 2017, "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5685445/", "Adultes atteints de douleur neuropathique chronique.", [
+     E("SRC-NEU-premiere", "Message principal", ["Gabapentinoids, tricyclic antidepressants, and serotonin-norepinephrine reuptake inhibitors are the first-line agents for treating neuropathic pain."], ["KE-025-02", "KE-025-06"], L16+"neur17.txt"),
+     E("SRC-NEU-deuxieme", "Message principal", ["Tramadol and other opioids are recommended as second-line agents"], ["KE-025-02", "KE-025-05b"], L16+"neur17.txt"),
+     ]),
+  BH("SRC-BCEHS-DOULEUR", "E08 : Pain Management", "e-medical-emergencies/e08-pain-management/", "Soins préhospitaliers, Colombie-Britannique.", [
+     E("SRC-BCD-evaluation", "Introduction", ["Effective pain control can facilitate assessment and treatment of other issues."], ["KE-025-01", "KE-025-03b"], L16+"bcehs-doul.txt"),
+     E("SRC-BCD-multimodale", "Essentials", ["Use a multimodal approach to control pain."], ["KE-025-01", "KE-025-08"], L16+"bcehs-doul.txt"),
+     E("SRC-BCD-reevaluer", "Essentials", ["Pain scales should be frequently reassessed and documented"], ["KE-025-01", "KE-025-06"], L16+"bcehs-doul.txt"),
+     ]),
+  HL("SRC-HL-DOULEUR-GESTION", "Pain Management", "pain-management", "Adultes souffrant de douleur aiguë ou chronique.", [
+     E("SRC-HDG-nerfs", "Nerve pain", ["Diabetes, shingles, and sciatica are examples of health problems that cause nerve pain."], ["KE-025-02"], L16+"hl-pain.txt"),
+     E("SRC-HDG-non-med", "Treatments other than medicines", ["This includes physical activity, massage, acupuncture, and heat or cold.", "This includes biofeedback, relaxation exercises, hypnosis, and yoga."], ["KE-025-08", "KE-025-09b"], L16+"hl-pain.txt"),
+     E("SRC-HDG-journal", "Tracking pain", ["A pain diary is a record of your pain and how treatment is working."], ["KE-025-06", "KE-025-08"], L16+"hl-pain.txt"),
+     E("SRC-HDG-chronique", "Chronic pain", ["Pain that goes on for months or years is called chronic pain"], ["KE-025-09a"], L16+"hl-pain.txt"),
+     ]),
+  HL("SRC-HL-NEUROPATHIE-DIABETIQUE", "Diabetic Neuropathy", "diabetic-neuropathy", "Adultes atteints de neuropathie diabétique.", [
+     E("SRC-HND-brulure", "Symptoms", ["Burning, shooting, or stabbing pain in the legs, hands, and feet."], ["KE-025-02"], L16+"hl-dn.txt"),
+     E("SRC-HND-engourdissement", "Symptoms", ["Numbness, tightness, and tingling, especially in the legs, hands, and feet."], ["KE-025-02"], L16+"hl-dn.txt"),
+     ]),
+  HL("SRC-HL-SDRC", "Complex Regional Pain Syndrome", "complex-regional-pain-syndrome", "Adultes ayant une douleur disproportionnée après une blessure.", [
+     E("SRC-HSD-disproportion", "Symptoms", ["The pain is much worse and it lasts much longer than you would expect for the kind of injury you had."], ["KE-025-02", "KE-025-06", "KE-025-09a"], L16+"hl-crps.txt"),
+     ]),
+  HL("SRC-HL-ACETAMINOPHENE", "Acetaminophen", "acetaminophen", "Personnes qui prennent de l'acétaminophène.", [
+     E("SRC-HAC-rhume", "Safety tips", ["Be careful when taking over-the-counter cold or flu medicines and acetaminophen (Tylenol) at the same time.", "Many of these medicines already contain acetaminophen."], ["KE-025-07"], L16+"hl-acet2.txt"),
+     ]),
+  SX("SRC-ISMP-ACETAMINOPHENE", "Acetaminophen: Preventing Harm through Safe Use", "Institut pour la sécurité des médicaments aux patients du Canada (ISMP Canada)", "ISMP Canada Safety Bulletin 2017;17(4), 27 avril 2017", 2017, 2, "Bulletin de sécurité national", "https://ismpcanada.ca/bulletin/acetaminophen-preventing-harm-through-safe-use/", "Utilisateurs d'acétaminophène au Canada.", [
+     E("SRC-IAC-foie", "Introduction", ["Injury to the liver, which has occurred with both intentional and unintentional acetaminophen overdoses, may be irreversible."], ["KE-025-07"], L16+"ismp-acet.txt"),
+     E("SRC-IAC-produits", "Introduction", ["almost 500 acetaminophen-containing products were marketed in Canada"], ["KE-025-07"], L16+"ismp-acet.txt"),
+     ]),
+]
+AO("SRC-", {
+  "SCP-HES-renvoi": ["KE-051-02"], "SCP-HES-presomptive": ["KE-051-02"], "SCP-HES-nouvelles-craintes": ["KE-051-02"], "SCP-HES-cadrage": ["KE-051-02"], "SCP-HES-douleur": ["KE-051-02"], "SCP-HES-tetanos": ["KE-051-02"], "SCP-HES-autrui": ["KE-051-02"],
+  "PIQ-principes": ["KE-051-03"], "PIQ-inactives": ["KE-051-03"], "PIQ-immunodepression": ["KE-051-03"], "PIQ-oeufs": ["KE-051-01"], "PIQ-generales": ["KE-051-01"], "PIQ-anaphylaxie": ["KE-051-01"],
+  "PIQHB-indications": ["KE-051-03"], "SCP-FLU-risque": ["KE-051-03"], "INESSS-BR-coqueluche": ["KE-051-05", "KE-051-06"], "TPI-coqueluche": ["KE-051-06"],
+  "ACPM-COND-provinces": ["KE-007-08"], "SAAQ-603": ["KE-007-08"], "SAAQ-demence": ["KE-007-08", "KE-007-02a"],
+  "HLC-definition": ["KE-025-09a"], "HLC-consequences": ["KE-025-09a", "KE-052-04", "KE-052-03"], "HLC-questions": ["KE-025-09a", "KE-025-02"], "HLC-non-pharmaco": ["KE-025-08"],
+  "PEER-activite": ["KE-025-08", "KE-052-05"], "PEER-opioides": ["KE-025-09b", "KE-025-05b"], "PEER-tcc": ["KE-025-08", "KE-025-09b"],
+  "AHS-rein": ["KE-025-05a"], "OPI25-r1": ["KE-025-09b", "KE-025-05b"], "OPI25-doses": ["KE-025-05a", "KE-025-06"], "OPI25-r3-4": ["KE-025-05b"], "OPI25-r5-6": ["KE-025-05b"], "OPI25-forcage": ["KE-025-04a", "KE-025-06"], "OPI25-r9": ["KE-025-06"], "OPI25-multi": ["KE-025-08", "KE-025-09b"],
+  "CHOISIR-NEURO-neuropathique": ["KE-025-02"], "COR-queue": ["KE-025-03a", "KE-025-04b"], "COR-irm": ["KE-025-03b", "KE-025-04b"], "COR-nifti": ["KE-025-03a", "KE-025-04b"], "COR-jaunes": ["KE-025-09a"], "COR-jaunes-plan": ["KE-025-09b"],
+  "CANMAT-exercice": ["KE-052-05"], "CANMAT-milieu": ["KE-052-03"], "CCC5-informant": ["KE-007-02a"], "CCC5-signes": ["KE-007-02a", "KE-052-02"], "CCC5-psychosocial": ["KE-052-05"],
+})
+
+AO("SRC-", {"TKF-loges": ["KE-025-03a"]})
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],

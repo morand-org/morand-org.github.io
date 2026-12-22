@@ -1,0 +1,951 @@
+{
+ "sujet": {
+  "rang": 25,
+  "titre": "Douleur"
+ },
+ "note": "Lot 16. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-025-01",
+   "milieu": "urgence",
+   "vignette": "Mathieu, 33 ans, arrive à l'urgence avec une douleur abdominale qui a débuté au nombril ce matin et qui est maintenant à droite, en bas. Il la cote à 8 sur 10. Il a vomi deux fois. Température : 38,1 °C. L'infirmière demande un analgésique pour lui. Le résident répond : « Pas avant le chirurgien, ça va masquer l'examen. »",
+   "questions": [
+    {
+     "id": "Q-025-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-01"
+     ],
+     "enonce": "Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Attendre l'avis du chirurgien",
+      "Attendre le résultat de l'échographie",
+      "Le soulager dès maintenant",
+      "Donner un placebo et observer",
+      "Donner un antispasmodique par la bouche"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "On soulage la douleur pendant qu'on en cherche la cause. Un patient soulagé s'examine et s'évalue mieux.",
+     "pourquoi_pas": {
+      "0": "Le délai fait souffrir sans améliorer le diagnostic.",
+      "1": "L'imagerie peut se faire après l'analgésie.",
+      "3": "Une tromperie, sans bénéfice.",
+      "4": "Il vomit et pourrait être opéré."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCD-evaluation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-002",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-025-05a"
+     ],
+     "enonce": "Vous prévoyez une petite dose de morphine intraveineuse. Quelle question influence le plus la dose ? Choisissez-en UNE.",
+     "choix": [
+      "« Prenez-vous déjà des opioïdes ? »",
+      "« Avez-vous mangé ce matin ? »",
+      "« Avez-vous un médecin de famille ? »",
+      "« Quel est votre métier ? »",
+      "« Avez-vous déjà été opéré ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une personne jamais exposée aux opioïdes reçoit une faible dose, augmentée peu à peu. On demande aussi les maladies rénales et l'apnée du sommeil.",
+     "pourquoi_pas": {
+      "1": "Compte pour l'anesthésie, pas pour la dose de morphine.",
+      "2": "Utile au congé.",
+      "3": "Sans effet sur la dose.",
+      "4": "Utile pour le différentiel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ISO-faible-dose",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ISO-facteurs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-06"
+     ],
+     "enonce": "Trente minutes après deux doses, il cote toujours 9 sur 10. Son ventre est maintenant dur comme une planche. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Doubler la dose et le revoir dans deux heures",
+      "Changer d'opioïde",
+      "Conclure à une faible tolérance",
+      "Revoir le diagnostic sans délai",
+      "Ajouter une benzodiazépine"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une douleur qui n'évolue pas comme prévu impose de reconsidérer le diagnostic. Un abdomen rigide évoque une perforation.",
+     "pourquoi_pas": {
+      "0": "Retarde une urgence.",
+      "1": "Le problème n'est pas le choix du médicament.",
+      "2": "Un biais dangereux.",
+      "4": "L'association avec un opioïde déprime la respiration."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCD-reevaluer",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ISO-benzo",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-004",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-05b",
+      "KE-025-08"
+     ],
+     "enonce": "L'opération se passe bien. Au congé, il a encore mal en bougeant. Que comprend une ordonnance prudente ? Choisissez-en DEUX.",
+     "choix": [
+      "Un opioïde pour quelques jours, au besoin",
+      "Un opioïde pour six semaines, à renouveler",
+      "Un timbre de fentanyl",
+      "De l'acétaminophène à dose régulière",
+      "Une benzodiazépine le soir",
+      "Le repos au lit pendant un mois"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "On combine des moyens et on limite l'opioïde à la durée attendue de la récupération, moins d'une à deux semaines en général.",
+     "pourquoi_pas": {
+      "1": "Bien au-delà de la récupération attendue.",
+      "2": "Dangereux chez une personne non habituée aux opioïdes.",
+      "4": "Risque de dépression respiratoire avec un opioïde.",
+      "5": "L'immobilité nuit à la récupération."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ISO-quantite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCD-multimodale",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-025-02",
+   "milieu": "urgence",
+   "vignette": "Dylan, 39 ans, consulte pour la troisième fois en un mois pour un mal de dos. Le dossier porte la mention « recherche d'opioïdes ». Il a un trouble de l'usage d'opioïdes traité par buprénorphine. Il dit : « Cette fois, c'est différent. » Il a injecté des drogues jusqu'à l'an dernier. Température : 38,3 °C. Il marche lentement.",
+   "questions": [
+    {
+     "id": "Q-025-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-025-04b",
+      "KE-025-03a"
+     ],
+     "enonce": "Quel diagnostic faut-il exclure en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Une demande d'opioïdes sans maladie",
+      "Une entorse lombaire",
+      "Une fibromyalgie",
+      "Une arthrose des facettes",
+      "Une infection de la colonne"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Fièvre et antécédent d'injection : l'infection spinale est à exclure. L'étiquette au dossier ne doit pas rétrécir le différentiel.",
+     "pourquoi_pas": {
+      "0": "Un diagnostic d'exclusion, dangereux ici.",
+      "1": "N'explique pas la fièvre.",
+      "2": "N'explique pas la fièvre.",
+      "3": "N'explique pas la fièvre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-nifti",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-025-03a",
+      "KE-025-02"
+     ],
+     "enonce": "Quelles questions cherchent une urgence neurologique ? Choisissez-en DEUX.",
+     "choix": [
+      "« Avez-vous mal en fin de journée ? »",
+      "« Avez-vous de la difficulté à uriner ? »",
+      "« La douleur change-t-elle avec la météo ? »",
+      "« Sentez-vous le papier en vous essuyant ? »",
+      "« Avez-vous un matelas ferme ? »",
+      "« Avez-vous déjà vu un chiropraticien ? »"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Rétention urinaire et anesthésie en selle évoquent une compression de la queue de cheval, une urgence chirurgicale.",
+     "pourquoi_pas": {
+      "0": "Évoque une douleur mécanique.",
+      "2": "Sans valeur diagnostique.",
+      "4": "Sans valeur pour une urgence.",
+      "5": "Utile à l'histoire, pas à l'urgence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-queue",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-025-03b"
+     ],
+     "enonce": "Il urine peu et a une faiblesse de la jambe gauche. Quel examen demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie dans la semaine",
+      "Un électromyogramme en externe",
+      "Une résonance magnétique urgente",
+      "Une densitométrie osseuse",
+      "Une scintigraphie dans un mois"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un déficit neurologique avec suspicion de compression demande une résonance magnétique en urgence.",
+     "pourquoi_pas": {
+      "0": "Peu sensible, et trop tard.",
+      "1": "Ne montre ni abcès ni compression.",
+      "3": "Sans rapport.",
+      "4": "Trop tard."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-irm",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-04a",
+      "KE-025-01"
+     ],
+     "enonce": "Pendant l'attente, il demande un analgésique. Comment répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "« Je crois à votre douleur, on va la traiter. »",
+      "« Pas avec votre dossier. »",
+      "« Cessez d'abord la buprénorphine. »",
+      "« Prouvez-moi que vous avez mal. »",
+      "« On verra si le test est positif. »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On garde le lien thérapeutique et on traite la douleur, avec un plan adapté. Un trouble de l'usage n'enlève pas le droit au soulagement.",
+     "pourquoi_pas": {
+      "1": "Une stigmatisation qui rompt le lien.",
+      "2": "L'arrêt expose au sevrage et à la rechute.",
+      "3": "Humiliant.",
+      "4": "La douleur se traite pendant l'investigation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCD-evaluation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ISO-arret",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-025-03",
+   "milieu": "bureau",
+   "vignette": "Solange, 71 ans, a un diabète de type 2 depuis 18 ans et une maladie rénale chronique (débit de filtration estimé à 32 mL/min). Depuis six mois, ses pieds « brûlent » la nuit et le drap la gêne. Pour dormir, elle prend de l'acétaminophène 1 000 mg quatre fois par jour, un sirop contre le rhume le soir et de l'ibuprofène de sa sœur.",
+   "questions": [
+    {
+     "id": "Q-025-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-025-02"
+     ],
+     "enonce": "Quel type de douleur est le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Ischémique",
+      "Inflammatoire",
+      "Viscérale",
+      "Neuropathique",
+      "Mécanique"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Brûlure, gêne au simple contact du drap, atteinte des deux pieds chez une personne diabétique : une douleur neuropathique.",
+     "pourquoi_pas": {
+      "0": "Elle survient à la marche et cède au repos.",
+      "1": "Il y aurait rougeur, chaleur et enflure.",
+      "2": "Ne touche pas les pieds.",
+      "4": "Elle s'aggrave à l'appui, pas au contact du drap."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HND-brulure",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HDG-nerfs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-010",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-025-07"
+     ],
+     "enonce": "Quels dangers voyez-vous dans ses produits en vente libre ? Choisissez-en DEUX.",
+     "choix": [
+      "Une toxicité hépatique par cumul d'acétaminophène",
+      "Une hypoglycémie due à l'acétaminophène",
+      "Une dépendance physique à l'ibuprofène",
+      "Une atteinte rénale liée à l'ibuprofène",
+      "Une réaction croisée entre l'ibuprofène et l'insuline",
+      "Une carence en fer due au sirop"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Beaucoup de produits contre le rhume contiennent déjà de l'acétaminophène : elle dépasse la dose maximale. L'ibuprofène menace un rein déjà atteint.",
+     "pourquoi_pas": {
+      "1": "Effet non reconnu à cette dose.",
+      "2": "L'ibuprofène ne crée pas de dépendance physique.",
+      "4": "Il n'y a pas de réaction croisée.",
+      "5": "Aucun lien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAC-rhume",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-IAC-foie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-05a",
+      "KE-025-02"
+     ],
+     "enonce": "Quel traitement convient pour commencer ? Choisissez-en UNE.",
+     "choix": [
+      "Morphine à longue action",
+      "Naproxène deux fois par jour",
+      "Prégabaline à dose réduite",
+      "Codéine toutes les quatre heures",
+      "Prednisone pendant deux semaines"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Les gabapentinoïdes sont un premier choix en douleur neuropathique. Ils s'éliminent par le rein : on réduit la dose.",
+     "pourquoi_pas": {
+      "0": "Les opioïdes viennent en deuxième intention, et la morphine s'accumule en cas d'atteinte rénale.",
+      "1": "Néfaste pour ses reins, peu efficace sur le nerf.",
+      "3": "Ses métabolites s'accumulent aussi.",
+      "4": "Sans indication ; elle hausse la glycémie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NEU-premiere",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NEU-deuxieme",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-ISO-facteurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-06"
+     ],
+     "enonce": "Six semaines plus tard, elle va mieux des deux pieds, mais une douleur nouvelle est apparue au mollet gauche à la marche. Elle cède au repos. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Augmenter la prégabaline",
+      "Mesurer l'indice cheville-bras",
+      "La rassurer et la revoir dans un an",
+      "Ajouter de la codéine",
+      "Conclure à une neuropathie qui progresse"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une douleur qui change de nature appelle un nouveau diagnostic. Une claudication évoque une artériopathie, fréquente en cas de diabète.",
+     "pourquoi_pas": {
+      "0": "Traite la mauvaise douleur.",
+      "2": "Une atteinte artérielle menace le pied.",
+      "3": "Masque sans expliquer.",
+      "4": "La neuropathie ne cède pas au repos."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HDG-journal",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BCD-reevaluer",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-025-04",
+   "milieu": "bureau",
+   "vignette": "Isabelle, 42 ans, s'est tordu le poignet il y a cinq mois. La fracture n'a jamais été démontrée et l'enflure est partie. La douleur demeure chaque jour. Elle a cessé la natation, dort mal et a peur « d'abîmer quelque chose ». Elle prend de l'hydromorphone prescrite à l'urgence, puis renouvelée trois fois. Elle veut « le bon médicament pour que ça disparaisse ».",
+   "questions": [
+    {
+     "id": "Q-025-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-025-09a"
+     ],
+     "enonce": "Que faut-il reconnaître à ce stade ? Choisissez-en UNE.",
+     "choix": [
+      "Une fracture passée inaperçue",
+      "Une douleur devenue chronique",
+      "Une simulation",
+      "Une arthrose précoce",
+      "Une entorse encore en guérison"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une douleur qui dure plus de trois mois, au-delà de la guérison attendue, est chronique. L'approche et les buts doivent changer.",
+     "pourquoi_pas": {
+      "0": "À revoir si l'examen le suggère, mais peu probable à cinq mois.",
+      "2": "Un jugement sans fondement.",
+      "3": "Peu probable à 42 ans après une entorse.",
+      "4": "Une entorse guérit en quelques semaines."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLC-definition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HDG-chronique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-014",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-025-09a",
+      "KE-025-05b"
+     ],
+     "enonce": "Quels éléments de l'histoire augmentent son risque de problème avec l'hydromorphone ? Choisissez-en DEUX.",
+     "choix": [
+      "Un trouble de l'usage d'alcool passé",
+      "Une allergie saisonnière",
+      "Un trouble dépressif actuel",
+      "Un antécédent de césarienne",
+      "Une hypothyroïdie traitée",
+      "Des migraines avec aura"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Un trouble de l'usage ou un trouble psychiatrique, présent ou passé, augmente le risque de dépendance.",
+     "pourquoi_pas": {
+      "1": "Sans effet sur ce risque.",
+      "3": "Sans effet sur ce risque.",
+      "4": "Sans effet sur ce risque.",
+      "5": "Sans effet reconnu sur ce risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ISO-addiction",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-09b"
+     ],
+     "enonce": "Quel but fixez-vous avec elle ? Choisissez-en UNE.",
+     "choix": [
+      "Ne plus avoir de douleur d'ici un mois",
+      "Trouver un opioïde plus puissant",
+      "Éviter le poignet jusqu'à la guérison",
+      "Refaire l'imagerie jusqu'à trouver",
+      "Reprendre la natation malgré une part de douleur"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "En douleur chronique, on vise la fonction et la qualité de vie. Une disparition complète est une attente à revoir avec elle.",
+     "pourquoi_pas": {
+      "0": "Un but irréaliste qui mène à l'échec.",
+      "1": "Les bénéfices à long terme sont faibles et les risques, réels.",
+      "2": "L'évitement entretient l'incapacité.",
+      "3": "Multiplie les examens sans changer la conduite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OPI25-r1",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-jaunes-plan",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-016",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-08",
+      "KE-025-09b"
+     ],
+     "enonce": "Quels moyens non pharmacologiques proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Une orthèse rigide portée jour et nuit",
+      "Une thérapie cognitivo-comportementale",
+      "Le repos du bras pendant six semaines",
+      "Une activité physique graduelle",
+      "Un régime sans gluten et sans lactose",
+      "Un séjour de repos loin de la maison"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "L'activité physique et la thérapie cognitivo-comportementale améliorent la douleur ou la fonction et donnent à la personne un rôle actif.",
+     "pourquoi_pas": {
+      "0": "Entretient la raideur et la peur du mouvement.",
+      "2": "Aggrave le déconditionnement.",
+      "4": "Sans lien avec cette douleur.",
+      "5": "N'est pas un traitement reconnu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PEER-activite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PEER-tcc",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-06",
+      "KE-025-04a"
+     ],
+     "enonce": "L'hydromorphone n'a rien changé à sa fonction. Elle en prend chaque jour depuis quatre mois. Que proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "L'arrêter aujourd'hui",
+      "Doubler la dose pour un essai",
+      "La diminuer peu à peu, avec son accord",
+      "La renouveler sans en parler",
+      "L'adresser à un autre médecin"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Toute ordonnance d'opioïde est un essai thérapeutique. Sans gain, on diminue par étapes, en soutenant la patiente.",
+     "pourquoi_pas": {
+      "0": "Un arrêt brusque provoque un sevrage.",
+      "1": "Augmente les risques sans gain probable.",
+      "3": "Prolonge un traitement inefficace.",
+      "4": "Un abandon."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ISO-essai",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ISO-arret",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-025-05",
+   "milieu": "hopital",
+   "vignette": "Sur l'unité de post-partum, Amélie, 30 ans, a accouché par césarienne il y a trois jours. Elle allaite. On lui donne de l'acétaminophène avec codéine toutes les quatre heures. Ce matin, elle est très somnolente. Son bébé tète mal, dort sans arrêt et respire lentement. L'infirmière vous appelle. La patiente n'a reçu aucun autre médicament sédatif.",
+   "questions": [
+    {
+     "id": "Q-025-018",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-025-05c"
+     ],
+     "enonce": "Quelle explication réunit l'état de la mère et celui du bébé ? Choisissez-en UNE.",
+     "choix": [
+      "Une allergie à la codéine",
+      "Une fatigue normale après une césarienne",
+      "Une production excessive de morphine",
+      "Une infection transmise par le lait",
+      "Un taux trop élevé d'acétaminophène"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une métaboliseuse ultrarapide du CYP2D6 transforme la codéine en beaucoup plus de morphine, qui passe dans le lait.",
+     "pourquoi_pas": {
+      "0": "Une allergie donne une éruption ou un œdème, pas une dépression respiratoire chez l'enfant.",
+      "1": "N'explique pas l'état du bébé.",
+      "3": "La mère n'a pas de signe d'infection et elle est surtout somnolente.",
+      "4": "Touche le foie, pas la vigilance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COD-ultrarapide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COD-nouveau-ne",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-019",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-025-05c",
+      "KE-025-06"
+     ],
+     "enonce": "Que faites-vous sans délai ? Choisissez-en DEUX.",
+     "choix": [
+      "Évaluer et surveiller la respiration du bébé",
+      "Réveiller la mère pour une autre tétée",
+      "Cesser la codéine",
+      "Remplacer la codéine par du tramadol",
+      "Attendre la visite du pédiatre demain",
+      "Espacer la codéine aux six heures"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Le nouveau-né est exposé à une dose toxique de morphine. On assure sa respiration et on retire la source.",
+     "pourquoi_pas": {
+      "1": "Le bébé recevrait encore de la morphine.",
+      "3": "Le tramadol passe par la même enzyme.",
+      "4": "Une dépression respiratoire ne peut pas attendre.",
+      "5": "L'exposition se poursuivrait."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COD-nouveau-ne",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-021",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-025-05c"
+     ],
+     "enonce": "Quelle information aurait pu alerter l'équipe avant la prescription ? Choisissez-en UNE.",
+     "choix": [
+      "Une sédation à la codéine chez sa sœur",
+      "Une intolérance au lait dans l'enfance",
+      "Une césarienne antérieure",
+      "Un groupe sanguin négatif",
+      "Un diabète gestationnel"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le métabolisme ultrarapide est d'origine génétique. Une sédation marquée après de la codéine, chez elle ou un proche, doit alerter.",
+     "pourquoi_pas": {
+      "1": "Sans lien avec le métabolisme de la codéine.",
+      "2": "Sans lien, sauf si la codéine y a causé une sédation.",
+      "3": "Sans lien.",
+      "4": "Sans lien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COD-ultrarapide",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-025-020",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-025-05c",
+      "KE-025-07"
+     ],
+     "enonce": "Quelle analgésie prescrivez-vous à la mère pour la suite ? Choisissez-en UNE.",
+     "choix": [
+      "Rien tant qu'elle allaite, par prudence",
+      "Acétaminophène et ibuprofène",
+      "Oxycodone à longue action",
+      "Codéine à demi-dose",
+      "Diclofénac et ibuprofène ensemble"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Deux analgésiques non opioïdes de classes différentes suffisent souvent et sont compatibles avec l'allaitement.",
+     "pourquoi_pas": {
+      "0": "La douleur mal soulagée nuit aux soins et à l'allaitement.",
+      "2": "Un opioïde à longue action chez une personne sensible.",
+      "3": "Le même risque persiste.",
+      "4": "Deux anti-inflammatoires cumulent les effets indésirables."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COD-ultrarapide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCD-multimodale",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

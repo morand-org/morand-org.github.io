@@ -1,0 +1,817 @@
+{
+  "sujet": {
+    "rang": 50,
+    "titre": "Immigrants"
+  },
+  "note": "Lot 16, questions éclair.",
+  "questions": [
+    {
+      "id": "E-050-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-01a"
+      ],
+      "enonce": "Quelle preuve de vaccination accepter chez un enfant nouvellement arrivé ?",
+      "choix": [
+        "Un document écrit",
+        "Le souvenir des parents",
+        "L'examen d'immigration",
+        "Une cicatrice au bras"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Seul un document écrit fait foi. L'examen d'immigration ne met pas les vaccins à jour.",
+      "sources": [
+        {
+          "extrait": "SRC-NVA-ecrit",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-NVA-examen",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-050-01a"
+      ],
+      "enonce": "Un enfant réfugié arrive sans carnet : que conclure sur ses vaccins ?",
+      "choix": [
+        "Il n'est pas vacciné",
+        "Il est à jour",
+        "Il l'est partiellement",
+        "Il est immunisé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sans document, on présume que l'enfant n'est pas vacciné.",
+      "sources": [
+        {
+          "extrait": "SRC-NEV-vaccins",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-003",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-050-01b"
+      ],
+      "enonce": "Que proposer à un enfant immigrant sans preuve de vaccination ?",
+      "choix": [
+        "Un calendrier de rattrapage",
+        "Une sérologie complète",
+        "Un vaccin unique",
+        "Un délai d'un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On commence tout de suite un calendrier de rattrapage adapté à l'âge.",
+      "sources": [
+        {
+          "extrait": "SRC-NVA-rattrapage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-004",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-050-01b"
+      ],
+      "enonce": "Un carnet étranger est incomplet mais valide : comment compléter la série ?",
+      "choix": [
+        "Ajouter les doses manquantes",
+        "Tout reprendre à zéro",
+        "Attendre un autre carnet",
+        "Doubler chaque dose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On détermine les doses requises pour le rattrapage à partir des doses documentées.",
+      "sources": [
+        {
+          "extrait": "SRC-NEV-rattrapage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-050-02"
+      ],
+      "enonce": "Une patiente refuse d'être examinée par un homme : quelle est la meilleure réponse ?",
+      "choix": [
+        "Offrir une collègue",
+        "Insister gentiment",
+        "Annuler l'examen",
+        "Noter un refus de soins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On adapte l'approche au contexte culturel sans renoncer au soin nécessaire.",
+      "sources": [
+        {
+          "extrait": "SRC-SMI-strategies",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-02"
+      ],
+      "enonce": "Le mari répond à la place de la patiente : que faites-vous ?",
+      "choix": [
+        "La voir seule, avec interprète",
+        "L'interroger à travers lui",
+        "Remettre la visite",
+        "Écrire vos questions"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un proche peut omettre ou filtrer. Un temps privé avec interprète donne sa voix à la patiente.",
+      "sources": [
+        {
+          "extrait": "SRC-NIN-proches",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-050-02"
+      ],
+      "enonce": "Une adolescente immigrante parle de « paresse » pour sa tristesse : comment l'interpréter ?",
+      "choix": [
+        "Comme une dépression possible",
+        "Comme un trait de caractère",
+        "Comme une crise d'adolescence",
+        "Comme un manque de sommeil"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Certaines familles attribuent la dépression à un défaut de caractère plutôt qu'à une maladie.",
+      "sources": [
+        {
+          "extrait": "SRC-NDE-attribution",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-050-03"
+      ],
+      "enonce": "Qui doit traduire une consultation médicale ?",
+      "choix": [
+        "Un interprète formé",
+        "L'enfant du patient",
+        "Le voisin bilingue",
+        "La secrétaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un interprète culturel formé est recommandé dès que possible.",
+      "sources": [
+        {
+          "extrait": "SRC-NIN-forme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-050-03"
+      ],
+      "enonce": "Un garçon de 11 ans propose de traduire pour sa mère : que faites-vous ?",
+      "choix": [
+        "Appeler un interprète",
+        "Accepter pour cette fois",
+        "Le laisser résumer",
+        "Limiter les questions"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On évite les enfants et les adolescents comme interprètes.",
+      "sources": [
+        {
+          "extrait": "SRC-NIN-enfants",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-050-03"
+      ],
+      "enonce": "L'interprète, ancien médecin, propose un traitement : quelle est votre réaction ?",
+      "choix": [
+        "Le ramener à la traduction",
+        "Suivre son conseil",
+        "Lui céder l'entrevue",
+        "Le noter comme consultant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'interprète ne dirige pas l'entrevue, un risque connu s'il a été professionnel de la santé.",
+      "sources": [
+        {
+          "extrait": "SRC-NIN-limites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-03"
+      ],
+      "enonce": "Que préciser au patient au début d'une entrevue avec interprète ?",
+      "choix": [
+        "Que tout reste confidentiel",
+        "Que l'entrevue sera courte",
+        "Que l'interprète décidera",
+        "Que la famille sera informée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La crainte que des propos circulent dans la communauté freine la confidence.",
+      "sources": [
+        {
+          "extrait": "SRC-NIN-confidentiel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-050-04a"
+      ],
+      "enonce": "Un réfugié consulte souvent pour des douleurs sans cause trouvée : que dépister ?",
+      "choix": [
+        "Une dépression",
+        "Une goutte",
+        "Une ostéoporose",
+        "Une cataracte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La culture façonne l'expression des symptômes ; la détresse s'exprime souvent par le corps.",
+      "sources": [
+        {
+          "extrait": "SRC-SMI-culture",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-04a"
+      ],
+      "enonce": "Chez un nouvel arrivant déprimé, quel indicateur suivre dans le temps ?",
+      "choix": [
+        "Son fonctionnement social",
+        "Son poids seulement",
+        "Son niveau de français",
+        "Sa glycémie à jeun"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le suivi porte sur le fonctionnement social, professionnel et familial.",
+      "sources": [
+        {
+          "extrait": "SRC-SMI-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-050-04a"
+      ],
+      "enonce": "Quels enfants arrivés au Canada ont le plus de détresse psychologique ?",
+      "choix": [
+        "Les enfants réfugiés",
+        "Les enfants de diplomates",
+        "Les enfants adoptés bébés",
+        "Les étudiants étrangers"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les enfants réfugiés ont plus de détresse, dont la dépression, que les immigrants en général.",
+      "sources": [
+        {
+          "extrait": "SRC-NDE-refugies",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-015",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-04b"
+      ],
+      "enonce": "Sur quelles périodes questionner l'histoire d'une personne réfugiée ?",
+      "choix": [
+        "Avant, pendant et après",
+        "La dernière semaine",
+        "L'enfance seulement",
+        "Depuis l'arrivée seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La trajectoire comporte trois phases, chacune avec ses risques.",
+      "sources": [
+        {
+          "extrait": "SRC-SMI-trajectoire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-04b"
+      ],
+      "enonce": "Quel vécu garder en tête devant un réfugié qui sursaute au moindre bruit ?",
+      "choix": [
+        "La violence ou la torture",
+        "Une surdité partielle",
+        "Un excès de stimulants",
+        "Une hyperthyroïdie connue"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Guerre, violence et torture font partie du parcours possible. On les explore avec tact.",
+      "sources": [
+        {
+          "extrait": "SRC-NEV-trauma",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-04c"
+      ],
+      "enonce": "Que faut-il évaluer chez chaque famille nouvellement arrivée ?",
+      "choix": [
+        "Son réseau de soutien",
+        "Son arbre généalogique",
+        "Son niveau de français",
+        "Son projet d'achat"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On évalue le soutien et on oriente au besoin vers un organisme communautaire.",
+      "sources": [
+        {
+          "extrait": "SRC-NEV-soutien",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-050-04c"
+      ],
+      "enonce": "Une nouvelle arrivante est isolée avec deux enfants : quelle aide proposer d'abord ?",
+      "choix": [
+        "Un organisme communautaire",
+        "Un retour au pays",
+        "Un anxiolytique",
+        "Un foyer d'accueil"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les organismes de la communauté soutiennent l'adaptation des familles.",
+      "sources": [
+        {
+          "extrait": "SRC-SMI-strategies",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-NEV-soutien",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-050-05"
+      ],
+      "enonce": "Fièvre chez une personne arrivée du Nigeria il y a un mois : que chercher ?",
+      "choix": [
+        "Un paludisme",
+        "Une maladie de Lyme",
+        "Une mononucléose",
+        "Une otite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La fièvre seule, chez une personne venue d'une zone endémique, suffit pour chercher le paludisme.",
+      "sources": [
+        {
+          "extrait": "SRC-NPA-fievre",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-050-05"
+      ],
+      "enonce": "Pourquoi une personne née en zone endémique peut-elle avoir un paludisme grave au retour ?",
+      "choix": [
+        "Son immunité s'est perdue",
+        "Le vaccin l'affaiblit",
+        "Le climat canadien l'aggrave",
+        "Le moustique la suit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'immunité partielle diminue après une période loin de l'exposition.",
+      "sources": [
+        {
+          "extrait": "SRC-NPA-immunite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-050-05"
+      ],
+      "enonce": "Toux de deux mois et perte de poids chez une immigrante récente : que suspecter ?",
+      "choix": [
+        "Une tuberculose",
+        "Un asthme",
+        "Un reflux",
+        "Une sinusite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les deux tiers des cas de tuberculose au Canada touchent des personnes nées à l'étranger.",
+      "sources": [
+        {
+          "extrait": "SRC-NTB-canada",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-050-05"
+      ],
+      "enonce": "Un test de dépistage de la tuberculose est positif : quel examen suit ?",
+      "choix": [
+        "Une radiographie pulmonaire",
+        "Une spirométrie",
+        "Une échographie cardiaque",
+        "Un test d'allergie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La radiographie cherche une maladie pulmonaire active avant de conclure à une infection latente.",
+      "sources": [
+        {
+          "extrait": "SRC-NTB-radio",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-050-05"
+      ],
+      "enonce": "À qui signaler un cas de tuberculose ?",
+      "choix": [
+        "À la santé publique",
+        "À l'employeur",
+        "À l'immigration",
+        "À l'école"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les cas sont à déclaration obligatoire à la santé publique.",
+      "sources": [
+        {
+          "extrait": "SRC-NTB-declaration",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-024",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-06"
+      ],
+      "enonce": "Comment demander l'usage de remèdes traditionnels ?",
+      "choix": [
+        "De façon ouverte, sans juger",
+        "En rappelant leurs dangers",
+        "À la fin, si possible",
+        "Par écrit seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On demande systématiquement les remèdes naturels et les produits en vente libre.",
+      "sources": [
+        {
+          "extrait": "SRC-NEV-naturels",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-050-025",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-050-06"
+      ],
+      "enonce": "Quelle question aide à connaître les soins reçus avant l'arrivée ?",
+      "choix": [
+        "« Consultiez-vous un guérisseur ? »",
+        "« Étiez-vous malade enfant ? »",
+        "« Aviez-vous une assurance ? »",
+        "« Aimiez-vous votre médecin ? »"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On demande les médecins locaux, les agents de santé et les formes traditionnelles de soins.",
+      "sources": [
+        {
+          "extrait": "SRC-NEV-guerisseurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
