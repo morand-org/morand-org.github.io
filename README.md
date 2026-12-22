@@ -256,6 +256,7 @@ ajoute la vérification qui aurait échoué avant.
 - `robots.txt` permet tout et annonce `sitemap.xml`. Le plan du site se refait avec
   `node outils/plan-du-site.mjs ../wealth` (date du dernier commit de chaque page). La carte (`/map/`) n'y
   est pas : son adresse canonique reste celle de Trouve ta clinique.
+- Liens externes : `python3 -I outils/liens-morts.py` liste ceux qui ne mènent plus nulle part (ne modifie rien).
 - Chaque page référencée a son adresse canonique sous `https://www.morand.org`, une description, un
   aperçu de partage 1200 × 630 (`morand/og-*.png`, `/wealth/og-wealth.png`) et des données structurées.
   Pour le Guide, `seoGuide()` de `outils/construire.mjs` les pose à chaque construction.
