@@ -10,8 +10,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { quebeciser } from "./termes-quebec.mjs";
+import { canonique } from "../canonique.mjs";
 const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
-const ecrire = (f, t) => { fs.mkdirSync(path.dirname(path.join(RACINE, f)), { recursive: true }); fs.writeFileSync(path.join(RACINE, f), t); };
+const ecrire = (f, t) => { fs.mkdirSync(path.dirname(path.join(RACINE, f)), { recursive: true }); fs.writeFileSync(path.join(RACINE, f), canonique(f, t)); };
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /* Régions : nom, calcul lié, séries de fiches (fichier JSON) et diagnostic du calcul → code de fiche (une fiche d'une autre

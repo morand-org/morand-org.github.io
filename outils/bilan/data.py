@@ -68,7 +68,7 @@ SOURCES = {
     "qc_poumon": ("Québec.ca : dépistage du cancer du poumon",
                   "Gouvernement du Québec. Dépistage du cancer du poumon — Information pour les professionnels de la santé "
                   "(critères d'admissibilité, PLCOm2012norace, formulaire AH-791_DT_9630).",
-                  "https://www.quebec.ca/sante/conseils-et-prevention/depistage-et-offre-de-tests-de-porteur/depistage-du-cancer-du-poumon"),
+                  "https://www.quebec.ca/sante/conseils-et-prevention/depistage-et-offre-de-tests-de-porteur/depistage-cancer-poumon"),
     "pqdcs": ("Québec.ca : PQDCS (2026)",
               "Gouvernement du Québec. Programme québécois de dépistage du cancer du sein — Information pour les professionnels "
               "de la santé. Mise à jour du 14 avril 2026.",
@@ -91,7 +91,7 @@ SOURCES = {
                   "facteur de risque : non recommandé au Québec).",
                   "https://www.inspq.qc.ca/espace-itss/foire-aux-questions/indications-de-depistage"),
     "piq": ("MSSS : Protocole d'immunisation du Québec (PIQ)",
-            "MSSS. Protocole d'immunisation du Québec (PIQ), en vigueur.", "https://www.msss.gouv.qc.ca/professionnels/vaccination/piq/"),
+            "MSSS. Protocole d'immunisation du Québec (PIQ), en vigueur.", "https://www.msss.gouv.qc.ca/professionnels/vaccination/protocole-d-immunisation-du-quebec-piq/"),
     "qc_dt": ("Québec.ca : vaccin dT (2026)",
               "Gouvernement du Québec. Vaccin combiné contre la diphtérie et le tétanos (dT). Mise à jour du 30 janvier 2026.",
               "https://www.quebec.ca/sante/conseils-et-prevention/vaccination/vaccin-diphterie-et-tetanos"),

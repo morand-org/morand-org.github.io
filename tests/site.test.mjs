@@ -2206,6 +2206,13 @@ function fichiers() {
     let ok = true; for (const [, j] of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) { try { JSON.parse(j); } catch (e) { ok = false; } }
     verifier(`${f} : données structurées valides`, ok);
   }
+  {
+    // Toute page de /locomoteur/ ouverte aux moteurs de recherche porte sa propre adresse canonique ; les planches de travail d'outils/ restent hors des moteurs.
+    const faux = fs.readdirSync(path.join(RACINE, "locomoteur"), { recursive: true }).filter(f => /(^|[\\/])index\.html$/.test(f)).map(f => `locomoteur/${f.replace(/\\/g, "/")}`)
+      .filter(f => { const h = lire(f); return !/name="robots"[^>]*noindex|http-equiv="refresh"/.test(h) && !h.includes(`<link rel="canonical" href="https://www.morand.org/${f.replace(/index\.html$/, "")}">`); });
+    const planches = fs.readdirSync(path.join(RACINE, "outils"), { recursive: true }).filter(f => f.endsWith(".html") && !/name="robots" content="noindex/.test(lire(`outils/${f}`)));
+    verifier("MSK Morand : adresse canonique sur chaque page indexable ; pages de travail d'outils/ non indexées", !faux.length && !planches.length, { faux: faux.slice(0, 5), planches });
+  }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
   for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "capitales/compte/index.html", "capitales/classement/index.html", "capitales/duel/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "insomnie/index.html", "insomnie/choix/index.html", "contraception/index.html", "contraception/choix/index.html", "guides/aide-decision/index.html"]) {

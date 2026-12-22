@@ -11,6 +11,11 @@ Site statique des outils du médecin de famille, servi par GitHub Pages à www.m
 | `/map/` | Map Morand : carte interactive de la Montérégie | copie construite depuis Trouve ta clinique |
 | `/crds/` | CRDS Morand : priorité, critères et prérequis des formulaires de l'APSS (`crds/crds_data.json`, recherche instantanée) | écrit ici : un fichier par formulaire dans `outils/crds/formulaires/` (transcrit et vérifié contre le PDF du MSSS), assemblé par `node outils/crds/construire-crds.mjs` |
 | `/codes/` | Codes Morand : codes d'actes, CNESST, codes de vulnérabilité | `outils/construire-codes.mjs`, depuis le dépôt de Wealth |
+| `/locomoteur/` | MSK Morand : aide à la décision par région, fiches résumées, fiches synthèse, fiches patients, infiltrations | `outils/locomoteur/` |
+| `/entrainement/` | Entraînement clinique : cartes de raisonnement probabiliste | `entrainement/banque/`, `outils/entrainement/` |
+| `/guides/aide-decision/` | Aide à la décision : tableaux 2026 (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception), bilan de santé, grossesse | `outils/<outil>/construire.sh` ; pages `/<outil>/` non indexées |
+| `/capitales/` | Géographie : quiz, jeux du jour, duel, comptes ; non indexée | ce dépôt (`capitales/`) |
+| `/cmfc/` | Examen CMFC : prototype non indexé | `outils/cmfc/` (voir son README) |
 
 ## Mettre à jour la carte et les guides
 
@@ -71,14 +76,15 @@ les interventions, ou null (à confirmer) : mêmes règles que le moteur de Weal
 Wealth n'affiche plus ces codes : son en-tête mène ici. L'affichage (montants, part au mixte, « Compris », code 14
 fermé, source et limite des codes de vulnérabilité) se vérifie donc dans le scénario `codes` de `tests/site.test.mjs`.
 
-## MSK Morand (prototype caché)
+## MSK Morand
 
 `/locomoteur/` : aide à la décision pour les consultations musculosquelettiques (12 ans et plus). Sceau :
 `locomoteur/sceau-msk.webp` (« Évaluation · Diagnostic · Conduite »). Pendant la visite, le clinicien coche l'anamnèse et l'examen ; la page calcule le diagnostic
 différentiel, affiche les alertes (Ottawa, drapeaux rouges), propose une conduite, ouvre la fiche de chaque diagnostic et
 rédige la note au format des notes de clinique locomotrice (IDENTIFICATION, RAISON DE CONSULTATION, ANTÉCÉDENTS, HMA,
-EXAMEN PHYSIQUE, EDU, INVESTIGATIONS, IMPRESSION DIAGNOSTIQUE, PLAN). Rien n'est transmis ni conservé. Pages non indexées,
-absentes du plan du site et de l'accueil. Seul le genou est ouvert ; les autres régions suivront.
+EXAMEN PHYSIQUE, EDU, INVESTIGATIONS, IMPRESSION DIAGNOSTIQUE, PLAN). Rien n'est transmis ni conservé. Neuf régions sont
+ouvertes, indexées et inscrites au plan du site ; la base de données (`/locomoteur/donnees/`) ne l'est pas. L'adresse canonique
+de chaque page est ajoutée par `outils/canonique.mjs`, que les générateurs appellent.
 
 - `locomoteur/moteur.js` : moteur commun (probabilité de départ selon l'âge exact et le sexe, rapports de vraisemblance,
   groupes de tests qui se recoupent, concurrence entre diagnostics, règles, note, consignes de validation).

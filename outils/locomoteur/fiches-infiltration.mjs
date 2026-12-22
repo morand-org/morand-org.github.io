@@ -67,6 +67,7 @@ const html = fs.readFileSync(path.join(RACINE, "locomoteur/genou/patients/index.
 const tete = html.slice(0, html.indexOf('<main class="hy-page">') + '<main class="hy-page">\n'.length)
   .replace(/<title>.*?<\/title>/, "<title>Infiltrations : fiches pour le médecin | MSK Morand</title>")
   .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Fiches d\'infiltration sous repère anatomique pour le médecin : indications, niveau de preuve, produit, dose, aiguille, repères, technique et précautions.">')
+  .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://www.morand.org/locomoteur/infiltrations/">')
   .replace("Produit par node outils/locomoteur/fiches-patients.mjs", "Produit par node outils/locomoteur/fiches-infiltration.mjs");
 const pied = html.slice(html.indexOf("</main>"));
 fs.writeFileSync(path.join(dossier, "index.html"), tete + `  <nav class="hy-fil" aria-label="Fil d'Ariane"><a href="/locomoteur/">MSK Morand</a><span aria-hidden="true">›</span><span>Infiltrations</span></nav>

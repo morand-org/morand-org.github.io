@@ -95,7 +95,7 @@ SOURCES = {
     "sogc426": ("SOGC no 426 (2022), HTA de la grossesse",
                 "Magee LA et al. Guideline No. 426: Hypertensive Disorders of Pregnancy: Diagnosis, Prediction, Prevention, and "
                 "Management. J Obstet Gynaecol Can 2022;44(5):547-571.",
-                "https://sogc.org/common/Uploaded%20files/ACSC/ACSC2024/gui426CPG2205E.pdf"),
+                "https://doi.org/10.1016/j.jogc.2022.03.002"),
     "tfp349": ("CMFC, Outils pour la pratique no 349 (2023)",
                "Collège des médecins de famille du Canada. Outils pour la pratique no 349 : Un comprimé d'AAS par jour quand la "
                "grossesse est en cours? 2 octobre 2023.",

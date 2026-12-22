@@ -979,7 +979,7 @@ Points d'appui principaux de ces quatre documents :
   
 - **Suivi :** 6–8 sem.  
   
-- **Retour / référence :** infiltration : bénéfice \< 1 mois et rupture du fascia dans 2,4 % des cas ; ondes de choc après 3 mois.[\[263\]](https://jamanetwork.com/journals/jama/fullarticle/10.1001/jama.2023.23906)[\[314\]](https://www.aafp.org/pubs/afp/issues/2026/0500/p431.html)[\[315\]](https://pubmed.ncbi.nlm.nih.gov/23813184)  
+- **Retour / référence :** infiltration : bénéfice \< 1 mois et rupture du fascia dans 2,4 % des cas ; ondes de choc après 3 mois.[\[263\]](https://jamanetwork.com/journals/jama/fullarticle/10.1001/jama.2023.23906)[\[314\]](https://www.aafp.org/pubs/afp/issues/2026/0500/injections-foot-ankle.html)[\[315\]](https://pubmed.ncbi.nlm.nih.gov/23813184)  
   
 **2. Hallux valgus**  
   
@@ -1757,7 +1757,7 @@ Souhaitez-vous que les sept documents restants (coude, poignet, main, hanche, ge
 
 313. [Management of Plantar Heel Pain: A Best Practice Guide Informed by a Systematic Review, Expert Clinical Reasoning and Patient Values](https://pubmed.ncbi.nlm.nih.gov/33785535). Morrissey D, Cotchett M, Said J'Bari A, et al. British Journal of Sports Medicine. 2021;55(19):1106-1118. doi:10.1136/bjsports-2019-101970.
 
-314. [Injections of the Foot and Ankle](https://www.aafp.org/pubs/afp/issues/2026/0500/p431.html). Wilcox J, Silver S, Zahn K. American Family Physician. 2026;113:431-439.
+314. [Injections of the Foot and Ankle](https://www.aafp.org/pubs/afp/issues/2026/0500/injections-foot-ankle.html). Wilcox J, Silver S, Zahn K. American Family Physician. 2026;113:431-439.
 
 315. [Extracorporeal Shock Wave Therapy Is Effective in Treating Chronic Plantar Fasciitis: A Meta-Analysis of RCTs](https://pubmed.ncbi.nlm.nih.gov/23813184). Aqil A, Siddiqui MR, Solan M, et al. Clinical Orthopaedics and Related Research. 2013;471(11):3645-52. doi:10.1007/s11999-013-3132-2.
 
