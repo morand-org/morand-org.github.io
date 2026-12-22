@@ -33,7 +33,7 @@ const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
 const DIFFICILES = (() => { const pop = x => (x.infos || {}).population || 0;
   return new Set(JSON.parse(lire("capitales/pays.json")).filter(x => x.continent !== "Europe")
     .sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50).map(x => x.pays)); })();
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -1955,8 +1955,8 @@ async function cmfc(nav) {
   const a = await p.evaluate(() => ({ cartes: [...document.querySelectorAll("#cm-accueil .cp-mode")].filter(e => e.offsetParent !== null).length, sujets: [...document.querySelectorAll("#cm-sujets h3")].map(h => h.textContent),
     avis: document.querySelector("#cm-avis").textContent, defi: document.querySelector("#cm-defi-etat").textContent, revision: document.querySelector("#cm-revision-etat").textContent,
     robots: document.querySelector('meta[name="robots"]').content }));
-  verifier("CMFC, accueil (vignettes) : défi du jour et révision seulement ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
-    a.cartes === 2 && a.sujets.join() === B.sujets.map(s => s.titre).join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
+  verifier("CMFC, accueil (vignettes) : défi du jour, révision, duel et statistiques ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
+    a.cartes === 4 && a.sujets.join() === B.sujets.map(s => s.titre).join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
     && a.defi === "Nouveau défi aujourd'hui" && a.revision === "10 nouvelles" && a.robots === "noindex, nofollow" && !erreurs.length, { ...a, erreurs });
 
   // Défi : bonne réponse aux QCM pairs, mauvaise aux impairs ; menus : une seule bonne réponse choisie (1 point sur 2 à 5).
@@ -2095,8 +2095,8 @@ async function cmfcEclair(nav) {
     chrono: document.querySelector("#cm-chrono-etat").textContent, serie: document.querySelector("#cm-serie-etat").textContent,
     format: JSON.parse(localStorage.getItem(c)).format, hyp: [...document.querySelectorAll(".cm-sujet-l")].find(li => li.querySelector("h3").textContent === "Hypertension").querySelector(".cm-sujet-etat").textContent }), CLE);
   const nHyp = B.questions.filter(q => q.sujet === "049").length, nHypE = B.eclair.filter(q => q.sujet === "049").length;
-  verifier("CMFC éclair, accueil : quatre modes (défi, révision, contre-la-montre, série), aide du format, choix gardé ; chaque sujet compte ses questions en cas et éclair",
-    a.cartes === 4 && a.aide.startsWith("Une phrase, quatre choix courts") && a.tag.startsWith("10 questions éclair") && a.no === "III" && a.chrono === "2 ou 5 minutes"
+  verifier("CMFC éclair, accueil : quatre modes (défi, révision, contre-la-montre, série), duel et statistiques, aide du format, choix gardé ; chaque sujet compte ses questions en cas et éclair",
+    a.cartes === 6 && a.aide.startsWith("Une phrase, quatre choix courts") && a.tag.startsWith("10 questions éclair") && a.no === "IV" && a.chrono === "2 ou 5 minutes"
     && a.serie === "Jusqu'à la première erreur" && a.format === "eclair" && a.hyp === `0 / ${nHyp} en cas · 0 / ${nHypE} éclair`, a);
 
   // Défi éclair : bonne réponse aux questions paires, mauvaise aux impaires.
@@ -2317,6 +2317,8 @@ function fichiers() {
   const versCmfc = pagesSite.filter(f => /href="\/cmfc\//.test(fs.readFileSync(path.join(RACINE, f), "utf8")));
   verifier("CMFC : page non indexée, absente du plan du site, seul l'accueil y mène (petit lien d'en-tête), sans style ni script en ligne",
     cm.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/cmfc/")) && versCmfc.join() === "index.html" && !/ style="|<script(?! src)/.test(cm), versCmfc);
+  verifier("CMFC : duel et statistiques non indexés, sans style ni script en ligne, avec les comptes de Géographie", ["cmfc/duel/index.html", "cmfc/statistiques/index.html"].every(f => { const h = lire(f);
+    return h.includes('<meta name="robots" content="noindex, nofollow">') && !/ style="|<script(?! src)/.test(h) && h.includes('src="/capitales/compte/compte.js"') && h.includes('src="/cmfc/suivi.js"'); }));
   const cmOutil = args => { try { execFileSync("node", args, { cwd: RACINE, stdio: "pipe" }); return true; } catch (e) { return String(e.stdout || "") + String(e.stderr || ""); } };
   const cmBanque = cmOutil(["outils/cmfc/verifier-banque.mjs"]), cmAJour = cmOutil(["outils/cmfc/construire-banque.mjs", "--verifier"]);
   verifier("CMFC : banque cohérente (outils/cmfc/verifier-banque.mjs) et cmfc/banque.json à jour (construire-banque.mjs)", cmBanque === true && cmAJour === true,

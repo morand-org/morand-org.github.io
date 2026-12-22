@@ -395,6 +395,30 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
   Le guilloché (`cmfc/guilloche.svg`, généré par `direction-artistique/guilloche.cjs`) reste sur les cartes des modes.
 - Tests : scénarios `cmfc` (vignettes) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.
 
+## Comptes, statistiques et duels (22 décembre 2026)
+
+Mêmes comptes que Géographie (`capitales/compte/compte.js` : connexion Google, pseudo, portrait), facultatifs.
+
+- `cmfc/suivi.js` : progrès de l'appareil (`morand-cmfc-v2`), réunion de deux appareils, envoi au compte, classements.
+- `/cmfc/statistiques/` : réussite par sujet, par phase et par milieu, sujets à revoir, 30 derniers jours, duels (privé) ;
+  classements publics : duels, défi du jour (vignettes, éclair), contre-la-montre (2 et 5 min) et série. Seules les parties
+  « tous les sujets » y entrent.
+- `/cmfc/duel/` : deux joueurs, chacun sur son appareil, code de 4 lettres ; questions éclair, tous les sujets (un sujet différent
+  par question) ou un seul ; 5, 10 ou 20 questions ; 20 secondes ; 10 points, plus 1 par tranche de 2 secondes qui reste ;
+  l'explication après chaque question ; récapitulatif et revanche. Mêmes parties (`duels/CODE`) que Géographie, marquées
+  `jeu: "cmfc"`.
+
+**À faire une fois, pour ouvrir la synchronisation et les classements** (les duels marchent sans cela) :
+
+1. console.firebase.google.com → le projet de Morand → Realtime Database → onglet Règles.
+2. Tout remplacer par le contenu de `capitales/duel/regles.json`, puis Publier. Seule la section `cmfc` est nouvelle.
+
+D'ici là, la base refuse ces chemins : le progrès reste sur l'appareil, la page dit que les classements ouvriront bientôt, et
+les records déjà faits y entrent d'eux-mêmes après la publication.
+
+Test : `node tests/cmfc-duel.test.mjs` (émulateur Firebase, comme `tests/duel.test.mjs`) : partie entière à deux, avant et après
+la publication des règles, règles, synchronisation, classements, suppression du compte.
+
 ## Direction artistique (`direction-artistique/`)
 
 « Sceau de cèdre », approuvée le 14 déc. 2026 : composants de Géographie, accent vert cèdre, fond guilloché (généré par

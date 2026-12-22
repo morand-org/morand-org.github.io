@@ -1,0 +1,47 @@
+/* Statistiques CMFC. Une seule teinte (cèdre) : chaque graphique ne montre qu'une série, avec ses valeurs écrites. */
+.st-carte.ml-jeu { max-width: 860px; box-sizing: border-box; margin: 14px auto 20px; padding: 24px 22px 22px; border-color: var(--cp-bord); background: radial-gradient(120% 40% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); }
+.st-carte > .cp-embleme svg { margin: 0 auto; }
+.st-note { margin: 6px 0 0; text-align: center; font: 400 0.84rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.st-note:empty { display: none; }
+.st-tuiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; }
+.st-tuile { min-width: 0; padding: 12px 8px; border: 1px solid var(--cp-bandeau-bord); border-radius: 12px; background: var(--cp-carte); text-align: center; }
+.st-tuile dt { font: 500 0.78rem/1.3 var(--sans); color: var(--cp-encre-2); }
+.st-tuile dd { margin: 4px 0 0; font: 600 1.5rem/1.15 var(--sans); color: var(--cp-encre); }
+.st-tuile dd small { display: block; margin-top: 2px; font: 400 0.76rem/1.3 var(--sans); color: var(--cp-encre-2); }
+.st-bloc { margin: 26px 0 0; }
+.st-bloc h2 { margin: 0 0 8px; font: 400 1.3rem/1.2 var(--serif); color: var(--cp-encre); }
+.st-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+/* Activité : une colonne par jour ; la zone sensible prend toute la hauteur */
+.st-jours { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); height: 120px; border-bottom: 1px solid var(--cp-bandeau-bord); }
+.st-jour { display: flex; align-items: flex-end; justify-content: center; height: 100%; padding: 0 1px; border: 0; background: none; cursor: default; }
+.st-jour i { display: block; width: 100%; max-width: 18px; height: var(--h, 0%); border-radius: 4px 4px 0 0; background: var(--cm-accent-2); }
+.st-jour:hover, .st-jour:focus-visible { background: var(--cp-or-pale); outline: none; }
+.st-jour:focus-visible { box-shadow: inset 0 0 0 2px var(--cp-or); }
+.st-axe { display: flex; justify-content: space-between; margin: 4px 0 0; font: 400 0.75rem/1.3 var(--sans); color: var(--cp-encre-2); }
+/* Barres : libellé, valeur, barre */
+.st-barres, .st-revoir, .st-duels { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.st-barre { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font: 500 0.88rem/1.35 var(--sans); color: var(--cp-encre); }
+.st-barre small { font: 400 0.78rem/1.35 var(--sans); color: var(--cp-encre-2); }
+.st-barre b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.st-piste { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--cp-jauge); overflow: hidden; }
+.st-piste i { display: block; width: var(--p, 0%); height: 100%; border-radius: 0 4px 4px 0; background: var(--cm-accent-2); }
+.st-revoir li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.st-revoir a { padding: 7px 14px; border: 1px solid var(--cp-bord); border-radius: 999px; background: var(--cp-carte); color: var(--cp-encre); font: 600 0.82rem/1.2 var(--sans); text-decoration: none; }
+.st-revoir a:hover, .st-revoir a:focus-visible { border-color: var(--cp-or); background: var(--cp-or-pale); }
+.st-table > summary { cursor: pointer; font: 600 0.88rem/1.6 var(--sans); color: var(--cm-accent); }
+.st-table table { width: 100%; margin-top: 8px; border-collapse: collapse; font: 400 0.86rem/1.4 var(--sans); color: var(--cp-encre); }
+.st-table th, .st-table td { padding: 7px 6px; border-bottom: 1px solid var(--cp-bandeau-bord); text-align: right; font-variant-numeric: tabular-nums; }
+.st-table thead th { font: 600 0.75rem/1.3 var(--sans); color: var(--cp-encre-2); }
+.st-table th:first-child { text-align: left; font-weight: 500; }
+.st-duels { gap: 0; margin: 8px 0 14px; }
+.st-duels li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--cp-bandeau-bord); font: 400 0.88rem/1.4 var(--sans); color: var(--cp-encre); }
+.st-duels small { color: var(--cp-encre-2); }
+.st-duels b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-centre { margin: 12px 0 0; text-align: center; }
+.st-carte .lo-bouton.cm-or { min-height: 44px; padding: 8px 22px; border: 1px solid var(--cp-or-survol); border-radius: 10px; color: #1a1815; font: 600 0.96rem var(--sans); text-decoration: none; background: linear-gradient(135deg, #d4b475 0%, #c5a059 55%, #b89146 100%); }
+.st-carte .mc-choix select { max-width: 100%; }
+@media (max-width: 620px) {
+  .st-carte.ml-jeu { padding: 18px 13px 16px; }
+  .st-tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-deux { grid-template-columns: minmax(0, 1fr); }
+}

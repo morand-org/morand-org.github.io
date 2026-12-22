@@ -76,6 +76,42 @@
         ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
         ".validate": "newData.isBoolean()"
       }
+    },
+    "cmfc": {
+      "progres": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['d', 't']) && newData.child('d').isString() && newData.child('d').val().length <= 2000000 && newData.child('t').isNumber()"
+        }
+      },
+      "classement": {
+        "$e": {
+          ".read": true,
+          ".indexOn": [
+            "s"
+          ],
+          "$uid": {
+            ".write": "auth != null && ((auth.uid === $uid && (!newData.exists() || !root.child('bannis').child($uid).exists())) || (!newData.exists() && root.child('admins').child(auth.uid).val() === true))",
+            ".validate": "$e.matches(/^(chrono-(120|300)|serie|duel-victoires|(defi|eclair)-20[0-9]{6})$/) && newData.hasChildren(['s', 'p', 'a', 't']) && newData.child('s').isNumber() && newData.child('s').val() >= 1 && newData.child('s').val() % 1 === 0 && (!data.exists() || newData.child('s').val() >= data.child('s').val()) && newData.child('p').val() === newData.parent().parent().parent().parent().child('joueurs').child($uid).child('pseudo').val() && newData.child('a').val() === newData.parent().parent().parent().parent().child('joueurs').child($uid).child('avatar').val() && newData.child('t').isNumber() && newData.child('t').val() <= now && (($e === 'chrono-120' && newData.child('s').val() <= 120) || ($e === 'chrono-300' && newData.child('s').val() <= 300) || ($e === 'serie' && newData.child('s').val() <= 5000) || (($e.beginsWith('defi-') || $e.beginsWith('eclair-')) && newData.child('s').val() <= 60 && (!data.exists() || newData.child('s').val() === data.child('s').val())) || ($e === 'duel-victoires' && (newData.child('s').val() === data.child('s').val() || (!data.exists() && newData.child('s').val() === 1) || (data.exists() && now - data.child('t').val() >= 20000 && newData.child('s').val() === data.child('s').val() + 1))))",
+            "s": {
+              ".validate": "newData.isNumber()"
+            },
+            "p": {
+              ".validate": "newData.isString()"
+            },
+            "a": {
+              ".validate": "newData.isString()"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "$autre": {
+              ".validate": false
+            }
+          }
+        }
+      }
     }
   }
 }
