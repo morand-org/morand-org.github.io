@@ -1,0 +1,713 @@
+{
+ "sujet": {
+  "rang": 44,
+  "titre": "Fractures"
+ },
+ "note": "Lot 13. Fracture ouverte et syndrome des loges, scaphoïde, hanche occulte et cheville de l'enfant.",
+ "cas": [
+  {
+   "id": "C-044-01",
+   "milieu": "urgence",
+   "vignette": "Un motoneigiste de 26 ans arrive à l'urgence d'un hôpital régional après avoir heurté un arbre. Sa jambe gauche est déformée à mi-tibia, avec une plaie de 4 cm d'où sort un fragment osseux. Il est agité et respire à 32 par minute. Fréquence cardiaque : 128 ; tension artérielle : 94/60 mmHg. Une infirmière déballe une attelle et un résident veut commander la radiographie de la jambe.",
+   "questions": [
+    {
+     "id": "Q-044-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-044-01"
+     ],
+     "enonce": "Quelle est la priorité ? Choisissez-en UNE.",
+     "choix": [
+      "Obtenir la radiographie de la jambe",
+      "Irriguer la plaie sous anesthésie locale",
+      "Faire l'évaluation primaire et traiter le choc",
+      "Réduire la fracture avant tout examen"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une fracture spectaculaire ne doit pas détourner l'attention. On suit la séquence hémorragie, voies respiratoires, respiration, circulation, état neurologique, exposition, et on cherche un saignement ailleurs.",
+     "pourquoi_pas": {
+      "0": "Elle attend la stabilisation du patient.",
+      "1": "Un pansement stérile suffit pour l'instant.",
+      "3": "L'alignement compte, mais suit la réanimation, sauf si le pied n'est pas perfusé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTR-abcde",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BTR-essentiels",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-002",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-044-02"
+     ],
+     "enonce": "Il est plus stable. Que vérifiez-vous au membre avant de poser l'attelle ? Choisissez-en DEUX.",
+     "choix": [
+      "Les pouls, la sensibilité et la motricité du pied",
+      "L'amplitude complète du genou et de la cheville",
+      "La longueur du pied comparée à l'autre",
+      "Le genou et la cheville, au-dessus et au-dessous",
+      "La stabilité de la fracture par la mise en charge",
+      "La force du quadriceps contre résistance"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Avant et après l'immobilisation, on note l'état neurovasculaire et on examine les articulations au-dessus et au-dessous de la fracture.",
+     "pourquoi_pas": {
+      "1": "Mobiliser le membre augmente la douleur et les lésions.",
+      "2": "Cette mesure n'aide pas.",
+      "4": "La mise en charge est dangereuse.",
+      "5": "Ce test est douloureux et peu utile ici."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKF-examen",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BME-perfusion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-003",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-044-07"
+     ],
+     "enonce": "La fracture est ouverte. Que faites-vous en attendant l'orthopédiste ? Choisissez-en DEUX.",
+     "choix": [
+      "Fermer la peau avec des points espacés",
+      "Donner un antibiotique intraveineux",
+      "Repousser l'os à la main sous la peau",
+      "Laisser la plaie à l'air jusqu'au transfert",
+      "Vérifier et mettre à jour la prophylaxie du tétanos",
+      "Appliquer un onguent antibiotique sur l'os"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Une fracture ouverte demande une consultation urgente, une attelle, un antibiotique intraveineux précoce, une prophylaxie du tétanos et un pansement stérile humide.",
+     "pourquoi_pas": {
+      "0": "Refermer emprisonne les bactéries.",
+      "2": "On ne repousse pas l'os sans débridement.",
+      "3": "La plaie doit être couverte.",
+      "5": "Il ne remplace pas l'antibiotique intraveineux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKP-ouverte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKF-ouverte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-044-07"
+     ],
+     "enonce": "Six heures plus tard, sa douleur augmente malgré la morphine et l'étirement passif des orteils le fait crier. Les pouls sont présents. Que suspectez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un syndrome des loges",
+      "Une thrombose veineuse profonde",
+      "Une tolérance rapide à la morphine",
+      "Une infection de la plaie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une douleur disproportionnée et à l'étirement passif est le premier signe du syndrome des loges. La perte des pouls est tardive : on n'attend pas pour appeler le chirurgien.",
+     "pourquoi_pas": {
+      "1": "Elle cause surtout un œdème et apparaît plus tard.",
+      "2": "Elle ne se développe pas en quelques heures.",
+      "3": "Elle prend habituellement plus d'un jour."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTI-loges",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLG2-urgence",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-044-02",
+   "milieu": "bureau",
+   "vignette": "Une planchiste de 19 ans consulte à la clinique sans rendez-vous. Elle est tombée hier sur la main tendue. Elle a mal du côté du pouce et serre mal les objets. Le poignet n'est pas déformé. La pression dans la tabatière anatomique est douloureuse. La radiographie, avec des incidences du scaphoïde, est lue comme normale par le radiologiste. Elle travaille comme serveuse et veut reprendre ce soir.",
+   "questions": [
+    {
+     "id": "Q-044-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-044-03"
+     ],
+     "enonce": "Quelle conduite choisissez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un bandage élastique et un retour au travail",
+      "Une attelle du pouce et un contrôle à deux semaines",
+      "Un AINS et un suivi au besoin",
+      "Une physiothérapie précoce et des exercices de force"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La radiographie peut être normale au début. On traite selon la suspicion clinique : immobilisation, puis nouvelle radiographie dans une à deux semaines, ou imagerie avancée.",
+     "pourquoi_pas": {
+      "0": "Ce plan traite une entorse et risque une pseudarthrose.",
+      "2": "Une fracture occulte passerait inaperçue.",
+      "3": "Mobiliser une fracture possible du scaphoïde nuit à la guérison."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSC-radio",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSC-signes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-044-07",
+      "KE-044-03"
+     ],
+     "enonce": "Elle trouve l'attelle exagérée. Quelle complication lui expliquez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un syndrome du tunnel carpien",
+      "Une rupture du tendon du pouce",
+      "Une infection de l'os",
+      "Une non-consolidation de l'os"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une partie du scaphoïde est mal irriguée : sans traitement, la fracture peut ne pas guérir et entraîner une nécrose, une douleur chronique et de l'arthrose.",
+     "pourquoi_pas": {
+      "0": "Il n'est pas la complication à craindre ici.",
+      "1": "Elle complique plutôt certaines fractures du radius.",
+      "2": "La peau est intacte."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSC-irrigation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-007",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-044-02"
+     ],
+     "enonce": "Quels renseignements orientent encore la prise en charge ? Choisissez-en DEUX.",
+     "choix": [
+      "Sa main dominante et ses tâches au travail",
+      "Le type de fixations de sa planche",
+      "Une entorse de la cheville l'an dernier",
+      "Un engourdissement des doigts depuis la chute",
+      "Le nombre d'années de pratique du sport",
+      "Une prise d'acétaminophène ce matin"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Les tâches du travail guident l'arrêt ou l'adaptation, et un engourdissement signale une atteinte nerveuse à examiner sans délai.",
+     "pourquoi_pas": {
+      "1": "Il n'influence pas le traitement.",
+      "2": "Elle n'a pas de lien avec la blessure.",
+      "4": "L'expérience ne change pas la conduite.",
+      "5": "Elle ne change pas la conduite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKF-examen",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BME-perfusion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-044-03"
+     ],
+     "enonce": "À dix jours, la nouvelle radiographie est encore normale, mais la tabatière reste sensible. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Demander une résonance magnétique ou une scanographie",
+      "Retirer l'attelle et conclure à une entorse",
+      "Refaire une radiographie dans six mois",
+      "Infiltrer un corticostéroïde dans la gaine"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Quand la suspicion persiste malgré des radiographies normales, l'imagerie avancée tranche et évite une immobilisation inutile ou une pseudarthrose.",
+     "pourquoi_pas": {
+      "1": "La douleur persistante fait encore craindre une fracture.",
+      "2": "Un délai de six mois compromet la guérison.",
+      "3": "Elle n'est pas indiquée et peut nuire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSC-radio",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HHA-occulte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-044-03",
+   "milieu": "domicile",
+   "vignette": "L'infirmière d'un CHSLD vous appelle pour une résidente de 88 ans atteinte de démence modérée. Elle est tombée près de son lit il y a deux jours. Elle marchait avec un déambulateur et refuse maintenant de se lever. Elle se tient la cuisse droite et crie à la rotation de la hanche. La radiographie faite hier est normale. Sa fille veut qu'on évite de la déplacer « pour rien ». Le niveau de soins vise le confort et la fonction.",
+   "questions": [
+    {
+     "id": "Q-044-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-044-04"
+     ],
+     "enonce": "Comment interprétez-vous la radiographie normale ? Choisissez-en UNE.",
+     "choix": [
+      "Elle écarte une fracture de la hanche",
+      "Elle confirme une contusion musculaire",
+      "Une fracture occulte reste possible",
+      "Elle signale un refus lié à la démence"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Chez une personne âgée qui cesse de marcher après une chute, une radiographie normale n'exclut pas une fracture de la hanche ou du bassin.",
+     "pourquoi_pas": {
+      "0": "La radiographie manque certaines fractures.",
+      "1": "C'est un diagnostic d'élimination.",
+      "3": "Attribuer le symptôme à la démence retarde le diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HHA-occulte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HHA-atypique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-044-04"
+     ],
+     "enonce": "Sa fille accepte un examen s'il peut changer les soins. Lequel proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une nouvelle radiographie dans un mois",
+      "Une tomodensitométrie du bassin",
+      "Une ostéodensitométrie",
+      "Une échographie du genou"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "L'imagerie avancée confirme la fracture. Le résultat change les soins : une chirurgie, même palliative, soulage la douleur et permet la mobilisation.",
+     "pourquoi_pas": {
+      "0": "Un mois de douleur et d'alitement aggraverait son état.",
+      "2": "Elle ne cherche pas une fracture.",
+      "3": "Une douleur au genou peut venir de la hanche."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HHA-occulte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HHA-chirurgie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-044-06",
+      "KE-044-04"
+     ],
+     "enonce": "En attendant le transport, que demandez-vous à l'infirmière ? Choisissez-en DEUX.",
+     "choix": [
+      "Attendre la douleur pour donner l'analgésique",
+      "La faire marcher aux quatre heures",
+      "La contentionner au lit pour la nuit",
+      "Donner un analgésique maintenant, à dose adaptée",
+      "Observer les signes non verbaux de douleur",
+      "Garder l'analgésie jusqu'après l'imagerie"
+     ],
+     "bonnes": [
+      3,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "La douleur se traite tôt, avant les déplacements et l'imagerie. Chez une personne atteinte de démence, une échelle fondée sur le comportement guide la dose.",
+     "pourquoi_pas": {
+      "0": "Une analgésie seulement au besoin est insuffisante.",
+      "1": "La mise en charge peut déplacer la fracture.",
+      "2": "La contention augmente l'agitation et les blessures.",
+      "5": "L'analgésie ne doit pas attendre l'imagerie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKF-douleur",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-012",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-044-04"
+     ],
+     "enonce": "La fracture est confirmée et opérée. Quelle mesure préventive ajoutez-vous à son retour ? Choisissez-en UNE.",
+     "choix": [
+      "Un alitement avec les quatre ridelles levées",
+      "Une culotte de contention pour la nuit",
+      "Un traitement de l'ostéoporose et du risque de chute",
+      "Un arrêt des déplacements sans aide"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une fracture de la hanche par chute de sa hauteur est une fracture de fragilisation : on traite l'ostéoporose selon les objectifs de soins et on agit sur les causes de chute.",
+     "pourquoi_pas": {
+      "0": "Les ridelles augmentent la hauteur des chutes.",
+      "1": "La contention nuit à la mobilité et à la dignité.",
+      "3": "Limiter la marche accélère la perte d'autonomie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HHA-atypique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BRA-age",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-044-04",
+   "milieu": "urgence",
+   "vignette": "Une fillette de 11 ans est amenée à l'urgence après une chute au soccer. La cheville gauche est enflée. La douleur est vive sur la pointe du péroné, au niveau du cartilage de croissance. Elle n'a pas pu faire quatre pas sur le terrain ni au triage. Elle évalue sa douleur à 8 sur 10 et pleure. Elle n'a pas de déformation, et le pied est chaud et sensible. La radiographie est prévue dans environ une heure.",
+   "questions": [
+    {
+     "id": "Q-044-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-044-06"
+     ],
+     "enonce": "Que faites-vous avant la radiographie ? Choisissez-en UNE.",
+     "choix": [
+      "Attendre le diagnostic pour choisir l'analgésie",
+      "Donner du fentanyl intranasal et de l'ibuprofène",
+      "Appliquer de la glace sans médicament",
+      "Donner de la codéine par la bouche"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "L'analgésie se donne tôt, avant l'examen et l'imagerie. Le fentanyl intranasal convient à une douleur modérée ou intense et l'ibuprofène poursuit le soulagement.",
+     "pourquoi_pas": {
+      "0": "L'attente prolonge la douleur et l'anxiété.",
+      "2": "La glace ne suffit pas pour une douleur à 8 sur 10.",
+      "3": "La codéine est à éviter chez l'enfant : son effet est imprévisible."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKF-douleur",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKF-ibuprofene",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-014",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-044-08"
+     ],
+     "enonce": "Quels éléments justifient la radiographie selon la règle d'Ottawa ? Choisissez-en DEUX.",
+     "choix": [
+      "L'enflure de la cheville",
+      "L'intensité de la douleur",
+      "L'âge de moins de 18 ans",
+      "L'incapacité de faire quatre pas",
+      "La douleur osseuse à la pointe de la malléole",
+      "Le mécanisme en inversion"
+     ],
+     "bonnes": [
+      3,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "La règle repose sur la douleur osseuse aux malléoles, au naviculaire ou au cinquième métatarsien, et sur l'incapacité de faire quatre pas. Elle est validée chez l'enfant.",
+     "pourquoi_pas": {
+      "0": "L'enflure n'est pas un critère.",
+      "1": "L'intensité n'est pas un critère.",
+      "2": "L'âge n'est pas un critère d'imagerie à la cheville.",
+      "5": "Le mécanisme n'est pas un critère."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BME-cheville",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWU-cheville",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-015",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-044-03"
+     ],
+     "enonce": "La radiographie est normale. Quelle lésion est encore possible à cet âge ? Choisissez-en UNE.",
+     "choix": [
+      "Une fracture du cartilage de croissance",
+      "Une rupture du tendon d'Achille",
+      "Une goutte de la cheville",
+      "Une luxation de la cheville"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une blessure qui causerait une entorse chez l'adulte peut léser le cartilage de croissance chez l'enfant, avec une radiographie normale (Salter-Harris I).",
+     "pourquoi_pas": {
+      "1": "Elle est rare avant l'âge adulte.",
+      "2": "Elle est rare à cet âge et sans traumatisme.",
+      "3": "La radiographie la montrerait."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HCR-entorse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKF-manquees",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-044-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-044-03",
+      "KE-044-05"
+     ],
+     "enonce": "Quel plan de congé convient le mieux ? Choisissez-en UNE.",
+     "choix": [
+      "Un plâtre au-dessus du genou pendant six semaines",
+      "Un retour immédiat au sport avec un bandage",
+      "Une chirurgie le jour même",
+      "Un soutien amovible et un suivi en première ligne"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une lésion non déplacée du péroné distal se traite avec un soutien amovible, un retour graduel aux activités et un suivi dans une à deux semaines.",
+     "pourquoi_pas": {
+      "0": "Une immobilisation aussi longue n'est pas nécessaire.",
+      "1": "Elle doit d'abord guérir et marcher sans douleur.",
+      "2": "Rien n'indique une fracture déplacée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKF-boucle",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKF-radio-normale",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

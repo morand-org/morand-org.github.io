@@ -1,0 +1,885 @@
+{
+ "sujet": {
+  "rang": 97,
+  "titre": "Traumatisme"
+ },
+ "note": "Lot 13. Pneumothorax sous tension et choc, triage de plusieurs victimes, hypothermie, maltraitance, voies respiratoires et transfert.",
+ "cas": [
+  {
+   "id": "C-097-01",
+   "milieu": "urgence",
+   "vignette": "Vous êtes seul médecin dans une urgence rurale à deux heures d'un centre de traumatologie. Les ambulanciers amènent un conducteur de 35 ans, sans ceinture, éjecté de son camion. Il est somnolent. Fréquence respiratoire : 36 ; saturation : 86 % sous masque ; fréquence cardiaque : 136 ; tension artérielle : 78/50 mmHg. Le thorax gauche bouge peu, est hypersonore et le murmure vésiculaire est absent. Les veines du cou sont gonflées.",
+   "questions": [
+    {
+     "id": "Q-097-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-02",
+      "KE-097-08"
+     ],
+     "enonce": "Que faites-vous immédiatement ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie pulmonaire au chevet",
+      "Une tomodensitométrie du corps entier",
+      "Une décompression du thorax gauche",
+      "Une intubation avant les autres gestes"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Hypotension, détresse respiratoire, thorax hypersonore et murmure absent signent un pneumothorax sous tension. C'est un diagnostic clinique : on décompresse sans attendre d'image, puis on pose un drain.",
+     "pourquoi_pas": {
+      "0": "L'attendre peut être mortel.",
+      "1": "Un patient instable ne quitte pas la salle de réanimation.",
+      "3": "La pression positive aggrave un pneumothorax sous tension non traité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTH-decompression",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BTH-pression",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-097-05b"
+     ],
+     "enonce": "Après la décompression, la saturation est à 97 %, mais la tension reste à 82/54 mmHg et la peau est froide. Quelle est la cause la plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un choc hémorragique",
+      "Un choc neurogène",
+      "Une réaction vagale",
+      "Un choc septique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Chez un polytraumatisé, l'hémorragie est la cause la plus fréquente de choc. Une hypotension apparaît tard, souvent après une perte de près de 30 % du volume sanguin.",
+     "pourquoi_pas": {
+      "1": "La peau serait chaude et le pouls lent.",
+      "2": "Elle ne dure pas et ralentit le pouls.",
+      "3": "Il n'apparaît pas dans la première heure."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BHE-cause",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BHE-classes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-003",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-05c",
+      "KE-097-06"
+     ],
+     "enonce": "Quelles mesures prenez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Transfuser des produits sanguins tôt",
+      "Donner quatre litres de soluté froid",
+      "Réchauffer le patient et les liquides",
+      "Attendre l'hémoglobine avant de transfuser",
+      "Donner de la dopamine en premier",
+      "Contrôler les saignements externes et stabiliser le bassin",
+      "Élever la tête du lit à 45 degrés",
+      "Donner un bolus d'albumine toutes les heures",
+      "Restreindre l'oxygène à deux litres"
+     ],
+     "bonnes": [
+      0,
+      2,
+      5
+     ],
+     "a_choisir": 3,
+     "explication": "On arrête le saignement, on remplace le sang par du sang, on limite les cristalloïdes et on prévient l'hypothermie, qui aggrave l'acidose et la coagulopathie.",
+     "pourquoi_pas": {
+      "1": "Il dilue les facteurs de coagulation et refroidit.",
+      "3": "L'hémoglobine initiale peut être normale.",
+      "4": "Un vasopresseur ne remplace pas le volume perdu.",
+      "6": "Cette position diminue la perfusion.",
+      "7": "Elle ne corrige pas la coagulopathie.",
+      "8": "L'oxygénation doit être optimale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTR-essentiels",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCH-sang",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BHE-triade",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-09",
+      "KE-097-08"
+     ],
+     "enonce": "Quand appelez-vous le centre de traumatologie ? Choisissez-en UNE.",
+     "choix": [
+      "Après la tomodensitométrie de l'abdomen",
+      "Dès que la gravité est reconnue",
+      "Quand la tension est normale depuis une heure",
+      "Après la visite du chirurgien de garde demain"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Le transfert se demande tôt, pendant la réanimation. Les examens qui ne changent pas les gestes immédiats ne doivent pas le retarder.",
+     "pourquoi_pas": {
+      "0": "Cet examen retarde les soins définitifs.",
+      "2": "La stabilité peut demander une chirurgie au centre receveur.",
+      "3": "Le patient peut mourir d'ici là."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BTR-destination",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKP-tdm",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-097-02",
+   "milieu": "urgence",
+   "vignette": "Un autobus scolaire a quitté la route. Votre petit hôpital reçoit cinq victimes en dix minutes. Vous avez une seule salle de réanimation. A : enfant de 9 ans, saignement en jet de l'avant-bras, pâle. B : enfant de 8 ans, fracture fermée du poignet, marche. C : conducteur de 60 ans, sans pouls depuis 25 minutes. D : enfant de 10 ans, fémur déformé, pouls 100, bien perfusé. E : enfant de 7 ans, écorchures, pleure.",
+   "questions": [
+    {
+     "id": "Q-097-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-03"
+     ],
+     "enonce": "Quelle victime traitez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "L'enfant A",
+      "Le conducteur C",
+      "L'enfant D",
+      "L'enfant E"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'enfant A a une menace immédiate pour la vie qui se corrige par un geste simple et rapide : pression directe, puis garrot.",
+     "pourquoi_pas": {
+      "1": "La réanimation mobiliserait l'équipe avec très peu de chances de succès.",
+      "2": "Son état est grave, mais stable pour l'instant.",
+      "3": "Un enfant qui crie respire et est éveillé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAT-couleurs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BHE-pression",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-097-03"
+     ],
+     "enonce": "Quel principe guide vos décisions quand les victimes dépassent vos ressources ? Choisissez-en UNE.",
+     "choix": [
+      "Traiter selon l'ordre d'arrivée des ambulances",
+      "Traiter d'abord les patients les plus jeunes",
+      "Offrir les meilleurs soins possible à chacun",
+      "Offrir des soins suffisants au plus grand nombre"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Lors d'un afflux massif, l'objectif passe des meilleurs soins pour un patient aux soins minimaux acceptables pour le plus grand nombre.",
+     "pourquoi_pas": {
+      "0": "L'ordre d'arrivée ne reflète pas la gravité.",
+      "1": "L'âge ne définit pas la priorité.",
+      "2": "Cette norme n'est plus possible quand les ressources manquent."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAT-norme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAT-definition",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-007",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-097-05a"
+     ],
+     "enonce": "L'enfant A est maintenant garrotté. Quels signes précoces de choc cherchez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Une tachycardie",
+      "Une hypotension",
+      "Une bradycardie",
+      "Un remplissage capillaire lent",
+      "Des mains chaudes et rouges",
+      "Une perte de conscience"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Chez l'enfant, la tension artérielle reste normale jusqu'à une décompensation brutale. La tachycardie et la vasoconstriction périphérique apparaissent les premières.",
+     "pourquoi_pas": {
+      "1": "C'est un signe tardif chez l'enfant.",
+      "2": "Elle annonce un arrêt imminent.",
+      "4": "La peau serait froide et pâle.",
+      "5": "C'est un signe tardif."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKP-choc",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKP-compense",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-BPE-frequence",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-05c"
+     ],
+     "enonce": "Deux tentatives de voie veineuse échouent chez l'enfant A. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une troisième tentative au bras",
+      "Une réhydratation par sonde",
+      "Une voie intraosseuse",
+      "Une voie centrale jugulaire"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Après deux échecs chez un enfant en choc, la voie intraosseuse est rapide et fiable. Elle permet de donner du sang, des liquides et des médicaments.",
+     "pourquoi_pas": {
+      "0": "Elle fait perdre du temps précieux.",
+      "1": "L'absorption est trop lente en état de choc.",
+      "3": "Elle est longue et risquée dans ce contexte."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKP-osseuse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKP-sang",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-097-03",
+   "milieu": "urgence",
+   "vignette": "En janvier, un homme de 54 ans est amené à l'urgence après que sa voiture a quitté une route droite et heurté un banc de neige. Il est resté dehors environ une heure. Il est confus et sent l'alcool. Température rectale : 31,2 °C ; fréquence cardiaque : 52 ; tension artérielle : 102/64 mmHg. Il ne frissonne pas. Il porte un collet cervical et a une petite plaie au front. Aucune trace de freinage n'a été vue.",
+   "questions": [
+    {
+     "id": "Q-097-009",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-097-07"
+     ],
+     "enonce": "Quels examens cherchent la cause de l'accident ou de la confusion ? Choisissez-en TROIS.",
+     "choix": [
+      "Une glycémie capillaire",
+      "Un dosage de la vitamine B12",
+      "Un électrocardiogramme",
+      "Un bilan lipidique à jeun",
+      "Un dosage de l'alcool et des drogues",
+      "Une ostéodensitométrie",
+      "Un test de la fonction respiratoire",
+      "Un dosage de la vitamine D",
+      "Une vitesse de sédimentation"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Une sortie de route sans freinage fait chercher une cause médicale : hypoglycémie, arythmie, convulsion, intoxication, geste suicidaire. L'odeur d'alcool ne doit pas clore l'enquête.",
+     "pourquoi_pas": {
+      "1": "Elle n'explique pas un événement brusque.",
+      "3": "Il ne change pas la conduite immédiate.",
+      "5": "Elle n'aide pas ici.",
+      "6": "Il est impossible et inutile maintenant.",
+      "7": "Il est sans lien avec l'accident.",
+      "8": "Elle est peu spécifique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKP-glycemie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BHY-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-097-06"
+     ],
+     "enonce": "Comment interprétez-vous l'absence de frissons ? Choisissez-en UNE.",
+     "choix": [
+      "Elle montre que le patient se réchauffe",
+      "Elle indique une hypothermie modérée ou grave",
+      "Elle est un effet attendu de l'alcool à toute température",
+      "Elle suggère une erreur du thermomètre"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Entre 28 et 32 °C, le frisson cesse, l'état mental s'altère et le cœur ralentit. Chez un blessé, l'hypothermie augmente la mortalité.",
+     "pourquoi_pas": {
+      "0": "La température et l'état mental disent le contraire.",
+      "2": "L'alcool peut réduire les frissons, mais n'explique pas 31,2 °C.",
+      "3": "La mesure rectale concorde avec le tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BHY-moderee",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BHY-mortalite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-06"
+     ],
+     "enonce": "Comment le réchauffez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Lui faire faire des exercices",
+      "Lui donner une boisson alcoolisée",
+      "Retirer ses vêtements mouillés",
+      "Frictionner vigoureusement les membres",
+      "Lui donner un bain chaud debout",
+      "Utiliser de l'air chaud pulsé"
+     ],
+     "bonnes": [
+      2,
+      5
+     ],
+     "a_choisir": 2,
+     "explication": "On retire les vêtements mouillés, on isole, et on réchauffe activement le tronc avec de l'air pulsé et des solutés réchauffés. On le manipule doucement.",
+     "pourquoi_pas": {
+      "0": "L'exercice augmente la chute de température et le risque d'arythmie.",
+      "1": "L'alcool dilate les vaisseaux et aggrave la perte de chaleur.",
+      "3": "La friction abîme la peau et mobilise le sang froid.",
+      "4": "Il est instable et sa surveillance serait impossible."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BHY-rechauffement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKP-exposition",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-097-04",
+      "KE-097-07"
+     ],
+     "enonce": "Pourquoi ne pas retirer le collet cervical après un simple examen ? Choisissez-en UNE.",
+     "choix": [
+      "Le collet protège contre l'hypertension intracrânienne",
+      "Le collet doit rester en place au moins 24 heures",
+      "La plaie du front confirme une fracture du cou",
+      "L'intoxication et la confusion rendent l'examen peu fiable"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "L'intoxication, une conscience altérée ou une blessure qui distrait faussent l'examen du rachis. On maintient la restriction des mouvements et on demande une imagerie.",
+     "pourquoi_pas": {
+      "0": "Il peut au contraire augmenter la pression intracrânienne.",
+      "1": "On le retire dès que le rachis est évalué.",
+      "2": "Elle signale un choc à la tête, pas une fracture."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BRA-confusion",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BRA-risques",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-097-04",
+   "milieu": "urgence",
+   "vignette": "Un garçon de 5 mois est amené par sa mère parce qu'il « bouge moins le bras » depuis ce matin. Elle dit qu'il a roulé du divan sur le tapis. Il ne se retourne pas encore. Il a une ecchymose à l'oreille gauche et trois ecchymoses rondes sur le dos. La radiographie montre une fracture spiralée de l'humérus. Le nouveau conjoint de la mère répond aux questions à sa place.",
+   "questions": [
+    {
+     "id": "Q-097-013",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-097-12"
+     ],
+     "enonce": "Quels éléments font craindre une maltraitance ? Choisissez-en TROIS.",
+     "choix": [
+      "Une visite le jour même de la blessure",
+      "Un mécanisme incompatible avec son développement",
+      "L'âge jeune de la mère",
+      "Une ecchymose à l'oreille",
+      "La seule présence d'un nouveau conjoint",
+      "Des ecchymoses sur le dos avant la marche",
+      "Un tapis à l'endroit de la chute",
+      "Un bras moins mobile",
+      "L'inquiétude exprimée par la mère"
+     ],
+     "bonnes": [
+      1,
+      3,
+      5
+     ],
+     "a_choisir": 3,
+     "explication": "Un bébé qui ne se retourne pas ne roule pas d'un divan. Des ecchymoses à l'oreille ou au tronc chez un enfant qui ne se déplace pas sont des signaux d'alarme.",
+     "pourquoi_pas": {
+      "0": "Une consultation rapide est plutôt rassurante.",
+      "2": "L'âge maternel n'est pas un signe de maltraitance.",
+      "4": "La composition de la famille ne suffit pas à soupçonner.",
+      "6": "Il n'explique pas les ecchymoses.",
+      "7": "C'est la conséquence de la fracture.",
+      "8": "Elle est attendue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ECC-drapeaux",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKF-maltraitance",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-014",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-12"
+     ],
+     "enonce": "Après avoir soulagé sa douleur et immobilisé le bras, que faites-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Signaler la situation à la protection de la jeunesse",
+      "Confronter le conjoint devant la mère",
+      "Donner congé avec un rendez-vous en orthopédie",
+      "L'hospitaliser et demander un avis spécialisé",
+      "Attendre des preuves avant d'agir",
+      "Demander à la mère de changer sa version"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Le doute raisonnable suffit pour signaler. L'enfant reste en lieu sûr pendant l'évaluation : série osseuse, examen du fond d'œil, imagerie de la tête et bilan de coagulation selon l'avis spécialisé.",
+     "pourquoi_pas": {
+      "1": "La confrontation peut mettre l'enfant et la mère en danger.",
+      "2": "Le congé l'expose à une nouvelle blessure.",
+      "4": "Le signalement ne demande pas de preuve.",
+      "5": "On note les paroles exactes sans les influencer."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKF-maltraitance",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ECC-coagulation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-015",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-097-12"
+     ],
+     "enonce": "Quel examen du sang aide à écarter une autre cause des ecchymoses ? Choisissez-en UNE.",
+     "choix": [
+      "Un dosage du calcium ionisé",
+      "Un bilan hépatique complet",
+      "Une culture du sang",
+      "Un bilan de coagulation"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "L'hémophilie, la maladie de von Willebrand et une atteinte des plaquettes peuvent se présenter par des ecchymoses. Leur recherche ne retarde pas le signalement.",
+     "pourquoi_pas": {
+      "0": "Il explore la fragilité osseuse, pas les ecchymoses.",
+      "1": "Il cherche un traumatisme abdominal.",
+      "2": "Il n'y a pas de signe d'infection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ECC-coagulation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-097-05",
+   "milieu": "hopital",
+   "vignette": "Une cycliste de 28 ans, sans casque, a été heurtée par une auto. Vous la surveillez à l'unité d'un hôpital communautaire en attendant son transfert vers le centre de traumatologie. Elle a une fracture du bassin, un traumatisme crânien et des fractures du visage. L'équipe de transport arrive dans 30 minutes. L'état de conscience baisse : Glasgow 13, puis 8. Elle ronfle et saigne de la bouche. Un collet est en place.",
+   "questions": [
+    {
+     "id": "Q-097-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-04"
+     ],
+     "enonce": "Quel geste faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Une bascule de la tête vers l'arrière",
+      "Une sonde nasogastrique pour vider l'estomac",
+      "Une subluxation de la mâchoire et une aspiration",
+      "Un masque à haut débit sans autre geste"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La poussée de la mâchoire ouvre les voies respiratoires sans étendre le cou. On aspire le sang, on garde la tête dans l'axe et on prépare l'intubation avant le transport.",
+     "pourquoi_pas": {
+      "0": "L'extension du cou est dangereuse si le rachis est lésé.",
+      "1": "Elle est à éviter avec des fractures du visage.",
+      "3": "L'oxygène n'entre pas dans des voies obstruées."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKP-axe",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TKP-sonde",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-04"
+     ],
+     "enonce": "L'intubation, le masque et le dispositif supraglottique échouent. La saturation chute à 71 %. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une cricothyrotomie",
+      "Une nouvelle laryngoscopie",
+      "Un nouvel essai au masque",
+      "Un appel à l'anesthésiste"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'échec des trois modes de ventilation avec hypoxémie impose un accès chirurgical immédiat par le cou. Le retard est une cause connue de décès.",
+     "pourquoi_pas": {
+      "1": "Chaque tentative ajoute de l'œdème et du délai.",
+      "2": "Le masque a déjà échoué.",
+      "3": "L'appel ne doit pas retarder le geste."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AIR-cvco",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AIR-front",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-018",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-097-10"
+     ],
+     "enonce": "Que vérifiez-vous avant son départ ? Choisissez-en DEUX.",
+     "choix": [
+      "Une résonance magnétique du bassin",
+      "La fixation du tube et des voies veineuses",
+      "La signature du consentement au don d'organes",
+      "Un repas léger pour le trajet",
+      "Un rapport verbal complet au médecin receveur",
+      "Un retrait de la ceinture pelvienne"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Le transport déloge les tubes et les voies. On sécurise tout, on envoie du personnel et des médicaments, et on parle directement au médecin receveur.",
+     "pourquoi_pas": {
+      "0": "Elle retarde le transfert.",
+      "2": "Ce n'est pas le moment de cette discussion.",
+      "3": "Elle doit rester à jeun.",
+      "5": "Elle stabilise le bassin et reste en place."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TKP-transfert",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-097-019",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-097-11"
+     ],
+     "enonce": "Pour l'école du quartier, quels messages de prévention ont le plus de poids ? Choisissez-en DEUX.",
+     "choix": [
+      "Porter un casque homologué à vélo",
+      "Rouler sur le trottoir en ville",
+      "Porter des vêtements foncés",
+      "S'asseoir à l'avant dès cinq ans",
+      "Garder l'enfant dans un siège adapté à sa taille",
+      "Circuler à contresens pour voir les autos"
+     ],
+     "bonnes": [
+      0,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Le casque réduit les blessures à la tête. La ceinture et le siège d'auto adapté diminuent de moitié environ le risque de décès ou de blessure grave.",
+     "pourquoi_pas": {
+      "1": "Le trottoir expose aux collisions aux entrées.",
+      "2": "Ils rendent le cycliste moins visible.",
+      "3": "Le siège arrière est plus sûr pour les enfants.",
+      "5": "Les autos ne s'attendent pas à un vélo de ce côté."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SAA-moitie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SAA-enfant",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

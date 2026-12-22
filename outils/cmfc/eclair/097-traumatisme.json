@@ -1,0 +1,896 @@
+{
+  "sujet": {
+    "rang": 97,
+    "titre": "Traumatisme"
+  },
+  "note": "Lot 13, questions éclair.",
+  "questions": [
+    {
+      "id": "E-097-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-01"
+      ],
+      "enonce": "Dans la séquence d'évaluation d'un traumatisé, que traite-t-on avant les voies respiratoires ?",
+      "choix": [
+        "Une hémorragie massive",
+        "Une fracture fermée",
+        "Une plaie du cuir chevelu",
+        "Une confusion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La séquence débute par la maîtrise de l'hémorragie, puis les voies respiratoires, la respiration et la circulation.",
+      "sources": [
+        {
+          "extrait": "SRC-BTR-abcde",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-002",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-097-01"
+      ],
+      "enonce": "Que prévoir si les parents assistent à la réanimation de leur enfant ?",
+      "choix": [
+        "Une personne pour les soutenir",
+        "Un document à signer",
+        "Une limite de cinq minutes",
+        "Une place dans le corridor"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un membre de l'équipe se consacre à la famille présente.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-famille",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-02"
+      ],
+      "enonce": "Comment diagnostiquer un pneumothorax sous tension chez un patient instable ?",
+      "choix": [
+        "Par l'examen clinique",
+        "Par une scanographie",
+        "Par un gaz artériel",
+        "Par une bronchoscopie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On décompresse rapidement dès que l'état respiratoire et hémodynamique se détériore.",
+      "sources": [
+        {
+          "extrait": "SRC-BTH-decompression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-004",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-097-02"
+      ],
+      "enonce": "Que peut aggraver la ventilation en pression positive chez un blessé du thorax ?",
+      "choix": [
+        "Un pneumothorax sous tension",
+        "Une fracture de la clavicule",
+        "Un reflux gastrique",
+        "Une hernie hiatale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un pneumothorax sous tension non traité s'aggrave avec la pression positive.",
+      "sources": [
+        {
+          "extrait": "SRC-BTH-pression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-02"
+      ],
+      "enonce": "Que faire si l'état se détériore après avoir scellé une plaie soufflante du thorax ?",
+      "choix": [
+        "Soulever le pansement",
+        "Ajouter un second pansement",
+        "Comprimer davantage la plaie",
+        "Coucher le blessé à plat"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le pansement peut créer un pneumothorax sous tension : le soulever libère la pression.",
+      "sources": [
+        {
+          "extrait": "SRC-BTH-pansement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-02",
+        "KE-097-05b"
+      ],
+      "enonce": "À quel type de choc appartient la tamponnade péricardique ?",
+      "choix": [
+        "Obstructif",
+        "Hypovolémique",
+        "Distributif",
+        "Neurogène"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La pression empêche le sang de revenir au ventricule ; le traitement est de l'enlever.",
+      "sources": [
+        {
+          "extrait": "SRC-BCH-obstructif",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-05b"
+      ],
+      "enonce": "Quelle est la cause la plus fréquente de choc chez un traumatisé ?",
+      "choix": [
+        "L'hémorragie",
+        "La lésion de la moelle",
+        "La tamponnade",
+        "L'anaphylaxie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La perte de sang est la première cause à chercher.",
+      "sources": [
+        {
+          "extrait": "SRC-BHE-cause",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-05b"
+      ],
+      "enonce": "Quel signe distingue un choc neurogène d'un choc hémorragique ?",
+      "choix": [
+        "Une bradycardie",
+        "Une peau froide",
+        "Une hypotension",
+        "Une tachypnée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La perte du tonus vasculaire donne une peau chaude et un pouls lent.",
+      "sources": [
+        {
+          "extrait": "SRC-BCH-neurogenique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-05a"
+      ],
+      "enonce": "Quel signe de choc apparaît le premier chez un enfant blessé ?",
+      "choix": [
+        "La tachycardie",
+        "L'hypotension",
+        "La bradycardie",
+        "L'anurie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La tension reste normale jusqu'à une décompensation rapide.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-choc",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TKP-compense",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-05b",
+        "KE-097-05a"
+      ],
+      "enonce": "Quelle part du volume sanguin peut être perdue avant une baisse nette de la tension ?",
+      "choix": [
+        "Jusqu'à 30 %",
+        "Jusqu'à 5 %",
+        "Jusqu'à 10 %",
+        "Jusqu'à 60 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La baisse importante de la tension se manifeste à partir d'une hémorragie de classe III.",
+      "sources": [
+        {
+          "extrait": "SRC-BHE-classes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-05c"
+      ],
+      "enonce": "Quel liquide limiter chez un traumatisé en choc hémorragique ?",
+      "choix": [
+        "Les cristalloïdes",
+        "Les globules rouges",
+        "Le plasma",
+        "Les plaquettes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On remplace le sang par des produits sanguins équilibrés et on arrête le saignement.",
+      "sources": [
+        {
+          "extrait": "SRC-BTR-essentiels",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BCH-sang",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-05c"
+      ],
+      "enonce": "Dans quel délai après la blessure donner l'acide tranexamique ?",
+      "choix": [
+        "Dans les 3 heures",
+        "Dans les 12 heures",
+        "Dans les 24 heures",
+        "Dans les 72 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On l'envisage dans les trois heures suivant la blessure.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-sang",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-05c"
+      ],
+      "enonce": "Quelle voie choisir après deux échecs de voie veineuse chez un enfant en choc ?",
+      "choix": [
+        "Intraosseuse",
+        "Rectale",
+        "Sous-cutanée",
+        "Intramusculaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La voie intraosseuse se pose tôt.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-osseuse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-04"
+      ],
+      "enonce": "Que faire si l'intubation, le masque et le dispositif supraglottique échouent ?",
+      "choix": [
+        "Un accès par le cou",
+        "Une nouvelle intubation",
+        "Une trachéotomie planifiée",
+        "Une sédation plus légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'accès chirurgical antérieur du cou ne doit pas être retardé.",
+      "sources": [
+        {
+          "extrait": "SRC-AIR-cvco",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-AIR-front",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-097-04"
+      ],
+      "enonce": "Quel dispositif éviter devant des fractures du visage ?",
+      "choix": [
+        "La sonde nasogastrique",
+        "La sonde orogastrique",
+        "Le masque facial",
+        "La canule intraveineuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On l'évite en présence d'une blessure du visage ou d'un traumatisme crânien important.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-sonde",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-03"
+      ],
+      "enonce": "Quelle couleur de triage désigne la victime à traiter immédiatement ?",
+      "choix": [
+        "Rouge",
+        "Jaune",
+        "Vert",
+        "Noir"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le rouge exige une intervention vitale immédiate ; le jaune, dans deux à quatre heures.",
+      "sources": [
+        {
+          "extrait": "SRC-CAT-couleurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-03"
+      ],
+      "enonce": "Quel est le but des soins lors d'un afflux massif de victimes ?",
+      "choix": [
+        "Aider le plus de personnes",
+        "Offrir le soin optimal à chacun",
+        "Suivre l'ordre d'arrivée",
+        "Transférer tout le monde"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La norme devient le soin minimal acceptable pour le plus grand nombre.",
+      "sources": [
+        {
+          "extrait": "SRC-CAT-norme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-06"
+      ],
+      "enonce": "Sous quelle température centrale parle-t-on d'hypothermie ?",
+      "choix": [
+        "35 °C",
+        "33 °C",
+        "34 °C",
+        "36 °C"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypothermie est une température centrale sous 35 °C.",
+      "sources": [
+        {
+          "extrait": "SRC-BHY-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-06"
+      ],
+      "enonce": "Quel signe disparaît quand l'hypothermie devient modérée ?",
+      "choix": [
+        "Le frisson",
+        "Le pouls",
+        "La respiration",
+        "La douleur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Entre 28 et 32 °C, l'état mental est altéré et le frisson cesse.",
+      "sources": [
+        {
+          "extrait": "SRC-BHY-moderee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-097-06"
+      ],
+      "enonce": "Avec quels troubles l'hypothermie forme-t-elle la triade mortelle du traumatisme ?",
+      "choix": [
+        "Acidose et coagulopathie",
+        "Anémie et hypoglycémie",
+        "Hypoxie et hypercalcémie",
+        "Alcalose et thrombose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Prévenir l'hypothermie fait partie de la maîtrise de l'hémorragie.",
+      "sources": [
+        {
+          "extrait": "SRC-BHE-triade",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-021",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-097-07"
+      ],
+      "enonce": "Quelle cause métabolique chercher chez un blessé dont la conscience est altérée ?",
+      "choix": [
+        "L'hypoglycémie",
+        "L'hypothyroïdie",
+        "L'hyperuricémie",
+        "L'hypocholestérolémie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La glycémie capillaire se mesure dès le début.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-glycemie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-097-07"
+      ],
+      "enonce": "Que demander au témoin d'un accident d'auto sans cause apparente ?",
+      "choix": [
+        "S'il y a eu une convulsion",
+        "Si la chaussée était mouillée",
+        "Si le conducteur avait mangé",
+        "Si la voiture a pivoté"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Convulsion, intoxication, accident vasculaire cérébral et urgence métabolique peuvent précéder l'accident.",
+      "sources": [
+        {
+          "extrait": "SRC-BHY-causes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-08"
+      ],
+      "enonce": "Quel examen peut-on faire au chevet d'un traumatisé instable ?",
+      "choix": [
+        "Une échographie ciblée",
+        "Une scanographie",
+        "Une résonance magnétique",
+        "Une angiographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle cherche un épanchement péricardique, un pneumothorax et du liquide abdominal.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-echo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-08",
+        "KE-097-09"
+      ],
+      "enonce": "Que faire de la scanographie si l'enfant blessé doit être transféré ?",
+      "choix": [
+        "La laisser au centre receveur",
+        "La faire avant le départ",
+        "La faire deux fois",
+        "La remplacer par une scintigraphie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'imagerie ne doit pas retarder le transport.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-tdm",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-097-10"
+      ],
+      "enonce": "Que doit-on sécuriser avant le transfert d'un traumatisé ?",
+      "choix": [
+        "Les voies respiratoires et veineuses",
+        "Les radiographies de contrôle du bassin",
+        "Les effets personnels du patient",
+        "Le rendez-vous de suivi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On communique tôt avec le centre et on poursuit l'analgésie.",
+      "sources": [
+        {
+          "extrait": "SRC-TKP-transfert",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-026",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-097-11"
+      ],
+      "enonce": "De combien la ceinture réduit-elle le risque de décès ou de blessure grave ?",
+      "choix": [
+        "De moitié",
+        "D'un dixième",
+        "D'un quart",
+        "De 5 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle est aussi recommandée pendant la grossesse.",
+      "sources": [
+        {
+          "extrait": "SRC-SAA-moitie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SAA-enceinte",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-097-027",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-097-12"
+      ],
+      "enonce": "Quelle ecchymose fait craindre une maltraitance ?",
+      "choix": [
+        "Sur l'oreille d'un bébé",
+        "Sur le tibia d'un écolier",
+        "Sur le front d'un trottineur",
+        "Sur le genou d'une fillette"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une ecchymose à l'oreille, au cou ou au tronc, ou chez un bébé qui ne se déplace pas, est un signal d'alarme.",
+      "sources": [
+        {
+          "extrait": "SRC-ECC-drapeaux",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ECC-accident",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,788 @@
+{
+  "sujet": {
+    "rang": 8,
+    "titre": "Arthropathie"
+  },
+  "note": "Lot 13, questions éclair.",
+  "questions": [
+    {
+      "id": "E-008-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-01"
+      ],
+      "enonce": "Quel examen confirme une goutte tout en permettant de chercher une infection ?",
+      "choix": [
+        "L'analyse du liquide articulaire",
+        "Le dosage de l'urate sérique",
+        "La scanographie de l'articulation",
+        "Le dosage du facteur rhumatoïde"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les cristaux d'urate confirment la goutte ; la coloration de Gram et la culture cherchent l'infection.",
+      "sources": [
+        {
+          "extrait": "SRC-GOU-ponction",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-02"
+      ],
+      "enonce": "Comment sont les cristaux d'urate au microscope à lumière polarisée ?",
+      "choix": [
+        "En aiguille, biréfringence négative",
+        "Rhomboïdes, biréfringence positive",
+        "Cubiques, sans biréfringence du tout",
+        "Ronds, biréfringence fortement positive"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les cristaux d'urate monosodique ont la forme d'aiguilles et une biréfringence négative.",
+      "sources": [
+        {
+          "extrait": "SRC-GOU-ponction",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-02"
+      ],
+      "enonce": "Que conclure d'un urate sanguin normal pendant une crise typique au gros orteil ?",
+      "choix": [
+        "La goutte reste possible",
+        "La goutte est exclue",
+        "L'infection est confirmée",
+        "La pseudogoutte est certaine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un urate normal n'exclut pas la goutte.",
+      "sources": [
+        {
+          "extrait": "SRC-GOU-urate",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-008-07a",
+        "KE-008-02"
+      ],
+      "enonce": "Quel médicament faut-il chercher dans la liste d'un patient atteint d'une première goutte ?",
+      "choix": [
+        "Un diurétique",
+        "Une statine",
+        "Un antihistaminique",
+        "Un bronchodilatateur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les facteurs de risque comprennent l'âge, l'insuffisance rénale chronique et la déshydratation, dont celle causée par un diurétique.",
+      "sources": [
+        {
+          "extrait": "SRC-GOU-facteurs",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-008-07b"
+      ],
+      "enonce": "Que faire de l'allopurinol déjà prescrit quand une crise de goutte survient ?",
+      "choix": [
+        "Le poursuivre",
+        "L'arrêter une semaine",
+        "Doubler la dose",
+        "Le remplacer par la colchicine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un traitement hypouricémiant déjà en place se poursuit pendant la crise.",
+      "sources": [
+        {
+          "extrait": "SRC-GOU-hypouricemiant",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-008-07b"
+      ],
+      "enonce": "Quelle cible d'urate vise-t-on avec un traitement hypouricémiant ?",
+      "choix": [
+        "Moins de 360 μmol/L",
+        "Moins de 150 μmol/L",
+        "Moins de 480 μmol/L",
+        "Moins de 600 μmol/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dose est ajustée jusqu'à un urate inférieur à 360 μmol/L.",
+      "sources": [
+        {
+          "extrait": "SRC-GOU-hypouricemiant",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-007",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-008-07b"
+      ],
+      "enonce": "Combien de temps donner une prophylaxie des crises au début d'un hypouricémiant ?",
+      "choix": [
+        "3 à 6 mois",
+        "3 à 6 jours",
+        "1 à 2 semaines",
+        "2 à 3 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La colchicine, le naproxène ou la prednisone sont donnés pendant les trois à six premiers mois.",
+      "sources": [
+        {
+          "extrait": "SRC-GOU-prophylaxie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-008-07b"
+      ],
+      "enonce": "Dans quel délai le traitement d'une crise de goutte est-il le plus efficace ?",
+      "choix": [
+        "Dans les 24 heures",
+        "Après une semaine",
+        "Au troisième jour",
+        "Après la baisse de l'urate"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un traitement commencé dans les 24 heures réduit l'intensité et la durée de la crise.",
+      "sources": [
+        {
+          "extrait": "SRC-GOU-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-008-02"
+      ],
+      "enonce": "Quelle durée de raideur matinale oriente vers une arthrite inflammatoire ?",
+      "choix": [
+        "Plus de 30 minutes",
+        "Moins de 5 minutes",
+        "Environ 10 minutes",
+        "Environ 15 minutes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La raideur de l'arthrose dure habituellement moins de 30 minutes.",
+      "sources": [
+        {
+          "extrait": "SRC-PRB-inflammatoire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-02"
+      ],
+      "enonce": "Quelles articulations gonflées des deux côtés évoquent une polyarthrite rhumatoïde ?",
+      "choix": [
+        "Les métacarpophalangiennes",
+        "Les interphalangiennes distales",
+        "Les sacro-iliaques",
+        "Les sternoclaviculaires"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'atteinte symétrique des mains et des pieds, surtout métacarpophalangienne et métatarsophalangienne, est caractéristique.",
+      "sources": [
+        {
+          "extrait": "SRC-PRB-criteres",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-02"
+      ],
+      "enonce": "Sur quoi repose le diagnostic de polyarthrite rhumatoïde ?",
+      "choix": [
+        "Sur le tableau clinique",
+        "Sur le facteur rhumatoïde",
+        "Sur les radiographies",
+        "Sur une biopsie synoviale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Aucun test ne pose le diagnostic de façon fiable : il est clinique.",
+      "sources": [
+        {
+          "extrait": "SRC-PRB-clinique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-008-10"
+      ],
+      "enonce": "Pourquoi commencer tôt un antirhumatismal modificateur de la maladie ?",
+      "choix": [
+        "Il limite les dommages articulaires",
+        "Il guérit la maladie en semaines",
+        "Il remplace la rééducation",
+        "Il évite toute surveillance sanguine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Donné tôt, il change le cours de la maladie et réduit les dommages et l'incapacité.",
+      "sources": [
+        {
+          "extrait": "SRC-PRB-precoce",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-008-08"
+      ],
+      "enonce": "De combien le risque de décès cardiovasculaire est-il augmenté dans la polyarthrite rhumatoïde ?",
+      "choix": [
+        "Environ deux fois",
+        "Environ dix fois",
+        "Environ vingt fois",
+        "Il est inchangé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le risque est deux fois celui de la population : on traite donc les facteurs de risque.",
+      "sources": [
+        {
+          "extrait": "SRC-PRB-cardio",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-008-08"
+      ],
+      "enonce": "Quelle maladie osseuse faut-il prévenir et dépister dans la polyarthrite rhumatoïde ?",
+      "choix": [
+        "L'ostéoporose",
+        "La maladie de Paget",
+        "L'ostéomalacie",
+        "L'ostéopétrose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'évaluation de l'ostéoporose et les vaccins contre la grippe et le pneumocoque font partie du suivi.",
+      "sources": [
+        {
+          "extrait": "SRC-PRB-chronique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-02"
+      ],
+      "enonce": "Quand demander des anticorps antinucléaires devant des arthralgies ?",
+      "choix": [
+        "Si la clinique évoque un lupus",
+        "Dès la première douleur",
+        "Avant toute ponction articulaire",
+        "À chaque bilan annuel"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ils sont positifs chez jusqu'à 20 % des personnes en santé et ne servent pas au dépistage.",
+      "sources": [
+        {
+          "extrait": "SRC-CWR-ana",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-008-06"
+      ],
+      "enonce": "Quel symptôme oriente vers un lupus chez une femme atteinte de polyarthralgies ?",
+      "choix": [
+        "Des ulcères buccaux",
+        "Des nausées matinales",
+        "Une toux grasse",
+        "Une vision double"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Fatigue, fièvre, éruption, ulcères buccaux et perte de cheveux accompagnent souvent l'arthrite du lupus.",
+      "sources": [
+        {
+          "extrait": "SRC-HLUP-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-008-08",
+        "KE-008-06"
+      ],
+      "enonce": "Quel symptôme chercher chez une personne atteinte de polymyalgie rhumatismale ?",
+      "choix": [
+        "Une claudication de la mâchoire",
+        "Une douleur au gros orteil",
+        "Un écoulement urétral",
+        "Une toux sèche nocturne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La céphalée, le trouble visuel, la claudication de la mâchoire et l'artère temporale sensible évoquent une artérite à cellules géantes.",
+      "sources": [
+        {
+          "extrait": "SRC-PMR-arterite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-008-08"
+      ],
+      "enonce": "Que faire devant une polymyalgie rhumatismale avec une nouvelle perte de vision ?",
+      "choix": [
+        "Donner la prednisone sans attendre",
+        "Attendre la biopsie avant de traiter",
+        "Donner un AINS à pleine dose",
+        "Revoir le patient dans un mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On commence la prednisone à 40-60 mg par jour et on demande une biopsie en urgence.",
+      "sources": [
+        {
+          "extrait": "SRC-PMR-arterite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-08"
+      ],
+      "enonce": "Quelle atteinte des yeux complique une spondylite ankylosante ?",
+      "choix": [
+        "Une iritis",
+        "Une cataracte",
+        "Un glaucome",
+        "Une rétinite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'iritis donne un œil rouge, douloureux et sensible à la lumière.",
+      "sources": [
+        {
+          "extrait": "SRC-HSP-iritis",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-008-01",
+        "KE-008-03"
+      ],
+      "enonce": "Quand donner l'antibiotique si l'on soupçonne une arthrite septique ?",
+      "choix": [
+        "Juste après la ponction",
+        "Au résultat de la culture",
+        "Avant la ponction",
+        "Après la résonance magnétique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ponctionne d'abord, puis on traite sans délai pour éviter un dommage permanent.",
+      "sources": [
+        {
+          "extrait": "SRC-PRB-ponction",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HAS-urgence",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-04"
+      ],
+      "enonce": "Quelle lésion chercher chez un enfant qui semble avoir une entorse ?",
+      "choix": [
+        "Une fracture du cartilage conjugal",
+        "Une rupture du tendon d'Achille",
+        "Une ostéochondrite de la rotule",
+        "Une bursite infectieuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une force qui cause une entorse chez l'adulte peut léser la plaque de croissance chez l'enfant.",
+      "sources": [
+        {
+          "extrait": "SRC-HCR-entorse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-008-09b"
+      ],
+      "enonce": "Quelle place ont les opioïdes dans l'arthrose de la hanche ou du genou ?",
+      "choix": [
+        "Après les autres traitements",
+        "En première intention",
+        "En prévention de la douleur",
+        "Au coucher seulement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ils ne sont pas supérieurs aux autres analgésiques pour la fonction ; on optimise d'abord les autres mesures.",
+      "sources": [
+        {
+          "extrait": "SRC-CWR-opioides",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CWO-opioides",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-008-02"
+      ],
+      "enonce": "Que faire d'une résonance magnétique demandée pour une arthrose du genou visible à la radiographie ?",
+      "choix": [
+        "Y renoncer",
+        "La devancer",
+        "La répéter en charge",
+        "La faire avec contraste"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle ajoute rarement un renseignement utile au diagnostic ou au traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-CWO-irm",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-008-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-008-05"
+      ],
+      "enonce": "Quel exercice aide à prévenir une nouvelle entorse de la cheville ?",
+      "choix": [
+        "L'équilibre sur un pied",
+        "La course en descente",
+        "Le saut avec une charge",
+        "L'étirement passif du genou"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Étirement, renforcement et équilibre favorisent la guérison et préviennent les récidives.",
+      "sources": [
+        {
+          "extrait": "SRC-HEN-reeducation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

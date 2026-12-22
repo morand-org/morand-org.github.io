@@ -1,0 +1,873 @@
+{
+ "sujet": {
+  "rang": 8,
+  "titre": "Arthropathie"
+ },
+ "note": "Lot 13. Goutte, arthrite infectieuse, polyarthrite rhumatoïde, polymyalgie, arthrose et entorse.",
+ "cas": [
+  {
+   "id": "C-008-01",
+   "milieu": "urgence",
+   "vignette": "Un homme de 67 ans consulte à l'urgence pour un genou droit chaud, rouge et enflé depuis hier. Il a eu deux crises de goutte au gros orteil. Il prend de l'hydrochlorothiazide pour une hypertension et son débit de filtration glomérulaire est de 34 mL/min. Il a reçu une infiltration de corticostéroïde dans ce genou il y a dix jours. Température : 38,4 °C. Toute mobilisation du genou est très douloureuse.",
+   "questions": [
+    {
+     "id": "Q-008-001",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-008-01"
+     ],
+     "enonce": "Vous ponctionnez le genou avant tout antibiotique. Quelles analyses demandez-vous sur le liquide ? Choisissez-en DEUX.",
+     "choix": [
+      "Une recherche de cristaux",
+      "Un dosage de l'urate",
+      "Un dosage du facteur rhumatoïde",
+      "Une coloration de Gram et une culture",
+      "Une électrophorèse des protéines",
+      "Une mesure de la viscosité"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une goutte et une arthrite septique peuvent coexister : on cherche les cristaux et on élimine l'infection par une coloration de Gram et une culture.",
+     "pourquoi_pas": {
+      "1": "Il ne distingue pas la goutte de l'infection.",
+      "2": "Il se dose au besoin dans le sang et n'aide pas ici.",
+      "4": "Elle ne répond pas à la question urgente.",
+      "5": "Elle est peu utile et ne change pas la conduite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GOU-ponction",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PRB-ponction",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-008-01",
+      "KE-008-02"
+     ],
+     "enonce": "La microscopie montre des cristaux en aiguille à biréfringence négative. La culture est en cours. Comment interprétez-vous ce résultat ? Choisissez-en UNE.",
+     "choix": [
+      "La goutte est confirmée et l'infection est écartée",
+      "L'infection reste possible malgré les cristaux",
+      "Les cristaux sont un artéfact de l'infiltration",
+      "La pseudogoutte est le diagnostic le plus probable"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Les cristaux d'urate confirment la goutte, mais n'excluent pas une infection, surtout avec de la fièvre et une infiltration récente.",
+     "pourquoi_pas": {
+      "0": "Les deux maladies peuvent coexister.",
+      "2": "Des aiguilles à biréfringence négative sont des cristaux d'urate.",
+      "3": "Les cristaux de pyrophosphate sont rhomboïdes, à biréfringence faiblement positive."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GOU-ponction",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAS-portes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-008-07b",
+      "KE-008-07a"
+     ],
+     "enonce": "La culture reste négative et il ne fait plus de fièvre. L'orthopédiste conclut à une goutte. Quel traitement de la crise convient le mieux ? Choisissez-en UNE.",
+     "choix": [
+      "De l'indométacine à pleine dose",
+      "De l'allopurinol à forte dose",
+      "De la prednisone par la bouche",
+      "De l'oxycodone en monothérapie"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Les AINS, la colchicine et les corticostéroïdes sont tous de première intention ; le choix dépend des maladies associées. Avec un débit de filtration de 34 mL/min, un corticostéroïde est le choix le plus sûr.",
+     "pourquoi_pas": {
+      "0": "Un AINS risque d'aggraver l'insuffisance rénale.",
+      "1": "Il prévient les crises, mais ne traite pas celle-ci.",
+      "3": "Il ne traite pas l'inflammation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GOU-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GOU-facteurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-008-07b",
+      "KE-008-02"
+     ],
+     "enonce": "C'est sa troisième crise en un an. Vous prévoyez un traitement hypouricémiant. Comment réduisez-vous le risque de crise au début de ce traitement ? Choisissez-en UNE.",
+     "choix": [
+      "Arrêter le médicament à chaque nouvelle crise",
+      "Donner une prophylaxie pendant les 3 à 6 premiers mois",
+      "Viser un urate normal dès la première semaine",
+      "Remplacer l'hydratation par un diurétique de l'anse"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une prophylaxie (colchicine, naproxène ou prednisone, selon le patient) couvre les trois à six premiers mois. La dose de l'hypouricémiant s'ajuste chaque mois pour un urate sous 360 μmol/L.",
+     "pourquoi_pas": {
+      "0": "Il se poursuit pendant les crises.",
+      "2": "Une baisse rapide déclenche des crises.",
+      "3": "Les diurétiques favorisent la goutte."
+     },
+     "perle": "Chez ce patient, la colchicine se donne à dose réduite et le naproxène est à éviter à cause de son rein.",
+     "sources": [
+      {
+       "extrait": "SRC-GOU-prophylaxie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GOU-hypouricemiant",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-008-02",
+   "milieu": "bureau",
+   "vignette": "Une femme de 44 ans, éducatrice en garderie, consulte pour des douleurs aux mains depuis sept semaines. Elle a de la difficulté à fermer le poing le matin et dit qu'il lui faut presque deux heures pour « se dérouiller ». Elle est fatiguée. Sa mère a une polyarthrite rhumatoïde. À l'examen, les articulations métacarpophalangiennes et les poignets sont gonflés et sensibles des deux côtés.",
+   "questions": [
+    {
+     "id": "Q-008-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-008-06",
+      "KE-008-02"
+     ],
+     "enonce": "Quelles questions aident à repérer une autre maladie systémique ? Choisissez-en TROIS.",
+     "choix": [
+      "Avez-vous des ulcères dans la bouche ou une éruption au soleil ?",
+      "Avez-vous déjà eu une fracture du poignet ?",
+      "Avez-vous du psoriasis ?",
+      "Faites-vous craquer vos doigts ?",
+      "Avez-vous une diarrhée avec du sang ?",
+      "Êtes-vous droitière ou gauchère ?",
+      "Avez-vous mal au pouce en ouvrant un pot ?",
+      "Portez-vous des charges lourdes au travail ?",
+      "Avez-vous déjà porté une orthèse plantaire ?"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Des ulcères buccaux et une photosensibilité évoquent un lupus, le psoriasis une arthrite psoriasique, et une diarrhée sanglante une maladie inflammatoire de l'intestin.",
+     "pourquoi_pas": {
+      "1": "Elle peut expliquer de l'arthrose locale, pas une atteinte symétrique.",
+      "3": "Cette habitude ne cause pas d'arthrite.",
+      "5": "La latéralité n'oriente pas le diagnostic.",
+      "6": "Cette plainte oriente vers une rhizarthrose.",
+      "7": "Cela oriente vers une surcharge mécanique.",
+      "8": "Cela n'oriente pas vers une maladie systémique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRB-autres",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLUP-symptomes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-008-02"
+     ],
+     "enonce": "Quel élément de l'histoire appuie le plus une douleur inflammatoire plutôt que mécanique ? Choisissez-en UNE.",
+     "choix": [
+      "Une raideur matinale de plus de 30 minutes",
+      "Une douleur qui augmente en fin de journée",
+      "Un gonflement osseux des jointures",
+      "Un craquement audible à la mobilisation"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La raideur matinale prolongée, la douleur au repos et le gonflement des tissus mous orientent vers une arthrite inflammatoire.",
+     "pourquoi_pas": {
+      "1": "Une douleur à l'effort oriente vers l'arthrose.",
+      "2": "Il se voit dans l'arthrose.",
+      "3": "Il est fréquent et peu spécifique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRB-inflammatoire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWR-suspecte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-008-10"
+     ],
+     "enonce": "Le facteur rhumatoïde est négatif et la protéine C réactive est élevée. Le rendez-vous en rhumatologie est dans quatre mois. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Écarter la polyarthrite et rassurer la patiente",
+      "Attendre l'avis du rhumatologue avant de traiter",
+      "Donner un opioïde en attendant la consultation",
+      "Demander un rendez-vous urgent et amorcer un ARMM"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La polyarthrite rhumatoïde est un diagnostic clinique. Un antirhumatismal modificateur de la maladie (ARMM) donné tôt réduit les dommages. On peut le commencer avant la consultation, qu'on demande en urgence.",
+     "pourquoi_pas": {
+      "0": "Un facteur rhumatoïde négatif n'exclut pas la maladie.",
+      "1": "Quatre mois sans traitement laissent progresser les érosions.",
+      "2": "Il ne freine pas l'inflammation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRB-demarrage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PRB-precoce",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-PRB-clinique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-008",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-008-09a",
+      "KE-008-09c"
+     ],
+     "enonce": "Elle a du mal à habiller les enfants et songe à quitter son emploi. Quelles mesures proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Un repos strict des mains pour trois mois",
+      "Une consultation en ergothérapie",
+      "Des orthèses rigides portées jour et nuit",
+      "Une évaluation de ses tâches et des adaptations au travail",
+      "Une chirurgie préventive des poignets",
+      "Un arrêt de travail sans date de retour"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "On mesure l'effet de la maladie sur les activités quotidiennes et le travail. L'ergothérapie et l'adaptation des tâches aident à garder l'emploi et l'autonomie.",
+     "pourquoi_pas": {
+      "0": "L'immobilité prolongée enraidit et affaiblit.",
+      "2": "Un port continu entraîne une perte de force.",
+      "4": "Elle n'a pas de place à ce stade.",
+      "5": "Un arrêt prolongé non planifié réduit les chances de retour."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRB-reeducation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAR-base",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-008-03",
+   "milieu": "bureau",
+   "vignette": "Un étudiant de 22 ans consulte au service de santé de l'université pour un genou gauche enflé depuis trois jours, sans traumatisme. Il a eu mal au poignet la semaine dernière, puis cette douleur a disparu. Il a de petites pustules sur les mains. Il a deux partenaires depuis l'été et utilise le condom de façon irrégulière. Température : 38,1 °C.",
+   "questions": [
+    {
+     "id": "Q-008-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-008-03"
+     ],
+     "enonce": "Quels autres renseignements cherchez-vous en priorité ? Choisissez-en DEUX.",
+     "choix": [
+      "Un écoulement urétral ou une brûlure à la miction",
+      "Une ancienne entorse du genou",
+      "Une raideur du dos chez son père",
+      "Une infection transmissible chez ses partenaires",
+      "Une consommation élevée de fruits de mer",
+      "Un changement récent de chaussures de sport"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Chez un adulte jeune, une arthrite avec fièvre, douleurs migratrices et pustules évoque une infection gonococcique disséminée. On cherche des symptômes génitaux et une exposition.",
+     "pourquoi_pas": {
+      "1": "Elle n'explique ni la fièvre ni les pustules.",
+      "2": "Elle orienterait vers une spondylarthrite, moins probable ici.",
+      "4": "La goutte est rare à cet âge.",
+      "5": "Une cause mécanique ne donne pas de fièvre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRB-autres",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAS-portes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-008-03",
+      "KE-008-01"
+     ],
+     "enonce": "Quel examen du genou passe avant le traitement antibiotique ? Choisissez-en UNE.",
+     "choix": [
+      "Une ponction articulaire avec culture",
+      "Une imagerie par résonance magnétique",
+      "Une radiographie en charge des deux genoux",
+      "Une échographie des ligaments"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La ponction est indiquée dès qu'on soupçonne une infection, et les antibiotiques se donnent après. On ajoute des prélèvements génitaux, pharyngés et rectaux selon les pratiques.",
+     "pourquoi_pas": {
+      "1": "Elle retarde le diagnostic.",
+      "2": "Elle est normale au début d'une arthrite infectieuse.",
+      "3": "Une lésion ligamentaire n'explique pas la fièvre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRB-ponction",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GOU-differentiel",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-008-03",
+      "KE-008-01"
+     ],
+     "enonce": "Le liquide est trouble. Où ce patient doit-il être traité d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "À la maison, avec une dose orale unique",
+      "À la clinique, avec un suivi dans une semaine",
+      "À l'hôpital, avec un antibiotique intraveineux",
+      "À la maison, avec un AINS et du repos"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une arthrite septique exige un traitement antibiotique rapide, d'abord intraveineux, pour éviter un dommage permanent. Un lavage chirurgical est parfois nécessaire.",
+     "pourquoi_pas": {
+      "0": "Elle ne suffit pas pour une atteinte articulaire.",
+      "1": "Le cartilage peut être détruit en quelques jours.",
+      "3": "Un AINS seul laisse progresser l'infection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAS-urgence",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-012",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-008-03"
+     ],
+     "enonce": "Le test d'amplification est positif pour la gonorrhée. Quelle mesure protège ses proches ? Choisissez-en UNE.",
+     "choix": [
+      "Une prophylaxie pour ses colocataires",
+      "Une désinfection de son logement",
+      "Un dépistage annuel de sa famille",
+      "Un traitement de ses partenaires"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une arthrite réactionnelle ou infectieuse liée à une infection transmissible sexuellement oblige à joindre les partenaires, à déclarer le cas et à offrir le dépistage des autres infections.",
+     "pourquoi_pas": {
+      "0": "La transmission est sexuelle.",
+      "1": "Elle ne prévient pas cette infection.",
+      "2": "La famille n'est pas exposée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PRB-autres",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-008-04",
+   "milieu": "domicile",
+   "vignette": "Vous visitez à domicile une femme de 78 ans qui a de l'arthrose aux deux genoux. Elle ne sort plus et n'utilise plus son bain. Elle prend de l'ibuprofène en vente libre trois fois par jour. Elle a eu un ulcère gastrique il y a cinq ans et une créatinine à 128 μmol/L le mois dernier. Depuis deux semaines, elle a aussi mal aux deux épaules, avec une raideur de plus d'une heure au réveil.",
+   "questions": [
+    {
+     "id": "Q-008-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-008-07b",
+      "KE-008-07a"
+     ],
+     "enonce": "Que faites-vous d'abord de l'ibuprofène ? Choisissez-en UNE.",
+     "choix": [
+      "Le poursuivre avec un protecteur gastrique",
+      "L'arrêter et choisir une autre analgésie",
+      "Le remplacer par du naproxène deux fois par jour",
+      "Réduire la dose à deux comprimés par jour"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un ulcère antérieur et une fonction rénale réduite rendent l'AINS oral dangereux. On passe à d'autres mesures : exercice, aides techniques, AINS topique selon le rein, acétaminophène régulier à dose adéquate.",
+     "pourquoi_pas": {
+      "0": "Le protecteur ne prévient pas l'atteinte rénale.",
+      "2": "Un autre AINS a les mêmes risques.",
+      "3": "Une dose réduite garde un risque inutile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GOU-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWO-opioides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-014",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-008-08",
+      "KE-008-06"
+     ],
+     "enonce": "Vous pensez à une polymyalgie rhumatismale. Quels symptômes cherchez-vous pour une complication grave ? Choisissez-en DEUX.",
+     "choix": [
+      "Une douleur en mâchant",
+      "Une douleur aux genoux dans l'escalier",
+      "Un engourdissement des orteils la nuit",
+      "Une baisse ou un trouble de la vision",
+      "Une raideur des doigts en tricotant",
+      "Un essoufflement à l'effort intense"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une artérite à cellules géantes accompagne 10 à 21 % des cas : claudication de la mâchoire, céphalée nouvelle, trouble visuel, artère temporale sensible.",
+     "pourquoi_pas": {
+      "1": "C'est un symptôme de son arthrose.",
+      "2": "Il oriente vers une neuropathie.",
+      "4": "Elle évoque l'arthrose des doigts.",
+      "5": "Il n'oriente pas vers cette artérite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PMR-arterite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PMR-tableau",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-015",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-008-02"
+     ],
+     "enonce": "Quel examen appuie le mieux ce diagnostic ? Choisissez-en UNE.",
+     "choix": [
+      "Un dosage des anticorps antinucléaires",
+      "Une radiographie des deux épaules",
+      "Un dosage de l'acide urique",
+      "Une protéine C réactive"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une vitesse de sédimentation ou une protéine C réactive élevée, avec le tableau clinique et la réponse aux corticostéroïdes, appuie le diagnostic.",
+     "pourquoi_pas": {
+      "0": "Ils sont positifs chez jusqu'à 20 % des gens en santé.",
+      "1": "Elle montrerait surtout de l'arthrose.",
+      "2": "Il est sans rapport avec ce tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PMR-marqueurs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWR-ana",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-016",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-008-09c",
+      "KE-008-09a"
+     ],
+     "enonce": "Pour ses genoux et son autonomie, quelles mesures ajoutez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Un fauteuil roulant dans le logement",
+      "Un programme d'exercices avec le physiothérapeute",
+      "De la glucosamine pendant six mois",
+      "Une résonance magnétique des genoux",
+      "Une canne et des barres d'appui au bain",
+      "Un nettoyage arthroscopique du genou"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "L'exercice et les aides techniques réduisent la douleur et permettent de garder les activités quotidiennes. L'ergothérapeute peut adapter la salle de bain.",
+     "pourquoi_pas": {
+      "0": "Il accélère la perte de force chez une personne qui marche.",
+      "2": "Son bienfait n'est pas démontré.",
+      "3": "Elle ajoute peu quand la radiographie montre l'arthrose.",
+      "5": "Il n'apporte pas de bienfait durable dans l'arthrose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAR-base",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWO-irm",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-008-05",
+   "milieu": "urgence",
+   "vignette": "Une joueuse de soccer de 24 ans se présente à l'urgence une heure après une torsion de la cheville droite en inversion. Elle a marché jusqu'au banc et fait six pas dans la salle d'attente. L'œdème est marqué sous la malléole externe. Elle n'a pas de douleur à la palpation des os de la cheville, du cinquième métatarsien ni du naviculaire. Elle est éveillée et n'a pas d'autre blessure. Elle demande une radiographie.",
+   "questions": [
+    {
+     "id": "Q-008-017",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-008-05"
+     ],
+     "enonce": "Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "La radiographie est nécessaire à cause de l'œdème",
+      "L'examen suffit pour diagnostiquer l'entorse",
+      "Une résonance magnétique confirmera la déchirure",
+      "Une radiographie avec stress est préférable"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Elle marche plus de quatre pas et n'a pas de douleur osseuse aux points de la règle d'Ottawa : la radiographie n'apporte rien. L'entorse est un diagnostic clinique.",
+     "pourquoi_pas": {
+      "0": "L'œdème ne fait pas partie des critères.",
+      "2": "Elle ne change pas la prise en charge initiale.",
+      "3": "Elle est douloureuse et inutile à ce stade."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWU-cheville",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BME-cheville",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-018",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-008-05",
+      "KE-008-09c"
+     ],
+     "enonce": "Quel plan proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Un plâtre pendant six semaines",
+      "Une infiltration de corticostéroïde",
+      "Une chevillère ou un bandage de soutien",
+      "Un arrêt complet de l'appui pour un mois",
+      "Des exercices de mobilité et d'équilibre dès que possible",
+      "Une réparation chirurgicale rapide des ligaments"
+     ],
+     "bonnes": [
+      2,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Un soutien externe et une rééducation précoce (étirements, force, équilibre) favorisent la guérison et réduisent les récidives.",
+     "pourquoi_pas": {
+      "0": "L'immobilisation prolongée retarde la récupération.",
+      "1": "Elle affaiblit les ligaments.",
+      "3": "L'appui selon la douleur est recommandé.",
+      "5": "Elle est réservée aux cas graves ou à l'instabilité persistante."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HEN-reeducation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-008-019",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-008-05"
+     ],
+     "enonce": "Elle veut reprendre le soccer. Quels conseils réduisent le risque d'une nouvelle entorse ? Choisissez-en DEUX.",
+     "choix": [
+      "Poursuivre l'entraînement de l'équilibre",
+      "Reprendre dès que l'œdème disparaît",
+      "Prendre un AINS avant chaque partie",
+      "Reprendre par étapes, selon la fonction",
+      "Étirer la cheville seulement à froid",
+      "Jouer avec des chaussures plus rigides"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Les exercices d'équilibre et un retour graduel, fondé sur la fonction, préviennent les entorses répétées et l'instabilité chronique.",
+     "pourquoi_pas": {
+      "1": "L'œdème ne reflète pas la stabilité.",
+      "2": "Il masque la douleur sans protéger.",
+      "4": "Les étirements seuls ne suffisent pas.",
+      "5": "La chaussure rigide ne remplace pas la rééducation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HEN-reeducation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HEN-clinique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,684 @@
+{
+ "sujet": {
+  "rang": 62,
+  "titre": "Lombalgie"
+ },
+ "note": "Lot 13. Queue de cheval, lombalgie aiguë mécanique, cause tumorale, sténose lombaire et douleur inflammatoire.",
+ "cas": [
+  {
+   "id": "C-062-01",
+   "milieu": "urgence",
+   "vignette": "Une infirmière de 41 ans consulte à l'urgence pour une lombalgie avec une douleur dans les deux jambes depuis quatre jours. La douleur a commencé en soulevant un patient. Depuis ce matin, elle n'a pas uriné malgré une envie vague, et l'essuyage lui semble « engourdi ». Elle a déjà eu une hernie discale L5-S1. Elle demande un relaxant musculaire pour retourner travailler.",
+   "questions": [
+    {
+     "id": "Q-062-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-062-01a",
+      "KE-062-04"
+     ],
+     "enonce": "Quels autres renseignements précisent l'urgence neurologique ? Choisissez-en DEUX.",
+     "choix": [
+      "Une douleur à la flexion du tronc",
+      "Des selles échappées sans s'en rendre compte",
+      "Une raideur en sortant du lit",
+      "Une faiblesse des jambes qui progresse",
+      "Une douleur soulagée par la chaleur",
+      "Une ancienne entorse lombaire au travail"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "L'incontinence fécale non perçue, la rétention urinaire, l'anesthésie en selle et un déficit moteur progressif sont les signes du syndrome de la queue de cheval.",
+     "pourquoi_pas": {
+      "0": "Elle est fréquente dans toute lombalgie.",
+      "2": "Une raideur brève n'est pas un signe neurologique.",
+      "4": "Elle évoque une composante musculaire.",
+      "5": "Elle n'indique pas une compression."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-queue",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-vessie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-002",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-062-01a",
+      "KE-062-04"
+     ],
+     "enonce": "Quels gestes ciblés complètent l'examen au chevet ? Choisissez-en DEUX.",
+     "choix": [
+      "Une mesure du résidu vésical",
+      "Une mesure de la longueur des jambes",
+      "Une recherche des points de fibromyalgie",
+      "Un examen de la sensibilité périnéale",
+      "Une mesure de la flexion au sol",
+      "Un examen de la voûte plantaire"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une rétention mesurée à l'échographie et une perte de sensibilité en selle renforcent fortement la suspicion et accélèrent l'imagerie.",
+     "pourquoi_pas": {
+      "1": "Elle n'aide pas à repérer une compression.",
+      "2": "Elle n'a pas sa place ici.",
+      "4": "Elle évalue la mobilité, pas les racines sacrées.",
+      "5": "Il n'apporte rien à cette question."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-queue",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-niveaux",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-062-01a",
+      "KE-062-04"
+     ],
+     "enonce": "Le résidu vésical est de 600 mL. Quelle conduite choisissez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie lombaire et un suivi dans la semaine",
+      "Une résonance magnétique urgente et un appel en chirurgie",
+      "Un relaxant musculaire et un arrêt de travail",
+      "Une électromyographie des jambes à court terme"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Le syndrome de la queue de cheval est une urgence chirurgicale : résonance magnétique immédiate et avis chirurgical le jour même, avec transfert si l'établissement ne les offre pas.",
+     "pourquoi_pas": {
+      "0": "Elle ne montre pas les racines et retarde le traitement.",
+      "2": "Ce plan expose à une incontinence permanente.",
+      "3": "Elle n'a pas de place dans l'urgence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-irm",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-queue",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-062-02",
+   "milieu": "bureau",
+   "vignette": "Un livreur de 34 ans a mal au bas du dos depuis cinq jours, après avoir déplacé un réfrigérateur. La douleur est limitée au dos et aux fesses, augmente quand il se penche et diminue quand il marche. Il n'a ni fièvre, ni maladie connue, ni trouble urinaire. L'examen neurologique est normal. Il veut une résonance magnétique « pour savoir ce qui est brisé » et prévoit de rester au lit.",
+   "questions": [
+    {
+     "id": "Q-062-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-062-02a",
+      "KE-062-01b"
+     ],
+     "enonce": "Quel examen demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie lombaire",
+      "Une résonance magnétique",
+      "Pas d'examen à ce stade",
+      "Un dosage du HLA-B27"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "L'histoire et l'examen permettent de poser un diagnostic positif de lombalgie mécanique. Sans signal d'alarme, l'imagerie n'aide pas à guérir.",
+     "pourquoi_pas": {
+      "0": "Elle irradie et ne change rien au traitement.",
+      "1": "Elle montre souvent des anomalies sans lien avec la douleur.",
+      "3": "Il ne sert pas dans une lombalgie aiguë mécanique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CWU-lombaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-imagerie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-005",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-062-02b",
+      "KE-062-03",
+      "KE-062-05"
+     ],
+     "enonce": "Quels conseils lui donnez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Rester au lit jusqu'à la fin de la douleur",
+      "Bouger un peu, plusieurs fois par jour",
+      "Porter un corset lombaire toute la journée",
+      "Éviter de se pencher pendant six semaines",
+      "Reprendre le travail quand la douleur est nulle",
+      "Marcher chaque jour, selon sa tolérance"
+     ],
+     "bonnes": [
+      1,
+      5
+     ],
+     "a_choisir": 2,
+     "explication": "De petits mouvements fréquents et une activité légère comme la marche accélèrent la guérison. Le repos au lit la retarde.",
+     "pourquoi_pas": {
+      "0": "Il prolonge l'incapacité.",
+      "2": "Il n'accélère pas la guérison et déconditionne.",
+      "3": "L'évitement entretient la peur du mouvement.",
+      "4": "Le retour se fait avant la disparition complète de la douleur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-mouvement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLO-evolution",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-062-03"
+     ],
+     "enonce": "Il n'a pas de contre-indication. Quelle analgésie proposez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Un AINS pour quelques jours",
+      "De l'hydromorphone au besoin",
+      "De la prégabaline trois fois par jour",
+      "Une infiltration épidurale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un AINS à la dose efficace la plus faible, pour une courte durée, est un premier choix. On réévalue le soulagement et on ajuste.",
+     "pourquoi_pas": {
+      "1": "Les opioïdes ne sont pas un premier choix et comportent un risque de dépendance.",
+      "2": "Elle n'aide pas dans une lombalgie sans atteinte nerveuse.",
+      "3": "Elle ne convient pas à une lombalgie axiale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-evolution",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWR-opioides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-007",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-062-02b",
+      "KE-062-04"
+     ],
+     "enonce": "Quel repère de suivi lui donnez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une radiographie de contrôle à deux semaines",
+      "Une visite chez l'orthopédiste à un mois",
+      "Un nouveau rendez-vous seulement si la douleur change de côté",
+      "Un rendez-vous si la douleur dure plus de six semaines"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Le pronostic est favorable pour la plupart. On réévalue si la douleur dure plus de six semaines, et sans délai en cas de faiblesse, de fièvre ou de trouble urinaire.",
+     "pourquoi_pas": {
+      "0": "Elle n'apporte rien si l'évolution est favorable.",
+      "1": "Il n'y a pas d'indication chirurgicale.",
+      "2": "Le côté de la douleur n'est pas un signal d'alarme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-imagerie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLO-alarmes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-062-03",
+   "milieu": "hopital",
+   "vignette": "Une femme de 72 ans est hospitalisée pour une pneumonie qui répond bien au traitement. Elle se plaint à l'infirmière d'une douleur au milieu du bas du dos qui la réveille chaque nuit depuis six semaines. Elle a perdu 7 kg. Elle a eu un cancer du sein il y a neuf ans. La percussion de L3 est très sensible. La force, les réflexes et la sensibilité sont normaux.",
+   "questions": [
+    {
+     "id": "Q-062-008",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-062-01a"
+     ],
+     "enonce": "Quels éléments du dossier rendent une cause grave plus probable ? Choisissez-en TROIS.",
+     "choix": [
+      "Un antécédent de cancer",
+      "Une pneumonie qui s'améliore",
+      "Une perte de poids inexpliquée",
+      "Une force normale aux jambes",
+      "Une douleur nocturne qui réveille",
+      "Un premier épisode à cet âge sans irradiation",
+      "Une réponse partielle à l'acétaminophène",
+      "Une douleur située au centre du dos",
+      "Une ménopause à 51 ans"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Un cancer antérieur, une perte de poids et une douleur nocturne importante sont des signaux d'alarme pour une tumeur du rachis.",
+     "pourquoi_pas": {
+      "1": "Elle n'explique pas une douleur de six semaines.",
+      "3": "C'est un signe rassurant.",
+      "5": "L'absence d'irradiation n'est pas un signal d'alarme.",
+      "6": "La réponse à l'analgésie ne distingue pas les causes.",
+      "7": "Le siège central est fréquent dans les causes bénignes.",
+      "8": "C'est un âge habituel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-nifti",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWU-lombaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-062-01a"
+     ],
+     "enonce": "Quelle investigation demandez-vous pendant l'hospitalisation ? Choisissez-en UNE.",
+     "choix": [
+      "Une résonance magnétique du rachis",
+      "Une ostéodensitométrie dans six mois",
+      "Un essai de six semaines de physiothérapie",
+      "Une échographie du dos"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une lombalgie avec suspicion de tumeur demande une résonance magnétique sans délai, avec une radiographie, même si l'examen neurologique est normal.",
+     "pourquoi_pas": {
+      "1": "Elle évalue la densité, pas une métastase.",
+      "2": "Attendre risque une fracture ou une compression.",
+      "3": "Elle ne montre pas les vertèbres."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-nifti",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-010",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-062-04"
+     ],
+     "enonce": "L'examen est prévu dans deux jours. Quelle consigne inscrivez-vous au dossier ? Choisissez-en UNE.",
+     "choix": [
+      "Un alitement strict jusqu'au résultat de l'examen",
+      "Une évaluation médicale le jour même si une faiblesse apparaît",
+      "Une prise de la tension artérielle aux quatre heures",
+      "Une radiographie quotidienne du rachis lombaire"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une nouvelle faiblesse, un engourdissement ou un trouble urinaire peut annoncer une compression : il faut refaire l'examen neurologique et demander l'imagerie en urgence.",
+     "pourquoi_pas": {
+      "0": "Il favorise les complications sans prévenir la compression.",
+      "2": "Elle ne détecte pas une compression.",
+      "3": "Elle ne montre pas la moelle ni les racines."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-alarmes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-irm",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-062-03"
+     ],
+     "enonce": "La douleur est à 7 sur 10 malgré l'acétaminophène au besoin. Que faites-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Attendre l'imagerie avant de traiter la douleur",
+      "Donner l'acétaminophène à heures fixes",
+      "Lui rappeler que la douleur est normale à son âge",
+      "Cesser l'analgésie pour ne pas masquer les signes",
+      "Ajouter une petite dose d'opioïde et réévaluer",
+      "Donner un relaxant musculaire le soir"
+     ],
+     "bonnes": [
+      1,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "On traite rapidement une douleur intense probablement liée à un cancer : analgésie de base régulière, opioïde à petite dose, réévaluation et ajustement fréquents.",
+     "pourquoi_pas": {
+      "0": "L'analgésie ne gêne pas l'investigation.",
+      "2": "Cette attitude retarde le soulagement et le diagnostic.",
+      "3": "L'analgésie ne masque pas un déficit neurologique.",
+      "5": "Il augmente le risque de chute et de confusion à cet âge."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-persistante",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-062-04",
+   "milieu": "bureau",
+   "vignette": "Un homme de 70 ans a mal aux deux mollets et aux fesses après cinq minutes de marche. Il doit s'asseoir et repart ensuite. À l'épicerie, il marche mieux penché sur le chariot. Les pouls des pieds sont bien perçus. Il fumait jusqu'à l'an dernier. Il n'a ni trouble urinaire ni perte de poids. Son fils de 31 ans, qui l'accompagne, a lui aussi mal au dos depuis un an.",
+   "questions": [
+    {
+     "id": "Q-062-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-062-01b"
+     ],
+     "enonce": "Quel diagnostic est le plus probable chez le père ? Choisissez-en UNE.",
+     "choix": [
+      "Une claudication artérielle",
+      "Une sténose spinale lombaire",
+      "Une hernie discale aiguë L5-S1",
+      "Une polyneuropathie diabétique"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une douleur des jambes à la marche, soulagée en position assise ou penchée, est typique de la claudication neurogène d'une sténose lombaire.",
+     "pourquoi_pas": {
+      "0": "Elle céderait en restant debout, et les pouls sont présents.",
+      "2": "Elle causerait une douleur dans une jambe, pire en flexion.",
+      "3": "Elle donne des engourdissements en chaussette, sans lien avec la marche."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSL-claudication",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COR-stenose",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-013",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-062-01a"
+     ],
+     "enonce": "Chez le fils, quelles réponses évoquent une lombalgie inflammatoire ? Choisissez-en DEUX.",
+     "choix": [
+      "Le dos est raide plus de 30 minutes le matin",
+      "La douleur augmente après une journée de travail",
+      "La douleur diminue avec le repos au lit",
+      "L'exercice soulage la douleur",
+      "La douleur descend sous le genou",
+      "La douleur est apparue après un effort"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Un début avant 45 ans, une raideur matinale de plus de 30 minutes, une amélioration à l'exercice et une douleur nocturne évoquent une spondylarthrite.",
+     "pourquoi_pas": {
+      "1": "C'est le profil d'une douleur mécanique.",
+      "2": "La douleur inflammatoire augmente au repos.",
+      "4": "Elle évoque une atteinte radiculaire.",
+      "5": "C'est le début habituel d'une cause mécanique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-inflammation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSP-age",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-062-01b",
+      "KE-062-05"
+     ],
+     "enonce": "Quel traitement initial proposez-vous au père ? Choisissez-en UNE.",
+     "choix": [
+      "Des exercices en flexion et une marche fractionnée",
+      "Une chirurgie de décompression sans délai",
+      "Un opioïde à longue action",
+      "Un repos complet jusqu'à la disparition des symptômes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On commence par des exercices et des positions en flexion, qui soulagent les jambes, avec une analgésie simple. La chirurgie se discute si la marche reste très limitée.",
+     "pourquoi_pas": {
+      "1": "Elle n'est pas le premier choix sans déficit progressif.",
+      "2": "Le bienfait à long terme n'est pas démontré.",
+      "3": "Il fait perdre de la force et de l'endurance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-stenose",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWS-opioides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-062-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-062-05"
+     ],
+     "enonce": "Le fils vous demande ce qui prévient le mieux les récidives de lombalgie. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un corset pendant les efforts",
+      "Des manipulations préventives chaque mois",
+      "Une activité physique régulière",
+      "Un matelas très ferme"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Rester actif et garder un dos fort est la mesure la plus utile. On y ajoute de bonnes techniques de levage et l'arrêt du tabac.",
+     "pourquoi_pas": {
+      "0": "Il ne prévient pas les récidives.",
+      "1": "Leur effet préventif n'est pas établi.",
+      "3": "La fermeté du matelas n'a pas d'effet préventif démontré."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-prevention",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

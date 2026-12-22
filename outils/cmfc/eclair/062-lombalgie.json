@@ -1,0 +1,728 @@
+{
+  "sujet": {
+    "rang": 62,
+    "titre": "Lombalgie"
+  },
+  "note": "Lot 13, questions éclair.",
+  "questions": [
+    {
+      "id": "E-062-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-062-01a"
+      ],
+      "enonce": "Quel symptôme évoque le plus un syndrome de la queue de cheval ?",
+      "choix": [
+        "Une rétention urinaire",
+        "Une raideur au réveil",
+        "Une douleur à la flexion",
+        "Une crampe au mollet"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Rétention urinaire, incontinence fécale non perçue et anesthésie en selle en sont les signes.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-queue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-01a"
+      ],
+      "enonce": "Quelle région vérifier pour chercher une anesthésie en selle ?",
+      "choix": [
+        "Le périnée",
+        "Le mollet",
+        "Le dos du pied",
+        "Le nombril"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une perte nette de sensibilité périnéale est un signal d'alarme.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-queue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-062-01a",
+        "KE-062-04"
+      ],
+      "enonce": "Quel examen demander d'urgence devant un déficit neurologique progressif avec lombalgie ?",
+      "choix": [
+        "Une résonance magnétique",
+        "Une radiographie simple",
+        "Une électromyographie",
+        "Une scintigraphie osseuse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un déficit progressif ou un syndrome de la queue de cheval exige une résonance magnétique urgente.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-irm",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-062-01a"
+      ],
+      "enonce": "Quelle habitude augmente le risque d'une infection du rachis ?",
+      "choix": [
+        "L'injection de drogues",
+        "Le travail assis",
+        "La course à pied",
+        "Le tabagisme passif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Fièvre, injection de drogues et immunosuppression font chercher une infection.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-nifti",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-062-01a"
+      ],
+      "enonce": "Quel antécédent fait craindre une tumeur devant une lombalgie nocturne ?",
+      "choix": [
+        "Un cancer",
+        "Une sciatique",
+        "Une grossesse",
+        "Un diabète de type 2"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un cancer, une perte de poids et une douleur nocturne marquée justifient une imagerie.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-nifti",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-062-01a"
+      ],
+      "enonce": "À partir de quel âge un premier épisode de lombalgie est-il un signal d'alarme ?",
+      "choix": [
+        "Après 50 ans",
+        "Après 20 ans",
+        "Après 30 ans",
+        "Après 40 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un premier épisode après 50 ans, surtout après 65 ans, demande plus de prudence.",
+      "sources": [
+        {
+          "extrait": "SRC-CWU-lombaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-02a"
+      ],
+      "enonce": "Quelle imagerie convient à une lombalgie récente sans signal d'alarme ?",
+      "choix": [
+        "Pas d'imagerie",
+        "Une radiographie lombaire",
+        "Une scanographie",
+        "Une résonance magnétique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'imagerie n'aide pas la guérison en l'absence de signe de maladie grave.",
+      "sources": [
+        {
+          "extrait": "SRC-CWU-lombaire",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-COR-imagerie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-02b",
+        "KE-062-02a"
+      ],
+      "enonce": "Après combien de temps réévaluer une lombalgie simple qui persiste ?",
+      "choix": [
+        "Six semaines",
+        "Six jours",
+        "Six mois",
+        "Un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Si les symptômes durent plus de six semaines, on prévoit un suivi et on revoit la nécessité d'une imagerie.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-imagerie",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLO-tests",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-01a"
+      ],
+      "enonce": "Quel trait distingue une lombalgie inflammatoire d'une lombalgie mécanique ?",
+      "choix": [
+        "L'exercice la soulage",
+        "Le repos la soulage",
+        "Elle débute après 60 ans",
+        "Elle suit un effort"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Début avant 45 ans, raideur matinale de plus de 30 minutes et douleur nocturne complètent le tableau.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-inflammation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-062-01a"
+      ],
+      "enonce": "Quel âge de début est typique d'une spondylite ankylosante ?",
+      "choix": [
+        "Avant 35 ans",
+        "Vers 50 ans",
+        "Vers 60 ans",
+        "Après 70 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La maladie touche habituellement des personnes de moins de 35 ans environ.",
+      "sources": [
+        {
+          "extrait": "SRC-HSP-age",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-02a"
+      ],
+      "enonce": "Quand le HLA-B27 est-il inutile devant une lombalgie ?",
+      "choix": [
+        "Sans signe de spondylarthrite",
+        "Avec une uvéite récente",
+        "Avec un psoriasis étendu",
+        "Avec une dactylite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Seul, sans signe de spondylarthrite, ce test n'aide pas au diagnostic.",
+      "sources": [
+        {
+          "extrait": "SRC-CWR-b27",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-01b"
+      ],
+      "enonce": "Quelle manœuvre reproduit la douleur de jambe d'une radiculopathie lombaire ?",
+      "choix": [
+        "L'élévation de la jambe tendue",
+        "La rotation interne de l'épaule",
+        "La flexion forcée du genou",
+        "La compression du bassin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une douleur radiculaire donne un test positif, parfois avec un déficit neurologique.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-radiculaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-01b"
+      ],
+      "enonce": "Quelle racine est atteinte si l'extension du gros orteil est faible ?",
+      "choix": [
+        "L5",
+        "L2",
+        "L3",
+        "S1"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'extension du gros orteil teste L5 ; le réflexe achilléen et la marche sur la pointe testent S1.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-niveaux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-01b"
+      ],
+      "enonce": "Quelle racine teste-t-on avec le réflexe achilléen ?",
+      "choix": [
+        "S1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le réflexe achilléen et la marche sur la pointe des pieds évaluent S1.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-niveaux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-062-01b"
+      ],
+      "enonce": "Quelle position soulage une claudication neurogène ?",
+      "choix": [
+        "Assise, le dos fléchi",
+        "Debout, immobile",
+        "Couchée sur le ventre",
+        "Debout, le dos cambré"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La douleur de la sténose lombaire apparaît à la marche ou debout et cède en position assise.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-stenose",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HSL-claudication",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-062-02b"
+      ],
+      "enonce": "Quelle croyance prédit une lombalgie prolongée ?",
+      "choix": [
+        "Le mouvement aggrave les lésions",
+        "L'exercice aide à guérir",
+        "La douleur va passer",
+        "Le travail léger est permis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La peur du mouvement, l'humeur basse et l'attente d'un traitement passif sont des drapeaux jaunes.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-jaunes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-062-02b",
+        "KE-062-05"
+      ],
+      "enonce": "Quelle intervention réduit le risque de chronicité en présence de drapeaux jaunes ?",
+      "choix": [
+        "L'éducation et la réassurance",
+        "Un arrêt de travail prolongé",
+        "Une imagerie de contrôle",
+        "Un opioïde régulier"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Éduquer et rassurer aide la personne à reprendre ses activités.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-jaunes-plan",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-062-02b"
+      ],
+      "enonce": "Quel conseil d'activité donner pour une lombalgie aiguë mécanique ?",
+      "choix": [
+        "Marcher un peu, plusieurs fois",
+        "Rester couché trois jours",
+        "Éviter de se pencher",
+        "Attendre la fin des douleurs"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des mouvements fréquents à petites doses sont recommandés.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-mouvement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-062-03"
+      ],
+      "enonce": "Quel traitement éviter pour une lombalgie chronique non cancéreuse ?",
+      "choix": [
+        "Un opioïde au long cours",
+        "Un programme d'exercices",
+        "La chaleur locale",
+        "L'éducation du patient"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les données ne montrent pas de bienfait clair à long terme.",
+      "sources": [
+        {
+          "extrait": "SRC-CWS-opioides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-062-05"
+      ],
+      "enonce": "Quelle mesure prévient le mieux les récidives de lombalgie ?",
+      "choix": [
+        "L'exercice régulier",
+        "Le port d'un corset",
+        "Le repos hebdomadaire",
+        "La vitamine D"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Rester actif et apprendre à soulever les objets protègent le dos.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-prevention",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-062-04"
+      ],
+      "enonce": "Quel nouveau symptôme doit faire reconsulter sans délai pour une lombalgie connue ?",
+      "choix": [
+        "Une faiblesse des jambes",
+        "Une raideur du matin",
+        "Une fatigue en soirée",
+        "Une douleur à l'effort"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une faiblesse, une perte de contrôle de la vessie ou de la fièvre changent l'urgence.",
+      "sources": [
+        {
+          "extrait": "SRC-HLO-alarmes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-062-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-062-01a"
+      ],
+      "enonce": "Quel mécanisme fait craindre une fracture lombaire après un accident ?",
+      "choix": [
+        "Une chute de quatre mètres",
+        "Une torsion en marchant",
+        "Un étirement au yoga",
+        "Un faux mouvement au lit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une chute de plus de trois mètres, une charge axiale ou un accident à haute vitesse sont à haut risque.",
+      "sources": [
+        {
+          "extrait": "SRC-BRA-dorsolombaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

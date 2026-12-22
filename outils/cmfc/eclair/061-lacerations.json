@@ -1,0 +1,828 @@
+{
+  "sujet": {
+    "rang": 61,
+    "titre": "Lacérations"
+  },
+  "note": "Lot 13, questions éclair.",
+  "questions": [
+    {
+      "id": "E-061-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-061-02"
+      ],
+      "enonce": "Que vérifier avant d'anesthésier une plaie de la main ?",
+      "choix": [
+        "La sensibilité distale",
+        "La glycémie",
+        "La force du biceps",
+        "Le réflexe tricipital"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un engourdissement au-delà de la plaie peut signaler un nerf coupé, et l'anesthésie le masquerait.",
+      "sources": [
+        {
+          "extrait": "SRC-HCO-nerf",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-061-02"
+      ],
+      "enonce": "Quelles structures sont souvent lésées par une coupure de la main ou du pied ?",
+      "choix": [
+        "Les nerfs et les tendons",
+        "Les ganglions et la rate",
+        "Les ménisques",
+        "Les bourses de l'épaule"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les lésions des nerfs, des tendons ou des articulations sont plus fréquentes à ces endroits.",
+      "sources": [
+        {
+          "extrait": "SRC-HCO-serieuses",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-061-02"
+      ],
+      "enonce": "Quel corps étranger peut être invisible à la radiographie ?",
+      "choix": [
+        "Une écharde de bois",
+        "Un clou",
+        "Un éclat de métal",
+        "Un plomb de chasse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les matières organiques comme le bois peuvent ne pas être visibles.",
+      "sources": [
+        {
+          "extrait": "SRC-HCP-bois",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-004",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-061-02"
+      ],
+      "enonce": "Quel est le risque principal d'un corps étranger oublié dans une plaie ?",
+      "choix": [
+        "Une infection",
+        "Une embolie",
+        "Une allergie grave",
+        "Une arthrose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il augmente le risque d'infection et peut empêcher la guérison.",
+      "sources": [
+        {
+          "extrait": "SRC-HCP-infection",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-061-02"
+      ],
+      "enonce": "Que risque une coupure située au-dessus d'une fracture ?",
+      "choix": [
+        "Une infection de l'os",
+        "Une goutte",
+        "Une fracture de stress",
+        "Une ostéoporose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les bactéries peuvent atteindre l'os par la plaie.",
+      "sources": [
+        {
+          "extrait": "SRC-HCO-fracture",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-061-02",
+        "KE-061-04"
+      ],
+      "enonce": "Que cherche-t-on à savoir devant une petite plaie de la jointure d'un jeune homme ?",
+      "choix": [
+        "S'il a frappé une bouche",
+        "S'il a déjà eu une fracture",
+        "S'il porte des gants",
+        "S'il est gaucher"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un coup de poing sur des dents cause une plaie profonde qui s'infecte facilement.",
+      "sources": [
+        {
+          "extrait": "SRC-HMO-poing",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-061-04",
+        "KE-061-02"
+      ],
+      "enonce": "Pourquoi une morsure de chat s'infecte-t-elle souvent ?",
+      "choix": [
+        "Elle est profonde et étroite",
+        "Elle saigne abondamment",
+        "Elle déchire la peau",
+        "Elle contient du venin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ces plaies pénétrantes sont difficiles à bien nettoyer.",
+      "sources": [
+        {
+          "extrait": "SRC-HMO-chat",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-04"
+      ],
+      "enonce": "Pourquoi laisser ouverte une plaie pénétrante souillée ?",
+      "choix": [
+        "La suture enferme les bactéries",
+        "La cicatrice sera plus belle",
+        "La douleur sera moindre",
+        "L'anesthésie est impossible"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Refermer des bactéries dans une plaie augmente le risque d'infection.",
+      "sources": [
+        {
+          "extrait": "SRC-HPP-fermer",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-04"
+      ],
+      "enonce": "Que propose-t-on pour une plaie écrasée à haut risque d'infection ?",
+      "choix": [
+        "Une fermeture différée",
+        "Une colle immédiate",
+        "Des agrafes serrées",
+        "Un pansement étanche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On nettoie, on traite, puis on ferme après 24 heures ou plus, ou on ne ferme pas.",
+      "sources": [
+        {
+          "extrait": "SRC-HFE-differee",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HCO-ecrasement",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-010",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-061-04"
+      ],
+      "enonce": "Quel renseignement sur le moment de la blessure guide la fermeture d'une plaie ?",
+      "choix": [
+        "Le délai depuis la blessure",
+        "La durée du saignement",
+        "L'heure du dernier repas",
+        "La durée du trajet"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le risque d'infection augmente avec le temps pendant lequel la plaie reste ouverte.",
+      "sources": [
+        {
+          "extrait": "SRC-HFE-delai",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-03"
+      ],
+      "enonce": "Quel geste est indispensable pour prévenir l'infection d'une plaie ?",
+      "choix": [
+        "Le nettoyage",
+        "L'antibiotique oral",
+        "La suture serrée",
+        "Le bandage compressif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le nettoyage et le débridement de la plaie sont indispensables.",
+      "sources": [
+        {
+          "extrait": "SRC-TET-nettoyage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-03"
+      ],
+      "enonce": "Que faire des tissus dévitalisés d'une plaie ?",
+      "choix": [
+        "Les débrider",
+        "Les recoudre",
+        "Les couvrir de colle",
+        "Les laisser sécher"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les tissus morts favorisent l'infection, dont le tétanos.",
+      "sources": [
+        {
+          "extrait": "SRC-TET-nettoyage",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TET-risque",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-05"
+      ],
+      "enonce": "Quelle anesthésie privilégier d'abord pour la plaie d'un jeune enfant ?",
+      "choix": [
+        "Un gel topique",
+        "Une injection rapide",
+        "Un bloc sous garrot",
+        "Une anesthésie générale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'association lidocaïne, adrénaline et tétracaïne anesthésie la région sans aiguille.",
+      "sources": [
+        {
+          "extrait": "SRC-DLA-topique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-05"
+      ],
+      "enonce": "Que mélanger à la lidocaïne pour rendre l'injection moins douloureuse ?",
+      "choix": [
+        "Du bicarbonate",
+        "Du glucose",
+        "De la morphine",
+        "Du potassium"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Tamponner et réchauffer la lidocaïne, puis l'injecter lentement, réduit la douleur.",
+      "sources": [
+        {
+          "extrait": "SRC-DLA-injection",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-06"
+      ],
+      "enonce": "Quelle plaie convient à une colle cutanée ?",
+      "choix": [
+        "Superficielle, propre, sans tension",
+        "Profonde, au pli du coude",
+        "Souillée, aux bords écrasés",
+        "Ouverte, sur le genou fléchi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La colle convient aux petites plaies superficielles, propres et dont les bords se rejoignent bien.",
+      "sources": [
+        {
+          "extrait": "SRC-COL-choix",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-06",
+        "KE-061-05"
+      ],
+      "enonce": "Quel est l'avantage de la colle par rapport aux points chez l'enfant ?",
+      "choix": [
+        "Pas de fils à retirer",
+        "Une résistance supérieure",
+        "Une désinfection inutile",
+        "Un effet antibiotique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le résultat esthétique est comparable, avec moins d'anxiété et sans retrait de fils.",
+      "sources": [
+        {
+          "extrait": "SRC-COL-resultat",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-061-01"
+      ],
+      "enonce": "Pourquoi une plaie de la paupière demande-t-elle un avis spécialisé ?",
+      "choix": [
+        "Pour préserver sa fonction",
+        "Pour éviter le tétanos",
+        "Pour réduire la douleur",
+        "Pour hâter le congé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une plaie de la paupière se traite pour la fonction et pour l'apparence.",
+      "sources": [
+        {
+          "extrait": "SRC-HFE-visage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-061-07a"
+      ],
+      "enonce": "Après combien d'années un rappel est-il indiqué pour une plaie profonde ou souillée ?",
+      "choix": [
+        "Plus de 5 ans",
+        "Plus de 1 an",
+        "Plus de 3 ans",
+        "Plus de 15 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Pour une plaie propre et mineure, le seuil est de 10 ans.",
+      "sources": [
+        {
+          "extrait": "SRC-TDB-cinq",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TET-mineure",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-019",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-061-07a"
+      ],
+      "enonce": "Quel statut vaccinal justifie des immunoglobulines pour une plaie à risque de tétanos ?",
+      "choix": [
+        "Moins de trois doses",
+        "Trois doses et un rappel",
+        "Un rappel de sept ans",
+        "Quatre doses dans l'enfance"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elles sont indiquées avec moins de trois doses ou un statut vaccinal inconnu.",
+      "sources": [
+        {
+          "extrait": "SRC-TET-tig",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-061-07b"
+      ],
+      "enonce": "Comment donner le vaccin et les immunoglobulines contre le tétanos le même jour ?",
+      "choix": [
+        "À deux sites différents",
+        "Dans la même seringue",
+        "À quatre semaines d'écart",
+        "Autour de la plaie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les deux peuvent se donner en même temps, mais à des sites différents.",
+      "sources": [
+        {
+          "extrait": "SRC-TET-site",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-061-07b"
+      ],
+      "enonce": "Que faire si une personne consulte quatre jours après une plaie à risque de tétanos ?",
+      "choix": [
+        "Donner quand même la prophylaxie",
+        "S'abstenir, il est trop tard",
+        "Attendre les premiers spasmes",
+        "Doser les anticorps d'abord"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'incubation du tétanos peut être longue : la prophylaxie reste utile après trois jours.",
+      "sources": [
+        {
+          "extrait": "SRC-TET-delai",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-061-07a"
+      ],
+      "enonce": "Quelle plaie est à risque de tétanos ?",
+      "choix": [
+        "Une plaie souillée de terre",
+        "Une éraflure propre",
+        "Une coupure de papier",
+        "Une brûlure solaire légère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Terre, salive, selles, tissus morts, morsures et plaies pénétrantes augmentent le risque.",
+      "sources": [
+        {
+          "extrait": "SRC-TET-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-023",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-061-02"
+      ],
+      "enonce": "Que faire après un contact direct entre une personne et une chauve-souris ?",
+      "choix": [
+        "Discuter d'une prophylaxie antirabique",
+        "Observer la peau dix jours",
+        "Donner un antibiotique topique",
+        "Doser les anticorps à un mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Tout contact direct justifie une prophylaxie, à discuter avec la santé publique.",
+      "sources": [
+        {
+          "extrait": "SRC-RAG-chauvesouris",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-01"
+      ],
+      "enonce": "Quel est le premier geste devant une plaie du bras qui saigne beaucoup ?",
+      "choix": [
+        "Une pression directe",
+        "Un garrot d'emblée",
+        "Une suture en urgence",
+        "Une élévation seule"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le garrot sert quand la pression directe ne maîtrise pas l'hémorragie.",
+      "sources": [
+        {
+          "extrait": "SRC-BHE-pression",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BME-garrot",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-061-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-061-02"
+      ],
+      "enonce": "Comment transporter un doigt amputé ?",
+      "choix": [
+        "Dans une gaze humide, au frais",
+        "Directement sur la glace",
+        "Dans un verre d'eau",
+        "Dans un gant avec de l'alcool"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On le rince au sérum physiologique, on l'enveloppe d'une gaze humide et on évite le contact direct avec la glace.",
+      "sources": [
+        {
+          "extrait": "SRC-BME-amputation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
