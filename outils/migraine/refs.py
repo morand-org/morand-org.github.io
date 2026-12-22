@@ -30,6 +30,8 @@ NOUVELLES = {
                                                 "paiement. Avis au ministre. Québec, Qc : INESSS; août 2025"),
     "inesss_qulipta2025": ("INESSS 2025 Qulipta", f"{INESSS}. Qulipta — migraine chronique. Avis au ministre. Québec, Qc : INESSS; "
                                                   "juillet 2025"),
+    "inesss_ubrelvy2026": ("INESSS 2026 Ubrelvy", f"{INESSS}. Ubrelvy (ubrogépant), crises de migraine : refus d'inscription. Avis à la "
+                                                  "ministre, 15 décembre 2026 (décision de la ministre : sursis, 17 décembre 2026)"),
     # ------------------------------------------------------------ lignes directrices
     "medrea2024": ("Medrea", "Medrea I, Cooper P, Langman M, et al. Updated Canadian Headache Society migraine prevention guideline with "
                              "systematic review and meta-analysis. Can J Neurol Sci 2024 [publication en ligne]:1-23"),

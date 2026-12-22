@@ -50,7 +50,8 @@ RENVOIS = [
           "lendemain, après une nuit de sommeil réparateur"),
     ("h", "indiquée seulement pour la dépression post-partum modérée à grave (adulte) : cure unique de 14 jours, 50 mg le soir; ne pas conduire "
           "pendant au moins 12 heures après chaque dose; contre-indiquée pendant la grossesse (contraception hautement efficace pendant la cure "
-          "et 7 jours après); allaitement non recommandé pendant la cure (monographie canadienne; l'étiquetage américain ne l'exige pas)"),
+          "et 7 jours après); allaitement non recommandé pendant la cure (monographie canadienne; l'étiquetage américain ne l'exige pas); "
+          "substance ciblée, comme les benzodiazépines, à compter du 14 juin 2027"),
     ("i", "données insuffisantes sur l'innocuité pendant la grossesse ou l'allaitement (CANMAT 2024) : préférer un agent mieux documenté"),
     ("j", "statut établi d'après les décisions du ministre et les avis de l'INESSS connus en décembre 2026 (escitalopram inscrit en 2024, "
           "vortioxétine en 2021; brexpiprazole refusé par l'INESSS en 2017 et en 2020); vérifier la Liste des médicaments de la RAMQ en vigueur avant de prescrire"),
