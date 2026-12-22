@@ -1,0 +1,718 @@
+{
+ "sujet": {
+  "rang": 14,
+  "titre": "Contraception"
+ },
+ "note": "Le Consensus canadien sur la contraception (SOGC) ne se télécharge pas depuis cette session : les questions s'appuient sur le Protocole de contraception du Québec (INSPQ, 2024, source provinciale) et sur la synthèse canadienne de la FMPE (2023).",
+ "cas": [
+  {
+   "id": "C-014-01",
+   "milieu": "bureau",
+   "vignette": "Maëlle, 15 ans, consulte seule pour commencer « la pilule ». Elle a un copain depuis deux mois et utilise le condom de façon irrégulière. Elle a de l'acné et des règles douloureuses. Sa tension artérielle est de 112/70 et son IMC de 23. Elle ne prend aucun médicament.",
+   "questions": [
+    {
+     "id": "Q-014-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-014-03a"
+     ],
+     "enonce": "Quels antécédents recherchez-vous parce qu'ils contre-indiqueraient un contraceptif hormonal combiné ? Choisissez-en TROIS.",
+     "choix": [
+      "Une migraine avec aura",
+      "Une thromboembolie veineuse",
+      "Une hypertension mal maîtrisée",
+      "Une migraine sans aura",
+      "Une anémie ferriprive",
+      "Un kyste ovarien fonctionnel",
+      "Une dépression traitée",
+      "Une endométriose",
+      "Un cancer du sein chez sa grand-mère"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la synthèse canadienne de la FMPE sur la contraception (2023), la migraine avec aura est une contre-indication formelle, tout comme une thromboembolie veineuse aiguë ou à risque accru de récidive. Le Protocole de contraception du Québec (INSPQ, 2024, source provinciale) classe aussi dans les contre-indications absolues une tension de 160/100 ou plus.",
+     "pourquoi_pas": {
+      "3": "Sans aura, à cet âge, la migraine n'empêche pas un contraceptif combiné.",
+      "4": "La réduction des saignements est plutôt un avantage du contraceptif combiné.",
+      "5": "Un kyste fonctionnel ne contre-indique pas le contraceptif combiné.",
+      "6": "Une dépression traitée ne contre-indique pas le contraceptif combiné.",
+      "7": "Les contraceptifs combinés soulagent les symptômes d'endométriose.",
+      "8": "C'est un cancer du sein personnel, et non celui d'une grand-mère, qui le contre-indique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-CO-migraine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-CO-CI",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCQ-CHC-HTA",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCQ-CHC-migraine",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-014-03c",
+      "KE-014-01"
+     ],
+     "enonce": "Elle craint que sa mère apprenne sa visite. Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Elle peut consentir seule, et la visite est confidentielle",
+      "Un parent doit signer le consentement avant l'ordonnance",
+      "Sa mère sera avisée après la visite, par courtoisie",
+      "Le consentement parental s'impose jusqu'à 16 ans",
+      "La visite est confidentielle si elle choisit le condom"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), la confidentialité et l'autonomie ont une importance considérable pour les adolescentes. Les nommer d'emblée lève un obstacle fréquent à la contraception.",
+     "pourquoi_pas": {
+      "1": "Exiger une signature retarderait la contraception sans fondement.",
+      "2": "Aviser sa mère sans son accord romprait la confidentialité.",
+      "3": "À 15 ans, une adolescente apte peut consentir à ce soin.",
+      "4": "La confidentialité ne dépend pas de la méthode choisie."
+     },
+     "nuance_qc": "Au Québec, le mineur de 14 ans et plus peut consentir seul à ces soins (Code civil, art. 14). Ailleurs au Canada, c'est souvent la capacité du mineur qui compte, et non un âge fixe.",
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-counseling",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-PCQ-consentement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-014-03a",
+      "KE-014-01"
+     ],
+     "enonce": "Vous apprenez qu'elle voit des lignes scintillantes pendant 20 minutes avant ses maux de tête. Quelle méthode lui convient le mieux ? Choisissez-en UNE.",
+     "choix": [
+      "Le stérilet au lévonorgestrel",
+      "Le timbre contraceptif combiné",
+      "L'anneau vaginal en continu",
+      "La pilule combinée à 20 mcg d'estrogène",
+      "La pilule combinée prise sans pause"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Ces symptômes visuels évoquent une migraine avec aura, contre-indication formelle aux contraceptifs combinés. Selon la synthèse canadienne de la FMPE sur la contraception (2023), les méthodes réversibles à action prolongée sont les plus efficaces et recommandées en première intention à la plupart des adolescentes.",
+     "pourquoi_pas": {
+      "1": "Le timbre contient un estrogène, contre-indiqué avec une migraine avec aura.",
+      "2": "L'anneau contient un estrogène, même en continu.",
+      "3": "Une faible dose d'estrogène reste contre-indiquée.",
+      "4": "Supprimer la pause ne supprime pas l'exposition à l'estrogène."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-CHC-migraine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-CO-CRAP",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-CO-migraine",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-014-03b"
+     ],
+     "enonce": "Elle demande si elle pourra cesser le condom. Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le garder pour se protéger des ITS",
+      "Le cesser dès que la méthode est efficace",
+      "Le remplacer par un spermicide",
+      "Le garder pendant les règles seulement",
+      "Le cesser si son copain n'a pas de symptômes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), une méthode barrière ajoutée à une autre méthode assure une double protection, contre la grossesse et contre les infections transmissibles sexuellement.",
+     "pourquoi_pas": {
+      "1": "L'efficacité contre la grossesse ne protège pas des ITS.",
+      "2": "Un spermicide ne protège pas des ITS.",
+      "3": "Le risque d'ITS existe tout au long du cycle.",
+      "4": "Les ITS sont fréquemment sans symptômes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-barrieres",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-014-02",
+   "milieu": "urgence",
+   "vignette": "Dahlia, 27 ans, se présente un dimanche à l'urgence d'un hôpital rural après un bris de condom. Elle ne veut pas de grossesse. Elle est en bonne santé. Son IMC est de 34. Son test de grossesse urinaire est négatif.",
+   "questions": [
+    {
+     "id": "Q-014-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-014-05",
+      "KE-014-06"
+     ],
+     "enonce": "Quels renseignements guident le plus votre choix de contraception d'urgence ? Choisissez-en TROIS.",
+     "choix": [
+      "Le moment de la relation non protégée",
+      "La date du début de ses dernières règles",
+      "La prise récente d'une hormone contraceptive",
+      "Une migraine avec aura",
+      "Le nombre de ses partenaires à vie",
+      "Une thrombose veineuse ancienne",
+      "Un tabagisme quotidien",
+      "Une chlamydia traitée il y a deux ans",
+      "Une hypertension chez sa mère"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), on demande la date et l'heure de la relation et la date du début des dernières règles. Un progestatif pris dans les 7 jours précédents peut diminuer l'efficacité de l'ulipristal. On s'informe aussi des circonstances, pour dépister une agression sexuelle.",
+     "pourquoi_pas": {
+      "3": "La migraine avec aura limite la pilule combinée, pas la contraception d'urgence.",
+      "4": "Ce nombre renseigne sur le risque d'ITS, pas sur le choix de la méthode.",
+      "5": "Une dose unique sans estrogène reste possible après une thrombose.",
+      "6": "Le tabac limite la pilule combinée, pas la contraception d'urgence.",
+      "7": "Une infection traitée n'empêche pas la pose d'un stérilet.",
+      "8": "Cet antécédent familial ne change pas le choix."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-CU-anamnese",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-014-05",
+      "KE-014-06"
+     ],
+     "enonce": "La relation a eu lieu il y a quatre jours. Quelle méthode serait la plus efficace ? Choisissez-en UNE.",
+     "choix": [
+      "Le stérilet au cuivre",
+      "L'acétate d'ulipristal à 30 mg",
+      "Le lévonorgestrel à 1,5 mg",
+      "La méthode de Yuzpe, en deux prises",
+      "L'injection de médroxyprogestérone"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), le stérilet au cuivre est la méthode d'urgence la plus efficace, quel que soit l'IMC. Il peut être posé jusqu'à 7 jours après la relation si le test de grossesse est négatif.",
+     "pourquoi_pas": {
+      "1": "L'ulipristal est le plus efficace des comprimés, mais moins que le stérilet au cuivre.",
+      "2": "Son efficacité baisse après 72 heures et avec un IMC de 30 ou plus.",
+      "3": "C'est la moins efficace des options, avec plus d'effets indésirables.",
+      "4": "L'injection n'est pas une contraception d'urgence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-CU-cuivre",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCQ-CU-delai-cuivre",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-014-05",
+      "KE-014-06"
+     ],
+     "enonce": "Personne ne pose de stérilet dans la région cette semaine. Lequel de ces comprimés choisissez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Acétate d'ulipristal, dose unique de 30 mg",
+      "Lévonorgestrel, dose unique de 1,5 mg",
+      "Lévonorgestrel, 1,5 mg par jour pendant 3 jours",
+      "Pilule combinée à forte dose, en deux prises",
+      "Progestérone micronisée, 200 mg pendant 7 jours"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), on favorise l'ulipristal au-delà de 72 heures et jusqu'à 120 heures, ainsi que chez les personnes dont l'IMC est de 30 ou plus. Les deux situations s'appliquent ici.",
+     "pourquoi_pas": {
+      "1": "Le lévonorgestrel est moins efficace après 72 heures et si l'IMC est de 30 ou plus.",
+      "2": "Ce schéma répété n'existe pas en contraception d'urgence.",
+      "3": "Cette méthode est la moins efficace et la moins bien tolérée.",
+      "4": "La progestérone micronisée ne sert pas de contraception d'urgence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-CU-delai-oral",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCQ-CU-IMC",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-014-05"
+     ],
+     "enonce": "Elle revient deux heures après avoir pris son comprimé : elle a vomi. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Lui redonner une dose complète",
+      "La rassurer sur l'absorption",
+      "Prescrire un antiémétique seul",
+      "Doser la β-hCG le lendemain",
+      "Attendre ses prochaines règles"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), une autre dose est nécessaire si la personne vomit dans les 3 heures suivant la prise ; un antiémétique peut alors être envisagé. Un test de grossesse s'impose si les règles n'arrivent pas à la date attendue.",
+     "pourquoi_pas": {
+      "1": "Avant 3 heures, on ne peut pas compter sur l'absorption.",
+      "2": "L'antiémétique peut s'ajouter, mais ne remplace pas la dose perdue.",
+      "3": "Il est trop tôt pour qu'une grossesse soit décelable.",
+      "4": "Attendre la laisserait sans protection fiable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-CU-vomissement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-014-03",
+   "milieu": "bureau",
+   "vignette": "Kim, 19 ans, a reçu sa première injection d'acétate de médroxyprogestérone il y a deux mois et demi. Depuis trois semaines, elle a des saignements légers et imprévisibles. Elle n'a ni douleur ni fièvre. Elle a un nouveau partenaire. Elle songe à abandonner cette méthode.",
+   "questions": [
+    {
+     "id": "Q-014-009",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-014-04"
+     ],
+     "enonce": "Quels tests demandez-vous avant d'attribuer ces saignements à l'injection ? Choisissez-en DEUX.",
+     "choix": [
+      "Un test de grossesse",
+      "Un dépistage de la chlamydia et de la gonorrhée",
+      "Un dosage de la FSH et de l'estradiol",
+      "Une échographie pelvienne transvaginale",
+      "Un bilan de coagulation",
+      "Un dosage de la prolactine"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), devant des saignements irréguliers sous contraceptif hormonal, on élimine d'abord une grossesse et une infection à Chlamydia trachomatis ou à Neisseria gonorrhoeae. On rassure ensuite si les tests sont négatifs et qu'il n'y a pas d'autre symptôme.",
+     "pourquoi_pas": {
+      "2": "Ces dosages sont ininterprétables sous progestatif et inutiles ici.",
+      "3": "L'échographie n'est pas le premier examen sans douleur ni masse.",
+      "4": "Des saignements légers et récents n'évoquent pas un trouble de la coagulation.",
+      "5": "La prolactine n'explique pas des saignements apparus après l'injection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-ajustement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCQ-AMPR-saignements",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-PCQ-AMPR-retard",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-014-04"
+     ],
+     "enonce": "Les tests sont négatifs. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Poursuivre les injections et la rassurer",
+      "Rapprocher les injections aux huit semaines",
+      "Sauter la prochaine injection, puis reprendre",
+      "Demander une biopsie de l'endomètre",
+      "Remplacer l'injection par le stérilet au cuivre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), on continue l'injection et on explique que cet effet diminue avec le temps. Une courte cure d'ibuprofène peut aider entre 3 et 6 mois. Un essai suffisant évite l'abandon d'une méthode efficace.",
+     "pourquoi_pas": {
+      "1": "Rapprocher les injections n'est pas appuyé par les données probantes.",
+      "2": "Sauter une injection l'expose à une grossesse.",
+      "3": "À 19 ans, sans facteur de risque, cette biopsie est injustifiée.",
+      "4": "Le stérilet au cuivre augmente plutôt les saignements."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-AMPR-saignements",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-011",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-014-04",
+      "KE-014-03d"
+     ],
+     "enonce": "Elle voudrait une grossesse d'ici un an. De quel effet propre à l'injection l'avisez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un retour tardif de la fertilité",
+      "Une infertilité parfois permanente",
+      "Un risque accru de fausse couche",
+      "Un risque accru de grossesse ectopique",
+      "Un risque accru de grossesse gémellaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), le counseling sur l'injection doit faire état du délai de retour de la fertilité. Il est en moyenne de 8,5 mois après une courte utilisation, mais la fertilité revient.",
+     "pourquoi_pas": {
+      "1": "Le retard est temporaire : la fertilité revient.",
+      "2": "L'injection antérieure n'augmente pas les fausses couches.",
+      "3": "Cette crainte ne s'applique pas à une injection cessée.",
+      "4": "L'injection n'augmente pas les grossesses gémellaires."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-AMPR-fertilite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-014-02",
+      "KE-014-04"
+     ],
+     "enonce": "Elle poursuit la méthode, mais revient 16 semaines après son injection. Que faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Un test de grossesse",
+      "Une injection immédiate, sans test",
+      "Une échographie de l'endomètre",
+      "Un dosage de la progestérone",
+      "Un congé de la méthode de trois mois"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), un délai de 14 semaines ou plus entre deux injections justifie un test de grossesse. L'administration tardive est une cause fréquente de perte d'efficacité.",
+     "pourquoi_pas": {
+      "1": "Une grossesse a pu survenir depuis la fin de la protection.",
+      "2": "L'échographie n'évalue pas une grossesse très précoce.",
+      "3": "Ce dosage ne confirme ni n'exclut une grossesse.",
+      "4": "Un congé prolongerait la période sans protection."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-AMPR-retard",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-014-04",
+   "milieu": "domicile",
+   "vignette": "Vous visitez à domicile Renée, 37 ans, deux semaines après son accouchement vaginal. Elle nourrit son bébé au biberon et fume 20 cigarettes par jour. Son épilepsie est maîtrisée par la carbamazépine. Elle a eu un diabète gestationnel, une carence en fer et des varices aux jambes. Elle veut reprendre sa pilule combinée dès maintenant.",
+   "questions": [
+    {
+     "id": "Q-014-013",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-014-03a",
+      "KE-014-02"
+     ],
+     "enonce": "Quels éléments s'opposent à la pilule combinée chez elle ? Choisissez-en TROIS.",
+     "choix": [
+      "Son accouchement il y a deux semaines",
+      "Son tabagisme à 37 ans",
+      "La prise de carbamazépine",
+      "Son diabète gestationnel",
+      "Sa carence en fer",
+      "Ses varices aux jambes",
+      "L'alimentation au biberon",
+      "Son accouchement par voie vaginale",
+      "Le bon contrôle de son épilepsie"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), le risque de thromboembolie veineuse est très élevé dans les 3 premières semaines du post-partum, et la carbamazépine peut faire échouer les contraceptifs combinés. Selon la synthèse canadienne de la FMPE sur la contraception (2023), 15 cigarettes ou plus par jour à 35 ans ou plus est une contre-indication formelle.",
+     "pourquoi_pas": {
+      "3": "Un diabète gestationnel antérieur ne contre-indique pas la pilule combinée.",
+      "4": "Une carence en fer n'est pas une contre-indication.",
+      "5": "De simples varices ne contre-indiquent pas la pilule combinée.",
+      "6": "C'est l'allaitement, et non le biberon, qui retarderait la pilule combinée.",
+      "7": "Une césarienne, et non la voie vaginale, ajouterait au risque de thrombose.",
+      "8": "C'est l'interaction du médicament, et non l'épilepsie, qui pose problème."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-CHC-postpartum",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-CO-CI",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCQ-CHC-interactions",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-014-02"
+     ],
+     "enonce": "Vous passez en revue les autres méthodes. Laquelle risque aussi de perdre de l'efficacité avec ses médicaments ? Choisissez-en UNE.",
+     "choix": [
+      "L'implant à l'étonogestrel",
+      "Le stérilet au lévonorgestrel",
+      "Le stérilet au cuivre",
+      "Le condom masculin",
+      "La vasectomie de son conjoint"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), certains inducteurs enzymatiques, dont la carbamazépine, peuvent réduire l'efficacité de l'implant, sans le contre-indiquer. Les stérilets n'ont pas ce problème.",
+     "pourquoi_pas": {
+      "1": "Son action surtout locale le met à l'abri de cette interaction.",
+      "2": "Il ne libère pas d'hormone.",
+      "3": "Une méthode barrière n'est pas touchée par un médicament oral.",
+      "4": "Une méthode du conjoint n'est pas touchée par ses médicaments."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-implant-inducteurs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-014-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-014-03c",
+      "KE-014-01"
+     ],
+     "enonce": "Elle hésite devant le stérilet : sa sœur lui a dit qu'il rend infertile. Quelle est la meilleure réponse ? Choisissez-en UNE.",
+     "choix": [
+      "Explorer sa crainte et la corriger simplement",
+      "Lui remettre un feuillet détaillé sur les risques",
+      "Écarter le stérilet et passer à une autre méthode",
+      "Lui dire que sa sœur se trompe et poser le stérilet",
+      "Lui demander d'en reparler avec sa sœur d'abord"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon le Protocole de contraception du Québec (INSPQ, 2024, source provinciale), on corrige un mythe avec des informations simples et limitées et une explication de rechange convaincante. Selon la synthèse canadienne de la FMPE sur la contraception (2023), les stérilets n'augmentent pas le risque d'infertilité.",
+     "pourquoi_pas": {
+      "1": "Trop d'information renforce la perception du danger.",
+      "2": "Une croyance erronée ne doit pas la priver d'une méthode efficace.",
+      "3": "Imposer la méthode va à l'encontre de la décision partagée.",
+      "4": "Cela entretient le mythe et retarde la contraception."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PCQ-mythes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-CO-DIU-fertilite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PCQ-decision",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

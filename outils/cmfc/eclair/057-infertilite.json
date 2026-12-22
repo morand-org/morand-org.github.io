@@ -1,0 +1,759 @@
+{
+  "sujet": {
+    "rang": 57,
+    "titre": "Infertilité"
+  },
+  "note": "Sources : FMPE (2024), Éducaloi et Québec.ca pour l'adoption.",
+  "questions": [
+    {
+      "id": "E-057-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-01b"
+      ],
+      "enonce": "Après combien de mois d'essais commencer le bilan d'infertilité chez une femme de 30 ans sans facteur de risque ?",
+      "choix": [
+        "12",
+        "3",
+        "6",
+        "24"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Avant 35 ans, le bilan commence après 12 mois d'essais.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-delai",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-03",
+        "KE-057-01b"
+      ],
+      "enonce": "Après combien de mois d'essais commencer le bilan d'infertilité chez une femme de 36 ans ?",
+      "choix": [
+        "6",
+        "1",
+        "12",
+        "18"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "À partir de 35 ans, le bilan commence après 6 mois d'essais.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-delai",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-03"
+      ],
+      "enonce": "Quand commencer le bilan d'infertilité chez une femme de 41 ans ?",
+      "choix": [
+        "Le plus tôt possible",
+        "Après 6 mois",
+        "Après 12 mois",
+        "Après 24 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Après 40 ans, le bilan commence le plus tôt possible, car la fertilité décline vite.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-delai",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-057-01b",
+        "KE-057-01a"
+      ],
+      "enonce": "Quel antécédent justifie un bilan de fertilité plus précoce ?",
+      "choix": [
+        "Une chimiothérapie",
+        "Une hypertension gravidique",
+        "Une anémie ferriprive",
+        "Une césarienne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un antécédent de chimiothérapie, de radiothérapie ou d'anovulation justifie une évaluation plus tôt.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-precoce",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-005",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-057-03"
+      ],
+      "enonce": "À partir de quel âge le déclin de la fertilité féminine devient-il plus rapide ?",
+      "choix": [
+        "35 ans",
+        "25 ans",
+        "28 ans",
+        "45 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le déclin s'accélère vers 32 ans et devient plus rapide à 35 ans.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-age",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-04"
+      ],
+      "enonce": "Quel examen demander d'emblée au partenaire masculin d'un couple infertile ?",
+      "choix": [
+        "Un spermogramme",
+        "Une échographie scrotale",
+        "Un caryotype",
+        "Une testostérone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'évaluation d'une personne produisant des spermatozoïdes doit comporter un spermogramme.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-sperme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-007",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-057-04"
+      ],
+      "enonce": "Quelle durée d'abstinence recommander avant un spermogramme ?",
+      "choix": [
+        "2 à 5 jours",
+        "12 heures",
+        "7 à 10 jours",
+        "14 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On conseille au moins deux jours sans éjaculation, mais pas plus de cinq.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-sperme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-04"
+      ],
+      "enonce": "Que faire d'abord devant un spermogramme anormal ?",
+      "choix": [
+        "Le répéter",
+        "Doser la LH",
+        "Prescrire du clomifène",
+        "Faire une biopsie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un résultat anormal doit être confirmé par un deuxième spermogramme, au moins un mois plus tard.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-sperme",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-FMPE-IN-sperme-delai",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-057-04",
+        "KE-057-01a"
+      ],
+      "enonce": "Quel produit utilisé au gymnase peut supprimer la production de spermatozoïdes ?",
+      "choix": [
+        "Stéroïdes anabolisants",
+        "Protéines de lactosérum",
+        "Créatine",
+        "Boissons énergisantes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les stéroïdes anabolisants abaissent les gonadotrophines et la testostérone endogène.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-steroides",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-04"
+      ],
+      "enonce": "Jusqu'à combien de mois une maladie récente peut-elle altérer le sperme ?",
+      "choix": [
+        "3",
+        "1",
+        "9",
+        "12"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une maladie récente peut altérer les spermatozoïdes jusqu'à trois mois après le rétablissement.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-sperme-delai",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-02"
+      ],
+      "enonce": "Quel dosage confirme l'ovulation s'il est élevé 7 jours avant les règles prévues ?",
+      "choix": [
+        "Progestérone",
+        "Estradiol",
+        "Prolactine",
+        "FSH"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une progestérone de plus de 10 nmol/L en phase lutéale confirme l'ovulation.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-progesterone",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-02"
+      ],
+      "enonce": "Quand doser la progestérone dans un cycle de 35 jours pour confirmer l'ovulation ?",
+      "choix": [
+        "Au 28e jour",
+        "Au 3e jour",
+        "Au 14e jour",
+        "Au 21e jour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On la mesure 7 jours avant la date prévue des règles, donc au 28e jour d'un cycle de 35 jours.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-progesterone",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-057-02"
+      ],
+      "enonce": "Quel élément de l'histoire suggère des cycles ovulatoires ?",
+      "choix": [
+        "Des symptômes prémenstruels réguliers",
+        "Des règles de huit jours",
+        "Des premières règles précoces",
+        "Des saignements après les relations"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des règles régulières associées à des symptômes prémenstruels permettent de confirmer l'ovulation.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-ovulation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-057-02"
+      ],
+      "enonce": "Quelle hormone les tests d'ovulation à domicile détectent-ils dans l'urine ?",
+      "choix": [
+        "La LH",
+        "La hCG",
+        "La FSH",
+        "La progestérone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ils détectent la LH ; les relations sont conseillées le jour du test positif et le lendemain.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-LH",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-057-02"
+      ],
+      "enonce": "Quelle dose d'acide folique conseiller avant la conception si le risque est faible ?",
+      "choix": [
+        "0,4 mg par jour",
+        "0,1 mg par jour",
+        "4 mg par jour",
+        "5 mg par semaine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Au moins 0,4 mg par jour est recommandé avant la conception lorsque le risque est faible.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-folique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-06"
+      ],
+      "enonce": "Combien de critères de Rotterdam faut-il pour diagnostiquer un syndrome des ovaires polykystiques ?",
+      "choix": [
+        "2 sur 3",
+        "1 sur 3",
+        "3 sur 3",
+        "3 sur 5"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il en faut deux parmi l'oligo-ovulation, l'hyperandrogénie et la morphologie polykystique, après exclusion des autres causes.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-SOPK",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-06"
+      ],
+      "enonce": "Quel dosage demander devant une aménorrhée avec galactorrhée ?",
+      "choix": [
+        "Prolactine",
+        "Cortisol",
+        "CA-125",
+        "Aldostérone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La galactorrhée est un signe d'hyperprolactinémie : on dose la prolactine.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-prolactine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-057-06"
+      ],
+      "enonce": "Quel dosage recherche une cause thyroïdienne d'anovulation ?",
+      "choix": [
+        "TSH",
+        "Thyroglobuline",
+        "Calcitonine",
+        "T3 inverse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La TSH fait partie du bilan d'infertilité.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-TSH",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-057-06",
+        "KE-057-02"
+      ],
+      "enonce": "Quelle perte de poids peut suffire à rétablir l'ovulation dans le syndrome des ovaires polykystiques ?",
+      "choix": [
+        "5 %",
+        "15 %",
+        "20 %",
+        "30 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une perte de seulement 5 % a été associée à la reprise de l'ovulation.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-poids",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-057-01a"
+      ],
+      "enonce": "Quelle habitude recherchez-vous chez une coureuse de fond maigre en aménorrhée ?",
+      "choix": [
+        "Une restriction calorique",
+        "Un excès de caféine",
+        "Une diète riche en fer",
+        "Un manque de sommeil"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une activité physique excessive ou une restriction calorique peut causer une aménorrhée.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-anamnese",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-057-04"
+      ],
+      "enonce": "Comment organiser l'évaluation des deux partenaires d'un couple infertile ?",
+      "choix": [
+        "En même temps",
+        "La femme d'abord",
+        "L'homme d'abord",
+        "Selon leur préférence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il est préférable que l'évaluation des deux partenaires se déroule en même temps.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-deux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-057-01a",
+        "KE-057-04"
+      ],
+      "enonce": "Que faut-il explorer chez un couple soumis au coït programmé depuis des mois ?",
+      "choix": [
+        "Sa détresse psychologique",
+        "Son apport en protéines",
+        "Son usage de vitamines",
+        "Son horaire de travail"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le coït programmé est un fardeau pour la santé mentale, et le chagrin est fréquent.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-IN-soutien",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-057-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-057-05"
+      ],
+      "enonce": "Quel délai annoncer à un couple qui choisit une adoption régulière au Québec ?",
+      "choix": [
+        "Plusieurs années",
+        "Quelques semaines",
+        "Trois mois",
+        "Six mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une adoption régulière peut prendre plusieurs années : mieux vaut en parler tôt.",
+      "nuance_qc": "L'adoption relève des provinces ; ce délai est celui du Québec.",
+      "sources": [
+        {
+          "extrait": "SRC-EDUCALOI-delai",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-QC-AD-delais",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

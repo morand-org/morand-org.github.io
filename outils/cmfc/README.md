@@ -78,11 +78,11 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 19 déc. 2026 : 225 cas et 866 questions, plus 1066 questions éclair (accident vasculaire cérébral 27, anémie 25, antibiotiques 23, anxiété 28, asthme 24, cardiopathie ischémique 24, céphalée 28, cessation du
-tabagisme 24, convulsions 31, démence 20, dépression 20, diabète 21, douleur chronique 19, douleur thoracique 15, enfants 15, étourdissements 22, examen médical périodique et dépistage 25, faux croup 19, fibrillation
+État au 22 déc. 2026 : 246 cas et 943 questions, plus 1187 questions éclair (accident vasculaire cérébral 27, anémie 25, antibiotiques 23, anxiété 28, asthme 24, cardiopathie ischémique 24, céphalée 28, cessation du
+tabagisme 24, contraception 25, convulsions 31, démence 20, dépression 20, diabète 21, douleur chronique 19, douleur thoracique 15, enfants 15, étourdissements 22, examen médical périodique et dépistage 25, faux croup 19, fibrillation
 auriculaire 24, fièvre 28, grossesse 20, hépatite 26, hyperlipidémie 25, hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25,
-infections transmises sexuellement 24, insomnie 26, insuffisance cardiaque 22, insuffisance rénale 26, masse au sein 33, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27,
-parkinsonisme 25, personnes âgées 19, perte de connaissance 26, pneumonie 27, prostate 30, soins du nourrisson 33, soins palliatifs 15, suicide 15, thyroïde 26, usage de substances et addiction 27). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
+infections transmises sexuellement 24, infertilité 23, insomnie 26, insuffisance cardiaque 22, insuffisance rénale 26, masse au sein 33, ménopause 23, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27,
+parkinsonisme 25, personnes âgées 19, perte de connaissance 26, pneumonie 27, prostate 30, saignement vaginal 25, soins du nourrisson 33, soins palliatifs 15, suicide 15, thyroïde 26, usage de substances et addiction 27, vaginite 25). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
 7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24, insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et
 22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et
 11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16, antibiotiques 4 et 15,
@@ -91,10 +91,11 @@ pneumonie 4 et 18, cessation du tabagisme 4 et 17, examen médical périodique e
 ostéoporose 4 et 17, prostate 5 et 22, anémie 6 et 22, hépatite 6 et 22,
 hyperlipidémie 4 et 15, insuffisance rénale 5 et 18, thyroïde 4 et 14, anxiété 4 et 14, céphalée 4 et 15, douleur chronique 3 et 11,
 insomnie 3 et 13, usage de substances et addiction 4 et 14, accident vasculaire cérébral 4 et 15, convulsions 4 et 18,
-étourdissements 4 et 14, parkinsonisme 4 et 14, perte de connaissance 5 et 17), aucune relue ; 164 sources, 1125 extraits vérifiés. Répartition par rapport au plan
-directeur : milieux bureau 56 %, hôpital 12 %, urgence 16 %, domicile 17 % (plan 55, 15, 15, 15) ; phases anamnèse 18 %,
-diagnostic 32 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 17 %, diagnostic
-32 %, prise en charge 36 %, prévention 15 %. Le lot 2 (diabète, démence,
+étourdissements 4 et 14, parkinsonisme 4 et 14, perte de connaissance 5 et 17, contraception 4 et 15, infertilité 4 et 15, ménopause 4 et 15, saignement vaginal 4 et 16,
+vaginite 5 et 16), aucune relue ; 184 sources, 1294 extraits vérifiés. Répartition par rapport au plan
+directeur : milieux bureau 57 %, hôpital 11 %, urgence 16 %, domicile 16 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %,
+diagnostic 33 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic
+32 %, prise en charge 35 %, prévention 15 %. Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -220,6 +221,17 @@ sur la commotion dans le sport, 2024) et ligne directrice de la Colombie-Britann
 signalée. Sans source : KE-078-03 (examen du patient inconscient à la recherche de signes diagnostiques) ; KE-037-05 n'est
 couvert que pour l'infarctus (signes de crise cardiaque de Cœur + AVC). KE-001-11 : la source canadienne déconseille l'AAS en
 prévention primaire ; une perle de Q-001-015 le précise.
+Lot 10 (santé des femmes : contraception, infertilité, ménopause, saignement vaginal, vaginite ; choisi selon la
+recommandation, publication sans consultation). Les directives de la SOGC refusent le téléchargement (jogc.com, PDF de
+sogc.org) : on s'appuie sur ses sites publics (menopauseandu.ca, pregnancyinfo.ca, yourperiod.ca, rang 3), sur Choisir avec
+soin (obstétrique et gynécologie) et sur les synthèses canadiennes de la FMPE (rang 5 : contraception 2023, infertilité 2024,
+ménopause 2022, santé gynécologique et troubles vulvaires 2017). Sources provinciales ou régionales signalées : Protocole de
+contraception du Québec (INSPQ, 2024), INESSS (hormonothérapie, révisé en 2026 ; pertes vaginales, 2025), HealthLink BC
+(grossesse ectopique, décollement), CIUSSS de l'Ouest-de-l'Île-de-Montréal (saignement du premier trimestre), SickKids
+(vulvovaginite de l'enfant), Québec.ca et Éducaloi (adoption). Fillette : document de principes de la SCP sur l'abus sexuel.
+Limites : KE-102-05 (candidose de la fillette) n'a pas de source canadienne directe, on relie les facteurs de risque (FMPE,
+adultes) à la présentation du diabète (Diabète Canada) ; le saignement de la seconde moitié de la grossesse n'est couvert que
+par une définition. Le contenu de la FMPE sur l'ulipristal pour les fibromes, périmé, n'est pas utilisé.
 
 ## Relecture des distracteurs (22 décembre 2026)
 

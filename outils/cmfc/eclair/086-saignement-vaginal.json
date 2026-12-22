@@ -1,0 +1,815 @@
+{
+  "sujet": {
+    "rang": 86,
+    "titre": "Saignement vaginal"
+  },
+  "note": "Sources : SOGC (pages publiques), FMPE (2017), HealthLink BC et CIUSSS de l'Ouest-de-l'Île-de-Montréal (sources provinciales et régionales).",
+  "questions": [
+    {
+      "id": "E-086-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-01"
+      ],
+      "enonce": "Quel est le premier test devant un saignement vaginal inexpliqué à 32 ans ?",
+      "choix": [
+        "Un test de grossesse",
+        "Une échographie",
+        "Un frottis",
+        "Une TSH"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On exclut d'abord une grossesse chez toute personne en âge de procréer.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-PV-grossesse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Quelle proportion des grossesses comporte un saignement avant 20 semaines ?",
+      "choix": [
+        "Environ le tiers",
+        "Environ 1 %",
+        "Environ 5 %",
+        "Environ 80 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Environ le tiers des grossesses saignent avant 20 semaines, et la moitié de celles-ci se poursuivent sans problème.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-PG-frequence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Quel antécédent augmente le risque de grossesse ectopique ?",
+      "choix": [
+        "Une infection pelvienne",
+        "Une césarienne",
+        "Un kyste ovarien",
+        "Une endométrite guérie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'infection pelvienne abîme les trompes, principal mécanisme de la grossesse ectopique.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-risques",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Quelle habitude de vie peut abîmer les trompes et favoriser une grossesse ectopique ?",
+      "choix": [
+        "Le tabagisme",
+        "L'alcool",
+        "La caféine",
+        "La sédentarité"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le tabagisme et l'infection pelvienne peuvent endommager les trompes.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-risques",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Quelle douleur à distance du bassin fait craindre une grossesse ectopique ?",
+      "choix": [
+        "À l'épaule",
+        "Au genou",
+        "À la nuque",
+        "À la mâchoire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une grossesse ectopique peut causer une douleur au ventre, au bassin ou à l'épaule.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Que suggère une β-hCG qui monte trop lentement chez une patiente enceinte ?",
+      "choix": [
+        "Une grossesse ectopique",
+        "Une grossesse gémellaire",
+        "Une grossesse molaire",
+        "Un âge gestationnel avancé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des taux bas ou qui montent lentement évoquent un problème, comme une grossesse ectopique.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-hcg",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Dans quel délai répéter une β-hCG de 900 UI/L chez une patiente stable avec une échographie non concluante ?",
+      "choix": [
+        "48 à 72 heures",
+        "6 à 12 heures",
+        "7 jours",
+        "14 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On compare deux dosages espacés de 48 à 72 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-T1-repeter",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Que craindre devant un utérus vide à l'échographie et une β-hCG à 3 500 UI/L ?",
+      "choix": [
+        "Une grossesse ectopique",
+        "Une grossesse très précoce",
+        "Une fausse grossesse",
+        "Un fibrome"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "À ce taux, l'absence de sac intra-utérin demande une évaluation en gynécologie sans attendre.",
+      "sources": [
+        {
+          "extrait": "SRC-T1-echo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-02b",
+        "KE-086-02a"
+      ],
+      "enonce": "Quelle analyse sanguine décide du besoin d'immunoglobuline anti-D ?",
+      "choix": [
+        "Le groupe Rh",
+        "La formule sanguine",
+        "Le temps de prothrombine",
+        "La β-hCG"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une patiente Rh négatif qui saigne pendant sa grossesse peut avoir besoin d'immunoglobuline anti-D.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-PG-Rh",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-T1-prelevements",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-086-02b"
+      ],
+      "enonce": "Que prévient l'immunoglobuline anti-D donnée après un saignement ?",
+      "choix": [
+        "L'allo-immunisation Rh",
+        "La fausse couche",
+        "L'infection utérine",
+        "L'anémie maternelle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle évite des problèmes de Rh dans la suite de cette grossesse et les suivantes.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-PG-Rh",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Quel traitement peut arrêter une fausse couche déjà commencée ?",
+      "choix": [
+        "Pas de traitement efficace",
+        "Un repos au lit strict",
+        "Une hydratation veineuse",
+        "Un traitement à l'acide tranexamique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la SOGC, il n'existe pas de traitement capable d'arrêter une fausse couche.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-PG-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-086-02c"
+      ],
+      "enonce": "Quelle est la priorité devant une grossesse ectopique avec hypotension ?",
+      "choix": [
+        "La chirurgie d'urgence",
+        "Le méthotrexate",
+        "Une β-hCG de contrôle",
+        "Une échographie formelle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une rupture tubaire peut causer un saignement mortel : on réanime et on opère.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-EC-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-086-02c"
+      ],
+      "enonce": "Quel rythme de saignement au premier trimestre exige l'urgence plutôt que la clinique ?",
+      "choix": [
+        "Une serviette par heure",
+        "Une serviette par jour",
+        "Deux serviettes par jour",
+        "Trois protège-dessous par jour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Tremper plus d'une serviette par heure ou être instable exige une prise en charge à l'urgence.",
+      "sources": [
+        {
+          "extrait": "SRC-T1-exclusion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "À partir de combien de pertes de grossesse proposer une consultation pour investigation ?",
+      "choix": [
+        "2",
+        "1",
+        "4",
+        "5"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La SOGC conseille de consulter après deux pertes de grossesse ou plus.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-PG-recidive",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-02a"
+      ],
+      "enonce": "Comment nomme-t-on la séparation du placenta de l'utérus avant la naissance ?",
+      "choix": [
+        "Décollement placentaire",
+        "Placenta prævia",
+        "Placenta accreta",
+        "Rupture utérine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le décollement placentaire peut causer des problèmes graves, dont une hémorragie.",
+      "sources": [
+        {
+          "extrait": "SRC-HLBC-DE-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-086-03a"
+      ],
+      "enonce": "À partir de combien de jours des règles sont-elles trop longues ?",
+      "choix": [
+        "Plus de 7",
+        "Plus de 3",
+        "Plus de 5",
+        "Plus de 12"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des règles de plus de 7 jours sont un critère de saignement menstruel abondant, selon la SOGC.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-RE-definition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-086-03a"
+      ],
+      "enonce": "Quel antécédent familial rechercher chez une adolescente aux règles très abondantes ?",
+      "choix": [
+        "Un trouble de la coagulation",
+        "Un diabète de type 2",
+        "Une ménopause précoce",
+        "Une hypertension"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les troubles de la coagulation causent des règles abondantes ; on demande donc les antécédents familiaux.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-RE-anamnese",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-03a"
+      ],
+      "enonce": "Quelle analyse sanguine demander d'abord devant des règles abondantes et une fatigue ?",
+      "choix": [
+        "Une formule sanguine",
+        "Une FSH",
+        "Un CA-125",
+        "Une progestérone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une anémie peut résulter de la perte de sang.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-RE-anemie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-03a"
+      ],
+      "enonce": "À partir de quel âge un saignement utérin anormal justifie-t-il une biopsie de l'endomètre ?",
+      "choix": [
+        "Plus de 40 ans",
+        "Plus de 20 ans",
+        "Plus de 25 ans",
+        "Plus de 30 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Après 40 ans, ou plus tôt si des facteurs de risque de cancer sont présents, la biopsie est indiquée.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-GY-biopsie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-03a"
+      ],
+      "enonce": "Quel examen d'imagerie demander d'abord devant un saignement utérin anormal ?",
+      "choix": [
+        "Une échographie pelvienne",
+        "Une tomodensitométrie",
+        "Une résonance magnétique",
+        "Une hystérosalpingographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'échographie transabdominale ou transvaginale est l'examen d'imagerie le plus utilisé.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-GY-echo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-086-03b"
+      ],
+      "enonce": "Quelle hormone intraveineuse traite un saignement utérin aigu grave ?",
+      "choix": [
+        "Un estrogène",
+        "La progestérone",
+        "L'ocytocine",
+        "La vasopressine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'estrogène intraveineux, à 25 mg toutes les 4 à 6 heures, est une option pendant 24 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-GY-aigu",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-086-03b",
+        "KE-086-03c"
+      ],
+      "enonce": "Quel traitement éviter d'associer à l'acide tranexamique ?",
+      "choix": [
+        "La pilule combinée",
+        "Le fer oral",
+        "L'acétaminophène",
+        "L'acide folique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Leur association augmente le risque thromboembolique sans avantage prouvé.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-GY-association",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-086-03c"
+      ],
+      "enonce": "Quel traitement des règles abondantes convient à une femme qui veut concevoir bientôt ?",
+      "choix": [
+        "Acide tranexamique",
+        "Stérilet au lévonorgestrel",
+        "Pilule combinée",
+        "Médroxyprogestérone injectable"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'acide tranexamique est le meilleur choix si une grossesse est souhaitée dans l'immédiat.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-GY-tranexamique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-024",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-086-04"
+      ],
+      "enonce": "Quel cancer faut-il exclure d'abord devant un saignement après la ménopause ?",
+      "choix": [
+        "De l'endomètre",
+        "Du sein",
+        "De la vessie",
+        "Du côlon"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Tout saignement après 12 mois sans règles doit être investigué pour exclure un cancer de l'endomètre ou de l'utérus.",
+      "sources": [
+        {
+          "extrait": "SRC-SOGC-ME-saignement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-086-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-086-04"
+      ],
+      "enonce": "Pendant combien de mois tolérer un saignement léger après le début d'une hormonothérapie ?",
+      "choix": [
+        "6",
+        "1",
+        "12",
+        "18"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Au-delà de 6 mois, un saignement qui persiste demande une évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-ME-saignement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,749 @@
+{
+ "sujet": {
+  "rang": 86,
+  "titre": "Saignement vaginal"
+ },
+ "note": "Les directives de la SOGC sur le saignement en grossesse et le saignement utérin anormal ne se téléchargent pas depuis cette session : les questions s'appuient sur les pages publiques de la SOGC, la synthèse de la FMPE (2017), HealthLink BC et un algorithme régional québécois, signalés comme tels. Le saignement de la seconde moitié de la grossesse (décollement, placenta prævia) n'est couvert que par une définition ; il attend une source canadienne plus complète.",
+ "cas": [
+  {
+   "id": "C-086-01",
+   "milieu": "urgence",
+   "vignette": "Jade, 29 ans, consulte à l'urgence pour un léger saignement vaginal brun et une douleur à la fosse iliaque droite depuis la veille. Elle croit avoir « des règles en retard ». Sa tension est de 118/74, son pouls de 82. L'abdomen est sensible à droite, sans défense.",
+   "questions": [
+    {
+     "id": "Q-086-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-086-01"
+     ],
+     "enonce": "Quel test demandez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Une β-hCG",
+      "Une analyse d'urine",
+      "Une protéine C réactive",
+      "Une radiographie de l'abdomen",
+      "Une culture vaginale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Devant tout saignement vaginal en âge de procréer, on exclut d'abord une grossesse. Le résultat oriente la suite : une grossesse ectopique est une urgence.",
+     "pourquoi_pas": {
+      "1": "L'analyse d'urine ne règle pas la question la plus urgente.",
+      "2": "Un marqueur inflammatoire n'exclut pas une grossesse.",
+      "3": "La radiographie est peu utile et irradie une grossesse possible.",
+      "4": "La culture vaginale n'explique pas ce tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-PV-grossesse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLBC-EC-signes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-086-02a"
+     ],
+     "enonce": "La β-hCG est à 1 400 UI/L. Quels antécédents augmentent le risque de grossesse ectopique ? Choisissez-en TROIS.",
+     "choix": [
+      "Une infection pelvienne",
+      "Une chirurgie des trompes",
+      "Une fécondation in vitro",
+      "Un accouchement vaginal",
+      "Des règles abondantes",
+      "Un ancien kyste ovarien",
+      "Un frottis anormal",
+      "Une première grossesse",
+      "Un diabète gestationnel"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon HealthLink BC (source provinciale), les lésions des trompes en sont la principale cause : infection pelvienne, tabagisme, chirurgie des trompes ou du bassin. La fécondation in vitro augmente aussi le risque.",
+     "pourquoi_pas": {
+      "3": "Un accouchement vaginal n'abîme pas les trompes.",
+      "4": "Des règles abondantes n'augmentent pas ce risque.",
+      "5": "Un kyste ovarien n'abîme pas les trompes.",
+      "6": "Un frottis anormal touche le col, pas les trompes.",
+      "7": "Une première grossesse n'est pas un facteur de risque.",
+      "8": "Le diabète gestationnel n'augmente pas ce risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLBC-EC-risques",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-086-02a"
+     ],
+     "enonce": "Deux jours plus tard, elle est stable et sa β-hCG est à 2 600 UI/L. L'échographie transvaginale montre un utérus vide. Quel diagnostic devez-vous retenir jusqu'à preuve du contraire ? Choisissez-en UNE.",
+     "choix": [
+      "Une grossesse ectopique",
+      "Une grossesse intra-utérine normale",
+      "Une fausse couche complète",
+      "Une grossesse molaire",
+      "Un kyste du corps jaune"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon l'algorithme du CIUSSS de l'Ouest-de-l'Île-de-Montréal (source régionale), l'absence de sac gestationnel avec une β-hCG de plus de 2 000 mUI/mL demande une évaluation en gynécologie. Une grossesse ectopique est à écarter en priorité.",
+     "pourquoi_pas": {
+      "1": "À ce taux, un sac intra-utérin devrait généralement être visible.",
+      "2": "Après une fausse couche complète, la β-hCG diminuerait.",
+      "3": "Une môle donnerait un utérus rempli et une β-hCG très élevée.",
+      "4": "Un kyste seul n'explique pas une β-hCG qui monte avec un utérus vide."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-T1-echo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLBC-EC-hcg",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-HLBC-EC-echo",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-086-02c"
+     ],
+     "enonce": "Avant l'arrivée de la gynécologue, elle pâlit. Sa tension est de 78/40, son pouls de 128 et son abdomen est rigide. Que faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Réanimation et chirurgie d'urgence",
+      "Méthotrexate par voie intramusculaire",
+      "Tomodensitométrie de l'abdomen",
+      "Nouvelle échographie transvaginale",
+      "Nouveau dosage de la β-hCG"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Elle est en choc hémorragique, probablement par rupture tubaire. Selon HealthLink BC (source provinciale), cette rupture peut causer un saignement mortel. On donne des liquides et du sang et on l'amène au bloc opératoire sans attendre d'autre examen.",
+     "pourquoi_pas": {
+      "1": "Le méthotrexate est réservé aux patientes stables.",
+      "2": "Une patiente en choc ne quitte pas la salle pour une imagerie.",
+      "3": "L'examen a déjà orienté le diagnostic ; le répéter retarde la chirurgie.",
+      "4": "Le dosage ne changerait pas la conduite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLBC-EC-traitement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-T1-exclusion",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-086-02",
+   "milieu": "urgence",
+   "vignette": "Amina, 33 ans, G3P1, est enceinte de neuf semaines. Elle a des crampes et un saignement qui tache deux serviettes par jour. Elle a fait une fausse couche il y a un an. Ses signes vitaux sont normaux et son col est fermé.",
+   "questions": [
+    {
+     "id": "Q-086-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-086-02a",
+      "KE-086-02b"
+     ],
+     "enonce": "Quelles analyses sanguines demandez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "Une formule sanguine",
+      "Une β-hCG quantitative",
+      "Un groupe sanguin avec Rh",
+      "Un dosage de l'estradiol",
+      "Un dosage de la FSH",
+      "Des D-dimères",
+      "Un CA-125",
+      "Une TSH",
+      "Une protéine C réactive"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon l'algorithme du CIUSSS de l'Ouest-de-l'Île-de-Montréal (source régionale), le bilan sanguin comprend la formule sanguine, la β-hCG quantitative et le groupe sanguin avec épreuve croisée. L'échographie le complète.",
+     "pourquoi_pas": {
+      "3": "L'estradiol ne sert pas à évaluer ce saignement.",
+      "4": "La FSH n'a pas de rôle pendant la grossesse.",
+      "5": "Les D-dimères montent pendant la grossesse et rien n'évoque une thrombose.",
+      "6": "Le CA-125 peut monter en grossesse et n'aide pas ici.",
+      "7": "La TSH ne guide pas la conduite immédiate.",
+      "8": "Rien n'évoque une infection et ce marqueur est peu spécifique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-T1-prelevements",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-086-02a"
+     ],
+     "enonce": "L'échographie montre un embryon intra-utérin de neuf semaines avec une activité cardiaque. Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "La grossesse peut se poursuivre normalement",
+      "Le repos au lit prévient la fausse couche",
+      "Un arrêt de travail prévient la fausse couche",
+      "La fausse couche est inévitable à ce stade",
+      "Un curetage s'impose pour arrêter le saignement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société des obstétriciens et gynécologues du Canada (SOGC), environ le tiers des grossesses comportent un saignement avant 20 semaines, et environ la moitié se poursuivent sans autre problème. Le col fermé et l'activité cardiaque sont rassurants. On lui explique les signes qui doivent la faire revenir.",
+     "pourquoi_pas": {
+      "1": "Le repos au lit n'a pas d'effet protecteur démontré.",
+      "2": "Cesser de travailler ne prévient pas une fausse couche.",
+      "3": "Un col fermé et un cœur actif n'indiquent pas une perte inévitable.",
+      "4": "Un curetage interromprait une grossesse évolutive."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOGC-PG-frequence",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOGC-PG-traitement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-007",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-086-02b"
+     ],
+     "enonce": "Elle est de groupe O négatif, sans anticorps. Que lui donnez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une immunoglobuline anti-D",
+      "Un concentré de plaquettes",
+      "Un sulfate ferreux par voie veineuse",
+      "Une transfusion de sang O négatif",
+      "Une progestérone par voie vaginale"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une patiente Rh négatif qui saigne pendant sa grossesse peut avoir besoin d'une immunoglobuline anti-D, selon la Société des obstétriciens et gynécologues du Canada (SOGC). Elle prévient l'allo-immunisation. L'algorithme du CIUSSS de l'Ouest-de-l'Île-de-Montréal (source régionale) prévoit une dose de 300 mcg.",
+     "pourquoi_pas": {
+      "1": "Rien n'indique une thrombopénie.",
+      "2": "Une anémie n'est pas démontrée et le fer ne prévient pas l'immunisation.",
+      "3": "Elle est stable et son saignement est léger.",
+      "4": "La progestérone ne prévient pas l'allo-immunisation Rh."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOGC-PG-Rh",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-T1-Rh",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-008",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-086-02c",
+      "KE-086-02a"
+     ],
+     "enonce": "Elle repart à la maison. Quels signes doivent la ramener sans délai à l'urgence ? Choisissez-en DEUX.",
+     "choix": [
+      "De la fièvre",
+      "Une serviette trempée chaque heure",
+      "Des pertes brunâtres",
+      "Des nausées au réveil",
+      "Des seins sensibles",
+      "Une envie d'uriner plus fréquente"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la Société des obstétriciens et gynécologues du Canada (SOGC), une fièvre ou un saignement abondant exige une évaluation immédiate. L'algorithme du CIUSSS de l'Ouest-de-l'Île-de-Montréal (source régionale) dirige aussi vers l'urgence si elle trempe plus d'une serviette par heure.",
+     "pourquoi_pas": {
+      "2": "Des pertes brunes sont du sang ancien et peuvent persister.",
+      "3": "Les nausées sont habituelles à neuf semaines.",
+      "4": "Des seins sensibles sont habituels en début de grossesse.",
+      "5": "Une pollakiurie sans brûlure est habituelle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOGC-PG-alarme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-T1-exclusion",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-086-03",
+   "milieu": "hopital",
+   "vignette": "Carole, 46 ans, est admise pour un saignement utérin abondant depuis neuf jours. Elle trempe une serviette chaque heure. Son IMC est de 38 et elle a un diabète de type 2. Elle n'a jamais été enceinte. Sa tension est de 88/52 et son pouls de 122. Sa β-hCG est négative et son hémoglobine est de 74 g/L.",
+   "questions": [
+    {
+     "id": "Q-086-009",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-086-03b"
+     ],
+     "enonce": "Quelles mesures prenez-vous dans l'immédiat ? Choisissez-en TROIS.",
+     "choix": [
+      "Un soluté physiologique",
+      "Un groupe sanguin avec épreuve croisée",
+      "De l'acide tranexamique intraveineux",
+      "Du fer oral seul",
+      "Un anti-inflammatoire oral",
+      "Un stérilet au cuivre",
+      "Une hystérectomie d'emblée",
+      "Un congé avec suivi rapide",
+      "Une diète riche en fer"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la synthèse canadienne de la FMPE (2017), un saignement aigu grave demande un soluté pour la stabilité hémodynamique, un groupe sanguin et un traitement comme l'acide tranexamique ou l'œstrogène par voie intraveineuse.",
+     "pourquoi_pas": {
+      "3": "Le fer oral corrige l'anémie en quelques semaines, pas une instabilité.",
+      "4": "Un anti-inflammatoire oral est insuffisant et risqué si elle est hypovolémique.",
+      "5": "Le stérilet au cuivre augmente le saignement.",
+      "6": "La chirurgie vient si le traitement médical échoue.",
+      "7": "Son instabilité interdit un congé.",
+      "8": "L'alimentation ne traite pas une hémorragie aiguë."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-aigu",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-086-03b",
+      "KE-086-03c"
+     ],
+     "enonce": "L'acide tranexamique est en cours. Un collègue veut y ajouter une pilule combinée à forte dose. Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "L'association augmente le risque de thrombose",
+      "L'association augmente le risque d'hypoglycémie",
+      "La pilule annulerait l'effet de l'acide tranexamique",
+      "La pilule est utile si on double l'acide tranexamique",
+      "La pilule est utile si on ajoute de l'aspirine"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE (2017), il faut éviter d'associer l'acide tranexamique et un contraceptif combiné : l'avantage n'est pas prouvé et le risque thromboembolique augmente.",
+     "pourquoi_pas": {
+      "1": "L'association n'a pas cet effet sur la glycémie.",
+      "2": "Le problème est la thrombose, et non une perte d'effet.",
+      "3": "Augmenter la dose aggraverait le risque.",
+      "4": "L'aspirine favoriserait le saignement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-association",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-011",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-086-03a"
+     ],
+     "enonce": "Elle est stabilisée. Quels éléments justifient une biopsie de l'endomètre chez elle ? Choisissez-en TROIS.",
+     "choix": [
+      "Son âge",
+      "Son obésité",
+      "L'absence de grossesse antérieure",
+      "Son hémoglobine de 74 g/L",
+      "Sa β-hCG négative",
+      "Sa tension basse à l'arrivée",
+      "Son pouls rapide à l'arrivée",
+      "Sa réponse au traitement",
+      "La durée de neuf jours"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon la synthèse canadienne de la FMPE (2017), une femme de plus de 40 ans ou ayant des facteurs de risque de cancer de l'endomètre (obésité, nulliparité, diabète, ovaires polykystiques) devrait avoir une biopsie de l'endomètre.",
+     "pourquoi_pas": {
+      "3": "L'anémie reflète la quantité de sang perdue, pas le risque de cancer.",
+      "4": "Une β-hCG négative exclut une grossesse, sans indiquer la biopsie.",
+      "5": "La tension reflète la perte sanguine.",
+      "6": "Le pouls reflète la perte sanguine.",
+      "7": "Une bonne réponse n'exclut ni n'indique une lésion.",
+      "8": "La durée d'un seul épisode n'est pas le facteur retenu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-biopsie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-086-03c"
+     ],
+     "enonce": "La biopsie est bénigne. Elle veut éviter une récidive, sans chirurgie. Quelle option lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Le stérilet au lévonorgestrel",
+      "Le stérilet au cuivre",
+      "L'hystérectomie",
+      "L'estradiol transdermique seul",
+      "Le timbre contraceptif"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE (2017), le stérilet au lévonorgestrel fait partie des traitements du saignement utérin anormal. Choisir avec soin (SOGC) recommande de l'offrir avant une chirurgie.",
+     "pourquoi_pas": {
+      "1": "Il augmente les saignements menstruels.",
+      "2": "Le traitement médical doit être offert avant la chirurgie, qu'elle refuse.",
+      "3": "L'estrogène seul stimulerait son endomètre.",
+      "4": "Un estrogène combiné convient mal à 46 ans avec obésité et diabète."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-traitements",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CW-GY-chirurgie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-086-04",
+   "milieu": "bureau",
+   "vignette": "Monique, 63 ans, a taché son sous-vêtement de sang à deux reprises ce mois-ci. Ses dernières règles remontent à dix ans. Elle n'a pas de douleur et ne prend aucun médicament. L'examen au spéculum montre une muqueuse vaginale pâle et mince. Le col paraît normal.",
+   "questions": [
+    {
+     "id": "Q-086-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-086-04"
+     ],
+     "enonce": "Que faites-vous de ces deux petits saignements ? Choisissez-en UNE.",
+     "choix": [
+      "Investiguer l'endomètre",
+      "Rassurer, vu l'atrophie visible",
+      "Prescrire un estrogène vaginal et revoir",
+      "Revoir s'il y a un troisième épisode",
+      "Doser la FSH et l'estradiol"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la Société des obstétriciens et gynécologues du Canada (SOGC), tout saignement après 12 mois sans règles doit être investigué, pour exclure un cancer de l'endomètre ou de l'utérus. L'atrophie est fréquente, mais on ne la retient qu'après l'investigation.",
+     "pourquoi_pas": {
+      "1": "Une atrophie visible n'exclut pas un cancer de l'endomètre.",
+      "2": "Traiter sans investiguer retarderait un diagnostic de cancer.",
+      "3": "Un seul épisode suffit à justifier l'investigation.",
+      "4": "Ces dosages n'expliquent pas le saignement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOGC-ME-saignement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOGC-ME-saignement-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-014",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-086-04"
+     ],
+     "enonce": "Quels éléments de son histoire augmentent la probabilité d'un cancer de l'endomètre ? Choisissez-en DEUX.",
+     "choix": [
+      "Un syndrome des ovaires polykystiques",
+      "Un diabète",
+      "Quatre accouchements",
+      "Une ligature des trompes",
+      "Un ancien tabagisme",
+      "Des migraines à l'adolescence"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la synthèse canadienne de la FMPE (2017), les facteurs de risque du cancer de l'endomètre comprennent l'obésité, la nulliparité, le diabète et le syndrome des ovaires polykystiques.",
+     "pourquoi_pas": {
+      "2": "C'est la nulliparité, et non la multiparité, qui augmente le risque.",
+      "3": "La ligature des trompes n'augmente pas ce risque.",
+      "4": "Le tabagisme n'est pas un facteur de risque de ce cancer.",
+      "5": "Les migraines n'ont pas de lien avec ce cancer."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-GY-biopsie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-015",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-086-04"
+     ],
+     "enonce": "Quels examens demandez-vous en premier ? Choisissez-en DEUX.",
+     "choix": [
+      "Une échographie pelvienne",
+      "Une biopsie de l'endomètre",
+      "Une culture vaginale",
+      "Un dosage de la prolactine",
+      "Une laparoscopie",
+      "Un dosage de l'inhibine"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la Société des obstétriciens et gynécologues du Canada (SOGC), l'échographie et l'examen au spéculum font partie de l'investigation. Selon la synthèse canadienne de la FMPE (2017), la biopsie de l'endomètre est indiquée après 40 ans et en présence de facteurs de risque de cancer.",
+     "pourquoi_pas": {
+      "2": "Rien n'évoque une infection vaginale.",
+      "3": "La prolactine n'explique pas un saignement après la ménopause.",
+      "4": "La laparoscopie ne montre pas l'endomètre.",
+      "5": "Ce dosage n'évalue pas l'endomètre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOGC-ME-saignement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-GY-biopsie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-086-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-086-04"
+     ],
+     "enonce": "Elle vous parle de sa sœur de 54 ans, qui saigne un peu depuis le début de son hormonothérapie, il y a huit mois. Que conseillez-vous à sa sœur ? Choisissez-en UNE.",
+     "choix": [
+      "Consulter pour une évaluation",
+      "Attendre 12 mois de traitement",
+      "Doubler la dose d'estrogène",
+      "Cesser la progestérone seulement",
+      "Remplacer le timbre par un comprimé"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon l'INESSS, des saignements légers à modérés sont acceptés pendant les 6 premiers mois d'hormonothérapie. S'ils persistent après 6 mois ou apparaissent plus tard, ils demandent une évaluation.",
+     "pourquoi_pas": {
+      "1": "Le délai toléré est de 6 mois.",
+      "2": "Plus d'estrogène stimulerait davantage l'endomètre.",
+      "3": "Sans progestérone, l'endomètre ne serait plus protégé.",
+      "4": "Changer la voie d'administration n'explique pas le saignement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-ME-saignement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

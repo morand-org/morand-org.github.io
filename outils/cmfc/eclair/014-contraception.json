@@ -1,0 +1,828 @@
+{
+  "sujet": {
+    "rang": 14,
+    "titre": "Contraception"
+  },
+  "note": "Sources : Protocole de contraception du Québec (INSPQ, 2024, source provinciale) et FMPE (2023).",
+  "questions": [
+    {
+      "id": "E-014-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-014-03a"
+      ],
+      "enonce": "Quel type de migraine contre-indique un contraceptif hormonal combiné ?",
+      "choix": [
+        "Avec aura",
+        "Sans aura",
+        "Menstruelle",
+        "De tension"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La migraine avec aura est une contre-indication formelle aux contraceptifs combinés.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-CO-migraine",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PCQ-CHC-migraine",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-014-03a"
+      ],
+      "enonce": "Chez une fumeuse de 36 ans, à partir de combien de cigarettes par jour la pilule combinée est-elle formellement contre-indiquée ?",
+      "choix": [
+        "15",
+        "5",
+        "10",
+        "25"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "À 35 ans ou plus, fumer 15 cigarettes ou plus par jour est une contre-indication formelle.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-CO-CI",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-014-03a"
+      ],
+      "enonce": "À partir de quelle tension artérielle un contraceptif combiné pose-t-il un risque inacceptable ?",
+      "choix": [
+        "160/100",
+        "130/80",
+        "140/90",
+        "150/90"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une tension systolique de 160 ou plus, ou diastolique de 100 ou plus, est une contre-indication de catégorie 4.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CHC-HTA",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-004",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-014-03a",
+        "KE-014-01"
+      ],
+      "enonce": "Pendant quelle période du post-partum le risque de thromboembolie veineuse est-il le plus élevé ?",
+      "choix": [
+        "3 premières semaines",
+        "De 6 à 9 semaines",
+        "De 3 à 6 mois",
+        "De 9 à 12 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ce risque est maximal dans les 3 premières semaines, ce qui interdit alors les contraceptifs combinés.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CHC-postpartum",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-FMPE-CO-postpartum",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-014-02",
+        "KE-014-03a"
+      ],
+      "enonce": "Lequel de ces anticonvulsivants peut faire échouer la pilule combinée ?",
+      "choix": [
+        "Carbamazépine",
+        "Lévétiracétam",
+        "Gabapentine",
+        "Acide valproïque"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La carbamazépine accélère le métabolisme des hormones : on suggère un autre type de contraceptif.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CHC-interactions",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-014-03a"
+      ],
+      "enonce": "Quel anticonvulsivant voit sa concentration baisser quand on commence une pilule combinée ?",
+      "choix": [
+        "Lamotrigine",
+        "Topiramate",
+        "Phénytoïne",
+        "Primidone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les contraceptifs combinés peuvent réduire les concentrations de lamotrigine et donc son effet.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-CO-lamotrigine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-02"
+      ],
+      "enonce": "Après une gastro-entérite sévère sous pilule combinée, combien de jours de contraception d'appoint faut-il ajouter ?",
+      "choix": [
+        "7",
+        "2",
+        "14",
+        "28"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une contraception d'appoint est recommandée pendant l'épisode et les 7 jours suivants.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CHC-vomissements",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-008",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-014-03d"
+      ],
+      "enonce": "Quel est le taux de grossesse la première année avec l'utilisation typique d'un contraceptif combiné ?",
+      "choix": [
+        "9 %",
+        "0,3 %",
+        "1 %",
+        "25 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il est de 9 % en utilisation typique et de 0,3 % en utilisation parfaite.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CHC-efficacite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-009",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-014-01",
+        "KE-014-03d"
+      ],
+      "enonce": "Quelle méthode réversible est la plus efficace chez une adolescente ?",
+      "choix": [
+        "Stérilet ou implant",
+        "Pilule combinée",
+        "Timbre contraceptif",
+        "Injection trimestrielle"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les méthodes réversibles à action prolongée sont les plus efficaces et recommandées en première intention à la plupart des adolescentes.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-CO-CRAP",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PCQ-counseling",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-014-03b"
+      ],
+      "enonce": "Que faut-il ajouter au stérilet pour se protéger des infections transmissibles sexuellement ?",
+      "choix": [
+        "Le condom",
+        "Un spermicide",
+        "Une pilule progestative",
+        "Une douche vaginale"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une méthode barrière ajoutée à une autre méthode assure une double protection.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-barrieres",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-03b"
+      ],
+      "enonce": "Une chlamydia est découverte juste après la pose d'un stérilet : que faites-vous du stérilet ?",
+      "choix": [
+        "Le laisser en place",
+        "Le retirer sans délai",
+        "Le changer dans 7 jours",
+        "Le retirer après l'antibiotique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le traitement standard peut être donné après l'insertion, et le stérilet peut rester en place.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-CO-ITS-DIU",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-012",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-014-03c"
+      ],
+      "enonce": "Quel effet le stérilet a-t-il sur le risque d'infertilité ?",
+      "choix": [
+        "Il ne l'augmente pas",
+        "Il l'augmente un peu",
+        "Il le double",
+        "Il l'augmente avant 20 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Selon la FMPE, les stérilets n'augmentent pas le risque d'infertilité, un mythe à corriger.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-CO-DIU-fertilite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-014-04"
+      ],
+      "enonce": "Quel test demandez-vous devant de nouveaux saignements sous contraceptif hormonal, avant de l'ajuster ?",
+      "choix": [
+        "Chlamydia et gonorrhée",
+        "FSH et estradiol",
+        "Prolactine sérique",
+        "Bilan de coagulation"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il faut exclure une infection à Chlamydia trachomatis ou à Neisseria gonorrhoeae avant tout ajustement.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-ajustement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-04",
+        "KE-014-03d"
+      ],
+      "enonce": "Que faire devant des saignements irréguliers après un mois de pilule combinée bien prise ?",
+      "choix": [
+        "Poursuivre et rassurer",
+        "Changer de pilule",
+        "Cesser la pilule",
+        "Doubler la dose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Pendant les 3 premiers mois, on garde le même contraceptif et on explique que l'effet diminue avec le temps.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CHC-saignements",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-04"
+      ],
+      "enonce": "Quel conseil donner d'abord pour des nausées sous pilule combinée, une fois la grossesse exclue ?",
+      "choix": [
+        "La prendre au coucher",
+        "La prendre à jeun",
+        "La couper en deux",
+        "La prendre aux deux jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On suggère de la prendre avec de la nourriture ou le soir au coucher.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CHC-nausees",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-014-04"
+      ],
+      "enonce": "Quel effet de l'injection de médroxyprogestérone touche près de la moitié des utilisatrices après un an ?",
+      "choix": [
+        "L'aménorrhée",
+        "L'hypertension",
+        "L'hirsutisme",
+        "La galactorrhée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une aménorrhée survient chez 46 % des utilisatrices après 12 mois ; il faut les en aviser d'avance.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-AMPR-avis",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-014-02",
+        "KE-014-04"
+      ],
+      "enonce": "À partir de quel délai entre deux injections de médroxyprogestérone un test de grossesse est-il indiqué ?",
+      "choix": [
+        "14 semaines",
+        "8 semaines",
+        "10 semaines",
+        "20 semaines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un délai de 14 semaines ou plus entre les injections justifie un test de grossesse.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-AMPR-retard",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-05"
+      ],
+      "enonce": "Quelle méthode de contraception d'urgence est la plus efficace, quel que soit le poids ?",
+      "choix": [
+        "Stérilet au cuivre",
+        "Acétate d'ulipristal",
+        "Lévonorgestrel oral",
+        "Méthode de Yuzpe"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le stérilet au cuivre est la méthode d'urgence la plus efficace, quel que soit l'IMC.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CU-cuivre",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-019",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-06"
+      ],
+      "enonce": "Jusqu'à combien de jours après la relation peut-on poser un stérilet au cuivre d'urgence ?",
+      "choix": [
+        "7",
+        "3",
+        "5",
+        "14"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il peut être posé jusqu'à 7 jours après la relation, avec un test de grossesse négatif.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CU-delai-cuivre",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-06",
+        "KE-014-05"
+      ],
+      "enonce": "Quel comprimé d'urgence favoriser quatre jours après une relation non protégée ?",
+      "choix": [
+        "Ulipristal",
+        "Lévonorgestrel",
+        "Médroxyprogestérone",
+        "Mifépristone"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On favorise l'ulipristal entre 72 et 120 heures après la relation.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CU-delai-oral",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-05"
+      ],
+      "enonce": "Quel jour commencer la pilule après une prise d'ulipristal ?",
+      "choix": [
+        "Le 6e jour",
+        "Le jour même",
+        "Le lendemain",
+        "Le 14e jour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les progestatifs peuvent réduire l'effet de l'ulipristal : on attend le 6e jour. Après le lévonorgestrel, on peut commencer le jour même.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CU-reprise",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-05"
+      ],
+      "enonce": "Dans quel délai un vomissement impose-t-il de répéter la contraception d'urgence orale ?",
+      "choix": [
+        "3 heures",
+        "30 minutes",
+        "12 heures",
+        "24 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une autre dose est nécessaire si la personne vomit dans les 3 heures suivant la prise.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CU-vomissement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-014-05"
+      ],
+      "enonce": "Combien de semaines après une contraception d'urgence orale envisager un test de grossesse ?",
+      "choix": [
+        "3",
+        "1",
+        "6",
+        "8"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On envisage un test trois semaines après la prise, quelles que soient les règles suivantes.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-CO-suivi-CU",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-024",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-014-05",
+        "KE-014-03c"
+      ],
+      "enonce": "Que faut-il dépister en demandant les circonstances d'une relation non protégée ?",
+      "choix": [
+        "Une agression sexuelle",
+        "Une dysfonction sexuelle",
+        "Une allergie au latex",
+        "Une infertilité"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les circonstances de la relation permettent de dépister une agression sexuelle.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CU-anamnese",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-014-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-014-02"
+      ],
+      "enonce": "Après une dérivation gastrique, quelle méthode perd de l'efficacité ?",
+      "choix": [
+        "La pilule combinée",
+        "Le stérilet au cuivre",
+        "L'anneau vaginal",
+        "Le timbre contraceptif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une chirurgie malabsorptive réduit l'efficacité des contraceptifs oraux combinés.",
+      "sources": [
+        {
+          "extrait": "SRC-FMPE-CO-bariatrique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,740 @@
+{
+ "sujet": {
+  "rang": 69,
+  "titre": "Ménopause"
+ },
+ "note": "La directive de la SOGC sur la ménopause ne se télécharge pas depuis cette session : les questions s'appuient sur l'INESSS (2024, révisé en 2026), les pages publiques de la SOGC, Choisir avec soin et la synthèse canadienne de la FMPE (2022).",
+ "cas": [
+  {
+   "id": "C-069-01",
+   "milieu": "bureau",
+   "vignette": "Hélène, 51 ans, a des bouffées de chaleur depuis six mois et dort mal. Ses règles sont devenues irrégulières ; les dernières remontent à quatre mois. Elle ne prend aucun médicament. Son examen est normal. Elle a un conjoint et n'a plus de contraception depuis un an. Elle veut « un test pour savoir si c'est la ménopause ».",
+   "questions": [
+    {
+     "id": "Q-069-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-069-02",
+      "KE-069-04"
+     ],
+     "enonce": "Que répondez-vous à sa demande de test ? Choisissez-en UNE.",
+     "choix": [
+      "Le diagnostic est clinique, sans dosage",
+      "Une FSH élevée confirmera le diagnostic",
+      "Un estradiol bas confirmera le diagnostic",
+      "Deux FSH à un mois d'intervalle suffiront",
+      "Un dosage salivaire des hormones est préférable"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Après 45 ans, le diagnostic repose sur l'histoire. Selon la synthèse canadienne de la FMPE sur la ménopause (2022), la FSH fluctue beaucoup sur de courtes périodes et n'est pas fiable. Choisir avec soin (SOGC) déconseille aussi ces dosages de routine.",
+     "pourquoi_pas": {
+      "1": "Une FSH isolée peut être normale ou élevée d'une semaine à l'autre.",
+      "2": "L'estradiol fluctue aussi et n'est pas corrélé aux symptômes.",
+      "3": "La répétition n'est utile que chez les femmes plus jeunes.",
+      "4": "Le dosage salivaire des hormones n'est pas recommandé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-ME-diagnostic",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-ME-FSH",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CW-GY-hormones",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-ME-salivaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-069-01"
+     ],
+     "enonce": "Vous cherchez un syndrome génito-urinaire de la ménopause, dont elle n'a pas parlé. Quels symptômes en font partie ? Choisissez-en TROIS.",
+     "choix": [
+      "Une sécheresse vaginale",
+      "Une douleur aux relations",
+      "Des fuites d'urine",
+      "Une hématurie visible",
+      "Une constipation récente",
+      "Une douleur au flanc",
+      "Une rétention d'urine",
+      "Des pertes verdâtres",
+      "Un écoulement du mamelon"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Le syndrome génito-urinaire de la ménopause comprend la sécheresse, la dyspareunie, la dysurie, l'incontinence et les infections urinaires récurrentes. Selon l'INESSS (outil sur l'hormonothérapie, révisé en février 2026), il faut questionner les femmes à ce sujet, car elles hésitent à en parler.",
+     "pourquoi_pas": {
+      "3": "Une hématurie visible demande une investigation distincte.",
+      "4": "La constipation n'est pas une manifestation du syndrome génito-urinaire.",
+      "5": "Une douleur au flanc évoque plutôt une atteinte rénale.",
+      "6": "Une rétention évoque un obstacle, un médicament ou une cause neurologique.",
+      "7": "Des pertes verdâtres évoquent une infection.",
+      "8": "Un écoulement du mamelon demande une évaluation du sein."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-ME-SGUM",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-003",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-069-02"
+     ],
+     "enonce": "Elle croit ne plus pouvoir devenir enceinte. Quand sa ménopause sera-t-elle confirmée ? Choisissez-en UNE.",
+     "choix": [
+      "Après 12 mois sans règles",
+      "Après 6 mois sans règles",
+      "Dès la première bouffée de chaleur",
+      "Dès que ses cycles dépassent 60 jours",
+      "À 55 ans, peu importe ses règles"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La ménopause se définit après coup, par 12 mois sans règles en l'absence de contraceptif hormonal. D'ici là, une grossesse reste possible et la contraception est utile si elle n'en veut pas.",
+     "pourquoi_pas": {
+      "1": "Six mois ne suffisent pas : des règles peuvent revenir.",
+      "2": "Les bouffées de chaleur commencent fréquemment avant la dernière règle.",
+      "3": "Des cycles longs annoncent la transition, sans la conclure.",
+      "4": "Le diagnostic dépend de l'arrêt des règles, et non d'un âge fixe."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-ME-diagnostic",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-CO-menopause",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-INESSS-ME-contraception",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-004",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-069-05"
+     ],
+     "enonce": "Elle préfère éviter les médicaments pour l'instant. Quels déclencheurs lui suggérez-vous de réduire ? Choisissez-en DEUX.",
+     "choix": [
+      "L'alcool",
+      "Les aliments épicés",
+      "Les produits laitiers",
+      "Le pain et les pâtes",
+      "Les bains tièdes",
+      "Les vêtements amples"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon la synthèse canadienne de la FMPE sur la ménopause (2022), les déclencheurs des symptômes vasomoteurs comprennent le tabac, les aliments épicés, les boissons chaudes, l'alcool, la chaleur et le stress.",
+     "pourquoi_pas": {
+      "2": "Les produits laitiers ne déclenchent pas les bouffées de chaleur.",
+      "3": "Ces aliments ne sont pas des déclencheurs reconnus.",
+      "4": "C'est la chaleur, et non la tiédeur, qui déclenche les bouffées.",
+      "5": "Des vêtements amples aident plutôt à se rafraîchir."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-ME-declencheurs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-069-02",
+   "milieu": "bureau",
+   "vignette": "Francine, 54 ans, n'a plus de règles depuis trois ans. Depuis deux mois, elle se réveille trempée chaque nuit. Elle attribue tout à « sa ménopause » et demande des hormones. Elle a perdu 6 kg sans le vouloir et note du sang mêlé à ses selles. Ses bouffées de chaleur avaient cessé il y a un an.",
+   "questions": [
+    {
+     "id": "Q-069-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-069-03"
+     ],
+     "enonce": "Quels éléments vous éloignent de la ménopause comme explication ? Choisissez-en TROIS.",
+     "choix": [
+      "Sa perte de poids",
+      "Le sang dans ses selles",
+      "Ses sueurs survenant après un an d'accalmie",
+      "Son âge de 54 ans",
+      "Son aménorrhée de trois ans",
+      "Ses réveils pendant la nuit",
+      "Sa demande d'hormones",
+      "Ses bouffées de chaleur passées",
+      "Son absence de saignement vaginal"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Une perte de poids et du sang dans les selles ne s'expliquent pas par la ménopause. Selon la synthèse canadienne de la FMPE sur la ménopause (2022), il faut distinguer les sueurs nocturnes de la ménopause de celles d'une maladie thyroïdienne, d'un cancer, d'une infection ou d'un diabète.",
+     "pourquoi_pas": {
+      "3": "Cet âge est compatible avec des symptômes de ménopause.",
+      "4": "Une aménorrhée de trois ans confirme seulement la ménopause.",
+      "5": "Un sommeil perturbé est fréquent à la ménopause.",
+      "6": "La demande de la patiente n'oriente pas le diagnostic.",
+      "7": "Des bouffées de chaleur passées sont habituelles.",
+      "8": "L'absence de saignement est attendue après la ménopause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-ME-sueurs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-069-03"
+     ],
+     "enonce": "Quelles questions aident le plus à trouver la cause de ses sueurs ? Choisissez-en TROIS.",
+     "choix": [
+      "Avez-vous de la fièvre ?",
+      "Avez-vous remarqué des ganglions ?",
+      "Avez-vous des palpitations ou des tremblements ?",
+      "À quel âge votre mère a-t-elle été ménopausée ?",
+      "Avez-vous pris la pilule longtemps ?",
+      "Avez-vous allaité vos enfants ?",
+      "À quel âge avez-vous eu vos règles ?",
+      "Votre taille a-t-elle changé ?",
+      "Avez-vous déjà eu des fibromes ?"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "La fièvre oriente vers une infection, les ganglions vers un cancer hématologique, les palpitations et tremblements vers une hyperthyroïdie. Selon la synthèse canadienne de la FMPE sur la ménopause (2022), ce sont les principales causes à distinguer des sueurs de la ménopause.",
+     "pourquoi_pas": {
+      "3": "L'âge de la ménopause de sa mère n'explique pas ces sueurs.",
+      "4": "La prise antérieure de la pilule n'explique pas ces sueurs.",
+      "5": "L'allaitement passé n'explique pas ces sueurs.",
+      "6": "L'âge des premières règles n'explique pas ces sueurs.",
+      "7": "Une perte de taille évoque une fracture vertébrale, pas la cause des sueurs.",
+      "8": "Des fibromes n'expliquent pas ces sueurs."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-ME-sueurs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-069-03",
+      "KE-069-08"
+     ],
+     "enonce": "Que faites-vous de sa demande d'hormonothérapie ? Choisissez-en UNE.",
+     "choix": [
+      "Reporter l'hormonothérapie après l'investigation",
+      "Commencer l'estradiol par voie transdermique",
+      "Commencer l'estradiol à dose réduite",
+      "Commencer un essai d'un mois, puis réévaluer",
+      "Commencer la progestérone seule au coucher"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon l'INESSS (outil sur l'hormonothérapie, révisé en février 2026), on diffère l'amorce de l'hormonothérapie jusqu'à l'investigation ou la stabilisation d'un problème en cours. Traiter maintenant retarderait un diagnostic peut-être grave.",
+     "pourquoi_pas": {
+      "1": "La voie transdermique ne règle pas l'absence de diagnostic.",
+      "2": "Une petite dose retarderait autant l'investigation.",
+      "3": "Une amélioration des sueurs pourrait faussement rassurer.",
+      "4": "La progestérone seule masquerait aussi le tableau."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-ME-differer",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-ME-sueurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-069-03",
+   "milieu": "domicile",
+   "vignette": "Vous voyez chez elle Louise, 57 ans, en convalescence d'une mastectomie pour un cancer du sein hormonodépendant. Elle a six à huit bouffées de chaleur par jour et surtout des sueurs la nuit. Une amie lui a remis des capsules « pour femmes » achetées en ligne. Sa pharmacie lui a offert une crème d'hormones bio-identiques préparée sur place. Sa tension est de 104/62.",
+   "questions": [
+    {
+     "id": "Q-069-008",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-069-06a",
+      "KE-069-06b"
+     ],
+     "enonce": "Que devez-vous préciser au sujet des capsules ? Choisissez-en DEUX.",
+     "choix": [
+      "Leur contenu exact",
+      "Les médicaments pris en même temps",
+      "La mention « naturel » sur le flacon",
+      "L'effet observé chez son amie",
+      "Les avis des acheteuses en ligne",
+      "Leur vente sans ordonnance"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les produits naturels sont souvent oubliés dans l'histoire médicamenteuse et peuvent interagir avec les médicaments prescrits. Certains, comme le soja et le trèfle rouge, contiennent des phyto-œstrogènes, un enjeu après un cancer du sein hormonodépendant.",
+     "pourquoi_pas": {
+      "2": "La mention « naturel » ne garantit ni la sécurité ni l'absence d'interaction.",
+      "3": "L'expérience d'une amie ne prouve pas l'innocuité pour elle.",
+      "4": "Des témoignages ne renseignent pas sur les risques.",
+      "5": "La vente libre ne signifie pas que le produit lui convient."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AAPA-medicaments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-ME-naturels",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AAPA-histoire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-069-06b",
+      "KE-069-08"
+     ],
+     "enonce": "Que lui dites-vous de la crème préparée à la pharmacie ? Choisissez-en UNE.",
+     "choix": [
+      "Sa qualité et son innocuité sont mal établies",
+      "Elle est plus sûre, car identique à ses hormones",
+      "Elle convient si un dosage salivaire guide la dose",
+      "Elle convient, car la peau n'absorbe pas l'hormone",
+      "Elle est permise si elle contient de la progestérone"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur la ménopause (2022), les préparations magistrales d'hormones bio-identiques ne sont pas recommandées, faute de contrôle de la qualité et de preuves. De plus, un antécédent de cancer du sein est une contre-indication aux œstrogènes.",
+     "pourquoi_pas": {
+      "1": "Une hormone de structure identique garde les risques de l'hormonothérapie.",
+      "2": "Le dosage salivaire n'est pas recommandé pour ajuster un traitement.",
+      "3": "La peau absorbe l'hormone ; c'est le principe des timbres et des gels.",
+      "4": "Ajouter la progestérone ne lève pas la contre-indication."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-ME-magistrales",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-ME-CI",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOGC-ME-magistrales",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-069-05"
+     ],
+     "enonce": "Quel médicament convient le mieux à ses symptômes surtout nocturnes ? Choisissez-en UNE.",
+     "choix": [
+      "La gabapentine au coucher",
+      "La clonidine au coucher",
+      "L'estradiol transdermique",
+      "Le lorazépam au coucher",
+      "La progestérone micronisée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur la ménopause (2022), la gabapentine est une option quand l'hormonothérapie est contre-indiquée. Selon la Société des obstétriciens et gynécologues du Canada (SOGC), elle est particulièrement efficace contre les sueurs nocturnes si elle est prise au coucher. On surveille la somnolence et les étourdissements.",
+     "pourquoi_pas": {
+      "1": "La clonidine peut abaisser sa tension, déjà à 104/62.",
+      "2": "L'estrogène est contre-indiqué après un cancer du sein.",
+      "3": "Une benzodiazépine ne traite pas les bouffées de chaleur.",
+      "4": "Un traitement hormonal est à éviter après un cancer hormonodépendant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-ME-nonhormonal",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOGC-ME-nonhormonal",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-ME-effets",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-069-05",
+      "KE-069-01"
+     ],
+     "enonce": "Elle mentionne aussi une légère sécheresse vaginale. Que lui conseillez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Un hydratant vaginal",
+      "Un estrogène vaginal",
+      "Un corticostéroïde vulvaire",
+      "Un antifongique vaginal",
+      "Une douche vaginale douce"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon la synthèse canadienne de la FMPE sur la ménopause (2022), les symptômes légers peuvent être soulagés par des lubrifiants et des hydratants vaginaux sans hormone. Après un cancer du sein hormonodépendant, une option hormonale, même locale, se discute avec l'oncologue.",
+     "pourquoi_pas": {
+      "1": "Chez elle, on tente d'abord une option non hormonale.",
+      "2": "Un corticostéroïde traite une dermatose, comme le lichen scléreux.",
+      "3": "Rien n'évoque une candidose.",
+      "4": "La douche vaginale irrite la muqueuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FMPE-ME-local",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-069-04",
+   "milieu": "bureau",
+   "vignette": "Diane, 53 ans, n'a plus de règles depuis 18 mois. Ses bouffées de chaleur nuisent à son travail d'enseignante et elle souhaite une hormonothérapie. Elle a son utérus. Elle fume dix cigarettes par jour et sa tension est bien maîtrisée sous ramipril. Elle n'a jamais passé de mammographie.",
+   "questions": [
+    {
+     "id": "Q-069-012",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-069-08"
+     ],
+     "enonce": "Quels antécédents personnels recherchez-vous avant de prescrire ? Choisissez-en TROIS.",
+     "choix": [
+      "Un cancer du sein",
+      "Une thromboembolie veineuse",
+      "Un infarctus ou un AVC",
+      "Un diabète gestationnel",
+      "Une dépression traitée",
+      "Une hypothyroïdie traitée",
+      "Une ostéopénie",
+      "Une grossesse après 35 ans",
+      "Une arthrose des genoux"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Selon l'INESSS (outil sur l'hormonothérapie, révisé en février 2026), on vérifie les antécédents de cancer du sein, de l'ovaire ou de l'endomètre, d'AVC, d'infarctus et de thromboembolie veineuse, ainsi qu'une mutation à haut risque thromboembolique.",
+     "pourquoi_pas": {
+      "3": "Un diabète gestationnel passé ne contre-indique pas l'hormonothérapie.",
+      "4": "Une dépression traitée ne contre-indique pas l'hormonothérapie.",
+      "5": "Une hypothyroïdie traitée ne contre-indique pas l'hormonothérapie.",
+      "6": "Une ostéopénie n'est pas une contre-indication ; l'estrogène protège l'os.",
+      "7": "Une grossesse tardive ne contre-indique pas l'hormonothérapie.",
+      "8": "L'arthrose ne contre-indique pas l'hormonothérapie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-ME-antecedents",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-ME-CI",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FMPE-ME-risque",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-069-08"
+     ],
+     "enonce": "Elle n'a pas de contre-indication. Quel schéma lui convient le mieux ? Choisissez-en UNE.",
+     "choix": [
+      "Estradiol transdermique et progestérone",
+      "Estradiol transdermique seul",
+      "Estrogènes conjugués oraux seuls",
+      "Estradiol vaginal à faible dose",
+      "Pilule contraceptive combinée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Selon l'INESSS (outil sur l'hormonothérapie, révisé en février 2026), on envisage l'estradiol transdermique en présence de tabagisme ou d'hypertension. Comme elle a son utérus, il faut le combiner à la progestérone micronisée pour protéger l'endomètre.",
+     "pourquoi_pas": {
+      "1": "Sans progestatif, l'estrogène stimule l'endomètre d'un utérus en place.",
+      "2": "Il manque le progestatif, et la voie orale convient moins à une fumeuse.",
+      "3": "Le traitement local vise les symptômes génito-urinaires, pas les bouffées.",
+      "4": "À 53 ans, chez une fumeuse hypertendue, elle est à éviter."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-INESSS-ME-transdermique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-INESSS-ME-progesterone",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOGC-ME-10ans",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-014",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-069-07"
+     ],
+     "enonce": "Quel dépistage lui proposez-vous à cette visite ? Choisissez-en UNE.",
+     "choix": [
+      "Une mammographie",
+      "Une échographie des seins",
+      "Un CA-125 sérique",
+      "Une échographie pelvienne",
+      "Une biopsie de l'endomètre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La consultation de ménopause est l'occasion de proposer le dépistage. Au Québec, la mammographie est offerte aux femmes de 50 à 74 ans ; on discute de ses avantages, de ses inconvénients et de ses limites.",
+     "pourquoi_pas": {
+      "1": "L'échographie complète la mammographie, sans la remplacer en dépistage.",
+      "2": "Le CA-125 n'est pas un test de dépistage.",
+      "3": "Sans symptôme, l'échographie pelvienne n'est pas un dépistage.",
+      "4": "La biopsie s'impose devant un saignement, pas en dépistage."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-QC-SEIN-PQDCS",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-069-015",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-069-07"
+     ],
+     "enonce": "Quels éléments recherchez-vous pour évaluer son risque de fracture ? Choisissez-en DEUX.",
+     "choix": [
+      "Une hanche fracturée chez un parent",
+      "La prise prolongée de prednisone",
+      "Une arthrose des mains",
+      "Une mère ménopausée à 52 ans",
+      "Un IMC de 29",
+      "Des crampes aux mollets"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Selon Ostéoporose Canada, les facteurs de risque comprennent une fracture de la hanche chez un parent, les glucocorticoïdes pendant plus de 3 mois, une fracture antérieure, le tabagisme, l'alcool, un IMC de moins de 20 et les chutes.",
+     "pourquoi_pas": {
+      "2": "L'arthrose n'est pas un facteur de risque de fracture.",
+      "3": "Une ménopause à 52 ans chez sa mère est normale.",
+      "4": "C'est un IMC de moins de 20 qui augmente le risque.",
+      "5": "Les crampes ne renseignent pas sur le risque de fracture."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OC-facteurs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OC-evaluation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
