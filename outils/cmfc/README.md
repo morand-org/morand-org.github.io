@@ -82,7 +82,7 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 87 sujets sur 105, 403 cas et 1559 questions, plus 2029 questions éclair, aucune relue ; 441 sources, 2279 extraits vérifiés.
+État au 2026-12-22 : 94 sujets sur 105, 431 cas et 1664 questions, plus 2197 questions éclair, aucune relue ; 478 sources, 2500 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|
@@ -100,6 +100,7 @@ node outils/cmfc/verifier-banque.mjs
 | Cessation du tabagisme | 4 | 17 | 24 |
 | Contraception | 4 | 15 | 25 |
 | Convulsions | 4 | 18 | 31 |
+| Crise | 5 | 18 | 27 |
 | Démence | 7 | 29 | 20 |
 | Dépression | 7 | 28 | 20 |
 | Dermatologie | 5 | 19 | 26 |
@@ -164,17 +165,23 @@ node outils/cmfc/verifier-banque.mjs
 | Réanimation cardio-respiratoire | 5 | 21 | 24 |
 | Saignement gastro-intestinal | 4 | 15 | 22 |
 | Saignement vaginal | 4 | 16 | 25 |
+| Schizophrénie | 4 | 17 | 27 |
 | Soins du nourrisson | 4 | 16 | 33 |
 | Soins palliatifs | 6 | 22 | 15 |
+| Somatisation | 4 | 15 | 22 |
+| Stress | 3 | 10 | 21 |
 | Suicide | 4 | 13 | 15 |
 | Thrombose veineuse profonde | 4 | 16 | 23 |
 | Thyroïde | 4 | 14 | 26 |
 | Toux | 4 | 14 | 20 |
 | Traumatisme | 5 | 19 | 27 |
+| Trouble de comportement | 4 | 15 | 24 |
+| Trouble de la personnalité | 4 | 16 | 22 |
+| Troubles alimentaires | 4 | 14 | 25 |
 | Usage de substances et addiction | 4 | 14 | 27 |
 | Vaginite | 5 | 16 | 25 |
 
-Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 11 %, urgence 20 %, domicile 14 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 33 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 32 %, prévention 15 %.
+Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 12 %, urgence 21 %, domicile 14 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 33 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 35 %, prise en charge 33 %, prévention 15 %.
 
 Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
@@ -359,6 +366,15 @@ Protocole d'immunisation du Québec, Guide santé-voyage de l'INSPQ, Collège de
 Guidelines, HealthLink BC. Limites : pas de question sur les âges et les doses du calendrier vaccinal ; les effets de la perte du
 permis de conduire (KE-007-08) reposent surtout sur le jugement clinique ; les règles de garde sont celles du Québec, signalées
 comme telles ; plusieurs articles n'ont été lus qu'en résumé.
+
+Lot 17 (crise, schizophrénie, somatisation, stress, trouble de comportement, trouble de la personnalité, troubles alimentaires ;
+choisi selon la recommandation, publication sans consultation). Sources nationales ou canadiennes : lignes directrices canadiennes sur
+la schizophrénie, Société canadienne de pédiatrie, Association canadienne de protection médicale, CAMH, Centre for Effective Practice,
+Choisir avec soin, Centre canadien d'hygiène et de sécurité au travail, Le Médecin de famille canadien. Sources provinciales signalées
+dans la page : MSSS, Québec.ca, HealthLink BC, guide de la Colombie-Britannique sur les soins tenant compte des traumas, Éducaloi.
+Limites : les lignes directrices sur la schizophrénie et deux articles n'ont été lus qu'en résumé ; les sources sur les troubles
+alimentaires et la somatisation sont surtout pédiatriques ; la garde en établissement suit les règles du Québec, signalées comme
+telles ; plusieurs questions de communication reposent sur le jugement clinique.
 
 ## Relecture des distracteurs (22 décembre 2026)
 
