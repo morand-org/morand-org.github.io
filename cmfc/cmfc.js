@@ -18,7 +18,9 @@
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."];
 
   const $ = s => document.querySelector(s);
-  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  // Espace insécable avant « ? », « : », « ; », « ! », « % » et dans les guillemets : jamais un signe seul au début d'une ligne.
+  const typo = t => String(t).replace(/ (?=[?!:;%»])/g, "\u00a0").replace(/« /g, "«\u00a0");
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = typo(txt); return e; };
   const SVG = "http://www.w3.org/2000/svg";
   const icone = (id, cls) => { const s = document.createElementNS(SVG, "svg"); s.setAttribute("viewBox", id.startsWith("cm-e-") ? "0 0 64 64" : "0 0 24 24");
     s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false"); if (cls) s.setAttribute("class", cls);
@@ -166,6 +168,8 @@
   function montrer(id) {
     for (const e of ECRANS) $(e).hidden = e !== id;
     document.body.classList.toggle("cp-en-jeu", id !== "#cm-accueil");
+    document.body.classList.toggle("cm-en-question", id === "#cm-partie");   // plein écran : la page ne défile plus
+    $("#cm-terminer").hidden = id !== "#cm-partie";
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   function arreter() { clearInterval(chronoId); clearTimeout(attente); chronoId = attente = null; $("#cm-chrono").hidden = true; }
@@ -244,6 +248,39 @@
     if (ms <= 0) finJeu();
   }
 
+  /* ---------- Plein écran : la question tient dans l'écran, sans défiler ----------
+     Texte et espaces rapetissent par crans, seulement si c'est nécessaire. Quand un long cas ne tient toujours pas (petit téléphone),
+     il se lit d'abord seul (« Voir les choix »), puis se replie au-dessus des choix (« Relire le cas »). */
+  const CRANS = [[1, 1], [0.97, 0.75], [0.94, 0.5], [0.92, 0.25], [0.9, 0]];   // taille du texte, taille des espaces
+  function serrer() {
+    const P = $("#cm-partie"), z = $("#cm-zone");
+    for (const [t, e] of CRANS) {
+      P.style.setProperty("--cm-t", t); P.style.setProperty("--cm-e", e);
+      if (z.scrollHeight <= z.clientHeight) return true;
+    }
+    return false;
+  }
+  function vue(v) {
+    const P = $("#cm-partie"), cas = v === "cas", q = Q.get(partie.ids[partie.i]);
+    partie.vue = v;
+    P.classList.toggle("cm-vue-cas", cas); P.classList.toggle("cm-vue-choix", v === "choix"); P.classList.remove("cm-court");
+    $("#cm-voir-p").hidden = !cas; $("#cm-relire").hidden = v !== "choix";
+    $("#cm-valider-p").hidden = cas || q.format !== "menu" || partie.repondu;
+    $("#cm-zone").scrollTop = 0;
+    let tient = serrer();
+    if (!tient && v) { P.classList.add("cm-court"); tient = serrer(); }   // le cas seul sans sa question, ou les choix sans la suite du cas
+    P.classList.toggle("cm-deborde", !tient);
+    return tient;
+  }
+  function ajuster() {
+    if (!partie || $("#cm-partie").hidden) return;
+    const v = partie.vue;
+    if (vue("") || Q.get(partie.ids[partie.i]).format === "eclair") return;
+    vue(partie.repondu ? "choix" : v || (partie.memeCas ? "choix" : "cas"));
+    // Même cas, mais la suite du cas (une information nouvelle) n'a pas trouvé place au-dessus des choix : on commence par le cas.
+    if (!v && partie.vue === "choix" && !partie.repondu && $("#cm-partie").classList.contains("cm-court") && !$("#cm-cas-suite").hidden) vue("cas");
+  }
+
   /* ---------- Question ---------- */
   const NOMS = { defi: { cas: "Défi du jour", eclair: "Défi éclair" }, revision: { cas: "Révision", eclair: "Révision éclair" } };
   const rapide = () => partie.mode === "chrono" || partie.mode === "serie";
@@ -254,27 +291,28 @@
     const q = Q.get(partie.ids[partie.i]), eclair = q.format === "eclair";
     // Ordre des choix : mêlé (dans la banque, la bonne réponse est souvent la première) ; au défi, le même pour tous.
     partie.ordre = melanger(q.choix.map((_, k) => k), partie.mode === "defi" ? hasard(graine(partie.jour + q.id)) : Math.random);
-    partie.choisi = []; partie.repondu = false;
+    partie.choisi = []; partie.repondu = false; partie.vue = ""; partie.memeCas = false;
     $("#cm-partie").dataset.question = q.id;
-    $("#cm-partie").classList.toggle("cm-p-eclair", eclair);
+    $("#cm-partie").classList.toggle("cm-p-eclair", eclair); $("#cm-partie").classList.remove("cm-corrigee", "cm-repliee");
     $("#cm-etat").textContent = etiquette();
     if (partie.mode !== "chrono") $("#cm-progres").style.setProperty("--avance", partie.mode === "serie" ? "0%" : Math.round(partie.i / partie.ids.length * 100) + "%");
     const st = $("#cm-statut-q"); st.textContent = q.relue ? "Relue" : "Non relue"; st.classList.toggle("cm-relue", !!q.relue);
     const s = S.get(q.sujet), suj = $("#cm-sujet-q"); suj.replaceChildren(icone("cm-i-" + s.domaine, "cm-ico"), el("span", "", s.titre));
     // Le cas : sa vignette et ce que les questions précédentes du cas ont appris (utile quand une question revient seule).
     $("#cm-cas").hidden = eclair;
-    let memeCas = false;
     if (!eclair) {
       const c = B.cas[q.cas], rang = c.questions.indexOf(q.id), precedente = partie.i > 0 ? Q.get(partie.ids[partie.i - 1]) : null;
-      memeCas = !!precedente && precedente.cas === q.cas;
+      partie.memeCas = !!precedente && precedente.cas === q.cas;
       $("#cm-cas").dataset.cas = q.cas;
       $("#cm-cas-tete").textContent = [partie.mode === "defi" ? `Cas ${partie.cas.indexOf(q.cas) + 1} sur ${partie.cas.length}` : "Cas clinique",
         B.milieux[c.milieu].nom, `question ${rang + 1} sur ${c.questions.length}`].join(" · ");
-      $("#cm-vignette").textContent = c.vignette;
+      $("#cm-vignette").textContent = typo(c.vignette);
       const infos = c.questions.slice(0, rang).map(id => Q.get(id).info).filter(Boolean), ul = $("#cm-cas-suite-liste");
       ul.replaceChildren(...infos.map(t => el("li", "", t))); $("#cm-cas-suite").hidden = !infos.length;
     }
-    $("#cm-enonce").textContent = q.enonce;
+    // « Choisissez-en UNE. » reste sur une seule ligne.
+    const [, dit, consigne] = q.enonce.match(/^([\s\S]*?)(Choisissez-en [A-ZÉ]+\.)?$/u);
+    $("#cm-enonce").replaceChildren(typo(dit), ...(consigne ? [el("span", "cm-insecable", consigne)] : []));
     const menu = q.format === "menu", ol = $("#cm-choix");
     ol.classList.toggle("cm-menu", menu); ol.replaceChildren();
     partie.ordre.forEach((k, pos) => {
@@ -288,10 +326,9 @@
     $("#cm-valider-p").hidden = !menu; $("#cm-valider").disabled = true;
     $("#cm-corr").hidden = true; $("#cm-terminer").hidden = false;
     $("#cm-terminer").textContent = rapide() ? "Arrêter" : "Terminer";
-    if ($("#cm-partie").hidden) montrer("#cm-partie"); else if (rapide()) window.scrollTo({ top: 0, behavior: "instant" });
+    if ($("#cm-partie").hidden) montrer("#cm-partie");
+    ajuster();
     $("#cm-enonce").focus({ preventScroll: true });
-    // Même cas que la question précédente : on amène l'énoncé dans l'écran (téléphone), la vignette reste juste au-dessus.
-    if (memeCas) { const haut = $("#cm-enonce").getBoundingClientRect().top; if (haut > innerHeight * 0.55) window.scrollBy({ top: haut - innerHeight * 0.25, behavior: "instant" }); }
   }
   // L'énoncé porte déjà la consigne (« Choisissez-en TROIS. ») : ici, seulement le compte des choix.
   function majConsigne(q) {
@@ -352,15 +389,20 @@
     const c = $("#cm-corr-corps"); c.replaceChildren();
     if (!tout) {
       const rep = el("p", "cm-rep", q.bonnes.length > 1 ? "Bonnes réponses : " : "Bonne réponse : ");
-      rep.append(el("b", "", q.bonnes.slice().sort((a, b) => pos(a) - pos(b)).map(k => `${q.choix[k]} (choix ${pos(k)})`).join(" ; ")));
+      rep.append(el("b", "", q.bonnes.slice().sort((a, b) => pos(a) - pos(b)).map(k => `${q.choix[k]} (choix\u00a0${pos(k)})`).join(" ; ")));
       c.append(rep);
     }
     c.append(...correction(q, pos));
     $("#cm-suivante").textContent = partie.mode === "serie" || partie.i + 1 >= partie.ids.length ? "Voir le résultat" : "Question suivante";
-    $("#cm-corr").hidden = false; $("#cm-terminer").hidden = partie.mode === "serie"; $("#cm-verdict").focus({ preventScroll: true });
-    // La correction commence plus bas que l'écran (téléphone) : on la monte au tiers de la hauteur, les choix marqués restent juste au-dessus.
-    const haut = v.getBoundingClientRect().top;
-    if (haut > innerHeight * 0.6) window.scrollBy({ top: haut - innerHeight * 0.3, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    // Ordinateur : la correction à droite de la question. Téléphone et tablette : un panneau au bas de l'écran, qui se replie (« Mes choix »).
+    $("#cm-partie").classList.add("cm-corrigee"); replier(false);
+    $("#cm-corr").hidden = false; $("#cm-terminer").hidden = partie.mode === "serie";
+    c.scrollTop = 0; ajuster();
+    $("#cm-verdict").focus({ preventScroll: true });
+  }
+  function replier(oui) {
+    $("#cm-partie").classList.toggle("cm-repliee", oui);
+    const b = $("#cm-replier"); b.textContent = oui ? "Explication" : "Mes choix"; b.setAttribute("aria-label", oui ? "Montrer l'explication" : "Revoir la question et mes choix");
   }
   // Explication, pourquoi pas les autres (en cas), perle, nuance québécoise, élément clé du CMFC, sources, statuts.
   function correction(q, pos) {
@@ -373,8 +415,8 @@
       for (const [r, ks] of raisons) { const li = el("li"), ns = el("span", "cm-ns"); ns.append(...ks.map(k => el("span", "cm-n", String(pos(k))))); li.append(ns, el("span", "", r)); ul.append(li); }
       t.push(el("h3", "", "Pourquoi pas les autres"), ul);
     }
-    if (q.perle) { const d = el("div", "cm-boite"), x = el("div"); x.append(el("b", "", "Perle de sécurité. "), document.createTextNode(q.perle)); d.append(icone("cm-i-perle"), x); t.push(d); }
-    if (q.nuance_qc) { const d = el("div", "cm-boite cm-qc"), x = el("div"); x.append(el("b", "", "Au Québec. "), document.createTextNode(q.nuance_qc)); d.append(x); t.push(d); }
+    if (q.perle) { const d = el("div", "cm-boite"), x = el("div"); x.append(el("b", "", "Perle de sécurité. "), document.createTextNode(typo(q.perle))); d.append(icone("cm-i-perle"), x); t.push(d); }
+    if (q.nuance_qc) { const d = el("div", "cm-boite cm-qc"), x = el("div"); x.append(el("b", "", "Au Québec. "), document.createTextNode(typo(q.nuance_qc))); d.append(x); t.push(d); }
     const s = S.get(q.sujet);
     for (const id of q.objectifs) {
       const o = B.objectifs[id], d = el("div", "cm-cle");
@@ -524,6 +566,11 @@
   $("#cm-commencer").addEventListener("click", demarrer);
   $("#cm-valider").addEventListener("click", () => { const q = Q.get(partie.ids[partie.i]); if (partie.choisi.length === q.a_choisir) repondre(q, partie.choisi.slice()); });
   $("#cm-suivante").addEventListener("click", suivante);
+  $("#cm-replier").addEventListener("click", () => replier(!$("#cm-partie").classList.contains("cm-repliee")));
+  $("#cm-voir").addEventListener("click", () => { vue("choix"); $("#cm-enonce").focus({ preventScroll: true }); });
+  $("#cm-relire").addEventListener("click", () => { vue("cas"); $("#cm-voir").focus({ preventScroll: true }); });
+  addEventListener("resize", ajuster);
+  if (document.fonts) document.fonts.ready.then(ajuster);
   $("#cm-terminer").addEventListener("click", terminer);
   $("#cm-fin-accueil").addEventListener("click", accueil);
   $("#cm-vers-accueil").addEventListener("click", () => partie && partie.mode === "revision" && partie.scores.length ? finRevision() : partie && rapide() ? finJeu() : accueil());

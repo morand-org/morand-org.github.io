@@ -353,6 +353,10 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
   chaque changement de la banque. Les tests (`SCENARIOS=fichiers`) refusent une banque incohérente ou pas à jour.
 - Chaque question s'affiche sous la vignette de son cas (milieu, rang de la question dans le cas) et, au besoin, la « suite du
   cas » : ce que les questions précédentes du cas ont appris.
+- Plein écran (demande du propriétaire, 22 déc. 2026) : pendant une partie, la page ne défile pas (`cm-en-question`). La question
+  rétrécit par crans pour tenir (`ajuster()`) ; sur un petit téléphone, un long cas se lit d'abord seul (« Voir les choix »), puis se
+  replie (« Relire le cas »). La correction s'ouvre à droite sur ordinateur, en panneau au bas de l'écran sur téléphone et tablette ;
+  « Question suivante » est toujours visible. Test : `SCENARIOS=cmfcEcran`.
 - Sélecteur de format en haut de la page (« Vignettes CMFC » ou « Questions éclair »), gardé sur l'appareil. Défi du jour et
   révision existent dans les deux formats, chacun avec son propre défi et sa propre limite de nouvelles questions ; la maîtrise d'un
   sujet compte les deux formats.

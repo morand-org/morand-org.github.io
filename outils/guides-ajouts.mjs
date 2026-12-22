@@ -90,8 +90,8 @@ export const AJOUTS_GUIDES = [
     format: "algorithme",
     apres: "https://www.santelaurentides.gouv.qc.ca/fileadmin/internet/cisss_laurentides/Espace_medecins/Traumatologie/PROC_5.1.17_Procedure_de_clairance_de_la_colonne_cervicale.pdf",
   },
-  // Allergie au lait de vache : les deux échelles d'Allergies Québec (deux documents distincts, selon le mécanisme).
-  // Le site refuse les téléchargements automatiques : adresses et contenu confirmés par le texte indexé des deux PDF.
+  // Allergies Québec : échelles du lait et des œufs (deux documents distincts chacune, selon le mécanisme) et introduction des allergènes.
+  // Le site refuse les téléchargements automatiques : adresses et contenu confirmés par le texte indexé des PDF.
   {
     title: "Échelle du lait : allergie au lait de vache non induite par les IgE",
     org: "Allergies Québec",
@@ -115,5 +115,41 @@ export const AJOUTS_GUIDES = [
     ajoute: "2026-12-22",
     format: "outil",
     apres: "https://allergies-alimentaires.org/wp-content/uploads/2022/05/Echelle-de-lait.pdf",
+  },
+  {
+    title: "Échelle des œufs : allergie aux œufs non induite par les IgE",
+    org: "Allergies Québec",
+    cat: "Pédiatrie",
+    tags: "échelle des œufs échelle des oeufs échelle de l’œuf egg ladder IFAN réintroduction œuf oeuf allergie aux œufs allergie non IgE enfant Allergies Québec",
+    url: "https://allergies-alimentaires.org/wp-content/uploads/2022/05/Echelle-doeufs.pdf",
+    desc: "Réintroduction des œufs en trois grandes étapes (mai 2022, adaptée de l’échelle IFAN). Allergie légère à modérée non induite par les IgE, après avis du médecin traitant.",
+    verifie: "2026-12-22",
+    ajoute: "2026-12-22",
+    format: "outil",
+    apres: "https://allergies-alimentaires.org/wp-content/uploads/2025/09/Echelle-de-lait-pour-lallergie-induite-par-IgE-07-2025.pdf",
+  },
+  {
+    title: "Échelle des œufs : allergie aux œufs induite par les IgE",
+    org: "Allergies Québec",
+    cat: "Pédiatrie",
+    tags: "échelle des œufs échelle des oeufs échelle de l’œuf egg ladder réintroduction œuf oeuf allergie aux œufs allergie IgE médiée allergologue âge préscolaire enfant Allergies Québec",
+    url: "https://allergies-alimentaires.org/wp-content/uploads/2023/05/Echelle-des-oeufs-pour-lallergie-induite-par-les-IgE-mai-2023.pdf",
+    desc: "Enfants d’âge préscolaire ayant déjà eu une réaction légère aux œufs induite par les IgE (mai 2023, quatre étapes). L’allergologue approuve le début de l’échelle.",
+    verifie: "2026-12-22",
+    ajoute: "2026-12-22",
+    format: "outil",
+    apres: "https://allergies-alimentaires.org/wp-content/uploads/2022/05/Echelle-doeufs.pdf",
+  },
+  {
+    title: "Introduction des allergènes prioritaires chez les nourrissons : guide",
+    org: "Allergies Québec",
+    cat: "Pédiatrie",
+    tags: "introduction des allergènes allergènes prioritaires nourrisson bébé purée diversification menée par l’enfant DME arachide noix œufs blé lait de vache soya sésame moutarde poisson fruits de mer prévention des allergies alimentaires Allergies Québec",
+    url: "https://allergies-alimentaires.org/wp-content/uploads/2024/09/Guide_intro_AP_nourissons_19sept24_LOWRES.pdf",
+    desc: "Quand et comment introduire chaque allergène, en purée ou en diversification menée par l’enfant (septembre 2024). Reprend les recommandations de la Société canadienne de pédiatrie.",
+    verifie: "2026-12-22",
+    ajoute: "2026-12-22",
+    format: "guide",
+    apres: "https://allergies-alimentaires.org/wp-content/uploads/2023/05/Echelle-des-oeufs-pour-lallergie-induite-par-les-IgE-mai-2023.pdf",
   },
 ];
