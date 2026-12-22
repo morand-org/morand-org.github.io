@@ -1,0 +1,861 @@
+{
+ "sujet": {
+  "rang": 22,
+  "titre": "Deuil"
+ },
+ "note": "Lot 19. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-022-01",
+   "milieu": "bureau",
+   "vignette": "Une femme de 58 ans a perdu son mari il y a cinq semaines d'un infarctus. Elle pleure par vagues, dort mal, a mal à la tête et mange peu. Hier, elle a ri avec sa petite-fille, puis s'est sentie coupable. Elle vous demande si elle devient folle. Elle voit sa sœur chaque jour, a repris son travail à temps partiel et n'a pas d'idées suicidaires.",
+   "questions": [
+    {
+     "id": "Q-022-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-022-01"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un deuil dans son évolution attendue",
+      "Un épisode dépressif majeur",
+      "Un trouble de deuil prolongé",
+      "Un trouble de stress post-traumatique",
+      "Un trouble bipolaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des vagues de tristesse, des symptômes physiques et des émotions contradictoires sont attendus. Elle garde des liens, du plaisir et un fonctionnement.",
+     "pourquoi_pas": {
+      "1": "Elle garde du plaisir et fonctionne.",
+      "2": "Il est trop tôt : la perte date de cinq semaines.",
+      "3": "Elle n'a ni reviviscences ni évitement.",
+      "4": "Rire un moment n'est pas une manie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-emotions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-physique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-002",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-022-01"
+     ],
+     "enonce": "À quelles réactions la préparez-vous pour les prochains mois ? Choisissez-en TROIS.",
+     "choix": [
+      "Des moments de colère ou de culpabilité",
+      "Une tristesse ravivée aux anniversaires",
+      "De la fatigue et des douleurs",
+      "Des étapes dans un ordre précis",
+      "Une fin du chagrin après trois mois",
+      "Une perte de mémoire permanente",
+      "Des hallucinations qui donnent des ordres",
+      "Un besoin de sédatifs",
+      "Une incapacité durable de travailler"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Le deuil touche le corps et les émotions, va et vient, et se ravive aux dates marquantes.",
+     "pourquoi_pas": {
+      "3": "Le deuil ne suit pas un ordre fixe.",
+      "4": "Sa durée varie d'une personne à l'autre.",
+      "5": "Une perte de mémoire durable demande une évaluation.",
+      "6": "Des voix menaçantes exigent une aide urgente.",
+      "7": "Le deuil est une réponse naturelle, qui guérit surtout par le soutien.",
+      "8": "Elle a déjà repris le travail."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-physique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-anniversaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEP-culpabilite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-022-01",
+      "KE-022-02b"
+     ],
+     "enonce": "Elle demande un somnifère « pour ne plus rien sentir ». Que lui proposez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Valider sa peine et soutenir son sommeil",
+      "Une benzodiazépine pour trois mois",
+      "Un antidépresseur dès aujourd'hui",
+      "Une hospitalisation de courte durée en psychiatrie",
+      "Un arrêt de travail d'un an"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le deuil est naturel et ne demande pas d'emblée un médicament. L'écoute, le soutien et l'hygiène du sommeil viennent en premier.",
+     "pourquoi_pas": {
+      "1": "Elle expose à la dépendance et n'aide pas le deuil.",
+      "2": "Elle n'a pas de dépression.",
+      "3": "Elle est en sécurité et bien entourée.",
+      "4": "Le travail à temps partiel l'aide."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-naturel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEM-legitime",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-022-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 66 ans a perdu sa femme il y a 14 mois. Sa fille l'accompagne, inquiète. Il a gardé la chambre telle quelle, refuse de sortir et parle à sa femme à table. Il a maigri de 9 kg et ses vêtements sont tachés. Il dit : « Je l'attends. » Il a fait une dépression à 40 ans. Il dort dans son fauteuil et ne répond plus au téléphone.",
+   "questions": [
+    {
+     "id": "Q-022-004",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-022-02a"
+     ],
+     "enonce": "Que cherchez-vous absolument aujourd'hui ? Choisissez-en TROIS.",
+     "choix": [
+      "Des idées suicidaires",
+      "Sa consommation d'alcool",
+      "L'usage de médicaments pour dormir ou s'apaiser",
+      "Le déroulement des funérailles",
+      "La réaction de sa fille au décès",
+      "Son avis sur les soins reçus par sa femme",
+      "Ses antécédents familiaux de cancer",
+      "La durée de son mariage",
+      "Ses projets pour la maison"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Devant un deuil prolongé, on cherche la dépression, les idées suicidaires, l'automédication et la consommation d'alcool.",
+     "pourquoi_pas": {
+      "3": "Ce récit peut ouvrir la discussion, mais ne mesure pas le risque.",
+      "4": "Sa peine compte, mais le risque immédiat est chez lui.",
+      "5": "Le sujet peut être utile plus tard ; il n'évalue pas le danger.",
+      "6": "Ils n'expliquent pas son état actuel.",
+      "7": "Elle éclaire l'attachement, sans mesurer le risque.",
+      "8": "La décision peut attendre ; le risque, non."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEC-suicide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-consulter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEC-liste",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-022-02a"
+     ],
+     "enonce": "Quels éléments montrent que son deuil est compliqué ? Choisissez-en TROIS.",
+     "choix": [
+      "Sa perte de poids",
+      "Sa négligence vestimentaire",
+      "Son incapacité à fonctionner après 14 mois",
+      "Son âge",
+      "La présence de sa fille",
+      "Sa peine quand il parle d'elle",
+      "Le fait d'avoir été marié",
+      "Sa retraite",
+      "La photo de sa femme au salon"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Une perte de poids, une négligence marquée et une incapacité durable de reprendre ses activités sont des signes d'alerte.",
+     "pourquoi_pas": {
+      "3": "L'âge seul n'est pas un signe.",
+      "4": "Sa présence est une force.",
+      "5": "Une peine qui persiste est attendue.",
+      "6": "Le mariage n'est pas un signe d'alerte.",
+      "7": "La retraite n'explique pas son état.",
+      "8": "Garder une photo est courant."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEM-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEC-prolonge",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-022-02b"
+     ],
+     "enonce": "Il n'a pas de plan suicidaire. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une thérapie du deuil et un antidépresseur",
+      "Du temps, puis une visite dans un an",
+      "Un déménagement rapide chez sa fille",
+      "Une benzodiazépine au coucher",
+      "Un groupe de cuisine pour aînés"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un deuil prolongé avec une dépression demande un traitement et une aide spécialisée, plus que du soutien seul.",
+     "pourquoi_pas": {
+      "1": "Il décline depuis 14 mois.",
+      "2": "Un départ imposé ajoute une perte.",
+      "3": "Elle augmente le risque de chute sans traiter la cause.",
+      "4": "L'activité peut aider plus tard, mais elle ne suffit pas."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEC-specialise",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-aide",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-022-03",
+   "milieu": "urgence",
+   "vignette": "Une fille de 6 ans est amenée pour des maux de ventre qui reviennent depuis trois semaines. Son grand-père, qui la gardait chaque jour, est mort il y a un mois. On lui a dit qu'il était « parti en voyage ». Elle mouille de nouveau son lit, fait des colères et refuse de dormir seule. Son examen et son analyse d'urine sont normaux. Ses parents pleurent en cachette.",
+   "questions": [
+    {
+     "id": "Q-022-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-022-03",
+      "KE-022-05"
+     ],
+     "enonce": "Qu'est-ce qui explique le mieux ses symptômes ? Choisissez-en UNE.",
+     "choix": [
+      "Une réaction de deuil à son âge",
+      "Une infection urinaire",
+      "Un trouble oppositionnel avec provocation",
+      "Une constipation chronique",
+      "Un diabète de type 1"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Avant 7 ans, un enfant exprime rarement son deuil en mots : il le montre par son comportement, le sommeil et l'énurésie.",
+     "pourquoi_pas": {
+      "1": "L'analyse d'urine est normale.",
+      "2": "Les colères sont apparues après la perte.",
+      "3": "L'examen est normal et le début suit le décès.",
+      "4": "L'analyse d'urine ne montre pas de glucose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-avant7",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-2a5",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-022-03"
+     ],
+     "enonce": "Que conseillez-vous de lui dire ? Choisissez-en UNE.",
+     "choix": [
+      "Que son grand-père est mort, avec des mots simples",
+      "Que son grand-père dort pour longtemps",
+      "Que le voyage va durer encore",
+      "Qu'elle comprendra tout cela quand elle sera grande",
+      "Qu'elle doit être forte pour ses parents"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une vérité simple, adaptée à l'âge, évite la confusion et la peur d'être abandonnée.",
+     "pourquoi_pas": {
+      "1": "Elle pourrait avoir peur de dormir.",
+      "2": "Elle attend un retour et se croit abandonnée.",
+      "3": "Elle souffre maintenant et a besoin de réponses.",
+      "4": "Ce rôle l'empêche d'exprimer sa peine."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-avant7",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-009",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-022-03"
+     ],
+     "enonce": "Son frère de 9 ans demande si son grand-père est mort parce qu'il l'a fâché. Que conseillez-vous de répondre ? Choisissez-en UNE.",
+     "choix": [
+      "Que ce n'est pas sa faute",
+      "Qu'il devra s'excuser au cimetière",
+      "Que ses questions attristent ses parents",
+      "Que les enfants n'ont pas à y penser",
+      "Que la colère rend parfois malade"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Entre 7 et 12 ans, l'enfant peut se croire responsable. On le rassure clairement.",
+     "pourquoi_pas": {
+      "1": "La réponse confirme sa culpabilité.",
+      "2": "Il cesserait de poser des questions.",
+      "3": "Il y pense déjà, seul.",
+      "4": "La réponse renforce sa crainte."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-7a12",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-022-03",
+      "KE-022-01"
+     ],
+     "enonce": "Les parents demandent s'ils doivent cacher leur peine. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Montrer sa peine aide les enfants à le faire",
+      "Pleurer devant eux risque de les traumatiser",
+      "Il vaut mieux les envoyer chez une tante",
+      "Il faut attendre qu'ils en parlent les premiers",
+      "Un seul parent devrait pleurer"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une famille qui nomme sa peine donne aux enfants la permission de vivre la leur.",
+     "pourquoi_pas": {
+      "1": "Une peine expliquée rassure plus qu'un secret.",
+      "2": "Une séparation s'ajouterait à la perte.",
+      "3": "Les jeunes enfants ne trouvent pas toujours les mots.",
+      "4": "La peine appartient à chacun."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-emotions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-culture",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-018",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-022-02b",
+      "KE-022-03"
+     ],
+     "enonce": "Quand devraient-ils consulter de nouveau pour elle ? Choisissez-en UNE.",
+     "choix": [
+      "Si elle cesse de jouer ou d'aller à l'école",
+      "Si elle pose plusieurs questions sur la mort",
+      "Si elle pleure un soir",
+      "Si elle dessine son grand-père",
+      "Si elle rit durant les funérailles"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un deuil qui empêche l'enfant de fonctionner demande de l'aide.",
+     "pourquoi_pas": {
+      "1": "Les questions sont attendues.",
+      "2": "Pleurer fait partie du deuil.",
+      "3": "Le dessin est un bon moyen d'expression.",
+      "4": "Les enfants passent vite d'une émotion à l'autre."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-aide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-ecole",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-022-04",
+   "milieu": "bureau",
+   "vignette": "Une femme de 45 ans consulte pour de la fatigue, des palpitations et des maux de tête depuis deux mois. Les bilans et l'électrocardiogramme sont normaux. Elle boit maintenant du vin chaque soir. Elle dit que « tout va bien » et ne voit pas de cause. Son hypertension, jusque-là maîtrisée, ne l'est plus. Elle regarde souvent la photo d'un chien sur son téléphone.",
+   "questions": [
+    {
+     "id": "Q-022-011",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-022-05",
+      "KE-022-04"
+     ],
+     "enonce": "Quelle question posez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "« Avez-vous vécu une perte récemment ? »",
+      "« Buvez-vous beaucoup d'eau ? »",
+      "« Avez-vous changé de téléphone ? »",
+      "« Avez-vous mal aux genoux ? »",
+      "« Faites-vous assez d'exercice chaque semaine ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des symptômes inexpliqués, une maladie chronique déréglée et une hausse de l'alcool font demander s'il y a eu une perte.",
+     "pourquoi_pas": {
+      "1": "L'hydratation n'explique pas l'ensemble.",
+      "2": "La question n'apporte rien sur sa santé.",
+      "3": "Rien n'oriente vers les genoux.",
+      "4": "L'exercice est utile, mais n'explique pas ce changement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEP-cache",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEC-chronique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-012",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-022-04"
+     ],
+     "enonce": "Elle dit que personne n'est mort. Quels autres déclencheurs cherchez-vous ? Choisissez-en TROIS.",
+     "choix": [
+      "La mort de son chien",
+      "Une perte d'emploi",
+      "L'anniversaire d'un décès ancien",
+      "Une rénovation de la cuisine",
+      "Une augmentation de salaire",
+      "L'arrivée d'une collègue",
+      "Un changement d'horaire d'une heure",
+      "Des vacances reportées d'une semaine",
+      "Une amie qui se marie"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On pleure un animal, un emploi, un couple ou une capacité perdue. Une date peut aussi raviver un ancien deuil.",
+     "pourquoi_pas": {
+      "3": "Un dérangement passager n'est pas une perte.",
+      "4": "Elle peut changer la vie, mais ne cause pas ce tableau.",
+      "5": "Une nouvelle collègue n'est pas une perte.",
+      "6": "Un petit changement n'explique pas deux mois de symptômes.",
+      "7": "La déception est passagère.",
+      "8": "L'événement est heureux et n'est pas décrit comme une perte."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEG-pertes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-anniversaire",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-022-04",
+      "KE-022-01"
+     ],
+     "enonce": "Son chien, qu'elle avait depuis 15 ans, est mort il y a deux mois. Elle a honte d'être « ridicule ». Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Que sa peine est légitime, peu importe la perte",
+      "Qu'un autre chien réglerait le problème",
+      "Que d'autres vivent des pertes plus graves",
+      "Qu'il s'agit surtout d'un problème de consommation",
+      "Qu'elle aura oublié dans un mois"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le deuil répond à la perte de ce qui compte pour la personne. Reconnaître sa peine ouvre la discussion.",
+     "pourquoi_pas": {
+      "1": "Remplacer l'animal ne tient pas compte du lien perdu.",
+      "2": "La comparaison augmente la honte.",
+      "3": "L'alcool est à aborder, mais il suit la perte.",
+      "4": "On ne peut pas prédire la durée du deuil."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-perte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEM-legitime",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-022-05",
+   "milieu": "hopital",
+   "vignette": "Un homme de 79 ans meurt aux soins intensifs. Sa famille, d'origine portugaise, se réunit autour du lit. Sa femme crie et se frappe la poitrine. Un fils de 17 ans reste seul au bout du corridor, sans pleurer, les écouteurs aux oreilles. Une infirmière demande un sédatif pour l'épouse, « en crise », et trouve le fils « froid ».",
+   "questions": [
+    {
+     "id": "Q-022-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-022-03"
+     ],
+     "enonce": "Comment comprenez-vous la réaction de l'épouse ? Choisissez-en UNE.",
+     "choix": [
+      "Une expression culturelle du deuil",
+      "Un trouble psychotique bref",
+      "Un trouble de la personnalité",
+      "Une intoxication à l'alcool",
+      "Un signe précoce de deuil pathologique"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La culture, la religion et l'entourage influencent la façon d'exprimer sa peine.",
+     "pourquoi_pas": {
+      "1": "Elle reste en contact avec la réalité.",
+      "2": "Une réaction aiguë ne permet pas ce diagnostic.",
+      "3": "Rien ne le suggère.",
+      "4": "On ne peut pas en juger dans les premières heures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-culture",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-022-03",
+      "KE-022-01"
+     ],
+     "enonce": "Que répondez-vous à la demande de sédatif ? Choisissez-en UNE.",
+     "choix": [
+      "Offrir un endroit calme et une présence",
+      "Donner une benzodiazépine tout de suite",
+      "Lui demander de baisser la voix",
+      "La faire sortir de l'unité",
+      "Appeler la sécurité par précaution"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le deuil est une réponse naturelle. Un lieu privé et une présence respectent la famille et les autres patients.",
+     "pourquoi_pas": {
+      "1": "La sédation masque une réaction attendue.",
+      "2": "La demande est perçue comme un rejet.",
+      "3": "Elle perdrait ce moment auprès de son mari.",
+      "4": "Elle ne menace personne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-naturel",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DVG-emotions",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-016",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-022-03"
+     ],
+     "enonce": "Que faites-vous pour le fils ? Choisissez-en UNE.",
+     "choix": [
+      "Lui offrir d'en parler, quand il le voudra",
+      "Lui dire de consoler sa mère",
+      "Conclure qu'il est peu touché",
+      "Lui retirer ses écouteurs",
+      "Lui expliquer comment vivre les prochains jours"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Certains adolescents vivent leur peine en privé. On reste disponible, sans pousser ni conseiller.",
+     "pourquoi_pas": {
+      "1": "Il a aussi besoin de soutien.",
+      "2": "Le silence ne mesure pas la peine.",
+      "3": "Le geste brise sa façon de se protéger.",
+      "4": "On écoute avant de donner des conseils."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DAD-reactions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DAD-conseil",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-022-017",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-022-03",
+      "KE-022-02a"
+     ],
+     "enonce": "Quels signes demandez-vous à sa mère de surveiller chez lui ? Choisissez-en DEUX.",
+     "choix": [
+      "Une conduite dangereuse ou des drogues",
+      "Des propos sur le suicide",
+      "Un goût pour la musique",
+      "Des repas pris avec ses amis",
+      "Une envie de parler de son père",
+      "Un retour rapide à l'école"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un adolescent en deuil peut prendre des risques, consommer ou penser au suicide.",
+     "pourquoi_pas": {
+      "2": "La musique est un moyen d'expression.",
+      "3": "Le contact avec ses amis le soutient.",
+      "4": "En parler est bon signe.",
+      "5": "Le retour à la routine peut l'aider."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DEU-ado",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEC-suicide",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,747 @@
+{
+  "sujet": {
+    "rang": 22,
+    "titre": "Deuil"
+  },
+  "note": "Lot 19, questions éclair.",
+  "questions": [
+    {
+      "id": "E-022-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-022-01"
+      ],
+      "enonce": "Une veuve rit, puis se sent coupable : que lui dit-on ?",
+      "choix": [
+        "C'est attendu",
+        "C'est inquiétant",
+        "C'est irrespectueux",
+        "C'est une manie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des émotions contradictoires sont courantes dans le deuil.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-emotions",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-01"
+      ],
+      "enonce": "Quel symptôme physique est courant dans le deuil ?",
+      "choix": [
+        "La fatigue",
+        "L'ictère",
+        "La fièvre",
+        "L'hématurie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Maux de tête, perte d'appétit, insomnie et fatigue sont fréquents.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-physique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-022-01"
+      ],
+      "enonce": "Que dit-on des étapes du deuil ?",
+      "choix": [
+        "Leur ordre varie",
+        "Elles durent un an",
+        "Elles sont cinq",
+        "Elles se suivent"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le deuil n'avance pas par étapes ordonnées.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-ordre",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-004",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-022-01",
+        "KE-022-04"
+      ],
+      "enonce": "À quel moment la peine revient-elle souvent ?",
+      "choix": [
+        "À l'anniversaire du décès",
+        "Pendant une grippe",
+        "Après une bonne nuit",
+        "Au début d'un repas"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les fêtes et les anniversaires ravivent le deuil.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-anniversaire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-022-01",
+        "KE-022-02b"
+      ],
+      "enonce": "Quel est le premier soutien d'un deuil non compliqué ?",
+      "choix": [
+        "Le soutien social",
+        "Un antidépresseur",
+        "Une benzodiazépine",
+        "Un arrêt prolongé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le deuil est naturel et ne demande pas de traitement médical.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-naturel",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-022-02a"
+      ],
+      "enonce": "Que demande-t-on à toute personne en deuil prolongé ?",
+      "choix": [
+        "Ses idées suicidaires",
+        "Son testament",
+        "Ses loisirs",
+        "Son poids de naissance"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un antécédent de dépression ou d'idées suicidaires augmente le risque.",
+      "sources": [
+        {
+          "extrait": "SRC-DEC-suicide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-022-02a"
+      ],
+      "enonce": "Quelle consommation surveille-t-on chez la personne en deuil ?",
+      "choix": [
+        "L'alcool",
+        "Le café",
+        "Le sucre",
+        "Le sel"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Boire davantage pour éviter ses émotions est un signe d'alerte.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-consulter",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-02a"
+      ],
+      "enonce": "Quelle est la complication la plus fréquente du deuil ?",
+      "choix": [
+        "La dépression",
+        "La psychose",
+        "L'épilepsie",
+        "L'hypertension"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle est courante après un divorce ou la mort d'un proche.",
+      "sources": [
+        {
+          "extrait": "SRC-DEC-depression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-02a"
+      ],
+      "enonce": "Quel signe évoque un deuil prolongé ?",
+      "choix": [
+        "Une vie quotidienne paralysée",
+        "Des larmes au cimetière",
+        "Une photo au salon",
+        "Un rêve du défunt"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'ennui intense et l'incapacité de faire ses activités persistent.",
+      "sources": [
+        {
+          "extrait": "SRC-DEC-prolonge",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-02a"
+      ],
+      "enonce": "Que craint-on après une mort violente dont le proche a été témoin ?",
+      "choix": [
+        "Un stress post-traumatique",
+        "Un trouble neurocognitif",
+        "Une anorexie mentale",
+        "Un trouble bipolaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une perte traumatique expose au trouble de stress post-traumatique.",
+      "sources": [
+        {
+          "extrait": "SRC-DEC-trauma",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-02a"
+      ],
+      "enonce": "Quel signe d'alerte voit-on à l'examen d'une personne en deuil ?",
+      "choix": [
+        "Une perte de poids",
+        "Des yeux rougis",
+        "Des soupirs",
+        "Un ton de voix bas"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La malnutrition, la négligence et la consommation sont des signes d'alerte.",
+      "sources": [
+        {
+          "extrait": "SRC-DEM-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-022-02b"
+      ],
+      "enonce": "Vers qui oriente-t-on une personne en deuil prolongé ?",
+      "choix": [
+        "Un thérapeute du deuil",
+        "Un notaire",
+        "Un neurologue",
+        "Un nutritionniste"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une aide spécialisée en deuil est indiquée.",
+      "sources": [
+        {
+          "extrait": "SRC-DEC-specialise",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-022-02b"
+      ],
+      "enonce": "Quand propose-t-on une aide de plus dans le deuil ?",
+      "choix": [
+        "Quand il empêche de fonctionner",
+        "Dès le premier jour",
+        "Après les funérailles",
+        "Quand la famille pleure"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un deuil qui nuit au fonctionnement demande de l'aide.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-aide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-03"
+      ],
+      "enonce": "Comment un enfant de 4 ans exprime-t-il son deuil ?",
+      "choix": [
+        "Par son comportement",
+        "Par une lettre",
+        "Par des mots précis",
+        "Par le silence complet"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il fait des colères, joue la perte ou régresse.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-avant7",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-03"
+      ],
+      "enonce": "Quel signe de deuil voit-on chez l'enfant de 2 à 5 ans ?",
+      "choix": [
+        "Mouiller son lit",
+        "Perdre ses cheveux",
+        "Bégayer à vie",
+        "Marcher tard"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les troubles du sommeil, de l'alimentation et de la propreté sont courants.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-2a5",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-022-03"
+      ],
+      "enonce": "De quoi rassure-t-on un enfant de 9 ans en deuil ?",
+      "choix": [
+        "Ce n'est pas sa faute",
+        "Il oubliera vite",
+        "Il est trop jeune",
+        "Il doit être fort"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "À cet âge, il peut se croire coupable de la mort.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-7a12",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-022-03"
+      ],
+      "enonce": "Quel comportement surveille-t-on chez l'adolescent en deuil ?",
+      "choix": [
+        "La conduite dangereuse",
+        "L'écoute de musique",
+        "Le besoin d'amis",
+        "L'écriture d'un poème"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il peut prendre des risques, boire ou consommer des drogues.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-ado",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-018",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-03"
+      ],
+      "enonce": "Pourquoi le deuil d'un aîné est-il plus complexe ?",
+      "choix": [
+        "Il cumule des pertes",
+        "Il oublie vite",
+        "Il ressent moins",
+        "Il pleure plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Plusieurs pertes importantes surviennent en peu de temps.",
+      "sources": [
+        {
+          "extrait": "SRC-DEA-pertes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-03"
+      ],
+      "enonce": "Qu'est-ce qui façonne l'expression du deuil ?",
+      "choix": [
+        "La culture",
+        "Le groupe sanguin",
+        "La taille",
+        "La saison"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les règles culturelles, religieuses et sociales influencent son expression.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-culture",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-022-04"
+      ],
+      "enonce": "Tristesse sans décès récent : quelle perte cherche-t-on aussi ?",
+      "choix": [
+        "Un emploi",
+        "Un objet",
+        "Un pari",
+        "Un match"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On pleure aussi un emploi, un couple ou une capacité.",
+      "sources": [
+        {
+          "extrait": "SRC-DEG-pertes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-022-04"
+      ],
+      "enonce": "Une femme pleure son père mourant, mais vivant : comment nomme-t-on ce deuil ?",
+      "choix": [
+        "Anticipé",
+        "Pathologique",
+        "Différé",
+        "Absent"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le deuil anticipé survient avant une perte à venir.",
+      "sources": [
+        {
+          "extrait": "SRC-DEU-anticipe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-022-05"
+      ],
+      "enonce": "Hypertension déréglée sans cause apparente : que demande-t-on ?",
+      "choix": [
+        "Une perte récente",
+        "Un voyage récent",
+        "Un vaccin récent",
+        "Un repas récent"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une maladie chronique peut s'aggraver durant un deuil.",
+      "sources": [
+        {
+          "extrait": "SRC-DEC-chronique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-022-023",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-022-05"
+      ],
+      "enonce": "Pourquoi le médecin manque-t-il parfois un deuil ?",
+      "choix": [
+        "Le patient n'en parle pas",
+        "Il ne dure que quelques jours",
+        "Il touche peu la santé",
+        "Il est rare en clinique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le patient évite souvent d'en parler, et le deuil passe inaperçu.",
+      "sources": [
+        {
+          "extrait": "SRC-DEP-cache",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

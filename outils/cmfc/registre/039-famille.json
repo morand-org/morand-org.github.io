@@ -1,0 +1,58 @@
+{
+  "sujet": {
+    "rang": 39,
+    "titre": "Famille",
+    "pages_imprimees": [
+      119
+    ]
+  },
+  "source": "Les objectifs d’évaluation pour la certification en médecine de famille, 2e éd., CMFC, 2020 (PDF français, 257 p.)",
+  "verification": {
+    "methode": "extraction par colonnes (pdfplumber), puis lecture de l'image de chaque page",
+    "date": "2026-12-22",
+    "statut": "vérifié"
+  },
+  "notes_officielles": [],
+  "objectifs": [
+    {
+      "id": "KE-039-01",
+      "element": 1,
+      "texte_element": "Informez-vous systématiquement de la situation familiale afin de comprendre son impact sur la maladie du patient, ainsi que l’impact de la maladie sur la famille.",
+      "page_imprimee": 119,
+      "page_pdf": 119,
+      "habiletes": [
+        {
+          "libelle": "Approche centrée sur le patient"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Anamnèse"
+        }
+      ]
+    },
+    {
+      "id": "KE-039-02",
+      "element": 2,
+      "texte_element": "Évaluer la situation familiale : • périodiquement • lors de moments importants dans le cycle de la vie (p. ex., lorsque les enfants quittent le nid familial, après la naissance d’un bébé) • lorsque confronté à des problèmes qui demeurent non résolus malgré des interventions thérapeutiques appropriées (p. ex., observance médicamenteuse, fibromyalgie, hypertension).",
+      "page_imprimee": 119,
+      "page_pdf": 119,
+      "habiletes": [
+        {
+          "libelle": "Approche centrée sur le patient"
+        },
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses"
+        },
+        {
+          "libelle": "Anamnèse"
+        }
+      ]
+    }
+  ]
+}

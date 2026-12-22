@@ -1,0 +1,489 @@
+{
+  "sujet": {
+    "rang": 39,
+    "titre": "Famille"
+  },
+  "note": "Lot 19, questions éclair.",
+  "questions": [
+    {
+      "id": "E-039-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Un diabète se dérègle sans raison : quelle question pose-t-on ?",
+      "choix": [
+        "Comment va la famille ?",
+        "Mangez-vous des fruits ?",
+        "Buvez-vous assez d'eau ?",
+        "Dormez-vous sur le dos ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le contexte de vie influence la maladie.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-contexte",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Quel outil résume la famille et ses maladies sur une page ?",
+      "choix": [
+        "Le génogramme",
+        "L'électrocardiogramme",
+        "Le bilan sanguin",
+        "Le journal du sommeil"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il réunit l'information médicale et psychosociale.",
+      "sources": [
+        {
+          "extrait": "SRC-GEN-outil",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Qu'apporte le génogramme au médecin ?",
+      "choix": [
+        "Le contexte familial",
+        "Le diagnostic exact",
+        "Le pronostic",
+        "Le traitement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il éclaire le contexte dans lequel les symptômes apparaissent.",
+      "sources": [
+        {
+          "extrait": "SRC-GEN-contexte",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Quel risque court la conjointe d'un homme atteint de démence ?",
+      "choix": [
+        "Une dépression",
+        "Une surdité",
+        "Une polyarthrite",
+        "Une cataracte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Aider une personne atteinte de démence nuit à la santé mentale et physique.",
+      "sources": [
+        {
+          "extrait": "SRC-AID-morbidite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Que demande-t-on à un proche aidant à chaque visite ?",
+      "choix": [
+        "Comment il va, lui",
+        "S'il est patient",
+        "S'il regrette",
+        "S'il dort chez lui"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le médecin suit sa santé physique, son humeur et ses capacités d'adaptation.",
+      "sources": [
+        {
+          "extrait": "SRC-AID-suivi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Quel service soulage un proche aidant à bout de forces ?",
+      "choix": [
+        "Le répit à domicile",
+        "Un sédatif quotidien",
+        "Un congé de son médecin",
+        "Un appel aux urgences"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le répit et le soutien psychologique réduisent sa détresse.",
+      "sources": [
+        {
+          "extrait": "SRC-AID-repit",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Qui le médecin aide-t-il à mobiliser autour d'un aidant ?",
+      "choix": [
+        "Sa famille et ses amis",
+        "Les patients de la clinique",
+        "Ses anciens patrons",
+        "Les médias locaux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On aide l'aidant à obtenir le soutien de son entourage.",
+      "sources": [
+        {
+          "extrait": "SRC-AID-reseau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Quel facteur mène souvent à l'hébergement d'une personne atteinte de démence ?",
+      "choix": [
+        "L'épuisement de l'aidant",
+        "Son âge",
+        "La distance de l'hôpital",
+        "Le nombre de ses enfants"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le fardeau de l'aidant est un déterminant majeur de l'hébergement.",
+      "sources": [
+        {
+          "extrait": "SRC-CCC5-fardeau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-039-02"
+      ],
+      "enonce": "À quelle étape de la vie réévalue-t-on la famille ?",
+      "choix": [
+        "À une naissance",
+        "À un rhume",
+        "À un vaccin",
+        "À un nettoyage dentaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le couple, l'arrivée d'enfants, leur départ et la retraite sont des étapes du cycle familial.",
+      "sources": [
+        {
+          "extrait": "SRC-CYC-etapes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-039-02"
+      ],
+      "enonce": "Mère triste depuis le départ du dernier enfant : quelle étape vit-elle ?",
+      "choix": [
+        "Le nid vide",
+        "La retraite",
+        "La puberté",
+        "Le veuvage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le départ des enfants adultes est une étape du cycle familial.",
+      "sources": [
+        {
+          "extrait": "SRC-CYC-etapes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-039-02"
+      ],
+      "enonce": "Douleurs persistantes malgré un bon traitement : qu'explore-t-on ?",
+      "choix": [
+        "La situation familiale",
+        "La densité osseuse",
+        "Le bilan lipidique",
+        "La fonction thyroïdienne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un problème qui ne se règle pas fait revoir le contexte familial.",
+      "sources": [
+        {
+          "extrait": "SRC-GEN-outil",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-039-02"
+      ],
+      "enonce": "Quel modèle canadien aide à structurer une évaluation familiale ?",
+      "choix": [
+        "Le modèle McMaster",
+        "Le modèle Holland",
+        "Le modèle Apgar",
+        "Le modèle Glasgow"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des médecins de famille utilisent le modèle McMaster du fonctionnement familial.",
+      "sources": [
+        {
+          "extrait": "SRC-ENF-modele",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-039-02"
+      ],
+      "enonce": "À quelle fréquence évalue-t-on la charge d'un proche aidant ?",
+      "choix": [
+        "Régulièrement",
+        "Une seule fois",
+        "À la crise",
+        "Après un décès"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La charge s'évalue régulièrement au suivi.",
+      "sources": [
+        {
+          "extrait": "SRC-CCC5-fardeau",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Que fait-on quand un aidant montre une détresse ?",
+      "choix": [
+        "On évalue son stress",
+        "On l'encourage à tenir",
+        "On change le patient",
+        "On attend"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On évalue son niveau de stress et on l'oriente vers du soutien.",
+      "sources": [
+        {
+          "extrait": "SRC-CCC3-SEV-aidants",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-039-015",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-039-01"
+      ],
+      "enonce": "Quelle perte s'ajoute souvent au veuvage d'un aîné ?",
+      "choix": [
+        "Des contacts sociaux",
+        "De la masse osseuse",
+        "De l'audition",
+        "De la vision"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il peut perdre aussi sa sécurité financière et son meilleur ami.",
+      "sources": [
+        {
+          "extrait": "SRC-DEA-conjoint",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

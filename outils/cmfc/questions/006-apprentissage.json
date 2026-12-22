@@ -1,0 +1,755 @@
+{
+ "sujet": {
+  "rang": 6,
+  "titre": "Apprentissage"
+ },
+ "note": "Lot 19. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-006-01",
+   "milieu": "bureau",
+   "vignette": "Un garçon de 8 ans, en troisième année, vient avec sa mère pour un vaccin. Elle mentionne qu'il a mal au ventre le matin depuis la rentrée, mais jamais la fin de semaine. Il est bien suivi, sa croissance est régulière et son examen de l'abdomen est normal. Il passe deux heures chaque soir à ses devoirs et dit qu'il est « le plus nul de la classe ».",
+   "questions": [
+    {
+     "id": "Q-006-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-006-01"
+     ],
+     "enonce": "Quelle information demandez-vous en premier à sa mère ? Choisissez-en UNE.",
+     "choix": [
+      "Comment vont l'école et ses apprentissages",
+      "S'il digère mal le lait depuis la rentrée",
+      "S'il y a des ulcères dans la famille",
+      "Combien de légumes il mange par jour",
+      "S'il a voyagé durant l'été"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un mal de ventre les jours d'école, un effort démesuré et une faible estime de soi font chercher une difficulté d'apprentissage. On demande régulièrement aux parents comment va l'école.",
+     "pourquoi_pas": {
+      "1": "Une intolérance au lactose causerait aussi des douleurs la fin de semaine.",
+      "2": "Le profil ne ressemble pas à celui d'un ulcère.",
+      "3": "Une constipation ne suivrait pas l'horaire scolaire.",
+      "4": "Une parasitose ne suivrait pas l'horaire scolaire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APP-drapeaux",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-002",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-006-01",
+      "KE-006-02"
+     ],
+     "enonce": "Quels éléments de l'histoire évoquent un trouble d'apprentissage ? Choisissez-en DEUX.",
+     "choix": [
+      "L'écart entre ses efforts et ses résultats",
+      "Son évitement de l'école",
+      "Sa croissance régulière",
+      "Son examen normal de l'abdomen",
+      "Son âge de 8 ans",
+      "Sa venue pour un vaccin"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un écart entre l'effort et le rendement et un évitement de l'école sont des signaux d'alarme.",
+     "pourquoi_pas": {
+      "2": "Une croissance régulière rassure sur sa santé physique.",
+      "3": "L'examen normal écarte surtout une cause abdominale.",
+      "4": "L'âge seul n'est pas un indice.",
+      "5": "Le motif de la visite n'oriente pas le diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-drapeaux",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-003",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-006-02"
+     ],
+     "enonce": "Son enseignante confirme de grandes difficultés en lecture. Quelles évaluations demandez-vous d'abord ? Choisissez-en DEUX.",
+     "choix": [
+      "Un test de l'audition",
+      "Un test de la vision",
+      "Une imagerie du cerveau",
+      "Un électroencéphalogramme",
+      "Un dosage de la vitamine B12",
+      "Un caryotype"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un problème d'audition ou de vision peut nuire à l'apprentissage et se corrige. On l'écarte avant de conclure à un trouble d'apprentissage.",
+     "pourquoi_pas": {
+      "2": "Sans signe neurologique, l'imagerie n'aide pas.",
+      "3": "Rien n'évoque des absences ou des convulsions.",
+      "4": "Une carence est peu probable chez un enfant dont la croissance est normale.",
+      "5": "Rien n'évoque un syndrome génétique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-audition",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-006-02",
+   "milieu": "bureau",
+   "vignette": "Une fille de 10 ans a reçu il y a six mois un diagnostic de dyslexie. Elle a maintenant un soutien à l'école. Son père la conduit à votre bureau parce qu'elle refuse d'inviter des amies et pleure avant les examens. Les parents se disputent au sujet des devoirs et la petite sœur se plaint d'être oubliée. L'enfant aime dessiner et nage très bien.",
+   "questions": [
+    {
+     "id": "Q-006-004",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-006-03"
+     ],
+     "enonce": "Que devez-vous évaluer à cette visite ? Choisissez-en TROIS.",
+     "choix": [
+      "L'humeur et l'anxiété de l'enfant",
+      "Les effets sur la vie de famille",
+      "Ses relations avec les autres enfants",
+      "Son quotient intellectuel, à refaire",
+      "La nécessité de reprendre les tests de la vue",
+      "La preuve de la dyslexie",
+      "Le revenu exact de chacun des parents",
+      "Une nouvelle évaluation du langage",
+      "Un retard de croissance lié au stress"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On suit régulièrement l'effet du trouble sur l'enfant et sur sa famille : humeur, estime de soi, amis, tensions à la maison.",
+     "pourquoi_pas": {
+      "3": "L'évaluation date de six mois ; la refaire n'apporte rien.",
+      "4": "La vision s'évalue avant le diagnostic ; rien n'indique un changement.",
+      "5": "Le diagnostic est déjà établi.",
+      "6": "On demande si l'aide est accessible, sans exiger leur revenu.",
+      "7": "Rien n'indique un trouble du langage non reconnu.",
+      "8": "Son problème est affectif ; rien n'évoque un retard de croissance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-revision",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APP-estime",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-APP-comorbidites",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-006-03"
+     ],
+     "enonce": "Quel conseil donnez-vous aux parents pour l'estime de soi de leur fille ? Choisissez-en UNE.",
+     "choix": [
+      "Miser sur ses forces, comme le dessin",
+      "Remplacer la natation par de la lecture",
+      "Comparer ses notes à celles de sa sœur",
+      "Cacher le diagnostic à ses professeurs",
+      "Récompenser les notes au-dessus de 80 %"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On met l'accent sur les forces de l'enfant et de la famille pour soutenir l'estime de soi.",
+     "pourquoi_pas": {
+      "1": "Elle perdrait une activité où elle réussit.",
+      "2": "La comparaison blesse les deux enfants.",
+      "3": "L'école a besoin de cette information pour l'aider.",
+      "4": "Récompenser le résultat plutôt que l'effort accentue l'anxiété."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-estime",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-006",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-006-04"
+     ],
+     "enonce": "Le père demande où trouver de l'aide hors de l'école. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Du tutorat et une association de parents",
+      "Un médicament pour mieux lire",
+      "Des lunettes teintées contre la dyslexie",
+      "Une année de repos scolaire",
+      "Un changement immédiat d'école"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On fait connaître aux familles les ressources du milieu : tutorat, programmes de bibliothèque, réseaux d'entraide.",
+     "pourquoi_pas": {
+      "1": "Aucun médicament ne traite la dyslexie.",
+      "2": "Les verres teintés n'ont pas d'efficacité démontrée.",
+      "3": "Un arrêt accroîtrait son retard.",
+      "4": "Son école l'aide déjà."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-ressources",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-006-03",
+   "milieu": "bureau",
+   "vignette": "Un garçon de 7 ans est arrivé au Canada il y a huit mois avec sa famille. Il ne parlait ni français ni anglais. L'école rapporte des résultats faibles et suggère un « trouble d'apprentissage ». Il a manqué 25 jours de classe depuis septembre. Au bureau, il est timide et bâille souvent. Un interprète est présent.",
+   "questions": [
+    {
+     "id": "Q-006-007",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-006-02"
+     ],
+     "enonce": "Que demandez-vous à ses parents ? Choisissez-en TROIS.",
+     "choix": [
+      "Les raisons de ses absences",
+      "Son sommeil et ses repas",
+      "S'il est victime d'intimidation",
+      "Leur opinion sur le diagnostic de l'école",
+      "Le nombre d'écrans à la maison",
+      "Son rendement en éducation physique",
+      "Leur niveau de français écrit",
+      "Son âge au premier sourire",
+      "Les notes de ses cousins restés au pays"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On cherche les absences, l'intimidation, la maltraitance, le manque de sommeil et la faim, qui nuisent tous à l'apprentissage.",
+     "pourquoi_pas": {
+      "3": "Leur avis compte, mais il n'explique pas les difficultés.",
+      "4": "La durée d'écran compte ; le nombre d'appareils, moins.",
+      "5": "Une seule matière n'explique pas l'ensemble.",
+      "6": "On évalue l'enfant, pas ses parents.",
+      "7": "Une étape isolée du développement éclaire peu une difficulté scolaire récente.",
+      "8": "La comparaison ne dit rien de ses propres obstacles."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-psychosocial",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APP-absences",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-006-02"
+     ],
+     "enonce": "Que répondez-vous à l'hypothèse de l'école ? Choisissez-en UNE.",
+     "choix": [
+      "Il est trop tôt ; il a d'abord besoin de soutien",
+      "Le diagnostic est clair, vu ses notes",
+      "Les enfants immigrants ont un développement plus lent",
+      "Une déficience intellectuelle est plus probable",
+      "Son retard se corrigera sans aide"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un enfant qui apprend la langue ou qui manque beaucoup l'école doit d'abord recevoir un bon soutien avant qu'on juge ses capacités.",
+     "pourquoi_pas": {
+      "1": "Les notes reflètent aussi la langue et les absences.",
+      "2": "C'est un préjugé sans fondement.",
+      "3": "Rien dans l'histoire ne l'indique.",
+      "4": "Attendre sans soutien aggrave le retard."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-langue",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APP-attendre",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-009",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-006-04"
+     ],
+     "enonce": "Que faites-vous pour qu'il reçoive de l'aide rapidement ? Choisissez-en UNE.",
+     "choix": [
+      "Écrire à l'école avec l'accord des parents",
+      "Attendre une évaluation psychologique",
+      "Conseiller aux parents d'insister seuls",
+      "Lui prescrire un stimulant à l'essai",
+      "Demander un redoublement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On appuie la famille par une lettre, un appel ou une rencontre avec l'école. L'aide commence sans attendre les tests.",
+     "pourquoi_pas": {
+      "1": "L'attente est longue, et l'aide peut commencer avant.",
+      "2": "La barrière de langue rend la démarche difficile sans appui.",
+      "3": "Rien n'évoque un déficit de l'attention à ce stade.",
+      "4": "Le redoublement ne corrige pas les causes trouvées."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-APP-plaidoyer",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-APP-attendre",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-006-04",
+   "milieu": "hopital",
+   "vignette": "Un homme de 61 ans est hospitalisé pour un premier épisode d'insuffisance cardiaque. Il doit partir demain avec quatre nouveaux médicaments. À votre visite, il répond « oui, oui » à toutes vos explications sans vous regarder. Son infirmière a remarqué qu'il a signé un formulaire sans le lire. Il a quitté l'école en sixième année pour travailler à la ferme.",
+   "questions": [
+    {
+     "id": "Q-006-010",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-006-05a"
+     ],
+     "enonce": "Comment commencez-vous l'enseignement avant son départ ? Choisissez-en UNE.",
+     "choix": [
+      "« Qu'aimeriez-vous savoir sur votre maladie ? »",
+      "« Avez-vous tout compris ? »",
+      "« Pourquoi n'avez-vous pas lu le formulaire ? »",
+      "« Je vais tout vous expliquer en détail »",
+      "« Votre femme est-elle meilleure lectrice ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On cherche d'abord ce que le patient veut savoir et jusqu'où il est prêt à recevoir l'information.",
+     "pourquoi_pas": {
+      "1": "La question fermée amène un autre « oui ».",
+      "2": "La remarque l'humilie.",
+      "3": "Un flot de détails dépasse ce qu'il peut retenir.",
+      "4": "La question est blessante et passe par-dessus lui."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DVG-absorber",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-litteratie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-006-05b"
+     ],
+     "enonce": "Comment adaptez-vous vos explications ? Choisissez-en TROIS.",
+     "choix": [
+      "Employer des mots simples",
+      "Donner un horaire illustré",
+      "Lui faire redire le plan en ses mots",
+      "Parler plus fort",
+      "Lui remettre la monographie",
+      "Expliquer les quatre médicaments d'un trait",
+      "S'adresser à sa femme plutôt qu'à lui",
+      "Employer les termes exacts des cardiologues",
+      "Lui faire signer un second formulaire"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Un langage simple, une image et la reformulation par le patient permettent d'ajuster l'information à sa compréhension.",
+     "pourquoi_pas": {
+      "3": "Il entend bien ; c'est le contenu qui pose problème.",
+      "4": "La monographie est longue et technique.",
+      "5": "On donne l'information par petites portions.",
+      "6": "C'est lui le patient ; sa femme peut l'aider s'il le veut.",
+      "7": "Le jargon nuit à la compréhension.",
+      "8": "Une signature ne prouve pas la compréhension."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-simple",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-imprime",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-CDA-reformuler",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-006-05a",
+      "KE-006-05b"
+     ],
+     "enonce": "Qu'est-ce qui explique le mieux ses « oui, oui » ? Choisissez-en UNE.",
+     "choix": [
+      "Une faible littératie en santé",
+      "Un trouble neurocognitif majeur",
+      "Un manque d'intérêt pour sa santé",
+      "Une surdité profonde",
+      "Une opposition aux médicaments"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Il a quitté l'école tôt et signe sans lire : une faible littératie en santé est probable, et souvent cachée par gêne.",
+     "pourquoi_pas": {
+      "1": "Rien n'indique une perte de mémoire ou d'autonomie.",
+      "2": "Son silence peut venir de la gêne.",
+      "3": "Il répond quand on lui parle.",
+      "4": "Il n'a refusé aucun traitement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-litteratie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-006-05",
+   "milieu": "urgence",
+   "vignette": "Vous travaillez depuis deux ans dans une petite urgence rurale. Une femme de 24 ans, enceinte de 34 semaines, y a accouché de façon imprévue. La mère et l'enfant vont bien, mais vous avez hésité pendant la réanimation du nouveau-né. Votre dernier cours de réanimation néonatale remonte à six ans. L'équipe se réunit pour en parler.",
+   "questions": [
+    {
+     "id": "Q-006-013",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-006-06"
+     ],
+     "enonce": "Que faites-vous d'abord de cette hésitation ? Choisissez-en UNE.",
+     "choix": [
+      "La reconnaître comme un besoin de formation",
+      "L'oublier, puisque tout s'est bien passé",
+      "L'attribuer au manque de personnel",
+      "Éviter les quarts où il y a des femmes enceintes",
+      "Attendre une plainte avant d'agir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une situation vécue révèle un besoin d'apprentissage. Le nommer est le premier pas.",
+     "pourquoi_pas": {
+      "1": "Le bon résultat ne corrige pas la lacune.",
+      "2": "Même en équipe complète, la compétence manquait.",
+      "3": "L'urgence reçoit chaque patient qui se présente.",
+      "4": "On agit avant qu'un incident survienne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PLA-besoin",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-014",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-006-07"
+     ],
+     "enonce": "Quel moyen répond le mieux à ce besoin ? Choisissez-en UNE.",
+     "choix": [
+      "Un cours pratique de réanimation néonatale",
+      "Une conférence générale de pédiatrie",
+      "La lecture d'un résumé dans une revue",
+      "Une vidéo vue durant un quart de travail",
+      "Une discussion informelle avec un ami"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le besoin concerne un geste : une formation pratique, avec simulation et rétroaction, y répond mieux qu'une lecture.",
+     "pourquoi_pas": {
+      "1": "Le contenu est trop large pour ce besoin précis.",
+      "2": "La lecture ne fait pas pratiquer les gestes.",
+      "3": "La vidéo ne donne ni pratique ni rétroaction.",
+      "4": "La discussion ne garantit pas l'exactitude."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PLA-plan",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PLA-besoin",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-015",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-006-08"
+     ],
+     "enonce": "De retour du cours, comment intégrez-vous ce que vous avez appris ? Choisissez-en DEUX.",
+     "choix": [
+      "Simuler un cas avec l'équipe",
+      "Mettre à jour la feuille de rappel de la salle",
+      "Classer l'attestation dans un tiroir",
+      "Attendre le prochain accouchement",
+      "Garder les nouveautés pour vous",
+      "Refaire le même cours la semaine suivante"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "L'apprentissage compte quand il change la pratique. On le met en œuvre avec l'équipe, puis on évalue l'effet.",
+     "pourquoi_pas": {
+      "2": "L'attestation ne change pas la pratique.",
+      "3": "Les gestes se perdent sans exercice.",
+      "4": "Les autres membres de l'équipe en ont besoin aussi.",
+      "5": "La répétition immédiate n'apporte rien de plus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PLA-plan",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-LLE-decision",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-LLE-evaluer",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-006-016",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-006-07",
+      "KE-006-08"
+     ],
+     "enonce": "Un collègue affirme, d'après un message en ligne, que la conduite a changé. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Vérifier dans la ligne directrice à jour",
+      "Adopter la nouveauté dès ce soir",
+      "La rejeter, car elle vient d'Internet",
+      "Suivre l'avis du plus ancien",
+      "Laisser chacun choisir sa méthode"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On évalue l'information de façon critique, avec d'autres sources, avant de changer sa pratique.",
+     "pourquoi_pas": {
+      "1": "L'adopter sans vérifier expose les patients.",
+      "2": "L'information peut être exacte ; on la vérifie.",
+      "3": "L'ancienneté ne garantit pas l'exactitude.",
+      "4": "Une équipe a besoin d'une conduite commune."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-LLE-critique",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

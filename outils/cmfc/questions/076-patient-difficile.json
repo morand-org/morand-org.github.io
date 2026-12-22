@@ -1,0 +1,816 @@
+{
+ "sujet": {
+  "rang": 76,
+  "titre": "Patient difficile"
+ },
+ "note": "Lot 19. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-076-01",
+   "milieu": "bureau",
+   "vignette": "Une femme de 27 ans change souvent de clinique. À la première visite, elle vous dit que vous êtes « le meilleur médecin du monde ». La semaine suivante, vous avez dix minutes de retard et elle crie que vous l'abandonnez. Depuis l'adolescence, ses relations sont intenses et brèves. Elle s'est coupé les bras à plusieurs reprises et dépense sans compter. Elle se sent vide.",
+   "questions": [
+    {
+     "id": "Q-076-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-076-01"
+     ],
+     "enonce": "Quel diagnostic explique le mieux ce tableau ? Choisissez-en UNE.",
+     "choix": [
+      "Un trouble de la personnalité limite",
+      "Un trouble bipolaire de type 1",
+      "Une anxiété généralisée",
+      "Une schizophrénie",
+      "Une réaction normale au retard"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un mode durable de relations instables, d'impulsivité, d'automutilation et de peur de l'abandon évoque ce trouble.",
+     "pourquoi_pas": {
+      "1": "Aucun épisode de manie distinct n'est décrit.",
+      "2": "L'inquiétude diffuse n'est pas au premier plan.",
+      "3": "Elle n'a ni délire ni hallucinations.",
+      "4": "Le mode existe depuis l'adolescence, dans toutes ses relations."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TPL-relations",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPL-abandon",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-TPL-automutilation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-076-06"
+     ],
+     "enonce": "Elle exige votre numéro de cellulaire personnel. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Lui dire comment joindre la clinique",
+      "Le lui donner cette fois pour éviter une crise",
+      "Lui dire qu'elle est trop exigeante",
+      "La diriger vers un autre médecin",
+      "Ignorer sa demande et poursuivre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des limites claires et prévisibles rassurent et protègent la relation.",
+     "pourquoi_pas": {
+      "1": "L'exception crée une attente impossible à tenir.",
+      "2": "Le blâme confirme sa peur du rejet.",
+      "3": "Un transfert répète l'abandon qu'elle craint.",
+      "4": "Le silence laisse la limite floue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-LIM-distance",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-non",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-003",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-076-02"
+     ],
+     "enonce": "Que cherchez-vous à savoir sur sa vie ? Choisissez-en DEUX.",
+     "choix": [
+      "Si elle a vécu de la violence",
+      "Comment elle fonctionne au travail",
+      "Pourquoi elle aime autant le changement",
+      "Combien de médecins l'ont déçue cette année",
+      "Si elle regrette d'avoir crié",
+      "Le métier de chacun de ses parents"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Le passé et le fonctionnement actuel aident à comprendre un comportement difficile et à adapter les soins.",
+     "pourquoi_pas": {
+      "2": "La question banalise sa souffrance.",
+      "3": "La question sonne comme un reproche.",
+      "4": "On cherche à comprendre, pas à obtenir des excuses.",
+      "5": "Le climat familial éclaire plus que leur métier."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TRE-demander",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-076-05"
+     ],
+     "enonce": "Après la visite, vous vous sentez irrité et vous voulez l'éviter. Que faites-vous de cette réaction ? Choisissez-en UNE.",
+     "choix": [
+      "La reconnaître et chercher ce qui la déclenche",
+      "La cacher et espacer ses visites",
+      "La lui reprocher à la prochaine visite",
+      "La noter comme un symptôme de la patiente",
+      "Conclure qu'elle vous manipule"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Observer ses propres émotions est le premier pas pour comprendre la difficulté et rester juste.",
+     "pourquoi_pas": {
+      "1": "L'évitement nuit à ses soins.",
+      "2": "Elle n'est pas responsable de votre réaction.",
+      "3": "Votre émotion n'est pas un signe clinique au dossier.",
+      "4": "L'étiquette remplace la réflexion."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-emotions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIF-emotions",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-076-02",
+   "milieu": "urgence",
+   "vignette": "Un homme de 49 ans, connu pour une douleur chronique et des visites répétées, se présente à l'urgence. Le personnel soupire : « Encore lui. » Il dit que son mal de dos est « différent » ce soir. Il a de la difficulté à uriner depuis midi et les jambes engourdies. Il a crié au triage. On propose de le laisser attendre en fin de liste.",
+   "questions": [
+    {
+     "id": "Q-076-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-076-04"
+     ],
+     "enonce": "Quel diagnostic devez-vous écarter sans délai ? Choisissez-en UNE.",
+     "choix": [
+      "Un syndrome de la queue de cheval",
+      "Une exacerbation de sa douleur chronique",
+      "Un sevrage des opioïdes",
+      "Un trouble somatique",
+      "Une infection urinaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une rétention urinaire avec un engourdissement des jambes est une urgence, même chez un patient connu pour ses visites.",
+     "pourquoi_pas": {
+      "1": "Les nouveaux signes neurologiques ne l'expliquent pas.",
+      "2": "Le sevrage ne cause pas de rétention avec engourdissement.",
+      "3": "On n'y pense qu'après avoir écarté une urgence.",
+      "4": "Elle n'engourdit pas les jambes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-queue",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-076-04"
+     ],
+     "enonce": "Quels éléments de l'histoire et de l'examen cherchez-vous tout de suite ? Choisissez-en TROIS.",
+     "choix": [
+      "Une perte de sensibilité autour de l'anus",
+      "Une faiblesse des jambes",
+      "Une incontinence récente",
+      "Le nombre de ses visites cette année",
+      "La raison de sa colère au triage",
+      "Une raideur de la nuque",
+      "Son dernier renouvellement d'ordonnance",
+      "L'effet de la chaleur sur sa douleur",
+      "Une douleur à la palpation des omoplates"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On cherche une anesthésie en selle, un déficit moteur et une atteinte des sphincters.",
+     "pourquoi_pas": {
+      "3": "Ses visites passées n'écartent pas une urgence.",
+      "4": "La colère s'explique peut-être par la peur ; elle peut attendre.",
+      "5": "Rien n'évoque une méningite.",
+      "6": "L'ordonnance est secondaire à ce stade.",
+      "7": "Ce détail n'écarte pas une urgence.",
+      "8": "Elle n'oriente pas vers une atteinte des racines sacrées."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COR-queue",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-biais",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-076-05",
+      "KE-076-04"
+     ],
+     "enonce": "Qu'est-ce qui risquait le plus de retarder le diagnostic ? Choisissez-en UNE.",
+     "choix": [
+      "L'étiquette de « patient difficile »",
+      "L'heure tardive de son arrivée",
+      "Le manque d'antécédents au dossier",
+      "La douleur chronique elle-même",
+      "La description vague de ses symptômes"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un préjugé sur le patient peut faire ignorer un nouveau symptôme grave.",
+     "pourquoi_pas": {
+      "1": "L'heure n'a pas dicté la fin de liste.",
+      "2": "Son dossier est bien connu.",
+      "3": "La maladie n'est pas le problème ; c'est la lecture qu'on en fait.",
+      "4": "Il décrit des symptômes précis et nouveaux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDA-biais",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-biais",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-076-03",
+   "milieu": "bureau",
+   "vignette": "Une femme de 63 ans atteinte de polyarthrite rhumatoïde depuis 20 ans est d'habitude chaleureuse. Aujourd'hui, elle est sèche, refuse d'enlever son manteau et dit que « rien ne marche de toute façon ». Elle a cessé son traitement il y a un mois. Vous êtes en retard de 30 minutes. Elle vient d'abandonner la peinture, qu'elle pratiquait depuis sa jeunesse.",
+   "questions": [
+    {
+     "id": "Q-076-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-076-03"
+     ],
+     "enonce": "Comment ouvrez-vous la visite ? Choisissez-en UNE.",
+     "choix": [
+      "« Vous semblez découragée. Racontez-moi »",
+      "« Vous devez reprendre votre traitement »",
+      "« Vous êtes de mauvaise humeur »",
+      "« Nous avons peu de temps aujourd'hui »",
+      "« D'autres patients vont plus mal »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une maladie chronique comporte des moments difficiles. On nomme l'émotion et on invite la patiente à parler.",
+     "pourquoi_pas": {
+      "1": "L'ordre ferme la discussion.",
+      "2": "La remarque la juge.",
+      "3": "Elle a déjà attendu 30 minutes.",
+      "4": "La comparaison nie sa souffrance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AGA-ecoute",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-076-03",
+      "KE-076-02"
+     ],
+     "enonce": "Que cherchez-vous derrière son changement d'attitude ? Choisissez-en TROIS.",
+     "choix": [
+      "Une dépression",
+      "La perte de capacités comme la peinture",
+      "La raison de l'arrêt du traitement",
+      "Un trouble de la personnalité récent",
+      "Une simulation",
+      "Un désir de changer de médecin",
+      "Une intention de vous nuire",
+      "Un manque de respect habituel",
+      "Une psychose débutante"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Un changement chez une patiente connue a une cause : une perte, une dépression, un effet indésirable ou un coût.",
+     "pourquoi_pas": {
+      "3": "Un trouble de la personnalité ne commence pas à 63 ans.",
+      "4": "Rien n'indique qu'elle feint.",
+      "5": "Rien ne l'indique ; elle est venue vous voir.",
+      "6": "La supposition vient de votre propre inconfort.",
+      "7": "Elle était chaleureuse auparavant.",
+      "8": "Elle n'a ni délire ni hallucinations."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-peur",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-076-05"
+     ],
+     "enonce": "Que dites-vous au sujet de votre retard ? Choisissez-en UNE.",
+     "choix": [
+      "Vous excuser brièvement, sans vous justifier",
+      "Lui expliquer la pénurie de médecins",
+      "Passer sous silence l'attente",
+      "Lui dire qu'elle est aussi arrivée en retard",
+      "Blâmer la secrétaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Reconnaître sa part dans la tension apaise la rencontre.",
+     "pourquoi_pas": {
+      "1": "La justification détourne l'attention d'elle.",
+      "2": "Le silence laisse la frustration.",
+      "3": "Un reproche ouvre un conflit.",
+      "4": "Le blâme manque de professionnalisme."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-emotions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COM-colere",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-076-04",
+   "milieu": "bureau",
+   "vignette": "Un homme de 40 ans exige un certificat d'invalidité permanente pour une tendinite à l'épaule. « Tous mes amis en ont eu un. Si vous refusez, je porte plainte. » Il est debout devant la porte. L'examen montre une légère douleur à l'abduction. Il a perdu son logement le mois dernier, ce qu'il mentionne en passant. Il est irrité, mais ne menace personne de coups.",
+   "questions": [
+    {
+     "id": "Q-076-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-076-08"
+     ],
+     "enonce": "Comment cherchez-vous un terrain d'entente ? Choisissez-en UNE.",
+     "choix": [
+      "Lui demander ce que ce certificat réglerait",
+      "Lui remettre le certificat pour clore la visite",
+      "Lui dire de porter plainte s'il veut",
+      "Lui expliquer la physiologie du tendon",
+      "Quitter la pièce sans répondre"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Derrière une demande se trouve un besoin, ici sans doute l'argent et le logement. Le comprendre ouvre des solutions.",
+     "pourquoi_pas": {
+      "1": "Le document serait faux.",
+      "2": "Le défi durcit le conflit.",
+      "3": "L'explication ne répond pas à son inquiétude.",
+      "4": "Il ne menace pas votre sécurité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-colere",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AGA-ecoute",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-076-06"
+     ],
+     "enonce": "Que répondez-vous au sujet du certificat ? Choisissez-en UNE.",
+     "choix": [
+      "Refuser avec calme et offrir une autre aide",
+      "Accepter pour six mois seulement",
+      "Dire que la secrétaire décidera",
+      "Promettre d'y réfléchir pour gagner du temps",
+      "Refuser et mettre fin au suivi"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On reste ferme sur ce qui n'est pas justifié et on offre une aide réelle : traitement, limites de travail précises, aide sociale.",
+     "pourquoi_pas": {
+      "1": "Six mois resteraient injustifiés.",
+      "2": "La décision est médicale.",
+      "3": "La promesse entretient un faux espoir.",
+      "4": "Une demande refusée n'est pas un motif de rupture."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-non",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DIF-inapproprie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-013",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-076-08",
+      "KE-076-02"
+     ],
+     "enonce": "Que mettez-vous dans un plan commun ? Choisissez-en DEUX.",
+     "choix": [
+      "Une aide pour trouver un logement",
+      "Un traitement de l'épaule avec un suivi",
+      "Une opération de l'épaule",
+      "Un opioïde pour lui plaire",
+      "Un avis d'invalidité partielle à vie",
+      "Une plainte contre son propriétaire"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un plan qui répond à ses vrais besoins crée une entente sans céder sur la demande injustifiée.",
+     "pourquoi_pas": {
+      "2": "Une légère tendinite ne s'opère pas d'emblée.",
+      "3": "Plaire n'est pas une indication.",
+      "4": "L'examen ne le justifie pas.",
+      "5": "La démarche ne relève pas du médecin."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AGA-ecoute",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-014",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-076-08"
+     ],
+     "enonce": "Que faites-vous de sa position devant la porte ? Choisissez-en UNE.",
+     "choix": [
+      "L'inviter à s'asseoir, en gardant une issue",
+      "Passer derrière lui pour vous rapprocher du bureau",
+      "Fermer la porte à clé",
+      "Vous placer dans le coin de la pièce",
+      "Lui ordonner de reculer d'un ton sec"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On désamorce avec calme tout en gardant une issue.",
+     "pourquoi_pas": {
+      "1": "Le geste peut surprendre et inquiéter.",
+      "2": "Vous perdriez votre issue.",
+      "3": "Le coin vous enferme.",
+      "4": "Le ton augmente la tension."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AGA-calme",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OSP-sortie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-076-05",
+   "milieu": "bureau",
+   "vignette": "Un homme de 55 ans a falsifié deux ordonnances et insulté votre secrétaire à trois reprises. Il a une insuffisance cardiaque et un défibrillateur. Vous l'avez averti par écrit et avez signé avec lui une entente, qu'il a brisée. Aujourd'hui, il dit ne plus avoir confiance en vous. Il a mal à la poitrine depuis une heure.",
+   "questions": [
+    {
+     "id": "Q-076-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-076-07",
+      "KE-076-04"
+     ],
+     "enonce": "Que faites-vous à cet instant ? Choisissez-en UNE.",
+     "choix": [
+      "Évaluer sa douleur et appeler une ambulance",
+      "Lui annoncer la fin de la relation",
+      "Lui demander de revenir demain à une heure calme",
+      "Discuter des ordonnances falsifiées",
+      "Lui remettre une liste de médecins"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une urgence passe avant le conflit. On ne met pas fin à la relation quand le patient a besoin de soins urgents.",
+     "pourquoi_pas": {
+      "1": "On ne rompt pas durant une urgence.",
+      "2": "Le délai peut lui coûter la vie.",
+      "3": "Le sujet peut attendre.",
+      "4": "La liste ne traite pas une douleur thoracique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FIN-urgent",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-016",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-076-07"
+     ],
+     "enonce": "Il est rétabli et la confiance reste brisée. Comment mettez-vous fin à la relation ? Choisissez-en TROIS.",
+     "choix": [
+      "L'en informer avec un préavis raisonnable",
+      "Assurer les soins urgents d'ici là",
+      "Noter les motifs et le plan de transition",
+      "Cesser les soins le jour même",
+      "Supprimer son dossier",
+      "Demander à la secrétaire de le lui dire",
+      "Prévenir ses voisins",
+      "Refuser de transmettre son dossier",
+      "Cesser de répondre à ses appels"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On donne un préavis, on assure la transition et on documente. Les règles du collège de la province s'appliquent.",
+     "pourquoi_pas": {
+      "3": "Un arrêt brusque serait un abandon.",
+      "4": "Le dossier doit être conservé.",
+      "5": "Le médecin l'annonce lui-même.",
+      "6": "Ce serait un bris de confidentialité.",
+      "7": "Son prochain médecin en a besoin.",
+      "8": "Il a droit à une communication claire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FIN-urgent",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FIN-dossier",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AGA-preavis",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-076-017",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-076-07"
+     ],
+     "enonce": "Qu'est-ce qui justifie la rupture dans ce cas ? Choisissez-en UNE.",
+     "choix": [
+      "Une confiance brisée malgré des efforts répétés",
+      "Son insuffisance cardiaque complexe",
+      "Ses visites plus longues que prévu",
+      "Son désaccord avec un traitement",
+      "Son manque de politesse envers vous un seul jour"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Il faut des motifs raisonnables et des tentatives sérieuses de régler la situation.",
+     "pourquoi_pas": {
+      "1": "La maladie n'est pas un motif ; ce serait discriminatoire.",
+      "2": "La durée des visites n'est pas un motif.",
+      "3": "Un patient peut refuser un traitement.",
+      "4": "Un écart isolé se discute."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-FIN-efforts",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FIN-motifs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-FIN-discrimination",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,763 @@
+{
+ "sujet": {
+  "rang": 39,
+  "titre": "Famille"
+ },
+ "note": "Lot 19. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-039-01",
+   "milieu": "bureau",
+   "vignette": "Un homme de 52 ans a un diabète de type 2. Son hémoglobine glyquée est passée de 7,1 % à 9,4 % en six mois, sans changement de médicaments. Il dit prendre ses comprimés. Il travaille de nuit depuis peu. À la visite, il regarde son téléphone sans arrêt : « Ma mère est chez nous depuis l'automne, elle se lève la nuit. »",
+   "questions": [
+    {
+     "id": "Q-039-001",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-039-01"
+     ],
+     "enonce": "Quelle question éclaire le mieux ce changement ? Choisissez-en UNE.",
+     "choix": [
+      "« Comment ça se passe à la maison ? »",
+      "« Pourquoi négligez-vous votre diabète ? »",
+      "« Savez-vous lire une étiquette ? »",
+      "« Avez-vous changé de lecteur de glycémie ? »",
+      "« Votre mère est-elle diabétique ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La situation familiale peut dérégler une maladie chronique. Une question ouverte permet d'en mesurer l'effet.",
+     "pourquoi_pas": {
+      "1": "La question l'accuse.",
+      "2": "Il maîtrisait bien son diabète avant.",
+      "3": "L'hémoglobine glyquée ne dépend pas du lecteur.",
+      "4": "L'histoire familiale n'explique pas une hausse en six mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GEN-contexte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-039-01"
+     ],
+     "enonce": "Sa mère a un trouble neurocognitif et il s'en occupe seul. Que cherchez-vous chez lui ? Choisissez-en TROIS.",
+     "choix": [
+      "Une humeur dépressive",
+      "Un manque de sommeil",
+      "Des repas sautés ou irréguliers",
+      "Une hypothyroïdie",
+      "Une maladie cœliaque",
+      "Un diabète chez ses enfants",
+      "Une intolérance à la metformine depuis le début",
+      "Une rétinopathie comme cause du dérèglement",
+      "Une résistance génétique à l'insuline"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Aider une personne atteinte d'un trouble neurocognitif a des effets psychologiques et physiques, qui nuisent au diabète.",
+     "pourquoi_pas": {
+      "3": "Elle n'explique pas une hausse aussi nette de la glycémie.",
+      "4": "Il n'a ni diarrhée ni perte de poids décrites.",
+      "5": "L'information n'explique pas son changement récent.",
+      "6": "Il la tolérait quand son diabète était maîtrisé.",
+      "7": "La rétinopathie est une conséquence du diabète.",
+      "8": "Son traitement suffisait il y a six mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AID-morbidite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCC5-fardeau",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-039-01"
+     ],
+     "enonce": "Quelle mesure aiderait à la fois son diabète et sa situation ? Choisissez-en UNE.",
+     "choix": [
+      "Du répit à domicile et l'aide de ses proches",
+      "Une insuline basale, sans changer autre chose",
+      "Un placement immédiat de sa mère",
+      "Un livre de recettes pour diabétiques",
+      "Un arrêt des visites de contrôle"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On mobilise la famille et on oriente vers des services de répit. L'autogestion redevient possible.",
+     "pourquoi_pas": {
+      "1": "On traiterait le chiffre sans traiter la cause.",
+      "2": "La décision se prend avec la famille, après avoir essayé du soutien.",
+      "3": "Il connaît l'alimentation ; c'est le temps qui manque.",
+      "4": "Il a besoin d'un suivi plus étroit."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AID-reseau",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AID-repit",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-039-02",
+   "milieu": "bureau",
+   "vignette": "Une femme de 54 ans consulte pour la troisième fois en deux mois pour des douleurs au dos et de l'insomnie. Son examen est normal. Son plus jeune enfant a quitté la maison en septembre. Son mari vient de prendre sa retraite et passe ses journées dans la cuisine. Elle n'a pas d'autres antécédents. Elle dit : « Je ne sais plus à quoi je sers. »",
+   "questions": [
+    {
+     "id": "Q-039-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-039-02"
+     ],
+     "enonce": "Quel élément de son contexte peut expliquer la persistance de ses symptômes ? Choisissez-en UNE.",
+     "choix": [
+      "Deux transitions familiales simultanées",
+      "Une hernie discale lombaire méconnue",
+      "Une ménopause précoce",
+      "Une fibromyalgie débutante",
+      "Un trouble factice imposé à soi"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le départ des enfants et la retraite sont des étapes du cycle familial. Un problème qui persiste sans explication fait explorer la famille.",
+     "pourquoi_pas": {
+      "1": "L'examen est normal.",
+      "2": "À 54 ans, une ménopause ne serait pas précoce.",
+      "3": "Elle n'a pas de douleur diffuse décrite.",
+      "4": "Rien n'indique qu'elle produit ses symptômes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CYC-etapes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-005",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-039-01",
+      "KE-039-02"
+     ],
+     "enonce": "Quel outil vous aide à voir rapidement sa famille et ses relations ? Choisissez-en UNE.",
+     "choix": [
+      "Un génogramme",
+      "Un journal alimentaire",
+      "Une échelle de la douleur",
+      "Un test de mémoire",
+      "Un questionnaire sur l'apnée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le génogramme réunit l'information médicale et psychosociale de la famille et éclaire le contexte des symptômes.",
+     "pourquoi_pas": {
+      "1": "Il décrit l'alimentation, pas les liens.",
+      "2": "Elle mesure l'intensité, pas le contexte.",
+      "3": "Elle n'a pas de plainte de mémoire.",
+      "4": "Il explore une seule cause d'insomnie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GEN-outil",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-039-02"
+     ],
+     "enonce": "À quels autres moments réévaluez-vous la situation familiale d'un patient ? Choisissez-en TROIS.",
+     "choix": [
+      "Après la naissance d'un enfant",
+      "Quand un traitement échoue sans raison claire",
+      "Au suivi périodique d'une maladie chronique",
+      "À chaque renouvellement d'une crème",
+      "Après un résultat normal de dépistage",
+      "Lors d'un vaccin contre la grippe",
+      "Durant une otite simple",
+      "Au moment de retirer des points",
+      "Après un rhume guéri"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On réévalue la famille périodiquement, aux étapes de la vie et devant un problème qui ne se règle pas.",
+     "pourquoi_pas": {
+      "3": "Un geste mineur ne le justifie pas.",
+      "4": "Un résultat normal ne justifie pas à lui seul cette question.",
+      "5": "Une vaccination de routine n'est pas une étape de vie.",
+      "6": "Un problème aigu qui guérit ne l'exige pas.",
+      "7": "Le geste est bref et sans lien.",
+      "8": "Un rhume guérit sans cette démarche."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CYC-etapes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GEN-outil",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-039-03",
+   "milieu": "domicile",
+   "vignette": "Vous suivez à domicile un homme de 83 ans atteint de la maladie d'Alzheimer. Sa femme de 80 ans, aussi votre patiente, s'occupe de lui. Vous notez qu'elle a perdu 6 kg, a un bleu à l'épaule et a annulé sa propre visite trois fois. Leur fils habite loin. Elle dit : « Je tiens le coup. » Son mari a crié toute la nuit.",
+   "questions": [
+    {
+     "id": "Q-039-007",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-039-01"
+     ],
+     "enonce": "Que faites-vous en premier pour elle ? Choisissez-en UNE.",
+     "choix": [
+      "Lui parler seule de sa santé et de sa charge",
+      "La féliciter de si bien tenir",
+      "Lui dire de manger davantage",
+      "Ajuster les médicaments de son mari",
+      "Appeler leur fils sans lui en parler auparavant"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Sa perte de poids et ses visites annulées montrent que la maladie de son mari atteint sa propre santé. On l'évalue pour elle-même.",
+     "pourquoi_pas": {
+      "1": "Le compliment l'empêche de demander de l'aide.",
+      "2": "Le conseil néglige la cause.",
+      "3": "C'est utile, mais cela ne répond pas à son état.",
+      "4": "On obtient d'abord son accord."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AID-suivi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCC3-SEV-aidants",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-008",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-039-01"
+     ],
+     "enonce": "Que devez-vous évaluer chez elle ? Choisissez-en TROIS.",
+     "choix": [
+      "Une dépression",
+      "L'origine de l'ecchymose",
+      "La cause de sa perte de poids",
+      "Un trouble de la personnalité dépendante",
+      "Un début de maladie d'Alzheimer, d'emblée",
+      "Son aptitude à conduire",
+      "Une anorexie mentale",
+      "Une allergie aux médicaments de son mari",
+      "Une intoxication au monoxyde de carbone"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On cherche une dépression, une cause à la perte de poids et la raison du bleu : une chute ou un geste de son mari.",
+     "pourquoi_pas": {
+      "3": "L'épuisement explique mieux son attitude.",
+      "4": "Rien n'indique une perte de mémoire à ce stade.",
+      "5": "Ce n'est pas l'enjeu de cette visite.",
+      "6": "Un premier épisode est peu probable à 80 ans.",
+      "7": "Elle ne les prend pas.",
+      "8": "Son mari et elle n'ont pas de symptômes évocateurs."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AID-morbidite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCC5-fardeau",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-009",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-039-01",
+      "KE-039-02"
+     ],
+     "enonce": "Comment prévenez-vous son épuisement ? Choisissez-en UNE.",
+     "choix": [
+      "Organiser du répit et un suivi pour elle",
+      "Lui remettre le numéro des urgences",
+      "Attendre sa prochaine demande",
+      "Lui prescrire un somnifère",
+      "Lui conseiller d'aller vivre chez son fils"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un suivi régulier de la personne aidante, du répit et un soutien psychologique réduisent sa détresse.",
+     "pourquoi_pas": {
+      "1": "Elle n'appellera qu'en cas de crise.",
+      "2": "Elle annule ses visites et dit que tout va bien.",
+      "3": "Elle n'entendrait plus son mari la nuit.",
+      "4": "Son départ laisserait son mari seul."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-AID-repit",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-AID-suivi",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-039-04",
+   "milieu": "bureau",
+   "vignette": "Un couple vient avec son premier bébé, âgé de six semaines. L'enfant va bien. La mère allaite et dort peu. Le père est silencieux et dit travailler plus tard le soir. Quand vous demandez comment ils vont, ils se regardent. La grand-mère maternelle, qui habite avec eux, répond : « Ils s'habituent. »",
+   "questions": [
+    {
+     "id": "Q-039-010",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-039-02"
+     ],
+     "enonce": "Comment explorez-vous la situation ? Choisissez-en UNE.",
+     "choix": [
+      "Parler avec chaque parent de son adaptation",
+      "Vous fier à la réponse rassurante de la grand-mère",
+      "Limiter la visite à la santé du bébé",
+      "Leur dire que c'est ainsi pour chacun",
+      "Demander qui a voulu cet enfant"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La naissance d'un enfant est une étape où l'on évalue la famille. On entend chaque parent, seul au besoin.",
+     "pourquoi_pas": {
+      "1": "Elle parle à leur place.",
+      "2": "La santé du bébé dépend aussi de ses parents.",
+      "3": "La phrase ferme la discussion.",
+      "4": "La question peut blesser et diviser."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CYC-etapes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ENF-modele",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-011",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-039-02",
+      "KE-039-01"
+     ],
+     "enonce": "Que cherchez-vous chez les deux parents ? Choisissez-en TROIS.",
+     "choix": [
+      "Une humeur triste chez l'un ou l'autre",
+      "Le soutien qu'ils reçoivent",
+      "Une peur ou une violence à la maison",
+      "Leur opinion sur le sommeil partagé",
+      "Leurs préférences pour un deuxième enfant",
+      "Le poids de naissance de chacun",
+      "Le type d'accouchement de la grand-mère",
+      "Le revenu de la grand-mère",
+      "Leur désir de changer de médecin"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "On cherche une détresse chez chaque parent, le soutien reçu et la sécurité à la maison.",
+     "pourquoi_pas": {
+      "3": "Le sujet compte pour le bébé, mais ne révèle pas leur détresse.",
+      "4": "La question est prématurée.",
+      "5": "Cette donnée n'éclaire pas leur adaptation.",
+      "6": "L'information n'explique pas la tension actuelle.",
+      "7": "On demande plutôt si leurs besoins sont comblés.",
+      "8": "Rien n'indique une insatisfaction."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CYC-etapes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-039-01"
+     ],
+     "enonce": "Le père avoue qu'il évite la maison à cause de sa belle-mère. Que proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une rencontre du couple sur leurs besoins",
+      "Un départ de la grand-mère dès cette semaine",
+      "Un antidépresseur pour le père",
+      "Un silence pour préserver la paix",
+      "Une garde du bébé chez sa tante"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On aide la famille à nommer les rôles et les attentes, sans prendre parti.",
+     "pourquoi_pas": {
+      "1": "La décision revient au couple, et elle apporte peut-être de l'aide.",
+      "2": "Son retrait a une cause relationnelle, à explorer d'abord.",
+      "3": "Le silence éloigne déjà le père.",
+      "4": "Séparer le bébé de ses parents ne règle rien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ENF-modele",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDA-reformuler",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-039-05",
+   "milieu": "hopital",
+   "vignette": "Un garçon de 11 ans est hospitalisé pour sa troisième acidocétose diabétique en un an. Il a un diabète de type 1 depuis l'âge de 6 ans. Ses parents se sont séparés il y a un an et il passe une semaine sur deux chez chacun. Chaque parent pense que l'autre surveille l'insuline. Sa sœur de 14 ans ne vient plus le voir.",
+   "questions": [
+    {
+     "id": "Q-039-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-039-01",
+      "KE-039-02"
+     ],
+     "enonce": "Qu'est-ce qui explique le mieux ces acidocétoses répétées ? Choisissez-en UNE.",
+     "choix": [
+      "Une surveillance mal partagée à la maison",
+      "Une résistance à l'insuline liée à la puberté",
+      "Une insuline périmée",
+      "Une erreur du diagnostic de diabète",
+      "Une croissance plus rapide cette année"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les épisodes ont commencé avec la séparation, et aucun parent ne se sait responsable de l'insuline.",
+     "pourquoi_pas": {
+      "1": "Elle augmente les besoins, mais le lien avec la séparation est net.",
+      "2": "Une insuline périmée n'expliquerait pas trois épisodes en un an.",
+      "3": "Le diabète est connu depuis cinq ans.",
+      "4": "La croissance augmente les besoins, sans causer trois épisodes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-039-01"
+     ],
+     "enonce": "Que mettez-vous en place avant le congé ? Choisissez-en UNE.",
+     "choix": [
+      "Un plan écrit commun avec les deux parents",
+      "Un plan remis au parent présent",
+      "Une autonomie complète pour l'enfant avec l'insuline",
+      "Une garde confiée à un seul parent",
+      "Un reproche clair aux deux parents"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un seul plan, partagé par les deux maisons, précise qui surveille l'insuline et quand.",
+     "pourquoi_pas": {
+      "1": "L'autre maison continuerait sans plan.",
+      "2": "À 11 ans, il a besoin de supervision.",
+      "3": "La garde ne relève pas du médecin.",
+      "4": "Le blâme nuit à leur collaboration."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ENF-modele",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-015",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-039-01"
+     ],
+     "enonce": "Que faites-vous au sujet de sa sœur ? Choisissez-en UNE.",
+     "choix": [
+      "Lui demander comment elle vit la situation",
+      "Lui demander de surveiller son insuline",
+      "Lui rappeler de venir le visiter",
+      "La laisser hors de la discussion",
+      "Lui faire passer un test de glycémie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La maladie d'un enfant touche toute la famille. Le retrait de la sœur peut cacher de la peur, de la jalousie ou de la culpabilité.",
+     "pourquoi_pas": {
+      "1": "Cette charge ne lui revient pas.",
+      "2": "Le reproche ne dit pas pourquoi elle s'éloigne.",
+      "3": "Son absence est un signal.",
+      "4": "Elle n'a pas de symptômes."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GEN-contexte",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-039-016",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-039-02"
+     ],
+     "enonce": "Au suivi, que réévaluez-vous régulièrement ? Choisissez-en DEUX.",
+     "choix": [
+      "L'entente des parents sur les soins",
+      "L'humeur de l'enfant et sa vie à l'école",
+      "Le modèle de son lecteur de glycémie",
+      "La santé des grands-parents",
+      "Le motif de la séparation",
+      "Le retour possible du couple"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La famille change ; on réévalue périodiquement le partage des soins et les effets sur l'enfant.",
+     "pourquoi_pas": {
+      "2": "Le modèle compte peu si la surveillance est partagée.",
+      "3": "Elle peut compter, mais n'est pas au cœur du plan.",
+      "4": "La raison relève de leur vie privée.",
+      "5": "Cette décision ne relève pas du suivi du diabète."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COM-contexte",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-GEN-outil",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

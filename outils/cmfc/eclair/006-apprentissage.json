@@ -1,0 +1,750 @@
+{
+  "sujet": {
+    "rang": 6,
+    "titre": "Apprentissage"
+  },
+  "note": "Lot 19, questions éclair.",
+  "questions": [
+    {
+      "id": "E-006-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-006-01"
+      ],
+      "enonce": "Que demande-t-on aux parents à chaque suivi d'un enfant d'âge scolaire ?",
+      "choix": [
+        "Comment va l'école",
+        "Ce qu'il mange le midi",
+        "S'il a perdu des dents",
+        "S'il aime son manteau"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les difficultés d'apprentissage touchent de 5 à 10 % des enfants d'âge scolaire.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-frequence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-006-01"
+      ],
+      "enonce": "Un enfant refuse d'aller à l'école malgré de gros efforts : que cherche-t-on ?",
+      "choix": [
+        "Un trouble d'apprentissage",
+        "Une allergie alimentaire",
+        "Une hypothyroïdie",
+        "Une scoliose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'évitement de l'école et l'écart entre l'effort et les résultats sont des signaux d'alarme.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-drapeaux",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-006-02"
+      ],
+      "enonce": "Quels tests fait-on d'abord chez l'enfant en difficulté scolaire ?",
+      "choix": [
+        "La vision et l'audition",
+        "L'imagerie du cerveau",
+        "Le bilan thyroïdien",
+        "L'électroencéphalogramme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La vision et l'audition s'évaluent pour écarter une cause médicale.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-audition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-006-02"
+      ],
+      "enonce": "Quel trouble accompagne souvent un trouble d'apprentissage ?",
+      "choix": [
+        "Le TDAH",
+        "L'asthme",
+        "L'anémie",
+        "L'épistaxis"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le déficit de l'attention, l'anxiété et l'opposition y sont associés.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-comorbidites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-006-02"
+      ],
+      "enonce": "Quel professionnel pose habituellement le diagnostic de trouble d'apprentissage ?",
+      "choix": [
+        "Un psychologue",
+        "Un radiologiste",
+        "Un optométriste",
+        "Un audiologiste"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le diagnostic repose habituellement sur une évaluation psychoéducative faite par un psychologue.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-diagnostic",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-006",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-006-02"
+      ],
+      "enonce": "Quel facteur psychosocial cherche-t-on chez un enfant dont les notes chutent ?",
+      "choix": [
+        "L'intimidation",
+        "Un animal à la maison",
+        "Un nouveau vélo",
+        "Un cours de musique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On cherche l'intimidation, la maltraitance, le manque de sommeil et la faim.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-psychosocial",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-006-02"
+      ],
+      "enonce": "Que demande-t-on au sujet des absences scolaires d'un enfant ?",
+      "choix": [
+        "Leur nombre et leurs raisons",
+        "Le nom du directeur",
+        "Le trajet de l'autobus",
+        "Le menu du dîner"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La fréquence, la durée et les raisons révèlent les obstacles à la présence en classe.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-absences",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-006-02"
+      ],
+      "enonce": "Quel antécédent familial compte chez l'enfant qui peine à lire ?",
+      "choix": [
+        "Un trouble de lecture",
+        "Une migraine",
+        "Une scoliose",
+        "Un diabète gestationnel"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'histoire familiale peut révéler une prédisposition génétique.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-famille",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-006-02"
+      ],
+      "enonce": "Un enfant apprend encore la langue de l'école : quand juge-t-on ses apprentissages ?",
+      "choix": [
+        "Après un bon soutien",
+        "À son arrivée",
+        "Au premier bulletin",
+        "Après un mois d'absence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On lui offre d'abord un milieu d'apprentissage adéquat avant de conclure.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-langue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-006-03"
+      ],
+      "enonce": "Sur quoi mise-t-on pour l'estime de soi d'un enfant dyslexique ?",
+      "choix": [
+        "Ses forces",
+        "Ses retards",
+        "Ses notes",
+        "Ses punitions"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On met l'accent sur les forces de l'enfant et de la famille.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-estime",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-011",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-006-03"
+      ],
+      "enonce": "Quelle habitude à la maison soutient l'apprentissage ?",
+      "choix": [
+        "Un sommeil régulier",
+        "Un écran au lit",
+        "Un déjeuner sauté",
+        "Des devoirs jusqu'à minuit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le sommeil, la limite d'écran, l'alimentation et les repas en famille soutiennent l'apprentissage.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-routines",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-012",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-006-03",
+        "KE-006-04"
+      ],
+      "enonce": "Que fait le médecin d'un rapport d'évaluation psychoéducative ?",
+      "choix": [
+        "Il l'explique à la famille",
+        "Il le garde au dossier",
+        "Il le refait",
+        "Il l'envoie aux voisins"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On revoit les résultats avec la famille pour orienter le soutien.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-revision",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-006-04"
+      ],
+      "enonce": "Quand commence le soutien d'un enfant en difficulté ?",
+      "choix": [
+        "Dès le retard observé",
+        "Après le diagnostic",
+        "À la fin de l'année",
+        "Au secondaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On n'attend pas les résultats des tests pour aider.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-attendre",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-006-04"
+      ],
+      "enonce": "Comment le médecin appuie-t-il la famille auprès de l'école ?",
+      "choix": [
+        "Par une lettre",
+        "Par une ordonnance",
+        "Par un congé",
+        "Par une plainte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une lettre, un appel ou une rencontre aide la famille à obtenir du soutien.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-plaidoyer",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-006-04"
+      ],
+      "enonce": "Quelle ressource du milieu propose-t-on à la famille ?",
+      "choix": [
+        "Le tutorat",
+        "Un camp de vacances",
+        "Un régime strict",
+        "Des vitamines"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le tutorat, la bibliothèque et les réseaux d'entraide sont recommandés.",
+      "sources": [
+        {
+          "extrait": "SRC-APP-ressources",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-016",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-006-05a"
+      ],
+      "enonce": "Que cherche-t-on avant d'expliquer une maladie au patient ?",
+      "choix": [
+        "Ce qu'il veut savoir",
+        "Ce qu'il gagne",
+        "Où il habite",
+        "Son dernier vaccin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ajuste l'information à ce qu'il peut et veut recevoir.",
+      "sources": [
+        {
+          "extrait": "SRC-DVG-absorber",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-006-05b"
+      ],
+      "enonce": "Comment vérifie-t-on qu'un patient a compris son traitement ?",
+      "choix": [
+        "Il le redit en ses mots",
+        "Il signe la feuille",
+        "Il hoche la tête",
+        "Il répond oui"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La reformulation par le patient confirme sa compréhension.",
+      "sources": [
+        {
+          "extrait": "SRC-CDA-reformuler",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-COM-simple",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-006-05b"
+      ],
+      "enonce": "Qu'ajoute-t-on à une explication pour un patient qui lit mal ?",
+      "choix": [
+        "Une image",
+        "Une monographie",
+        "Un article",
+        "Un formulaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un document imprimé et illustré soutient l'explication.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-imprime",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-006-05b"
+      ],
+      "enonce": "Comment nomme-t-on la capacité de comprendre l'information de santé ?",
+      "choix": [
+        "La littératie en santé",
+        "L'aptitude à consentir",
+        "L'observance",
+        "L'autogestion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C'est la capacité d'obtenir et de comprendre l'information pour décider.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-litteratie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-006-06"
+      ],
+      "enonce": "Une question sans réponse en clinique : qu'est-ce que cela révèle ?",
+      "choix": [
+        "Un besoin d'apprentissage",
+        "Une faute grave",
+        "Un manque d'intérêt",
+        "Un patient difficile"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les questions de la pratique servent à cerner ses besoins.",
+      "sources": [
+        {
+          "extrait": "SRC-LLE-question",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-021",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-006-06"
+      ],
+      "enonce": "Qui peut aider un médecin à voir ses angles morts ?",
+      "choix": [
+        "Un pair",
+        "Un représentant",
+        "Un voisin",
+        "Un assureur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La rétroaction d'un pair donne une autre perspective.",
+      "sources": [
+        {
+          "extrait": "SRC-PLA-pair",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-022",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-006-07"
+      ],
+      "enonce": "Que fait-on d'une nouveauté entendue en conférence avant de l'appliquer ?",
+      "choix": [
+        "On vérifie d'autres sources",
+        "On l'adopte aussitôt",
+        "On la rejette d'emblée",
+        "On l'annonce aux patients"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'évaluation critique, avec d'autres ressources, précède le changement.",
+      "sources": [
+        {
+          "extrait": "SRC-LLE-critique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-006-023",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-006-08"
+      ],
+      "enonce": "Quelle étape suit un changement de pratique ?",
+      "choix": [
+        "En évaluer l'effet",
+        "Le généraliser",
+        "L'abandonner",
+        "Le publier"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On mesure l'effet de sa décision pour confirmer le changement.",
+      "sources": [
+        {
+          "extrait": "SRC-LLE-evaluer",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

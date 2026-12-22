@@ -1,0 +1,751 @@
+{
+  "sujet": {
+    "rang": 76,
+    "titre": "Patient difficile"
+  },
+  "note": "Lot 19, questions éclair.",
+  "questions": [
+    {
+      "id": "E-076-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-076-01"
+      ],
+      "enonce": "Relations instables, automutilation et peur de l'abandon : quel trouble évoque-t-on ?",
+      "choix": [
+        "La personnalité limite",
+        "La schizophrénie",
+        "Le trouble bipolaire",
+        "L'anxiété généralisée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Ce trouble comporte des relations volatiles et une peur intense de l'abandon.",
+      "sources": [
+        {
+          "extrait": "SRC-TPL-relations",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-TPL-abandon",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-076-01"
+      ],
+      "enonce": "Quel caractère distingue un trouble de la personnalité d'une crise passagère ?",
+      "choix": [
+        "Une adaptation limitée",
+        "Une cause médicale",
+        "Une perte de mémoire",
+        "Un début soudain"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le registre des réactions d'adaptation reste limité dans le temps.",
+      "sources": [
+        {
+          "extrait": "SRC-TPX-adaptation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-003",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-076-01",
+        "KE-076-05"
+      ],
+      "enonce": "Quel risque suit une étiquette de personnalité limite ?",
+      "choix": [
+        "Un accès réduit aux soins",
+        "Un excès de soins",
+        "Une guérison rapide",
+        "Un suivi plus long"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le trouble est stigmatisé, et des services hésitent à accepter la personne.",
+      "sources": [
+        {
+          "extrait": "SRC-TPG-stigma",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-076-02"
+      ],
+      "enonce": "Que cherche-t-on dans le passé d'un patient difficile ?",
+      "choix": [
+        "Un trauma",
+        "Un voyage",
+        "Une allergie",
+        "Un emploi"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'histoire de l'enfance compte pour la santé et les soins.",
+      "sources": [
+        {
+          "extrait": "SRC-TRE-demander",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-005",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-076-02"
+      ],
+      "enonce": "Un patient est furieux à son arrivée : que cherche-t-on ?",
+      "choix": [
+        "La raison de sa colère",
+        "Un sédatif",
+        "Une sortie rapide",
+        "Un autre médecin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On prend le temps de trouver la cause de la colère et d'y répondre.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-colere",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-076-02",
+        "KE-076-03"
+      ],
+      "enonce": "Que cache souvent la colère d'un patient en attente d'un résultat ?",
+      "choix": [
+        "La peur",
+        "L'ennui",
+        "La faim",
+        "La paresse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La colère peut traduire la peur du diagnostic.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-peur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-03"
+      ],
+      "enonce": "Quelle attitude adopte-t-on dans un moment difficile d'une maladie chronique ?",
+      "choix": [
+        "La compassion",
+        "La sévérité",
+        "La distance",
+        "L'humour"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On situe le comportement dans la vie et la maladie de la personne.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-contexte",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-008",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-03"
+      ],
+      "enonce": "Qu'est-ce qui compte pour les patientes ayant un passé de trauma ?",
+      "choix": [
+        "La continuité des soins",
+        "La rapidité des visites",
+        "Le nombre de tests",
+        "La taille de la clinique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elles nomment la continuité comme un élément important des soins.",
+      "sources": [
+        {
+          "extrait": "SRC-TRE-continuite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-076-04"
+      ],
+      "enonce": "Un patient connu pour ses douleurs ne peut plus uriner : que fait-on ?",
+      "choix": [
+        "Une évaluation urgente",
+        "Un renouvellement",
+        "Un rappel en janvier",
+        "Un avis psychologique"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un nouveau signe demande une attention complète, malgré les visites répétées.",
+      "sources": [
+        {
+          "extrait": "SRC-COR-queue",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-076-04"
+      ],
+      "enonce": "Quel piège guette le médecin devant un patient psychiatrique qui a un nouveau symptôme ?",
+      "choix": [
+        "L'attribuer à son trouble",
+        "Le traiter trop vite",
+        "Demander trop de tests",
+        "L'écouter longtemps"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "D'autres problèmes de santé coexistent souvent et compliquent le tableau.",
+      "sources": [
+        {
+          "extrait": "SRC-TPG-autres",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-011",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-076-05"
+      ],
+      "enonce": "Que fait-on d'abord quand un patient nous irrite ?",
+      "choix": [
+        "On observe sa réaction",
+        "On l'évite",
+        "On le sermonne",
+        "On le transfère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Réfléchir à ses propres déclencheurs est le premier pas.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-emotions",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-076-05"
+      ],
+      "enonce": "Qu'est-ce qui fait qualifier un patient de « difficile » ?",
+      "choix": [
+        "L'émotion du médecin",
+        "Son âge avancé",
+        "Son diagnostic",
+        "Son niveau scolaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'étiquette vient souvent des émotions que le patient suscite.",
+      "sources": [
+        {
+          "extrait": "SRC-DIF-emotions",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-013",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-076-05"
+      ],
+      "enonce": "Quel facteur du médecin peut envenimer une rencontre ?",
+      "choix": [
+        "La pression du temps",
+        "Le choix des mots simples",
+        "Le dossier électronique",
+        "La poignée de main"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le stress, les biais et les soucis personnels influencent la relation.",
+      "sources": [
+        {
+          "extrait": "SRC-CDA-biais",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-014",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-06"
+      ],
+      "enonce": "Que répond-on à une demande d'opioïde injustifiée ?",
+      "choix": [
+        "Non, avec calme",
+        "Oui, une fois",
+        "Peut-être",
+        "Rien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il est parfois approprié de rester ferme en disant non.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-non",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-076-06"
+      ],
+      "enonce": "À quoi servent des limites claires avec un patient exigeant ?",
+      "choix": [
+        "À donner un cadre prévisible",
+        "À punir ses demandes",
+        "À le décourager de venir",
+        "À écourter la visite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elles donnent une structure constante et prévisible.",
+      "sources": [
+        {
+          "extrait": "SRC-LIM-distance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-06"
+      ],
+      "enonce": "Que dit-on à un patient qui insulte le personnel ?",
+      "choix": [
+        "C'est inacceptable",
+        "C'est compréhensible",
+        "Ce n'est rien de grave",
+        "C'est votre droit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On nomme le comportement et on explique les conséquences.",
+      "sources": [
+        {
+          "extrait": "SRC-CDA-inacceptable",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-017",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-076-06"
+      ],
+      "enonce": "Que peut-on demander pour appuyer un refus difficile ?",
+      "choix": [
+        "Un deuxième avis",
+        "Une plainte",
+        "Un enregistrement",
+        "Un délai de six mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un deuxième avis aide à maintenir les limites.",
+      "sources": [
+        {
+          "extrait": "SRC-COM-avis",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-07"
+      ],
+      "enonce": "Que donne-t-on au patient avant de mettre fin à la relation ?",
+      "choix": [
+        "Un préavis raisonnable",
+        "Une amende",
+        "Un ultimatum d'une heure",
+        "Un silence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il lui faut le temps de trouver un autre médecin.",
+      "sources": [
+        {
+          "extrait": "SRC-FIN-urgent",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-076-07"
+      ],
+      "enonce": "Dans quelle situation ne peut-on pas mettre fin à la relation ?",
+      "choix": [
+        "Durant une urgence",
+        "Après un déménagement",
+        "Après des menaces",
+        "Après une fraude"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le patient ne doit pas avoir besoin de soins urgents.",
+      "sources": [
+        {
+          "extrait": "SRC-FIN-urgent",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-020",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-07"
+      ],
+      "enonce": "Que fait-on avant d'envisager une rupture avec un patient ?",
+      "choix": [
+        "On tente de régler le problème",
+        "On cesse de le voir",
+        "On avise ses proches",
+        "On détruit le dossier"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des efforts raisonnables pour résoudre la situation sont attendus.",
+      "sources": [
+        {
+          "extrait": "SRC-FIN-efforts",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-08"
+      ],
+      "enonce": "Un patient exige une imagerie inutile : par quoi commence-t-on ?",
+      "choix": [
+        "Ce qui l'inquiète",
+        "Un refus sec",
+        "La requête",
+        "Le coût"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'écoute de ses attentes et de ses émotions ouvre un terrain d'entente.",
+      "sources": [
+        {
+          "extrait": "SRC-AGA-ecoute",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-022",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-08"
+      ],
+      "enonce": "Quel ton garde-t-on devant une critique injuste ?",
+      "choix": [
+        "Calme",
+        "Ironique",
+        "Sec",
+        "Autoritaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On reste calme et professionnel, même devant une critique non méritée.",
+      "sources": [
+        {
+          "extrait": "SRC-AGA-calme",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-076-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-076-08"
+      ],
+      "enonce": "Que fait-on des propos d'un patient mécontent ?",
+      "choix": [
+        "On les reformule",
+        "On les corrige",
+        "On les ignore",
+        "On les enregistre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Redire ses propos montre qu'on l'a entendu.",
+      "sources": [
+        {
+          "extrait": "SRC-CDA-reformuler",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}
