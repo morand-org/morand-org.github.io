@@ -8,7 +8,7 @@
   {
    "id": "C-001-01",
    "milieu": "urgence",
-   "vignette": "M. Côté, 68 ans, diabétique de type 2 traité par gliclazide, est amené à l'urgence par sa conjointe à 10 h. Au déjeuner, vers 9 h, il a soudainement laissé tomber sa tasse et parlait de façon incompréhensible. À l'examen, il a une faiblesse du bras droit et une aphasie. Sa pression artérielle est à 172/94 mm Hg et son rythme cardiaque est irrégulier à 96/min.",
+   "vignette": "M. Côté, 68 ans, diabétique de type 2 traité par gliclazide, est amené à l'urgence par sa conjointe à 10 h. Il a aussi une hypertension et une dyslipidémie, prend de l'amlodipine et de la rosuvastatine, et n'est pas anticoagulé. Il fume un demi-paquet par jour et n'a pas été opéré récemment. Au déjeuner, vers 9 h, il a soudainement laissé tomber sa tasse et parlait de façon incompréhensible. À l'examen, il a une faiblesse du bras droit et une aphasie. Sa pression artérielle est à 172/94 mm Hg et son rythme cardiaque est irrégulier à 96/min. Il est à 36,7 °C et sa saturation est de 96 % à l'air ambiant. Il ouvre les yeux spontanément.",
    "questions": [
     {
      "id": "Q-001-001",
@@ -21,9 +21,9 @@
      "choix": [
       "L'heure où il a été vu normal la dernière fois",
       "La date de son dernier examen complet de la vue",
-      "Le nom de son pharmacien habituel",
-      "Ses antécédents familiaux de cancer",
-      "La date de son dernier vaccin antigrippal"
+      "La dernière fois où il a pris son gliclazide",
+      "Ses antécédents familiaux d'AVC précoce",
+      "La durée de son hypertension artérielle"
      ],
      "bonnes": [
       0
@@ -31,9 +31,9 @@
      "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'évaluation initiale tient compte de l'heure du début des symptômes. L'admissibilité à la thrombolyse se calcule à partir de l'heure du début ou, à défaut, de la dernière fois où la personne a été vue normale (4,5 heures pour la thrombolyse intraveineuse).",
      "pourquoi_pas": {
       "1": "Cette information n'influence pas le traitement de la phase aiguë.",
-      "2": "Le nom du pharmacien est utile plus tard, mais il ne détermine pas l'admissibilité aux traitements urgents.",
-      "3": "Les antécédents familiaux de cancer ne changent rien à la prise en charge immédiate.",
-      "4": "La vaccination ne modifie pas la décision de traitement de la phase aiguë."
+      "2": "L'heure du gliclazide est utile, mais la glycémie capillaire répond tout de suite à cette question.",
+      "3": "Les antécédents familiaux ne changent rien à la prise en charge immédiate.",
+      "4": "Ce facteur de risque se précise plus tard ; il ne détermine pas l'admissibilité aux traitements urgents."
      },
      "sources": [
       {
@@ -230,7 +230,7 @@
   {
    "id": "C-001-02",
    "milieu": "hopital",
-   "vignette": "Mme Lavoie, 79 ans, est hospitalisée depuis trois jours pour un AVC ischémique de l'hémisphère droit. Elle a une hémiparésie gauche et une dysarthrie, et elle reste surtout au lit. L'infirmière rapporte qu'elle tousse pendant les repas. Sa fille, présente chaque jour, trouve que sa mère « ne voit pas » les objets placés à sa gauche et qu'elle oublie ce qu'on lui a dit la veille.",
+   "vignette": "Mme Lavoie, 79 ans, est hospitalisée depuis trois jours pour un AVC ischémique de l'hémisphère droit. Elle a une hémiparésie gauche et une dysarthrie, et elle reste surtout au lit. Elle est connue pour une hypertension et une ostéoporose. Elle prend du ramipril, de l'atorvastatine, de l'AAS et de l'alendronate, qu'elle avale avec de l'eau. L'infirmière rapporte qu'elle tousse pendant les repas. Sa température est de 36,9 °C, sa saturation de 95 % et son auscultation pulmonaire est claire. Elle a perdu 1 kg depuis son arrivée. Sa fille, présente chaque jour, trouve que sa mère « ne voit pas » les objets placés à sa gauche et qu'elle oublie ce qu'on lui a dit la veille.",
    "questions": [
     {
      "id": "Q-001-006",
@@ -414,7 +414,7 @@
   {
    "id": "C-001-03",
    "milieu": "domicile",
-   "vignette": "Vous voyez à domicile M. Bouchard, 72 ans, rentré chez lui il y a quatre jours après un AVC ischémique gauche. Il a une hémiparésie droite, il marche lentement avec une canne et a besoin d'aide pour s'habiller. Sa conjointe de 75 ans, qui a mal au dos, s'occupe de tout. Elle vous demande s'il va récupérer et trouve qu'il « n'est plus le même ».",
+   "vignette": "Vous voyez à domicile M. Bouchard, 72 ans, rentré chez lui il y a quatre jours après un AVC ischémique gauche. Il prend du périndopril, de l'atorvastatine et du clopidogrel. Il a cessé de fumer à l'hôpital. Il a une hémiparésie droite, il marche lentement avec une canne et a besoin d'aide pour s'habiller. Sa tension artérielle est de 132/78 mm Hg. La salle de bain est à l'étage, et il est tombé une fois sans se blesser. Sa conjointe de 75 ans, qui a mal au dos, s'occupe de tout. Elle vous demande s'il va récupérer et trouve qu'il « n'est plus le même ». Il conduisait avant son AVC et s'occupait des comptes de la maison.",
    "questions": [
     {
      "id": "Q-001-010",
@@ -553,7 +553,7 @@
   {
    "id": "C-001-04",
    "milieu": "bureau",
-   "vignette": "Mme Roy, 66 ans, a eu il y a deux mois un ICT (aphasie pendant 20 minutes). L'enquête a révélé une fibrillation auriculaire paroxystique au Holter. Elle prend de l'AAS 81 mg par jour depuis. Elle fume dix cigarettes par jour. Sa pression artérielle est à 152/88 mm Hg et son cholestérol LDL à 2,9 mmol/L. Son conjoint, 70 ans, hypertendu, l'accompagne.",
+   "vignette": "Mme Roy, 66 ans, a eu il y a deux mois un ICT (aphasie pendant 20 minutes). L'enquête a révélé une fibrillation auriculaire paroxystique au Holter. Elle prend de l'AAS 81 mg par jour depuis. Elle est aussi hypertendue, traitée par hydrochlorothiazide, et n'a ni diabète ni antécédent de saignement. Elle fume dix cigarettes par jour. Elle marche peu et prend un verre de vin par semaine. Elle pèse 71 kg pour 1,62 m. Sa pression artérielle est à 152/88 mm Hg et son cholestérol LDL à 2,9 mmol/L. Son conjoint, 70 ans, hypertendu, l'accompagne. Sa créatinine est à 74 µmol/L, son HbA1c à 5,7 % et son hémoglobine à 134 g/L.",
    "questions": [
     {
      "id": "Q-001-013",
