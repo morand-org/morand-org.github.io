@@ -1,0 +1,748 @@
+{
+  "sujet": {
+    "rang": 103,
+    "titre": "Viol/agression sexuelle"
+  },
+  "note": "Lot 18, questions éclair.",
+  "questions": [
+    {
+      "id": "E-103-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-01"
+      ],
+      "enonce": "Quels soins offre-t-on à une victime d'agression qui refuse les prélèvements médicolégaux ?",
+      "choix": [
+        "Les mêmes soins médicaux",
+        "Seulement un soutien psychologique",
+        "Seulement un suivi policier",
+        "Des soins après la plainte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'examen et les tests utiles à la santé se font sans prélèvements médicolégaux.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-sans-plainte",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-103-02"
+      ],
+      "enonce": "Jusqu'à quel délai après l'agression peut-on encore chercher des lésions et prévenir une grossesse ?",
+      "choix": [
+        "5 jours",
+        "12 heures",
+        "24 heures",
+        "30 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Jusqu'à cinq jours, on peut trouver des lésions et offrir une prophylaxie de grossesse.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-5jours",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-103-02"
+      ],
+      "enonce": "Quel test fait-on dès la première visite chez l'adolescente ou l'adulte agressée ?",
+      "choix": [
+        "Un test de grossesse",
+        "Une échographie pelvienne",
+        "Un test VPH",
+        "Un dosage de la FSH"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un premier test de grossesse se fait à l'évaluation initiale chez toute personne qui a eu ses premières menstruations.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-grossesse",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-103-02",
+        "KE-103-06"
+      ],
+      "enonce": "Après une agression, quand refait-on le test de grossesse si les menstruations tardent ?",
+      "choix": [
+        "Après 21 jours",
+        "Après 7 jours",
+        "Après 60 jours",
+        "Après 90 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sans retour des menstruations après 21 jours, on refait un test.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-21jours",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-04"
+      ],
+      "enonce": "Passé quel délai la prophylaxie contre le VIH n'est-elle plus indiquée ?",
+      "choix": [
+        "72 heures",
+        "24 heures",
+        "7 jours",
+        "14 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il n'y a pas d'indication de commencer plus de 72 heures après l'exposition.",
+      "sources": [
+        {
+          "extrait": "SRC-PPX-72h",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-04"
+      ],
+      "enonce": "Combien de temps dure la prophylaxie contre le VIH ?",
+      "choix": [
+        "28 jours",
+        "3 jours",
+        "7 jours",
+        "90 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les antirétroviraux se prennent pendant 28 jours.",
+      "sources": [
+        {
+          "extrait": "SRC-PPX-28j",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-04"
+      ],
+      "enonce": "Que reçoit la victime non immune contre l'hépatite B, en plus du vaccin ?",
+      "choix": [
+        "Des immunoglobulines",
+        "Un antiviral",
+        "De l'interféron",
+        "Une seconde sérologie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les immunoglobulines contre l'hépatite B sont recommandées aux victimes non immunes.",
+      "sources": [
+        {
+          "extrait": "SRC-PPX-hbig",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-103-04"
+      ],
+      "enonce": "Quelles sérologies demande-t-on d'emblée pour l'hépatite B ?",
+      "choix": [
+        "HBsAg et anti-HBs",
+        "HBeAg et anti-HBe",
+        "Anti-HAV et anti-VHC",
+        "Charge virale du VHB"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le HBsAg et l'anti-HBs se demandent dès la première visite.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-serologie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-103-04"
+      ],
+      "enonce": "Dans quel cas la prophylaxie contre le VIH est-elle inutile après une agression récente ?",
+      "choix": [
+        "Source probablement non porteuse",
+        "Agresseur connu de la victime",
+        "Victime sous contraception orale",
+        "Absence de lésion visible"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle est généralement recommandée, à moins que la source ait peu de chances d'être porteuse du VIH.",
+      "sources": [
+        {
+          "extrait": "SRC-PPX-agression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-010",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-02"
+      ],
+      "enonce": "Quelle contraception d'urgence est la plus efficace ?",
+      "choix": [
+        "Le stérilet au cuivre",
+        "Le lévonorgestrel",
+        "L'anneau vaginal",
+        "Le timbre contraceptif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le stérilet au cuivre est le plus efficace, quel que soit l'indice de masse corporelle.",
+      "sources": [
+        {
+          "extrait": "SRC-PCQ-CU-cuivre",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-011",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-103-03"
+      ],
+      "enonce": "Comment inscrit-on les paroles de la victime au dossier ?",
+      "choix": [
+        "Entre guillemets, avec contexte",
+        "En les résumant de mémoire",
+        "En termes juridiques précis",
+        "Avec un avis personnel"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On cite ses paroles entre guillemets et on explique brièvement le contexte.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-guillemets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-103-03"
+      ],
+      "enonce": "Quelle information a sa place au dossier d'une victime ?",
+      "choix": [
+        "Une ecchymose de 3 cm",
+        "Une rumeur du voisinage",
+        "Un doute du médecin",
+        "Un avis sur l'agresseur"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On se limite aux renseignements utiles à l'état médical, à l'examen et aux prélèvements.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-pertinents",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-103-03",
+        "KE-103-01"
+      ],
+      "enonce": "Que prouve l'absence de marques physiques après une agression ?",
+      "choix": [
+        "Rien de précis",
+        "Un accord",
+        "Un mensonge",
+        "Un geste léger"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des marques ne sont pas nécessaires pour qu'il y ait eu agression sexuelle.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-marques",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-103-01"
+      ],
+      "enonce": "Quelle attitude adopte le soignant devant le récit d'une victime ?",
+      "choix": [
+        "La croire",
+        "Vérifier ses dires",
+        "Demander un témoin",
+        "Attendre la police"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le soignant n'a pas à faire la preuve de l'agression.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-croire",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-015",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-01"
+      ],
+      "enonce": "Que fait-on quand la victime veut arrêter l'examen en cours ?",
+      "choix": [
+        "On arrête aussitôt",
+        "On termine rapidement",
+        "On négocie quelques minutes",
+        "On la fait signer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle peut arrêter l'examen en tout temps.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-arreter",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-016",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-05"
+      ],
+      "enonce": "Qu'explique-t-on à un homme agressé qui dit avoir eu une érection ?",
+      "choix": [
+        "Ce n'est pas un consentement",
+        "C'est un signe d'attirance",
+        "C'est un trouble sexuel",
+        "C'est physiquement impossible"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une stimulation ressentie ne signifie pas que la victime consentait.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-stimulation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-05"
+      ],
+      "enonce": "À qui offre-t-on un counselling après une agression sexuelle ?",
+      "choix": [
+        "À la victime et ses proches",
+        "À la victime seulement",
+        "Aux victimes mineures",
+        "Aux victimes blessées"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les proches sont aussi touchés et jouent un rôle important auprès de la victime.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-proches",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-103-06"
+      ],
+      "enonce": "À quelles victimes propose-t-on une visite médicale de relance ?",
+      "choix": [
+        "À chacune d'elles",
+        "À celles qui ont porté plainte",
+        "Aux victimes enceintes",
+        "Aux victimes blessées"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une visite de relance est proposée à toutes les victimes.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-relance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-103-06"
+      ],
+      "enonce": "Que fait-on au suivi d'une victime qui a refusé l'aide psychologique il y a un mois ?",
+      "choix": [
+        "La lui offrir de nouveau",
+        "Respecter ce refus définitif",
+        "L'imposer",
+        "Fermer son dossier"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le besoin de counselling se réévalue à la visite de relance.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-relance",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-103-07"
+      ],
+      "enonce": "Dépression et symptômes physiques inexpliqués : quel antécédent faut-il chercher avec tact ?",
+      "choix": [
+        "Une agression sexuelle",
+        "Un séjour en camping",
+        "Une otite d'enfance",
+        "Une chirurgie dentaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une dépression, une anxiété ou des idées suicidaires peuvent suivre une agression non dévoilée.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-suicide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-021",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-103-07"
+      ],
+      "enonce": "Pourquoi interroger aussi les hommes sur une agression passée ?",
+      "choix": [
+        "Peu la dévoilent d'eux-mêmes",
+        "Ils en sont protégés",
+        "Ils exagèrent leurs symptômes",
+        "La loi l'exige"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Peu d'hommes révèlent les agressions sexuelles dont ils sont victimes.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-hommes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-022",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-103-07",
+        "KE-103-06"
+      ],
+      "enonce": "Quel risque évalue-t-on en priorité quand une victime ne dort plus ?",
+      "choix": [
+        "Le suicide",
+        "L'apnée du sommeil",
+        "L'anémie",
+        "L'épilepsie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des idées suicidaires et une dépression peuvent surgir après une agression.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-suicide",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-103-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-103-01"
+      ],
+      "enonce": "Au Québec, combien de temps la victime indécise a-t-elle pour remettre la trousse à la police ?",
+      "choix": [
+        "14 jours",
+        "48 heures",
+        "5 jours",
+        "6 mois"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle a 14 jours pour consentir à la remise de la trousse médicolégale.",
+      "sources": [
+        {
+          "extrait": "SRC-GIM-14jours",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1031 @@
+{
+ "sujet": {
+  "rang": 104,
+  "titre": "Violence familiale (sexuelle, physique, psychologique)"
+ },
+ "note": "Lot 18. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-104-01",
+   "milieu": "bureau",
+   "vignette": "Une femme de 29 ans, enceinte de 22 semaines, vient à un suivi après avoir annulé trois rendez-vous. Elle parle peu français. Son conjoint l'accompagne, traduit et répond à sa place. Il refuse de quitter la pièce : « Elle a besoin de moi. » Elle baisse les yeux. Vous voyez une ecchymose à l'avant-bras. À son dossier, il y a une anxiété et deux visites à l'urgence cette année.",
+   "questions": [
+    {
+     "id": "Q-104-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-104-01"
+     ],
+     "enonce": "Quels éléments vous font penser à la violence conjugale ? Choisissez-en TROIS.",
+     "choix": [
+      "Les rendez-vous annulés",
+      "Le conjoint qui répond pour elle",
+      "L'ecchymose à l'avant-bras",
+      "Son âge de 29 ans",
+      "La langue qu'elle parle",
+      "Le terme de 22 semaines",
+      "Le choix d'un suivi au bureau",
+      "Sa taille",
+      "Son premier trimestre sans nausées"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Des annulations répétées, un partenaire qui répond aux questions et une blessure sont des indices. La violence touche des femmes de tous les milieux.",
+     "pourquoi_pas": {
+      "3": "L'âge ne distingue pas les victimes.",
+      "4": "La langue crée un obstacle aux soins, sans indiquer de violence.",
+      "5": "Le terme de la grossesse n'est pas un indice.",
+      "6": "Le lieu du suivi n'indique rien.",
+      "7": "La taille n'a aucun lien.",
+      "8": "L'absence de nausées est sans rapport."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IPC-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAB-blessure",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-ASPC-CH3-violence",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-002",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-104-01"
+     ],
+     "enonce": "Comment créez-vous l'occasion de lui parler ? Choisissez-en UNE.",
+     "choix": [
+      "La voir seule, comme pour toute patiente, avec un interprète",
+      "Poser la question devant lui pour observer sa réaction",
+      "Demander au conjoint s'il lui arrive de la frapper",
+      "Attendre l'accouchement, moment où il sera absent",
+      "Lui remettre un dépliant sur la violence devant lui"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On ne parle pas de violence devant un membre de la famille, et un proche ne sert pas d'interprète. Présenter le temps seul à seule comme une règle de la clinique évite d'éveiller les soupçons.",
+     "pourquoi_pas": {
+      "1": "Une question devant lui la met en danger.",
+      "2": "Le confronter peut entraîner des représailles.",
+      "3": "Attendre des mois l'expose, elle et le bébé.",
+      "4": "Il pourrait trouver le dépliant et s'en prendre à elle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IPC-seul",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-IPC-interprete",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-003",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-104-01"
+     ],
+     "enonce": "Elle est seule avec vous et l'interprète. Comment abordez-vous le sujet ? Choisissez-en UNE.",
+     "choix": [
+      "« Vous sentez-vous en sécurité à la maison ? »",
+      "« Pourquoi restez-vous avec un tel homme ? »",
+      "« Vous n'êtes pas battue, n'est-ce pas ? »",
+      "« Avez-vous fait quelque chose pour le fâcher ? »",
+      "« Allez-vous porter plainte aujourd'hui ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La plupart des femmes ne parlent pas d'elles-mêmes de la violence, mais elles répondent si on leur demande avec respect et sans jugement.",
+     "pourquoi_pas": {
+      "1": "« Pourquoi » laisse entendre qu'elle est responsable.",
+      "2": "Une question négative invite à dire non.",
+      "3": "La question la blâme.",
+      "4": "Parler de plainte est prématuré et peut l'effrayer."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOI-reveler",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOI-attitude",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-104-01"
+     ],
+     "enonce": "Elle nie toute violence. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Laisser la porte ouverte et y revenir plus tard",
+      "Conclure que l'ecchymose est accidentelle",
+      "Lui montrer que son explication est fausse",
+      "Appeler la police avant qu'elle quitte la clinique",
+      "Informer le conjoint de vos soupçons"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le dévoilement est un geste volontaire. La relation et la façon de demander comptent plus que l'outil ; on redemande aux visites suivantes.",
+     "pourquoi_pas": {
+      "1": "Un premier « non » n'écarte pas la violence.",
+      "2": "La confronter brise la confiance.",
+      "3": "On n'appelle pas la police sans l'accord d'une adulte.",
+      "4": "L'aviser augmenterait le danger."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOI-outil",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOI-reveler",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-104-02",
+   "milieu": "urgence",
+   "vignette": "Une femme de 35 ans vient à l'urgence avec la voix rauque et des marques au cou. Son conjoint l'a étranglée ce soir, après qu'elle lui a annoncé son départ. Leurs enfants de 3 et 6 ans étaient dans la pièce voisine ; ils sont maintenant chez sa sœur. Le conjoint possède une arme de chasse. Les gestes sont plus fréquents depuis deux mois. Elle ne veut pas appeler la police.",
+   "questions": [
+    {
+     "id": "Q-104-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-104-02a"
+     ],
+     "enonce": "Que faites-vous d'abord pour sa santé ? Choisissez-en UNE.",
+     "choix": [
+      "Évaluer les voies aériennes et les vaisseaux du cou",
+      "Donner un antitussif et la revoir demain",
+      "Nettoyer les marques et photographier la peau",
+      "Demander une radiographie des poumons",
+      "Prescrire un corticostéroïde inhalé pour la voix"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un changement de voix après une strangulation peut signaler une atteinte des voies aériennes. On cherche aussi une perte de conscience et une lésion vasculaire ou neurologique.",
+     "pourquoi_pas": {
+      "1": "La voix rauque n'est pas un simple rhume ici.",
+      "2": "Les marques peuvent sembler légères alors que les vaisseaux sont atteints.",
+      "3": "La radiographie ne montre pas les lésions du cou.",
+      "4": "On traiterait un symptôme sans en chercher la cause."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAV-strangulation",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-104-02a",
+      "KE-104-02b"
+     ],
+     "enonce": "Quels éléments de son histoire annoncent un risque élevé de violence grave ? Choisissez-en TROIS.",
+     "choix": [
+      "L'étranglement",
+      "L'arme à la maison",
+      "L'annonce de la séparation",
+      "L'âge des enfants",
+      "Son refus d'appeler la police",
+      "La présence d'une sœur",
+      "Son arrivée en soirée",
+      "L'absence de fracture",
+      "Son âge de 35 ans"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Un étranglement, l'accès à une arme, une violence plus fréquente et une séparation augmentent le risque de blessure grave ou d'homicide.",
+     "pourquoi_pas": {
+      "3": "Leur âge compte pour la protection, pas pour prédire la gravité.",
+      "4": "Son refus est courant et ne mesure pas le danger.",
+      "5": "La sœur est un appui.",
+      "6": "L'heure d'arrivée ne renseigne pas sur le risque.",
+      "7": "L'absence de fracture ne rassure pas après un étranglement.",
+      "8": "Son âge n'est pas un critère utile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IPC-danger",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAV-separation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-104-02a"
+     ],
+     "enonce": "Les enfants ont entendu la scène, mais n'ont pas été touchés. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Signaler la situation à la protection de la jeunesse",
+      "Attendre qu'un enfant soit blessé pour signaler",
+      "Demander à la mère de choisir si l'on signale",
+      "Interroger les enfants en détail à l'urgence",
+      "Noter leur présence, sans autre démarche"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Entendre la violence, c'est y être exposé. Au Canada, le soupçon d'une telle exposition suffit pour signaler. On l'explique à la mère quand c'est sûr.",
+     "pourquoi_pas": {
+      "1": "L'exposition est en soi une forme de mauvais traitement.",
+      "2": "L'obligation revient au professionnel, pas à la mère.",
+      "3": "Après un soupçon, l'enquête revient à la protection de la jeunesse.",
+      "4": "Une note ne protège pas les enfants."
+     },
+     "nuance_qc": "Au Québec, le signalement se fait au directeur de la protection de la jeunesse (DPJ).",
+     "sources": [
+      {
+       "extrait": "SRC-IPC-signalement",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-IPC-exposition",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-104-03"
+     ],
+     "enonce": "Elle veut retourner chercher ses choses ce soir. Que lui proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un lieu sûr et un plan établi avec une ressource",
+      "Un retour rapide, pendant qu'il est calme",
+      "Une rencontre avec lui pour clarifier la rupture",
+      "Un délai d'une semaine avant toute décision",
+      "Un congé sans autre démarche, selon son souhait"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Partir est le moment le plus dangereux. On prépare avec elle un départ sûr : hébergement, personne de confiance, moyens d'aller chercher ses effets.",
+     "pourquoi_pas": {
+      "1": "Le calme peut être bref ; il vient de l'étrangler.",
+      "2": "Une rencontre l'expose de nouveau.",
+      "3": "Le risque est immédiat.",
+      "4": "Son autonomie est respectée, mais on l'informe du danger."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-quitter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-IPC-ressources",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-104-03",
+   "milieu": "bureau",
+   "vignette": "Une femme de 42 ans vient pour une fatigue. Vous l'aviez questionnée l'an dernier sans résultat. Aujourd'hui, elle dit que son mari l'a poussée contre un mur. Depuis, il lui offre des fleurs et promet de changer. « C'est ma faute, je l'avais provoqué. » Il contrôle son téléphone et ses dépenses. Leur fils de 9 ans a de moins bonnes notes et dort mal.",
+   "questions": [
+    {
+     "id": "Q-104-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-104-04"
+     ],
+     "enonce": "Comment comprenez-vous les fleurs et les promesses ? Choisissez-en UNE.",
+     "choix": [
+      "Une phase du cycle qui maintient son emprise",
+      "La preuve que la violence est terminée",
+      "Le signe d'une dépression chez le mari",
+      "Un conflit de couple qui se règle",
+      "Une réaction à sa fatigue"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des excuses et de l'affection alternent avec la violence. Ce cycle entretient l'espoir et le contrôle.",
+     "pourquoi_pas": {
+      "1": "Sans aide, la violence revient et tend à s'aggraver.",
+      "2": "Rien ne le laisse croire, et ce ne serait pas une excuse.",
+      "3": "Un conflit se règle par la négociation ; ici, il y a contrôle et force.",
+      "4": "Il réagit à son propre geste, pas à sa fatigue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-cycle",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-VCP-cycle",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-104-04"
+     ],
+     "enonce": "Que répondez-vous à « c'est ma faute » ? Choisissez-en UNE.",
+     "choix": [
+      "Rien ne justifie la violence ; il en est responsable",
+      "Vous pourriez éviter les sujets qui le fâchent",
+      "Les torts sont partagés dans la plupart des couples",
+      "Vous devriez le quitter dès ce soir",
+      "Il a sûrement eu une enfance difficile"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La honte et la culpabilité sont courantes chez les victimes. Nommer la responsabilité de l'agresseur aide à briser l'isolement.",
+     "pourquoi_pas": {
+      "1": "Ce conseil confirme qu'elle est responsable.",
+      "2": "La violence n'est pas un tort partagé.",
+      "3": "Un départ sans plan peut augmenter le danger.",
+      "4": "Une explication ne doit pas servir d'excuse."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-honte",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOI-attitude",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-011",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-104-04",
+      "KE-104-02a"
+     ],
+     "enonce": "Elle dit que son fils « ne se rend compte de rien ». Que lui expliquez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Son sommeil et ses notes peuvent en être des effets",
+      "Un enfant de 9 ans oublie vite ce qu'il voit",
+      "Seuls les enfants frappés en gardent des traces",
+      "Il est protégé tant qu'il reste dans sa chambre",
+      "Ses notes baissent à cause d'un trouble d'apprentissage"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les enfants exposés ont plus d'anxiété, de dépression, de troubles du sommeil et de difficultés scolaires. Ils peuvent aussi se croire responsables.",
+     "pourquoi_pas": {
+      "1": "Les effets peuvent durer.",
+      "2": "Être témoin nuit autant que d'autres mauvais traitements.",
+      "3": "Entendre la violence est aussi une exposition.",
+      "4": "Un trouble d'apprentissage est possible, mais ces signes suivent la violence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-enfants",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAB-coupables",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-012",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-104-02b"
+     ],
+     "enonce": "Elle croit que « ça n'ira pas plus loin ». Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "La violence tend à devenir plus fréquente et plus grave",
+      "Une bousculade isolée reste habituellement sans suite",
+      "Le risque disparaît quand le mari s'excuse",
+      "Le danger cesse dès que le couple se sépare",
+      "La violence verbale est sans lien avec les coups"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La violence peut commencer par des menaces et des objets brisés, puis mener aux coups. Elle se poursuit parfois après la séparation.",
+     "pourquoi_pas": {
+      "1": "Une bousculade peut être le début d'une escalade.",
+      "2": "Les excuses font partie du cycle.",
+      "3": "La séparation est une période de risque accru.",
+      "4": "La violence verbale précède et accompagne les coups."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-escalade",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-VCP-separation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-013",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-104-03"
+     ],
+     "enonce": "Elle veut rester, pour l'instant. Que mettez-vous dans son plan de sécurité ? Choisissez-en TROIS.",
+     "choix": [
+      "Un sac prêt, gardé en lieu sûr",
+      "Un mot de code avec une amie",
+      "Des copies de ses papiers importants",
+      "Une caméra visible au salon",
+      "Une lettre au mari qui explique le plan",
+      "Un cours d'autodéfense avec lui",
+      "Une adresse courriel partagée avec lui",
+      "Une liste de ses reproches",
+      "Un rendez-vous de couple chaque mois"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Un plan pratique et discret prépare un départ rapide. On le revoit régulièrement.",
+     "pourquoi_pas": {
+      "3": "Une caméra visible peut provoquer une crise.",
+      "4": "Lui révéler le plan le rend inutile et dangereux.",
+      "5": "L'activité commune ne la protège pas.",
+      "6": "Il pourrait lire ses échanges.",
+      "7": "Une telle liste ne sert pas à sa sécurité.",
+      "8": "La thérapie de couple est risquée quand il y a de la violence."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-sac",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-VCP-motdepasse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-VCP-revoir",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-104-04",
+   "milieu": "hopital",
+   "vignette": "Un homme de 41 ans est hospitalisé pour une fracture de l'orbite. Il dit s'être cogné contre une armoire. Il a aussi de vieilles ecchymoses au dos. Son conjoint reste à son chevet et surveille ses conversations. L'infirmière note : « Pas de violence conjugale, le patient est un homme. »",
+   "questions": [
+    {
+     "id": "Q-104-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-104-01"
+     ],
+     "enonce": "Que pensez-vous de la note de l'infirmière ? Choisissez-en UNE.",
+     "choix": [
+      "Elle repose sur un préjugé et doit être revue",
+      "Elle est exacte, vu la rareté chez les hommes",
+      "Elle est juste, car il explique sa blessure",
+      "Elle s'applique aux couples de même sexe",
+      "Elle suffit si le conjoint la confirme"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La violence touche des personnes de tout genre et de toute orientation. Une blessure trop grave pour l'explication donnée est un indice.",
+     "pourquoi_pas": {
+      "1": "Des hommes en sont victimes ; ils en parlent moins.",
+      "2": "L'explication cadre mal avec la gravité et les ecchymoses.",
+      "3": "La violence existe aussi dans les couples de même sexe.",
+      "4": "Le conjoint pourrait être l'agresseur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-blessure",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAV-formes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-015",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-104-01"
+     ],
+     "enonce": "Quand lui en parlez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Lors d'un examen, une fois le conjoint sorti",
+      "Pendant la tournée, devant l'équipe",
+      "Au congé, en présence du conjoint",
+      "Par téléphone, sur l'appareil du couple",
+      "Dès que le conjoint aura donné son accord"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un séjour à l'hôpital offre des moments seul à seul. Un examen est une raison naturelle de faire sortir l'accompagnateur.",
+     "pourquoi_pas": {
+      "1": "La tournée au chevet n'est pas confidentielle.",
+      "2": "Le conjoint pourrait se venger.",
+      "3": "L'appareil peut être surveillé.",
+      "4": "L'accord du conjoint n'est pas requis et l'alerterait."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IPC-seul",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAV-wast",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-104-03"
+     ],
+     "enonce": "Il confirme la violence, mais refuse que vous appeliez la police. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Respecter son choix et préparer un congé sûr",
+      "Appeler la police sans le lui dire",
+      "Le garder à l'hôpital contre son gré",
+      "Affronter le conjoint avec la sécurité",
+      "Donner le congé sans en reparler"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Sans son accord, on n'appelle pas la police pour un adulte apte. On évalue le danger et on prépare avec lui un plan et des ressources avant le congé.",
+     "pourquoi_pas": {
+      "1": "On romprait la confidentialité sans motif prévu.",
+      "2": "Un adulte apte peut quitter l'hôpital.",
+      "3": "La confrontation augmente le danger au retour.",
+      "4": "Le silence le laisse seul face au risque."
+     },
+     "nuance_qc": "Au Québec, le secret professionnel peut être levé pour prévenir un acte de violence, s'il y a un risque sérieux de mort ou de blessures graves et un sentiment d'urgence.",
+     "sources": [
+      {
+       "extrait": "SRC-CAV-police",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOI-reponse",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-104-02a"
+     ],
+     "enonce": "Comment consignez-vous l'événement ? Choisissez-en UNE.",
+     "choix": [
+      "« Le patient rapporte que son conjoint l'a frappé »",
+      "« Le patient allègue une agression par son conjoint »",
+      "« Le patient prétend avoir été battu »",
+      "« Querelle de couple probable, sans témoin »",
+      "« Vieilles ecchymoses sans importance »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "« Rapporte » ou « dit » sont des mots neutres. On nomme la personne en cause et on décrit le siège, la taille et la couleur des lésions.",
+     "pourquoi_pas": {
+      "1": "« Allègue » laisse entendre un doute.",
+      "2": "« Prétend » mine sa crédibilité.",
+      "3": "Le terme efface la violence.",
+      "4": "On décrit une lésion, sans juger son importance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAV-dossier",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-SOI-reponse",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-022",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-104-02b",
+      "KE-104-03"
+     ],
+     "enonce": "Il compte annoncer la rupture à son conjoint ce soir, par texto. Que lui conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Préparer d'abord un lieu sûr et un appui",
+      "L'annoncer vite, pour en finir",
+      "L'annoncer en personne, chez eux",
+      "Demander à l'infirmière de l'annoncer",
+      "Attendre que son conjoint se fâche"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le risque de violence grave augmente au moment de la séparation. On prépare le départ avant de l'annoncer.",
+     "pourquoi_pas": {
+      "1": "Une annonce sans préparation l'expose.",
+      "2": "Être seul avec lui à ce moment est dangereux.",
+      "3": "Le personnel serait mis en danger et la confidentialité, brisée.",
+      "4": "Attendre une crise augmente le risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAV-separation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HAB-quitter",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-104-05",
+   "milieu": "domicile",
+   "vignette": "Vous visitez à domicile une femme de 74 ans qui a une insuffisance cardiaque. Son mari de 77 ans, irritable, gère ses médicaments et son argent. Il l'insulte devant vous. L'infirmière a remarqué des doses manquées. Quand il sort promener le chien, la patiente dit : « Il a toujours été comme ça, mais maintenant il me serre les bras. » Son esprit est clair.",
+   "questions": [
+    {
+     "id": "Q-104-018",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-104-02a",
+      "KE-104-02b"
+     ],
+     "enonce": "Que lui demandez-vous pendant qu'elle est seule ? Choisissez-en DEUX.",
+     "choix": [
+      "Si elle a peur de lui",
+      "Si les gestes deviennent plus graves",
+      "Pourquoi elle est restée",
+      "Si elle l'a provoqué",
+      "Si ses voisins sont au courant de sa maladie",
+      "Si elle veut un traitement pour lui"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La peur et l'aggravation de la violence guident l'évaluation du danger. Le temps est compté : on va à l'essentiel.",
+     "pourquoi_pas": {
+      "2": "La question la blâme.",
+      "3": "La question suppose qu'elle est responsable.",
+      "4": "Cela ne renseigne pas sur le danger.",
+      "5": "Sa sécurité passe d'abord."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-IPC-peur",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-IPC-danger",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-019",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-104-02b"
+     ],
+     "enonce": "Qu'est-ce qui a changé dans sa situation ? Choisissez-en UNE.",
+     "choix": [
+      "Une violence verbale est devenue physique",
+      "Un mari âgé a développé une démence certaine",
+      "Une vieille querelle a perdu de l'importance",
+      "Une maladie cardiaque cause ses ecchymoses",
+      "Une aide à domicile a créé un conflit"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le passage des insultes aux gestes est une escalade. L'ancienneté de la violence ne rassure pas.",
+     "pourquoi_pas": {
+      "1": "Un trouble cognitif du mari est à chercher, mais rien ne l'établit.",
+      "2": "Les gestes récents augmentent l'importance du problème.",
+      "3": "Des marques aux bras concordent avec son récit.",
+      "4": "Rien ne le laisse croire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-escalade",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-VCP-separation",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-020",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-104-03"
+     ],
+     "enonce": "Quel moyen discret l'aiderait à demander de l'aide ? Choisissez-en UNE.",
+     "choix": [
+      "Un mot de code convenu avec l'infirmière",
+      "Une affiche d'aide sur le réfrigérateur",
+      "Un message sur la boîte vocale du couple",
+      "Une note dans le pilulier préparé par lui",
+      "Un appel de rappel destiné au mari"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un mot de code permet d'alerter une personne de confiance sans éveiller les soupçons. Les visites régulières de l'infirmière s'y prêtent bien.",
+     "pourquoi_pas": {
+      "1": "Le mari verrait l'affiche.",
+      "2": "Il écoute la boîte vocale.",
+      "3": "Il prépare le pilulier et trouverait la note.",
+      "4": "L'appel aviserait l'agresseur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HAB-code",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-VCP-motdepasse",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-104-021",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-104-03",
+      "KE-104-02a"
+     ],
+     "enonce": "Elle refuse de partir. Que faites-vous avant la fin de la visite ? Choisissez-en UNE.",
+     "choix": [
+      "Convenir d'un plan et d'une visite rapprochée",
+      "Lui dire que vous cesserez les visites",
+      "Avertir le mari que vous savez tout",
+      "Demander une évaluation de son aptitude",
+      "Remettre la discussion à l'an prochain"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une adulte apte peut choisir de rester. On documente, on établit un plan avec elle, on propose des ressources et on assure un suivi.",
+     "pourquoi_pas": {
+      "1": "L'abandon augmenterait son isolement.",
+      "2": "L'avertir l'expose à des représailles.",
+      "3": "Son esprit est clair ; un choix risqué n'est pas une inaptitude.",
+      "4": "Le délai est trop long devant une escalade."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOI-reponse",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-IPC-ressources",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

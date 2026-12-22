@@ -1,0 +1,817 @@
+{
+  "sujet": {
+    "rang": 104,
+    "titre": "Violence familiale (sexuelle, physique, psychologique)"
+  },
+  "note": "Lot 18, questions éclair.",
+  "questions": [
+    {
+      "id": "E-104-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-104-01"
+      ],
+      "enonce": "Quelle condition est essentielle avant de poser une question sur la violence conjugale ?",
+      "choix": [
+        "Voir la personne seule",
+        "Avoir une blessure visible",
+        "Obtenir l'accord du conjoint",
+        "Attendre une plainte"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ne pose pas de question sur la violence devant d'autres membres de la famille.",
+      "sources": [
+        {
+          "extrait": "SRC-IPC-seul",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-104-01"
+      ],
+      "enonce": "Qui ne devrait pas servir d'interprète quand on soupçonne une violence familiale ?",
+      "choix": [
+        "Un membre de la famille",
+        "Un interprète au téléphone",
+        "Une interprète de l'hôpital",
+        "Un interprète en ligne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un enfant ou un proche peut être témoin, victime ou agresseur.",
+      "sources": [
+        {
+          "extrait": "SRC-IPC-interprete",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-104-01"
+      ],
+      "enonce": "Que font la plupart des femmes victimes quand on leur pose la question avec respect ?",
+      "choix": [
+        "Elles choisissent d'en parler",
+        "Elles quittent la clinique",
+        "Elles portent plainte",
+        "Elles changent de médecin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elles en parlent peu d'elles-mêmes, mais choisissent souvent de le dire quand on le demande.",
+      "sources": [
+        {
+          "extrait": "SRC-SOI-reveler",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-004",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-104-01"
+      ],
+      "enonce": "Quel outil validé sert à dépister la violence entre partenaires ?",
+      "choix": [
+        "Le WAST",
+        "Le MoCA",
+        "Le CAGE",
+        "Le PHQ-9"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le Woman Abuse Screening Tool est l'un des outils validés.",
+      "sources": [
+        {
+          "extrait": "SRC-CAV-wast",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-104-01"
+      ],
+      "enonce": "Quel comportement du parent peut signaler une violence entre partenaires ?",
+      "choix": [
+        "Des rendez-vous annulés sans cesse",
+        "Une question sur les vaccins",
+        "Une demande de congé",
+        "Un retard de cinq minutes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Annuler à répétition ou laisser le partenaire répondre sont des indices.",
+      "sources": [
+        {
+          "extrait": "SRC-IPC-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-104-01"
+      ],
+      "enonce": "Quelle blessure doit faire penser à une violence conjugale ?",
+      "choix": [
+        "Une blessure mal expliquée",
+        "Une ampoule au pied",
+        "Une coupure de cuisine",
+        "Une entorse au soccer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La gravité de la blessure ne correspond pas toujours à l'explication donnée.",
+      "sources": [
+        {
+          "extrait": "SRC-HAB-blessure",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-104-01"
+      ],
+      "enonce": "Qu'est-ce qui prédit le mieux une violence conjugale pendant la grossesse ?",
+      "choix": [
+        "Une violence antérieure",
+        "Un premier enfant à venir",
+        "Une grossesse gémellaire",
+        "Un âge de 30 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La présence antérieure de violence est le principal facteur.",
+      "sources": [
+        {
+          "extrait": "SRC-VCP-anterieure",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-008",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-104-02a"
+      ],
+      "enonce": "Par quelle question commence-t-on l'évaluation de la sécurité ?",
+      "choix": [
+        "Avez-vous peur ?",
+        "Pourquoi restez-vous ?",
+        "Qui a commencé ?",
+        "Avez-vous des témoins ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On demande si la personne craint pour sa sécurité ou celle de ses enfants.",
+      "sources": [
+        {
+          "extrait": "SRC-IPC-peur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-104-02a",
+        "KE-104-02b"
+      ],
+      "enonce": "Quel geste passé annonce un danger grave ?",
+      "choix": [
+        "Un étranglement",
+        "Un retard",
+        "Un silence",
+        "Un reproche"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un étranglement, une arme ou une violence plus fréquente augmentent le danger.",
+      "sources": [
+        {
+          "extrait": "SRC-IPC-danger",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-104-02a"
+      ],
+      "enonce": "Après un étranglement, quel signe évoque une atteinte des voies aériennes ?",
+      "choix": [
+        "Un changement de voix",
+        "Une douleur au mollet",
+        "Une vision double",
+        "Une éruption"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une voix modifiée peut indiquer une lésion des voies aériennes.",
+      "sources": [
+        {
+          "extrait": "SRC-CAV-strangulation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-104-02a"
+      ],
+      "enonce": "Que doit faire le médecin si un enfant entend la violence sans être touché ?",
+      "choix": [
+        "Signaler la situation",
+        "Attendre une blessure",
+        "Demander l'avis du conjoint",
+        "Revoir l'enfant dans un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Au Canada, soupçonner une exposition à la violence suffit pour signaler.",
+      "nuance_qc": "Au Québec, on signale au directeur de la protection de la jeunesse (DPJ).",
+      "sources": [
+        {
+          "extrait": "SRC-IPC-signalement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-104-02a",
+        "KE-104-04"
+      ],
+      "enonce": "Qu'est-ce qu'un enfant « exposé » à la violence entre ses parents ?",
+      "choix": [
+        "Un enfant qui en a connaissance",
+        "Un enfant frappé au visage",
+        "Un enfant d'âge préscolaire",
+        "Un enfant placé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Voir, entendre ou savoir suffit pour parler d'exposition.",
+      "sources": [
+        {
+          "extrait": "SRC-IPC-exposition",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-013",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-104-02a"
+      ],
+      "enonce": "Que fait-on des questions quand un enfant vient de dévoiler la violence à la maison ?",
+      "choix": [
+        "On cesse d'enquêter",
+        "On demande chaque détail",
+        "On interroge le père",
+        "On filme son récit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Après un soupçon ou un dévoilement, l'enquête revient à la protection de la jeunesse.",
+      "sources": [
+        {
+          "extrait": "SRC-IPC-arret",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-104-02b"
+      ],
+      "enonce": "Quel moment est le plus dangereux pour la victime ?",
+      "choix": [
+        "La séparation",
+        "Le début de la relation",
+        "Les vacances",
+        "L'anniversaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le risque d'homicide augmente après la séparation.",
+      "sources": [
+        {
+          "extrait": "SRC-CAV-separation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-104-02b"
+      ],
+      "enonce": "Comment évolue habituellement la violence conjugale ?",
+      "choix": [
+        "Elle s'aggrave",
+        "Elle s'éteint seule",
+        "Elle reste verbale",
+        "Elle cesse au mariage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle peut commencer par des menaces et des objets brisés, puis mener à des coups.",
+      "sources": [
+        {
+          "extrait": "SRC-HAB-escalade",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-016",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-104-02b"
+      ],
+      "enonce": "Que se passe-t-il parfois après la rupture ?",
+      "choix": [
+        "La violence se poursuit",
+        "Le danger disparaît",
+        "L'agresseur s'excuse",
+        "Les enfants oublient"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Pour plusieurs personnes, la violence continue malgré la séparation.",
+      "sources": [
+        {
+          "extrait": "SRC-VCP-separation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-104-03"
+      ],
+      "enonce": "Que fait le médecin quand une adulte apte refuse l'appel à la police ?",
+      "choix": [
+        "Il respecte son choix",
+        "Il appelle en secret",
+        "Il la garde en observation",
+        "Il avise son conjoint"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On n'appelle pas la police sans le consentement de l'adulte ; on prépare un plan de sécurité.",
+      "nuance_qc": "Au Québec, le secret peut être levé devant un risque sérieux et urgent de mort ou de blessures graves.",
+      "sources": [
+        {
+          "extrait": "SRC-CAV-police",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-104-03"
+      ],
+      "enonce": "Quel objet la victime garde-t-elle prêt et caché ?",
+      "choix": [
+        "Un sac pour partir",
+        "Une caméra",
+        "Un journal de bord ouvert",
+        "Un contrat de couple"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un sac avec clés, argent et papiers permet de partir vite.",
+      "sources": [
+        {
+          "extrait": "SRC-HAB-sac",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-019",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-104-03"
+      ],
+      "enonce": "À quoi sert un mot de code dans un plan de sécurité ?",
+      "choix": [
+        "À alerter un proche",
+        "À calmer l'agresseur",
+        "À ouvrir le téléphone",
+        "À prévenir les enfants du départ"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un mot convenu avertit une personne de confiance que l'aide est nécessaire.",
+      "sources": [
+        {
+          "extrait": "SRC-HAB-code",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-020",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-104-03"
+      ],
+      "enonce": "À quelle fréquence revoit-on le plan de sécurité ?",
+      "choix": [
+        "Régulièrement",
+        "Une seule fois",
+        "Aux cinq ans",
+        "Après le divorce"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La situation change ; le plan se vérifie régulièrement.",
+      "sources": [
+        {
+          "extrait": "SRC-VCP-revoir",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-104-04"
+      ],
+      "enonce": "Que représentent les fleurs offertes par le conjoint après les coups ?",
+      "choix": [
+        "Une étape du cycle",
+        "Une guérison",
+        "Une preuve d'amour",
+        "Une fin de conflit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les excuses et l'affection alternent avec la violence et maintiennent le contrôle.",
+      "sources": [
+        {
+          "extrait": "SRC-HAB-cycle",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-104-04"
+      ],
+      "enonce": "Quel élément distingue la violence conjugale d'un conflit de couple ?",
+      "choix": [
+        "L'emprise",
+        "La dispute",
+        "Le désaccord",
+        "La fatigue"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le contrôle et l'emprise marquent le cycle ; un conflit se règle par la négociation.",
+      "sources": [
+        {
+          "extrait": "SRC-VCP-cycle",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-VCP-conflits",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-023",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-104-04"
+      ],
+      "enonce": "Quel sentiment est courant chez la victime de violence conjugale ?",
+      "choix": [
+        "La honte",
+        "L'indifférence",
+        "L'euphorie",
+        "La jalousie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La honte et la gêne poussent souvent à nier la violence.",
+      "sources": [
+        {
+          "extrait": "SRC-HAB-honte",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-024",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-104-04"
+      ],
+      "enonce": "Quel effet guette l'enfant qui vit dans un foyer violent ?",
+      "choix": [
+        "Des problèmes scolaires",
+        "Une puberté précoce",
+        "Une surdité",
+        "Une allergie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'anxiété, la dépression, les troubles du sommeil et l'échec scolaire sont plus fréquents.",
+      "sources": [
+        {
+          "extrait": "SRC-HAB-enfants",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-104-025",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-104-04"
+      ],
+      "enonce": "Que peut croire un enfant témoin de violence ?",
+      "choix": [
+        "Qu'il en est la cause",
+        "Qu'il en est protégé",
+        "Que c'est un jeu",
+        "Que c'est normal ailleurs"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il peut avoir peur, avoir honte ou se croire responsable.",
+      "sources": [
+        {
+          "extrait": "SRC-HAB-coupables",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

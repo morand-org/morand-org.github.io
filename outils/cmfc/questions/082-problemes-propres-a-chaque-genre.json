@@ -1,0 +1,911 @@
+{
+ "sujet": {
+  "rang": 82,
+  "titre": "Problèmes propres à chaque genre"
+ },
+ "note": "Lot 18. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-082-01",
+   "milieu": "urgence",
+   "vignette": "Une femme de 58 ans consulte à l'urgence pour une fatigue extrême et un essoufflement depuis ce matin. Elle a une pression au haut de l'abdomen et une douleur entre les omoplates. Elle a un diabète et fume. L'infirmière a inscrit « anxiété » au triage. La patiente s'excuse de déranger : « C'est sûrement le stress. »",
+   "questions": [
+    {
+     "id": "Q-082-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-082-01"
+     ],
+     "enonce": "Quel diagnostic devez-vous évaluer en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Un syndrome coronarien aigu",
+      "Un trouble panique",
+      "Une cholécystite aiguë",
+      "Un reflux gastro-œsophagien",
+      "Une fibromyalgie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une femme peut avoir un infarctus sans pression à la poitrine : essoufflement, douleur au haut du ventre ou du dos et fatigue extrême. Le diabète et le tabac augmentent la probabilité.",
+     "pourquoi_pas": {
+      "1": "L'anxiété est un diagnostic d'exclusion ici.",
+      "2": "Une cholécystite est possible, mais l'infarctus est plus dangereux.",
+      "3": "Un reflux n'explique pas l'essoufflement et la fatigue.",
+      "4": "La fibromyalgie ne débute pas en une matinée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CS-femmes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CDF-atypique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-082-01"
+     ],
+     "enonce": "Que faites-vous dans les dix premières minutes ? Choisissez-en UNE.",
+     "choix": [
+      "Un électrocardiogramme",
+      "Une échographie abdominale",
+      "Un questionnaire sur l'anxiété",
+      "Une radiographie de la colonne",
+      "Un essai d'antiacide"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les symptômes atypiques commandent un haut degré de suspicion. L'électrocardiogramme se fait dès l'arrivée, comme pour un homme.",
+     "pourquoi_pas": {
+      "1": "L'échographie peut attendre que le cœur soit évalué.",
+      "2": "Le questionnaire retarde le diagnostic.",
+      "3": "La douleur entre les omoplates peut venir du cœur.",
+      "4": "La réponse à un antiacide n'exclut pas un infarctus."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDF-suspicion",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSW-non-reconnus",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-003",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-082-01"
+     ],
+     "enonce": "Quels symptômes supplémentaires renforceraient votre hypothèse ? Choisissez-en DEUX.",
+     "choix": [
+      "Une douleur à la mâchoire",
+      "Des étourdissements",
+      "Une éruption au tronc",
+      "Une perte d'audition",
+      "Une raideur du genou",
+      "Des brûlures urinaires"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Une douleur à la mâchoire, au cou ou au dos, des étourdissements et des sueurs peuvent accompagner une ischémie chez la femme.",
+     "pourquoi_pas": {
+      "2": "Une éruption oriente vers une autre maladie.",
+      "3": "L'audition est sans rapport.",
+      "4": "Le genou est sans rapport.",
+      "5": "Ces brûlures évoquent une infection urinaire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CDF-atypique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CS-angine-femmes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-004",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-082-01",
+      "KE-082-05"
+     ],
+     "enonce": "Que retenez-vous de l'étiquette « anxiété » du triage ? Choisissez-en UNE.",
+     "choix": [
+      "Elle illustre un retard fréquent chez les femmes",
+      "Elle permet d'abaisser la priorité",
+      "Elle est confirmée par ses excuses",
+      "Elle convient, car elle se dit stressée",
+      "Elle évite des examens inutiles"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Chez la moitié des femmes qui font un infarctus, les symptômes ne sont pas reconnus. Une étiquette précoce fausse le raisonnement.",
+     "pourquoi_pas": {
+      "1": "La priorité doit suivre le risque.",
+      "2": "S'excuser n'est pas un signe d'anxiété.",
+      "3": "L'explication de la patiente ne remplace pas l'évaluation.",
+      "4": "Les examens sont ici essentiels."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSW-non-reconnus",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSW-erreurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-082-02",
+   "milieu": "bureau",
+   "vignette": "Un homme de 47 ans vient à la demande de sa conjointe. Depuis quatre mois, il s'emporte pour des riens, conduit vite, travaille tard et boit six bières par soir. Il a mal au dos. Il dit : « Je ne suis pas triste, je suis tanné. » Son score au PHQ-9 est de 7. Son frère s'est suicidé.",
+   "questions": [
+    {
+     "id": "Q-082-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-082-01"
+     ],
+     "enonce": "Quel diagnostic gardez-vous en tête malgré ce score ? Choisissez-en UNE.",
+     "choix": [
+      "Une dépression",
+      "Un trouble de la personnalité",
+      "Une hyperthyroïdie",
+      "Une hernie discale",
+      "Un trouble bipolaire"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Chez plusieurs hommes, la dépression se montre par de l'irritabilité, de la colère, de l'alcool et des prises de risque plutôt que par de la tristesse.",
+     "pourquoi_pas": {
+      "1": "Le changement date de quatre mois.",
+      "2": "On peut la chercher, mais l'ensemble évoque d'abord une dépression.",
+      "3": "Le mal de dos n'explique pas l'humeur.",
+      "4": "Il n'a pas d'euphorie ni de besoin réduit de sommeil."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MHM-externalise",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-006",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-082-01"
+     ],
+     "enonce": "Pourquoi le PHQ-9 peut-il être faussement rassurant ici ? Choisissez-en UNE.",
+     "choix": [
+      "Il ne mesure pas la colère ni les prises de risque",
+      "Il est conçu pour les personnes de plus de 65 ans",
+      "Il exagère la dépression chez l'homme",
+      "Il doit être rempli par la conjointe",
+      "Il mesure surtout la douleur au dos"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les outils usuels reposent sur les symptômes classiques. Ils n'incluent pas les signes que montrent beaucoup d'hommes.",
+     "pourquoi_pas": {
+      "1": "Il s'emploie chez l'adulte de tout âge.",
+      "2": "Il risque plutôt de la sous-estimer.",
+      "3": "C'est un questionnaire rempli par le patient.",
+      "4": "La douleur n'y figure pas."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MHM-outils",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-007",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-082-01"
+     ],
+     "enonce": "Que cherchez-vous sans attendre ? Choisissez-en DEUX.",
+     "choix": [
+      "Des idées suicidaires",
+      "Un accès à une arme ou à un autre moyen",
+      "Une intolérance au lactose",
+      "Un souffle au cœur",
+      "Une hernie ombilicale",
+      "Une perte de cheveux"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Les hommes qui ont ces signes ont un risque suicidaire accru. Son histoire familiale et l'alcool s'ajoutent.",
+     "pourquoi_pas": {
+      "2": "Elle n'influence pas le risque.",
+      "3": "Le cœur n'est pas en cause.",
+      "4": "Une hernie est sans rapport.",
+      "5": "Les cheveux sont sans rapport."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MHM-suicide",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-082-01"
+     ],
+     "enonce": "Comment lui présentez-vous votre impression ? Choisissez-en UNE.",
+     "choix": [
+      "La dépression peut se montrer par de la colère",
+      "Vous êtes en santé, puisque le score est bas",
+      "Votre conjointe exagère peut-être la situation",
+      "Vous devriez mieux contrôler votre humeur",
+      "Un congé réglera probablement le tout"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Relier ses symptômes à une dépression, dans ses mots, réduit la honte et ouvre la porte au traitement.",
+     "pourquoi_pas": {
+      "1": "Le score n'écarte pas la dépression.",
+      "2": "La conjointe est une source d'information utile.",
+      "3": "Le reproche ferme la discussion.",
+      "4": "Un congé seul ne traite pas une dépression."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MHM-externalise",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MHM-outils",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-082-03",
+   "milieu": "bureau",
+   "vignette": "Une femme de 38 ans vient pour la troisième fois en deux mois : céphalées, insomnie et palpitations. L'examen et les tests sont normaux. Elle est infirmière à temps plein, s'occupe de deux jeunes enfants et de sa mère malade, et fait la plupart des tâches à la maison. Elle regarde son téléphone chaque minute : « Il veut savoir où je suis. »",
+   "questions": [
+    {
+     "id": "Q-082-009",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-082-03"
+     ],
+     "enonce": "Quelle question explore l'équilibre entre ses rôles ? Choisissez-en UNE.",
+     "choix": [
+      "« Comment se partagent les tâches chez vous ? »",
+      "« Pourquoi ne pas quitter votre emploi ? »",
+      "« Votre mère pourrait-elle être placée ? »",
+      "« Êtes-vous trop exigeante envers vous ? »",
+      "« Prenez-vous assez de vitamines ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une surcharge de rôles peut causer de la fatigue, de l'épuisement et une détresse. On pose la question aux hommes comme aux femmes.",
+     "pourquoi_pas": {
+      "1": "On propose une solution avant de comprendre.",
+      "2": "Le conseil est prématuré.",
+      "3": "La question lui attribue le problème.",
+      "4": "Les vitamines n'éclairent pas la situation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-WLB-surcharge",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WLB-effets",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-010",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-082-02"
+     ],
+     "enonce": "Quelle autre possibilité devez-vous explorer ? Choisissez-en UNE.",
+     "choix": [
+      "Une violence conjugale",
+      "Une dépendance au téléphone",
+      "Un trouble de l'attention",
+      "Une ménopause précoce",
+      "Un trouble obsessionnel"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des plaintes répétées et un partenaire qui surveille ses déplacements font penser à un contrôle. Les femmes qui vivent de la violence ont plus de problèmes de santé.",
+     "pourquoi_pas": {
+      "1": "Elle répond à une surveillance, elle ne la cherche pas.",
+      "2": "Rien n'indique un trouble depuis l'enfance.",
+      "3": "Ses cycles ne sont pas décrits comme changés.",
+      "4": "Son geste répond à une demande extérieure."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOI-sante",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAV-formes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-011",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-082-02"
+     ],
+     "enonce": "Comment lui posez-vous la question ? Choisissez-en UNE.",
+     "choix": [
+      "« Vous arrive-t-il d'avoir peur de votre conjoint ? »",
+      "« Votre conjoint est jaloux, c'est normal, non ? »",
+      "« Vous seriez-vous mise dans cette situation ? »",
+      "« Pourquoi acceptez-vous ce contrôle ? »",
+      "« Puis-je l'appeler pour vérifier ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On pose une question directe, bienveillante et sans jugement, quand elle est seule. La façon de demander compte plus que l'outil.",
+     "pourquoi_pas": {
+      "1": "On banalise le contrôle.",
+      "2": "On la blâme.",
+      "3": "« Pourquoi » suggère sa responsabilité.",
+      "4": "Un appel la mettrait en danger."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SOI-attitude",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SOI-outil",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-012",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-082-03"
+     ],
+     "enonce": "Elle dit être en sécurité, mais à bout de forces. Que lui proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Nommer ensemble les tâches à partager",
+      "Chercher un répit pour les soins à sa mère",
+      "Prendre un second emploi mieux payé",
+      "Refaire les mêmes analyses",
+      "Prendre un sédatif chaque jour",
+      "Ne plus voir ses amies"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "On agit sur la surcharge : partage des tâches, répit, horaire. On garde la porte ouverte sur la violence.",
+     "pourquoi_pas": {
+      "2": "Une charge de plus aggraverait la situation.",
+      "3": "Les tests sont normaux ; les répéter retarde l'aide.",
+      "4": "Un sédatif masque le problème et crée une dépendance.",
+      "5": "L'isolement réduit son soutien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-WLB-surcharge",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WLB-famille-travail",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-082-04",
+   "milieu": "bureau",
+   "vignette": "Vous ouvrez une clinique avec trois collègues. Une patiente a écrit que l'examen gynécologique de l'an dernier l'avait mise mal à l'aise : elle s'était déshabillée devant le médecin, sans drap, et une étudiante était entrée sans qu'on lui demande son avis. Vous rédigez une politique pour les examens délicats.",
+   "questions": [
+    {
+     "id": "Q-082-013",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-082-04"
+     ],
+     "enonce": "Que mettez-vous dans la politique ? Choisissez-en TROIS.",
+     "choix": [
+      "Un endroit privé pour se dévêtir",
+      "Une explication de l'examen avant de commencer",
+      "L'offre d'une tierce personne",
+      "Un examen sans drap pour mieux voir",
+      "Un maximum de deux minutes par examen",
+      "Un consentement signé une fois pour la vie",
+      "Une étudiante d'office à la visite",
+      "Un seul sexe de médecin pour les femmes",
+      "Une porte entrouverte"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "L'intimité, l'explication et l'offre d'un chaperon donnent du contrôle à la personne.",
+     "pourquoi_pas": {
+      "3": "Le drap protège l'intimité et ne gêne pas l'examen.",
+      "4": "Presser l'examen augmente l'inconfort.",
+      "5": "Le consentement se redemande à chaque examen.",
+      "6": "La présence d'une étudiante exige un accord.",
+      "7": "On offre un choix, sans l'imposer.",
+      "8": "La porte doit être fermée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHP-intimite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHP-expliquer",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHP-colleges",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-014",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-082-04"
+     ],
+     "enonce": "À qui la politique offre-t-elle un chaperon ? Choisissez-en UNE.",
+     "choix": [
+      "À tout patient, peu importe son genre",
+      "Aux femmes examinées par un homme",
+      "Aux nouveaux patients de la clinique",
+      "Aux patients de moins de 18 ans",
+      "Aux patients qui le demandent par écrit"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'Association canadienne de protection médicale suggère d'envisager un chaperon quels que soient le genre et la durée de la relation.",
+     "pourquoi_pas": {
+      "1": "Un homme ou une patiente vue par une femme peut aussi en vouloir un.",
+      "2": "L'ancienneté ne supprime pas le malaise.",
+      "3": "Les adultes sont aussi concernés.",
+      "4": "Bien des patients n'osent pas demander."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHP-envisager",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-082-04"
+     ],
+     "enonce": "Une patiente refuse le chaperon offert. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Respecter son choix et le noter au dossier",
+      "Refuser de l'examiner, sans autre option",
+      "Faire entrer le chaperon malgré tout",
+      "Placer le chaperon derrière un rideau, à son insu",
+      "Reporter l'examen d'un an"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La présence d'un chaperon exige le consentement. On note le refus. Si le médecin est mal à l'aise, il peut proposer un autre moment ou un collègue.",
+     "pourquoi_pas": {
+      "1": "On la priverait d'un soin sans solution.",
+      "2": "Sa présence imposée viole l'intimité.",
+      "3": "Une présence cachée est une tromperie.",
+      "4": "Le délai pourrait nuire à sa santé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHP-noter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHP-consentement",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-082-04"
+     ],
+     "enonce": "Une patiente craint la position gynécologique pour son test de dépistage du col. Que lui offrez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une autre position ou un autoprélèvement",
+      "Un anxiolytique avant l'examen",
+      "Un examen plus rapide que d'habitude",
+      "Un report jusqu'à ce qu'elle s'habitue",
+      "Une seconde personne pour la tenir"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Offrir des choix rend l'examen acceptable. L'autoprélèvement pour le virus du papillome humain évite le spéculum là où il est offert.",
+     "pourquoi_pas": {
+      "1": "Un sédatif ne redonne pas de contrôle.",
+      "2": "La vitesse ne répond pas à sa crainte.",
+      "3": "Le report la prive du dépistage.",
+      "4": "Retenir une patiente est inacceptable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CAV-examen",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHP-malaise",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-082-05",
+   "milieu": "hopital",
+   "vignette": "Une femme de 66 ans quitte l'hôpital après un infarctus traité par une endoprothèse. Sa feuille de congé ne mentionne ni statine ni réadaptation cardiaque. Le résident dit : « Les études portaient sur des hommes. » Sa sœur jumelle, sans maladie connue, prend de l'AAS chaque jour « comme son mari » et vous demande si elle doit continuer.",
+   "questions": [
+    {
+     "id": "Q-082-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-082-05"
+     ],
+     "enonce": "Que répondez-vous au résident au sujet de la patiente ? Choisissez-en UNE.",
+     "choix": [
+      "Lui offrir le même traitement éprouvé qu'à un homme",
+      "Attendre des études menées chez des femmes",
+      "Réduire de moitié les doses, par prudence",
+      "Lui prescrire seulement de l'AAS",
+      "Laisser son médecin de famille en décider dans un an"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le manque de femmes dans les études est une limite à connaître, pas une raison de les priver d'un traitement éprouvé. Les femmes reçoivent déjà moins de traitements que les hommes.",
+     "pourquoi_pas": {
+      "1": "Attendre la prive d'un traitement qui réduit les récidives.",
+      "2": "Rien n'appuie une demi-dose d'office.",
+      "3": "L'AAS seul est insuffisant après un infarctus.",
+      "4": "Le risque de récidive est élevé dès les premiers mois."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSW-non-reconnus",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HSW-essais",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-018",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-082-05"
+     ],
+     "enonce": "Que cherchez-vous dans une étude avant de l'appliquer à une patiente ? Choisissez-en UNE.",
+     "choix": [
+      "La part de femmes et les résultats selon le sexe",
+      "Le nombre d'auteurs et leur pays",
+      "Le nombre de pages et de figures",
+      "La couverture de l'étude dans les médias",
+      "L'année où la revue a été fondée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les deux tiers des participants aux études sur le cœur et le cerveau étaient des hommes. L'analyse selon le sexe manque souvent.",
+     "pourquoi_pas": {
+      "1": "Ces données n'informent pas sur la population.",
+      "2": "La longueur n'indique pas la qualité.",
+      "3": "L'intérêt des médias ne valide rien.",
+      "4": "L'âge de la revue est sans rapport."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSW-essais",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WTR-biologie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-019",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-082-05"
+     ],
+     "enonce": "Que conseillez-vous à la sœur ? Choisissez-en UNE.",
+     "choix": [
+      "Cesser l'AAS, faute de maladie vasculaire",
+      "Continuer, puisque son mari en prend aussi",
+      "Doubler la dose, vu l'histoire de sa sœur jumelle",
+      "Le prendre un jour sur deux",
+      "Le remplacer par un anticoagulant"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'AAS n'est pas recommandé pour prévenir un premier événement vasculaire. Le risque de saignement l'emporte. Un résultat obtenu chez l'homme ne se transpose pas d'office.",
+     "pourquoi_pas": {
+      "1": "Le mari a peut-être une indication qu'elle n'a pas.",
+      "2": "Une dose plus forte augmente le saignement.",
+      "3": "Le rythme ne change pas l'absence d'indication.",
+      "4": "Un anticoagulant exposerait à un risque plus grand."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CSBPR-AAS-primaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-WTR-biologie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-082-020",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-082-05",
+      "KE-082-01"
+     ],
+     "enonce": "Que demandez-vous à la sœur pour estimer son risque propre aux femmes ? Choisissez-en DEUX.",
+     "choix": [
+      "Un diabète de grossesse",
+      "Une prééclampsie",
+      "Son nombre de frères",
+      "Son poids de naissance",
+      "Une appendicite",
+      "Une allergie aux noix"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "L'hypertension et le diabète de la grossesse augmentent le risque cardiaque plus tard. Ces facteurs manquent dans plusieurs outils de calcul.",
+     "pourquoi_pas": {
+      "2": "Le nombre de frères n'est pas un facteur.",
+      "3": "Elle l'ignore sans doute et cela change peu la conduite.",
+      "4": "L'appendicite est sans rapport.",
+      "5": "L'allergie est sans rapport."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HSR-grossesse",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

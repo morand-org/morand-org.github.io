@@ -82,7 +82,7 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 94 sujets sur 105, 431 cas et 1664 questions, plus 2197 questions éclair, aucune relue ; 478 sources, 2500 extraits vérifiés.
+État au 2026-12-22 : 99 sujets sur 105, 457 cas et 1772 questions, plus 2324 questions éclair, aucune relue ; 505 sources, 2642 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|
@@ -161,11 +161,13 @@ node outils/cmfc/verifier-banque.mjs
 | Perte de poids | 3 | 12 | 15 |
 | Pneumonie | 4 | 18 | 27 |
 | Problèmes médicaux multiples | 4 | 16 | 18 |
+| Problèmes propres à chaque genre | 5 | 20 | 25 |
 | Prostate | 5 | 22 | 30 |
 | Réanimation cardio-respiratoire | 5 | 21 | 24 |
 | Saignement gastro-intestinal | 4 | 15 | 22 |
 | Saignement vaginal | 4 | 16 | 25 |
 | Schizophrénie | 4 | 17 | 27 |
+| Sexualité | 6 | 25 | 29 |
 | Soins du nourrisson | 4 | 16 | 33 |
 | Soins palliatifs | 6 | 22 | 15 |
 | Somatisation | 4 | 15 | 22 |
@@ -180,8 +182,11 @@ node outils/cmfc/verifier-banque.mjs
 | Troubles alimentaires | 4 | 14 | 25 |
 | Usage de substances et addiction | 4 | 14 | 27 |
 | Vaginite | 5 | 16 | 25 |
+| Viol/agression sexuelle | 5 | 20 | 23 |
+| Violence familiale (sexuelle, physique, psychologique) | 5 | 22 | 25 |
+| Violence/patient agressif | 5 | 21 | 25 |
 
-Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 12 %, urgence 21 %, domicile 14 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 33 %, prise en charge 37 %, prévention 13 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 35 %, prise en charge 33 %, prévention 15 %.
+Répartition par rapport au plan directeur : milieux bureau 54 %, hôpital 12 %, urgence 21 %, domicile 14 % (plan 55, 15, 15, 15) ; phases anamnèse 18 %, diagnostic 32 %, prise en charge 37 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 33 %, prévention 15 %.
 
 Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
@@ -375,6 +380,16 @@ dans la page : MSSS, Québec.ca, HealthLink BC, guide de la Colombie-Britannique
 Limites : les lignes directrices sur la schizophrénie et deux articles n'ont été lus qu'en résumé ; les sources sur les troubles
 alimentaires et la somatisation sont surtout pédiatriques ; la garde en établissement suit les règles du Québec, signalées comme
 telles ; plusieurs questions de communication reposent sur le jugement clinique.
+
+Lot 18 (problèmes propres à chaque genre, sexualité, viol et agression sexuelle, violence familiale, patient agressif ; choisi selon la
+recommandation, publication sans consultation). Sources nationales ou canadiennes : Association canadienne des médecins d'urgence, Société
+canadienne de pédiatrie, SOGC, Diabète Canada, Association des urologues du Canada, Association canadienne de protection médicale, Cœur +
+AVC, Commission de la santé mentale du Canada, Centre canadien d'hygiène et de sécurité au travail, Le Médecin de famille canadien.
+Sources provinciales signalées dans la page : MSSS (agression sexuelle, prophylaxie postexposition), INSPQ, HealthLink BC, BC Emergency
+Health Services. Limites : quatre articles et la ligne directrice sur la dysfonction érectile n'ont été lus qu'en résumé ; le consensus de
+la SOGC sur la violence date de 2005 et le guide du MSSS sur l'agression sexuelle, de 2011 (la prophylaxie contre le VIH suit le guide de
+2024) ; la conduite devant l'agitation suit un guide préhospitalier de la Colombie-Britannique ; plusieurs questions de communication
+reposent sur le jugement clinique.
 
 ## Relecture des distracteurs (22 décembre 2026)
 
