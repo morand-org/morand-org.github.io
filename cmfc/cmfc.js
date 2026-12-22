@@ -4,6 +4,7 @@
      1 point par bonne réponse choisie (un menu « choisissez-en trois » vaut 3 points). Défi du jour et révision espacée.
    - Questions éclair : une phrase, quatre choix courts, une correction brève. Défi du jour, révision espacée,
      contre-la-montre et série sans faute ; ces deux derniers ne changent pas le calendrier de révision.
+   - Examen blanc : 10 cas en 1 heure, sans correction avant la fin (choix du propriétaire, 22 déc. 2026).
    La maîtrise d'un sujet compte les deux formats.
    Progrès gardé sur l'appareil, et sur le compte (les mêmes comptes que Géographie) : cmfc/suivi.js (CmfcSuivi). */
 (() => {
@@ -125,9 +126,11 @@
     if (se.n) { p.classList.toggle("cp-serie-a-garder", !se.faitAuj); p.append(flamme(), el("span", "", "Série : "), el("b", "", pluriel(se.n, "jour"))); }
     const r = aReviser(m, "", format);
     $("#cm-revision-etat").textContent = r.dues.length || r.nouvelles.length ? [r.dues.length ? `${r.dues.length} à revoir` : "", r.nouvelles.length ? pluriel(r.nouvelles.length, "nouvelle") : ""].filter(Boolean).join(" · ") : "Rien à revoir aujourd'hui";
-    // II. Contre la montre (éclair seulement), puis les duels et statistiques, puis les sujets, numérotés en conséquence.
-    $("#cm-section-montre").hidden = !eclair;
-    $("#cm-g-duel-no").textContent = eclair ? "III" : "II"; $("#cm-g-sujets-no").textContent = eclair ? "IV" : "III";
+    // II. L'examen blanc (vignettes) ou les jeux contre la montre (éclair), puis les duels et statistiques, puis les sujets.
+    $("#cm-section-montre").hidden = !eclair; $("#cm-section-examen").hidden = eclair;
+    const ex = examenEnCours(m), dernier = m.examens[m.examens.length - 1];
+    $("#cm-examen-etat").textContent = ex ? `En pause : ${Object.keys(ex.rep).length} / ${ex.ids.length} réponses · reste ${minutes(ex.reste)}` : dernier ? `Dernier : ${points(dernier.pts, dernier.max)} · ${pourcent(dernier.pts, dernier.max)}` : "Correction et bilan à la fin";
+    $("#cm-examen-go").textContent = ex ? "Reprendre" : "Commencer"; $("#cm-examen-go").setAttribute("aria-label", `${ex ? "Reprendre" : "Commencer"} : examen blanc`);
     const v = SU.victoires(m), nd = Object.keys(m.duels).length;
     $("#cm-duel-etat").textContent = nd ? `${pluriel(nd, "duel")} · ${pluriel(v, "victoire")}` : "";
     const rj = m.jours[jour];
@@ -150,7 +153,7 @@
       li.append(icone("cm-i-" + s.domaine, "cm-ico"), el("h3", "", s.titre), el("p", "cm-sujet-etat", etat), j);
       liste.append(li);
     }
-    $("#cm-sujets-note").textContent = `${B.total_sujets - B.sujets.length} autres sujets à venir.`;
+    const avenir = B.total_sujets - B.sujets.length; $("#cm-sujets-note").textContent = avenir ? `${pluriel(avenir, "autre sujet")} à venir.` : "";
   }
   function flamme() {
     const s = document.createElementNS(SVG, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "cp-flamme"); s.setAttribute("aria-hidden", "true");
@@ -161,7 +164,7 @@
   function changerFormat(f) { format = f; const m = lire(); m.format = f; ecrire(m); majAccueil(); }
 
   /* ---------- Écrans ---------- */
-  const ECRANS = ["#cm-accueil", "#cm-reglage", "#cm-partie", "#cm-fin"];
+  const ECRANS = ["#cm-accueil", "#cm-reglage", "#cm-partie", "#cm-plan", "#cm-fin"];
   function montrer(id) {
     for (const e of ECRANS) $(e).hidden = e !== id;
     document.body.classList.toggle("cp-en-jeu", id !== "#cm-accueil");
@@ -170,13 +173,14 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   function arreter() { clearInterval(chronoId); clearTimeout(attente); chronoId = attente = null; $("#cm-chrono").hidden = true; }
-  function accueil() { arreter(); partie = null; majAccueil(); montrer("#cm-accueil"); SU.pousser(); }
+  function accueil() { garderExamen(); arreter(); partie = null; majAccueil(); montrer("#cm-accueil"); SU.pousser(); }
 
   // Réglage : révision (sujet), contre-la-montre (durée, sujet) ou série (sujet).
   const REGLAGES = {
     revision: { embleme: "cm-e-revision", titre: "Révision du jour" },
     chrono: { embleme: "cm-e-chrono", titre: "Contre-la-montre", tag: "Questions éclair" },
     serie: { embleme: "cm-e-serie", titre: "Série sans faute", tag: "Questions éclair" },
+    examen: { embleme: "cm-e-examen", titre: "Examen blanc", tag: "10 cas · 1 heure" },
   };
   function ouvrirReglage(mode) {
     reglage = mode; const R = REGLAGES[mode], sel = $("#cm-sujet");
@@ -184,11 +188,13 @@
     $("#cm-reglage-embleme").setAttribute("href", "#" + R.embleme);
     $("#cm-reglage-tag").textContent = R.tag || (format === "eclair" ? "Répétition espacée · éclair" : "Répétition espacée");
     $("#cm-reglage-titre").textContent = R.titre;
-    $("#cm-r-duree").hidden = mode !== "chrono";
+    $("#cm-r-duree").hidden = mode !== "chrono"; $("#cm-r-sujet").hidden = mode === "examen";
     majReglage(); montrer("#cm-reglage"); $("#cm-reglage-titre").focus();
   }
   const valeurDuree = () => Number((document.querySelector('input[name="cm-duree"]:checked') || {}).value) || 120;
   function majReglage() {
+    $("#cm-ex-autres").hidden = true; $("#cm-commencer").textContent = "Commencer";
+    if (reglage === "examen") return majReglageExamen();
     const sel = $("#cm-sujet"), m = lire(), b = $("#cm-reglage-bilan"), f = reglage === "revision" ? format : "eclair";
     // Un sujet sans question dans le format choisi n'est pas proposé.
     for (const o of sel.options) if (o.value) o.hidden = o.disabled = !pool(f, o.value).length;
@@ -220,6 +226,7 @@
     poser();
   }
   function demarrer() {
+    if (reglage === "examen") return demarrerExamen();
     const sujet = $("#cm-sujet").value;
     if (reglage === "revision") {
       const r = aReviser(lire(), sujet, format);
@@ -281,17 +288,19 @@
   /* ---------- Question ---------- */
   const NOMS = { defi: { cas: "Défi du jour", eclair: "Défi éclair" }, revision: { cas: "Révision", eclair: "Révision éclair" } };
   const rapide = () => partie.mode === "chrono" || partie.mode === "serie";
-  const etiquette = () => partie.mode === "chrono" ? `Contre-la-montre · ${pluriel(partie.bonnes, "bonne réponse")}`
+  const enExamen = () => !!partie && partie.mode === "examen";
+  const etiquette = () => enExamen() ? `Examen · ${partie.i + 1} / ${partie.ids.length}` : partie.mode === "chrono" ? `Contre-la-montre · ${pluriel(partie.bonnes, "bonne réponse")}`
     : partie.mode === "serie" ? `Série sans faute · ${partie.bonnes}`
     : `${NOMS[partie.mode][partie.format]} · ${partie.i + 1} / ${partie.ids.length}`;
   function poser() {
     const q = Q.get(partie.ids[partie.i]), eclair = q.format === "eclair";
     // Ordre des choix : mêlé (dans la banque, la bonne réponse est souvent la première) ; au défi, le même pour tous.
-    partie.ordre = melanger(q.choix.map((_, k) => k), partie.mode === "defi" ? hasard(graine(partie.jour + q.id)) : Math.random);
+    partie.ordre = melanger(q.choix.map((_, k) => k), partie.mode === "defi" ? hasard(graine(partie.jour + q.id)) : enExamen() ? hasard(graine(partie.ex.t + q.id)) : Math.random);
     partie.choisi = []; partie.repondu = false; partie.vue = ""; partie.memeCas = false;
     $("#cm-partie").dataset.question = q.id;
     $("#cm-partie").classList.toggle("cm-p-eclair", eclair); $("#cm-partie").classList.remove("cm-corrigee", "cm-repliee");
     $("#cm-etat").textContent = etiquette();
+    if (enExamen()) partie.choisi = (partie.ex.rep[q.id] || []).slice();
     if (partie.mode !== "chrono") $("#cm-progres").style.setProperty("--avance", partie.mode === "serie" ? "0%" : Math.round(partie.i / partie.ids.length * 100) + "%");
     const st = $("#cm-statut-q"); st.textContent = q.relue ? "Relue" : "Non relue"; st.classList.toggle("cm-relue", !!q.relue);
     const s = S.get(q.sujet), suj = $("#cm-sujet-q"); suj.replaceChildren(icone("cm-i-" + s.domaine, "cm-ico"), el("span", "", s.titre));
@@ -299,9 +308,10 @@
     $("#cm-cas").hidden = eclair;
     if (!eclair) {
       const c = B.cas[q.cas], rang = c.questions.indexOf(q.id), precedente = partie.i > 0 ? Q.get(partie.ids[partie.i - 1]) : null;
-      partie.memeCas = !!precedente && precedente.cas === q.cas;
+      partie.memeCas = enExamen() ? partie.casVu === q.cas : !!precedente && precedente.cas === q.cas;
+      partie.casVu = q.cas;
       $("#cm-cas").dataset.cas = q.cas;
-      $("#cm-cas-tete").textContent = [partie.mode === "defi" ? `Cas ${partie.cas.indexOf(q.cas) + 1} sur ${partie.cas.length}` : "Cas clinique",
+      $("#cm-cas-tete").textContent = [partie.mode === "defi" || enExamen() ? `Cas ${partie.cas.indexOf(q.cas) + 1} sur ${partie.cas.length}` : "Cas clinique",
         B.milieux[c.milieu].nom, `question ${rang + 1} sur ${c.questions.length}`].join(" · ");
       $("#cm-vignette").textContent = typo(c.vignette);
       const infos = c.questions.slice(0, rang).map(id => Q.get(id).info).filter(Boolean), ul = $("#cm-cas-suite-liste");
@@ -314,15 +324,16 @@
     ol.classList.toggle("cm-menu", menu); ol.replaceChildren();
     partie.ordre.forEach((k, pos) => {
       const b = el("button", "cm-option"); b.type = "button"; b.dataset.k = k;
-      if (menu) b.setAttribute("aria-pressed", "false");
+      if (menu || enExamen()) b.setAttribute("aria-pressed", String(partie.choisi.includes(k)));
       b.append(el("span", "cm-n", String(pos + 1)), el("span", "cm-t", q.choix[k]));
-      b.addEventListener("click", () => menu ? basculer(b, q) : repondre(q, [k]));
+      b.addEventListener("click", () => enExamen() && !menu ? choisirUn(q, k) : menu ? basculer(b, q) : repondre(q, [k]));
       const li = el("li"); li.append(b); ol.append(li);
     });
     majConsigne(q);
-    $("#cm-valider-p").hidden = !menu; $("#cm-valider").disabled = true;
+    $("#cm-valider-p").hidden = !menu; $("#cm-valider").disabled = true; $("#cm-valider").hidden = enExamen();
+    $("#cm-partie").classList.toggle("cm-examen", enExamen()); $("#cm-ex-nav").hidden = !enExamen(); if (enExamen()) majNavExamen(q);
     $("#cm-corr").hidden = true; $("#cm-terminer").hidden = false;
-    $("#cm-terminer").textContent = rapide() ? "Arrêter" : "Terminer";
+    $("#cm-terminer").textContent = enExamen() ? "Pause" : rapide() ? "Arrêter" : "Terminer";
     if ($("#cm-partie").hidden) montrer("#cm-partie");
     ajuster();
     $("#cm-enonce").focus({ preventScroll: true });
@@ -341,6 +352,7 @@
     else return;
     b.setAttribute("aria-pressed", String(partie.choisi.includes(k)));
     majConsigne(q); $("#cm-valider").disabled = partie.choisi.length !== q.a_choisir;
+    if (enExamen()) noterChoix(q);
   }
 
   // Pointage du CMFC : 1 point par bonne réponse choisie, 0 par mauvaise. QCM et éclair : 1 ou 0 ; menu de trois : 0 à 3.
@@ -427,6 +439,7 @@
     if (q.verifiee) st.append(el("span", "cm-statut cm-oui", `✓ Vérifiée contre ses sources · ${dateLisible(q.verifiee)}`));
     st.append(q.relue ? el("span", "cm-statut cm-oui", "✓ Relue par un médecin") : el("span", "cm-statut cm-non", "Relue par un médecin : pas encore"));
     t.push(st);
+    const e = el("p", "cm-signaler"), a = el("a", "", "Signaler une erreur"); a.href = SU.lienErreur(q.id, s.titre, q.enonce); e.append(a, el("span", "", `question ${q.id}`)); t.push(e);
     return t;
   }
   function marque(id, texte) { const s = el("span", "cm-marque"); s.append(icone(id), el("span", "", texte)); return s; }
@@ -463,7 +476,7 @@
   }
   function terminer() {
     if (!partie) return accueil();
-    if (partie.mode === "defi") return accueil();   // le défi reprend où il était
+    if (partie.mode === "defi" || enExamen()) return accueil();   // le défi et l'examen blanc reprennent où ils étaient
     if (rapide()) return finJeu();
     finRevision();
   }
@@ -482,7 +495,7 @@
   const debut = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, "").replace(/[\s,;:]+$/u, "") + "…";
   function listeFin(ids, scores) {
     const ol = $("#cm-fin-liste"); ol.replaceChildren(); let cas = null;
-    $("#cm-fin-reprise").hidden = true;
+    $("#cm-fin-reprise").hidden = $("#cm-fin-bilan").hidden = true;
     ids.forEach((id, i) => { const q = Q.get(id), s = scores[i]; if (s === undefined || s === null) return;
       if (q.cas && q.cas !== cas) { cas = q.cas; const c = B.cas[cas], li = el("li", "cm-f-cas");
         li.append(el("b", "", `${S.get(q.sujet).titre} · ${B.milieux[c.milieu].nom}`), el("span", "", debut(c.vignette, 90))); ol.append(li); }
@@ -538,7 +551,7 @@
     $("#cm-fin-suite").textContent = "";
     // Contre-la-montre : les questions manquées, avec la bonne réponse et la correction repliée.
     const manquees = g.mode === "chrono" ? faites.filter(([, s]) => !s).map(([id]) => Q.get(id)) : [], ol = $("#cm-fin-liste"); ol.replaceChildren();
-    $("#cm-fin-reprise").hidden = !manquees.length;
+    $("#cm-fin-reprise").hidden = !manquees.length; $("#cm-fin-reprise").textContent = "Questions manquées"; $("#cm-fin-bilan").hidden = true;
     for (const q of manquees) {
       const li = el("li", "cm-f-reprise"), d = el("details"), s = el("summary");
       s.append(el("b", "cm-f-sujet", S.get(q.sujet).titre), el("span", "", q.enonce), el("span", "cm-f-rep", `Bonne réponse : ${q.choix[q.bonnes[0]]}`));
@@ -547,12 +560,150 @@
     partie = null; montrer("#cm-fin"); $("#cm-fin-titre").focus();
   }
 
+  /* ---------- Examen blanc (choix du propriétaire, 22 déc. 2026 : 10 cas en 1 heure) ----------
+     Aucune correction avant la fin ; on peut passer, marquer, revenir et changer une réponse. Quitter met en pause : le temps qui reste
+     et les réponses sont gardés sur l'appareil. À zéro, l'examen se termine. Une réponse donnée compte ensuite dans la révision. */
+  const CAS_EXAMEN = 10, DUREE_EXAMEN = 3600;
+  const examenEnCours = m => m.examen && Array.isArray(m.examen.ids) && m.examen.ids.every(id => Q.has(id)) ? m.examen : null;   // une question retirée depuis : on recommence
+  const pointsDe = (q, choisis) => (choisis || []).filter(k => q.bonnes.includes(k)).length;
+
+  // Dix cas de sujets différents : milieux selon le plan (5,5 au bureau, 1,5 ailleurs : deux des quatre arrondis vers le haut, au hasard),
+  // puis, parmi 300 tirages, celui dont les phases s'écartent le moins du plan, en préférant les cas pas encore vus.
+  function tirerExamen(m) {
+    const M = Object.entries(B.milieux), nb = {}, vu = c => B.cas[c].questions.some(id => m.rep[id]) ? 1 : 0;
+    for (const [k, x] of M) nb[k] = Math.floor(x.poids * CAS_EXAMEN / 100);
+    for (const [k] of melanger(M)) if (somme(Object.values(nb)) < CAS_EXAMEN) nb[k]++;
+    let mieux = null, ecartMieux = Infinity;
+    for (let n = 0; n < 300; n++) {
+      const sujets = new Set(), pris = [];
+      for (const [k] of melanger(M)) {   // le milieu le moins fourni n'est pas toujours servi en dernier
+        let reste = nb[k];
+        for (const c of melanger(Object.keys(B.cas).filter(c => B.cas[c].milieu === k)).sort((a, b) => vu(a) - vu(b))) { if (!reste) break; if (sujets.has(B.cas[c].sujet)) continue; sujets.add(B.cas[c].sujet); pris.push(c); reste--; }
+      }
+      const qs = pris.flatMap(c => B.cas[c].questions).map(id => Q.get(id));
+      const ecart = somme(Object.entries(B.phases).map(([k, x]) => Math.abs(100 * qs.filter(q => q.phase === k).length / qs.length - x.poids)));
+      if (pris.length === CAS_EXAMEN && ecart < ecartMieux) { mieux = pris; ecartMieux = ecart; }
+    }
+    return melanger(mieux || []).flatMap(c => B.cas[c].questions);
+  }
+  function majReglageExamen() {
+    const m = lire(), l = m.examens, d = l[l.length - 1], ex = examenEnCours(m);
+    $("#cm-reglage-compte").textContent = ex ? `En pause : ${Object.keys(ex.rep).length} / ${ex.ids.length} réponses · reste ${minutes(ex.reste)}` : d ? `Dernier : ${points(d.pts, d.max)} · ${pourcent(d.pts, d.max)}` : "";
+    $("#cm-reglage-bilan").textContent = "Dix cas de sujets différents, répartis comme au plan directeur du CMFC, soit environ 40 questions. Aucune correction avant la fin. Vous pouvez passer une question, la marquer et y revenir ; quitter met l'examen en pause. À la fin : votre score, le bilan par phase et par milieu, et toute la correction. Les questions manquées entrent dans votre révision.";
+    $("#cm-commencer").disabled = false; $("#cm-commencer").textContent = ex ? "Reprendre" : "Commencer";
+    $("#cm-ex-nouveau").hidden = !ex; $("#cm-ex-dernier").hidden = !(d && d.ids && d.ids.every(id => Q.has(id)));
+    $("#cm-ex-autres").hidden = $("#cm-ex-nouveau").hidden && $("#cm-ex-dernier").hidden;
+  }
+  function demarrerExamen() {
+    const m = lire(); let ex = examenEnCours(m);
+    if (!ex) { ex = { t: Date.now(), ids: tirerExamen(m), rep: {}, marq: [], reste: DUREE_EXAMEN, i: 0 }; if (!ex.ids.length) return; m.examen = ex; ecrire(m); }
+    partie = { mode: "examen", format: "cas", ex, ids: ex.ids, cas: [...new Set(ex.ids.map(id => Q.get(id).cas))], i: ex.i, scores: [], choisi: [], fin: performance.now() + ex.reste * 1000, garde: 0 };
+    majTempsExamen(); chronoId = setInterval(majTempsExamen, 250);
+    poser();
+  }
+  function majTempsExamen() {
+    if (!enExamen()) return;
+    const reste = Math.max(0, Math.ceil((partie.fin - performance.now()) / 1000));
+    for (const c of [$("#cm-chrono"), $("#cm-plan-chrono")]) { c.hidden = false; c.textContent = minutes(reste); c.classList.toggle("cm-urgent", reste <= 300); }
+    partie.ex.reste = reste;
+    if (!reste) return finExamen(true);
+    if (++partie.garde % 40 === 0) garderExamen();   // aux 10 secondes, au cas où la page se fermerait
+  }
+  function garderExamen() { if (!enExamen()) return; const m = lire(); partie.ex.i = partie.i; m.examen = partie.ex; ecrire(m); }
+  function noterChoix(q) {
+    if (partie.choisi.length) partie.ex.rep[q.id] = partie.choisi.slice(); else delete partie.ex.rep[q.id];
+    garderExamen(); majNavExamen(q);
+  }
+  function choisirUn(q, k) {
+    partie.choisi = [k];
+    for (const b of document.querySelectorAll("#cm-choix .cm-option")) b.setAttribute("aria-pressed", String(Number(b.dataset.k) === k));
+    noterChoix(q);
+  }
+  function majNavExamen(q) {
+    const marq = partie.ex.marq.includes(q.id), b = $("#cm-ex-marquer");
+    b.setAttribute("aria-pressed", String(marq)); b.textContent = marq ? "Marquée" : "Marquer";
+    $("#cm-ex-avant").disabled = partie.i === 0; $("#cm-ex-apres").textContent = partie.i + 1 < partie.ids.length ? "Suivante" : "Terminer";
+    $("#cm-progres").style.setProperty("--avance", Math.round(100 * Object.keys(partie.ex.rep).length / partie.ids.length) + "%");
+  }
+  function marquerQuestion() {
+    const id = partie.ids[partie.i], l = partie.ex.marq, k = l.indexOf(id);
+    if (k >= 0) l.splice(k, 1); else l.push(id);
+    garderExamen(); majNavExamen(Q.get(id));
+  }
+  function allerExamen(i) {
+    if (i < 0) return;
+    if (i >= partie.ids.length) return ouvrirPlan();
+    partie.i = i; garderExamen(); poser();
+  }
+  const complete = (q, ex) => (ex.rep[q.id] || []).length === (q.format === "menu" ? q.a_choisir : 1);
+  function ouvrirPlan() {
+    const ex = partie.ex, vides = ex.ids.filter(id => !ex.rep[id]).length, partielles = ex.ids.filter(id => ex.rep[id] && !complete(Q.get(id), ex)).length;
+    garderExamen();
+    $("#cm-plan-etat").textContent = [vides ? `${pluriel(vides, "question")} sans réponse` : "Toutes les questions ont une réponse", partielles ? `${pluriel(partielles, "menu")} à compléter` : "", ex.marq.length ? pluriel(ex.marq.length, "marquée") : ""].filter(Boolean).join(" · ");
+    $("#cm-plan-cas").replaceChildren(...partie.cas.map((c, n) => {
+      const li = el("li"), d = el("div", "cm-plan-q"); li.append(el("span", "", `Cas ${n + 1}`), d);
+      for (const id of B.cas[c].questions) { const i = ex.ids.indexOf(id), q = Q.get(id), b = el("button", "cm-pl", String(i + 1)), fait = complete(q, ex), marq = ex.marq.includes(id); b.type = "button";
+        b.classList.toggle("cm-pl-fait", fait); b.classList.toggle("cm-pl-demi", !fait && !!ex.rep[id]); b.classList.toggle("cm-pl-marq", marq);
+        b.setAttribute("aria-label", `Question ${i + 1} : ${fait ? "répondue" : ex.rep[id] ? "à compléter" : "sans réponse"}${marq ? ", marquée" : ""}`);
+        b.addEventListener("click", () => { partie.casVu = null; allerExamen(i); }); d.append(b); }
+      return li;
+    }));
+    montrer("#cm-plan"); $("#cm-plan-titre").focus({ preventScroll: true });
+  }
+  function finExamen(ecoule) {
+    if (!enExamen()) return;
+    arreter();
+    const ex = partie.ex, m = lire(), res = { t: ex.t, j: aujourdhui(), pts: 0, max: 0, sec: DUREE_EXAMEN - ex.reste, ph: {}, mi: {}, ids: ex.ids, rep: ex.rep };
+    for (const id of ex.ids) {
+      const q = Q.get(id), pts = pointsDe(q, ex.rep[id]), max = maxDe(q);
+      res.pts += pts; res.max += max;
+      for (const [o, k] of [[res.ph, q.phase], [res.mi, B.cas[q.cas].milieu]]) { const x = o[k] || [0, 0]; o[k] = [x[0] + pts, x[1] + max]; }
+      if (ex.rep[id]) noter(m, q, pts);
+    }
+    m.examen = null; m.examens = SU.rangerExamens([...m.examens, res]); ecrire(m); SU.pousser();
+    montrerExamen(res, ecoule);
+  }
+  // Fin de l'examen (ou dernier examen revu) : score, bilan par phase et par milieu, puis chaque cas avec toute sa correction, repliée.
+  function montrerExamen(r, ecoule) {
+    partie = null; SU.finDePartie($("#cm-fin-classement"), "");
+    $("#cm-fin-titre").textContent = ecoule === undefined ? "Dernier examen blanc" : ecoule ? "Temps écoulé" : "Examen blanc terminé";
+    $("#cm-fin-score").textContent = `${points(r.pts, r.max)} · ${pourcent(r.pts, r.max)}`;
+    $("#cm-fin-cases").hidden = $("#cm-fin-serie").hidden = true;
+    const vides = r.ids.filter(id => !r.rep[id]).length;
+    $("#cm-fin-suite").textContent = [ecoule === undefined ? `Le ${dateLisible(r.j)}` : "", `${pluriel(r.ids.length, "question")} en ${minutes(r.sec)}`, vides ? `${vides} sans réponse` : ""].filter(Boolean).join(" · ");
+    const bilan = $("#cm-fin-bilan"); bilan.hidden = false; bilan.replaceChildren();
+    for (const [titre, def, val] of [["Par phase", B.phases, r.ph], ["Par milieu", B.milieux, r.mi]]) {
+      const d = el("div"), ul = el("ul", "cm-barres"); d.append(el("h3", "", titre), ul);
+      for (const [k, x] of Object.entries(def)) { const v = val[k]; if (!v) continue; const li = el("li"), p = el("span", "cm-piste"), i = el("i"); i.style.setProperty("--p", Math.round(100 * v[0] / v[1]) + "%"); p.append(i); li.append(el("span", "", x.nom), el("b", "", `${v[0]} / ${v[1]}`), p); ul.append(li); }
+      bilan.append(d);
+    }
+    $("#cm-fin-reprise").hidden = false; $("#cm-fin-reprise").textContent = "Correction, cas par cas";
+    const ol = $("#cm-fin-liste"); ol.replaceChildren(); let cas = null;
+    r.ids.forEach(id => {
+      const q = Q.get(id), choisis = r.rep[id] || [], pts = pointsDe(q, choisis), e = etat(pts, maxDe(q));
+      if (q.cas !== cas) { cas = q.cas; const c = B.cas[cas], ici = r.ids.filter(x => Q.get(x).cas === cas), li = el("li", "cm-f-cas");
+        const tete = el("b", "", `${S.get(q.sujet).titre} · ${B.milieux[c.milieu].nom}`); tete.append(el("small", "", `${somme(ici.map(x => pointsDe(Q.get(x), r.rep[x])))} / ${maxDes(ici)}`));
+        li.append(tete, el("span", "cm-f-vignette", c.vignette)); ol.append(li); }
+      const li = el("li", "cm-f-reprise cm-f-" + e), d = el("details"), s = el("summary"), t = el("span", "cm-f-ligne");
+      t.append(icone(e === "ok" ? "cm-i-ok" : "cm-i-non"), el("span", "", q.enonce), el("small", "", choisis.length ? `${pts} / ${maxDe(q)}` : `0 / ${maxDe(q)}, sans réponse`));
+      s.append(t); d.append(s); li.append(d); ol.append(li);
+      // La correction n'est construite qu'à l'ouverture (une quarantaine de questions).
+      d.addEventListener("toggle", () => { if (!d.open || d.childElementCount > 1) return;
+        const ordre = melanger(q.choix.map((_, k) => k), hasard(graine(r.t + q.id))), l = el("ol", "cm-f-choix");
+        for (const [n, k] of ordre.entries()) { const bon = q.bonnes.includes(k), pris = choisis.includes(k), x = el("li", bon ? "cm-bon" : pris ? "cm-faux" : ""); x.append(el("span", "cm-n", String(n + 1)), el("span", "", q.choix[k]), el("small", "", bon ? pris ? "Votre choix, juste" : "Bonne réponse" : pris ? "Votre choix" : "")); l.append(x); }
+        d.append(l, ...correction(q, k => ordre.indexOf(k) + 1)); });
+    });
+    montrer("#cm-fin"); $("#cm-fin-titre").focus();
+  }
+
   /* ---------- Clavier : 1 à 9 pour choisir, Entrée pour valider ou passer à la suite ---------- */
   document.addEventListener("keydown", e => {
     if (!partie || $("#cm-partie").hidden || e.altKey || e.ctrlKey || e.metaKey) return;
     if (/^[1-9]$/.test(e.key) && !partie.repondu) { const b = document.querySelectorAll("#cm-choix .cm-option")[Number(e.key) - 1]; if (b) { e.preventDefault(); b.click(); } }
+    else if (enExamen() && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); allerExamen(partie.i + (e.key === "ArrowRight" ? 1 : -1)); }
     else if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement) && !(e.target instanceof HTMLAnchorElement) && !(e.target instanceof HTMLElement && e.target.closest("summary"))) {
-      if (partie.repondu) { if (!$("#cm-corr").hidden) { e.preventDefault(); suivante(); } } else if (!$("#cm-valider").disabled) { e.preventDefault(); $("#cm-valider").click(); } }
+      if (enExamen()) { e.preventDefault(); if (partie.vue === "cas") vue("choix"); else allerExamen(partie.i + 1); }
+      else if (partie.repondu) { if (!$("#cm-corr").hidden) { e.preventDefault(); suivante(); } } else if (!$("#cm-valider").disabled) { e.preventDefault(); $("#cm-valider").click(); } }
   });
 
   /* ---------- Démarrage ---------- */
@@ -560,6 +711,17 @@
   $("#cm-revision-go").addEventListener("click", () => ouvrirReglage("revision"));
   $("#cm-chrono-go").addEventListener("click", () => ouvrirReglage("chrono"));
   $("#cm-serie-go").addEventListener("click", () => ouvrirReglage("serie"));
+  $("#cm-examen-go").addEventListener("click", () => examenEnCours(lire()) ? demarrerExamen() : ouvrirReglage("examen"));
+  $("#cm-ex-nouveau").addEventListener("click", () => { const m = lire(); m.examen = null; ecrire(m); demarrerExamen(); });
+  $("#cm-ex-dernier").addEventListener("click", () => { const l = lire().examens; montrerExamen(l[l.length - 1]); });
+  $("#cm-ex-avant").addEventListener("click", () => allerExamen(partie.i - 1));
+  $("#cm-ex-apres").addEventListener("click", () => allerExamen(partie.i + 1));
+  $("#cm-ex-marquer").addEventListener("click", marquerQuestion);
+  $("#cm-ex-liste").addEventListener("click", ouvrirPlan);
+  $("#cm-plan-retour").addEventListener("click", () => poser());
+  $("#cm-plan-finir").addEventListener("click", () => finExamen(false));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") garderExamen(); });
+  addEventListener("pagehide", garderExamen);
   for (const i of document.querySelectorAll('input[name="cm-format"]')) i.addEventListener("change", () => changerFormat(i.value));
   for (const i of document.querySelectorAll('input[name="cm-duree"]')) i.addEventListener("change", majReglage);
   $("#cm-sujet").addEventListener("change", majReglage);
@@ -585,7 +747,7 @@
     $("#cm-avis-sujets").textContent = `${b.sujets.length} sujets`;
     $("#cm-avis-questions").textContent = `${Object.keys(b.cas).length} cas cliniques, ${b.questions.length} questions${b.eclair.length ? ` et ${b.eclair.length} questions éclair` : ""}`;
     $("#cm-chargement").textContent = "";
-    for (const id of ["#cm-defi-go", "#cm-revision-go", "#cm-chrono-go", "#cm-serie-go"]) $(id).disabled = false;
+    for (const id of ["#cm-defi-go", "#cm-examen-go", "#cm-revision-go", "#cm-chrono-go", "#cm-serie-go"]) $(id).disabled = false;
     for (const i of document.querySelectorAll('input[name="cm-format"]')) i.disabled = !b.eclair.length && i.value === "eclair";
     majAccueil();
     // Depuis les statistiques : « Réviser » un sujet (/cmfc/#reviser-049).

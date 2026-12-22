@@ -118,9 +118,9 @@
 .cm-option.cm-oubliee { border-style: dashed; border-color: var(--cm-ok); }
 .cm-option.cm-oubliee .cm-marque { color: var(--cm-ok); }
 .cm-valider { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 0; padding: 12px 0 0; }
-.cm-partie .lo-bouton.cm-or, .cm-fin .lo-bouton { min-width: 200px; min-height: 44px; padding: 8px 24px; border: 1px solid var(--cp-or-survol); border-radius: 10px; color: #1a1815;
+.cm-partie .lo-bouton.cm-or, .cm-plan .lo-bouton, .cm-fin .lo-bouton { min-width: 200px; min-height: 44px; padding: 8px 24px; border: 1px solid var(--cp-or-survol); border-radius: 10px; color: #1a1815;
   font: 600 0.98rem var(--sans); background: linear-gradient(135deg, #d4b475 0%, #c5a059 55%, #b89146 100%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 2px 8px rgba(176, 139, 67, 0.22); }
-.cm-partie .lo-bouton.cm-or:hover:not(:disabled), .cm-fin .lo-bouton:hover { border-color: #b08b43; background: #b08b43; color: #1a1815; }
+.cm-partie .lo-bouton.cm-or:hover:not(:disabled), .cm-plan .lo-bouton:hover, .cm-fin .lo-bouton:hover { border-color: #b08b43; background: #b08b43; color: #1a1815; }
 .cm-partie .lo-bouton.cm-or:disabled { opacity: 0.45; cursor: default; }
 
 /* Correction : verdict, explication, pourquoi pas, perle, nuance québécoise, élément clé du CMFC, sources, statuts */
@@ -227,7 +227,63 @@
 .cm-f-reprise p { margin-top: 0; margin-bottom: 6px; font: 400 0.88rem/1.55 var(--sans); color: var(--cp-encre); }
 .cm-fin-liste small { font: 600 0.74rem/1.3 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
 
+/* Signaler une erreur (courriel prérempli), sous chaque correction */
+.cm-signaler, .cm-corr .cm-signaler, .cm-f-reprise .cm-signaler { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 12px 0 4px; font: 400 0.8rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.cm-f-reprise .cm-signaler { margin: 12px 12px 4px; }
+.cm-signaler a { color: var(--cm-accent); font-weight: 600; text-underline-offset: 3px; }
+
+/* Examen blanc : barre du bas (précédente, marquer, mes réponses, suivante), sans le sujet du cas, qui serait un indice */
+.cm-examen .cm-ligne { display: none; }
+.cm-examen .cm-valider:not([hidden]) { padding-top: 8px; }
+.cm-ex-nav { display: flex; align-items: stretch; gap: 8px; padding: 12px 0 0; }
+.cm-ex-nav[hidden] { display: none; }
+.cm-ex-nav .ml-btn-sec { min-height: 44px; border-color: var(--cp-bandeau-bord); border-radius: 10px; background: var(--cp-carte); color: var(--cp-encre); }
+.cm-ex-nav .ml-btn-sec:disabled { opacity: 0.4; cursor: default; }
+.cm-ex-nav #cm-ex-avant { flex: none; min-width: 44px; font-size: 1.2rem; }
+.cm-ex-nav #cm-ex-marquer[aria-pressed="true"] { border-color: var(--cp-or); background: var(--cp-or-pale); color: var(--cp-encre); }
+.cm-partie .cm-ex-nav .lo-bouton.cm-or { flex: 1 1 0; min-width: 0; max-width: 240px; margin-left: auto; padding: 8px 12px; }
+.cm-ex-autres { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 0; }
+.cm-ex-autres[hidden], .cm-ex-autres [hidden] { display: none; }
+.cm-plan.ml-jeu { max-width: 620px; box-sizing: border-box; margin: 10px auto 0; border-color: var(--cp-bord); background: radial-gradient(120% 90% at 50% 0%, var(--cp-carte) 0%, var(--cp-carte-2) 100%); text-align: center; }
+.cm-plan h2:focus { outline: none; }
+.cm-plan-cas { display: grid; gap: 6px 22px; max-width: 460px; margin: 16px auto 0; padding: 0; list-style: none; }
+.cm-plan-cas li { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; font: 600 0.8rem/1.4 var(--sans); color: var(--cp-encre-2); text-align: left; }
+@media (min-width: 700px) { .cm-plan.ml-jeu, .cm-corps.cp-en-jeu:not(.cm-en-question):has(.cm-plan:not([hidden])) .cp-vers-accueil { max-width: 760px; } .cm-plan-cas { grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-template-columns: 1fr 1fr; max-width: 660px; } }
+.cm-plan-q { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-pl { position: relative; display: inline-grid; place-items: center; box-sizing: border-box; width: 44px; height: 38px; padding: 0; border: 1px solid var(--cp-bandeau-bord); border-radius: 9px; background: var(--cp-sec); color: var(--cp-encre);
+  font: 600 0.88rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+button.cm-pl { cursor: pointer; }
+.cm-pl:focus-visible { outline: 2px solid var(--cp-or); outline-offset: 2px; }
+.cm-pl-fait { border-color: var(--cm-accent); background: var(--cm-accent-pale); color: var(--cm-accent); }
+.cm-pl-demi { border-style: dashed; border-color: var(--cm-accent); }
+.cm-pl-marq::after { content: ""; position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border: 2px solid var(--cp-carte); border-radius: 50%; background: var(--cp-or); }
+.cm-plan-legende { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 16px 0 0; font: 400 0.78rem/1.4 var(--sans); color: var(--cp-encre-2); }
+.cm-plan-legende .cm-pl { width: 18px; height: 16px; border-radius: 5px; margin-left: 10px; }
+.cm-plan .ml-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cm-plan .ml-actions .ml-btn-sec { min-height: 44px; border-radius: 10px; border-color: var(--cp-bandeau-bord); background: var(--cp-carte); color: var(--cp-encre); }
+/* Fin de l'examen : bilan par phase et par milieu, puis la correction de chaque question */
+.cm-fin-bilan { display: grid; gap: 14px 26px; max-width: 520px; margin: 16px auto 0; text-align: left; }
+.cm-fin-bilan[hidden] { display: none; }
+@media (min-width: 560px) { .cm-fin-bilan { grid-template-columns: 1fr 1fr; } }
+.cm-fin-bilan h3 { margin: 0 0 8px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-tag); }
+.cm-barres { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.cm-barres li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; font: 400 0.82rem/1.35 var(--sans); color: var(--cp-encre); }
+.cm-barres b { font-variant-numeric: tabular-nums; }
+.cm-piste { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--cp-jauge); overflow: hidden; }
+.cm-piste i { display: block; width: var(--p, 0%); height: 100%; border-radius: 0 99px 99px 0; background: var(--cm-accent-2); }
+.cm-fin-liste .cm-f-cas b small { float: right; letter-spacing: 0; }
+.cm-fin-liste .cm-f-vignette { display: block; margin: 3px 0 2px; font: 400 0.92rem/1.5 var(--serif); color: var(--cp-encre); }
+.cm-f-ligne { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.cm-f-reprise > details > summary > .cm-f-ligne svg { width: 18px; height: 18px; margin-top: 2px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cm-f-ligne small { margin-top: 3px; }
+.cm-f-choix { display: grid; gap: 5px; margin: 2px 0 0; padding: 0; list-style: none; }
+.cm-f-choix li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 9px; border: 1px solid var(--cp-bandeau-bord); border-radius: 9px; font: 400 0.86rem/1.4 var(--sans); color: var(--cp-encre); }
+.cm-f-choix .cm-bon { border-color: var(--cm-ok); background: var(--cm-ok-fond); } .cm-f-choix .cm-bon small { color: var(--cm-ok); }
+.cm-f-choix .cm-faux { border-color: var(--cm-erreur); background: var(--cm-erreur-fond); } .cm-f-choix .cm-faux small { color: var(--cm-erreur); }
+
 @media (max-width: 560px) {
+  .cm-ex-nav { gap: 6px; padding-top: 9px; }
+  .cm-ex-nav .ml-btn-sec { padding: 6px 10px; font-size: 0.8rem; }
   .cm-en-question main.ml-page.cp-page { width: calc(100% - 16px); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
   .cm-partie.ml-jeu { flex: 1 1 auto; margin-top: 8px; padding: 12px 13px 13px; }
   .cm-enonce { font-size: calc(1.06rem * var(--cm-t, 1)); line-height: 1.4; }

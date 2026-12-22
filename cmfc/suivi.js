@@ -3,6 +3,8 @@
    jour), nouvelles, records, et, depuis le 22 déc. 2026 : jours { AAAA-MM-JJ : [réponses, réussies] }, jeux { question : [réponses,
    réussies] } (contre-la-montre, série et duels, qui ne changent pas le calendrier) et duels { partie : { r : "v" | "d" | "n", moi,
    lui, avec, sujet, n, j } }.
+   examen : l'examen blanc en cours ou en pause { t : début (ms), ids, rep { question : [choix] }, marq, reste (s), i } ; examens : ceux
+   qui sont finis { t, j, pts, max, sec, ph { phase : [points, sur] }, mi { milieu : [points, sur] }, et, pour le dernier, ids et rep }.
    Comptes : les mêmes que Géographie (capitales/compte/compte.js : connexion Google, pseudo, portrait). Base Firebase :
      cmfc/progres/{uid} : { d : ce progrès (JSON), t }, lisible par son propriétaire seulement ;
      cmfc/classement/{épreuve}/{uid} : { s, p : pseudo, a : portrait, t } ; épreuves : chrono-120, chrono-300, serie (tous les
@@ -19,7 +21,7 @@
   const plusJours = (j, n) => { const d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
   /* ---------- Progrès sur l'appareil ---------- */
-  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {} });
+  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {}, examen: null, examens: [] });
   const lire = () => { try { const m = JSON.parse(localStorage.getItem(CLE)); if (m && typeof m === "object") return Object.assign(vide(), m); } catch (e) { /* illisible */ } return vide(); };
   const garder = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
   const ecrire = m => { m.maj = Date.now(); garder(m); };
@@ -38,6 +40,9 @@
     for (const [j, d] of Object.entries(b || {})) if (d && (!r[j] || avance(d) > avance(r[j]))) r[j] = d;
     return r;
   }
+  // Examens blancs faits : les 20 derniers ; seul le plus récent garde ses questions et ses réponses, pour revoir la correction.
+  const rangerExamens = l => [...new Map(l.slice().reverse().map(x => [x.t, x])).values()].sort((a, b) => a.t - b.t).slice(-20)
+    .map((x, i, t) => { if (i === t.length - 1) return x; const { ids, rep, ...reste } = x; return reste; });
   const compteur = (a, b) => !a || (b && b.jour > a.jour) ? b : !b || a.jour > b.jour ? a : { jour: a.jour, n: Math.max(a.n, b.n) };
   function reunir(ici, loin) {
     const m = Object.assign(vide(), loin, ici), l = Object.assign(vide(), loin);
@@ -48,6 +53,8 @@
     m.records = plusGrand(ici.records, l.records);
     m.jours = plusDeReponses(ici.jours, l.jours); m.jeux = plusDeReponses(ici.jeux, l.jeux);
     m.duels = { ...l.duels, ...(ici.duels || {}) };
+    m.examen = ici.examen || null;   // un examen blanc en pause se reprend sur l'appareil où il a commencé
+    m.examens = rangerExamens([...(ici.examens || []), ...(l.examens || [])]);
     m.maj = Math.max(ici.maj || 0, l.maj || 0);
     return m;
   }
@@ -162,7 +169,14 @@
     return true;
   }
 
+  /* ---------- Signaler une erreur ---------- */
+  // Courriel prérempli, à l'adresse publique déjà affichée dans le Guide : numéro de la question, sujet, énoncé, et la place pour écrire.
+  function lienErreur(id, sujet, enonce) {
+    const corps = `Question : ${id}\nSujet : ${sujet}\nÉnoncé : ${enonce}\n\nCe qui semble inexact :\n\n\nSource, si vous en avez une :\n`;
+    return `mailto:contact@trouvetaclinique.ca?subject=${encodeURIComponent(`Morand, examen CMFC : question ${id}`)}&body=${encodeURIComponent(corps)}`;
+  }
+
   if (session()) setTimeout(synchroniser, 0);
   window.CmfcSuivi = { CLE, PERMANENTES, DU_JOUR, aujourdhui, plusJours, vide, lire, ecrire, compter, reunir, synchroniser, pousser, classementsOuverts, classement, rang, finDePartie, nomEpreuve, unite,
-    victoires, duelFini, session, compte: MC, get ouvert() { return ouvert; } };
+    victoires, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
 })();
