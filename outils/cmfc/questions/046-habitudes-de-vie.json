@@ -1,0 +1,750 @@
+{
+ "sujet": {
+  "rang": 46,
+  "titre": "Habitudes de vie"
+ },
+ "note": "Lot 15. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-046-01",
+   "milieu": "bureau",
+   "vignette": "Kevin, 38 ans, camionneur longue distance, vient pour une évaluation médicale exigée par son employeur. Il est asymptomatique. Il conduit 11 heures par jour, mange dans les haltes routières, dort cinq heures et fume dix cigarettes par jour. Il boit quatre bières le samedi. Sa tension est à 136/86. Il ajoute : « Vous n'allez pas me demander de tout changer ? »",
+   "questions": [
+    {
+     "id": "Q-046-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-046-01"
+     ],
+     "enonce": "Quels comportements modifiables vous reste-t-il à lui demander ? Choisissez-en DEUX.",
+     "choix": [
+      "Son activité physique de loisir",
+      "L'âge des infarctus dans sa famille",
+      "Son temps d'écran hors du travail",
+      "Son origine ethnique",
+      "Son poids à la naissance",
+      "Ses chirurgies antérieures"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "L'alimentation, le sommeil, le tabac et l'alcool sont déjà connus. Il reste l'activité physique et le temps sédentaire, que visent les directives canadiennes pour les adultes. On ajoute les pratiques sexuelles et la sécurité au volant.",
+     "pourquoi_pas": {
+      "1": "Utile pour estimer le risque, mais l'histoire familiale ne se modifie pas.",
+      "3": "Influence certains risques sans être un comportement.",
+      "4": "Un facteur passé, non modifiable.",
+      "5": "Un antécédent, pas un comportement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MVA-activite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MVA-sedentaire",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-002",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-02"
+     ],
+     "enonce": "Avant de donner des conseils, quelle est la meilleure prochaine étape ? Choisissez-en UNE.",
+     "choix": [
+      "Dresser la liste complète de ses torts",
+      "Remplir les formulaires et reporter le sujet",
+      "Prescrire la varénicline sans discussion",
+      "Lui demander ce qu'il aimerait changer d'abord",
+      "L'inscrire à un programme de groupe"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "On évalue d'abord si la personne est prête, et sa raison à elle de changer. C'est cette raison qui soutient l'effort.",
+     "pourquoi_pas": {
+      "0": "Une liste de reproches augmente la résistance.",
+      "1": "La visite est une bonne occasion de prévention.",
+      "2": "Un traitement sans accord a peu de chances d'être suivi.",
+      "4": "Imposer un programme ignore son horaire et sa volonté."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLG-raison",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLG-pret",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-5a",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-003",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-02",
+      "KE-046-03"
+     ],
+     "enonce": "Il choisit de bouger plus. Quel premier but est le mieux formulé ? Choisissez-en UNE.",
+     "choix": [
+      "Marcher 10 minutes à l'arrêt du dîner",
+      "Faire plus d'exercice quand il aura le temps",
+      "Courir un marathon d'ici six mois",
+      "S'entraîner deux heures par jour au gymnase",
+      "Perdre 15 kg avant l'été"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un but précis, petit et réaliste dans son horaire mène à d'autres succès. Remplacer du temps assis par une activité légère a déjà un effet.",
+     "pourquoi_pas": {
+      "1": "Trop vague pour être suivi.",
+      "2": "Trop ambitieux comme première étape.",
+      "3": "Incompatible avec ses 11 heures de conduite.",
+      "4": "C'est un résultat de poids, pas un comportement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLG-precis",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLG-petits",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MVA-petits-pas",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-004",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-01"
+     ],
+     "enonce": "Il demande ce que recommandent les directives canadiennes pour un adulte de son âge. Que répondez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "150 minutes d'activité aérobie par semaine",
+      "30 minutes d'étirements par mois",
+      "7 à 9 heures de sommeil par nuit",
+      "5 heures de sommeil si on est en forme",
+      "12 heures assis au maximum par jour",
+      "5 heures d'écran de loisir par jour"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Pour les 18 à 64 ans : au moins 150 minutes d'activité modérée à vigoureuse par semaine, du renforcement deux fois par semaine, 7 à 9 heures de sommeil, au plus 8 heures sédentaires dont 3 devant un écran.",
+     "pourquoi_pas": {
+      "1": "Les étirements ne remplacent pas l'activité aérobie.",
+      "3": "Cinq heures ne suffisent pas, même en forme.",
+      "4": "Le maximum est de 8 heures.",
+      "5": "Le maximum est de 3 heures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MVA-activite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MVA-sommeil",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MVA-sedentaire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-046-02",
+   "milieu": "bureau",
+   "vignette": "Vous recevez Maude, 29 ans, mère seule de deux enfants, pour un rappel de vaccin. Au dossier, trois collègues ont noté : « conseils sur l'alimentation donnés, non suivis ». Elle travaille à temps partiel dans un magasin. L'épicerie la plus proche est à 40 minutes d'autobus. Son indice de masse corporelle est de 31 et sa ferritine est basse. Elle soupire : « Je sais, il faudrait des légumes frais. »",
+   "questions": [
+    {
+     "id": "Q-046-005",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-046-03"
+     ],
+     "enonce": "Quelle question est la plus utile maintenant ? Choisissez-en UNE.",
+     "choix": [
+      "Pourquoi n'avez-vous pas suivi nos conseils ?",
+      "Avez-vous de la difficulté à joindre les deux bouts ?",
+      "Savez-vous combien de portions il faut ?",
+      "Voulez-vous une copie du Guide alimentaire ?",
+      "Aimez-vous cuisiner pour vos enfants ?"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une question simple sur la difficulté à joindre les deux bouts à la fin du mois dépiste la pauvreté. Les conseils qui ignorent la réalité financière échouent.",
+     "pourquoi_pas": {
+      "0": "Le reproche suppose un manque de volonté.",
+      "2": "Elle connaît déjà la recommandation.",
+      "3": "L'information ne lève pas l'obstacle.",
+      "4": "Le goût de cuisiner n'est pas l'obstacle probable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PAU-depister",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAU-pas-apparente",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-006",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-046-03"
+     ],
+     "enonce": "Elle dit sauter des repas à la fin du mois pour nourrir ses enfants. Quelles actions proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Vérifier ses déclarations de revenus et ses prestations",
+      "L'aviser que son poids aggrave ses finances",
+      "L'inciter à acheter des aliments biologiques",
+      "L'orienter vers une aide alimentaire du quartier",
+      "Lui prescrire un coupe-faim",
+      "Signaler la situation à la protection de la jeunesse"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Produire ses déclarations de revenus donne accès à des prestations. Une ressource alimentaire répond au besoin immédiat.",
+     "pourquoi_pas": {
+      "1": "Culpabilise sans aider.",
+      "2": "Plus chers, sans bienfait démontré dans sa situation.",
+      "4": "Un coupe-faim chez une personne qui saute des repas est nuisible.",
+      "5": "La pauvreté seule ne justifie pas un signalement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PAU-prestations",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBE-sociaux",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-046-03",
+      "KE-046-02"
+     ],
+     "enonce": "Quel conseil alimentaire convient à sa réalité ? Choisissez-en UNE.",
+     "choix": [
+      "Du saumon frais deux fois par semaine",
+      "Un service de repas livrés chaque semaine",
+      "Des suppléments à la place des repas",
+      "Un régime pauvre en glucides avec viande",
+      "Des légumineuses et des légumes surgelés"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Le meilleur plan est celui que la personne peut suivre : des aliments abordables, qui se gardent, et riches en fer comme les légumineuses.",
+     "pourquoi_pas": {
+      "0": "Coûteux et difficile à conserver entre deux courses éloignées.",
+      "1": "Hors de portée de son budget.",
+      "2": "Des suppléments ne remplacent pas les repas.",
+      "3": "La viande en quantité coûte cher et le régime est restrictif."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-nutrition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PAU-comportements",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-008",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-04",
+      "KE-046-05"
+     ],
+     "enonce": "Que prévoyez-vous pour les prochaines visites ? Choisissez-en UNE.",
+     "choix": [
+      "Revoir ses habitudes périodiquement",
+      "Clore le sujet, déjà abordé trois fois",
+      "Répéter les mêmes conseils mot pour mot",
+      "Attendre l'apparition d'un diabète",
+      "Laisser l'infirmière en parler seule"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Les habitudes et le contexte changent : on les revoit périodiquement et on renouvelle le conseil en l'ajustant.",
+     "pourquoi_pas": {
+      "1": "L'échec passé venait d'un obstacle non reconnu.",
+      "2": "Répéter sans ajuster donne le même résultat.",
+      "3": "La prévention agit avant la maladie.",
+      "4": "L'infirmière contribue, mais le suivi est partagé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-suivi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLG-recul",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-046-03",
+   "milieu": "urgence",
+   "vignette": "Yvon, 57 ans, soudeur, est à l'urgence pour une bronchite. Il fume 25 cigarettes par jour depuis l'âge de 15 ans. Il a cessé quatre fois, dont une fois pendant huit mois avec des timbres. Il a recommencé au décès de son frère. Il respire bien et peut retourner à la maison. Il dit : « Avec moi, ça ne marche pas. »",
+   "questions": [
+    {
+     "id": "Q-046-009",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-05"
+     ],
+     "enonce": "Comment répondez-vous à cette phrase ? Choisissez-en UNE.",
+     "choix": [
+      "« En effet, mieux vaut réduire et s'y faire. »",
+      "« Il vous faudrait plus de volonté. »",
+      "« Huit mois, c'est une réussite. On réessaie ? »",
+      "« Votre médecin de famille vous en parlera. »",
+      "« À votre âge, le mal est déjà fait. »"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "La rechute est fréquente et fait partie du parcours. Un essai de huit mois montre une capacité ; chaque nouvelle tentative augmente les chances.",
+     "pourquoi_pas": {
+      "0": "Il existe des traitements efficaces ; l'abandon est prématuré.",
+      "1": "La volonté n'est pas la seule en cause ; le tabac crée une dépendance.",
+      "3": "L'urgence est une occasion à saisir.",
+      "4": "Cesser est bénéfique à tout âge."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-TABAC-rechute",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLG-recul",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-010",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-046-01",
+      "KE-046-05"
+     ],
+     "enonce": "Il accepte d'essayer. Quelles mesures mettez-vous en place avant son départ ? Choisissez-en DEUX.",
+     "choix": [
+      "Une radiographie de contrôle tous les mois",
+      "Un médicament d'aide à l'arrêt",
+      "Une benzodiazépine pour l'anxiété",
+      "Une cure fermée de trois semaines",
+      "Un antibiotique en réserve à la maison",
+      "Une orientation vers un service de counseling"
+     ],
+     "bonnes": [
+      1,
+      5
+     ],
+     "a_choisir": 2,
+     "explication": "La combinaison d'un médicament et de counseling est plus efficace que l'un ou l'autre seul.",
+     "pourquoi_pas": {
+      "0": "N'aide pas à cesser et l'irradie sans raison.",
+      "2": "Une benzodiazépine n'est pas un traitement de la dépendance au tabac.",
+      "3": "L'hospitalisation n'est pas nécessaire.",
+      "4": "Une réserve d'antibiotique n'est pas indiquée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH22-combinaison",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCH22-debut",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-046-02"
+     ],
+     "enonce": "Il préfère diminuer peu à peu plutôt que cesser d'un coup. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Refuser ; seul l'arrêt brusque fonctionne",
+      "Accepter, sans médicament ni échéance",
+      "Attendre qu'il soit prêt à cesser d'un coup",
+      "Proposer une réduction graduelle avec médicament",
+      "Remplacer dix cigarettes par un cigare"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Chez la personne qui n'est pas prête à cesser d'un coup, une réduction graduelle soutenue par un médicament mène à l'arrêt.",
+     "pourquoi_pas": {
+      "0": "D'autres approches fonctionnent aussi.",
+      "1": "Sans soutien ni échéance, la réduction mène rarement à l'arrêt.",
+      "2": "Attendre perd l'élan présent.",
+      "4": "Le cigare expose aux mêmes dangers."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCH22-progressif",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-012",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-046-05",
+      "KE-046-03"
+     ],
+     "enonce": "Pour prévenir une nouvelle rechute, quel élément de son histoire explorez-vous avec lui ? Choisissez-en UNE.",
+     "choix": [
+      "Le nombre de cigarettes par paquet",
+      "Le deuil et le stress à la rechute",
+      "L'âge de sa première cigarette",
+      "Le dosage des timbres utilisés",
+      "Le mois où il avait cessé"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La rechute a suivi un décès. Connaître le déclencheur permet de prévoir une stratégie pour les moments difficiles.",
+     "pourquoi_pas": {
+      "0": "Sert à calculer les paquets-années, pas à prévenir la rechute.",
+      "2": "Décrit l'histoire sans indiquer le déclencheur.",
+      "3": "Le produit a aidé pendant huit mois ; ce n'est pas la cause.",
+      "4": "La date a peu d'importance comparée au déclencheur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLG-recul",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-TABAC-rechute",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-046-04",
+   "milieu": "domicile",
+   "vignette": "En consultation virtuelle depuis Kuujjuaq, vous parlez à Annie, 60 ans, enseignante à la retraite. Elle dort mal, se sent « rouillée » et boit deux verres de vin chaque soir depuis sa retraite. Elle regarde la télévision six heures par jour. Elle prend un médicament contre l'hypertension. Elle a lu qu'un verre de vin est bon pour le cœur. L'hiver, elle sort peu à cause de la glace.",
+   "questions": [
+    {
+     "id": "Q-046-013",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-01"
+     ],
+     "enonce": "Que lui dites-vous au sujet du vin ? Choisissez-en UNE.",
+     "choix": [
+      "Boire moins aiderait sa tension et son poids",
+      "Deux verres par soir protègent son cœur",
+      "Le vin rouge est sans risque pour la tension",
+      "Il faut cesser d'un coup, sans suivi",
+      "L'alcool améliore la qualité du sommeil"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La réduction de l'alcool fait partie des mesures recommandées pour prévenir et traiter l'hypertension.",
+     "pourquoi_pas": {
+      "1": "Un effet protecteur n'est pas une raison de boire.",
+      "2": "Le type d'alcool ne change pas l'effet sur la tension.",
+      "3": "Réduire suffit d'abord ; on évalue la dépendance avant un arrêt.",
+      "4": "L'alcool perturbe le sommeil."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HC-2025-R4-alcool-poids",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-014",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-01",
+      "KE-046-03"
+     ],
+     "enonce": "Quels changements d'activité conviennent à son milieu en hiver ? Choisissez-en DEUX.",
+     "choix": [
+      "Du renforcement à la maison deux fois par semaine",
+      "Une course sur la route chaque matin",
+      "Des pauses debout pendant la télévision",
+      "Un abonnement au gymnase de Montréal",
+      "Un repos complet jusqu'au printemps",
+      "Du patin de vitesse pour commencer"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Le renforcement musculaire deux fois par semaine est recommandé et se fait à la maison. Couper le temps sédentaire par de petites activités a aussi un bienfait.",
+     "pourquoi_pas": {
+      "1": "La glace rend cette activité dangereuse.",
+      "3": "Inaccessible là où elle habite.",
+      "4": "L'inactivité prolongée aggrave la raideur.",
+      "5": "Trop risqué comme première activité."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MVA-activite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MVA-petits-pas",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-02"
+     ],
+     "enonce": "Elle hésite : « J'aime mon vin, mais je dors mal. » Quelle réponse l'aide le plus à avancer ? Choisissez-en UNE.",
+     "choix": [
+      "« Le vin est un poison, il faut arrêter. »",
+      "« Prenez plutôt un somnifère. »",
+      "« Bien des gens boivent plus que vous. »",
+      "« Qu'en pensent vos proches ? »",
+      "« Que gagneriez-vous à en boire moins ? »"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Devant l'ambivalence, on aide la personne à nommer sa propre raison de changer.",
+     "pourquoi_pas": {
+      "0": "Un ton catégorique renforce la défense.",
+      "1": "Un hypnotique avec l'alcool est dangereux.",
+      "2": "La comparaison banalise.",
+      "3": "L'avis d'un proche ne remplace pas sa raison à elle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLG-raison",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLG-pret",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-046-016",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-046-04"
+     ],
+     "enonce": "Trois mois plus tard, elle ne boit que la fin de semaine et dort mieux. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Fermer le dossier des habitudes de vie",
+      "Ajouter cinq nouveaux objectifs",
+      "Souligner le progrès et en choisir un autre",
+      "Demander un dosage d'alcool",
+      "Lui rappeler ses anciens excès"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un succès mène à un autre. On renforce le progrès, puis on révise périodiquement les autres comportements.",
+     "pourquoi_pas": {
+      "0": "Le maintien demande un suivi.",
+      "1": "Trop d'objectifs à la fois nuisent à la réussite.",
+      "3": "Un test brise la confiance sans raison clinique.",
+      "4": "Le rappel des excès décourage."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-suivi",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLG-petits",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

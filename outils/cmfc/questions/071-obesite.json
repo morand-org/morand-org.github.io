@@ -1,0 +1,930 @@
+{
+ "sujet": {
+  "rang": 71,
+  "titre": "Obésité"
+ },
+ "note": "Lot 15. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-071-01",
+   "milieu": "bureau",
+   "vignette": "Martin, 45 ans, chauffeur de taxi, consulte pour une entorse du genou. Il mesure 1,75 m. Il dit en riant : « Je sais, je suis gros, on me le répète assez. » Son poids n'a pas été mesuré depuis quatre ans. La balance de la clinique se trouve dans le corridor de la salle d'attente.",
+   "questions": [
+    {
+     "id": "Q-071-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-071-01"
+     ],
+     "enonce": "Le genou est évalué. Comment abordez-vous la question du poids ? Choisissez-en UNE.",
+     "choix": [
+      "Le peser au passage dans le corridor",
+      "Lui remettre un dépliant sur les régimes",
+      "Attribuer son entorse à son poids",
+      "Lui demander la permission d'en parler",
+      "Éviter le sujet pour ne pas le blesser"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La démarche des « 5 A » commence par demander la permission, puis évaluer si la personne est prête.",
+     "pourquoi_pas": {
+      "0": "On demande la permission avant de peser, et jamais devant d'autres personnes.",
+      "1": "Un dépliant sans échange suppose un problème qu'il n'a pas nommé.",
+      "2": "Présumer que le poids cause la plainte est un biais à éviter.",
+      "4": "Il a ouvert la porte ; se taire prive d'une aide utile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-5a",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-pesee",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-OBA-prejuges",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-002",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-071-01"
+     ],
+     "enonce": "Il accepte. En privé, vous mesurez 98 kg, soit un indice de masse corporelle de 32. Que lui dites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Son indice indique un surpoids",
+      "Son indice répond à la définition de l'obésité",
+      "Son indice est normal pour un homme musclé",
+      "Son indice prouve une maladie du cœur",
+      "Son indice ne veut rien dire"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un indice de 30 ou plus définit l'obésité ; de 25 à 29,9, le surpoids. Nommer le diagnostic, avec tact, permet de parler de santé.",
+     "pourquoi_pas": {
+      "0": "Le surpoids va de 25 à 29,9.",
+      "2": "Rien ne permet de conclure à une musculature qui fausserait l'indice.",
+      "3": "L'indice seul ne prédit pas le risque d'une personne.",
+      "4": "L'indice reste un repère utile, à compléter par d'autres mesures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-definition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-imc-limite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-003",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-071-01",
+      "KE-071-02"
+     ],
+     "enonce": "Quelles mesures complètent l'évaluation de son risque aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "Le tour de taille",
+      "Le pli cutané du triceps",
+      "La tension artérielle",
+      "Le tour de poignet",
+      "La force de préhension",
+      "La taille assise"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Entre 25 et 35 d'indice, le tour de taille précise l'adiposité centrale. La tension artérielle fait partie du dépistage cardiométabolique.",
+     "pourquoi_pas": {
+      "1": "Le pli cutané est peu reproductible et n'est pas recommandé en clinique.",
+      "3": "Le tour de poignet n'évalue pas le risque.",
+      "4": "La force de préhension sert à dépister la sarcopénie.",
+      "5": "La taille assise n'a pas d'usage ici."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-mesures",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-bilan",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-05"
+     ],
+     "enonce": "Il répond : « Pas maintenant, je travaille 70 heures par semaine. » Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Insister sur les dangers jusqu'à ce qu'il accepte",
+      "Prescrire un médicament pour gagner du temps",
+      "Clore le sujet pour de bon",
+      "L'adresser en chirurgie bariatrique",
+      "Respecter son choix et en reparler plus tard"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Une personne peut ne pas être prête ; elle peut y réfléchir encore. On respecte sa décision et on réévalue périodiquement.",
+     "pourquoi_pas": {
+      "0": "La pression augmente la résistance.",
+      "1": "Un médicament s'ajoute à des changements qu'il ne veut pas faire maintenant.",
+      "2": "La volonté de changer évolue ; il faut y revenir.",
+      "3": "Son indice et son choix ne justifient pas cette orientation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLG-pret",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-5a",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-071-02",
+   "milieu": "bureau",
+   "vignette": "Sylvie, 52 ans, secrétaire, vient parce qu'elle « veut faire quelque chose » pour son poids. Son indice de masse corporelle est de 38. Elle s'endort au volant à l'arrêt et son conjoint dit qu'elle ronfle fort. Elle a mal aux genoux dans les escaliers. Elle prend de l'olanzapine depuis cinq ans pour un trouble bipolaire stable. La TSH était normale il y a huit mois. Elle est certaine que sa thyroïde est en cause.",
+   "questions": [
+    {
+     "id": "Q-071-005",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-071-02"
+     ],
+     "enonce": "Quelles comorbidités cherchez-vous en priorité d'après cette histoire ? Choisissez-en TROIS.",
+     "choix": [
+      "Apnée obstructive du sommeil",
+      "Maladie de Crohn",
+      "Arthrose des genoux",
+      "Glaucome aigu",
+      "Diabète de type 2",
+      "Fibrose pulmonaire",
+      "Maladie de Parkinson",
+      "Insuffisance surrénale",
+      "Polyarthrite rhumatoïde"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "La somnolence et le ronflement évoquent l'apnée ; la douleur dans les escaliers, l'arthrose ; l'obésité et l'olanzapine exposent au diabète.",
+     "pourquoi_pas": {
+      "1": "Aucun symptôme digestif.",
+      "3": "Aucun symptôme oculaire.",
+      "5": "Aucune dyspnée progressive.",
+      "6": "Aucun signe moteur.",
+      "7": "L'insuffisance surrénale fait plutôt maigrir.",
+      "8": "La douleur est mécanique, sans raideur prolongée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-anamnese",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-psychiatrie",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-tabac-chirurgie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-006",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-071-02"
+     ],
+     "enonce": "Quels examens de laboratoire demandez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Hémoglobine glyquée",
+      "Cortisol salivaire",
+      "Bilan lipidique",
+      "Leptine",
+      "Testostérone",
+      "Insuline à jeun"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Le bilan comprend la glycémie à jeun ou l'hémoglobine glyquée et le profil lipidique, avec l'ALT au besoin. L'olanzapine impose aussi ce suivi.",
+     "pourquoi_pas": {
+      "1": "Le dépistage du syndrome de Cushing demande des signes évocateurs.",
+      "3": "La leptine n'a pas d'usage clinique ici.",
+      "4": "Aucune indication chez cette patiente.",
+      "5": "L'insulinémie ne guide pas la conduite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-bilan",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-psychiatrie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-007",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-071-03"
+     ],
+     "enonce": "Elle demande de refaire la TSH. Son état n'a pas changé depuis huit mois. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "La refaire serait inutile pour l'instant",
+      "La refaire avec la T3 libre",
+      "La refaire à jeun le matin",
+      "La refaire chaque année par prudence",
+      "La remplacer par une échographie"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une TSH normale écarte la plupart des dysfonctions. On ne la répète pas sans changement clinique.",
+     "pourquoi_pas": {
+      "1": "La T3 libre est rarement utile.",
+      "2": "Le jeûne ne change pas l'indication.",
+      "3": "Aucune répétition systématique n'est recommandée.",
+      "4": "L'échographie ne mesure pas la fonction."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCT-repeter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCT-exclut",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-02"
+     ],
+     "enonce": "L'olanzapine a stabilisé son humeur, mais elle a pris 25 kg depuis le début. Que proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Cesser l'olanzapine dès aujourd'hui",
+      "Diminuer la dose de moitié sans suivi",
+      "Discuter d'une option avec sa psychiatre",
+      "Accepter ce gain comme inévitable",
+      "Attendre une rechute pour agir"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "On tient compte à la fois de l'efficacité et de l'effet sur le poids dans le choix d'un psychotrope. Un changement se planifie avec la psychiatrie pour éviter une rechute.",
+     "pourquoi_pas": {
+      "0": "Un arrêt brusque expose à une rechute grave.",
+      "1": "Une baisse sans suivi est risquée.",
+      "3": "Des solutions de rechange et la metformine peuvent limiter le gain.",
+      "4": "Attendre une rechute n'a pas de sens."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-psychiatrie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-071-03",
+   "milieu": "bureau",
+   "vignette": "Philippe, 50 ans, a un indice de masse corporelle de 34, une hypertension et une hémoglobine glyquée à 6,2 % (prédiabète). Il est prêt à agir et demande : « C'est quoi le meilleur traitement ? » Un collègue lui a vendu une fiole de « sémaglutide préparé » achetée en ligne. Il pense qu'il pourra cesser le traitement dès qu'il aura maigri.",
+   "questions": [
+    {
+     "id": "Q-071-009",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-06"
+     ],
+     "enonce": "Quels éléments sont à la base de son plan, avec ou sans médicament ? Choisissez-en TROIS.",
+     "choix": [
+      "Thérapie nutritionnelle avec une diététiste",
+      "Jeûne complet un jour sur deux",
+      "Activité physique régulière",
+      "Suivi à long terme",
+      "Ceinture de sudation",
+      "Suppléments de chrome",
+      "Régime strict identique pour chacun",
+      "Laxatif quotidien",
+      "Arrêt des féculents"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "a_choisir": 3,
+     "explication": "La prise en charge repose sur l'alimentation adaptée, l'activité physique et un suivi durable, indépendamment d'un médicament ou d'une chirurgie.",
+     "pourquoi_pas": {
+      "1": "Un jeûne aussi strict n'est pas une base recommandée.",
+      "4": "Perdre de l'eau n'est pas perdre de la graisse.",
+      "5": "Aucune efficacité démontrée.",
+      "6": "Le plan doit respecter les valeurs et les goûts.",
+      "7": "Les laxatifs sont dangereux et inefficaces.",
+      "8": "Aucun groupe d'aliments n'est à bannir."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-nutrition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-activite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-suivi",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-06"
+     ],
+     "enonce": "Que lui dites-vous au sujet de la fiole ? Choisissez-en UNE.",
+     "choix": [
+      "L'utiliser à demi-dose pour commencer",
+      "La garder pour la fin du traitement",
+      "L'utiliser s'il tolère la première dose",
+      "La partager avec sa conjointe",
+      "Ne pas l'utiliser ; ce produit n'est pas approuvé"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "La ligne directrice canadienne de 2025 recommande de ne pas utiliser de préparations magistrales ni de médicaments non approuvés pour la perte de poids.",
+     "pourquoi_pas": {
+      "0": "Le contenu et la dose réels sont inconnus.",
+      "1": "Le risque est le même plus tard.",
+      "2": "Une tolérance initiale ne garantit ni la qualité ni la sécurité.",
+      "3": "Le partage expose une seconde personne."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBP-magistral",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-06"
+     ],
+     "enonce": "Il demande s'il est admissible à un médicament approuvé. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Oui, dès un indice de 30, avec les autres mesures",
+      "Non, il faut un indice de 40",
+      "Non, il faut d'abord un diabète confirmé",
+      "Oui, à condition de cesser l'activité physique",
+      "Non, le prédiabète l'interdit"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un médicament peut être offert dès un indice de 30, ou de 27 avec des complications, en plus des changements de comportement.",
+     "pourquoi_pas": {
+      "1": "Le seuil de 40 concerne la chirurgie sans complication associée.",
+      "2": "Le diabète n'est pas exigé.",
+      "3": "Le médicament s'ajoute à l'activité physique.",
+      "4": "Le prédiabète est plutôt une raison d'agir."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBP-indication",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-06"
+     ],
+     "enonce": "Comment corrigez-vous son idée de cesser le traitement une fois le poids perdu ? Choisissez-en UNE.",
+     "choix": [
+      "Trois mois de traitement suffisent",
+      "Le poids perdu ne revient pas",
+      "Le traitement est à long terme s'il est efficace",
+      "L'arrêt est prévu dès la première année",
+      "Une prise au besoin maintient l'effet"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "L'obésité est une maladie chronique : la ligne directrice appuie l'usage à long terme pour maintenir la perte de poids.",
+     "pourquoi_pas": {
+      "0": "Un traitement court est suivi d'une reprise de poids.",
+      "1": "La reprise est fréquente après l'arrêt.",
+      "3": "Aucune date d'arrêt systématique n'est recommandée.",
+      "4": "Une prise au besoin n'est pas efficace."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBP-long-terme",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-071-04",
+   "milieu": "hopital",
+   "vignette": "Vous êtes de garde à l'unité de médecine. Nathalie, 39 ans, est hospitalisée pour une cellulite de la jambe. Son indice de masse corporelle est de 47. Une collègue écrit au dossier : « patiente obèse, non compliante ». Nathalie vous confie qu'elle a attendu dix jours avant de consulter « pour ne pas se faire dire encore de maigrir ». Elle ne se lave plus les pieds seule et a perdu son emploi de serveuse.",
+   "questions": [
+    {
+     "id": "Q-071-013",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-04"
+     ],
+     "enonce": "Quelle est la meilleure première réponse à sa confidence ? Choisissez-en UNE.",
+     "choix": [
+      "« Il fallait venir plus tôt, c'était dangereux. »",
+      "« Vous avez raison, le poids n'a pas d'importance. »",
+      "« C'est difficile à vivre. Parlez-m'en. »",
+      "« Votre infection vient de votre poids. »",
+      "« Ma collègue ne pensait pas à mal. »"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Reconnaître l'expérience de stigmatisation rétablit la confiance. Les préjugés, y compris intériorisés, nuisent à la santé et retardent les soins.",
+     "pourquoi_pas": {
+      "0": "Le reproche confirme sa crainte.",
+      "1": "Nier l'enjeu ne l'aide pas non plus.",
+      "3": "Tout attribuer au poids est justement ce qui l'a éloignée.",
+      "4": "Défendre la collègue minimise ce qu'elle vit."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-interiorise",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBA-prejuges",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-014",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-071-04"
+     ],
+     "enonce": "Quels aspects de sa vie quotidienne explorez-vous avant le congé ? Choisissez-en DEUX.",
+     "choix": [
+      "Sa capacité de se laver et de soigner ses pieds",
+      "Ses antécédents de vaccination",
+      "Son risque de chute",
+      "L'âge de ses premières règles",
+      "Ses allergies saisonnières",
+      "Son poids à la naissance"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "On demande aux personnes vivant avec l'obésité si elles ont de la difficulté avec les soins personnels, la peau, les plaies et les pieds, et on évalue le risque de chute.",
+     "pourquoi_pas": {
+      "1": "À revoir en prévention, mais cela n'évalue pas sa vie quotidienne.",
+      "3": "Sans effet sur l'autonomie au congé.",
+      "4": "Ne renseigne pas sur l'autonomie.",
+      "5": "N'éclaire pas ses besoins actuels."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-quotidien",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-06"
+     ],
+     "enonce": "Elle demande si la chirurgie bariatrique est possible pour elle. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Non, son indice est trop élevé",
+      "Oui, elle peut être évaluée dès un indice de 40",
+      "Non, il faut avoir plus de 50 ans",
+      "Oui, mais seulement si elle a un diabète",
+      "Non, une cellulite l'exclut pour la vie"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La chirurgie peut être envisagée à partir d'un indice de 40, ou de 35 avec une maladie liée à l'adiposité.",
+     "pourquoi_pas": {
+      "0": "Un indice élevé est une indication, pas une exclusion.",
+      "2": "Il n'existe pas de seuil minimal de 50 ans.",
+      "3": "À 40 et plus, une maladie associée n'est pas exigée.",
+      "4": "L'infection se traite avant, sans exclure la suite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-chirurgie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-06"
+     ],
+     "enonce": "Elle est intéressée et fume dix cigarettes par jour. Quelle mesure réduit le plus son risque opératoire ? Choisissez-en UNE.",
+     "choix": [
+      "Perdre 30 kg avant l'évaluation",
+      "Prendre un antibiotique préventif",
+      "Cesser l'activité physique",
+      "Cesser de fumer dès maintenant",
+      "Suivre un régime sans gluten"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "L'arrêt du tabac avant l'opération réduit les complications. On dépiste aussi l'apnée du sommeil.",
+     "pourquoi_pas": {
+      "0": "Une telle perte n'est pas exigée avant l'évaluation.",
+      "1": "Aucune indication d'antibiothérapie prolongée.",
+      "2": "L'activité physique prépare à l'opération.",
+      "4": "Sans maladie cœliaque, ce régime n'aide pas."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBA-tabac-chirurgie",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-071-05",
+   "milieu": "bureau",
+   "vignette": "Les parents de Zachary, 9 ans, consultent pour son poids. Sa courbe d'indice de masse corporelle est passée du 60e au 97e percentile en deux ans. Son père dit devant lui : « Il se goinfre, on le pèse chaque matin et on lui a coupé les desserts, mais sa sœur, elle, a le droit. » Zachary regarde le plancher. La famille soupe devant la télévision. L'école signale des moqueries.",
+   "questions": [
+    {
+     "id": "Q-071-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-08"
+     ],
+     "enonce": "Comment réagissez-vous aux propos du père ? Choisissez-en UNE.",
+     "choix": [
+      "Appuyer sa fermeté devant l'enfant",
+      "Employer des mots respectueux et parler de santé",
+      "Demander à l'enfant de s'expliquer",
+      "Changer de sujet jusqu'à la fin de la visite",
+      "Aviser le père que l'enfant sera placé"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "On emploie un langage centré sur la personne, sans mots stigmatisants. Parler seulement du poids favorise la préoccupation excessive et les troubles alimentaires.",
+     "pourquoi_pas": {
+      "0": "Réprimander l'enfant est contre-productif.",
+      "2": "L'interroger ainsi l'humilie davantage.",
+      "3": "Se taire laisse la stigmatisation s'installer.",
+      "4": "Rien ici ne justifie une telle menace."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBE-langage",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBE-poids-seul",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-018",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-071-08"
+     ],
+     "enonce": "Quels changements conseillez-vous à la famille ? Choisissez-en DEUX.",
+     "choix": [
+      "Servir le même repas aux deux",
+      "Peser Zachary devant sa sœur",
+      "Lui donner une diète à part",
+      "Servir de l'eau au lieu du jus",
+      "Donner un dessert en récompense",
+      "Sauter le déjeuner"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Les changements s'appliquent à toute la famille, quel que soit le poids de chacun. Remplacer les boissons sucrées par de l'eau fait une grande différence.",
+     "pourquoi_pas": {
+      "1": "La pesée devant autrui est humiliante ; on évite la pesée quotidienne.",
+      "2": "Une diète à part stigmatise et la restriction favorise l'excès.",
+      "4": "La nourriture ne doit pas servir de récompense.",
+      "5": "Sauter un repas mène à trop manger ensuite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLE-famille",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLE-boissons",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLE-restriction",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-019",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-071-07"
+     ],
+     "enonce": "Quelles cibles quotidiennes proposez-vous pour les deux enfants (9 et 11 ans), selon les directives canadiennes ? Choisissez-en DEUX.",
+     "choix": [
+      "Au moins 60 minutes d'activité modérée à vigoureuse",
+      "Au moins 15 minutes de course",
+      "Au plus 5 heures d'écran de loisir",
+      "Au plus 2 heures d'écran de loisir",
+      "Au moins 6 heures de sommeil",
+      "Au plus 30 minutes de jeu extérieur"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "De 5 à 17 ans : 60 minutes ou plus d'activité modérée à vigoureuse par jour, au plus 2 heures d'écran de loisir, et 9 à 11 heures de sommeil de 5 à 13 ans.",
+     "pourquoi_pas": {
+      "1": "La cible est de 60 minutes, avec des activités variées.",
+      "2": "Le maximum recommandé est de 2 heures.",
+      "4": "À cet âge, il faut 9 à 11 heures de sommeil.",
+      "5": "Le jeu extérieur est à encourager, pas à limiter."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MVE-activite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MVE-ecran",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MVE-sommeil",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-071-020",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-071-08"
+     ],
+     "enonce": "Vous voyez Zachary seul quelques minutes. Que cherchez-vous en priorité, compte tenu des restrictions et des moqueries ? Choisissez-en UNE.",
+     "choix": [
+      "Des fringales en cachette et son humeur",
+      "Une consommation de tabac ou d'alcool",
+      "Des ronflements de sa sœur",
+      "Des douleurs de croissance la nuit",
+      "Une allergie aux aliments sucrés"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'évaluation couvre le métabolisme, le mécanisme, la santé mentale et le milieu social. On porte attention aux troubles alimentaires, plus fréquents quand la nourriture est restreinte.",
+     "pourquoi_pas": {
+      "1": "Peu probable à 9 ans et sans indice dans l'histoire.",
+      "2": "C'est le sommeil de Zachary qu'il faut évaluer.",
+      "3": "Fréquentes, mais sans lien avec les restrictions et les moqueries.",
+      "4": "Une allergie au sucre n'explique pas la situation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OBE-alimentaire",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-OBE-4m",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

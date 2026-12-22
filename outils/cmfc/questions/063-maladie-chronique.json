@@ -1,0 +1,731 @@
+{
+ "sujet": {
+  "rang": 63,
+  "titre": "Maladie chronique"
+ },
+ "note": "Lot 15. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-063-01",
+   "milieu": "urgence",
+   "vignette": "Amélie, 24 ans, étudiante, a un diabète de type 1 depuis 12 ans. Sa colocataire l'amène à l'urgence parce qu'elle vomit depuis la veille et respire vite. Amélie dit : « C'est une gastro, tout le monde l'a. » Glycémie capillaire à 19 mmol/L. Pouls à 118, tension à 104/62, température à 37,1 °C. L'abdomen est sensible partout, sans défense.",
+   "questions": [
+    {
+     "id": "Q-063-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-063-01"
+     ],
+     "enonce": "Quel examen est le plus urgent ? Choisissez-en UNE.",
+     "choix": [
+      "Une culture des selles",
+      "Une échographie abdominale",
+      "Une recherche de norovirus",
+      "Une hémoglobine glyquée",
+      "Des cétones et un gaz sanguin"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Chez la personne diabétique malade, on pense d'abord à l'acidocétose : douleur abdominale, vomissements et respiration rapide en sont des signes.",
+     "pourquoi_pas": {
+      "0": "Sans diarrhée, la culture n'aide pas.",
+      "1": "L'examen ne montre pas de défense ; la cause métabolique passe d'abord.",
+      "2": "Une gastroentérite peut être le déclencheur, mais ne change pas l'urgence.",
+      "3": "Reflète les trois derniers mois, pas l'état actuel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-URG-messages",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DC-URG-bilan",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DC-URG-cetones",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-063-01",
+      "KE-063-02"
+     ],
+     "enonce": "L'acidocétose est confirmée. Quelles questions cherchent le facteur déclenchant ? Choisissez-en DEUX.",
+     "choix": [
+      "Avez-vous sauté des doses d'insuline ?",
+      "Avez-vous mangé plus sucré hier ?",
+      "Avez-vous des signes d'infection ?",
+      "Votre mère a-t-elle un diabète ?",
+      "Vos lunettes sont-elles à jour ?",
+      "Prenez-vous un multivitamine ?"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "L'omission d'insuline et l'infection sont parmi les facteurs déclenchants les plus fréquents.",
+     "pourquoi_pas": {
+      "1": "Un écart alimentaire élève la glycémie, mais ne cause pas une cétose si l'insuline est prise.",
+      "3": "L'histoire familiale n'explique pas la décompensation.",
+      "4": "Le suivi des yeux compte à long terme, pas pour cet épisode.",
+      "5": "Un multivitamine ne déclenche pas une acidocétose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-DC-URG-facteurs",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-003",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-063-05"
+     ],
+     "enonce": "Traitée, elle avoue avoir espacé ses doses. Comment poursuivez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "« Vous auriez pu mourir, y pensez-vous ? »",
+      "« Qu'est-ce qui rend l'insuline difficile ces temps-ci ? »",
+      "« Vous connaissez pourtant bien les règles. »",
+      "« On va demander à votre colocataire de surveiller. »",
+      "« Il faudra signer un engagement écrit. »"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "On cherche avec elle les raisons : coût, oubli, effets indésirables, crainte, humeur. Une question ouverte et sans jugement mène à une solution.",
+     "pourquoi_pas": {
+      "0": "La peur ferme la discussion.",
+      "2": "Le reproche présume d'un manque de sérieux.",
+      "3": "La surveillance par autrui se décide avec elle, après avoir compris.",
+      "4": "Un contrat ne règle pas l'obstacle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-raisons",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLO-effets",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-063-05",
+      "KE-063-02"
+     ],
+     "enonce": "Elle répond que ses bandelettes et son insuline coûtent trop cher depuis qu'elle a perdu son emploi. Quelle est la meilleure première mesure ? Choisissez-en UNE.",
+     "choix": [
+      "Diminuer ses doses pour étirer la fiole",
+      "Passer à la metformine, moins chère",
+      "Chercher une couverture et un produit moins cher",
+      "Lui prêter un guide sur le budget",
+      "Espacer les visites pour réduire ses frais"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Quand le coût est l'obstacle, on cherche une couverture d'assurance, un programme d'aide ou une option moins chère.",
+     "pourquoi_pas": {
+      "0": "Réduire l'insuline provoquerait une nouvelle acidocétose.",
+      "1": "La metformine ne remplace pas l'insuline dans le type 1.",
+      "3": "Un guide ne paie pas l'insuline.",
+      "4": "Elle a besoin d'un suivi plus serré."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-cout",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-063-02",
+   "milieu": "bureau",
+   "vignette": "Raymond, 66 ans, est suivi pour une hypertension. Sa tension est à 158/94 malgré une ordonnance de trois médicaments. Il répond que « tout va bien avec les pilules ». La pharmacie rapporte un renouvellement sur deux. Il ne ressent aucun symptôme. Il vit seul et prend ses pilules à trois moments de la journée.",
+   "questions": [
+    {
+     "id": "Q-063-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-063-02"
+     ],
+     "enonce": "Quelle cause faut-il considérer d'abord avant d'ajouter un quatrième médicament ? Choisissez-en UNE.",
+     "choix": [
+      "Une sténose de l'artère rénale",
+      "Un phéochromocytome",
+      "Une prise irrégulière des médicaments",
+      "Un hyperaldostéronisme primaire",
+      "Une coarctation de l'aorte"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Les renouvellements manqués indiquent une prise partielle. On vérifie l'observance avant d'intensifier ou de chercher une cause rare.",
+     "pourquoi_pas": {
+      "0": "À chercher si la tension résiste malgré une prise adéquate.",
+      "1": "Rare, et il n'a ni crises ni palpitations.",
+      "3": "À dépister dans l'hypertension résistante véritable.",
+      "4": "Diagnostic habituellement posé plus tôt dans la vie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HC-2020-observance",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLO-raisons",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-006",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-063-05"
+     ],
+     "enonce": "Quelle formulation a le plus de chances d'obtenir une réponse franche ? Choisissez-en UNE.",
+     "choix": [
+      "« Beaucoup de gens en oublient. Et vous ? »",
+      "« Vous prenez bien vos pilules, n'est-ce pas ? »",
+      "« La pharmacie dit que vous mentez. »",
+      "« Votre tension prouve que vous trichez. »",
+      "« Pourquoi refusez-vous vos traitements ? »"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Normaliser l'oubli permet au patient de parler sans crainte du jugement.",
+     "pourquoi_pas": {
+      "1": "La question suggère la réponse attendue.",
+      "2": "L'accusation brise la confiance.",
+      "3": "Un ton accusateur ferme la discussion.",
+      "4": "Elle présume un refus qu'il n'a pas exprimé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-raisons",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-007",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-063-02",
+      "KE-063-05"
+     ],
+     "enonce": "Il dit oublier les doses du midi et ne pas voir l'utilité, puisqu'il se sent bien. Quelles mesures l'aident le plus ? Choisissez-en DEUX.",
+     "choix": [
+      "Doubler la dose du matin après un oubli",
+      "Regrouper les médicaments en une prise par jour",
+      "Attendre l'apparition de symptômes",
+      "Expliquer le bienfait même sans symptôme",
+      "Lui faire signer un refus de traitement",
+      "Ajouter une prise au coucher"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Une prise par jour et un pilulier simplifient le traitement. On rappelle aussi que l'hypertension endommage les organes sans donner de symptôme.",
+     "pourquoi_pas": {
+      "0": "Doubler expose à une hypotension.",
+      "2": "L'absence de symptôme n'est pas l'absence de risque.",
+      "4": "Il ne refuse pas le traitement.",
+      "5": "Une prise de plus complique l'horaire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-longue-action",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLO-asymptomatique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLO-pilulier",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-008",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-063-05"
+     ],
+     "enonce": "À la visite suivante, il a cessé un seul des médicaments de son plein gré, l'hydrochlorothiazide. Que cherchez-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Un trouble de la mémoire",
+      "Une perte de l'assurance",
+      "Un conflit avec la pharmacie",
+      "Un effet indésirable gênant",
+      "Une peur des hôpitaux"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Un arrêt qui vise un seul médicament évoque un effet indésirable. On le nomme et on change de produit au besoin.",
+     "pourquoi_pas": {
+      "0": "Un oubli toucherait aussi les autres médicaments.",
+      "1": "Le coût toucherait l'ensemble des ordonnances.",
+      "2": "Un conflit toucherait tous les renouvellements.",
+      "4": "Sans lien avec un médicament précis."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLO-effets",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-063-03",
+   "milieu": "bureau",
+   "vignette": "Vous suivez Johanne, 58 ans, ancienne coiffeuse, pour une polyarthrite rhumatoïde et une maladie rénale chronique de stade 3b. Elle vient pour renouveler ses médicaments. Elle marche plus lentement et n'enlève pas son manteau. Vous lui demandez si elle a mal. Elle répond : « Un peu, comme d'habitude. Je ne veux pas vous déranger avec ça. » Elle prend du ramipril et du méthotrexate.",
+   "questions": [
+    {
+     "id": "Q-063-009",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-063-03a"
+     ],
+     "enonce": "Quelles questions précisent le mieux le problème ? Choisissez-en DEUX.",
+     "choix": [
+      "Qu'est-ce que la douleur vous empêche de faire ?",
+      "Prenez-vous bien vos médicaments ?",
+      "Quelle intensité lui donnez-vous, de 0 à 10 ?",
+      "Avez-vous passé vos analyses de sang ?",
+      "Votre mère avait-elle aussi de l'arthrite ?",
+      "C'est donc une douleur supportable ?"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "On demande activement la présence de douleur, son intensité et son effet sur la fonction, le sommeil et l'humeur.",
+     "pourquoi_pas": {
+      "1": "À vérifier ensuite, mais ne décrit pas la douleur.",
+      "3": "Utile au suivi de la maladie, pas à l'évaluation de la douleur.",
+      "4": "L'histoire familiale n'aide pas à la décision actuelle.",
+      "5": "Cette question suggère la réponse et ferme la discussion."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLC-questions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLC-consequences",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-010",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-063-03b"
+     ],
+     "enonce": "Elle a mal à 6 sur 10. Elle demande de l'ibuprofène, qui soulage sa sœur. Que répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Oui, à la dose maximale",
+      "À éviter à cause de ses reins et du ramipril",
+      "Oui, si elle boit beaucoup d'eau",
+      "Oui, avec un supplément de potassium",
+      "Oui, pendant six mois au plus"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "On évite les anti-inflammatoires non stéroïdiens dans la maladie rénale chronique et l'hypertension. Avec l'inhibiteur de l'enzyme de conversion et le méthotrexate, le risque augmente encore.",
+     "pourquoi_pas": {
+      "0": "La dose maximale accroît le risque rénal.",
+      "2": "L'hydratation n'annule pas le risque.",
+      "3": "Le potassium ajouterait un risque d'hyperkaliémie.",
+      "4": "Un usage de plusieurs mois est encore plus nocif."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHOISIR-NEP-AINS",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-063-03b"
+     ],
+     "enonce": "Quelles approches non pharmacologiques lui proposez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Le repos au lit prolongé",
+      "Un programme d'activité physique adapté",
+      "Une attelle rigide portée jour et nuit",
+      "Une thérapie cognitivo-comportementale",
+      "Une cure de jeûne",
+      "Un arrêt de toute activité sociale"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "L'activité physique et la thérapie cognitivo-comportementale améliorent la douleur chronique et la fonction.",
+     "pourquoi_pas": {
+      "0": "Le repos prolongé affaiblit les muscles.",
+      "2": "L'immobilisation continue raidit les articulations.",
+      "4": "Le jeûne n'a pas de place ici.",
+      "5": "L'isolement aggrave la douleur et l'humeur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PEER-activite",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PEER-tcc",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLC-non-pharmaco",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-063-03b"
+     ],
+     "enonce": "Son fils propose qu'elle prenne « des opioïdes pour de bon ». Que lui expliquez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "C'est le premier choix dans l'arthrite",
+      "C'est sans risque pour ses reins",
+      "C'est efficace à condition d'augmenter la dose",
+      "C'est indiqué dès une douleur à 5 sur 10",
+      "Les risques dépassent le bienfait attendu"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Dans la douleur chronique non cancéreuse, les opioïdes au long cours apportent peu et exposent à des torts. On optimise d'abord les autres traitements.",
+     "pourquoi_pas": {
+      "0": "Le contrôle de la polyarthrite et les mesures non opioïdes passent avant.",
+      "1": "Plusieurs opioïdes s'accumulent en insuffisance rénale.",
+      "2": "L'augmentation accroît surtout les risques.",
+      "3": "L'intensité seule n'est pas une indication."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PEER-opioides",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CWO-opioides",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-063-04",
+   "milieu": "hopital",
+   "vignette": "Vous êtes hospitaliste. Denis, 71 ans, ancien pompier, est hospitalisé pour la troisième fois cette année pour une exacerbation de sa maladie pulmonaire obstructive chronique. Il va mieux et pourrait rentrer. L'infirmière rapporte qu'il mange peu, garde les rideaux fermés et a dit : « Je suis un poids pour ma femme. » Il ne sort plus et a cessé la pêche. Un verre vide sent l'alcool.",
+   "questions": [
+    {
+     "id": "Q-063-013",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-063-04"
+     ],
+     "enonce": "Quelle question posez-vous avant toute autre ? Choisissez-en UNE.",
+     "choix": [
+      "Aimeriez-vous un repas différent ?",
+      "Avez-vous pris vos pompes ce matin ?",
+      "Pensez-vous parfois à mettre fin à vos jours ?",
+      "Voulez-vous que j'ouvre les rideaux ?",
+      "Votre femme vient-elle cet après-midi ?"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Le sentiment d'être un fardeau, la maladie chronique et l'alcool augmentent le risque de suicide. On pose la question directement.",
+     "pourquoi_pas": {
+      "0": "Le confort compte, mais ne répond pas à l'alerte.",
+      "1": "Important, mais moins urgent que la sécurité.",
+      "3": "Contourne le sujet.",
+      "4": "Utile ensuite pour planifier le congé."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CCSMH-DEP-suicide",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CANMAT-facteurs",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-014",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-063-04"
+     ],
+     "enonce": "Il n'a pas d'idée suicidaire. Quels problèmes associés évaluez-vous avant le congé ? Choisissez-en DEUX.",
+     "choix": [
+      "Une dépression",
+      "Un trouble bipolaire",
+      "Un usage problématique d'alcool",
+      "Une schizophrénie tardive",
+      "Un trouble obsessionnel compulsif",
+      "Une phobie des hôpitaux"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "La maladie chronique s'accompagne souvent de dépression et d'un usage de substances ; les deux nuisent à l'autonomie et au traitement.",
+     "pourquoi_pas": {
+      "1": "Aucun épisode de manie dans l'histoire.",
+      "3": "Ni délire ni hallucination.",
+      "4": "Ni obsession ni rituel rapporté.",
+      "5": "Il n'évite pas les soins ; il s'isole."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CANMAT-facteurs",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLV-comorbidite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-015",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-063-04"
+     ],
+     "enonce": "Une dépression est confirmée. Quelle est la meilleure façon de l'intégrer à son plan ? Choisissez-en UNE.",
+     "choix": [
+      "Traiter la dépression en même temps que les poumons",
+      "Attendre un an sans exacerbation",
+      "La considérer comme une réaction normale",
+      "Cesser les bronchodilatateurs d'abord",
+      "Prescrire une benzodiazépine au coucher"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La dépression dans la maladie chronique se traite activement : elle nuit à l'observance, à la fonction et à la qualité de vie.",
+     "pourquoi_pas": {
+      "1": "Attendre prolonge la souffrance et le risque.",
+      "2": "Fréquente ne veut pas dire normale.",
+      "3": "Les bronchodilatateurs sont essentiels.",
+      "4": "Une benzodiazépine peut déprimer la respiration."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLV-depression",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCSMH-DEP-comorbidite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-063-016",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-063-01"
+     ],
+     "enonce": "Le matin du congé, il est soudain plus essoufflé, sans sibilance. Son mollet droit est enflé. Que faites-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Augmenter la prednisone et maintenir le congé",
+      "Rassurer : c'est l'anxiété du départ",
+      "Ajouter un antibiotique",
+      "Chercher une embolie pulmonaire",
+      "Reporter l'évaluation à la clinique externe"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Devant un symptôme aigu chez une personne atteinte d'une maladie chronique, on pense à une exacerbation, à une complication et à une nouvelle affection. Le mollet enflé après une hospitalisation oriente vers la thromboembolie.",
+     "pourquoi_pas": {
+      "0": "L'absence de sibilance et le mollet enflé n'évoquent pas une exacerbation.",
+      "1": "L'anxiété est un diagnostic d'exclusion.",
+      "2": "Ni fièvre ni expectorations purulentes.",
+      "4": "Reporter est dangereux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-TEV-wells",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,638 @@
+{
+  "sujet": {
+    "rang": 40,
+    "titre": "Fatigue"
+  },
+  "note": "Lot 15, questions éclair.",
+  "questions": [
+    {
+      "id": "E-040-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-01"
+      ],
+      "enonce": "Quel trouble chercher d'emblée chez une personne qui consulte pour de la fatigue ?",
+      "choix": [
+        "Une dépression",
+        "Une acromégalie",
+        "Une porphyrie",
+        "Une sarcoïdose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La fatigue est un symptôme courant de la dépression et de l'anxiété.",
+      "sources": [
+        {
+          "extrait": "SRC-HLF-mentale",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-002",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-040-01"
+      ],
+      "enonce": "Quelle question dépiste la dépression chez une personne fatiguée ?",
+      "choix": [
+        "Avez-vous perdu l'intérêt ?",
+        "Avez-vous froid aux mains ?",
+        "Avez-vous des palpitations ?",
+        "Avez-vous des sueurs ?"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La perte d'intérêt et l'humeur triste sont les deux symptômes clés.",
+      "sources": [
+        {
+          "extrait": "SRC-HLF-mentale",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-GOD-psychosocial",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-003",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-040-02"
+      ],
+      "enonce": "Quelle distinction faire dès le début devant une « fatigue » ?",
+      "choix": [
+        "Faiblesse ou manque d'énergie",
+        "Fatigue du matin ou du soir",
+        "Début brusque ou graduel",
+        "Fatigue rare ou fréquente"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La faiblesse est un manque de force musculaire ; la fatigue, un manque d'énergie.",
+      "sources": [
+        {
+          "extrait": "SRC-HLF-distinction",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-02"
+      ],
+      "enonce": "Que suggère une faiblesse soudaine d'un seul côté du corps ?",
+      "choix": [
+        "Un accident vasculaire cérébral",
+        "Une fatigue liée au surmenage",
+        "Une fibromyalgie débutante",
+        "Une carence en fer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une perte soudaine de force dans une partie du corps exige une évaluation immédiate.",
+      "sources": [
+        {
+          "extrait": "SRC-HLF-faiblesse-brusque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-02"
+      ],
+      "enonce": "Quel examen confirme une carence en fer chez une femme fatiguée aux règles abondantes ?",
+      "choix": [
+        "Ferritine",
+        "Fer sérique seul",
+        "Vitamine B12",
+        "Réticulocytes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La ferritine est l'examen de choix pour la carence en fer.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-FER-ferritine",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BC-FER-cas",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-02"
+      ],
+      "enonce": "Quelle maladie cardiaque peut se présenter par une fatigue avec œdème des jambes ?",
+      "choix": [
+        "Insuffisance cardiaque",
+        "Péricardite aiguë",
+        "Communication interauriculaire",
+        "Extrasystoles isolées"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'œdème, la fatigue et la dyspnée sont typiques, mais non spécifiques, de l'insuffisance cardiaque.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-IC-presentation",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-007",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-02"
+      ],
+      "enonce": "Quel trouble du sommeil chercher si la fatigue persiste malgré le traitement d'une dépression ?",
+      "choix": [
+        "Apnée du sommeil",
+        "Somnambulisme",
+        "Terreurs nocturnes",
+        "Bruxisme"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une apnée non diagnostiquée peut entretenir la fatigue et le manque de motivation.",
+      "sources": [
+        {
+          "extrait": "SRC-CANMAT-echec",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-02"
+      ],
+      "enonce": "Quelle carence évoquer devant une fatigue avec paresthésies symétriques des pieds ?",
+      "choix": [
+        "Vitamine B12",
+        "Vitamine C",
+        "Vitamine K",
+        "Vitamine E"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle peut débuter par la fatigue puis donner une neuropathie.",
+      "sources": [
+        {
+          "extrait": "SRC-BC-B12-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-009",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-040-03"
+      ],
+      "enonce": "Que faut-il inclure dans la revue des médicaments d'une personne fatiguée ?",
+      "choix": [
+        "Les produits en vente libre",
+        "Les vaccins de l'enfance",
+        "Les écrans solaires",
+        "Les anciens antibiotiques"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Beaucoup de médicaments, y compris sans ordonnance, causent de la fatigue.",
+      "sources": [
+        {
+          "extrait": "SRC-HLF-medicaments",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-BCG-liste",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-03"
+      ],
+      "enonce": "Quelle classe de médicaments cause couramment de la somnolence et de la fatigue ?",
+      "choix": [
+        "Inhibiteurs du recaptage de la sérotonine",
+        "Inhibiteurs de l'enzyme de conversion",
+        "Inhibiteurs de la pompe à protons",
+        "Inhibiteurs de l'alpha-glucosidase"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les patients rapportent surtout une dysfonction sexuelle, de la somnolence, de la fatigue et un gain de poids.",
+      "sources": [
+        {
+          "extrait": "SRC-KATZ-effets",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-04"
+      ],
+      "enonce": "Qu'est-ce qui guide le choix des analyses devant une fatigue récente ?",
+      "choix": [
+        "L'histoire et l'examen",
+        "La demande du patient",
+        "L'âge seulement",
+        "La durée de la visite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une évaluation psychosociale, une histoire et un examen ciblés précisent si des analyses sont utiles.",
+      "sources": [
+        {
+          "extrait": "SRC-GOD-psychosocial",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-04"
+      ],
+      "enonce": "Quand répéter une TSH normale chez une personne fatiguée ?",
+      "choix": [
+        "Si l'état change",
+        "Chaque mois",
+        "Aux six mois",
+        "À chaque visite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une TSH normale écarte la plupart des dysfonctions ; la répéter sans changement est inutile.",
+      "sources": [
+        {
+          "extrait": "SRC-BCT-repeter",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-04"
+      ],
+      "enonce": "Chez quelle proportion des patients fatigués trouve-t-on une maladie physique claire en un an ?",
+      "choix": [
+        "Environ 8 %",
+        "Environ 40 %",
+        "Environ 60 %",
+        "Environ 90 %"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dans une grande étude en première ligne, une maladie somatique claire a été trouvée chez 8,2 % des patients.",
+      "sources": [
+        {
+          "extrait": "SRC-NIJ-somatique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-014",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-040-05"
+      ],
+      "enonce": "Que demander si le bilan d'une fatigue est normal ?",
+      "choix": [
+        "Ses événements de vie récents",
+        "Ses vaccins de voyage",
+        "Ses maladies de l'enfance",
+        "Ses chirurgies anciennes"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le surmenage, le manque de sommeil, l'inquiétude ou l'ennui expliquent souvent la fatigue.",
+      "sources": [
+        {
+          "extrait": "SRC-HLF-circonstances",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-015",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-040-05"
+      ],
+      "enonce": "Quelle durée de sommeil viser chez un adulte de 40 ans fatigué ?",
+      "choix": [
+        "7 à 9 heures",
+        "5 à 6 heures",
+        "4 à 5 heures",
+        "10 à 12 heures"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les directives canadiennes ajoutent des heures de coucher et de lever régulières.",
+      "sources": [
+        {
+          "extrait": "SRC-MVA-sommeil",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-06"
+      ],
+      "enonce": "Quel symptôme caractérise l'encéphalomyélite myalgique (fatigue chronique) ?",
+      "choix": [
+        "Malaise après l'effort",
+        "Fièvre quotidienne",
+        "Perte de poids",
+        "Faiblesse d'un côté"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les symptômes s'aggravent après un effort physique ou mental, parfois un jour ou deux plus tard.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-criteres",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLM-delai",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-06"
+      ],
+      "enonce": "Depuis combien de temps la fatigue doit-elle durer pour évoquer une encéphalomyélite myalgique ?",
+      "choix": [
+        "Plus de six mois",
+        "Plus de deux semaines",
+        "Plus de six semaines",
+        "Plus de cinq ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les critères exigent plus de six mois, un malaise après l'effort et un sommeil non réparateur.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-criteres",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-018",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-040-06"
+      ],
+      "enonce": "Quel rôle le médecin garde-t-il auprès d'une personne atteinte de fatigue chronique ?",
+      "choix": [
+        "Soutien et vigilance",
+        "Congé du suivi",
+        "Bilans mensuels",
+        "Exercice intense imposé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le soutien aide, et une nouvelle maladie peut survenir plus tard.",
+      "sources": [
+        {
+          "extrait": "SRC-HLMS-groupe",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-NIJ-somatique",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-040-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-040-06",
+        "KE-040-01"
+      ],
+      "enonce": "Quel trouble associé chercher dans l'encéphalomyélite myalgique ?",
+      "choix": [
+        "Une dépression",
+        "Une psychose",
+        "Une manie",
+        "Une démence"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La dépression y est fréquente et aggrave les autres symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-depression",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

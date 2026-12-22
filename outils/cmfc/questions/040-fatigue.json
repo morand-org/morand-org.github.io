@@ -1,0 +1,745 @@
+{
+ "sujet": {
+  "rang": 40,
+  "titre": "Fatigue"
+ },
+ "note": "Lot 15. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-040-01",
+   "milieu": "bureau",
+   "vignette": "Jasmine, 36 ans, infirmière, consulte pour une fatigue présente depuis deux mois. Elle alterne les quarts de jour et de nuit et a deux jeunes enfants. Elle demande « un bilan complet, avec la thyroïde, les vitamines et tout ». Elle ne prend pas de médicament. Vous n'avez pas encore commencé l'anamnèse ciblée.",
+   "questions": [
+    {
+     "id": "Q-040-001",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-040-01"
+     ],
+     "enonce": "Quelles questions servent à dépister la cause psychiatrique la plus fréquente de fatigue ? Choisissez-en DEUX.",
+     "choix": [
+      "Avez-vous perdu l'intérêt pour vos activités ?",
+      "Avez-vous des palpitations à l'effort ?",
+      "Vous sentez-vous triste ou désespérée ?",
+      "Avez-vous froid plus que les autres ?",
+      "Avez-vous des ganglions enflés ?",
+      "Avez-vous des douleurs aux articulations ?"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "La fatigue est un symptôme courant de la dépression et de l'anxiété. L'humeur triste et la perte d'intérêt sont les deux questions clés.",
+     "pourquoi_pas": {
+      "1": "Les palpitations orientent vers une cause cardiaque, une anémie ou la thyroïde.",
+      "3": "La frilosité oriente vers l'hypothyroïdie.",
+      "4": "Des adénopathies orientent vers une infection ou une maladie hématologique.",
+      "5": "Les arthralgies orientent vers une maladie inflammatoire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLF-mentale",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GOD-psychosocial",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-002",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-040-02"
+     ],
+     "enonce": "Elle nie toute tristesse. Elle précise : « Je n'ai plus de force dans les jambes pour monter l'escalier, mais je ne suis pas endormie. » Que faut-il clarifier d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Le nombre d'heures de travail par semaine",
+      "La qualité de sa relation de couple",
+      "Sa consommation de café",
+      "S'il s'agit de faiblesse ou de fatigue",
+      "Son poids à la naissance des enfants"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La faiblesse est un manque de force musculaire ; la fatigue est un manque d'énergie. La distinction change le diagnostic différentiel et l'examen.",
+     "pourquoi_pas": {
+      "0": "Le travail compte, mais ne précise pas la nature du symptôme.",
+      "1": "Cette question vient plus tard, si la fatigue se confirme.",
+      "2": "La caféine joue sur le sommeil, pas sur la force.",
+      "4": "Sans lien avec la distinction à faire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLF-distinction",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-003",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-040-02"
+     ],
+     "enonce": "L'examen montre une force normale. Elle est pâle et ses règles durent huit jours, abondantes depuis la pose d'un stérilet de cuivre. Quel examen ciblé demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Hémogramme et ferritine",
+      "Dosage de la vitamine D",
+      "Anticorps antinucléaires",
+      "Sérologie de la maladie de Lyme",
+      "Cortisol du matin"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La pâleur et les règles abondantes sont des indications précises : on cherche une carence en fer, et la ferritine est l'examen de choix.",
+     "pourquoi_pas": {
+      "1": "Le dosage de routine de la vitamine D n'est pas recommandé.",
+      "2": "Sans signe articulaire ou cutané, ce test donne surtout des faux positifs.",
+      "3": "Rien n'évoque une exposition aux tiques.",
+      "4": "Aucun signe d'insuffisance surrénale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-FER-ferritine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BC-FER-cas",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-040-04"
+     ],
+     "enonce": "Elle insiste pour ajouter « tous les tests possibles ». Quelle est la meilleure explication ? Choisissez-en UNE.",
+     "choix": [
+      "Les tests étendus sont remboursés une fois par an",
+      "Une cause grave est trouvée chez la moitié des patients",
+      "L'histoire et l'examen guident le choix des tests",
+      "Les tests seront faits si la fatigue dure un an",
+      "Un bilan normal écarte toute maladie"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Devant une fatigue récente, l'évaluation psychosociale, l'anamnèse et l'examen ciblés déterminent les examens utiles. Une maladie physique claire n'est trouvée que chez environ 8 % des patients en un an.",
+     "pourquoi_pas": {
+      "0": "Le remboursement n'est pas un critère clinique.",
+      "1": "Seule une minorité reçoit un diagnostic grave.",
+      "3": "La décision suit les indices, pas un délai fixe d'un an.",
+      "4": "Un bilan normal ne remplace pas le suivi."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GOD-psychosocial",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NIJ-somatique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CHOISIR-MF-bilans",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-040-02",
+   "milieu": "domicile",
+   "vignette": "Vous visitez Bernard, 81 ans, à domicile. Depuis trois semaines, il dort dans son fauteuil et ne sort plus. Son épouse croit qu'il « vieillit d'un coup ». Son dossier montre : hypertension, insuffisance cardiaque, zona il y a un mois. Médicaments : métoprolol (dose doublée il y a un mois), prégabaline (commencée il y a un mois), furosémide, et un sirop pour le rhume acheté en pharmacie.",
+   "questions": [
+    {
+     "id": "Q-040-005",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-040-03"
+     ],
+     "enonce": "Vous videz avec lui l'armoire à pharmacie, qui contient aussi des produits en vente libre. Lesquels peuvent expliquer la fatigue ? Choisissez-en TROIS.",
+     "choix": [
+      "Le métoprolol",
+      "L'acétaminophène au coucher",
+      "La prégabaline",
+      "Le calcium",
+      "Le sirop pour le rhume",
+      "La vitamine D",
+      "Le docusate",
+      "La lotion de calamine",
+      "La lidocaïne topique"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Beaucoup de médicaments causent de la fatigue, y compris les produits en vente libre. Le bêtabloquant augmenté, la prégabaline récente et un sirop contenant un antihistaminique sont les suspects.",
+     "pourquoi_pas": {
+      "1": "L'acétaminophène à dose usuelle n'est pas sédatif.",
+      "3": "Le calcium constipe, sans sédation à dose usuelle.",
+      "5": "La vitamine D à dose usuelle ne fatigue pas.",
+      "6": "Le docusate agit dans l'intestin.",
+      "7": "Un produit topique sans effet général.",
+      "8": "L'absorption topique est trop faible pour causer de la fatigue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLF-medicaments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCG-liste",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-040-02"
+     ],
+     "enonce": "Quels autres symptômes cherchez-vous en priorité, vu ses antécédents ? Choisissez-en DEUX.",
+     "choix": [
+      "Essoufflement en position couchée",
+      "Démangeaisons du cuir chevelu",
+      "Goût métallique le matin",
+      "Prise de poids rapide",
+      "Crampes des doigts à l'écriture",
+      "Vision floue de près"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "La fatigue est un symptôme typique mais non spécifique de l'insuffisance cardiaque : l'orthopnée et la prise de poids rapide signalent une décompensation.",
+     "pourquoi_pas": {
+      "1": "Sans lien avec les causes graves de fatigue.",
+      "2": "Symptôme peu spécifique qui n'oriente pas ici.",
+      "4": "Évoque une dystonie ou un usage excessif.",
+      "5": "La presbytie n'explique pas la fatigue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BC-IC-presentation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLF-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-040-03"
+     ],
+     "enonce": "Il n'est pas en décompensation. Son pouls est à 46, sa tension à 98/60, et il est étourdi debout. Que faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Ajouter un antidépresseur stimulant",
+      "Réduire le métoprolol et cesser le sirop",
+      "Augmenter le furosémide",
+      "Demander un test de sommeil",
+      "Prescrire des suppléments de fer"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La bradycardie et l'hypotension depuis l'augmentation du bêtabloquant désignent un effet indésirable. On corrige les médicaments en cause avant de chercher plus loin, sans cesser brusquement le bêtabloquant.",
+     "pourquoi_pas": {
+      "0": "Un nouveau médicament sans revoir les autres crée une cascade.",
+      "2": "Augmenter le diurétique aggraverait l'hypotension.",
+      "3": "Une apnée est possible, mais la cause évidente se règle d'abord.",
+      "4": "Aucun indice de carence en fer."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLF-medicaments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CAS-questions",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-008",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-040-02",
+      "KE-040-03"
+     ],
+     "enonce": "Son pouls remonte à 64 et il va mieux. Quatre jours plus tard, sa fille appelle : depuis une heure, il ne bouge plus le bras droit. Que conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Reprendre l'ancienne dose de métoprolol",
+      "Une visite à domicile en fin de journée",
+      "Une physiothérapie dès cette semaine",
+      "Un appel de suivi le lendemain",
+      "Un appel immédiat au 911"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Une faiblesse soudaine dans une partie du corps n'est pas de la fatigue : elle évoque un accident vasculaire cérébral et exige une évaluation immédiate.",
+     "pourquoi_pas": {
+      "0": "Le bêtabloquant n'a rien à voir avec un déficit focal soudain.",
+      "1": "Attendre fait perdre la fenêtre de traitement.",
+      "2": "La réadaptation vient après le diagnostic.",
+      "3": "Reporter au lendemain est dangereux."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLF-faiblesse-brusque",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-040-03",
+   "milieu": "bureau",
+   "vignette": "Olivier, 47 ans, gestionnaire, revient pour la troisième fois en deux mois pour sa fatigue. Votre examen était normal. L'hémogramme, la glycémie, la créatinine, les enzymes du foie et la TSH étaient normaux. Il ne remplit pas les critères de dépression. Il ne ronfle pas. Il a accepté une promotion il y a trois mois, et sa mère a été hébergée le même mois. Il demande de refaire la TSH.",
+   "questions": [
+    {
+     "id": "Q-040-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-040-04"
+     ],
+     "enonce": "Que répondez-vous au sujet de la TSH ? Choisissez-en UNE.",
+     "choix": [
+      "La refaire chaque mois jusqu'à une valeur anormale",
+      "Ajouter la T3 et la T4 libres",
+      "Ne pas la refaire sans changement clinique",
+      "Faire une échographie de la thyroïde",
+      "Essayer la lévothyroxine à faible dose"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une TSH normale écarte la plupart des dysfonctions de la thyroïde. Il est inutile de la répéter tant que l'état clinique ne change pas.",
+     "pourquoi_pas": {
+      "0": "La répétition sans changement clinique n'apporte rien.",
+      "1": "Ces dosages n'ajoutent pas d'information quand la TSH est normale.",
+      "3": "L'échographie n'évalue pas la fonction.",
+      "4": "Traiter une thyroïde normale expose à des effets indésirables."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BCT-repeter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCT-exclut",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-010",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-040-05"
+     ],
+     "enonce": "Quelle question a le plus de chances de faire avancer la consultation ? Choisissez-en UNE.",
+     "choix": [
+      "Quel autre test aimeriez-vous passer ?",
+      "Êtes-vous certain de dire toute la vérité ?",
+      "Votre père était-il fatigué à votre âge ?",
+      "Que se passait-il dans votre vie au début ?",
+      "Prenez-vous assez de vitamines ?"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Les autres troubles étant écartés, on aide le patient à relier sa fatigue aux circonstances de sa vie : ici, une promotion et l'hébergement de sa mère le même mois.",
+     "pourquoi_pas": {
+      "0": "Cela relance la quête d'examens sans explorer la cause probable.",
+      "1": "Un ton accusateur brise l'alliance.",
+      "2": "L'histoire familiale de fatigue apporte peu.",
+      "4": "Les vitamines détournent de l'enjeu."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLF-circonstances",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GOD-psychosocial",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-011",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-040-05"
+     ],
+     "enonce": "Il fait lui-même le lien avec son horaire : il dort cinq heures et répond à ses courriels la nuit. Quelles mesures proposez-vous d'abord ? Choisissez-en DEUX.",
+     "choix": [
+      "Un hypnotique chaque soir",
+      "Un horaire de sommeil régulier de 7 à 9 heures",
+      "Une vitamine B12 injectable",
+      "Une limite au travail en soirée",
+      "Un arrêt de travail de six mois",
+      "Un stimulant le matin"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Les directives canadiennes recommandent 7 à 9 heures de sommeil à heures régulières. Agir sur le surmenage et le manque de sommeil vise la cause.",
+     "pourquoi_pas": {
+      "0": "Un hypnotique ne règle pas la privation volontaire de sommeil.",
+      "2": "Sans carence démontrée, la B12 n'aide pas.",
+      "4": "Un long arrêt n'est pas justifié avant des ajustements simples.",
+      "5": "Un stimulant masque la dette de sommeil."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MVA-sommeil",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLF-circonstances",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-040-04",
+      "KE-040-06"
+     ],
+     "enonce": "Quel suivi proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une visite prévue pour réévaluer les symptômes",
+      "Un congé définitif du suivi pour ce problème",
+      "Une consultation en médecine interne",
+      "Un nouveau bilan complet chaque trimestre",
+      "Un suivi seulement par la pharmacienne"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La plupart des diagnostics associés à la fatigue sont posés après la première consultation. Une visite prévue permet de réévaluer sans multiplier les tests.",
+     "pourquoi_pas": {
+      "1": "Fermer le dossier fait manquer une cause qui se révèle plus tard.",
+      "2": "Sans signe d'alarme, la consultation n'est pas nécessaire.",
+      "3": "Un bilan répété sans indice augmente les faux positifs.",
+      "4": "La pharmacienne n'évalue pas l'évolution clinique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NIJ-somatique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-NIJ-grave",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-040-04",
+   "milieu": "bureau",
+   "vignette": "Vous suivez Catherine, 41 ans, qui a reçu il y a un an un diagnostic d'encéphalomyélite myalgique (syndrome de fatigue chronique) après une grippe. Elle a cessé son travail de comptable. Un ami lui a conseillé un programme d'exercice intense. Le lendemain ou le surlendemain de chaque effort, elle est alitée. Elle craint que vous la trouviez « paresseuse ».",
+   "questions": [
+    {
+     "id": "Q-040-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-040-06"
+     ],
+     "enonce": "Quel élément de cette histoire est le plus caractéristique de ce diagnostic ? Choisissez-en UNE.",
+     "choix": [
+      "L'arrêt complet de son travail",
+      "Le début après une grippe",
+      "L'apparition vers la quarantaine",
+      "La crainte du jugement d'autrui",
+      "L'aggravation retardée après l'effort"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Le malaise après l'effort, souvent retardé d'un jour ou deux, fait partie des critères, avec la baisse de fonction depuis plus de six mois et le sommeil non réparateur.",
+     "pourquoi_pas": {
+      "0": "L'arrêt du travail témoigne de la perte de fonction, qui n'est pas spécifique.",
+      "1": "Un début après une infection est fréquent sans être un critère.",
+      "2": "L'âge n'est pas un critère.",
+      "3": "La crainte du jugement est compréhensible, mais non diagnostique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLM-criteres",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLM-delai",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-040-06"
+     ],
+     "enonce": "Que lui dites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "« Il faut pousser malgré la fatigue. »",
+      "« Il n'y a plus rien à faire contre cette maladie. »",
+      "« Vos tests sont normaux, donc tout va bien. »",
+      "« Votre maladie est réelle et je vais vous suivre. »",
+      "« Reprenez le travail, cela vous changera les idées. »"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Quand la fatigue devient chronique, le soutien du médecin est un traitement en soi. Valider l'expérience maintient l'alliance.",
+     "pourquoi_pas": {
+      "0": "Forcer l'effort aggrave les symptômes dans cette maladie.",
+      "1": "Le fatalisme est à éviter : des stratégies aident.",
+      "2": "Des tests normaux ne nient pas la maladie.",
+      "4": "Une reprise précipitée risque une rechute."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLMS-groupe",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLM-criteres",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-015",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-040-06"
+     ],
+     "enonce": "Six mois plus tard, sa fatigue est différente : elle a perdu 5 kg et transpire la nuit. Quelle est votre conduite ? Choisissez-en UNE.",
+     "choix": [
+      "Attribuer ces symptômes à sa maladie connue",
+      "Chercher une nouvelle maladie",
+      "Augmenter ses heures de repos",
+      "Changer de groupe de soutien",
+      "Prescrire un anxiolytique"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un diagnostic de fatigue chronique n'immunise pas contre les autres maladies : une perte de poids et des sueurs nocturnes exigent une nouvelle évaluation.",
+     "pourquoi_pas": {
+      "0": "L'attribution automatique retarde le diagnostic d'une infection ou d'un cancer.",
+      "2": "Le repos n'explique ni la perte de poids ni les sueurs.",
+      "3": "Le soutien est utile, mais ne répond pas aux signes d'alarme.",
+      "4": "Un anxiolytique masquerait le problème."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NIJ-somatique",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLP-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-040-016",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-040-06",
+      "KE-040-01"
+     ],
+     "enonce": "Le bilan est normal et son poids se stabilise. Lors d'une visite, elle pleure et dit ne plus voir ses amis. Que cherchez-vous à cette visite ? Choisissez-en DEUX.",
+     "choix": [
+      "Une dépression associée",
+      "Un trouble de l'audition",
+      "Des idées suicidaires",
+      "Une carence en vitamine C",
+      "Une allergie alimentaire",
+      "Un trouble du goût"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "La dépression est fréquente dans cette maladie et aggrave les autres symptômes. Devant une détresse, on demande directement s'il y a des idées suicidaires.",
+     "pourquoi_pas": {
+      "1": "Sans lien avec la détresse exprimée.",
+      "3": "Rien n'oriente vers une carence.",
+      "4": "Aucun indice d'allergie.",
+      "5": "Sans lien avec la visite."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLM-depression",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-CCSMH-DEP-suicide",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

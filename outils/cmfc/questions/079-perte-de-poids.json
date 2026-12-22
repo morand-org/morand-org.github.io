@@ -1,0 +1,557 @@
+{
+ "sujet": {
+  "rang": 79,
+  "titre": "Perte de poids"
+ },
+ "note": "Lot 15. Questions originales ; non relues par un médecin.",
+ "cas": [
+  {
+   "id": "C-079-01",
+   "milieu": "bureau",
+   "vignette": "Thérèse, 78 ans, vit seule depuis le décès de son mari il y a dix mois. Sa fille l'accompagne parce que « ses robes flottent ». Thérèse dit qu'elle n'essaie pas de maigrir et qu'elle ne s'est pas pesée. Elle prend de la metformine, de la digoxine et du donépézil, commencé il y a six mois. Elle pèse aujourd'hui 52 kg.",
+   "questions": [
+    {
+     "id": "Q-079-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-079-02"
+     ],
+     "enonce": "Quelle première démarche permet de confirmer la perte et d'en situer le début ? Choisissez-en UNE.",
+     "choix": [
+      "Demander à la patiente d'estimer son ancien poids",
+      "Comparer avec les poids inscrits au dossier",
+      "Mesurer le tour de taille",
+      "Calculer l'indice de masse corporelle",
+      "Peser la patiente chaque semaine avant d'agir"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Un relevé du poids tenu à jour permet de savoir si la perte est réelle, combien et depuis quand. Une perte de 4,5 kg ou de 5 % en 6 à 12 mois est significative.",
+     "pourquoi_pas": {
+      "0": "L'estimation de mémoire est peu fiable, surtout avec un trouble cognitif.",
+      "2": "Le tour de taille n'indique pas l'évolution sans mesure antérieure.",
+      "3": "L'indice décrit l'état actuel, pas le changement.",
+      "4": "Attendre des pesées répétées retarde l'évaluation d'une perte déjà visible."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-seuil",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCG-poids",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-002",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-079-01"
+     ],
+     "enonce": "Le dossier montre 58 kg il y a neuf mois. Quels éléments de cette histoire peuvent contribuer à la perte de poids ? Choisissez-en TROIS.",
+     "choix": [
+      "Le deuil",
+      "Le donépézil",
+      "La metformine",
+      "L'âge en soi",
+      "Le fait d'être accompagnée",
+      "Le port de vêtements amples",
+      "La vie en appartement",
+      "L'absence de pèse-personne",
+      "Son ancienne profession"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "a_choisir": 3,
+     "explication": "Les causes sont physiques, psychologiques et sociales. Les médicaments comptent parmi elles : la metformine et les inhibiteurs de la cholinestérase coupent l'appétit chez certains. La dépression et la démence aussi.",
+     "pourquoi_pas": {
+      "3": "L'âge seul n'explique pas une perte de 10 % en neuf mois.",
+      "4": "La présence de sa fille est une aide, pas une cause.",
+      "5": "Les vêtements amples sont une conséquence.",
+      "6": "Le type de logement n'est pas une cause en soi.",
+      "7": "L'absence de balance retarde la découverte sans la causer.",
+      "8": "Sans lien avec la perte récente."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-medicaments",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ALI-cause",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLP-causes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-003",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-079-01"
+     ],
+     "enonce": "L'anamnèse ne révèle ni douleur, ni toux, ni trouble digestif. À l'examen, quels éléments sont les plus utiles pour chercher la cause ? Choisissez-en DEUX.",
+     "choix": [
+      "La bouche et les dents",
+      "La vision des couleurs",
+      "La glande thyroïde",
+      "L'amplitude des épaules",
+      "L'audition au diapason",
+      "La longueur des membres"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Des problèmes de bouche qui gênent l'alimentation et une hyperthyroïdie sont des causes fréquentes et traitables ; l'examen les cherche.",
+     "pourquoi_pas": {
+      "1": "La vision des couleurs n'oriente pas vers une cause de perte de poids.",
+      "3": "L'amplitude des épaules évalue la fonction, pas la cause.",
+      "4": "L'audition n'est pas en cause ici.",
+      "5": "La longueur des membres n'apporte rien."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-079-01"
+     ],
+     "enonce": "L'examen est normal. Quel premier groupe d'examens demandez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Une tomographie par émission de positons",
+      "Des marqueurs tumoraux multiples",
+      "Une hémoglobine glyquée seule, puis suivi dans un an",
+      "Une gastroscopie et une coloscopie d'emblée",
+      "Formule sanguine, bilan de base, glycémie et TSH"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Le bilan de départ vise les causes courantes : diabète, hyperthyroïdie, infection, maladie du rein ou du foie. L'imagerie et l'endoscopie suivent les indices.",
+     "pourquoi_pas": {
+      "0": "Cet examen n'est pas une première étape sans indice de cancer.",
+      "1": "Les marqueurs manquent de spécificité et mènent à de fausses pistes.",
+      "2": "Une seule analyse et un délai d'un an ne suffisent pas devant une perte de 10 %.",
+      "3": "L'endoscopie se justifie par des symptômes ou une anémie."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ALI-cause",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-079-02",
+   "milieu": "domicile",
+   "vignette": "Vous suivez Édouard, 84 ans, en centre d'hébergement. En six mois, il a perdu 7 kg (10 %). L'anamnèse, l'examen, le bilan sanguin, la radiographie pulmonaire et la recherche de sang occulte n'ont pas montré de cause. Il a une démence modérée et mange la moitié de ses repas. Sa famille veut « passer tous les tests ».",
+   "questions": [
+    {
+     "id": "Q-079-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-079-03"
+     ],
+     "enonce": "Que dites-vous à la famille au sujet de l'absence de cause ? Choisissez-en UNE.",
+     "choix": [
+      "Un cancer caché est presque certain",
+      "Une cause sera trouvée si on multiplie les examens",
+      "La cause reste inconnue dans près du quart des cas",
+      "La perte de poids est normale à son âge",
+      "La perte est sans effet sur sa santé"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Chez la personne âgée, jusqu'au quart des pertes de poids involontaires restent sans cause identifiée. La perte est tout de même associée à une mortalité plus élevée en un an : elle demande un suivi.",
+     "pourquoi_pas": {
+      "0": "Un cancer est une cause parmi d'autres, et l'évaluation de base est normale.",
+      "1": "Multiplier les examens apporte des faux positifs et de l'inconfort.",
+      "3": "Une perte de 10 % n'est pas normale à quelque âge que ce soit.",
+      "4": "Elle est associée à une perte de fonction et à une mortalité plus élevée."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ALI-cause",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ALI-mortalite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-006",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-079-03"
+     ],
+     "enonce": "Quelles mesures mettez-vous en place maintenant ? Choisissez-en DEUX.",
+     "choix": [
+      "Évaluation par une diététiste",
+      "Sonde d'alimentation permanente",
+      "Régime faible en sel et en gras",
+      "Revue des médicaments qui coupent l'appétit",
+      "Isolement pendant les repas",
+      "Jeûne avant les analyses mensuelles"
+     ],
+     "bonnes": [
+      0,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "La diététiste adapte l'alimentation au mode de vie, et la revue des médicaments retire ceux qui nuisent à l'appétit.",
+     "pourquoi_pas": {
+      "1": "Une sonde n'est pas indiquée d'emblée et est invasive dans la démence.",
+      "2": "Un régime restrictif aggrave la perte de poids.",
+      "4": "Manger seul réduit souvent les apports.",
+      "5": "Des jeûnes répétés nuisent davantage."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-dietetiste",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLP-medicaments",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-079-03"
+     ],
+     "enonce": "Quel suivi proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Pesée régulière et réévaluation périodique des symptômes",
+      "Nouvelle évaluation seulement s'il perd encore 10 %",
+      "Tomodensitométrie du corps entier chaque trimestre",
+      "Arrêt des pesées pour réduire l'anxiété",
+      "Prochaine visite à l'examen annuel"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Quand la cause reste inconnue, on suit le poids et on réévalue périodiquement : une cause peut se révéler avec le temps.",
+     "pourquoi_pas": {
+      "1": "Attendre une nouvelle perte de 10 % est trop tardif.",
+      "2": "L'imagerie répétée sans indice n'est pas utile.",
+      "3": "Sans pesée, on perd le seul repère objectif.",
+      "4": "Un an est trop long devant une perte active."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ALI-cause",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ALI-mortalite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-008",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-079-03",
+      "KE-079-01"
+     ],
+     "enonce": "Deux mois plus tard, le poids baisse encore. Le personnel note qu'il grimace et refuse les aliments solides. Quelle est la prochaine étape ? Choisissez-en UNE.",
+     "choix": [
+      "Commencer un stimulant de l'appétit",
+      "Demander une tomodensitométrie abdominale",
+      "Augmenter la dose de son inhibiteur de la cholinestérase",
+      "Examiner la bouche et la déglutition",
+      "Conclure à une progression de la démence"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Un nouvel indice relance la recherche de cause : la douleur à la bouche et les troubles de la déglutition réduisent les apports et se traitent.",
+     "pourquoi_pas": {
+      "0": "Un stimulant masquerait le problème sans le régler.",
+      "1": "L'indice est à la bouche, pas à l'abdomen.",
+      "2": "Cette classe peut réduire l'appétit.",
+      "4": "Attribuer tout à la démence fait manquer une cause traitable."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-079-03",
+   "milieu": "bureau",
+   "vignette": "Karim, 34 ans, cuisinier, arrivé d'Algérie il y a deux ans, consulte pour une perte de poids. Il est passé de 82 à 74 kg en trois mois, et ses poids figurent au dossier. Il mange plus qu'avant. Il a chaud, tremble des mains et dort mal. Il ne tousse pas et n'a pas de fièvre. Pouls à 112, régulier. Il ne prend pas de médicament.",
+   "questions": [
+    {
+     "id": "Q-079-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-079-01"
+     ],
+     "enonce": "Quel examen a le plus de chances de confirmer la cause ? Choisissez-en UNE.",
+     "choix": [
+      "Test cutané à la tuberculine",
+      "Dosage de la TSH",
+      "Coloscopie",
+      "Sérologie du virus de l'immunodéficience humaine",
+      "Cortisol du matin"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une perte de poids avec appétit conservé, tremblement, chaleur et tachycardie évoque une hyperthyroïdie ; la TSH est le premier examen.",
+     "pourquoi_pas": {
+      "0": "La tuberculose est à considérer selon le pays d'origine, mais il n'a ni toux ni fièvre.",
+      "2": "Sans symptôme digestif, la coloscopie n'est pas prioritaire.",
+      "3": "Le test est raisonnable à offrir, mais il n'explique pas le tremblement et la chaleur.",
+      "4": "L'insuffisance surrénale donne une perte d'appétit et une hypotension."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-BCT-exclut",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-010",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-079-01"
+     ],
+     "enonce": "La TSH est normale. Quelles questions orientent vers les autres causes d'une perte de poids avec appétit augmenté ? Choisissez-en DEUX.",
+     "choix": [
+      "Avez-vous soif et urinez-vous beaucoup ?",
+      "Avez-vous mal aux genoux le matin ?",
+      "Vos selles sont-elles grasses ?",
+      "Avez-vous des engourdissements d'une main ?",
+      "Avez-vous des éternuements au printemps ?",
+      "Avez-vous mal à la tête à l'effort ?"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "a_choisir": 2,
+     "explication": "Une perte de poids malgré un bon appétit fait penser au diabète (soif, polyurie) et à la malabsorption (selles grasses ou fréquentes).",
+     "pourquoi_pas": {
+      "1": "Une gonalgie n'explique pas la perte de poids.",
+      "3": "Un engourdissement isolé d'une main évoque un canal carpien.",
+      "4": "Une rhinite saisonnière ne fait pas maigrir.",
+      "5": "Une céphalée d'effort demande une autre évaluation, sans lien avec le poids."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-079-01"
+     ],
+     "enonce": "Il a soif, urine la nuit, et sa glycémie aléatoire est à 24 mmol/L avec des cétones modérées dans l'urine. Quelle est la conduite ? Choisissez-en UNE.",
+     "choix": [
+      "Metformine et rendez-vous dans trois mois",
+      "Diète et nouvelle glycémie à jeun la semaine prochaine",
+      "Un sulfonylurée à faible dose",
+      "Un inhibiteur du SGLT2",
+      "Évaluation urgente et insuline"
+     ],
+     "bonnes": [
+      4
+     ],
+     "explication": "Une hyperglycémie marquée avec cétose et perte de poids traduit une décompensation : l'insuline est le traitement initial, et l'acidocétose doit être écartée sans délai.",
+     "pourquoi_pas": {
+      "0": "La metformine seule ne suffit pas en décompensation métabolique.",
+      "1": "Reporter expose à l'acidocétose.",
+      "2": "Un sulfonylurée est inefficace si le déficit en insuline est majeur.",
+      "3": "Cette classe augmente le risque d'acidocétose."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DC-PH-insuline-initiale",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-DC-URG-messages",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-079-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-079-02"
+     ],
+     "enonce": "Traité, il reprend 3 kg. Quel usage du poids proposez-vous pour la suite ? Choisissez-en UNE.",
+     "choix": [
+      "Le noter à chaque visite, sur la même balance",
+      "Le noter seulement s'il s'en inquiète",
+      "Le remplacer par le tour de taille",
+      "Le laisser au soin de la diététiste",
+      "Cesser de le noter une fois la cible atteinte"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un relevé constant permet de repérer tôt une nouvelle perte et d'en dater le début.",
+     "pourquoi_pas": {
+      "1": "Le patient remarque souvent la perte tardivement.",
+      "2": "Le tour de taille n'est pas suivi de façon aussi fiable pour une perte.",
+      "3": "La diététiste contribue, mais le dossier médical doit garder la mesure.",
+      "4": "La surveillance reste utile après l'atteinte de la cible."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLP-seuil",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

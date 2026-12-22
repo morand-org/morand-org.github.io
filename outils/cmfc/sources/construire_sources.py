@@ -4961,6 +4961,261 @@ AO("SRC-", {
   "INESSS-NIV-definition": ["KE-084-07"], "INESSS-NIV-revision": ["KE-084-07"], "SCP-PRN-validite": ["KE-084-01"],
 })
 
+# --- Lot 15 : cancer, perte de poids, fatigue, obésité, habitudes de vie, maladie chronique, problèmes multiples ---
+L15 = "lot15/"
+OCU = "https://obesitycanada.ca/guidelines/"
+def BG(id, titre, chemin, portee, extraits):
+    return SX(id, titre, "Ministère de la Santé de la Colombie-Britannique et Doctors of BC (BC Guidelines)", "Page consultée le 22 décembre 2026", 2026, 4, "Ligne directrice provinciale", "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/" + chemin, portee, extraits)
+def CF(id, titre, ref, annee, lien, portee, extraits):
+    return SX(id, titre, "Le Médecin de famille canadien (Collège des médecins de famille du Canada)", ref, annee, 5, "Synthèse clinique canadienne", lien, portee, extraits, verif=VERIF_PMC11)
+SOURCES += [
+  SX("SRC-OC-ADULTE-2020", "Canadian Adult Obesity Clinical Practice Guideline (recommandations et messages clés par chapitre)", "Obésité Canada et Association canadienne des médecins et chirurgiens bariatriques", "Lignes directrices 2020, chapitre sur la pharmacothérapie mis à jour en 2025 ; page consultée le 22 décembre 2026", 2025, 1, "Ligne directrice nationale", "https://obesitycanada.ca/guidelines/", "Adultes vivant avec l'obésité.", [
+     E("SRC-OBA-definition", "Epidemiology of Adult Obesity", ["Obesity, defined as a BMI ≥ 30 kg/m 2", "Overweight, defined as a BMI between 25 and 29.9 kg/m 2"], ["KE-071-01"], L15+"oc-prim.txt"),
+     E("SRC-OBA-mesures", "Assessment of People Living with Obesity", ["Healthcare providers can measure height, weight and calculate Body Mass Index (BMI) in all adults (Level 2a, Grade B), and measure waist circumference in individuals with a BMI 25–35 kg/m 2 (Level 2b, Grade B)."], ["KE-071-01"], L15+"oc-prim.txt"),
+     E("SRC-OBA-imc-limite", "Epidemiology of Adult Obesity", ["Health professionals should not rely solely on BMI to predict an individual’s health risk but use it in conjunction with other screening and assessment tools."], ["KE-071-01", "KE-071-02"], L15+"oc-prim.txt"),
+     E("SRC-OBA-5a", "Assessment of People Living with Obesity", ["use the 5As framework to initiate the discussion by asking for their permission and assessing their readiness to initiate treatment"], ["KE-071-05", "KE-071-01", "KE-046-02"], L15+"oc-prim.txt"),
+     E("SRC-OBA-anamnese", "Assessment of People Living with Obesity", ["We suggest a comprehensive history to identify root causes of weight gain as well as complications of obesity and potential barriers to treatment be included in the assessment"], ["KE-071-02", "KE-071-04"], L15+"oc-prim.txt"),
+     E("SRC-OBA-bilan", "Assessment of People Living with Obesity", ["We recommend blood pressure measurement in both arms, fasting glucose or glycated hemoglobin and lipid profile to determine cardiometabolic risk and, where appropriate, ALT to screen for nonalcoholic fatty liver disease"], ["KE-071-02"], L15+"oc-prim.txt"),
+     E("SRC-OBA-edmonton", "Assessment of People Living with Obesity", ["We suggest providers consider using the Edmonton Obesity Staging System to determine the severity of obesity and to guide clinical decision making"], ["KE-071-01", "KE-071-02"], L15+"oc-prim.txt"),
+     E("SRC-OBA-prejuges", "Reducing Weight Bias", ["Healthcare providers should assess their own attitudes and beliefs regarding obesity and consider how their attitudes and beliefs may influence care delivery", "We recommend that healthcare providers avoid making assumptions that an ailment or complaint a patient presents with is related to their body weight"], ["KE-071-04", "KE-071-02"], L15+"oc-prim.txt"),
+     E("SRC-OBA-interiorise", "Reducing Weight Bias", ["Healthcare providers should recognize that internalized weight bias (bias towards oneself) in people living with obesity can affect behavioural and health outcomes"], ["KE-071-04"], L15+"oc-prim.txt"),
+     E("SRC-OBA-pesee", "Reducing Weight Bias", ["Ask permission before weighing someone, and never weigh people in front of others"], ["KE-071-01", "KE-071-04"], L15+"oc-prim.txt"),
+     E("SRC-OBA-quotidien", "Enabling Participation in Activities of Daily Living", ["ask patients living with obesity if they have concerns about managing self-care activities such as bathing, getting dressed, bowel and/or bladder management, skin and/or wound care, foot care", "assess falls risk in people living with obesity"], ["KE-071-04"], L15+"oc-prim.txt"),
+     E("SRC-OBA-psychiatrie", "The Role of Mental Health", ["We recommend regular monitoring of weight, glucose and lipid profile in people with a mental health diagnosis who are taking medications associated with weight gain", "Healthcare providers can consider both efficacy and effects on body weight when choosing psychiatric medications"], ["KE-071-02"], L15+"oc-prim.txt"),
+     E("SRC-OBA-boulimie", "The Role of Mental Health", ["screening for mental illness (with a focus on depression, binge eating disorder and attention deficit hyperactivity disorder) is appropriate in all patients seeking obesity treatment"], ["KE-071-02", "KE-071-04"], L15+"oc-prim.txt"),
+     E("SRC-OBA-nutrition", "Medical Nutrition Therapy", ["Adults living with obesity should receive individualized medical nutrition therapy provided by a registered dietitian (when available)", "nutrition recommendations for adults of all body sizes should be personalized to meet individual values, preferences and treatment goals"], ["KE-071-06", "KE-046-03"], L15+"oc-prim.txt"),
+     E("SRC-OBA-5a7", "Medical Nutrition Therapy", ["Adults living with obesity and impaired glucose tolerance (prediabetes) should consider intensive lifestyle interventions that target a 5% to 7% weight loss"], ["KE-071-06", "KE-071-02"], L15+"oc-prim.txt"),
+     E("SRC-OBA-activite", "Physical Activity", ["Aerobic physical activity (30–60 minutes of moderate to vigorous intensity most days of the week) can be considered for adults who want to", "Regular physical activity, with and without weight loss, can improve many cardiometabolic risk factors"], ["KE-071-06", "KE-046-01"], L15+"oc-prim.txt"),
+     E("SRC-OBA-objectifs", "Effective Psychological and Behavioural Interventions", ["success in obesity management is related to improved health, function and quality of life resulting from achievable behavioural goals, and not on the amount of weight loss"], ["KE-071-06", "KE-071-05", "KE-046-05"], L15+"oc-prim.txt"),
+     E("SRC-OBA-suivi", "Effective Psychological and Behavioural Interventions", ["Healthcare providers should provide longitudinal care with consistent messaging", "Healthcare providers should provide follow-up sessions consistent with repetition and relevance to support the development of self-efficacy and intrinsic motivation."], ["KE-071-06", "KE-071-05", "KE-046-05", "KE-046-04"], L15+"oc-prim.txt"),
+     E("SRC-OBA-chirurgie", "Bariatric Surgery: Selection and Pre-Operative Workup", ["Bariatric surgery can be considered for people with BMI ≥ 40 kg/m2 or BMI ≥ 35 kg/m2 with at least one adiposity-related disease"], ["KE-071-06"], L15+"oc-prim.txt"),
+     E("SRC-OBA-tabac-chirurgie", "Bariatric Surgery: Selection and Pre-Operative Workup", ["Preoperative smoking cessation can minimize postoperative complications", "We suggest screening for and treatment of obstructive sleep apnea in people seeking bariatric surgery"], ["KE-071-06", "KE-071-02"], L15+"oc-prim.txt"),
+     ]),
+  JA("SRC-OC-PHARMA-2025", "Pharmacotherapy for obesity management in adults: 2025 clinical practice guideline update", "CMAJ 2025;197:E797", 2025, "10.1503/cmaj.250502", "Adultes vivant avec l'obésité.", [
+     E("SRC-OBP-indication", "Table 1", ["Pharmacotherapy for obesity management, in conjunction with health behaviour changes, should be offered to people with BMI ≥ 30,* or BMI ≥ 27* with adiposity-related complications"], ["KE-071-06"], L15+"ob25.txt"),
+     E("SRC-OBP-centrale", "Table 1", ["We recommend the use of measures of central adiposity (using sex- and ethnicity-specific cut-offs if applicable), such as waist circumference, waist-to-hip ratio, or waist-to-height ratio"], ["KE-071-01", "KE-071-06"], L15+"ob25.txt"),
+     E("SRC-OBP-long-terme", "Recommendations", ["Recommendations support long-term use of obesity pharmacotherapy for sustained weight loss and maintenance of weight loss."], ["KE-071-06"], L15+"ob25.txt"),
+     E("SRC-OBP-magistral", "Recommendations", ["We recommend against the use of compounded medications or medications other than those approved for weight loss in people with excess adiposity."], ["KE-071-06"], L15+"ob25.txt"),
+     E("SRC-OBP-comportement", "Introduction", ["Health behaviour changes alone generally achieve only a modest (3%–5%) weight loss, which is usually not sustained over the long term"], ["KE-071-06", "KE-071-05"], L15+"ob25.txt"),
+     ]),
+  JA("SRC-OC-ENFANT-2025", "Guide de pratique clinique pour la prise en charge de l'obésité chez l'enfant", "CMAJ 2025;197:E776", 2025, "10.1503/cmaj.241456-f", "Enfants et adolescents de 18 ans et moins vivant avec l'obésité.", [
+     E("SRC-OBE-definition", "Résumé", ["L’obésité est une maladie chronique complexe et stigmatisante"], ["KE-071-08"], L15+"obenf.txt"),
+     E("SRC-OBE-langage", "Encadré 1", ["Les prestataires de soins de santé doivent employer un langage centré sur la personne, en évitant les formulations négatives et stigmatisantes."], ["KE-071-08"], L15+"obenf.txt"),
+     E("SRC-OBE-poids-seul", "Encadré 1", ["le fait de centrer les discussions uniquement sur le poids corporel peut favoriser, chez certains enfants et familles, une préoccupation excessive à l’égard du poids, des troubles de l’image corporelle et des comportements alimentaires malsains"], ["KE-071-08"], L15+"obenf.txt"),
+     E("SRC-OBE-4m", "Encadré 1", ["en utilisant un cadre comme les « 4M » pour l’évaluation de l’obésité (métabolisme, mécanisme, santé mentale [mental health], milieu social)"], ["KE-071-08", "KE-071-02"], L15+"obenf.txt"),
+     E("SRC-OBE-alimentaire", "Encadré 1", ["Il convient de prêter une attention particulière au risque de troubles du comportement alimentaire"], ["KE-071-08"], L15+"obenf.txt"),
+     E("SRC-OBE-multimodal", "Résumé", ["Les interventions comportementales et psychologiques, et en particulier les interventions multimodales (forte recommandation, certitude très faible à modérée), doivent constituer la base des soins"], ["KE-071-08"], L15+"obenf.txt"),
+     E("SRC-OBE-familles", "Introduction", ["La prise en charge de l’obésité pédiatrique a de meilleures chances de réussir lorsque les enfants et leur famille obtiennent du soutien et des stratégies concrètes"], ["KE-071-08"], L15+"obenf.txt"),
+     E("SRC-OBE-progressive", "Encadré 1", ["Il n’existe aucune preuve soutenant une approche progressive selon laquelle les interventions pharmacologiques et chirurgicales ne devraient être proposées que si les interventions comportementales et psychologiques s’avèrent inefficaces."], ["KE-071-08"], L15+"obenf.txt"),
+     E("SRC-OBE-reussite", "Encadré 1", ["amélioration de la qualité de vie liée à la santé, baisse de la tension artérielle, amélioration de la mobilité et participation accrue à des activités physiques"], ["KE-071-08"], L15+"obenf.txt"),
+     E("SRC-OBE-sociaux", "Encadré 1", ["Les prestataires de soins de santé doivent tenir compte des déterminants sociaux de la santé"], ["KE-071-08", "KE-046-03"], L15+"obenf.txt"),
+     ]),
+  HL("SRC-HLBC-POIDS-ENFANT", "Helping Your Child Who Is Overweight", "helping-your-child-who-overweight", "Parents d'enfants dont le poids préoccupe.", [
+     E("SRC-HLE-famille", "How you can help your child", ["The entire family, regardless of each family member's weight, should be offered the same food choices at meals."], ["KE-071-08", "KE-071-07"], L15+"hl-obenf2.txt"),
+     E("SRC-HLE-restriction", "Weight management goals", ["Do not restrict food.", "Children who have their food restricted often end up heavier"], ["KE-071-08"], L15+"hl-obenf2.txt"),
+     E("SRC-HLE-roles", "Weight management goals", ["You decide what , where , and when your family eats. Your child's job is to choose how much he or she will eat of the foods you serve."], ["KE-071-08", "KE-071-07"], L15+"hl-obenf2.txt"),
+     E("SRC-HLE-boissons", "How you can help your child", ["Choose water instead of sugary drinks"], ["KE-071-07", "KE-071-08"], L15+"hl-obenf2.txt"),
+     E("SRC-HLE-courbe", "Overview", ["If your child's BMI pattern has suddenly jumped from a lower range to a higher range on the growth chart, your child may be at risk of becoming overweight."], ["KE-071-08", "KE-071-07"], L15+"hl-obenf2.txt"),
+     E("SRC-HLE-recompense", "How you can help your child", ["Avoid using food as a reward"], ["KE-071-07", "KE-071-08"], L15+"hl-obenf2.txt"),
+     E("SRC-HLE-pesee", "How you can help your child", ["Shift the focus away from weight and toward a healthy lifestyle by avoiding weighing your child every day."], ["KE-071-08"], L15+"hl-obenf2.txt"),
+     ], "1er mars 2023", 2023),
+  SX("SRC-SCPE-24H-ENFANTS", "Canadian 24-Hour Movement Guidelines for Children and Youth (ages 5-17 years)", "Société canadienne de physiologie de l'exercice (SCPE) et partenaires, dont l'Agence de la santé publique du Canada", "Directives consultées le 22 décembre 2026", 2016, 1, "Ligne directrice nationale", "https://csepguidelines.ca/guidelines/children-youth/", "Enfants et jeunes de 5 à 17 ans.", [
+     E("SRC-MVE-activite", "Guidelines, Sweat", ["An accumulation of at least 60 minutes per day of moderate to vigorous physical activity"], ["KE-071-07", "KE-046-01"], L15+"mouv-enf.txt"),
+     E("SRC-MVE-ecran", "Guidelines, Sit", ["No more than 2 hours per day of recreational screen time"], ["KE-071-07", "KE-046-01"], L15+"mouv-enf.txt"),
+     E("SRC-MVE-sommeil", "Guidelines, Sleep", ["Uninterrupted 9 to 11 hours of sleep per night for those aged 5–13 years and 8 to 10 hours per night for those aged 14–17 years"], ["KE-071-07", "KE-046-01"], L15+"mouv-enf.txt"),
+     E("SRC-MVE-progressif", "Preamble", ["For those not currently meeting these 24-hour movement guidelines, a progressive adjustment toward them is recommended."], ["KE-071-07"], L15+"mouv-enf.txt"),
+     ]),
+  SX("SRC-SCPE-24H-ADULTES", "Canadian 24-Hour Movement Guidelines for Adults ages 18-64 years", "Société canadienne de physiologie de l'exercice (SCPE) et partenaires, dont l'Agence de la santé publique du Canada", "Directives consultées le 22 décembre 2026", 2020, 1, "Ligne directrice nationale", "https://csepguidelines.ca/guidelines/adults-18-64/", "Adultes de 18 à 64 ans.", [
+     E("SRC-MVA-activite", "Guidelines, Physical Activity", ["an accumulation of at least 150 minutes per week", "Muscle strengthening activities using major muscle groups at least twice a week"], ["KE-046-01"], L15+"mouv-ad.txt"),
+     E("SRC-MVA-sedentaire", "Guidelines, Sedentary Behaviour", ["Limiting sedentary time to 8 hours or less", "No more than 3 hours of recreational screen time"], ["KE-046-01"], L15+"mouv-ad.txt"),
+     E("SRC-MVA-sommeil", "Guidelines, Sleep", ["Getting 7 to 9 hours of good-quality sleep on a regular basis, with consistent bed and wake-up times."], ["KE-046-01", "KE-040-05"], L15+"mouv-ad.txt"),
+     E("SRC-MVA-petits-pas", "Guidelines", ["Progressing towards any of these targets will result in some health benefits."], ["KE-046-05", "KE-046-02", "KE-046-01"], L15+"mouv-ad.txt"),
+     ]),
+  HL("SRC-HLBC-CHANGER", "Change a Habit by Setting Goals", "change-habit-setting-goals", "Adultes qui veulent changer une habitude.", [
+     E("SRC-HLG-pret", "Know your reason", ["You need to feel ready to make a change. If you don't feel ready now, that's okay. You can still be thinking and planning."], ["KE-046-02", "KE-071-05"], L15+"hl-chang.txt"),
+     E("SRC-HLG-raison", "Know your reason", ["Your reason for wanting to change a habit is really important."], ["KE-046-02", "KE-071-05"], L15+"hl-chang.txt"),
+     E("SRC-HLG-petits", "Set your goals", ["Focus on small goals. This will help you reach larger goals over time."], ["KE-046-02", "KE-046-05"], L15+"hl-chang.txt"),
+     E("SRC-HLG-precis", "Set your goals", ["Make your goals specific.", "Focus on one goal at a time."], ["KE-046-02", "KE-046-05"], L15+"hl-chang.txt"),
+     E("SRC-HLG-recul", "Prepare for setbacks", ["It's perfectly normal to try to change a habit, go along fine for a while, and then have a setback. Lots of people try and try again before they reach their goals.", "think about what helped you and what got in your way"], ["KE-046-05", "KE-046-04", "KE-046-02"], L15+"hl-chang.txt"),
+     ], "20 octobre 2022", 2022),
+  SX("SRC-CEP-PAUVRETE", "Poverty: A Clinical Tool for Primary Care Providers", "Centre for Effective Practice, avec le Collège des médecins de famille du Canada et le Collège des médecins de famille de l'Ontario", "Page consultée le 22 décembre 2026", 2016, 3, "Outil clinique canadien", "https://cep.health/clinical-products/poverty-a-clinical-tool-for-primary-care-providers/", "Tous les patients de première ligne.", [
+     E("SRC-PAU-depister", "About the tool", ["Screen all patients using a key question identified as a good predictor of poverty."], ["KE-046-03"], L15+"cep-pauvrete.txt"),
+     E("SRC-PAU-pas-apparente", "About poverty", ["However, poverty is not always apparent."], ["KE-046-03"], L15+"cep-pauvrete.txt"),
+     E("SRC-PAU-prestations", "About the tool", ["Intervene, educate and support patients to access tax and other government benefits, and connect them with resources and services."], ["KE-046-03"], L15+"cep-pauvrete.txt"),
+     E("SRC-PAU-risque", "About poverty", ["Are more likely to report having diabetes than higher-earning individuals."], ["KE-046-03"], L15+"cep-pauvrete.txt"),
+     E("SRC-PAU-comportements", "About poverty", ["Providers should routinely screen patients and intervene for poor diet, lack of exercise, substance abuse and high-risk sexual behaviour."], ["KE-046-01", "KE-046-04"], L15+"cep-pauvrete.txt"),
+     ]),
+  JA("SRC-C-CHANGE-2022", "Canadian Cardiovascular Harmonized National Guideline Endeavour (C-CHANGE) guideline for the prevention and management of cardiovascular disease in primary care: 2022 update", "CMAJ 2022;194:E1460", 2022, "10.1503/cmaj.220138", "Adultes à risque ou atteints de maladie cardiovasculaire.", [
+     E("SRC-CCH22-tabac", "Table 1", ["Tobacco use status of all patients should be updated on a regular basis and health care providers should clearly advise patients to quit smoking."], ["KE-046-04", "KE-046-05", "KE-010-01"], L15+"cchange.txt"),
+     E("SRC-CCH22-combinaison", "Table 1", ["Combining counselling and smoking cessation medication is more effective than either alone"], ["KE-046-05", "KE-010-01"], L15+"cchange.txt"),
+     E("SRC-CCH22-debut", "Physical activity", ["Starting physical activity at any level compared with remaining inactive provides the greatest increment in health benefits"], ["KE-046-02", "KE-046-01"], L15+"cchange.txt"),
+     E("SRC-CCH22-progressif", "Table 1", ["The initiation of physical activity in previously inactive or highly sedentary populations should preferably take place within a comprehensive health behaviour change program.", "a progressive and individualized program"], ["KE-046-02", "KE-046-01"], L15+"cchange.txt"),
+     E("SRC-CCH22-depression", "Depression and cardiovascular health", ["About 1 in 6 with ASCVD have a major depressive disorder and a greater proportion have depressive symptoms.", "The interaction of depression with ASCVD is bidirectional"], ["KE-063-04", "KE-081-04"], L15+"cchange.txt"),
+     E("SRC-CCH22-avc", "Stroke", ["20%–50% of affected people will also experience poststroke depression and anxiety, vascular cognitive impairment and poststroke fatigue"], ["KE-063-04", "KE-081-04"], L15+"cchange.txt"),
+     ]),
+  HL("SRC-HLBC-FATIGUE", "Weakness and Fatigue", "weakness-and-fatigue", "Adultes qui se plaignent de fatigue ou de faiblesse.", [
+     E("SRC-HLF-distinction", "Overview", ["Weakness and fatigue are two different things.", "Weakness is a lack of physical or muscle strength.", "Fatigue is a feeling of tiredness, exhaustion, or lack of energy."], ["KE-040-02"], L15+"hl-faible.txt"),
+     E("SRC-HLF-circonstances", "Fatigue", ["You may feel mildly fatigued because of overwork, poor sleep, worry, boredom, or lack of exercise."], ["KE-040-05", "KE-040-04"], L15+"hl-faible.txt"),
+     E("SRC-HLF-medicaments", "Fatigue", ["Many medicines can cause weakness or fatigue. The use of alcohol, caffeine, or drugs can cause fatigue."], ["KE-040-03"], L15+"hl-faible.txt"),
+     E("SRC-HLF-deux-semaines", "Fatigue", ["Fatigue that lasts longer than 2 weeks usually requires a visit to a doctor."], ["KE-040-04", "KE-040-02"], L15+"hl-faible.txt"),
+     E("SRC-HLF-causes", "Fatigue", ["Problems with the heart, such as coronary artery disease or heart failure .", "Metabolic disorders, such as diabetes .", "Kidney disease and liver disease."], ["KE-040-02"], L15+"hl-faible.txt"),
+     E("SRC-HLF-mentale", "Fatigue", ["Fatigue is a common symptom of mental health problems, such as anxiety or depression ."], ["KE-040-01"], L15+"hl-faible.txt"),
+     E("SRC-HLF-faiblesse-brusque", "Weakness", ["Sudden muscle weakness and loss of function in one area of the body also needs to be checked by a doctor right away. It can be a sign of a stroke or of a problem with the spinal cord or a nerve."], ["KE-040-02", "KE-010-06"], L15+"hl-faible.txt"),
+     ], "25 août 2022", 2022),
+  CF("SRC-GODWIN-FATIGUE", "Investigating fatigue of less than 6 months' duration. Guidelines for family physicians (résumé)", "Can Fam Physician 1999;45:373", 1999, "https://pmc.ncbi.nlm.nih.gov/articles/PMC2328284/", "Adultes qui consultent pour une fatigue de moins de six mois.", [
+     E("SRC-GOD-psychosocial", "Résumé, conclusions", ["Adults presenting with fatigue of less than 6 months' duration should be assessed for psychosocial causes and should have a focused history and physical examination to determine whether further investigations should be done."], ["KE-040-04", "KE-040-05", "KE-040-01", "KE-040-02"], L15+"fat99.txt"),
+     E("SRC-GOD-aines", "Résumé, conclusions", ["The elderly require special consideration."], ["KE-040-04"], L15+"fat99.txt"),
+     ]),
+  JA("SRC-NIJROLDER-FATIGUE", "Diagnoses during follow-up of patients presenting with fatigue in primary care (résumé)", "CMAJ 2009;181:683", 2009, "10.1503/cmaj.090647", "Adultes suivis un an après une consultation pour fatigue en première ligne.", [
+     E("SRC-NIJ-grave", "Résumé, interprétation", ["Only a minority of patients were diagnosed with serious pathology. Half of the patients did not receive any diagnosis that could explain their fatigue."], ["KE-040-04", "KE-040-06"], L15+"fatsuivi.txt"),
+     E("SRC-NIJ-somatique", "Résumé, résultats", ["Clear somatic pathology was diagnosed in 47 (8.2%) of the patients.", "Most diagnoses were not made during the consultation when fatigue was presented."], ["KE-040-04", "KE-040-06"], L15+"fatsuivi.txt"),
+     E("SRC-NIJ-categories", "Résumé, résultats", ["musculoskeletal (19.4%) and psychological problems (16.5%)"], ["KE-040-05", "KE-040-01"], L15+"fatsuivi.txt"),
+     ]),
+  HL("SRC-HLBC-EM-SFC", "Myalgic Encephalomyelitis/Chronic Fatigue Syndrome", "myalgic-encephalomyelitischronic-fatigue-syndrome", "Personnes atteintes d'une fatigue chronique.", [
+     E("SRC-HLM-criteres", "How is it diagnosed?", ["that has continued for more than 6 months", "Worsening of symptoms after being mentally or physically active (post-exertional malaise).", "Sleep problems, including not feeling rested after sleeping (unrefreshed sleep)."], ["KE-040-06", "KE-040-02"], L15+"hl-mecfs2.txt"),
+     E("SRC-HLM-depression", "What are the symptoms?", ["Depression is common with ME/CFS, and it can make your other symptoms worse."], ["KE-040-06", "KE-040-01"], L15+"hl-mecfs2.txt"),
+     E("SRC-HLM-delai", "What are the symptoms?", ["There may be a day or two delay before it starts."], ["KE-040-06"], L15+"hl-mecfs2.txt"),
+     ], "date non indiquée", 2026),
+  HL("SRC-HLBC-EM-SFC-SOUTIEN", "Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: Getting Support", "myalgic-encephalomyelitischronic-fatigue-syndrome-getting-support", "Personnes atteintes d'une fatigue chronique.", [
+     E("SRC-HLMS-groupe", "Overview", ["often benefit from support groups", "Avoid a group that encourages or reinforces the idea that there is nothing that can be done for the condition."], ["KE-040-06"], L15+"hl-mecfs.txt"),
+     ], "25 août 2022", 2022),
+  BG("SRC-BC-THYROIDE", "Thyroid Function Testing in the Diagnosis and Monitoring of Thyroid Function Disorder", "thyroid-testing", "Adultes chez qui on envisage un dosage thyroïdien.", [
+     E("SRC-BCT-repeter", "Key Recommendations", ["If initial TSH testing is normal, repeat testing is unnecessary unless there is a change in clinical condition"], ["KE-071-03", "KE-040-04"], L15+"bc-thyr.txt"),
+     E("SRC-BCT-exclut", "Key Recommendations", ["A TSH value within the laboratory reference interval excludes the majority of cases of primary thyroid dysfunction"], ["KE-071-03", "KE-040-04"], L15+"bc-thyr.txt"),
+     E("SRC-BCT-asymptomatique", "Key Recommendations", ["Routine thyroid function testing is not recommended in asymptomatic patients"], ["KE-071-03", "KE-040-04"], L15+"bc-thyr.txt"),
+     E("SRC-BCT-autre-test", "Follow-Up Testing", ["In most cases, ordering a different test is more useful than repeating the same test"], ["KE-071-03"], L15+"bc-thyr.txt"),
+     ]),
+  JA("SRC-ALIBHAI-POIDS", "An approach to the management of unintentional weight loss in elderly people (résumé)", "CMAJ 2005;172:773", 2005, "10.1503/cmaj.1031527", "Personnes âgées qui perdent du poids sans le vouloir.", [
+     E("SRC-ALI-cause", "Résumé", ["A variety of physical, psychological and social conditions, along with age-related changes, can lead to weight loss, but there may be no identifiable cause in up to one-quarter of patients."], ["KE-079-01", "KE-079-03"], L15+"pds05.txt"),
+     E("SRC-ALI-mortalite", "Résumé", ["is associated with an increase in mortality over a 12-month period"], ["KE-079-01", "KE-079-03"], L15+"pds05.txt"),
+     E("SRC-ALI-depister", "Résumé", ["Screening tools to detect malnutrition are highlighted, and nonpharmacologic and pharmacologic strategies to minimize or reverse weight loss in older adults are discussed."], ["KE-079-03"], L15+"pds05.txt"),
+     ]),
+  HL("SRC-HLBC-PERTE-POIDS", "Unplanned Weight Loss", "unplanned-weight-loss", "Adultes qui perdent du poids sans le vouloir.", [
+     E("SRC-HLP-causes", "What causes unplanned weight loss?", ["These include an overactive thyroid gland , long-term infections, mouth or throat problems that make it hard to eat, digestive problems, depression, diabetes, COPD, and cancer."], ["KE-079-01"], L15+"hl-pds2.txt"),
+     E("SRC-HLP-medicaments", "What causes unplanned weight loss?", ["Other causes of unplanned weight loss include prescription and over-the-counter medicines and emotional stress and anxiety.", "In older adults, memory problems such as dementia can lead to weight loss."], ["KE-079-01"], L15+"hl-pds2.txt"),
+     E("SRC-HLP-seuil", "When should you call the doctor?", ["If you lose 4.5 kg (10 lb) or 5% of your weight over 6 to 12 months without trying to, it may be a sign of another problem."], ["KE-079-02", "KE-079-01"], L15+"hl-pds2.txt"),
+     E("SRC-HLP-volontaire", "What is unplanned weight loss?", ["If you are losing weight because you're exercising more or eating less, it is considered normal weight loss."], ["KE-079-01", "KE-079-02"], L15+"hl-pds2.txt"),
+     E("SRC-HLP-dietetiste", "What can you do to gain weight?", ["Your doctor may suggest that you see a registered dietitian", "Avoid using expensive supplements for quick weight gain."], ["KE-079-03"], L15+"hl-pds2.txt"),
+     ], "1er mars 2023", 2023),
+  BG("SRC-BC-FRAGILITE", "Frailty in Older Adults - Early Identification and Management", "frailty", "Personnes âgées fragiles ou à risque de le devenir.", [
+     E("SRC-BCG-poids", "Risk factors and presentation", ["unintentional weight loss* (esp. if ≥ 10lbs/4.5kg over past year)"], ["KE-079-02", "KE-079-01"], L15+"bc-frail.txt"),
+     E("SRC-BCG-objectifs", "Care planning", ["The care plan should be developed jointly with the patient and/or the patient representative, as appropriate, to establish a shared understanding of desired care.", "plans to manage significant comorbidities in relation to patient goals"], ["KE-081-02", "KE-081-05"], L15+"bc-frail.txt"),
+     E("SRC-BCG-revue", "Medication Review", ["Medication reviews should be considered when a patient: has one or more chronic diseases", "has been recently discharged from hospital or had a significant change in health status; has multiple prescribers"], ["KE-081-05", "KE-063-02"], L15+"bc-frail.txt"),
+     E("SRC-BCG-liste", "Medication Review", ["Compile a complete record of drugs that the patient is taking , including any over-the-counter drugs and natural health products"], ["KE-081-05", "KE-063-02", "KE-040-03"], L15+"bc-frail.txt"),
+     E("SRC-BCG-simplifier", "Medication Review", ["review for potentially inappropriate medications and consider medication reduction and/or simplifying the medication regimen"], ["KE-081-05"], L15+"bc-frail.txt"),
+     E("SRC-BCG-effets", "Medication Review", ["27% of seniors take five or more regular medications, with almost half experiencing an adverse reaction that required medical intervention"], ["KE-081-05"], L15+"bc-frail.txt"),
+     ]),
+  JA("SRC-JAMC-CASCADES", "Prescribing cascades in older adults", "CMAJ 2021;193:E215", 2021, "10.1503/cmaj.201564", "Personnes âgées qui prennent plusieurs médicaments.", [
+     E("SRC-CAS-definition", "Point 1", ["an adverse drug event is misinterpreted as a new medical condition, leading to the addition of another, potentially avoidable, medication"], ["KE-081-05", "KE-063-01"], L15+"casc.txt"),
+     E("SRC-CAS-exemple", "Point 1", ["calcium channel blockers may cause ankle edema for which a diuretic may be prescribed"], ["KE-081-05"], L15+"casc.txt"),
+     E("SRC-CAS-questions", "Point 4", ["Is the patient reporting a symptom that could represent an adverse drug event?", "Could the initial drug be substituted for a safer alternative or could the dose be reduced"], ["KE-081-05", "KE-040-03"], L15+"casc.txt"),
+     ]),
+  CF("SRC-MAZZA-SOLITUDE", "Social isolation in older adults who are frequent users of primary care services (résumé)", "Can Fam Physician 2014;60:e322", 2014, "https://pmc.ncbi.nlm.nih.gov/articles/PMC4055344/", "Personnes de 70 ans et plus qui consultent douze fois par an ou plus.", [
+     E("SRC-SOL-frequent", "Résumé, conclusion", ["Social isolation in older, frequent users of primary care services might be more common than previously thought", "referrals to other services might help to address this population’s desires for services related to social issues"], ["KE-081-06", "KE-081-03"], L15+"isol.txt"),
+     E("SRC-SOL-proportion", "Résumé, résultats", ["57.5% of participants were isolated according to at least 1 indicator"], ["KE-081-06", "KE-081-03"], L15+"isol.txt"),
+     ]),
+  HL("SRC-HLBC-RENDEZ-VOUS", "Making the Most of Your Appointment", "making-most-your-appointment", "Patients qui préparent une consultation.", [
+     E("SRC-HLR-trois", "Preparing for Your Appointment", ["Write down the three questions that you most want to have answered."], ["KE-081-02", "KE-081-01", "KE-081-06"], L15+"hl-rdv.txt"),
+     E("SRC-HLR-symptomes", "Preparing for Your Appointment", ["Be ready to say what your main symptoms are, when they started, and what you have done to treat them so far."], ["KE-081-01"], L15+"hl-rdv.txt"),
+     E("SRC-HLR-apporter", "How can you partner with your doctor?", ["If you take prescription or over-the-counter medicines, including natural health products, bring all of them with you"], ["KE-081-05", "KE-063-02"], L15+"hl-rdv.txt"),
+     E("SRC-HLR-partenaire", "Overview", ["Your doctor is an expert on medical care, but you are the expert on yourself."], ["KE-081-02"], L15+"hl-rdv.txt"),
+     ], "14 novembre 2022", 2022),
+  HL("SRC-HLBC-PLUSIEURS", "Living With More Than One Health Problem", "living-more-one-health-problem", "Personnes qui vivent avec plusieurs maladies chroniques.", [
+     E("SRC-HLV-interactions", "Dealing With Medicines", ["You and all your doctors need to be aware of all the medicines you are taking. This makes it less likely that one doctor will give you a medicine that interacts with another medicine."], ["KE-081-05"], L15+"hl-plus1.txt"),
+     E("SRC-HLV-depression", "Taking Care of Yourself", ["Watch out for depression and anxiety."], ["KE-081-04", "KE-081-03"], L15+"hl-plus1.txt"),
+     E("SRC-HLV-comorbidite", "Overview", ["One disease can make another disease worse, and the total effect of all the diseases may be more than each on its own."], ["KE-081-05", "KE-081-02", "KE-063-01"], L15+"hl-plus1.txt"),
+     ], "14 novembre 2022", 2022),
+  HL("SRC-HLBC-DEPRESSION-CHRONIQUE", "Depression, Anxiety, and Physical Health Problems", "depression-anxiety-and-physical-health-problems", "Personnes atteintes d'une maladie chronique.", [
+     E("SRC-HLD-associee", "Depression and other health problems", ["People who have long-term (chronic) diseases such as arthritis, asthma, diabetes, cancer, heart disease, hepatitis C, or stroke often also have depression. Depression also often occurs with chronic pain."], ["KE-063-04", "KE-081-04", "KE-081-03", "KE-010-04"], L15+"hl-deppb.txt"),
+     E("SRC-HLD-soins", "Depression and other health problems", ["People who have depression may find it hard to take care of their health."], ["KE-063-04", "KE-063-05", "KE-081-04"], L15+"hl-deppb.txt"),
+     E("SRC-HLD-anxiete", "Anxiety and other health problems", ["if anxiety continues, it can be hard for you to take care of your health"], ["KE-063-04", "KE-081-03"], L15+"hl-deppb.txt"),
+     E("SRC-HLD-hormones", "Depression and other health problems", ["Cushing's syndrome and an underactive thyroid ( hypothyroidism ) are examples of this."], ["KE-081-03", "KE-040-01"], L15+"hl-deppb.txt"),
+     ], "20 octobre 2022", 2022),
+  HL("SRC-HLBC-OBSERVANCE", "Taking Medicines as Prescribed", "taking-medicines-prescribed", "Adultes qui prennent des médicaments.", [
+     E("SRC-HLO-raisons", "Overcoming Barriers", ["If you're having problems taking your medicines as prescribed, it may help to think about why you're having trouble. What barrier is getting in your way?"], ["KE-063-05", "KE-063-02"], L15+"hl-observ.txt"),
+     E("SRC-HLO-cout", "Overcoming Barriers", ["Is there a lower-cost medicine you can take? Can you use a generic medicine?"], ["KE-063-05"], L15+"hl-observ.txt"),
+     E("SRC-HLO-asymptomatique", "Overcoming Barriers", ["Remember that some health conditions, such as high cholesterol and high blood pressure, don't make you feel sick."], ["KE-063-05"], L15+"hl-observ.txt"),
+     E("SRC-HLO-pilulier", "Overcoming Barriers", ["Get a pillbox that holds a week's worth of pills."], ["KE-063-05"], L15+"hl-observ.txt"),
+     E("SRC-HLO-longue-action", "Overcoming Barriers", ["Ask your doctor whether you can take a longer-acting medicine instead of a shorter-acting one. This means you'll be able to take fewer pills."], ["KE-063-05", "KE-081-05"], L15+"hl-observ.txt"),
+     E("SRC-HLO-effets", "Overcoming Barriers", ["Your doctor may be able to prescribe another medicine or suggest ways to reduce the side effects."], ["KE-063-05"], L15+"hl-observ.txt"),
+     ], "1er mars 2023", 2023),
+  HL("SRC-HLBC-DOULEUR-CHRONIQUE", "Chronic Pain", "chronic-pain", "Personnes atteintes de douleur chronique.", [
+     E("SRC-HLC-definition", "What is chronic pain?", ["When pain lasts longer than 3 months, it is called chronic pain."], ["KE-063-03a"], L15+"hl-dchr.txt"),
+     E("SRC-HLC-consequences", "What other problems can it cause?", ["You may feel depressed or feel anxious and stressed. You may stop doing activities such as going to work or school. You may not be able to sleep, and you may feel very tired."], ["KE-063-04", "KE-063-03a", "KE-040-05"], L15+"hl-dchr.txt"),
+     E("SRC-HLC-questions", "How is it diagnosed?", ["Your doctor may also want to know if your pain disrupts your daily activities, sleep, or mood."], ["KE-063-03a", "KE-063-04"], L15+"hl-dchr.txt"),
+     E("SRC-HLC-non-pharmaco", "How is chronic pain treated?", ["But there are many non-medicine treatments that may be just as helpful."], ["KE-063-03b"], L15+"hl-dchr.txt"),
+     E("SRC-HLC-vieillissement", "What is chronic pain?", ["It's more common in older adults, but it's not a normal part of aging."], ["KE-063-03a"], L15+"hl-dchr.txt"),
+     ], "9 novembre 2022", 2022),
+  CF("SRC-PEER-DOULEUR", "PEER simplified chronic pain guideline (résumé)", "Can Fam Physician 2022;68:179", 2022, "https://doi.org/10.46747/cfp.6803179", "Adultes atteints de lombalgie, d'arthrose ou de douleur neuropathique chroniques en première ligne.", [
+     E("SRC-PEER-activite", "Résumé, recommandations", ["Physical activity is recommended as the foundation for managing osteoarthritis and chronic low back pain"], ["KE-063-03b"], L15+"peer.txt"),
+     E("SRC-PEER-opioides", "Résumé, recommandations", ["Treatments for which harms likely outweigh benefits for all or most conditions studied include opioids and cannabinoids."], ["KE-063-03b"], L15+"peer.txt"),
+     E("SRC-PEER-tcc", "Résumé, recommandations", ["Cognitive-behavioural therapy or mindfulness-based stress reduction are also suggested as options for managing chronic pain."], ["KE-063-03b"], L15+"peer.txt"),
+     ]),
+  CF("SRC-SURVIE-SEIN-2016", "Follow-up after treatment for breast cancer (résumé)", "Can Fam Physician 2016;62:805", 2016, "https://pmc.ncbi.nlm.nih.gov/articles/PMC5063767/", "Femmes traitées pour un cancer du sein.", [
+     E("SRC-SSE-taches", "Résumé, message principal", ["Survivorship care involves 4 main tasks: surveillance and screening, management of long-term effects, health promotion, and care coordination."], ["KE-010-03", "KE-010-05"], L15+"seinS.txt"),
+     E("SRC-SSE-mammographie", "Résumé, message principal", ["Surveillance for recurrence involves only annual mammography, and screening for other cancers should be done according to population guidelines."], ["KE-010-03", "KE-010-02"], L15+"seinS.txt"),
+     E("SRC-SSE-effets", "Résumé, message principal", ["common issues of pain, fatigue, lymphedema, distress, and medication side effects, as well as longer-term concerns for cardiac and bone health"], ["KE-010-05", "KE-010-03"], L15+"seinS.txt"),
+     E("SRC-SSE-activite", "Résumé, message principal", ["Health promotion emphasizes the benefits of active lifestyle change in cancer survivors, with an emphasis on physical activity."], ["KE-010-03", "KE-010-01"], L15+"seinS.txt"),
+     ]),
+  BG("SRC-BC-CCR-SUIVI", "Follow-up of Colorectal Cancer and Precancerous Lesions (Polyps)", "colorectal-cancer-part2", "Adultes traités pour un cancer colorectal ou porteurs de polypes.", [
+     E("SRC-BCC-responsable", "Follow-up visits", ["It is important for the patient and practitioner(s) to understand who is taking responsibility for coordinating this follow-up."], ["KE-010-03"], L15+"bc-crc.txt"),
+     E("SRC-BCC-recidives", "Epidemiology", ["the majority of recurrences will become apparent in the first 2 to 3 years after the primary tumour resection"], ["KE-010-06", "KE-010-03"], L15+"bc-crc.txt"),
+     E("SRC-BCC-ace", "Stage II-III", ["Carcinoembryonic antigen (CEA) tumour marker level should be checked at each follow-up visit.", "If CEA is elevated, repeat test within 28 days."], ["KE-010-03", "KE-010-06"], L15+"bc-crc.txt"),
+     E("SRC-BCC-visites", "Stage II-III", ["Monitor for gastrointestinal and constitutional symptoms, including unexplained weight loss.", "Every 3-6 months for the first 3 years"], ["KE-010-03", "KE-010-06"], L15+"bc-crc.txt"),
+     E("SRC-BCC-radiographie", "Stage II-III", ["There is little evidence to show a survival benefit for routine chest x-ray for post CRC resection patients."], ["KE-010-03"], L15+"bc-crc.txt"),
+     ]),
+  HL("SRC-HLBC-CANCER-FATIGUE", "Cancer: Home Treatment for Fatigue", "cancer-home-treatment-fatigue", "Personnes traitées pour un cancer.", [
+     E("SRC-HLK-frequent", "Getting Started", ["Fatigue, or feeling very tired, is a common side effect of cancer treatment.", "Pain that isn't managed can make fatigue worse."], ["KE-010-05"], L15+"hl-cfat.txt"),
+     E("SRC-HLK-activite", "Getting Started", ["Switch between rest and physical activity.", "Slowly getting more activity may help."], ["KE-010-05"], L15+"hl-cfat.txt"),
+     ], "1er mars 2023", 2023),
+  HL("SRC-HLBC-CANCER-DIARRHEE", "Cancer: Home Treatment for Diarrhea", "cancer-home-treatment-diarrhea", "Personnes traitées pour un cancer.", [
+     E("SRC-HLDI-dire", "Overview", ["Always tell your doctor if you have diarrhea, especially if you see blood in it."], ["KE-010-05"], L15+"hl-cdiar.txt"),
+     E("SRC-HLDI-causes", "Overview", ["Some medicines that damage the lining of your intestines. Radiation therapy aimed at your belly or pelvis.", "Severe constipation."], ["KE-010-05"], L15+"hl-cdiar.txt"),
+     E("SRC-HLDI-loperamide", "Managing diarrhea", ["Do not take over-the-counter diarrhea medicine if you have bloody diarrhea, a high fever, or other signs of serious illness."], ["KE-010-05"], L15+"hl-cdiar.txt"),
+     ], "1er mars 2023", 2023),
+  HL("SRC-HLBC-CANCER-FAMILLE", "Cancer Support: Family, Friends, and Relationships", "cancer-support-family-friends-and-relationships", "Personnes atteintes de cancer et leurs proches.", [
+     E("SRC-HLFA-impact", "Overview", ["Financial worries from lost work or paying for medicines may strain relationships. And family roles and routines may change"], ["KE-010-04"], L15+"hl-cfam.txt"),
+     E("SRC-HLFA-enfants", "Talking to your children", ["It's best to tailor the information based on your child's age.", "Talk to your children as soon as you can after you are diagnosed."], ["KE-010-04"], L15+"hl-cfam.txt"),
+     ], "20 octobre 2022", 2022),
+  HL("SRC-HLBC-CANCER-RETOUR", "Cancer Support: When Your Cancer Comes Back or Gets Worse", "cancer-support-when-your-cancer-comes-back-or-gets-worse", "Personnes dont le cancer récidive ou progresse.", [
+     E("SRC-HLRE-honnete", "Overview", ["Talk openly and honestly with your doctor.", "Knowing what may lie ahead can help you set realistic goals."], ["KE-010-07"], L15+"hl-cretour.txt"),
+     E("SRC-HLRE-soutien", "Getting support", ["Different types of counselling include family therapy, couples therapy, group counselling, and individual counselling."], ["KE-010-04"], L15+"hl-cretour.txt"),
+     ], "1er mars 2023", 2023),
+  HL("SRC-HLBC-CANCER-APRES", "Cancer Support: Life After Treatment", "cancer-support-life-after-treatment", "Personnes qui ont terminé un traitement contre le cancer.", [
+     E("SRC-HLAP-inquietude", "Get help with moving on", ["You may worry about the cancer coming back or feel stressed about medical bills. You may feel lonely"], ["KE-010-04", "KE-010-03"], L15+"hl-capres.txt"),
+     ], "1er mars 2023", 2023),
+  HL("SRC-HLBC-CANCER-RECIDIVE", "Recurrent Cancer", "recurrent-cancer", "Personnes ayant des antécédents de cancer.", [
+     E("SRC-HLRC-delai", "Definition", ["A recurrence can happen soon after initial treatment is finished or months or years later."], ["KE-010-06", "KE-010-03"], L15+"hl-recid.txt"),
+     ], "1er mars 2023", 2023),
+  HL("SRC-HLBC-CANCER-METASTASES", "Metastatic Cancer", "metastatic-cancer", "Personnes ayant des antécédents de cancer.", [
+     E("SRC-HLME-sites", "Definition", ["often it spreads to the bones, liver, brain, or lungs"], ["KE-010-06"], L15+"hl-metas.txt"),
+     ], "1er mars 2023", 2023),
+  HL("SRC-HLBC-NEUROPATHIE", "Peripheral Neuropathy", "peripheral-neuropathy", "Adultes ayant des engourdissements ou des paresthésies.", [
+     E("SRC-HLN-chimio", "What causes it?", ["certain medicines, such as those used for chemotherapy , can damage nerves"], ["KE-010-05"], L15+"hl-nerf.txt"),
+     E("SRC-HLN-symptomes", "What are the symptoms?", ["Numbness, tightness, and tingling, especially in the legs, hands, and feet.", "Weakness and loss of balance."], ["KE-010-05"], L15+"hl-nerf.txt"),
+     ], "25 août 2022", 2022),
+]
+AO("SRC-", {
+  "GECSSP-TABAC-recommandation": ["KE-010-01", "KE-046-05"], "GECSSP-TABAC-connaitre": ["KE-046-04", "KE-010-01"], "GECSSP-TABAC-interventions": ["KE-010-01"],
+  "BC-TABAC-rechute": ["KE-046-05"], "BC-TABAC-depistage": ["KE-046-04", "KE-046-02"], "BC-TABAC-causes": ["KE-010-01"],
+  "GECSSP-CCR-recommandations": ["KE-010-02"], "GECSSP-CCR-portee": ["KE-010-02"], "GECSSP-POUMON-TDM": ["KE-010-02"], "GECSSP-POUMON-radiographie": ["KE-010-02"],
+  "GECSSP-PROSTATE-recommandations": ["KE-010-02"], "CHOISIR-MF-col": ["KE-010-02"], "GECSSP-SEIN-information": ["KE-010-02"],
+  "CHOISIR-MF-bilans": ["KE-040-04"], "CHOISIR-MF-thyroide": ["KE-071-03"],
+  "CHOISIR-ONCO-recidive": ["KE-010-03"], "CHOISIR-ONCO-premiere-ligne": ["KE-010-03"], "BC-SUIVI-role": ["KE-010-03", "KE-010-05"], "BC-SUIVI-recidive": ["KE-010-06"],
+  "BC-SUIVI-tamoxifene": ["KE-010-05"], "BC-SUIVI-inhibiteurs": ["KE-010-05"], "BC-SUIVP-symptomes": ["KE-010-06"],
+  "CWU-lombaire": ["KE-010-06"], "COR-irm": ["KE-010-06"], "COR-nifti": ["KE-010-06", "KE-079-01"],
+  "CHOISIR-PAL-interventions": ["KE-010-07"], "CHOISIR-CARDIO-pronostic": ["KE-010-07"], "CHOISIR-PAL-precoce": ["KE-010-03", "KE-010-07"],
+  "CANMAT-facteurs": ["KE-063-04", "KE-081-04", "KE-010-04"], "CANMAT-bilan": ["KE-081-03", "KE-040-01"], "CANMAT-T22": ["KE-063-04"], "CANMAT-echec": ["KE-040-02"],
+  "HC-2020-observance": ["KE-063-02", "KE-063-05"], "OC-observance": ["KE-063-02"], "SCT-ASTH-mauvaise-maitrise": ["KE-063-01", "KE-063-02"], "DC-PH-suivi": ["KE-063-02", "KE-063-01"],
+  "CCH-depression": ["KE-063-04", "KE-081-04"], "CCSMH-DEP-cibles": ["KE-081-04"], "CCSMH-DEP-comorbidite": ["KE-081-03"], "CCSMH-DEP-suicide": ["KE-063-04", "KE-010-04"],
+  "DC-URG-messages": ["KE-063-01"], "DC-URG-isglt2": ["KE-063-01"], "DC-URG-cetones": ["KE-063-01"], "DC-URG-bilan": ["KE-063-01"], "DC-URG-facteurs": ["KE-063-01"],
+  "CHOISIR-GER-revision": ["KE-081-05"], "STATINES-decision": ["KE-081-05"], "KATZ-effets": ["KE-040-03"], "BC-IC-presentation": ["KE-040-02"], "BC-B12-symptomes": ["KE-040-02"], "BC-FER-cas": ["KE-040-02"], "BC-FER-ferritine": ["KE-040-02"],
+  "BZRA-differentiel": ["KE-040-02"], "CHOISIR-NEP-AINS": ["KE-063-03b"], "CWO-opioides": ["KE-063-03b"], "CWR-opioides": ["KE-063-03b"],
+  "HC-2025-R4-alcool-poids": ["KE-046-01"], "DC-DEP-facteurs": ["KE-071-02"], "DC-DEP-recos": ["KE-071-02"], "BC-IC-comorbidites": ["KE-081-05"],
+})
+
+AO("SRC-", {"HLV-depression": ["KE-063-04"], "BC-TEV-wells": ["KE-063-01"]})
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
