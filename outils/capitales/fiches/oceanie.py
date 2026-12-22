@@ -2,7 +2,7 @@
 # Chaque entrée : [truc, langues, religion, indépendance, reconnu pour].
 D = {
 "Australie": ["Un kangourou entre dans un bar en s'appuyant sur une canne : « Canne… bar… ah ! »",
-  "Anglais", "Christianisme (protestant et catholique)", "1er janvier 1901, fédération des colonies britanniques",
+  "Anglais", "Christianisme (protestant et catholique) ; beaucoup sans religion", "1er janvier 1901, fédération des colonies britanniques",
   "La Grande Barrière de corail et les kangourous."],
 "Fidji": ["Aux Fidji, sous le soleil, on sue, mais ça va : sue-va.",
   "Anglais, fidjien, hindi", "Christianisme ; hindouisme", "10 octobre 1970, du Royaume-Uni",
@@ -17,7 +17,7 @@ D = {
   "Nauruan, anglais", "Christianisme", "31 janvier 1968, tutelle de l'ONU (Australie, Nouvelle-Zélande, Royaume-Uni)",
   "Le plus petit pays insulaire du monde, enrichi puis ruiné par le phosphate."],
 "Nouvelle-Zélande": ["En Nouvelle-Zélande, pays des moutons, le chef sert de l'agneau en croûte, façon bœuf « Welling-ton ».",
-  "Anglais, maori", "Christianisme ; beaucoup sans religion", "26 septembre 1907, dominion du Royaume-Uni",
+  "Anglais, maori", "Majorité sans religion ; christianisme", "26 septembre 1907, dominion du Royaume-Uni",
   "Le haka des All Blacks et les décors du Seigneur des anneaux."],
 "Palaos": ["Aux Palaos, un plongeur au nez rouge sort de la boue (« mud » en anglais) : nez-rul-mud.",
   "Paluan, anglais", "Christianisme", "1er octobre 1994, tutelle américaine (ONU)",
