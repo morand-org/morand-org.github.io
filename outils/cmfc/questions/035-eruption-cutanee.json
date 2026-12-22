@@ -1,0 +1,702 @@
+{
+ "sujet": {
+  "rang": 35,
+  "titre": "Éruption cutanée"
+ },
+ "note": "Lot 12. Purpura fébrile, dermatite de contact, éruption d'une maladie systémique, zona près de l'œil.",
+ "cas": [
+  {
+   "id": "C-035-01",
+   "milieu": "urgence",
+   "vignette": "Une étudiante de 19 ans vivant en résidence est amenée à l'urgence par des amies. Depuis ce matin, elle a de la fièvre, des céphalées et des frissons. Elle vomit et répond lentement. Des taches rouge violacé sont apparues aux jambes il y a deux heures et s'étendent. Elle est menstruée. Température : 39,8 °C ; pouls : 132 ; tension artérielle : 88/50 mmHg.",
+   "questions": [
+    {
+     "id": "Q-035-001",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-035-01b",
+      "KE-035-04a"
+     ],
+     "enonce": "Quelle manœuvre à l'examen de la peau oriente le plus vite votre diagnostic ? Choisissez-en UNE.",
+     "choix": [
+      "Frotter une lésion pour déclencher une papule",
+      "Gratter une lésion pour voir des squames",
+      "Presser une lésion pour voir si elle pâlit",
+      "Éclairer la peau à la lampe de Wood"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Des taches rouge violacé qui ne disparaissent pas à la pression et s'étendent vite, avec de la fièvre, font craindre une infection méningococcique.",
+     "pourquoi_pas": {
+      "0": "Elle sert à la recherche d'une mastocytose.",
+      "1": "Elle aide à reconnaître un psoriasis ou une mycose.",
+      "3": "Elle sert à des infections superficielles ou au vitiligo."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MNG-eruption",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-002",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-035-04b",
+      "KE-035-04a"
+     ],
+     "enonce": "Les lésions ne pâlissent pas. Que faites-vous d'abord ? Choisissez-en UNE.",
+     "choix": [
+      "Une ponction lombaire avant tout traitement",
+      "Une biopsie cutanée pour confirmer",
+      "Des antibiotiques et des liquides IV sans délai",
+      "Une observation avec antipyrétique"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Un purpura fébrile avec hypotension se traite tout de suite : hémocultures si elles ne retardent rien, antibiotiques à large spectre, liquides et appel aux soins intensifs.",
+     "pourquoi_pas": {
+      "0": "Elle est contre-indiquée pendant le choc et retarderait le traitement.",
+      "1": "Elle n'a pas sa place dans l'urgence.",
+      "3": "L'infection peut être mortelle en quelques heures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MNG-eruption",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLX-signes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-003",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-035-01a",
+      "KE-035-04a"
+     ],
+     "enonce": "Pendant la réanimation, quelles informations demandez-vous aux amies ? Choisissez-en DEUX.",
+     "choix": [
+      "Le port prolongé d'un tampon",
+      "Un eczéma dans l'enfance",
+      "Un nouveau détergent à lessive",
+      "Une histoire de psoriasis",
+      "Son statut vaccinal contre le méningocoque",
+      "Un coup de soleil la semaine passée"
+     ],
+     "bonnes": [
+      0,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Un tampon laissé en place oriente vers un choc toxique et doit être retiré ; le statut vaccinal et la vie en résidence renseignent sur le risque de méningocoque.",
+     "pourquoi_pas": {
+      "1": "Il n'explique pas un choc fébrile.",
+      "2": "Il causerait une dermatite prurigineuse, sans fièvre.",
+      "3": "Il ne donne pas de purpura fébrile.",
+      "5": "L'éruption solaire pâlit à la pression et suit l'exposition."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLX-tampon",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MNG-eruption",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-004",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-035-04a"
+     ],
+     "enonce": "Si l'éruption avait plutôt été une rougeur diffuse semblable à un coup de soleil, avec la même hypotension, quel diagnostic serait le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un syndrome de choc toxique",
+      "Une rubéole",
+      "Un pityriasis rosé",
+      "Une urticaire au froid"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Fièvre, hypotension et rougeur diffuse d'allure solaire chez une femme menstruée évoquent un choc toxique. On retire la source de l'infection et on traite aux soins intensifs.",
+     "pourquoi_pas": {
+      "1": "Elle donne une éruption légère, sans choc.",
+      "2": "Il donne des plaques squameuses au tronc, sans fièvre.",
+      "3": "Elle suit un contact avec le froid et disparaît en quelques heures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLX-signes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLX-source",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-035-02",
+   "milieu": "bureau",
+   "vignette": "Une préposée aux bénéficiaires de 38 ans consulte pour une éruption aux mains qui revient depuis quatre mois. Elle s'améliore pendant ses congés. Elle utilise une crème corticostéroïde « quand ça pique trop » et un savon parfumé pour se laver les mains au travail. Elle a caché ses mains au mariage de sa sœur. L'examen montre un érythème et des fissures sur le dos des mains, arrêtés net aux poignets.",
+   "questions": [
+    {
+     "id": "Q-035-005",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-035-02",
+      "KE-035-07"
+     ],
+     "enonce": "Quel diagnostic est le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un psoriasis pustuleux",
+      "Une dermatophytie des mains",
+      "Une gale",
+      "Une dermatite de contact"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une éruption limitée à la zone couverte par les gants, qui s'améliore en congé, oriente vers une dermatite de contact. Le siège de l'éruption donne un indice sur la cause.",
+     "pourquoi_pas": {
+      "0": "Il donne des pustules aux paumes et aux plantes.",
+      "1": "Elle touche d'ordinaire une seule main et la paume.",
+      "2": "Elle atteint les espaces entre les doigts et pique la nuit."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLK-causes",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-006",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-035-07",
+      "KE-035-01a"
+     ],
+     "enonce": "Que cherchez-vous à préciser pour expliquer la persistance ? Choisissez-en TROIS.",
+     "choix": [
+      "Le type de gants utilisés",
+      "La fréquence réelle d'application de la crème",
+      "Un voyage dans le Sud l'an dernier",
+      "Les produits de lavage et cosmétiques",
+      "Sa consommation de noix",
+      "Un antécédent de zona",
+      "Une allergie aux pollens au printemps",
+      "Une infection urinaire récente",
+      "Une exposition au froid il y a un an"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "a_choisir": 3,
+     "explication": "Les gants de latex, les savons et les cosmétiques sont des causes courantes. L'usage irrégulier du traitement explique aussi une réponse partielle.",
+     "pourquoi_pas": {
+      "2": "Il est trop ancien pour expliquer l'évolution.",
+      "4": "Un aliment ne cause pas une éruption limitée aux mains.",
+      "5": "Il suit un dermatome, d'un seul côté.",
+      "6": "Elle touche le nez et les yeux, pas les mains.",
+      "7": "Elle n'explique pas une éruption limitée aux mains depuis quatre mois.",
+      "8": "Elle est trop ancienne et l'éruption varie avec le travail."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLK-causes",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLK-delai",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-007",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-035-07"
+     ],
+     "enonce": "Elle dit que l'éruption ne peut pas venir des gants, « car elle commence deux jours après ». Que lui répondez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Ce délai exclut les gants comme cause",
+      "Ce délai prouve plutôt une infection",
+      "Ce délai convient à une dermatite de contact",
+      "Ce délai indique une allergie alimentaire"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une dermatite de contact débute en général environ 48 heures après l'exposition. Des tests épicutanés aident à nommer l'allergène.",
+     "pourquoi_pas": {
+      "0": "Une réaction retardée est la règle.",
+      "1": "Elle n'a ni fièvre ni écoulement.",
+      "3": "Celle-ci survient en minutes ou en heures."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLK-delai",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-008",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-035-06"
+     ],
+     "enonce": "Comment abordez-vous l'effet de cette éruption sur sa vie ? Choisissez-en UNE.",
+     "choix": [
+      "La rassurer : l'éruption n'est pas dangereuse",
+      "Explorer l'effet sur son travail et son humeur",
+      "Attendre qu'elle en parle d'elle-même",
+      "Lui proposer d'emblée un antidépresseur"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Une maladie de la peau peut causer de l'anxiété, de la honte et une dépression, même quand elle paraît mineure. Elle a déjà donné un indice en parlant du mariage.",
+     "pourquoi_pas": {
+      "0": "Une réassurance rapide ferme la discussion.",
+      "2": "Beaucoup de patients n'osent pas l'aborder.",
+      "3": "L'évaluation précède le traitement."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-PSD-impact",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-PSD-biopsychosocial",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-035-03",
+   "milieu": "bureau",
+   "vignette": "Un homme de 27 ans consulte pour des lésions très prurigineuses aux coudes, aux genoux et aux fesses depuis six mois. Une crème corticostéroïde et un traitement de la gale n'ont pas aidé. Il signale des ballonnements et des selles molles qu'il attribue au stress. Vous voyez des papules excoriées et quelques petites lésions remplies de liquide clair, disposées de façon symétrique.",
+   "questions": [
+    {
+     "id": "Q-035-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-035-03"
+     ],
+     "enonce": "Comment décrivez-vous dans la note les petites lésions remplies de liquide clair ? Choisissez-en UNE.",
+     "choix": [
+      "Des macules",
+      "Des pustules",
+      "Des nodules",
+      "Des vésicules"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Une vésicule est une lésion surélevée de moins de 1 cm, remplie de liquide clair. Le terme exact oriente le diagnostic et permet au consultant de se représenter la lésion.",
+     "pourquoi_pas": {
+      "0": "Elles sont planes et sans contenu.",
+      "1": "Elles contiennent du pus.",
+      "2": "Ils sont solides et profonds."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLZ-bande",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COE-dermatite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-035-05a",
+      "KE-035-02"
+     ],
+     "enonce": "Quel diagnostic relie la peau et les symptômes digestifs ? Choisissez-en UNE.",
+     "choix": [
+      "Une dermatite herpétiforme",
+      "Une dermatite séborrhéique",
+      "Un lichen plan",
+      "Un impétigo bulleux"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une éruption vésiculeuse très prurigineuse et symétrique aux coudes, aux genoux et aux fesses est typique de la dermatite herpétiforme, liée à la maladie cœliaque.",
+     "pourquoi_pas": {
+      "1": "Elle touche le cuir chevelu et le visage.",
+      "2": "Il donne des papules violacées aux poignets.",
+      "3": "Il touche surtout l'enfant et guérit en quelques semaines."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-COE-dermatite",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-011",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-035-05b",
+      "KE-035-05c"
+     ],
+     "enonce": "Quels examens demandez-vous ? Choisissez-en DEUX.",
+     "choix": [
+      "Une culture virale des lésions",
+      "Une radiographie de l'abdomen",
+      "Une biopsie de la peau",
+      "Des tests cutanés aux pollens",
+      "Des anticorps anti-transglutaminase",
+      "Un examen à la lampe de Wood"
+     ],
+     "bonnes": [
+      2,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Une biopsie sert quand le diagnostic d'une maladie de peau n'est pas clair, et les anticorps anti-transglutaminase cherchent la maladie cœliaque, avant tout retrait du gluten.",
+     "pourquoi_pas": {
+      "0": "La durée et la symétrie n'évoquent pas un virus.",
+      "1": "Elle n'aide pas au diagnostic.",
+      "3": "Ils visent une allergie respiratoire.",
+      "5": "Il sert à d'autres lésions, comme certaines mycoses."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLBP-indication",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-COE-dermatite",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-012",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-035-07"
+     ],
+     "enonce": "Il met encore sa crème corticostéroïde deux fois par jour sur les lésions. Pourquoi le noter avant la biopsie ? Choisissez-en UNE.",
+     "choix": [
+      "Elle empêche la cicatrisation du site",
+      "Elle peut modifier l'aspect au microscope",
+      "Elle interdit l'anesthésie locale",
+      "Elle rend le prélèvement douloureux"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Les médicaments anti-inflammatoires peuvent changer l'aspect de la biopsie. On choisit un site non traité et on en avise le pathologiste.",
+     "pourquoi_pas": {
+      "0": "Un usage bref a peu d'effet sur une petite plaie.",
+      "2": "Il n'y a pas d'interaction avec la lidocaïne.",
+      "3": "L'anesthésie locale contrôle la douleur."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLBP-steroides",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-035-04",
+   "milieu": "bureau",
+   "vignette": "Un homme de 71 ans consulte pour des lésions douloureuses au front, à droite, depuis hier. Une brûlure au même endroit les avait précédées de deux jours. Il y a des vésicules groupées sur une base rouge, qui s'arrêtent à la ligne médiane, et une au bout du nez. Son œil n'est pas rouge. Son petit-fils a eu la gale le mois dernier. Il prend du méthotrexate pour une arthrite.",
+   "questions": [
+    {
+     "id": "Q-035-013",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-035-02",
+      "KE-035-03"
+     ],
+     "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+     "choix": [
+      "Un zona",
+      "Une gale",
+      "Un érysipèle",
+      "Une dermatite de contact"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une douleur, puis des vésicules groupées en bande d'un seul côté, qui respectent la ligne médiane : c'est un zona.",
+     "pourquoi_pas": {
+      "1": "Elle pique la nuit et touche les mains et les plis.",
+      "2": "Il donne une plaque rouge et chaude avec fièvre, sans vésicules groupées.",
+      "3": "Elle pique plus qu'elle ne brûle et ne respecte pas la ligne médiane."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLZ-bande",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-014",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-035-02",
+      "KE-035-04b"
+     ],
+     "enonce": "Quel élément de l'examen vous préoccupe le plus ? Choisissez-en UNE.",
+     "choix": [
+      "La base rouge des vésicules",
+      "L'arrêt à la ligne médiane",
+      "La vésicule au bout du nez",
+      "La douleur avant l'éruption"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une lésion près de l'œil ou au bout du nez annonce une atteinte de l'œil, même s'il n'est pas encore rouge. Une évaluation rapide en ophtalmologie prévient des séquelles.",
+     "pourquoi_pas": {
+      "0": "Elle est habituelle.",
+      "1": "Il confirme le diagnostic, sans indiquer la gravité.",
+      "3": "Elle est typique d'un zona simple."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLZ-oeil",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-015",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-035-02",
+      "KE-035-04b"
+     ],
+     "enonce": "Quelles mesures prenez-vous aujourd'hui ? Choisissez-en DEUX.",
+     "choix": [
+      "Une crème corticostéroïde au front",
+      "Un antibiotique oral",
+      "Une culture en attente avant de traiter",
+      "Un antiviral oral immédiat",
+      "Une évaluation ophtalmologique rapide",
+      "De la perméthrine au patient et au petit-fils"
+     ],
+     "bonnes": [
+      3,
+      4
+     ],
+     "a_choisir": 2,
+     "explication": "Un antiviral commencé vite accélère la guérison et réduit la douleur. L'atteinte du nez et l'immunosuppression justifient une évaluation rapide de l'œil.",
+     "pourquoi_pas": {
+      "0": "Elle n'est pas indiquée et peut nuire près de l'œil.",
+      "1": "Il n'y a pas de surinfection.",
+      "2": "Le diagnostic est clinique et l'attente réduit le bénéfice.",
+      "5": "Rien n'évoque la gale chez lui."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-HLZ-antiviral",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLZ-oeil",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-035-016",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-035-02",
+      "KE-035-07"
+     ],
+     "enonce": "Il ajoute que son petit-fils, qui vit chez lui, a encore des démangeaisons. Lui seul a été traité. Quelle conduite recommandez-vous pour la gale ? Choisissez-en UNE.",
+     "choix": [
+      "Traiter de nouveau l'enfant seul",
+      "Traiter la maisonnée en même temps",
+      "Traiter les adultes s'ils ont des lésions",
+      "Attendre la fin des démangeaisons"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Tous les membres de la maisonnée, avec ou sans symptômes, sont traités en même temps, sinon l'enfant se réinfecte.",
+     "pourquoi_pas": {
+      "0": "Il serait réinfecté par un proche sans symptômes.",
+      "2": "Une personne peut transmettre la gale avant d'avoir des lésions.",
+      "3": "Le prurit peut durer, mais les contacts non traités entretiennent la gale."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-GAL-contacts",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-GAL-prurit",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}
