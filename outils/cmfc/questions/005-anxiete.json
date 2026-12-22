@@ -68,12 +68,12 @@
             "Sa consommation d'alcool et de drogues",
             "Sa consommation quotidienne de caféine",
             "Les médicaments en vente libre qu'elle prend",
-            "Son groupe sanguin et son facteur Rh",
-            "Les vaccins reçus dans son enfance",
-            "L'âge de ses premières menstruations",
-            "Ses voyages des dix dernières années",
-            "Les chirurgies dentaires passées",
-            "Son rang dans la fratrie"
+            "Son régime alimentaire végétarien ou non",
+            "Ses antécédents familiaux de cancer du sein",
+            "Ses antécédents de lithiase biliaire",
+            "La date de son dernier test de Pap",
+            "Son exposition professionnelle au bruit",
+            "Ses antécédents familiaux d'ostéoporose"
           ],
           "bonnes": [
             0,
@@ -251,12 +251,12 @@
             "Une hyperthyroïdie",
             "Une hypoglycémie",
             "Une maladie cardiaque",
-            "Une rhinite allergique",
-            "Une arthrose du genou",
-            "Une lombalgie mécanique",
-            "Un psoriasis en plaques",
-            "Une dermatite de contact",
-            "Une otite externe"
+            "Une dyslipidémie",
+            "Une hyperuricémie",
+            "Une stéatose hépatique",
+            "Une ostéoporose",
+            "Une maladie cœliaque",
+            "Un syndrome du côlon irritable"
           ],
           "bonnes": [
             0,
@@ -266,12 +266,12 @@
           "a_choisir": 3,
           "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), des affections médicales peuvent être associées à des symptômes de panique, dont l'hyperthyroïdie ou l'hypothyroïdie, l'hypoglycémie, l'épilepsie et les maladies cardiaques. Elles doivent être exclues avant d'attribuer les symptômes à un trouble anxieux.",
           "pourquoi_pas": {
-            "3": "Cette affection ne provoque pas de symptômes de panique.",
-            "4": "Cette affection ne provoque pas de symptômes de panique.",
-            "5": "Cette affection ne provoque pas de symptômes de panique.",
-            "6": "Cette affection ne provoque pas de symptômes de panique.",
-            "7": "Cette affection ne provoque pas de symptômes de panique.",
-            "8": "Cette affection ne provoque pas de symptômes de panique."
+            "3": "Cette affection ne figure pas parmi celles que la ligne directrice associe aux symptômes de panique.",
+            "4": "Cette affection ne figure pas parmi celles que la ligne directrice associe aux symptômes de panique.",
+            "5": "Cette affection ne figure pas parmi celles que la ligne directrice associe aux symptômes de panique.",
+            "6": "Cette affection ne figure pas parmi celles que la ligne directrice associe aux symptômes de panique.",
+            "7": "Cette affection ne figure pas parmi celles que la ligne directrice associe aux symptômes de panique.",
+            "8": "Cette affection ne figure pas parmi celles que la ligne directrice associe aux symptômes de panique."
           },
           "sources": [
             {
@@ -301,10 +301,10 @@
             "Un bronchodilatateur bêta-agoniste",
             "La caféine",
             "Un inhibiteur de la pompe à protons",
-            "Une crème hydratante",
+            "Une statine",
+            "Un inhibiteur de l'ECA",
+            "Un corticostéroïde nasal",
             "Un supplément de vitamine D",
-            "Un laxatif émollient",
-            "Des larmes artificielles",
             "Un antiacide au calcium"
           ],
           "bonnes": [
@@ -315,12 +315,12 @@
           "a_choisir": 3,
           "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), les attaques de panique peuvent être associées à une intoxication à des drogues ou à leur sevrage, à des médicaments comme les décongestionnants, les stimulants ou les bronchodilatateurs bêta-adrénergiques en inhalation, ou à la caféine.",
           "pourquoi_pas": {
-            "3": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
-            "4": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
-            "5": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
-            "6": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
-            "7": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique.",
-            "8": "Ce produit n'est pas reconnu comme déclencheur d'attaques de panique."
+            "3": "Ce produit ne figure pas parmi les déclencheurs d'attaques de panique cités par la ligne directrice.",
+            "4": "Ce produit ne figure pas parmi les déclencheurs d'attaques de panique cités par la ligne directrice.",
+            "5": "Ce produit ne figure pas parmi les déclencheurs d'attaques de panique cités par la ligne directrice.",
+            "6": "Ce produit ne figure pas parmi les déclencheurs d'attaques de panique cités par la ligne directrice.",
+            "7": "Ce produit ne figure pas parmi les déclencheurs d'attaques de panique cités par la ligne directrice.",
+            "8": "Ce produit ne figure pas parmi les déclencheurs d'attaques de panique cités par la ligne directrice."
           },
           "sources": [
             {

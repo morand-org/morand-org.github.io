@@ -32,6 +32,9 @@ const CADRATIN = /—/;
 const PHASES = ["anamnese", "diagnostic", "prise_en_charge", "prevention"];
 const MILIEUX = ["bureau", "hopital", "urgence", "domicile"];
 const NOMBRES = { 2: "DEUX", 3: "TROIS", 4: "QUATRE", 5: "CINQ" };
+// Distracteurs invraisemblables (guide de rédaction du CMFC, août 2026 : chaque distracteur doit pouvoir tenter
+// un candidat peu préparé). Ces mots trahissent un choix de remplissage ; permis seulement dans une bonne réponse.
+const REMPLISSAGE = /(?<![\p{L}])(caries?|gingivites?|myopie|presbytie|daltonisme|calvitie|shampo+ing|oreiller|acné|onychomycose|appendicectomie|varicelle|shampooing|pointure|statut fiscal|ongles cassants|couleur (?:du comprimé|des comprimés)|larmes artificielles)(?![\p{L}])/iu;
 // Descripteurs absolus ou vagues interdits dans les choix ; « tous les 3 mois » (une fréquence) reste permis.
 const ABSOLU = /(?<![\p{L}])(toujours|jamais|aucun|aucune|complètement|rarement|souvent|(?:tous|toutes)(?!\s+les\s+(?:\d|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|jours|semaines|mois|ans|heures)))(?![\p{L}])/iu;
 // Question formulée par la négative (dans la phrase interrogative seulement : la mise en situation peut décrire un signe absent).
@@ -120,6 +123,7 @@ function verifierQuestion(n, x, rang, pref) {
   }
   choix.forEach((c, i) => {
     verifier(`${n} : choix ${i} sans descripteur absolu ni vague`, !ABSOLU.test(c), (c.match(ABSOLU) || [])[0] + " | " + c);
+    verifier(`${n} : choix ${i} vraisemblable (pas de remplissage)`, x.bonnes.includes(i) || !REMPLISSAGE.test(c), c);
     verifier(`${n} : choix ${i} sans point final (choix homogènes)`, !/\.$/.test(c), c);
   });
   const pp = x.pourquoi_pas || {};
@@ -205,6 +209,7 @@ for (const f of fs.existsSync(path.join(DOSSIER, "eclair")) ? jsonDe("eclair") :
     choix.forEach((c, i) => {
       verifier(`${n} : choix ${i} de un à six mots`, mots(c) >= 1 && mots(c) <= 6, c);
       verifier(`${n} : choix ${i} sans descripteur absolu ni vague`, !ABSOLU.test(c), (c.match(ABSOLU) || [])[0] + " | " + c);
+      verifier(`${n} : choix ${i} vraisemblable (pas de remplissage)`, x.bonnes.includes(i) || !REMPLISSAGE.test(c), c);
       verifier(`${n} : choix ${i} sans point final`, !/\.$/.test(c), c);
     });
     if (choix.length === 4 && bonnes.length === 1) {

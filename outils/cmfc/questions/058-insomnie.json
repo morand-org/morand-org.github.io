@@ -23,12 +23,12 @@
       "Sa consommation de caféine et d'alcool",
       "Les médicaments qu'elle prend",
       "Des ronflements ou des jambes agitées",
-      "Son groupe sanguin et son facteur Rh",
-      "Les chirurgies dentaires de l'enfance",
-      "Le métier exercé par ses parents",
-      "Son rang dans la fratrie",
-      "Les vaccins reçus pendant l'enfance",
-      "L'âge de ses premières menstruations"
+      "Ses antécédents familiaux de cancer",
+      "Son taux de cholestérol récent",
+      "Une lithiase biliaire connue",
+      "Un vaccin antigrippal récent",
+      "Son apport quotidien en calcium",
+      "Ses antécédents de fracture"
      ],
      "bonnes": [
       0,
@@ -277,20 +277,20 @@
      "enonce": "Avant de décider, quelle information cherchez-vous d'abord ? Choisissez-en UNE.",
      "choix": [
       "La raison du début du zopiclone",
-      "La marque du comprimé utilisé",
+      "Son bilan hépatique récent",
+      "Son taux sérique de zopiclone",
       "Son taux récent de vitamine B12",
-      "L'heure de son dernier repas",
-      "Son score de Glasgow à l'arrivée"
+      "Son dernier électrocardiogramme"
      ],
      "bonnes": [
       0
      ],
      "explication": "Selon l'algorithme canadien de déprescription des BZRA (2019), il faut d'abord savoir pourquoi le patient prend un BZRA ; en cas de doute, on vérifie s'il a des antécédents d'anxiété ou une consultation en psychiatrie, ou si le médicament a été commencé à l'hôpital pour le sommeil ou lors d'un deuil. La déprescription vise les personnes de 65 ans et plus qui prennent un BZRA, peu importe la durée.",
      "pourquoi_pas": {
-      "1": "Cette information n'aide pas à décider si le zopiclone peut être réduit.",
-      "2": "Cette information n'aide pas à décider si le zopiclone peut être réduit.",
-      "3": "Cette information n'aide pas à décider si le zopiclone peut être réduit.",
-      "4": "Cette information n'aide pas à décider si le zopiclone peut être réduit."
+      "1": "Cette information n'aide pas à décider si le zopiclone doit être poursuivi, réduit ou cessé.",
+      "2": "Cette information n'aide pas à décider si le zopiclone doit être poursuivi, réduit ou cessé.",
+      "3": "Cette information n'aide pas à décider si le zopiclone doit être poursuivi, réduit ou cessé.",
+      "4": "Cette information n'aide pas à décider si le zopiclone doit être poursuivi, réduit ou cessé."
      },
      "sources": [
       {
@@ -469,9 +469,9 @@
       "Sa consommation d'alcool",
       "Des symptômes de dépression",
       "Son dernier bilan lipidique",
-      "Son vaccin contre le zona",
+      "Son taux de ferritine",
       "Son dernier dépistage colorectal",
-      "Sa taille et son poids à 20 ans"
+      "Ses antécédents de lithiase"
      ],
      "bonnes": [
       0,
@@ -480,10 +480,10 @@
      "a_choisir": 2,
      "explication": "Les lignes directrices de la Colombie-Britannique sur le trouble lié à l'usage d'alcool (2024) recommandent de questionner la consommation d'alcool avant de prescrire un médicament connu pour interagir avec l'alcool. Selon le guide canadien de déprescription des BZRA (2018), l'insomnie peut aussi être liée à une maladie psychiatrique, comme une dépression majeure ; les problèmes de santé mentale qui y contribuent doivent être évalués avant de commencer un traitement ou d'envisager la déprescription.",
      "pourquoi_pas": {
-      "2": "Cet élément ne change pas la décision de renouveler ou non le lorazépam.",
-      "3": "Cet élément ne change pas la décision de renouveler ou non le lorazépam.",
-      "4": "Cet élément ne change pas la décision de renouveler ou non le lorazépam.",
-      "5": "Cet élément ne change pas la décision de renouveler ou non le lorazépam."
+      "2": "Cet élément n'influence pas la réponse à sa demande.",
+      "3": "Cet élément n'influence pas la réponse à sa demande.",
+      "4": "Cet élément n'influence pas la réponse à sa demande.",
+      "5": "Cet élément n'influence pas la réponse à sa demande."
      },
      "sources": [
       {
