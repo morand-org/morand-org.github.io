@@ -446,14 +446,20 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
   changent pas le calendrier de révision.
 - Pointage du CMFC : 1 point par bonne réponse choisie, 0 par mauvaise ; un menu « choisissez-en trois » vaut 3 points. Score en
   points et en pourcentage. Une question n'est réussie (pour la révision) qu'avec tous ses points.
-- À venir : l'examen blanc, qui suivra les proportions du plan directeur (milieux et phases) et donnera le bilan par phase et par
-  milieu (choix du propriétaire, 15 déc. 2026).
+- Examen blanc (22 déc. 2026, choix du propriétaire : format court seulement) : 10 cas de sujets différents en 1 heure, au rythme de
+  l'épreuve écrite. Milieux selon le plan directeur (5 ou 6 cas au bureau, 1 ou 2 ailleurs) ; parmi 300 tirages, celui dont les phases
+  s'écartent le moins du plan, en préférant les cas jamais vus. Pas de correction avant la fin ; le sujet du cas n'est pas affiché (ce
+  serait un indice) ; on peut passer, marquer, revenir, changer. Quitter met en pause (`examen` dans le progrès de l'appareil). À la fin :
+  points, bilan par phase et par milieu, correction de chaque question. Les réponses données comptent dans la révision ; les
+  20 derniers résultats sont gardés (`examens`) et listés dans les statistiques.
+- « Signaler une erreur » sous chaque correction (page et duel) : courriel prérempli vers `contact@trouvetaclinique.ca` (l'adresse déjà
+  affichée dans le Guide), avec le numéro de la question (`lienErreur`, `suivi.js`).
 - Choix mêlés à l'affichage (dans la banque, la bonne réponse est souvent la première) ; au défi, le même ordre pour tous.
 - Toutes les questions s'affichent, avec « non relue » tant qu'un médecin ne les a pas relues (`statut.relue`).
 - En-tête : la bannière « Préparation à l'examen du CMFC » fournie par le propriétaire (19 déc. 2026), en deux tailles
   (`cmfc/banniere-cmfc-960.webp`, `cmfc/banniere-cmfc.webp`), titre gardé dans le HTML et mention « site indépendant du CMFC ».
   Le guilloché (`cmfc/guilloche.svg`, généré par `direction-artistique/guilloche.cjs`) reste sur les cartes des modes.
-- Tests : scénarios `cmfc` (vignettes) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.
+- Tests : scénarios `cmfc` (vignettes), `cmfcExamen` (examen blanc) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.
 
 ## Comptes, statistiques et duels (22 décembre 2026)
 

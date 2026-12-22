@@ -62,6 +62,9 @@
     $("#st-sujets").replaceChildren(...B.sujets.map(x => { const v = t.sujets.get(x.id) || { n: 0, ok: 0, vues: 0 }, tr = el("tr"), h = el("th", "", x.titre); h.scope = "row";
       tr.append(h, el("td", "", `${v.vues} / ${totaux.get(x.id) || 0}`), el("td", "", nombre(v.n)), el("td", "", v.n ? pct(v.ok, v.n) + " %" : "–")); return tr; }));
 
+    $("#st-bloc-examens").hidden = !m.examens.length;
+    $("#st-examens").replaceChildren(...m.examens.slice().reverse().slice(0, 10).map(x => { const li = el("li"), g = el("span", "", jourLisible(x.j) + " ");
+      g.append(el("small", "", `· ${x.pts} / ${x.max} points en ${Math.round(x.sec / 60)} min`)); li.append(g, el("b", "", pct(x.pts, x.max) + " %")); return li; }));
     const duels = Object.values(m.duels), nb = r => duels.filter(d => d.r === r).length;
     $("#st-duels-note").textContent = duels.length ? `${nombre(duels.length)} duel${s(duels.length)} : ${nb("v")} victoire${s(nb("v"))}, ${nb("d")} défaite${s(nb("d"))}, ${nb("n")} égalité${s(nb("n"))}.` : "Aucun duel pour l'instant.";
     $("#st-duels").replaceChildren(...duels.slice().reverse().sort((a, b) => b.j.localeCompare(a.j)).slice(0, 10).map(d => { const li = el("li"), g = el("span", "", `${{ v: "Victoire", d: "Défaite", n: "Égalité" }[d.r] || ""} contre ${d.avec || "un adversaire"} `);

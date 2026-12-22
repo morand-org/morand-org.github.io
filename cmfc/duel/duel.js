@@ -315,7 +315,7 @@
     }
     const v = $("#du-verdict"); v.className = "du-verdict " + (moi ? "cm-v-ok" : "cm-v-non");
     texte("#du-verdict", `${moi ? `Bonne réponse : +${moi}.` : c ? "Pas tout à fait : +0." : "Pas de réponse : +0."} ${nom(r)} : +${leur}.`);
-    texte("#du-explication", q.x || ""); $("#du-corr").hidden = false;
+    texte("#du-explication", q.x || ""); $("#du-signaler").href = SU.lienErreur(q.id, q.s, q.e); $("#du-corr").hidden = false;
     $("#du-suivante").textContent = tour.i + 1 >= salle.partie.q.length ? "Voir le résultat" : "Question suivante";
     $("#du-corr").scrollIntoView({ block: "nearest" });
   }

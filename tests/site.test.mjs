@@ -1955,8 +1955,8 @@ async function cmfc(nav) {
   const a = await p.evaluate(() => ({ cartes: [...document.querySelectorAll("#cm-accueil .cp-mode")].filter(e => e.offsetParent !== null).length, sujets: [...document.querySelectorAll("#cm-sujets h3")].map(h => h.textContent),
     avis: document.querySelector("#cm-avis").textContent, defi: document.querySelector("#cm-defi-etat").textContent, revision: document.querySelector("#cm-revision-etat").textContent,
     robots: document.querySelector('meta[name="robots"]').content }));
-  verifier("CMFC, accueil (vignettes) : défi du jour, révision, duel et statistiques ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
-    a.cartes === 4 && a.sujets.join() === B.sujets.map(s => s.titre).join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
+  verifier("CMFC, accueil (vignettes) : défi du jour, révision, examen blanc, duel et statistiques ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
+    a.cartes === 5 && a.sujets.join() === B.sujets.map(s => s.titre).join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
     && a.defi === "Nouveau défi aujourd'hui" && a.revision === "10 nouvelles" && a.robots === "noindex, nofollow" && !erreurs.length, { ...a, erreurs });
 
   // Défi : bonne réponse aux QCM pairs, mauvaise aux impairs ; menus : une seule bonne réponse choisie (1 point sur 2 à 5).
@@ -2079,6 +2079,79 @@ async function cmfc(nav) {
    (10 questions, un sujet après l'autre, les mêmes pour tous, correction brève à chaque question, distinct du défi en cas) ;
    révision éclair (20 nouvelles par jour) ; contre-la-montre (2 ou 5 min, questions manquées reprises à la fin) et série sans faute
    (la première erreur est corrigée en entier) : ces deux modes gardent un record et ne touchent pas au calendrier de révision. */
+/* Examen blanc : 10 cas en 1 heure, selon le plan ; aucune correction avant la fin ; marquer, revenir, pause et reprise ; bilan. */
+async function cmfcExamen(nav) {
+  const B = JSON.parse(lire("cmfc/banque.json")), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2", maxDe = q => q.format === "menu" ? q.a_choisir : 1;
+  const progres = p => p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE);
+  const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur: 390 });
+  // Dix tirages : le plan des milieux est respecté, les sujets sont différents, les phases restent près du plan.
+  const ecarts = [];
+  let ex = null;
+  for (let n = 0; n < 10; n++) {
+    await p.click("#cm-examen-go"); await p.click("#cm-commencer"); await p.waitForTimeout(40);
+    ex = (await progres(p)).examen;
+    const cas = [...new Set(ex.ids.map(id => Q.get(id).cas))], mi = {}, ph = {};
+    for (const c of cas) mi[B.cas[c].milieu] = (mi[B.cas[c].milieu] || 0) + 1;
+    for (const id of ex.ids) ph[Q.get(id).phase] = (ph[Q.get(id).phase] || 0) + 1;
+    const phases = Object.entries(B.phases).every(([k, x]) => Math.abs(100 * (ph[k] || 0) / ex.ids.length - x.poids) <= 6);
+    if (cas.length !== 10 || new Set(cas.map(c => B.cas[c].sujet)).size !== 10 || !Object.entries(B.milieux).every(([k, x]) => Math.abs((mi[k] || 0) - x.poids / 10) <= 0.5)
+      || !phases || ex.ids.join() !== cas.flatMap(c => B.cas[c].questions).join()) ecarts.push({ mi, ph, n: ex.ids.length });
+    if (n < 9) { await p.click("#cm-terminer"); await p.evaluate(c => { const m = JSON.parse(localStorage.getItem(c)); m.examen = null; localStorage.setItem(c, JSON.stringify(m)); }, CLE); }
+  }
+  verifier("CMFC, examen blanc : 10 cas entiers de sujets différents, milieux et phases au plus près du plan directeur (dix tirages)", !ecarts.length, ecarts);
+
+  // Répondre : QCM pairs justes, impairs faux ; menus : une seule bonne ; la 3e question est passée et marquée. Aucune correction.
+  const voir = async () => { if (await p.isVisible("#cm-voir")) await p.click("#cm-voir"); };
+  let attendu = 0, sansCorrection = true, sujetCache = true; const total = ex.ids.reduce((a, id) => a + maxDe(Q.get(id)), 0);
+  const phAtt = {};
+  for (let i = 0; i < ex.ids.length; i++) {
+    const q = Q.get(await p.getAttribute("#cm-partie", "data-question")); await voir();
+    if (q.id !== ex.ids[i]) ecarts.push(q.id);
+    if (await p.isVisible("#cm-corr") || await p.isVisible("#cm-valider")) sansCorrection = false;
+    if (await p.isVisible("#cm-sujet-q")) sujetCache = false;
+    let pts = 0;
+    if (i === 2) await p.click("#cm-ex-marquer");
+    else if (q.format === "qcm") { pts = i % 2 ? 0 : 1; const faux = q.choix.findIndex((_, k) => !q.bonnes.includes(k));
+      await p.click(`#cm-choix .cm-option[data-k="${faux}"]`); if (pts) await p.click(`#cm-choix .cm-option[data-k="${q.bonnes[0]}"]`); }   // une réponse se change
+    else { pts = 1; for (const k of [q.bonnes[0], ...q.choix.map((_, j) => j).filter(j => !q.bonnes.includes(j)).slice(0, q.a_choisir - 1)]) await p.click(`#cm-choix .cm-option[data-k="${k}"]`); }
+    attendu += pts; phAtt[q.phase] = [(phAtt[q.phase] || [0, 0])[0] + pts, (phAtt[q.phase] || [0, 0])[1] + maxDe(q)];
+    if (i === 5) {   // pause, puis reprise après un rechargement : même question, même réponse, le temps n'a pas filé
+      await p.click("#cm-terminer"); const etat = await p.textContent("#cm-examen-etat"), avant = (await progres(p)).examen.reste;
+      await p.reload(); await p.waitForTimeout(700); await p.click("#cm-examen-go"); await p.waitForTimeout(60);
+      const m = await p.evaluate(() => ({ q: document.querySelector("#cm-partie").dataset.question, choisi: document.querySelectorAll('#cm-choix .cm-option[aria-pressed="true"]').length })), apres = (await progres(p)).examen.reste;
+      verifier("CMFC, examen blanc : « Pause » garde la question, les réponses et le temps qui reste, même après un rechargement",
+        /^En pause : 5 \/ \d+ réponses · reste (59:|60:00)/.test(etat) && m.q === q.id && m.choisi === maxDe(q) && avant - apres <= 1, { etat, m, avant, apres });
+      await voir();
+    }
+    await p.click("#cm-ex-apres"); await p.waitForTimeout(15);
+  }
+  verifier("CMFC, examen blanc : aucune correction pendant l'examen, sujet du cas caché, questions dans l'ordre", sansCorrection && sujetCache && !ecarts.length, { sansCorrection, sujetCache, ecarts });
+  const plan = await p.evaluate(() => ({ vu: !document.querySelector("#cm-plan").hidden, n: document.querySelectorAll("#cm-plan-cas .cm-pl").length, faits: document.querySelectorAll("#cm-plan-cas .cm-pl-fait").length, marq: [...document.querySelectorAll("#cm-plan-cas .cm-pl-marq")].map(b => b.textContent).join(), etat: document.querySelector("#cm-plan-etat").textContent }));
+  verifier("CMFC, examen blanc : « Mes réponses » montre les questions répondues, sautées et marquées", plan.vu && plan.n === ex.ids.length && plan.faits === ex.ids.length - 1 && plan.marq === "3" && plan.etat === "1 question sans réponse · 1 marquée", plan);
+  await p.click("#cm-plan-cas .cm-pl >> nth=2"); await p.waitForTimeout(40);
+  const retour = await p.getAttribute("#cm-partie", "data-question") === ex.ids[2];
+  await p.click("#cm-ex-liste"); await p.click("#cm-plan-finir"); await p.waitForTimeout(150);
+  const m = await progres(p), fin = await p.evaluate(() => ({ titre: document.querySelector("#cm-fin-titre").textContent, score: document.querySelector("#cm-fin-score").textContent, barres: document.querySelectorAll("#cm-fin-bilan li").length,
+    cas: document.querySelectorAll("#cm-fin-liste .cm-f-cas").length, q: document.querySelectorAll("#cm-fin-liste .cm-f-reprise").length }));
+  verifier("CMFC, examen blanc : à la fin, points du CMFC, bilan par phase et par milieu, chaque cas avec ses questions", retour && fin.titre === "Examen blanc terminé" && fin.score === `${attendu} / ${total} points · ${Math.round(100 * attendu / total)} %`
+    && fin.barres === 8 && fin.cas === 10 && fin.q === ex.ids.length && Object.entries(phAtt).every(([k, v]) => m.examens[0].ph[k].join() === v.join()), { ...fin, attendu, total, ph: m.examens[0].ph, phAtt });
+  verifier("CMFC, examen blanc : les réponses données entrent dans la révision, pas les questions sautées ; l'examen n'est plus en cours", m.examen === null && !m.rep[ex.ids[2]] && Object.keys(m.rep).length === ex.ids.length - 1, Object.keys(m.rep).length);
+  await p.click("#cm-fin-liste .cm-f-reprise summary >> nth=0"); await p.waitForTimeout(80);
+  const q0 = Q.get(ex.ids[0]), c0 = await p.evaluate(() => { const d = document.querySelector("#cm-fin-liste .cm-f-reprise details"), a = d.querySelector(".cm-signaler a"); return { texte: d.textContent, choix: d.querySelectorAll(".cm-f-choix li").length, bons: d.querySelectorAll(".cm-f-choix .cm-bon").length, lien: decodeURIComponent(a.href) }; });
+  verifier("CMFC, examen blanc : la correction s'ouvre (choix, explication) ; « Signaler une erreur » prépare un courriel avec le numéro de la question",
+    c0.texte.includes(q0.explication) && c0.choix === q0.choix.length && c0.bons === q0.bonnes.length && c0.lien.startsWith("mailto:contact@trouvetaclinique.ca?") && c0.lien.includes(`Question : ${q0.id}`) && c0.lien.includes(q0.enonce), c0);
+  await p.click("#cm-fin-accueil"); await p.click("#cm-examen-go"); await p.click("#cm-ex-dernier"); await p.waitForTimeout(80);
+  verifier("CMFC, examen blanc : le dernier examen se revoit", await p.textContent("#cm-fin-titre") === "Dernier examen blanc" && await p.textContent("#cm-fin-score") === fin.score && !erreurs.length, erreurs);
+  await p.goto(BASE + "/cmfc/statistiques/"); await p.waitForTimeout(500);
+  verifier("CMFC, statistiques : l'examen blanc y figure", (await p.textContent("#st-examens")).includes(`${attendu} / ${total} points`));
+  await ctx.close();
+  // Le temps s'écoule : l'examen se termine seul.
+  const f = await ouvrir(nav, "/cmfc/", { largeur: 1280, hauteur: 720, stockage: { [CLE]: JSON.stringify({ examen: { ...ex, rep: { [ex.ids[0]]: [Q.get(ex.ids[0]).bonnes[0]] }, marq: [], reste: 2, i: 0 } }) } });
+  await f.p.click("#cm-examen-go"); await f.p.waitForTimeout(2600);
+  verifier("CMFC, examen blanc : à zéro, l'examen se termine et se corrige", await f.p.textContent("#cm-fin-titre") === "Temps écoulé" && (await f.p.textContent("#cm-fin-score")).startsWith(`1 / ${total} points`) && !f.erreurs.length, f.erreurs);
+  await f.ctx.close();
+}
+
 async function cmfcEclair(nav) {
   const B = JSON.parse(lire("cmfc/banque.json")), E = new Map(B.eclair.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
   const JOUR = "2026-12-15T15:00:00Z", nSujetsE = new Set(B.eclair.map(q => q.sujet)).size;
@@ -2834,7 +2907,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
