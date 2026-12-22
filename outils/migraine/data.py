@@ -95,7 +95,7 @@ RENVOIS = [
     ("e", "Naratriptan et frovatriptan : début d'action plus lent, mais durée d'action plus longue et moins d'effets indésirables "
           "(INESSS). Naratriptan contre-indiqué si ClCr < 15 ml/min ou en insuffisance hépatique grave (monographie). Frovatriptan non inscrit "
           "à la RAMQ (INESSS)."),
-    ("f", "Gépants de crise (ubrogépant, rimégépant) : non inscrits à la RAMQ; peu d'effets indésirables, mais interactions médiées par "
+    ("f", "Gépants de crise (ubrogépant, rimégépant) : non inscrits à la RAMQ (décembre 2026); peu d'effets indésirables, mais interactions médiées par "
           "le CYP3A4 et la P-gp; seul traitement aigu qui ne semble pas associé à la céphalée médicamenteuse; deux gépants ensemble "
           "augmentent la constipation (INESSS). L'ubrogépant peut être pris dès le prodrome."),
     ("g", "Antiémétiques : en soutien au traitement de la crise en présence de nausées ou de vomissements, pas comme traitement de la crise "
@@ -308,9 +308,10 @@ groupe("PRÉFÉRENCES ET SITUATIONS", [
       "de diclofénac (Cambia®), frovatriptan, naproxène sodique (Anaprox®; le naproxène base est inscrit), naproxène-sumatriptan (Suvexx®), ubrogépant "
       "et rimégépant, érénumab, onabotulinumtoxinA et produits de santé naturels; mémantine : médicament d'exception dont les critères "
       "n'incluent pas la migraine : X. Eptinézumab, frémanezumab, galcanézumab et atogépant : médicaments d'exception remboursés selon des "
-      "critères (renvoi n) : O. Les autres molécules sont inscrites : O. La Liste n'a pas pu être consultée directement : vérifier la Liste "
+      "critères (renvoi n) : O. En décembre 2026, l'INESSS a recommandé de refuser l'ubrogépant et la ministre a sursis à sa décision; le "
+      "rimégépant est en évaluation. Les autres molécules sont inscrites : O. La Liste n'a pas pu être consultée directement : vérifier la Liste "
       "en vigueur (formes, quantités, médicaments d'exception).",
-      ["inesss_outil", "inesss_avis2025", "inesss_qulipta2025"]),
+      ["inesss_outil", "inesss_avis2025", "inesss_qulipta2025", "inesss_ubrelvy2026"]),
     L("plus65", "65 ans et plus",
       dict(acet="OO h", ibu="X a", napro="X a", diclo="X a", suma="X b", riza="X c", zolmi="X b", ele="X d", nara="X e", almo="X b",
            frova="X e", sumanap="X", metoc="X g", domp="X g", ami="X j", nortri="X j", flun="X l", topi="X k"),

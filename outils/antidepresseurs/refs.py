@@ -77,6 +77,8 @@ REFS = {
     "mono_wellbutrin": ("Monographie Wellbutrin", M + " — Wellbutrin XL (bupropion). Bausch Health, Canada Inc.; 9 mars 2026"),
     "mono_zoloft": ("Monographie Zoloft", M + " — Zoloft (sertraline). BGP Pharma ULC (Viatris); 22 août 2023"),
     "mono_zurzuvae": ("Monographie Zurzuvae", M + " — Zurzuvae (zuranolone). Biogen Canada Inc.; 26 juin 2026"),
+    "dors2026_260": ("DORS/2026-260", "Règlement modifiant le Règlement sur les substances désignées (zuranolone), DORS/2026-260. Gazette du "
+                     "Canada, partie II, 16 décembre 2026 (en vigueur le 180e jour suivant la publication)"),
     "ede2014": ("Ede", "Ede M. Renseignements importants en matière d'innocuité approuvés par Santé Canada concernant Remeron / Remeron RD "
                 "(mirtazapine) : risque d'allongement de l'intervalle QT [lettre : 28 mars 2014]"),
     # ------------------------------------------------------------ études et revues

@@ -123,7 +123,8 @@ FICHES = {
        "cigarettes par jour après 35 ans, diabète avec atteinte vasculaire), migraine avec aura, maladie ou tumeur hépatique, saignement "
        "vaginal inexpliqué",
     surveillance="perte de densité minérale osseuse (mise en garde encadrée : au-delà de 2 ans, seulement si les autres méthodes ne "
-                 "conviennent pas; calcium et vitamine D), gain de poids (environ 2,5 kg la 1re année), céphalées, sautes d'humeur",
+                 "conviennent pas; calcium et vitamine D), gain de poids (environ 2,5 kg la 1re année), céphalées, sautes d'humeur; méningiome "
+                 "rapporté avec l'usage prolongé (cesser les injections s'il est diagnostiqué; prudence en cas d'antécédent)",
     arret="cesser les injections; prévoir le retour retardé de la fertilité et une méthode de relais dès la date prévue de l'injection",
     ramq=INSCRIT + " (fiole depuis au moins 1996; seringue préremplie, avis de l'INESSS de mai 2022)",
     place="option efficace sans œstrogène et sans prise quotidienne, utile avec un inducteur enzymatique ou si une aménorrhée est "

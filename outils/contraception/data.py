@@ -73,7 +73,8 @@ RENVOIS = [
     ("d", "Acétate de médroxyprogestérone (Depo-Provera®) : 150 mg IM toutes les 12 semaines (10 à 13 semaines, jamais plus de 13). "
           "Perte de densité minérale osseuse, pas toujours réversible : mise en garde encadrée, à réserver au long cours (plus de 2 ans) aux "
           "situations où les autres méthodes ne conviennent pas. Aménorrhée chez 55 % des femmes à 12 mois; gain de poids moyen d'environ "
-          "2,5 kg la 1re année; retour de la fertilité retardé (en moyenne 9 à 10 mois après la dernière injection). La monographie "
+          "2,5 kg la 1re année; retour de la fertilité retardé (en moyenne 9 à 10 mois après la dernière injection). Méningiome rapporté "
+          "avec l'usage prolongé : cesser s'il est diagnostiqué, prudence en cas d'antécédent (monographie 2026). La monographie "
           "canadienne, plus stricte que les critères américains, la contre-indique en cas d'antécédent de TEV, d'AVC ou de coronaropathie, "
           "de thrombophilie, d'HTA ≥ 160/100, de diabète avec atteinte vasculaire, de migraine avec aura, de tabagisme de plus de 15 "
           "cigarettes par jour après 35 ans et de maladie ou de tumeur hépatique."),

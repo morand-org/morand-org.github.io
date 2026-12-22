@@ -182,7 +182,7 @@ def partie2():
 <tr><td><b>Aripiprazole</b> (Abilify®)</td><td>antipsychotique atypique, agoniste partiel D2</td><td>indication d'appoint en dépression majeure</td><td>appoint de 1re intention (2 à 10 mg/j) après réponse insuffisante à un antidépresseur</td></tr>
 <tr><td><b>Brexpiprazole</b> (Rexulti®)</td><td>antipsychotique atypique (modulateur sérotonine-dopamine)</td><td>commercialisé en 2017, indication d'appoint en dépression majeure</td><td>appoint de 1re intention (0,5 à 2 mg/j)</td></tr>
 <tr><td><b>Eskétamine</b> (Spravato®)</td><td>antagoniste des récepteurs NMDA, vaporisateur nasal</td><td>commercialisée en 2020</td><td>dépression ayant résisté à au moins 2 antidépresseurs (avec un ISRS ou un IRSN) et épisode requérant des soins urgents; administration supervisée en clinique; appoint de 2e intention</td></tr>
-<tr><td><b>Zuranolone</b> (Zurzuvae®)</td><td>modulateur allostérique positif GABA-A (neurostéroïde)</td><td>autorisée le 5 décembre 2025, commercialisée le 17 mars 2026</td><td>dépression post-partum modérée à grave seulement : cure unique de 14 jours</td></tr>
+<tr><td><b>Zuranolone</b> (Zurzuvae®)</td><td>modulateur allostérique positif GABA-A (neurostéroïde)</td><td>autorisée le 5 décembre 2025, commercialisée le 17 mars 2026</td><td>dépression post-partum modérée à grave seulement : cure unique de 14 jours; substance ciblée à compter du 14 juin 2027</td></tr>
 </tbody></table>
 <p class="note">La quétiapine XR, déjà présente en 2017, demeure en 2e intention en monothérapie et en appoint (CANMAT 2023). Les marques
 Prozac® et Cymbalta® ont été retirées du marché canadien le 25 septembre 2024 (Base de données sur les produits pharmaceutiques de

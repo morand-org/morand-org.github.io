@@ -83,7 +83,8 @@ inscrits</b> à la Liste des médicaments de la RAMQ : le frovatriptan, le napro
 de diclofénac (Cambia®), l'association naproxène-sumatriptan (Suvexx®), l'ubrogépant, le rimégépant, l'érénumab, l'onabotulinumtoxinA et
 les produits de santé naturels; la mémantine est un médicament d'exception dont les critères n'incluent pas la migraine. L'eptinézumab, le
 frémanezumab, le galcanézumab et l'atogépant sont des médicaments d'exception remboursés après l'échec d'au moins 2 prophylaxies de classes
-différentes{r('inesss_outil', 'inesss_avis2025', 'inesss_qulipta2025')}. À efficacité comparable, l'outil d'aide à la décision fait
+différentes{r('inesss_outil', 'inesss_avis2025', 'inesss_qulipta2025')}. En décembre 2026, l'INESSS a recommandé de refuser l'ubrogépant et la ministre a sursis à sa
+décision; le rimégépant est en évaluation{r('inesss_ubrelvy2026')}. À efficacité comparable, l'outil d'aide à la décision fait
 passer en premier les molécules couvertes. La Liste de la RAMQ n'a pas pu être consultée directement (accès automatisé refusé par le
 site) : vérifier la Liste en vigueur.</p>
 
