@@ -1,4 +1,4 @@
-/* Accueil de Morand : une recherche dans tous les outils (Guide, ressources communautaires, CRDS, accueil clinique,
+/* Accueil de Morand : une recherche dans tous les outils (aide à la décision, Guide, ressources communautaires, CRDS, accueil clinique,
    Codes, cliniques de la carte, fiches MSK résumées et fiches patients). Les données ne sont chargées qu'au premier usage du champ ; rien ne quitte l'appareil.
    Tout le texte passe par textContent. */
 (() => {
@@ -14,10 +14,12 @@
   let index = null, minuterie = 0;
 
   // Un groupe par outil : son nom, son sceau, où mène « Voir tout », et ses fiches (titre, sous-titre, lien, mots).
-  const charger = () => index || (index = Promise.all(["/guides/donnees.json", "/crds/crds_data.json", "/codes/codes_data.json", "/map/data.json", "/locomoteur/recherche.json"].map(json)).then(([g, c, k, m, l]) => {
+  const charger = () => index || (index = Promise.all(["/guides/donnees.json", "/crds/crds_data.json", "/codes/codes_data.json", "/map/data.json", "/locomoteur/recherche.json", "/guides/aide-decision/recherche.json"].map(json)).then(([g, c, k, m, l, a]) => {
     const pb = (c.accueil_clinique && c.accueil_clinique.pierre_boucher) || { protocoles: [] }, noms = Object.fromEntries(k.groupes);
     const guide = x => ({ t: x.title, s: [x.org, x.cat].filter(Boolean).join(" · "), u: x.url, dehors: true, w: mots(`${x.title} ${x.tags} ${x.org} ${x.cat}`) });
     return [
+      // Outils d'aide à la décision, trouvés aussi par molécule, marque ou vaccin (index produit par outils/aide-decision/recherche.py).
+      { nom: "Aide à la décision", sceau: "/morand/sceau-guide.svg", tout: () => "/guides/aide-decision/", items: a.map(x => ({ t: x.t, s: x.s, u: x.u, w: mots(x.w) })) },
       { nom: "Accueil clinique", sceau: "/morand/sceau-crds.svg", tout: t => u("/crds/", t),
         items: pb.protocoles.map(p => ({ t: p.nom, s: `${pb.installation} · ${p.specialite}`, u: u("/crds/", p.nom), w: mots(`${p.nom} ${p.syn.join(" ")} ${p.specialite} accueil clinique`) })) },
       { nom: "CRDS", sceau: "/morand/sceau-crds.svg", tout: t => u("/crds/", t),

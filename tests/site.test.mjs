@@ -140,6 +140,11 @@ async function accueil(nav) {
   verifier("recherche de l'accueil : les liens mènent aux outils, avec la recherche", tvp.liens.some(l => l.startsWith("/crds/?q=")), tvp.liens.slice(0, 3));
   const code = await chercher("15804");
   verifier("recherche de l'accueil : un code d'acte mène à Codes Morand", code.groupes.join() === "Codes" && code.liens[0] === "/codes/?q=15804", code);
+  // Outils d'aide à la décision : trouvés par sujet, molécule, marque ou vaccin, en tête des résultats.
+  const sert = await chercher("sertraline"), vrs = await chercher("vaccin VRS"), inso = await chercher("insomnie");
+  verifier("recherche de l'accueil : « sertraline », « vaccin VRS » et « insomnie » mènent aux outils d'aide à la décision, en tête des résultats",
+    [sert, vrs, inso].every(x => x.groupes[0] === "Aide à la décision") && sert.liens.includes("/antidepresseurs/choix/") && sert.liens.includes("/anxiete/choix/")
+    && vrs.liens.includes("/bilan/") && vrs.liens.includes("/grossesse/") && inso.liens[0] === "/insomnie/choix/", [sert, vrs, inso].map(x => [x.groupes[0], x.liens.slice(0, 2)]));
   const rien = await chercher("zzzzq");
   verifier("recherche de l'accueil : aucun résultat, c'est dit", rien.groupes.length === 0 && rien.etat.startsWith("Aucun résultat"), rien.etat);
   // Le bouton « Chercher » lance la recherche ; champ vide, il place le curseur dans le champ.
@@ -2777,6 +2782,9 @@ async function morandle(nav) {
     verifier(`Morandle : bandeau « Nouveau » visible à l'accueil sans défiler (${l} px)`, vu.larg > 150 && vu.bas <= vu.ecran && !(await deborde(p)), vu);
     const ad = await p.evaluate(() => { const a = document.querySelector('.promo a[href="/antidepresseurs/choix/"]'), r = a.getBoundingClientRect(), t = a.querySelector(".promo-texte");
       return { larg: r.width, bas: r.bottom, ecran: innerHeight, entier: t.scrollWidth <= t.clientWidth + 1 }; });
+    const tete = await p.evaluate(() => { const v = s => { const e = document.querySelector(s); return e && e.offsetParent ? e.getBoundingClientRect() : null; }, g = v('.tete-lien[href="/capitales/"]'), c = v(".tete-cmfc"), m = v(".marque");
+      return { ordre: !!g && !!c && m.right < g.left && g.right < c.left, rubrique: !!v(".rubrique") }; });
+    verifier(`En-tête de l'accueil : « Géographie » et « CMFC » visibles à droite du nom${l < 720 ? ", à la place de la rubrique" : ""} (${l} px)`, tete.ordre && tete.rubrique === l >= 720, tete);
     verifier(`Antidépresseurs : pastille « le comparateur » visible à l'accueil sans défiler, texte entier (${l} px)`, ad.larg > 150 && ad.bas <= ad.ecran && ad.entier, ad);
     await ctx.close();
   }
