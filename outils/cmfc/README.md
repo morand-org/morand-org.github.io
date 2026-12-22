@@ -458,9 +458,11 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
   affichée dans le Guide), avec le numéro de la question (`lienErreur`, `suivi.js`).
 - Choix mêlés à l'affichage (dans la banque, la bonne réponse est souvent la première) ; au défi, le même ordre pour tous.
 - Toutes les questions s'affichent, avec « non relue » tant qu'un médecin ne les a pas relues (`statut.relue`).
-- En-tête : la bannière « Préparation à l'examen du CMFC » fournie par le propriétaire (19 déc. 2026), en deux tailles
-  (`cmfc/banniere-cmfc-960.webp`, `cmfc/banniere-cmfc.webp`), titre gardé dans le HTML et mention « site indépendant du CMFC ».
-  Le guilloché (`cmfc/guilloche.svg`, généré par `direction-artistique/guilloche.cjs`) reste sur les cartes des modes.
+- Style « Gravures » (approuvé par le propriétaire, 22 déc. 2026) : titre et hibou en en-tête, une gravure au trait par mode
+  (`cmfc/gravures/*.webp`, dessinées avec Gemini). Elles servent de masque CSS (`.cm-grav[data-grav]`) : la couleur vient de
+  `--cm-gravure`, donc un seul fichier sert au clair et au sombre. Un seul bouton plein par écran, les autres au trait.
+- Sujets : huit domaines repliables, pour l'affichage seulement (`DOMAINES` dans `cmfc/cmfc.js`), avec recherche et filtres.
+  Un sujet absent de la liste paraît sous « Autres sujets ». Toucher un sujet ouvre sa révision.
 - Tests : scénarios `cmfc` (vignettes), `cmfcExamen` (examen blanc) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.
 
 ## Comptes, statistiques et duels (22 décembre 2026)

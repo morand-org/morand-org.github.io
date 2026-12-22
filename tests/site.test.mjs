@@ -1956,7 +1956,7 @@ async function cmfc(nav) {
     avis: document.querySelector("#cm-avis").textContent, defi: document.querySelector("#cm-defi-etat").textContent, revision: document.querySelector("#cm-revision-etat").textContent,
     robots: document.querySelector('meta[name="robots"]').content }));
   verifier("CMFC, accueil (vignettes) : défi du jour, révision, examen blanc, duel et statistiques ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
-    a.cartes === 5 && a.sujets.join() === B.sujets.map(s => s.titre).join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
+    a.cartes === 5 && a.sujets.slice().sort().join() === B.sujets.map(s => s.titre).sort().join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
     && a.defi === "Nouveau défi aujourd'hui" && a.revision === "10 nouvelles" && a.robots === "noindex, nofollow" && !erreurs.length, { ...a, erreurs });
 
   // Défi : bonne réponse aux QCM pairs, mauvaise aux impairs ; menus : une seule bonne réponse choisie (1 point sur 2 à 5).
@@ -2019,13 +2019,13 @@ async function cmfc(nav) {
   // Retour à l'accueil : défi fait (score), série d'un jour ; « Voir » rouvre le résultat sans rejouer.
   await p.click("#cm-fin-accueil"); await p.waitForTimeout(80);
   const ac = await p.evaluate(() => ({ etat: document.querySelector("#cm-defi-etat").textContent, bouton: document.querySelector("#cm-defi-go").textContent,
-    serie: document.querySelector("#cm-defi-serie").textContent, vues: [...document.querySelectorAll(".cm-sujet-etat")].map(e => e.textContent) }));
+    serie: document.querySelector("#cm-defi-serie").textContent, vues: Object.fromEntries([...document.querySelectorAll(".cm-sujet-l")].map(li => [li.querySelector("h3").textContent, li.querySelector(".cm-sujet-etat").textContent])) }));
   await p.click("#cm-defi-go"); await p.waitForTimeout(80);
   const revoir = await p.evaluate(() => !document.querySelector("#cm-fin").hidden && document.querySelector("#cm-partie").hidden);
   const vuesParSujet = B.sujets.map(s => vues.filter(id => Q.get(id).sujet === s.id).length);
   verifier("CMFC, défi fait : score en points et série à l'accueil, « Voir » montre le résultat sans rejouer ; chaque sujet compte ses questions vues",
     ac.etat === `Fait aujourd'hui : ${total} / ${totalMax} points` && ac.bouton === "Voir" && ac.serie.includes("1 jour") && revoir
-    && ac.vues.every((v, i) => v.startsWith(`${vuesParSujet[i]} / `)), { ...ac, vuesParSujet });
+    && B.sujets.every((s, i) => (ac.vues[s.titre] || "").startsWith(`${vuesParSujet[i]} / `)), { ...ac, vuesParSujet });
 
   // Révision, sujet Méningite : seulement ce sujet, 10 nouvelles, cas par cas dans l'ordre (les questions du défi ne sont pas encore dues).
   await p.click("#cm-fin-accueil"); await p.click("#cm-revision-go"); await p.selectOption("#cm-sujet", "068"); await p.waitForTimeout(50);
@@ -2164,13 +2164,23 @@ async function cmfcEclair(nav) {
   const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur: 390, horloge: JOUR });
   await versEclair(p);
   const a = await p.evaluate(c => ({ aide: document.querySelector("#cm-format-aide").textContent, tag: document.querySelector("#cm-defi-tag").textContent,
-    cartes: [...document.querySelectorAll("#cm-accueil .cp-mode")].filter(e => e.offsetParent !== null).length, no: document.querySelector("#cm-g-sujets-no").textContent,
+    cartes: [...document.querySelectorAll("#cm-accueil .cp-mode")].filter(e => e.offsetParent !== null).length, domaines: document.querySelectorAll("#cm-sujets .cm-domaine").length,
     chrono: document.querySelector("#cm-chrono-etat").textContent, serie: document.querySelector("#cm-serie-etat").textContent,
     format: JSON.parse(localStorage.getItem(c)).format, hyp: [...document.querySelectorAll(".cm-sujet-l")].find(li => li.querySelector("h3").textContent === "Hypertension").querySelector(".cm-sujet-etat").textContent }), CLE);
   const nHyp = B.questions.filter(q => q.sujet === "049").length, nHypE = B.eclair.filter(q => q.sujet === "049").length;
   verifier("CMFC éclair, accueil : quatre modes (défi, révision, contre-la-montre, série), duel et statistiques, aide du format, choix gardé ; chaque sujet compte ses questions en cas et éclair",
-    a.cartes === 6 && a.aide.startsWith("Une phrase, quatre choix courts") && a.tag.startsWith("10 questions éclair") && a.no === "IV" && a.chrono === "2 ou 5 minutes"
+    a.cartes === 6 && a.aide.startsWith("Une phrase, quatre choix courts") && a.tag.startsWith("10 questions éclair") && a.domaines === 8 && a.chrono === "2 ou 5 minutes"
     && a.serie === "Jusqu'à la première erreur" && a.format === "eclair" && a.hyp === `0 / ${nHyp} en cas · 0 / ${nHypE} éclair`, a);
+
+  // Sujets : recherche sans accents, filtre, domaines repliés, et un sujet ouvre sa révision.
+  const visibles = () => p.evaluate(() => [...document.querySelectorAll(".cm-sujet-l")].filter(li => li.checkVisibility()).map(li => li.querySelector("h3").textContent));
+  const deBase = (await visibles()).length; await p.fill("#cm-cherche", "epistax"); const trouve = await visibles();
+  await p.fill("#cm-cherche", "zzz"); const rien = await p.textContent("#cm-sujets-vide"); await p.fill("#cm-cherche", "");
+  await p.click('.cm-filtres [data-filtre="neufs"]'); const neufs = (await visibles()).length; await p.click('.cm-filtres [data-filtre="revoir"]'); const revoirS = (await visibles()).length;
+  await p.click('.cm-filtres [data-filtre="tous"]'); const retour = (await visibles()).length;
+  await p.fill("#cm-cherche", "hypertension"); await p.click(".cm-sujet-l:not([hidden]) button"); const choisiS = await p.inputValue("#cm-sujet"); await p.click("#cm-vers-accueil"); await p.fill("#cm-cherche", "");
+  verifier("CMFC, sujets : un domaine ouvert, recherche sans accents, filtres, message si rien, et un sujet ouvre sa révision",
+    deBase > 0 && deBase < 105 && retour === deBase && trouve.join() === "Épistaxis" && rien.startsWith("Aucun sujet") && neufs === 105 && revoirS === 0 && choisiS === "049", { deBase, trouve, rien, neufs, revoirS, retour, choisiS });
 
   // Défi éclair : bonne réponse aux questions paires, mauvaise aux impaires.
   await p.click("#cm-defi-go"); await p.waitForTimeout(120);
