@@ -78,11 +78,12 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 55 sujets sur 105, 266 cas et 1021 questions, plus 1297 questions éclair, aucune relue ; 211 sources, 1400 extraits vérifiés.
+État au 2026-12-22 : 61 sujets sur 105, 291 cas et 1120 questions, plus 1443 questions éclair, aucune relue ; 247 sources, 1536 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|
 | Accident vasculaire cérébral (AVC) | 4 | 15 | 27 |
+| Allergie | 4 | 15 | 26 |
 | Anémie | 6 | 22 | 25 |
 | Antibiotiques | 4 | 15 | 23 |
 | Anxiété | 4 | 14 | 28 |
@@ -94,6 +95,7 @@ node outils/cmfc/verifier-banque.mjs
 | Convulsions | 4 | 18 | 31 |
 | Démence | 7 | 29 | 20 |
 | Dépression | 7 | 28 | 20 |
+| Dermatologie | 5 | 19 | 26 |
 | Déshydratation | 4 | 16 | 22 |
 | Diabète | 7 | 28 | 21 |
 | Diarrhée | 4 | 16 | 24 |
@@ -102,6 +104,8 @@ node outils/cmfc/verifier-banque.mjs
 | Douleur thoracique | 4 | 11 | 15 |
 | Dyspepsie | 4 | 16 | 20 |
 | Enfants | 4 | 14 | 15 |
+| Épistaxis | 3 | 12 | 22 |
+| Éruption cutanée | 4 | 16 | 24 |
 | Étourdissements | 4 | 14 | 22 |
 | Examen médical périodique et dépistage | 4 | 20 | 25 |
 | Faux croup | 4 | 15 | 19 |
@@ -111,6 +115,7 @@ node outils/cmfc/verifier-banque.mjs
 | Hépatite | 6 | 22 | 26 |
 | Hyperlipidémie | 4 | 15 | 25 |
 | Hypertension | 8 | 27 | 19 |
+| Œil rouge | 5 | 20 | 25 |
 | Infection urinaire | 4 | 19 | 23 |
 | Infections des voies respiratoires supérieures | 4 | 17 | 25 |
 | Infections transmises sexuellement | 4 | 18 | 24 |
@@ -124,6 +129,7 @@ node outils/cmfc/verifier-banque.mjs
 | Ménopause | 4 | 15 | 23 |
 | Nouveau-né | 4 | 19 | 28 |
 | Ostéoporose | 4 | 17 | 27 |
+| Otalgie | 4 | 17 | 23 |
 | Parkinsonisme | 4 | 14 | 25 |
 | Personnes âgées | 6 | 22 | 19 |
 | Perte de connaissance | 5 | 17 | 26 |
@@ -138,7 +144,7 @@ node outils/cmfc/verifier-banque.mjs
 | Usage de substances et addiction | 4 | 14 | 27 |
 | Vaginite | 5 | 16 | 25 |
 
-Répartition par rapport au plan directeur : milieux bureau 55 %, hôpital 12 %, urgence 17 %, domicile 16 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 33 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 33 %, prise en charge 35 %, prévention 15 %.
+Répartition par rapport au plan directeur : milieux bureau 56 %, hôpital 11 %, urgence 18 %, domicile 15 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 34 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 34 %, prise en charge 34 %, prévention 14 %.
 
 Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
@@ -285,6 +291,14 @@ l'Association canadienne de gastroentérologie sur l'hémorragie digestive haute
 l'hyperémèse gravidique et la diverticulite, Société canadienne de pédiatrie, Choisir avec soin. Sources provinciales
 signalées dans la page : HealthLink BC, ligne directrice de la C.-B. sur la diarrhée infectieuse, Québec.ca, MSSS.
 KE-026-03c n'est couvert par aucune question, faute de source directe. L'anévrisme de l'aorte n'est abordé que par le dépistage.
+
+Lot 12 (allergie, dermatologie, épistaxis, éruption cutanée, œil rouge, otalgie ; choisi selon la recommandation,
+publication sans consultation). Sources nationales ou canadiennes : synthèses de la Société canadienne d'allergie et
+d'immunologie clinique (anaphylaxie, urticaire, rhinite et allergie aux médicaments, 2024 et 2025 ; conjonctivite allergique, 2020),
+JAMC (épistaxis antérieure 2022, otite externe 2026), Le Médecin de famille canadien (acné, otalgie projetée, épistaxis de l'enfant,
+répercussions psychosociales : résumés seulement), Société canadienne de pédiatrie, Agence de la santé publique du Canada,
+Choisir avec soin (dermatologie), INESSS (cellulite). Sources provinciales signalées dans la page : HealthLink BC
+(cancer de la peau, urgences cutanées, œil rouge), faute de ligne directrice nationale lisible sur ces points.
 
 ## Relecture des distracteurs (22 décembre 2026)
 

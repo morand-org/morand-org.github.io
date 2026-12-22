@@ -1,0 +1,693 @@
+{
+ "sujet": {
+  "rang": 2,
+  "titre": "Allergie"
+ },
+ "note": "Lot 12. Anaphylaxie, enfant allergique, étiquette d'allergie à la pénicilline et symptômes respiratoires récidivants.",
+ "cas": [
+  {
+   "id": "C-002-01",
+   "milieu": "urgence",
+   "vignette": "Une femme de 41 ans est amenée à l'urgence par une collègue. Quinze minutes après une piqûre de guêpe à la cheville, elle a senti ses lèvres enfler, puis une oppression. Elle a vomi deux fois. Elle a un asthme mal maîtrisé et prend du métoprolol pour des migraines. Tension artérielle : 84/48 mmHg ; pouls : 72 ; saturation : 92 %. Vous entendez des sibilances. Sa peau est rouge au tronc.",
+   "questions": [
+    {
+     "id": "Q-002-001",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-002-07b",
+      "KE-002-07a"
+     ],
+     "enonce": "Quel traitement donnez-vous en premier ? Choisissez-en UNE.",
+     "choix": [
+      "Du salbutamol en aérosol",
+      "De la diphenhydramine intraveineuse",
+      "De l'épinéphrine intramusculaire à la cuisse",
+      "De la méthylprednisolone intraveineuse"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Atteinte de la peau, des voies respiratoires et hypotension après une piqûre : c'est une anaphylaxie. L'épinéphrine intramusculaire dans la face antérolatérale de la cuisse (0,01 mg/kg, maximum 0,5 mg) est donnée tout de suite.",
+     "pourquoi_pas": {
+      "0": "Il s'ajoute pour le bronchospasme, après l'épinéphrine.",
+      "1": "Un antihistaminique ne remplace pas l'épinéphrine, et celui-ci est sédatif.",
+      "3": "Un corticostéroïde n'agit pas à temps et ne prévient pas les formes graves."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-epinephrine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-criteres",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-ANA-adjuvants",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-002",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-002-07b"
+     ],
+     "enonce": "Après une première dose d'épinéphrine, elle reste à 86/50 mmHg. Que faites-vous dans les minutes qui suivent ? Choisissez-en DEUX.",
+     "choix": [
+      "La faire asseoir pour vomir",
+      "Donner un bolus de cristalloïde",
+      "Attendre une heure avant une autre dose",
+      "Répéter l'épinéphrine après 5 à 15 minutes",
+      "Commencer un antiacide intraveineux",
+      "Demander un dosage d'IgE spécifiques"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "L'épinéphrine se répète toutes les 5 à 15 minutes au besoin et un bolus de cristalloïde corrige la fuite de liquide hors des vaisseaux.",
+     "pourquoi_pas": {
+      "0": "Une patiente hypotendue garde la position couchée ; s'asseoir peut causer un collapsus.",
+      "2": "L'intervalle est de 5 à 15 minutes.",
+      "4": "Il ne traite pas le choc.",
+      "5": "Il se fait plus tard, chez l'allergologue."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-epinephrine",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-liquides",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-position",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-003",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-002-07b",
+      "KE-002-01"
+     ],
+     "enonce": "L'hypotension persiste malgré trois doses et deux litres de cristalloïde. Quel médicament tient compte de son traitement habituel ? Choisissez-en UNE.",
+     "choix": [
+      "Le glucagon",
+      "L'atropine",
+      "La naloxone",
+      "Le calcium"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Un bêtabloquant peut diminuer la réponse à l'épinéphrine ; le glucagon est alors une option. Une perfusion de vasopresseur sous surveillance est aussi à prévoir.",
+     "pourquoi_pas": {
+      "1": "Elle vise une bradycardie, pas une résistance à l'épinéphrine.",
+      "2": "Elle renverse un opioïde.",
+      "3": "Il vise un surdosage de bloqueurs calciques."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-glucagon",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-004",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-002-07c"
+     ],
+     "enonce": "Elle a eu besoin de quatre doses d'épinéphrine. Elle va bien deux heures plus tard et veut partir. Quelle surveillance prévoyez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un congé avec un rendez-vous dans 48 heures",
+      "Une observation de deux heures de plus",
+      "Une hospitalisation d'au moins 24 heures",
+      "Une observation de 6 heures, puis congé"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Une anaphylaxie grave ou qui a demandé plus de deux doses d'épinéphrine justifie au moins 24 heures à l'hôpital : une seconde phase peut survenir jusqu'à 48 heures plus tard.",
+     "pourquoi_pas": {
+      "0": "Le risque de seconde phase est trop élevé après une forme grave.",
+      "1": "Ce délai convient à une forme légère qui cède après une dose.",
+      "3": "Six heures conviennent après deux doses ou en présence de facteurs comme un logement éloigné."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-observation",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-biphasique",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-002-02",
+   "milieu": "bureau",
+   "vignette": "Une mère consulte avec son fils de 5 ans, qui pèse 19 kg. Il y a trois semaines, dix minutes après avoir mangé une barre contenant des noix de cajou, il a eu une urticaire généralisée et a vomi quatre fois. L'urgence l'a traité avec de l'épinéphrine. La mère n'a reçu aucune ordonnance. Il commence la maternelle lundi et passe les fins de semaine chez son père.",
+   "questions": [
+    {
+     "id": "Q-002-005",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-002-04",
+      "KE-002-09a"
+     ],
+     "enonce": "Que prescrivez-vous aujourd'hui ? Choisissez-en UNE.",
+     "choix": [
+      "De la cétirizine à prendre avant l'école",
+      "Des auto-injecteurs d'épinéphrine à 0,15 mg",
+      "Un auto-injecteur d'épinéphrine à 0,5 mg",
+      "De la prednisolone à garder à l'école"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Tout patient qui a eu une anaphylaxie reçoit un auto-injecteur. À 19 kg, la dose est de 0,15 mg. Il en faut pour chaque lieu de vie : maison, école, voiture et domicile du père.",
+     "pourquoi_pas": {
+      "0": "Un antihistaminique ne prévient pas l'anaphylaxie et masque des signes précoces.",
+      "2": "Cette dose convient à une personne de plus de 45 kg.",
+      "3": "Un corticostéroïde n'agit pas à temps."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-autoinjecteur",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-epinephrine",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-006",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-002-09b",
+      "KE-002-05"
+     ],
+     "enonce": "Quelles directives donnez-vous à la famille et à l'école ? Choisissez-en TROIS.",
+     "choix": [
+      "Injecter dès qu'on soupçonne une anaphylaxie",
+      "Attendre une atteinte de la respiration",
+      "Remettre le plan d'urgence à l'enseignante",
+      "Donner d'abord un antihistaminique",
+      "Appeler le 911 et aller à l'hôpital",
+      "Le faire marcher pour le garder éveillé",
+      "Garder l'auto-injecteur au réfrigérateur",
+      "Revoir la technique à la première réaction",
+      "Réserver l'injection aux ambulanciers"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "L'épinéphrine se donne dès le soupçon, puis on appelle les secours. Le plan d'urgence est remis à toutes les personnes qui s'occupent de l'enfant et la technique est revue chaque année.",
+     "pourquoi_pas": {
+      "1": "Attendre augmente le risque de décès.",
+      "3": "Il ne remplace ni ne retarde l'épinéphrine.",
+      "5": "L'enfant reste couché, sauf s'il vomit ou respire mal.",
+      "6": "On évite les températures extrêmes.",
+      "7": "Elle se montre à la prescription, puis chaque année.",
+      "8": "Toute personne formée peut et doit l'utiliser."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-plan",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-ems",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-instruction",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-007",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-002-08",
+      "KE-002-06"
+     ],
+     "enonce": "La mère demande s'il doit cesser tous les aliments qui contiennent des noix ou des arachides. Quelle démarche proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Éviter les noix et voir un allergologue",
+      "Essayer les noix à la maison dans un mois",
+      "Demander un panel d'IgE de vingt aliments",
+      "Retirer les noix, les œufs et le lait"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Après une anaphylaxie, une évaluation par un allergologue confirme la cause, cible l'évitement et complète le plan d'urgence. D'ici là, on évite l'aliment en cause et ceux de sa famille.",
+     "pourquoi_pas": {
+      "1": "Un essai se fait sous surveillance médicale.",
+      "2": "L'histoire guide le choix des tests ; un large panel donne de faux positifs.",
+      "3": "Rien ne suggère une allergie aux œufs ou au lait ; un régime trop strict nuit à la croissance."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-specialiste",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-ANA-histoire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-002-03",
+   "milieu": "bureau",
+   "vignette": "Vous rencontrez pour la première fois une femme de 29 ans, enceinte de 12 semaines. Son dossier porte la mention « allergie à la pénicilline ». Elle croit que cela date de ses 3 ans : elle aurait eu « des plaques » sur le ventre au sixième jour d'un traitement à l'amoxicilline pour une otite avec fièvre. Elle n'a pas été hospitalisée. Elle n'a plus reçu de pénicilline depuis. Elle dit aussi que la codéine lui donne la nausée.",
+   "questions": [
+    {
+     "id": "Q-002-008",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-002-01",
+      "KE-002-02"
+     ],
+     "enonce": "Quels renseignements cherchez-vous pour évaluer cette réaction ancienne ? Choisissez-en TROIS.",
+     "choix": [
+      "Des lésions dans la bouche ou aux yeux",
+      "Une nausée pendant le traitement",
+      "Une desquamation ou une fièvre prolongée",
+      "Une diarrhée au deuxième jour",
+      "Le délai entre la dose et les plaques",
+      "Le nombre d'otites dans l'enfance",
+      "Un rhume des foins à l'adolescence",
+      "Une allergie au pollen chez sa sœur",
+      "Un eczéma dans la petite enfance"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "a_choisir": 3,
+     "explication": "Le délai, la description de la peau et la présence d'une atteinte des muqueuses, d'une desquamation ou d'une fièvre inexpliquée distinguent une allergie grave d'une éruption bénigne.",
+     "pourquoi_pas": {
+      "1": "C'est un effet indésirable courant, pas une allergie.",
+      "3": "C'est un effet attendu de l'amoxicilline.",
+      "5": "Il renseigne sur l'exposition, mais ne qualifie pas la réaction.",
+      "6": "L'atopie respiratoire ne qualifie pas une réaction médicamenteuse.",
+      "7": "Une allergie familiale n'augmente pas le risque d'allergie aux bêta-lactamines.",
+      "8": "Il ne renseigne pas sur la réaction au médicament."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-BL-questions",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-BL-histoire",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-009",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-002-02"
+     ],
+     "enonce": "Elle n'a eu aucun de ces signes de gravité. Quelle explication est la plus probable pour les plaques ? Choisissez-en UNE.",
+     "choix": [
+      "Une anaphylaxie passée inaperçue",
+      "Une éruption liée à l'infection virale",
+      "Une maladie sérique",
+      "Un syndrome de Stevens-Johnson"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "Chez l'enfant, la plupart des éruptions maculopapuleuses sous antibiotique sont causées par l'infection et ne contre-indiquent pas une nouvelle prise.",
+     "pourquoi_pas": {
+      "0": "Elle survient dans les deux heures, avec d'autres signes.",
+      "2": "Elle donne fièvre, arthralgies et urticaire après une à trois semaines.",
+      "3": "Il atteint les muqueuses et demande une hospitalisation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-BL-virale",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-BL-risque",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-010",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-002-02",
+      "KE-002-01"
+     ],
+     "enonce": "Comment inscrivez-vous la réaction à la codéine dans son dossier ? Choisissez-en UNE.",
+     "choix": [
+      "Une allergie de type immédiat",
+      "Une réaction anaphylactoïde",
+      "Une contre-indication aux opioïdes",
+      "Une intolérance, avec la réaction décrite"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "La nausée est un effet pharmacologique attendu, donc une intolérance. Noter la réaction précise évite une fausse étiquette d'allergie.",
+     "pourquoi_pas": {
+      "0": "Elle donnerait une urticaire, un angiœdème ou une atteinte respiratoire.",
+      "1": "Elle imite une allergie, avec urticaire ou bouffées, ce qu'elle n'a pas décrit.",
+      "2": "L'intolérance à un opioïde n'interdit pas les autres."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MED-pseudo",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLA2-vraie",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-011",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-002-01",
+      "KE-002-02"
+     ],
+     "enonce": "Pourquoi est-il utile de réévaluer son étiquette d'allergie à la pénicilline pendant cette grossesse ? Choisissez-en UNE.",
+     "choix": [
+      "Pour éviter la vaccination antigrippale",
+      "Pour lui offrir l'antibiotique de choix au besoin",
+      "Pour prévenir une allergie chez le bébé",
+      "Pour justifier une prophylaxie à la vancomycine"
+     ],
+     "bonnes": [
+      1
+     ],
+     "explication": "La plupart des personnes étiquetées tolèrent les bêta-lactamines. L'étiquette mène à des antibiotiques moins indiqués, à des séjours plus longs et à plus de résistances.",
+     "pourquoi_pas": {
+      "0": "Le vaccin ne contient pas de pénicilline.",
+      "2": "L'étiquette de la mère n'influence pas les allergies de l'enfant.",
+      "3": "C'est justement ce genre de substitut qu'on veut éviter."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-SCP-BL-etiquette",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-SCP-BL-tolerance",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-002-04",
+   "milieu": "bureau",
+   "vignette": "Un homme de 34 ans, boulanger depuis dix-huit mois, consulte pour la quatrième fois en un an pour « un rhume qui ne finit pas ». Il éternue, son nez coule et pique, et il tousse la nuit. Deux traitements antibiotiques n'ont rien changé. Il se sent mieux en vacances. Il n'a pas de fièvre. Sa muqueuse nasale est pâle et œdémateuse. L'auscultation est normale.",
+   "questions": [
+    {
+     "id": "Q-002-012",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-002-10"
+     ],
+     "enonce": "Quelle hypothèse explique le mieux l'ensemble du tableau ? Choisissez-en UNE.",
+     "choix": [
+      "Des rhumes à répétition",
+      "Une sinusite bactérienne chronique",
+      "Une rhinite vasomotrice",
+      "Une rhinite allergique professionnelle"
+     ],
+     "bonnes": [
+      3
+     ],
+     "explication": "Prurit nasal, éternuements et rhinorrhée qui cèdent en vacances chez un travailleur de l'alimentation évoquent une rhinite allergique liée au travail, souvent dans les deux premières années d'emploi.",
+     "pourquoi_pas": {
+      "0": "Un rhume dure de 7 à 10 jours et ne pique pas.",
+      "1": "Il n'y a ni douleur faciale ni sécrétion purulente, et les antibiotiques ont échoué.",
+      "2": "Elle ne donne pas de prurit et ne suit pas l'horaire de travail."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-RHI-travail",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-RHI-symptomes",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-013",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-002-10"
+     ],
+     "enonce": "Quels examens proposez-vous pour confirmer le diagnostic et chercher une atteinte associée ? Choisissez-en DEUX.",
+     "choix": [
+      "Une radiographie des sinus",
+      "Des tests cutanés d'allergie",
+      "Une culture des sécrétions nasales",
+      "Une spirométrie",
+      "Un dosage des immunoglobulines",
+      "Une tomodensitométrie du thorax"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "a_choisir": 2,
+     "explication": "Les tests cutanés sont le meilleur examen pour confirmer une rhinite allergique. La toux nocturne fait chercher un asthme, souvent associé, au moyen d'une spirométrie.",
+     "pourquoi_pas": {
+      "0": "Elle est peu utile, même dans une sinusite.",
+      "2": "Elle ne distingue pas une cause allergique.",
+      "4": "Il vise un déficit immunitaire, sans argument ici.",
+      "5": "L'auscultation est normale et rien n'évoque une lésion pulmonaire."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-RHI-asthme",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-014",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-002-03"
+     ],
+     "enonce": "En attendant l'évaluation, quel traitement d'entretien proposez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "Un décongestionnant nasal quotidien",
+      "Un corticostéroïde oral d'un mois",
+      "Un corticostéroïde intranasal",
+      "Un antihistaminique sédatif au coucher"
+     ],
+     "bonnes": [
+      2
+     ],
+     "explication": "Le corticostéroïde intranasal est le traitement de base de la plupart des rhinites allergiques. On réduit aussi l'exposition à la farine au travail.",
+     "pourquoi_pas": {
+      "0": "Après quelques jours, il entraîne une congestion de rebond.",
+      "1": "Ses effets indésirables dépassent le bénéfice.",
+      "3": "Un antihistaminique non sédatif serait préférable en appoint."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-RHI-csn",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-002-015",
+     "format": "qcm",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-002-06",
+      "KE-002-05"
+     ],
+     "enonce": "Il vous apprend qu'il a fait une anaphylaxie au kétorolac à l'hôpital, il y a trois ans. Outre la note au dossier, que lui conseillez-vous ? Choisissez-en UNE.",
+     "choix": [
+      "De porter une identification médicale",
+      "De prendre un antihistaminique chaque jour",
+      "De réessayer une petite dose d'ibuprofène",
+      "De cesser l'acétaminophène"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Après une réaction grave à un médicament, une identification médicale comme un bracelet signale l'allergène en cas d'urgence. Une évaluation en allergologie précise les médicaments à éviter.",
+     "pourquoi_pas": {
+      "1": "Il ne prévient pas une anaphylaxie médicamenteuse.",
+      "2": "L'ibuprofène appartient à la même famille ; un essai se fait en milieu surveillé.",
+      "3": "Rien n'indique une intolérance à l'acétaminophène."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-ANA-medicalert",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLA2-bracelet",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-22",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
+  }
+ ]
+}

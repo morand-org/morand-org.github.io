@@ -3141,7 +3141,8 @@
             "People with diabetes who develop a foot ulcer or show signs of infection even in the absence of pain should be treated promptly by an interprofessional health-care team"
           ],
           "objectifs": [
-            "KE-023-05b"
+            "KE-023-05b",
+            "KE-020-06a"
           ]
         },
         {
@@ -3153,7 +3154,8 @@
             "There is insufficient evidence to recommend the routine use of adjunctive wound-healing therapies (e.g. topical growth factors, granulocyte colony-stimulating factors or dermal substitutes) for typical diabetic foot ulcers."
           ],
           "objectifs": [
-            "KE-023-05b"
+            "KE-023-05b",
+            "KE-020-06c"
           ]
         }
       ]
@@ -5573,7 +5575,9 @@
           ],
           "objectifs": [
             "KE-009-02",
-            "KE-009-04b"
+            "KE-009-04b",
+            "KE-002-07a",
+            "KE-002-10"
           ]
         },
         {
@@ -10178,6 +10182,40 @@
             "KE-004-04",
             "KE-004-01"
           ]
+        },
+        {
+          "id": "SRC-INESSS-CEL-fasciite",
+          "lieu": "Signaux d'alarme",
+          "citation": [
+            "Douleur EXQUISE ou DISPROPORTIONNÉE ou EXTRÊME même au repos",
+            "Possibilité de gaz sous-cutané (crépitements) et de phlyctènes hémorragiques"
+          ],
+          "objectifs": [
+            "KE-020-05",
+            "KE-035-04a"
+          ]
+        },
+        {
+          "id": "SRC-INESSS-CEL-marquage",
+          "lieu": "Examen",
+          "citation": [
+            "Marquage du contour ou photographie de la zone infectée pour en suivre l’évolution."
+          ],
+          "objectifs": [
+            "KE-020-05",
+            "KE-020-06c"
+          ]
+        },
+        {
+          "id": "SRC-INESSS-CEL-stase",
+          "lieu": "Diagnostic différentiel",
+          "citation": [
+            "Dermatite de stase : Œdème et érythème afébrile souvent prurigineux (peut être douloureux) et bilatéral"
+          ],
+          "objectifs": [
+            "KE-020-01a",
+            "KE-035-02"
+          ]
         }
       ]
     },
@@ -10896,7 +10934,8 @@
           ],
           "objectifs": [
             "KE-054-04",
-            "KE-054-03a"
+            "KE-054-03a",
+            "KE-074-01"
           ]
         },
         {
@@ -10907,7 +10946,8 @@
             "the drainage associated with acute symptoms of AOM and perforation should always be distinguished from otitis externa, chronic ear drainage from a previous perforation (with no middle ear inflammation) or drainage associated with a tympanostomy tube, because management for these conditions would be very different."
           ],
           "objectifs": [
-            "KE-054-04"
+            "KE-054-04",
+            "KE-074-02"
           ]
         },
         {
@@ -10919,7 +10959,8 @@
           ],
           "objectifs": [
             "KE-054-04",
-            "KE-054-01a"
+            "KE-054-01a",
+            "KE-074-03"
           ]
         },
         {
@@ -10930,7 +10971,8 @@
           ],
           "objectifs": [
             "KE-054-04",
-            "KE-054-03c"
+            "KE-054-03c",
+            "KE-074-04"
           ]
         },
         {
@@ -10943,7 +10985,62 @@
           ],
           "objectifs": [
             "KE-054-04",
-            "KE-004-01"
+            "KE-004-01",
+            "KE-074-05"
+          ]
+        },
+        {
+          "id": "SRC-SCP-OMA-bombement",
+          "lieu": "Critères diagnostiques",
+          "citation": [
+            "all children with bulging TMs and only 8% of those with non-bulging TMs had AOM, making bulging the most important criteria for the diagnosis",
+            "it can become red due to crying or infection"
+          ],
+          "objectifs": [
+            "KE-074-01",
+            "KE-074-07"
+          ]
+        },
+        {
+          "id": "SRC-SCP-OMA-immediat",
+          "lieu": "Traitement",
+          "citation": [
+            "Immediate antibiotic treatment is recommended for children who are highly febrile (≥39°C), moderately to severely systemically ill or who have very severe otalgia, or have already been significantly ill for 48 h."
+          ],
+          "objectifs": [
+            "KE-074-04",
+            "KE-074-05"
+          ]
+        },
+        {
+          "id": "SRC-SCP-OMA-duree",
+          "lieu": "Traitement",
+          "citation": [
+            "Ten days of therapy is appropriate for children <2 years of age, whereas older children can be treated for five days."
+          ],
+          "objectifs": [
+            "KE-074-05"
+          ]
+        },
+        {
+          "id": "SRC-SCP-OMA-analgesie",
+          "lieu": "Plan de traitement",
+          "citation": [
+            "It is vital to provide appropriate advice about analgesics."
+          ],
+          "objectifs": [
+            "KE-074-06"
+          ]
+        },
+        {
+          "id": "SRC-SCP-OMA-incertitude",
+          "lieu": "Incertitude diagnostique",
+          "citation": [
+            "In these common situations, the differential diagnosis may still include viral illness affecting the upper respiratory tract with an associated OME, a systemic viral illness or an AOM that could resolve on its own."
+          ],
+          "objectifs": [
+            "KE-074-07",
+            "KE-074-01"
           ]
         }
       ]
@@ -10981,7 +11078,8 @@
             "Most maculopapular exanthems in children are caused by infection and do not contraindicate further use of antibiotics"
           ],
           "objectifs": [
-            "KE-004-03"
+            "KE-004-03",
+            "KE-002-01"
           ]
         },
         {
@@ -10993,7 +11091,9 @@
             "A family history of beta-lactam allergy has not been shown to increase the risk in individuals"
           ],
           "objectifs": [
-            "KE-004-03"
+            "KE-004-03",
+            "KE-002-01",
+            "KE-002-02"
           ]
         },
         {
@@ -11006,7 +11106,8 @@
             "Individuals who have experienced severe systemic or cutaneous delayed adverse reactions following a dose of penicillin, should not be prescribed this antibiotic in the future."
           ],
           "objectifs": [
-            "KE-004-03"
+            "KE-004-03",
+            "KE-002-02"
           ]
         },
         {
@@ -11017,6 +11118,51 @@
           ],
           "objectifs": [
             "KE-004-03"
+          ]
+        },
+        {
+          "id": "SRC-SCP-BL-virale",
+          "lieu": "Types de réactions",
+          "citation": [
+            "Most maculopapular exanthems in children are caused by infection and do not contraindicate further use of antibiotics"
+          ],
+          "objectifs": [
+            "KE-002-02"
+          ]
+        },
+        {
+          "id": "SRC-SCP-BL-tolerance",
+          "lieu": "Épidémiologie",
+          "citation": [
+            "94% to 96% tolerate beta-lactam challenges upon further evaluation",
+            "many patients are never reassessed and continue to carry this label"
+          ],
+          "objectifs": [
+            "KE-002-01",
+            "KE-002-02"
+          ]
+        },
+        {
+          "id": "SRC-SCP-BL-questions",
+          "lieu": "Anamnèse",
+          "citation": [
+            "How soon after the most recent dose did the reaction occur?",
+            "What was the nature of the reaction?",
+            "Any symptoms of unexplained fever, arthritis/arthralgia, lymphadenopathy, skin exfoliation or mucous membrane involvement?"
+          ],
+          "objectifs": [
+            "KE-002-01",
+            "KE-002-02"
+          ]
+        },
+        {
+          "id": "SRC-SCP-BL-croisee",
+          "lieu": "Réactivité croisée",
+          "citation": [
+            "the rate of cross-reactivity is now estimated to be less than 1% in patients with self-reported, but unconfirmed, allergy"
+          ],
+          "objectifs": [
+            "KE-002-01"
           ]
         }
       ]
@@ -20462,7 +20608,10 @@
             "most notably dermatitis herpetiformis, an intensely pruritic, blistering rash that often appears symmetrically on the elbows, knees, and buttocks."
           ],
           "objectifs": [
-            "KE-024-07"
+            "KE-024-07",
+            "KE-035-05a",
+            "KE-020-03",
+            "KE-035-03"
           ]
         },
         {
@@ -21118,7 +21267,10 @@
           ],
           "objectifs": [
             "KE-026-08",
-            "KE-024-07"
+            "KE-024-07",
+            "KE-072-09",
+            "KE-072-02d",
+            "KE-072-08"
           ]
         },
         {
@@ -21900,6 +22052,2232 @@
           "objectifs": [
             "KE-030-02",
             "KE-026-01c"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-CSACI-ANAPHYLAXIE-2024",
+      "titre": "Anaphylaxis",
+      "organisme": "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique",
+      "reference": "Allergy Asthma Clin Immunol 2024;20(Suppl 3)",
+      "annee": 2024,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne",
+      "liens": {
+        "en": "https://doi.org/10.1186/s13223-024-00926-3"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Enfants et adultes.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-ANA-criteres",
+          "lieu": "Tableau 3",
+          "citation": [
+            "Acute onset of an illness (minutes to several hours) with simultaneous involvement of the skin, mucosal tissue, or both",
+            "Acute onset of hypotension",
+            "even in the absence of typical skin involvement"
+          ],
+          "objectifs": [
+            "KE-002-07a"
+          ]
+        },
+        {
+          "id": "SRC-ANA-peau",
+          "lieu": "Signes et symptômes",
+          "citation": [
+            "10–20% of anaphylaxis cases do not have skin involvement and, in infants, anaphylaxis can be subtle with primarily behavioural changes (i.e., excessive irritability or lethargy)"
+          ],
+          "objectifs": [
+            "KE-002-07a",
+            "KE-002-09b"
+          ]
+        },
+        {
+          "id": "SRC-ANA-epinephrine",
+          "lieu": "Prise en charge aiguë",
+          "citation": [
+            "Epinephrine is the drug of choice for anaphylaxis and should be given immediately to any patient with suspected anaphylaxis",
+            "The recommended dose of epinephrine for anaphylaxis is 0.01 mg/kg (maximum 0.5 mg) administered intramuscularly every 5–15 min as necessary",
+            "Intramuscular administration into the anterolateral thigh is recommended"
+          ],
+          "objectifs": [
+            "KE-002-07b",
+            "KE-002-05"
+          ]
+        },
+        {
+          "id": "SRC-ANA-position",
+          "lieu": "Prise en charge aiguë",
+          "citation": [
+            "Ideally, patients should be placed in a supine position, unless vomiting or having respiratory distress",
+            "Pregnant patients should be placed on their left side",
+            "patients should not be allowed to sit up until clearly fully stabilized"
+          ],
+          "objectifs": [
+            "KE-002-07b"
+          ]
+        },
+        {
+          "id": "SRC-ANA-asthme",
+          "lieu": "Prise en charge aiguë",
+          "citation": [
+            "if acute asthma symptoms occur in an individual with suspected anaphylaxis, epinephrine should be given along with inhaled beta2-agonists"
+          ],
+          "objectifs": [
+            "KE-002-07b",
+            "KE-002-03"
+          ]
+        },
+        {
+          "id": "SRC-ANA-liquides",
+          "lieu": "Prise en charge aiguë",
+          "citation": [
+            "An intravenous bolus of crystalloid or balanced fluid solutions should also be administered for patients with shock, hypotension, or persistent abdominal pain or vomiting despite 1–2 doses of epinephrine"
+          ],
+          "objectifs": [
+            "KE-002-07b"
+          ]
+        },
+        {
+          "id": "SRC-ANA-glucagon",
+          "lieu": "Prise en charge aiguë",
+          "citation": [
+            "Concurrent administration of beta-blockers can interfere with the patient’s ability to respond to epinephrine",
+            "Glucagon could also be considered in patients using beta-blockers or in those who are pregnant."
+          ],
+          "objectifs": [
+            "KE-002-07b",
+            "KE-002-01"
+          ]
+        },
+        {
+          "id": "SRC-ANA-adjuvants",
+          "lieu": "Traitements d'appoint",
+          "citation": [
+            "antihistamines and corticosteroids, have limited benefits in anaphylaxis. Therefore, they should never replace or delay epinephrine administration.",
+            "recent evidence shows that they have no benefits in preventing severe or refractory reactions or reducing the risk of a biphasic reaction"
+          ],
+          "objectifs": [
+            "KE-002-07c",
+            "KE-002-07b",
+            "KE-002-03"
+          ]
+        },
+        {
+          "id": "SRC-ANA-biphasique",
+          "lieu": "Évolution",
+          "citation": [
+            "between 0.4 and 15% of reactions follow a biphasic course",
+            "asymptomatic period of at least 1 h (up to 48 h) followed by recurrent or new symptoms not caused by antigen re-exposure"
+          ],
+          "objectifs": [
+            "KE-002-07c"
+          ]
+        },
+        {
+          "id": "SRC-ANA-observation",
+          "lieu": "Tableau 5",
+          "citation": [
+            "Monitor for 2 h from the onset of the reaction",
+            "Lives alone or far from emergency care",
+            "Monitor for 6 h from the onset of the reaction or overnight",
+            "Admit to hospital for at least 24 h"
+          ],
+          "objectifs": [
+            "KE-002-07c"
+          ]
+        },
+        {
+          "id": "SRC-ANA-autoinjecteur",
+          "lieu": "Prescription",
+          "citation": [
+            "A prescription for an epinephrine auto-injector should be provided to all patients who have experienced anaphylaxis previously, including those who have had any rapid-onset systemic allergic reaction",
+            "diffuse hives to any food or insect stings",
+            "highest risk foods such as peanut, tree nuts, fish, and shellfish"
+          ],
+          "objectifs": [
+            "KE-002-04",
+            "KE-002-03",
+            "KE-002-09a"
+          ]
+        },
+        {
+          "id": "SRC-ANA-instruction",
+          "lieu": "Prescription",
+          "citation": [
+            "Instructions on proper use should be reviewed verbally and accompanied by website links and/or written material, and should be reinforced annually."
+          ],
+          "objectifs": [
+            "KE-002-05",
+            "KE-002-09b"
+          ]
+        },
+        {
+          "id": "SRC-ANA-ems",
+          "lieu": "Prise en charge à domicile",
+          "citation": [
+            "In all other circumstances, EMS should continue to be activated, and patients must be transported to a hospital for evaluation and observation."
+          ],
+          "objectifs": [
+            "KE-002-05"
+          ]
+        },
+        {
+          "id": "SRC-ANA-medicalert",
+          "lieu": "Prévention",
+          "citation": [
+            "Patients should also obtain and wear medical identification (such as a MedicAlert bracelet/necklace) that indicates that they have experienced anaphylaxis as well as the responsible agent."
+          ],
+          "objectifs": [
+            "KE-002-06"
+          ]
+        },
+        {
+          "id": "SRC-ANA-plan",
+          "lieu": "Plan d'urgence",
+          "citation": [
+            "A copy of the plan should be made available to all relevant people, such as day-care providers, teachers, and employers."
+          ],
+          "objectifs": [
+            "KE-002-09b",
+            "KE-002-05"
+          ]
+        },
+        {
+          "id": "SRC-ANA-specialiste",
+          "lieu": "Messages clés",
+          "citation": [
+            "Referral to an allergist or immunologist should be considered for all persons who have experienced a previous anaphylactic episode.",
+            "referral to an allergist with training and expertise in the identification and management of anaphylaxis is strongly encouraged"
+          ],
+          "objectifs": [
+            "KE-002-08"
+          ]
+        },
+        {
+          "id": "SRC-ANA-histoire",
+          "lieu": "Anamnèse",
+          "citation": [
+            "The clinical history is the most important tool to establish the cause of anaphylaxis and must take precedence over diagnostic tests."
+          ],
+          "objectifs": [
+            "KE-002-08",
+            "KE-002-01"
+          ]
+        },
+        {
+          "id": "SRC-ANA-cofacteurs",
+          "lieu": "Facteurs modulateurs",
+          "citation": [
+            "food-dependent exercise-induced anaphylaxis, food and exercise are each tolerated separately, but onset of anaphylaxis occurs during or soon after physical exercise preceded by ingestion of a causative food (most commonly wheat)"
+          ],
+          "objectifs": [
+            "KE-002-08"
+          ]
+        },
+        {
+          "id": "SRC-ANA-differentiel",
+          "lieu": "Tableau 4",
+          "citation": [
+            "Vasovagal reactions (characterized by hypotension, pallor, bradycardia, weakness, nausea and vomiting)"
+          ],
+          "objectifs": [
+            "KE-002-02",
+            "KE-002-07a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CSACI-URTICAIRE-2024",
+      "titre": "Urticaria",
+      "organisme": "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique",
+      "reference": "Allergy Asthma Clin Immunol 2024;20(Suppl 3)",
+      "annee": 2024,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne",
+      "liens": {
+        "en": "https://doi.org/10.1186/s13223-024-00931-6"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Enfants et adultes.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-URT-vascularite",
+          "lieu": "Diagnostic différentiel",
+          "citation": [
+            "In urticarial vasculitis, the lesions are usually painful rather than pruritic, last longer than 48 h, and leave bruises or discoloration on the skin"
+          ],
+          "objectifs": [
+            "KE-035-02",
+            "KE-035-05a",
+            "KE-020-03"
+          ]
+        },
+        {
+          "id": "SRC-URT-duree",
+          "lieu": "Présentation",
+          "citation": [
+            "are often transient, resolving within about 24 h without scarring"
+          ],
+          "objectifs": [
+            "KE-035-02",
+            "KE-035-03"
+          ]
+        },
+        {
+          "id": "SRC-URT-antiH1",
+          "lieu": "Traitement",
+          "citation": [
+            "Second-generation, non-sedating H1-receptor antihistamines are the mainstay of therapy for urticaria."
+          ],
+          "objectifs": [
+            "KE-002-03"
+          ]
+        },
+        {
+          "id": "SRC-URT-virus",
+          "lieu": "Étiologie",
+          "citation": [
+            "Viral infection is another potential trigger and can be the primary etiologic agent causing acute urticaria"
+          ],
+          "objectifs": [
+            "KE-002-02",
+            "KE-035-02"
+          ]
+        },
+        {
+          "id": "SRC-URT-biopsie",
+          "lieu": "Investigation",
+          "citation": [
+            "If there are atypical features, a skin biopsy, assessment of serum tryptase and complement levels, and serum protein electrophoresis should be considered."
+          ],
+          "objectifs": [
+            "KE-035-05b",
+            "KE-035-05c"
+          ]
+        },
+        {
+          "id": "SRC-URT-ains",
+          "lieu": "Mesures générales",
+          "citation": [
+            "NSAIDs, alcohol or opiates should be avoided as these can significantly exacerbate the condition."
+          ],
+          "objectifs": [
+            "KE-035-07"
+          ]
+        },
+        {
+          "id": "SRC-URT-regime",
+          "lieu": "Mesures générales",
+          "citation": [
+            "Food avoidance with elimination diets is not helpful for CSU."
+          ],
+          "objectifs": [
+            "KE-035-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CSACI-CONJONCTIVITE-2020",
+      "titre": "A contemporary look at allergic conjunctivitis",
+      "organisme": "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique",
+      "reference": "Allergy Asthma Clin Immunol 2020;16:5",
+      "annee": 2020,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne",
+      "liens": {
+        "en": "https://doi.org/10.1186/s13223-020-0403-9"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Conjonctivite allergique.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CJA-histoire",
+          "lieu": "Tableau 2",
+          "citation": [
+            "Are your eyes itchy? Do they burn? sting? Are they painful?",
+            "Is your vision affected? Are you sensitive to lights? Do you wear contact lenses?",
+            "Is there any history of trauma to your eyes?"
+          ],
+          "objectifs": [
+            "KE-072-06",
+            "KE-072-02a"
+          ]
+        },
+        {
+          "id": "SRC-CJA-steroides",
+          "lieu": "Traitement",
+          "citation": [
+            "prolonged therapy with steroids requires close supervision and frequent eye examinations by an optometrist or ophthalmologist due to increased risk of elevated intra-ocular pressure, development of cataract"
+          ],
+          "objectifs": [
+            "KE-072-08"
+          ]
+        },
+        {
+          "id": "SRC-CJA-compresses",
+          "lieu": "Mesures non pharmacologiques",
+          "citation": [
+            "Applying cold compresses can alleviate itching by causing conjunctival vasoconstriction, and thereby reducing hyperemia and edema"
+          ],
+          "objectifs": [
+            "KE-072-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-JAMC-OTITE-EXTERNE-2026",
+      "titre": "Otitis externa",
+      "organisme": "Journal de l'Association médicale canadienne (JAMC)",
+      "reference": "CMAJ 2026;198:E977",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne",
+      "liens": {
+        "en": "https://doi.org/10.1503/cmaj.260196"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Otite externe.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OEX-tragus",
+          "lieu": "Signes",
+          "citation": [
+            "Clinical signs include pain when applying tragal pressure or manipulating the pinna"
+          ],
+          "objectifs": [
+            "KE-074-02",
+            "KE-074-01"
+          ]
+        },
+        {
+          "id": "SRC-OEX-necrosante",
+          "lieu": "Signaux d'alarme",
+          "citation": [
+            "cranial nerve deficits should prompt suspicion of necrotizing otitis externa and urgent referral",
+            "Patients who are older, immunocompromised, or have diabetes are at highest risk."
+          ],
+          "objectifs": [
+            "KE-074-03"
+          ]
+        },
+        {
+          "id": "SRC-OEX-topique",
+          "lieu": "Traitement",
+          "citation": [
+            "Topical therapy is the first-line treatment for otitis externa",
+            "are safe in children and in cases where tympanic membrane perforation is suspected",
+            "Aminoglycoside preparations (e.g., tobramycin) are potentially ototoxic if membrane perforation has occurred."
+          ],
+          "objectifs": [
+            "KE-074-05",
+            "KE-074-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MFC-OTALGIE-REFEREE-2023",
+      "titre": "Referred otalgia",
+      "organisme": "Le Médecin de famille canadien",
+      "reference": "Can Fam Physician 2023;69:757",
+      "annee": 2023,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne (résumé seulement)",
+      "liens": {
+        "en": "https://doi.org/10.46747/cfp.6911757"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Adultes avec une otalgie.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OTR-secondaire",
+          "lieu": "Résumé",
+          "citation": [
+            "Secondary otalgia arises from nonotologic pathology and represents nearly 50% of otalgia cases. Otalgia in the absence of other otologic symptoms is highly indicative of a secondary cause."
+          ],
+          "objectifs": [
+            "KE-074-02"
+          ]
+        },
+        {
+          "id": "SRC-OTR-causes",
+          "lieu": "Résumé",
+          "citation": [
+            "dental and oral mucosal pathologies, temporomandibular joint disorders, cervical spine pathology, sinusitis, upper airway infection, and reflux, as well as head and neck malignancy"
+          ],
+          "objectifs": [
+            "KE-074-02",
+            "KE-074-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-JAMC-EPISTAXIS-2022",
+      "titre": "Anterior epistaxis",
+      "organisme": "Journal de l'Association médicale canadienne (JAMC)",
+      "reference": "CMAJ 2022;194:E1322",
+      "annee": 2022,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne",
+      "liens": {
+        "en": "https://doi.org/10.1503/cmaj.220391"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Épistaxis antérieure.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-EPI-compression",
+          "lieu": "Compression",
+          "citation": [
+            "Direct compression of the nasal alae (lower third of the nose) with the head tilted forward will stop many bleeds"
+          ],
+          "objectifs": [
+            "KE-034-04b",
+            "KE-034-07",
+            "KE-034-02"
+          ]
+        },
+        {
+          "id": "SRC-EPI-topique",
+          "lieu": "Traitement local",
+          "citation": [
+            "Topical medications (such as oxymetazoline, tranexamic acid or lidocaine with epinephrine on a cotton pad) can help control bleeding.",
+            "Once a source of bleeding is visualized, it can be cauterized using chemical (silver nitrate) or electrical cautery.",
+            "Bilateral cauterization of the septum can cause septal perforation and should be avoided."
+          ],
+          "objectifs": [
+            "KE-034-04b",
+            "KE-034-04a"
+          ]
+        },
+        {
+          "id": "SRC-EPI-meches",
+          "lieu": "Tamponnement",
+          "citation": [
+            "Resorbable packing (carboxymethylcellulose, gelatin sponge, or gelatin and thrombin slurry) does not require removal and is best suited for patients with bleeding disorders.",
+            "Patients with persistent bleeding may require tamponade with a nonresorbable pack."
+          ],
+          "objectifs": [
+            "KE-034-04b",
+            "KE-034-05"
+          ]
+        },
+        {
+          "id": "SRC-EPI-anticoagulant",
+          "lieu": "Anticoagulation",
+          "citation": [
+            "Patients taking either anticoagulant or antiplatelet therapy are at increased risk of severe epistaxis"
+          ],
+          "objectifs": [
+            "KE-034-03",
+            "KE-034-06"
+          ]
+        },
+        {
+          "id": "SRC-EPI-soins",
+          "lieu": "Soins ultérieurs",
+          "citation": [
+            "Using moisturizers and lubricants (i.e., gel or saline), and air humidification",
+            "Avoiding nose picking, heavy lifting and smoking can reduce recurrent episodes."
+          ],
+          "objectifs": [
+            "KE-034-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MFC-EPISTAXIS-ENFANT-2021",
+      "titre": "Recurrent epistaxis in children",
+      "organisme": "Le Médecin de famille canadien",
+      "reference": "Can Fam Physician 2021;67:427",
+      "annee": 2021,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne (résumé seulement)",
+      "liens": {
+        "en": "https://doi.org/10.46747/cfp.6706427"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Enfants avec des épistaxis récidivantes.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-EPE-bilan",
+          "lieu": "Résumé",
+          "citation": [
+            "Most cases are of benign origin and will not require further workup.",
+            "Standardized bleeding questionnaires have demonstrated usefulness in decision making for further coagulation studies"
+          ],
+          "objectifs": [
+            "KE-034-06",
+            "KE-034-03"
+          ]
+        },
+        {
+          "id": "SRC-EPE-hydratation",
+          "lieu": "Résumé",
+          "citation": [
+            "nasal mucosal hydration, such as emollient application, or humidification resolves up to 65% of cases"
+          ],
+          "objectifs": [
+            "KE-034-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-HL-EPISTAXIS",
+      "titre": "Nosebleeds",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 1, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/nosebleeds"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Enfants et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLN-causes",
+          "lieu": "Causes",
+          "citation": [
+            "Nasal inhalers, such as oxymetazoline. Steroid nasal sprays. Nasal use of illegal drugs , such as cocaine and amphetamines.",
+            "Hitting or bumping the nose. Blowing or picking the nose."
+          ],
+          "objectifs": [
+            "KE-034-03"
+          ]
+        },
+        {
+          "id": "SRC-HLN-posterieur",
+          "lieu": "Épistaxis postérieure",
+          "citation": [
+            "It often involves both nostrils. Large amounts of blood may run down the back of the throat. This type occurs more often in older adults"
+          ],
+          "objectifs": [
+            "KE-034-05"
+          ]
+        },
+        {
+          "id": "SRC-HLN-coagulation",
+          "lieu": "Causes",
+          "citation": [
+            "Blood clotting disorders. These include hemophilia , leukemia , thrombocytopenia , and von Willebrand's disease ."
+          ],
+          "objectifs": [
+            "KE-034-03",
+            "KE-034-06"
+          ]
+        },
+        {
+          "id": "SRC-HLN-duree",
+          "lieu": "Autosoins",
+          "citation": [
+            "Most nosebleeds will stop after 10 to 20 minutes of pressure.",
+            "Do not tilt your head back. This may cause blood to run down your throat and make you vomit."
+          ],
+          "objectifs": [
+            "KE-034-07",
+            "KE-034-04b",
+            "KE-034-02"
+          ]
+        },
+        {
+          "id": "SRC-HLN-grave",
+          "lieu": "Gravité",
+          "citation": [
+            "Your nose is still bleeding even after 15 full minutes of direct pressure."
+          ],
+          "objectifs": [
+            "KE-034-07",
+            "KE-034-01"
+          ]
+        },
+        {
+          "id": "SRC-HLN-choc",
+          "lieu": "Choc",
+          "citation": [
+            "Shock is a life-threatening condition that may quickly occur after a sudden illness or injury."
+          ],
+          "objectifs": [
+            "KE-034-01"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-CHOISIR-DERMATO-2023",
+      "titre": "Dermatology: Tests and Procedures to Question",
+      "organisme": "Choisir avec soin (Choosing Wisely Canada) et Association canadienne de dermatologie",
+      "reference": "Recommandations de la Association canadienne de dermatologie, dernière mise à jour en April 2023",
+      "annee": 2023,
+      "rang": 2,
+      "type": "Recommandations d'une société médicale canadienne (campagne Choisir avec soin)",
+      "liens": {
+        "en": "https://choosingwiselycanada.org/recommendation/dermatology/"
+      },
+      "statut": "actuel",
+      "statut_note": "Page indiquant « Last updated: April 2023 » (en anglais), consultée le 19 décembre 2026.",
+      "portee": "Examens et traitements à remettre en question en dermatologie.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-19",
+        "acces": "Page des recommandations sur le site de Choisir avec soin",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CDE-pseudocellulite",
+          "lieu": "Recommandation 1",
+          "citation": [
+            "Don’t routinely prescribe antibiotics for bilateral lower leg redness and swelling.",
+            "Cellulitis is commonly misdiagnosed",
+            "The most common among these is stasis dermatitis which generally affects the bilateral lower legs."
+          ],
+          "objectifs": [
+            "KE-020-01a",
+            "KE-020-05",
+            "KE-035-02"
+          ]
+        },
+        {
+          "id": "SRC-CDE-combinaison",
+          "lieu": "Recommandation 2",
+          "citation": [
+            "Don’t routinely prescribe topical combination corticosteroid/antifungal products.",
+            "In practice, their use may complicate diagnosis and prolong treatment. Suspicion of fungal infection should be confirmed by skin scraping"
+          ],
+          "objectifs": [
+            "KE-020-01a",
+            "KE-020-01b",
+            "KE-035-05b",
+            "KE-035-07"
+          ]
+        },
+        {
+          "id": "SRC-CDE-onychomycose",
+          "lieu": "Recommandation 4",
+          "citation": [
+            "Don’t prescribe systemic anti-fungals for suspected onychomycosis without mycological confirmation of dermatophyte infection.",
+            "Fungal nail infections account for half of all causes of nail changes"
+          ],
+          "objectifs": [
+            "KE-020-01b",
+            "KE-020-04"
+          ]
+        },
+        {
+          "id": "SRC-CDE-acne",
+          "lieu": "Recommandation 5",
+          "citation": [
+            "Don't use oral antibiotics for acne vulgaris for more than 3 months without assessing efficacy.",
+            "Use of oral antibiotics should always be combined with topical benzoyl peroxide and/or a topical retinoid."
+          ],
+          "objectifs": [
+            "KE-020-01b"
+          ]
+        },
+        {
+          "id": "SRC-CDE-plaie",
+          "lieu": "Recommandation 3",
+          "citation": [
+            "Don’t routinely use topical antibiotics on a surgical wound."
+          ],
+          "objectifs": [
+            "KE-035-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MFC-ACNE-2025",
+      "titre": "Update to acne vulgaris treatment for Canadian practice",
+      "organisme": "Le Médecin de famille canadien",
+      "reference": "Can Fam Physician 2025;71:455",
+      "annee": 2025,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne (résumé seulement)",
+      "liens": {
+        "en": "https://doi.org/10.46747/cfp.710708455"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Acné vulgaire.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-ACN-paliers",
+          "lieu": "Résumé",
+          "citation": [
+            "Mild cases are managed with topical treatments, while moderate to severe cases often require oral medication. Antibiotic monotherapy is discouraged; combination with benzoyl peroxide may mitigate antibiotic resistance."
+          ],
+          "objectifs": [
+            "KE-020-01b"
+          ]
+        },
+        {
+          "id": "SRC-ACN-isotretinoine",
+          "lieu": "Résumé",
+          "citation": [
+            "Isotretinoin remains the criterion standard for treating severe acne and scarring"
+          ],
+          "objectifs": [
+            "KE-020-01b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MFC-PSYCHODERMATO-2002",
+      "titre": "Psychosocial effect of common skin diseases",
+      "organisme": "Le Médecin de famille canadien",
+      "reference": "Can Fam Physician 2002;48:712-716",
+      "annee": 2002,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne (résumé seulement)",
+      "liens": {
+        "en": "https://pubmed.ncbi.nlm.nih.gov/12046366/"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Acné, dermatite atopique, psoriasis.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-PSD-impact",
+          "lieu": "Résumé",
+          "citation": [
+            "More than a cosmetic nuisance, skin disease can produce anxiety, depression, and other psychological problems that affect patients' lives in ways comparable to arthritis or other disabling illnesses."
+          ],
+          "objectifs": [
+            "KE-020-07",
+            "KE-035-06"
+          ]
+        },
+        {
+          "id": "SRC-PSD-biopsychosocial",
+          "lieu": "Résumé",
+          "citation": [
+            "Increased understanding of the psychiatric comorbidity associated with skin disease and a biopsychosocial approach to management will ultimately improve patients' lives."
+          ],
+          "objectifs": [
+            "KE-020-07",
+            "KE-035-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-SCP-GALE-2015",
+      "titre": "Scabies",
+      "organisme": "Société canadienne de pédiatrie",
+      "reference": "Paediatr Child Health 2015;20(7):395",
+      "annee": 2015,
+      "rang": 2,
+      "type": "Document de principes d'une société médicale canadienne (résumé seulement)",
+      "liens": {
+        "en": "https://doi.org/10.1093/pch/20.7.395"
+      },
+      "statut": "actuel",
+      "statut_note": "Résumé dans PubMed Central ; article publié en 2015.",
+      "portee": "Enfants et familles.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GAL-contacts",
+          "lieu": "Résumé",
+          "citation": [
+            "Asymptomatic and symptomatic household members should all be treated at the same time."
+          ],
+          "objectifs": [
+            "KE-035-02",
+            "KE-035-07"
+          ]
+        },
+        {
+          "id": "SRC-GAL-prurit",
+          "lieu": "Résumé",
+          "citation": [
+            "Apart from a very itchy rash, scabies can lead to secondary bacterial infections and related complications, as well as to stigmatization, depression, insomnia and significant financial costs."
+          ],
+          "objectifs": [
+            "KE-035-06",
+            "KE-035-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-HL-DERMATOPHYTIE",
+      "titre": "Ringworm of the Skin",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 22, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/ringworm-skin"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Enfants et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLT-aspect",
+          "lieu": "Symptômes",
+          "citation": [
+            "It often makes a pattern in the shape of a ring , but not always. The rash may be peeling, cracking, scaling, and red."
+          ],
+          "objectifs": [
+            "KE-035-03",
+            "KE-035-02",
+            "KE-020-01a"
+          ]
+        },
+        {
+          "id": "SRC-HLT-grattage",
+          "lieu": "Diagnostic",
+          "citation": [
+            "He or she may look at a scraping from the rash under a microscope to check for the ringworm fungus."
+          ],
+          "objectifs": [
+            "KE-035-05b",
+            "KE-020-01b"
+          ]
+        },
+        {
+          "id": "SRC-HLT-contagion",
+          "lieu": "Causes",
+          "citation": [
+            "It spreads when you have skin-to-skin contact with a person or animal that has it."
+          ],
+          "objectifs": [
+            "KE-035-01a"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-MELANOME",
+      "titre": "Skin Cancer, Melanoma",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 1, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/skin-cancer-melanoma"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLM-abcde",
+          "lieu": "ABCDE",
+          "citation": [
+            "Asymmetry. One half doesn't match the appearance of the other half.",
+            "Border irregularity.",
+            "The size of the mole is greater than 6 mm",
+            "Evolution. There is a change in the size, shape, symptoms"
+          ],
+          "objectifs": [
+            "KE-020-02"
+          ]
+        },
+        {
+          "id": "SRC-HLM-foncee",
+          "lieu": "Présentation",
+          "citation": [
+            "In people with darker skin, some of the most common sites are the palms of the hands, the soles of the feet, or underneath the nails."
+          ],
+          "objectifs": [
+            "KE-020-04",
+            "KE-020-02"
+          ]
+        },
+        {
+          "id": "SRC-HLM-biopsie",
+          "lieu": "Diagnostic",
+          "citation": [
+            "If your doctor suspects melanoma, a sample of tissue (biopsy) will be removed and tested."
+          ],
+          "objectifs": [
+            "KE-020-02"
+          ]
+        },
+        {
+          "id": "SRC-HLM-risque",
+          "lieu": "Facteurs de risque",
+          "citation": [
+            "Having lighter skin, a family history of melanoma, or many abnormal moles puts you at higher risk for this disease."
+          ],
+          "objectifs": [
+            "KE-020-02",
+            "KE-020-04"
+          ]
+        },
+        {
+          "id": "SRC-HLM-protection",
+          "lieu": "Prévention",
+          "citation": [
+            "Use sunscreen with an SPF of at least 30 every day. Avoid sunbathing and tanning salons."
+          ],
+          "objectifs": [
+            "KE-020-02"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-SKIN-CHANGES",
+      "titre": "Skin Changes",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 22, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/skin-changes"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLS-keratose",
+          "lieu": "Lésions fréquentes",
+          "citation": [
+            "Seborrheic keratoses. These skin growths are almost always harmless.",
+            "They start as slightly raised tan spots that form a crusty appearance like a wart."
+          ],
+          "objectifs": [
+            "KE-020-02"
+          ]
+        },
+        {
+          "id": "SRC-HLS-plaie",
+          "lieu": "Causes",
+          "citation": [
+            "Skin cancer , which may start as a new skin growth, a change in a growth or mole , or a sore that doesn't heal."
+          ],
+          "objectifs": [
+            "KE-020-02",
+            "KE-020-01a",
+            "KE-035-05c"
+          ]
+        },
+        {
+          "id": "SRC-HLS-systemique",
+          "lieu": "Causes",
+          "citation": [
+            "Autoimmune diseases , such as lupus and scleroderma . Hepatitis , which may cause your skin and the whites of your eyes to turn yellow ( jaundice )."
+          ],
+          "objectifs": [
+            "KE-020-03",
+            "KE-035-05a"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-BIOPSIE-PEAU",
+      "titre": "Skin Biopsy",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 22, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/skin-biopsy"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLBP-indication",
+          "lieu": "Indications",
+          "citation": [
+            "A skin biopsy is done to diagnose a: Skin condition (if it is not already clear what the condition is), such as psoriasis."
+          ],
+          "objectifs": [
+            "KE-020-01b",
+            "KE-035-05b",
+            "KE-035-05c",
+            "KE-020-02"
+          ]
+        },
+        {
+          "id": "SRC-HLBP-steroides",
+          "lieu": "Préparation",
+          "citation": [
+            "Anti-inflammatory medicines may change the way your biopsy looks under the microscope."
+          ],
+          "objectifs": [
+            "KE-035-07",
+            "KE-035-05b"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-SJS",
+      "titre": "Stevens-Johnson Syndrome",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 22, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/stevens-johnson-syndrome"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Enfants et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLJ-signes",
+          "lieu": "Présentation",
+          "citation": [
+            "sores that are like blisters on the mucous membranes of the mouth, nose, genitals, and eyes",
+            "A widespread skin rash of irregularly shaped, flat, red spots also develops, which may be painful and peel off."
+          ],
+          "objectifs": [
+            "KE-020-05",
+            "KE-035-04a",
+            "KE-020-03",
+            "KE-035-01b"
+          ]
+        },
+        {
+          "id": "SRC-HLJ-hopital",
+          "lieu": "Prise en charge",
+          "citation": [
+            "Stevens-Johnson syndrome is usually caused by a reaction to a medicine.",
+            "Even mild Stevens-Johnson syndrome can get worse quickly and become serious, so it's treated in the hospital."
+          ],
+          "objectifs": [
+            "KE-020-05",
+            "KE-035-04b"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-FASCIITE",
+      "titre": "Necrotizing Fasciitis (Flesh-Eating Bacteria)",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: October 31, 2022 », consultée le 22 décembre 2026",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/necrotizing-fasciitis-flesh-eating-bacteria"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLF-douleur",
+          "lieu": "Symptômes",
+          "citation": [
+            "The pain may be much worse than you would expect from the size of the wound or injury."
+          ],
+          "objectifs": [
+            "KE-020-05",
+            "KE-035-04a"
+          ]
+        },
+        {
+          "id": "SRC-HLF-urgence",
+          "lieu": "Traitement",
+          "citation": [
+            "Early treatment of necrotizing fasciitis is critical. The sooner treatment begins, the more likely you will recover from the infection and avoid serious complications, such as limb amputation or death."
+          ],
+          "objectifs": [
+            "KE-020-05",
+            "KE-035-04b"
+          ]
+        },
+        {
+          "id": "SRC-HLF-risque",
+          "lieu": "Facteurs de risque",
+          "citation": [
+            "Have chronic health problems such as diabetes, cancer, or liver or kidney disease."
+          ],
+          "objectifs": [
+            "KE-020-06c",
+            "KE-035-04a"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-CHOC-TOXIQUE",
+      "titre": "Toxic Shock Syndrome",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: August 2, 2022 », consultée le 22 décembre 2026",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/toxic-shock-syndrome"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adolescents et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLX-signes",
+          "lieu": "Symptômes",
+          "citation": [
+            "A rash that looks like a sunburn.",
+            "Signs of shock , including low blood pressure and rapid heartbeat"
+          ],
+          "objectifs": [
+            "KE-035-04a"
+          ]
+        },
+        {
+          "id": "SRC-HLX-tampon",
+          "lieu": "Causes",
+          "citation": [
+            "Toxic shock syndrome caused by staph can occur after a tampon is kept in too long (menstrual TSS)."
+          ],
+          "objectifs": [
+            "KE-035-04a",
+            "KE-035-01a"
+          ]
+        },
+        {
+          "id": "SRC-HLX-source",
+          "lieu": "Traitement",
+          "citation": [
+            "Removing the source of the infection or cleaning the wound."
+          ],
+          "objectifs": [
+            "KE-035-04b"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-CONTACT",
+      "titre": "Contact Dermatitis",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 22, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/contact-dermatitis"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Enfants et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLK-delai",
+          "lieu": "Présentation",
+          "citation": [
+            "A rash usually starts about 48 hours after exposure to the irritating substance."
+          ],
+          "objectifs": [
+            "KE-035-07",
+            "KE-035-01a"
+          ]
+        },
+        {
+          "id": "SRC-HLK-causes",
+          "lieu": "Causes",
+          "citation": [
+            "Soaps, detergents, shampoos, perfumes, cosmetics, or lotions. Jewellery or fabrics. New tools, toys, appliances, or other objects. Latex gloves. The location of the rash may provide a clue about the cause."
+          ],
+          "objectifs": [
+            "KE-035-07",
+            "KE-035-01a",
+            "KE-035-03"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-ZONA",
+      "titre": "Shingles",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: consultation du 22 décembre 2026 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/shingles"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLZ-bande",
+          "lieu": "Présentation",
+          "citation": [
+            "Shingles usually appears in a band, a strip, or a small area on one side of the face or body."
+          ],
+          "objectifs": [
+            "KE-035-02",
+            "KE-035-03"
+          ]
+        },
+        {
+          "id": "SRC-HLZ-oeil",
+          "lieu": "Quand consulter",
+          "citation": [
+            "Have a rash or blisters on your face, especially near an eye or on the tip of your nose. This can be a warning of eye problems."
+          ],
+          "objectifs": [
+            "KE-035-02",
+            "KE-035-04b",
+            "KE-072-02d"
+          ]
+        },
+        {
+          "id": "SRC-HLZ-antiviral",
+          "lieu": "Traitement",
+          "citation": [
+            "Starting antiviral medicine right away can help your rash heal faster and be less painful."
+          ],
+          "objectifs": [
+            "KE-035-02"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-LESIONS-PRESSION",
+      "titre": "Pressure Injuries",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 22, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/pressure-injuries"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLP-sites",
+          "lieu": "Présentation",
+          "citation": [
+            "Pressure injuries usually occur over bony areas, such as your sit bones, hips, lower back, elbows, heels, and shoulders."
+          ],
+          "objectifs": [
+            "KE-020-06a"
+          ]
+        },
+        {
+          "id": "SRC-HLP-foncee",
+          "lieu": "Symptômes",
+          "citation": [
+            "At first, the skin may appear reddened. Or the skin may look purple or dark red. In darker skin, the colour may differ from that of nearby skin."
+          ],
+          "objectifs": [
+            "KE-020-06a"
+          ]
+        },
+        {
+          "id": "SRC-HLP-traitement",
+          "lieu": "Traitement",
+          "citation": [
+            "This involves keeping pressure off the area."
+          ],
+          "objectifs": [
+            "KE-020-06c"
+          ]
+        },
+        {
+          "id": "SRC-HLP-complications",
+          "lieu": "Complications",
+          "citation": [
+            "When pressure injuries do not heal properly, problems such as bone, blood, and skin infections can develop."
+          ],
+          "objectifs": [
+            "KE-020-06c"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-BRULURES",
+      "titre": "Burns and Electric Shock",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: March 22, 2023 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/burns-and-electric-shock"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Enfants et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLB-rincer",
+          "lieu": "Brûlures chimiques",
+          "citation": [
+            "Most chemicals should be rinsed off with lots of water, but with some chemicals, water may make the"
+          ],
+          "objectifs": [
+            "KE-020-05"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-ALLERGIE-MEDICAMENT",
+      "titre": "Drug Allergies",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: June 14, 2023 (adaptation) », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/drug-allergies"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLA2-vraie",
+          "lieu": "Présentation",
+          "citation": [
+            "So your doctor will want to find out if you have a true drug allergy or if you have side effects that are not as serious."
+          ],
+          "objectifs": [
+            "KE-002-02",
+            "KE-002-01"
+          ]
+        },
+        {
+          "id": "SRC-HLA2-bracelet",
+          "lieu": "Prévention",
+          "citation": [
+            "Be sure to wear a medical alert bracelet or other jewellery that lists your drug allergies."
+          ],
+          "objectifs": [
+            "KE-002-06"
+          ]
+        },
+        {
+          "id": "SRC-HLA2-liste",
+          "lieu": "Autosoins",
+          "citation": [
+            "Know which medicines you're allergic to, and avoid taking these medicines. Keep a list of all medicines you"
+          ],
+          "objectifs": [
+            "KE-002-01",
+            "KE-002-06"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-SOINS-CONJONCTIVITE",
+      "titre": "Pinkeye (conjunctivitis)",
+      "organisme": "Société canadienne de pédiatrie (Soins de nos enfants)",
+      "reference": "Page consultée le 22 décembre 2026",
+      "annee": 2026,
+      "rang": 3,
+      "type": "Information d'une société médicale canadienne",
+      "liens": {
+        "en": "https://caringforkids.cps.ca/handouts/health-conditions-and-treatments/pinkeye"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Enfants.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CFKP-purulente",
+          "lieu": "Traitement",
+          "citation": [
+            "Purulent pinkeye , with a pink or red eyeball, white or yellow discharge, sticky or red eyelids and eye discomfort, is usually caused by bacteria."
+          ],
+          "objectifs": [
+            "KE-072-06"
+          ]
+        },
+        {
+          "id": "SRC-CFKP-virale",
+          "lieu": "Traitement",
+          "citation": [
+            "Non-purulent pinkeye , where the eyeball is pink or red but the discharge is clear or watery, has only mild or no discomfort.",
+            "An antibiotic drop will not work for this type of pinkeye."
+          ],
+          "objectifs": [
+            "KE-072-06"
+          ]
+        },
+        {
+          "id": "SRC-CFKP-bebe",
+          "lieu": "Quand consulter",
+          "citation": [
+            "If your baby has purulent eye discharge and is less than 3 months old."
+          ],
+          "objectifs": [
+            "KE-072-05"
+          ]
+        },
+        {
+          "id": "SRC-CFKP-garderie",
+          "lieu": "Prévention",
+          "citation": [
+            "they should stay home from child care or school until they’ve had the antibiotics for 24 hours"
+          ],
+          "objectifs": [
+            "KE-072-06"
+          ]
+        },
+        {
+          "id": "SRC-CFKP-alarme",
+          "lieu": "Quand consulter",
+          "citation": [
+            "If your child seems unwell and has a fever, rash or eye pain",
+            "Some more serious illnesses may look like pink eye at first."
+          ],
+          "objectifs": [
+            "KE-072-02a",
+            "KE-072-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-ASPC-DEPISTAGE-CTNG-2026",
+      "titre": "Summary of the NAC-STBBI Statement: prenatal screening for chlamydia and gonorrhea",
+      "organisme": "Agence de la santé publique du Canada (Relevé des maladies transmissibles au Canada)",
+      "reference": "Can Commun Dis Rep 2026;52(10):378-384",
+      "annee": 2026,
+      "rang": 1,
+      "type": "Recommandation nationale (résumé)",
+      "liens": {
+        "en": "https://doi.org/10.14745/ccdr.v52i10a01"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Personnes enceintes et nouveau-nés.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CTN-neonatal",
+          "lieu": "Introduction",
+          "citation": [
+            "Untreated CT infection in the birthing parent carries a 30%–50% risk of ophthalmia neonatorum and a 10%–20% risk of CT pneumonia"
+          ],
+          "objectifs": [
+            "KE-072-05"
+          ]
+        },
+        {
+          "id": "SRC-CTN-depistage",
+          "lieu": "Résultats",
+          "citation": [
+            "Screening all pregnant women/pregnant individuals at first and third trimesters"
+          ],
+          "objectifs": [
+            "KE-072-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-HL-KERATITE-LENTILLES",
+      "titre": "Contact Lens Problems: Infection",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: October 12, 2022 », consultée le 22 décembre 2026",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/contact-lens-problems-infection"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Porteurs de lentilles cornéennes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLL-signes",
+          "lieu": "Symptômes",
+          "citation": [
+            "If you wear contact lenses and you have a painful, red eye, you may have infectious keratitis. Remove your lenses, and call your doctor immediately. You'll need antibiotic eyedrops to help treat the infection."
+          ],
+          "objectifs": [
+            "KE-072-07",
+            "KE-072-02a",
+            "KE-072-02d"
+          ]
+        },
+        {
+          "id": "SRC-HLL-nuit",
+          "lieu": "Risque",
+          "citation": [
+            "But it is much more common in people who wear the lenses overnight.",
+            "It is the most serious complication of contact lens wear and can cause blindness."
+          ],
+          "objectifs": [
+            "KE-072-07",
+            "KE-072-02a"
+          ]
+        },
+        {
+          "id": "SRC-HLL-vision",
+          "lieu": "Symptômes",
+          "citation": [
+            "Tearing and painful sensitivity to light. Discharge. Decreased vision."
+          ],
+          "objectifs": [
+            "KE-072-02a",
+            "KE-072-01"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-LAMPE-FENTE",
+      "titre": "Slit Lamp Examination",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: October 12, 2022 », consultée le 22 décembre 2026",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/slit-lamp-examination"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLSL-fluoresceine",
+          "lieu": "Examen",
+          "citation": [
+            "The dye makes it easier to see a foreign object, such as a metal fragment, or an infected or injured area on the cornea."
+          ],
+          "objectifs": [
+            "KE-072-02b",
+            "KE-072-04",
+            "KE-072-03"
+          ]
+        },
+        {
+          "id": "SRC-HLSL-indications",
+          "lieu": "Indications",
+          "citation": [
+            "it can help find problems such as cataracts , conjunctivitis , iritis , or an infection or injury to the cornea"
+          ],
+          "objectifs": [
+            "KE-072-02b",
+            "KE-072-08"
+          ]
+        },
+        {
+          "id": "SRC-HLSL-tonometrie",
+          "lieu": "Indications",
+          "citation": [
+            "tonometry (to measure pressure in the eye)"
+          ],
+          "objectifs": [
+            "KE-072-02c"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-CORPS-ETRANGER-OEIL",
+      "titre": "Objects in the Eye",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: November 9, 2022 », consultée le 22 décembre 2026",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/objects-eye"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Enfants et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLO-vitesse",
+          "lieu": "Mécanisme",
+          "citation": [
+            "Small objects travelling at high speed or sharp objects travelling at any speed can cause serious injury to many parts of the eyeball.",
+            "a change in the size or shape of the pupil"
+          ],
+          "objectifs": [
+            "KE-072-03",
+            "KE-072-02b"
+          ]
+        },
+        {
+          "id": "SRC-HLO-paupiere",
+          "lieu": "Autosoins",
+          "citation": [
+            "Often the object may be under the upper eyelid and can be removed by lifting the upper lid away"
+          ],
+          "objectifs": [
+            "KE-072-04"
+          ]
+        },
+        {
+          "id": "SRC-HLO-perforation",
+          "lieu": "Triage",
+          "citation": [
+            "If the object is still there, do not try to remove it, and do not put any pressure on or around it."
+          ],
+          "objectifs": [
+            "KE-072-03",
+            "KE-072-02d"
+          ]
+        },
+        {
+          "id": "SRC-HLO-protection",
+          "lieu": "Prévention",
+          "citation": [
+            "Wear safety glasses, goggles, or face shields when working with power tools or chemicals"
+          ],
+          "objectifs": [
+            "KE-072-03"
+          ]
+        },
+        {
+          "id": "SRC-HLO-abrasion",
+          "lieu": "Évolution",
+          "citation": [
+            "Most corneal scratches are minor and heal on their own in 1 or 2 days."
+          ],
+          "objectifs": [
+            "KE-072-04",
+            "KE-072-03"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-GLAUCOME",
+      "titre": "Glaucoma",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: consultation du 22 décembre 2026 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/glaucoma"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLG-aigu",
+          "lieu": "Glaucome à angle fermé",
+          "citation": [
+            "Closed-angle glaucoma usually affects one eye at a time. It can happen suddenly and be a medical emergency.",
+            "Symptoms of closed-angle glaucoma usually happen suddenly and can include severe pain and redness in the eye."
+          ],
+          "objectifs": [
+            "KE-072-02a",
+            "KE-072-02c",
+            "KE-072-02d"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-ARTERITE",
+      "titre": "Giant Cell Arteritis",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: December 19, 2022 », consultée le 22 décembre 2026",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/giant-cell-arteritis"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes de plus de 50 ans. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLGC-signes",
+          "lieu": "Symptômes",
+          "citation": [
+            "A new headache, often near the temple or around the eye.",
+            "Pain in the jaw, especially when you chew. Vision problems such as double vision or brief loss of vision."
+          ],
+          "objectifs": [
+            "KE-074-03",
+            "KE-072-02a"
+          ]
+        },
+        {
+          "id": "SRC-HLGC-vs",
+          "lieu": "Investigation",
+          "citation": [
+            "Blood tests such as sedimentation rate and C-reactive"
+          ],
+          "objectifs": [
+            "KE-072-02c",
+            "KE-074-03"
+          ]
+        },
+        {
+          "id": "SRC-HLGC-steroides",
+          "lieu": "Traitement",
+          "citation": [
+            "So your doctor may start you on the medicine right away, even before the diagnosis is confirmed."
+          ],
+          "objectifs": [
+            "KE-074-03",
+            "KE-072-02d"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-UVEITE",
+      "titre": "Uveitis",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: October 12, 2022 », consultée le 22 décembre 2026",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/uveitis"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLU2-causes",
+          "lieu": "Causes",
+          "citation": [
+            "Other diseases that cause chronic inflammation, such as rheumatoid arthritis or inflammatory bowel disease. A herpes infection that affects the eye."
+          ],
+          "objectifs": [
+            "KE-072-09"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-HL-OTITES",
+      "titre": "Ear Infections",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Page « Current as of: consultation du 22 décembre 2026 », consultée le 22 décembre 2026",
+      "annee": 2023,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthwise/ear-infections"
+      },
+      "statut": "actuel",
+      "statut_note": "Source provinciale retenue faute de ligne directrice canadienne nationale lisible sur ce point depuis cette session.",
+      "portee": "Enfants et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-HLO2-audition",
+          "lieu": "Évolution",
+          "citation": [
+            "Minor surgery to put tubes in the ears may help for repeat infections or hearing problems.",
+            "This can affect hearing, but hearing usually goes back to normal after the fluid is gone."
+          ],
+          "objectifs": [
+            "KE-074-08"
+          ]
+        },
+        {
+          "id": "SRC-HLO2-analgesie",
+          "lieu": "Traitement",
+          "citation": [
+            "Most ear infections go away on their own. You can treat them at home with an over-the-counter pain reliever like acetaminophen"
+          ],
+          "objectifs": [
+            "KE-074-06",
+            "KE-074-04"
+          ]
+        }
+      ],
+      "source_regionale": true
+    },
+    {
+      "id": "SRC-CSACI-RHINITE-2024",
+      "titre": "Allergic rhinitis",
+      "organisme": "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique",
+      "reference": "Allergy Asthma Clin Immunol 2024;20(Suppl 3):74",
+      "annee": 2024,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne",
+      "liens": {
+        "en": "https://doi.org/10.1186/s13223-024-00923-6"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Enfants et adultes.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-RHI-symptomes",
+          "lieu": "Résumé",
+          "citation": [
+            "Classic symptoms include nasal congestion, nasal itch, rhinorrhea and sneezing."
+          ],
+          "objectifs": [
+            "KE-002-10",
+            "KE-002-01"
+          ]
+        },
+        {
+          "id": "SRC-RHI-asthme",
+          "lieu": "Messages clés",
+          "citation": [
+            "AR is strongly linked with asthma and conjunctivitis. Allergen skin testing is the best diagnostic test to confirm AR. However, serum-specific IgE testing is a reasonable alternative."
+          ],
+          "objectifs": [
+            "KE-002-10"
+          ]
+        },
+        {
+          "id": "SRC-RHI-csn",
+          "lieu": "Messages clés",
+          "citation": [
+            "Intranasal corticosteroids are the mainstay of treatment for most patients that present to physicians with AR."
+          ],
+          "objectifs": [
+            "KE-002-03"
+          ]
+        },
+        {
+          "id": "SRC-RHI-travail",
+          "lieu": "Rhinite professionnelle",
+          "citation": [
+            "attributable to a particular work environment and not to stimuli encountered outside the workplace",
+            "high-risk professions include laboratory or food-processing workers, veterinarians, farmers"
+          ],
+          "objectifs": [
+            "KE-002-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CSACI-MEDICAMENT-2025",
+      "titre": "Drug allergy",
+      "organisme": "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique",
+      "reference": "Allergy Asthma Clin Immunol 2025;20(Suppl 3):78",
+      "annee": 2025,
+      "rang": 5,
+      "type": "Synthèse clinique canadienne",
+      "liens": {
+        "en": "https://doi.org/10.1186/s13223-024-00936-1"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Enfants et adultes.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Texte intégral (API de PubMed Central)",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-MED-pseudo",
+          "lieu": "Classification",
+          "citation": [
+            "Non-IgE-mediated reactions (previously called pseudoallergic or anaphylactoid): a reaction with the same clinical manifestations as an allergic reaction, but that lacks immunological specificity",
+            "Drug intolerance: an undesirable pharmacologic effect"
+          ],
+          "objectifs": [
+            "KE-002-02"
+          ]
+        },
+        {
+          "id": "SRC-MED-causes",
+          "lieu": "Réactions non allergiques",
+          "citation": [
+            "Non-steroidal anti-inflammatory drugs (NSAIDs), opioids, radiocontrast media, and angiotensin-converting enzyme (ACE) inhibitors are common causes of these non-allergic reactions"
+          ],
+          "objectifs": [
+            "KE-002-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-HLBC-MENINGOCOQUE",
+      "titre": "Meningococcal disease (HealthLinkBC File)",
+      "organisme": "HealthLink BC (gouvernement de la Colombie-Britannique)",
+      "reference": "Fiche consultée le 22 décembre 2026",
+      "annee": 2026,
+      "rang": 4,
+      "type": "Information clinique provinciale",
+      "liens": {
+        "en": "https://www.healthlinkbc.ca/healthlinkbc-files/meningococcal-disease"
+      },
+      "statut": "actuel",
+      "statut_note": "Document en ligne le 22 décembre 2026.",
+      "portee": "Enfants et adultes. Source provinciale de rang 4.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-22",
+        "acces": "Page complète",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-MNG-eruption",
+          "lieu": "Symptômes",
+          "citation": [
+            "A skin rash that spreads rapidly and begins as reddish/purplish spots that don't disappear when pressed"
+          ],
+          "objectifs": [
+            "KE-035-04a",
+            "KE-020-05",
+            "KE-035-01b"
           ]
         }
       ],

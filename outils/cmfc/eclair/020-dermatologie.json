@@ -1,0 +1,854 @@
+{
+  "sujet": {
+    "rang": 20,
+    "titre": "Dermatologie"
+  },
+  "note": "Lot 12, questions éclair.",
+  "questions": [
+    {
+      "id": "E-020-001",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-01a"
+      ],
+      "enonce": "Quelle est la cause la plus fréquente d'une rougeur des deux jambes prise pour une cellulite ?",
+      "choix": [
+        "Une dermatite de stase",
+        "Un érythème noueux",
+        "Un psoriasis",
+        "Un zona"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La cellulite touche d'ordinaire une seule jambe ; la dermatite de stase est le diagnostic manqué le plus courant.",
+      "sources": [
+        {
+          "extrait": "SRC-CDE-pseudocellulite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-01a",
+        "KE-020-01b"
+      ],
+      "enonce": "Quel examen demander devant un eczéma annulaire qui s'aggrave sous corticostéroïde ?",
+      "choix": [
+        "Un grattage pour mycologie",
+        "Une culture bactérienne",
+        "Un dosage des IgE",
+        "Une radiographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une dermatophytie se confirme par grattage avant de poursuivre un corticostéroïde.",
+      "sources": [
+        {
+          "extrait": "SRC-CDE-combinaison",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-020-01b"
+      ],
+      "enonce": "Quel traitement choisir pour une dermatophytie de la peau confirmée et limitée ?",
+      "choix": [
+        "Un antifongique topique seul",
+        "Un corticostéroïde et antifongique combinés",
+        "Un antibiotique topique",
+        "Un antihistaminique oral"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'association à un corticostéroïde guérit moins bien et favorise les récidives.",
+      "sources": [
+        {
+          "extrait": "SRC-CDE-combinaison",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-04"
+      ],
+      "enonce": "Que faut-il obtenir avant de prescrire un antifongique oral pour un ongle épaissi ?",
+      "choix": [
+        "Une confirmation mycologique",
+        "Une radiographie de l'orteil",
+        "Une biopsie de la matrice",
+        "Un index tibio-brachial"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une mycose n'explique que la moitié des changements de l'ongle.",
+      "sources": [
+        {
+          "extrait": "SRC-CDE-onychomycose",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-020-01b"
+      ],
+      "enonce": "Après combien de temps réévaluer l'efficacité d'un antibiotique oral contre l'acné ?",
+      "choix": [
+        "3 mois",
+        "2 semaines",
+        "9 mois",
+        "2 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On ne dépasse pas trois mois d'antibiotique oral sans en réévaluer l'efficacité.",
+      "sources": [
+        {
+          "extrait": "SRC-CDE-acne",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-020-01b"
+      ],
+      "enonce": "Quel produit associer à un antibiotique oral contre l'acné pour limiter la résistance ?",
+      "choix": [
+        "Le peroxyde de benzoyle",
+        "L'hydrocortisone",
+        "Le clotrimazole",
+        "La mupirocine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'antibiotique oral s'associe toujours au peroxyde de benzoyle ou à un rétinoïde topique.",
+      "sources": [
+        {
+          "extrait": "SRC-CDE-acne",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-ACN-paliers",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-007",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-020-01b"
+      ],
+      "enonce": "Quel est le traitement de référence d'une acné grave avec cicatrices ?",
+      "choix": [
+        "L'isotrétinoïne orale",
+        "La clindamycine topique",
+        "La prednisone orale",
+        "La doxycycline seule"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'isotrétinoïne demeure la référence pour l'acné grave ou qui laisse des cicatrices.",
+      "sources": [
+        {
+          "extrait": "SRC-ACN-isotretinoine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-04",
+        "KE-020-02"
+      ],
+      "enonce": "Où chercher surtout un mélanome chez une personne à la peau foncée ?",
+      "choix": [
+        "Paumes, plantes et ongles",
+        "Épaules et haut du dos",
+        "Nez et oreilles",
+        "Avant-bras et mollets"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez les personnes à la peau foncée, il touche surtout les paumes, les plantes et le dessous des ongles.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-foncee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-009",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-02"
+      ],
+      "enonce": "Dans la règle ABCDE du mélanome, que représente le E ?",
+      "choix": [
+        "L'évolution",
+        "L'épaisseur",
+        "L'érythème",
+        "L'étendue"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un changement de taille, de forme, de couleur ou de symptômes est un signe d'alarme.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-abcde",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-010",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-02"
+      ],
+      "enonce": "Au-delà de quel diamètre un nævus devient-il plus suspect selon la règle ABCDE ?",
+      "choix": [
+        "6 mm",
+        "2 mm",
+        "15 mm",
+        "25 mm"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un diamètre de plus de 6 mm est un des critères, même si un mélanome peut être plus petit.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-abcde",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-011",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-020-02"
+      ],
+      "enonce": "Quelle est la conduite devant une lésion pigmentée suspecte de mélanome ?",
+      "choix": [
+        "Une biopsie rapide",
+        "Une cryothérapie",
+        "Une crème antifongique",
+        "Une photo dans un an"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le diagnostic repose sur l'analyse du tissu ; détruire la lésion empêcherait de le poser.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-biopsie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-02"
+      ],
+      "enonce": "Quelle lésion bénigne du dos est brune, rugueuse et d'aspect « collé » ?",
+      "choix": [
+        "Une kératose séborrhéique",
+        "Un carcinome basocellulaire",
+        "Un mélanome",
+        "Un dermatofibrome"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La kératose séborrhéique prend une texture de verrue et est presque sans exception bénigne.",
+      "sources": [
+        {
+          "extrait": "SRC-HLS-keratose",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-020-02"
+      ],
+      "enonce": "Quel antécédent familial demander devant de nombreux nævus atypiques ?",
+      "choix": [
+        "Un mélanome",
+        "Un psoriasis",
+        "Un vitiligo",
+        "Un eczéma"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une histoire familiale de mélanome et de nombreux nævus atypiques augmentent le risque.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-risque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-014",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-020-02"
+      ],
+      "enonce": "Quel indice de protection solaire minimal conseiller au quotidien ?",
+      "choix": [
+        "FPS 30",
+        "FPS 4",
+        "FPS 8",
+        "FPS 15"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un écran solaire d'au moins FPS 30 est conseillé, en plus d'éviter les salons de bronzage.",
+      "sources": [
+        {
+          "extrait": "SRC-HLM-protection",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-05"
+      ],
+      "enonce": "Quel symptôme distingue le plus tôt une fasciite nécrosante d'une cellulite ?",
+      "choix": [
+        "Une douleur disproportionnée",
+        "Un prurit intense",
+        "Une rougeur bien limitée",
+        "Une desquamation fine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une douleur extrême, même au repos, est un signal d'alarme de fasciite nécrosante.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CEL-fasciite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-05"
+      ],
+      "enonce": "Que signifient des crépitements à la palpation d'une jambe rouge et très douloureuse ?",
+      "choix": [
+        "Du gaz sous la peau",
+        "Une arthrose du genou",
+        "Un œdème veineux",
+        "Un hématome ancien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Du gaz sous-cutané fait craindre une fasciite nécrosante.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CEL-fasciite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-05",
+        "KE-020-03"
+      ],
+      "enonce": "Quel diagnostic évoquer devant une éruption douloureuse et des érosions buccales après un nouveau médicament ?",
+      "choix": [
+        "Un syndrome de Stevens-Johnson",
+        "Un pityriasis rosé de Gibert",
+        "Une rosacée papulopustuleuse",
+        "Une kératose pilaire"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'atteinte des muqueuses avec une peau douloureuse qui pèle est typique, et souvent médicamenteuse.",
+      "sources": [
+        {
+          "extrait": "SRC-HLJ-signes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLJ-hopital",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-018",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-020-05"
+      ],
+      "enonce": "Où traiter un syndrome de Stevens-Johnson encore léger ?",
+      "choix": [
+        "À l'hôpital",
+        "À domicile",
+        "En clinique externe",
+        "En pharmacie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Même une forme légère peut s'aggraver vite : elle se traite à l'hôpital.",
+      "sources": [
+        {
+          "extrait": "SRC-HLJ-hopital",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-019",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-03"
+      ],
+      "enonce": "Quelle maladie générale chercher devant un érythème du visage avec arthralgies chez une jeune femme ?",
+      "choix": [
+        "Un lupus",
+        "Une goutte",
+        "Une hémochromatose",
+        "Une hyperparathyroïdie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les maladies auto-immunes comme le lupus peuvent se manifester d'abord par la peau.",
+      "sources": [
+        {
+          "extrait": "SRC-HLS-systemique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-020-03",
+        "KE-020-05"
+      ],
+      "enonce": "Quelle question poser en premier devant une éruption étendue avec fièvre et érosions des muqueuses ?",
+      "choix": [
+        "Les médicaments récents",
+        "Les aliments de la veille",
+        "Le détergent à lessive",
+        "Les animaux du voisinage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un syndrome de Stevens-Johnson est le plus souvent causé par un médicament.",
+      "sources": [
+        {
+          "extrait": "SRC-HLJ-hopital",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-021",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-06a"
+      ],
+      "enonce": "Quelles zones inspecter en priorité chez une personne alitée sur le dos ?",
+      "choix": [
+        "Le sacrum et les talons",
+        "Les coudes et les joues",
+        "Les aisselles et l'aine",
+        "Les genoux et le ventre"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les lésions de pression se forment sur les saillies osseuses soumises à l'appui.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-sites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-020-06a"
+      ],
+      "enonce": "Comment se présente une lésion de pression débutante sur une peau foncée ?",
+      "choix": [
+        "Une couleur différente des alentours",
+        "Une rougeur vive bien visible",
+        "Une plaque blanche squameuse",
+        "Une série de vésicules"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Sur une peau foncée, la rougeur est peu visible : on compare la couleur à la peau voisine.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-foncee",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-020-06c"
+      ],
+      "enonce": "Quelle mesure est essentielle à la guérison d'une lésion de pression ?",
+      "choix": [
+        "Retirer la pression",
+        "Masser la zone",
+        "Appliquer de la chaleur",
+        "Laisser sécher à l'air"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le traitement commence par supprimer l'appui sur la zone atteinte.",
+      "sources": [
+        {
+          "extrait": "SRC-HLP-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-020-05",
+        "KE-020-06c"
+      ],
+      "enonce": "Quel geste simple aide à suivre la progression d'une cellulite ?",
+      "choix": [
+        "Marquer le contour",
+        "Mesurer la glycémie",
+        "Doser les IgE",
+        "Faire une dermoscopie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un tracé ou une photo du contour permet de juger de l'évolution.",
+      "sources": [
+        {
+          "extrait": "SRC-INESSS-CEL-marquage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-025",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-020-07"
+      ],
+      "enonce": "Que faut-il explorer chez un adolescent qui évite l'école à cause de son acné ?",
+      "choix": [
+        "Son humeur",
+        "Son régime lacté",
+        "Son type de savon",
+        "Sa croissance"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les maladies de la peau peuvent causer de l'anxiété, une dépression et de l'isolement.",
+      "sources": [
+        {
+          "extrait": "SRC-PSD-impact",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-020-026",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-020-07"
+      ],
+      "enonce": "Quelle approche convient à un psoriasis léger qui empêche une patiente de sortir ?",
+      "choix": [
+        "Une approche biopsychosociale",
+        "Une rassurance brève",
+        "Un suivi annuel",
+        "Un traitement sans discussion"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Reconnaître les répercussions psychologiques et adopter une approche biopsychosociale améliore la vie des patients.",
+      "sources": [
+        {
+          "extrait": "SRC-PSD-biopsychosocial",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

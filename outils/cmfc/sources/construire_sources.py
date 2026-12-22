@@ -4080,6 +4080,229 @@ SOURCES += [
 ]
 ajouter_objectifs("SRC-HLU-traitement", ["KE-030-02"])
 
+# --- Lot 12 : peau, allergie, yeux, oreilles, nez ---
+L12 = "lot12/"; LU12 = "Document en ligne le 22 décembre 2026."
+SOURCES += [
+  SX("SRC-CSACI-ANAPHYLAXIE-2024", "Anaphylaxis", "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique", "Allergy Asthma Clin Immunol 2024;20(Suppl 3)", 2024, 5, "Synthèse clinique canadienne", "https://doi.org/10.1186/s13223-024-00926-3", "Enfants et adultes.", [
+     E("SRC-ANA-criteres", "Tableau 3", ["Acute onset of an illness (minutes to several hours) with simultaneous involvement of the skin, mucosal tissue, or both", "Acute onset of hypotension", "even in the absence of typical skin involvement"], ["KE-002-07a"], L12+"anaph.txt"),
+     E("SRC-ANA-peau", "Signes et symptômes", ["10–20% of anaphylaxis cases do not have skin involvement and, in infants, anaphylaxis can be subtle with primarily behavioural changes (i.e., excessive irritability or lethargy)"], ["KE-002-07a", "KE-002-09b"], L12+"anaph.txt"),
+     E("SRC-ANA-epinephrine", "Prise en charge aiguë", ["Epinephrine is the drug of choice for anaphylaxis and should be given immediately to any patient with suspected anaphylaxis", "The recommended dose of epinephrine for anaphylaxis is 0.01 mg/kg (maximum 0.5 mg) administered intramuscularly every 5–15 min as necessary", "Intramuscular administration into the anterolateral thigh is recommended"], ["KE-002-07b", "KE-002-05"], L12+"anaph.txt"),
+     E("SRC-ANA-position", "Prise en charge aiguë", ["Ideally, patients should be placed in a supine position, unless vomiting or having respiratory distress", "Pregnant patients should be placed on their left side", "patients should not be allowed to sit up until clearly fully stabilized"], ["KE-002-07b"], L12+"anaph.txt"),
+     E("SRC-ANA-asthme", "Prise en charge aiguë", ["if acute asthma symptoms occur in an individual with suspected anaphylaxis, epinephrine should be given along with inhaled beta2-agonists"], ["KE-002-07b", "KE-002-03"], L12+"anaph.txt"),
+     E("SRC-ANA-liquides", "Prise en charge aiguë", ["An intravenous bolus of crystalloid or balanced fluid solutions should also be administered for patients with shock, hypotension, or persistent abdominal pain or vomiting despite 1–2 doses of epinephrine"], ["KE-002-07b"], L12+"anaph.txt"),
+     E("SRC-ANA-glucagon", "Prise en charge aiguë", ["Concurrent administration of beta-blockers can interfere with the patient’s ability to respond to epinephrine", "Glucagon could also be considered in patients using beta-blockers or in those who are pregnant."], ["KE-002-07b", "KE-002-01"], L12+"anaph.txt"),
+     E("SRC-ANA-adjuvants", "Traitements d'appoint", ["antihistamines and corticosteroids, have limited benefits in anaphylaxis. Therefore, they should never replace or delay epinephrine administration.", "recent evidence shows that they have no benefits in preventing severe or refractory reactions or reducing the risk of a biphasic reaction"], ["KE-002-07c", "KE-002-07b", "KE-002-03"], L12+"anaph.txt"),
+     E("SRC-ANA-biphasique", "Évolution", ["between 0.4 and 15% of reactions follow a biphasic course", "asymptomatic period of at least 1 h (up to 48 h) followed by recurrent or new symptoms not caused by antigen re-exposure"], ["KE-002-07c"], L12+"anaph.txt"),
+     E("SRC-ANA-observation", "Tableau 5", ["Monitor for 2 h from the onset of the reaction", "Lives alone or far from emergency care", "Monitor for 6 h from the onset of the reaction or overnight", "Admit to hospital for at least 24 h"], ["KE-002-07c"], L12+"anaph.txt"),
+     E("SRC-ANA-autoinjecteur", "Prescription", ["A prescription for an epinephrine auto-injector should be provided to all patients who have experienced anaphylaxis previously, including those who have had any rapid-onset systemic allergic reaction", "diffuse hives to any food or insect stings", "highest risk foods such as peanut, tree nuts, fish, and shellfish"], ["KE-002-04", "KE-002-03", "KE-002-09a"], L12+"anaph.txt"),
+     E("SRC-ANA-instruction", "Prescription", ["Instructions on proper use should be reviewed verbally and accompanied by website links and/or written material, and should be reinforced annually."], ["KE-002-05", "KE-002-09b"], L12+"anaph.txt"),
+     E("SRC-ANA-ems", "Prise en charge à domicile", ["In all other circumstances, EMS should continue to be activated, and patients must be transported to a hospital for evaluation and observation."], ["KE-002-05"], L12+"anaph.txt"),
+     E("SRC-ANA-medicalert", "Prévention", ["Patients should also obtain and wear medical identification (such as a MedicAlert bracelet/necklace) that indicates that they have experienced anaphylaxis as well as the responsible agent."], ["KE-002-06"], L12+"anaph.txt"),
+     E("SRC-ANA-plan", "Plan d'urgence", ["A copy of the plan should be made available to all relevant people, such as day-care providers, teachers, and employers."], ["KE-002-09b", "KE-002-05"], L12+"anaph.txt"),
+     E("SRC-ANA-specialiste", "Messages clés", ["Referral to an allergist or immunologist should be considered for all persons who have experienced a previous anaphylactic episode.", "referral to an allergist with training and expertise in the identification and management of anaphylaxis is strongly encouraged"], ["KE-002-08"], L12+"anaph.txt"),
+     E("SRC-ANA-histoire", "Anamnèse", ["The clinical history is the most important tool to establish the cause of anaphylaxis and must take precedence over diagnostic tests."], ["KE-002-08", "KE-002-01"], L12+"anaph.txt"),
+     E("SRC-ANA-cofacteurs", "Facteurs modulateurs", ["food-dependent exercise-induced anaphylaxis, food and exercise are each tolerated separately, but onset of anaphylaxis occurs during or soon after physical exercise preceded by ingestion of a causative food (most commonly wheat)"], ["KE-002-08"], L12+"anaph.txt"),
+     E("SRC-ANA-differentiel", "Tableau 4", ["Vasovagal reactions (characterized by hypotension, pallor, bradycardia, weakness, nausea and vomiting)"], ["KE-002-02", "KE-002-07a"], L12+"anaph.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-CSACI-URTICAIRE-2024", "Urticaria", "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique", "Allergy Asthma Clin Immunol 2024;20(Suppl 3)", 2024, 5, "Synthèse clinique canadienne", "https://doi.org/10.1186/s13223-024-00931-6", "Enfants et adultes.", [
+     E("SRC-URT-vascularite", "Diagnostic différentiel", ["In urticarial vasculitis, the lesions are usually painful rather than pruritic, last longer than 48 h, and leave bruises or discoloration on the skin"], ["KE-035-02", "KE-035-05a", "KE-020-03"], L12+"urt.txt"),
+     E("SRC-URT-duree", "Présentation", ["are often transient, resolving within about 24 h without scarring"], ["KE-035-02", "KE-035-03"], L12+"urt.txt"),
+     E("SRC-URT-antiH1", "Traitement", ["Second-generation, non-sedating H1-receptor antihistamines are the mainstay of therapy for urticaria."], ["KE-002-03"], L12+"urt.txt"),
+     E("SRC-URT-virus", "Étiologie", ["Viral infection is another potential trigger and can be the primary etiologic agent causing acute urticaria"], ["KE-002-02", "KE-035-02"], L12+"urt.txt"),
+     E("SRC-URT-biopsie", "Investigation", ["If there are atypical features, a skin biopsy, assessment of serum tryptase and complement levels, and serum protein electrophoresis should be considered."], ["KE-035-05b", "KE-035-05c"], L12+"urt.txt"),
+     E("SRC-URT-ains", "Mesures générales", ["NSAIDs, alcohol or opiates should be avoided as these can significantly exacerbate the condition."], ["KE-035-07"], L12+"urt.txt"),
+     E("SRC-URT-regime", "Mesures générales", ["Food avoidance with elimination diets is not helpful for CSU."], ["KE-035-07"], L12+"urt.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-CSACI-CONJONCTIVITE-2020", "A contemporary look at allergic conjunctivitis", "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique", "Allergy Asthma Clin Immunol 2020;16:5", 2020, 5, "Synthèse clinique canadienne", "https://doi.org/10.1186/s13223-020-0403-9", "Conjonctivite allergique.", [
+     E("SRC-CJA-histoire", "Tableau 2", ["Are your eyes itchy? Do they burn? sting? Are they painful?", "Is your vision affected? Are you sensitive to lights? Do you wear contact lenses?", "Is there any history of trauma to your eyes?"], ["KE-072-06", "KE-072-02a"], L12+"conjall.txt"),
+     E("SRC-CJA-steroides", "Traitement", ["prolonged therapy with steroids requires close supervision and frequent eye examinations by an optometrist or ophthalmologist due to increased risk of elevated intra-ocular pressure, development of cataract"], ["KE-072-08"], L12+"conjall.txt"),
+     E("SRC-CJA-compresses", "Mesures non pharmacologiques", ["Applying cold compresses can alleviate itching by causing conjunctival vasoconstriction, and thereby reducing hyperemia and edema"], ["KE-072-06"], L12+"conjall.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-JAMC-OTITE-EXTERNE-2026", "Otitis externa", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2026;198:E977", 2026, 5, "Synthèse clinique canadienne", "https://doi.org/10.1503/cmaj.260196", "Otite externe.", [
+     E("SRC-OEX-tragus", "Signes", ["Clinical signs include pain when applying tragal pressure or manipulating the pinna"], ["KE-074-02", "KE-074-01"], L12+"otext2.txt"),
+     E("SRC-OEX-necrosante", "Signaux d'alarme", ["cranial nerve deficits should prompt suspicion of necrotizing otitis externa and urgent referral", "Patients who are older, immunocompromised, or have diabetes are at highest risk."], ["KE-074-03"], L12+"otext2.txt"),
+     E("SRC-OEX-topique", "Traitement", ["Topical therapy is the first-line treatment for otitis externa", "are safe in children and in cases where tympanic membrane perforation is suspected", "Aminoglycoside preparations (e.g., tobramycin) are potentially ototoxic if membrane perforation has occurred."], ["KE-074-05", "KE-074-02"], L12+"otext2.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-MFC-OTALGIE-REFEREE-2023", "Referred otalgia", "Le Médecin de famille canadien", "Can Fam Physician 2023;69:757", 2023, 5, "Synthèse clinique canadienne (résumé seulement)", "https://doi.org/10.46747/cfp.6911757", "Adultes avec une otalgie.", [
+     E("SRC-OTR-secondaire", "Résumé", ["Secondary otalgia arises from nonotologic pathology and represents nearly 50% of otalgia cases. Otalgia in the absence of other otologic symptoms is highly indicative of a secondary cause."], ["KE-074-02"], L12+"otref.txt"),
+     E("SRC-OTR-causes", "Résumé", ["dental and oral mucosal pathologies, temporomandibular joint disorders, cervical spine pathology, sinusitis, upper airway infection, and reflux, as well as head and neck malignancy"], ["KE-074-02", "KE-074-03"], L12+"otref.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-JAMC-EPISTAXIS-2022", "Anterior epistaxis", "Journal de l'Association médicale canadienne (JAMC)", "CMAJ 2022;194:E1322", 2022, 5, "Synthèse clinique canadienne", "https://doi.org/10.1503/cmaj.220391", "Épistaxis antérieure.", [
+     E("SRC-EPI-compression", "Compression", ["Direct compression of the nasal alae (lower third of the nose) with the head tilted forward will stop many bleeds"], ["KE-034-04b", "KE-034-07", "KE-034-02"], L12+"epis.txt"),
+     E("SRC-EPI-topique", "Traitement local", ["Topical medications (such as oxymetazoline, tranexamic acid or lidocaine with epinephrine on a cotton pad) can help control bleeding.", "Once a source of bleeding is visualized, it can be cauterized using chemical (silver nitrate) or electrical cautery.", "Bilateral cauterization of the septum can cause septal perforation and should be avoided."], ["KE-034-04b", "KE-034-04a"], L12+"epis.txt"),
+     E("SRC-EPI-meches", "Tamponnement", ["Resorbable packing (carboxymethylcellulose, gelatin sponge, or gelatin and thrombin slurry) does not require removal and is best suited for patients with bleeding disorders.", "Patients with persistent bleeding may require tamponade with a nonresorbable pack."], ["KE-034-04b", "KE-034-05"], L12+"epis.txt"),
+     E("SRC-EPI-anticoagulant", "Anticoagulation", ["Patients taking either anticoagulant or antiplatelet therapy are at increased risk of severe epistaxis"], ["KE-034-03", "KE-034-06"], L12+"epis.txt"),
+     E("SRC-EPI-soins", "Soins ultérieurs", ["Using moisturizers and lubricants (i.e., gel or saline), and air humidification", "Avoiding nose picking, heavy lifting and smoking can reduce recurrent episodes."], ["KE-034-07"], L12+"epis.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-MFC-EPISTAXIS-ENFANT-2021", "Recurrent epistaxis in children", "Le Médecin de famille canadien", "Can Fam Physician 2021;67:427", 2021, 5, "Synthèse clinique canadienne (résumé seulement)", "https://doi.org/10.46747/cfp.6706427", "Enfants avec des épistaxis récidivantes.", [
+     E("SRC-EPE-bilan", "Résumé", ["Most cases are of benign origin and will not require further workup.", "Standardized bleeding questionnaires have demonstrated usefulness in decision making for further coagulation studies"], ["KE-034-06", "KE-034-03"], L12+"episped.txt"),
+     E("SRC-EPE-hydratation", "Résumé", ["nasal mucosal hydration, such as emollient application, or humidification resolves up to 65% of cases"], ["KE-034-07"], L12+"episped.txt"),
+     ], verif=VERIF_PMC11),
+  HL("SRC-HL-EPISTAXIS", "Nosebleeds", "nosebleeds", "Enfants et adultes.", [
+     E("SRC-HLN-causes", "Causes", ["Nasal inhalers, such as oxymetazoline. Steroid nasal sprays. Nasal use of illegal drugs , such as cocaine and amphetamines.", "Hitting or bumping the nose. Blowing or picking the nose."], ["KE-034-03"], L12+"hl-nez.txt"),
+     E("SRC-HLN-posterieur", "Épistaxis postérieure", ["It often involves both nostrils. Large amounts of blood may run down the back of the throat. This type occurs more often in older adults"], ["KE-034-05"], L12+"hl-nez.txt"),
+     E("SRC-HLN-coagulation", "Causes", ["Blood clotting disorders. These include hemophilia , leukemia , thrombocytopenia , and von Willebrand's disease ."], ["KE-034-03", "KE-034-06"], L12+"hl-nez.txt"),
+     E("SRC-HLN-duree", "Autosoins", ["Most nosebleeds will stop after 10 to 20 minutes of pressure.", "Do not tilt your head back. This may cause blood to run down your throat and make you vomit."], ["KE-034-07", "KE-034-04b", "KE-034-02"], L12+"hl-nez.txt"),
+     E("SRC-HLN-grave", "Gravité", ["Your nose is still bleeding even after 15 full minutes of direct pressure."], ["KE-034-07", "KE-034-01"], L12+"hl-nez.txt"),
+     E("SRC-HLN-choc", "Choc", ["Shock is a life-threatening condition that may quickly occur after a sudden illness or injury."], ["KE-034-01"], L12+"hl-nez.txt"),
+     ], date="March 1, 2023"),
+  CW7("SRC-CHOISIR-DERMATO-2023", "Dermatology: Tests and Procedures to Question", "Association canadienne de dermatologie", "April 2023", 2023, "dermatology", "Examens et traitements à remettre en question en dermatologie.", [
+     E("SRC-CDE-pseudocellulite", "Recommandation 1", ["Don’t routinely prescribe antibiotics for bilateral lower leg redness and swelling.", "Cellulitis is commonly misdiagnosed", "The most common among these is stasis dermatitis which generally affects the bilateral lower legs."], ["KE-020-01a", "KE-020-05", "KE-035-02"], L12+"cw-derm.txt"),
+     E("SRC-CDE-combinaison", "Recommandation 2", ["Don’t routinely prescribe topical combination corticosteroid/antifungal products.", "In practice, their use may complicate diagnosis and prolong treatment. Suspicion of fungal infection should be confirmed by skin scraping"], ["KE-020-01a", "KE-020-01b", "KE-035-05b", "KE-035-07"], L12+"cw-derm.txt"),
+     E("SRC-CDE-onychomycose", "Recommandation 4", ["Don’t prescribe systemic anti-fungals for suspected onychomycosis without mycological confirmation of dermatophyte infection.", "Fungal nail infections account for half of all causes of nail changes"], ["KE-020-01b", "KE-020-04"], L12+"cw-derm.txt"),
+     E("SRC-CDE-acne", "Recommandation 5", ["Don't use oral antibiotics for acne vulgaris for more than 3 months without assessing efficacy.", "Use of oral antibiotics should always be combined with topical benzoyl peroxide and/or a topical retinoid."], ["KE-020-01b"], L12+"cw-derm.txt"),
+     E("SRC-CDE-plaie", "Recommandation 3", ["Don’t routinely use topical antibiotics on a surgical wound."], ["KE-035-07"], L12+"cw-derm.txt"),
+     ]),
+  SX("SRC-MFC-ACNE-2025", "Update to acne vulgaris treatment for Canadian practice", "Le Médecin de famille canadien", "Can Fam Physician 2025;71:455", 2025, 5, "Synthèse clinique canadienne (résumé seulement)", "https://doi.org/10.46747/cfp.710708455", "Acné vulgaire.", [
+     E("SRC-ACN-paliers", "Résumé", ["Mild cases are managed with topical treatments, while moderate to severe cases often require oral medication. Antibiotic monotherapy is discouraged; combination with benzoyl peroxide may mitigate antibiotic resistance."], ["KE-020-01b"], L12+"acne25.txt"),
+     E("SRC-ACN-isotretinoine", "Résumé", ["Isotretinoin remains the criterion standard for treating severe acne and scarring"], ["KE-020-01b"], L12+"acne25.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-MFC-PSYCHODERMATO-2002", "Psychosocial effect of common skin diseases", "Le Médecin de famille canadien", "Can Fam Physician 2002;48:712-716", 2002, 5, "Synthèse clinique canadienne (résumé seulement)", "https://pubmed.ncbi.nlm.nih.gov/12046366/", "Acné, dermatite atopique, psoriasis.", [
+     E("SRC-PSD-impact", "Résumé", ["More than a cosmetic nuisance, skin disease can produce anxiety, depression, and other psychological problems that affect patients' lives in ways comparable to arthritis or other disabling illnesses."], ["KE-020-07", "KE-035-06"], L12+"psyder.txt"),
+     E("SRC-PSD-biopsychosocial", "Résumé", ["Increased understanding of the psychiatric comorbidity associated with skin disease and a biopsychosocial approach to management will ultimately improve patients' lives."], ["KE-020-07", "KE-035-06"], L12+"psyder.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-SCP-GALE-2015", "Scabies", "Société canadienne de pédiatrie", "Paediatr Child Health 2015;20(7):395", 2015, 2, "Document de principes d'une société médicale canadienne (résumé seulement)", "https://doi.org/10.1093/pch/20.7.395", "Enfants et familles.", [
+     E("SRC-GAL-contacts", "Résumé", ["Asymptomatic and symptomatic household members should all be treated at the same time."], ["KE-035-02", "KE-035-07"], L12+"gale.txt"),
+     E("SRC-GAL-prurit", "Résumé", ["Apart from a very itchy rash, scabies can lead to secondary bacterial infections and related complications, as well as to stigmatization, depression, insomnia and significant financial costs."], ["KE-035-06", "KE-035-02"], L12+"gale.txt"),
+     ], verif=VERIF_PMC11, note="Résumé dans PubMed Central ; article publié en 2015."),
+  HL("SRC-HL-DERMATOPHYTIE", "Ringworm of the Skin", "ringworm-skin", "Enfants et adultes.", [
+     E("SRC-HLT-aspect", "Symptômes", ["It often makes a pattern in the shape of a ring , but not always. The rash may be peeling, cracking, scaling, and red."], ["KE-035-03", "KE-035-02", "KE-020-01a"], L12+"hl-ringworm.txt"),
+     E("SRC-HLT-grattage", "Diagnostic", ["He or she may look at a scraping from the rash under a microscope to check for the ringworm fungus."], ["KE-035-05b", "KE-020-01b"], L12+"hl-ringworm.txt"),
+     E("SRC-HLT-contagion", "Causes", ["It spreads when you have skin-to-skin contact with a person or animal that has it."], ["KE-035-01a"], L12+"hl-ringworm.txt"),
+     ]),
+  HL("SRC-HL-MELANOME", "Skin Cancer, Melanoma", "skin-cancer-melanoma", "Adultes.", [
+     E("SRC-HLM-abcde", "ABCDE", ["Asymmetry. One half doesn't match the appearance of the other half.", "Border irregularity.", "The size of the mole is greater than 6 mm", "Evolution. There is a change in the size, shape, symptoms"], ["KE-020-02"], L12+"hl-skin.txt"),
+     E("SRC-HLM-foncee", "Présentation", ["In people with darker skin, some of the most common sites are the palms of the hands, the soles of the feet, or underneath the nails."], ["KE-020-04", "KE-020-02"], L12+"hl-skin.txt"),
+     E("SRC-HLM-biopsie", "Diagnostic", ["If your doctor suspects melanoma, a sample of tissue (biopsy) will be removed and tested."], ["KE-020-02"], L12+"hl-skin.txt"),
+     E("SRC-HLM-risque", "Facteurs de risque", ["Having lighter skin, a family history of melanoma, or many abnormal moles puts you at higher risk for this disease."], ["KE-020-02", "KE-020-04"], L12+"hl-skin.txt"),
+     E("SRC-HLM-protection", "Prévention", ["Use sunscreen with an SPF of at least 30 every day. Avoid sunbathing and tanning salons."], ["KE-020-02"], L12+"hl-skin.txt"),
+     ], date="March 1, 2023"),
+  HL("SRC-HL-SKIN-CHANGES", "Skin Changes", "skin-changes", "Adultes.", [
+     E("SRC-HLS-keratose", "Lésions fréquentes", ["Seborrheic keratoses. These skin growths are almost always harmless.", "They start as slightly raised tan spots that form a crusty appearance like a wart."], ["KE-020-02"], L12+"hl-moh.txt"),
+     E("SRC-HLS-plaie", "Causes", ["Skin cancer , which may start as a new skin growth, a change in a growth or mole , or a sore that doesn't heal."], ["KE-020-02", "KE-020-01a", "KE-035-05c"], L12+"hl-moh.txt"),
+     E("SRC-HLS-systemique", "Causes", ["Autoimmune diseases , such as lupus and scleroderma . Hepatitis , which may cause your skin and the whites of your eyes to turn yellow ( jaundice )."], ["KE-020-03", "KE-035-05a"], L12+"hl-moh.txt"),
+     ]),
+  HL("SRC-HL-BIOPSIE-PEAU", "Skin Biopsy", "skin-biopsy", "Adultes.", [
+     E("SRC-HLBP-indication", "Indications", ["A skin biopsy is done to diagnose a: Skin condition (if it is not already clear what the condition is), such as psoriasis."], ["KE-020-01b", "KE-035-05b", "KE-035-05c", "KE-020-02"], L12+"hl-skinbx.txt"),
+     E("SRC-HLBP-steroides", "Préparation", ["Anti-inflammatory medicines may change the way your biopsy looks under the microscope."], ["KE-035-07", "KE-035-05b"], L12+"hl-skinbx.txt"),
+     ]),
+  HL("SRC-HL-SJS", "Stevens-Johnson Syndrome", "stevens-johnson-syndrome", "Enfants et adultes.", [
+     E("SRC-HLJ-signes", "Présentation", ["sores that are like blisters on the mucous membranes of the mouth, nose, genitals, and eyes", "A widespread skin rash of irregularly shaped, flat, red spots also develops, which may be painful and peel off."], ["KE-020-05", "KE-035-04a", "KE-020-03", "KE-035-01b"], L12+"hl-sjs.txt"),
+     E("SRC-HLJ-hopital", "Prise en charge", ["Stevens-Johnson syndrome is usually caused by a reaction to a medicine.", "Even mild Stevens-Johnson syndrome can get worse quickly and become serious, so it's treated in the hospital."], ["KE-020-05", "KE-035-04b"], L12+"hl-sjs.txt"),
+     ]),
+  HL("SRC-HL-FASCIITE", "Necrotizing Fasciitis (Flesh-Eating Bacteria)", "necrotizing-fasciitis-flesh-eating-bacteria", "Adultes.", [
+     E("SRC-HLF-douleur", "Symptômes", ["The pain may be much worse than you would expect from the size of the wound or injury."], ["KE-020-05", "KE-035-04a"], L12+"hl-necro.txt"),
+     E("SRC-HLF-urgence", "Traitement", ["Early treatment of necrotizing fasciitis is critical. The sooner treatment begins, the more likely you will recover from the infection and avoid serious complications, such as limb amputation or death."], ["KE-020-05", "KE-035-04b"], L12+"hl-necro.txt"),
+     E("SRC-HLF-risque", "Facteurs de risque", ["Have chronic health problems such as diabetes, cancer, or liver or kidney disease."], ["KE-020-06c", "KE-035-04a"], L12+"hl-necro.txt"),
+     ], date="October 31, 2022", annee=2022),
+  HL("SRC-HL-CHOC-TOXIQUE", "Toxic Shock Syndrome", "toxic-shock-syndrome", "Adolescents et adultes.", [
+     E("SRC-HLX-signes", "Symptômes", ["A rash that looks like a sunburn.", "Signs of shock , including low blood pressure and rapid heartbeat"], ["KE-035-04a"], L12+"hl-tss.txt"),
+     E("SRC-HLX-tampon", "Causes", ["Toxic shock syndrome caused by staph can occur after a tampon is kept in too long (menstrual TSS)."], ["KE-035-04a", "KE-035-01a"], L12+"hl-tss.txt"),
+     E("SRC-HLX-source", "Traitement", ["Removing the source of the infection or cleaning the wound."], ["KE-035-04b"], L12+"hl-tss.txt"),
+     ], date="August 2, 2022", annee=2022),
+  HL("SRC-HL-CONTACT", "Contact Dermatitis", "contact-dermatitis", "Enfants et adultes.", [
+     E("SRC-HLK-delai", "Présentation", ["A rash usually starts about 48 hours after exposure to the irritating substance."], ["KE-035-07", "KE-035-01a"], L12+"hl-contact.txt"),
+     E("SRC-HLK-causes", "Causes", ["Soaps, detergents, shampoos, perfumes, cosmetics, or lotions. Jewellery or fabrics. New tools, toys, appliances, or other objects. Latex gloves. The location of the rash may provide a clue about the cause."], ["KE-035-07", "KE-035-01a", "KE-035-03"], L12+"hl-contact.txt"),
+     ]),
+  HL("SRC-HL-ZONA", "Shingles", "shingles", "Adultes.", [
+     E("SRC-HLZ-bande", "Présentation", ["Shingles usually appears in a band, a strip, or a small area on one side of the face or body."], ["KE-035-02", "KE-035-03"], L12+"hl-shingles.txt"),
+     E("SRC-HLZ-oeil", "Quand consulter", ["Have a rash or blisters on your face, especially near an eye or on the tip of your nose. This can be a warning of eye problems."], ["KE-035-02", "KE-035-04b", "KE-072-02d"], L12+"hl-shingles.txt"),
+     E("SRC-HLZ-antiviral", "Traitement", ["Starting antiviral medicine right away can help your rash heal faster and be less painful."], ["KE-035-02"], L12+"hl-shingles.txt"),
+     ], date="consultation du 22 décembre 2026"),
+  HL("SRC-HL-LESIONS-PRESSION", "Pressure Injuries", "pressure-injuries", "Adultes.", [
+     E("SRC-HLP-sites", "Présentation", ["Pressure injuries usually occur over bony areas, such as your sit bones, hips, lower back, elbows, heels, and shoulders."], ["KE-020-06a"], L12+"hl-sores.txt"),
+     E("SRC-HLP-foncee", "Symptômes", ["At first, the skin may appear reddened. Or the skin may look purple or dark red. In darker skin, the colour may differ from that of nearby skin."], ["KE-020-06a"], L12+"hl-sores.txt"),
+     E("SRC-HLP-traitement", "Traitement", ["This involves keeping pressure off the area."], ["KE-020-06c"], L12+"hl-sores.txt"),
+     E("SRC-HLP-complications", "Complications", ["When pressure injuries do not heal properly, problems such as bone, blood, and skin infections can develop."], ["KE-020-06c"], L12+"hl-sores.txt"),
+     ]),
+  HL("SRC-HL-BRULURES", "Burns and Electric Shock", "burns-and-electric-shock", "Enfants et adultes.", [
+     E("SRC-HLB-rincer", "Brûlures chimiques", ["Most chemicals should be rinsed off with lots of water, but with some chemicals, water may make the"], ["KE-020-05"], L12+"hl-brulure.txt"),
+     ]),
+  HL("SRC-HL-ALLERGIE-MEDICAMENT", "Drug Allergies", "drug-allergies", "Adultes.", [
+     E("SRC-HLA2-vraie", "Présentation", ["So your doctor will want to find out if you have a true drug allergy or if you have side effects that are not as serious."], ["KE-002-02", "KE-002-01"], L12+"hl-drugall.txt"),
+     E("SRC-HLA2-bracelet", "Prévention", ["Be sure to wear a medical alert bracelet or other jewellery that lists your drug allergies."], ["KE-002-06"], L12+"hl-drugall.txt"),
+     E("SRC-HLA2-liste", "Autosoins", ["Know which medicines you're allergic to, and avoid taking these medicines. Keep a list of all medicines you"], ["KE-002-01", "KE-002-06"], L12+"hl-drugall.txt"),
+     ], date="June 14, 2023 (adaptation)"),
+  SX("SRC-SOINS-CONJONCTIVITE", "Pinkeye (conjunctivitis)", "Société canadienne de pédiatrie (Soins de nos enfants)", "Page consultée le 22 décembre 2026", 2026, 3, "Information d'une société médicale canadienne", "https://caringforkids.cps.ca/handouts/health-conditions-and-treatments/pinkeye", "Enfants.", [
+     E("SRC-CFKP-purulente", "Traitement", ["Purulent pinkeye , with a pink or red eyeball, white or yellow discharge, sticky or red eyelids and eye discomfort, is usually caused by bacteria."], ["KE-072-06"], L12+"cfk-pinkeye.txt"),
+     E("SRC-CFKP-virale", "Traitement", ["Non-purulent pinkeye , where the eyeball is pink or red but the discharge is clear or watery, has only mild or no discomfort.", "An antibiotic drop will not work for this type of pinkeye."], ["KE-072-06"], L12+"cfk-pinkeye.txt"),
+     E("SRC-CFKP-bebe", "Quand consulter", ["If your baby has purulent eye discharge and is less than 3 months old."], ["KE-072-05"], L12+"cfk-pinkeye.txt"),
+     E("SRC-CFKP-garderie", "Prévention", ["they should stay home from child care or school until they’ve had the antibiotics for 24 hours"], ["KE-072-06"], L12+"cfk-pinkeye.txt"),
+     E("SRC-CFKP-alarme", "Quand consulter", ["If your child seems unwell and has a fever, rash or eye pain", "Some more serious illnesses may look like pink eye at first."], ["KE-072-02a", "KE-072-06"], L12+"cfk-pinkeye.txt"),
+     ]),
+  SX("SRC-ASPC-DEPISTAGE-CTNG-2026", "Summary of the NAC-STBBI Statement: prenatal screening for chlamydia and gonorrhea", "Agence de la santé publique du Canada (Relevé des maladies transmissibles au Canada)", "Can Commun Dis Rep 2026;52(10):378-384", 2026, 1, "Recommandation nationale (résumé)", "https://doi.org/10.14745/ccdr.v52i10a01", "Personnes enceintes et nouveau-nés.", [
+     E("SRC-CTN-neonatal", "Introduction", ["Untreated CT infection in the birthing parent carries a 30%–50% risk of ophthalmia neonatorum and a 10%–20% risk of CT pneumonia"], ["KE-072-05"], L12+"neoconj.txt"),
+     E("SRC-CTN-depistage", "Résultats", ["Screening all pregnant women/pregnant individuals at first and third trimesters"], ["KE-072-05"], L12+"neoconj.txt"),
+     ], verif=VERIF_PMC11),
+  HL("SRC-HL-KERATITE-LENTILLES", "Contact Lens Problems: Infection", "contact-lens-problems-infection", "Porteurs de lentilles cornéennes.", [
+     E("SRC-HLL-signes", "Symptômes", ["If you wear contact lenses and you have a painful, red eye, you may have infectious keratitis. Remove your lenses, and call your doctor immediately. You'll need antibiotic eyedrops to help treat the infection."], ["KE-072-07", "KE-072-02a", "KE-072-02d"], L12+"hl-lensinf.txt"),
+     E("SRC-HLL-nuit", "Risque", ["But it is much more common in people who wear the lenses overnight.", "It is the most serious complication of contact lens wear and can cause blindness."], ["KE-072-07", "KE-072-02a"], L12+"hl-lensinf.txt"),
+     E("SRC-HLL-vision", "Symptômes", ["Tearing and painful sensitivity to light. Discharge. Decreased vision."], ["KE-072-02a", "KE-072-01"], L12+"hl-lensinf.txt"),
+     ], date="October 12, 2022", annee=2022),
+  HL("SRC-HL-LAMPE-FENTE", "Slit Lamp Examination", "slit-lamp-examination", "Adultes.", [
+     E("SRC-HLSL-fluoresceine", "Examen", ["The dye makes it easier to see a foreign object, such as a metal fragment, or an infected or injured area on the cornea."], ["KE-072-02b", "KE-072-04", "KE-072-03"], L12+"hl-slit.txt"),
+     E("SRC-HLSL-indications", "Indications", ["it can help find problems such as cataracts , conjunctivitis , iritis , or an infection or injury to the cornea"], ["KE-072-02b", "KE-072-08"], L12+"hl-slit.txt"),
+     E("SRC-HLSL-tonometrie", "Indications", ["tonometry (to measure pressure in the eye)"], ["KE-072-02c"], L12+"hl-slit.txt"),
+     ], date="October 12, 2022", annee=2022),
+  HL("SRC-HL-CORPS-ETRANGER-OEIL", "Objects in the Eye", "objects-eye", "Enfants et adultes.", [
+     E("SRC-HLO-vitesse", "Mécanisme", ["Small objects travelling at high speed or sharp objects travelling at any speed can cause serious injury to many parts of the eyeball.", "a change in the size or shape of the pupil"], ["KE-072-03", "KE-072-02b"], L12+"hl-foreign.txt"),
+     E("SRC-HLO-paupiere", "Autosoins", ["Often the object may be under the upper eyelid and can be removed by lifting the upper lid away"], ["KE-072-04"], L12+"hl-foreign.txt"),
+     E("SRC-HLO-perforation", "Triage", ["If the object is still there, do not try to remove it, and do not put any pressure on or around it."], ["KE-072-03", "KE-072-02d"], L12+"hl-foreign.txt"),
+     E("SRC-HLO-protection", "Prévention", ["Wear safety glasses, goggles, or face shields when working with power tools or chemicals"], ["KE-072-03"], L12+"hl-foreign.txt"),
+     E("SRC-HLO-abrasion", "Évolution", ["Most corneal scratches are minor and heal on their own in 1 or 2 days."], ["KE-072-04", "KE-072-03"], L12+"hl-foreign.txt"),
+     ], date="November 9, 2022", annee=2022),
+  HL("SRC-HL-GLAUCOME", "Glaucoma", "glaucoma", "Adultes.", [
+     E("SRC-HLG-aigu", "Glaucome à angle fermé", ["Closed-angle glaucoma usually affects one eye at a time. It can happen suddenly and be a medical emergency.", "Symptoms of closed-angle glaucoma usually happen suddenly and can include severe pain and redness in the eye."], ["KE-072-02a", "KE-072-02c", "KE-072-02d"], L12+"hl-glaucome.txt"),
+     ], date="consultation du 22 décembre 2026"),
+  HL("SRC-HL-ARTERITE", "Giant Cell Arteritis", "giant-cell-arteritis", "Adultes de plus de 50 ans.", [
+     E("SRC-HLGC-signes", "Symptômes", ["A new headache, often near the temple or around the eye.", "Pain in the jaw, especially when you chew. Vision problems such as double vision or brief loss of vision."], ["KE-074-03", "KE-072-02a"], L12+"hl-gca.txt"),
+     E("SRC-HLGC-vs", "Investigation", ["Blood tests such as sedimentation rate and C-reactive"], ["KE-072-02c", "KE-074-03"], L12+"hl-gca.txt"),
+     E("SRC-HLGC-steroides", "Traitement", ["So your doctor may start you on the medicine right away, even before the diagnosis is confirmed."], ["KE-074-03", "KE-072-02d"], L12+"hl-gca.txt"),
+     ], date="December 19, 2022", annee=2022),
+  HL("SRC-HL-UVEITE", "Uveitis", "uveitis", "Adultes.", [
+     E("SRC-HLU2-causes", "Causes", ["Other diseases that cause chronic inflammation, such as rheumatoid arthritis or inflammatory bowel disease. A herpes infection that affects the eye."], ["KE-072-09"], L12+"hl-uveite.txt"),
+     ], date="October 12, 2022", annee=2022),
+  HL("SRC-HL-OTITES", "Ear Infections", "ear-infections", "Enfants et adultes.", [
+     E("SRC-HLO2-audition", "Évolution", ["Minor surgery to put tubes in the ears may help for repeat infections or hearing problems.", "This can affect hearing, but hearing usually goes back to normal after the fluid is gone."], ["KE-074-08"], L12+"hl-ear2.txt"),
+     E("SRC-HLO2-analgesie", "Traitement", ["Most ear infections go away on their own. You can treat them at home with an over-the-counter pain reliever like acetaminophen"], ["KE-074-06", "KE-074-04"], L12+"hl-ear2.txt"),
+     ], date="consultation du 22 décembre 2026"),
+]
+ajouter_extraits("SRC-SCP-OMA-2016",
+     E("SRC-SCP-OMA-bombement", "Critères diagnostiques", ["all children with bulging TMs and only 8% of those with non-bulging TMs had AOM, making bulging the most important criteria for the diagnosis", "it can become red due to crying or infection"], ["KE-074-01", "KE-074-07"], L12+"cps-aom.txt"),
+     E("SRC-SCP-OMA-immediat", "Traitement", ["Immediate antibiotic treatment is recommended for children who are highly febrile (≥39°C), moderately to severely systemically ill or who have very severe otalgia, or have already been significantly ill for 48 h."], ["KE-074-04", "KE-074-05"], L12+"cps-aom.txt"),
+     E("SRC-SCP-OMA-duree", "Traitement", ["Ten days of therapy is appropriate for children <2 years of age, whereas older children can be treated for five days."], ["KE-074-05"], L12+"cps-aom.txt"),
+     E("SRC-SCP-OMA-analgesie", "Plan de traitement", ["It is vital to provide appropriate advice about analgesics."], ["KE-074-06"], L12+"cps-aom.txt"),
+     E("SRC-SCP-OMA-incertitude", "Incertitude diagnostique", ["In these common situations, the differential diagnosis may still include viral illness affecting the upper respiratory tract with an associated OME, a systemic viral illness or an AOM that could resolve on its own."], ["KE-074-07", "KE-074-01"], L12+"cps-aom.txt"))
+ajouter_extraits("SRC-SCP-ALLERGIE-BETALACTAMES-2020",
+     E("SRC-SCP-BL-virale", "Types de réactions", ["Most maculopapular exanthems in children are caused by infection and do not contraindicate further use of antibiotics"], ["KE-002-02"], L12+"cps-penal.txt"),
+     E("SRC-SCP-BL-tolerance", "Épidémiologie", ["94% to 96% tolerate beta-lactam challenges upon further evaluation", "many patients are never reassessed and continue to carry this label"], ["KE-002-01", "KE-002-02"], L12+"cps-penal.txt"),
+     E("SRC-SCP-BL-questions", "Anamnèse", ["How soon after the most recent dose did the reaction occur?", "What was the nature of the reaction?", "Any symptoms of unexplained fever, arthritis/arthralgia, lymphadenopathy, skin exfoliation or mucous membrane involvement?"], ["KE-002-01", "KE-002-02"], L12+"cps-penal.txt"),
+     E("SRC-SCP-BL-croisee", "Réactivité croisée", ["the rate of cross-reactivity is now estimated to be less than 1% in patients with self-reported, but unconfirmed, allergy"], ["KE-002-01"], L12+"cps-penal.txt"))
+ajouter_extraits("SRC-INESSS-CELLULITE-2026",
+     E("SRC-INESSS-CEL-fasciite", "Signaux d'alarme", ["Douleur EXQUISE ou DISPROPORTIONNÉE ou EXTRÊME même au repos", "Possibilité de gaz sous-cutané (crépitements) et de phlyctènes hémorragiques"], ["KE-020-05", "KE-035-04a"], L5+"cel.txt"),
+     E("SRC-INESSS-CEL-marquage", "Examen", ["Marquage du contour ou photographie de la zone infectée pour en suivre l’évolution."], ["KE-020-05", "KE-020-06c"], L5+"cel.txt"),
+     E("SRC-INESSS-CEL-stase", "Diagnostic différentiel", ["Dermatite de stase : Œdème et érythème afébrile souvent prurigineux (peut être douloureux) et bilatéral"], ["KE-020-01a", "KE-035-02"], L5+"cel.txt"))
+ajouter_objectifs("SRC-SCP-OMA-diagnostic", ["KE-074-01"]); ajouter_objectifs("SRC-SCP-OMA-externe", ["KE-074-02"])
+ajouter_objectifs("SRC-SCP-OMA-mastoidite", ["KE-074-03"]); ajouter_objectifs("SRC-SCP-OMA-observation", ["KE-074-04"]); ajouter_objectifs("SRC-SCP-OMA-amoxicilline", ["KE-074-05"])
+ajouter_objectifs("SRC-SCP-BL-etiquette", ["KE-002-01"]); ajouter_objectifs("SRC-SCP-BL-histoire", ["KE-002-01", "KE-002-02"]); ajouter_objectifs("SRC-SCP-BL-risque", ["KE-002-02"])
+ajouter_objectifs("SRC-EIM-uveite", ["KE-072-09", "KE-072-02d", "KE-072-08"]); ajouter_objectifs("SRC-COE-dermatite", ["KE-035-05a", "KE-020-03", "KE-035-03"])
+ajouter_objectifs("SRC-DC-PIE-reference", ["KE-020-06a"]); ajouter_objectifs("SRC-DC-PIE-plaie", ["KE-020-06c"]); ajouter_objectifs("SRC-SCP-AIGU-anaphylaxie", ["KE-002-07a", "KE-002-10"])
+SOURCES += [
+  SX("SRC-CSACI-RHINITE-2024", "Allergic rhinitis", "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique", "Allergy Asthma Clin Immunol 2024;20(Suppl 3):74", 2024, 5, "Synthèse clinique canadienne", "https://doi.org/10.1186/s13223-024-00923-6", "Enfants et adultes.", [
+     E("SRC-RHI-symptomes", "Résumé", ["Classic symptoms include nasal congestion, nasal itch, rhinorrhea and sneezing."], ["KE-002-10", "KE-002-01"], L12+"rhin2.txt"),
+     E("SRC-RHI-asthme", "Messages clés", ["AR is strongly linked with asthma and conjunctivitis. Allergen skin testing is the best diagnostic test to confirm AR. However, serum-specific IgE testing is a reasonable alternative."], ["KE-002-10"], L12+"rhin2.txt"),
+     E("SRC-RHI-csn", "Messages clés", ["Intranasal corticosteroids are the mainstay of treatment for most patients that present to physicians with AR."], ["KE-002-03"], L12+"rhin2.txt"),
+     E("SRC-RHI-travail", "Rhinite professionnelle", ["attributable to a particular work environment and not to stimuli encountered outside the workplace", "high-risk professions include laboratory or food-processing workers, veterinarians, farmers"], ["KE-002-10"], L12+"rhin2.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-CSACI-MEDICAMENT-2025", "Drug allergy", "Allergy, Asthma & Clinical Immunology, revue de la Société canadienne d'allergie et d'immunologie clinique", "Allergy Asthma Clin Immunol 2025;20(Suppl 3):78", 2025, 5, "Synthèse clinique canadienne", "https://doi.org/10.1186/s13223-024-00936-1", "Enfants et adultes.", [
+     E("SRC-MED-pseudo", "Classification", ["Non-IgE-mediated reactions (previously called pseudoallergic or anaphylactoid): a reaction with the same clinical manifestations as an allergic reaction, but that lacks immunological specificity", "Drug intolerance: an undesirable pharmacologic effect"], ["KE-002-02"], L12+"medal.txt"),
+     E("SRC-MED-causes", "Réactions non allergiques", ["Non-steroidal anti-inflammatory drugs (NSAIDs), opioids, radiocontrast media, and angiotensin-converting enzyme (ACE) inhibitors are common causes of these non-allergic reactions"], ["KE-002-02"], L12+"medal.txt"),
+     ], verif=VERIF_PMC11),
+  SX("SRC-HLBC-MENINGOCOQUE", "Meningococcal disease (HealthLinkBC File)", "HealthLink BC (gouvernement de la Colombie-Britannique)", "Fiche consultée le 22 décembre 2026", 2026, 4, "Information clinique provinciale", "https://www.healthlinkbc.ca/healthlinkbc-files/meningococcal-disease", "Enfants et adultes. Source provinciale de rang 4.", [
+     E("SRC-MNG-eruption", "Symptômes", ["A skin rash that spreads rapidly and begins as reddish/purplish spots that don't disappear when pressed"], ["KE-035-04a", "KE-020-05", "KE-035-01b"], L12+"hlf-mening.txt"),
+     ]),
+]
+
 A_VERIFIER = [
   {"id": "SRC-BC-PALLIATIF-SYMPTOMES", "titre": "B.C. Inter-professional Palliative Symptom Management Guidelines (BC Centre for Palliative Care)",
    "rang": 4, "objectifs_vises": ["KE-090-01", "KE-090-04"],
