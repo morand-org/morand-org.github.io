@@ -1,0 +1,738 @@
+{
+  "sujet": {
+    "rang": 85,
+    "titre": "Saignement gastro-intestinal"
+  },
+  "note": "Lot 11, questions éclair.",
+  "questions": [
+    {
+      "id": "E-085-001",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-085-04",
+        "KE-085-01"
+      ],
+      "enonce": "Quelle est la première action devant une hématémèse avec hypotension ?",
+      "choix": [
+        "La réanimation",
+        "L'endoscopie",
+        "La coloscopie",
+        "L'angiographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On corrige d'abord l'instabilité hémodynamique ; l'endoscopie suit dans les 24 heures.",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-reanimation",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HSD-24h",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-002",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-085-04",
+        "KE-085-01"
+      ],
+      "enonce": "Dans quel délai faire l'endoscopie d'une hémorragie digestive haute hospitalisée ?",
+      "choix": [
+        "24 heures",
+        "1 heure",
+        "72 heures",
+        "7 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une endoscopie dans les 24 heures suivant l'arrivée est suggérée.",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-24h",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-003",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-085-04"
+      ],
+      "enonce": "Quel score repère les patients à très faible risque dans une hémorragie digestive haute ?",
+      "choix": [
+        "Glasgow-Blatchford",
+        "HAS-BLED modifié",
+        "CURB-65 révisé",
+        "Wells à deux niveaux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un score de 1 ou moins permet d'envisager une prise en charge sans hospitalisation.",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-GBS",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-004",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-085-04"
+      ],
+      "enonce": "Sous quelle hémoglobine transfuser un ulcère hémorragique sans maladie cardiovasculaire ?",
+      "choix": [
+        "80 g/L",
+        "60 g/L",
+        "100 g/L",
+        "120 g/L"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le seuil suggéré est de 80 g/L ; il est plus élevé en présence d'une maladie cardiovasculaire.",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-transfusion",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-005",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-085-04",
+        "KE-085-05"
+      ],
+      "enonce": "Quel effet l'apixaban a-t-il sur le moment de l'endoscopie dans un saignement haut ?",
+      "choix": [
+        "Il ne la retarde pas",
+        "Il l'interdit",
+        "Il la reporte d'une semaine",
+        "Il exige une coloscopie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On suggère de ne pas retarder l'endoscopie chez une personne anticoagulée.",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-anticoagulant",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-006",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-085-04"
+      ],
+      "enonce": "Quelle classe est à éviter dans le traitement d'un ulcère qui saigne ?",
+      "choix": [
+        "Les antagonistes H2",
+        "Les cristalloïdes",
+        "Les inhibiteurs de la pompe",
+        "Les culots globulaires"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les antagonistes H2 ne sont pas recommandés dans un saignement ulcéreux aigu.",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-H2",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-007",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-085-03"
+      ],
+      "enonce": "Quelle protection offrir après un ulcère à un patient qui doit garder la warfarine ?",
+      "choix": [
+        "Un inhibiteur de la pompe",
+        "Un antiacide au besoin",
+        "Un antagoniste H2",
+        "Du bismuth quotidien"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une prophylaxie par inhibiteur de la pompe à protons réduit le risque de nouveau saignement.",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-prophylaxie",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-008",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-085-06a",
+        "KE-085-06b"
+      ],
+      "enonce": "Quelle source évoquer devant une hématémèse avec ascite et angiomes stellaires ?",
+      "choix": [
+        "Des varices",
+        "Une fissure",
+        "Un polype",
+        "Un diverticule"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hypertension portale d'une cirrhose dilate les veines de l'œsophage, qui peuvent se rompre.",
+      "sources": [
+        {
+          "extrait": "SRC-HLV-cause",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-009",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-085-06b"
+      ],
+      "enonce": "Quel traitement endoscopique convient à une varice œsophagienne qui saigne ?",
+      "choix": [
+        "La ligature élastique",
+        "La polypectomie",
+        "La dilatation",
+        "La biopsie dirigée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un anneau de caoutchouc interrompt le flux dans la veine ; un vasoconstricteur s'y ajoute.",
+      "sources": [
+        {
+          "extrait": "SRC-HLV-traitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-085-03",
+        "KE-085-06a"
+      ],
+      "enonce": "Quel dépistage recommander à toute personne qui reçoit un diagnostic de cirrhose ?",
+      "choix": [
+        "Une endoscopie haute",
+        "Une coloscopie",
+        "Un transit baryté",
+        "Une calprotectine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On cherche des varices avant qu'elles ne saignent.",
+      "sources": [
+        {
+          "extrait": "SRC-HLV-depistage",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-011",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-085-03",
+        "KE-085-06b"
+      ],
+      "enonce": "Quelle classe réduit le risque de récidive d'un saignement variqueux ?",
+      "choix": [
+        "Les bêtabloquants",
+        "Les diurétiques",
+        "Les antagonistes H2",
+        "Les anticoagulants"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un bêtabloquant abaisse la pression dans les veines dilatées.",
+      "sources": [
+        {
+          "extrait": "SRC-HLV-recidive",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-012",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-085-02"
+      ],
+      "enonce": "Quel aliment peut rougir les selles et faire croire à un saignement ?",
+      "choix": [
+        "La betterave",
+        "Le maïs",
+        "La courge",
+        "La lentille"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les betteraves rougissent les selles ; le fer et le bismuth les noircissent.",
+      "sources": [
+        {
+          "extrait": "SRC-HLR-couleur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-013",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-085-02"
+      ],
+      "enonce": "Quel produit rechercher devant des selles noires sans autre signe chez un patient stable ?",
+      "choix": [
+        "Le sulfate ferreux",
+        "Le calcium",
+        "Le magnésium",
+        "La vitamine D"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le fer et le sous-salicylate de bismuth donnent des selles noires.",
+      "sources": [
+        {
+          "extrait": "SRC-HLR-couleur",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-085-05"
+      ],
+      "enonce": "Quel examen demander à 58 ans devant un saignement rectal avec hémorroïdes visibles ?",
+      "choix": [
+        "Une coloscopie",
+        "Un test fécal",
+        "Une manométrie",
+        "Une défécographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des hémorroïdes n'excluent pas une lésion plus haute ; un test fécal rassure à tort en présence de symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-rsosi",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLHD-causes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-085-05"
+      ],
+      "enonce": "Comment interpréter un saignement rectal persistant sous rivaroxaban ?",
+      "choix": [
+        "Il faut en chercher la cause",
+        "Il est attendu",
+        "Il impose un surdosage",
+        "Il exclut un cancer"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un anticoagulant révèle souvent une lésion ; un saignement qui persiste demande une évaluation.",
+      "sources": [
+        {
+          "extrait": "SRC-HLR-anticoagulant",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLHD-causes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-085-01",
+        "KE-085-05"
+      ],
+      "enonce": "Quelle cause évoquer devant un saignement rectal soudain, abondant et indolore à 74 ans ?",
+      "choix": [
+        "Un diverticule",
+        "Une fissure anale",
+        "Un ulcère gastrique",
+        "Une appendicite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'hémorragie diverticulaire est soudaine, abondante et le plus souvent sans douleur abdominale.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDV-symptomes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-085-05",
+        "KE-085-01"
+      ],
+      "enonce": "Quel examen est le plus utile pour trouver la source d'un saignement digestif bas ?",
+      "choix": [
+        "La coloscopie",
+        "La gastroscopie",
+        "Le transit du grêle",
+        "L'échographie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La coloscopie permet de voir et souvent de traiter la source.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDV-colo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-085-01"
+      ],
+      "enonce": "Quel aspect du vomissement oriente vers un saignement digestif haut ?",
+      "choix": [
+        "En marc de café",
+        "Verdâtre",
+        "Mousseux",
+        "Laiteux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le sang digéré prend l'aspect du marc de café.",
+      "sources": [
+        {
+          "extrait": "SRC-HLU-saignement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-019",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-085-03"
+      ],
+      "enonce": "Quelle situation à l'hôpital augmente le risque d'ulcère de stress ?",
+      "choix": [
+        "La ventilation mécanique",
+        "La perfusion de cristalloïdes",
+        "La chirurgie d'un jour",
+        "L'isolement de contact"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un traumatisme majeur, une chirurgie ou une ventilation exposent à un ulcère de stress.",
+      "sources": [
+        {
+          "extrait": "SRC-HLU-risques",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-085-03"
+      ],
+      "enonce": "Quel médicament en vente libre rechercher d'abord chez un patient avec un ulcère hémorragique ?",
+      "choix": [
+        "L'ibuprofène",
+        "La loratadine",
+        "Le dextrométhorphane",
+        "Le lopéramide"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les anti-inflammatoires non stéroïdiens sont une des deux principales causes d'ulcère.",
+      "sources": [
+        {
+          "extrait": "SRC-HLU-causes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLHD-causes",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-085-04"
+      ],
+      "enonce": "Quel est l'intérêt d'un inhibiteur de la pompe à protons avant l'endoscopie ?",
+      "choix": [
+        "Réduire la gravité de la lésion",
+        "Éviter une endoscopie prévue",
+        "Remplacer une transfusion",
+        "Confirmer la cause du saignement"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Il peut diminuer le besoin d'intervention, sans retarder l'examen.",
+      "sources": [
+        {
+          "extrait": "SRC-HSD-ipp",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-085-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-085-05",
+        "KE-085-02"
+      ],
+      "enonce": "Quelle place a la recherche de sang occulte devant des selles rouges visibles ?",
+      "choix": [
+        "Elle est inutile",
+        "Elle précède la coloscopie",
+        "Elle confirme la source",
+        "Elle mesure la gravité"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un test de sang occulte n'est pas un outil diagnostique devant un symptôme comme un saignement ou une anémie.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-GAS-RSOS",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sujet": {
+    "rang": 30,
+    "titre": "Dyspepsie",
+    "pages_imprimees": [
+      109
+    ]
+  },
+  "source": "Les objectifs d’évaluation pour la certification en médecine de famille, 2e éd., CMFC, 2020 (PDF français, 257 p.)",
+  "verification": {
+    "methode": "extraction par colonnes (pdfplumber), puis lecture de l'image de chaque page",
+    "date": "2026-12-22",
+    "statut": "vérifié"
+  },
+  "notes_officielles": [],
+  "objectifs": [
+    {
+      "id": "KE-030-01",
+      "element": 1,
+      "texte_element": "Chez un patient qui consulte pour dyspepsie, vous devez inclure la maladie cardiovasculaire dans le diagnostic différentiel.",
+      "page_imprimee": 109,
+      "page_pdf": 109,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Génération d’hypothèses"
+        }
+      ]
+    },
+    {
+      "id": "KE-030-02",
+      "element": 2,
+      "texte_element": "Tentez de bien différencier, par l’anamnèse et l’examen physique, les affections qui se manifestent par des symptômes de dyspepsie (p. ex., reflux gastro-œsophagien, gastrite, ulcère, cancer), puisque l’investigation et le traitement peuvent être très différents.",
+      "page_imprimee": 109,
+      "page_pdf": 109,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Anamnèse"
+        },
+        {
+          "libelle": "Examen physique"
+        }
+      ]
+    },
+    {
+      "id": "KE-030-03",
+      "element": 3,
+      "texte_element": "Chez un patient qui consulte pour dyspepsie, questionnez et examinez le patient pour identifier des signes ou des symptômes plus préoccupants (p. ex., saignement gastro-intestinal, perte de poids, dysphagie).",
+      "page_imprimee": 109,
+      "page_pdf": 109,
+      "habiletes": [
+        {
+          "libelle": "Raisonnement clinique"
+        }
+      ],
+      "phases": [
+        {
+          "libelle": "Anamnèse"
+        },
+        {
+          "libelle": "Examen physique"
+        }
+      ]
+    }
+  ]
+}

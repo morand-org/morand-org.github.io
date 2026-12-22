@@ -1,0 +1,780 @@
+{
+  "sujet": {
+    "rang": 24,
+    "titre": "Diarrhée"
+  },
+  "note": "Lot 11, questions éclair.",
+  "questions": [
+    {
+      "id": "E-024-001",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-024-02",
+        "KE-024-03"
+      ],
+      "enonce": "Quel délai après un antibiotique fait encore chercher C. difficile devant une diarrhée ?",
+      "choix": [
+        "3 mois",
+        "1 semaine",
+        "1 an",
+        "2 ans"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une antibiothérapie en cours ou dans les trois derniers mois justifie la recherche de la toxine.",
+      "sources": [
+        {
+          "extrait": "SRC-DIA-cdiff",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-002",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-03"
+      ],
+      "enonce": "Comment obtenir une recherche de C. difficile au laboratoire ?",
+      "choix": [
+        "La demander expressément",
+        "Prescrire une coproculture",
+        "Demander trois hémocultures",
+        "Envoyer un écouvillon rectal"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Elle ne fait pas partie de la coproculture de routine et se demande à part.",
+      "sources": [
+        {
+          "extrait": "SRC-DIA-cdiff",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-003",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-024-03"
+      ],
+      "enonce": "Quelle est la première étape du traitement d'une colite à C. difficile ?",
+      "choix": [
+        "Cesser l'antibiotique en cause",
+        "Donner du lopéramide",
+        "Débuter un corticostéroïde",
+        "Prescrire un laxatif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On arrête l'antibiotique déclencheur si possible, puis on traite avec un antibiotique actif contre C. difficile.",
+      "sources": [
+        {
+          "extrait": "SRC-HLC-atb",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-004",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-02"
+      ],
+      "enonce": "Quel agent cause le plus souvent la gastro-entérite de l'adulte ?",
+      "choix": [
+        "Le norovirus",
+        "Le rotavirus",
+        "La salmonelle",
+        "La giardiase"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le norovirus domine chez l'adulte ; le rotavirus est plus fréquent chez l'enfant.",
+      "sources": [
+        {
+          "extrait": "SRC-MSG-virus",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-005",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-02"
+      ],
+      "enonce": "Quel signe classe une diarrhée comme grave et justifie une coproculture rapide ?",
+      "choix": [
+        "Des selles sanglantes",
+        "Des crampes légères",
+        "Des selles matinales",
+        "Une nausée passagère"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Du sang, une fièvre de plus de 38,5 °C, une instabilité ou un état toxique définissent une diarrhée grave.",
+      "sources": [
+        {
+          "extrait": "SRC-DIA-severe",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-006",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-02"
+      ],
+      "enonce": "Quelle conduite adopter pour une diarrhée légère de deux jours chez un adulte sain ?",
+      "choix": [
+        "Une simple surveillance",
+        "Une coproculture",
+        "Une coloscopie",
+        "Une calprotectine"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La plupart des diarrhées légères à modérées sont virales, guérissent seules et ne demandent pas d'analyse.",
+      "sources": [
+        {
+          "extrait": "SRC-DIA-legere",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-007",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-024-02"
+      ],
+      "enonce": "Quelle exposition justifie une recherche de parasites dans les selles ?",
+      "choix": [
+        "Une eau non traitée",
+        "Un repas épicé",
+        "Un vaccin récent",
+        "Un chat à la maison"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un voyage en zone endémique, l'eau non traitée, une garderie ou plus de deux semaines de diarrhée la justifient.",
+      "sources": [
+        {
+          "extrait": "SRC-DIA-parasites",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-008",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-024-04"
+      ],
+      "enonce": "Quand un cuisinier peut-il reprendre le travail après une gastro-entérite virale ?",
+      "choix": [
+        "48 heures après les symptômes",
+        "Dès le premier repas",
+        "Dès la fin des vomissements",
+        "Après une coproculture"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les personnes qui manipulent des aliments attendent 48 heures après la disparition de leurs symptômes.",
+      "sources": [
+        {
+          "extrait": "SRC-MSG-48h",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-009",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-024-04"
+      ],
+      "enonce": "Quelle mesure limite le plus la transmission d'une diarrhée infectieuse à la maison ?",
+      "choix": [
+        "Le lavage des mains",
+        "Le masque",
+        "L'aération des pièces",
+        "Les probiotiques"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C'est la mesure la plus efficace contre la transmission de personne à personne.",
+      "sources": [
+        {
+          "extrait": "SRC-DIA-mains",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-010",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-024-04"
+      ],
+      "enonce": "Quel patient avec une diarrhée infectieuse faut-il signaler rapidement à la santé publique ?",
+      "choix": [
+        "Une éducatrice en garderie",
+        "Un comptable en télétravail",
+        "Un étudiant en appartement",
+        "Un retraité autonome"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les manipulateurs d'aliments, le personnel de garderie et les soignants en contact direct posent un risque d'éclosion.",
+      "sources": [
+        {
+          "extrait": "SRC-DIA-sante-publique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-011",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-06",
+        "KE-024-07"
+      ],
+      "enonce": "Quel test sanguin suggérer avant de confirmer un syndrome du côlon irritable ?",
+      "choix": [
+        "Une sérologie cœliaque",
+        "Un dosage de l'amylase",
+        "Un marqueur tumoral",
+        "Une sérologie d'hépatite"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La ligne directrice canadienne suggère de dépister la maladie cœliaque.",
+      "sources": [
+        {
+          "extrait": "SRC-SCI-coeliaque",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-012",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-06"
+      ],
+      "enonce": "Quel examen éviter de routine à 28 ans devant un côlon irritable sans signe d'alarme ?",
+      "choix": [
+        "Une coloscopie",
+        "Une sérologie cœliaque",
+        "Un examen de l'abdomen",
+        "Une mesure du poids"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Avant 50 ans et sans signe d'alarme, la coloscopie n'est pas recommandée de routine.",
+      "sources": [
+        {
+          "extrait": "SRC-SCI-colo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-013",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-05"
+      ],
+      "enonce": "Quel examen demander devant des symptômes de côlon irritable apparus à 63 ans ?",
+      "choix": [
+        "Une coloscopie",
+        "Un test au lactose",
+        "Une calprotectine",
+        "Une radiographie simple"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Des symptômes nouveaux à partir de 50 ans imposent une coloscopie pour exclure une autre cause.",
+      "sources": [
+        {
+          "extrait": "SRC-SCI-colo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-014",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-05"
+      ],
+      "enonce": "Pourquoi éviter le test immunochimique fécal chez un aîné qui a une diarrhée et une anémie ?",
+      "choix": [
+        "Il rassure à tort",
+        "Il irradie le côlon",
+        "Il aggrave l'anémie",
+        "Il exige une anesthésie"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez une personne symptomatique, un test négatif peut retarder la coloscopie et le diagnostic.",
+      "sources": [
+        {
+          "extrait": "SRC-CCH-rsosi",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-015",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-07"
+      ],
+      "enonce": "Quelle condition alimentaire respecter avant une sérologie de la maladie cœliaque ?",
+      "choix": [
+        "Manger du gluten",
+        "Cesser le gluten",
+        "Être à jeun 24 heures",
+        "Éviter le lait"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un apport faible en gluten peut donner un résultat faussement négatif.",
+      "sources": [
+        {
+          "extrait": "SRC-COE-gluten",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-07"
+      ],
+      "enonce": "Quel déficit peut fausser une sérologie cœliaque à IgA ?",
+      "choix": [
+        "Un déficit en IgA",
+        "Un déficit en fer",
+        "Un déficit en lactase",
+        "Un déficit en G6PD"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un déficit sélectif en IgA, plus fréquent dans la maladie cœliaque, rend le test négatif à tort.",
+      "sources": [
+        {
+          "extrait": "SRC-COE-iga",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-017",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-024-07"
+      ],
+      "enonce": "Quelle lésion cutanée évoque une maladie cœliaque chez une personne avec diarrhée chronique ?",
+      "choix": [
+        "La dermatite herpétiforme",
+        "Le psoriasis en gouttes",
+        "Le pityriasis versicolor",
+        "La rosacée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Cette éruption vésiculeuse très prurigineuse touche les coudes, les genoux et les fesses.",
+      "sources": [
+        {
+          "extrait": "SRC-COE-dermatite",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-018",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-024-07"
+      ],
+      "enonce": "Quel lien de parenté avec une personne cœliaque expose au risque le plus élevé ?",
+      "choix": [
+        "Premier degré",
+        "Deuxième degré",
+        "Conjoint",
+        "Parenté par alliance"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La prévalence atteint 11 % à 15 % chez les parents du premier degré.",
+      "sources": [
+        {
+          "extrait": "SRC-COE-parents",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-019",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-024-02",
+        "KE-024-07"
+      ],
+      "enonce": "Lequel de ces médicaments est une cause reconnue de diarrhée ?",
+      "choix": [
+        "L'oméprazole",
+        "L'amitriptyline",
+        "Le vérapamil",
+        "Le sulfate ferreux"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les inhibiteurs de la pompe à protons, les antibiotiques, les antidépresseurs et les antiacides peuvent causer une diarrhée.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDA-medicaments",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-020",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-024-07"
+      ],
+      "enonce": "Quel édulcorant de la gomme à mâcher peut causer une diarrhée chronique ?",
+      "choix": [
+        "Le sorbitol",
+        "Le sucralose",
+        "Le stévia",
+        "L'aspartame"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un excès de sorbitol ou de fructose cause une diarrhée.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDA-sorbitol",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-021",
+      "format": "eclair",
+      "phase": "anamnese",
+      "objectifs": [
+        "KE-024-07"
+      ],
+      "enonce": "Quel symptôme hors de l'intestin fait penser à une maladie inflammatoire de l'intestin ?",
+      "choix": [
+        "Des douleurs articulaires",
+        "Une toux nocturne",
+        "Une perte d'odorat",
+        "Des palpitations"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Les arthralgies, les aphtes et l'inflammation des yeux ou de la peau en sont des manifestations.",
+      "sources": [
+        {
+          "extrait": "SRC-EIM-liste",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-024-01a"
+      ],
+      "enonce": "Combien de couches mouillées en 24 heures évoquent une déshydratation chez un nourrisson ?",
+      "choix": [
+        "Moins de 4",
+        "Moins de 8",
+        "Moins de 10",
+        "Moins de 12"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Moins de quatre couches mouillées par jour chez le nourrisson est un signe de déshydratation.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKD-signes",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-024-01b"
+      ],
+      "enonce": "Que faire de l'allaitement chez un nourrisson qui a la diarrhée ?",
+      "choix": [
+        "Le poursuivre à la demande",
+        "Le cesser 24 heures",
+        "L'espacer de moitié",
+        "Le remplacer par du jus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On poursuit l'allaitement à la demande et on ne dilue pas la formule.",
+      "sources": [
+        {
+          "extrait": "SRC-CFKD-allaitement",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-024-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-024-01b"
+      ],
+      "enonce": "Quel antidiarrhéique éviter chez un adolescent avec la grippe, à cause du syndrome de Reye ?",
+      "choix": [
+        "Le salicylate de bismuth",
+        "Le psyllium en poudre",
+        "Le lopéramide oral",
+        "La solution orale salée"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le sous-salicylate de bismuth est associé au syndrome de Reye pendant une grippe ou une varicelle.",
+      "sources": [
+        {
+          "extrait": "SRC-HLDA-bismuth",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-22",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    }
+  ]
+}

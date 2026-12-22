@@ -78,24 +78,69 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 22 déc. 2026 : 246 cas et 943 questions, plus 1187 questions éclair (accident vasculaire cérébral 27, anémie 25, antibiotiques 23, anxiété 28, asthme 24, cardiopathie ischémique 24, céphalée 28, cessation du
-tabagisme 24, contraception 25, convulsions 31, démence 20, dépression 20, diabète 21, douleur chronique 19, douleur thoracique 15, enfants 15, étourdissements 22, examen médical périodique et dépistage 25, faux croup 19, fibrillation
-auriculaire 24, fièvre 28, grossesse 20, hépatite 26, hyperlipidémie 25, hypertension 19, infection urinaire 23, infections des voies respiratoires supérieures 25,
-infections transmises sexuellement 24, infertilité 23, insomnie 26, insuffisance cardiaque 22, insuffisance rénale 26, masse au sein 33, ménopause 23, méningite 15, MPOC 22, nouveau-né 28, ostéoporose 27,
-parkinsonisme 25, personnes âgées 19, perte de connaissance 26, pneumonie 27, prostate 30, saignement vaginal 25, soins du nourrisson 33, soins palliatifs 15, suicide 15, thyroïde 26, usage de substances et addiction 27, vaginite 25). Cas (grossesse 12 cas et 37 questions, asthme 7 et 26, cardiopathie ischémique 6 et 25, démence
-7 et 29, dépression 7 et 28, fibrillation auriculaire 6 et 24, insuffisance cardiaque 6 et 25, MPOC 5 et 20, personnes âgées 6 et
-22, soins palliatifs 6 et 22, hypertension 8 et 27, diabète 7 et 28, méningite 7 et 23, suicide 4 et 13, douleur thoracique 4 et
-11, enfants 4 et 14, faux croup 4 et 15, fièvre 4 et 16, nouveau-né 4 et 19, soins du nourrisson 4 et 16, antibiotiques 4 et 15,
-infections des voies respiratoires supérieures 4 et 17, infections transmises sexuellement 4 et 18, infection urinaire 4 et 19,
-pneumonie 4 et 18, cessation du tabagisme 4 et 17, examen médical périodique et dépistage 4 et 20, masse au sein 6 et 27,
-ostéoporose 4 et 17, prostate 5 et 22, anémie 6 et 22, hépatite 6 et 22,
-hyperlipidémie 4 et 15, insuffisance rénale 5 et 18, thyroïde 4 et 14, anxiété 4 et 14, céphalée 4 et 15, douleur chronique 3 et 11,
-insomnie 3 et 13, usage de substances et addiction 4 et 14, accident vasculaire cérébral 4 et 15, convulsions 4 et 18,
-étourdissements 4 et 14, parkinsonisme 4 et 14, perte de connaissance 5 et 17, contraception 4 et 15, infertilité 4 et 15, ménopause 4 et 15, saignement vaginal 4 et 16,
-vaginite 5 et 16), aucune relue ; 184 sources, 1294 extraits vérifiés. Répartition par rapport au plan
-directeur : milieux bureau 57 %, hôpital 11 %, urgence 16 %, domicile 16 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %,
-diagnostic 33 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic
-32 %, prise en charge 35 %, prévention 15 %. Le lot 2 (diabète, démence,
+État au 2026-12-22 : 55 sujets sur 105, 266 cas et 1021 questions, plus 1297 questions éclair, aucune relue ; 211 sources, 1400 extraits vérifiés.
+
+| Sujet | Cas | Questions | Questions éclair |
+|---|---|---|---|
+| Accident vasculaire cérébral (AVC) | 4 | 15 | 27 |
+| Anémie | 6 | 22 | 25 |
+| Antibiotiques | 4 | 15 | 23 |
+| Anxiété | 4 | 14 | 28 |
+| Asthme | 7 | 26 | 24 |
+| Cardiopathie ischémique | 6 | 25 | 24 |
+| Céphalée | 4 | 15 | 28 |
+| Cessation du tabagisme | 4 | 17 | 24 |
+| Contraception | 4 | 15 | 25 |
+| Convulsions | 4 | 18 | 31 |
+| Démence | 7 | 29 | 20 |
+| Dépression | 7 | 28 | 20 |
+| Déshydratation | 4 | 16 | 22 |
+| Diabète | 7 | 28 | 21 |
+| Diarrhée | 4 | 16 | 24 |
+| Douleur abdominale | 4 | 15 | 22 |
+| Douleur chronique | 3 | 11 | 19 |
+| Douleur thoracique | 4 | 11 | 15 |
+| Dyspepsie | 4 | 16 | 20 |
+| Enfants | 4 | 14 | 15 |
+| Étourdissements | 4 | 14 | 22 |
+| Examen médical périodique et dépistage | 4 | 20 | 25 |
+| Faux croup | 4 | 15 | 19 |
+| Fibrillation auriculaire | 6 | 24 | 24 |
+| Fièvre | 4 | 16 | 28 |
+| Grossesse | 12 | 37 | 20 |
+| Hépatite | 6 | 22 | 26 |
+| Hyperlipidémie | 4 | 15 | 25 |
+| Hypertension | 8 | 27 | 19 |
+| Infection urinaire | 4 | 19 | 23 |
+| Infections des voies respiratoires supérieures | 4 | 17 | 25 |
+| Infections transmises sexuellement | 4 | 18 | 24 |
+| Infertilité | 4 | 15 | 23 |
+| Insomnie | 3 | 13 | 26 |
+| Insuffisance cardiaque | 6 | 25 | 22 |
+| Insuffisance rénale | 5 | 18 | 26 |
+| Maladie pulmonaire obstructive chronique (MPOC) | 5 | 20 | 22 |
+| Masse au sein | 6 | 27 | 33 |
+| Méningite | 7 | 23 | 15 |
+| Ménopause | 4 | 15 | 23 |
+| Nouveau-né | 4 | 19 | 28 |
+| Ostéoporose | 4 | 17 | 27 |
+| Parkinsonisme | 4 | 14 | 25 |
+| Personnes âgées | 6 | 22 | 19 |
+| Perte de connaissance | 5 | 17 | 26 |
+| Pneumonie | 4 | 18 | 27 |
+| Prostate | 5 | 22 | 30 |
+| Saignement gastro-intestinal | 4 | 15 | 22 |
+| Saignement vaginal | 4 | 16 | 25 |
+| Soins du nourrisson | 4 | 16 | 33 |
+| Soins palliatifs | 6 | 22 | 15 |
+| Suicide | 4 | 13 | 15 |
+| Thyroïde | 4 | 14 | 26 |
+| Usage de substances et addiction | 4 | 14 | 27 |
+| Vaginite | 5 | 16 | 25 |
+
+Répartition par rapport au plan directeur : milieux bureau 55 %, hôpital 12 %, urgence 17 %, domicile 16 % (plan 55, 15, 15, 15) ; phases anamnèse 17 %, diagnostic 33 %, prise en charge 36 %, prévention 14 % (plan 20, 35, 30, 15) ; questions éclair : anamnèse 18 %, diagnostic 33 %, prise en charge 35 %, prévention 15 %.
+
+Le lot 2 (diabète, démence,
 dépression, personnes âgées, soins palliatifs) vise plus de cas à domicile et en soins de longue durée, et plus de questions
 d'anamnèse. Diabète : chapitres en vigueur des lignes directrices de Diabète Canada (3, 4, 7, 8, 13 de 2024, 14 de 2023, 15,
 29 de 2025, 30, 31, 32, 37 et annexe 8), DOI confirmés dans Crossref. Démence : 3e Conférence canadienne de consensus (série
@@ -232,6 +277,14 @@ contraception du Québec (INSPQ, 2024), INESSS (hormonothérapie, révisé en 20
 Limites : KE-102-05 (candidose de la fillette) n'a pas de source canadienne directe, on relie les facteurs de risque (FMPE,
 adultes) à la présentation du diabète (Diabète Canada) ; le saignement de la seconde moitié de la grossesse n'est couvert que
 par une définition. Le contenu de la FMPE sur l'ulipristal pour les fibromes, périmé, n'est pas utilisé.
+
+Lot 11 (digestif : déshydratation, diarrhée, douleur abdominale, dyspepsie, saignement gastro-intestinal ; choisi selon la
+recommandation, publication sans consultation). Sources nationales ou canadiennes : consensus international dirigé par
+l'Association canadienne de gastroentérologie sur l'hémorragie digestive haute (2019), ligne directrice canadienne sur le syndrome du côlon irritable
+(2019), ligne directrice canado-américaine sur la dyspepsie (résumé seulement), synthèses du JAMC sur la maladie cœliaque,
+l'hyperémèse gravidique et la diverticulite, Société canadienne de pédiatrie, Choisir avec soin. Sources provinciales
+signalées dans la page : HealthLink BC, ligne directrice de la C.-B. sur la diarrhée infectieuse, Québec.ca, MSSS.
+KE-026-03c n'est couvert par aucune question, faute de source directe. L'anévrisme de l'aorte n'est abordé que par le dépistage.
 
 ## Relecture des distracteurs (22 décembre 2026)
 
