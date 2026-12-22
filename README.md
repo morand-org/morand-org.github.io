@@ -13,7 +13,7 @@ Site statique des outils du médecin de famille, servi par GitHub Pages à www.m
 | `/codes/` | Codes Morand : codes d'actes, CNESST, codes de vulnérabilité | `outils/construire-codes.mjs`, depuis le dépôt de Wealth |
 | `/locomoteur/` | MSK Morand : aide à la décision par région, fiches résumées, fiches synthèse, fiches patients, infiltrations | `outils/locomoteur/` |
 | `/entrainement/` | Entraînement clinique : cartes de raisonnement probabiliste | `entrainement/banque/`, `outils/entrainement/` |
-| `/guides/aide-decision/` | Aide à la décision : tableaux 2026 (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception), bilan de santé, grossesse | `outils/<outil>/construire.sh` ; pages `/<outil>/` non indexées |
+| `/guides/aide-decision/` | Aide à la décision : tableaux 2026 (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception), bilan de santé, grossesse | `outils/<outil>/construire.sh` ; pages `/<outil>/` non indexées. Recherche de l'accueil : `python3 -I outils/aide-decision/recherche.py` (après un changement de molécule, de vaccin ou de carte) |
 | `/capitales/` | Géographie : quiz, jeux du jour, duel, comptes ; non indexée | ce dépôt (`capitales/`) |
 | `/cmfc/` | Examen CMFC : prototype non indexé | `outils/cmfc/` (voir son README) |
 
