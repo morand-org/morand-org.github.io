@@ -2462,6 +2462,11 @@ function fichiers() {
     && lire("outils/construire.mjs").includes("${catalogues}${ONGLET_AIDE}"));
   verifier("Aide à la décision : le service worker des guides lui garde sa propre copie (pas celle de /guides/)",
     /const PAGES = \[[^\]]*'\/guides\/aide-decision\/'[^\]]*\];/.test(swGuides));
+  // Les six tableaux 2026 : une ligne discrète ramène au Guide ; elle ne s'imprime pas.
+  const TABLEAUX = ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"];
+  verifier("Tableaux 2026 : « Guide Morand › Aide à la décision » au-dessus de chaque tableau, absent à l'impression",
+    TABLEAUX.every(t => lire(`${t}/index.html`).includes('<nav class="fil" aria-label="Fil d\'Ariane"><a href="/guides/">Guide Morand</a> › <a href="/guides/aide-decision/">Aide à la décision</a></nav>\n<h1 class="cache">')
+      && /@media print \{\s*\.fil \{ display: none; \}/.test(lire(`${t}/${t}.css`))), TABLEAUX.filter(t => !lire(`${t}/index.html`).includes('class="fil"')));
   verifier("Aide à la décision : la feuille de style porte l'empreinte de son contenu (cache des guides)",
     aide.includes(`/guides/aide-decision/aide-decision.css?v=${crypto.createHash("sha256").update(fs.readFileSync(path.join(RACINE, "guides/aide-decision/aide-decision.css"))).digest("hex").slice(0, 10)}"`));
   verifier("Antidépresseurs, outil : une case par ligne du tableau (46), 19 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
