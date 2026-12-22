@@ -113,28 +113,27 @@ SOURCES = {
                 "https://doi.org/10.1016/j.jogc.2024.102618"),
     "sogc442": ("SOGC (2023), restriction de croissance fœtale",
                 "Kingdom J et al. Guideline No. 442: Fetal Growth Restriction: Screening, Diagnosis, and Management in Singleton "
-                "Pregnancies. J Obstet Gynaecol Can 2023.",
-                "https://pubmed.ncbi.nlm.nih.gov/?term=Fetal+Growth+Restriction%3A+Screening%2C+Diagnosis%2C+and+Management+"
-                "in+Singleton+Pregnancies"),
+                "Pregnancies. J Obstet Gynaecol Can 2023;45(10):102154.",
+                "https://doi.org/10.1016/j.jogc.2023.05.022"),
     "sogc432": ("SOGC no 432a (2023), induction du travail",
-                "Guideline No. 432a: Cervical Ripening and Induction of Labour – General Information. J Obstet Gynaecol Can 2023.",
-                "https://pubmed.ncbi.nlm.nih.gov/?term=Guideline+No.+432a+Cervical+Ripening+and+Induction+of+Labour"),
+                "Guideline No. 432a: Cervical Ripening and Induction of Labour – General Information. J Obstet Gynaecol Can 2023;45(1):35-44.",
+                "https://doi.org/10.1016/j.jogc.2022.11.005"),
     "sogc384": ("SOGC no 384 (2019), présentation du siège",
                 "Kotaska A, Menticoglou S. Guideline No. 384: Management of Breech Presentation at Term. J Obstet Gynaecol Can "
                 "2019;41(8):1193-1205.",
-                "https://pubmed.ncbi.nlm.nih.gov/?term=Management+of+Breech+Presentation+at+Term+Kotaska"),
+                "https://doi.org/10.1016/j.jogc.2018.12.018"),
     "sogc382": ("SOGC no 382 (2019), essai de travail après césarienne",
                 "Dy J et al. Guideline No. 382: Trial of Labour After Caesarean. J Obstet Gynaecol Can 2019;41(7):992-1011.",
-                "https://pubmed.ncbi.nlm.nih.gov/?term=Guideline+No.+382+Trial+of+Labour+After+Caesarean"),
+                "https://doi.org/10.1016/j.jogc.2018.11.008"),
     "sogc339": ("SOGC no 339 (2016), nausées et vomissements",
                 "Campbell K et al. The Management of Nausea and Vomiting of Pregnancy. SOGC Clinical Practice Guideline No. 339. "
                 "J Obstet Gynaecol Can 2016;38(12):1127-1137.",
-                "https://pubmed.ncbi.nlm.nih.gov/?term=The+Management+of+Nausea+and+Vomiting+of+Pregnancy+Campbell+2016"),
+                "https://doi.org/10.1016/j.jogc.2016.08.009"),
     "sogc320": ("SOGC no 320 (2015), vulvovaginite",
                 "van Schalkwyk J, Yudin MH. Vulvovaginitis: Screening for and Management of Trichomoniasis, Vulvovaginal "
                 "Candidiasis, and Bacterial Vaginosis. SOGC Clinical Practice Guideline No. 320. J Obstet Gynaecol Can "
                 "2015;37(3):266-274.",
-                "https://pubmed.ncbi.nlm.nih.gov/?term=Vulvovaginitis+Screening+for+and+Management+of+Trichomoniasis+2015"),
+                "https://doi.org/10.1016/S1701-2163(15)30316-9"),
     "hc_ains": ("Santé Canada (2021), AINS dès 20 sem",
                 "Santé Canada. Mise à jour de l'étiquetage sur la prise d'anti-inflammatoires non stéroïdiens (AINS) à partir de "
                 "la 20e semaine de grossesse et les risques de lésions rénales pour le fœtus. Avis RA-75763, 8 juin 2021.",

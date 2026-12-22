@@ -59,6 +59,10 @@ SOURCES = {
     "gbppc_col_pap": ("MSSS, GBPPC : col de l'utérus, test Pap (2025)",
                       "MSSS. Guide des bonnes pratiques en prévention clinique — Dépistage du cancer du col de l'utérus par "
                       "test Pap. Mise à jour du 22 juillet 2025.", GBPPC_URL),
+    "qc_col": ("Québec.ca : test VPH selon les régions (2026)",
+               "Gouvernement du Québec. Information sur le dépistage du cancer du col de l'utérus — disponibilité des tests selon "
+               "les régions. Mise à jour du 3 novembre 2026.",
+               "https://www.quebec.ca/sante/conseils-et-prevention/depistage-et-offre-de-tests-de-porteur/depistage-du-cancer-du-col-uterus/information-depistage-cancer-col-uterus"),
     "gbppc_aaa": ("MSSS, GBPPC : anévrisme de l'aorte (2025)",
                   "MSSS. Guide des bonnes pratiques en prévention clinique — Dépistage de l'anévrisme de l'aorte abdominale. "
                   "Mise à jour du 18 septembre 2025.", GBPPC_URL),
@@ -124,9 +128,9 @@ SOURCES = {
                 "Diabetes Canada Clinical Practice Guidelines Expert Committee. 2018 Clinical Practice Guidelines — Targets for "
                 "Glycemic Control (chap. 8) et Monitoring Glycemic Control (chap. 9). Can J Diabetes 2018;42(Suppl 1).",
                 "https://guidelines.diabetes.ca/cpg"),
-    "dc_rein": ("Diabète Canada (2018) : IRC",
-                "Diabetes Canada. 2018 Clinical Practice Guidelines — Chronic Kidney Disease in Diabetes (chap. 29).",
-                "https://guidelines.diabetes.ca/cpg/chapter29"),
+    "dc_rein": ("Diabète Canada (2025) : IRC",
+                "Diabetes Canada. Clinical Practice Guidelines — Chronic Kidney Disease in Diabetes (chap. 29, mise à jour de "
+                "2025). Can J Diabetes 2025;49(Suppl 2).", "https://guidelines.diabetes.ca/cpg/chapter-29-2025-update"),
     "dc_oeil": ("Diabète Canada (2018) : rétinopathie",
                 "Diabetes Canada. 2018 Clinical Practice Guidelines — Retinopathy (chap. 30).",
                 "https://guidelines.diabetes.ca/cpg/chapter30"),
@@ -388,8 +392,8 @@ REGLES = [
       ajouts=[({"tous": ["fam_sein"]}, "Antécédent familial : il augmente la pertinence du dépistage, et un suivi particulier peut être recommandé même après un résultat normal.")]),
     R("sein_40", "depistage", "Cancer du sein", "Mammographie : en discuter selon le risque", "sur ordonnance individuelle",
       "Avant 50 ans, hors PQDCS : discuter du dépistage selon le risque personnel; une mammographie peut être prescrite par un "
-      "médecin ou une IPS. L'INESSS (2025) recommande d'intégrer progressivement les femmes de 45 à 49 ans au PQDCS; le MSSS n'a "
-      "pas encore annoncé de décision.", ["gbppc_sein", "inesss_sein"],
+      "médecin ou une IPS. L'INESSS (2025) recommande d'intégrer progressivement les femmes de 45 à 49 ans au PQDCS; en octobre "
+      "2026, le MSSS disait vouloir d'abord améliorer le programme.", ["gbppc_sein", "inesss_sein"],
       {"sexe": "F", "age": [40, 49], "aucun": ["perso_sein"]}, "Femmes de 40 à 49 ans", dp=True,
       ajouts=[({"tous": ["fam_sein"]}, "Antécédent familial : la mammographie sur ordonnance devient plus pertinente.")]),
     R("sein_fort", "depistage", "Cancer du sein", "Évaluer le risque familial; conseil génétique si critères", "à orienter",
@@ -402,16 +406,16 @@ REGLES = [
       {"sexe": "F", "tous": ["perso_sein"]}, "Antécédent personnel de cancer du sein"),
     # Col de l'utérus
     R("col_vph", "depistage", "Col de l'utérus", "Test VPH aux 5 ans", "aux 5 ans si négatif",
-      "Là où le test VPH est déployé : premier test 3 ans après le dernier Pap négatif, puis aux 5 ans jusqu'à 65 ans s'il est "
-      "négatif. VPH 16 ou 18 : colposcopie; autre génotype : selon la cytologie réflexe. Région sans test VPH : Pap aux 2 à "
-      "3 ans. Saignements ou symptômes : dépister, mais investiguer sans attendre le résultat.",
-      ["gbppc_col_vph", "gbppc_col_pap"], {"age": [25, 65], "tous": ["col"]},
+      "Premier test 3 ans après le dernier Pap négatif, puis aux 5 ans jusqu'à 65 ans s'il est négatif. VPH 16 ou 18 : "
+      "colposcopie; autre génotype : selon la cytologie réflexe. Offert dans toutes les régions sauf Montréal (novembre 2026), "
+      "où le Pap se fait aux 2 à 3 ans selon le laboratoire. Saignements ou symptômes : dépister, mais investiguer sans attendre le résultat.",
+      ["gbppc_col_vph", "qc_col", "gbppc_col_pap"], {"age": [25, 65], "tous": ["col"]},
       "Personnes de 25 à 65 ans ayant un col, ayant déjà eu une activité sexuelle", dp=True, prevoir="Test VPH aux 5 ans",
       ajouts=[({"tous": ["immuno"]}, "Immunodépression : premier test VPH 1 an après le dernier Pap négatif.")]),
     R("col_pap", "depistage", "Col de l'utérus", "Pap aux 2 à 3 ans, seulement là où le test VPH n'est pas déployé",
       "aux 2 à 3 ans",
-      "Le dépistage par test VPH commence à 25 ans. Dans une région où il n'est pas encore offert, le Pap reste indiqué dès "
-      "21 ans, aux 2 à 3 ans.", ["gbppc_col_pap", "gbppc_col_vph"], {"age": [21, 24], "tous": ["col"]},
+      "Le dépistage par test VPH commence à 25 ans. Là où il n'est pas encore offert (Montréal, en novembre 2026), le Pap reste "
+      "indiqué dès 21 ans, aux 2 à 3 ans.", ["gbppc_col_pap", "qc_col"], {"age": [21, 24], "tous": ["col"]},
       "Personnes de 21 à 24 ans ayant un col, région sans test VPH"),
     # Poumon
     R("poumon", "depistage", "Cancer du poumon", "Tomodensitométrie à faible dose, chaque année", "chaque année",
@@ -542,7 +546,12 @@ REGLES = [
       "Offert moyennant des frais dès 60 ans, et dès 18 ans en présence d'une condition qui augmente le risque de "
       "complications (maladie pulmonaire ou cardiaque importante, greffe). Gratuit à partir de 75 ans.", ["qc_vrs"],
       {"age": [60, 74], "un": ["chronique", "mcv", "immuno"], "aucun": ["chsld"]},
-      "60 à 74 ans avec une maladie à risque", cout="payant"),
+      "60 à 74 ans avec une maladie à risque", cout="payant",
+      ajouts=[({"tous": ["immuno"]}, "Gratuit après une greffe de cellules souches ou une thérapie CAR-T dans les 2 dernières années, ou une greffe pulmonaire.")]),
+    R("v_vrs_greffe", "vaccin", "VRS", "VRS : 1 dose, si greffe ou thérapie CAR-T", "une fois",
+      "Gratuit dès 18 ans après une greffe de cellules souches hématopoïétiques ou une thérapie CAR-T dans les 2 dernières "
+      "années, ou après une greffe pulmonaire. Payant pour les autres greffes d'organe et les autres conditions à risque.",
+      ["qc_vrs"], {"age": [18, 59], "tous": ["immuno"], "aucun": ["chsld"]}, "18 à 59 ans, immunodéprimés"),
     R("v_vph_jeune", "vaccin", "VPH", "VPH, s'il n'a pas été reçu", "selon le PIQ",
       "Gratuit jusqu'à 20 ans; le nombre de doses dépend de l'âge et de l'état immunitaire (PIQ).", ["qc_vph", "piq"],
       {"age": [18, 20]}, "18 à 20 ans", cout="gratuit"),
