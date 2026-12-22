@@ -30,6 +30,7 @@ class Refs:
     """Références d'une source, dédoublonnées par lien (ou par texte)."""
     def __init__(self): self.par_cle, self.liste = {}, []
     def ajouter(self, texte, url=None):
+        url = re.sub(r"[?&]utm_[^#]*", "", url.replace("&amp;", "&")) if url else url  # sans marqueurs de suivi
         texte = re.sub(r"\s+", " ", (texte or "").strip()) or (url or "")
         cle = (url or texte).lower()
         if cle not in self.par_cle:
@@ -46,13 +47,13 @@ def ecrire(ident, nom, description, refs, items):
 
 
 # ---------- Outils Markdown (documents convertis par pandoc) ----------
-LIEN_CIT = re.compile(r"(?:<u>)?\[(?:<u>)?\\\[(\d+)\\\](?:</u>)?\]\((https?://[^)\s]+)\)(?:</u>)?")
+LIEN_CIT = re.compile(r"(?:<u>)?\[(?:<u>)?\\\[(\d+)\\\](?:</u>)?\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)(?:</u>)?")
 def citations(texte):
     return [(int(n), u) for n, u in LIEN_CIT.findall(texte)]
 def propre(texte):
     t = LIEN_CIT.sub("", texte)
     t = re.sub(r"<img [^>]*>", "", t)
-    t = re.sub(r"\[([^\]]*)\]\((https?://[^)]+)\)", r"\1", t)
+    t = re.sub(r"\[([^\]]*)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)", r"\1", t)
     t = re.sub(r"</?u>|\*\*|\\(?=[\[\]<>*_-])", "", t)
     t = t.replace("\\'", "'")
     return re.sub(r"\s+", " ", html.unescape(t)).strip(" -|")
@@ -60,7 +61,7 @@ def references_md(texte):
     """Listes de références « n. [Titre](lien). Auteurs. Revue. Année. doi:… » : lien → texte complet."""
     par_url = {}
     for l in texte.split("\n"):
-        m = re.match(r"^\s*(\d+)\.\s+\[(?:<u>)?(.*?)(?:</u>)?\]\((https?://[^)\s]+)\)\.?\s*(.*)$", l)
+        m = re.match(r"^\s*(\d+)\.\s+\[(?:<u>)?(.*?)(?:</u>)?\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)\.?\s*(.*)$", l)
         if m:
             par_url[m.group(3)] = propre(f"{m.group(2)}. {m.group(4)}")
     return par_url
@@ -112,6 +113,9 @@ def verifications():
     refs, items = Refs(), []
     codes = json.load(open(os.path.join(R, "outils/locomoteur/delegation/openevidence-codes.json"), encoding="utf8"))
     noms, ordre = noms_diagnostics()
+    # Le fichier des codes est refait à chaque série de questions : l'énoncé et le diagnostic d'un code disparu sont gardés du passage précédent.
+    ancien = os.path.join(SORTIE, "oe24.json")
+    avant = {(x["code"], x["doc"]): x for x in json.load(open(ancien, encoding="utf8"))["items"]} if os.path.exists(ancien) else {}
     for f in sorted(glob.glob(os.path.join(R, "outils/locomoteur/sources/openevidence-reponses/*.md"))):
         texte = open(f, encoding="utf8").read()
         urls = references_md(texte)
@@ -136,6 +140,8 @@ def verifications():
             else:
                 i = int(m.group(3)) - 1; dx_id = ordre[r][i] if i < len(ordre[r]) else None
                 dx = noms[r].get(dx_id, propre(cells[0])); enonce = "Fréquence de départ"
+            a = avant.get((code, os.path.basename(f)))
+            if a: dx, enonce = a["dx"], a["t"]
             colonnes = [[traduire(e), propre(v)] for e, v in zip(entetes[1:], cells[1:]) if propre(v) and not re.match(r"^r[ée]f", e.lower())]
             # Commentaires d'OpenEvidence qui citent ce code (texte anglais, tel quel).
             com = [propre(p) for p in paragraphes if re.search(rf"\b{code}\b", p) and len(p) > 60 and not re.match(r"^\s*\d+\.\s", p)]

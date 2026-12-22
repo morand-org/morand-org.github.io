@@ -2484,6 +2484,20 @@ function fichiers() {
 
 /* MSK Morand : fiches high yield (bibliothèque, fiche, lien depuis le calcul). */
 async function fichesHY(nav) {
+  {
+    // Références des fiches : dans une fiche, un lien ne sert qu'à un article (même revue et même année), et aucun lien n'est suivi.
+    const partages = [], suivis = [], annee = t => (t.match(/\b(?:19|20)\d\d\b/g) || []).pop() || "";
+    for (const f of fs.readdirSync(path.join(RACINE, "outils/locomoteur/fiches-hy")).filter(f => f.endsWith(".json"))) for (const fiche of JSON.parse(lire(`outils/locomoteur/fiches-hy/${f}`))) {
+      const vus = new Map();
+      for (const r of (fiche.refs || []).filter(r => r.url)) {
+        if (/[?&]utm_/.test(r.url)) suivis.push(`${fiche.no} ${r.n}`);
+        const cle = r.url.toLowerCase(), avant = vus.get(cle);
+        if (avant && annee(avant.texte) !== annee(r.texte)) partages.push(`${fiche.no} ${avant.n} et ${r.n}`);
+        else vus.set(cle, r);
+      }
+    }
+    verifier("fiches : aucun lien partagé par deux articles différents, ni marqueur de suivi", !partages.length && !suivis.length, { partages, suivis });
+  }
   for (const largeur of [390, 1280]) {
     const { ctx, p, erreurs, statut } = await ouvrir(nav, "/locomoteur/cervical/fiches/", { largeur });
     const n = await p.locator(".hy-carte").count();
