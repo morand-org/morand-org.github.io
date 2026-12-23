@@ -1,0 +1,856 @@
+{
+ "sources": [
+  {
+   "id": "SRC-NICE-CG84",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Diarrhoea and vomiting caused by gastroenteritis in under 5s: diagnosis and management",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NICE guideline CG84",
+   "annee": 2009,
+   "rang": 3,
+   "type": "Ligne directrice nationale (Royaume-Uni)",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/cg84/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni ; ligne directrice étrangère, signalée comme telle."
+  },
+  {
+   "id": "SRC-NICE-CG174",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Intravenous fluid therapy in adults in hospital",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NICE guideline CG174",
+   "annee": 2013,
+   "rang": 3,
+   "type": "Ligne directrice nationale (Royaume-Uni)",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/cg174/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni ; ligne directrice étrangère, signalée comme telle."
+  },
+  {
+   "id": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Dehydration in Children",
+   "organisme": "Manuel Merck, version professionnelle",
+   "reference": "merckmanuals.com, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence international",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/pediatrics/dehydration-and-fluid-therapy-in-children/dehydration-in-children"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-MERCK-HYPOVOLEMIE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Volume Depletion",
+   "organisme": "Manuel Merck, version professionnelle",
+   "reference": "merckmanuals.com, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence international",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/nephrology/fluid-metabolism/volume-depletion"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-MERCK-SOLUTES",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Intravenous Fluid Resuscitation",
+   "organisme": "Manuel Merck, version professionnelle",
+   "reference": "merckmanuals.com, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence international",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/critical-care-medicine/shock-and-fluid-resuscitation/intravenous-fluid-resuscitation"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-MERCK-HYPERNATREMIE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Hypernatremia",
+   "organisme": "Manuel Merck, version professionnelle",
+   "reference": "merckmanuals.com, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence international",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/hypernatremia"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-MERCK-HYPEREMESE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Hyperemesis Gravidarum",
+   "organisme": "Manuel Merck, version professionnelle",
+   "reference": "merckmanuals.com, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence international",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/early-pregnancy-disorders/hyperemesis-gravidarum"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-MERCK-CHALEUR",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Overview of Heat Illness",
+   "organisme": "Manuel Merck, version professionnelle",
+   "reference": "merckmanuals.com, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence international",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/injuries-poisoning/heat-illness/overview-of-heat-illness"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-FMPE-INSULINOTHERAPIE-2023",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Gestion de l'insulinothérapie",
+   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+   "reference": "Module PABP, vol. 31 (12), novembre 2023",
+   "annee": 2023,
+   "rang": 5,
+   "type": "Module de formation canadien (synthèse des données probantes)",
+   "liens": {
+    "texte_integral": "https://trouvetaclinique.ca/guides/fmpe/pabp-insulinotherapie.pdf"
+   },
+   "langue": "français",
+   "portee": "Canada ; jours de maladie chez la personne diabétique."
+  },
+  {
+   "id": "SRC-FMPE-SYNCOPE-2018",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Syncope",
+   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+   "reference": "Module PABP, vol. 26 (12), novembre 2018",
+   "annee": 2018,
+   "rang": 5,
+   "type": "Module de formation canadien (synthèse des données probantes)",
+   "liens": {
+    "texte_integral": "https://trouvetaclinique.ca/guides/fmpe/pabp-syncope.pdf"
+   },
+   "langue": "français",
+   "portee": "Canada ; hypotension orthostatique."
+  }
+ ],
+ "extraits": [
+  {
+   "id": "g-duree",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.1.1.3",
+   "citation": [
+    "diarrhoea usually lasts for 5–7 days",
+    "vomiting usually lasts for 1–2 days"
+   ]
+  },
+  {
+   "id": "g-autre",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.1.1.4",
+   "citation": [
+    "temperature of 38°C or higher in children younger than 3 months",
+    "neck stiffness bulging fontanelle in infants non-blanching rash blood and/or mucus in stool bilious (green) vomit severe or localised abdominal pain"
+   ]
+  },
+  {
+   "id": "g-risque",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.2.1.2",
+   "citation": [
+    "children younger than 1 year, particularly those younger than 6 months infants who were of low birth weight children who have passed more than five diarrhoeal stools in the previous 24 hours children who have vomited more than twice in the previous 24 hours"
+   ]
+  },
+  {
+   "id": "g-alerte",
+   "source": "SRC-NICE-CG84",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Red flag Altered responsiveness (for example, irritable, lethargic)",
+    "Red flag Sunken eyes",
+    "Red flag Tachycardia",
+    "Red flag Tachypnoea",
+    "Red flag Reduced skin turgor"
+   ]
+  },
+  {
+   "id": "g-choc",
+   "source": "SRC-NICE-CG84",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Pale or mottled skin",
+    "Cold extremities",
+    "Weak peripheral pulses",
+    "Prolonged capillary refill time",
+    "Hypotension (decompensated shock)"
+   ]
+  },
+  {
+   "id": "g-na",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.2.1.4",
+   "citation": [
+    "jittery movements increased muscle tone hyperreflexia convulsions drowsiness or coma"
+   ]
+  },
+  {
+   "id": "g-labo",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.2.2",
+   "citation": [
+    "Do not routinely perform blood biochemical testing",
+    "sodium, potassium, urea, creatinine and glucose concentrations if: intravenous fluid therapy is required or there are symptoms and/or signs that suggest hypernatraemia"
+   ]
+  },
+  {
+   "id": "g-labo2",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.1.2.1",
+   "citation": [
+    "the diarrhoea has not improved by day 7"
+   ]
+  },
+  {
+   "id": "g-gaz",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.2.2.3",
+   "citation": [
+    "Measure venous blood acid–base status and chloride concentration if shock is suspected or confirmed"
+   ]
+  },
+  {
+   "id": "g-sro",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.3.2.2",
+   "citation": [
+    "give 50 ml/kg for fluid deficit replacement over 4 hours as well as maintenance fluid give the ORS solution frequently and in small amounts",
+    "consider giving the ORS solution via a nasogastric tube"
+   ]
+  },
+  {
+   "id": "g-iv",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.3.3.1",
+   "citation": [
+    "shock is suspected or confirmed",
+    "despite oral rehydration therapy a child persistently vomits the ORS solution"
+   ]
+  },
+  {
+   "id": "g-bolus",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.3.3.2",
+   "citation": [
+    "rapid intravenous infusion of 10 ml/kg of 0.9% sodium chloride solution",
+    "immediately give another rapid intravenous infusion of 10 ml/kg"
+   ]
+  },
+  {
+   "id": "g-iso",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.3.3.5",
+   "citation": [
+    "use an isotonic solution such as 0.9% sodium chloride, or 0.9% sodium chloride with 5% glucose"
+   ]
+  },
+  {
+   "id": "g-retour",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.3.3.7",
+   "citation": [
+    "Attempt early and gradual introduction of oral rehydration therapy during intravenous fluid therapy. If tolerated, stop intravenous fluids and complete rehydration with oral rehydration therapy"
+   ]
+  },
+  {
+   "id": "g-deficit",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.3.3.5",
+   "citation": [
+    "add 100 ml/kg for fluid deficit replacement to maintenance fluid requirements",
+    "add 50 ml/kg for fluid deficit replacement to maintenance fluid requirements"
+   ]
+  },
+  {
+   "id": "g-nalent",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.3.3.6",
+   "citation": [
+    "replace the fluid deficit slowly – typically over 48 hours",
+    "less than 0.5 mmol/l per hour"
+   ]
+  },
+  {
+   "id": "g-selle",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.3.4.1",
+   "citation": [
+    "consider giving 5 ml/kg of ORS solution after each large watery stool"
+   ]
+  },
+  {
+   "id": "g-manger",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.4",
+   "citation": [
+    "continue breastfeeding",
+    "reintroduce the child's usual solid food",
+    "Do not use antidiarrhoeal medications",
+    "Do not routinely give antibiotics to children with gastroenteritis"
+   ]
+  },
+  {
+   "id": "g-filet",
+   "source": "SRC-NICE-CG84",
+   "lieu": "1.7.1.2",
+   "citation": [
+    "information for parents and carers on how to recognise developing red flag symptoms",
+    "arrangements for follow-up at a specified time and place, if necessary"
+   ]
+  },
+  {
+   "id": "v-signes",
+   "source": "SRC-NICE-CG174",
+   "lieu": "1.2.1",
+   "citation": [
+    "systolic blood pressure is less than 100 mmHg heart rate is more than 90 beats per minute capillary refill time is more than 2 seconds, or peripheries are cold to touch respiratory rate is more than 20 breaths per minute"
+   ]
+  },
+  {
+   "id": "v-bolus",
+   "source": "SRC-NICE-CG174",
+   "lieu": "1.3.1",
+   "citation": [
+    "use crystalloids that contain sodium in the range 130 to 154 mmol/l, with a bolus of 500 ml over less than 15 minutes"
+   ]
+  },
+  {
+   "id": "v-reeval",
+   "source": "SRC-NICE-CG174",
+   "lieu": "1.2.3",
+   "citation": [
+    "If patients are receiving IV fluids for resuscitation, reassess the patient using the ABCDE approach"
+   ]
+  },
+  {
+   "id": "v-entretien",
+   "source": "SRC-NICE-CG174",
+   "lieu": "1.4.1",
+   "citation": [
+    "25 to 30 ml/kg/day of water",
+    "Consider prescribing less fluid (for example, 20 to 25 ml/kg/day fluid) for patients who: are older or frail have renal impairment or cardiac failure"
+   ]
+  },
+  {
+   "id": "v-suivi",
+   "source": "SRC-NICE-CG174",
+   "lieu": "1.2.4",
+   "citation": [
+    "at least daily reassessments of clinical fluid status, laboratory values (urea, creatinine and electrolytes) and fluid balance charts, along with weight measurement twice weekly"
+   ]
+  },
+  {
+   "id": "v-besoins",
+   "source": "SRC-NICE-CG174",
+   "lieu": "1.5.1",
+   "citation": [
+    "add to or subtract from maintenance needs) to account for existing fluid and/or electrolyte deficits or excesses, ongoing losses"
+   ]
+  },
+  {
+   "id": "v-oedeme",
+   "source": "SRC-NICE-CG174",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Pulmonary oedema (breathlessness during infusion)"
+   ]
+  },
+  {
+   "id": "d-degre",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Mild: No hemodynamic changes (approximately 3 to 5% body weight) Moderate: Tachycardia (approximately 6 to 8% body weight) Severe: Hypotension with impaired perfusion (approximately ≥ 10% body weight)"
+   ]
+  },
+  {
+   "id": "d-combi",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Diagnostic",
+   "citation": [
+    "using a combination of symptoms and signs to assess dehydration is a more accurate method than using only 1 sign"
+   ]
+  },
+  {
+   "id": "d-signes",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Tableau",
+   "citation": [
+    "slightly dry buccal mucous membranes, increased thirst, slightly decreased urine output",
+    "little or no urine output, lethargy, sunken eyes and fontanelles, loss of skin turgor",
+    "rapid, thready pulse; no tears; cyanosis; rapid breathing; delayed capillary refill; hypotension; mottled skin; coma"
+   ]
+  },
+  {
+   "id": "d-bolus",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Traitement",
+   "citation": [
+    "fluid resuscitation with 10- to 20-mL/kg boluses of isotonic fluid (eg, 0.9% saline or Ringer's lactate)"
+   ]
+  },
+  {
+   "id": "d-insens",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Étiologie",
+   "citation": [
+    "when fever, tachypnea, or both increase insensible losses"
+   ]
+  },
+  {
+   "id": "d-poids",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Diagnostic",
+   "citation": [
+    "all short-term weight loss > 1%/day is presumed to represent fluid deficit"
+   ]
+  },
+  {
+   "id": "d-parents",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Parental estimates are usually inadequate"
+   ]
+  },
+  {
+   "id": "d-hyper",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Signes",
+   "citation": [
+    "children with hypernatremia appear more ill",
+    "have better hemodynamics (eg, less tachycardia, better urine output)"
+   ]
+  },
+  {
+   "id": "d-hypo",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Signes",
+   "citation": [
+    "Dehydrated children with hyponatremia may appear only mildly dehydrated but are actually closer to hypotension and cardiovascular collapse"
+   ]
+  },
+  {
+   "id": "d-hypoton",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Traitement",
+   "citation": [
+    "hospitalized dehydrated children receiving 0.2% saline for maintenance fluid sometimes develop hyponatremia"
+   ]
+  },
+  {
+   "id": "d-causes",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Étiologie",
+   "citation": [
+    "gastroenteritis). Other sources are renal (eg, diabetic ketoacidosis), cutaneous (eg, excessive sweating, burns), and 3rd-space losses",
+    "pharyngitis",
+    "It may also be a sign of neglect"
+   ]
+  },
+  {
+   "id": "d-holl",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Tableau",
+   "citation": [
+    "0–10 100/kg 4/kg",
+    "1000 + 50/kg for each kg > 10 40 + 2/kg for each kg > 10",
+    "1500 + 20/kg for each kg > 20 60 + 1/kg for each kg > 20"
+   ]
+  },
+  {
+   "id": "d-k",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Traitement",
+   "citation": [
+    "should not begin until urine output is established"
+   ]
+  },
+  {
+   "id": "d-volets",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Traitement",
+   "citation": [
+    "Fluid resuscitation requirements Current deficit Ongoing losses Maintenance requirements"
+   ]
+  },
+  {
+   "id": "d-suivi",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Traitement",
+   "citation": [
+    "requires ongoing monitoring of vital signs, clinical appearance, urine output, weight, and sometimes serum electrolyte levels"
+   ]
+  },
+  {
+   "id": "d-orale",
+   "source": "SRC-MERCK-DESHYDRATATION-ENFANT",
+   "lieu": "Traitement",
+   "citation": [
+    "recommend oral rehydration therapy for mild and moderate dehydration"
+   ]
+  },
+  {
+   "id": "h-leger",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Signes",
+   "citation": [
+    "the only sign may be diminished skin turgor (best assessed at the upper torso); note that skin turgor may be low in older patients regardless of volume status",
+    "Dry mucous membranes do not always correlate with volume depletion, especially in older patients"
+   ]
+  },
+  {
+   "id": "h-bouche",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Signes",
+   "citation": [
+    "in patients who generally breathe through the mouth"
+   ]
+  },
+  {
+   "id": "h-leger2",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Signes",
+   "citation": [
+    "Patients may complain of thirst",
+    "Oliguria is typical"
+   ]
+  },
+  {
+   "id": "h-modere",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Signes",
+   "citation": [
+    "orthostatic tachycardia, hypotension, or both are usually, but not always, present"
+   ]
+  },
+  {
+   "id": "h-ortho2",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Signes",
+   "citation": [
+    "orthostatic changes can occur in patients without ECF volume depletion, particularly patients who are deconditioned or bedridden"
+   ]
+  },
+  {
+   "id": "h-grave",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Signes",
+   "citation": [
+    "signs of shock (eg, tachypnea, tachycardia, hypotension, confusion, poor capillary refill)"
+   ]
+  },
+  {
+   "id": "h-simple",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "When the cause is obvious and easily correctable (eg, acute gastroenteritis in otherwise healthy patients), laboratory testing is unnecessary; otherwise, serum electrolytes, BUN, and creatinine are measured"
+   ]
+  },
+  {
+   "id": "h-hist",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Inadequate fluid intake (especially in patients who are comatose or disoriented) Increased fluid losses Diuretic therapy"
+   ]
+  },
+  {
+   "id": "h-poids",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "If accurate patient weights immediately before and after fluid loss are known, the difference is an accurate estimate of volume loss"
+   ]
+  },
+  {
+   "id": "h-oral",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Traitement",
+   "citation": [
+    "may be replaced by increased oral intake of sodium and water when patients are conscious and not vomiting",
+    "When volume deficits are severe or when oral fluid replacement is impractical, IV 0.9% saline or a buffered electrolyte solution (eg, Ringer's lactate) is given"
+   ]
+  },
+  {
+   "id": "h-ringer",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Traitement",
+   "citation": [
+    "Both are well tolerated and safe, but Ringer’s lactate and other buffered solutions have lower chloride concentrations and may reduce development of hyperchloremic metabolic acidosis",
+    "but the issue is not settled"
+   ]
+  },
+  {
+   "id": "h-sonde",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Traitement",
+   "citation": [
+    "Tube feedings can also be used if oral intake is limited or not safe for some reason"
+   ]
+  },
+  {
+   "id": "h-causes",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Tableau",
+   "citation": [
+    "Adrenal insufficiency",
+    "Loop diuretics Thiazide diuretics",
+    "Burns Excessive sweating",
+    "Gastrointestinal bleeding",
+    "Diabetes mellitus with extreme glucosuria"
+   ]
+  },
+  {
+   "id": "h-cause",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Traitement",
+   "citation": [
+    "The cause of volume depletion is corrected"
+   ]
+  },
+  {
+   "id": "h-uree",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "the ratio of BUN to creatinine is often > 20:1",
+    "usually low, < 15 mEq/L ( < 15 mmol/L)"
+   ]
+  },
+  {
+   "id": "h-uree2",
+   "source": "SRC-MERCK-HYPOVOLEMIE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "due to renal sodium losses resulting from renal disease, diuretics, or adrenal insufficiency"
+   ]
+  },
+  {
+   "id": "i-diurese",
+   "source": "SRC-MERCK-SOLUTES",
+   "lieu": "Surveillance",
+   "citation": [
+    "Urine output of > 0.5 to 1 mL/kg/hour indicates adequate kidney perfusion"
+   ]
+  },
+  {
+   "id": "i-sanschoc",
+   "source": "SRC-MERCK-SOLUTES",
+   "lieu": "Débit",
+   "citation": [
+    "Patients with intravascular volume depletion without shock can receive infusion at a controlled rate, typically 500 mL/hour"
+   ]
+  },
+  {
+   "id": "i-lactate",
+   "source": "SRC-MERCK-SOLUTES",
+   "lieu": "Surveillance",
+   "citation": [
+    "An elevated arterial blood lactate level may reflect hypoperfusion"
+   ]
+  },
+  {
+   "id": "i-contre",
+   "source": "SRC-MERCK-SOLUTES",
+   "lieu": "Débit",
+   "citation": [
+    "usually contraindicated in patients with cardiogenic or obstructive shock"
+   ]
+  },
+  {
+   "id": "n-def",
+   "source": "SRC-MERCK-HYPERNATREMIE",
+   "lieu": "Définition",
+   "citation": [
+    "Hypernatremia is a serum sodium concentration > 145 mEq/L",
+    "confusion, neuromuscular excitability, seizures, and coma"
+   ]
+  },
+  {
+   "id": "n-aine",
+   "source": "SRC-MERCK-HYPERNATREMIE",
+   "lieu": "Aîné",
+   "citation": [
+    "Dependence on others to obtain water Impaired thirst mechanism"
+   ]
+  },
+  {
+   "id": "n-corr",
+   "source": "SRC-MERCK-HYPERNATREMIE",
+   "lieu": "Traitement",
+   "citation": [
+    "chronic or of unknown duration should be corrected over 48 hours",
+    "to avoid cerebral edema"
+   ]
+  },
+  {
+   "id": "e-def",
+   "source": "SRC-MERCK-HYPEREMESE",
+   "lieu": "Définition",
+   "citation": [
+    "Weight loss ( > 5% of weight) Dehydration Ketosis Electrolyte abnormalities",
+    "it can cause tachycardia and hypotension"
+   ]
+  },
+  {
+   "id": "e-compl",
+   "source": "SRC-MERCK-HYPEREMESE",
+   "lieu": "Complications",
+   "citation": [
+    "may cause Wernicke encephalopathy or esophageal rupture"
+   ]
+  },
+  {
+   "id": "e-ddx",
+   "source": "SRC-MERCK-HYPEREMESE",
+   "lieu": "Différentiel",
+   "citation": [
+    "gastroenteritis, hepatitis, appendicitis, cholecystitis",
+    "pyelonephritis, diabetic ketoacidosis"
+   ]
+  },
+  {
+   "id": "e-iv",
+   "source": "SRC-MERCK-HYPEREMESE",
+   "lieu": "Traitement",
+   "citation": [
+    "beginning with 2 L of Ringer's lactate infused over 3 hours to maintain a urine output of > 100 mL/hour"
+   ]
+  },
+  {
+   "id": "e-thia",
+   "source": "SRC-MERCK-HYPEREMESE",
+   "lieu": "Traitement",
+   "citation": [
+    "If dextrose is given, thiamin 100 mg should be given IV first"
+   ]
+  },
+  {
+   "id": "e-na",
+   "source": "SRC-MERCK-HYPEREMESE",
+   "lieu": "Traitement",
+   "citation": [
+    "Care must be taken not to correct low plasma sodium levels too quickly",
+    "potassium, magnesium, and phosphorus are replaced as needed"
+   ]
+  },
+  {
+   "id": "e-bilan",
+   "source": "SRC-MERCK-HYPEREMESE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "thyroid-stimulating hormone, serum electrolytes, blood urea nitrogen (BUN), creatinine"
+   ]
+  },
+  {
+   "id": "c-coup",
+   "source": "SRC-MERCK-CHALEUR",
+   "lieu": "Introduction",
+   "citation": [
+    "Heatstroke should be considered in all patients with hyperthermia (elevated body temperature) and altered men"
+   ]
+  },
+  {
+   "id": "m-jours",
+   "source": "SRC-FMPE-INSULINOTHERAPIE-2023",
+   "lieu": "Point 34",
+   "citation": [
+    "affectant leur apport liquidien ou leur fonctionnement rénal pendant plus de 24 heures",
+    "ils doivent arrêter temporairement la prise de certains médicaments de la liste SIDMAAI",
+    "soif, fatigue inhabituelle, bouche sèche, céphalées, sensation de tête légère, peau sèche/froide, irritabilité, confusion, mictions peu fréquentes"
+   ]
+  },
+  {
+   "id": "m-liste",
+   "source": "SRC-FMPE-INSULINOTHERAPIE-2023",
+   "lieu": "Encadré 4",
+   "citation": [
+    "Sécrétagogues (p. ex., sulfonylurées) Inhibiteurs de l’enzyme de conversion de l’angiotensine (IECA) Diurétiques (sauf en cas d’insuffisance cardiaque)",
+    "Metformine Antagonistes des récepteurs de l’angiotensine AINS Inhibiteurs du SGLT-2"
+   ]
+  },
+  {
+   "id": "m-basale",
+   "source": "SRC-FMPE-INSULINOTHERAPIE-2023",
+   "lieu": "Messages",
+   "citation": [
+    "de poursuivre l’administration de l’insuline basale à la dose ajustée et de surveiller leur glycémie plus fréquemment"
+   ]
+  },
+  {
+   "id": "o-ortho",
+   "source": "SRC-FMPE-SYNCOPE-2018",
+   "lieu": "Conseil pour la pratique",
+   "citation": [
+    "diminution posturale de ≥ 20 mm Hg de la tension artérielle systolique ou de ≥ 10 mm Hg de la tension artérielle diastolique",
+    "Déplétion (déshydratation, dialyse, hémorragie aiguë)"
+   ]
+  },
+  {
+   "id": "y-appr",
+   "source": "SRC-JAMC-HYPEREMESE-2024",
+   "lieu": "Médicaments",
+   "citation": [
+    "The only drug approved (in Canada and the United Kingdom) specifically for the treatment of nausea and vomiting of pregnancy is the delayed-release formulation of doxylamine"
+   ]
+  }
+ ]
+}
