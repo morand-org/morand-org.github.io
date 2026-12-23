@@ -16,8 +16,8 @@
       "choix": [
         "Ne pas dépister",
         "Dépister dès 50 ans",
-        "Dépister aux 2 ans",
-        "Dépister dès 40 ans"
+        "Dépister de 55 à 69 ans",
+        "Dépister aux 2 ans"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Entre quels âges l'homme asymptomatique peut-il décider de faire un APS après discussion éclairée ?",
       "choix": [
         "55 à 69 ans",
-        "40 à 54 ans",
-        "70 à 85 ans",
-        "30 à 39 ans"
+        "45 à 54 ans",
+        "50 à 75 ans",
+        "70 à 79 ans"
       ],
       "bonnes": [
         0
@@ -83,9 +83,9 @@
       "enonce": "Quel groupe d'hommes est considéré à risque plus élevé de cancer de la prostate ?",
       "choix": [
         "Les hommes d'ascendance africaine",
-        "Les hommes d'ascendance asiatique",
         "Les hommes vasectomisés",
-        "Les hommes cyclistes"
+        "Les hommes atteints d'HBP",
+        "Les hommes d'ascendance asiatique"
       ],
       "bonnes": [
         0
@@ -115,9 +115,9 @@
       "enonce": "Quelle est la valeur de référence de l'APS entre 50 et 59 ans ?",
       "choix": [
         "0 à 3,5 µg/L",
-        "0 à 1,0 µg/L",
-        "0 à 6,5 µg/L",
-        "0 à 10 µg/L"
+        "0 à 2,5 µg/L",
+        "0 à 4,5 µg/L",
+        "0 à 6,5 µg/L"
       ],
       "bonnes": [
         0
@@ -147,9 +147,9 @@
       "enonce": "Quelle est la valeur de référence de l'APS à 70 ans et plus ?",
       "choix": [
         "0 à 6,5 µg/L",
-        "0 à 2,5 µg/L",
         "0 à 3,5 µg/L",
-        "0 à 4,5 µg/L"
+        "0 à 4,5 µg/L",
+        "0 à 10 µg/L"
       ],
       "bonnes": [
         0
@@ -180,8 +180,8 @@
       "choix": [
         "Le multiplier par 2",
         "Le diviser par 2",
-        "Le multiplier par 4",
-        "Le diviser par 4"
+        "Le multiplier par 1,5",
+        "Y ajouter 2 µg/L"
       ],
       "bonnes": [
         0
@@ -211,9 +211,9 @@
       "enonce": "Quand répéter un APS élevé si le toucher rectal est normal ?",
       "choix": [
         "Dans 4 à 12 semaines",
-        "Dans 1 à 3 jours",
-        "Dans 1 an",
-        "Dans 2 ans"
+        "Dans 1 semaine",
+        "Dans 6 mois",
+        "Dans 12 mois"
       ],
       "bonnes": [
         0
@@ -241,12 +241,12 @@
         "KE-083-02",
         "KE-083-06"
       ],
-      "enonce": "Que faire devant une prostate dure ou irrégulière au toucher rectal ?",
+      "enonce": "Homme de 63 ans, APS à 2,1 µg/L, nodule dur au lobe droit de la prostate au toucher rectal : que faire ?",
       "choix": [
         "Diriger en urologie",
-        "Répéter l'APS d'abord",
-        "Revoir dans 1 an",
-        "Prescrire un antibiotique"
+        "Répéter l'APS bientôt",
+        "Doser l'APS libre",
+        "Revoir dans un an"
       ],
       "bonnes": [
         0
@@ -276,9 +276,9 @@
       "enonce": "Quel facteur peut élever l'APS de façon importante ?",
       "choix": [
         "Une sonde urinaire récente",
-        "Une relation sexuelle",
-        "Une sortie à vélo",
-        "Un toucher rectal"
+        "Un toucher rectal",
+        "Une éjaculation la veille",
+        "Une sortie à vélo"
       ],
       "bonnes": [
         0
@@ -308,9 +308,9 @@
       "enonce": "Après un APS normal pour l'âge, quel délai minimal avant de le répéter ?",
       "choix": [
         "2 ans",
-        "3 mois",
         "6 mois",
-        "1 an"
+        "12 mois",
+        "18 mois"
       ],
       "bonnes": [
         0
@@ -341,9 +341,9 @@
       "enonce": "Quel test faut-il éviter devant des signes de prostatite aiguë ?",
       "choix": [
         "Le dosage de l'APS",
+        "L'hémoculture",
         "La culture d'urine",
-        "L'analyse d'urine",
-        "L'examen de la prostate"
+        "Le dépistage des ITSS"
       ],
       "bonnes": [
         0
@@ -374,8 +374,8 @@
       "choix": [
         "Prostate très douloureuse",
         "Prostate dure et irrégulière",
-        "Prostate petite et indolore",
-        "Testicule rétracté"
+        "Prostate grosse et indolore",
+        "Prostate asymétrique et ferme"
       ],
       "bonnes": [
         0
@@ -405,9 +405,9 @@
       "enonce": "Chez quel adulte l'infection urinaire est-elle d'emblée considérée comme compliquée ?",
       "choix": [
         "Chez l'homme adulte",
+        "Chez la femme ménopausée",
         "Chez la femme de 30 ans",
-        "Chez la femme âgée",
-        "Chez la sportive"
+        "Chez la femme active sexuellement"
       ],
       "bonnes": [
         0
@@ -441,7 +441,7 @@
       "enonce": "Une baisse de l'APS sous antibiotiques exclut-elle un cancer de la prostate ?",
       "choix": [
         "Non, elle ne l'exclut pas",
-        "Oui, elle l'exclut",
+        "Oui, si elle se normalise",
         "Oui, si baisse de moitié",
         "Oui, après deux dosages"
       ],
@@ -473,9 +473,9 @@
       "enonce": "Quel examen est obligatoire dans l'évaluation initiale de symptômes du bas appareil urinaire ?",
       "choix": [
         "L'analyse d'urine",
-        "La cystoscopie",
-        "L'échographie prostatique",
-        "L'étude urodynamique"
+        "La cytologie urinaire",
+        "La débitmétrie",
+        "L'échographie vésicale"
       ],
       "bonnes": [
         0
@@ -509,9 +509,9 @@
       "enonce": "Quel questionnaire mesure objectivement les symptômes d'HBP ?",
       "choix": [
         "L'IPSS",
-        "Le PHQ-9",
         "L'AUDIT",
-        "Le STOP-Bang"
+        "Le CAT",
+        "L'IIEF"
       ],
       "bonnes": [
         0
@@ -541,9 +541,9 @@
       "enonce": "Quel dépistage envisager chez l'homme de plus de 50 ans qui a une nycturie ?",
       "choix": [
         "L'apnée du sommeil",
-        "Le cancer du côlon",
         "L'hypothyroïdie",
-        "L'anémie ferriprive"
+        "L'hypercalcémie",
+        "L'insuffisance surrénale"
       ],
       "bonnes": [
         0
@@ -573,9 +573,9 @@
       "enonce": "Que proposer à l'homme dont l'IPSS est inférieur à 7 ?",
       "choix": [
         "Habitudes de vie et attente",
-        "Alphabloquant dès maintenant",
-        "Résection transurétrale",
-        "Finastéride et tamsulosine"
+        "Tamsulosine d'emblée",
+        "Finastéride d'emblée",
+        "Consultation en urologie"
       ],
       "bonnes": [
         0
@@ -605,9 +605,9 @@
       "enonce": "Quel conseil d'habitudes de vie aide la nycturie liée à l'HBP ?",
       "choix": [
         "Boire moins avant le coucher",
-        "Boire plus le soir",
-        "Prendre un décongestionnant",
-        "Boire un café au coucher"
+        "Boire moins dès le matin",
+        "Prendre un antihistaminique au coucher",
+        "Uriner aux trois heures"
       ],
       "bonnes": [
         0
@@ -637,9 +637,9 @@
       "enonce": "Quel traitement est de première intention pour des symptômes d'HBP dérangeants ?",
       "choix": [
         "Un alphabloquant",
-        "Un antibiotique",
-        "Un antimuscarinique seul",
-        "Une chirurgie"
+        "Un antimuscarinique",
+        "De la desmopressine",
+        "Du finastéride seul"
       ],
       "bonnes": [
         0
@@ -669,9 +669,9 @@
       "enonce": "À partir de quel volume prostatique un inhibiteur de la 5-alpha-réductase est-il efficace ?",
       "choix": [
         "Plus de 30 cc",
-        "Plus de 5 cc",
-        "Plus de 10 cc",
-        "Plus de 100 cc"
+        "Plus de 15 cc",
+        "Plus de 20 cc",
+        "Plus de 60 cc"
       ],
       "bonnes": [
         0
@@ -703,7 +703,7 @@
         "L'étourdissement",
         "La gynécomastie",
         "La baisse de libido",
-        "La rétention urinaire"
+        "La toux sèche"
       ],
       "bonnes": [
         0
@@ -737,9 +737,9 @@
       "enonce": "Quelle situation est une indication de chirurgie pour l'HBP ?",
       "choix": [
         "Rétention urinaire récidivante",
-        "Nycturie 1 fois par nuit",
-        "IPSS de 5 sans gêne",
-        "Jet urinaire un peu faible"
+        "Nycturie trois fois par nuit",
+        "Prostate de 50 cc",
+        "IPSS de 12 stable"
       ],
       "bonnes": [
         0
@@ -769,9 +769,9 @@
       "enonce": "Après 10 ans de surveillance active, quelle proportion d'hommes évitent encore un traitement ?",
       "choix": [
         "Environ 64 %",
-        "Environ 10 %",
-        "Environ 30 %",
-        "Environ 95 %"
+        "Environ 25 %",
+        "Environ 40 %",
+        "Environ 90 %"
       ],
       "bonnes": [
         0
@@ -835,7 +835,7 @@
         "Densitométrie et FRAX",
         "Scintigraphie osseuse",
         "Échographie cardiaque",
-        "Endoscopie digestive"
+        "TSH et prolactine"
       ],
       "bonnes": [
         0
@@ -865,9 +865,9 @@
       "enonce": "Après une prostatectomie radicale, quel APS évoque une récidive biochimique ?",
       "choix": [
         "Plus de 0,2 µg/L",
-        "Plus de 4,0 µg/L",
-        "Plus de 6,5 µg/L",
-        "Plus de 10 µg/L"
+        "Plus de 1,0 µg/L",
+        "Plus de 2,0 µg/L",
+        "Plus de 4,0 µg/L"
       ],
       "bonnes": [
         0
@@ -902,8 +902,8 @@
       "choix": [
         "Nadir plus 2 µg/L",
         "Nadir plus 0,2 µg/L",
-        "APS au-dessus de 4",
-        "APS au-dessus de 6,5"
+        "Nadir plus 1 µg/L",
+        "APS au-dessus de 4 µg/L"
       ],
       "bonnes": [
         0
@@ -933,9 +933,9 @@
       "enonce": "Quel symptôme évoque une récidive d'un cancer de la prostate traité ?",
       "choix": [
         "Douleur osseuse progressive",
-        "Toux sèche passagère",
+        "Nycturie de longue date",
         "Bouffées de chaleur",
-        "Constipation légère"
+        "Dysfonction érectile stable"
       ],
       "bonnes": [
         0
@@ -965,9 +965,9 @@
       "enonce": "Quelle préoccupation psychologique est fréquente après un cancer de la prostate ?",
       "choix": [
         "La peur de la récidive",
-        "L'euphorie persistante",
-        "La fuite des idées",
-        "Les hallucinations"
+        "La culpabilité envers l'équipe",
+        "Le déni du diagnostic",
+        "La peur des hôpitaux"
       ],
       "bonnes": [
         0

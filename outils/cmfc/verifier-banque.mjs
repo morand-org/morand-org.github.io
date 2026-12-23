@@ -10,7 +10,8 @@
    - question formulée de façon positive, choix sans descripteur absolu ni vague,
      bonne réponse ni nettement plus longue ni nettement plus courte que les autres.
    Questions éclair (eclair/*.json, format court choisi par le propriétaire le 17 déc. 2026) :
-   - une phrase interrogative de 30 mots au plus, sans consigne ;
+   - une phrase interrogative de 45 mots au plus (mini-cas permis), sans consigne ;
+   - faux choix plausibles : des erreurs qu'un résident ferait vraiment (demande du propriétaire, 23 déc. 2026) ;
    - quatre choix de un à six mots, une seule bonne réponse, de longueur semblable ;
    - correction d'une ou deux phrases (60 mots au plus), avec source et objectif du sujet, comme les cas. */
 import fs from "node:fs";
@@ -35,6 +36,8 @@ const NOMBRES = { 2: "DEUX", 3: "TROIS", 4: "QUATRE", 5: "CINQ" };
 // Distracteurs invraisemblables (guide de rédaction du CMFC, août 2026 : chaque distracteur doit pouvoir tenter
 // un candidat peu préparé). Ces mots trahissent un choix de remplissage ; permis seulement dans une bonne réponse.
 const REMPLISSAGE = /(?<![\p{L}])(caries?|gingivites?|myopie|presbytie|daltonisme|calvitie|shampo+ing|oreiller|acné|onychomycose|appendicectomie|varicelle|shampooing|pointure|statut fiscal|ongles cassants|couleur (?:du comprimé|des comprimés)|larmes artificielles)(?![\p{L}])/iu;
+// Remplissage propre aux questions éclair : faux choix absurdes retirés le 23 déc. 2026, à ne pas réintroduire.
+const REMPLISSAGE_ECLAIR = /(?<![\p{L}])(selles? de la veille|homéopathie|cure thermale|manteau|voisins?|voisinage|dentiste|bibliothèque|cri primal|fabricant|marque du|péremption|cristaux de|réflexologie|bagages?|héritage|passeport|sablier|livreur|camping|bronzer|crayon|chaussures?|coiffeur|horoscope|signe astrologique|taille du pénis|encre)(?![\p{L}])/iu;
 // Descripteurs absolus ou vagues interdits dans les choix ; « tous les 3 mois » (une fréquence) reste permis.
 const ABSOLU = /(?<![\p{L}])(toujours|jamais|aucun|aucune|complètement|rarement|souvent|(?:tous|toutes)(?!\s+les\s+(?:\d|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|jours|semaines|mois|ans|heures)))(?![\p{L}])/iu;
 // Question formulée par la négative (dans la phrase interrogative seulement : la mise en situation peut décrire un signe absent).
@@ -200,7 +203,7 @@ for (const f of fs.existsSync(path.join(DOSSIER, "eclair")) ? jsonDe("eclair") :
     if (PHASES.includes(x.phase)) comptePhasesEclair[x.phase]++;
     const e = x.enonce || "";
     verifier(`${n} : une seule phrase interrogative`, e.endsWith("?") && (e.match(/\?/g) || []).length === 1 && phrases(e) === 1, e);
-    verifier(`${n} : énoncé de 30 mots au plus`, mots(e) >= 4 && mots(e) <= 30, mots(e));
+    verifier(`${n} : énoncé de 45 mots au plus`, mots(e) >= 4 && mots(e) <= 45, mots(e));
     verifier(`${n} : sans consigne`, !/Choisissez/.test(e));
     verifier(`${n} : question formulée de façon positive`, !NEGATIF.test(e), (e.match(NEGATIF) || [])[0]);
     const choix = x.choix || [], bonnes = x.bonnes || [];
@@ -209,7 +212,7 @@ for (const f of fs.existsSync(path.join(DOSSIER, "eclair")) ? jsonDe("eclair") :
     choix.forEach((c, i) => {
       verifier(`${n} : choix ${i} de un à six mots`, mots(c) >= 1 && mots(c) <= 6, c);
       verifier(`${n} : choix ${i} sans descripteur absolu ni vague`, !ABSOLU.test(c), (c.match(ABSOLU) || [])[0] + " | " + c);
-      verifier(`${n} : choix ${i} vraisemblable (pas de remplissage)`, x.bonnes.includes(i) || !REMPLISSAGE.test(c), c);
+      verifier(`${n} : choix ${i} vraisemblable (pas de remplissage)`, x.bonnes.includes(i) || (!REMPLISSAGE.test(c) && !REMPLISSAGE_ECLAIR.test(c)), c);
       verifier(`${n} : choix ${i} sans point final`, !/\.$/.test(c), c);
     });
     if (choix.length === 4 && bonnes.length === 1) {

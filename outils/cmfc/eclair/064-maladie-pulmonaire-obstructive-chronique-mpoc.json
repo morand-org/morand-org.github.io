@@ -15,9 +15,9 @@
       "enonce": "Chez quel patient symptomatique faut-il soupçonner particulièrement une MPOC ?",
       "choix": [
         "Le patient qui a fumé",
-        "Le patient allergique au pollen",
-        "Le patient âgé de 25 ans",
-        "Le patient qui fait du sport"
+        "Le non-fumeur atopique",
+        "Le jeune asthmatique",
+        "Le patient obèse"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Quel symptôme, chez un fumeur, doit faire soupçonner une MPOC ?",
       "choix": [
         "Une toux prolongée",
-        "Une voix nasonnée",
         "Un ronflement nocturne",
-        "Une odynophagie"
+        "Une hémoptysie isolée",
+        "Une douleur pleurale"
       ],
       "bonnes": [
         0
@@ -79,9 +79,9 @@
       "enonce": "Quel rapport VEMS/CVF après bronchodilatateur confirme une MPOC ?",
       "choix": [
         "Moins de 0,70",
-        "Moins de 0,90",
-        "Plus de 0,70",
-        "Plus de 0,80"
+        "Moins de 0,60",
+        "Moins de 0,80",
+        "Moins de 0,90"
       ],
       "bonnes": [
         0
@@ -113,7 +113,7 @@
         "Une spirométrie",
         "Une radiographie pulmonaire",
         "Un dosage des éosinophiles",
-        "Un essai de deux mois"
+        "Un débit de pointe"
       ],
       "bonnes": [
         0
@@ -143,9 +143,9 @@
       "enonce": "Quelle mesure sert à évaluer la sévérité de l'obstruction dans la MPOC ?",
       "choix": [
         "Le VEMS après bronchodilatateur",
-        "La CVF avant bronchodilatateur",
-        "Le débit de pointe",
-        "La saturation au repos"
+        "La CVF après bronchodilatateur",
+        "Le rapport VEMS/CVF",
+        "La saturation à l'effort"
       ],
       "bonnes": [
         0
@@ -176,7 +176,7 @@
       "choix": [
         "Suivre son évolution",
         "Reconfirmer le diagnostic",
-        "Doser le salbutamol",
+        "Choisir l'inhalateur",
         "Dépister un cancer"
       ],
       "bonnes": [
@@ -207,9 +207,9 @@
       "enonce": "Combien d'exacerbations modérées en un an classent un patient atteint de MPOC à risque élevé ?",
       "choix": [
         "Au moins 2",
-        "Au moins 4",
-        "Au moins 6",
-        "Au moins 8"
+        "Au moins 1",
+        "Au moins 3",
+        "Au moins 4"
       ],
       "bonnes": [
         0
@@ -239,9 +239,9 @@
       "enonce": "Quelle exacerbation de MPOC suffit, à elle seule, à classer le patient à risque élevé ?",
       "choix": [
         "Une hospitalisation",
+        "Une cure de prednisone",
         "Un antibiotique oral",
-        "Une prednisone orale",
-        "Un rhume banal"
+        "Un appel au 811"
       ],
       "bonnes": [
         0
@@ -272,8 +272,8 @@
       "choix": [
         "Le score CAT",
         "Le score PRAM",
-        "Le score de Wells",
-        "Le score CHADS-65"
+        "Le score ACQ",
+        "Le score STOP-Bang"
       ],
       "bonnes": [
         0
@@ -307,9 +307,9 @@
       "enonce": "Quel traitement initial choisir pour une MPOC à faible risque avec un CAT de 10 ou plus ?",
       "choix": [
         "AMLA-BALA",
-        "CSI seul",
         "CSI-BALA",
-        "Théophylline"
+        "BACA au besoin",
+        "Triple thérapie"
       ],
       "bonnes": [
         0
@@ -411,9 +411,9 @@
       "enonce": "Quel risque du macrolide d'entretien faut-il peser avant de le prescrire dans la MPOC ?",
       "choix": [
         "La baisse de l'audition",
-        "L'hypoglycémie",
-        "L'hypothyroïdie",
-        "La neuropathie"
+        "L'insuffisance rénale",
+        "L'hyperglycémie",
+        "La cataracte"
       ],
       "bonnes": [
         0
@@ -443,9 +443,9 @@
       "enonce": "Quelle pharmacothérapie d'arrêt tabagique figure parmi les options recommandées par le GÉCSSP ?",
       "choix": [
         "La cytisine",
-        "Le lorazépam",
         "La naltrexone",
-        "La prégabaline"
+        "La clonidine",
+        "La mirtazapine"
       ],
       "bonnes": [
         0
@@ -511,9 +511,9 @@
       "enonce": "Dans quel délai après une exacerbation de MPOC proposer la réadaptation pulmonaire ?",
       "choix": [
         "Dans le mois",
+        "Après 3 mois",
         "Après 6 mois",
-        "Après 1 an",
-        "Après 2 ans"
+        "Après 1 an"
       ],
       "bonnes": [
         0
@@ -544,7 +544,7 @@
       "choix": [
         "Les opioïdes oraux",
         "L'oxygène sans hypoxémie",
-        "La théophylline",
+        "Les benzodiazépines orales",
         "La prednisone d'entretien"
       ],
       "bonnes": [
@@ -615,9 +615,9 @@
       "enonce": "Quand aborder la planification préalable des soins d'un patient atteint de MPOC terminale stable ?",
       "choix": [
         "Tôt et de façon répétée",
-        "À la prochaine crise",
-        "Quand il sera inapte",
-        "Aux soins intensifs"
+        "À la prochaine exacerbation",
+        "À la perte d'aptitude",
+        "À l'admission aux soins intensifs"
       ],
       "bonnes": [
         0
@@ -652,9 +652,9 @@
       "enonce": "Quel choix la planification préalable des soins prévoit-elle de faire avec le patient ?",
       "choix": [
         "Le choix d'un mandataire",
-        "Le choix d'une pharmacie",
-        "Le choix d'un inhalateur",
-        "Le choix d'un CHSLD"
+        "Le choix d'un notaire",
+        "Le choix d'un CHSLD",
+        "Le choix d'un pneumologue"
       ],
       "bonnes": [
         0
@@ -684,9 +684,9 @@
       "enonce": "Quelle mesure non pharmacologique la SCT juge-t-elle essentielle dans la MPOC, avec l'arrêt tabagique ?",
       "choix": [
         "La vaccination",
-        "Le régime sans gluten",
-        "La chambre hyperbare",
-        "L'acupuncture"
+        "L'oxygène de confort",
+        "La restriction hydrique",
+        "Le repos relatif"
       ],
       "bonnes": [
         0
@@ -716,9 +716,9 @@
       "enonce": "Que faut-il revoir régulièrement dans l'éducation à l'autogestion de la MPOC ?",
       "choix": [
         "La technique d'inhalation",
+        "La spirométrie mensuelle",
         "La radiographie annuelle",
-        "Le dosage de théophylline",
-        "L'échocardiographie"
+        "Le dosage de l'alpha-1"
       ],
       "bonnes": [
         0

@@ -15,9 +15,9 @@
       "enonce": "Que faire d'une liste de huit problèmes apportée par un patient ?",
       "choix": [
         "La lire en entier",
-        "Traiter le premier",
-        "Reporter la visite",
-        "La garder pour plus tard"
+        "Traiter les trois premiers",
+        "Lui demander de choisir",
+        "La confier à l'infirmière"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Quelle question repère la raison principale d'une visite ?",
       "choix": [
         "Que craignez-vous le plus ?",
-        "Depuis quand avez-vous mal ?",
-        "Qui vous a envoyé ici ?",
-        "Avez-vous passé des examens ?"
+        "Lequel dure depuis longtemps ?",
+        "Avez-vous passé des examens ?",
+        "Prenez-vous vos médicaments ?"
       ],
       "bonnes": [
         0
@@ -84,8 +84,8 @@
       "choix": [
         "Patient et médecin ensemble",
         "Le médecin selon la gravité",
-        "Le patient selon ses goûts",
-        "Le spécialiste consulté"
+        "Le patient selon la douleur",
+        "L'infirmière au triage"
       ],
       "bonnes": [
         0
@@ -120,8 +120,8 @@
       "choix": [
         "Ses trois questions principales",
         "Son histoire médicale complète",
-        "Ses antécédents familiaux",
-        "Ses repas du dernier mois"
+        "Chaque symptôme de la semaine",
+        "Ses résultats d'analyses récents"
       ],
       "bonnes": [
         0
@@ -152,8 +152,8 @@
       "choix": [
         "Un trouble anxieux",
         "Un trouble bipolaire",
-        "Une schizophrénie",
-        "Un autisme"
+        "Un trouble factice",
+        "Un trouble psychotique"
       ],
       "bonnes": [
         0
@@ -189,7 +189,7 @@
         "L'hypothyroïdie",
         "L'hyperlipidémie",
         "L'ostéoporose",
-        "L'hémochromatose"
+        "L'hyperuricémie"
       ],
       "bonnes": [
         0
@@ -219,9 +219,9 @@
       "enonce": "Que garder à l'esprit après un diagnostic d'anxiété chez une personne aux symptômes multiples ?",
       "choix": [
         "Une maladie organique reste possible",
-        "Le suivi devient superflu",
-        "Les symptômes sont volontaires",
-        "Un bilan mensuel devient nécessaire"
+        "Le bilan organique est terminé",
+        "Les symptômes sont intentionnels",
+        "Un anxiolytique confirmera le diagnostic"
       ],
       "bonnes": [
         0
@@ -251,9 +251,9 @@
       "enonce": "Que dépister périodiquement chez une personne atteinte de plusieurs maladies chroniques ?",
       "choix": [
         "La dépression",
-        "La scoliose",
-        "La maladie de Paget",
-        "L'hypercorticisme"
+        "L'hypothyroïdie",
+        "La démence",
+        "L'anémie"
       ],
       "bonnes": [
         0
@@ -287,9 +287,9 @@
       "enonce": "Quelle proportion des personnes ayant subi un accident vasculaire cérébral vivent une dépression ou une anxiété ?",
       "choix": [
         "20 à 50 %",
-        "1 à 2 %",
-        "5 à 8 %",
-        "90 à 95 %"
+        "5 à 10 %",
+        "10 à 15 %",
+        "70 à 80 %"
       ],
       "bonnes": [
         0
@@ -319,9 +319,9 @@
       "enonce": "Comment nomme-t-on un médicament prescrit pour traiter l'effet indésirable d'un autre ?",
       "choix": [
         "Une cascade",
-        "Une synergie",
+        "Une interaction",
         "Une tolérance",
-        "Une potentialisation"
+        "Une duplication"
       ],
       "bonnes": [
         0
@@ -353,7 +353,7 @@
         "L'amlodipine",
         "Le candésartan",
         "L'indapamide",
-        "Le périndopril"
+        "Le bisoprolol"
       ],
       "bonnes": [
         0
@@ -383,9 +383,9 @@
       "enonce": "Que faut-il ajouter à la liste des médicaments d'ordonnance ?",
       "choix": [
         "Les produits de santé naturels",
-        "Les médicaments du conjoint",
-        "Les vaccins de l'enfance",
-        "Les aliments enrichis"
+        "Les allergies saisonnières",
+        "Les vaccins reçus récemment",
+        "Les médicaments cessés à l'enfance"
       ],
       "bonnes": [
         0
@@ -415,9 +415,9 @@
       "enonce": "Quand revoir les médicaments d'un aîné ?",
       "choix": [
         "Au congé de l'hôpital",
-        "À son anniversaire",
-        "Tous les cinq ans",
-        "À sa demande seulement"
+        "À 80 ans révolus",
+        "Aux trois ans",
+        "Dès dix médicaments"
       ],
       "bonnes": [
         0
@@ -447,9 +447,9 @@
       "enonce": "Quelle proportion des aînés prend cinq médicaments ou plus de façon régulière ?",
       "choix": [
         "Environ 27 %",
-        "Environ 3 %",
-        "Environ 75 %",
-        "Environ 95 %"
+        "Environ 10 %",
+        "Environ 50 %",
+        "Environ 70 %"
       ],
       "bonnes": [
         0
@@ -479,9 +479,9 @@
       "enonce": "Quel but viser dans la révision d'une polypharmacie ?",
       "choix": [
         "Simplifier le traitement",
-        "Uniformiser les marques",
-        "Remplacer par des sirops",
-        "Ajouter un supplément"
+        "Atteindre chaque cible des guides",
+        "Remplacer par des génériques",
+        "Réduire à cinq médicaments"
       ],
       "bonnes": [
         0
@@ -511,9 +511,9 @@
       "enonce": "Que faire avant de prescrire un nouveau médicament à un aîné ?",
       "choix": [
         "Un bilan comparatif",
-        "Une radiographie",
-        "Un test d'allergie",
-        "Une densitométrie"
+        "Un test cognitif",
+        "Un électrocardiogramme",
+        "Un essai de placebo"
       ],
       "bonnes": [
         0
@@ -544,7 +544,7 @@
       "choix": [
         "L'isolement",
         "L'illettrisme",
-        "Le chômage",
+        "La maltraitance",
         "L'endettement"
       ],
       "bonnes": [
@@ -576,8 +576,8 @@
       "choix": [
         "Visites brèves et planifiées",
         "Visites longues sur demande",
-        "Refus de rendez-vous",
-        "Transfert à l'urgence"
+        "Suivi en spécialité",
+        "Rendez-vous seulement si urgent"
       ],
       "bonnes": [
         0

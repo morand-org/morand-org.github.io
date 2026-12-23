@@ -15,9 +15,9 @@
       "enonce": "Quels soins offre-t-on à une victime d'agression qui refuse les prélèvements médicolégaux ?",
       "choix": [
         "Les mêmes soins médicaux",
-        "Seulement un soutien psychologique",
-        "Seulement un suivi policier",
-        "Des soins après la plainte"
+        "Un soutien psychologique seul",
+        "Des soins après la plainte",
+        "Un suivi en CLSC seulement"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Jusqu'à quel délai après l'agression peut-on encore chercher des lésions et prévenir une grossesse ?",
       "choix": [
         "5 jours",
-        "12 heures",
         "24 heures",
-        "30 jours"
+        "72 heures",
+        "10 jours"
       ],
       "bonnes": [
         0
@@ -79,9 +79,9 @@
       "enonce": "Quel test fait-on dès la première visite chez l'adolescente ou l'adulte agressée ?",
       "choix": [
         "Un test de grossesse",
+        "Un test Pap",
         "Une échographie pelvienne",
-        "Un test VPH",
-        "Un dosage de la FSH"
+        "Un dosage de progestérone"
       ],
       "bonnes": [
         0
@@ -112,9 +112,9 @@
       "enonce": "Après une agression, quand refait-on le test de grossesse si les menstruations tardent ?",
       "choix": [
         "Après 21 jours",
-        "Après 7 jours",
-        "Après 60 jours",
-        "Après 90 jours"
+        "Après 10 jours",
+        "Après 35 jours",
+        "Après 60 jours"
       ],
       "bonnes": [
         0
@@ -145,8 +145,8 @@
       "choix": [
         "72 heures",
         "24 heures",
-        "7 jours",
-        "14 jours"
+        "48 heures",
+        "7 jours"
       ],
       "bonnes": [
         0
@@ -176,8 +176,8 @@
       "enonce": "Combien de temps dure la prophylaxie contre le VIH ?",
       "choix": [
         "28 jours",
-        "3 jours",
         "7 jours",
+        "14 jours",
         "90 jours"
       ],
       "bonnes": [
@@ -208,9 +208,9 @@
       "enonce": "Que reçoit la victime non immune contre l'hépatite B, en plus du vaccin ?",
       "choix": [
         "Des immunoglobulines",
-        "Un antiviral",
+        "Un antiviral oral",
         "De l'interféron",
-        "Une seconde sérologie"
+        "Une double dose de vaccin"
       ],
       "bonnes": [
         0
@@ -241,7 +241,7 @@
       "choix": [
         "HBsAg et anti-HBs",
         "HBeAg et anti-HBe",
-        "Anti-HAV et anti-VHC",
+        "Anti-HBc IgM seulement",
         "Charge virale du VHB"
       ],
       "bonnes": [
@@ -273,7 +273,7 @@
       "choix": [
         "Source probablement non porteuse",
         "Agresseur connu de la victime",
-        "Victime sous contraception orale",
+        "Victime vaccinée contre l'hépatite",
         "Absence de lésion visible"
       ],
       "bonnes": [
@@ -305,8 +305,8 @@
       "choix": [
         "Le stérilet au cuivre",
         "Le lévonorgestrel",
-        "L'anneau vaginal",
-        "Le timbre contraceptif"
+        "L'ulipristal",
+        "La méthode de Yuzpe"
       ],
       "bonnes": [
         0
@@ -336,9 +336,9 @@
       "enonce": "Comment inscrit-on les paroles de la victime au dossier ?",
       "choix": [
         "Entre guillemets, avec contexte",
-        "En les résumant de mémoire",
-        "En termes juridiques précis",
-        "Avec un avis personnel"
+        "En les résumant",
+        "En termes médicaux précis",
+        "Avec votre impression clinique"
       ],
       "bonnes": [
         0
@@ -368,9 +368,9 @@
       "enonce": "Quelle information a sa place au dossier d'une victime ?",
       "choix": [
         "Une ecchymose de 3 cm",
-        "Une rumeur du voisinage",
-        "Un doute du médecin",
-        "Un avis sur l'agresseur"
+        "Un doute sur son récit",
+        "Un avis sur l'agresseur",
+        "Une opinion juridique"
       ],
       "bonnes": [
         0
@@ -401,9 +401,9 @@
       "enonce": "Que prouve l'absence de marques physiques après une agression ?",
       "choix": [
         "Rien de précis",
-        "Un accord",
-        "Un mensonge",
-        "Un geste léger"
+        "Un consentement",
+        "Une fausse déclaration",
+        "Une agression légère"
       ],
       "bonnes": [
         0
@@ -433,9 +433,9 @@
       "enonce": "Quelle attitude adopte le soignant devant le récit d'une victime ?",
       "choix": [
         "La croire",
-        "Vérifier ses dires",
-        "Demander un témoin",
-        "Attendre la police"
+        "Vérifier sa version",
+        "Rester sceptique",
+        "Attendre l'enquête"
       ],
       "bonnes": [
         0
@@ -465,9 +465,9 @@
       "enonce": "Que fait-on quand la victime veut arrêter l'examen en cours ?",
       "choix": [
         "On arrête aussitôt",
-        "On termine rapidement",
-        "On négocie quelques minutes",
-        "On la fait signer"
+        "On finit le prélèvement",
+        "On lui demande d'attendre",
+        "On appelle un collègue"
       ],
       "bonnes": [
         0
@@ -497,9 +497,9 @@
       "enonce": "Qu'explique-t-on à un homme agressé qui dit avoir eu une érection ?",
       "choix": [
         "Ce n'est pas un consentement",
-        "C'est un signe d'attirance",
-        "C'est un trouble sexuel",
-        "C'est physiquement impossible"
+        "C'est un signe de plaisir",
+        "C'est un indice d'ambivalence",
+        "C'est à déclarer au policier"
       ],
       "bonnes": [
         0
@@ -531,7 +531,7 @@
         "À la victime et ses proches",
         "À la victime seulement",
         "Aux victimes mineures",
-        "Aux victimes blessées"
+        "Aux victimes avec TSPT"
       ],
       "bonnes": [
         0
@@ -561,8 +561,8 @@
       "enonce": "À quelles victimes propose-t-on une visite médicale de relance ?",
       "choix": [
         "À chacune d'elles",
-        "À celles qui ont porté plainte",
         "Aux victimes enceintes",
+        "Aux victimes traitées",
         "Aux victimes blessées"
       ],
       "bonnes": [
@@ -594,8 +594,8 @@
       "choix": [
         "La lui offrir de nouveau",
         "Respecter ce refus définitif",
-        "L'imposer",
-        "Fermer son dossier"
+        "Attendre qu'elle en reparle",
+        "Clore le volet psychologique"
       ],
       "bonnes": [
         0
@@ -625,9 +625,9 @@
       "enonce": "Dépression et symptômes physiques inexpliqués : quel antécédent faut-il chercher avec tact ?",
       "choix": [
         "Une agression sexuelle",
-        "Un séjour en camping",
-        "Une otite d'enfance",
-        "Une chirurgie dentaire"
+        "Une adoption",
+        "Une commotion légère",
+        "Un trouble d'apprentissage"
       ],
       "bonnes": [
         0
@@ -657,9 +657,9 @@
       "enonce": "Pourquoi interroger aussi les hommes sur une agression passée ?",
       "choix": [
         "Peu la dévoilent d'eux-mêmes",
-        "Ils en sont protégés",
-        "Ils exagèrent leurs symptômes",
-        "La loi l'exige"
+        "Leur risque dépasse celui des femmes",
+        "La loi l'exige chez l'adulte",
+        "Ils en souffrent moins"
       ],
       "bonnes": [
         0
@@ -690,8 +690,8 @@
       "enonce": "Quel risque évalue-t-on en priorité quand une victime ne dort plus ?",
       "choix": [
         "Le suicide",
+        "La psychose",
         "L'apnée du sommeil",
-        "L'anémie",
         "L'épilepsie"
       ],
       "bonnes": [
@@ -722,9 +722,9 @@
       "enonce": "Au Québec, combien de temps la victime indécise a-t-elle pour remettre la trousse à la police ?",
       "choix": [
         "14 jours",
-        "48 heures",
         "5 jours",
-        "6 mois"
+        "7 jours",
+        "30 jours"
       ],
       "bonnes": [
         0

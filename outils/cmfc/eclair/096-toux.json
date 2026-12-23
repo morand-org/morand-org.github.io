@@ -15,9 +15,9 @@
       "enonce": "Combien de temps dure en moyenne une toux virale chez l'adulte ?",
       "choix": [
         "18 jours",
-        "5 jours",
+        "7 jours",
         "10 jours",
-        "45 jours"
+        "30 jours"
       ],
       "bonnes": [
         0
@@ -49,7 +49,7 @@
         "Si une pneumonie est soupçonnée",
         "Si les crachats sont verts",
         "Si la toux dure deux semaines",
-        "Si le patient insiste"
+        "Si une sibilance est entendue"
       ],
       "bonnes": [
         0
@@ -79,9 +79,9 @@
       "enonce": "Quel antécédent récent définit une toux postinfectieuse ?",
       "choix": [
         "Infection respiratoire",
-        "Exposition au radon",
-        "Voyage en avion",
-        "Vaccination antigrippale"
+        "Exposition professionnelle",
+        "Exacerbation d'asthme",
+        "Prise de périndopril"
       ],
       "bonnes": [
         0
@@ -115,9 +115,9 @@
       "enonce": "À partir de quelle durée une toux de l'adulte est-elle chronique ?",
       "choix": [
         "Huit semaines",
-        "Deux semaines",
-        "Quatre semaines",
-        "Six mois"
+        "Trois semaines",
+        "Six semaines",
+        "Douze semaines"
       ],
       "bonnes": [
         0
@@ -148,9 +148,9 @@
       "enonce": "Quintes de toux suivies de vomissements : quelle infection chercher ?",
       "choix": [
         "Coqueluche",
-        "Mononucléose",
-        "Rougeole",
-        "Scarlatine"
+        "Laryngite",
+        "Tuberculose",
+        "Bronchiolite"
       ],
       "bonnes": [
         0
@@ -180,9 +180,9 @@
       "enonce": "Quel symptôme associé à la toux justifie une radiographie rapide ?",
       "choix": [
         "Voix rauque persistante",
-        "Mal de gorge",
-        "Nez qui coule",
-        "Fatigue légère"
+        "Écoulement nasal",
+        "Toux nocturne",
+        "Crachats verdâtres"
       ],
       "bonnes": [
         0
@@ -277,9 +277,9 @@
       "enonce": "Toux sous périndopril : que faut-il faire avant d'accuser le médicament ?",
       "choix": [
         "Chercher les autres causes",
-        "Doubler la dose",
+        "Passer au candésartan",
         "Prescrire un antitussif",
-        "Mesurer le potassium"
+        "Attendre trois mois"
       ],
       "bonnes": [
         0
@@ -310,8 +310,8 @@
       "choix": [
         "Spirométrie",
         "Bronchoscopie",
-        "Test d'effort",
-        "Dosage des IgE"
+        "Dosage des IgE",
+        "Culture d'expectorations"
       ],
       "bonnes": [
         0
@@ -406,9 +406,9 @@
       "enonce": "Quelle cause digestive de toux peut réveiller un enfant ?",
       "choix": [
         "Reflux gastro-œsophagien",
-        "Maladie cœliaque",
-        "Constipation",
-        "Intolérance au lactose"
+        "Œsophagite à éosinophiles",
+        "Intolérance au lactose",
+        "Maladie cœliaque"
       ],
       "bonnes": [
         0
@@ -438,9 +438,9 @@
       "enonce": "Quelle question vise un corps étranger chez l'enfant qui tousse ?",
       "choix": [
         "S'est-il étouffé ?",
-        "Dort-il bien ?",
+        "Siffle-t-il la nuit ?",
         "A-t-il de la fièvre ?",
-        "Va-t-il à la garderie ?"
+        "Est-il vacciné ?"
       ],
       "bonnes": [
         0
@@ -470,9 +470,9 @@
       "enonce": "À partir de quel âge peut-on offrir du miel contre la toux ?",
       "choix": [
         "1 an",
-        "3 mois",
         "6 mois",
-        "4 ans"
+        "9 mois",
+        "2 ans"
       ],
       "bonnes": [
         0
@@ -503,9 +503,9 @@
       "enonce": "Quel signe de coqueluche est dangereux chez le nourrisson ?",
       "choix": [
         "Pauses respiratoires",
-        "Éternuements",
-        "Hoquet",
-        "Rougeur des joues"
+        "Fièvre à 38 °C",
+        "Toux nocturne",
+        "Rhinorrhée claire"
       ],
       "bonnes": [
         0
@@ -535,9 +535,9 @@
       "enonce": "Quelle exposition au travail peut expliquer une toux chronique ?",
       "choix": [
         "Poussières et vapeurs",
-        "Bruit continu",
-        "Vibrations",
-        "Travail de nuit"
+        "Froid et humidité",
+        "Rayonnement et chaleur",
+        "Bruit et vibrations"
       ],
       "bonnes": [
         0
@@ -567,9 +567,9 @@
       "enonce": "Toux et douleur pleurale soudaines : quel diagnostic grave envisager ?",
       "choix": [
         "Embolie pulmonaire",
-        "Rhinite allergique",
-        "Laryngite virale",
-        "Reflux gastro-œsophagien"
+        "Bronchite aiguë",
+        "Œsophagite",
+        "Costochondrite"
       ],
       "bonnes": [
         0
@@ -599,9 +599,9 @@
       "enonce": "Quel est l'effet des médicaments sur la toux postinfectieuse ?",
       "choix": [
         "Peu de bénéfice démontré",
-        "Guérison en deux jours",
-        "Prévention des récidives",
-        "Réduction des complications"
+        "Guérison deux fois plus rapide",
+        "Prévention de l'asthme",
+        "Baisse de la contagion"
       ],
       "bonnes": [
         0
@@ -632,12 +632,12 @@
       "objectifs": [
         "KE-096-01a"
       ],
-      "enonce": "Quel accident banal peut causer une toux soudaine chez l'aîné ?",
+      "enonce": "Homme de 82 ans qui se met à tousser en avalant ses pilules, puis siffle d'un seul côté : que soupçonner ?",
       "choix": [
         "L'inhalation d'un comprimé",
-        "Une chute sans fracture",
-        "Une entorse",
-        "Une brûlure superficielle"
+        "Une exacerbation d'asthme",
+        "Une embolie pulmonaire",
+        "Une insuffisance cardiaque"
       ],
       "bonnes": [
         0

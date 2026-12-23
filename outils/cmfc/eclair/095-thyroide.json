@@ -15,8 +15,8 @@
       "enonce": "À partir de quel âge l'homme est-il à risque de maladie thyroïdienne ?",
       "choix": [
         "60 ans",
-        "40 ans",
         "50 ans",
+        "65 ans",
         "70 ans"
       ],
       "bonnes": [
@@ -47,8 +47,8 @@
       "enonce": "À partir de quel âge la femme est-elle à risque de maladie thyroïdienne ?",
       "choix": [
         "50 ans",
-        "30 ans",
         "40 ans",
+        "60 ans",
         "65 ans"
       ],
       "bonnes": [
@@ -79,9 +79,9 @@
       "enonce": "Quel médicament augmente le risque d'hypothyroïdie ?",
       "choix": [
         "L'amiodarone",
-        "Le ramipril",
-        "La metformine",
-        "L'atorvastatine"
+        "Le métoprolol",
+        "La digoxine",
+        "La lamotrigine"
       ],
       "bonnes": [
         0
@@ -115,9 +115,9 @@
       "enonce": "Quel antécédent personnel augmente le risque de maladie thyroïdienne ?",
       "choix": [
         "Une maladie auto-immune",
-        "Une hernie inguinale",
-        "Une migraine",
-        "Une gonarthrose"
+        "Un diabète de type 2",
+        "Une hypertension",
+        "Une lithiase rénale"
       ],
       "bonnes": [
         0
@@ -147,9 +147,9 @@
       "enonce": "Quelle affection cardiaque justifie de dépister l'hyperthyroïdie ?",
       "choix": [
         "La fibrillation auriculaire",
-        "Le bloc de branche droit",
-        "Le souffle innocent",
-        "La péricardite"
+        "Le bloc auriculoventriculaire",
+        "La sténose aortique",
+        "La péricardite aiguë"
       ],
       "bonnes": [
         0
@@ -180,8 +180,8 @@
       "choix": [
         "L'ostéoporose",
         "L'arthrose",
-        "La goutte",
-        "La maladie de Paget"
+        "La maladie de Paget",
+        "L'ostéomalacie"
       ],
       "bonnes": [
         0
@@ -211,9 +211,9 @@
       "enonce": "Faut-il dépister la dysfonction thyroïdienne chez l'adulte asymptomatique non enceinte ?",
       "choix": [
         "Non, pas de dépistage",
-        "Oui, chaque année",
         "Oui, aux 5 ans",
-        "Oui, après 40 ans"
+        "Oui, dès 60 ans",
+        "Oui, chez la femme"
       ],
       "bonnes": [
         0
@@ -383,9 +383,9 @@
       "enonce": "Tests thyroïdiens anormaux sans anomalie palpable : faut-il une échographie ?",
       "choix": [
         "Non, pas de routine",
-        "Oui, pour confirmer",
+        "Oui, pour chercher un nodule",
         "Oui, si la TSH est basse",
-        "Oui, après 50 ans"
+        "Oui, si anti-TPO positifs"
       ],
       "bonnes": [
         0
@@ -415,9 +415,9 @@
       "enonce": "Quel examen d'imagerie sert à caractériser un nodule thyroïdien palpable ?",
       "choix": [
         "L'échographie",
+        "La scintigraphie",
         "La TDM du cou",
-        "L'IRM du cou",
-        "La radiographie du cou"
+        "L'IRM du cou"
       ],
       "bonnes": [
         0
@@ -449,7 +449,7 @@
         "La TSH",
         "La T4 libre",
         "La T3 libre",
-        "La T3 totale"
+        "La Tg"
       ],
       "bonnes": [
         0
@@ -479,9 +479,9 @@
       "enonce": "Quand la T4 libre est-elle nécessaire pour juger du traitement de remplacement ?",
       "choix": [
         "Maladie hypophysaire soupçonnée",
-        "Après une hausse de dose",
-        "Chez le patient de 65 ans",
-        "Lors du bilan annuel"
+        "Fatigue malgré une TSH normale",
+        "Hausse récente de la dose",
+        "Âge de plus de 65 ans"
       ],
       "bonnes": [
         0
@@ -515,9 +515,9 @@
       "enonce": "Après un changement de dose de lévothyroxine, quand refaire la TSH ?",
       "choix": [
         "Au moins 6 semaines après",
-        "Dès la première semaine",
-        "Dès la deuxième semaine",
-        "Pas avant 6 mois"
+        "Au moins 2 semaines après",
+        "Au moins 3 semaines après",
+        "Au moins 6 mois après"
       ],
       "bonnes": [
         0
@@ -547,9 +547,9 @@
       "enonce": "Une fois la TSH normalisée sous traitement, à quelle fréquence la vérifier ?",
       "choix": [
         "Une fois par année",
-        "Chaque mois",
         "Aux 3 mois",
-        "Aux 5 ans"
+        "Aux 6 mois",
+        "Aux 2 ans"
       ],
       "bonnes": [
         0
@@ -580,8 +580,8 @@
       "choix": [
         "La fibrillation auriculaire",
         "La bradycardie sinusale",
-        "Le bloc AV complet",
-        "La torsade de pointes"
+        "Le bloc auriculoventriculaire",
+        "Le syndrome du QT long"
       ],
       "bonnes": [
         0
@@ -612,8 +612,8 @@
       "choix": [
         "Une perte osseuse",
         "Une ostéomalacie",
-        "Une maladie de Paget",
-        "Une ostéonécrose"
+        "Une ostéonécrose",
+        "Une hypocalcémie"
       ],
       "bonnes": [
         0
@@ -643,9 +643,9 @@
       "enonce": "Au-delà de quelle TSH traite-t-on l'hypothyroïdie infraclinique ?",
       "choix": [
         "10 mU/L",
-        "4 mU/L",
-        "6 mU/L",
-        "20 mU/L"
+        "5 mU/L",
+        "7 mU/L",
+        "15 mU/L"
       ],
       "bonnes": [
         0
@@ -675,9 +675,9 @@
       "enonce": "Hypothyroïdie infraclinique non traitée : à quel intervalle doser la TSH ?",
       "choix": [
         "Aux 6 à 12 mois",
-        "Chaque mois",
-        "Aux 3 ans",
-        "Aux 5 ans"
+        "Aux 6 semaines",
+        "Aux 2 ans",
+        "Aux 3 ans"
       ],
       "bonnes": [
         0
@@ -707,9 +707,9 @@
       "enonce": "Hyperthyroïdie traitée : combien attendre avant de refaire la T4 libre et la TSH ?",
       "choix": [
         "Au moins un mois",
-        "24 heures",
-        "3 jours",
-        "Une semaine"
+        "Une semaine",
+        "Trois mois",
+        "Six mois"
       ],
       "bonnes": [
         0
@@ -739,9 +739,9 @@
       "enonce": "Patient sous lithium : à quelle fréquence surveiller la TSH ?",
       "choix": [
         "Aux 6 mois",
-        "Chaque semaine",
-        "Aux 5 ans",
-        "Chaque mois"
+        "Chaque mois",
+        "Aux 2 ans",
+        "Au besoin"
       ],
       "bonnes": [
         0
@@ -771,9 +771,9 @@
       "enonce": "Femme connue anti-TPO positive : quand doser la TSH après l'accouchement ?",
       "choix": [
         "À 3 et 6 mois",
-        "À 1 semaine",
-        "À 2 ans",
-        "À 5 ans"
+        "À 6 semaines",
+        "À 1 et 2 mois",
+        "À 12 mois"
       ],
       "bonnes": [
         0
@@ -803,9 +803,9 @@
       "enonce": "Antécédent de thyroïdite post-partum : à quelle fréquence doser la TSH ?",
       "choix": [
         "Une fois par année",
-        "Chaque mois",
-        "Aux 5 ans",
-        "Aux 10 ans"
+        "Aux 3 mois",
+        "Aux 3 ans",
+        "Aux 5 ans"
       ],
       "bonnes": [
         0
@@ -835,9 +835,9 @@
       "enonce": "Comment évolue la thyroïdite post-partum dans la plupart des cas ?",
       "choix": [
         "Légère et transitoire",
-        "Grave et permanente",
-        "Vers un cancer",
-        "Avec hospitalisation"
+        "Persistante, avec traitement à vie",
+        "Vers une maladie de Basedow",
+        "Récidivante chaque année"
       ],
       "bonnes": [
         0

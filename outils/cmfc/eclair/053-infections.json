@@ -16,8 +16,8 @@
       "choix": [
         "Non, il serait trompeur",
         "Oui, avant le pansement",
-        "Oui, chaque semaine",
-        "Oui, au bord de la plaie"
+        "Oui, si la plaie suinte",
+        "Oui, au moindre retard"
       ],
       "bonnes": [
         0
@@ -44,12 +44,12 @@
       "objectifs": [
         "KE-053-01b"
       ],
-      "enonce": "Urine malodorante sans symptôme urinaire : quelle analyse demander ?",
+      "enonce": "Résidente de 86 ans en CHSLD, urine trouble et malodorante, sans fièvre, douleur ni changement d'état : quelle analyse demander ?",
       "choix": [
         "Ni bandelette ni culture",
-        "Une culture à mi-jet",
-        "Une bandelette seule",
-        "Une cytologie urinaire"
+        "Une bandelette d'abord",
+        "Une culture par cathéter",
+        "Une culture au mi-jet"
       ],
       "bonnes": [
         0
@@ -79,9 +79,9 @@
       "enonce": "Quel type de selles analyser pour Clostridioides difficile ?",
       "choix": [
         "Selles liquides",
-        "Selles formées",
-        "Écouvillon rectal",
-        "Selles sanglantes seulement"
+        "Selles formées récentes",
+        "Selles de contrôle",
+        "Écouvillon rectal"
       ],
       "bonnes": [
         0
@@ -113,7 +113,7 @@
         "Le milieu du jet",
         "Les premières gouttes",
         "La fin du jet",
-        "Toute la miction"
+        "Les urines de 24 heures"
       ],
       "bonnes": [
         0
@@ -143,9 +143,9 @@
       "enonce": "Où frotter l'écouvillon pour une culture de gorge ?",
       "choix": [
         "Les amygdales",
-        "La langue",
-        "Les joues",
-        "Les gencives"
+        "Le palais mou",
+        "Le dos de la langue",
+        "La luette seule"
       ],
       "bonnes": [
         0
@@ -176,8 +176,8 @@
       "choix": [
         "Il demeure possible",
         "Il est écarté",
-        "Il est confirmé",
-        "Il est improbable"
+        "Il est peu probable",
+        "Il exige une hémoculture positive"
       ],
       "bonnes": [
         0
@@ -208,8 +208,8 @@
       "choix": [
         "Une hypothermie",
         "Une fièvre à 39 °C",
-        "Des frissons",
-        "Une toux sèche"
+        "Un pouls à 95",
+        "Des frissons"
       ],
       "bonnes": [
         0
@@ -239,9 +239,9 @@
       "enonce": "Quel antécédent augmente le risque de sepsis chez l'adulte ?",
       "choix": [
         "Une hospitalisation récente",
-        "Une rhinite saisonnière",
-        "Une migraine avec aura",
-        "Une hypothyroïdie traitée"
+        "Une hypothyroïdie traitée",
+        "Un reflux gastrique",
+        "Une grossesse antérieure"
       ],
       "bonnes": [
         0
@@ -271,9 +271,9 @@
       "enonce": "Aîné léthargique, culture d'urine positive, sans symptôme urinaire : quelle conclusion ?",
       "choix": [
         "Une autre cause à chercher",
-        "Une cystite prouvée",
-        "Une pyélonéphrite probable",
-        "Une prostatite"
+        "Une pyélonéphrite débutante",
+        "Une cystite atypique",
+        "Un sepsis urinaire"
       ],
       "bonnes": [
         0
@@ -303,9 +303,9 @@
       "enonce": "Quelle douleur fait craindre une fasciite nécrosante ?",
       "choix": [
         "Une douleur disproportionnée",
-        "Une douleur soulagée au repos",
+        "Une douleur proportionnelle à la rougeur",
         "Une douleur au frottement",
-        "Une démangeaison"
+        "Une douleur seulement à la marche"
       ],
       "bonnes": [
         0
@@ -335,9 +335,9 @@
       "enonce": "Fasciite nécrosante soupçonnée : qui appeler en urgence ?",
       "choix": [
         "Le chirurgien",
-        "Le dermatologue",
+        "L'infectiologue seulement",
         "Le radiologiste",
-        "L'allergologue"
+        "Le dermatologue"
       ],
       "bonnes": [
         0
@@ -371,9 +371,9 @@
       "enonce": "Quel antibiotique ajouter à la bêta-lactamine dans une infection nécrosante ?",
       "choix": [
         "Clindamycine",
-        "Nitrofurantoïne",
         "Azithromycine",
-        "Fosfomycine"
+        "Gentamicine",
+        "Métronidazole"
       ],
       "bonnes": [
         0
@@ -403,8 +403,8 @@
       "enonce": "Infection invasive à streptocoque A : qui évalue la prophylaxie des contacts ?",
       "choix": [
         "La santé publique",
-        "Le pharmacien",
-        "L'employeur",
+        "Le médecin de famille",
+        "L'infectiologue traitant",
         "L'école"
       ],
       "bonnes": [
@@ -435,9 +435,9 @@
       "enonce": "Que signifie l'hypotension chez un enfant infecté ?",
       "choix": [
         "Un choc tardif",
+        "Un choc débutant",
         "Une déshydratation légère",
-        "Une fièvre élevée",
-        "Une réaction vagale"
+        "Un effet de la fièvre"
       ],
       "bonnes": [
         0
@@ -468,9 +468,9 @@
       "enonce": "Choc septique chez l'enfant : dans quel délai donner l'antibiotique ?",
       "choix": [
         "Une heure",
+        "Deux heures",
         "Trois heures",
-        "Six heures",
-        "Douze heures"
+        "Six heures"
       ],
       "bonnes": [
         0
@@ -504,9 +504,9 @@
       "enonce": "Choc septique chez l'enfant : quel volume de bolus donner ?",
       "choix": [
         "10 à 20 mL/kg",
-        "2 à 5 mL/kg",
-        "50 à 60 mL/kg",
-        "80 à 100 mL/kg"
+        "5 mL/kg",
+        "30 à 40 mL/kg",
+        "50 mL/kg"
       ],
       "bonnes": [
         0
@@ -537,8 +537,8 @@
       "choix": [
         "Préciser la réaction",
         "Éviter toute bêta-lactamine",
-        "Choisir une quinolone",
-        "Donner une dose double"
+        "Donner une quinolone",
+        "Demander un test sanguin"
       ],
       "bonnes": [
         0
@@ -568,9 +568,9 @@
       "enonce": "Germe identifié par la culture : comment ajuster l'antibiotique ?",
       "choix": [
         "Réduire le spectre",
-        "Élargir le spectre",
+        "Poursuivre le même traitement",
         "Ajouter un second agent",
-        "Prolonger la durée"
+        "Prolonger de cinq jours"
       ],
       "bonnes": [
         0
@@ -600,9 +600,9 @@
       "enonce": "Patient stable qui tolère les comprimés : quelle voie d'antibiotique privilégier ?",
       "choix": [
         "Orale",
-        "Intramusculaire",
+        "Sous-cutanée",
         "Intraveineuse",
-        "Sous-cutanée"
+        "Intramusculaire"
       ],
       "bonnes": [
         0
@@ -633,8 +633,8 @@
       "choix": [
         "Traitement sans analyse",
         "Culture avant de traiter",
-        "Colposcopie",
-        "Échographie pelvienne"
+        "Dépistage du diabète d'emblée",
+        "Examen gynécologique avant de traiter"
       ],
       "bonnes": [
         0

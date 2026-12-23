@@ -15,9 +15,9 @@
       "enonce": "Après combien de minutes de convulsions sans reprise de conscience parle-t-on d'état de mal imminent ?",
       "choix": [
         "5 minutes",
-        "1 minute",
         "2 minutes",
-        "60 minutes"
+        "10 minutes",
+        "30 minutes"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Quel est le risque immédiat le plus grave chez l'enfant en état de mal épileptique ?",
       "choix": [
         "L'atteinte des voies respiratoires",
-        "La morsure de la langue",
-        "Une incontinence urinaire très prolongée",
-        "La fièvre qui suit"
+        "L'hyperthermie prolongée après la crise",
+        "La rhabdomyolyse avec insuffisance rénale",
+        "La fracture d'une vertèbre"
       ],
       "bonnes": [
         0
@@ -79,9 +79,9 @@
       "enonce": "Dans quelle position place-t-on l'enfant qui convulse pour protéger ses voies respiratoires ?",
       "choix": [
         "Sur le côté",
+        "Sur le dos",
         "Sur le ventre",
-        "Assis droit",
-        "Debout appuyé"
+        "Assis, tête vers l'avant"
       ],
       "bonnes": [
         0
@@ -111,9 +111,9 @@
       "enonce": "Que faut-il éviter de faire à la bouche d'un enfant qui convulse ?",
       "choix": [
         "La forcer à s'ouvrir",
-        "Aspirer les sécrétions",
-        "Observer sa couleur",
-        "Noter la durée"
+        "Aspirer les sécrétions visibles",
+        "Donner de l'oxygène au masque",
+        "Relever le menton"
       ],
       "bonnes": [
         0
@@ -143,9 +143,9 @@
       "enonce": "Quelle classe de médicaments est le traitement de première intention de l'état de mal épileptique ?",
       "choix": [
         "Les benzodiazépines",
+        "Les hydantoïnes",
         "Les barbituriques",
-        "Les antipsychotiques",
-        "Les opioïdes"
+        "Le lévétiracétam"
       ],
       "bonnes": [
         0
@@ -176,8 +176,8 @@
       "choix": [
         "Le midazolam",
         "La phénytoïne",
-        "Le valproate",
-        "Le propofol"
+        "Le lévétiracétam",
+        "Le phénobarbital"
       ],
       "bonnes": [
         0
@@ -207,9 +207,9 @@
       "enonce": "Si la crise persiste 5 minutes après une première benzodiazépine, que fait-on ?",
       "choix": [
         "Une deuxième dose",
-        "Une TDM cérébrale",
-        "Une ponction lombaire",
-        "On attend 30 minutes"
+        "Une intubation",
+        "Une perfusion de midazolam",
+        "Une TDM cérébrale"
       ],
       "bonnes": [
         0
@@ -240,8 +240,8 @@
       "choix": [
         "Le lévétiracétam",
         "Le lorazépam",
-        "La morphine intraveineuse",
-        "L'halopéridol"
+        "Le propofol",
+        "La carbamazépine"
       ],
       "bonnes": [
         0
@@ -271,9 +271,9 @@
       "enonce": "Sous quelle glycémie donne-t-on un bolus de dextrose à l'enfant en état de mal ?",
       "choix": [
         "3,3 mmol/L ou moins",
-        "5,5 mmol/L ou moins",
-        "7,0 mmol/L ou moins",
-        "11,1 mmol/L ou moins"
+        "4,0 mmol/L ou moins",
+        "5,0 mmol/L ou moins",
+        "5,5 mmol/L ou moins"
       ],
       "bonnes": [
         0
@@ -303,9 +303,9 @@
       "enonce": "Quelle cause d'état de mal doit toujours être envisagée chez l'enfant ?",
       "choix": [
         "Une intoxication",
-        "Un spasme du sanglot",
-        "Une migraine avec aura",
-        "Une carence en fer"
+        "Une tumeur cérébrale",
+        "Une sclérose tubéreuse",
+        "Un spasme du sanglot"
       ],
       "bonnes": [
         0
@@ -335,9 +335,9 @@
       "enonce": "Quels troubles métaboliques peuvent causer un état de mal épileptique ?",
       "choix": [
         "Hypoglycémie et hyponatrémie",
-        "Hyperuricémie et hyperlipidémie",
-        "Carence en fer et en zinc",
-        "Hypothyroïdie et goitre"
+        "Hypothyroïdie et hyperkaliémie",
+        "Hypokaliémie et hypercalcémie",
+        "Carence en fer et en B12"
       ],
       "bonnes": [
         0
@@ -367,9 +367,9 @@
       "enonce": "Sur quoi repose la décision qu'un épisode était une crise épileptique ?",
       "choix": [
         "La description de l'épisode",
-        "Un EEG normal en externe",
-        "Un taux de prolactine sérique élevé",
-        "Une IRM cérébrale normale"
+        "Le résultat de l'EEG",
+        "Le taux de prolactine sérique",
+        "L'IRM cérébrale"
       ],
       "bonnes": [
         0
@@ -400,8 +400,8 @@
       "choix": [
         "Du patient et d'un témoin",
         "Du patient seulement",
-        "De l'ambulancier seulement",
-        "Du pharmacien du patient"
+        "Du rapport ambulancier seulement",
+        "Des anciens dossiers"
       ],
       "bonnes": [
         0
@@ -432,9 +432,9 @@
       "enonce": "Quel trouble épisodique peut être confondu avec une crise épileptique au premier contact ?",
       "choix": [
         "La syncope",
-        "L'acouphène",
-        "La sciatique",
-        "La spasticité"
+        "Le vertige",
+        "Le hoquet",
+        "L'essoufflement"
       ],
       "bonnes": [
         0
@@ -464,9 +464,9 @@
       "enonce": "Pourquoi l'examen neurologique est-il essentiel après une première crise ?",
       "choix": [
         "Un examen anormal prédit une récidive",
-        "Il remplace l'imagerie cérébrale d'urgence",
-        "Il confirme le type d'épilepsie",
-        "Il évite toute investigation"
+        "Il remplace l'imagerie en urgence",
+        "Il précise le type d'épilepsie",
+        "Il dispense de demander un EEG"
       ],
       "bonnes": [
         0
@@ -497,9 +497,9 @@
       "enonce": "Quel examen peut être envisagé en urgence chez l'adulte après une première crise ?",
       "choix": [
         "Une TDM cérébrale",
-        "Une échographie cardiaque",
-        "Une IRM lombaire",
-        "Une radiographie du crâne"
+        "Une ponction lombaire",
+        "Une échocardiographie",
+        "Un Doppler carotidien"
       ],
       "bonnes": [
         0
@@ -531,7 +531,7 @@
       "choix": [
         "Pas d'imagerie de routine",
         "Une TDM cérébrale",
-        "Une IRM cérébrale avec contraste",
+        "Une IRM cérébrale",
         "Une angio-TDM"
       ],
       "bonnes": [
@@ -564,8 +564,8 @@
       "choix": [
         "Si l'observance est douteuse",
         "À chaque visite de routine",
-        "Avant chaque vaccin prévu au calendrier",
-        "Après chaque repas copieux"
+        "Avant chaque renouvellement",
+        "Après deux ans sans crise"
       ],
       "bonnes": [
         0
@@ -592,12 +592,12 @@
       "objectifs": [
         "KE-015-05a"
       ],
-      "enonce": "Quelle cause d'état de mal faut-il rechercher chez un enfant déjà traité pour une épilepsie ?",
+      "enonce": "Un garçon de 9 ans épileptique, sans fièvre ni traumatisme, arrive en état de mal ; sa réserve de lévétiracétam semble intacte : que soupçonner en premier ?",
       "choix": [
         "L'oubli du médicament",
-        "Une carence en vitamine D",
-        "Un vaccin reçu l'an passé",
-        "Une séance de sport"
+        "Une encéphalite virale",
+        "Une tumeur cérébrale",
+        "Une maladie métabolique"
       ],
       "bonnes": [
         0
@@ -627,9 +627,9 @@
       "enonce": "Quelle complication osseuse l'usage prolongé des antiépileptiques peut-il causer ?",
       "choix": [
         "Une baisse de densité osseuse",
+        "Une ostéonécrose de la hanche",
         "Une ostéomyélite chronique",
-        "Une maladie osseuse de Paget",
-        "Une exostose douloureuse multiple"
+        "Une hyperostose vertébrale"
       ],
       "bonnes": [
         0
@@ -660,8 +660,8 @@
       "choix": [
         "L'agranulocytose",
         "La polyglobulie",
-        "L'hémochromatose",
-        "La thalassémie"
+        "La thrombocytose",
+        "L'hémophilie acquise"
       ],
       "bonnes": [
         0
@@ -691,9 +691,9 @@
       "enonce": "Chez l'adulte sous inducteur enzymatique, à quelle fréquence peut-on vérifier la formule sanguine et le bilan osseux ?",
       "choix": [
         "Aux 2 à 5 ans",
-        "Chaque semaine",
         "Chaque mois",
-        "Aux 15 ans"
+        "Aux 3 mois",
+        "Aux 10 ans"
       ],
       "bonnes": [
         0
@@ -756,8 +756,8 @@
       "choix": [
         "Une méthode non hormonale",
         "Une pilule combinée",
-        "Un timbre combiné hebdomadaire",
-        "Un anneau combiné"
+        "Une pilule progestative",
+        "Un anneau vaginal"
       ],
       "bonnes": [
         0
@@ -789,7 +789,7 @@
         "Le dispositif intra-utérin",
         "La pilule combinée",
         "Le timbre contraceptif",
-        "L'implant au lévonorgestrel"
+        "L'implant sous-cutané"
       ],
       "bonnes": [
         0
@@ -820,8 +820,8 @@
       "choix": [
         "L'acide valproïque",
         "Le lévétiracétam",
-        "La lamotrigine à faible dose",
-        "Le lacosamide"
+        "La lamotrigine",
+        "L'oxcarbazépine"
       ],
       "bonnes": [
         0
@@ -855,8 +855,8 @@
       "enonce": "Quelle malformation est associée à l'exposition au valproate pendant la grossesse ?",
       "choix": [
         "Le spina-bifida",
-        "La polydactylie",
-        "Le pied bot",
+        "La fente palatine isolée",
+        "La gastroschisis",
         "La luxation de hanche"
       ],
       "bonnes": [
@@ -887,9 +887,9 @@
       "enonce": "Quel symptôme psychiatrique surveille-t-on chez tout patient traité par un antiépileptique ?",
       "choix": [
         "Des idées suicidaires",
-        "Une euphorie persistante",
+        "Des hallucinations visuelles",
         "Une boulimie",
-        "Une kleptomanie"
+        "Une phobie sociale"
       ],
       "bonnes": [
         0
@@ -919,8 +919,8 @@
       "enonce": "Selon la norme canadienne, après combien de temps sans crise une personne épileptique peut-elle conduire sa voiture ?",
       "choix": [
         "6 mois",
-        "1 semaine",
         "1 mois",
+        "12 mois",
         "5 ans"
       ],
       "bonnes": [
@@ -956,9 +956,9 @@
       "enonce": "Après une crise unique non provoquée, quelle condition précède la reprise de la conduite d'une voiture ?",
       "choix": [
         "Une évaluation neurologique complète",
-        "Un mois complet sans alcool",
-        "Un test sanguin normal récent",
-        "Une lettre favorable signée par l'employeur"
+        "Un an sans crise",
+        "Un traitement antiépileptique débuté",
+        "Un examen pratique de conduite"
       ],
       "bonnes": [
         0
@@ -994,8 +994,8 @@
       "choix": [
         "Cesser de conduire et aviser",
         "Conduire seulement de jour",
-        "Doubler sa dose et conduire",
-        "Aviser son assureur seulement"
+        "Ajuster la dose et conduire",
+        "Attendre une deuxième crise"
       ],
       "bonnes": [
         0

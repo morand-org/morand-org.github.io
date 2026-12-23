@@ -15,9 +15,9 @@
       "enonce": "Quelle proportion des pneumonies prouvées en Amérique du Nord est causée par des agents atypiques ?",
       "choix": [
         "Environ 20 %",
-        "Environ 5 %",
-        "Environ 50 %",
-        "Environ 80 %"
+        "Environ 10 %",
+        "Environ 40 %",
+        "Environ 60 %"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Quel agent atypique peut causer une pneumonie acquise en communauté ?",
       "choix": [
         "Mycoplasma pneumoniae",
-        "Streptococcus pyogenes",
-        "Escherichia coli",
-        "Haemophilus ducreyi"
+        "Moraxella catarrhalis",
+        "Haemophilus influenzae",
+        "Klebsiella pneumoniae"
       ],
       "bonnes": [
         0
@@ -83,9 +83,9 @@
       "enonce": "Quel prodrome évoque une pneumonie à Mycoplasma pneumoniae chez l'enfant ?",
       "choix": [
         "Malaise et céphalées une semaine",
-        "Diarrhée sanglante la veille",
-        "Éruption vésiculaire du tronc",
-        "Otalgie isolée depuis un mois"
+        "Frissons et point de côté soudains",
+        "Rhinite et stridor depuis deux jours",
+        "Otalgie et fièvre élevée"
       ],
       "bonnes": [
         0
@@ -115,9 +115,9 @@
       "enonce": "Quelle proportion des pneumonies doivent être traitées à l'hôpital, selon l'INESSS ?",
       "choix": [
         "De 20 à 40 %",
-        "De 1 à 5 %",
-        "De 60 à 80 %",
-        "Plus de 90 %"
+        "De 5 à 10 %",
+        "De 50 à 60 %",
+        "De 70 à 80 %"
       ],
       "bonnes": [
         0
@@ -147,7 +147,7 @@
       "enonce": "Quel élément de l'histoire compte un point dans le score CRB65 ?",
       "choix": [
         "Une désorientation récente",
-        "Une toux depuis 2 semaines",
+        "Une dyspnée au repos",
         "Un tabagisme actif",
         "Une fièvre à 39 °C"
       ],
@@ -179,8 +179,8 @@
       "enonce": "Quelle fréquence respiratoire compte un point dans le score CRB65 ?",
       "choix": [
         "Plus de 30 par minute",
-        "Plus de 20 par minute",
-        "Plus de 24 par minute",
+        "Plus de 22 par minute",
+        "Plus de 25 par minute",
         "Plus de 40 par minute"
       ],
       "bonnes": [
@@ -243,9 +243,9 @@
       "enonce": "À partir de quel âge le score CRB65 accorde-t-il un point ?",
       "choix": [
         "65 ans",
-        "55 ans",
-        "75 ans",
-        "80 ans"
+        "60 ans",
+        "70 ans",
+        "75 ans"
       ],
       "bonnes": [
         0
@@ -308,8 +308,8 @@
       "choix": [
         "Ceux atteints de MPOC",
         "Ceux de moins de 40 ans",
-        "Ceux qui fument peu",
-        "Ceux qui sont vaccinés"
+        "Ceux qui ont de la fièvre",
+        "Ceux atteints de diabète"
       ],
       "bonnes": [
         0
@@ -340,8 +340,8 @@
       "choix": [
         "En cas de doute diagnostique",
         "Chez tout patient fébrile",
-        "Après chaque dose",
-        "Seulement à 6 mois"
+        "Avant tout antibiotique",
+        "À la fin du traitement"
       ],
       "bonnes": [
         0
@@ -372,8 +372,8 @@
       "choix": [
         "Elle ne l'exclut pas",
         "Elle l'exclut",
-        "Elle confirme une cause virale",
-        "Elle impose l'hospitalisation"
+        "Elle suggère une cause virale",
+        "Elle permet l'observation sans traitement"
       ],
       "bonnes": [
         0
@@ -405,8 +405,8 @@
       "choix": [
         "Un antibiotique dans les 3 mois",
         "Une grippe l'an dernier",
-        "Une chirurgie dentaire",
-        "Un voyage en Floride"
+        "Un voyage récent en Floride",
+        "Un vaccin antigrippal récent"
       ],
       "bonnes": [
         0
@@ -468,9 +468,9 @@
       "enonce": "Quand l'INESSS réserve-t-il les fluoroquinolones dans la pneumonie ?",
       "choix": [
         "Faute d'autre traitement",
+        "Chez l'adulte de 65 ans",
         "Chez le fumeur",
-        "Chez le jeune adulte",
-        "Dès le premier épisode"
+        "En cas d'allergie à l'azithromycine"
       ],
       "bonnes": [
         0
@@ -501,8 +501,8 @@
       "choix": [
         "L'amoxicilline",
         "L'azithromycine",
-        "La ceftriaxone",
-        "Le céfixime"
+        "L'amoxicilline-clavulanate",
+        "Le céfuroxime"
       ],
       "bonnes": [
         0
@@ -536,9 +536,9 @@
       "enonce": "Pourquoi de nombreux enfants d'âge préscolaire atteints de pneumonie n'ont-ils pas besoin d'antibiotiques ?",
       "choix": [
         "La cause est surtout virale",
-        "Ils guérissent en 24 heures",
+        "Leur immunité est complète",
         "Leur saturation reste normale",
-        "Leur toux disparaît vite"
+        "Leur guérison prend trois jours"
       ],
       "bonnes": [
         0
@@ -568,9 +568,9 @@
       "enonce": "Après combien d'heures sans réponse parle-t-on d'échec du traitement de première intention de la pneumonie ?",
       "choix": [
         "72 à 96 heures",
-        "12 à 24 heures",
-        "6 à 7 jours",
-        "10 à 14 jours"
+        "24 à 48 heures",
+        "5 à 6 jours",
+        "7 à 10 jours"
       ],
       "bonnes": [
         0
@@ -601,8 +601,8 @@
       "choix": [
         "Une pénicilline",
         "Un aminoside",
-        "Un carbapénème",
-        "Un antifongique"
+        "Un sulfamide",
+        "Un carbapénème"
       ],
       "bonnes": [
         0
@@ -632,9 +632,9 @@
       "enonce": "Chez l'enfant qui ne répond pas au traitement en 48 à 72 heures, quelle complication recherche-t-on ?",
       "choix": [
         "Un empyème",
-        "Une otite",
-        "Une gastroentérite",
-        "Une conjonctivite"
+        "Un asthme",
+        "Un abcès cérébral",
+        "Une bronchiolite"
       ],
       "bonnes": [
         0
@@ -664,9 +664,9 @@
       "enonce": "Vers quel moment la fièvre devrait-elle avoir disparu après le début du traitement d'une pneumonie ?",
       "choix": [
         "Vers 3 jours",
-        "Vers 2 semaines",
-        "Vers 4 semaines",
-        "Vers 3 mois"
+        "Vers 24 heures",
+        "Vers 7 jours",
+        "Vers 14 jours"
       ],
       "bonnes": [
         0
@@ -696,9 +696,9 @@
       "enonce": "Quand faire la radiographie de contrôle chez un ancien fumeur d'âge moyen traité pour une pneumonie ?",
       "choix": [
         "Vers 8 semaines",
-        "Vers 1 semaine",
-        "Vers 6 mois",
-        "Vers 1 an"
+        "Vers 2 semaines",
+        "Vers 4 semaines",
+        "Vers 6 mois"
       ],
       "bonnes": [
         0
@@ -728,9 +728,9 @@
       "enonce": "Chez l'enfant, combien de temps peut prendre la guérison radiologique d'une pneumonie non compliquée ?",
       "choix": [
         "Jusqu'à 4 à 6 semaines",
-        "Moins de 48 heures",
-        "Environ 1 semaine",
-        "Plus de 1 an"
+        "Jusqu'à 7 à 10 jours",
+        "Jusqu'à 2 semaines",
+        "Jusqu'à 6 mois"
       ],
       "bonnes": [
         0
@@ -760,9 +760,9 @@
       "enonce": "Quel vaccin pourrait protéger contre la pneumonie les personnes de plus de 65 ans vivant dans la communauté ?",
       "choix": [
         "Le vaccin contre l'influenza",
-        "Le vaccin contre la rougeole",
-        "Le vaccin contre la rage",
-        "Le vaccin contre l'hépatite A"
+        "Le vaccin contre le zona",
+        "Le vaccin contre le méningocoque",
+        "Le vaccin contre l'hépatite B"
       ],
       "bonnes": [
         0
@@ -792,9 +792,9 @@
       "enonce": "Quelle mesure, en plus des vaccins, l'INESSS recommande-t-il pour prévenir la pneumonie ?",
       "choix": [
         "L'arrêt du tabac",
-        "Un antibiotique en hiver",
-        "Un supplément de zinc",
-        "Une spirométrie annuelle"
+        "Un macrolide en hiver",
+        "Une spirométrie annuelle",
+        "La vitamine D quotidienne"
       ],
       "bonnes": [
         0
@@ -825,9 +825,9 @@
       "enonce": "Quel signe justifie l'hospitalisation d'un enfant atteint de pneumonie ?",
       "choix": [
         "Un geignement expiratoire",
-        "Une toux grasse",
-        "Une fièvre à 38,5 °C",
-        "Une rhinorrhée claire"
+        "Une fièvre à 39 °C",
+        "Une toux nocturne productive",
+        "Des crépitants à une base"
       ],
       "bonnes": [
         0
@@ -858,9 +858,9 @@
       "enonce": "Devant une grippe soupçonnée chez l'enfant atteint de pneumonie, quel traitement envisager rapidement ?",
       "choix": [
         "L'oseltamivir",
-        "L'acyclovir",
+        "L'azithromycine",
         "La ribavirine",
-        "Le valacyclovir"
+        "Le palivizumab"
       ],
       "bonnes": [
         0

@@ -15,7 +15,7 @@
       "enonce": "Quel âge aux premières règles est un facteur de risque de cancer du sein ?",
       "choix": [
         "Avant 12 ans",
-        "Avant 15 ans",
+        "Avant 14 ans",
         "Après 14 ans",
         "Après 16 ans"
       ],
@@ -48,8 +48,8 @@
       "choix": [
         "Après 55 ans",
         "Avant 45 ans",
-        "Avant 50 ans",
-        "Après 48 ans"
+        "Après 50 ans",
+        "Après 52 ans"
       ],
       "bonnes": [
         0
@@ -80,8 +80,8 @@
       "choix": [
         "La nulliparité",
         "Une grossesse à 22 ans",
-        "Une ménarche à 14 ans",
-        "Une ménopause à 50 ans"
+        "Un allaitement de 12 mois",
+        "Une ménarche à 14 ans"
       ],
       "bonnes": [
         0
@@ -111,9 +111,9 @@
       "enonce": "Quelle lésion bénigne à la biopsie augmente le risque de cancer du sein ?",
       "choix": [
         "L'hyperplasie canalaire atypique",
-        "Le kyste simple du sein",
+        "La fibrose kystique du sein",
         "Le fibroadénome simple",
-        "La mastite de lactation"
+        "La nécrose graisseuse du sein"
       ],
       "bonnes": [
         0
@@ -143,9 +143,9 @@
       "enonce": "Quel cancer chez une proche parente augmente aussi le risque de cancer du sein ?",
       "choix": [
         "Le cancer de l'ovaire",
-        "Le cancer de la peau",
-        "Le cancer du poumon",
-        "Le cancer de la thyroïde"
+        "Le cancer du col",
+        "Le cancer de la thyroïde",
+        "Le lymphome"
       ],
       "bonnes": [
         0
@@ -177,7 +177,7 @@
         "Une anamnèse familiale complète",
         "Un test génétique d'emblée",
         "Une IRM mammaire d'emblée",
-        "Une mammographie dès 30 ans"
+        "Un dosage du CA 15-3"
       ],
       "bonnes": [
         0
@@ -208,8 +208,8 @@
       "choix": [
         "De 50 à 74 ans",
         "De 40 à 69 ans",
-        "De 30 à 60 ans",
-        "De 45 à 80 ans"
+        "De 45 à 74 ans",
+        "De 50 à 69 ans"
       ],
       "bonnes": [
         0
@@ -240,8 +240,8 @@
       "choix": [
         "Non, plus recommandé",
         "Oui, chaque mois",
-        "Oui, chaque semaine",
-        "Oui, dès 20 ans"
+        "Oui, dès 40 ans",
+        "Oui, si seins denses"
       ],
       "bonnes": [
         0
@@ -272,8 +272,8 @@
       "choix": [
         "Environ 95 %",
         "Environ 50 %",
-        "Environ 25 %",
-        "Environ 5 %"
+        "Environ 70 %",
+        "Environ 80 %"
       ],
       "bonnes": [
         0
@@ -303,9 +303,9 @@
       "enonce": "Quelle proportion de cancers la mammographie manque-t-elle entre 40 et 49 ans ?",
       "choix": [
         "De 25 à 30 %",
-        "Moins de 1 %",
         "Environ 5 %",
-        "Plus de 60 %"
+        "Environ 10 %",
+        "De 50 à 60 %"
       ],
       "bonnes": [
         0
@@ -335,9 +335,9 @@
       "enonce": "Quel risque de faux positif courent les femmes qui passent une mammographie annuelle de 40 à 49 ans ?",
       "choix": [
         "Environ 30 %",
-        "Environ 1 %",
         "Environ 5 %",
-        "Environ 90 %"
+        "Environ 10 %",
+        "Environ 60 %"
       ],
       "bonnes": [
         0
@@ -365,12 +365,12 @@
         "KE-065-01c",
         "KE-065-02a"
       ],
-      "enonce": "Faut-il consulter pour un changement du sein après une mammographie récente et normale ?",
+      "enonce": "Femme de 56 ans, mammographie normale il y a quatre mois, qui note une rétraction nouvelle du mamelon : faut-il l'évaluer maintenant ?",
       "choix": [
         "Oui, sans attendre",
-        "Non, pas avant 2 ans",
-        "Non, si moins d'un an",
-        "Seulement s'il y a douleur"
+        "Non, revoir dans 6 mois",
+        "Non, sauf si douleur",
+        "Seulement si masse palpable"
       ],
       "bonnes": [
         0
@@ -401,9 +401,9 @@
       "enonce": "Quel changement de la peau du sein doit faire consulter ?",
       "choix": [
         "Une peau d'orange",
-        "Des vergetures anciennes",
-        "Une peau sèche l'hiver",
-        "Des grains de beauté stables"
+        "Des vergetures",
+        "Un angiome cerise",
+        "Des glandes aréolaires saillantes"
       ],
       "bonnes": [
         0
@@ -433,9 +433,9 @@
       "enonce": "Quel examen initial chez une femme de moins de 30 ans qui a une masse au sein ?",
       "choix": [
         "Une échographie diagnostique",
-        "Une mammographie seule",
-        "Une IRM mammaire",
-        "Une biopsie chirurgicale"
+        "Une mammographie diagnostique",
+        "Une cytoponction à l'aveugle",
+        "Une réévaluation après les règles"
       ],
       "bonnes": [
         0
@@ -466,8 +466,8 @@
       "choix": [
         "Mammographie et échographie",
         "Échographie seule",
-        "IRM et tomographie",
-        "Biopsie chirurgicale"
+        "Mammographie seule",
+        "IRM et échographie"
       ],
       "bonnes": [
         0
@@ -499,7 +499,7 @@
         "Une échographie",
         "Une mammographie",
         "Une IRM",
-        "Une biopsie chirurgicale"
+        "Une attente du post-partum"
       ],
       "bonnes": [
         0
@@ -530,8 +530,8 @@
       "choix": [
         "La biopsie au trocart",
         "La biopsie excisionnelle",
-        "La cytoponction",
-        "La biopsie cutanée"
+        "La cytoponction à l'aiguille",
+        "La biopsie à l'emporte-pièce"
       ],
       "bonnes": [
         0
@@ -561,9 +561,9 @@
       "enonce": "Quel liquide de kyste du sein faut-il envoyer en cytologie ?",
       "choix": [
         "Un liquide sanglant",
-        "Un liquide clair",
-        "Un liquide jaune",
-        "Un liquide verdâtre"
+        "Un liquide verdâtre",
+        "Un liquide jaune clair",
+        "Un liquide laiteux"
       ],
       "bonnes": [
         0
@@ -593,9 +593,9 @@
       "enonce": "Le fibroadénome est-il fréquent comme nouvelle masse après 40 ans ?",
       "choix": [
         "Non, il est rare",
-        "Oui, très fréquent",
-        "Oui, après la ménopause",
-        "Oui, chez la fumeuse"
+        "Oui, le plus fréquent",
+        "Oui, jusqu'à la ménopause",
+        "Oui, sous hormones"
       ],
       "bonnes": [
         0
@@ -625,8 +625,8 @@
       "enonce": "Quelle est la cause la plus fréquente d'un écoulement sanglant du mamelon ?",
       "choix": [
         "Un papillome intracanalaire",
-        "Un fibroadénome",
-        "Une ectasie bénigne",
+        "Une ectasie canalaire",
+        "Un carcinome lobulaire",
         "Une hyperprolactinémie"
       ],
       "bonnes": [
@@ -658,7 +658,7 @@
       "choix": [
         "La maladie de Paget",
         "L'eczéma atopique",
-        "La dermatite de contact",
+        "La candidose mamelonnaire",
         "Le psoriasis"
       ],
       "bonnes": [
@@ -689,9 +689,9 @@
       "enonce": "Que faut-il exclure si l'érythème d'une mastite persiste malgré le traitement ?",
       "choix": [
         "Un cancer inflammatoire",
-        "Une allergie cutanée",
-        "Un engorgement simple",
-        "Un zona"
+        "Une candidose",
+        "Un galactocèle",
+        "Une ectasie canalaire"
       ],
       "bonnes": [
         0
@@ -721,8 +721,8 @@
       "enonce": "Quelle ligne téléphonique offre un soutien psychosocial pendant l'investigation, au Québec ?",
       "choix": [
         "Info-Social 811",
-        "Info-Santé 911",
         "La ligne 211",
+        "Info-Santé 811, option 1",
         "La ligne 988"
       ],
       "bonnes": [
@@ -753,9 +753,9 @@
       "enonce": "Combien de temps peut-on attendre l'appel pour un examen complémentaire du sein, au Québec ?",
       "choix": [
         "Jusqu'à 3 semaines",
-        "Moins de 24 heures",
-        "Jusqu'à 6 mois",
-        "Jusqu'à 1 an"
+        "Jusqu'à 3 jours",
+        "Jusqu'à 3 mois",
+        "Jusqu'à 6 mois"
       ],
       "bonnes": [
         0
@@ -785,9 +785,9 @@
       "enonce": "Où surviennent le plus souvent les métastases du cancer du sein ?",
       "choix": [
         "Poumons, foie et os",
-        "Reins, rate et peau",
-        "Thyroïde et surrénales",
-        "Pancréas et intestin"
+        "Cerveau, rate et rein",
+        "Péritoine et ovaires",
+        "Surrénales et peau"
       ],
       "bonnes": [
         0
@@ -817,9 +817,9 @@
       "enonce": "Quels examens de routine faire chez la survivante d'un cancer du sein sans symptômes ?",
       "choix": [
         "Examen clinique et mammographie",
-        "TDM et scintigraphie annuelles",
-        "Marqueurs tumoraux aux 3 mois",
-        "Échographie du foie annuelle"
+        "TDM thoracique annuelle",
+        "Marqueurs tumoraux aux 6 mois",
+        "Scintigraphie osseuse annuelle"
       ],
       "bonnes": [
         0
@@ -853,9 +853,9 @@
       "enonce": "Quels examens pour une douleur osseuse nouvelle après un cancer du sein ?",
       "choix": [
         "Radiographie et scintigraphie",
-        "Densitométrie osseuse seule",
-        "Marqueur CA 15-3 seul",
-        "Mammographie seule"
+        "Densitométrie osseuse",
+        "Dosage du CA 15-3",
+        "Phosphatase alcaline seule"
       ],
       "bonnes": [
         0
@@ -885,9 +885,9 @@
       "enonce": "Quel cancer le tamoxifène augmente-t-il ?",
       "choix": [
         "Le cancer de l'endomètre",
-        "Le cancer du côlon",
-        "Le cancer de la vessie",
-        "Le cancer du poumon"
+        "Le cancer de l'ovaire",
+        "Le cancer du col",
+        "Le cancer du côlon"
       ],
       "bonnes": [
         0
@@ -917,9 +917,9 @@
       "enonce": "Quel risque faut-il surveiller sous inhibiteur de l'aromatase ?",
       "choix": [
         "L'ostéoporose",
-        "Le cancer de l'endomètre",
         "La thrombose veineuse",
-        "L'hypothyroïdie"
+        "Le cancer de l'endomètre",
+        "La stéatose hépatique"
       ],
       "bonnes": [
         0
@@ -950,8 +950,8 @@
       "choix": [
         "6 mois",
         "1 mois",
-        "2 ans",
-        "5 ans"
+        "3 mois",
+        "2 ans"
       ],
       "bonnes": [
         0
@@ -981,9 +981,9 @@
       "enonce": "L'hormonothérapie de ménopause convient-elle après un cancer du sein ?",
       "choix": [
         "Non, contre-indiquée",
-        "Oui, à faible dose",
         "Oui, après 5 ans",
-        "Oui, en timbre"
+        "Oui, en timbre",
+        "Oui, avec progestérone"
       ],
       "bonnes": [
         0
@@ -1015,7 +1015,7 @@
         "Surélever le bras",
         "Prendre un diurétique",
         "Immobiliser le bras",
-        "Prendre un antibiotique"
+        "Cesser tout exercice"
       ],
       "bonnes": [
         0
@@ -1045,9 +1045,9 @@
       "enonce": "Quelle contraception recommander après un cancer du sein ?",
       "choix": [
         "Une méthode non hormonale",
-        "Une pilule combinée",
-        "Un anneau hormonal",
-        "Un timbre hormonal"
+        "Un progestatif seul",
+        "Un anneau vaginal",
+        "Un stérilet au lévonorgestrel"
       ],
       "bonnes": [
         0

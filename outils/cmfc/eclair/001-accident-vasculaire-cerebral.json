@@ -12,17 +12,17 @@
       "objectifs": [
         "KE-001-03"
       ],
-      "enonce": "Pour décider d'une thrombolyse, quelle heure faut-il connaître ?",
+      "enonce": "Un homme se réveille hémiplégique à 7 h ; sa conjointe l'a vu normal pour la dernière fois à 23 h et l'ambulance arrive à 7 h 40 : quelle heure sert à calculer le délai de thrombolyse ?",
       "choix": [
-        "L'heure où il allait bien",
-        "L'heure de son dernier repas",
-        "L'heure de son réveil habituel",
-        "L'heure de sa dernière selle"
+        "23 h, vu normal",
+        "7 h, au réveil",
+        "3 h, milieu de la nuit",
+        "7 h 40, à l'ambulance"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), la thrombolyse intraveineuse est offerte dans les 4,5 heures suivant le début des symptômes ou la dernière fois où la personne a été vue normale.",
+      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le délai de 4,5 heures se compte à partir du début des symptômes ou de la dernière fois où la personne a été vue normale.",
       "sources": [
         {
           "extrait": "SRC-CSBPR-thrombolyse",
@@ -44,12 +44,12 @@
       "objectifs": [
         "KE-001-01"
       ],
-      "enonce": "Quel examen faut-il obtenir à l'arrivée de tout patient chez qui on soupçonne un AVC aigu ?",
+      "enonce": "Hémiparésie gauche depuis une heure chez une diabétique de 74 ans : quel résultat faut-il obtenir dès l'arrivée, car il peut changer le diagnostic ?",
       "choix": [
-        "Une glycémie",
-        "Une troponine",
-        "Une lipase",
-        "Une ferritine"
+        "La glycémie capillaire",
+        "Le taux de troponine",
+        "Le rapport INR",
+        "Le taux de créatinine"
       ],
       "bonnes": [
         0
@@ -76,12 +76,12 @@
       "objectifs": [
         "KE-001-01"
       ],
-      "enonce": "Quel trouble métabolique peut imiter un AVC et doit être corrigé immédiatement ?",
+      "enonce": "Une femme de 68 ans traitée par glyburide devient aphasique et confuse avant le dîner : quel imitateur de l'AVC corriger immédiatement ?",
       "choix": [
         "L'hypoglycémie",
-        "L'hypercalcémie légère",
-        "L'hypokaliémie légère",
-        "L'hyperuricémie"
+        "L'hyponatrémie",
+        "L'hypercalcémie",
+        "L'encéphalopathie hépatique"
       ],
       "bonnes": [
         0
@@ -112,12 +112,12 @@
       "objectifs": [
         "KE-001-01"
       ],
-      "enonce": "Quels symptômes fluctuants évoquent une ischémie vertébrobasilaire ?",
+      "enonce": "Un homme de 70 ans a depuis hier des épisodes répétés de 10 minutes : quel tableau évoque une ischémie vertébrobasilaire ?",
       "choix": [
         "Diplopie, dysarthrie et ataxie",
         "Aphasie et hémiparésie droite",
-        "Cécité monoculaire et aphasie",
-        "Céphalée pulsatile et photophobie"
+        "Cécité monoculaire et hémiparésie",
+        "Vertige positionnel et nausées"
       ],
       "bonnes": [
         0
@@ -145,12 +145,12 @@
         "KE-001-02",
         "KE-001-03"
       ],
-      "enonce": "Quelle imagerie fait-on d'urgence chez un candidat à la thrombolyse arrivé dans les 6 heures ?",
+      "enonce": "Déficit neurologique invalidant apparu il y a deux heures : quelle imagerie obtenir immédiatement ?",
       "choix": [
         "TDM sans contraste et angio-TDM",
-        "Doppler carotidien seulement",
-        "IRM de la colonne cervicale",
-        "Radiographie du crâne et du cou"
+        "TDM sans contraste seule",
+        "Doppler carotidien et TDM",
+        "IRM cérébrale et échographie cardiaque"
       ],
       "bonnes": [
         0
@@ -180,9 +180,9 @@
       "enonce": "Dans quel délai la thrombolyse intraveineuse doit-elle être offerte au patient admissible ?",
       "choix": [
         "4,5 heures",
-        "12 heures",
-        "24 heures",
-        "Plus de 48 heures"
+        "3 heures",
+        "6 heures",
+        "9 heures"
       ],
       "bonnes": [
         0
@@ -209,17 +209,17 @@
       "objectifs": [
         "KE-001-03"
       ],
-      "enonce": "Entre 6 et 24 heures après le début d'un AVC ischémique invalidant, que faut-il faire ?",
+      "enonce": "AVC ischémique invalidant dont le début remonte à 10 heures : que faire ?",
       "choix": [
-        "Évaluer vite pour un traitement aigu",
-        "Donner congé avec de l'AAS",
-        "Attendre une IRM en externe",
-        "Revoir au bureau dans quelques semaines"
+        "Évaluer pour une thrombectomie",
+        "Thrombolyser sans autre imagerie",
+        "Hospitaliser sous AAS seulement",
+        "Demander une IRM en externe"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), le patient vu entre 6 et 24 heures après le début d'un AVC ischémique invalidant doit être évalué rapidement pour une imagerie neurovasculaire avancée et un traitement aigu.",
+      "explication": "Selon Cœur + AVC, le patient vu entre 6 et 24 heures après le début d'un AVC ischémique invalidant est évalué rapidement (imagerie neurovasculaire avancée) pour un traitement aigu, comme la thrombectomie.",
       "sources": [
         {
           "extrait": "SRC-CSBPR-24h",
@@ -244,9 +244,9 @@
       "enonce": "Quelle dose d'AAS donne-t-on d'emblée après un AVC ischémique, une fois l'hémorragie exclue ?",
       "choix": [
         "Au moins 160 mg",
-        "Au plus 20 mg",
+        "Exactement 81 mg",
         "Exactement 40 mg",
-        "Au plus 10 mg"
+        "Au moins 650 mg"
       ],
       "bonnes": [
         0
@@ -276,9 +276,9 @@
       "enonce": "Après une thrombolyse intraveineuse, pendant combien de temps évite-t-on les antiplaquettaires ?",
       "choix": [
         "Les 24 premières heures",
-        "Les 6 premiers mois",
-        "La première année",
-        "Les 2 premières heures seulement"
+        "Les 6 premières heures",
+        "Les 72 premières heures",
+        "Les 7 premiers jours"
       ],
       "bonnes": [
         0
@@ -308,9 +308,9 @@
       "enonce": "Après un ICT à haut risque non cardioembolique, combien de temps dure la double antiplaquettaire ?",
       "choix": [
         "21 jours",
-        "1 an",
-        "5 ans",
-        "Indéfiniment"
+        "7 jours",
+        "90 jours",
+        "12 mois"
       ],
       "bonnes": [
         0
@@ -337,12 +337,12 @@
       "objectifs": [
         "KE-001-02"
       ],
-      "enonce": "Quel examen recherche d'abord une fibrillation auriculaire chez un patient qui a un AVC ischémique ?",
+      "enonce": "ICT il y a trois heures, examen maintenant normal : quel examen fait partie du bilan initial de tout patient ?",
       "choix": [
         "Un ECG à 12 dérivations",
-        "Une radiographie pulmonaire",
-        "Un dosage de la TSH",
-        "Une spirométrie"
+        "Un EEG",
+        "Une ponction lombaire",
+        "Une échographie transœsophagienne"
       ],
       "bonnes": [
         0
@@ -372,9 +372,9 @@
       "enonce": "Quel degré de sténose carotidienne symptomatique justifie une orientation urgente pour une revascularisation ?",
       "choix": [
         "De 50 à 99 %",
-        "De 10 à 20 %",
-        "De 20 à 30 %",
-        "Moins de 10 %"
+        "De 10 à 30 %",
+        "De 30 à 49 %",
+        "L'occlusion complète"
       ],
       "bonnes": [
         0
@@ -402,17 +402,17 @@
         "KE-001-10",
         "KE-001-11"
       ],
-      "enonce": "Après un ICT associé à une fibrillation auriculaire, quel traitement est fortement recommandé ?",
+      "enonce": "ICT chez une femme de 72 ans dont l'ECG montre une fibrillation auriculaire : quelle prévention secondaire choisir ?",
       "choix": [
-        "Une anticoagulation orale",
-        "L'AAS seul",
-        "Le clopidogrel seul",
-        "Un bêtabloquant au long cours"
+        "Un anticoagulant oral direct",
+        "L'AAS à faible dose",
+        "Le clopidogrel et l'AAS",
+        "Le ticagrélor"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon Cœur + AVC (Recommandations canadiennes sur l'AVC), l'anticoagulation orale est fortement recommandée après un AVC ischémique ou un ICT chez le patient atteint de fibrillation auriculaire.",
+      "explication": "Selon Cœur + AVC, l'anticoagulation orale est fortement recommandée après un AVC ischémique ou un ICT chez le patient atteint de fibrillation auriculaire ; un antiplaquettaire ne la remplace pas.",
       "sources": [
         {
           "extrait": "SRC-CSBPR-FA",
@@ -437,9 +437,9 @@
       "enonce": "Quelle cible de pression artérielle vise-t-on après un AVC ou un ICT ?",
       "choix": [
         "Sous 140/90 mm Hg",
-        "Sous 160/100 mm Hg",
-        "Sous 180/110 mm Hg",
-        "Sous 150/95 mm Hg"
+        "Sous 150/90 mm Hg",
+        "Sous 160/90 mm Hg",
+        "Sous 110/70 mm Hg"
       ],
       "bonnes": [
         0
@@ -469,9 +469,9 @@
       "enonce": "Quelle cible de cholestérol LDL vise-t-on après un AVC ischémique non cardioembolique ?",
       "choix": [
         "Sous 1,8 mmol/L",
-        "Sous 3,5 mmol/L",
-        "Sous 4,0 mmol/L",
-        "Sous 5,0 mmol/L"
+        "Sous 2,6 mmol/L",
+        "Sous 3,4 mmol/L",
+        "Sous 1,0 mmol/L"
       ],
       "bonnes": [
         0
@@ -501,9 +501,9 @@
       "enonce": "Après un AVC ou un ICT, chez qui recommande-t-on la palpation systématique du pouls pour dépister une FA ?",
       "choix": [
         "Plus de 65 ans",
-        "Moins de 40 ans",
-        "Femmes enceintes",
-        "Moins de 18 ans"
+        "Plus de 40 ans",
+        "Plus de 50 ans",
+        "Plus de 80 ans"
       ],
       "bonnes": [
         0
@@ -530,12 +530,12 @@
       "objectifs": [
         "KE-001-11"
       ],
-      "enonce": "L'AAS est-elle recommandée en prévention primaire d'un premier événement vasculaire ?",
+      "enonce": "Homme de 58 ans hypertendu et fumeur, sans maladie vasculaire connue, qui veut éviter un AVC : que répondre au sujet de l'AAS ?",
       "choix": [
-        "Non, pas recommandée",
-        "Oui, à 81 mg par jour",
-        "Oui, à 325 mg par jour",
-        "Oui, dès 50 ans"
+        "Non recommandée en prévention primaire",
+        "Recommandée à 81 mg par jour",
+        "Recommandée après 60 ans",
+        "Recommandée si l'hypertension persiste"
       ],
       "bonnes": [
         0
@@ -565,9 +565,9 @@
       "enonce": "Quels professionnels font partie de l'équipe de base de réadaptation après un AVC ?",
       "choix": [
         "Physiothérapeutes et ergothérapeutes",
-        "Dermatologues et chirurgiens plasticiens",
-        "Radiologistes et pathologistes",
-        "Dentistes et podiatres"
+        "Podiatres et kinésithérapeutes respiratoires",
+        "Neurochirurgiens et physiatres",
+        "Audiologistes et inhalothérapeutes"
       ],
       "bonnes": [
         0
@@ -597,8 +597,8 @@
       "enonce": "Dans quel délai la réadaptation externe ou à domicile devrait-elle idéalement commencer après le congé ?",
       "choix": [
         "Dans les 48 heures",
-        "Dans les 6 mois suivants",
-        "Dans l'année",
+        "Dans les 2 semaines",
+        "Dans les 6 semaines",
         "Dans les 3 mois"
       ],
       "bonnes": [
@@ -626,12 +626,12 @@
       "objectifs": [
         "KE-001-09"
       ],
-      "enonce": "Que faut-il faire avant toute prise orale chez une personne qui vient de faire un AVC ?",
+      "enonce": "Homme admis pour un AVC, éveillé, qui demande à boire et à prendre ses comprimés : quelle est la première étape ?",
       "choix": [
         "Dépister un trouble de déglutition",
-        "Doser l'albumine sérique",
-        "Faire une radiographie pulmonaire de base",
-        "Prescrire un antiacide"
+        "Offrir des liquides épaissis",
+        "Installer une sonde nasogastrique",
+        "Donner les comprimés écrasés"
       ],
       "bonnes": [
         0
@@ -693,9 +693,9 @@
       "enonce": "À quels moments dépiste-t-on le risque de chute chez la personne qui a fait un AVC ?",
       "choix": [
         "À l'admission et aux transitions",
-        "Au congé seulement",
-        "Après une première fracture de hanche",
-        "Une fois aux cinq ans"
+        "Au congé vers le domicile",
+        "Après la première chute",
+        "Au premier suivi annuel"
       ],
       "bonnes": [
         0
@@ -722,12 +722,12 @@
       "objectifs": [
         "KE-001-06"
       ],
-      "enonce": "Quand dépiste-t-on un trouble cognitif après un AVC ou un ICT ?",
+      "enonce": "Quand fait-on le premier dépistage d'un trouble cognitif après un AVC ?",
       "choix": [
         "Avant le congé des soins aigus",
-        "Un an après l'AVC",
-        "Seulement sur demande",
-        "Après une première chute à domicile"
+        "Trois mois après l'AVC",
+        "À la première plainte cognitive",
+        "Après la fin de la réadaptation"
       ],
       "bonnes": [
         0
@@ -789,9 +789,9 @@
       "enonce": "Qui l'équipe d'AVC invite-t-elle à participer à la planification préalable des soins ?",
       "choix": [
         "La personne et ses proches",
-        "Le gestionnaire de l'hôpital",
-        "L'assureur de la personne",
-        "L'employeur de la personne"
+        "La personne seulement",
+        "La famille seulement",
+        "Le mandataire désigné"
       ],
       "bonnes": [
         0
@@ -821,9 +821,9 @@
       "enonce": "À quels moments l'enseignement à la personne et à sa famille devrait-il être offert après un AVC ?",
       "choix": [
         "À chaque rencontre et transition",
-        "Au congé de l'hôpital seulement",
-        "Sur demande écrite de la famille",
-        "Lors du premier suivi annuel seulement"
+        "Au congé de l'hôpital",
+        "À la demande du patient",
+        "Au premier suivi médical"
       ],
       "bonnes": [
         0
@@ -850,12 +850,12 @@
       "objectifs": [
         "KE-001-03"
       ],
-      "enonce": "Que doit faire le public devant des signes d'AVC qui disparaissent en quelques minutes ?",
+      "enonce": "Un homme appelle la clinique : sa bouche était croche et son bras faible pendant dix minutes, mais tout est rentré dans l'ordre ; que lui conseiller ?",
       "choix": [
         "Appeler le 9-1-1 quand même",
-        "Attendre au lendemain",
-        "Prendre un AAS et aller dormir",
-        "Consulter en pharmacie"
+        "Venir à la clinique aujourd'hui",
+        "Prendre 160 mg d'AAS",
+        "Aller à l'urgence en voiture"
       ],
       "bonnes": [
         0

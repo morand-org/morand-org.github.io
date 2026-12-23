@@ -15,9 +15,9 @@
       "enonce": "Quel geste améliore le plus la survie en fibrillation ventriculaire ?",
       "choix": [
         "Une défibrillation rapide",
-        "Une intubation immédiate",
-        "Du bicarbonate",
-        "De l'atropine"
+        "De l'épinéphrine précoce",
+        "Une intubation rapide",
+        "De l'amiodarone"
       ],
       "bonnes": [
         0
@@ -48,8 +48,8 @@
       "choix": [
         "30 pour 2",
         "15 pour 2",
-        "5 pour 1",
-        "50 pour 2"
+        "30 pour 1",
+        "5 pour 1"
       ],
       "bonnes": [
         0
@@ -81,7 +81,7 @@
       "choix": [
         "15 pour 2",
         "30 pour 2",
-        "10 pour 1",
+        "10 pour 2",
         "3 pour 1"
       ],
       "bonnes": [
@@ -112,9 +112,9 @@
       "enonce": "Laquelle est une cause réversible d'arrêt cardiaque commençant par H ?",
       "choix": [
         "Hypovolémie",
-        "Hypertension",
-        "Hypercholestérolémie",
-        "Hyperthyroïdie"
+        "Hypercalcémie",
+        "Hyperglycémie",
+        "Hypertension"
       ],
       "bonnes": [
         0
@@ -147,7 +147,7 @@
         "Atropine",
         "Épinéphrine",
         "Oxygène",
-        "Naloxone"
+        "Cristalloïdes"
       ],
       "bonnes": [
         0
@@ -177,9 +177,9 @@
       "enonce": "Quel médicament est le premier choix pour une bradycardie symptomatique ?",
       "choix": [
         "Atropine",
+        "Dopamine",
         "Adénosine",
-        "Amiodarone",
-        "Métoprolol"
+        "Isoprotérénol"
       ],
       "bonnes": [
         0
@@ -213,9 +213,9 @@
       "enonce": "Tachycardie ventriculaire avec pouls et hypotension : quel traitement choisir ?",
       "choix": [
         "Cardioversion synchronisée",
-        "Manœuvre de Valsalva",
-        "Adénosine intraveineuse",
-        "Stimulation transcutanée"
+        "Amiodarone en perfusion",
+        "Défibrillation non synchronisée",
+        "Adénosine intraveineuse"
       ],
       "bonnes": [
         0
@@ -247,7 +247,7 @@
         "Un choc non synchronisé",
         "Un choc synchronisé",
         "Une stimulation transcutanée",
-        "Une stimulation œsophagienne"
+        "Une surstimulation rapide"
       ],
       "bonnes": [
         0
@@ -277,9 +277,9 @@
       "enonce": "Comment traiter d'emblée une tachycardie régulière à QRS larges ?",
       "choix": [
         "Comme une tachycardie ventriculaire",
-        "Comme une tachycardie sinusale",
-        "Comme un flutter auriculaire",
-        "Comme une crise de panique"
+        "Comme une supraventriculaire avec aberration",
+        "Comme un flutter 2 pour 1",
+        "Comme une hyperkaliémie"
       ],
       "bonnes": [
         0
@@ -309,9 +309,9 @@
       "enonce": "Tachycardie supraventriculaire stable : quel médicament suit l'échec de la manœuvre de Valsalva ?",
       "choix": [
         "Adénosine",
-        "Atropine",
-        "Épinéphrine",
-        "Lidocaïne"
+        "Amiodarone",
+        "Procaïnamide",
+        "Digoxine"
       ],
       "bonnes": [
         0
@@ -345,9 +345,9 @@
       "enonce": "Quel rythme est irrégulier, sans onde P visible ?",
       "choix": [
         "Fibrillation auriculaire",
-        "Tachycardie sinusale",
-        "Bloc du premier degré",
-        "Tachycardie ventriculaire"
+        "Flutter auriculaire 2:1",
+        "Tachycardie supraventriculaire",
+        "Bloc du second degré"
       ],
       "bonnes": [
         0
@@ -378,8 +378,8 @@
       "choix": [
         "La cause",
         "La fréquence",
-        "L'anxiété",
-        "Le rythme"
+        "Le rythme",
+        "La pression"
       ],
       "bonnes": [
         0
@@ -409,9 +409,9 @@
       "enonce": "Ondes T pointues et QRS larges : quelle anomalie soupçonner ?",
       "choix": [
         "Hyperkaliémie",
-        "Hypocalcémie",
-        "Hyponatrémie",
-        "Hypokaliémie"
+        "Hypokaliémie",
+        "Hypercalcémie",
+        "Hypomagnésémie"
       ],
       "bonnes": [
         0
@@ -441,9 +441,9 @@
       "enonce": "Quel médicament récent peut causer une hyperkaliémie menaçante ?",
       "choix": [
         "Spironolactone",
-        "Furosémide",
+        "Hydrochlorothiazide",
         "Salbutamol",
-        "Insuline"
+        "Prednisone"
       ],
       "bonnes": [
         0
@@ -473,9 +473,9 @@
       "enonce": "Arythmie menaçante et hyperkaliémie soupçonnée : quand traiter ?",
       "choix": [
         "Sans attendre le laboratoire",
-        "Après deux dosages",
-        "Après une échocardiographie",
-        "Après la dialyse"
+        "Après un gaz veineux",
+        "Après un second ECG",
+        "Après avis en néphrologie"
       ],
       "bonnes": [
         0
@@ -506,8 +506,8 @@
       "choix": [
         "Une hypoxie",
         "Une arythmie primaire",
-        "Une hémorragie",
-        "Une embolie"
+        "Une hypovolémie",
+        "Un spasme coronarien"
       ],
       "bonnes": [
         0
@@ -539,8 +539,8 @@
       "choix": [
         "Hypoxémie",
         "Infarctus",
-        "Dissection aortique",
-        "Hypertension"
+        "Fibrillation primaire",
+        "Myocardite"
       ],
       "bonnes": [
         0
@@ -571,7 +571,7 @@
       "choix": [
         "Un ruban fondé sur la taille",
         "Une formule selon l'âge",
-        "Une estimation à l'œil",
+        "L'estimation du soignant",
         "Une courbe de croissance"
       ],
       "bonnes": [
@@ -606,9 +606,9 @@
       "enonce": "Quelle manœuvre ouvre le mieux les voies aériennes d'un patient sans tonus ?",
       "choix": [
         "Subluxation de la mâchoire",
+        "Extension forcée du cou",
         "Pression cricoïdienne",
-        "Rotation de la tête",
-        "Élévation des jambes"
+        "Flexion de la tête"
       ],
       "bonnes": [
         0
@@ -642,8 +642,8 @@
       "enonce": "Quel signe confirme une ventilation efficace au ballon-masque ?",
       "choix": [
         "Soulèvement du thorax",
-        "Pupilles réactives",
-        "Peau rosée",
+        "Saturation à 90 %",
+        "Buée au masque",
         "Abdomen distendu"
       ],
       "bonnes": [
@@ -674,9 +674,9 @@
       "enonce": "Quel facteur justifie de prolonger une réanimation ?",
       "choix": [
         "Un rythme initial défibrillable",
-        "Un arrêt survenu sans témoin",
         "Une asystolie dès le départ",
-        "Un âge avancé du patient"
+        "Un arrêt sans témoin",
+        "Une EtCO2 sous 10 mmHg"
       ],
       "bonnes": [
         0
@@ -746,9 +746,9 @@
       "enonce": "Qui décide de la réanimation d'un patient apte ?",
       "choix": [
         "Le patient",
-        "Son conjoint",
-        "Le médecin de garde",
-        "Son mandataire"
+        "Son mandataire",
+        "Le médecin traitant",
+        "Son conjoint"
       ],
       "bonnes": [
         0
@@ -778,9 +778,9 @@
       "enonce": "Quand réviser un niveau de soins déjà inscrit ?",
       "choix": [
         "À chaque changement de santé",
+        "Chaque année seulement",
         "Au changement de médecin",
-        "Au décès du conjoint",
-        "À intervalle fixe de cinq ans"
+        "Aux cinq ans"
       ],
       "bonnes": [
         0

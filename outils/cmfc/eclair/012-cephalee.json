@@ -15,9 +15,9 @@
       "enonce": "Quel mode de début d'une céphalée est un signal d'alarme à traiter immédiatement ?",
       "choix": [
         "Un début en coup de tonnerre",
-        "Un début progressif sur des années",
-        "Un début au réveil chaque jour",
-        "Un début après un repas"
+        "Un début graduel sur une heure",
+        "Un début précédé d'une aura",
+        "Un début au réveil le matin"
       ],
       "bonnes": [
         0
@@ -48,8 +48,8 @@
       "choix": [
         "50 ans",
         "30 ans",
-        "18 ans",
-        "80 ans"
+        "40 ans",
+        "65 ans"
       ],
       "bonnes": [
         0
@@ -83,9 +83,9 @@
       "enonce": "Quel signe associé à une céphalée est un signal d'alarme ?",
       "choix": [
         "Fièvre et méningisme",
-        "Photophobie isolée",
-        "Nausées légères",
-        "Congestion nasale légère"
+        "Photophobie et nausées",
+        "Aura visuelle",
+        "Douleur pulsatile"
       ],
       "bonnes": [
         0
@@ -115,9 +115,9 @@
       "enonce": "Quel élément de l'anamnèse oriente vers une céphalée secondaire ?",
       "choix": [
         "Un déclenchement par la toux",
-        "Des crises depuis l'adolescence",
-        "Un soulagement par le sommeil",
-        "Des nausées pendant la crise"
+        "Une aggravation par la lumière",
+        "Une crise avant les règles",
+        "Un soulagement par le sommeil"
       ],
       "bonnes": [
         0
@@ -151,9 +151,9 @@
       "enonce": "Céphalée récurrente : que précisez-vous sur les médicaments déjà essayés ?",
       "choix": [
         "Leur effet et leur tolérance",
-        "Leur horaire autour des repas",
-        "Leur forme générique ou originale",
-        "Leur date de péremption"
+        "Leur horaire avec les repas",
+        "Leur ordre d'essai exact",
+        "Leur prix à la pharmacie"
       ],
       "bonnes": [
         0
@@ -183,9 +183,9 @@
       "enonce": "Quel examen fait partie de l'évaluation de base d'une céphalée ?",
       "choix": [
         "Le fond d'œil",
-        "L'audiogramme",
-        "La spirométrie",
-        "L'ECG au repos"
+        "Le test de Romberg seul",
+        "L'oxymétrie",
+        "La manœuvre de Dix-Hallpike"
       ],
       "bonnes": [
         0
@@ -248,7 +248,7 @@
       "enonce": "Migraine typique, examen normal et aucun signal d'alarme : quelle imagerie demandez-vous ?",
       "choix": [
         "Pas d'imagerie requise",
-        "Une IRM cérébrale avec gadolinium",
+        "Une IRM cérébrale",
         "Une TDM des sinus",
         "Une TDM cérébrale sans contraste"
       ],
@@ -317,8 +317,8 @@
       "enonce": "Quand une TDM cérébrale normale exclut-elle de façon fiable une hémorragie sous-arachnoïdienne ?",
       "choix": [
         "Si faite dans les 6 heures",
-        "Peu importe le délai",
-        "Si faite après 24 heures",
+        "Si faite dans les 24 heures",
+        "Si faite avec contraste",
         "Si la douleur diminue"
       ],
       "bonnes": [
@@ -350,8 +350,8 @@
       "choix": [
         "Une ponction lombaire",
         "Un congé avec analgésiques",
-        "Une radiographie du crâne",
-        "Un EEG en externe"
+        "Une IRM dans la semaine",
+        "Une deuxième TDM à 24 heures"
       ],
       "bonnes": [
         0
@@ -386,9 +386,9 @@
       "enonce": "La ponction lombaire montre des globules rouges, peut-être par ponction traumatique : quelle est l'étape suivante ?",
       "choix": [
         "Une angiographie",
-        "Un congé à domicile",
-        "Une deuxième TDM",
-        "Un EEG en urgence"
+        "Un congé rassurant",
+        "Une IRM en externe",
+        "Une ponction à 24 heures"
       ],
       "bonnes": [
         0
@@ -419,9 +419,9 @@
       "enonce": "Quel signe d'examen oriente vers une hémorragie sous-arachnoïdienne ?",
       "choix": [
         "Une raideur de la nuque",
-        "Un larmoiement unilatéral",
-        "Une rhinorrhée claire",
-        "Une douleur à la mâchoire"
+        "Une ptose avec larmoiement",
+        "Une allodynie du cuir chevelu",
+        "Une douleur à la palpation temporale"
       ],
       "bonnes": [
         0
@@ -451,9 +451,9 @@
       "enonce": "Quelle analyse sanguine demande-t-on si une artérite à cellules géantes est soupçonnée ?",
       "choix": [
         "La protéine C réactive",
-        "La troponine cardiaque",
-        "La lipase sérique",
-        "Le dosage de la TSH"
+        "La ferritine",
+        "Le facteur rhumatoïde",
+        "La créatine kinase"
       ],
       "bonnes": [
         0
@@ -485,7 +485,7 @@
         "Sans attendre les examens",
         "Après la biopsie",
         "Après l'échographie temporale",
-        "À la première perte de vision"
+        "À la première baisse de vision"
       ],
       "bonnes": [
         0
@@ -515,9 +515,9 @@
       "enonce": "Sous prednisone pour une artérite temporale, quel symptôme doit faire consulter immédiatement ?",
       "choix": [
         "Un changement de la vision",
-        "Une hausse marquée de l'appétit",
-        "Une insomnie légère",
-        "Une peau plus sèche"
+        "Une hausse de l'appétit",
+        "Une insomnie",
+        "Une glycémie à 9 mmol/L"
       ],
       "bonnes": [
         0
@@ -544,12 +544,12 @@
       "objectifs": [
         "KE-012-02c"
       ],
-      "enonce": "Méningite bactérienne soupçonnée et TDM non disponible : quand donnez-vous les antibiotiques ?",
+      "enonce": "Homme fébrile, nuque raide et somnolent ; la TDM ne sera disponible que dans deux heures : quand donner les antibiotiques ?",
       "choix": [
         "Sans attendre la TDM",
         "Après la TDM",
         "Après la ponction lombaire",
-        "Après la culture du LCR"
+        "Au résultat des hémocultures"
       ],
       "bonnes": [
         0
@@ -583,9 +583,9 @@
       "enonce": "Quels médicaments sont recommandés en première intention pour une crise de migraine ?",
       "choix": [
         "Les AINS et les triptans",
-        "Opioïdes et codéine",
-        "Butalbital et caféine",
-        "Benzodiazépines et opioïdes"
+        "L'acétaminophène avec codéine",
+        "Le butalbital et la caféine",
+        "Le propranolol et l'amitriptyline"
       ],
       "bonnes": [
         0
@@ -615,9 +615,9 @@
       "enonce": "Quelle dose d'ibuprofène la ligne directrice canadienne propose-t-elle pour une crise de migraine ?",
       "choix": [
         "400 mg",
-        "100 mg",
-        "1 200 mg",
-        "50 mg"
+        "200 mg",
+        "800 mg",
+        "1 200 mg"
       ],
       "bonnes": [
         0
@@ -647,9 +647,9 @@
       "enonce": "Une patiente vomit tôt dans ses crises de migraine : quel triptan proposez-vous ?",
       "choix": [
         "Le sumatriptan sous-cutané",
-        "Le rizatriptan en comprimé oral",
-        "L'almotriptan oral",
-        "L'élétriptan par voie orale"
+        "Le rizatriptan en comprimé",
+        "Le zolmitriptan en comprimé",
+        "L'élétriptan en comprimé"
       ],
       "bonnes": [
         0
@@ -679,9 +679,9 @@
       "enonce": "À partir de combien de jours par mois un triptan expose-t-il à une céphalée par abus de médicaments ?",
       "choix": [
         "10 jours",
-        "2 jours",
-        "5 jours",
-        "25 jours"
+        "4 jours",
+        "15 jours",
+        "20 jours"
       ],
       "bonnes": [
         0
@@ -716,9 +716,9 @@
       "enonce": "Quel outil permet de suivre l'usage des médicaments de crise chez un migraineux qui a des crises fréquentes ?",
       "choix": [
         "Un journal des céphalées",
-        "Une IRM chaque année",
-        "Un EEG de contrôle",
-        "Un dosage sanguin mensuel"
+        "Une échelle de douleur annuelle",
+        "Un dosage sanguin mensuel",
+        "Un bilan des renouvellements"
       ],
       "bonnes": [
         0
@@ -748,9 +748,9 @@
       "enonce": "Quand une prophylaxie de la migraine est-elle indiquée ?",
       "choix": [
         "Si les crises restent invalidantes",
-        "Dès la toute première crise",
-        "Seulement après l'âge de 65 ans",
-        "Si les crises durent plus longtemps"
+        "Dès deux crises par an",
+        "Si une aura est présente",
+        "Si un triptan soulage les crises"
       ],
       "bonnes": [
         0
@@ -780,9 +780,9 @@
       "enonce": "Céphalée par abus d'un analgésique combiné contenant un opioïde : comment cessez-vous ce médicament ?",
       "choix": [
         "Par un sevrage graduel",
-        "D'un coup, ce soir",
-        "En doublant la dose",
-        "En ajoutant de la codéine"
+        "Par un arrêt brusque",
+        "Par un passage à la morphine",
+        "Par un ajout de triptan quotidien"
       ],
       "bonnes": [
         0
@@ -813,9 +813,9 @@
       "enonce": "Pourquoi évite-t-on les opioïdes dans le traitement de la migraine ?",
       "choix": [
         "Les méfaits dépassent les bienfaits",
-        "Ils sont trop coûteux",
-        "Ils agissent trop lentement",
-        "Ils causent une hypertension sévère"
+        "Ils sont inefficaces par la bouche",
+        "Ils causent une aura prolongée",
+        "Ils interdisent un triptan ensuite"
       ],
       "bonnes": [
         0
@@ -845,9 +845,9 @@
       "enonce": "Quelle habitude de vie fait partie du traitement de la migraine ?",
       "choix": [
         "Des repas et un sommeil réguliers",
-        "Un jeûne d'une journée par semaine",
-        "Une sieste de deux heures",
-        "L'arrêt de l'activité physique"
+        "Une restriction de sel",
+        "Une sieste à chaque crise",
+        "Un arrêt complet de l'exercice"
       ],
       "bonnes": [
         0
@@ -874,12 +874,12 @@
       "objectifs": [
         "KE-012-05b"
       ],
-      "enonce": "Algie vasculaire de la face soupçonnée : que recommande la ligne directrice canadienne ?",
+      "enonce": "Un homme de 35 ans a chaque nuit, depuis dix jours, une douleur orbitaire droite atroce de 45 minutes avec larmoiement : que recommande la ligne directrice canadienne ?",
       "choix": [
         "Un spécialiste rapidement",
-        "Un suivi annuel seulement",
-        "Une physiothérapie cervicale",
-        "Une chirurgie des sinus"
+        "Un antibiotique pour sinusite",
+        "Un suivi dans trois mois",
+        "Une évaluation en dentisterie"
       ],
       "bonnes": [
         0
@@ -910,9 +910,9 @@
       "enonce": "Chez une personne âgée, quelle nouvelle céphalée est un signal d'alarme urgent ?",
       "choix": [
         "Avec des changements cognitifs",
-        "Avec un nez qui coule",
-        "Avec un soulagement au repos",
-        "Avec une congestion nasale le matin"
+        "Avec une raideur cervicale",
+        "Avec une congestion nasale",
+        "Avec un bruxisme nocturne"
       ],
       "bonnes": [
         0
