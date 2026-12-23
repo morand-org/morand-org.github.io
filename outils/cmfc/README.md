@@ -465,6 +465,8 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
 - Style « Gravures » (approuvé par le propriétaire, 22 déc. 2026) : titre et hibou en en-tête, une gravure au trait par mode
   (`cmfc/gravures/*.webp`, dessinées avec Gemini). Elles servent de masque CSS (`.cm-grav[data-grav]`) : la couleur vient de
   `--cm-gravure`, donc un seul fichier sert au clair et au sombre. Un seul bouton plein par écran, les autres au trait.
+- Encadré « Guide de lecture » de l'accueil (23 déc. 2026) : `gravures/guide.webp` garde ses couleurs au clair (signet vert) et sert de
+  masque au sombre ; bouton « Lire » plein, à l'encre.
 - Sujets : huit domaines repliables, pour l'affichage seulement (`DOMAINES` dans `cmfc/cmfc.js`), avec recherche et filtres.
   Un sujet absent de la liste paraît sous « Autres sujets ». Toucher un sujet ouvre sa révision.
 - Tests : scénarios `cmfc` (vignettes), `cmfcExamen` (examen blanc) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.

@@ -394,11 +394,26 @@ button.cm-pl { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .cm-progres i, .cm-option { transition: none; } }
 
 /* Guide de lecture (/cmfc/guide/) : bande d'accueil, lien sous chaque correction, sections à relire à la fin d'une partie */
-.cm-guide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; margin: 34px 0 0; padding: 22px 0; border-block: 1px solid var(--cp-bord); }
-.cm-guide > div { flex: 1 1 320px; } .cm-guide h2 { margin: 0; }
-.cm-guide p { max-width: 38em; margin: 6px 0 0; font: 400 0.98rem/1.5 var(--sans); color: var(--cp-encre-2); }
-.cm-corps .cm-guide .lo-bouton { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; min-height: 44px; box-sizing: border-box; padding: 8px 20px; border: 1.5px solid var(--cm-contour); border-radius: 4px; background: transparent; color: var(--cm-contour); font: 600 0.95rem/1.2 var(--sans); text-decoration: none; box-shadow: none; }
-.cm-corps .cm-guide .lo-bouton:hover { border-color: var(--cp-encre); background: var(--cm-beige); color: var(--cp-encre); }
+.cm-guide { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 24px 40px; box-sizing: border-box; margin: 20px 0 0; padding: 36px 40px; border-radius: 8px;
+  background: var(--cm-beige); box-shadow: inset 0 0 0 5px var(--cm-beige), inset 0 0 0 6px var(--cp-sec-bord); }
+.cm-guide-corps { flex: 1 1 0; min-width: 0; }
+.cm-guide .cm-titre-2 { font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -0.01em; }
+.cm-guide .cm-titre-2 span, .cm-guide strong { color: var(--cm-contour); }
+.cm-guide strong { font-weight: 600; }
+.cm-guide p { max-width: 30em; margin: 14px 0 0; font: 400 1rem/1.55 var(--sans); color: var(--cp-encre); text-wrap: pretty; }
+.cm-guide .cm-mode-go { margin: 10px 0 0; }
+/* Seule gravure en couleurs (signet vert) : l'image au clair, le masque habituel au sombre */
+.cm-guide .cm-grav { width: 44%; max-width: 440px; aspect-ratio: 752 / 534; background: center / contain no-repeat url("/cmfc/gravures/guide.webp"); }
+@media (prefers-color-scheme: dark) { .cm-guide .cm-grav { background: var(--cm-gravure); -webkit-mask-image: url("/cmfc/gravures/guide.webp"); mask-image: url("/cmfc/gravures/guide.webp"); } }
+.cm-corps .cm-guide .lo-bouton { display: inline-flex; align-items: center; justify-content: center; min-width: 170px; min-height: 48px; box-sizing: border-box; padding: 8px 24px; border: 1.5px solid var(--cp-encre); border-radius: 4px; background: var(--cp-encre); color: var(--cp-fond); font: 600 1rem/1.2 var(--sans); text-decoration: none; box-shadow: none; }
+.cm-corps .cm-guide .lo-bouton:hover { border-color: var(--cm-contour); background: var(--cm-contour); color: var(--cp-fond); }
+.cm-corps .cm-guide .lo-bouton:focus-visible { outline: 2.5px solid var(--cp-encre); outline-offset: 3px; }
+@media (max-width: 699px) {
+  .cm-guide { flex-direction: column; align-items: stretch; padding: 26px 20px; }
+  .cm-guide-corps { flex: none; }
+  .cm-guide .cm-grav { width: min(300px, 88%); margin: 0 auto; }
+  .cm-corps .cm-guide .lo-bouton { width: 100%; }
+}
 .cm-corr .cm-guide-lien, .cm-f-reprise .cm-guide-lien { margin: 14px 0 6px; padding: 11px 14px; border-radius: 6px; background: var(--cm-accent-pale); font: 400 0.95rem/1.4 var(--sans); }
 .cm-guide-lien[hidden] { display: none; }
 .cm-guide-lien b { display: block; font-size: 0.82rem; font-weight: 600; color: var(--cp-encre-2); }
