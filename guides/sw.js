@@ -5,7 +5,7 @@
 // Fichiers statiques : cache d'abord, rafraîchi en arrière-plan.
 'use strict';
 
-const CACHE = 'ttc-guides-v47-aide';
+const CACHE = 'ttc-guides-v48-aide';
 const PAGE = '/guides/';
 const PAGES = ['/guides/', '/guides/ressources-communautaires/', '/guides/aide-decision/'];
 const PRECHARGE = [

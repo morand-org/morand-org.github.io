@@ -373,9 +373,18 @@ async function guide(nav) {
   await p.fill('input[type="search"]', "TVP"); await p.waitForTimeout(900);
   verifier("Guide : les fiches du CRDS suivent les résultats des guides", (await p.locator("#gm-crds li").count()) > 0);
   verifier("Guide : les pastilles de sujets ne s'affichent plus (la liste des sujets suffit)", await p.evaluate(() => { const n = document.querySelector(".guides-pastilles"); return !n || getComputedStyle(n).display === "none"; }));
+  // Noms d'analyses et sujets ajoutés le 23 déc. 2026 : ces recherches ne donnaient aucun guide.
+  for (const [q, motif] of [["kaliémie", /Hyperkaliémie/], ["natrémie", /Hyponatrémie/], ["calcémie", /Hypercalcémie/], ["MGUS", /Électrophorèse/], ["deuil", /^Deuil/], ["hépatite C", /^Hépatite C/], ["pantoloc", /pompe à protons/]]) {
+    await p.fill('input[type="search"]', q); await p.waitForTimeout(700);
+    const t = await p.evaluate(() => [...document.querySelectorAll(".guides-resource")].filter(li => li.offsetParent && !li.hidden).map(li => li.dataset.title));
+    verifier(`Guide : « ${q} » trouve un guide`, t.some(x => motif.test(x)), t.slice(0, 5));
+  }
   verifier("Guide : aucune erreur", erreurs.length === 0, erreurs);
   await ctx.close();
   const d = JSON.parse(lire("guides/donnees.json")), page = lire("guides/index.html");
+  verifier("Guide : le sujet « Analyses de laboratoire » a ses 12 fiches", d.filter(x => x.cat === "Analyses de laboratoire").length === 12 && page.includes(">Analyses de laboratoire</h2>"));
+  verifier("Guide : la reconstruction garde les liens corrigés sur Morand (hygiène nasale, Rebâtir)",
+    ["guides/donnees.json", "guides/index.html", "guides/ressources-communautaires/index.html"].every(f => !/getmedia\/f8ae8adc|\/\/rebatir\.ca/.test(lire(f))));
   verifier("Guide : le nombre affiché est celui du catalogue", page.includes(`>${d.filter(x => x.format).length} ressources dans le catalogue<`));
   verifier("Guide : aucun doublon d'adresse dans le catalogue", new Set(d.map(x => x.url)).size === d.length);
 }
