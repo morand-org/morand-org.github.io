@@ -1,0 +1,906 @@
+{
+ "sources": [
+  {
+   "id": "SRC-NICE-CG95",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis (CG95)",
+   "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+   "reference": "NICE guideline CG95, 2010, mise à jour 2016",
+   "annee": 2016,
+   "rang": 3,
+   "type": "Ligne directrice nationale étrangère",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/cg95/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni ; utilisée parce que les lignes directrices canadiennes de cardiologie n'ont pas pu être lues."
+  },
+  {
+   "id": "SRC-NICE-CG126",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Stable angina: management (CG126)",
+   "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+   "reference": "NICE guideline CG126, 2011, mise à jour 2016",
+   "annee": 2016,
+   "rang": 3,
+   "type": "Ligne directrice nationale étrangère",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/cg126/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni ; utilisée parce que les lignes directrices canadiennes de cardiologie n'ont pas pu être lues."
+  },
+  {
+   "id": "SRC-NICE-NG185",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Acute coronary syndromes (NG185)",
+   "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+   "reference": "NICE guideline NG185, 2020",
+   "annee": 2020,
+   "rang": 3,
+   "type": "Ligne directrice nationale étrangère",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni ; utilisée parce que les lignes directrices canadiennes de cardiologie n'ont pas pu être lues."
+  },
+  {
+   "id": "SRC-BC-CVD-2021",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Cardiovascular Disease – Primary Prevention",
+   "organisme": "BC Guidelines (Colombie-Britannique)",
+   "reference": "Guidelines and Protocols Advisory Committee, page consultée en décembre 2026",
+   "annee": 2021,
+   "rang": 4,
+   "type": "Ligne directrice provinciale",
+   "liens": {
+    "texte_integral": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/cardiovascular-disease"
+   },
+   "langue": "anglais",
+   "portee": "Colombie-Britannique."
+  },
+  {
+   "id": "SRC-MERCK-SCA",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Overview of Acute Coronary Syndromes (ACS)",
+   "organisme": "Merck Manual, version professionnelle",
+   "reference": "Merck Manual Professional, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/overview-of-acute-coronary-syndromes-acs"
+   },
+   "langue": "anglais",
+   "portee": "International ; utilisé pour les dérivations de l'ECG."
+  },
+  {
+   "id": "SRC-MEDLINEPLUS-CHOC-CARDIOGENIQUE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Cardiogenic shock",
+   "organisme": "MedlinePlus, National Library of Medicine (États-Unis)",
+   "reference": "MedlinePlus Medical Encyclopedia, juin 2026",
+   "annee": 2026,
+   "rang": 3,
+   "type": "Encyclopédie d'un organisme public étranger",
+   "liens": {
+    "texte_integral": "https://medlineplus.gov/ency/article/000185.htm"
+   },
+   "langue": "anglais",
+   "portee": "États-Unis."
+  },
+  {
+   "id": "SRC-MERCK-SCA-COMPLICATIONS",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Complications of Acute Coronary Syndromes",
+   "organisme": "Merck Manual, version professionnelle",
+   "reference": "Merck Manual Professional, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/complications-of-acute-coronary-syndromes"
+   },
+   "langue": "anglais",
+   "portee": "International ; utilisé pour les complications de l'infarctus."
+  },
+  {
+   "id": "SRC-MERCK-ANGINE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Stable Angina",
+   "organisme": "Merck Manual, version professionnelle",
+   "reference": "Merck Manual Professional, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/stable-angina"
+   },
+   "langue": "anglais",
+   "portee": "International ; reproduit la classification de la Société canadienne de cardiologie."
+  }
+ ],
+ "extraits": [
+  {
+   "id": "d-typ",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.3.1",
+   "citation": [
+    "Presence of three of the features below is defined as typical angina. Presence of two of the three features below is defined as atypical angina. Presence of one or none of the features below is defined as non-anginal chest pain. Anginal pain is: constricting discomfort in the front of the chest, or in the neck, shoulders, jaw or arms precipitated by physical exertion relieved by rest or GTN within about 5 minutes"
+   ]
+  },
+  {
+   "id": "d-non",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.3.5",
+   "citation": [
+    "continuous or very prolonged and/or unrelated to activity and/or brought on by breathing in and/or associated with symptoms such as dizziness, palpitations, tingling or difficulty swallowing"
+   ]
+  },
+  {
+   "id": "d-fact",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.3.4",
+   "citation": [
+    "age whether the person is male cardiovascular risk factors including: a history of smoking diabetes hypertension dyslipidaemia family history of premature coronary artery disease (CAD) other cardiovascular disease history of established CAD"
+   ]
+  },
+  {
+   "id": "d-anemie",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.3.7",
+   "citation": [
+    "Arrange blood tests to identify conditions which exacerbate angina, such as anaemia"
+   ]
+  },
+  {
+   "id": "d-stenose",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.2.2",
+   "citation": [
+    "identify non-coronary causes of angina (for example, severe aortic stenosis, cardiomyopathy)"
+   ]
+  },
+  {
+   "id": "d-ecgstable",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.3.11",
+   "citation": [
+    "Do not rule out a diagnosis of stable angina on the basis of a normal resting 12‑lead ECG"
+   ]
+  },
+  {
+   "id": "d-ecgsig",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.3.13",
+   "citation": [
+    "pathological Q waves in particular LBBB ST‑segment and T wave abnormalities (for example, flattening or inversion)"
+   ]
+  },
+  {
+   "id": "d-coro",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.4.3",
+   "citation": [
+    "Offer 64‑slice (or above) CT coronary angiography if: clinical assessment (see recommendation 1.3.3.1) indicates typical or atypical angina"
+   ]
+  },
+  {
+   "id": "d-test",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.3.4",
+   "citation": [
+    "Do not offer diagnostic testing to people with non-anginal chest pain on clinical assessment"
+   ]
+  },
+  {
+   "id": "s-sca",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.1.3",
+   "citation": [
+    "pain in the chest and/or other areas (for example, the arms, back or jaw) lasting longer than 15 minutes chest pain associated with nausea and vomiting, marked sweating, breathlessness, or particularly a combination of these chest pain associated with haemodynamic instability new onset chest pain, or abrupt deterioration in previously stable angina"
+   ]
+  },
+  {
+   "id": "s-gtn",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.1.4",
+   "citation": [
+    "Do not use people's response to glyceryl trinitrate (GTN) to make a diagnosis"
+   ]
+  },
+  {
+   "id": "s-sexe",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.1.5",
+   "citation": [
+    "Do not assess symptoms of an ACS differently in men and women. Not all people with an ACS present with central chest pain as the predominant feature"
+   ]
+  },
+  {
+   "id": "s-ref",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.1.7",
+   "citation": [
+    "Refer people to hospital as an emergency if an ACS is suspected (see recommendation 1.2.1.3) and: they currently have chest pain or they are currently pain free, but had chest pain in the last 12 hours, and a resting 12‑lead ECG is abnormal or not available"
+   ]
+  },
+  {
+   "id": "s-jour",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.1.8",
+   "citation": [
+    "refer people for urgent same-day assessment if: they had chest pain in the last 12 hours, but are now pain free with a normal resting 12‑lead ECG or the last episode of pain was 12 to 72 hours ago"
+   ]
+  },
+  {
+   "id": "s-72",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.1.10",
+   "citation": [
+    "last episode of chest pain was more than 72 hours ago and who have no complications such as pulmonary oedema: carry out a detailed clinical assessment (see recommendations 1.2.4.2 and 1.2.4.3) confirm the diagnosis by resting 12‑lead ECG and blood troponin level"
+   ]
+  },
+  {
+   "id": "s-ecg",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.2",
+   "citation": [
+    "Take the ECG as soon as possible, but do not delay transfer to hospital",
+    "regional ST‑segment elevation or presumed new left bundle branch block (LBBB) consistent with an acute STEMI",
+    "regional ST‑segment depression or deep T wave inversion suggestive of a NSTEMI or unstable angina"
+   ]
+  },
+  {
+   "id": "s-normal",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.2.5",
+   "citation": [
+    "Do not exclude an ACS when people have a normal resting 12‑lead ECG",
+    "taking serial resting 12‑lead ECGs reviewing previous resting 12‑lead ECGs recording additional ECG leads"
+   ]
+  },
+  {
+   "id": "s-gestes",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.3",
+   "citation": [
+    "Offer pain relief as soon as possible. This may be achieved with GTN (sublingual or buccal), but offer intravenous opioids such as morphine",
+    "Offer people a single loading dose of 300 mg aspirin as soon as possible",
+    "Only offer other antiplatelet agents in hospital"
+   ]
+  },
+  {
+   "id": "s-o2",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.3.3",
+   "citation": [
+    "Do not routinely administer oxygen",
+    "people with oxygen saturation (SpO 2) of less than 94% who are not at risk of hypercapnic respiratory failure, aiming for SpO 2 of 94% to 98% people with chronic obstructive pulmonary disease who are at risk of hypercapnic respiratory failure, to achieve a target SpO 2 of 88% to 92%"
+   ]
+  },
+  {
+   "id": "s-moni",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.3.4",
+   "citation": [
+    "exacerbations of pain and/or other symptoms pulse and blood pressure heart rhythm oxygen saturation by pulse oximetry repeated resting 12‑lead ECGs"
+   ]
+  },
+  {
+   "id": "s-exam",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.4.2",
+   "citation": [
+    "haemodynamic status signs of complications, for example, pulmonary oedema, cardiogenic shock and signs of non-coronary causes of acute chest pain, such as aortic dissection"
+   ]
+  },
+  {
+   "id": "s-def",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.6.1",
+   "citation": [
+    "detection of rise and/or fall of cardiac biomarkers values [preferably cardiac troponin (cTn)] with at least one value above the 99th percentile of the upper reference limit"
+   ]
+  },
+  {
+   "id": "s-autres",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.6.2",
+   "citation": [
+    "exclude other causes for raised troponin (for example, myocarditis, aortic dissection or pulmonary embolism)"
+   ]
+  },
+  {
+   "id": "s-tropo",
+   "source": "SRC-NICE-CG95",
+   "lieu": "1.2.5.7",
+   "citation": [
+    "the time from onset of symptoms the resting 12‑lead ECG findings",
+    "the probability of chronically elevated troponin levels in some people"
+   ]
+  },
+  {
+   "id": "a-nitro",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.3.3",
+   "citation": [
+    "to use it immediately before any planned exercise or exertion that side effects such as flushing, headache and light-headedness may occur to sit down or find something to hold on to if feeling light-headed"
+   ]
+  },
+  {
+   "id": "a-aggrave",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.2.4",
+   "citation": [
+    "seek professional help if there is a sudden worsening in the frequency or severity of their angina"
+   ]
+  },
+  {
+   "id": "a-besoins",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.2",
+   "citation": [
+    "lifestyle advice (for example about exercise, stopping smoking, diet and weight control) and psychological support",
+    "advice about physical exertion including sexual activity"
+   ]
+  },
+  {
+   "id": "a-1",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.4.7",
+   "citation": [
+    "Offer either a beta blocker or a calcium channel blocker as first-line treatment for stable angina",
+    "When combining a calcium channel blocker with a beta blocker, use a dihydropyridine calcium channel blocker, for example, slow release nifedipine, amlodipine or felodipine"
+   ]
+  },
+  {
+   "id": "a-2",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.4.11",
+   "citation": [
+    "consider monotherapy with one of the following drugs: a long-acting nitrate"
+   ]
+  },
+  {
+   "id": "a-3",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.4.13",
+   "citation": [
+    "Do not offer a third anti-anginal drug to people whose stable angina is controlled with two anti-anginal drugs"
+   ]
+  },
+  {
+   "id": "a-revoir",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.4.5",
+   "citation": [
+    "Review the person's response to treatment, including any side effects, 2 to 4 weeks after starting or changing drug treatment. 1.4.6 Titrate the drug dosage against the person's symptoms up to the maximum tolerable dosage"
+   ]
+  },
+  {
+   "id": "a-reva",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.5",
+   "citation": [
+    "Offer coronary angiography to guide treatment strategy for people with stable angina whose symptoms are not satisfactorily controlled with optimal medical treatment",
+    "The main purpose of revascularisation is to improve the symptoms of stable angina"
+   ]
+  },
+  {
+   "id": "a-pont",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.5.6",
+   "citation": [
+    "potential survival advantage of CABG over PCI for people with multivessel disease",
+    "have diabetes or are over 65 years"
+   ]
+  },
+  {
+   "id": "a-iec",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.3.6",
+   "citation": [
+    "Consider angiotensin-converting enzyme (ACE) inhibitors for people with stable angina and diabetes"
+   ]
+  },
+  {
+   "id": "a-vit",
+   "source": "SRC-NICE-CG126",
+   "lieu": "1.3.9",
+   "citation": [
+    "Do not offer vitamin or fish oil supplements to treat stable angina"
+   ]
+  },
+  {
+   "id": "i-pci",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.1.6",
+   "citation": [
+    "as the preferred coronary reperfusion strategy for people with acute STEMI, if: presentation is within 12 hours of onset of symptoms and primary PCI can be delivered within 120 minutes of the time when fibrinolysis could have been given"
+   ]
+  },
+  {
+   "id": "i-lyse",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.1.19",
+   "citation": [
+    "Offer fibrinolysis to people with acute STEMI presenting within 12 hours of onset of symptoms if primary PCI cannot be delivered within 120 minutes",
+    "Offer an electrocardiogram (ECG) to people with acute STEMI treated with fibrinolysis, 60 to 90 minutes after administration"
+   ]
+  },
+  {
+   "id": "i-vite",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.1.3",
+   "citation": [
+    "Deliver coronary reperfusion therapy (either primary PCI or fibrinolysis) as quickly as possible"
+   ]
+  },
+  {
+   "id": "i-choc",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.1.7",
+   "citation": [
+    "to people with acute STEMI and cardiogenic shock who present within 12 hours"
+   ]
+  },
+  {
+   "id": "i-aas",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.2.2",
+   "citation": [
+    "Offer people with unstable angina or NSTEMI a single loading dose of 300-mg aspirin as soon as possible"
+   ]
+  },
+  {
+   "id": "i-nstemi",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.2.3",
+   "citation": [
+    "Offer fondaparinux to people with unstable angina or NSTEMI who do not have a high bleeding risk, unless they are undergoing immediate coronary angiography"
+   ]
+  },
+  {
+   "id": "i-double",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.2.6",
+   "citation": [
+    "Do not offer dual antiplatelet therapy to people with chest pain before a diagnosis of unstable angina or NSTEMI is made"
+   ]
+  },
+  {
+   "id": "i-coro",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.2.12",
+   "citation": [
+    "Offer immediate coronary angiography to people with unstable angina or NSTEMI if their clinical condition is unstable",
+    "within 72 hours of first admission for people with unstable angina or NSTEMI who have an intermediate or higher risk"
+   ]
+  },
+  {
+   "id": "p-depart",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.7.1",
+   "citation": [
+    "confirmation of the diagnosis of acute MI results of investigations incomplete drug titrations future management plans"
+   ]
+  },
+  {
+   "id": "p-depart2",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.2",
+   "citation": [
+    "monitoring of blood pressure monitoring of renal function"
+   ]
+  },
+  {
+   "id": "p-titr",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.7",
+   "citation": [
+    "it should be completed within 4 to 6 weeks of hospital discharge"
+   ]
+  },
+  {
+   "id": "p-saigne",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.3",
+   "citation": [
+    "Offer all people who have had an MI an assessment of bleeding risk at their follow‑up appointment"
+   ]
+  },
+  {
+   "id": "p-readapt",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.8",
+   "citation": [
+    "such as transport difficulties",
+    "(including at the person's home, in hospital and in the community)"
+   ]
+  },
+  {
+   "id": "i-grace",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.2.7",
+   "citation": [
+    "formally assess individual risk of future adverse cardiovascular events using an established risk scoring system that predicts 6‑month mortality (for example, Global Registry of Acute Cardiac Events [GRACE])"
+   ]
+  },
+  {
+   "id": "p-bb",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.1",
+   "citation": [
+    "beta-blocker statin"
+   ]
+  },
+  {
+   "id": "p-bb12",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.30",
+   "citation": [
+    "Discuss the potential benefits and risks of stopping or continuing beta-blockers beyond 12 months after an MI for people without reduced left ventricular ejection fraction"
+   ]
+  },
+  {
+   "id": "p-iec",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.6",
+   "citation": [
+    "Continue the ACE inhibitor indefinitely",
+    "Do not offer combined treatment with an ACE inhibitor and an angiotensin II receptor blocker (ARB)",
+    "Renal function, serum electrolytes and blood pressure should be measured before starting an ACE inhibitor or ARB and again within 1 or 2 weeks of starting treatment"
+   ]
+  },
+  {
+   "id": "p-aas",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.13",
+   "citation": [
+    "Offer aspirin to all people after an MI and continue it indefinitely",
+    "Continue dual antiplatelet therapy for up to 12 months after an MI",
+    "For people with aspirin hypersensitivity who have had an MI, clopidogrel monotherapy should be considered"
+   ]
+  },
+  {
+   "id": "p-triple",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.21",
+   "citation": [
+    "long-term continuation of aspirin, clopidogrel and oral anticoagulation (triple therapy) significantly increases bleeding risk"
+   ]
+  },
+  {
+   "id": "p-sexe",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.8.33",
+   "citation": [
+    "they can resume sexual activity when they feel comfortable to do so, usually after about 4 weeks"
+   ]
+  },
+  {
+   "id": "p-diete",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.9.1",
+   "citation": [
+    "Advise people to eat a Mediterranean-style diet"
+   ]
+  },
+  {
+   "id": "p-fe",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.1.27",
+   "citation": [
+    "Assess left ventricular function in all people who have had a STEMI",
+    "Assess left ventricular function in all people who have had an NSTEMI"
+   ]
+  },
+  {
+   "id": "p-mra",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.38",
+   "citation": [
+    "who have symptoms and/or signs of heart failure and reduced left ventricular ejection fraction, initiate treatment with an aldosterone antagonist"
+   ]
+  },
+  {
+   "id": "p-bcc",
+   "source": "SRC-NICE-NG185",
+   "lieu": "1.4.36",
+   "citation": [
+    "calcium channel blockers may be used to treat hypertension and/or angina. For people with heart failure with reduced ejection fraction, use amlodipine, and avoid verapamil, diltiazem"
+   ]
+  },
+  {
+   "id": "b-frs",
+   "source": "SRC-BC-CVD-2021",
+   "lieu": "Niveaux de risque",
+   "citation": [
+    "The FRS defines low risk as <10%, intermediate risk as 10 - 19% and high risk as ≥20%"
+   ]
+  },
+  {
+   "id": "b-fam",
+   "source": "SRC-BC-CVD-2021",
+   "lieu": "Antécédents familiaux",
+   "citation": [
+    "the presence of a positive history of premature CVD in first degree relatives increases a patient’s FRS by approximately 2-fold"
+   ]
+  },
+  {
+   "id": "b-fact",
+   "source": "SRC-BC-CVD-2021",
+   "lieu": "Facteurs de risque",
+   "citation": [
+    "chronic kidney disease, chronic inflammatory diseases (e.g., rheumatoid arthritis, psoriatic arthritis, systemic lupus erythematosus,",
+    "HIV infection, hypertensive diseases of pregnancy"
+   ]
+  },
+  {
+   "id": "b-jeune",
+   "source": "SRC-BC-CVD-2021",
+   "lieu": "Histoire familiale",
+   "citation": [
+    "men aged <55 years and women aged <65 years in first degree relatives"
+   ]
+  },
+  {
+   "id": "b-act",
+   "source": "SRC-BC-CVD-2021",
+   "lieu": "Activité",
+   "citation": [
+    "30 minutes or more of moderate to vigorous intensity physical activity on most days of the week (weekly total ≥150 minutes)"
+   ]
+  },
+  {
+   "id": "b-statine",
+   "source": "SRC-BC-CVD-2021",
+   "lieu": "Statines",
+   "citation": [
+    "Treat with statins based on FRS (≥20%)",
+    "LDL-C ≥5 mmol/L Treat with statins"
+   ]
+  },
+  {
+   "id": "b-aas",
+   "source": "SRC-BC-CVD-2021",
+   "lieu": "AAS",
+   "citation": [
+    "Evidence does not support the use of aspirin in low and intermediate risk patients"
+   ]
+  },
+  {
+   "id": "b-diete",
+   "source": "SRC-BC-CVD-2021",
+   "lieu": "Alimentation",
+   "citation": [
+    "the Mediterranean diet"
+   ]
+  },
+  {
+   "id": "e-st",
+   "source": "SRC-MERCK-SCA",
+   "lieu": "ECG",
+   "citation": [
+    "ST-segment elevation ≥ 1 mm in 2 or more contiguous leads",
+    "In leads V2-V3 the elevation must be 1.5 to 2.5 mm depending on age and gender",
+    "right ventricular (RV) (V4R) or posterior (V7-V9) infarction"
+   ]
+  },
+  {
+   "id": "e-coke",
+   "source": "SRC-MERCK-SCA",
+   "lieu": "Causes",
+   "citation": [
+    "Cocaine use and other causes of coronary spasm can sometimes result in myocardial infarction"
+   ]
+  },
+  {
+   "id": "c-tx",
+   "source": "SRC-MEDLINEPLUS-CHOC-CARDIOGENIQUE",
+   "lieu": "Traitement",
+   "citation": [
+    "medicines to increase blood pressure and improve heart function",
+    "( defibrillation or cardioversion)",
+    "Cardiac catheterization with coronary angioplasty and stenting"
+   ]
+  },
+  {
+   "id": "c-sympt",
+   "source": "SRC-MEDLINEPLUS-CHOC-CARDIOGENIQUE",
+   "lieu": "Symptômes",
+   "citation": [
+    "Decreased urination Fast breathing Fast pulse",
+    "Skin that feels cool to the touch Pale skin color or blotchy skin Weak (thready) pulse",
+    "Low blood pressure (most often less than 90 mmHg systolic"
+   ]
+  },
+  {
+   "id": "c-causes",
+   "source": "SRC-MEDLINEPLUS-CHOC-CARDIOGENIQUE",
+   "lieu": "Causes",
+   "citation": [
+    "Dangerous heart rhythms, such as ventricular tachycardia, ventricular fibrillation",
+    "Breaking open (rupture) of the heart muscle"
+   ]
+  },
+  {
+   "id": "x-fv",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Fibrillation ventriculaire",
+   "citation": [
+    "during the first 24 hours after myocardial infarction, usually within 6 hours",
+    "Ventricular fibrillation is treated with immediate unsynchronized cardioversion (defibrillation)"
+   ]
+  },
+  {
+   "id": "x-tv",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Tachycardie ventriculaire",
+   "citation": [
+    "Synchronized cardioversion is performed for: Polymorphic ventricular tachycardia Sustained ( ≥ 30 seconds) monomorphic ventricular tachycardia Any ventricular tachycardia with symptoms of instability"
+   ]
+  },
+  {
+   "id": "x-brady",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Bradycardie",
+   "citation": [
+    "is usually not treated unless there is hypotension or the heart rate is < 50 beats/minute",
+    "atropine 0.5 to 1 mg IV is used"
+   ]
+  },
+  {
+   "id": "x-bav",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Bloc",
+   "citation": [
+    "For true Mobitz type II block with dropped beats or for AV block with slow, wide QRS complexes, temporary transvenous pacing is the treatment of choice"
+   ]
+  },
+  {
+   "id": "x-vd",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Ventricule droit",
+   "citation": [
+    "it usually accompanies inferior left ventricular infarction. The first sign may be hypotension",
+    "Volume loading with 1 to 2 L of 0.9% saline is often effective",
+    "Nitrates and diuretics are not used; they reduce preload (and hence cardiac output), causing severe hypotension"
+   ]
+  },
+  {
+   "id": "x-sept",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Rupture",
+   "citation": [
+    "sudden appearance of a loud systolic murmur and thrill",
+    "hypotension with or without signs of left ventricular failure",
+    "Treatment is surgery"
+   ]
+  },
+  {
+   "id": "x-pap",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Pilier",
+   "citation": [
+    "Papillary muscle rupture occurs most often after an inferoposterior infarct",
+    "Urgent mitral valve repair or replacement is necessary and effective"
+   ]
+  },
+  {
+   "id": "x-peri",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Péricardite",
+   "citation": [
+    "A friction rub usually begins 24 to 96 hours after myocardial infarction onset",
+    "ECG shows diffuse ST-segment elevation and sometimes PR-interval depression",
+    "Aspirin or another nonsteroidal anti-inflammatory drug (NSAID) usually relieves symptoms. Colchicine"
+   ]
+  },
+  {
+   "id": "x-dress",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Dressler",
+   "citation": [
+    "several days to weeks or even months after acute myocardial infarction",
+    "fever, pericarditis with a friction rub, pericardial effusion, pleuritis"
+   ]
+  },
+  {
+   "id": "x-pap2",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Pilier",
+   "citation": [
+    "loud apical holosystolic murmur and thrill, usually with pulmonary edema",
+    "echocardiography should be performed to make the diagnosis"
+   ]
+  },
+  {
+   "id": "x-dress2",
+   "source": "SRC-MERCK-SCA-COMPLICATIONS",
+   "lieu": "Dressler",
+   "citation": [
+    "cardiac troponin does not increase significantly",
+    "NSAIDs (eg, aspirin 500 to 1000 mg orally every 6 to 8 hours until symptoms are relieved) are usually effective",
+    "Colchicine is effective for treatment"
+   ]
+  },
+  {
+   "id": "k-1",
+   "source": "SRC-MERCK-ANGINE",
+   "lieu": "Classes 1 et 2",
+   "citation": [
+    "1 Strenuous, rapid, or prolonged exertion Not usual physical activities (eg, walking, climbing stairs) 2 Walking rapidly Walking uphill Climbing stairs rapidly Walking or climbing stairs after meals Cold Wind Emotional stress"
+   ]
+  },
+  {
+   "id": "k-3",
+   "source": "SRC-MERCK-ANGINE",
+   "lieu": "Classes 3 et 4",
+   "citation": [
+    "3 Walking, even 1 or 2 blocks at usual pace and on level ground Climbing stairs, even 1 flight 4 Any physical activity Sometimes occurring at rest"
+   ]
+  },
+  {
+   "id": "k-effort",
+   "source": "SRC-MERCK-ANGINE",
+   "lieu": "Épreuve d'effort",
+   "citation": [
+    "approximately 46 to 68% and a specificity of approximately 54 to 77% for obstructive coronary artery disease",
+    "exercise ECG alone can miss severe CAD (even left main or 3-vessel disease)"
+   ]
+  },
+  {
+   "id": "k-asthme",
+   "source": "SRC-MERCK-ANGINE",
+   "lieu": "Bêtabloquants",
+   "citation": [
+    "who are at risk of beta-blocker intolerance (eg, those with asthma) may be tried on a cardioselective beta-blocker (eg, bisoprolol)",
+    "Patients who cannot tolerate beta-blockers are given a non-dihydropyridine calcium channel blocker"
+   ]
+  },
+  {
+   "id": "k-spasme",
+   "source": "SRC-MERCK-ANGINE",
+   "lieu": "Angine vasospastique",
+   "citation": [
+    "Beta-blockers, other than labetalol and carvedilol ( 6), which also have alpha blocking activity, should not be used in patients with vasospastic angina"
+   ]
+  },
+  {
+   "id": "k-tol",
+   "source": "SRC-MERCK-ANGINE",
+   "lieu": "Nitrates",
+   "citation": [
+    "Nitrate tolerance may occur, especially when plasma concentrations are kept constant",
+    "an afternoon or early evening respite period from nitrates is reasonable"
+   ]
+  }
+ ]
+}
