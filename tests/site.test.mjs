@@ -803,17 +803,15 @@ async function anxiete(nav) {
    la réponse (en légende sous l'image); plus d'indice « truc mnémotechnique ». */
 async function capitales(nav) {
   const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 390 });
-  const planche = await p.evaluate(() => ({ groupes: [...document.querySelectorAll("#cp-accueil .cp-section > .cp-groupe")]
-      .map(h => (h.querySelector(".cp-groupe-no[aria-hidden=true]") || {}).textContent + " " + h.querySelector(".cp-groupe-nom").textContent).join(),
-    tuiles: [...document.querySelectorAll(".cp-planche > *")].map(e => (e.className.match(/cp-tuile-\w+/) || ["?"])[0]).join(),
-    jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length,
-    duel: [".cp-mode-tag", ".cp-mode-titre"].map(s => document.querySelector(".cp-tuile-duel " + s).textContent).join(" : "),
+  const planche = await p.evaluate(() => ({ groupes: [...document.querySelectorAll("#cp-accueil h2")].map(h => h.textContent).join(),
+    tuiles: [...document.querySelectorAll("#cp-accueil .cp-mode")].map(e => (e.className.match(/cp-tuile-\w+/) || ["?"])[0]).join(),
+    jauges: document.querySelectorAll(".cp-mode-quiz .cp-jauge i").length, gravures: [...document.querySelectorAll("#cp-accueil .cp-embleme .ge-grav")].map(e => getComputedStyle(e).maskImage).filter(x => /gravures\//.test(x)).length,
     boutons: [...document.querySelectorAll("#cp-accueil .cp-carte-go .lo-bouton")].map(b => b.textContent.trim()).join(),
     reglagesEnHaut: !!document.querySelector("#cp-accueil #cp-continent, #cp-accueil input[name=cp-duree], #cp-accueil input[name=cp-reponse]") }));
-  verifier("Géographie, accueil : trois sections (I. Chaque jour, II. À plusieurs, III. En solo), une jauge par quiz, un seul bouton par jeu, aucun réglage en haut",
-    planche.groupes === "I Chaque jour,II À plusieurs,III En solo" && planche.jauges === 4 && !planche.reglagesEnHaut && planche.duel === "Duel · bêta : Mode multijoueur"
-    && planche.tuiles === "cp-tuile-defi,cp-tuile-palette,cp-tuile-duel,cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-silhouette,cp-tuile-epingle,cp-tuile-atlas"
-    && planche.boutons === "Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Jouer,Explorer", planche);
+  verifier("Géographie, accueil : le défi et le duel en vedette, puis les autres jeux ; une gravure par jeu, une jauge par quiz, un seul bouton par jeu, aucun réglage en haut",
+    planche.groupes === "En vedette,Les jeux" && planche.jauges === 4 && planche.gravures === 9 && !planche.reglagesEnHaut
+    && planche.tuiles === "cp-tuile-defi,cp-tuile-duel,cp-tuile-capitale,cp-tuile-drapeaux,cp-tuile-drapcap,cp-tuile-silhouette,cp-tuile-epingle,cp-tuile-atlas,cp-tuile-palette"
+    && planche.boutons === "Jouer,Lancer un duel,Jouer,Jouer,Jouer,Jouer,Jouer,Explorer,Jouer", planche);
   // Réglages propres à chaque jeu, sur son écran à lui.
   const ecran = async jeu => { await p.click(`[data-jeu=${jeu}]`); await p.waitForTimeout(250);
     return p.evaluate(() => ({ titre: document.querySelector("#cp-reglage-titre").textContent, modes: [...document.querySelectorAll("#cp-r-mode label")].map(l => l.textContent.trim()).join(),
@@ -1239,9 +1237,9 @@ async function capitalesCarte(nav) {
 
   const { ctx, p, erreurs } = await ouvrir(nav, "/capitales/", { largeur: 1280, hauteur: 800 });
   const large = await p.evaluate(() => { const l = s => Math.round(document.querySelector(s).getBoundingClientRect().width);
-    return { duel: l(".cp-tuile-duel"), planche: l(".cp-section-deux .cp-planche"), quiz: l(".cp-tuile-capitale"), solo: l(".cp-section-solo .cp-planche") }; });
-  verifier("Géographie, accueil (1280 px) : la carte Duel, seule dans sa section, prend toute la largeur ; ailleurs, deux cartes par rangée",
-    large.duel === large.planche && large.quiz < large.solo / 2, large);
+    return { defi: l(".cp-tuile-defi"), duel: l(".cp-tuile-duel"), quiz: l(".cp-tuile-capitale"), dernier: l(".cp-tuile-palette"), liste: l(".ge-jeux") }; });
+  verifier("Géographie, accueil (1280 px) : le défi et le duel de même largeur ; les jeux sur deux colonnes, le dernier sur toute la largeur",
+    large.defi === large.duel && large.quiz < large.liste / 2 && large.dernier === large.liste, large);
   const txt = s => p.evaluate(s => document.querySelector(s).textContent, s);
   const paysDemande = () => p.evaluate(async () => {   // la série nomme la capitale : on retrouve son pays
     const c = await (await fetch("/capitales/carte.json")).json(), cap = document.getElementById("cp-carte-pays").textContent.replace(/^Où se trouve (.*) \?$/, "$1");

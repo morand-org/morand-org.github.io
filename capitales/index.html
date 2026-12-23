@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
 <link rel="stylesheet" href="/capitales/capitales.css">
 <link rel="stylesheet" href="/capitales/compte/compte.css">
+<link rel="stylesheet" href="/capitales/accueil.css">
 <script src="/capitales/duel/config.js" defer></script>
 <script src="/capitales/compte/compte.js" defer></script>
 <script src="/capitales/capitales.js" defer></script>
@@ -27,7 +28,7 @@
 <script src="/capitales/carte.js" defer></script>
 <script src="/morand/info.js" defer></script>
 </head>
-<body class="cp-corps">
+<body class="cp-corps ge-corps">
 <header class="cr-tete">
   <a class="cr-marque" href="/">Morand</a>
   <nav class="cr-onglets" aria-label="Outils Morand">
@@ -42,101 +43,114 @@
 <main class="ml-page cp-page">
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><span>Géographie</span></nav>
   <p class="cp-vers-accueil"><button type="button" id="cp-vers-accueil"><span aria-hidden="true">‹</span> Géographie</button></p>
-  <section class="cr-intro ml-intro">
-    <figure class="cp-cadre"><picture><source srcset="/capitales/entete.webp" media="(prefers-reduced-motion: reduce)"><img class="cp-entete" src="/capitales/entete-anime.webp" alt="" width="640" height="360" decoding="async"></picture></figure>
-    <h1>Géographie</h1>
-    <p class="cr-devise">195 pays</p>
+  <section class="cr-intro ml-intro ge-tete">
+    <div class="ge-tete-texte">
+      <h1>Géographie</h1>
+      <p class="ge-chapeau">195 pays, leurs capitales, leurs drapeaux et leurs frontières.</p>
+      <div class="mc-barre" data-compte-zone hidden>
+        <div class="mc-pastille" data-compte-pastille hidden></div>
+        <a class="mc-lien-classement" href="/capitales/classement/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5a3 3 0 0 0 3 3.5M17 5.5h2.5a3 3 0 0 1-3 3.5"/><path d="M12 12v4M8.5 20h7l-.8-4H9.3z"/></svg><span>Classement</span></a>
+      </div>
+    </div>
+    <span class="ge-grav ge-globe" data-grav="globe" role="img" aria-label="Gravure d'un globe terrestre ancien, d'une longue-vue et d'une carte roulée"></span>
   </section>
 
-  <!-- Accueil : les jeux en trois sections (I. Chaque jour, II. À plusieurs, III. En solo ; une section Histoire pourra s'ajouter). Chaque jeu a ses réglages sur son propre écran. -->
+  <!-- Accueil : le défi du jour et le duel en vedette, puis les autres jeux. Chaque jeu a ses réglages sur son propre écran. -->
   <svg class="cp-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="cp-or-plein" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca3"/><stop offset=".45" stop-color="#d2ad62"/><stop offset="1" stop-color="#9c7631"/></linearGradient><linearGradient id="cp-or-sombre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39a4e"/><stop offset="1" stop-color="#7d5a22"/></linearGradient></defs></svg>
   <section class="ml-jeu cp-accueil" id="cp-accueil" aria-label="Les jeux">
-    <div class="mc-barre" data-compte-zone hidden>
-      <div class="mc-pastille" data-compte-pastille hidden></div>
-      <a class="mc-lien-classement" href="/capitales/classement/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5a3 3 0 0 0 3 3.5M17 5.5h2.5a3 3 0 0 1-3 3.5"/><path d="M12 12v4M8.5 20h7l-.8-4H9.3z"/></svg><span>Classement</span></a>
-    </div>
-
-    <section class="cp-section cp-section-jour" aria-labelledby="cp-g-jour">
-      <h2 class="cp-groupe" id="cp-g-jour"><span class="cp-groupe-no" aria-hidden="true">I</span> <span class="cp-groupe-nom">Chaque jour</span></h2>
-      <div class="cp-planche">
-        <div class="cp-mode cp-mode-large cp-tuile-defi">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-plein" d="M9 22h46v29a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z"/><path class="cp-e-sombre" d="M9 15a5 5 0 0 1 5-5h36a5 5 0 0 1 5 5v8H9z"/><rect class="cp-e-plein" x="18" y="5" width="5" height="12" rx="2.5"/><rect class="cp-e-plein" x="41" y="5" width="5" height="12" rx="2.5"/><path class="cp-e-clair" d="M32 27.5l3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.4 7.6-1.1z"/></svg></span>
-          <p class="cp-mode-tag">Capitales et drapeaux</p>
-          <h3 class="cp-mode-titre">Défi du jour</h3>
-          <p class="cp-record" id="cp-defi-etat"></p>
-          <p class="cp-serie" id="cp-defi-serie" hidden></p>
-          <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cp-defi-go" aria-label="Jouer : défi du jour">Jouer</button></p>
-        </div>
-        <div class="cp-mode cp-mode-large cp-tuile-palette">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle class="cp-e-plein" cx="32" cy="32" r="25"/><path class="cp-e-sombre" d="M32 32V7a25 25 0 0 1 23.8 32.7z"/><path class="cp-e-clair" d="M32 32l23.8 7.7A25 25 0 0 1 41 55.3z"/><path class="cp-e-sombre" d="M32 32l-9 23.3a25 25 0 0 1-7.6-4.1z" opacity=".7"/><circle class="cp-e-clair" cx="32" cy="32" r="3"/></svg></span>
-          <p class="cp-mode-tag">Drapeau du jour</p>
-          <h3 class="cp-mode-titre">Palette</h3>
-          <p class="cp-record" id="cp-palette-etat"></p>
-          <p class="cp-carte-go"><a class="lo-bouton" href="/capitales/couleurs/" aria-label="Jouer : Palette, le drapeau du jour">Jouer</a></p>
-        </div>
+    <section aria-labelledby="ge-g-vedette">
+      <h2 class="cp-lecteur" id="ge-g-vedette">En vedette</h2>
+      <div class="ge-vedettes">
+        <article class="cp-mode ge-vedette cp-tuile-defi">
+          <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="defi"></span></span>
+          <div class="ge-corps-texte">
+            <h3 class="cp-mode-titre">Défi du jour</h3>
+            <p class="cp-mode-tag">Capitales et drapeaux, les mêmes pour tous.</p>
+            <p class="cp-record" id="cp-defi-etat"></p>
+            <p class="cp-serie" id="cp-defi-serie" hidden></p>
+            <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cp-defi-go" aria-label="Jouer : défi du jour">Jouer</button></p>
+          </div>
+        </article>
+        <article class="cp-mode ge-vedette cp-tuile-duel">
+          <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="duel"></span></span>
+          <div class="ge-corps-texte">
+            <h3 class="cp-mode-titre">Duel</h3>
+            <p class="cp-mode-tag">À deux ou à trois, chacun sur son appareil (bêta).</p>
+            <p class="cp-carte-go"><a class="lo-bouton" href="/capitales/duel/" aria-label="Lancer un duel">Lancer un duel</a></p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="cp-section cp-section-deux" aria-labelledby="cp-g-deux">
-      <h2 class="cp-groupe" id="cp-g-deux"><span class="cp-groupe-no" aria-hidden="true">II</span> <span class="cp-groupe-nom">À plusieurs</span></h2>
-      <div class="cp-planche">
-        <div class="cp-mode cp-mode-large cp-mode-duel cp-tuile-duel">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-plein" d="M9 6l4 1 26.5 26.5-3 3L10 10z"/><path class="cp-e-plein" d="M55 6l-4 1-26.5 26.5 3 3L54 10z"/><path class="cp-e-clair" d="M10 8.5l27.8 27.8" fill="none" stroke-width="1.2" opacity=".7"/><path class="cp-e-clair" d="M54 8.5L26.2 36.3" fill="none" stroke-width="1.2" opacity=".7"/><path class="cp-e-sombre" d="M33 30.5l7.5 7.5-3 3-7.5-7.5zM31 30.5l-7.5 7.5 3 3 7.5-7.5z"/><path class="cp-e-sombre" d="M38.6 41.4l3-3 10.6 10.6-3 3zM25.4 41.4l-3-3L11.8 49l3 3z"/><circle class="cp-e-plein" cx="53.2" cy="53.2" r="4"/><circle class="cp-e-plein" cx="10.8" cy="53.2" r="4"/></svg></span>
-          <p class="cp-mode-tag">Duel · bêta</p>
-          <h3 class="cp-mode-titre">Mode multijoueur</h3>
-          <p class="cp-carte-go"><a class="lo-bouton" href="/capitales/duel/" aria-label="Jouer en duel">Jouer</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cp-section cp-section-solo" aria-labelledby="cp-g-solo">
-      <h2 class="cp-groupe" id="cp-g-solo"><span class="cp-groupe-no" aria-hidden="true">III</span> <span class="cp-groupe-nom">En solo</span></h2>
-      <div class="cp-planche">
-        <div class="cp-mode cp-mode-large cp-mode-quiz  cp-tuile-capitale">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-plein" d="M9 47h46l3-25-13 9.5L32 14 19 31.5 6 22z"/><path class="cp-e-sombre" d="M9 50h46v7H9z"/><circle class="cp-e-plein" cx="6" cy="20" r="3.6"/><circle class="cp-e-plein" cx="32" cy="11" r="3.8"/><circle class="cp-e-plein" cx="58" cy="20" r="3.6"/><path class="cp-e-clair" d="M28.5 39.5L32 34l3.5 5.5L32 45z"/><circle class="cp-e-clair" cx="18" cy="41" r="2.2"/><circle class="cp-e-clair" cx="46" cy="41" r="2.2"/></svg></span>
-          <p class="cp-mode-tag">Capitales</p>
-          <h3 class="cp-mode-titre">Quelle est la capitale ?</h3>
+    <section aria-labelledby="ge-g-jeux">
+      <h2 class="ge-titre-2" id="ge-g-jeux">Les jeux</h2>
+      <div class="ge-jeux">
+      <article class="cp-mode ge-jeu cp-mode-quiz cp-tuile-capitale">
+        <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="capitale"></span></span>
+        <div class="ge-corps-texte">
+          <h3 class="cp-mode-titre">Capitales</h3>
+          <p class="cp-mode-tag">Quelle est la capitale ?</p>
           <div class="cp-jauge" data-jauge="capitale" aria-hidden="true"><i></i></div>
           <p class="cp-record" data-record="capitale"></p>
-          <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="capitale" aria-label="Jouer : quiz des capitales">Jouer</button></p>
         </div>
-        <div class="cp-mode cp-mode-large cp-mode-quiz cp-mode-drapeaux cp-tuile-drapeaux">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-sombre" d="M13 8h4.5v52H13z"/><circle class="cp-e-plein" cx="15.2" cy="7" r="3.6"/><path class="cp-e-plein" d="M17.5 11c8-4.5 14.5 4.5 23 0s13-3.5 17 0v26c-4-3.5-8.5-4.5-17 0s-15 4.5-23 0z"/><path class="cp-e-clair" d="M17.5 11c8-4.5 14.5 4.5 23 0v9c-8.5 4.5-15-4.5-23 0z" opacity=".45"/></svg></span>
-          <p class="cp-mode-tag">Drapeaux</p>
-          <h3 class="cp-mode-titre">Quel est ce pays ?</h3>
+        <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="capitale" aria-label="Jouer : quiz des capitales">Jouer</button></p>
+      </article>
+      <article class="cp-mode ge-jeu cp-mode-quiz cp-tuile-drapeaux">
+        <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="drapeau"></span></span>
+        <div class="ge-corps-texte">
+          <h3 class="cp-mode-titre">Drapeaux</h3>
+          <p class="cp-mode-tag">Quel est ce pays ?</p>
           <div class="cp-jauge" data-jauge="drapeau" aria-hidden="true"><i></i></div>
           <p class="cp-record" data-record="drapeau"></p>
-          <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="drapeau" aria-label="Jouer : quiz des drapeaux">Jouer</button></p>
         </div>
-        <div class="cp-mode cp-mode-large cp-mode-quiz cp-mode-drapcap cp-tuile-drapcap">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-sombre" d="M13 8h4.5v52H13z"/><circle class="cp-e-plein" cx="15.2" cy="7" r="3.6"/><path class="cp-e-plein" d="M17.5 11c8-4.5 14.5 4.5 23 0s13-3.5 17 0v26c-4-3.5-8.5-4.5-17 0s-15 4.5-23 0z"/><path class="cp-e-clair" d="M28 30h17l1.6-10.5-5.3 3.8L36.5 16l-4.8 7.3-5.3-3.8z"/><path class="cp-e-clair" d="M28 32h17v3H28z"/></svg></span>
-          <p class="cp-mode-tag">Drapeaux et capitales</p>
-          <h3 class="cp-mode-titre">Quelle capitale pour ce drapeau ?</h3>
+        <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="drapeau" aria-label="Jouer : quiz des drapeaux">Jouer</button></p>
+      </article>
+      <article class="cp-mode ge-jeu cp-mode-quiz cp-tuile-drapcap">
+        <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="drapcap"></span></span>
+        <div class="ge-corps-texte">
+          <h3 class="cp-mode-titre">Drapeaux et capitales</h3>
+          <p class="cp-mode-tag">Quelle capitale pour ce drapeau ?</p>
           <div class="cp-jauge" data-jauge="drapcap" aria-hidden="true"><i></i></div>
           <p class="cp-record" data-record="drapcap"></p>
-          <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="drapcap" aria-label="Jouer : quiz des capitales d'après le drapeau">Jouer</button></p>
         </div>
-        <div class="cp-mode cp-mode-large cp-mode-quiz cp-mode-silhouette cp-tuile-silhouette">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="cp-e-plein" stroke-linejoin="round" d="M11 25l8-10 8 2 6-7 8 4 9-2 6 8-4 8 5 8-7 8-6-2-6 10-8-2-4 6-6-8-8-2 2-10-6-6z"/><path class="cp-e-sombre" d="M51 50l4 1 1 4-3 3-4-2zM45 57l2 0 1 2-2 1z"/><path class="cp-e-clair" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M22 18l4 7-1 6 6 5 7 1 4 7"/></svg></span>
-          <p class="cp-mode-tag">Silhouettes</p>
-          <h3 class="cp-mode-titre">Quel pays a cette forme ?</h3>
+        <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="drapcap" aria-label="Jouer : quiz des capitales d'après le drapeau">Jouer</button></p>
+      </article>
+      <article class="cp-mode ge-jeu cp-mode-quiz cp-tuile-silhouette">
+        <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="silhouette"></span></span>
+        <div class="ge-corps-texte">
+          <h3 class="cp-mode-titre">Silhouettes</h3>
+          <p class="cp-mode-tag">Quel pays a cette forme ?</p>
           <div class="cp-jauge" data-jauge="silhouette" aria-hidden="true"><i></i></div>
           <p class="cp-record" data-record="silhouette"></p>
-          <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="silhouette" aria-label="Jouer : quiz des silhouettes de pays">Jouer</button></p>
         </div>
-        <div class="cp-mode cp-mode-large cp-mode-carte cp-tuile-epingle">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><ellipse class="cp-e-sombre" cx="32" cy="58" rx="12" ry="3" opacity=".45"/><path class="cp-e-plein" fill-rule="evenodd" d="M32 4C20.4 4 11 13.2 11 24.6 11 40 32 58 32 58s21-18 21-33.4C53 13.2 43.6 4 32 4zm0 29a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17z"/><path class="cp-e-clair" d="M20 15c2.5-4 7-6.5 12-6.5" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".6"/></svg></span>
-          <p class="cp-mode-tag">Carte · bêta</p>
-          <h3 class="cp-mode-titre">Épingle sur la carte</h3>
+        <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="silhouette" aria-label="Jouer : quiz des silhouettes de pays">Jouer</button></p>
+      </article>
+      <article class="cp-mode ge-jeu cp-tuile-epingle">
+        <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="carte"></span></span>
+        <div class="ge-corps-texte">
+          <h3 class="cp-mode-titre">Épingle</h3>
+          <p class="cp-mode-tag">Placer la capitale sur la carte (bêta)</p>
           <p class="cp-record" id="cp-carte-record"></p>
-          <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="carte" aria-label="Jouer : épingle sur la carte">Jouer</button></p>
         </div>
-        <div class="cp-mode cp-mode-large cp-mode-carte cp-tuile-atlas">
-          <span class="cp-embleme" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle class="cp-e-trait" cx="32" cy="32" r="22" fill="none" stroke-width="1.6"/><circle class="cp-e-trait" cx="32" cy="32" r="18" fill="none" stroke-width="0.9" stroke-dasharray="1.6 2.4"/><path class="cp-e-sombre" d="M32 32l-4.5-4.5L32 4zM32 32l4.5 4.5L32 60zM32 32l-4.5 4.5L4 32zM32 32l4.5-4.5L60 32z"/><path class="cp-e-plein" d="M32 32l4.5-4.5L32 4zM32 32l-4.5 4.5L32 60zM32 32l-4.5-4.5L4 32zM32 32l4.5 4.5L60 32z"/><path class="cp-e-plein" d="M32 32l-1-5.5L15 15l11.5 16zM32 32l1 5.5L49 49 37.5 33zM32 32l5.5-1L49 15 33 26.5zM32 32l-5.5 1L15 49l16-11.5z" opacity=".8"/><circle class="cp-e-clair" cx="32" cy="32" r="3.2"/></svg></span>
-          <p class="cp-mode-tag">Carte</p>
-          <h3 class="cp-mode-titre">Atlas des capitales</h3>
-          <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cp-atlas-ouvrir" aria-label="Explorer l'atlas des capitales">Explorer</button></p>
+        <p class="cp-carte-go"><button type="button" class="lo-bouton" data-jeu="carte" aria-label="Jouer : épingle sur la carte">Jouer</button></p>
+      </article>
+      <article class="cp-mode ge-jeu cp-tuile-atlas">
+        <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="atlas"></span></span>
+        <div class="ge-corps-texte">
+          <h3 class="cp-mode-titre">Atlas</h3>
+          <p class="cp-mode-tag">Explorer les capitales</p>
         </div>
+        <p class="cp-carte-go"><button type="button" class="lo-bouton" id="cp-atlas-ouvrir" aria-label="Explorer l'atlas des capitales">Explorer</button></p>
+      </article>
+      <article class="cp-mode ge-jeu cp-tuile-palette">
+        <span class="cp-embleme" aria-hidden="true"><span class="ge-grav" data-grav="palette"></span></span>
+        <div class="ge-corps-texte">
+          <h3 class="cp-mode-titre">Palette</h3>
+          <p class="cp-mode-tag">Le drapeau du jour, par ses couleurs</p>
+          <p class="cp-record" id="cp-palette-etat"></p>
+        </div>
+        <p class="cp-carte-go"><a class="lo-bouton" href="/capitales/couleurs/" aria-label="Jouer : Palette, le drapeau du jour">Jouer</a></p>
+      </article>
       </div>
     </section>
 
