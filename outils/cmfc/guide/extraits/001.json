@@ -1,0 +1,1158 @@
+{
+ "sources": [
+  {
+   "id": "SRC-CSBPR-HIC",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Canadian Stroke Best Practice Recommendations: Management of Spontaneous Intracerebral Hemorrhage",
+   "organisme": "Cœur + AVC (Canada)",
+   "reference": "7e édition, 2020",
+   "annee": 2020,
+   "rang": 2,
+   "type": "Ligne directrice d'un organisme canadien",
+   "liens": {
+    "texte_integral": "https://www.strokebestpractices.ca/recommendations/management-of-intracerebral-hemorrhage"
+   },
+   "langue": "anglais",
+   "portee": "Hémorragie intracérébrale spontanée de l'adulte."
+  },
+  {
+   "id": "SRC-CCATM-NORME6",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Norme 6 du Code canadien de sécurité : Determining Driver Fitness in Canada",
+   "organisme": "Conseil canadien des administrateurs en transport motorisé (CCATM)",
+   "reference": "Code canadien de sécurité, norme 6, février 2021",
+   "annee": 2021,
+   "rang": 3,
+   "type": "Norme nationale d'un organisme public",
+   "liens": {
+    "texte_integral": "https://www.ccmta.ca/web/default/files/PDF/National%20Safety%20Code%20Standard%206%20-%20Determining%20Fitness%20to%20Drive%20in%20Canada%20-%20February%202021%20-%20Final.pdf"
+   },
+   "langue": "anglais",
+   "portee": "Conducteurs des provinces et territoires."
+  },
+  {
+   "id": "SRC-JAMC-ICT-2022",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Transient ischemic attack and minor stroke: diagnosis, risk stratification and management",
+   "organisme": "Journal de l'Association médicale canadienne (JAMC)",
+   "reference": "CMAJ 2022;194(39):E1344-E1349",
+   "annee": 2022,
+   "rang": 5,
+   "type": "Synthèse d'une revue canadienne",
+   "liens": {
+    "texte_integral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9616153/"
+   },
+   "langue": "anglais",
+   "portee": "Adultes ayant une ICT ou un AVC mineur."
+  }
+ ],
+ "extraits": [
+  {
+   "id": "def-isch",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Définitions",
+   "citation": [
+    "Ischemic stroke: An episode of neurological dysfunction caused by focal cerebral, spinal, or retinal cell death attributable to ischemia (blockage of an artery or vein), based on pathological, imaging, or other objective (clinical) evidence of cerebral, spinal cord, or retinal focal ischemic injury or until other etiologies have been excluded."
+   ]
+  },
+  {
+   "id": "def-ict",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Définitions",
+   "citation": [
+    "without imaging evidence of infarction",
+    "TIA symptoms fully resolve within 24 hours and usually within one hour.",
+    "Patients and healthcare professionals should respond to an acute TIA as a medical emergency."
+   ]
+  },
+  {
+   "id": "def-mineur",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Définitions",
+   "citation": [
+    "deficits that if unchanged, would not impair the patient’s ability to perform their ADLS, work and/or walk independently"
+   ]
+  },
+  {
+   "id": "def-ict20",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Définitions",
+   "citation": [
+    "at least 20% of individuals presenting with TIA will experience a subsequent and more involved stroke"
+   ]
+  },
+  {
+   "id": "def-tvc",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Définitions",
+   "citation": [
+    "In the mildest circumstance CVT will present with headache only and sometimes with retinal edema (papilledema) and associated visual changes.",
+    "accounting for <1% of all stroke syndromes"
+   ]
+  },
+  {
+   "id": "def-crypto",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Définitions",
+   "citation": [
+    "Cryptogenic stroke is defined as a brain infarction not clearly attributable to a definite cardioembolism, large artery atherosclerosis, small artery disease, or other identifiable cause despite extensive investigation",
+    "This group accounts for 25 to 40% of all strokes"
+   ]
+  },
+  {
+   "id": "fast",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Section 1",
+   "citation": [
+    "an acronym such as FAST (Face, Arms, Speech, Time)",
+    "even if the signs or symptoms resolve"
+   ]
+  },
+  {
+   "id": "urg-abc",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.1",
+   "citation": [
+    "rapid initial evaluation for airway, breathing, and circulation",
+    "CTAS Level 1 for patients with compromised airway, breathing, or cardiovascular function",
+    "National Institutes of Health Stroke Scale (NIHSS)"
+   ]
+  },
+  {
+   "id": "urg-triage",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.1",
+   "citation": [
+    "Canadian Triage Acuity Scale (CTAS) Level 2 in most cases"
+   ]
+  },
+  {
+   "id": "urg-hist",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.1",
+   "citation": [
+    "Initial assessment should include consideration of time of stroke symptom onset, stroke mimics",
+    "Use or non-use of anticoagulants, including the timing of the last dose taken, should be sought and recorded"
+   ]
+  },
+  {
+   "id": "urg-bilan",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.1",
+   "citation": [
+    "Initial blood work should include electrolytes, random glucose, complete blood count (CBC), coagulation status (INR, aPTT), and creatinine",
+    "Initial blood work tests should not delay imaging or treatment decisions"
+   ]
+  },
+  {
+   "id": "urg-convuls",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.1",
+   "citation": [
+    "Seizure in the presence of suspected acute stroke is not a contraindication for reperfusion"
+   ]
+  },
+  {
+   "id": "urg-angio",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.2",
+   "citation": [
+    "who arrive at hospital within 6 hours who are potentially eligible for intravenous thrombolysis and/or EVT should undergo immediate non-contrast CT (NCCT) combined with CT angiography (CTA) of the head and neck , performed and interpreted without delay",
+    "Vascular imaging should be preformed from arch-to-vertex"
+   ]
+  },
+  {
+   "id": "urg-tardif",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.2",
+   "citation": [
+    "arriving 6 to 24 hours after stroke symptom onset (including stroke on awakening or with unknown onset time)",
+    "CT perfusion (CTP)"
+   ]
+  },
+  {
+   "id": "urg-contraste",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.2, considérations",
+   "citation": [
+    "Patients with a known allergy to contrast dye or with existing renal failure should not be excluded from consideration for EVT."
+   ]
+  },
+  {
+   "id": "pa-lyse",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.3",
+   "citation": [
+    "Blood pressure should be lowered and sustained below 185/110 while initiating and during IV thrombolysis therapy, and for the next 24 hours"
+   ]
+  },
+  {
+   "id": "pa-sanslyse",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.3",
+   "citation": [
+    "moderate blood pressure elevation (up to 220 mmHg systolic) should not be routinely treated if they are not eligible for thrombolytic therapy",
+    "systolic BP >220 or diastolic BP >120 mmHg",
+    "approximately 15% and not >25% over the first 24 hours",
+    "Rapid or excessive lowering of blood pressure should be avoided"
+   ]
+  },
+  {
+   "id": "urg-ecg",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.4",
+   "citation": [
+    "ECG should not delay assessment for intravenous thrombolysis and EVT"
+   ]
+  },
+  {
+   "id": "urg-hypo",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.5",
+   "citation": [
+    "Hypoglycemia should be corrected immediately"
+   ]
+  },
+  {
+   "id": "urg-npo",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.6",
+   "citation": [
+    "Patients should remain NPO (nil per os [no oral intake]) until a swallowing screen is completed",
+    "Oral medications should not be administered until a swallowing screen"
+   ]
+  },
+  {
+   "id": "urg-sonde",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.6",
+   "citation": [
+    "The use of indwelling urethral catheters should generally be avoided due to the risk of urinary tract infections"
+   ]
+  },
+  {
+   "id": "urg-o2",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "4.6",
+   "citation": [
+    "Supplemental oxygen is not required for patients with normal oxygen saturation levels"
+   ]
+  },
+  {
+   "id": "tb-minute",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Section 5, notes",
+   "citation": [
+    "1.9 million brain cells die every minute following stroke onset"
+   ]
+  },
+  {
+   "id": "lyse-45",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.2",
+   "citation": [
+    "with either alteplase or tenecteplase within 4.5 hours of stroke symptom onset time or last known well time should be offered intravenous thrombolysis"
+   ]
+  },
+  {
+   "id": "lyse-delai",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.2",
+   "citation": [
+    "target median door-to-needle time of <= 30 minutes and a door-to-needle time of <= 60 minutes in at least 90% of treated patients"
+   ]
+  },
+  {
+   "id": "lyse-altep",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.2",
+   "citation": [
+    "the dose of 0.9 mg/kg to a maximum of 90 mg total dose should be administered, with 10% (0.09 mg/kg) given as an intravenous bolus over one minute and the remaining 90% (0.81 mg/kg) given as an intravenous infusion over 60 minutes"
+   ]
+  },
+  {
+   "id": "lyse-tnk",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.2",
+   "citation": [
+    "the dose of 0.25 mg/kg up to a maximum of 25 mg should be administered, given as a single bolus over 5 seconds"
+   ]
+  },
+  {
+   "id": "lyse-idm",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.2",
+   "citation": [
+    "The dosing of alteplase and tenecteplase for stroke is NOT the same as the dose protocols"
+   ]
+  },
+  {
+   "id": "lyse-aod",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.2, considérations",
+   "citation": [
+    "Intravenous thrombolytics should not routinely be administered to patients on DOACs",
+    "Anticoagulation is not a contraindication for EVT"
+   ]
+  },
+  {
+   "id": "lyse-deter",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.2",
+   "citation": [
+    "For patients with sudden deterioration during or following administration of IV thrombolysis, an emergent CT scan should be done",
+    "orolingual angio-edema"
+   ]
+  },
+  {
+   "id": "evt-crit",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.4.1 (2025)",
+   "citation": [
+    "Patient criteria: Age greater than 18 AND Baseline independent function Symptom criteria: Disabling acute ischemic stroke (e.g., NIHSS > 5) AND Last known well within 24 hours. Occlusion criteria: Relevant intracranial occlusion of a large vessel of the anterior circulation (e.g., intracranial ICA, MCA-M1) OR relevant occlusion of the basilar artery",
+    "Last known well within 24 hours"
+   ]
+  },
+  {
+   "id": "evt-ensemble",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.4.1 (2025)",
+   "citation": [
+    "Intravenous thrombolysis should be provided to all eligible patients, including those patients who are also eligible for EVT",
+    "there should not be a delay in proceeding to EVT to determine clinical effectiveness of thrombolysis"
+   ]
+  },
+  {
+   "id": "lyse-6h",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.1",
+   "citation": [
+    "between 6 and 24 hours of stroke symptom onset or last known well should be rapidly screened",
+    "Intravenous thrombolysis beyond 4.5 hours may be considered, in consultation with a physician with stroke expertise and based on advanced imaging."
+   ]
+  },
+  {
+   "id": "aas-160",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "6.1",
+   "citation": [
+    "at least 160 mg of acetylsalicylic acid (ASA) immediately as a one-time loading dose after brain imaging has excluded intracranial hemorrhage",
+    "ASA (81 mg daily) or clopidogrel (75 mg daily) may be administered by enteral tube or ASA (325 mg daily) by rectal suppository"
+   ]
+  },
+  {
+   "id": "aas-lyse",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "6.1.1",
+   "citation": [
+    "antiplatelet therapy should be avoided within the first 24 hours; antiplatelet therapy could then be initiated after brain imaging has excluded secondary hemorrhage"
+   ]
+  },
+  {
+   "id": "dapt-regimes",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "6.2",
+   "citation": [
+    "National Institutes of Health Stroke Scale [NIHSS] 0-3), who are not at high bleeding risk, dual antiplatelet therapy (DAPT) is recommended",
+    "ASA 162 mg loading dose followed by ASA 81 mg daily plus clopidogrel 300-600 mg loading dose followed by clopidogrel 75 mg daily, for 21 days",
+    "ASA 162 mg load dose followed by ASA 81 mg daily plus ticagrelor 180 mg loading dose followed by ticagrelor 90 mg BID for 30 days"
+   ]
+  },
+  {
+   "id": "dapt-apres",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "6.2",
+   "citation": [
+    "followed by single antiplatelet therapy with either ASA or clopidogrel indefinitely"
+   ]
+  },
+  {
+   "id": "dapt-mono",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "6.2",
+   "citation": [
+    "Patients not meeting criteria for dual antiplatelet therapy should be initiated on a single antiplatelet agent within 24 hours of symptom onset."
+   ]
+  },
+  {
+   "id": "fa-delais",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Section 6, considérations",
+   "citation": [
+    "anticoagulation may be started within the first 24 hours post-TIA",
+    "anticoagulation may be started 3 days post-stroke",
+    "anticoagulation may be started 6 to 7 days post-stroke",
+    "anticoagulation may be started 12 to 14 days post-stroke"
+   ]
+  },
+  {
+   "id": "echec-ap",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Section 6, considérations",
+   "citation": [
+    "stroke etiology should be reassessed and addressed, and all other vascular risk factors aggressively managed"
+   ]
+  },
+  {
+   "id": "hosp-holter",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "9.1",
+   "citation": [
+    "ECG monitoring for 24 hours or more is recommended",
+    "prolonged ECG monitoring for at least 2 weeks is recommended",
+    "patients ≥55 years"
+   ]
+  },
+  {
+   "id": "hosp-echo",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "9.1",
+   "citation": [
+    "Routine echocardiography is not recommended for all patients with stroke.",
+    "For patients ≤60 years who are being investigated for an embolic ischemic stroke or TIA of undetermined source, echocardiography with saline bubble study is recommended for detection of a patent foramen ovale (PFO) if it may change patient management"
+   ]
+  },
+  {
+   "id": "hosp-tev",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "9.2",
+   "citation": [
+    "thigh-high intermittent pneumatic compression (IPC) devices or pharmacological venous thromboembolism prophylaxis",
+    "beginning on day of admission",
+    "Graduated compression stockings are not recommended for deep vein thrombosis prevention"
+   ]
+  },
+  {
+   "id": "hosp-tev-risque",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "9.2",
+   "citation": [
+    "Patients at high risk include those who are unable to move one or both lower limbs; those who are unable to mobilize independently; those with a previous history of venous thromboembolism, those who are dehydrated; and those with comorbidities such as active or suspected malignancy"
+   ]
+  },
+  {
+   "id": "hosp-temp",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "9.3",
+   "citation": [
+    "For temperature >37.5 Celsius, frequency of monitoring should be increased, temperature-reducing measures should be initiated, causes of possible infection such as pneumonia or UTI should be investigated"
+   ]
+  },
+  {
+   "id": "hosp-mob",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "9.4",
+   "citation": [
+    "Early prolonged mobilization of patients within the first 24 - 48 hours after a stroke, especially a severe stroke, is not recommended"
+   ]
+  },
+  {
+   "id": "hosp-convuls",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "9.5",
+   "citation": [
+    "A single, self-limiting seizure occurring at the onset or within 24 hours after an ischemic stroke",
+    "is considered an “immediate” post-stroke seizure and does not require long-term anticonvulsant medications",
+    "Prophylactic use of anticonvulsant medications in patients with ischemic stroke is not recommended"
+   ]
+  },
+  {
+   "id": "pps-mandataire",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Section 10",
+   "citation": [
+    "identifying a substitute decision-maker (proxy, agent, or power of attorney), and discussing the patient’s personal values and preferences",
+    "especially when there is a change in the patient’s health status"
+   ]
+  },
+  {
+   "id": "pal-indic",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Section 11",
+   "citation": [
+    "A palliative approach should be used when there has been a catastrophic stroke or a stroke in the setting of significant pre-existing comorbidity"
+   ]
+  },
+  {
+   "id": "pal-sujets",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Section 11",
+   "citation": [
+    "Topics to be discussed with patients, families, and informal caregivers may include the appropriateness of life-sustaining measures, including mechanical ventilation, enteral/intravenous feeding, and intravenous fluids, and the purpose of all medications, including those for symptom management"
+   ]
+  },
+  {
+   "id": "pal-decision",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "Section 11",
+   "citation": [
+    "Decisions to initiate, withdraw, or forgo life-prolonging treatments after stroke, including artificial nutrition and hydration, should be made in discussion with the patient, family, and informal caregivers as appropriate, taking into account the best interests of the person, and including whenever possible their prior expressed wishes, either in an advanced care plan or through discussions"
+   ]
+  },
+  {
+   "id": "hic-tdm",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.1",
+   "citation": [
+    "computerized tomography (CT) immediately following stabilization to confirm diagnosis, location and extent of hemorrhage",
+    "intracranial vascular imaging is recommended for most patients to exclude an underlying lesion such as an aneurysm or arteriovenous malformation"
+   ]
+  },
+  {
+   "id": "hic-hic",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.1, considérations",
+   "citation": [
+    "Clinical signs of increased ICP include reduced level of consciousness, dilated unresponsive pupils, new cranial nerve VI palsies or other false localizing neurological signs, worsening headache and/or nausea/vomiting, and elevated blood pressure with reduced heart rate and irregular/ decreased respirations (Cushing's reflex)"
+   ]
+  },
+  {
+   "id": "hic-gcs",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.1",
+   "citation": [
+    "Patients with declining GCS and/or equal to less than 8 should be rapidly assessed for airway support"
+   ]
+  },
+  {
+   "id": "hic-pa",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.2, considérations",
+   "citation": [
+    "A systolic blood pressure threshold at an individual target of less than 140-160 mm Hg for the first 24-48 hours post ICH may be reasonable."
+   ]
+  },
+  {
+   "id": "hic-warf",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.3",
+   "citation": [
+    "Warfarin should be reversed immediately with prothrombin complex concentrate (PCC) dosed as per local protocols and in conjunction with intravenous Vitamin K 10 mg"
+   ]
+  },
+  {
+   "id": "hic-xa",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.3",
+   "citation": [
+    "Factor Xa inhibitors (apixaban, edoxaban, rivaroxaban) should be stopped immediately and PCC administered at a dose of 50 units per Kg with a maximum dose of 3000 u"
+   ]
+  },
+  {
+   "id": "hic-dabi",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.3",
+   "citation": [
+    "Dabigatran should be stopped immediately and reversed with idarucizumab; patients should be given a total dose of 5 g"
+   ]
+  },
+  {
+   "id": "hic-plaq",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.3",
+   "citation": [
+    "Antiplatelet agents (e.g. acetylsalicylic acid (ASA), clopidogrel, dipyridamole/ASA, ticagrelor) should be stopped immediately",
+    "Platelet transfusions are not recommended (in the absence of significant thrombocytopenia) and may be harmful"
+   ]
+  },
+  {
+   "id": "hic-neuroch",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "1.4",
+   "citation": [
+    "Neurosurgical consultation can be considered as a life-saving intervention for large ICH that is surgical accessible or causing obstructive hydrocephalus."
+   ]
+  },
+  {
+   "id": "hic-prevpa",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "3.3",
+   "citation": [
+    "to sustain a target blood pressure consistently lower than 130/80 mmHg"
+   ]
+  },
+  {
+   "id": "hic-prevac",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "3.4",
+   "citation": [
+    "the decision to initiate or resume anticoagulation should be individualized according to the patient’s risk of recurrent hemorrhage and thromboembolism"
+   ]
+  },
+  {
+   "id": "hic-amyl",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "3.1, considérations",
+   "citation": [
+    "multiple macro or microhemorrhages restricted to lobar, cortical, or corticosubcortical regions",
+    "Age ≥55 years"
+   ]
+  },
+  {
+   "id": "hsa-1sur14",
+   "source": "SRC-JAMC-HSA-2012",
+   "lieu": "Introduction",
+   "citation": [
+    "About 1 in 14 patients presenting to the emergency department with a severe acute headache will have a subarachnoid hemorrhage from an aneurysm."
+   ]
+  },
+  {
+   "id": "hsa-signes",
+   "source": "SRC-JAMC-HSA-2012",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Neck stiffness (flexion/extension) on examination 5.94 Loss of consciousness, witnessed 4.59"
+   ]
+  },
+  {
+   "id": "hsa-6h",
+   "source": "SRC-JAMC-HSA-2012",
+   "lieu": "Imagerie",
+   "citation": [
+    "negative scans can reliably exclude subarachnoid hemorrhage if obtained within the first six hours after onset of the headache"
+   ]
+  },
+  {
+   "id": "ict-imagerie",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "1.1",
+   "citation": [
+    "Urgent brain imaging (CT or MRI) with concurrent neurovascular imaging (e.g., CT angiography [CTA]) should be completed as soon as possible and before discharge from the Emergency Department"
+   ]
+  },
+  {
+   "id": "ict-apres48",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "1.1",
+   "citation": [
+    "Patients presenting after 48 hours from the onset of an acute stroke or transient ischemic attack event should receive a comprehensive clinical evaluation and investigations as soon as possible by a healthcare professional with stroke expertise"
+   ]
+  },
+  {
+   "id": "ict-irm",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "1.2, considérations",
+   "citation": [
+    "Normal CT head despite symptoms persisting > 24 hours",
+    "CT head is insensitive for detecting strokes in the posterior fossa due to bone artifact",
+    "ideally within 7 days of symptom onset"
+   ]
+  },
+  {
+   "id": "ict-bilan",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "1.3",
+   "citation": [
+    "a lipid profile (fasting or non-fasting); and screening for diabetes with either a glycated hemoglobin (HbA1c), fasting glucose or 75 g oral glucose tolerance test",
+    "Initial bloodwork : hematology (complete blood count), electrolytes, coagulation (aPTT, INR), renal function (creatinine, estimated glomerular filtration rate), random glucose, ALT"
+   ]
+  },
+  {
+   "id": "ict-acg",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "1.3",
+   "citation": [
+    "If giant cell arteritis is suspected (e.g., retinal ischemia or headache), ESR and CRP should be measured"
+   ]
+  },
+  {
+   "id": "ict-thrombo",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "1.3",
+   "citation": [
+    "Extensive thrombophilia testing for hereditary hypercoagulable disorders is not recommended for routine investigation"
+   ]
+  },
+  {
+   "id": "ict-jeune",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "1.1, considérations",
+   "citation": [
+    "including for young stroke patients (e.g., < 45 years)"
+   ]
+  },
+  {
+   "id": "ap-long",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "6.2",
+   "citation": [
+    "either acetylsalicylic acid (80 mg – 325 mg daily), or clopidogrel (75 mg daily), or combined acetylsalicylic acid and extended-release dipyridamole (25mg/200 mg BID)"
+   ]
+  },
+  {
+   "id": "ap-21",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "6.2.1",
+   "citation": [
+    "is not recommended unless there is a specific indication (e.g., arterial stent; symptomatic intracranial artery stenosis), due to an increased risk of bleeding without clear benefit beyond 21 days"
+   ]
+  },
+  {
+   "id": "fa-aod",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "7.2",
+   "citation": [
+    "a direct oral anticoagulant (DOAC) such as apixaban, dabigatran, edoxaban, or rivaroxaban should be prescribed in preference over warfarin",
+    "It is recommended over acetylsalicylic acid"
+   ]
+  },
+  {
+   "id": "fa-meca",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "7.2",
+   "citation": [
+    "For patients with a mechanical heart valve, warfarin is recommended for stroke prevention with careful INR monitoring; direct oral anticoagulants (DOACs) are contraindicated"
+   ]
+  },
+  {
+   "id": "fa-heparine",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "7.2",
+   "citation": [
+    "routine use of bridging with heparin is not recommended"
+   ]
+  },
+  {
+   "id": "fa-pouls",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "7.1",
+   "citation": [
+    "For patients aged >65 years with ischemic stroke or transient ischemic attack, routine pulse palpation is recommended to screen for undiagnosed atrial fibrillation"
+   ]
+  },
+  {
+   "id": "prev-pa",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "3.2",
+   "citation": [
+    "blood pressure lowering treatment is recommended to achieve a target of consistently lower than 140/90 mm Hg",
+    "aggressive blood pressure lowering treatment is reasonable to achieve a systolic target of consistently lower than 130 mm Hg"
+   ]
+  },
+  {
+   "id": "prev-padb",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "3.2",
+   "citation": [
+    "In patients with stroke and diabetes",
+    "to attain a target systolic blood pressure consistently lower than 130 mm Hg",
+    "and a target diastolic blood pressure consistently lower than 80 mm Hg"
+   ]
+  },
+  {
+   "id": "prev-ldl",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "4.2",
+   "citation": [
+    "A target LDL cholesterol level of < 1.8 mmol/L is recommended",
+    "ezetimibe may be considered for additional LDL lowering",
+    "non-cardioembolic ischemic stroke or transient ischemic attack"
+   ]
+  },
+  {
+   "id": "prev-statine-hic",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "4.2",
+   "citation": [
+    "Statin therapy should not be initiated for secondary prevention of intracerebral hemorrhage"
+   ]
+  },
+  {
+   "id": "prev-exercice",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "2.4",
+   "citation": [
+    "aerobic exercise 4 to 7 days per week, to accumulate at least 150 minutes per week in episodes of 10 minutes or more"
+   ]
+  },
+  {
+   "id": "prev-sel",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "2.3",
+   "citation": [
+    "reduce sodium intake to a goal of no more than 2000 mg"
+   ]
+  },
+  {
+   "id": "prev-diete",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "2.2",
+   "citation": [
+    "Mediterranean-type or DASH (Dietary Approach to Stop Hypertension) diet"
+   ]
+  },
+  {
+   "id": "prev-alcool",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "2.6",
+   "citation": [
+    "avoid heavy alcohol use as excessive alcohol intake increases the risk of hypertension, ischemic stroke and intracerebral hemorrhage"
+   ]
+  },
+  {
+   "id": "prev-drogues",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "2.7",
+   "citation": [
+    "recreational drug use that may increase the risk of stroke (such as cocaine, amphetamines) should be counseled to discontinue use"
+   ]
+  },
+  {
+   "id": "prev-tabac",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "2.8",
+   "citation": [
+    "nicotine replacement therapy, varenicline and bupropion",
+    "A combination of pharmacotherapy and behavioural therapy"
+   ]
+  },
+  {
+   "id": "prev-estro",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "2.9",
+   "citation": [
+    "systemic estrogen-containing contraceptives or hormone replacement therapy that can increase the risk of thrombosis should be carefully considered and, in most cases, should be avoided due to an increased risk of stroke",
+    "progesterone-only or non-hormonal intrauterine devices"
+   ]
+  },
+  {
+   "id": "car-sympt",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "9, définitions",
+   "citation": [
+    "(ischemic stroke, transient ischemic attack, transient monocular blindness, or retinal artery occlusion) within the preceding 6 months"
+   ]
+  },
+  {
+   "id": "car-eac",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "9.1.2",
+   "citation": [
+    "In men with 50 to 99 percent and women with 70 to 99 percent symptomatic carotid artery stenosis, carotid endarterectomy (CEA) is recommended and should be performed as soon as possible",
+    "In women with 50 to 69 percent symptomatic carotid stenosis, CEA may be considered"
+   ]
+  },
+  {
+   "id": "car-70",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "9.1.3",
+   "citation": [
+    "Carotid endarterectomy is generally more appropriate than CAS for patients over age 70 years"
+   ]
+  },
+  {
+   "id": "car-dissec",
+   "source": "SRC-CSBPR-PREVENTION",
+   "lieu": "9.5",
+   "citation": [
+    "is preceded by head/neck trauma, cervical spine mechanical trigger event, or prominent head/neck pain, a diagnosis of carotid or vertebral artery dissection should be suspected",
+    "CTA or MRA of the head and neck"
+   ]
+  },
+  {
+   "id": "hum-depist",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "1.1",
+   "citation": [
+    "All individuals with stroke should be screened for post-stroke depression",
+    "Increased functional dependence (e.g. requiring help with activities of daily living) and having a history of pre-stroke depression may be the two most salient risk factors"
+   ]
+  },
+  {
+   "id": "hum-trait",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "1.3 et 1.4",
+   "citation": [
+    "psychological interventions (such as cognitive-behavioural therapy",
+    "People diagnosed with a depressive disorder following stroke should be considered for a trial of antidepressant medication",
+    "treatment should be continued for a minimum of 6 to 12 months"
+   ]
+  },
+  {
+   "id": "hum-prophyl",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "1.5",
+   "citation": [
+    "routine use of prophylactic antidepressants for ALL individuals with stroke is not recommended"
+   ]
+  },
+  {
+   "id": "hum-pseudo",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "1.6",
+   "citation": [
+    "In cases of severe, persistent tearfulness, emotional incontinence or lability, a trial of antidepressant medication should be considered"
+   ]
+  },
+  {
+   "id": "fat-causes",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "2.1",
+   "citation": [
+    "Individuals with stroke should be screened for the possible presence of sleep apnea",
+    "signs of depression or other mood-related conditions",
+    "hypothyroidism, anemia"
+   ]
+  },
+  {
+   "id": "fat-trait",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "2.2",
+   "citation": [
+    "Progressive exercise and graded return to activity are recommended",
+    "energy conservation strategies",
+    "Antidepressant medication is not recommended for the treatment of post-stroke fatigue in the absence of other co-morbid indications"
+   ]
+  },
+  {
+   "id": "rea-equipe",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "1.0",
+   "citation": [
+    "nurses, physiotherapists, occupational therapists, speech-language pathologists, social workers, and dietitians",
+    "within 48 hours of admission"
+   ]
+  },
+  {
+   "id": "rea-reeval",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "1.0",
+   "citation": [
+    "For individuals with stroke who do not initially meet criteria for rehabilitation services, reassessment of rehabilitation needs should be considered as indicated by changes in health or functional status"
+   ]
+  },
+  {
+   "id": "rea-prior",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "1.0",
+   "citation": [
+    "Priority screening areas, including evaluation of safety (cognition, fitness to drive, social support), swallowing, communication, and mobility"
+   ]
+  },
+  {
+   "id": "rea-ext",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "4.1",
+   "citation": [
+    "Services should ideally begin within 48 hours of discharge from an acute hospital"
+   ]
+  },
+  {
+   "id": "rea-aidant",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "8.1",
+   "citation": [
+    "Current health status of the caregiver, employment and social responsibilities",
+    "financial situation, housing, transportation, insurance",
+    "peer support groups or services in their community"
+   ]
+  },
+  {
+   "id": "dys-eval",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "6.1",
+   "citation": [
+    "before any oral intake (e.g. medications, food, liquid)",
+    "Referral to a trained dysphagia professional is recommended when the initial swallowing screen has failed"
+   ]
+  },
+  {
+   "id": "dys-ent",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "6.1",
+   "citation": [
+    "usually within the first three to seven days after admission",
+    "requires a prolonged period of enteral nutrition (i.e. 4 weeks or longer)",
+    "Percutaneous Endoscopic Gastrostomy (PEG) tube"
+   ]
+  },
+  {
+   "id": "chu-plan",
+   "source": "SRC-CSBPR-READAPTATION",
+   "lieu": "Section 5",
+   "citation": [
+    "an individualized exercise program should be provided including balance training and advice on safety",
+    "recommended and appropriate mobility aids, footwear, and transfer devices"
+   ]
+  },
+  {
+   "id": "con-mois",
+   "source": "SRC-CCATM-NORME6",
+   "lieu": "4.6",
+   "citation": [
+    "Subject matter experts recommended a minimum no-driving period of one month, with appropriate follow- up and treatment."
+   ]
+  },
+  {
+   "id": "jict-mimes",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Common mimics of TIA or minor stroke include migraine, peripheral vertigo, syncope, somatization and seizure.",
+    "Symptoms more commonly seen in patients with a stroke mimic include loss of consciousness, vertigo, bilateral symptoms and confusion."
+   ]
+  },
+  {
+   "id": "jict-moitie",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Diagnostic",
+   "citation": [
+    "About half of initial diagnoses of TIA or minor stroke are ultimately diagnosed as a stroke mimic."
+   ]
+  },
+  {
+   "id": "jict-typique",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Diagnostic",
+   "citation": [
+    "sudden onset of loss of function. Unilateral weakness, aphasia or dysarthria are strongly associated with a high likelihood of TIA or minor stroke.",
+    "Symptoms are usually negative rather than positive; for example, they involve the loss of vision rather than flashing lights, or the loss of feeling rather than electric shocks.",
+    "not progressive, repetitive, stereotyped or stepwise"
+   ]
+  },
+  {
+   "id": "jict-femmes",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Diagnostic",
+   "citation": [
+    "clinicians may be less likely to diagnose TIA or minor stroke in women presenting with atypical symptoms than in men, although women have just as high a chance of having cerebral ischemia"
+   ]
+  },
+  {
+   "id": "jict-24h",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Investigation",
+   "citation": [
+    "the median time is 24 hours. Thus, investigations should be done within hours."
+   ]
+  },
+  {
+   "id": "jict-score",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Stratification du risque",
+   "citation": [
+    "Low-risk patients have a risk of less than 1%, medium-risk patients have a 1%–5% risk and high-risk patients have a risk of more than 5% for a subsequent stroke within 7 days.",
+    "arrange urgent vascular imaging for medium- and high-risk patients, and to discuss high-risk patients with a stroke specialist",
+    "13 clinical or basic investigation variables"
+   ]
+  },
+  {
+   "id": "jict-90j",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Introduction",
+   "citation": [
+    "the risk of stroke within 90 days of a TIA or minor stroke has fallen from 10% to as low as 1% with optimized and expedited management"
+   ]
+  },
+  {
+   "id": "jict-carotide",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Revascularisation",
+   "citation": [
+    "when treated within 2 weeks of TIA or stroke.",
+    "The benefit decreases over time, with no benefit from treatment after 3 months.",
+    "with a number needed to treat of 6"
+   ]
+  },
+  {
+   "id": "jict-echo",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Échocardiographie",
+   "citation": [
+    "left ventricular akinesis, poor ejection fraction, atrial myxoma, patent foramen ovale (PFO), atrial septal defects, ventricular septal defects and left ventricular thrombus"
+   ]
+  },
+  {
+   "id": "jict-pa",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Antihypertenseurs",
+   "citation": [
+    "Hypertension is responsible for 39.9%",
+    "Angiotensin-converting-enzyme inhibitor with thiazide or a thiazide-like diuretic is recommended, with a calcium-channel blocker as an alternative."
+   ]
+  },
+  {
+   "id": "jict-a1c",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Autres mesures",
+   "citation": [
+    "a glycated hemoglobin should be assessed, targeting a level below 7.0%"
+   ]
+  },
+  {
+   "id": "jict-statine",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Statines",
+   "citation": [
+    "atorvastatin 80 mg/d or simvastatin 40 mg/d"
+   ]
+  },
+  {
+   "id": "jict-recidive",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Antiplaquettaires",
+   "citation": [
+    "atrial fibrillation, genetic resistance to clopidogrel metabolism or medication nonadherence"
+   ]
+  },
+  {
+   "id": "evt-prono",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.4.1, considérations",
+   "citation": [
+    "the greatest likelihood of excellent functional outcome (mRS 0-1) is seen in patients with baseline functional independence, who are treated early after symptom onset, and who have a small amount of infarcted core on parenchymal imaging",
+    "Patient age, comorbidities, baseline functional status, frailty, and the degree of ischemic damage"
+   ]
+  },
+  {
+   "id": "lyse-femmes",
+   "source": "SRC-CSBPR-AIGU",
+   "lieu": "5.2, considérations",
+   "citation": [
+    "pediatric patients with stroke (newborn to age 18 years); and pregnant women who experience an acute ischemic stroke"
+   ]
+  },
+  {
+   "id": "hic-risque",
+   "source": "SRC-CSBPR-HIC",
+   "lieu": "3.1",
+   "citation": [
+    "clinical factors (including age, hypertension, ongoing anticoagulation, prior lacunar stroke)"
+   ]
+  },
+  {
+   "id": "jict-pa-avis",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Antihypertenseurs",
+   "citation": [
+    "If symptoms persist, substantial stenosis is present or no vascular imaging has been conducted, advice from a stroke specialist would be prudent."
+   ]
+  },
+  {
+   "id": "hsa-radio",
+   "source": "SRC-JAMC-HSA-2012",
+   "lieu": "Imagerie",
+   "citation": [
+    "All images were interpreted by a neuroradiologist or a general radiologist who routinely reported on head CT images.",
+    "no neurologic impairment"
+   ]
+  },
+  {
+   "id": "jict-lacune",
+   "source": "SRC-JAMC-ICT-2022",
+   "lieu": "Diagnostic",
+   "citation": [
+    "stuttering symptoms, whereby severity fluctuates over a few hours, can occur with small-vessel lacunar strokes"
+   ]
+  }
+ ]
+}

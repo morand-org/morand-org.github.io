@@ -392,3 +392,21 @@ button.cm-pl { cursor: pointer; }
   .cm-format .cp-segment span { padding: 8px 12px; font-size: 0.84rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cm-progres i, .cm-option { transition: none; } }
+
+/* Guide de lecture (/cmfc/guide/) : bande d'accueil, lien sous chaque correction, sections à relire à la fin d'une partie */
+.cm-guide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; margin: 34px 0 0; padding: 22px 0; border-block: 1px solid var(--cp-bord); }
+.cm-guide > div { flex: 1 1 320px; } .cm-guide h2 { margin: 0; }
+.cm-guide p { max-width: 38em; margin: 6px 0 0; font: 400 0.98rem/1.5 var(--sans); color: var(--cp-encre-2); }
+.cm-corps .cm-guide .lo-bouton { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; min-height: 44px; box-sizing: border-box; padding: 8px 20px; border: 1.5px solid var(--cm-contour); border-radius: 4px; background: transparent; color: var(--cm-contour); font: 600 0.95rem/1.2 var(--sans); text-decoration: none; box-shadow: none; }
+.cm-corps .cm-guide .lo-bouton:hover { border-color: var(--cp-encre); background: var(--cm-beige); color: var(--cp-encre); }
+.cm-corr .cm-guide-lien, .cm-f-reprise .cm-guide-lien { margin: 14px 0 6px; padding: 11px 14px; border-radius: 6px; background: var(--cm-accent-pale); font: 400 0.95rem/1.4 var(--sans); }
+.cm-guide-lien[hidden] { display: none; }
+.cm-guide-lien b { display: block; font-size: 0.82rem; font-weight: 600; color: var(--cp-encre-2); }
+.cm-guide-lien a, .cm-fin-relire a { color: var(--cm-accent); font-weight: 600; text-underline-offset: 3px; }
+.cm-fin-relire { margin: 20px 0 0; padding: 14px 18px; border-radius: 6px; background: var(--cm-accent-pale); text-align: left; }
+.cm-fin-relire[hidden] { display: none; }
+.cm-fin-relire h3 { margin: 0 0 6px; font: 600 1rem/1.3 var(--sans); color: var(--cp-encre); }
+.cm-fin-relire ul { margin: 0; padding: 0; list-style: none; }
+.cm-fin-relire li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 7px 0; font: 400 0.96rem/1.4 var(--sans); }
+.cm-fin-relire li + li { border-top: 1px solid var(--cp-bord); }
+.cm-fin-relire small { color: var(--cp-encre-2); }

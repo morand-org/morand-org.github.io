@@ -474,6 +474,9 @@
       d.append(el("small", "", B.attribution));
       t.push(d);
     }
+    // Guide de lecture : la section qui traite de la question (rien tant que le sujet n'est pas écrit).
+    const g = el("p", "cm-guide-lien"); g.hidden = true; t.push(g);
+    SU.lireSection(q.id).then(x => { if (!x) return; const a = el("a", "", `${x.sujet} : ${x.titre}`); a.href = x.lien; a.target = "_blank"; a.rel = "noopener"; g.append(el("b", "", "À relire dans le guide"), a); g.hidden = false; });
     t.push(el("h3", "", q.sources.length > 1 ? "Sources" : "Source"), sources(q));
     const st = el("p", "cm-statuts");
     if (q.verifiee) st.append(el("span", "cm-statut cm-oui", `✓ Vérifiée contre ses sources · ${dateLisible(q.verifiee)}`));
@@ -536,6 +539,7 @@
   function listeFin(ids, scores) {
     const ol = $("#cm-fin-liste"); ol.replaceChildren(); let cas = null;
     $("#cm-fin-reprise").hidden = $("#cm-fin-bilan").hidden = true;
+    SU.aRelire($("#cm-fin-relire"), ids.map((id, i) => [id, scores[i] !== undefined && scores[i] !== null && scores[i] < maxDe(Q.get(id)) ? 1 : 0]));
     ids.forEach((id, i) => { const q = Q.get(id), s = scores[i]; if (s === undefined || s === null) return;
       if (q.cas && q.cas !== cas) { cas = q.cas; const c = B.cas[cas], li = el("li", "cm-f-cas");
         li.append(el("b", "", `${S.get(q.sujet).titre} · ${B.milieux[c.milieu].nom}`), el("span", "", debut(c.vignette, 90))); ol.append(li); }
@@ -589,6 +593,7 @@
     else if (ancien) p.append(el("span", "", `Record : ${pluriel(ancien, "bonne réponse")}`));
     p.hidden = !record && !ancien;
     $("#cm-fin-suite").textContent = "";
+    SU.aRelire($("#cm-fin-relire"), faites.map(([id, s]) => [id, s ? 0 : 1]));
     // Contre-la-montre : les questions manquées, avec la bonne réponse et la correction repliée.
     const manquees = g.mode === "chrono" ? faites.filter(([, s]) => !s).map(([id]) => Q.get(id)) : [], ol = $("#cm-fin-liste"); ol.replaceChildren();
     $("#cm-fin-reprise").hidden = !manquees.length; $("#cm-fin-reprise").textContent = "Questions manquées"; $("#cm-fin-bilan").hidden = true;
@@ -711,6 +716,7 @@
     $("#cm-fin-cases").hidden = $("#cm-fin-serie").hidden = true;
     const vides = r.ids.filter(id => !r.rep[id]).length;
     $("#cm-fin-suite").textContent = [ecoule === undefined ? `Le ${dateLisible(r.j)}` : "", `${pluriel(r.ids.length, "question")} en ${minutes(r.sec)}`, vides ? `${vides} sans réponse` : ""].filter(Boolean).join(" · ");
+    SU.aRelire($("#cm-fin-relire"), r.ids.map(id => [id, pointsDe(Q.get(id), r.rep[id]) < maxDe(Q.get(id)) ? 1 : 0]));
     const bilan = $("#cm-fin-bilan"); bilan.hidden = false; bilan.replaceChildren();
     for (const [titre, def, val] of [["Par phase", B.phases, r.ph], ["Par milieu", B.milieux, r.mi]]) {
       const d = el("div"), ul = el("ul", "cm-barres"); d.append(el("h3", "", titre), ul);

@@ -2159,6 +2159,40 @@ async function cmfcExamen(nav) {
   await f.ctx.close();
 }
 
+// Guide de lecture CMFC : accueil, recherche, un sujet (ancres, notes, sections lues), téléphone, et renvois depuis les questions.
+async function cmfcGuide(nav) {
+  const CLE = "morand-cmfc-v2", R = JSON.parse(lire("cmfc/guide/renvois.json")), B = JSON.parse(lire("cmfc/banque.json")), ids = Object.keys(R.sujets), un = R.sujets[ids[0]], u = `/cmfc/guide/${un.slug}/`;
+  const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/guide/", { largeur: 1280 });
+  const a = await p.evaluate(() => ({ n: document.querySelectorAll(".gl-sujets li").length, liens: document.querySelectorAll(".gl-sujets a").length, avis: document.querySelector(".gl-avis").textContent }));
+  await p.fill("#gl-q", un.sections[0][1]); await p.waitForTimeout(500);
+  const re = await p.$$eval("#gl-resultats a", l => l.map(x => x.getAttribute("href")));
+  await p.fill("#gl-q", "zzzz"); await p.waitForTimeout(300); const rien = await p.textContent("#gl-aucun");
+  await p.fill("#gl-q", ""); await p.waitForTimeout(300);
+  verifier("CMFC, guide : 105 sujets dans l'ordre, ceux qui sont écrits en lien, recherche qui mène à la section, avis « non relu »", a.n === 105 && a.liens === ids.length && a.avis.includes("non relu par un médecin") && re.includes(`${u}#${un.sections[0][0]}`) && rien.includes("Aucune section") && await p.isVisible("#gl-sujets") && !erreurs.length, { ...a, re: re.slice(0, 3), rien, erreurs });
+  await p.goto(BASE + u); await p.waitForTimeout(300);
+  const s = await p.evaluate(() => ({ morts: [...document.querySelectorAll('main a[href^="#"]')].filter(x => !document.getElementById(x.hash.slice(1))).length, sec: [...document.querySelectorAll(".gl-section:not(#sources)")].map(x => x.id), sources: document.querySelectorAll("#sources > ol > li").length, notes: Math.max(...[...document.querySelectorAll(".gl-n a")].map(x => Number(x.textContent))) }));
+  verifier("CMFC, guide : page d'un sujet, sections de renvois.json, notes vers des sources présentes", !s.morts && s.sec.join() === un.sections.map(x => x[0]).join() && s.sources === s.notes && !erreurs.length, { ...s, erreurs });
+  await p.click(`[data-lu="${s.sec[1]}"]`); await p.reload(); await p.waitForTimeout(200);
+  const lu = await p.evaluate(() => [document.querySelectorAll('[data-lu][aria-pressed="true"]').length, document.querySelector("[data-lu-total]").textContent]);
+  await p.goto(BASE + "/cmfc/guide/"); await p.waitForTimeout(300); const prog = await p.textContent("[data-progres] p");
+  await p.goto(BASE + u); await p.click(`[data-lu="${s.sec[1]}"]`); const retire = await p.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k)).lus), CLE);
+  const fusion = await p.evaluate(() => { const S = window.CmfcSuivi, f = (x, y) => S.reunir({ ...S.vide(), lus: x }, { ...S.vide(), lus: y }).lus; return [f({ a: -5 }, { a: 3 }).a, f({ a: 3 }, { a: -5 }).a, f({}, { b: 2 }).b]; });
+  verifier("CMFC, guide : section marquée lue, gardée, comptée à l'accueil, puis retirée ; entre deux appareils, la dernière marque l'emporte", lu[0] === 1 && lu[1].startsWith("1 lue sur") && prog.startsWith("1 section lue") && retire.length === 1 && retire[0] < 0 && fusion.join() === "-5,-5,2", { lu, prog, retire, fusion });
+  await ctx.close();
+  for (const largeur of [320, 390]) { const t = await ouvrir(nav, u, { largeur }); const d = await t.p.evaluate(() => document.documentElement.scrollWidth - innerWidth); verifier(`CMFC, guide : aucun débordement à ${largeur} px`, d <= 0 && !t.erreurs.length, { d, e: t.erreurs }); await t.ctx.close(); }
+  // Depuis les questions : le lien sous la correction, la liste à la fin et les statistiques mènent à la section de renvois.json.
+  const E = B.eclair.filter(q => q.sujet === ids[0]), stock = { [CLE]: JSON.stringify({ format: "eclair", rep: { [E[0].id]: { n: 2, ok: 0, boite: 0, due: "2099-01-01" } } }) }, lien = q => { const x = un.sections[R.q[q]]; return `${u}#${x[0]}`; };
+  // (Le stockage de départ est remis à chaque page : les statistiques ne voient que E[0].)
+  const q = await ouvrir(nav, `/cmfc/#reviser-${ids[0]}`, { largeur: 1280, stockage: stock }); await q.p.waitForTimeout(500); await q.p.click("#cm-commencer"); await q.p.waitForTimeout(200);
+  const posee = await q.p.getAttribute("#cm-partie", "data-question"), Q = E.find(x => x.id === posee), faux = Q && Q.choix.findIndex((_, k) => !Q.bonnes.includes(k));
+  await q.p.click(`#cm-choix [data-k="${faux}"]`); if (await q.p.isVisible("#cm-valider")) await q.p.click("#cm-valider"); await q.p.waitForTimeout(300);
+  const href = await q.p.getAttribute(".cm-guide-lien a", "href"); await q.p.click("#cm-terminer"); await q.p.waitForTimeout(400);
+  const fin = await q.p.$$eval("#cm-fin-relire a", l => l.map(x => x.getAttribute("href")));
+  await q.p.goto(BASE + "/cmfc/statistiques/"); await q.p.waitForTimeout(600); const st = await q.p.$$eval("#st-relire a", l => l.map(x => x.getAttribute("href")));
+  verifier("CMFC, guide : « À relire » sous la correction, à la fin de la révision et dans les statistiques, vers la bonne section", Q && href === lien(Q.id) && fin.join() === lien(Q.id) && st.join() === lien(E[0].id) && !q.erreurs.length, { q: Q && Q.id, href, fin, st, erreurs: q.erreurs });
+  await q.ctx.close();
+}
+
 async function cmfcEclair(nav) {
   const B = JSON.parse(lire("cmfc/banque.json")), E = new Map(B.eclair.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
   const JOUR = "2026-12-15T15:00:00Z", nSujetsE = new Set(B.eclair.map(q => q.sujet)).size;
@@ -2407,9 +2441,11 @@ function fichiers() {
   const versCmfc = pagesSite.filter(f => /href="\/cmfc\//.test(fs.readFileSync(path.join(RACINE, f), "utf8")));
   verifier("CMFC : page non indexée, absente du plan du site, seul l'accueil y mène (petit lien d'en-tête), sans style ni script en ligne",
     cm.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/cmfc/")) && versCmfc.join() === "index.html" && !/ style="|<script(?! src)/.test(cm), versCmfc);
-  verifier("CMFC : duel et statistiques non indexés, sans style ni script en ligne, avec les comptes de Géographie", ["cmfc/duel/index.html", "cmfc/statistiques/index.html"].every(f => { const h = lire(f);
+  verifier("CMFC : duel et statistiques non indexés, sans style ni script en ligne, avec les comptes de Géographie", ["cmfc/duel/index.html", "cmfc/statistiques/index.html", "cmfc/guide/index.html", ...Object.values(JSON.parse(lire("cmfc/guide/renvois.json")).sujets).map(s => `cmfc/guide/${s.slug}/index.html`)].every(f => { const h = lire(f);
     return h.includes('<meta name="robots" content="noindex, nofollow">') && !/ style="|<script(?! src)/.test(h) && h.includes('src="/capitales/compte/compte.js"') && h.includes('src="/cmfc/suivi.js"'); }));
   const cmOutil = args => { try { execFileSync("node", args, { cwd: RACINE, stdio: "pipe" }); return true; } catch (e) { return String(e.stdout || "") + String(e.stderr || ""); } };
+  const glTextes = cmOutil(["outils/cmfc/guide/verifier-guide.mjs"]), glAJour = cmOutil(["outils/cmfc/guide/construire-guide.mjs", "--verifier"]), glPdf = cmOutil(["outils/cmfc/guide/construire-pdf.cjs", "--verifier"]);
+  verifier("CMFC, guide : textes conformes à leurs passages cités, pages et PDF à jour", glTextes === true && glAJour === true && glPdf === true, { glTextes, glAJour, glPdf });
   const cmBanque = cmOutil(["outils/cmfc/verifier-banque.mjs"]), cmAJour = cmOutil(["outils/cmfc/construire-banque.mjs", "--verifier"]);
   verifier("CMFC : banque cohérente (outils/cmfc/verifier-banque.mjs) et cmfc/banque.json à jour (construire-banque.mjs)", cmBanque === true && cmAJour === true,
     [cmBanque, cmAJour].filter(x => x !== true).map(x => x.slice(-400)));
@@ -2924,7 +2960,7 @@ async function morandle(nav) {
   }
 }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
