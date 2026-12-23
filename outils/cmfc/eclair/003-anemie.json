@@ -17,8 +17,8 @@
       "choix": [
         "La ferritine sérique",
         "Le fer sérique",
-        "La transferrine",
-        "Le VGM"
+        "La saturation de la transferrine",
+        "Le volume globulaire moyen"
       ],
       "bonnes": [
         0
@@ -48,9 +48,9 @@
       "enonce": "Au-dessus de quelle ferritine une carence en fer est-elle peu probable chez l'adulte ?",
       "choix": [
         "30 µg/L",
-        "5 µg/L",
-        "10 µg/L",
-        "15 µg/L"
+        "15 µg/L",
+        "50 µg/L",
+        "100 µg/L"
       ],
       "bonnes": [
         0
@@ -84,9 +84,9 @@
       "enonce": "Sous quelle ferritine recherche-t-on une carence en fer chez la personne âgée ?",
       "choix": [
         "50 µg/L",
-        "10 µg/L",
         "15 µg/L",
-        "20 µg/L"
+        "30 µg/L",
+        "100 µg/L"
       ],
       "bonnes": [
         0
@@ -146,12 +146,12 @@
         "KE-003-02",
         "KE-003-08"
       ],
-      "enonce": "VGM bas et ferritine normale : quel diagnostic envisager ?",
+      "enonce": "Femme de 28 ans d'origine méditerranéenne, hémoglobine 112 g/L, VGM 66 fL, ferritine 85 µg/L : quel diagnostic envisager ?",
       "choix": [
-        "Une thalassémie",
-        "Une carence en B12",
-        "Une carence en folate",
-        "Une hypothyroïdie"
+        "Une thalassémie mineure",
+        "Une carence en fer",
+        "Une anémie inflammatoire",
+        "Une carence en B12"
       ],
       "bonnes": [
         0
@@ -181,9 +181,9 @@
       "enonce": "Que faut-il confirmer avant de donner du fer pour une anémie microcytaire ?",
       "choix": [
         "La carence en fer",
-        "La cause du saignement",
-        "Le taux de vitamine B12",
-        "La fonction rénale"
+        "L'absence de thalassémie",
+        "Le site du saignement",
+        "Un taux de fer sérique bas"
       ],
       "bonnes": [
         0
@@ -212,10 +212,10 @@
       ],
       "enonce": "Quelle est la cause la plus fréquente de carence en fer chez la femme non ménopausée ?",
       "choix": [
-        "La ménorragie",
+        "Les règles abondantes",
         "La maladie cœliaque",
-        "Le cancer du côlon",
-        "L'ulcère gastrique"
+        "Un apport alimentaire faible",
+        "Un saignement digestif occulte"
       ],
       "bonnes": [
         0
@@ -246,7 +246,7 @@
       "choix": [
         "Maladie de von Willebrand",
         "Hémophilie A",
-        "Thrombocytose",
+        "Facteur V Leiden",
         "Déficit en protéine C"
       ],
       "bonnes": [
@@ -278,8 +278,8 @@
       "choix": [
         "Endoscopies haute et basse",
         "Recherche de sang occulte",
-        "Échographie abdominale",
-        "Transit baryté"
+        "Coloscopie seule",
+        "Gastroscopie seule"
       ],
       "bonnes": [
         0
@@ -309,7 +309,7 @@
       "enonce": "Pourquoi la recherche de sang occulte n'écarte-t-elle pas un saignement digestif ?",
       "choix": [
         "Faux négatifs",
-        "Faux positifs",
+        "Faux positifs au fer",
         "Coût élevé",
         "Délai trop long"
       ],
@@ -345,9 +345,9 @@
       "enonce": "Quel dépistage sérologique fait partie du bilan d'une carence en fer inexpliquée ?",
       "choix": [
         "La maladie cœliaque",
-        "Le virus de l'hépatite C",
-        "Le lupus érythémateux",
-        "La syphilis"
+        "L'hépatite C",
+        "La thyroïdite auto-immune",
+        "La maladie de Crohn"
       ],
       "bonnes": [
         0
@@ -374,12 +374,12 @@
       "objectifs": [
         "KE-003-03"
       ],
-      "enonce": "Combien de temps poursuit-on le fer oral après la correction de l'anémie ?",
+      "enonce": "Hémoglobine normalisée après deux mois de fer oral chez une femme qui avait 9 µg/L de ferritine : combien de temps poursuivre le fer ?",
       "choix": [
         "De 4 à 6 mois",
+        "Arrêt immédiat",
         "De 2 à 4 semaines",
-        "De 1 à 2 ans",
-        "Seulement 10 jours"
+        "De 12 à 18 mois"
       ],
       "bonnes": [
         0
@@ -438,12 +438,12 @@
       "objectifs": [
         "KE-003-03"
       ],
-      "enonce": "Quel horaire peut améliorer la tolérance du fer oral ?",
+      "enonce": "Le fer oral donne des nausées et de la constipation à une patiente : quel ajustement peut améliorer la tolérance ?",
       "choix": [
         "Un jour sur deux",
-        "Trois fois par jour",
-        "Au coucher, à jeun",
-        "Avec un antiacide"
+        "Deux fois par jour",
+        "Le soir avec un antiacide",
+        "Dose doublée chaque matin"
       ],
       "bonnes": [
         0
@@ -477,9 +477,9 @@
       "enonce": "Sous quelle hémoglobine envisager une transfusion chez l'adulte hospitalisé stable ?",
       "choix": [
         "70 g/L",
+        "60 g/L",
         "90 g/L",
-        "100 g/L",
-        "110 g/L"
+        "100 g/L"
       ],
       "bonnes": [
         0
@@ -506,12 +506,12 @@
       "objectifs": [
         "KE-003-01"
       ],
-      "enonce": "Combien d'unités transfuser à la fois chez un patient stable qui ne saigne pas ?",
+      "enonce": "Hémoglobine à 64 g/L chez un patient hospitalisé stable qui ne saigne pas : que prescrire avant de réévaluer ?",
       "choix": [
-        "Une seule unité",
-        "Deux unités",
-        "Trois unités",
-        "Quatre unités"
+        "Une unité de culot",
+        "Deux unités de culot",
+        "Trois unités de culot",
+        "Quatre unités de culot"
       ],
       "bonnes": [
         0
@@ -538,12 +538,12 @@
       "objectifs": [
         "KE-003-01"
       ],
-      "enonce": "Carence en fer sans instabilité hémodynamique : quel traitement privilégier ?",
+      "enonce": "Femme de 34 ans, ménorragies, hémoglobine 72 g/L, ferritine 4 µg/L, fatigue mais signes vitaux normaux : quel traitement privilégier ?",
       "choix": [
-        "Le fer",
-        "La transfusion",
+        "Le fer seulement",
+        "Une transfusion",
         "L'érythropoïétine",
-        "L'acide folique"
+        "Le fer et une transfusion"
       ],
       "bonnes": [
         0
@@ -573,9 +573,9 @@
       "enonce": "Au-delà de quelle quantité de lait de vache par jour le tout-petit risque-t-il une carence en fer ?",
       "choix": [
         "750 mL",
-        "125 mL",
         "250 mL",
-        "350 mL"
+        "400 mL",
+        "1500 mL"
       ],
       "bonnes": [
         0
@@ -609,8 +609,8 @@
       "enonce": "Quelle conséquence de la carence en fer chez l'enfant peut être irréversible ?",
       "choix": [
         "Un déficit cognitif",
-        "Une cardiomyopathie",
-        "Une surdité",
+        "Un retard staturopondéral",
+        "Une surdité de perception",
         "Un retard pubertaire"
       ],
       "bonnes": [
@@ -642,9 +642,9 @@
       "enonce": "Chez la personne âgée anémique, quel critère justifie l'investigation ?",
       "choix": [
         "Survie attendue de plus d'un an",
+        "Hémoglobine sous 100 g/L",
         "Âge de moins de 80 ans",
-        "Hémoglobine sous 80 g/L",
-        "Absence de démence"
+        "Ferritine sous 30 µg/L"
       ],
       "bonnes": [
         0
@@ -678,7 +678,7 @@
       "enonce": "Quel médicament du diabète expose à une carence en vitamine B12 ?",
       "choix": [
         "La metformine",
-        "L'insuline",
+        "L'empagliflozine",
         "Le gliclazide",
         "La sitagliptine"
       ],
@@ -709,10 +709,10 @@
       ],
       "enonce": "Quel signe de la langue évoque une carence en vitamine B12 ?",
       "choix": [
-        "Une glossite",
-        "Une langue noire",
+        "Une langue lisse et douloureuse",
+        "Une langue pileuse noire",
         "Une langue géographique",
-        "Une macroglossie"
+        "Des plaques blanches détachables"
       ],
       "bonnes": [
         0
@@ -742,9 +742,9 @@
       "enonce": "Pourquoi l'anémie peut-elle manquer dans une carence en vitamine B12 ?",
       "choix": [
         "Masquée par les folates",
-        "Correction spontanée",
-        "Hémolyse associée",
-        "Carence en fer associée"
+        "Masquée par le fer",
+        "Stade trop précoce",
+        "Hémolyse associée"
       ],
       "bonnes": [
         0
@@ -771,12 +771,12 @@
       "objectifs": [
         "KE-003-06a"
       ],
-      "enonce": "Patient asymptomatique avec facteur de risque de carence en B12 : que faire ?",
+      "enonce": "Végétalien strict de 30 ans, asymptomatique, examen normal : quelle conduite au sujet de la vitamine B12 ?",
       "choix": [
         "Offrir un supplément",
         "Doser la B12 chaque année",
-        "Doser l'homocystéine",
-        "Faire un frottis sanguin"
+        "Doser l'acide méthylmalonique",
+        "Attendre une macrocytose"
       ],
       "bonnes": [
         0
@@ -806,9 +806,9 @@
       "enonce": "Combien de temps traite-t-on une anémie pernicieuse ?",
       "choix": [
         "À vie",
+        "Jusqu'à une B12 normale",
         "Six mois",
-        "Un an",
-        "Trois mois"
+        "Un an"
       ],
       "bonnes": [
         0

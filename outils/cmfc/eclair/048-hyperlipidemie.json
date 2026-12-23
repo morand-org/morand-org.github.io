@@ -15,9 +15,9 @@
       "enonce": "À partir de quel âge évalue-t-on le risque cardiovasculaire de tous les adultes ?",
       "choix": [
         "40 ans",
-        "20 ans",
         "30 ans",
-        "60 ans"
+        "50 ans",
+        "55 ans"
       ],
       "bonnes": [
         0
@@ -52,8 +52,8 @@
       "choix": [
         "55 ans",
         "45 ans",
-        "70 ans",
-        "80 ans"
+        "60 ans",
+        "65 ans"
       ],
       "bonnes": [
         0
@@ -83,9 +83,9 @@
       "enonce": "Infarctus chez une mère : avant quel âge est-il considéré comme précoce ?",
       "choix": [
         "65 ans",
-        "45 ans",
+        "50 ans",
         "55 ans",
-        "80 ans"
+        "75 ans"
       ],
       "bonnes": [
         0
@@ -149,7 +149,7 @@
         "Non, il est facultatif",
         "Oui, 12 heures",
         "Oui, 8 heures",
-        "Oui, 24 heures"
+        "Oui, au premier bilan"
       ],
       "bonnes": [
         0
@@ -183,9 +183,9 @@
       "enonce": "Quel dosage ajoute-t-on une fois dans la vie au bilan lipidique initial ?",
       "choix": [
         "La lipoprotéine(a)",
-        "L'homocystéine",
-        "La CK",
-        "Le fibrinogène"
+        "L'apolipoprotéine A",
+        "La CRP ultrasensible",
+        "L'homocystéine"
       ],
       "bonnes": [
         0
@@ -216,8 +216,8 @@
       "choix": [
         "Un arc cornéen",
         "Un ptérygion",
-        "Une cataracte",
-        "Un chalazion"
+        "Une exophtalmie",
+        "Une sclère bleutée"
       ],
       "bonnes": [
         0
@@ -249,7 +249,7 @@
         "Le xanthélasma",
         "L'orgelet",
         "Le chalazion",
-        "Le ptosis"
+        "Le milium"
       ],
       "bonnes": [
         0
@@ -280,8 +280,8 @@
       "choix": [
         "L'hypothyroïdie",
         "L'hyperthyroïdie",
-        "L'hyperparathyroïdie",
-        "La maladie d'Addison"
+        "L'insuffisance surrénale",
+        "L'hyperparathyroïdie"
       ],
       "bonnes": [
         0
@@ -311,9 +311,9 @@
       "enonce": "Quelle habitude dépister chez un patient dyslipidémique ?",
       "choix": [
         "La consommation d'alcool",
-        "La consommation de café",
-        "Le temps d'écran",
-        "Les heures de sommeil"
+        "La consommation de caféine",
+        "Le sommeil insuffisant",
+        "La consommation de cannabis"
       ],
       "bonnes": [
         0
@@ -343,9 +343,9 @@
       "enonce": "Quelle est l'intervention de première intention en prévention primaire, quel que soit le risque ?",
       "choix": [
         "Les habitudes de vie",
-        "Une statine",
+        "Une statine à faible dose",
         "L'ézétimibe",
-        "Un fibrate"
+        "L'AAS"
       ],
       "bonnes": [
         0
@@ -375,8 +375,8 @@
       "enonce": "Quand refaire le bilan lipidique après des changements d'habitudes ?",
       "choix": [
         "Dans 3 à 6 mois",
-        "Dans 2 semaines",
-        "Dans 1 an",
+        "Dans 4 semaines",
+        "Dans 12 mois",
         "Dans 5 ans"
       ],
       "bonnes": [
@@ -407,9 +407,9 @@
       "enonce": "Que penser des oméga-3 en vente libre pour réduire le risque cardiovasculaire ?",
       "choix": [
         "Ils sont déconseillés",
-        "Ils sont recommandés",
-        "Ils remplacent la statine",
-        "Ils sont utiles après 65 ans"
+        "Ils remplacent une statine",
+        "Ils sont utiles après 65 ans",
+        "Ils sont utiles avec une statine"
       ],
       "bonnes": [
         0
@@ -439,9 +439,9 @@
       "enonce": "Quelle image aide à présenter son risque global au patient ?",
       "choix": [
         "L'âge cardiovasculaire",
-        "Le score calcique",
-        "Le tour de taille",
-        "Le taux de HDL"
+        "Le risque relatif",
+        "Le LDL-C cible",
+        "Le score calcique"
       ],
       "bonnes": [
         0
@@ -471,7 +471,7 @@
       "enonce": "Risque intermédiaire (10 à 19 %) : à partir de quel LDL-C la statine est-elle indiquée ?",
       "choix": [
         "3,5 mmol/L",
-        "1,8 mmol/L",
+        "2,0 mmol/L",
         "2,6 mmol/L",
         "5,0 mmol/L"
       ],
@@ -507,9 +507,9 @@
       "enonce": "Faible risque : à partir de quel LDL-C un traitement est-il justifié ?",
       "choix": [
         "5,0 mmol/L",
-        "2,0 mmol/L",
-        "3,0 mmol/L",
-        "3,5 mmol/L"
+        "3,5 mmol/L",
+        "4,0 mmol/L",
+        "6,0 mmol/L"
       ],
       "bonnes": [
         0
@@ -539,9 +539,9 @@
       "enonce": "Quel LDL-C viser sous statine en prévention primaire ?",
       "choix": [
         "Moins de 2,0 mmol/L",
-        "Moins de 1,0 mmol/L",
-        "Moins de 3,5 mmol/L",
-        "Moins de 5,0 mmol/L"
+        "Moins de 1,4 mmol/L",
+        "Moins de 2,6 mmol/L",
+        "Moins de 3,5 mmol/L"
       ],
       "bonnes": [
         0
@@ -571,9 +571,9 @@
       "enonce": "Quelles conditions indiquent une statine sans calcul du risque ?",
       "choix": [
         "Diabète, IRC, forme familiale",
-        "Asthme, MPOC, apnée",
-        "Migraine, épilepsie, AVC",
-        "Goutte, arthrose, ostéoporose"
+        "Hypertension, tabac, obésité",
+        "Hypothyroïdie, goutte, MPOC",
+        "Ménopause, tabac, lupus"
       ],
       "bonnes": [
         0
@@ -603,9 +603,9 @@
       "enonce": "Quelle baisse du risque relatif par baisse de 1 mmol/L du LDL-C ?",
       "choix": [
         "De 20 à 22 %",
-        "De 2 à 5 %",
-        "De 40 à 50 %",
-        "De 70 à 80 %"
+        "De 5 à 7 %",
+        "De 35 à 40 %",
+        "De 50 à 55 %"
       ],
       "bonnes": [
         0
@@ -668,8 +668,8 @@
       "choix": [
         "La CK",
         "L'ALT",
-        "La TSH",
-        "La créatinine"
+        "L'aldolase",
+        "La myoglobine urinaire"
       ],
       "bonnes": [
         0
@@ -699,9 +699,9 @@
       "enonce": "Combien de fois mesure-t-on l'ALT après le début d'une statine ?",
       "choix": [
         "Une fois, avant 3 mois",
-        "Chaque mois, 1 an",
-        "Aux 3 mois, à vie",
-        "Chaque année"
+        "Aux 3 mois, un an",
+        "Chaque année",
+        "Aux 6 mois"
       ],
       "bonnes": [
         0
@@ -731,9 +731,9 @@
       "enonce": "Quand revoir le patient après le début d'une statine ?",
       "choix": [
         "Dans 3 à 6 mois",
-        "Dans 1 semaine",
-        "Dans 1 an",
-        "Dans 2 ans"
+        "Dans 2 semaines",
+        "Dans 12 mois",
+        "Dans 18 mois"
       ],
       "bonnes": [
         0
@@ -765,7 +765,7 @@
         "Environ 75 %",
         "Environ 10 %",
         "Environ 25 %",
-        "Environ 40 %"
+        "Environ 50 %"
       ],
       "bonnes": [
         0
@@ -795,9 +795,9 @@
       "enonce": "Quel effet indésirable métabolique une statine peut-elle causer ?",
       "choix": [
         "Une hausse de la glycémie",
+        "Une hausse de l'acide urique",
         "Une hypokaliémie",
-        "Une hypocalcémie",
-        "Une hyponatrémie"
+        "Une hypothyroïdie"
       ],
       "bonnes": [
         0

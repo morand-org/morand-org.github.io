@@ -15,9 +15,9 @@
       "enonce": "Chez l'adulte déshydraté, quel signe indique une atteinte grave plutôt que légère ?",
       "choix": [
         "Vigilance diminuée",
-        "Soif accrue",
-        "Urine plus foncée",
-        "Fatigue légère"
+        "Muqueuses sèches",
+        "Soif intense",
+        "Urine foncée"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Quel délai sans miction suggère une déshydratation grave chez l'adulte ?",
       "choix": [
         "12 heures",
-        "4 heures",
         "6 heures",
-        "36 heures"
+        "8 heures",
+        "24 heures"
       ],
       "bonnes": [
         0
@@ -84,9 +84,9 @@
       "enonce": "Pourquoi l'absence de soif ne rassure-t-elle pas chez une personne de 85 ans ?",
       "choix": [
         "La soif est émoussée",
-        "Les reins compensent mieux",
-        "L'eau corporelle augmente",
-        "La sueur est plus salée"
+        "Ses reins concentrent mieux l'urine",
+        "Elle transpire moins",
+        "Ses besoins sont réduits"
       ],
       "bonnes": [
         0
@@ -121,9 +121,9 @@
       "enonce": "Quelle crainte amène certains aînés à boire moins et favorise la déshydratation ?",
       "choix": [
         "L'incontinence",
-        "L'insomnie",
         "La prise de poids",
-        "La constipation"
+        "La constipation",
+        "Le reflux"
       ],
       "bonnes": [
         0
@@ -254,9 +254,9 @@
       "enonce": "Sur l'échelle clinique de déshydratation de l'enfant, que signifie un total de 6 ?",
       "choix": [
         "Atteinte modérée à grave",
-        "Hydratation normale",
         "Atteinte légère",
-        "Score non valide"
+        "Atteinte légère à modérée",
+        "Choc hypovolémique"
       ],
       "bonnes": [
         0
@@ -287,8 +287,8 @@
       "choix": [
         "Les larmes",
         "La fontanelle",
-        "Le poids",
-        "La température"
+        "Le pli cutané",
+        "La fréquence cardiaque"
       ],
       "bonnes": [
         0
@@ -319,9 +319,9 @@
       "enonce": "Quelle valeur sanguine reflète le mieux la déshydratation d'un enfant avec gastro-entérite ?",
       "choix": [
         "Le bicarbonate",
-        "Le calcium",
-        "La glycémie",
-        "L'albumine"
+        "La créatinine",
+        "Le potassium",
+        "L'urée"
       ],
       "bonnes": [
         0
@@ -352,8 +352,8 @@
       "choix": [
         "Orale",
         "Intraveineuse",
-        "Sous-cutanée",
-        "Intraosseuse"
+        "Nasogastrique",
+        "Sous-cutanée"
       ],
       "bonnes": [
         0
@@ -387,9 +387,9 @@
       "enonce": "Quel volume horaire de solution orale viser chez un nourrisson de 4 mois légèrement déshydraté ?",
       "choix": [
         "30 à 90 mL",
-        "5 à 10 mL",
-        "150 à 250 mL",
-        "300 à 400 mL"
+        "10 à 20 mL",
+        "90 à 125 mL",
+        "125 à 250 mL"
       ],
       "bonnes": [
         0
@@ -417,12 +417,12 @@
         "KE-021-03b",
         "KE-021-03a"
       ],
-      "enonce": "Comment donner la solution de réhydratation à un enfant qui vomit encore ?",
+      "enonce": "Un garçon de 3 ans légèrement déshydraté a vomi 20 minutes après son premier verre de solution : comment poursuivre ?",
       "choix": [
         "15 mL aux 10 minutes",
-        "250 mL aux 4 heures",
-        "À volonté au biberon",
-        "Après 8 heures de jeûne"
+        "60 mL aux 30 minutes",
+        "120 mL à l'heure",
+        "Rien pendant 4 heures"
       ],
       "bonnes": [
         0
@@ -486,9 +486,9 @@
       "enonce": "Quel résultat est superflu pour diagnostiquer une hyperémèse gravidique ?",
       "choix": [
         "Une cétonurie",
+        "Un amaigrissement",
         "Un test de grossesse",
-        "Une perte d'appétit",
-        "Un retentissement quotidien"
+        "Des vomissements répétés"
       ],
       "bonnes": [
         0
@@ -519,9 +519,9 @@
       "enonce": "Quelle cause l'échographie écarte-t-elle devant une hyperémèse gravidique nouvelle ?",
       "choix": [
         "Une grossesse molaire",
-        "Un ulcère gastrique",
         "Une hyperthyroïdie",
-        "Une hépatite virale"
+        "Un ulcère gastrique",
+        "Un placenta prævia"
       ],
       "bonnes": [
         0
@@ -551,9 +551,9 @@
       "enonce": "Que donner avant un soluté dextrosé à une femme enceinte qui vomit depuis des semaines ?",
       "choix": [
         "De la thiamine",
-        "De la vitamine K",
+        "De l'acide folique",
         "Du calcium",
-        "De la biotine"
+        "De la vitamine B12"
       ],
       "bonnes": [
         0
@@ -588,9 +588,9 @@
       "enonce": "Quelle cause non digestive évoquer chez un jeune déshydraté avec polyurie et respiration ample ?",
       "choix": [
         "Une acidocétose diabétique",
-        "Une pneumonie atypique",
-        "Une crise d'asthme",
-        "Une cystite aiguë"
+        "Une pneumonie",
+        "Un diabète insipide",
+        "Une insuffisance surrénale"
       ],
       "bonnes": [
         0
@@ -621,9 +621,9 @@
       "enonce": "Quel débit initial de NaCl 0,9 % donner à un adulte en acidocétose sans choc ?",
       "choix": [
         "500 mL/h",
-        "50 mL/h",
         "125 mL/h",
-        "3000 mL/h"
+        "250 mL/h",
+        "1500 mL/h"
       ],
       "bonnes": [
         0
@@ -653,9 +653,9 @@
       "enonce": "Quelle affection évoquer chez un bébé de 5 semaines déshydraté, affamé, aux vomissements en jet ?",
       "choix": [
         "Une sténose du pylore",
-        "Une allergie au lait",
-        "Une gastro-entérite",
-        "Un reflux simple"
+        "Un reflux simple",
+        "Une invagination",
+        "Une allergie au lait"
       ],
       "bonnes": [
         0
@@ -689,9 +689,9 @@
       "enonce": "Pendant une canicule, qui surveiller en priorité pour le risque de déshydratation ?",
       "choix": [
         "Un aîné vivant seul",
+        "Un adulte asthmatique de 30 ans",
         "Un cycliste entraîné",
-        "Un étudiant à la maison",
-        "Un employé de bureau"
+        "Un travailleur de nuit"
       ],
       "bonnes": [
         0
@@ -722,8 +722,8 @@
       "choix": [
         "Le jus de fruits",
         "Le lait maternel",
-        "La solution de réhydratation",
-        "La formule habituelle"
+        "La préparation habituelle",
+        "Le lait entier"
       ],
       "bonnes": [
         0

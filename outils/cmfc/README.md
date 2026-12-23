@@ -68,10 +68,14 @@ Deuxième format, demandé par le propriétaire le 17 déc. 2026 : des questions
 vite tous les sujets. Mêmes sources vérifiées, mêmes objectifs du registre, même statut (`source_verifiee`, `relue`).
 
 - Un fichier par sujet, même nom que dans `questions/` : `{ sujet, note, questions: [...] }`.
-- Question (`E-<rang>-<numéro>`, `format: "eclair"`) : une seule phrase interrogative de 30 mots au plus, sans négation ni
+- Question (`E-<rang>-<numéro>`, `format: "eclair"`) : une seule phrase interrogative de 45 mots au plus, sans négation ni
   consigne ; exactement 4 choix de 1 à 6 mots, une seule bonne réponse, de longueur semblable (au plus 35 % des questions éclair
   où elle est la plus longue, autant la plus courte), sans absolus ; une `explication` d'au plus 2 phrases et 60 mots ; `phase`,
   `objectifs`, `sources` et `nuance_qc` facultative comme pour les cas. Pas de `pourquoi_pas` ni de vignette.
+- Niveau (23 déc. 2026, demande du propriétaire : les réponses étaient trop évidentes) : chaque faux choix est une erreur qu'un
+  résident ferait vraiment (autre seuil, autre étape, autre population, diagnostic voisin), jamais une absurdité. Si la question se
+  devine, en faire un mini-cas d'une phrase où il faut appliquer la règle. Un faux choix ne doit pas pouvoir se défendre : le comparer
+  à l'explication et à l'extrait cité. Le vérificateur refuse les mots de remplissage connus (`REMPLISSAGE`, `REMPLISSAGE_ECLAIR`).
 - Environ 15 à 20 questions par sujet, tirées seulement des extraits déjà vérifiés ; chaque nouveau lot reçoit les deux formats.
 
 Dans chaque fichier, la bonne réponse est la première option (`bonnes: [0]`) ; la page mélange l'ordre. Le vérificateur ne peut pas savoir si

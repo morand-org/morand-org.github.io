@@ -15,9 +15,9 @@
       "enonce": "Quel outil estime la probabilité d'une thrombose veineuse profonde avant les examens ?",
       "choix": [
         "Score de Wells",
-        "Score de Centor",
-        "Score CHADS-65",
-        "Score de Glasgow"
+        "Score de Genève",
+        "Critères PERC",
+        "Score CHADS-65"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Thrombose veineuse jugée improbable selon le score de Wells : quel examen vient en premier ?",
       "choix": [
         "D-dimères",
+        "Échographie",
         "Phlébographie",
-        "Angiographie pulmonaire",
-        "Doppler artériel"
+        "Angio-TDM"
       ],
       "bonnes": [
         0
@@ -80,8 +80,8 @@
       "choix": [
         "Échographie de compression",
         "Dosage des D-dimères",
-        "Bilan de thrombophilie",
-        "Radiographie de la jambe"
+        "Angio-TDM thoracique",
+        "Bilan de coagulation"
       ],
       "bonnes": [
         0
@@ -111,9 +111,9 @@
       "enonce": "Quelle situation courante élève les D-dimères sans thrombose ?",
       "choix": [
         "Grossesse",
-        "Hypothyroïdie traitée",
-        "Migraine",
-        "Ostéoporose"
+        "Dyslipidémie",
+        "Tabagisme",
+        "Migraine"
       ],
       "bonnes": [
         0
@@ -143,9 +143,9 @@
       "enonce": "Échographie proximale négative, mais thrombose jugée probable : quand répéter l'examen ?",
       "choix": [
         "Après 5 à 7 jours",
-        "Le lendemain",
-        "Après un mois",
-        "Après trois mois"
+        "Après 24 heures",
+        "Après 2 à 3 semaines",
+        "Après un mois"
       ],
       "bonnes": [
         0
@@ -175,9 +175,9 @@
       "enonce": "Forte suspicion de thrombose et échographie retardée : que faire d'ici là ?",
       "choix": [
         "Anticoagulant",
-        "Aspirine",
-        "Repos au lit",
-        "Bas de compression"
+        "AAS à 325 mg",
+        "Bas de compression",
+        "Observation"
       ],
       "bonnes": [
         0
@@ -209,7 +209,7 @@
         "Réseau profond",
         "Réseau superficiel",
         "Réseau perforant",
-        "Réseau lymphatique"
+        "Réseau saphène"
       ],
       "bonnes": [
         0
@@ -239,8 +239,8 @@
       "enonce": "Quelle est la durée minimale d'anticoagulation d'une thrombose veineuse profonde ?",
       "choix": [
         "Trois mois",
-        "Deux semaines",
-        "Un mois",
+        "Six semaines",
+        "Six mois",
         "Douze mois"
       ],
       "bonnes": [
@@ -271,9 +271,9 @@
       "enonce": "Quel anticoagulant choisir pour une thrombose pendant la grossesse ?",
       "choix": [
         "Héparine de bas poids moléculaire",
+        "Apixaban à pleine dose",
         "Warfarine dès le diagnostic",
-        "Rivaroxaban à pleine dose",
-        "Apixaban à demi-dose"
+        "Rivaroxaban après 12 semaines"
       ],
       "bonnes": [
         0
@@ -303,9 +303,9 @@
       "enonce": "Quelle maladie fait éviter les anticoagulants oraux directs après une thrombose ?",
       "choix": [
         "Syndrome des antiphospholipides",
-        "Hypertension artérielle traitée",
-        "Asthme persistant modéré",
-        "Diabète de type 2"
+        "Facteur V Leiden hétérozygote",
+        "Hypertension artérielle mal maîtrisée",
+        "Insuffisance veineuse chronique"
       ],
       "bonnes": [
         0
@@ -337,7 +337,7 @@
         "10 mg deux fois par jour",
         "5 mg deux fois par jour",
         "15 mg deux fois par jour",
-        "20 mg une fois par jour"
+        "10 mg une fois par jour"
       ],
       "bonnes": [
         0
@@ -367,9 +367,9 @@
       "enonce": "Combien de temps chevaucher la warfarine avec une héparine au début ?",
       "choix": [
         "Cinq jours au moins",
-        "Une seule journée",
-        "Deux jours",
-        "Trente jours"
+        "Deux jours au moins",
+        "Dix jours au moins",
+        "Trois semaines au moins"
       ],
       "bonnes": [
         0
@@ -400,7 +400,7 @@
       "choix": [
         "Triméthoprime-sulfaméthoxazole",
         "Nitrofurantoïne macrocristalline",
-        "Pénicilline V orale",
+        "Céfalexine à dose usuelle",
         "Fosfomycine en dose unique"
       ],
       "bonnes": [
@@ -431,9 +431,9 @@
       "enonce": "Quel analgésique régulier, à plus de 1 g par jour, élève le RNI ?",
       "choix": [
         "Acétaminophène",
-        "Capsaïcine topique",
-        "Lidocaïne topique",
-        "Diclofénac topique"
+        "Diclofénac topique",
+        "Prégabaline",
+        "Codéine"
       ],
       "bonnes": [
         0
@@ -464,8 +464,8 @@
       "choix": [
         "Créatinine",
         "RNI",
-        "D-dimères",
-        "Fibrinogène"
+        "TCA",
+        "Anti-Xa"
       ],
       "bonnes": [
         0
@@ -495,9 +495,9 @@
       "enonce": "Quelle prophylaxie donner au patient hospitalisé à haut risque de thrombose, sans risque hémorragique ?",
       "choix": [
         "Héparine de bas poids moléculaire",
-        "Bas de compression sans anticoagulant",
-        "Aspirine à faible dose",
-        "Warfarine à dose fixe"
+        "Bas de compression seulement",
+        "AAS à faible dose",
+        "Rivaroxaban à pleine dose"
       ],
       "bonnes": [
         0
@@ -528,8 +528,8 @@
       "choix": [
         "Compression pneumatique intermittente",
         "Héparine sous-cutanée à demi-dose",
-        "Aspirine à faible dose quotidienne",
-        "Apixaban à dose prophylactique"
+        "Bas élastiques et aspirine quotidienne",
+        "Filtre temporaire dans la veine cave"
       ],
       "bonnes": [
         0
@@ -560,9 +560,9 @@
       "enonce": "Quel antécédent augmente le plus le risque de thrombose lors d'une hospitalisation ?",
       "choix": [
         "Embolie pulmonaire",
+        "Varices des jambes",
         "Fibrillation auriculaire",
-        "Hypertension artérielle",
-        "Diabète de type 2"
+        "Tabagisme actif"
       ],
       "bonnes": [
         0
@@ -592,9 +592,9 @@
       "enonce": "Quand cesse-t-on habituellement la prophylaxie chez un patient médical hospitalisé ?",
       "choix": [
         "Au congé",
-        "Un mois après",
-        "Trois mois après",
-        "Au troisième jour"
+        "Dès le premier lever",
+        "Dix jours après",
+        "Un mois après"
       ],
       "bonnes": [
         0
@@ -624,9 +624,9 @@
       "enonce": "Thrombose après une chirurgie majeure : quelle place pour un bilan de thrombophilie ?",
       "choix": [
         "Il n'est généralement pas conseillé",
-        "Il précède le premier traitement",
+        "Il se fait avant l'anticoagulant",
         "Il est requis avant le congé",
-        "Il se répète chaque année"
+        "Il précise le choix du traitement"
       ],
       "bonnes": [
         0
@@ -656,9 +656,9 @@
       "enonce": "Qu'est-ce qui fausse un bilan de thrombophilie ?",
       "choix": [
         "La prise d'un anticoagulant",
-        "La prise d'acétaminophène",
-        "Un repas riche en gras",
-        "Un exercice physique léger"
+        "La prise d'une statine",
+        "Un prélèvement sans jeûne",
+        "Un exercice la veille"
       ],
       "bonnes": [
         0
@@ -689,8 +689,8 @@
       "choix": [
         "Bas de compression",
         "Furosémide",
-        "Immobilisation",
-        "Antibiotique oral"
+        "Repos au lit",
+        "Filtre cave"
       ],
       "bonnes": [
         0
@@ -721,8 +721,8 @@
       "choix": [
         "Une anticoagulation adéquate",
         "Des bas pendant deux ans",
-        "Un repos prolongé",
-        "Un diurétique quotidien"
+        "Un repos de deux semaines",
+        "Une thrombolyse de routine"
       ],
       "bonnes": [
         0

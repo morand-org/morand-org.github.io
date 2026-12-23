@@ -16,7 +16,7 @@
       "choix": [
         "Le nombre d'années de tabagisme",
         "Le nombre de paquets-années",
-        "La marque de cigarettes",
+        "Les cigarettes fumées par jour",
         "L'âge de la première cigarette"
       ],
       "bonnes": [
@@ -47,9 +47,9 @@
       "enonce": "Que faut-il consigner au dossier en plus du statut tabagique ?",
       "choix": [
         "Le nombre de tentatives d'arrêt",
-        "La cotinine urinaire annuelle",
-        "Le tabagisme des grands-parents",
-        "Le prix payé par paquet"
+        "La cotinine urinaire",
+        "Le score de spirométrie",
+        "Le tabagisme des parents"
       ],
       "bonnes": [
         0
@@ -80,8 +80,8 @@
       "choix": [
         "Régulièrement, à chaque occasion",
         "Une fois, à l'ouverture du dossier",
-        "Seulement en présence de toux",
-        "Seulement au bilan quinquennal"
+        "Aux cinq ans, avec le dépistage",
+        "Devant des symptômes respiratoires"
       ],
       "bonnes": [
         0
@@ -115,9 +115,9 @@
       "enonce": "Comment décrire l'évolution habituelle du trouble lié à l'usage du tabac ?",
       "choix": [
         "Chronique, avec rechutes fréquentes",
-        "Aiguë, avec guérison spontanée",
-        "Stable, sans rechute après l'arrêt",
-        "Brève, limitée à l'adolescence"
+        "Aiguë, guérie après l'arrêt",
+        "Stable, sans rechute après un an",
+        "Progressive, malgré l'arrêt"
       ],
       "bonnes": [
         0
@@ -148,8 +148,8 @@
       "choix": [
         "L'approche des 5 A",
         "Le questionnaire CAGE",
-        "Le score PHQ-9",
-        "L'échelle de Glasgow"
+        "Le test de Fagerström",
+        "L'outil AUDIT-C"
       ],
       "bonnes": [
         0
@@ -176,12 +176,12 @@
       "objectifs": [
         "KE-013-02b"
       ],
-      "enonce": "Quelle approche convient au fumeur encore ambivalent face à l'arrêt ?",
+      "enonce": "Un homme de 47 ans dit : « J'aime fumer, mais je m'inquiète pour mon cœur » : quelle approche convient ?",
       "choix": [
         "L'entretien motivationnel",
+        "La prescription immédiate de varénicline",
         "Le report de la discussion",
-        "La varénicline imposée",
-        "La confrontation directe"
+        "L'énumération des risques"
       ],
       "bonnes": [
         0
@@ -212,9 +212,9 @@
       "enonce": "Quel usage faut-il rechercher chez tous les patients, y compris les jeunes ?",
       "choix": [
         "Le vapotage",
-        "Le tabac à pipe",
-        "Le tabac à priser",
-        "Le cigare"
+        "La cigarette contrefaite",
+        "Le tabac sans fumée",
+        "Le narguilé"
       ],
       "bonnes": [
         0
@@ -241,17 +241,17 @@
       "objectifs": [
         "KE-013-01"
       ],
-      "enonce": "Le vapotage avec nicotine réduit-il le risque de dépendance à la nicotine ?",
+      "enonce": "Un fumeur passe à la vapoteuse avec nicotine en croyant être moins dépendant : que lui répondre ?",
       "choix": [
-        "Non, aucunement réduit",
-        "Oui, de moitié",
-        "Oui, chez l'adulte",
-        "Oui, sans saveur"
+        "Sa dépendance ne diminue pas",
+        "Elle diminue de moitié",
+        "Elle disparaît en trois mois",
+        "Elle diminue sans la cigarette"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon le guide de la Colombie-Britannique, le vapotage ne réduit pas le risque de dépendance à la nicotine ; une seule cartouche peut contenir autant de nicotine qu'un ou deux paquets de cigarettes.",
+      "explication": "Selon la source canadienne citée, le vapotage ne réduit pas le risque de dépendance à la nicotine ; une seule cartouche peut contenir autant de nicotine qu'un ou deux paquets de cigarettes.",
       "sources": [
         {
           "extrait": "SRC-BC-TABAC-vapotage-dependance",
@@ -277,8 +277,8 @@
       "choix": [
         "Un à deux paquets",
         "Une à deux cigarettes",
-        "Un demi-paquet",
-        "Une seule cigarette"
+        "Un quart de paquet",
+        "Quatre à cinq paquets"
       ],
       "bonnes": [
         0
@@ -309,8 +309,8 @@
       "choix": [
         "Environ 10 ans",
         "Environ 2 ans",
-        "Environ 25 ans",
-        "Environ 40 ans"
+        "Environ 5 ans",
+        "Environ 20 ans"
       ],
       "bonnes": [
         0
@@ -341,8 +341,8 @@
       "choix": [
         "Il les diminue",
         "Il les aggrave",
-        "Il ne change rien",
-        "Il les aggrave un an"
+        "Il est neutre",
+        "Il aggrave la dépression"
       ],
       "bonnes": [
         0
@@ -372,9 +372,9 @@
       "enonce": "Quelles sont les principales causes de décès liées au tabac ?",
       "choix": [
         "Cancers, cardiopathies, maladies pulmonaires",
-        "Infections, chutes, insuffisance rénale",
-        "Cirrhose, pancréatites, diabète sucré",
-        "Démence, épilepsie, migraine chronique"
+        "Cancers, infections graves, insuffisance rénale",
+        "Cirrhose, cancers digestifs, démence",
+        "Diabète, AVC, fractures de hanche"
       ],
       "bonnes": [
         0
@@ -406,7 +406,7 @@
         "Médicament et counseling",
         "Counseling seul",
         "Médicament seul",
-        "Hypnose et acupuncture"
+        "Counseling et acupuncture"
       ],
       "bonnes": [
         0
@@ -542,7 +542,7 @@
         "Au moins une semaine avant",
         "Le jour même de l'arrêt",
         "Une semaine après l'arrêt",
-        "Un mois après l'arrêt"
+        "Deux mois avant"
       ],
       "bonnes": [
         0
@@ -573,8 +573,8 @@
       "choix": [
         "12 semaines",
         "4 semaines",
-        "7 jours",
-        "12 mois"
+        "8 semaines",
+        "24 semaines"
       ],
       "bonnes": [
         0
@@ -637,7 +637,7 @@
       "choix": [
         "L'hypnothérapie",
         "Les messages texte",
-        "Le matériel d'autoassistance",
+        "L'autoassistance",
         "Le counseling de groupe"
       ],
       "bonnes": [
@@ -741,12 +741,12 @@
       "objectifs": [
         "KE-013-03"
       ],
-      "enonce": "Les médicaments d'arrêt tabagique sont-ils bien tolérés en cas de trouble psychotique ?",
+      "enonce": "Une femme atteinte de schizophrénie stable veut cesser de fumer : que penser des médicaments d'arrêt ?",
       "choix": [
-        "Oui, et efficaces",
-        "Non, contre-indiqués",
-        "Seulement le bupropion",
-        "Seulement à l'hôpital"
+        "Efficaces et bien tolérés",
+        "Contre-indiqués",
+        "Réservés à l'hôpital",
+        "Limités au timbre"
       ],
       "bonnes": [
         0
@@ -773,12 +773,12 @@
       "objectifs": [
         "KE-013-03"
       ],
-      "enonce": "Que conseiller au patient qui a des nausées légères sous varénicline ?",
+      "enonce": "Au jour 10 de la varénicline, un patient a des nausées légères et ne fume presque plus : que conseiller ?",
       "choix": [
         "Poursuivre le traitement",
         "Cesser la varénicline",
-        "Doubler la dose",
-        "Passer au tabac chauffé"
+        "Changer pour le bupropion",
+        "Prendre la dose à jeun"
       ],
       "bonnes": [
         0

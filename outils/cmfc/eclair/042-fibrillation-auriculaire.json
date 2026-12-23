@@ -15,9 +15,9 @@
       "enonce": "Quel symptôme peut révéler une fibrillation auriculaire ?",
       "choix": [
         "Les palpitations",
+        "L'orthopnée isolée",
         "La claudication",
-        "La dysphagie",
-        "L'hémoptysie"
+        "Le souffle cardiaque"
       ],
       "bonnes": [
         0
@@ -47,9 +47,9 @@
       "enonce": "Quelle consommation faut-il préciser comme déclencheur d'une fibrillation auriculaire ?",
       "choix": [
         "L'alcool",
-        "Le lait",
-        "Le gluten",
-        "Les fibres"
+        "Le tabac sans fumée",
+        "Les édulcorants",
+        "Le sel"
       ],
       "bonnes": [
         0
@@ -79,9 +79,9 @@
       "enonce": "Quel élément du mode de vie peut déclencher une fibrillation auriculaire ?",
       "choix": [
         "Le manque de sommeil",
-        "La lecture prolongée",
-        "La marche quotidienne",
-        "Le jardinage"
+        "Une diète sans sel",
+        "Une marche quotidienne",
+        "Une sieste d'après-midi"
       ],
       "bonnes": [
         0
@@ -111,9 +111,9 @@
       "enonce": "Quel score sert à évaluer la sévérité des symptômes d'une fibrillation auriculaire ?",
       "choix": [
         "Le score CCS-SAF",
-        "Le score de Wells",
-        "Le score de Glasgow",
-        "Le score CURB-65"
+        "Le score CHADS2",
+        "Le score HAS-BLED",
+        "La classe NYHA"
       ],
       "bonnes": [
         0
@@ -143,9 +143,9 @@
       "enonce": "Quel dosage hormonal fait partie du bilan initial d'une fibrillation auriculaire ?",
       "choix": [
         "La TSH",
-        "La prolactine",
         "Le cortisol",
-        "La testostérone"
+        "La parathormone",
+        "La métanéphrine"
       ],
       "bonnes": [
         0
@@ -180,8 +180,8 @@
       "choix": [
         "L'échocardiographie",
         "La coronarographie",
-        "La scintigraphie",
-        "L'IRM cérébrale"
+        "L'épreuve d'effort",
+        "L'échographie transœsophagienne"
       ],
       "bonnes": [
         0
@@ -211,9 +211,9 @@
       "enonce": "Quelle cause réversible faut-il rechercher devant une fibrillation auriculaire récente ?",
       "choix": [
         "La thyrotoxicose",
-        "L'hypoparathyroïdie",
+        "L'hypothyroïdie",
         "L'hyperlipidémie",
-        "L'hypogonadisme"
+        "L'hypercalcémie"
       ],
       "bonnes": [
         0
@@ -243,8 +243,8 @@
       "enonce": "Dans l'algorithme de soins aigus, sur quoi porte la première décision devant une fibrillation auriculaire ?",
       "choix": [
         "L'instabilité hémodynamique",
-        "Le choix de l'anticoagulant",
-        "La durée depuis le diagnostic",
+        "La durée de l'épisode",
+        "Le score CHADS2",
         "La fraction d'éjection"
       ],
       "bonnes": [
@@ -272,12 +272,12 @@
       "objectifs": [
         "KE-042-02b"
       ],
-      "enonce": "Que faire devant une fibrillation auriculaire instable sur le plan hémodynamique ?",
+      "enonce": "Homme de 71 ans : FA à 160/min, pression 78/40, confus et en œdème pulmonaire : que faire ?",
       "choix": [
         "Cardioversion urgente",
         "Diltiazem intraveineux",
-        "Digoxine orale",
-        "Observation 48 heures"
+        "Métoprolol intraveineux",
+        "Amiodarone en 24 heures"
       ],
       "bonnes": [
         0
@@ -308,8 +308,8 @@
       "choix": [
         "La préexcitation (WPW)",
         "Le bloc de branche droit",
-        "L'hémibloc antérieur gauche",
-        "L'onde U visible"
+        "Le flutter auriculaire",
+        "L'hypertrophie du ventricule gauche"
       ],
       "bonnes": [
         0
@@ -339,9 +339,9 @@
       "enonce": "À partir de quel âge l'algorithme CHADS-65 recommande-t-il un anticoagulant en fibrillation auriculaire non valvulaire ?",
       "choix": [
         "65 ans",
-        "50 ans",
-        "75 ans",
-        "85 ans"
+        "55 ans",
+        "70 ans",
+        "75 ans"
       ],
       "bonnes": [
         0
@@ -375,9 +375,9 @@
       "enonce": "Quel facteur CHADS2 justifie à lui seul un anticoagulant avant 65 ans ?",
       "choix": [
         "Le diabète",
-        "L'asthme",
-        "La migraine",
-        "L'arthrose"
+        "Le tabagisme",
+        "Le sexe féminin",
+        "La dyslipidémie"
       ],
       "bonnes": [
         0
@@ -408,8 +408,8 @@
       "choix": [
         "Un anticoagulant oral direct",
         "La warfarine",
-        "L'héparine sous-cutanée",
-        "L'acide acétylsalicylique"
+        "L'héparine de bas poids moléculaire",
+        "Le clopidogrel et l'AAS"
       ],
       "bonnes": [
         0
@@ -472,9 +472,9 @@
       "enonce": "Quel traitement antithrombotique faut-il avant 65 ans, sans facteur CHADS2 ni maladie vasculaire ?",
       "choix": [
         "Pas d'antithrombotique",
-        "Un anticoagulant oral",
-        "L'acide acétylsalicylique",
-        "La warfarine"
+        "Un anticoagulant oral direct",
+        "L'AAS à 81 mg",
+        "Le clopidogrel"
       ],
       "bonnes": [
         0
@@ -504,8 +504,8 @@
       "enonce": "À quelle fréquence faut-il vérifier la fonction rénale d'un patient anticoagulé pour une fibrillation auriculaire ?",
       "choix": [
         "Au moins chaque année",
-        "Chaque semaine",
-        "Aux cinq ans",
+        "Aux 3 ans",
+        "Aux 5 ans",
         "Au départ seulement"
       ],
       "bonnes": [
@@ -537,8 +537,8 @@
       "choix": [
         "Non, le bénéfice l'emporte",
         "Oui, dès la première chute",
-        "Oui, après 80 ans",
-        "Oui, après deux chutes"
+        "Oui, passer à l'AAS",
+        "Oui, si fracture antérieure"
       ],
       "bonnes": [
         0
@@ -573,9 +573,9 @@
       "enonce": "Combien de temps faut-il anticoaguler avant une cardioversion planifiée d'une fibrillation auriculaire de plus de 48 heures ?",
       "choix": [
         "Au moins 3 semaines",
-        "24 heures avant",
-        "48 heures avant",
-        "Six mois avant"
+        "Au moins 24 heures",
+        "Au moins 1 semaine",
+        "Au moins 3 mois"
       ],
       "bonnes": [
         0
@@ -606,8 +606,8 @@
       "choix": [
         "Moins de 100/min",
         "Moins de 60/min",
-        "Moins de 130/min",
-        "Moins de 50/min"
+        "Moins de 80/min",
+        "Moins de 120/min"
       ],
       "bonnes": [
         0
@@ -641,9 +641,9 @@
       "enonce": "Quel médicament est de première intention pour la fréquence si la fraction d'éjection dépasse 40 % ?",
       "choix": [
         "Le diltiazem",
+        "La digoxine",
         "L'amiodarone",
-        "La flécaïnide",
-        "La propafénone"
+        "La flécaïnide"
       ],
       "bonnes": [
         0
@@ -674,8 +674,8 @@
       "choix": [
         "Le bisoprolol",
         "Le sotalol",
-        "Le propranolol",
-        "L'aténolol"
+        "L'aténolol",
+        "Le nadolol"
       ],
       "bonnes": [
         0
@@ -705,9 +705,9 @@
       "enonce": "Quelle stratégie initiale est préférée pour une fibrillation auriculaire diagnostiquée depuis moins d'un an ?",
       "choix": [
         "Le contrôle du rythme",
-        "La fréquence seule",
-        "L'abstention",
-        "L'AAS seul"
+        "La fréquence seulement",
+        "L'ablation d'emblée",
+        "L'observation"
       ],
       "bonnes": [
         0
@@ -737,9 +737,9 @@
       "enonce": "Quel est le traitement de choix à long terme de la fibrillation auriculaire préexcitée ?",
       "choix": [
         "L'ablation par cathéter",
-        "Le diltiazem oral",
-        "La digoxine orale",
-        "Le vérapamil oral"
+        "Le vérapamil oral",
+        "Le bisoprolol",
+        "La digoxine"
       ],
       "bonnes": [
         0
@@ -770,9 +770,9 @@
       "enonce": "Dans quel délai revoir en clinique un patient en fibrillation auriculaire renvoyé à domicile après l'urgence ?",
       "choix": [
         "D'ici 7 à 14 jours",
+        "D'ici 6 semaines",
         "D'ici 3 mois",
-        "D'ici 6 mois",
-        "D'ici un an"
+        "D'ici 6 mois"
       ],
       "bonnes": [
         0

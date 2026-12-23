@@ -15,9 +15,9 @@
       "enonce": "Que faire en premier chez un polytraumatisé qui a une fracture déformée ?",
       "choix": [
         "Stabiliser ses fonctions vitales",
-        "Radiographier la fracture",
-        "Appeler l'orthopédiste",
-        "Poser un plâtre complet"
+        "Réduire la fracture sous sédation",
+        "Donner l'antibiotique",
+        "Obtenir les radiographies du membre"
       ],
       "bonnes": [
         0
@@ -48,8 +48,8 @@
       "choix": [
         "Les articulations voisines",
         "Le membre opposé seulement",
-        "Les réflexes du tronc",
-        "La posture debout"
+        "L'articulation au-dessus seulement",
+        "La marche"
       ],
       "bonnes": [
         0
@@ -80,8 +80,8 @@
       "choix": [
         "Une peau froide et sombre",
         "Une ecchymose étendue",
-        "Une douleur à la pression",
-        "Une enflure locale"
+        "Des phlyctènes",
+        "Une crépitation"
       ],
       "bonnes": [
         0
@@ -111,9 +111,9 @@
       "enonce": "Que faire d'un membre fracturé très angulé et sans pouls ?",
       "choix": [
         "Le réaligner sans attendre",
-        "Le glacer et le surélever",
-        "L'imager avant tout geste",
-        "Le laisser dans sa position"
+        "Attendre la radiographie",
+        "L'immobiliser dans sa position",
+        "Donner un anticoagulant"
       ],
       "bonnes": [
         0
@@ -140,17 +140,17 @@
       "objectifs": [
         "KE-044-05"
       ],
-      "enonce": "Que faire juste après la réduction d'une fracture ?",
+      "enonce": "Fracture du poignet réduite sous sédation à l'urgence, doigts bien colorés avant le geste : quelle est la prochaine étape avant le plâtre ?",
       "choix": [
-        "Immobiliser le membre",
-        "Mobiliser l'articulation",
-        "Retirer l'analgésie",
-        "Masser la région"
+        "Réévaluer pouls et sensibilité",
+        "Demander une TDM du poignet",
+        "Donner un congé avec attelle",
+        "Commencer la physiothérapie"
       ],
       "bonnes": [
         0
       ],
-      "explication": "On pose une attelle et on revérifie l'état neurovasculaire.",
+      "explication": "On revérifie l'état neurovasculaire après la réduction, puis on immobilise.",
       "sources": [
         {
           "extrait": "SRC-BME-analgesie",
@@ -179,9 +179,9 @@
       "enonce": "Quand donner l'analgésie à un enfant qui a une fracture probable ?",
       "choix": [
         "Avant l'imagerie",
-        "Après la lecture du cliché",
-        "Après la réduction",
-        "Au moment du congé"
+        "Après la radiographie",
+        "Après l'examen complet",
+        "Avant le plâtre seulement"
       ],
       "bonnes": [
         0
@@ -211,9 +211,9 @@
       "enonce": "Quel analgésique intranasal convient à un enfant qui a une fracture très douloureuse ?",
       "choix": [
         "Le fentanyl",
-        "La naloxone",
         "Le midazolam",
-        "La desmopressine"
+        "La kétorolac",
+        "La dexmédétomidine"
       ],
       "bonnes": [
         0
@@ -243,9 +243,9 @@
       "enonce": "Quel analgésique oral a une efficacité semblable à celle de la morphine pour une fracture chez l'enfant ?",
       "choix": [
         "L'ibuprofène",
+        "L'acétaminophène",
         "La codéine",
-        "La gabapentine",
-        "Le diphénhydramine"
+        "Le tramadol"
       ],
       "bonnes": [
         0
@@ -275,8 +275,8 @@
       "enonce": "Quel est le site le plus fréquent du syndrome des loges ?",
       "choix": [
         "La loge antérieure de la jambe",
-        "La loge postérieure du bras",
-        "La loge interne de la cuisse",
+        "La loge postérieure de la cuisse",
+        "La loge dorsale de la main",
         "La loge plantaire du pied"
       ],
       "bonnes": [
@@ -308,8 +308,8 @@
       "choix": [
         "Une douleur extrême",
         "Un pouls absent",
-        "Une paralysie complète",
-        "Une fièvre élevée"
+        "Une pâleur",
+        "Une paralysie"
       ],
       "bonnes": [
         0
@@ -343,9 +343,9 @@
       "enonce": "Quel délai viser pour l'avis en orthopédie devant un syndrome des loges ?",
       "choix": [
         "Moins d'une heure",
-        "Moins de 24 heures",
-        "Moins de trois jours",
-        "Moins d'une semaine"
+        "Moins de 6 heures",
+        "Moins de 12 heures",
+        "Moins de 24 heures"
       ],
       "bonnes": [
         0
@@ -375,9 +375,9 @@
       "enonce": "Que donner tôt pour une fracture ouverte, en plus de l'attelle ?",
       "choix": [
         "Un antibiotique",
-        "Un corticostéroïde",
         "Un anticoagulant",
-        "Un bisphosphonate"
+        "Un AINS",
+        "Une attelle plâtrée fermée"
       ],
       "bonnes": [
         0
@@ -407,9 +407,9 @@
       "enonce": "Quel signe sous un plâtre doit ramener le patient à l'urgence ?",
       "choix": [
         "Des doigts froids",
-        "Une démangeaison légère",
-        "Une chaleur pendant le séchage",
-        "Une peau sèche"
+        "Une démangeaison",
+        "Une chaleur au séchage",
+        "Un picotement passager"
       ],
       "bonnes": [
         0
@@ -436,12 +436,12 @@
       "objectifs": [
         "KE-044-03"
       ],
-      "enonce": "Que faire si la tabatière anatomique est sensible malgré une radiographie normale ?",
+      "enonce": "Chute sur la main tendue, douleur dans la tabatière anatomique, radiographie normale : que faire ?",
       "choix": [
         "Immobiliser et refaire l'imagerie",
-        "Rassurer et donner congé",
-        "Mobiliser le poignet tôt",
-        "Infiltrer un corticostéroïde"
+        "Bandage élastique et mobilisation",
+        "Congé avec analgésique",
+        "Physiothérapie dès cette semaine"
       ],
       "bonnes": [
         0
@@ -471,9 +471,9 @@
       "enonce": "Quel mécanisme cause le plus souvent une fracture du scaphoïde ?",
       "choix": [
         "Une chute sur la main tendue",
-        "Un coup sur le coude",
-        "Une torsion du pouce",
-        "Un effort de préhension"
+        "Un coup direct au poignet",
+        "Une hyperflexion du poignet",
+        "Une torsion du pouce"
       ],
       "bonnes": [
         0
@@ -503,9 +503,9 @@
       "enonce": "Pourquoi une fracture du scaphoïde guérit-elle parfois mal ?",
       "choix": [
         "Sa vascularisation est faible",
-        "Son cartilage est épais",
-        "Son ligament est absent",
-        "Son os est trop dense"
+        "Son cartilage est absent",
+        "Il est mobile en permanence",
+        "Son périoste est épais"
       ],
       "bonnes": [
         0
@@ -535,9 +535,9 @@
       "enonce": "Que soupçonner chez une aînée qui ne marche plus après une chute, malgré une radiographie normale ?",
       "choix": [
         "Une fracture occulte de la hanche",
-        "Une hernie discale lombaire",
-        "Une contusion de la cuisse",
-        "Une arthrose de la hanche"
+        "Une bursite trochantérienne",
+        "Une fracture-tassement lombaire",
+        "Une déchirure du quadriceps"
       ],
       "bonnes": [
         0
@@ -567,9 +567,9 @@
       "enonce": "Quel site de douleur peut masquer une fracture de la hanche ?",
       "choix": [
         "Le genou",
-        "Le talon",
-        "L'épaule",
-        "Le bas du dos"
+        "Le bas du dos",
+        "La cheville",
+        "Le mollet"
       ],
       "bonnes": [
         0
@@ -600,9 +600,9 @@
       "enonce": "Dans quel délai opérer habituellement une fracture de la hanche ?",
       "choix": [
         "Dans les 24 heures",
-        "Dans les sept jours",
-        "Après deux semaines",
-        "Après un mois"
+        "Dans les 3 jours",
+        "Dans les 5 jours",
+        "Après 7 jours d'optimisation"
       ],
       "bonnes": [
         0
@@ -632,9 +632,9 @@
       "enonce": "Comment se présente souvent une fracture du trottineur ?",
       "choix": [
         "Par un refus de marcher",
-        "Par une plaie du tibia",
-        "Par une fièvre élevée",
-        "Par une déformation nette"
+        "Par une enflure du genou",
+        "Par une déformation du tibia",
+        "Par une ecchymose de la cheville"
       ],
       "bonnes": [
         0
@@ -665,7 +665,7 @@
       "choix": [
         "Quatre",
         "Deux",
-        "Huit",
+        "Six",
         "Dix"
       ],
       "bonnes": [
@@ -728,9 +728,9 @@
       "enonce": "Que vérifier dans le récit d'une fracture chez un nourrisson ?",
       "choix": [
         "Sa cohérence avec le développement",
-        "Le nombre de témoins présents",
-        "L'heure exacte de la chute",
-        "La hauteur de la chute seulement"
+        "Le délai avant la consultation",
+        "La hauteur de la chute",
+        "La présence d'un témoin"
       ],
       "bonnes": [
         0
@@ -760,9 +760,9 @@
       "enonce": "Que faut-il cesser pour guérir une fracture de stress ?",
       "choix": [
         "L'activité qui l'a causée",
-        "La prise de calcium",
-        "La marche légère",
-        "L'exposition au soleil"
+        "L'appui complet à vie",
+        "La vitamine D",
+        "La natation"
       ],
       "bonnes": [
         0

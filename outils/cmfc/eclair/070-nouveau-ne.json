@@ -17,7 +17,7 @@
         "18 heures ou plus",
         "6 heures ou plus",
         "12 heures ou plus",
-        "48 heures ou plus"
+        "24 heures ou plus"
       ],
       "bonnes": [
         0
@@ -48,8 +48,8 @@
       "choix": [
         "38 °C ou plus",
         "37,5 °C ou plus",
-        "39 °C ou plus",
-        "40 °C ou plus"
+        "38,5 °C ou plus",
+        "39 °C ou plus"
       ],
       "bonnes": [
         0
@@ -113,7 +113,7 @@
         "Au moins 4 heures",
         "Au moins 1 heure",
         "Au moins 2 heures",
-        "Au moins 12 heures"
+        "Au moins 6 heures"
       ],
       "bonnes": [
         0
@@ -143,9 +143,9 @@
       "enonce": "Quel signe peut être un premier signe discret de sepsis chez le nouveau-né ?",
       "choix": [
         "Une instabilité thermique",
-        "Des grains de milium",
         "Un érythème toxique",
-        "Un hoquet après les boires"
+        "Une acrocyanose",
+        "Une perte de poids légère"
       ],
       "bonnes": [
         0
@@ -241,7 +241,7 @@
         "Une CRP isolée",
         "Une hémoculture",
         "Une ponction lombaire",
-        "Une radiographie pulmonaire"
+        "Une gazométrie"
       ],
       "bonnes": [
         0
@@ -271,9 +271,9 @@
       "enonce": "Quelle association d'antibiotiques couvre les germes les plus fréquents du sepsis précoce du nouveau-né ?",
       "choix": [
         "Ampicilline et aminoside",
-        "Céfazoline seule",
-        "Amoxicilline orale",
-        "Clindamycine et vancomycine"
+        "Ampicilline et vancomycine",
+        "Céfazoline et gentamicine",
+        "Ceftriaxone seule"
       ],
       "bonnes": [
         0
@@ -303,9 +303,9 @@
       "enonce": "Chez un nouveau-né qui a des signes de sepsis, que change un dépistage maternel du SGB négatif ?",
       "choix": [
         "Rien à la prise en charge",
-        "Il exclut le sepsis",
-        "Il permet d'observer",
-        "Il remplace l'hémoculture"
+        "Il permet d'observer 24 heures",
+        "Il évite la ponction lombaire",
+        "Il oriente vers un virus"
       ],
       "bonnes": [
         0
@@ -367,8 +367,8 @@
       "enonce": "Quelle fréquence de ventilation en pression positive recommande la 9e édition du PRN ?",
       "choix": [
         "30 à 60 par minute",
+        "20 à 30 par minute",
         "60 à 80 par minute",
-        "10 à 20 par minute",
         "80 à 100 par minute"
       ],
       "bonnes": [
@@ -400,8 +400,8 @@
       "choix": [
         "MR SOPA",
         "ABCDE",
-        "SAMPLE",
-        "OPQRST"
+        "APGAR",
+        "STABLE"
       ],
       "bonnes": [
         0
@@ -435,9 +435,9 @@
       "enonce": "Que fait-on du cordon d'un bébé qui a besoin de réanimation au-delà des premières étapes ?",
       "choix": [
         "Le clamper sans délai",
+        "Attendre 30 secondes",
         "Attendre une minute",
-        "Le traire d'abord",
-        "Le garder intact"
+        "Le traire deux fois"
       ],
       "bonnes": [
         0
@@ -499,9 +499,9 @@
       "enonce": "Dans quel délai commencer l'hypothermie thérapeutique chez le nouveau-né qui répond aux critères ?",
       "choix": [
         "Dans les 6 heures",
-        "Dans les 24 heures",
-        "Dans les 72 heures",
-        "Dans les 12 heures"
+        "Dans l'heure",
+        "Dans les 12 heures",
+        "Dans les 24 heures"
       ],
       "bonnes": [
         0
@@ -532,8 +532,8 @@
       "choix": [
         "2 ans",
         "1 an",
-        "5 ans",
-        "10 ans"
+        "3 ans",
+        "5 ans"
       ],
       "bonnes": [
         0
@@ -563,9 +563,9 @@
       "enonce": "D'ici quand les professionnels doivent-ils être passés à la 9e édition du Programme de réanimation néonatale ?",
       "choix": [
         "Janvier 2027",
-        "Janvier 2026",
+        "Juillet 2026",
         "Janvier 2028",
-        "Janvier 2030"
+        "Juillet 2028"
       ],
       "bonnes": [
         0
@@ -595,9 +595,9 @@
       "enonce": "Quel élément fait partie de l'examen du nouveau-né proposé par la SCP ?",
       "choix": [
         "La recherche d'une fossette sacrée",
-        "Une radiographie des deux hanches",
-        "Une échographie cérébrale",
-        "Un dépistage du cholestérol"
+        "Une échographie des hanches",
+        "Une glycémie capillaire de routine",
+        "Une mesure de la pression artérielle"
       ],
       "bonnes": [
         0
@@ -664,8 +664,8 @@
       "choix": [
         "L'oxymétrie de pouls",
         "L'échocardiographie",
-        "L'ECG de routine",
-        "La radiographie thoracique"
+        "L'auscultation seule",
+        "La pression aux quatre membres"
       ],
       "bonnes": [
         0
@@ -695,9 +695,9 @@
       "enonce": "Que doit évaluer la première visite d'un nouveau-né après son congé, selon la SCP ?",
       "choix": [
         "Perte de poids et ictère",
-        "Pression artérielle et glycémie",
-        "Ferritine et hémoglobine",
-        "Audiométrie et langage"
+        "Audition et reflet rouge",
+        "Hémoglobine et ferritine",
+        "Vitamine D et vaccins"
       ],
       "bonnes": [
         0
@@ -727,9 +727,9 @@
       "enonce": "Quand prévoir la visite de suivi d'un nouveau-né après son congé de l'hôpital ?",
       "choix": [
         "De 24 à 72 heures après",
+        "De 7 à 10 jours après",
         "À 2 semaines de vie",
-        "À 1 mois de vie",
-        "Au besoin seulement"
+        "À 1 mois de vie"
       ],
       "bonnes": [
         0
@@ -759,9 +759,9 @@
       "enonce": "Quel thème d'enseignement fait partie de la préparation au congé du nouveau-né, selon la SCP ?",
       "choix": [
         "Le sommeil sécuritaire",
-        "L'introduction des solides",
-        "L'apprentissage de la propreté",
-        "Le choix d'une garderie"
+        "L'introduction des allergènes",
+        "Le rattrapage vaccinal",
+        "La fluoration"
       ],
       "bonnes": [
         0
@@ -795,9 +795,9 @@
       "enonce": "Que faire avant le congé quand la perte de poids du nouveau-né approche 10 % de son poids de naissance ?",
       "choix": [
         "Évaluer l'alimentation",
-        "Donner le congé",
-        "Peser dans un mois",
-        "Ajouter de l'eau"
+        "Donner une préparation d'office",
+        "Peser dans une semaine",
+        "Doser la bilirubine seulement"
       ],
       "bonnes": [
         0
@@ -827,9 +827,9 @@
       "enonce": "Quelle préparation recommander à la mère qui choisit de nourrir son nouveau-né au biberon ?",
       "choix": [
         "Commerciale, au lait de vache",
-        "Maison, au lait évaporé",
-        "Boisson végétale enrichie",
-        "Lait de chèvre dilué"
+        "Commerciale, au soya",
+        "Commerciale, sans lactose",
+        "Lait de vache entier"
       ],
       "bonnes": [
         0
@@ -863,9 +863,9 @@
       "enonce": "Pourquoi éviter de caler le biberon d'un nourrisson ?",
       "choix": [
         "Étouffement et caries",
-        "Risque de reflux",
-        "Perte d'appétit",
-        "Retard de langage"
+        "Reflux et asthme",
+        "Coliques et diarrhée",
+        "Constipation et érythème"
       ],
       "bonnes": [
         0
@@ -896,8 +896,8 @@
       "choix": [
         "Galactosémie",
         "Coliques",
-        "Prévention des allergies",
-        "Reflux"
+        "Prématurité",
+        "Régurgitation"
       ],
       "bonnes": [
         0

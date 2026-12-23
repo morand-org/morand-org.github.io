@@ -15,9 +15,9 @@
       "enonce": "Où ranger les médicaments quand un jeune enfant vit à la maison ?",
       "choix": [
         "En hauteur et sous clé",
-        "Dans un sac à main",
-        "Sous l'évier",
-        "Sur la table de nuit"
+        "Au réfrigérateur",
+        "Dans un tiroir de cuisine",
+        "Dans le sac à main"
       ],
       "bonnes": [
         0
@@ -48,8 +48,8 @@
       "choix": [
         "Une protection partielle",
         "Une protection totale",
-        "Un effet nul",
-        "Un risque accru"
+        "Une protection après 5 ans",
+        "Un effet nul"
       ],
       "bonnes": [
         0
@@ -79,9 +79,9 @@
       "enonce": "Quel mot éviter pour convaincre un enfant de prendre un médicament ?",
       "choix": [
         "Bonbon",
-        "Sirop",
-        "Comprimé",
-        "Goutte"
+        "Vitamine",
+        "Médicament",
+        "Remède"
       ],
       "bonnes": [
         0
@@ -113,8 +113,8 @@
       "choix": [
         "Appeler le Centre antipoison",
         "Provoquer un vomissement",
-        "Lui donner un verre de lait",
-        "Neutraliser avec du vinaigre"
+        "Donner un verre de lait",
+        "Donner du charbon à la maison"
       ],
       "bonnes": [
         0
@@ -148,9 +148,9 @@
       "enonce": "Quand appeler le 911 plutôt que le Centre antipoison ?",
       "choix": [
         "Difficulté à respirer",
-        "Produit non identifié",
         "Enfant de moins d'un an",
-        "Ingestion il y a une heure"
+        "Produit non identifié",
+        "Vomissement unique"
       ],
       "bonnes": [
         0
@@ -180,9 +180,9 @@
       "enonce": "Projection d'un produit chimique dans l'œil : que faire d'abord ?",
       "choix": [
         "Rincer pendant 15 minutes",
-        "Couvrir d'un pansement",
-        "Mettre un collyre antibiotique",
-        "Neutraliser avec du vinaigre"
+        "Se rendre à l'urgence",
+        "Neutraliser avec une solution acide",
+        "Rincer pendant 2 minutes"
       ],
       "bonnes": [
         0
@@ -212,9 +212,9 @@
       "enonce": "Produit toxique sur la peau : quel premier geste ?",
       "choix": [
         "Retirer les vêtements touchés",
-        "Appliquer une crème grasse",
-        "Frotter avec de l'alcool",
-        "Couvrir la région"
+        "Neutraliser le produit",
+        "Appliquer une crème",
+        "Couvrir d'un pansement humide"
       ],
       "bonnes": [
         0
@@ -244,9 +244,9 @@
       "enonce": "Pupilles serrées, coma et respiration lente : quel toxique soupçonner ?",
       "choix": [
         "Opioïde",
-        "Cocaïne",
-        "Amitriptyline",
-        "Atropine"
+        "Benzodiazépine",
+        "Tricyclique",
+        "Alcool"
       ],
       "bonnes": [
         0
@@ -276,9 +276,9 @@
       "enonce": "Salivation, larmes, diarrhée et bradycardie : quel toxidrome reconnaître ?",
       "choix": [
         "Cholinergique",
-        "Anticholinergique",
-        "Sympathomimétique",
-        "Sérotoninergique"
+        "Sérotoninergique",
+        "Opioïde",
+        "Sympathomimétique"
       ],
       "bonnes": [
         0
@@ -308,8 +308,8 @@
       "enonce": "Peau sèche, rétention urinaire et confusion : quel toxidrome reconnaître ?",
       "choix": [
         "Anticholinergique",
-        "Cholinergique",
-        "Opioïde",
+        "Sympathomimétique",
+        "Sérotoninergique",
         "Sédatif"
       ],
       "bonnes": [
@@ -340,9 +340,9 @@
       "enonce": "Hyperréflexie, clonus et tremblements : quel syndrome évoquer ?",
       "choix": [
         "Sérotoninergique",
-        "Opioïde",
-        "Cholinergique",
-        "Anticholinergique"
+        "Anticholinergique",
+        "Sympathomimétique",
+        "Malin des neuroleptiques"
       ],
       "bonnes": [
         0
@@ -372,9 +372,9 @@
       "enonce": "Surdose d'opioïde avec apnée : quel geste passe avant la naloxone ?",
       "choix": [
         "Ventilation assistée",
+        "Accès intraveineux",
         "Glycémie capillaire",
-        "Électrocardiogramme",
-        "Lavage gastrique"
+        "Électrocardiogramme"
       ],
       "bonnes": [
         0
@@ -406,8 +406,8 @@
       "choix": [
         "Une respiration adéquate",
         "Un réveil complet",
-        "Des pupilles normales",
-        "Une tension élevée"
+        "Des pupilles de taille normale",
+        "Un patient qui parle"
       ],
       "bonnes": [
         0
@@ -437,9 +437,9 @@
       "enonce": "Patient inconscient, surdose soupçonnée : quel dosage capillaire faire au chevet ?",
       "choix": [
         "Glycémie",
-        "Lactate",
         "Hémoglobine",
-        "Cétonémie"
+        "Cétonémie",
+        "Lactate"
       ],
       "bonnes": [
         0
@@ -470,8 +470,8 @@
       "choix": [
         "Une coingestion",
         "Une dose exagérée",
-        "Un oubli de dose",
-        "Une allergie"
+        "Un métabolisme lent",
+        "Une intoxication chronique"
       ],
       "bonnes": [
         0
@@ -502,9 +502,9 @@
       "enonce": "Surdose d'acétaminophène : quelle donnée permet d'utiliser le nomogramme ?",
       "choix": [
         "L'heure fiable d'ingestion",
-        "Le poids exact du patient",
-        "La marque du produit",
-        "L'heure du dernier repas"
+        "La dose avalée par kilo",
+        "Le taux d'ALT initial",
+        "L'heure d'arrivée"
       ],
       "bonnes": [
         0
@@ -537,7 +537,7 @@
         "Peu ou pas",
         "Un ictère",
         "Un coma",
-        "Un myosis"
+        "Une hématémèse"
       ],
       "bonnes": [
         0
@@ -567,9 +567,9 @@
       "enonce": "Quel est l'antidote de l'acétaminophène ?",
       "choix": [
         "N-acétylcystéine",
-        "Naloxone",
+        "Fomépizole",
         "Flumazénil",
-        "Glucagon"
+        "Bicarbonate de sodium"
       ],
       "bonnes": [
         0
@@ -599,9 +599,9 @@
       "enonce": "Jusqu'à quand le charbon activé aide-t-il après une surdose d'acétaminophène ?",
       "choix": [
         "4 heures",
-        "24 heures",
-        "12 heures",
-        "8 heures"
+        "1 heure",
+        "8 heures",
+        "12 heures"
       ],
       "bonnes": [
         0
@@ -631,8 +631,8 @@
       "enonce": "Trous anionique et osmolaire élevés ensemble : quel toxique soupçonner ?",
       "choix": [
         "Méthanol",
-        "Opioïde",
-        "Digoxine",
+        "Salicylate",
+        "Metformine",
         "Fer"
       ],
       "bonnes": [
@@ -667,9 +667,9 @@
       "enonce": "Surdose d'un antidépresseur tricyclique avec QRS élargi : quel traitement donner ?",
       "choix": [
         "Bicarbonate de sodium",
-        "Amiodarone intraveineuse",
-        "Physostigmine",
-        "Flumazénil"
+        "Flumazénil intraveineux",
+        "Amiodarone",
+        "Procaïnamide"
       ],
       "bonnes": [
         0
@@ -699,9 +699,9 @@
       "enonce": "Surdose de tricyclique et patient encore alerte : quelle conduite adopter ?",
       "choix": [
         "Le surveiller étroitement",
-        "Le laisser partir",
-        "Le revoir demain",
-        "Le faire vomir"
+        "Le congédier après une heure",
+        "Lui donner du flumazénil",
+        "Le transférer en psychiatrie"
       ],
       "bonnes": [
         0
@@ -732,8 +732,8 @@
       "choix": [
         "Monoxyde de carbone",
         "Radon",
-        "Dioxyde de soufre",
-        "Ammoniac"
+        "Dioxyde de carbone",
+        "Oxyde nitreux"
       ],
       "bonnes": [
         0
@@ -767,9 +767,9 @@
       "enonce": "Quel appareil peut faussement rassurer lors d'une intoxication au monoxyde de carbone ?",
       "choix": [
         "Le saturomètre",
-        "Le tensiomètre",
+        "L'électrocardiographe",
         "Le glucomètre",
-        "L'électrocardiographe"
+        "Le tensiomètre"
       ],
       "bonnes": [
         0
@@ -803,9 +803,9 @@
       "enonce": "Pile bouton coincée dans l'œsophage, enfant sans symptôme : quel degré d'urgence ?",
       "choix": [
         "Urgence immédiate",
-        "Rendez-vous sous une semaine",
-        "Simple observation",
-        "Suivi téléphonique"
+        "Suivi à 48 heures",
+        "Radiographie de contrôle demain",
+        "Attente du passage spontané"
       ],
       "bonnes": [
         0

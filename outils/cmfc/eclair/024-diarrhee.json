@@ -16,9 +16,9 @@
       "enonce": "Quel délai après un antibiotique fait encore chercher C. difficile devant une diarrhée ?",
       "choix": [
         "3 mois",
-        "1 semaine",
-        "1 an",
-        "2 ans"
+        "2 semaines",
+        "1 mois",
+        "1 an"
       ],
       "bonnes": [
         0
@@ -49,8 +49,8 @@
       "choix": [
         "La demander expressément",
         "Prescrire une coproculture",
-        "Demander trois hémocultures",
-        "Envoyer un écouvillon rectal"
+        "Demander une recherche de parasites",
+        "Prescrire une calprotectine"
       ],
       "bonnes": [
         0
@@ -80,9 +80,9 @@
       "enonce": "Quelle est la première étape du traitement d'une colite à C. difficile ?",
       "choix": [
         "Cesser l'antibiotique en cause",
-        "Donner du lopéramide",
-        "Débuter un corticostéroïde",
-        "Prescrire un laxatif"
+        "Donner du lopéramide au besoin",
+        "Répéter la toxine à 48 heures",
+        "Ajouter un probiotique"
       ],
       "bonnes": [
         0
@@ -112,8 +112,8 @@
       "enonce": "Quel agent cause le plus souvent la gastro-entérite de l'adulte ?",
       "choix": [
         "Le norovirus",
+        "Le campylobacter",
         "Le rotavirus",
-        "La salmonelle",
         "La giardiase"
       ],
       "bonnes": [
@@ -144,9 +144,9 @@
       "enonce": "Quel signe classe une diarrhée comme grave et justifie une coproculture rapide ?",
       "choix": [
         "Des selles sanglantes",
-        "Des crampes légères",
-        "Des selles matinales",
-        "Une nausée passagère"
+        "Dix selles en deux jours",
+        "Des vomissements associés",
+        "Des crampes avant la selle"
       ],
       "bonnes": [
         0
@@ -208,8 +208,8 @@
       "enonce": "Quelle exposition justifie une recherche de parasites dans les selles ?",
       "choix": [
         "Une eau non traitée",
-        "Un repas épicé",
-        "Un vaccin récent",
+        "Un repas de poulet mal cuit",
+        "Un antibiotique récent",
         "Un chat à la maison"
       ],
       "bonnes": [
@@ -240,9 +240,9 @@
       "enonce": "Quand un cuisinier peut-il reprendre le travail après une gastro-entérite virale ?",
       "choix": [
         "48 heures après les symptômes",
-        "Dès le premier repas",
-        "Dès la fin des vomissements",
-        "Après une coproculture"
+        "Dès la dernière selle molle",
+        "24 heures après les symptômes",
+        "Après une coproculture négative"
       ],
       "bonnes": [
         0
@@ -272,8 +272,8 @@
       "enonce": "Quelle mesure limite le plus la transmission d'une diarrhée infectieuse à la maison ?",
       "choix": [
         "Le lavage des mains",
-        "Le masque",
-        "L'aération des pièces",
+        "Le port du masque",
+        "La désinfection à l'alcool",
         "Les probiotiques"
       ],
       "bonnes": [
@@ -304,9 +304,9 @@
       "enonce": "Quel patient avec une diarrhée infectieuse faut-il signaler rapidement à la santé publique ?",
       "choix": [
         "Une éducatrice en garderie",
-        "Un comptable en télétravail",
-        "Un étudiant en appartement",
-        "Un retraité autonome"
+        "Un enseignant du secondaire",
+        "Un étudiant en résidence",
+        "Un chauffeur d'autobus"
       ],
       "bonnes": [
         0
@@ -337,9 +337,9 @@
       "enonce": "Quel test sanguin suggérer avant de confirmer un syndrome du côlon irritable ?",
       "choix": [
         "Une sérologie cœliaque",
-        "Un dosage de l'amylase",
+        "Un dosage de la TSH",
         "Un marqueur tumoral",
-        "Une sérologie d'hépatite"
+        "Un test au lactose"
       ],
       "bonnes": [
         0
@@ -370,7 +370,7 @@
       "choix": [
         "Une coloscopie",
         "Une sérologie cœliaque",
-        "Un examen de l'abdomen",
+        "Une formule sanguine",
         "Une mesure du poids"
       ],
       "bonnes": [
@@ -401,9 +401,9 @@
       "enonce": "Quel examen demander devant des symptômes de côlon irritable apparus à 63 ans ?",
       "choix": [
         "Une coloscopie",
-        "Un test au lactose",
         "Une calprotectine",
-        "Une radiographie simple"
+        "Un test au lactose",
+        "Une sérologie cœliaque seule"
       ],
       "bonnes": [
         0
@@ -433,9 +433,9 @@
       "enonce": "Pourquoi éviter le test immunochimique fécal chez un aîné qui a une diarrhée et une anémie ?",
       "choix": [
         "Il rassure à tort",
-        "Il irradie le côlon",
-        "Il aggrave l'anémie",
-        "Il exige une anesthésie"
+        "Il est faussé par la diarrhée",
+        "Il exige un régime",
+        "Il est positif sous fer"
       ],
       "bonnes": [
         0
@@ -462,12 +462,12 @@
       "objectifs": [
         "KE-024-07"
       ],
-      "enonce": "Quelle condition alimentaire respecter avant une sérologie de la maladie cœliaque ?",
+      "enonce": "Une femme a retiré le pain et les pâtes depuis trois mois et se sent mieux ; vous voulez une sérologie de la maladie cœliaque : que lui demander avant ?",
       "choix": [
-        "Manger du gluten",
-        "Cesser le gluten",
-        "Être à jeun 24 heures",
-        "Éviter le lait"
+        "De remanger du gluten",
+        "De poursuivre son régime",
+        "D'être à jeun 12 heures",
+        "De retirer aussi le lactose"
       ],
       "bonnes": [
         0
@@ -497,9 +497,9 @@
       "enonce": "Quel déficit peut fausser une sérologie cœliaque à IgA ?",
       "choix": [
         "Un déficit en IgA",
-        "Un déficit en fer",
+        "Un déficit en IgM",
         "Un déficit en lactase",
-        "Un déficit en G6PD"
+        "Un déficit en folate"
       ],
       "bonnes": [
         0
@@ -530,8 +530,8 @@
       "choix": [
         "La dermatite herpétiforme",
         "Le psoriasis en gouttes",
-        "Le pityriasis versicolor",
-        "La rosacée"
+        "L'érythème noueux",
+        "Le pyoderma gangrenosum"
       ],
       "bonnes": [
         0
@@ -562,8 +562,8 @@
       "choix": [
         "Premier degré",
         "Deuxième degré",
-        "Conjoint",
-        "Parenté par alliance"
+        "Cousin germain",
+        "Conjoint"
       ],
       "bonnes": [
         0
@@ -596,7 +596,7 @@
         "L'oméprazole",
         "L'amitriptyline",
         "Le vérapamil",
-        "Le sulfate ferreux"
+        "Le fer oral"
       ],
       "bonnes": [
         0
@@ -658,9 +658,9 @@
       "enonce": "Quel symptôme hors de l'intestin fait penser à une maladie inflammatoire de l'intestin ?",
       "choix": [
         "Des douleurs articulaires",
-        "Une toux nocturne",
-        "Une perte d'odorat",
-        "Des palpitations"
+        "Une neuropathie",
+        "Une hépatomégalie",
+        "Une urticaire"
       ],
       "bonnes": [
         0
@@ -690,9 +690,9 @@
       "enonce": "Combien de couches mouillées en 24 heures évoquent une déshydratation chez un nourrisson ?",
       "choix": [
         "Moins de 4",
+        "Moins de 6",
         "Moins de 8",
-        "Moins de 10",
-        "Moins de 12"
+        "Moins de 10"
       ],
       "bonnes": [
         0
@@ -723,8 +723,8 @@
       "choix": [
         "Le poursuivre à la demande",
         "Le cesser 24 heures",
-        "L'espacer de moitié",
-        "Le remplacer par du jus"
+        "Le remplacer par une solution orale",
+        "Le réduire de moitié"
       ],
       "bonnes": [
         0
@@ -754,9 +754,9 @@
       "enonce": "Quel antidiarrhéique éviter chez un adolescent avec la grippe, à cause du syndrome de Reye ?",
       "choix": [
         "Le salicylate de bismuth",
+        "Le lopéramide en comprimés",
         "Le psyllium en poudre",
-        "Le lopéramide oral",
-        "La solution orale salée"
+        "La solution de réhydratation"
       ],
       "bonnes": [
         0
