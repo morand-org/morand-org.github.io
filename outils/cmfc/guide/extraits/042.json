@@ -1,0 +1,825 @@
+{
+ "sources": [
+  {
+   "id": "SRC-BC-AOD-2024",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Direct Oral Anticoagulants (DOACs)",
+   "organisme": "BC Guidelines (Guidelines and Protocols Advisory Committee)",
+   "reference": "BC Guidelines, révision 2024",
+   "annee": 2024,
+   "rang": 4,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/doac"
+   },
+   "langue": "anglais",
+   "portee": "Colombie-Britannique"
+  },
+  {
+   "id": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Atrial Fibrillation",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrial-fibrillation"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-NICE-NG196",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Atrial fibrillation: diagnosis and management",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NICE guideline NG196",
+   "annee": 2021,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng196/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  },
+  {
+   "id": "SRC-FMPE-FA-FEUILLET-2022",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Fibrillation auriculaire nouvellement diagnostiquée : feuillet pour les patients",
+   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+   "reference": "Feuillet d'information aux patients, août 2022",
+   "annee": 2022,
+   "rang": 5,
+   "type": "feuillet pour les patients",
+   "liens": {
+    "texte_integral": "https://fmpe.org/wp-content/uploads/2023/03/Fibrillation-auriculaire-nouvellement-diagnostiquee.pdf"
+   },
+   "langue": "français",
+   "portee": "Canada"
+  },
+  {
+   "id": "SRC-AFP-FA-2024",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Atrial Fibrillation: Common Questions and Answers About Diagnosis and Treatment",
+   "organisme": "American Family Physician (American Academy of Family Physicians)",
+   "reference": "American Family Physician, vol. 109 (5), mai 2024",
+   "annee": 2024,
+   "rang": 5,
+   "type": "article de synthèse",
+   "liens": {
+    "texte_integral": "https://www.aafp.org/pubs/afp/issues/2024/0500/atrial-fibrillation.html"
+   },
+   "langue": "anglais",
+   "portee": "États-Unis"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "a-def",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Definition",
+   "citation": [
+    "requires electrocardiogram (ECG) documentation of an irregular rhythm with no discernible, distinct P waves, lasting at least 30 seconds"
+   ]
+  },
+  {
+   "id": "a-valv",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Definition",
+   "citation": [
+    "AF in the presence of moderate/severe mitral stenosis or mechanical valve"
+   ]
+  },
+  {
+   "id": "a-epid",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Epidemiology",
+   "citation": [
+    "Non-anticoagulated patients with AF have a 3- to 5-fold increased risk of stroke."
+   ]
+  },
+  {
+   "id": "a-depist",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Key recommendations",
+   "citation": [
+    "Opportunistic screening for AF (pulse check for 20 seconds) in people ≥ 65 years is recommended."
+   ]
+  },
+  {
+   "id": "a-confirm",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Screening",
+   "citation": [
+    "When a pulse check or a wearable device suggests the presence of AF, confirmation with a 12-lead ECG or ambulatory Holter monitor is required.",
+    "Perform additional testing (e.g., ambulatory ECG monitoring) as needed when AF is not confirmed with 12-lead ECG, but suspicion still exists."
+   ]
+  },
+  {
+   "id": "a-buts",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Management",
+   "citation": [
+    "prevent stroke and systemic thromboembolism reduce cardiovascular risks improve symptoms, functional capacity, and quality of life prevent complications"
+   ]
+  },
+  {
+   "id": "a-indic",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Stroke prevention",
+   "citation": [
+    "OAC is indicated in those with valvular AF, amyloid, hypertrophic cardiomyopathy or acute hyperthyroidism"
+   ]
+  },
+  {
+   "id": "a-appareil",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Stroke prevention",
+   "citation": [
+    "OAC should be considered according to the CCS algorithm",
+    "when device- detected AF lasts longer than 24 hours"
+   ]
+  },
+  {
+   "id": "a-aod",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Stroke prevention",
+   "citation": [
+    "the risks of stroke/ systemic embolism, intracranial bleed and all-cause mortality are significantly reduced with DOAC compared with warfarin"
+   ]
+  },
+  {
+   "id": "a-warf",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Key recommendations",
+   "citation": [
+    "Treat all patients with valvular AF (mechanical valve or moderate to severe mitral stenosis) with warfarin (direct oral anticoagulants [DOACs] should not be used)."
+   ]
+  },
+  {
+   "id": "a-cardio",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Cardioversion",
+   "citation": [
+    "NVAF episode duration < 12 hour and recent (< 6 months) stroke or transient ischemic attack (TIA) NVAF episode duration 12 – 48 hours and CHADS 2 score > 2 NVAF episode duration > 48 hours"
+   ]
+  },
+  {
+   "id": "a-ablation",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Ablation",
+   "citation": [
+    "Continue OAC for at least 2 months after AF ablation.",
+    "because the risk of stroke may not be sufficiently reduced even after successful ablation"
+   ]
+  },
+  {
+   "id": "a-stent",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Coronary artery disease",
+   "citation": [
+    "Patients with AF/AFL AND recent coronary stents may require combination OAC and antiplatelet therapy for a limited period",
+    "as directed by the interventional cardiologist"
+   ]
+  },
+  {
+   "id": "a-chutes",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Frail elderly",
+   "citation": [
+    "have to fall more than 295 times in 1 year for the risks of warfarin to outweigh its benefits"
+   ]
+  },
+  {
+   "id": "a-appendice",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Unable to receive",
+   "citation": [
+    "Patients at moderate to high risk of stroke who have absolute contraindications for anticoagulation should be referred to assessment for possible left atrial appendage occlusion. Patients with history of intracranial hemorrhage while on OAC may or may not be able to resume OAC."
+   ]
+  },
+  {
+   "id": "a-etablie",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Rhythm control",
+   "citation": [
+    "In patients with established AF (duration > 1 year), multiple randomized controlled trials (RCTs) have shown no significant difference in cardiovascular outcomes between patients treated with a strategy with rate control vs rhythm control."
+   ]
+  },
+  {
+   "id": "a-elec",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Rhythm control",
+   "citation": [
+    "Electrical cardioversion is more effective and is preferred if procedural sedation is available."
+   ]
+  },
+  {
+   "id": "a-iv",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Rate control",
+   "citation": [
+    "Use caution when administering i.v. formulations of β-blockers, ND-CCBs or amiodarone because of risk of precipitating hypotension. Introduce oral formulations as soon as possible"
+   ]
+  },
+  {
+   "id": "a-but-rythme",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Long term rhythm control",
+   "citation": [
+    "The focus of rhythm control is on symptom relief",
+    "not necessarily the elimination of all AF episodes",
+    "Consultation with specialists is recommended if antiarrhythmic therapy is being considered"
+   ]
+  },
+  {
+   "id": "a-flutter",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Key recommendations",
+   "citation": [
+    "Patients with AFL should be stratified and managed in the same manner as those with AF, except that catheter ablation is preferred over pharmacotherapy"
+   ]
+  },
+  {
+   "id": "a-ablation1",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Catheter ablation",
+   "citation": [
+    "Heart failure or reduced ejection fraction, particularly those with tachycardia-induced cardiomyopathy. Treatment-naïve patients who are younger without significant comorbidities."
+   ]
+  },
+  {
+   "id": "a-paroxy",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Referral",
+   "citation": [
+    "Patients with paroxysmal AF or AFL.",
+    "Patients with relative or absolute contraindication for anticoagulants."
+   ]
+  },
+  {
+   "id": "a-hist",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Table 1",
+   "citation": [
+    "Risk factors/ co-morbid conditions (e.g., advancing age, male sex, HTN, HFrEF, valvular heart disease, thyroid disease, OSA, obesity, excessive alcohol intake, congenital heart disease, CKD, diabetes)"
+   ]
+  },
+  {
+   "id": "a-exam",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Table 1",
+   "citation": [
+    "Blood pressure, heart rate",
+    "Height, weight, waist circumference, BMI"
+   ]
+  },
+  {
+   "id": "a-lipides",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Table 1",
+   "citation": [
+    "Lipid profile",
+    "Hemoglobin A1C"
+   ]
+  },
+  {
+   "id": "a-freq2",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 5",
+   "citation": [
+    "Inadequate symptom or heart rate control despite optimal dosing (resting heart rate > 100 bpm) when assessed in 2-4 weeks"
+   ]
+  },
+  {
+   "id": "a-digox",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 5",
+   "citation": [
+    "Digoxin is most beneficial in addition to first-line agents when target heart rate is not achieved. It can also be considered as monotherapy in sedentary individuals with side effects or contraindication to first-line agents."
+   ]
+  },
+  {
+   "id": "a-rythme4",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 4",
+   "citation": [
+    "Highly symptomatic or significant",
+    "Multiple recurrences",
+    "Difficulty to achieve rate control",
+    "Arrhythmia-induced cardiomyopathy"
+   ]
+  },
+  {
+   "id": "a-alcool",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 7",
+   "citation": [
+    "Limit to 2 standard drinks per week",
+    "CPAP for moderate-severe OSA"
+   ]
+  },
+  {
+   "id": "a-poids",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 7",
+   "citation": [
+    "Target a weight loss of ≥10% to a",
+    "BMI of less than 27 kg/m2."
+   ]
+  },
+  {
+   "id": "a-cibles",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 7",
+   "citation": [
+    "Target a HbA1c of ≤7.0%.",
+    "Target ≤ 130/80 mmHg at rest"
+   ]
+  },
+  {
+   "id": "a-exerc",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 7",
+   "citation": [
+    "Moderate intensity aerobic exercise",
+    "target ≥ 200 minutes weekly"
+   ]
+  },
+  {
+   "id": "a-sansattendre",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 3",
+   "citation": [
+    "NVAF duration <12 hours and no recent stroke/TIA OR NVAF duration 12-48 hours and CHADS2 0-1"
+   ]
+  },
+  {
+   "id": "a-eto",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Figure 3",
+   "citation": [
+    "TEE available and excludes intracardiac thrombus"
+   ]
+  },
+  {
+   "id": "a-chads",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix D",
+   "citation": [
+    "C Congestive heart failure 1 H Hypertension 1 A Age 75+ 1 D Diabetes mellitus 1 S Prior stroke or TIA or systemic thromboembolism 2 Maximum score 6"
+   ]
+  },
+  {
+   "id": "a-risque",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix D",
+   "citation": [
+    "0 0.6 0 0.2 1 3.0 1 0.6 2 4.2 2 2.2 3 7.1 3 3.2 4 11.1 4 4.8"
+   ]
+  },
+  {
+   "id": "a-meto",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix F",
+   "citation": [
+    "Metoprolol* Lopressor, generics Tabs: 25, 50, 100 mg SR tabs: 100, 200 mg Acute care setting1: 2.5 to 5 mg iv over 2 min, then q5min x 3 prn $15 to 50 Regular benefit Injectable solution: 1 mg/mL Outpatient setting: Initial: 12.5 to 25 mg po bid1 Usual: 25 to 200 mg po bid"
+   ]
+  },
+  {
+   "id": "a-biso",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix F",
+   "citation": [
+    "Initial: 2.5 mg daily1 Usual: 2.5 to 10 mg daily2"
+   ]
+  },
+  {
+   "id": "a-dilt",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix F",
+   "citation": [
+    "Acute care setting:1 0.25 mg/kg iv; a second bolus of 0.35 mg/kg may be given in 15 min prn",
+    "120 mg CD/ XC daily1 Usual/Max: 120 to 360 mg CD/XC daily"
+   ]
+  },
+  {
+   "id": "a-digcharge",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix F",
+   "citation": [
+    "e.g., 0.5 mg iv, then 0.25 mg iv q6 to 8h for 2 doses"
+   ]
+  },
+  {
+   "id": "a-digdose",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix F",
+   "citation": [
+    "Initial: 0.125 mg po daily (loading not usually necessary)1 Usual/Max: 0.125 to 0.25 mg po daily1"
+   ]
+  },
+  {
+   "id": "a-digrein",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix F",
+   "citation": [
+    "Use with caution in elderly (consider lower initial dose), CKD"
+   ]
+  },
+  {
+   "id": "a-ccb-ci",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix F",
+   "citation": [
+    "hypotension (SBP < 90 mmHg) • Sick Sinus Syndrome (without pacemaker) • 2nd/3rd degree AV block",
+    "severe CHF (EF < 40%)"
+   ]
+  },
+  {
+   "id": "a-bb-ci",
+   "source": "SRC-BC-FA-2023",
+   "lieu": "Appendix F",
+   "citation": [
+    "severe/poorly controlled asthma",
+    "decompensated HF"
+   ]
+  },
+  {
+   "id": "b-ci",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Table 1",
+   "citation": [
+    "Mechanical heart valve Warfarin Atrial fibrillation with moderate to severe mitral stenosis Warfarin Pregnancy LMWH, especially during first trimester Breastfeeding LMWH or warfarin Triple positive antiphospholipid syndrome",
+    "Severe thrombocytopenia"
+   ]
+  },
+  {
+   "id": "b-clcr",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Laboratory testing",
+   "citation": [
+    "Complete blood count (CBC) and Creatinine Clearance (CrCl) must be checked for all patients prior to initiating a DOAC. The CrCl (calculated using Cockcroft-Gault formula) should be used to determine DOAC dosage",
+    "Do not use the estimated glomerular filtration rate (eGFR)"
+   ]
+  },
+  {
+   "id": "b-oubli",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Patient education",
+   "citation": [
+    "missing 1-2 doses can lead to subtherapeutic coverage and thus increased risk of stroke",
+    "Twice-daily DOACs (e.g., apixaban) may be more appropriate than once-daily DOACs"
+   ]
+  },
+  {
+   "id": "b-stable",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Switching",
+   "citation": [
+    "There is no need to switch to a DOAC for patients, especially frail elderly, who are currently and successfully anticoagulated with warfarin."
+   ]
+  },
+  {
+   "id": "b-revoir",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Follow-up",
+   "citation": [
+    "Reassess patients within 1-2 months of DOAC initiation to assess adherence, review potential adverse events",
+    "annually for those with normal renal function, every six months for those with eGFR 30-60 mL/min, and quarterly for those with eGFR < 30 mL/min"
+   ]
+  },
+  {
+   "id": "b-verifier",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Follow-up",
+   "citation": [
+    "confirm ongoing indication for DOAC use, review current medications for drug-drug interactions, assess patient’s relative risks of bleeding and/or thromboembolism, and address any adverse events"
+   ]
+  },
+  {
+   "id": "b-inr",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Key recommendations",
+   "citation": [
+    "DOACs do not require routine laboratory monitoring. International normalized ratio (INR) and activated partial thromboplastin clotting time (aPTT) values do not reflect anticoagulant level"
+   ]
+  },
+  {
+   "id": "b-saigne",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Bleeding",
+   "citation": [
+    "For most minor bleeding events (e.g., minor lesions, simple tooth extraction) DOACs can be continued with the application of local measures.",
+    "For moderate bleeding that is challenging to control, consider brief DOAC interruption (e.g.,1-2 days).",
+    "the DOAC should be stopped immediately, and the patient should seek care at the closest emergency department"
+   ]
+  },
+  {
+   "id": "b-apix",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Table 2",
+   "citation": [
+    "5 mg BID OR 2.5 mg BID if ≥ 2 of the following: • age ≥ 80 years • weight ≤ 60 kg • Serum creatinine ≥ 133 µmol/L"
+   ]
+  },
+  {
+   "id": "b-riva",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Table 2",
+   "citation": [
+    "20 mg daily with food OR 15 mg daily with food if CrCl 30 to 49 mL/min"
+   ]
+  },
+  {
+   "id": "b-dabi",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Table 2",
+   "citation": [
+    "150 mg BID OR 110 mg BID if any of the following: • age ≥ 80 years • higher risk of bleeding, including age ≥ 75 years with ≥ 1 risk factor for bleeding"
+   ]
+  },
+  {
+   "id": "b-renal",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Table 2",
+   "citation": [
+    "Contraindicated/avoid use: • CrCl < 30 mL/min, Child-Pugh class C",
+    "Contraindicated/avoid use: • CrCl < 15 mL/min, Child-Pugh class C"
+   ]
+  },
+  {
+   "id": "b-renal2",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Initiating a DOAC",
+   "citation": [
+    "Severe kidney dysfunction (e.g., CrCl < 30 mL/min)"
+   ]
+  },
+  {
+   "id": "b-edox",
+   "source": "SRC-BC-AOD-2024",
+   "lieu": "Table 2",
+   "citation": [
+    "60 mg daily OR 30 mg daily if any of the following: • CrCl 15 to 50 mL/min • weight ≤ 60 kg"
+   ]
+  },
+  {
+   "id": "m-causes",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Etiology",
+   "citation": [
+    "The most common causes of atrial fibrillation are Hypertension Coronary artery disease Cardiomyopathy Valvular heart disorders: mitral stenosis, mitral regurgitation, tricuspid regurgitation Hyperthyroidism Binge alcohol drinking (holiday heart) Less common causes of atrial fibrillation include Pulmonary embolism"
+   ]
+  },
+  {
+   "id": "m-types",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Classification",
+   "citation": [
+    "Paroxysmal atrial fibrillation is atrial fibrillation that lasts < 1 week",
+    "Persistent atrial fibrillation is continuous atrial fibrillation that lasts > 1 week",
+    "Permanent atrial fibrillation cannot be converted to sinus rhythm"
+   ]
+  },
+  {
+   "id": "m-pouls",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Symptoms and signs",
+   "citation": [
+    "The pulse is irregularly irregular",
+    "A pulse deficit"
+   ]
+  },
+  {
+   "id": "m-large",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Pearls",
+   "citation": [
+    "Atrial fibrillation with a wide QRS complex may indicate Wolff-Parkinson-White syndrome; in such cases, use of atrioventricular node-blocking medications may be fatal."
+   ]
+  },
+  {
+   "id": "m-bb",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Ventricular rate control",
+   "citation": [
+    "Beta-blockers (eg, metoprolol, esmolol) are preferred if excess catecholamines are suspected (eg, in thyroid disorders, exercise-triggered cases)"
+   ]
+  },
+  {
+   "id": "m-joules",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Rhythm control",
+   "citation": [
+    "Synchronized cardioversion (200 joules biphasic, followed by 300 and 360 joules biphasic as needed)"
+   ]
+  },
+  {
+   "id": "m-tachy",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Ventricular rate control",
+   "citation": [
+    "to control symptoms and prevent tachycardia-induced cardiomyopathy"
+   ]
+  },
+  {
+   "id": "m-inr",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Prevention of thromboembolism",
+   "citation": [
+    "When warfarin is given, target international normalized ratio (INR) is 2.0 to 3.0."
+   ]
+  },
+  {
+   "id": "m-pilule",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Rhythm control",
+   "citation": [
+    "This approach must be limited to patients who have no sinoatrial or AV node dysfunction, bundle branch block, QT prolongation, Brugada syndrome, or structural heart disease."
+   ]
+  },
+  {
+   "id": "m-debit",
+   "source": "SRC-MERCK-FIBRILLATION-AURICULAIRE",
+   "lieu": "Complications",
+   "citation": [
+    "loss of atrial contraction can lower cardiac output",
+    "In such cases, heart failure may develop."
+   ]
+  },
+  {
+   "id": "n-pouls",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.1.1",
+   "citation": [
+    "breathlessness palpitations syncope or dizziness chest discomfort stroke or transient ischaemic attack"
+   ]
+  },
+  {
+   "id": "n-holter",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.1.3",
+   "citation": [
+    "use a 24‑hour ambulatory ECG monitor if asymptomatic episodes are suspected or symptomatic episodes are less than 24 hours apart"
+   ]
+  },
+  {
+   "id": "n-aas",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.6.14",
+   "citation": [
+    "Do not offer aspirin monotherapy solely for stroke prevention to people with atrial fibrillation."
+   ]
+  },
+  {
+   "id": "n-revue",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.6.15",
+   "citation": [
+    "review stroke risk when they reach age 65 or if they develop any of the following at any age: diabetes heart failure peripheral arterial disease coronary heart disease stroke, transient ischaemic attack"
+   ]
+  },
+  {
+   "id": "n-annuel",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.6.16",
+   "citation": [
+    "For people who are not taking an anticoagulant because of bleeding risk or other factors, review stroke and bleeding risks annually"
+   ]
+  },
+  {
+   "id": "n-instable",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.8.1",
+   "citation": [
+    "Carry out emergency electrical cardioversion, without delaying to achieve anticoagulation, in people with life‑threatening haemodynamic instability"
+   ]
+  },
+  {
+   "id": "n-ic",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.8.3",
+   "citation": [
+    "seek senior specialist input on the use of beta‑blockers and do not use calcium‑channel blockers"
+   ]
+  },
+  {
+   "id": "n-educ",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.4.1",
+   "citation": [
+    "stroke awareness and measures to prevent stroke rate control assessment of symptoms for rhythm control who to contact for advice if needed psychological support if needed"
+   ]
+  },
+  {
+   "id": "n-saigne",
+   "source": "SRC-NICE-NG196",
+   "lieu": "1.2.3",
+   "citation": [
+    "uncontrolled hypertension",
+    "poor control of international normalised ratio (INR) in patients on vitamin K antagonists",
+    "concurrent medication, including antiplatelets, selective serotonin reuptake inhibitors (SSRIs) and non‑steroidal anti‑inflammatory drugs (NSAIDs) harmful alcohol consumption"
+   ]
+  },
+  {
+   "id": "h-sympt",
+   "source": "SRC-FMPE-FA-FEUILLET-2022",
+   "lieu": "Symptômes",
+   "citation": [
+    "une sensation de fatigue, un essoufflement, des étourdissements, de la faiblesse, des sueurs ou un évanouissement",
+    "une pression ou une gêne au niveau de la poitrine"
+   ]
+  },
+  {
+   "id": "h-alcool",
+   "source": "SRC-FMPE-FA-FEUILLET-2022",
+   "lieu": "Conseils",
+   "citation": [
+    "Limitez votre consommation d’alcool à moins de 1 boisson par jour. Évitez de consommer une grande quantité d’alcool en une seule occasion. Si vous fumez du tabac ou consommez du cannabis, essayez d’arrêter."
+   ]
+  },
+  {
+   "id": "h-sommeil",
+   "source": "SRC-FMPE-FA-FEUILLET-2022",
+   "lieu": "Conseils",
+   "citation": [
+    "demandez à votre médecin si vous faites de l’apnée du sommeil d’origine obstructive"
+   ]
+  },
+  {
+   "id": "t-oubli",
+   "source": "SRC-TC-AOD",
+   "lieu": "Missed dose",
+   "citation": [
+    "If a dose is missed, the next dose should not be doubled. Instead, it is advised to continue at the usual dose starting with the next scheduled dose."
+   ]
+  },
+  {
+   "id": "t-ains",
+   "source": "SRC-TC-AOD",
+   "lieu": "NSAID",
+   "citation": [
+    "long-term use of a non-steroidal anti-inflammatory drug (NSAID) combined with a DOAC should be avoided. Acetaminophen is preferred"
+   ]
+  },
+  {
+   "id": "t-dent",
+   "source": "SRC-TC-AOD",
+   "lieu": "Dental work",
+   "citation": [
+    "such as teeth cleaning or an uncomplicated tooth extraction, it is probably safe to continue the DOACs"
+   ]
+  },
+  {
+   "id": "t-mille",
+   "source": "SRC-TC-AOD",
+   "lieu": "Herbal",
+   "citation": [
+    "Patients should avoid taking St. John’s Wort"
+   ]
+  },
+  {
+   "id": "t-pilulier",
+   "source": "SRC-TC-AOD",
+   "lieu": "Dosette",
+   "citation": [
+    "Dabigatran needs to be kept in the medication packaging until it is taken"
+   ]
+  },
+  {
+   "id": "t-repas",
+   "source": "SRC-TC-AOD",
+   "lieu": "Meals",
+   "citation": [
+    "Rivaroxaban 15 mg and 20 mg tablets should be taken with meals"
+   ]
+  },
+  {
+   "id": "p-ic",
+   "source": "SRC-AFP-FA-2024",
+   "lieu": "Abstract",
+   "citation": [
+    "Hemodynamically unstable patients, including those with decompensated heart failure, should be evaluated and treated emergently."
+   ]
+  }
+ ]
+}
