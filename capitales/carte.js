@@ -1,4 +1,4 @@
-/* Morand : capitales, jeu « Épingle sur la carte » (bêta). Trois façons de jouer :
+/* Morand : capitales, jeu « Épingle sur la carte ». Trois façons de jouer :
    - 10 capitales : on plante une épingle (à la tête de Morand), puis le score dépend de la distance à la capitale demandée
      (5 000 × e^(−d / 1 492,7 km), comme le barème mondial de GeoGuessr). Indices gratuits, 3 de chaque sorte par partie, dans l'ordre
      voulu : le nom du pays, le pays en or. Contours seulement sinon. Record : le total de points (tous les pays).
