@@ -5,6 +5,7 @@
    lui, avec, sujet, n, j } }.
    examen : l'examen blanc en cours ou en pause { t : début (ms), ids, rep { question : [choix] }, marq, reste (s), i } ; examens : ceux
    qui sont finis { t, j, pts, max, sec, ph { phase : [points, sur] }, mi { milieu : [points, sur] }, et, pour le dernier, ids et rep }.
+   lus { "sujet#section" : date (ms), négative si la marque est retirée } : sections lues du guide de lecture (/cmfc/guide/).
    Comptes : les mêmes que Géographie (capitales/compte/compte.js : connexion Google, pseudo, portrait). Base Firebase :
      cmfc/progres/{uid} : { d : ce progrès (JSON), t }, lisible par son propriétaire seulement ;
      cmfc/classement/{épreuve}/{uid} : { s, p : pseudo, a : portrait, t } ; épreuves : chrono-120, chrono-300, serie (tous les
@@ -21,7 +22,7 @@
   const plusJours = (j, n) => { const d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
   /* ---------- Progrès sur l'appareil ---------- */
-  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {}, examen: null, examens: [] });
+  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {}, examen: null, examens: [], lus: {} });
   const lire = () => { try { const m = JSON.parse(localStorage.getItem(CLE)); if (m && typeof m === "object") return Object.assign(vide(), m); } catch (e) { /* illisible */ } return vide(); };
   const garder = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
   const ecrire = m => { m.maj = Date.now(); garder(m); };
@@ -53,6 +54,7 @@
     m.records = plusGrand(ici.records, l.records);
     m.jours = plusDeReponses(ici.jours, l.jours); m.jeux = plusDeReponses(ici.jeux, l.jeux);
     m.duels = { ...l.duels, ...(ici.duels || {}) };
+    m.lus = { ...l.lus }; for (const [k, v] of Object.entries(ici.lus || {})) if (!(Math.abs(m.lus[k] || 0) > Math.abs(v))) m.lus[k] = v;   // guide : la dernière marque l'emporte
     m.examen = ici.examen || null;   // un examen blanc en pause se reprend sur l'appareil où il a commencé
     m.examens = rangerExamens([...(ici.examens || []), ...(l.examens || [])]);
     m.maj = Math.max(ici.maj || 0, l.maj || 0);
@@ -176,7 +178,35 @@
     return `mailto:contact@trouvetaclinique.ca?subject=${encodeURIComponent(`Morand, examen CMFC : question ${id}`)}&body=${encodeURIComponent(corps)}`;
   }
 
+  /* ---------- Guide de lecture (/cmfc/guide/) ---------- */
+  // renvois.json : la section du guide qui répond à chaque question, construite par outils/cmfc/guide/construire-guide.mjs.
+  let renvois = null;
+  const chargerRenvois = () => renvois || (renvois = fetch("/cmfc/guide/renvois.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { renvois = null; return { sujets: {}, q: {} }; }));
+  function sectionDe(R, id) {
+    const su = R.sujets[id.split("-")[1]], x = su && su.sections[R.q[id]];
+    return x ? { cle: id.split("-")[1] + "#" + x[0], sujet: su.titre, titre: x[1], lien: `/cmfc/guide/${su.slug}/#${x[0]}` } : null;
+  }
+  const lireSection = async id => sectionDe(await chargerRenvois(), id);
+  // Sections des questions manquées ([[id, nombre d'erreurs]]), les plus manquées d'abord : [{ cle, sujet, titre, lien, n }].
+  async function sectionsManquees(l, max = 5) {
+    const R = await chargerRenvois(), t = new Map();
+    for (const [id, n] of l) { const x = n > 0 && sectionDe(R, id); if (x) { if (!t.has(x.cle)) t.set(x.cle, { ...x, n: 0 }); t.get(x.cle).n += n; } }
+    return [...t.values()].sort((a, b) => b.n - a.n).slice(0, max);
+  }
+  // Selon tout le progrès : une question réussie la dernière fois ne compte plus.
+  const sectionsFaibles = (m, max) => sectionsManquees([...Object.entries(m.rep).filter(([, r]) => r.ok < r.n && r.boite < 2).map(([id]) => [id, 1]), ...Object.entries(m.jeux).filter(([id, [n, ok]]) => !m.rep[id] && ok < n).map(([id]) => [id, 1])], max);
+  // Liste « À relire » à la fin d'une partie (bloc : un élément avec un titre et une liste).
+  async function aRelire(bloc, l) {
+    const n = bloc.dataset.n = String(Math.random()); bloc.hidden = true;
+    const r = await sectionsManquees(l); if (bloc.dataset.n === n) remplirRelire(bloc, r);
+  }
+  function remplirRelire(bloc, r) {
+    bloc.querySelector("ul").replaceChildren(...r.map(x => { const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("small"); a.href = x.lien; a.textContent = `${x.sujet} : ${x.titre}`; s.textContent = `${x.n} manquée${x.n > 1 ? "s" : ""}`; li.append(a, s); return li; }));
+    bloc.hidden = !r.length;
+  }
+  function marquerLu(sujet, ancre, oui) { const m = lire(); m.lus[sujet + "#" + ancre] = oui ? Date.now() : -Date.now(); ecrire(m); pousser(); }
+
   if (session()) setTimeout(synchroniser, 0);
   window.CmfcSuivi = { CLE, PERMANENTES, DU_JOUR, aujourdhui, plusJours, vide, lire, ecrire, compter, reunir, synchroniser, pousser, classementsOuverts, classement, rang, finDePartie, nomEpreuve, unite,
-    victoires, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
+    victoires, chargerRenvois, sectionDe, lireSection, sectionsManquees, sectionsFaibles, aRelire, remplirRelire, marquerLu, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
 })();

@@ -55,6 +55,7 @@
     $("#st-revoir-note").textContent = faibles.length ? "Les sujets où votre réussite est la plus basse (au moins 5 réponses)." : "Répondez à au moins 5 questions d'un sujet pour voir ici ceux à revoir.";
     $("#st-revoir").replaceChildren(...faibles.map(([id, x]) => { const li = el("li"), d = el("div"), b = barre(nomDe(id), `${nombre(x.n)} réponses`, x), a = el("a", "", "Réviser");
       d.className = "st-barre"; d.title = b.title; d.append(...b.childNodes); a.href = "/cmfc/#reviser-" + encodeURIComponent(id); a.setAttribute("aria-label", "Réviser : " + nomDe(id)); li.append(d, a); return li; }));
+    SU.sectionsFaibles(m, 6).then(l => SU.remplirRelire($("#st-relire"), l));
     const vide = { n: 0, ok: 0 }, groupe = (sel, def, vals) => $(sel).replaceChildren(...Object.entries(def).map(([k, d]) => barre(d.nom, `(${d.poids} %)`, vals[k] || vide)));
     groupe("#st-phases", B.phases, t.phases); groupe("#st-milieux", B.milieux, t.milieux);
     const totaux = new Map(); for (const q of Q.values()) totaux.set(q.sujet, (totaux.get(q.sujet) || 0) + 1);

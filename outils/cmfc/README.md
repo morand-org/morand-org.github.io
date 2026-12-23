@@ -498,3 +498,9 @@ la publication des règles, règles, synchronisation, classements, suppression d
 « Sceau de cèdre », approuvée le 14 déc. 2026 : composants de Géographie, accent vert cèdre, fond guilloché (généré par
 `guilloche.cjs`), en-tête « buste et cèdre » (à produire), titre « Examen CMFC ». Maquette :
 `construire-planche.cjs` (voir l'en-tête du script).
+
+## Guide de lecture (`/cmfc/guide/`)
+
+Un résumé par sujet, dans l'ordre officiel, chaque affirmation citée : format, règles et commandes dans `guide/README.md`.
+Après un changement de la banque (`cmfc/banque.json`), relancer aussi `node outils/cmfc/guide/construire-guide.mjs` : `renvois.json`
+relie chaque question à la section à relire.
