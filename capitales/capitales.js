@@ -140,7 +140,7 @@
     drapcap: { tuile: "drapcap", tag: "Drapeaux et capitales", titre: "Quelle capitale pour ce drapeau ?", modes: MODES_QUIZ, aide: AIDE_QUIZ, reponse: true },
     silhouette: { tuile: "silhouette", tag: "Silhouettes", titre: "Quel pays a cette forme ?", modes: MODES_QUIZ, aide: AIDE_QUIZ, reponse: false },
     defi: { tuile: "defi", tag: "Capitales et drapeaux", titre: "Défi du jour", modes: [], aide: [], reponse: false, defi: true },
-    carte: { tuile: "epingle", tag: "Carte · bêta", titre: "Épingle sur la carte", modes: [["libre", "Pratique"], ["jouer", "10 capitales"], ["serie", "Série"]], reponse: false,
+    carte: { tuile: "epingle", tag: "Carte", titre: "Épingle sur la carte", modes: [["libre", "Pratique"], ["jouer", "10 capitales"], ["serie", "Série"]], reponse: false,
       aide: ["<b>Pratique</b> : épinglez des capitales, sans fin.", "<b>10 capitales</b> : plus l'épingle est proche, plus elle rapporte.",
         "<b>Série</b> : touchez le pays de chaque capitale, jusqu'à la première erreur."] },
   };
