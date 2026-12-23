@@ -1,0 +1,632 @@
+{
+ "sources": [
+  {
+   "id": "SRC-TAAC-DEFINITION",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Official Definition of Learning Disabilities",
+   "organisme": "Troubles d'apprentissage - Association canadienne",
+   "reference": "Définition officielle, page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 3,
+   "type": "Définition d'un organisme national",
+   "liens": {
+    "texte_integral": "https://www.ldac-acta.ca/official-definition-of-learning-disabilities/"
+   },
+   "langue": "anglais (version française offerte sur le site)",
+   "portee": "Tous les âges."
+  },
+  {
+   "id": "SRC-HL-APPRENTISSAGE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Learning Disabilities",
+   "organisme": "HealthLink BC (Colombie-Britannique)",
+   "reference": "Page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 4,
+   "type": "Fiche d'information provinciale",
+   "liens": {
+    "texte_integral": "https://www.healthlinkbc.ca/healthwise/learning-disabilities"
+   },
+   "langue": "anglais",
+   "portee": "Parents d'enfants d'âge scolaire."
+  },
+  {
+   "id": "SRC-SCP-LITTERATIE-2021",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Read, speak, sing: Promoting early literacy in the health care setting",
+   "organisme": "Société canadienne de pédiatrie",
+   "reference": "Document de principes, 2021",
+   "annee": 2021,
+   "rang": 2,
+   "type": "Document de principes d'une société médicale canadienne",
+   "liens": {
+    "texte_integral": "https://cps.ca/en/documents/position/read-speak-sing-promoting-literacy"
+   },
+   "langue": "anglais (version française offerte sur le site)",
+   "portee": "Nourrissons et jeunes enfants."
+  },
+  {
+   "id": "SRC-EMTEBA-2020",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "The impact of teach-back on patient recall and understanding of discharge information in the emergency department: the Emergency Teach-Back (EM-TeBa) study",
+   "organisme": "International Journal of Emergency Medicine ; source internationale",
+   "reference": "Int J Emerg Med 2020;13. doi:10.1186/s12245-020-00306-9",
+   "annee": 2020,
+   "rang": 6,
+   "type": "Étude primaire internationale",
+   "liens": {
+    "texte_integral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7513274/"
+   },
+   "langue": "anglais",
+   "portee": "Adultes qui quittent l'urgence."
+  },
+  {
+   "id": "SRC-INSTITUT-TA",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Institut des troubles d'apprentissage : accueil",
+   "organisme": "Institut des troubles d'apprentissage (Québec)",
+   "reference": "Page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 4,
+   "type": "Site d'un organisme québécois",
+   "liens": {
+    "texte_integral": "https://www.institutta.com/"
+   },
+   "langue": "français",
+   "portee": "Parents, enseignants et professionnels."
+  },
+  {
+   "id": "SRC-GECSSP-GRADE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "GRADE : force des recommandations et qualité des preuves",
+   "organisme": "Groupe d'étude canadien sur les soins de santé préventifs",
+   "reference": "Page méthodologique (archivée), consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 1,
+   "type": "Méthode d'un groupe d'étude national",
+   "liens": {
+    "texte_integral": "https://canadiantaskforce.ca/methods/grade/"
+   },
+   "langue": "anglais (version française offerte sur le site)",
+   "portee": "Cliniciens et patients."
+  }
+ ],
+ "extraits": [
+  {
+   "id": "a-def",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Introduction",
+   "citation": [
+    "persistent challenges that can impact acquisition, organization, retention, understanding, or use of verbal or nonverbal information despite intervention",
+    "Early identification and intervention help to optimize academic outcomes, self-esteem, and mental health."
+   ]
+  },
+  {
+   "id": "a-types",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Introduction",
+   "citation": [
+    "reading fluency and comprehension, written expression, or mathematical computation",
+    "‘dyslexia’, ‘dyscalculia’, and ‘dysgraphia’"
+   ]
+  },
+  {
+   "id": "a-comorb",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Comorbidités",
+   "citation": [
+    "autism spectrum disorder (ASD), attention-deficit hyperactivity disorder (ADHD), oppositional defiant disorder (ODD), anxiety disorder, developmental coordination disorder, epilepsy, or cerebral palsy"
+   ]
+  },
+  {
+   "id": "a-bilan",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Diagnostic",
+   "citation": [
+    "based on a review of school and health records, a detailed history, and standardized testing to determine whether a child meets criteria",
+    "despite provision of intervention, and whose difficulties are not otherwise explained by an intellectual disability"
+   ]
+  },
+  {
+   "id": "a-di",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Diagnostic",
+   "citation": [
+    "an intelligence quotient (IQ) less than 70 or more than two standard deviations below the mean), with global deficits in intellectual and adaptive functioning"
+   ]
+  },
+  {
+   "id": "a-rai",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Réponse à l'intervention",
+   "citation": [
+    "children with learning problems are recognized early and provided with interventions of escalating intensity and individualized support",
+    "created a “wait to fail” approach that has now been replaced"
+   ]
+  },
+  {
+   "id": "a-an2",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Évaluation psychoéducative",
+   "citation": [
+    "Typically, psychoeducational assessments are conducted on children in grade 2 or higher to allow time for learning interventions to be implemented"
+   ]
+  },
+  {
+   "id": "a-attente",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Accès",
+   "citation": [
+    "children can wait at least 2 years for testing in the public education system",
+    "costs are prohibitive for many families"
+   ]
+  },
+  {
+   "id": "a-jordan",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Accès",
+   "citation": [
+    "First Nations children can receive funding under Jordan’s Principle, while Inuit children are eligible for through the Child First Initiative"
+   ]
+  },
+  {
+   "id": "a-tests",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Intelligence testing Cognitive abilities across domains (i.e., reasoning, problem-solving, working memory, processing speed)",
+    "Tasks a child can do independently, at home, school, and in the community",
+    "Achievement testing Academic skills children have learned and their ability to apply them",
+    "funded support (e.g., Disability tax credit forms)"
+   ]
+  },
+  {
+   "id": "a-matieres",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Rôle du clinicien",
+   "citation": [
+    "which aspects of reading, writing, or math are difficult. Samples of schoolwork may help clarify the nature and degree of learning challenges. Ask about steps already taken by family and educators"
+   ]
+  },
+  {
+   "id": "a-med",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Rôle du clinicien",
+   "citation": [
+    "genetic, neurologic, or secondary causes of learning challenges (e.g., acquired brain injury, extreme prematurity, genetic conditions)"
+   ]
+  },
+  {
+   "id": "a-rapports",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Rôle du clinicien",
+   "citation": [
+    "Review reports from allied professionals (e.g., speech and language pathologist, physiotherapist, occupational therapist) and early childhood educators or teachers",
+    "questionnaire for teacher to complete"
+   ]
+  },
+  {
+   "id": "a-orienter",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Rôle du clinicien",
+   "citation": [
+    "Consider referring children with complex or multi-faceted conditions to a developmental paediatrician."
+   ]
+  },
+  {
+   "id": "a-lecture",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Conseils",
+   "citation": [
+    "Promote daily shared reading with all families to help expand vocabulary, increase fluency, and build relational health."
+   ]
+  },
+  {
+   "id": "a-persist",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Points clés",
+   "citation": [
+    "For children with persistent academic struggles, HCPs should help parents advocate for timely access to a psychoeducational assessment."
+   ]
+  },
+  {
+   "id": "a-sans",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Diagnostic",
+   "citation": [
+    "makes providing proactive, timely support crucial for all children with learning challenges, regardless of formal diagnosis"
+   ]
+  },
+  {
+   "id": "a-internet",
+   "source": "SRC-SCP-APPRENTISSAGE-2023",
+   "lieu": "Rôle du clinicien",
+   "citation": [
+    "access to learning tools, supports, and spaces, including internet access"
+   ]
+  },
+  {
+   "id": "c-signes",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Repères non verbaux",
+   "citation": [
+    "hesitancy a change in tone of voice a new facial gesture a change in body language"
+   ]
+  },
+  {
+   "id": "c-90",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Écoute",
+   "citation": [
+    "most patients will complete their narrative within 90 seconds"
+   ]
+  },
+  {
+   "id": "c-reform",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Plan de traitement",
+   "citation": [
+    "Does your diagnosis make sense to you? Do you have some concerns we haven’t addressed? Will this treatment be difficult for you?",
+    "If you had to communicate this to your family what would you say? (teach back)"
+   ]
+  },
+  {
+   "id": "c-fife",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Point de vue du patient",
+   "citation": [
+    "F eelings – related to their illness, especially fears about their problem or illness I deas - explanations about what is wrong or the cause for their illness. F unctioning – impact of their illness on daily activities E xpectations"
+   ]
+  },
+  {
+   "id": "c-fin",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Fin de la rencontre",
+   "citation": [
+    "symptoms and signs alerting them to seek further medical care",
+    "where to seek care and how urgently it should be sought",
+    "document the discussion with the patient in the medical record"
+   ]
+  },
+  {
+   "id": "c-famille",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Interprète",
+   "citation": [
+    "exercise caution when relying on friends or family members for this purpose",
+    "Document the use of a translator"
+   ]
+  },
+  {
+   "id": "c-bienfaits",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Introduction",
+   "citation": [
+    "Improves patients’ adherence to therapeutic plans Decreases risk of medical adverse events",
+    "May not significantly increase the time needed for each visit"
+   ]
+  },
+  {
+   "id": "c-role",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Écoute",
+   "citation": [
+    "Allow the patient to explain their concerns without interruption."
+   ]
+  },
+  {
+   "id": "c-differ",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Littératie",
+   "citation": [
+    "patient may understand the same information differently"
+   ]
+  },
+  {
+   "id": "c-ouvrir",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Début de rencontre",
+   "citation": [
+    "Asking patients to provide an overview of all their concerns at the beginning of the visit can help you triage matters, set an appropriate agenda"
+   ]
+  },
+  {
+   "id": "c-assis",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Début de rencontre",
+   "citation": [
+    "Sit down. Face the patient.",
+    "leave your phone on silent"
+   ]
+  },
+  {
+   "id": "c-ecran",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Écoute",
+   "citation": [
+    "share your screen with the patient and invite them to follow along with you"
+   ]
+  },
+  {
+   "id": "c-freins",
+   "source": "SRC-ACPM-COMMUNICATION-2021",
+   "lieu": "Plan de traitement",
+   "citation": [
+    "What is the biggest challenge for you? How would you handle a complication should it arise?"
+   ]
+  },
+  {
+   "id": "p-quoi",
+   "source": "SRC-CMFC-PLAN-APPRENTISSAGE",
+   "lieu": "Plan d'apprentissage",
+   "citation": [
+    "Reflect on their current practice and identify meaningful areas for improvement",
+    "Respond to feedback, data, or evolving practice demands",
+    "Translate learning needs into clear, actionable goals"
+   ]
+  },
+  {
+   "id": "p-voies",
+   "source": "SRC-CMFC-PLAN-APPRENTISSAGE",
+   "lieu": "Plan d'apprentissage",
+   "citation": [
+    "Earn Mainpro+ certified assessment credits (12 self-guided or 20 peer-supported)"
+   ]
+  },
+  {
+   "id": "p-pair",
+   "source": "SRC-CMFC-PLAN-APPRENTISSAGE",
+   "lieu": "Plan d'apprentissage",
+   "citation": [
+    "A peer can be an educator, a team member, supervisor, mentor, colleague, or another physician."
+   ]
+  },
+  {
+   "id": "p-champ",
+   "source": "SRC-CMFC-PLAN-APPRENTISSAGE",
+   "lieu": "Plan d'apprentissage",
+   "citation": [
+    "Clinical care Teaching Leadership Administrative work"
+   ]
+  },
+  {
+   "id": "l-etapes",
+   "source": "SRC-CMFC-APPRENTISSAGE-LIE",
+   "lieu": "Étapes",
+   "citation": [
+    "Describe the learning activity Consider the information that was presented during the activity Critically appraise the information provided by using additional resources Make a decision about your practice based the new information Evaluate the impact of your decision"
+   ]
+  },
+  {
+   "id": "l-partout",
+   "source": "SRC-CMFC-APPRENTISSAGE-LIE",
+   "lieu": "Introduction",
+   "citation": [
+    "Learning can happen anywhere at any time.",
+    "that conversation you had with your team pharmacist? Or all the research you had to do to treat a complex patient?"
+   ]
+  },
+  {
+   "id": "l-credits",
+   "source": "SRC-CMFC-APPRENTISSAGE-LIE",
+   "lieu": "Crédits",
+   "citation": [
+    "Each completed Linking Learning exercise is eligible for five Mainpro+ Certified Assessment credits."
+   ]
+  },
+  {
+   "id": "t-def",
+   "source": "SRC-TAAC-DEFINITION",
+   "lieu": "Définition",
+   "citation": [
+    "individuals who otherwise demonstrate at least average abilities essential for thinking and/or reasoning"
+   ]
+  },
+  {
+   "id": "t-vie",
+   "source": "SRC-TAAC-DEFINITION",
+   "lieu": "Définition",
+   "citation": [
+    "Learning disabilities are lifelong. The way in which they are expressed may vary over an individual’s lifetime"
+   ]
+  },
+  {
+   "id": "t-effort",
+   "source": "SRC-TAAC-DEFINITION",
+   "lieu": "Définition",
+   "citation": [
+    "unexpected academic under-achievement or achievement which is maintained only by unusually high levels of effort and support"
+   ]
+  },
+  {
+   "id": "t-causes",
+   "source": "SRC-TAAC-DEFINITION",
+   "lieu": "Définition",
+   "citation": [
+    "not due primarily to hearing and/or vision problems, socio-economic factors, cultural or linguistic differences, lack of motivation or ineffective teaching"
+   ]
+  },
+  {
+   "id": "t-interv",
+   "source": "SRC-TAAC-DEFINITION",
+   "lieu": "Interventions",
+   "citation": [
+    "specific skill instruction; accommodations; compensatory strategies; and self-advocacy skills"
+   ]
+  },
+  {
+   "id": "t-social",
+   "source": "SRC-TAAC-DEFINITION",
+   "lieu": "Définition",
+   "citation": [
+    "difficulties with organizational skills, social perception, social interaction and perspective taking"
+   ]
+  },
+  {
+   "id": "h-signes",
+   "source": "SRC-HL-APPRENTISSAGE",
+   "lieu": "Signes",
+   "citation": [
+    "Talk later than expected and be slow to learn new words. Find it hard to learn the alphabet, numbers, days of the week",
+    "Trouble reading, such as slow reading that takes a lot of effort.",
+    "Mix up math symbols and misread numbers."
+   ]
+  },
+  {
+   "id": "h-trait",
+   "source": "SRC-HL-APPRENTISSAGE",
+   "lieu": "Traitement",
+   "citation": [
+    "A learning disability is treated by using educational tools. Medicines and counselling usually aren't used.",
+    "IEP details your child's disability, appropriate teaching methods, and goals for the school year"
+   ]
+  },
+  {
+   "id": "h-devoirs",
+   "source": "SRC-HL-APPRENTISSAGE",
+   "lieu": "Conseils",
+   "citation": [
+    "Show your child how to do homework or a project as a series of smaller tasks instead of one large task.",
+    "Celebrate and support your child's gifts and strengths. Be honest with your child about the disability."
+   ]
+  },
+  {
+   "id": "h-conseil",
+   "source": "SRC-HL-APPRENTISSAGE",
+   "lieu": "Conseils",
+   "citation": [
+    "Counselling may be able to help you and your child manage any feelings that you have."
+   ]
+  },
+  {
+   "id": "h-causes",
+   "source": "SRC-HL-APPRENTISSAGE",
+   "lieu": "Causes",
+   "citation": [
+    "tend to run in families",
+    "illness or injury during or before birth or by the use of drugs and alcohol during pregnancy",
+    "a head injury, poor nutrition, exposure to toxins (such as lead), or child abuse"
+   ]
+  },
+  {
+   "id": "r-naissance",
+   "source": "SRC-SCP-LITTERATIE-2021",
+   "lieu": "Lecture partagée",
+   "citation": [
+    "speaking, singing, and reading with children from birth"
+   ]
+  },
+  {
+   "id": "r-sante",
+   "source": "SRC-SCP-LITTERATIE-2021",
+   "lieu": "Littératie et santé",
+   "citation": [
+    "Low literacy is associated with chronic illness, low physical and mental health status, and high rates of acute health service use."
+   ]
+  },
+  {
+   "id": "r-coucher",
+   "source": "SRC-SCP-LITTERATIE-2021",
+   "lieu": "Routines",
+   "citation": [
+    "early shared reading also reinforces positive family routines, with reading at bedtime being a first, natural step"
+   ]
+  },
+  {
+   "id": "r-deux",
+   "source": "SRC-SCP-LITTERATIE-2021",
+   "lieu": "Repères de langage",
+   "citation": [
+    "first two-word utterances by their second birthday"
+   ]
+  },
+  {
+   "id": "e-tb",
+   "source": "SRC-EMTEBA-2020",
+   "lieu": "Conclusion",
+   "citation": [
+    "Teach-back is an efficient and non-time-consuming method to improve patients’ immediate and short-term recall and comprehension of discharge information"
+   ]
+  },
+  {
+   "id": "q-ita",
+   "source": "SRC-INSTITUT-TA",
+   "lieu": "Accueil",
+   "citation": [
+    "médiathèque de ressources sur les troubles d'apprentissage: articles, dossiers thématiques, capsules vidéos et astuces",
+    "Des activités en lecture, écriture et maths pour soutenir votre enfant à la maison."
+   ]
+  },
+  {
+   "id": "g-forte",
+   "source": "SRC-GECSSP-GRADE",
+   "lieu": "Force",
+   "citation": [
+    "The recommendation would apply to most individuals.",
+    "confident that the desirable effects of an intervention outweigh its undesirable effects"
+   ]
+  },
+  {
+   "id": "g-cond",
+   "source": "SRC-GECSSP-GRADE",
+   "lieu": "Force",
+   "citation": [
+    "different choices may be appropriate for individual patients",
+    "Decision aids may support individuals in reaching such decisions.",
+    "but uncertainty exists"
+   ]
+  },
+  {
+   "id": "g-force",
+   "source": "SRC-GECSSP-GRADE",
+   "lieu": "Force",
+   "citation": [
+    "The balance between desirable and undesirable effects; The variability or uncertainty in values and preferences of citizens; and Whether or not the intervention represents a wise use of resources."
+   ]
+  },
+  {
+   "id": "g-haute",
+   "source": "SRC-GECSSP-GRADE",
+   "lieu": "Preuves",
+   "citation": [
+    "highly confident that the true effect lies close to that of the estimate of the effect",
+    "a wide range of studies included in the analyses with no major limitations, there is little variation between studies, and the summary estimate has a narrow confidence interval"
+   ]
+  },
+  {
+   "id": "g-mod",
+   "source": "SRC-GECSSP-GRADE",
+   "lieu": "Preuves",
+   "citation": [
+    "the true effect is likely to be close to the estimate of the effect, but there is a possibility that it is substantially different"
+   ]
+  },
+  {
+   "id": "g-basse",
+   "source": "SRC-GECSSP-GRADE",
+   "lieu": "Preuves",
+   "citation": [
+    "the true effect may be substantially different from the estimate of the effect",
+    "the studies have major flaws, there is important variation between studies, or the confidence interval of the summary estimate is very wide"
+   ]
+  }
+ ]
+}
