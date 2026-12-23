@@ -11,6 +11,9 @@ l'information utile sur chaque sujet et ses sous-sujets ; les questions manquée
   différentiel, investigation, traitement et doses, suivi, signaux d'alarme, prévention, populations particulières).
 - **Sources** : 1) lignes directrices nationales et INESSS ; 2) guides provinciaux et revues canadiennes ; 3) organismes internationaux
   officiels (OMS, NICE, sociétés américaines ou européennes), signalés comme tels. Chaque affirmation cite sa source.
+- **PABP en source principale** (demande du propriétaire, 23 déc. 2026) : quand un module du PABP (FMPE) couvre le point, c'est lui qu'on suit
+  et qu'on cite d'abord. Une recommandation nationale plus récente l'emporte seulement si le module est dépassé, et le texte le dit. Le
+  module reste hors du dépôt : on paraphrase et on cite, on ne republie pas un module réservé aux membres.
 - **Renvois** : section exacte sous chaque correction ; à la fin d'une série ou d'un examen blanc et dans les statistiques, la liste des
   sections à relire selon les erreurs.
 - **Outils** : tableaux et algorithmes redessinés (aucune figure copiée), encadrés « À retenir », « Pièges fréquents », « Signaux
