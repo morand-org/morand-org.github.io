@@ -1,0 +1,567 @@
+{
+ "sources": [
+  {
+   "id": "SRC-EDUCALOI-ETABLISSEMENT",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Qu'est-ce que la garde en établissement ?",
+   "organisme": "Éducaloi (Québec)",
+   "reference": "Page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 4,
+   "type": "Information juridique québécoise",
+   "liens": {
+    "texte_integral": "https://educaloi.qc.ca/capsules/quest-ce-que-la-garde-en-etablissement/"
+   },
+   "langue": "français",
+   "portee": "Québec."
+  },
+  {
+   "id": "SRC-ON-SANTE-MENTALE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Mental Health Act, R.S.O. 1990, c. M.7",
+   "organisme": "Gouvernement de l'Ontario",
+   "reference": "Loi sur la santé mentale, art. 15 et 20, texte consulté le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 4,
+   "type": "Loi provinciale",
+   "liens": {
+    "texte_integral": "https://www.ontario.ca/laws/statute/90m07"
+   },
+   "langue": "anglais (version française offerte sur le site)",
+   "portee": "Ontario."
+  },
+  {
+   "id": "SRC-JCB-ACE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Aid to Capacity Evaluation (ACE)",
+   "organisme": "Joint Centre for Bioethics, Université de Toronto",
+   "reference": "Outil et mode d'emploi, consulté le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Outil d'évaluation universitaire canadien",
+   "liens": {
+    "texte_integral": "https://jcb.utoronto.ca/wp-content/uploads/2021/03/ace.pdf"
+   },
+   "langue": "anglais",
+   "portee": "Cliniciens canadiens."
+  },
+  {
+   "id": "SRC-BC-MHA-GUIDE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Guide to the Mental Health Act",
+   "organisme": "Ministère de la Santé de la Colombie-Britannique",
+   "reference": "Guide d'application de la loi, 2005",
+   "annee": 2005,
+   "rang": 4,
+   "type": "Guide gouvernemental provincial",
+   "liens": {
+    "texte_integral": "https://www.health.gov.bc.ca/library/publications/year/2005/MentalHealthGuide.pdf"
+   },
+   "langue": "anglais",
+   "portee": "Colombie-Britannique."
+  },
+  {
+   "id": "SRC-QC-ASSISTANCE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Mesure d'assistance",
+   "organisme": "Gouvernement du Québec (Curateur public)",
+   "reference": "Page mise à jour le 15 décembre 2026",
+   "annee": 2026,
+   "rang": 4,
+   "type": "Page gouvernementale provinciale",
+   "liens": {
+    "texte_integral": "https://www.quebec.ca/justice-et-etat-civil/protection-legale/mesure-assistance"
+   },
+   "langue": "français",
+   "portee": "Québec."
+  }
+ ],
+ "extraits": [
+  {
+   "id": "a-dialogue",
+   "source": "SRC-ACPM-APTITUDE",
+   "lieu": "Aptitude",
+   "citation": [
+    "engaging in dialogue with the patient will usually allow a physician to be reasonably confident that the patient appears to understand"
+   ]
+  },
+  {
+   "id": "a-sm",
+   "source": "SRC-ACPM-APTITUDE",
+   "lieu": "Maladie mentale",
+   "citation": [
+    "Individuals with mental illnesses, including those admitted to a psychiatric facility, are capable of controlling and directing their medical care if they understand"
+   ]
+  },
+  {
+   "id": "a-mineur",
+   "source": "SRC-ACPM-APTITUDE",
+   "lieu": "Mineurs",
+   "citation": [
+    "The criterion for capacity to consent is maturity, not chronological age.",
+    "In Québec, the parent/guardian must consent if the child is under the age of 14."
+   ]
+  },
+  {
+   "id": "a-sdm",
+   "source": "SRC-ACPM-APTITUDE",
+   "lieu": "Mandataire",
+   "citation": [
+    "An SDM can give valid consent only after receiving all the information that the patient would need before making a decision."
+   ]
+  },
+  {
+   "id": "a-doute",
+   "source": "SRC-ACPM-APTITUDE",
+   "lieu": "Aptitude",
+   "citation": [
+    "particularly when there may be language difficulties, emotional issues, or questions of mental function"
+   ]
+  },
+  {
+   "id": "a-invite",
+   "source": "SRC-ACPM-APTITUDE",
+   "lieu": "Aptitude",
+   "citation": [
+    "encourage patients to invite a family member or friend to attend the discussion"
+   ]
+  },
+  {
+   "id": "d-jamais",
+   "source": "SRC-ACPM-DECLIN",
+   "lieu": "Aptitude",
+   "citation": [
+    "even when a patient seems incapable of consenting or understanding the required information, it is a good practice never to make this assumption without proper assessment"
+   ]
+  },
+  {
+   "id": "d-comprend",
+   "source": "SRC-ACPM-DECLIN",
+   "lieu": "Aptitude",
+   "citation": [
+    "able to understand the nature and anticipated effect of a proposed medical treatment and alternatives, and to appreciate the consequences of refusing treatment"
+   ]
+  },
+  {
+   "id": "d-emotion",
+   "source": "SRC-ACPM-DECLIN",
+   "lieu": "Aptitude",
+   "citation": [
+    "ability to respond emotionally to some decisions does not necessarily indicate the capacity to provide consent"
+   ]
+  },
+  {
+   "id": "d-transfert",
+   "source": "SRC-ACPM-DECLIN",
+   "lieu": "Transferts",
+   "citation": [
+    "provide complete information about advance directives, the care plan, the appropriate substitute decision maker, and current medications"
+   ]
+  },
+  {
+   "id": "q-4a",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Évaluation",
+   "citation": [
+    "comprend-elle la nature et le but du traitement proposé (et des autres options disponibles)?",
+    "comprend-elle les avantages et les risques du traitement proposé",
+    "La capacité de comprendre de la personne est-elle affectée par sa maladie?"
+   ]
+  },
+  {
+   "id": "q-4b",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Évaluation",
+   "citation": [
+    "comparer les risques et les bénéfices de chacune des options discutées, de peser le pour et le contre de chacune d’elles et de justifier son choix?",
+    "La personne peut-elle communiquer un choix raisonné et constant?"
+   ]
+  },
+  {
+   "id": "q-raison",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Évaluation",
+   "citation": [
+    "quelle que soit l’opinion du médecin quant au caractère raisonnable de la décision du patient"
+   ]
+  },
+  {
+   "id": "q-proches",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Évaluation",
+   "citation": [
+    "le médecin a d’abord et avant tout l’obligation de s’adresser à la personne",
+    "ceux-ci n’ont aucunement préséance"
+   ]
+  },
+  {
+   "id": "q-fait",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Aptitude et régime",
+   "citation": [
+    "L’inaptitude à consentir aux soins est un état de fait qui peut exister indépendamment d’un régime de protection. Inversement, une personne sous régime de protection peut être apte à consenti"
+   ]
+  },
+  {
+   "id": "q-14",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Mineurs",
+   "citation": [
+    "Le mineur âgé de 14 ans et plus peut consentir seul à ses soins, s’il est jugé apte à le"
+   ]
+  },
+  {
+   "id": "q-inapte14",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Mineurs",
+   "citation": [
+    "du mineur de moins de 14 ans est donné par le titulaire de l’autorité parentale ou le tuteur"
+   ]
+  },
+  {
+   "id": "q-volontes",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Consentement substitué",
+   "citation": [
+    "agisse non seulement dans l’intérêt de la personne, mais en respectant, dans la mesure du possible, les volontés qu’elle aurait exprimées quand elle était apte"
+   ]
+  },
+  {
+   "id": "q-tribunal",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Consentement substitué",
+   "citation": [
+    "refus injustifié du substitut ou refus catégorique du majeur inapte), l’article 16 du Code civil du Québec s’applique et l’autorisation du tribunal est requise"
+   ]
+  },
+  {
+   "id": "q-dma",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Directives",
+   "citation": [
+    "la même valeur que des volontés exprimées par une personne apte à consentir à ces soins"
+   ]
+  },
+  {
+   "id": "q-audela",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Évaluation",
+   "citation": [
+    "l’évaluation de l’inaptitude doit aller au-delà des critères de la Nouvelle-Écosse et tenir compte des autres habiletés cognitives"
+   ]
+  },
+  {
+   "id": "q-sauf",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Tribunal",
+   "citation": [
+    "à moins qu’il ne s’agisse de soins d’hygiène ou d’un cas d’urgence"
+   ]
+  },
+  {
+   "id": "q-proche",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Consentement substitué",
+   "citation": [
+    "le consentement est donné par son conjoint ou, à défaut, par un proche parent ou par une personne qui démontre pour lui un intérêt particulier"
+   ]
+  },
+  {
+   "id": "q-tache",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Aptitude",
+   "citation": [
+    "l’aptitude doit être appréciée selon la nature de l’acte pour lequel le consentement doit être obtenu",
+    "le niveau d’aptitude requis pour consentir à un soin ou le refuser peut différer selon la nature du soin"
+   ]
+  },
+  {
+   "id": "q-urg",
+   "source": "SRC-CMQ-CONSENTEMENT",
+   "lieu": "Urgence",
+   "citation": [
+    "« lorsque la vie de la personne est en danger ou son intégrité menacée »",
+    "Le médecin doit alors agir sans attendre et prodiguer les soins requis",
+    "obtenir le consentement du patient, s’il est redevenu apte"
+   ]
+  },
+  {
+   "id": "b-outils",
+   "source": "SRC-BC-COGNITION",
+   "lieu": "Évaluation",
+   "citation": [
+    "Standardized Mini-Mental State Examination (SMMSE) to test cognition",
+    "Clock Drawing Test to test executive functioning",
+    "Montreal Cognitive Assessment (MOCA) to test for mild cognitive impairment and early dementia"
+   ]
+  },
+  {
+   "id": "b-rev",
+   "source": "SRC-BC-COGNITION",
+   "lieu": "Causes réversibles",
+   "citation": [
+    "Delirium and depression",
+    "Alcohol dependence; Adverse drug effects & polypharmacy; and Co-morbid diseases"
+   ]
+  },
+  {
+   "id": "b-prevoir",
+   "source": "SRC-BC-COGNITION",
+   "lieu": "Planification",
+   "citation": [
+    "up-to-date will, a power of attorney agreement for financial management, a representation agreement for health management and/or an advance directive"
+   ]
+  },
+  {
+   "id": "b-negl",
+   "source": "SRC-BC-COGNITION",
+   "lieu": "Indices",
+   "citation": [
+    "Presents signs of self-neglect (e.g., hygiene, grooming, unexplained weight loss)",
+    "Patient is unable to recall treatment instructions"
+   ]
+  },
+  {
+   "id": "b-transport",
+   "source": "SRC-BC-COGNITION",
+   "lieu": "Conduite",
+   "citation": [
+    "To supplement or replace driving encourage patient to register with"
+   ]
+  },
+  {
+   "id": "e-ex",
+   "source": "SRC-EDUCALOI-GARDE",
+   "lieu": "Garde préventive",
+   "citation": [
+    "Une personne a tenté de se suicider. Une personne a menacé de tuer quelqu’un. L’état de santé mentale d’une personne la rend incapable de poser certains gestes essentiels pour se maintenir en vie."
+   ]
+  },
+  {
+   "id": "e-811",
+   "source": "SRC-EDUCALOI-GARDE",
+   "lieu": "Garde préventive",
+   "citation": [
+    "n’importe qui peut appeler la police ou Info-Social 811 pour demander l’aide d’un professionnel en intervention psychosociale"
+   ]
+  },
+  {
+   "id": "e-ferie",
+   "source": "SRC-EDUCALOI-GARDE",
+   "lieu": "Garde préventive",
+   "citation": [
+    "l’établissement peut garder la personne jusqu’à la fin du jour ouvrable suivant"
+   ]
+  },
+  {
+   "id": "g-144",
+   "source": "SRC-EDUCALOI-ETABLISSEMENT",
+   "lieu": "Garde provisoire",
+   "citation": [
+    "un juge doit d’abord autoriser la garde. Il décide aussi de la durée de la garde, qui ne peut pas dépasser 144 heures"
+   ]
+  },
+  {
+   "id": "g-deux",
+   "source": "SRC-EDUCALOI-ETABLISSEMENT",
+   "lieu": "Garde prolongée",
+   "citation": [
+    "si deux rapports psychiatriques indépendants recommandent qu’une personne soit gardée en établissement"
+   ]
+  },
+  {
+   "id": "g-pas",
+   "source": "SRC-EDUCALOI-ETABLISSEMENT",
+   "lieu": "Danger",
+   "citation": [
+    "Une personne ne peut pas être gardée en établissement pour la seule raison qu’elle a besoin de soins, parce que c’est dans son intérêt, parce qu’elle n’est pas en mesure de prendre ses propres décisions ou parce qu’elle dérange son entourage."
+   ]
+  },
+  {
+   "id": "g-hyg",
+   "source": "SRC-EDUCALOI-ETABLISSEMENT",
+   "lieu": "Soins",
+   "citation": [
+    "elles ne peuvent pas refuser les soins d’urgence ou d’hygiène"
+   ]
+  },
+  {
+   "id": "o-72",
+   "source": "SRC-ON-SANTE-MENTALE",
+   "lieu": "Article 15",
+   "citation": [
+    "serious bodily harm to the person; (e) serious bodily harm to another person; or (f) serious physical impairment of the person, the physician may make application in the prescribed form for a psychiatric assessment of the person",
+    "observe and examine him or her in the facility for not more than 72 hours"
+   ]
+  },
+  {
+   "id": "o-14j",
+   "source": "SRC-ON-SANTE-MENTALE",
+   "lieu": "Article 20",
+   "citation": [
+    "for not more than two weeks under a certificate of involuntary admission"
+   ]
+  },
+  {
+   "id": "j-barriere",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Avant",
+   "citation": [
+    "identify and address any barriers to communication (e.g. hearing impairment, visual impairment, language barrier, dysphasia, dysarthria)",
+    "These other people should not attempt to answer questions for the person being assessed"
+   ]
+  },
+  {
+   "id": "j-accord",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Avant",
+   "citation": [
+    "Do not assess whether you agree or disagree with a person's decision"
+   ]
+  },
+  {
+   "id": "j-mots",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Avant",
+   "citation": [
+    "Use the patient's own words whenever possible"
+   ]
+  },
+  {
+   "id": "j-q",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Questions",
+   "citation": [
+    "What is the treatment for [your problem]?",
+    "Are there any other [treatments]?",
+    "Can you refuse [proposed treatment]?",
+    "What could happen to you if you have [proposed treatment]?",
+    "What could happen to you if you don't have [proposed treatment]?"
+   ]
+  },
+  {
+   "id": "j-maladie",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Questions",
+   "citation": [
+    "What problems are you having right now?"
+   ]
+  },
+  {
+   "id": "j-dep",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Dépression et psychose",
+   "citation": [
+    "Do you feel that you're being punished?",
+    "Do you have any hope for the future? Do you deserve to be treated?",
+    "Look for the cognitive signs of depression such as hopelessness, worthlessness, guilt, and punishment"
+   ]
+  },
+  {
+   "id": "j-psy",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Dépression et psychose",
+   "citation": [
+    "Do you think anyone is trying to hurt/harm you?"
+   ]
+  },
+  {
+   "id": "j-ouvert",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Cotation",
+   "citation": [
+    "if the person responds appropriately to open-ended questions, score YES. If they need repeated prompting by closed-ended questions"
+   ]
+  },
+  {
+   "id": "j-notes",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Cotation",
+   "citation": [
+    "Record observations which support your score in each domain, including exact responses of the patient"
+   ]
+  },
+  {
+   "id": "j-doute",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Cotation",
+   "citation": [
+    "people are presumed capable. Therefore, for your overall impression, if you are uncertain, then err on the side of calling a person capable"
+   ]
+  },
+  {
+   "id": "j-suite",
+   "source": "SRC-JCB-ACE",
+   "lieu": "Suite",
+   "citation": [
+    "reversible causes of incapacity (e.g. drug toxicity). Repeat the capacity assessment once these factors have been addressed"
+   ]
+  },
+  {
+   "id": "v-valide",
+   "source": "SRC-ACPM-CONSENTEMENT",
+   "lieu": "Consentement valide",
+   "citation": [
+    "The consent must have been voluntary, the patient must have had the capacity to consent and the patient must have been properly informed.",
+    "be free of any suggestion of duress or coercion"
+   ]
+  },
+  {
+   "id": "v-mat",
+   "source": "SRC-ACPM-CONSENTEMENT",
+   "lieu": "Risques",
+   "citation": [
+    "A risk is thus material when a reasonable person in what the physician knows or should know to be the patient's position would be likely to attach significance to the risk",
+    "even uncommon risks of great potential seriousness should be disclosed"
+   ]
+  },
+  {
+   "id": "v-form",
+   "source": "SRC-ACPM-CONSENTEMENT",
+   "lieu": "Formulaire",
+   "citation": [
+    "A consent form itself is not consent"
+   ]
+  },
+  {
+   "id": "m-48",
+   "source": "SRC-BC-MHA-GUIDE",
+   "lieu": "Admission",
+   "citation": [
+    "the person may be admitted for up to 48 hours. A second Medical Certiﬁcate by a diﬀerent physician must be completed within 48 hours of admission"
+   ]
+  },
+  {
+   "id": "m-repute",
+   "source": "SRC-BC-MHA-GUIDE",
+   "lieu": "Traitement",
+   "citation": [
+    "treatment authorized by",
+    "the director is deemed to be given with the consent of the patient.” The form authorizes only psychiatric treatment"
+   ]
+  },
+  {
+   "id": "s-assist",
+   "source": "SRC-QC-ASSISTANCE",
+   "lieu": "Mesure",
+   "citation": [
+    "d’être aidée par un assistant pour prendre des décisions et gérer ses biens"
+   ]
+  }
+ ]
+}
