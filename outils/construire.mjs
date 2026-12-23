@@ -331,15 +331,4 @@ function parcourir(d) {
   }
 }
 for (const d of ["map", "guides", "assets"]) parcourir(path.join(RACINE, d));
-/* Liens morts du catalogue d'origine, corrigés sur Morand : sans cette liste, chaque reconstruction les remettrait. */
-const LIENS_CORRIGES = [
-  ["https://www.chusj.org/getmedia/f8ae8adc-774d-4c98-9a33-11d3d3a56e12/F-886_Hygiene-nasale_2024_web.pdf", "https://chusj.org/CORPO/files/23/235c2c61-89e5-4c3e-9dba-68941417affa.pdf"],
-  ["https://rebatir.ca/", "https://www.rebatir.ca/"]
-];
-for (const f of ["guides/donnees.json", "guides/index.html", "guides/ressources-communautaires/index.html"].map(x => path.join(RACINE, x))) {
-  let s = fs.readFileSync(f, "utf8");
-  for (const [mort, bon] of LIENS_CORRIGES) s = s.replaceAll(mort, bon);
-  fs.writeFileSync(f, s);
-}
-
 console.log("Map Morand et Guide Morand construits.");
