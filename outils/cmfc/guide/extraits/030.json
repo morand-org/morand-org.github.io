@@ -1,0 +1,942 @@
+{
+ "sources": [
+  {
+   "id": "SRC-INESSS-HPYLORI-2024",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2024-12"
+   },
+   "titre": "Helicobacter pylori : démarche diagnostique, conduite thérapeutique optimale et suivi",
+   "organisme": "Institut national d'excellence en santé et en services sociaux (INESSS)",
+   "reference": "Guide de pratique clinique, décembre 2024",
+   "annee": 2024,
+   "rang": 4,
+   "type": "Guide provincial",
+   "liens": {
+    "texte_integral": "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Biologie_medicale/GN_Helicobacter_pylori_GUO_INESSS.pdf"
+   },
+   "langue": "français",
+   "portee": "Québec"
+  },
+  {
+   "id": "SRC-NICE-CG184",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Gastro-oesophageal reflux disease and dyspepsia in adults: investigation and management (CG184)",
+   "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+   "reference": "NICE guideline CG184, 2014, mise à jour 2019",
+   "annee": 2019,
+   "rang": 3,
+   "type": "Ligne directrice nationale étrangère",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/cg184/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni ; pour le reflux et l'ulcère, faute de guide canadien accessible."
+  },
+  {
+   "id": "SRC-AFP-DYSPEPSIE-2020",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Functional Dyspepsia: Evaluation and Management",
+   "organisme": "American Family Physician (American Academy of Family Physicians)",
+   "reference": "Am Fam Physician 2020;101(2):84-88",
+   "annee": 2020,
+   "rang": 5,
+   "type": "Article de synthèse",
+   "liens": {
+    "texte_integral": "https://www.aafp.org/pubs/afp/issues/2020/0115/p84.html"
+   },
+   "langue": "anglais",
+   "portee": "États-Unis ; suit la ligne directrice canado-américaine de 2017."
+  },
+  {
+   "id": "SRC-MERCK-DYSPEPSIE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Dyspepsia",
+   "organisme": "Merck Manual, édition professionnelle",
+   "reference": "Page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel médical",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/dyspepsia"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-MERCK-CANCER-ESTOMAC",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Stomach Cancer",
+   "organisme": "Merck Manual, édition professionnelle",
+   "reference": "Page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel médical",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/oncology/tumors-of-the-gastrointestinal-tract/stomach-cancer"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-MERCK-SAIGNEMENT-DIGESTIF",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Overview of Gastrointestinal Bleeding",
+   "organisme": "Merck Manual, édition professionnelle",
+   "reference": "Page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel médical",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/gastrointestinal-bleeding/overview-of-gastrointestinal-bleeding"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-MFC-DEPRESCRIPTION-IPP-2017",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2017-05"
+   },
+   "titre": "Deprescribing proton pump inhibitors : evidence-based clinical practice guideline",
+   "organisme": "Le Médecin de famille canadien",
+   "reference": "Can Fam Physician 2017;63(5):354-364 (résumé)",
+   "annee": 2017,
+   "rang": 5,
+   "type": "Ligne directrice publiée dans une revue canadienne",
+   "liens": {
+    "texte_integral": "https://www.cfp.ca/content/63/5/354"
+   },
+   "langue": "anglais",
+   "portee": "Canada"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "h-alarme",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Résumé",
+   "citation": [
+    "une anémie ou une perte de poids inexpliquée, une dysphagie progressive, un saignement digestif, des vomissements persistants ou une apparition récente ou progressive de symptômes chez une personne de 60 ans et plus"
+   ]
+  },
+  {
+   "id": "h-risq",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Résumé",
+   "citation": [
+    "personne d’une communauté autochtone ou née [ou ayant passé son enfance] dans certaines régions où la prévalence de H. pylori est élevée comme l’Asie du Sud-Est, l’Amérique du Sud ou l’Afrique"
+   ]
+  },
+  {
+   "id": "h-ddx",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Résumé",
+   "citation": [
+    "maladie coronarienne ou athérosclérotique, gastroparésie, anxiété ou crise de panique, maladie biliaire, reflux gastro-œsophagien"
+   ]
+  },
+  {
+   "id": "h-medic",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Résumé",
+   "citation": [
+    "anti-inflammatoires non stéroïdiens, opiacés, glucocorticoïdes, metformine, agonistes des récepteurs GLP-1"
+   ]
+  },
+  {
+   "id": "h-arret",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Résumé",
+   "citation": [
+    "(IPP) (pour deux semaines) et d’antibiotiques ou de bismuth (pour quatre semaines) soit requis avant de procéder aux analyses pour ne pas interférer avec leur performance",
+    "des antagonistes des récepteurs H2 de l’histamine ou des antiacides peuvent être utilisés pendant cette période"
+   ]
+  },
+  {
+   "id": "h-asympt",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, analyses",
+   "citation": [
+    "Le dépistage d’une personne asymptomatique uniquement sur la base d’un facteur de risque n’est généralement pas recommandé"
+   ]
+  },
+  {
+   "id": "h-quand",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, analyses",
+   "citation": [
+    "Histoire d’ulcère peptique, à moins que l’éradication de l’infection n’ait été documentée; – Histoire de cancer gastrique chez un parent de premier degré"
+   ]
+  },
+  {
+   "id": "h-aas",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, analyses",
+   "citation": [
+    "Chez une personne sous un traitement à faible dose d’aspirine à long terme",
+    "À l’amorce d’un traitement avec un anti-inflammatoire non stéroïdien (AINS) à long terme"
+   ]
+  },
+  {
+   "id": "h-endo",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, analyses",
+   "citation": [
+    "L’indication suivante ne devrait pas faire l’objet d’une analyse non invasive pour confirmer une infection active à H. pylori, une endoscopie digestive haute est plutôt recommandée"
+   ]
+  },
+  {
+   "id": "h-selles",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, analyses",
+   "citation": [
+    "soit un test d’antigène3 dans les selles ou un test respiratoire à l’urée marquée"
+   ]
+  },
+  {
+   "id": "h-selles2",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, analyses",
+   "citation": [
+    "Parmi les tests non invasifs, le test d’antigène dans les selles est le test à privilégier"
+   ]
+  },
+  {
+   "id": "h-sero",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, analyses",
+   "citation": [
+    "il ne permet pas de distinguer une infection active d’une exposition passée à H. pylori"
+   ]
+  },
+  {
+   "id": "h-quadri",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, traitement",
+   "citation": [
+    "une quadrithérapie est recommandée en 1re intention",
+    "La trithérapie (IPP, clarithromycine et amoxicilline ou métronidazole) n’a donc pas été incluse"
+   ]
+  },
+  {
+   "id": "h-avant",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, traitement",
+   "citation": [
+    "le statut allergique de la personne aux antibiotiques choisis; – l’historique de prise de clarithromycine et de fluoroquinolones",
+    "l’absence d’interactions médicamenteuses significatives"
+   ]
+  },
+  {
+   "id": "h-bismuth",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, traitement",
+   "citation": [
+    "Sous-salicylate de bismuth2 524 mg PO QID X 14 jours Métronidazole3,4,5 500 mg PO TID ou QID5 X 14 jours Tétracycline3,6 500 mg PO QID X 14 jours"
+   ]
+  },
+  {
+   "id": "h-concom",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, traitement",
+   "citation": [
+    "Amoxicilline 1 000 mg PO BID X14 jours 3 Métronidazole3,4 500 mg PO BID X 14 jours Clarithromycine 500 mg PO BID X 14 jours"
+   ]
+  },
+  {
+   "id": "h-ippdose",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, traitement",
+   "citation": [
+    "IPP dose standard PO BID X 14 jours"
+   ]
+  },
+  {
+   "id": "h-levo",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, traitement",
+   "citation": [
+    "Amoxicilline3 1 000 mg PO BID X 14 jours Lévofloxacine3,9 250 mg PO BID X 14 jours",
+    "traitement à privilégier en cas d’exposition préalable au métronidazole"
+   ]
+  },
+  {
+   "id": "h-doses",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, traitement",
+   "citation": [
+    "20 mg ésoméprazole, 30 mg dexlansopraxole, 30 mg lansoprazole, 20 mg oméprazole, 40 mg pantoprazole et 20 mg rabéprazole"
+   ]
+  },
+  {
+   "id": "h-effets",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, traitement",
+   "citation": [
+    "Le bismuth peut causer une coloration temporaire noire de la langue et des selles",
+    "La prise d’alcool est à éviter avec le métronidazole",
+    "La tétracycline peut causer une photosensibilité",
+    "La clarithromycine est un inhibiteur puissant du CYP450 3A4"
+   ]
+  },
+  {
+   "id": "h-obs",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Résumé",
+   "citation": [
+    "prendre les antibiotiques pendant les repas, prendre un antiémétique en cas de nausées"
+   ]
+  },
+  {
+   "id": "h-controle",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, éradication",
+   "citation": [
+    "une confirmation de l’éradication devrait être réalisée après un délai d’au moins 4 semaines suivant la fin du traitement"
+   ]
+  },
+  {
+   "id": "h-controle2",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, éradication",
+   "citation": [
+    "chez une personne avec un ulcère gastrique3, une endoscopie digestive haute devrait être réalisée"
+   ]
+  },
+  {
+   "id": "h-bari",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, éradication",
+   "citation": [
+    "ne devrait pas être utilisé chez les personnes ayant subi une gastrectomie partielle ou une chirurgie bariatrique"
+   ]
+  },
+  {
+   "id": "h-orient",
+   "source": "SRC-INESSS-HPYLORI-2024",
+   "lieu": "Recommandations, spécialiste",
+   "citation": [
+    "Dysphagie progressive; o Hématémèse; o Saignement digestif; o Masse abdominale; o Vomissements persistants; o Perte de poids corporel inexpliquée; o Anémie inexpliquée. − Après deux échecs de traitement d’éradication"
+   ]
+  },
+  {
+   "id": "g-hab",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.2.2",
+   "citation": [
+    "smoking, alcohol, coffee, chocolate, fatty foods and being overweight. Raising the head of the bed and having a main meal well before going to bed may help some people"
+   ]
+  },
+  {
+   "id": "g-hemo",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.3.1",
+   "citation": [
+    "For people presenting with dyspepsia together with significant acute gastrointestinal bleeding, refer them immediately (on the same day) to a specialist"
+   ]
+  },
+  {
+   "id": "g-medic",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.3.2",
+   "citation": [
+    "calcium antagonists, nitrates, theophyllines, bisphosphonates, corticosteroids and non-steroidal anti-inflammatory drugs [NSAIDs]"
+   ]
+  },
+  {
+   "id": "g-coeur",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.3.3",
+   "citation": [
+    "Think about the possibility of cardiac or biliary disease as part of the differential diagnosis"
+   ]
+  },
+  {
+   "id": "g-prec",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.3.4",
+   "citation": [
+    "If people have had a previous endoscopy and do not have any new alarm signs, consider continuing management according to previous endoscopic findings"
+   ]
+  },
+  {
+   "id": "g-baisse",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.4.5",
+   "citation": [
+    "step down PPI therapy to the lowest dose needed to control symptoms. Discuss using the treatment on an 'as-needed' basis"
+   ]
+  },
+  {
+   "id": "g-h2",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.6.5",
+   "citation": [
+    "Offer H 2 RA therapy if there is an inadequate response to a PPI"
+   ]
+  },
+  {
+   "id": "g-an",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.5.1",
+   "citation": [
+    "an annual review of their condition, and encourage them to try stepping down or stopping treatment"
+   ]
+  },
+  {
+   "id": "g-rgo",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.6.2",
+   "citation": [
+    "Offer people with GORD a full-dose PPI (see table 1 in appendix A) for 4 or 8 weeks"
+   ]
+  },
+  {
+   "id": "g-oeso",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.6.7",
+   "citation": [
+    "for 8 weeks to heal severe oesophagitis",
+    "long-term as maintenance treatment for people with severe oesophagitis"
+   ]
+  },
+  {
+   "id": "g-barrett",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.6.11",
+   "citation": [
+    "Do not routinely offer endoscopy to diagnose Barrett's oesophagus, but consider it if the person has GORD"
+   ]
+  },
+  {
+   "id": "g-ains",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.7.2",
+   "citation": [
+    "stop the use of NSAIDs where possible. Offer full-dose PPI (see table 1 in appendix A) or H 2 RA therapy for 8 weeks and, if H pylori is present, subsequently offer eradication therapy"
+   ]
+  },
+  {
+   "id": "g-gastr",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.7.3",
+   "citation": [
+    "Offer people with gastric ulcer and H pylori repeat endoscopy 6 to 8 weeks after beginning treatment"
+   ]
+  },
+  {
+   "id": "g-neg",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.7.5",
+   "citation": [
+    "for 4 to 8 weeks to people who have tested negative for H pylori who are not taking NSAIDs"
+   ]
+  },
+  {
+   "id": "g-cox",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.7.7",
+   "citation": [
+    "consider a COX‑2 selective NSAID instead of a standard NSAID. In either case, prescribe with a PPI"
+   ]
+  },
+  {
+   "id": "g-refr",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.7.8",
+   "citation": [
+    "exclude non-adherence, malignancy, failure to detect H pylori, inadvertent NSAID use, other ulcer-inducing medication and rare causes such as Zollinger–Ellison syndrome or Crohn's disease"
+   ]
+  },
+  {
+   "id": "g-antiac",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.8.7",
+   "citation": [
+    "Avoid long-term, frequent dose, continuous antacid therapy"
+   ]
+  },
+  {
+   "id": "g-psy",
+   "source": "SRC-NICE-CG184",
+   "lieu": "1.2.4",
+   "citation": [
+    "cognitive behavioural therapy and psychotherapy, may reduce dyspeptic symptoms in the short term"
+   ]
+  },
+  {
+   "id": "f-def",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Introduction",
+   "citation": [
+    "at least one month of epigastric discomfort without evidence of organic disease found during an upper endoscopy, and it accounts for 70% of dyspepsia"
+   ]
+  },
+  {
+   "id": "f-rome",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Postprandial fullness (3 days per week) Early satiety (3 days per week) Epigastric pain (1 day per week) Epigastric burning (1 day per week) and No evidence of structural disease",
+    "for at least the past three months, with symptoms starting at least six months before diagnosis"
+   ]
+  },
+  {
+   "id": "f-hist",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Démarche",
+   "citation": [
+    "history is not useful in differentiating between functional and organic dyspepsia"
+   ]
+  },
+  {
+   "id": "f-seul",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Démarche",
+   "citation": [
+    "each has a positive predictive value of less than 1% for malignancy",
+    "profound weight loss, quickly progressing dysphagia) or multiple alarm symptoms have not been studied; therefore, the judgment of the physician should determine the need for endoscopy"
+   ]
+  },
+  {
+   "id": "f-tab2",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Tableau 2",
+   "citation": [
+    "epigastric mass; enlarged supraclavicular lymph node Malignancy Pain radiating to the back, right upper quadrant pain, vomiting, jaundice Biliary or pancreatic processes Vomiting, severe nausea Gastroparesis"
+   ]
+  },
+  {
+   "id": "f-tab3",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Tableau 3",
+   "citation": [
+    "Antibiotics Bisphosphonates Corticosteroids",
+    "Iron Metformin",
+    "Opiates"
+   ]
+  },
+  {
+   "id": "f-diete",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Traitement",
+   "citation": [
+    "foods high in fat, wheat, FODMAPs",
+    "caffeine"
+   ]
+  },
+  {
+   "id": "f-ipp",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Traitement",
+   "citation": [
+    "PPIs should be prescribed for eight weeks with standard per-day dosing. There is not an advantage to doubling the dosing"
+   ]
+  },
+  {
+   "id": "f-tca",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Traitement",
+   "citation": [
+    "25 mg of amitriptyline per day",
+    "recommend the use of TCAs, before using prokinetics"
+   ]
+  },
+  {
+   "id": "f-isrs",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Traitement",
+   "citation": [
+    "selective serotonin reuptake inhibitors with placebo and found no significant effect"
+   ]
+  },
+  {
+   "id": "f-psy",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Traitement",
+   "citation": [
+    "It is reasonable to consider psychological therapy if drug therapy has been ineffective"
+   ]
+  },
+  {
+   "id": "f-long",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Traitement",
+   "citation": [
+    "chronic kidney disease, bone fracture, Clostridioides difficile (formerly Clostridium difficile) infection, and community-acquired pneumonia. The benefits likely outweigh the harms"
+   ]
+  },
+  {
+   "id": "f-assoc",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Physiopathologie",
+   "citation": [
+    "rates of anxiety and depression are higher",
+    "35% have irritable bowel syndrome"
+   ]
+  },
+  {
+   "id": "f-eradic",
+   "source": "SRC-AFP-DYSPEPSIE-2020",
+   "lieu": "Traitement",
+   "citation": [
+    "no difference in symptoms of functional dyspepsia at six months but did show improvement at one year"
+   ]
+  },
+  {
+   "id": "d-def",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Introduction",
+   "citation": [
+    "a sensation of pain or discomfort in the upper abdomen; it often is recurrent. It may be described as indigestion, gassiness, early satiety, postprandial fullness, gnawing, or burning"
+   ]
+  },
+  {
+   "id": "d-unique",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Interprétation",
+   "citation": [
+    "a single, acute episode of dyspepsia is of concern, particularly if symptoms are accompanied by dyspnea, diaphoresis, or tachycardia; such patients may have acute coronary ischemia. Chronic symptoms that occur with exertion and are relieved by rest may represent angina"
+   ]
+  },
+  {
+   "id": "d-urg",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Examens",
+   "citation": [
+    "sent to the emergency department for urgent evaluation, including ECG and serum cardiac markers. Tests for cardiac disorders should precede tests for GI disorders such as endoscopy"
+   ]
+  },
+  {
+   "id": "d-hist",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Histoire",
+   "citation": [
+    "including whether they are acute or chronic and recurrent",
+    "any difficulty swallowing, and relationship of symptoms to eating or taking medications. Factors that worsen symptoms (particularly exertion, certain foods, or alcohol)"
+   ]
+  },
+  {
+   "id": "d-hist2",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Histoire",
+   "citation": [
+    "anorexia, nausea, vomiting, hematemesis, weight loss, and bloody or black (melanotic) stools"
+   ]
+  },
+  {
+   "id": "d-exam",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Examen",
+   "citation": [
+    "presence of tachycardia or irregular pulse",
+    "presence of pallor or diaphoresis, cachexia, or jaundice. The abdomen is palpated for tenderness, masses, and organomegaly"
+   ]
+  },
+  {
+   "id": "d-labo",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Examens",
+   "citation": [
+    "complete blood count (to exclude anemia caused by GI blood loss), routine blood chemistries, and possibly testing for celiac disease and for H. pylori"
+   ]
+  },
+  {
+   "id": "d-coel",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Tableau",
+   "citation": [
+    "Change in bowel habits (eg, diarrhea, steatorrhea, bloating) Unexplained iron deficiency anemia Serologic testing"
+   ]
+  },
+  {
+   "id": "d-gastrop",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Tableau",
+   "citation": [
+    "Delayed gastric emptying (caused by diabetes, viral illness, or medications) Nausea, bloating, fullness Scintigraphic test of gastric emptying"
+   ]
+  },
+  {
+   "id": "d-eos",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Tableau",
+   "citation": [
+    "Reflux symptoms do not respond to acid-suppression therapy Upper endoscopy with biopsy"
+   ]
+  },
+  {
+   "id": "d-canc",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Tableau",
+   "citation": [
+    "Later, dysphagia (esophageal) or early satiety (gastric) Weight loss Upper endoscopy"
+   ]
+  },
+  {
+   "id": "d-chev",
+   "source": "SRC-MERCK-DYSPEPSIE",
+   "lieu": "Interprétation",
+   "citation": [
+    "However, symptoms often overlap"
+   ]
+  },
+  {
+   "id": "o-sig",
+   "source": "SRC-MERCK-REFLUX",
+   "lieu": "Signes",
+   "citation": [
+    "heartburn, with or without regurgitation of gastric contents into the mouth. Patients with chronic aspiration may have cough, hoarseness, or wheezing"
+   ]
+  },
+  {
+   "id": "o-sten",
+   "source": "SRC-MERCK-REFLUX",
+   "lieu": "Signes",
+   "citation": [
+    "Peptic strictures cause a gradually progressive dysphagia for solid foods"
+   ]
+  },
+  {
+   "id": "o-essai",
+   "source": "SRC-MERCK-REFLUX",
+   "lieu": "Diagnostic",
+   "citation": [
+    "may be given a trial of acid-suppressing therapy with a proton pump inhibitor",
+    "Patients who respond do not need further evaluation"
+   ]
+  },
+  {
+   "id": "o-endo",
+   "source": "SRC-MERCK-REFLUX",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Patients who do not improve, have long-standing symptoms or symptoms of complications"
+   ]
+  },
+  {
+   "id": "o-ph",
+   "source": "SRC-MERCK-REFLUX",
+   "lieu": "Diagnostic",
+   "citation": [
+    "should undergo advanced pH testing"
+   ]
+  },
+  {
+   "id": "o-compl",
+   "source": "SRC-MERCK-REFLUX",
+   "lieu": "Complications",
+   "citation": [
+    "esophagitis, esophageal ulcer, esophageal stricture, Barrett esophagus",
+    "and esophageal adenocarcinoma"
+   ]
+  },
+  {
+   "id": "o-dose",
+   "source": "SRC-MERCK-REFLUX",
+   "lieu": "Traitement",
+   "citation": [
+    "omeprazole 20 mg, lansoprazole 30 mg, pantoprazole 40 mg, or esomeprazole 40 mg 30 minutes before a meal"
+   ]
+  },
+  {
+   "id": "u-doul",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Signes",
+   "citation": [
+    "relieved by food or antacids. The pain is described as burning or gnawing",
+    "Only about half of patients present with the characteristic pattern"
+   ]
+  },
+  {
+   "id": "u-agees",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Signes",
+   "citation": [
+    "many patients, particularly older patients, have few or no symptoms"
+   ]
+  },
+  {
+   "id": "u-duo",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Signes",
+   "citation": [
+    "recurs 2 to 3 hours after a meal. Pain that awakens a patient at night is common and is highly suggestive of duodenal ulcer"
+   ]
+  },
+  {
+   "id": "u-gast",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Signes",
+   "citation": [
+    "eating sometimes exacerbates rather than relieves pain"
+   ]
+  },
+  {
+   "id": "u-dx",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "confirmed by endoscopy",
+    "distinguish between simple ulceration and ulcerating stomach cancer"
+   ]
+  },
+  {
+   "id": "u-perf",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Complications",
+   "citation": [
+    "sudden, intense, continuous epigastric pain that spreads rapidly throughout the abdomen",
+    "usually lies still"
+   ]
+  },
+  {
+   "id": "u-saig",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Complications",
+   "citation": [
+    "gastrointestinal hemorrhage is the most common complication",
+    "hematemesis (vomiting of fresh blood or coffee-ground material), passage of bloody stools (hematochezia) or black tarry stools (melena), and weakness, orthostasis, syncope"
+   ]
+  },
+  {
+   "id": "u-tabac",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Étiologie",
+   "citation": [
+    "smoking impairs ulcer healing and increases the incidence of recurrence"
+   ]
+  },
+  {
+   "id": "u-alcool",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Traitement",
+   "citation": [
+    "alcohol consumption should be stopped or limited"
+   ]
+  },
+  {
+   "id": "u-regime",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Traitement",
+   "citation": [
+    "There is no evidence that changing the diet speeds ulcer healing"
+   ]
+  },
+  {
+   "id": "u-chir",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Traitement",
+   "citation": [
+    "perforation, obstruction, uncontrolled or recurrent bleeding"
+   ]
+  },
+  {
+   "id": "u-nsaid",
+   "source": "SRC-MERCK-ULCERE",
+   "lieu": "Étiologie",
+   "citation": [
+    "NSAIDs now account for > 50% of peptic ulcers"
+   ]
+  },
+  {
+   "id": "k-sig",
+   "source": "SRC-MERCK-CANCER-ESTOMAC",
+   "lieu": "Signes",
+   "citation": [
+    "often consisting of dyspepsia suggestive of peptic ulcer. Patients and physicians alike tend to dismiss symptoms or treat the patient for acid disease"
+   ]
+  },
+  {
+   "id": "k-tard",
+   "source": "SRC-MERCK-CANCER-ESTOMAC",
+   "lieu": "Signes",
+   "citation": [
+    "an epigastric mass; umbilical, left supraclavicular, or left axillary lymph nodes; hepatomegaly"
+   ]
+  },
+  {
+   "id": "k-risq",
+   "source": "SRC-MERCK-CANCER-ESTOMAC",
+   "lieu": "Facteurs de risque",
+   "citation": [
+    "Helicobacter pylori infection",
+    "Autoimmune atrophic gastritis Smoking",
+    "Gastric polyps Genetic factors"
+   ]
+  },
+  {
+   "id": "k-dx",
+   "source": "SRC-MERCK-CANCER-ESTOMAC",
+   "lieu": "Diagnostic",
+   "citation": [
+    "should have endoscopy with multiple biopsies"
+   ]
+  },
+  {
+   "id": "s-choc",
+   "source": "SRC-MERCK-SAIGNEMENT-DIGESTIF",
+   "lieu": "Signaux d'alarme",
+   "citation": [
+    "Syncope Hypotension Pallor Diaphoresis Tachycardia Oliguria"
+   ]
+  },
+  {
+   "id": "s-urg",
+   "source": "SRC-MERCK-SAIGNEMENT-DIGESTIF",
+   "lieu": "Traitement",
+   "citation": [
+    "Hematemesis, hematochezia, or melena should be considered a potential emergency"
+   ]
+  },
+  {
+   "id": "s-sans",
+   "source": "SRC-MERCK-SAIGNEMENT-DIGESTIF",
+   "lieu": "Interprétation",
+   "citation": [
+    "many patients with bleeding ulcers have no history of pain"
+   ]
+  },
+  {
+   "id": "s-tx",
+   "source": "SRC-MERCK-SAIGNEMENT-DIGESTIF",
+   "lieu": "Traitement",
+   "citation": [
+    "Secure airway if needed IV fluid resuscitation Blood transfusion if needed"
+   ]
+  },
+  {
+   "id": "i-qui",
+   "source": "SRC-MFC-DEPRESCRIPTION-IPP-2017",
+   "lieu": "Résumé",
+   "citation": [
+    "reducing dose, stopping, or using “on-demand” dosing) in adults who have completed a minimum of 4 weeks of PPI treatment for heartburn or mild to moderate gastroesophageal reflux disease or esophagitis, and whose symptoms are resolved"
+   ]
+  },
+  {
+   "id": "i-non",
+   "source": "SRC-MFC-DEPRESCRIPTION-IPP-2017",
+   "lieu": "Résumé",
+   "citation": [
+    "Barrett esophagus, severe esophagitis grade C or D, or documented history of bleeding gastrointestinal ulcers"
+   ]
+  }
+ ]
+}
