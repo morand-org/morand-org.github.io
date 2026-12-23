@@ -1,0 +1,922 @@
+{
+ "sources": [
+  {
+   "id": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Behavioral Emergencies",
+   "organisme": "Merck Manual (Professional Version)",
+   "reference": "Merck Manual, version professionnelle, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/psychiatric-disorders/approach-to-the-patient-with-psychiatric-symptoms/behavioral-emergencies"
+   },
+   "langue": "anglais",
+   "portee": "International ; utilisé pour l'agitation, la contention et la médication d'urgence."
+  },
+  {
+   "id": "SRC-MERCK-STRESS-AIGU",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Acute Stress Disorder",
+   "organisme": "Merck Manual (Professional Version)",
+   "reference": "Merck Manual, version professionnelle, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/acute-stress-disorder"
+   },
+   "langue": "anglais",
+   "portee": "International"
+  },
+  {
+   "id": "SRC-MERCK-ADAPTATION",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Adjustment Disorders",
+   "organisme": "Merck Manual (Professional Version)",
+   "reference": "Merck Manual, version professionnelle, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Manuel de référence",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/adjustment-disorders"
+   },
+   "langue": "anglais",
+   "portee": "International"
+  },
+  {
+   "id": "SRC-NICE-NG225",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Self-harm: assessment, management and preventing recurrence (NG225)",
+   "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+   "reference": "NICE guideline NG225, 2022",
+   "annee": 2022,
+   "rang": 3,
+   "type": "Ligne directrice nationale étrangère",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng225/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni ; utilisée pour le plan de sécurité et les limites des échelles."
+  },
+  {
+   "id": "SRC-NICE-NG116",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Post-traumatic stress disorder (NG116)",
+   "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+   "reference": "NICE guideline NG116, 2018",
+   "annee": 2018,
+   "rang": 3,
+   "type": "Ligne directrice nationale étrangère",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng116/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  },
+  {
+   "id": "SRC-QC-INFO-SOCIAL",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Info-Social 811",
+   "organisme": "Gouvernement du Québec",
+   "reference": "Québec.ca, mise à jour du 9 janvier 2020, consulté en décembre 2026",
+   "annee": 2020,
+   "rang": 4,
+   "type": "Information provinciale",
+   "liens": {
+    "texte_integral": "https://www.quebec.ca/sante/trouver-une-ressource/info-social-811"
+   },
+   "langue": "français",
+   "portee": "Québec"
+  },
+  {
+   "id": "SRC-988-CANADA",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "9-8-8 : Ligne d'aide en cas de crise de suicide",
+   "organisme": "9-8-8 (service national, Canada)",
+   "reference": "988.ca, consulté en décembre 2026",
+   "annee": 2026,
+   "rang": 3,
+   "type": "Service national",
+   "liens": {
+    "texte_integral": "https://988.ca/fr"
+   },
+   "langue": "français",
+   "portee": "Canada"
+  },
+  {
+   "id": "SRC-AFP-URGENCES-CABINET-2007",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Medical Emergency Preparedness in Office Practice",
+   "organisme": "American Family Physician (American Academy of Family Physicians)",
+   "reference": "Am Fam Physician 2007;75(11):1679-84",
+   "annee": 2007,
+   "rang": 5,
+   "type": "Article de synthèse étranger",
+   "liens": {
+    "texte_integral": "https://www.aafp.org/pubs/afp/issues/2007/0601/p1679.html"
+   },
+   "langue": "anglais",
+   "portee": "États-Unis ; avis d'experts, utilisé pour le détail du matériel et des rôles."
+  },
+  {
+   "id": "SRC-MFC-URGENCES-CABINET-2019",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Review of emergency preparedness in the office setting",
+   "organisme": "Le Médecin de famille canadien (Collège des médecins de famille du Canada)",
+   "reference": "Can Fam Physician 2019;65(4):253",
+   "annee": 2019,
+   "rang": 5,
+   "type": "Article de synthèse canadien (résumé seulement)",
+   "liens": {
+    "texte_integral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6467671/"
+   },
+   "langue": "anglais",
+   "portee": "Canada ; seul le résumé a été lu."
+  },
+  {
+   "id": "SRC-MFC-URGENCES-FREQUENCE-2009",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Frequency of in-office emergencies in primary care",
+   "organisme": "Le Médecin de famille canadien (Collège des médecins de famille du Canada)",
+   "reference": "Can Fam Physician 2009;55:1004",
+   "annee": 2009,
+   "rang": 6,
+   "type": "Étude canadienne (résumé seulement)",
+   "liens": {
+    "texte_integral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2761959/"
+   },
+   "langue": "anglais",
+   "portee": "Ottawa, 2004 à 2006 ; seul le résumé a été lu."
+  }
+ ],
+ "extraits": [
+  {
+   "id": "b-crise",
+   "source": "SRC-KATZMAN-ANXIETE-2014",
+   "lieu": "Benzodiazepines",
+   "citation": [
+    "Benzodiazepines may be useful as adjunctive therapy early in treatment, particularly for acute anxiety or agitation, to help patients in times of acute crises"
+   ]
+  },
+  {
+   "id": "b-court",
+   "source": "SRC-KATZMAN-ANXIETE-2014",
+   "lieu": "Benzodiazepines",
+   "citation": [
+    "should usually be restricted to short-term use, and generally dosed regularly rather than as-needed"
+   ]
+  },
+  {
+   "id": "b-effets",
+   "source": "SRC-KATZMAN-ANXIETE-2014",
+   "lieu": "Anxiolytics",
+   "citation": [
+    "sedation, fatigue, ataxia, slurred speech, memory impairment, and weakness"
+   ]
+  },
+  {
+   "id": "b-sevrage",
+   "source": "SRC-KATZMAN-ANXIETE-2014",
+   "lieu": "Anxiolytics",
+   "citation": [
+    "withdrawal reactions, rebound, and dependence",
+    "These agents should be used with caution in patients with SUDs"
+   ]
+  },
+  {
+   "id": "m-evaluer",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Texte",
+   "citation": [
+    "assessment must first determine whether the patient is a Threat to self Threat to others"
+   ]
+  },
+  {
+   "id": "m-negligence",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Texte",
+   "citation": [
+    "inability to care for self (leading to self-neglect) or suicidal behavior"
+   ]
+  },
+  {
+   "id": "m-dependants",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Texte",
+   "citation": [
+    "identify if caregivers cannot safely and adequately care for their dependents"
+   ]
+  },
+  {
+   "id": "m-causes",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Etiology",
+   "citation": [
+    "acute intoxication with alcohol or other substances",
+    "Psychotic disorders",
+    "or acute mania may also cause behavioral emergencies",
+    "that cause acute delirium"
+   ]
+  },
+  {
+   "id": "m-pas",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Pearls & Pitfalls",
+   "citation": [
+    "Do not assume that the cause or the only cause of abnormal behavior is a psychiatric disorder or intoxication, even in patients who have a known psychiatric diagnosis or an odor of alcohol"
+   ]
+  },
+  {
+   "id": "m-passe",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Etiology",
+   "citation": [
+    "A prior history of violence or aggression is a strong predictor of future episodes"
+   ]
+  },
+  {
+   "id": "m-calmer",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "General Principles",
+   "citation": [
+    "Moving patients to a calm, quiet environment",
+    "Removing objects that could be used to inflict harm to self or others Expressing sympathetic concern for patients and their complaints Responding in a confident yet supportive manner Inquiring what can be done to resolve the cause of the agitation"
+   ]
+  },
+  {
+   "id": "m-direct",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "General Principles",
+   "citation": [
+    "asking them if they intend to hurt someone—acknowledges their feelings and may elicit information; it does not make them more likely to act out"
+   ]
+  },
+  {
+   "id": "m-nuire",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "General Principles",
+   "citation": [
+    "Challenging the validity of patients",
+    "Issuing threats (eg, to call police, to commit them to a psychiatric hospital) Speaking in a condescending manner Attempting to deceive patients"
+   ]
+  },
+  {
+   "id": "m-assis",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Staff and public safety",
+   "citation": [
+    "sitting on the same level as patients",
+    "not responding to hostility in kind"
+   ]
+  },
+  {
+   "id": "m-partir",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Staff and public safety",
+   "citation": [
+    "staff members should simply leave the room and summon sufficient additional staff"
+   ]
+  },
+  {
+   "id": "m-dernier",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "General Principles",
+   "citation": [
+    "Seclusion or restraint should be used as a last resort to prevent immediate harm to the patient or others in emergency situations and when all lesser restrictive interventions have been attempted"
+   ]
+  },
+  {
+   "id": "m-benzo",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Medications",
+   "citation": [
+    "Benzodiazepines are generally preferred for stimulant overdoses and for alcohol and benzodiazepine withdrawal syndromes, and antipsychotics are preferred for clear exacerbations of known psychiatric disorders"
+   ]
+  },
+  {
+   "id": "m-resp",
+   "source": "SRC-MERCK-URGENCES-COMPORTEMENT",
+   "lieu": "Adverse effects of benzodiazepines",
+   "citation": [
+    "may cause respiratory depression"
+   ]
+  },
+  {
+   "id": "s-crit",
+   "source": "SRC-MERCK-STRESS-AIGU",
+   "lieu": "Diagnosis",
+   "citation": [
+    "(intrusion, negative mood, dissociation, avoidance, and arousal) must be present for a period of 3 days up to 1 month",
+    "must have been exposed directly or indirectly to a traumatic event"
+   ]
+  },
+  {
+   "id": "s-tspt",
+   "source": "SRC-MERCK-STRESS-AIGU",
+   "lieu": "Texte",
+   "citation": [
+    "If significant symptoms last more than 1 month, a diagnosis of posttraumatic stress disorder (PTSD) should be considered"
+   ]
+  },
+  {
+   "id": "s-secur",
+   "source": "SRC-MERCK-STRESS-AIGU",
+   "lieu": "Treatment",
+   "citation": [
+    "Safety and self-care are important for successful recovery from acute stress disorder"
+   ]
+  },
+  {
+   "id": "s-hygiene",
+   "source": "SRC-MERCK-STRESS-AIGU",
+   "lieu": "Self-care",
+   "citation": [
+    "the at-risk person should try to maintain a healthy schedule of eating, sleeping, and exercise. Medications and substances that sedate (eg, benzodiazepines) and intoxicate (eg, alcohol) should be used sparingly, if at all"
+   ]
+  },
+  {
+   "id": "s-pratique",
+   "source": "SRC-MERCK-STRESS-AIGU",
+   "lieu": "Self-care",
+   "citation": [
+    "assistance with housing, legal support, insurance"
+   ]
+  },
+  {
+   "id": "s-routine",
+   "source": "SRC-MERCK-STRESS-AIGU",
+   "lieu": "Self-care",
+   "citation": [
+    "at-risk individuals should make and follow a normal daily schedule"
+   ]
+  },
+  {
+   "id": "s-tcc",
+   "source": "SRC-MERCK-STRESS-AIGU",
+   "lieu": "Psychotherapy",
+   "citation": [
+    "Trauma-focused cognitive-behavioral therapy (CBT) is a time-limited CBT treatment that has the most robust evidence base for treatment of acute stress disorder and prevention of PTSD"
+   ]
+  },
+  {
+   "id": "s-normal",
+   "source": "SRC-MERCK-STRESS-AIGU",
+   "lieu": "Psychotherapy",
+   "citation": [
+    "Normalization and explanation of the stress response is often helpful, as is a reminder that symptoms should improve"
+   ]
+  },
+  {
+   "id": "a-stress",
+   "source": "SRC-MERCK-ADAPTATION",
+   "lieu": "General",
+   "citation": [
+    "may be a single, discrete event (eg, losing a job), multiple events",
+    "or an ongoing set of problems (eg, caring for a disabled family member)"
+   ]
+  },
+  {
+   "id": "a-crit",
+   "source": "SRC-MERCK-ADAPTATION",
+   "lieu": "Diagnosis",
+   "citation": [
+    "emotional or behavioral symptoms within 3 months of having been exposed to a stressor that do not continue for more than 6 months after the stressor has terminated"
+   ]
+  },
+  {
+   "id": "a-seuil",
+   "source": "SRC-MERCK-ADAPTATION",
+   "lieu": "Diagnosis",
+   "citation": [
+    "Marked distress that is out of proportion to the stressor",
+    "The symptoms significantly impair social, occupational, or other important areas of functioning"
+   ]
+  },
+  {
+   "id": "a-exclu",
+   "source": "SRC-MERCK-ADAPTATION",
+   "lieu": "Diagnosis",
+   "citation": [
+    "The symptoms do not meet the criteria for another psychiatric disorder (such as major depressive disorder)"
+   ]
+  },
+  {
+   "id": "a-suicide",
+   "source": "SRC-MERCK-ADAPTATION",
+   "lieu": "Symptoms and Signs",
+   "citation": [
+    "also have an increased risk of suicide attempts and completed suicide"
+   ]
+  },
+  {
+   "id": "n-echelle",
+   "source": "SRC-NICE-NG225",
+   "lieu": "1.6.1",
+   "citation": [
+    "Do not use risk assessment tools and scales to predict future suicide or repetition of self-harm"
+   ]
+  },
+  {
+   "id": "n-besoins",
+   "source": "SRC-NICE-NG225",
+   "lieu": "1.6.5",
+   "citation": [
+    "on the person's needs and how to support their immediate and long-term psychological and physical safety"
+   ]
+  },
+  {
+   "id": "n-plan",
+   "source": "SRC-NICE-NG225",
+   "lieu": "1.11.7",
+   "citation": [
+    "recognise the triggers and warning signs of increased distress, further self-harm or a suicidal crisis identify individualised coping strategies",
+    "identify social contacts and social settings as a means of distraction",
+    "identify family members or friends to provide support and/or help resolve the crisis include contact details for the mental health service",
+    "remove or restrict lethal means of suicide"
+   ]
+  },
+  {
+   "id": "n-garde",
+   "source": "SRC-NICE-NG225",
+   "lieu": "1.11.8",
+   "citation": [
+    "held by the person shared with the family, carers and relevant professionals"
+   ]
+  },
+  {
+   "id": "n-48",
+   "source": "SRC-NICE-NG225",
+   "lieu": "1.10",
+   "citation": [
+    "should provide initial aftercare within 48 hours of the psychosocial assessment"
+   ]
+  },
+  {
+   "id": "p-actif",
+   "source": "SRC-NICE-NG116",
+   "lieu": "1.6.4",
+   "citation": [
+    "Consider active monitoring for people with subthreshold symptoms of PTSD within 1 month of a traumatic event. Arrange follow-up contact to take place within 1 month"
+   ]
+  },
+  {
+   "id": "p-debrief",
+   "source": "SRC-NICE-NG116",
+   "lieu": "1.6.5",
+   "citation": [
+    "Do not offer psychologically-focused debriefing for the prevention or treatment of PTSD"
+   ]
+  },
+  {
+   "id": "p-med",
+   "source": "SRC-NICE-NG116",
+   "lieu": "1.6.24",
+   "citation": [
+    "Do not offer drug treatments, including benzodiazepines, to prevent PTSD in adults"
+   ]
+  },
+  {
+   "id": "p-signes",
+   "source": "SRC-NICE-NG116",
+   "lieu": "1.1.1",
+   "citation": [
+    "re-experiencing avoidance hyperarousal (including hypervigilance, anger and irritability) negative alterations in mood and thinking emotional numbing dissociation"
+   ]
+  },
+  {
+   "id": "i-envoi",
+   "source": "SRC-QC-INFO-SOCIAL",
+   "lieu": "Réponse à votre besoin",
+   "citation": [
+    "il est possible que le professionnel en intervention psychosociale décide d’envoyer un intervenant à l’endroit où vous vous trouvez"
+   ]
+  },
+  {
+   "id": "i-heberg",
+   "source": "SRC-QC-INFO-SOCIAL",
+   "lieu": "Orientation",
+   "citation": [
+    "un hébergement de crise, par exemple"
+   ]
+  },
+  {
+   "id": "i-proche",
+   "source": "SRC-QC-INFO-SOCIAL",
+   "lieu": "Exemples",
+   "citation": [
+    "Vous avez des inquiétudes pour un proche"
+   ]
+  },
+  {
+   "id": "i-regions",
+   "source": "SRC-QC-INFO-SOCIAL",
+   "lieu": "Accessibilité",
+   "citation": [
+    "dans toutes les régions du Québec à l'exception des Terres-Cries-de-la-Baie-James et du Nunavik"
+   ]
+  },
+  {
+   "id": "h-988",
+   "source": "SRC-988-CANADA",
+   "lieu": "Accueil",
+   "citation": [
+    "Un service d’écoute pour vous confier en toute sécurité, 24 h sur 24, chaque jour de l’année Faites le 9-8-8 Textez-nous"
+   ]
+  },
+  {
+   "id": "h-911",
+   "source": "SRC-988-CANADA",
+   "lieu": "Accueil",
+   "citation": [
+    "Si vous êtes en danger de mort, veuillez appeler le 9-1-1 immédiatement"
+   ]
+  },
+  {
+   "id": "f-freq",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Texte",
+   "citation": [
+    "Asthma, anaphylaxis, shock, seizures, and cardiac arrest are among the most common adult and childhood emergencies in the office setting"
+   ]
+  },
+  {
+   "id": "f-choix",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "SORT",
+   "citation": [
+    "should reflect the spectrum of anticipated emergencies in a practice's patient population, the skills of the practitioners, and the distance to the nearest emergency department"
+   ]
+  },
+  {
+   "id": "f-proto",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Emergency Plan",
+   "citation": [
+    "create a written emergency protocol that outlines the steps to be followed in the event of an office emergency. The protocol should take into account the emergency skills of each employee and assign each employee specific responsibilities"
+   ]
+  },
+  {
+   "id": "f-salle",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Emergency Plan",
+   "citation": [
+    "Designating a room for the delivery of emergency care and for storing all emergency equipment is a good start"
+   ]
+  },
+  {
+   "id": "f-rea",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Training",
+   "citation": [
+    "all office employees should be trained and regularly retrained in basic life support"
+   ]
+  },
+  {
+   "id": "f-simul",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Emergency Plan",
+   "citation": [
+    "practicing for emergencies",
+    "allow the office staff the opportunity to practice all steps in the emergency protocol as well as individual lifesaving skills"
+   ]
+  },
+  {
+   "id": "f-non",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Supplies",
+   "citation": [
+    "no office should stock equipment that cannot be used safely by office staff"
+   ]
+  },
+  {
+   "id": "f-air",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Table 2",
+   "citation": [
+    "Bag mask ventilator (two sizes, three mask sizes)",
+    "Glucose meter",
+    "Oxygen tank and flow meter Portable suction device",
+    "Pulse oximeter for child and adult usage"
+   ]
+  },
+  {
+   "id": "f-med",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Table 2",
+   "citation": [
+    "Albuterol (Proventil) Aspirin",
+    "Diphenhydramine, oral and parenteral (Benadryl) Epinephrine",
+    "Naloxone (Narcan) Nitroglycerine"
+   ]
+  },
+  {
+   "id": "f-dea",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "AED",
+   "citation": [
+    "the chance of survival decreases by about 10 percent for every minute until a defibrillation shock is received"
+   ]
+  },
+  {
+   "id": "f-role1",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Table 6",
+   "citation": [
+    "Identify patient in distress at check-in Periodically assess waiting room for patients in distress"
+   ]
+  },
+  {
+   "id": "f-role2",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Table 6",
+   "citation": [
+    "Situate ill patient in designated resuscitation room Alert physicians and nurses",
+    "Bring all emergency equipment to the site of the emergency"
+   ]
+  },
+  {
+   "id": "f-role3",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Table 6",
+   "citation": [
+    "One physician to act as code team leader One physician to control airway"
+   ]
+  },
+  {
+   "id": "f-role4",
+   "source": "SRC-AFP-URGENCES-CABINET-2007",
+   "lieu": "Table 6",
+   "citation": [
+    "When necessary, dial 9-1-1, give location and description of the emergency"
+   ]
+  },
+  {
+   "id": "c-risque",
+   "source": "SRC-MFC-URGENCES-CABINET-2019",
+   "lieu": "Résumé",
+   "citation": [
+    "Delineating risk based on practice profile, location, and demographic characteristics will inform the development of an appropriate plan"
+   ]
+  },
+  {
+   "id": "c-exercice",
+   "source": "SRC-MFC-URGENCES-CABINET-2019",
+   "lieu": "Résumé",
+   "citation": [
+    "Reviewing the plan or having a practice drill of the plan once developed will improve the process"
+   ]
+  },
+  {
+   "id": "c-perime",
+   "source": "SRC-MFC-URGENCES-CABINET-2019",
+   "lieu": "Résumé",
+   "citation": [
+    "have medication and equipment checked periodically for expiry dates and proper functioning"
+   ]
+  },
+  {
+   "id": "d-cardio",
+   "source": "SRC-MFC-URGENCES-FREQUENCE-2009",
+   "lieu": "Résumé",
+   "citation": [
+    "The most common type of emergency reported was cardiovascular complaints. Of the 992 cardiovascular emergencies, 74.3% were complaints of ischemic chest pain"
+   ]
+  },
+  {
+   "id": "o-police",
+   "source": "SRC-ACPM-SECURITE-CABINET",
+   "lieu": "If safety is at risk",
+   "citation": [
+    "should not hesitate to contact the police if they feel their safety or the safety of others is at risk",
+    "give only the information necessary for the police to address the threat"
+   ]
+  },
+  {
+   "id": "o-politique",
+   "source": "SRC-ACPM-SECURITE-CABINET",
+   "lieu": "Steps",
+   "citation": [
+    "creating and posting a policy about what behaviour is considered inappropriate, aggressive, or threatening"
+   ]
+  },
+  {
+   "id": "o-accueil",
+   "source": "SRC-ACPM-SECURITE-CABINET",
+   "lieu": "Steps",
+   "citation": [
+    "positioning the reception area so that it is visible to other staff and allows for a view from reception of everyone entering the office"
+   ]
+  },
+  {
+   "id": "o-meds",
+   "source": "SRC-ACPM-SECURITE-CABINET",
+   "lieu": "Steps",
+   "citation": [
+    "securing all opioids and other controlled substances in a locked area"
+   ]
+  },
+  {
+   "id": "g-ethique",
+   "source": "SRC-ACPM-SAMARITAIN",
+   "lieu": "In brief",
+   "citation": [
+    "Ethically speaking, Canadian physicians have an obligation to provide medical care in an emergency"
+   ]
+  },
+  {
+   "id": "g-mieux",
+   "source": "SRC-ACPM-SAMARITAIN",
+   "lieu": "How does CMPA define",
+   "citation": [
+    "members should focus on providing the best care they can in the moment"
+   ]
+  },
+  {
+   "id": "g-note",
+   "source": "SRC-ACPM-SAMARITAIN",
+   "lieu": "Document the encounter",
+   "citation": [
+    "As soon as possible afterward, physicians should document the encounter in their own records"
+   ]
+  },
+  {
+   "id": "g-charte",
+   "source": "SRC-ACPM-SAMARITAIN",
+   "lieu": "Legal obligations",
+   "citation": [
+    "requires physicians to help a person in a life-threatening emergency"
+   ]
+  },
+  {
+   "id": "r-moyens",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section A",
+   "citation": [
+    "What are the available means of suicide or of harm to self or others? (e.g. firearms license, access to weapons, medications, etc.)"
+   ]
+  },
+  {
+   "id": "r-vulner",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section A",
+   "citation": [
+    "Are there vulnerable individuals in the person’s environment who cannot protect themselves? (e.g. children, elderly, other dependents, etc.)"
+   ]
+  },
+  {
+   "id": "r-suic",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section A",
+   "citation": [
+    "Is the patient expressing or having suicidal ideation, intent, or planning? • Is there evidence of suicidal behaviours, poor judgment, or poor impulse control? • Is there a history of suicidal or para-suicidal behaviour"
+   ]
+  },
+  {
+   "id": "r-spont",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section A",
+   "citation": [
+    "patients often do not verbalize their thoughts or intentions unprompted"
+   ]
+  },
+  {
+   "id": "r-prot",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section A",
+   "citation": [
+    "What or who has prevented or stopped you from"
+   ]
+  },
+  {
+   "id": "r-fuite",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section C",
+   "citation": [
+    "If there are concerns that a patient may be a danger to you or your staff, do not prevent this patient from leaving your office"
+   ]
+  },
+  {
+   "id": "r-note",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section C",
+   "citation": [
+    "Explicitly state the adverse outcome of concern and your reasons for an emergent assessment"
+   ]
+  },
+  {
+   "id": "r-doute",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section B",
+   "citation": [
+    "In situations of ambiguity or uncertainty, it is better to overestimate than underestimate the magnitude of risk"
+   ]
+  },
+  {
+   "id": "r-7j",
+   "source": "SRC-CEP-RISQUE-2017",
+   "lieu": "Section B",
+   "citation": [
+    "Close monitoring (e.g. book a follow-up visit within one week)"
+   ]
+  },
+  {
+   "id": "q-peut",
+   "source": "SRC-MSSS-SSG",
+   "lieu": "L'intervention de crise",
+   "citation": [
+    "l’exploration de la situation et l’estimation des"
+   ]
+  },
+  {
+   "id": "q-strat",
+   "source": "SRC-MSSS-SSG",
+   "lieu": "L'intervention de crise",
+   "citation": [
+    "le désamorçage, le soutien, l’enseignement de stratégies d’adaptation pour composer avec la situation vécue ainsi que l’orientation vers les services"
+   ]
+  },
+  {
+   "id": "t-phys",
+   "source": "SRC-CEWH-TRAUMA-2013",
+   "lieu": "Tableau des réactions",
+   "citation": [
+    "Unexplained chronic pain or numbness Stress-related conditions",
+    "Headaches Sleep problems Breathing problems Digestive problems"
+   ]
+  },
+  {
+   "id": "t-emo",
+   "source": "SRC-CEWH-TRAUMA-2013",
+   "lieu": "Tableau des réactions",
+   "citation": [
+    "Being overwhelmed with memories of the trauma Difficulty concentrating, feeling distracted Fearfulness Emotionally numb/flat"
+   ]
+  },
+  {
+   "id": "t-conduite",
+   "source": "SRC-CEWH-TRAUMA-2013",
+   "lieu": "Tableau des réactions",
+   "citation": [
+    "Avoiding specific places, people, situations",
+    "Self-harm",
+    "High-risk sexual behaviours Gambling Isolation"
+   ]
+  },
+  {
+   "id": "t-divulg",
+   "source": "SRC-CEWH-TRAUMA-2013",
+   "lieu": "Principes",
+   "citation": [
+    "Utilizing a trauma-informed approach does not necessarily require disclosure of trauma"
+   ]
+  },
+  {
+   "id": "t-force",
+   "source": "SRC-CEWH-TRAUMA-2013",
+   "lieu": "Grounding",
+   "citation": [
+    "You send the message that the individual is neither"
+   ]
+  },
+  {
+   "id": "t-voix",
+   "source": "SRC-CEWH-TRAUMA-2013",
+   "lieu": "Grounding",
+   "citation": [
+    "speaking in a calm, clear, warm, and strong voice"
+   ]
+  }
+ ]
+}
