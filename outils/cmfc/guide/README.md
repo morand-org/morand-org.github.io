@@ -37,3 +37,8 @@ l'information utile sur chaque sujet et ses sous-sujets ; les questions manquée
 - `!retenir`, `!piege`, `!alarme`, `!quebec` … `!fin` : encadré. `!algo Titre` … `!fin` : schéma (`? question`, `> réponse : conduite`,
   `. étape`).
 - `**gras**` pour les mots clés. Aucun tiret cadratin.
+
+## Compléments au format des sujets
+
+- `@renvoi Q-001-005 ancre` : force la section « À relire » d'une question quand le calcul automatique se trompe.
+- `{002#medicaments|texte}` ou `{068#|texte}` : lien vers une section ou vers le début d'un autre sujet. Un sujet pas encore écrit donne un texte sans lien.

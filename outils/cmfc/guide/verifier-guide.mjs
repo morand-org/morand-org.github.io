@@ -32,7 +32,7 @@ for (const id of choix.length ? choix : sujetsEcrits()) {
     if (/\[|\]/.test(x.t.replace(/\{[^}]*\}/g, ""))) e(x.n, `crochet dans le texte : « ${x.t.slice(0, 80)} »`);
     if (x.exige && !x.c) { e(x.n, `sans passage cité : « ${x.t.slice(0, 90)} »`); continue; }
     if (!x.c && !(x.heritage && x.heritage.c)) { if (x.entete && !x.heritage) continue; }
-    if (x.liaison) { if (/\d/.test(x.t)) e(x.n, "phrase de liaison avec un nombre"); if (x.t.length > 170) e(x.n, "phrase de liaison trop longue"); continue; }
+    if (x.liaison) { if (/\d/.test(x.t.replace(/\{\d{3}[^|}]*\|/g, ""))) e(x.n, "phrase de liaison avec un nombre"); if (x.t.length > 170) e(x.n, "phrase de liaison trop longue"); continue; }
     const ids = [...(x.c || []), ...((x.heritage && x.heritage.c) || [])], src = new Set([...(x.nb || []), ...((x.heritage && x.heritage.nb) || [])].map(v => String(Number(v))));
     for (const c of ids) {
       const r = resoudre(c, id, E, O); if (!r) { e(x.n, `passage introuvable : ${c}`); continue; }

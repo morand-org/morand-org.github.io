@@ -1,0 +1,418 @@
+{
+ "sources": [
+  {
+   "id": "SRC-INESSS-OMA-2017",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Otite moyenne aiguë chez l'enfant de 3 mois et plus",
+   "organisme": "INESSS",
+   "reference": "Guide d'usage optimal, mars 2016, mis à jour en septembre 2017",
+   "annee": 2017,
+   "rang": 1,
+   "type": "Guide d'usage optimal",
+   "liens": {
+    "texte_integral": "https://www.inesss.qc.ca/fileadmin/doc/CDM/UsageOptimal/Guides-serieI/Guide-Otite-Enfant.pdf"
+   },
+   "langue": "français",
+   "portee": "Enfants de 3 mois et plus."
+  },
+  {
+   "id": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Using Antibiotics Wisely in Primary Care",
+   "organisme": "Choisir avec soin (Canada)",
+   "reference": "Page consultée le 23 décembre 2026",
+   "annee": 2026,
+   "rang": 3,
+   "type": "Recommandations de campagne nationale",
+   "liens": {
+    "texte_integral": "https://choosingwiselycanada.org/primary-care/antibiotics/"
+   },
+   "langue": "anglais",
+   "portee": "Soins de première ligne."
+  },
+  {
+   "id": "SRC-SURVIVING-SEPSIS-2021",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "Surviving sepsis campaign: international guidelines for management of sepsis and septic shock 2021",
+   "organisme": "Society of Critical Care Medicine et European Society of Intensive Care Medicine ; source internationale",
+   "reference": "Intensive Care Med 2021;47:1181",
+   "annee": 2021,
+   "rang": 3,
+   "type": "Lignes directrices internationales",
+   "liens": {
+    "texte_integral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/"
+   },
+   "langue": "anglais",
+   "portee": "Adultes."
+  },
+  {
+   "id": "SRC-SEOM-NEUTROPENIE-2018",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-23"
+   },
+   "titre": "SEOM clinical practice guideline: management and prevention of febrile neutropenia in adults with solid tumors",
+   "organisme": "Sociedad Española de Oncología Médica (Espagne) ; source internationale",
+   "reference": "Clin Transl Oncol 2019;21:75",
+   "annee": 2018,
+   "rang": 3,
+   "type": "Ligne directrice internationale",
+   "liens": {
+    "texte_integral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6339667/"
+   },
+   "langue": "anglais",
+   "portee": "Adultes atteints d'une tumeur solide."
+  }
+ ],
+ "extraits": [
+  {
+   "id": "p-echec",
+   "source": "SRC-INESSS-PAC-ADULTE-2017",
+   "lieu": "Suivi",
+   "citation": [
+    "Une absence d’amélioration ou une aggravation des symptômes et des signes après 72 h de traitement"
+   ]
+  },
+  {
+   "id": "p-comb",
+   "source": "SRC-INESSS-PAC-ADULTE-2017",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "Amoxicilline / Clavulanate3",
+    "Amoxicilline (haute dose) 1000 mg PO TID",
+    "875/125 mg PO BID",
+    "100 mg PO BID",
+    "Azithromycine 500 mg PO DIE le 1",
+    "250 mg PO DIE du 2e au 5e jour"
+   ]
+  },
+  {
+   "id": "c-typ",
+   "source": "SRC-INESSS-CELLULITE-2026",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "Cefadroxil 500 à 1 000 mg PO BID 5 jours3 Céphalexine 500 à 1 000 mg PO QID (5 à 10 jours4) Cloxacilline 500 mg PO QID"
+   ]
+  },
+  {
+   "id": "c-abces",
+   "source": "SRC-INESSS-CELLULITE-2026",
+   "lieu": "Principes",
+   "citation": [
+    "Un abcès seul drainé ne justifie pas l’ajout d’une antibiothérapie.",
+    "un diamètre total de plus de 5 cm y compris la zone de l’abcès"
+   ]
+  },
+  {
+   "id": "c-sarm",
+   "source": "SRC-INESSS-CELLULITE-2026",
+   "lieu": "Pathogènes inhabituels",
+   "citation": [
+    "Le SARM est suspecté en présence de PURULENCE et d’un des éléments suivants",
+    "Furonculose ou abcès à répétition",
+    "Infection/colonisation récente au SARM",
+    "Hospitalisation prolongée ou récente",
+    "usage de drogues",
+    "Voyage récent en zone de forte prévalence"
+   ]
+  },
+  {
+   "id": "c-sarmtx",
+   "source": "SRC-INESSS-CELLULITE-2026",
+   "lieu": "Annexe E",
+   "citation": [
+    "Doxycycline2,3 100 mg PO BID",
+    "TMP-SMX2,3,4 160/800 mg à 320/16001,5 mg PO BID (5 à 10 jours8)",
+    "après la confirmation microbiologique"
+   ]
+  },
+  {
+   "id": "c-mors",
+   "source": "SRC-INESSS-CELLULITE-2026",
+   "lieu": "Morsure",
+   "citation": [
+    "Amoxicilline-clavulanate3 875/125 mg PO BID Thérapie : 5 à 7 jours4",
+    "Tous les cas de morsure de chat",
+    "Prophylaxie : 3 à 5 jours"
+   ]
+  },
+  {
+   "id": "c-avant",
+   "source": "SRC-INESSS-CELLULITE-2026",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "l’historique de la prise d’antibiotiques au cours des 3 derniers mois",
+    "l’absence d’interactions médicamenteuses significatives",
+    "Posologie à ajuster selon le poids, la fonction rénale et l’âge."
+   ]
+  },
+  {
+   "id": "c-bilat",
+   "source": "SRC-INESSS-CELLULITE-2026",
+   "lieu": "Diagnostics différentiels",
+   "citation": [
+    "Œdème bilatéral",
+    "Dermatite de stase",
+    "Piqûre d’insecte"
+   ]
+  },
+  {
+   "id": "c-top",
+   "source": "SRC-INESSS-CELLULITE-2026",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "l’usage n’est réservé qu’aux cas particuliers, tels que l’impétigo"
+   ]
+  },
+  {
+   "id": "u-res",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Résistance d'E. coli",
+   "citation": [
+    "Fosfomycine Amoxicilline- Triméthoprime– Antibiotiques Nitrofurantoïne Céfixime Ciprofloxacine (Trométhamine de) clavulanate sulfaméthoxazole Résistance <5% <5% 5 % à 15 % 10 % à 20 % 15 % à 25 % 10 % à 35 %"
+   ]
+  },
+  {
+   "id": "u-cyst",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Cystite, femme",
+   "citation": [
+    "Nitrofurantoïne2,3 monohydrate/ 100 mg PO BID",
+    "5 jours 7 jours",
+    "160/800 mg PO BID 3 jours",
+    "Fosfomycine 3 g PO Une dose unique"
+   ]
+  },
+  {
+   "id": "u-homme",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Cystite, homme",
+   "citation": [
+    "7 jours Triméthoprime-sulfaméthoxazole2 160/800 mg PO BID (7 à 10 jours)"
+   ]
+  },
+  {
+   "id": "u-pyelo",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Pyélonéphrite",
+   "citation": [
+    "10 jours",
+    "Triméthoprime-sulfaméthoxazole3 160/800 mg PO BID (7 à 14 jours) Fluoroquinolones4 Ciprofloxacine3 500 mg PO BID Femme : 7 jours (7 à 10 jours)"
+   ]
+  },
+  {
+   "id": "u-cdiff",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "augmentent le risque de développer une infection à Clostridioides difficile",
+    "Leur usage abusif contribue à l’expansion de l’antibiorésistance."
+   ]
+  },
+  {
+   "id": "u-trouble",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Présentation",
+   "citation": [
+    "d’une urine trouble ou malodorante est non spécifique de l’infection urinaire"
+   ]
+  },
+  {
+   "id": "r-nnt",
+   "source": "SRC-INESSS-RHINOSINUSITE-2017",
+   "lieu": "Efficacité",
+   "citation": [
+    "Parmi environ 18 patients souffrant de rhinosinusite aiguë bactérienne recevant un antibiotique pendant 7 à 14 jours, un seul verra la durée de ses symptômes réduite.",
+    "Parmi environ 8 patients",
+    "un patient ressentira des effets indésirables"
+   ]
+  },
+  {
+   "id": "r-amox",
+   "source": "SRC-INESSS-RHINOSINUSITE-2017",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "Amoxicilline2 500 mg PO TID 5 jours",
+    "Amoxicilline/Clavulanate4 OU 7 jours",
+    "875/125 mg PO BID",
+    "contact étroit avec un enfant de moins de 2 ans en garderie, prévalence régionale élevée de résistance, tabagisme, personne âgée de plus de 65 ans"
+   ]
+  },
+  {
+   "id": "h-dose",
+   "source": "SRC-INESSS-PHARYNGITE-2017",
+   "lieu": "Adulte",
+   "citation": [
+    "Pénicilline V1 600 mg PO BID 10 jours Amoxicilline 500 mg PO BID OU 1 000 mg PO DIE"
+   ]
+  },
+  {
+   "id": "h-enf",
+   "source": "SRC-INESSS-PHARYNGITE-2017",
+   "lieu": "Enfant",
+   "citation": [
+    "Pénicilline V1 50 mg/kg/jour PO ÷ BID 600 mg PO BID 10 jours 50 mg/kg/jour PO ÷ BID 500 mg PO BID Amoxicilline 2 50 mg/kg PO DIE 1 000 mg PO DIE"
+   ]
+  },
+  {
+   "id": "h-centor",
+   "source": "SRC-INESSS-PHARYNGITE-2017",
+   "lieu": "Centor modifié",
+   "citation": [
+    "Score 0 - 1 - 2",
+    "Pas de test",
+    "Test rapide de détection"
+   ]
+  },
+  {
+   "id": "o-dose",
+   "source": "SRC-INESSS-OMA-2017",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "Non sévère : 5 à 7 jours Amoxicilline 90 mg/kg/jour PO ÷ BID 2 000 mg PO BID 10 jours Sévère2 : 10 jours"
+   ]
+  },
+  {
+   "id": "o-clav",
+   "source": "SRC-INESSS-OMA-2017",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "Si utilisation Amoxicilline-",
+    "d’antibiotique dans les clavulanate1 90 mg/kg/jour PO ÷ BID",
+    "30 derniers jours",
+    "conjonctivite purulente"
+   ]
+  },
+  {
+   "id": "o-obs",
+   "source": "SRC-INESSS-OMA-2017",
+   "lieu": "Observation",
+   "citation": [
+    "L’option d’observation consiste à retarder le traitement antibiotique de 48 heures"
+   ]
+  },
+  {
+   "id": "w-90",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Introduction",
+   "citation": [
+    "over 90% of antibiotics are prescribed in the community"
+   ]
+  },
+  {
+   "id": "w-oma",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Otite moyenne",
+   "citation": [
+    "Don’t prescribe antibiotics in vaccinated children more than 6 months old and adults in whom you suspect acute otitis media, unless there is either a perforated tympanic membrane with purulent discharge or a bulging tympanic membrane with one of the three following criteria: Fever (≥39°C) Moderately or severely ill Significant symptoms lasting > 48 hours"
+   ]
+  },
+  {
+   "id": "w-differe",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Mythes",
+   "citation": [
+    "only about 1 in 3 prescription gets filled",
+    "there is no decrease in pain and complications with an immediate prescription; but more vomiting, diarrhea and rash"
+   ]
+  },
+  {
+   "id": "w-gorge",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Pharyngite",
+   "citation": [
+    "≥ 2 AND throat swab culture (or rapid antigen test if available) confirms presence of Group A Streptococcus"
+   ]
+  },
+  {
+   "id": "w-attente",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Pharyngite",
+   "citation": [
+    "satisfaction is not linked to antibiotic prescription as many seek reassurance, information and pain relief"
+   ]
+  },
+  {
+   "id": "w-pneu",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Pneumonie",
+   "citation": [
+    "without confirming the presence of a new consolidation",
+    "Patients with no vital sign abnormalities and a normal respiratory examination are unlikely to have pneumonia"
+   ]
+  },
+  {
+   "id": "w-mpoc",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "MPOC",
+   "citation": [
+    "unless there is clear increase in sputum purulence with either increase in sputum volume and/or increased dyspnea"
+   ]
+  },
+  {
+   "id": "w-bronch",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Bronchite",
+   "citation": [
+    "Don’t prescribe antibiotics for bronchitis/asthma/bronchiolitis exacerbations."
+   ]
+  },
+  {
+   "id": "w-crachat",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Bronchite",
+   "citation": [
+    "the appearance of the sputum cannot be used to distinguish between viral and bacterial bronchitis"
+   ]
+  },
+  {
+   "id": "w-grippe",
+   "source": "SRC-CHOISIR-ANTIBIO-PREMIERE-LIGNE",
+   "lieu": "Syndrome grippal",
+   "citation": [
+    "Don’t prescribe antibiotics unless there is clear evidence of secondary bacterial infection"
+   ]
+  },
+  {
+   "id": "s-1h",
+   "source": "SRC-SURVIVING-SEPSIS-2021",
+   "lieu": "Recommandation 12",
+   "citation": [
+    "For adults with possible septic shock or a high likelihood for sepsis, we recommend administering antimicrobials immediately, ideally within 1 h of recognition"
+   ]
+  },
+  {
+   "id": "n-def",
+   "source": "SRC-SEOM-NEUTROPENIE-2018",
+   "lieu": "Définition",
+   "citation": [
+    "temperature > 38 °C) or clinical signs of sepsis, in a patient with a neutrophil count of < 500/mm3 or < 1000/mm3 pre-nadir"
+   ]
+  },
+  {
+   "id": "n-1h",
+   "source": "SRC-SEOM-NEUTROPENIE-2018",
+   "lieu": "Traitement empirique",
+   "citation": [
+    "Empirical antibiotic therapy should be initiated within the first hour of arrival at the ED (after sampling for cultures)"
+   ]
+  },
+  {
+   "id": "n-choix",
+   "source": "SRC-SEOM-NEUTROPENIE-2018",
+   "lieu": "Traitement empirique",
+   "citation": [
+    "beta-lactam with activity against Pseudomonas spp. (piperacillin/tazobactam, meropenem, imipenem–cilastatin, cefepime)"
+   ]
+  }
+ ]
+}
