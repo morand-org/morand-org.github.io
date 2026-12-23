@@ -1,0 +1,110 @@
+/* Géographie, style « Gravures » (approuvé le 22 déc. 2026, même famille que /cmfc/) : accueil, réglages, questions et fin de partie.
+   Chargé par capitales/index.html seulement, après capitales.css : le duel, Palette, le classement et la carte gardent leur style.
+   Les gravures (capitales/gravures/, dessinées avec Gemini) servent de masque : leur couleur est celle de l'encre, au clair comme au sombre. */
+.ge-corps { --ge-gravure: #7a5c22; --ge-plein: #152a47; --ge-plein-survol: #0d1d33; --ge-plein-texte: #fdfcf8; --ge-contour: #7f6125; --ge-beige: #f6edd5; }
+@media (prefers-color-scheme: dark) {
+  .ge-corps { --ge-gravure: #cdb377; --ge-plein: #a9c3ea; --ge-plein-survol: #c3d6f3; --ge-plein-texte: #12110d; --ge-contour: #dcc285; --ge-beige: #2a2419; }
+}
+.ge-grav { display: block; background: var(--ge-gravure); -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.ge-grav[data-grav="globe"] { -webkit-mask-image: url("/capitales/gravures/globe.webp"); mask-image: url("/capitales/gravures/globe.webp"); }
+.ge-grav[data-grav="defi"] { -webkit-mask-image: url("/capitales/gravures/defi.webp"); mask-image: url("/capitales/gravures/defi.webp"); }
+.ge-grav[data-grav="duel"] { -webkit-mask-image: url("/capitales/gravures/duel.webp"); mask-image: url("/capitales/gravures/duel.webp"); }
+.ge-grav[data-grav="capitale"] { -webkit-mask-image: url("/capitales/gravures/capitale.webp"); mask-image: url("/capitales/gravures/capitale.webp"); }
+.ge-grav[data-grav="drapeau"] { -webkit-mask-image: url("/capitales/gravures/drapeau.webp"); mask-image: url("/capitales/gravures/drapeau.webp"); }
+.ge-grav[data-grav="drapcap"] { -webkit-mask-image: url("/capitales/gravures/drapcap.webp"); mask-image: url("/capitales/gravures/drapcap.webp"); }
+.ge-grav[data-grav="silhouette"] { -webkit-mask-image: url("/capitales/gravures/silhouette.webp"); mask-image: url("/capitales/gravures/silhouette.webp"); }
+.ge-grav[data-grav="carte"] { -webkit-mask-image: url("/capitales/gravures/carte.webp"); mask-image: url("/capitales/gravures/carte.webp"); }
+.ge-grav[data-grav="atlas"] { -webkit-mask-image: url("/capitales/gravures/atlas.webp"); mask-image: url("/capitales/gravures/atlas.webp"); }
+.ge-grav[data-grav="palette"] { -webkit-mask-image: url("/capitales/gravures/palette.webp"); mask-image: url("/capitales/gravures/palette.webp"); }
+@media (forced-colors: active) { .ge-grav { forced-color-adjust: none; background: CanvasText; } }
+
+/* En-tête : titre, profil et classement, et le globe posé sur le filet */
+.ge-tete.cr-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 40px; padding-top: 8px; border-bottom: 1px solid var(--cp-bord); text-align: left; }
+.ge-corps.cp-en-jeu .ge-tete { display: none; }
+.ge-tete-texte { flex: 1 1 320px; min-width: 0; padding-bottom: 34px; }
+.ge-tete h1 { margin: 0; font: 400 clamp(2.8rem, 7vw, 5.2rem)/1.02 var(--serif); letter-spacing: -0.02em; color: var(--cp-encre); }
+.ge-chapeau { max-width: 26em; margin: 16px 0 0; font: 400 1.08rem/1.5 var(--sans); color: var(--cp-encre-2); text-wrap: pretty; }
+.ge-tete .mc-barre { justify-content: flex-start; margin: 22px 0 0; }
+.ge-globe { flex: none; width: min(290px, 32%); aspect-ratio: 814 / 1042; }
+@media (max-width: 699px) {
+  .ge-tete.cr-intro { flex-direction: column; align-items: stretch; gap: 0; }
+  .ge-tete-texte { flex: none; padding-bottom: 20px; }
+  .ge-tete .mc-barre, .ge-tete .mc-pastille { justify-content: flex-start; }
+  .ge-globe { width: min(210px, 58%); margin: 0 auto; }
+}
+
+/* Cartes et boutons de l'accueil */
+.ge-corps .cp-accueil.ml-jeu { margin-top: 30px; }
+.ge-corps .cp-accueil .cp-mode { display: flex; align-items: center; margin: 0; color: var(--cp-encre); cursor: default; }
+.ge-corps .cp-accueil .cp-embleme { flex: none; margin: 0; }
+.ge-corps .cp-accueil .cp-embleme .ge-grav { width: 100%; height: 100%; }
+.ge-corps-texte { flex: 1 1 0; min-width: 0; }
+.ge-corps .cp-accueil .cp-mode-tag { margin: 5px 0 0; font: 400 0.9rem/1.45 var(--sans); letter-spacing: 0; text-transform: none; color: var(--cp-encre-2); text-wrap: pretty; }
+.ge-corps .cp-accueil .cp-record { min-height: 0; margin: 6px 0 0; font: 500 0.8rem/1.4 var(--sans); color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+.ge-corps .cp-accueil .cp-record:empty { display: none; }
+.ge-corps .cp-accueil .cp-carte-go { margin: 0; }
+.ge-corps .cp-accueil .lo-bouton { width: auto; min-height: 44px; box-sizing: border-box; padding: 8px 20px; border: 1.5px solid var(--ge-contour); border-radius: 4px; background: var(--cp-carte); color: var(--ge-contour);
+  font: 600 0.95rem/1.2 var(--sans); white-space: nowrap; box-shadow: none; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.ge-corps .cp-accueil .lo-bouton:hover { border-color: var(--cp-encre); background: var(--ge-beige); color: var(--cp-encre); }
+.ge-corps .cp-accueil .lo-bouton:focus-visible { outline: 2.5px solid var(--cp-encre); outline-offset: 2px; }
+
+/* En vedette : le défi en bleu nuit, le duel en beige */
+.ge-vedettes { display: grid; gap: 20px; }
+@media (min-width: 720px) { .ge-vedettes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ge-corps .cp-accueil .ge-vedette { flex-direction: row-reverse; justify-content: space-between; gap: 20px; padding: clamp(24px, 3vw, 34px); border: 0; border-radius: 8px; }
+.ge-corps .cp-accueil .ge-vedette .cp-embleme { width: 40%; max-width: 190px; height: clamp(140px, 16vw, 190px); }
+.ge-corps .ge-vedette .cp-mode-titre { font: 400 clamp(1.8rem, 3.2vw, 2.25rem)/1.1 var(--serif); color: inherit; }
+.ge-corps .cp-accueil .ge-vedette .cp-mode-tag { margin-top: 10px; font-size: 1rem; }
+.ge-corps .cp-accueil .ge-vedette .cp-record { font-weight: 600; font-size: 0.92rem; }
+.ge-vedette .cp-serie { justify-content: flex-start; margin-top: 8px; font-size: 0.92rem; }
+.ge-corps .cp-accueil .ge-vedette .cp-carte-go { margin-top: 22px; text-align: left; }
+.ge-corps .cp-accueil .ge-vedette .lo-bouton { min-width: 124px; min-height: 48px; }
+.ge-corps .cp-accueil .cp-tuile-defi { --ge-gravure: #e6ce92; background: #152a47; color: #fdfcf8; box-shadow: inset 0 0 0 5px #152a47, inset 0 0 0 6px #d4b475; }
+.ge-corps .cp-accueil .cp-tuile-defi .cp-mode-tag { color: #e3dfd0; }
+.ge-corps .cp-accueil .cp-tuile-defi :is(.cp-record, .cp-serie, .cp-serie b) { color: #fdfcf8; }
+.ge-corps .cp-accueil .cp-tuile-defi .lo-bouton { border-color: #fdfcf8; background: #fdfcf8; color: #152a47; }
+.ge-corps .cp-accueil .cp-tuile-defi .lo-bouton:hover { border-color: #f6edd5; background: #f6edd5; color: #17160f; }
+.ge-corps .cp-accueil .cp-tuile-defi .lo-bouton:focus-visible { outline-color: #fdfcf8; }
+.ge-corps .cp-accueil .cp-tuile-duel { background: var(--ge-beige); box-shadow: inset 0 0 0 5px var(--ge-beige), inset 0 0 0 6px var(--cp-sec-bord); }
+.ge-corps .cp-accueil .cp-tuile-duel .cp-mode-tag { color: var(--cp-sec-texte); }
+
+/* Les jeux : une liste sur deux colonnes ; le dernier d'un nombre impair prend toute la largeur */
+.ge-titre-2 { margin: 50px 0 20px; font: 400 clamp(2rem, 4vw, 2.5rem)/1.1 var(--serif); color: var(--cp-encre); }
+.ge-jeux { display: flex; flex-wrap: wrap; gap: 0 40px; border-top: 1px solid var(--cp-bord); }
+.ge-corps .cp-accueil .ge-jeu { flex: 1 1 min(100%, 440px); box-sizing: border-box; min-width: 0; gap: clamp(14px, 1.8vw, 22px); padding: 20px 0; border: 0; border-bottom: 1px solid var(--cp-bandeau-bord); border-radius: 0; background: none; }
+.ge-corps .cp-accueil .ge-jeu .cp-embleme { width: clamp(72px, 8.2vw, 104px); height: 96px; }
+.ge-corps .ge-jeu .cp-mode-titre { font: 400 1.5rem/1.15 var(--serif); }
+.ge-corps .ge-jeu .cp-jauge { width: 100%; margin: 10px 0 0; }
+@media (max-width: 480px) { .ge-corps .cp-accueil .ge-jeu .lo-bouton { padding: 8px 14px; } .ge-corps .cp-accueil .ge-jeu .cp-embleme { height: 80px; } }
+
+/* Réglages d'un jeu */
+.ge-corps .cp-reglage.ml-jeu { border-radius: 8px; outline: 0; background: var(--cp-carte); box-shadow: none; }
+.ge-corps .cp-reglage .cp-embleme { margin: 4px 0 8px; }
+.ge-corps .cp-reglage .cp-embleme .ge-grav { width: 160px; height: 126px; }
+.ge-corps .cp-reglage .cp-mode-tag { font: 400 0.95rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--cp-encre-2); }
+.ge-corps .cp-reglage .cp-mode-titre { font-size: clamp(1.7rem, 5vw, 2.1rem); }
+.ge-corps .cp-ligne-t { font: 500 0.88rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--cp-encre-2); }
+.ge-corps .cp-reglage .cp-segment { border-color: var(--cp-bord); border-radius: 5px; }
+.ge-corps .cp-reglage .cp-segment span { display: grid; place-items: center; min-height: 38px; box-sizing: border-box; border-radius: 3px; }
+.ge-corps .cp-reglage .cp-segment input:checked + span { background: var(--ge-beige); color: var(--cp-encre); }
+.ge-corps .cp-reglage .cp-ligne select { min-height: 46px; border-radius: 5px; }
+.ge-corps .cp-reglage .ml-btn-sec { min-height: 40px; border-color: var(--ge-contour); border-radius: 4px; background: transparent; color: var(--ge-contour); }
+
+/* Le bouton principal d'un écran : bleu nuit */
+.ge-corps .cp-reglage .cp-carte-go .lo-bouton, .ge-corps .cp-partie .lo-bouton, .ge-corps .cp-fin .lo-bouton { min-height: 46px; border: 1.5px solid var(--ge-plein); border-radius: 4px;
+  background: var(--ge-plein); color: var(--ge-plein-texte); font-weight: 600; box-shadow: none; }
+.ge-corps .cp-reglage .cp-carte-go .lo-bouton:hover, .ge-corps .cp-partie .lo-bouton:hover, .ge-corps .cp-fin .lo-bouton:hover { border-color: var(--ge-plein-survol); background: var(--ge-plein-survol); color: var(--ge-plein-texte); }
+.ge-corps :is(.cp-reglage .cp-carte-go, .cp-partie, .cp-fin) .lo-bouton:focus-visible { outline: 2.5px solid var(--cp-encre); outline-offset: 2px; }
+
+/* Question et correction */
+.ge-corps .cp-partie.ml-jeu, .ge-corps .cp-fin.ml-jeu:not(.cp-parchemin) { border-color: var(--cp-bord); border-radius: 8px; background: var(--cp-carte); box-shadow: none; }
+.ge-corps .cp-partie .cp-question { color: var(--cp-encre-2); }
+.ge-corps .cp-partie .cp-option { border: 1.5px solid var(--cp-bord); border-radius: 5px; background: var(--cp-carte); color: var(--cp-encre); }
+.ge-corps .cp-partie .cp-option:hover:not(:disabled) { border-color: var(--ge-contour); background: var(--cp-or-pale); }
+.ge-corps .cp-partie .cp-option:focus-visible { outline: 2.5px solid var(--cp-encre); outline-offset: 1px; }
+.ge-corps .cp-partie .cp-option.cp-bon { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--cp-carte)); }
+.ge-corps .cp-partie .cp-option.cp-faux { border-color: var(--alerte); background: var(--alerte-fond); }
+.ge-corps .cp-partie .cp-touche { display: grid; place-items: center; width: 26px; height: 26px; box-sizing: border-box; border: 1.5px solid var(--cp-sec-bord); background: none; color: var(--cp-tag); font: 500 0.95rem/1 var(--serif); font-variant-numeric: lining-nums; }
+.ge-corps .cp-partie .cp-retour { border-color: var(--cp-bandeau-bord); border-radius: 6px; }
+.ge-corps .cp-partie .ml-btn-sec, .ge-corps .cp-fin:not(.cp-parchemin) .ml-btn-sec { border-color: var(--cp-bord); border-radius: 4px; background: var(--cp-carte); color: var(--cp-encre); }
+@media (prefers-reduced-motion: reduce) { .ge-corps .cp-accueil .lo-bouton { transition: none; } }
