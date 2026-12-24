@@ -1,0 +1,735 @@
+{
+ "sources": [
+  {
+   "id": "SRC-FMPE-DOULEUR-MSK-2024",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Douleurs musculosquelettiques chroniques chez l’adulte",
+   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+   "reference": "Module PABP, vol. 32 (14), novembre 2024",
+   "annee": 2024,
+   "rang": 5,
+   "type": "module de formation",
+   "liens": {
+    "texte_integral": "https://fmpe.org/"
+   },
+   "langue": "français",
+   "portee": "Canada"
+  },
+  {
+   "id": "SRC-FMPE-INTERACTIONS-2021",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Interactions médicamenteuses fréquentes en soins primaires",
+   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+   "reference": "Module PABP, vol. 29 (5), mai 2021",
+   "annee": 2021,
+   "rang": 5,
+   "type": "module de formation",
+   "liens": {
+    "texte_integral": "https://fmpe.org/"
+   },
+   "langue": "français",
+   "portee": "Canada"
+  },
+  {
+   "id": "SRC-NICE-CG91",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Depression in adults with a chronic physical health problem: recognition and management",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "CG91",
+   "annee": 2009,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/cg91/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  },
+  {
+   "id": "SRC-NICE-NG56",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Multimorbidity: clinical assessment and management",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NG56",
+   "annee": 2016,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng56/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  },
+  {
+   "id": "SRC-MERCK-ARTHRITE-INFECTIEUSE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Acute Infectious Arthritis",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/infections-of-joints-and-bones/acute-infectious-arthritis"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "m-ld",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 21",
+   "citation": [
+    "les recommandations des lignes directrices sont fondées sur les données probantes issues d’études portant sur des maladies uniques",
+    "ils s’exposent à un risque accru d’effets indésirables du fait des interactions entre les médicaments et les affections"
+   ]
+  },
+  {
+   "id": "m-dpa",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 24",
+   "citation": [
+    "Évaluer le DPA (et le délai précédant l’effet nuisible) par rapport à l’espérance de vie du patient"
+   ]
+  },
+  {
+   "id": "m-prem",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 29",
+   "citation": [
+    "Le traitement qui ne soulage pas les symptômes ou qui a des effets nuisibles est celui qu’on peut interrompre ou dont on peut réduire la dose en premier"
+   ]
+  },
+  {
+   "id": "m-phrase",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 29",
+   "citation": [
+    "« Ce médicament ne vous aidera pas à vivre plus longtemps »"
+   ]
+  },
+  {
+   "id": "m-cinq",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 27",
+   "citation": [
+    "L’utilisation de cinq médicaments sur ordonnance ou plus est associée à une augmentation des effets secondaires nécessitant une consultation médicale"
+   ]
+  },
+  {
+   "id": "m-equipe",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 37",
+   "citation": [
+    "les revues des médicaments, la mesure des signes vitaux et l’évaluation du statut fonctionnel peuvent être effectuées par des pharmaciens, des infirmières praticiennes ou des ergothérapeutes"
+   ]
+  },
+  {
+   "id": "m-rv",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 36",
+   "citation": [
+    "Planifier des rendez-vous plus longs",
+    "Les rendez-vous périodiques permettent au prestataire de soins de santé d’effectuer un suivi régulier"
+   ]
+  },
+  {
+   "id": "m-aigu",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Qu’est-ce que vous craignez ou qu’est-ce qui vous inquiète le plus quant à l’avenir"
+   ]
+  },
+  {
+   "id": "m-types",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 1",
+   "citation": [
+    "un problème de santé mentale; • un complexe de symptômes (p. ex., état de santé fragile, risque de chute, douleur chronique)"
+   ]
+  },
+  {
+   "id": "m-equilibre",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 4",
+   "citation": [
+    "un équilibre entre le fardeau d’exigences imposé par leur maladie et leurs traitements, et leur aptitude (capacités personnelles, ressources, volonté) à répondre à ces exigences"
+   ]
+  },
+  {
+   "id": "m-fardeau",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 6",
+   "citation": [
+    "des ordonnances et des directives multiples",
+    "des difficultés liées à l’emploi des médicaments (p. ex., contenants difficiles à ouvrir, comprimés minuscules, incapacité à déterminer si un comprimé a déjà été pris)"
+   ]
+  },
+  {
+   "id": "m-intens",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 6",
+   "citation": [
+    "L’intensification d’un traitement peut en fait accentuer les problèmes plutôt que les régler"
+   ]
+  },
+  {
+   "id": "m-obst",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 8",
+   "citation": [
+    "contraintes financières, difficultés d’accès aux prestataires de soins de santé ou problèmes de communication avec eux, soutien familial et social insuffisant, problèmes d’organisation"
+   ]
+  },
+  {
+   "id": "m-alleger",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 9",
+   "citation": [
+    "en interrompant les traitements ayant des avantages limités ou présentant un risque accru d’effets indésirables, en optant pour des interventions non pharmacologiques"
+   ]
+  },
+  {
+   "id": "m-questions",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 13",
+   "citation": [
+    "« Qu’est-ce qui compte le plus pour vous? », « Qu’est-ce qui vous dérange le plus? », « Sur quoi voulez-vous que nous nous concentrions aujourd’hui? »"
+   ]
+  },
+  {
+   "id": "m-plan",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 18",
+   "citation": [
+    "un résumé des objectifs de soins",
+    "un calendrier de suivi relatif à l’examen des décisions"
+   ]
+  },
+  {
+   "id": "m-coord",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 18",
+   "citation": [
+    "l’affectation de la responsabilité à un prestataire de soins de santé qui agira comme coordonnateur des soins (en général, le médecin de famille)"
+   ]
+  },
+  {
+   "id": "m-coord2",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 9",
+   "citation": [
+    "en réorganisant les soins afin d’optimiser les rendez-vous"
+   ]
+  },
+  {
+   "id": "m-suivi2",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 34",
+   "citation": [
+    "évaluer l’impact sur le bien-être du patient avant de décider d’apporter d’autres changements"
+   ]
+  },
+  {
+   "id": "m-simple",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 29",
+   "citation": [
+    "de prescrire ou de passer à des médicaments aux schémas posologiques réguliers et à l’emballage pratique. S’il existe des associations médicamenteuses en comprimés ou en inhalateurs, envisager de les prescrire"
+   ]
+  },
+  {
+   "id": "m-suivi",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 34",
+   "citation": [
+    "Après toute modification du traitement, il est important d’effectuer un suivi auprès du patient"
+   ]
+  },
+  {
+   "id": "m-depresc",
+   "source": "SRC-FMPE-AFFECTIONS-MULTIPLES-2018",
+   "lieu": "Point 28",
+   "citation": [
+    "L’analyse des effets des médicaments et la déprescription doivent être envisagées dans certaines situations30 : • Chutes • Immobilité • Confusion • Déclin des capacités fonctionnelles"
+   ]
+  },
+  {
+   "id": "t-31",
+   "source": "SRC-FMPE-HYPERTENSION-2021",
+   "lieu": "Point 36",
+   "citation": [
+    "La prévalence globale de l’inobservance était de 31,2 %"
+   ]
+  },
+  {
+   "id": "t-strat",
+   "source": "SRC-FMPE-HYPERTENSION-2021",
+   "lieu": "Point 37",
+   "citation": [
+    "Adapter la prise des comprimés en fonction des habitudes quotidiennes/de l’horaire d’un patient (grade D). Opter pour une posologie uniquotidienne (grade D), des monocomprimés (grade C) et des emballages de doses unitaires"
+   ]
+  },
+  {
+   "id": "t-part",
+   "source": "SRC-FMPE-HYPERTENSION-2021",
+   "lieu": "Point 37",
+   "citation": [
+    "Encourager les patients à participer à la surveillance de leur TA à domicile"
+   ]
+  },
+  {
+   "id": "o-courant",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.1",
+   "citation": [
+    "Recognise that non-adherence is common and that most patients are non-adherent sometimes. Routinely assess adherence in a non-judgemental way whenever you prescribe, dispense and review medicines"
+   ]
+  },
+  {
+   "id": "o-question",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.2",
+   "citation": [
+    "asking the question in a way that does not apportion blame",
+    "mentioning a specific time period such as 'in the past week'",
+    "reducing the dose, stopping and starting medicines"
+   ]
+  },
+  {
+   "id": "o-question2",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.2",
+   "citation": [
+    "explaining why you are asking the question"
+   ]
+  },
+  {
+   "id": "o-registre",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.3",
+   "citation": [
+    "records of prescription re‑ordering, pharmacy patient medication records and return of unused medicines"
+   ]
+  },
+  {
+   "id": "o-raison",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.4",
+   "citation": [
+    "beliefs and concerns or problems about the medicines (intentional non-adherence) or because of practical problems (unintentional non-adherence)"
+   ]
+  },
+  {
+   "id": "o-adapter",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.5",
+   "citation": [
+    "no specific intervention can be recommended for all patients. Tailor any intervention"
+   ]
+  },
+  {
+   "id": "o-pratique",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.8",
+   "citation": [
+    "encouraging patients to monitor their condition simplifying the dosing regimen using alternative packaging for the medicine using a multi-compartment medicines system"
+   ]
+  },
+  {
+   "id": "o-effets",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.9",
+   "citation": [
+    "consider adjusting the dosage consider switching to another medicine with a different risk of side effects"
+   ]
+  },
+  {
+   "id": "o-cout",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.2.10",
+   "citation": [
+    "consider possible options to reduce costs"
+   ]
+  },
+  {
+   "id": "o-date",
+   "source": "SRC-NICE-CG76",
+   "lieu": "Recommandation 1.3.3",
+   "citation": [
+    "Any plan should include a date for a follow‑up review"
+   ]
+  },
+  {
+   "id": "d-comorb",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 3",
+   "citation": [
+    "Les douleurs chroniques sont souvent accompagnées d’affections médicales liées au comportement, notamment des troubles de santé mentale et des troubles liés à la consommation de substances psychoactives"
+   ]
+  },
+  {
+   "id": "d-suicide",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 3",
+   "citation": [
+    "présentent également un risque accru d’idées et de comportements suicidaires"
+   ]
+  },
+  {
+   "id": "d-valider",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 8",
+   "citation": [
+    "valider la douleur et la souffrance des patients",
+    "axés sur le fonctionnement et la qualité de vie, plutôt que sur le soulagement total de la douleur"
+   ]
+  },
+  {
+   "id": "d-anam",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 14",
+   "citation": [
+    "des domaines fonctionnels et psychosociaux, ainsi qu’un examen physique ciblé visant à déterminer le type et l’intensité de la douleur"
+   ]
+  },
+  {
+   "id": "d-alarme",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Encadré 5",
+   "citation": [
+    "Signes neurologiques : changements graves et évolutifs, queue de cheval Infection : fièvre, frissons, antécédents d’utilisation de drogues par voie intraveineuse, immunodépression Fracture"
+   ]
+  },
+  {
+   "id": "d-bpi",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 16",
+   "citation": [
+    "questionnaire d’autoévaluation validé mesurant les répercussions de toute douleur chronique sur la vie du patient"
+   ]
+  },
+  {
+   "id": "d-reeval",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 18",
+   "citation": [
+    "réévaluer régulièrement les effets du traitement sur la douleur, le fonctionnement quotidien, la vie sociale, l’humeur et la qualité de vie"
+   ]
+  },
+  {
+   "id": "d-multi",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 19",
+   "citation": [
+    "aucun traitement ne présente à lui seul des avantages importants et durables"
+   ]
+  },
+  {
+   "id": "d-30",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 20",
+   "citation": [
+    "une amélioration de 30 % des scores de la douleur et du fonctionnement est considérée comme importante sur le plan clinique"
+   ]
+  },
+  {
+   "id": "d-ex",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 28",
+   "citation": [
+    "il s’agit de l’intervention la plus efficace pour que les patients obtiennent un soulagement important de la douleur"
+   ]
+  },
+  {
+   "id": "d-tcc",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 32",
+   "citation": [
+    "La TCC ou la réduction du stress basée sur la pleine conscience peuvent être utiles"
+   ]
+  },
+  {
+   "id": "d-ains",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Maux de ventre, saignements GI",
+    "effets sur la tension artérielle, aggravation d’une néphropathie chronique, apparition/aggravation d’une insuffisance cardiaque"
+   ]
+  },
+  {
+   "id": "d-aceta",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 24",
+   "citation": [
+    "Un essai de l’acétaminophène peut être une option acceptable en cas de contre-indications à d’autres médicaments"
+   ]
+  },
+  {
+   "id": "d-acdose",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "650 mg toutes les 6 heures"
+   ]
+  },
+  {
+   "id": "d-ibudose",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Doses du médicament en vente libre : 200 mg-400 mg"
+   ]
+  },
+  {
+   "id": "d-duldose",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Duloxétine : Lombalgie : 60 mg par jour; neuropathie : 30-120 mg par jour"
+   ]
+  },
+  {
+   "id": "d-gabdose",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Gabapentine : initialement, 100-300 mg le soir; augmenter la dose tous les 3-7 jours jusqu’à une posologie de 300-600 mg 3-4 f.p.j"
+   ]
+  },
+  {
+   "id": "d-topdose",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Diclofénac à 1,16-2,32 % (en vente libre) : Arthrose, 1-2 g"
+   ]
+  },
+  {
+   "id": "d-rein",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Arrêt du traitement en raison d’EI : 12 %, ATC : sédation, effets secondaires anticholinergiques (moins avec la nortriptyline)"
+   ]
+  },
+  {
+   "id": "d-gaba",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Étourdissements, œdème périphérique, vision floue",
+    "sédation Arrêt du traitement en raison d’EI : 12 %"
+   ]
+  },
+  {
+   "id": "d-opio",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Annexe 2",
+   "citation": [
+    "À éviter chez la plupart des patients"
+   ]
+  },
+  {
+   "id": "d-dulox",
+   "source": "SRC-FMPE-DOULEUR-MSK-2024",
+   "lieu": "Point 9",
+   "citation": [
+    "la triade douleur-anxiété-dépression (p. ex. la thérapie cognitivo-comportementale ou [TCC], l’exercice physique et les inhibiteurs du recaptage de la sérotonine-noradrénaline"
+   ]
+  },
+  {
+   "id": "i-warf",
+   "source": "SRC-FMPE-INTERACTIONS-2021",
+   "lieu": "Point 9",
+   "citation": [
+    "il est recommandé d’éviter les AINS pendant un traitement par la warfarine",
+    "l’acétaminophène peut augmenter le RIN et le risque d’hémorragie qui en résulte de manière dépendante de la dose"
+   ]
+  },
+  {
+   "id": "i-libre",
+   "source": "SRC-FMPE-INTERACTIONS-2021",
+   "lieu": "Généralités",
+   "citation": [
+    "les préparations à base de plantes et les traitements complémentaires augmentent aussi le risque d’interactions médicamenteuses"
+   ]
+  },
+  {
+   "id": "b-exac",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 33",
+   "citation": [
+    "aggravation aiguë de la dyspnée ou de la toux et des expectorations pendant plus de 48 heures"
+   ]
+  },
+  {
+   "id": "b-infect",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 33",
+   "citation": [
+    "Les infections virales ou bactériennes sont la cause la plus fréquente des exacerbations aiguës de la MPOC"
+   ]
+  },
+  {
+   "id": "b-hop",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 34",
+   "citation": [
+    "aggravation soudaine de la dyspnée au repos, fréquence respiratoire élevée, changements de l’état mental (confusion, somnolence) • Saturation en O2 < 88 %"
+   ]
+  },
+  {
+   "id": "b-spec",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 33",
+   "citation": [
+    "Ces symptômes n’étant pas spécifiques de la MPOC, un diagnostic différentiel doit être envisagé"
+   ]
+  },
+  {
+   "id": "b-diff",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 33",
+   "citation": [
+    "pneumonie, épanchement pleural, insuffisance cardiaque congestive, embolie pulmonaire, pneumothorax"
+   ]
+  },
+  {
+   "id": "h-deux",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Recommandation 1.3.1.1",
+   "citation": [
+    "often been bothered by feeling down, depressed or hopeless",
+    "often been bothered by having little interest or pleasure in doing things"
+   ]
+  },
+  {
+   "id": "h-trois",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Recommandation 1.3.1.3",
+   "citation": [
+    "feelings of worthlessness",
+    "poor concentration",
+    "thoughts of death"
+   ]
+  },
+  {
+   "id": "h-role",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Recommandation 1.3.1.3",
+   "citation": [
+    "consider the role of both the chronic physical health problem and any prescribed medication in the development or maintenance of the depression ascertain that the optimal treatment for the physical health problem is being provided and adhered to"
+   ]
+  },
+  {
+   "id": "h-isrs",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Recommandation 1.5.2.3",
+   "citation": [
+    "consider using citalopram or sertraline because they have less propensity for interactions"
+   ]
+  },
+  {
+   "id": "h-isrsains",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Recommandation 1.5.2.6",
+   "citation": [
+    "Do not normally offer SSRIs to patients taking non-steroidal anti-inflammatory drugs (NSAIDs) because of the increased risk of gastrointestinal bleeding"
+   ]
+  },
+  {
+   "id": "h-na",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Recommandation 1.5.2.1",
+   "citation": [
+    "SSRIs may result in or exacerbate hyponatraemia, especially in older people"
+   ]
+  },
+  {
+   "id": "h-millep",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Section 1.4",
+   "citation": [
+    "not prescribe or advise its use by patients with depression and a chronic physical health problem",
+    "potential serious interactions with other drugs (including oral contraceptives, anticoagulants and anticonvulsants)"
+   ]
+  },
+  {
+   "id": "h-prise",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Recommandation 1.5.2.24",
+   "citation": [
+    "If the patient's depression shows no improvement after 2 to 4 weeks with the first antidepressant, check that the drug has been taken regularly and in the prescribed dose"
+   ]
+  },
+  {
+   "id": "h-urg",
+   "source": "SRC-NICE-CG91",
+   "lieu": "Recommandation 1.3.2.1",
+   "citation": [
+    "presents considerable immediate risk to themselves or others, refer them urgently"
+   ]
+  },
+  {
+   "id": "g-vie",
+   "source": "SRC-NICE-NG56",
+   "lieu": "Recommandation 1.6.3",
+   "citation": [
+    "talking to people about how their health problems affect their day-to-day life. Include a discussion of: mental health"
+   ]
+  },
+  {
+   "id": "g-trait",
+   "source": "SRC-NICE-NG56",
+   "lieu": "Recommandation 1.6.4",
+   "citation": [
+    "talking to people about how treatments for their health problems affect their day-to-day life"
+   ]
+  },
+  {
+   "id": "s-immuno",
+   "source": "SRC-MERCK-ARTHRITE-INFECTIEUSE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Even mild monoarticular or oligoarticular joint symptoms should arouse suspicion in patients taking immunosuppressive therapy",
+    "with risk factors (eg, rheumatoid arthritis)"
+   ]
+  },
+  {
+   "id": "s-ponction",
+   "source": "SRC-MERCK-ARTHRITE-INFECTIEUSE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Arthrocentesis with synovial fluid examination and culture"
+   ]
+  },
+  {
+   "id": "s-fievre",
+   "source": "SRC-MERCK-ARTHRITE-INFECTIEUSE",
+   "lieu": "Signes",
+   "citation": [
+    "Many, but not all, patients with acute infectious arthritis are febrile"
+   ]
+  }
+ ]
+}

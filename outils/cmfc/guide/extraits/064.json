@@ -1,0 +1,866 @@
+{
+ "sources": [
+  {
+   "id": "SRC-MERCK-MPOC-EXACERBATION",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Treatment of Acute COPD Exacerbation",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/pulmonary-disorders/chronic-obstructive-pulmonary-disease-and-related-disorders/treatment-of-acute-copd-exacerbation"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-NICE-NG115",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Chronic obstructive pulmonary disease in over 16s: diagnosis and management",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NG115",
+   "annee": 2019,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng115/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "p-freq",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 1",
+   "citation": [
+    "La MPOC touche 10 % de la population adulte canadienne et près d’une personne âgée de plus de 70 ans sur cinq"
+   ]
+  },
+  {
+   "id": "p-depist",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 2",
+   "citation": [
+    "Il n’est pas recommandé de soumettre les adultes asymptomatiques à des tests de dépistage de la MPOC par spirométrie"
+   ]
+  },
+  {
+   "id": "p-test",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Si la réponse est « Oui » à une question ou plus, envisager de prescrire un test de spirométrie"
+   ]
+  },
+  {
+   "id": "p-testq",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Toussez-vous régulièrement?",
+    "Avez-vous souvent des expectorations?",
+    "Êtes-vous essoufflé(e), même lorsque vous effectuez des tâches ménagères simples?",
+    "Votre respiration est-elle sifflante durant la nuit ou à l’effort?",
+    "Contractez-vous souvent des rhumes qui durent plus longtemps"
+   ]
+  },
+  {
+   "id": "p-symp",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 3",
+   "citation": [
+    "Envisager un diagnostic de MPOC chez les patients âgés de 40 ans ou plus qui présentent",
+    "une dyspnée évolutive avec le temps, persistante, aggravée par l’effort",
+    "une toux chronique, intermittente ou non productive",
+    "des expectorations fréquentes ou persistantes",
+    "des infections récurrentes des voies respiratoires inférieures"
+   ]
+  },
+  {
+   "id": "p-card",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 3",
+   "citation": [
+    "Le symptôme cardinal de la MPOC est une dyspnée chronique et courante à tous les stades"
+   ]
+  },
+  {
+   "id": "p-expo",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 4",
+   "citation": [
+    "fumée provenant de la cuisson domestique/des combustibles de chauffage, les expositions professionnelles (p. ex. poussière, vapeurs, émanations, gaz, autres produits chimiques)"
+   ]
+  },
+  {
+   "id": "p-comorb",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 4",
+   "citation": [
+    "Les affections concomitantes telles que maladies cardiaques, maladies respiratoires (p. ex. fibrose pulmonaire, bronchiectasie, maladie pleurale), ostéoporose, affections musculosquelettiques, anxiété/dépression ou apnée obstructive du sommeil"
+   ]
+  },
+  {
+   "id": "p-exam",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 5",
+   "citation": [
+    "L’examen respiratoire peut révéler une respiration sifflante, le recrutement des muscles respiratoires accessoires, une expiration prolongée ou une respiration avec les lèvres pincées"
+   ]
+  },
+  {
+   "id": "p-normal",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 5",
+   "citation": [
+    "leur absence ne permet pas d’écarter une MPOC"
+   ]
+  },
+  {
+   "id": "p-hippo",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 5",
+   "citation": [
+    "L’hippocratisme digital ne fait pas partie des manifestations de la MPOC et devrait conduire à rechercher d’autres causes, par exemple, une bronchiectasie, une pneumopathie interstitielle et un cancer du poumon"
+   ]
+  },
+  {
+   "id": "p-rx",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 6",
+   "citation": [
+    "Bien qu’une radiographie thoracique ne soit pas indispensable au diagnostic de la MPOC9, elle peut être utile pour écarter d’autres diagnostics"
+   ]
+  },
+  {
+   "id": "p-fsc",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 7",
+   "citation": [
+    "Il convient de prescrire une formule sanguine complète pour détecter les complications courantes de la MPOC, à savoir l’anémie",
+    "ou une polyglobulie secondaire"
+   ]
+  },
+  {
+   "id": "p-asthme",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Apparition généralement précoce des symptômes (≤ 40 ans)",
+    "Présence d’allergies, de rhinite ou d’eczéma",
+    "Obstruction variable de l’écoulement d’air aux examens de la fonction respiratoire"
+   ]
+  },
+  {
+   "id": "p-ic",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Dyspnée à l’effort, toux sèche et improductive, symptômes nocturnes, œdème périphérique, antécédents de cardiopathie"
+   ]
+  },
+  {
+   "id": "p-cancer",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Toux d’apparition nouvelle chez un fumeur, aggravation d’une toux accompagnée de symptômes généraux (p. ex. perte pondérale, sueurs nocturnes), hémoptysie"
+   ]
+  },
+  {
+   "id": "p-pid",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Dyspnée d’effort, toux improductive, hippocratisme digital, anomalie restrictive à la spirométrie"
+   ]
+  },
+  {
+   "id": "p-bronch",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Toux productive sans respiration sifflante ni essoufflement, expectorations purulentes abondantes, infections respiratoires récurrentes"
+   ]
+  },
+  {
+   "id": "p-tb",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Toux chronique, hémoptysie, fatigue, fièvre nocturne, sueurs, perte pondérale",
+    "en particulier un pays où la tuberculose est très répandue"
+   ]
+  },
+  {
+   "id": "p-ieca",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 2",
+   "citation": [
+    "La toux liée à la prise d’inhibiteurs de l’enzyme de conversion de l’angiotensine (IECA) survient le plus souvent peu après l’instauration du traitement"
+   ]
+  },
+  {
+   "id": "p-limite",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 10",
+   "citation": [
+    "Bien que l’anamnèse et l’examen physique soient des points de départ essentiels",
+    "leur utilité à des fins diagnostiques est limitée"
+   ]
+  },
+  {
+   "id": "p-age",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 10a",
+   "citation": [
+    "Le recours à une valeur seuil fixe pourrait conduire à un diagnostic par excès chez les patients âgés, et à un sous-diagnostic chez les jeunes patients"
+   ]
+  },
+  {
+   "id": "p-pause",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 10b",
+   "citation": [
+    "BACA : 4 à 6 heures • AMCA : 12 heures • AMLA : 36 à 48 heures"
+   ]
+  },
+  {
+   "id": "p-dep",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 10c",
+   "citation": [
+    "Le débit expiratoire de pointe n’est pas fiable comme seul test diagnostique"
+   ]
+  },
+  {
+   "id": "p-a1at",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 12",
+   "citation": [
+    "une recommandation conditionnelle en faveur du dépistage du déficit en A1AT chez tous les patients au moment du diagnostic de la MPOC"
+   ]
+  },
+  {
+   "id": "p-a1stab",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 12",
+   "citation": [
+    "Le dépistage du déficit en A1AT (par une simple analyse de sang) est indiqué lorsque l’état clinique du patient est stable"
+   ]
+  },
+  {
+   "id": "p-caat",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 15",
+   "citation": [
+    "L’outil CAAT est composé de huit items évaluant les aspects suivants : sévérité de la toux, expectorations, dyspnée, oppression thoracique"
+   ]
+  },
+  {
+   "id": "p-mmrc",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 14",
+   "citation": [
+    "L’outil mMRC est une échelle en cinq points portant précisément sur la dyspnée"
+   ]
+  },
+  {
+   "id": "p-grav",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 16",
+   "citation": [
+    "Légère : ≥ 80 % • Modérée : ≥ 50 à < 80 % • Grave : ≥ 30 à < 50 % • Très grave : < 30 %"
+   ]
+  },
+  {
+   "id": "p-ea",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 17",
+   "citation": [
+    "Les exacerbations aiguës de la MPOC constituent le principal facteur prédictif de mortalité chez les patients atteints de MPOC"
+   ]
+  },
+  {
+   "id": "p-baca",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 20",
+   "citation": [
+    "Tous les patients atteints de MPOC devraient se voir prescrire un BACA à utiliser au besoin pour soulager leurs symptômes"
+   ]
+  },
+  {
+   "id": "p-amla",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 3",
+   "citation": [
+    "Les AMLA sont préférables aux BALA car ils sont plus efficaces pour la réduction de la fréquence des exacerbations aiguës de la MPOC et des hospitalisations"
+   ]
+  },
+  {
+   "id": "p-csi",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 22",
+   "citation": [
+    "Le traitement d’entretien par un corticostéroïde en inhalation (CSI) augmente le risque d’événements indésirables (en particulier la pneumonie : env. 2 % par an), de fractures osseuses et de cataractes"
+   ]
+  },
+  {
+   "id": "p-csiqui",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 22",
+   "citation": [
+    "la trithérapie à base de CSI (au lieu d’une bithérapie) n’est généralement recommandée que lorsque leur risque d’exacerbation aiguë de la MPOC est élevé"
+   ]
+  },
+  {
+   "id": "p-asthcsi",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 23",
+   "citation": [
+    "l’association CSI-BALA est privilégiée chez les patients atteints de MPOC et d’asthme concomitants"
+   ]
+  },
+  {
+   "id": "p-inten",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 24",
+   "citation": [
+    "Il est recommandé de passer à une trithérapie (CSI-AMLA-BALA) lorsque la MPOC reste modérée ou grave malgré une bithérapie (AMLA-BALA) et que le risque d’exacerbation aiguë de la MPOC est élevé"
+   ]
+  },
+  {
+   "id": "p-eos",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 24",
+   "citation": [
+    "La SCT ne recommande plus la numération des éosinophiles sanguins pour prévoir la réponse au traitement par un CSI"
+   ]
+  },
+  {
+   "id": "p-deses",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 25",
+   "citation": [
+    "La désescalade du traitement peut être envisagée lorsque son intensification n’a pas été suivie d’une atténuation des symptômes ou d’une amélioration de l’état de santé, si elle a été associée à des effets indésirables importants (p. ex. pneumonie)"
+   ]
+  },
+  {
+   "id": "p-mort",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 26",
+   "citation": [
+    "une trithérapie (administrée à l’aide d’un inhalateur unique) réduit le risque de mortalité chez les personnes présentant une MPOC modérée ou grave et un risque élevé d’exacerbation"
+   ]
+  },
+  {
+   "id": "p-unique",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 28",
+   "citation": [
+    "il est préférable d’utiliser un inhalateur unique qui contient plusieurs médicaments plutôt que plusieurs inhalateurs"
+   ]
+  },
+  {
+   "id": "p-choix",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 28",
+   "citation": [
+    "il convient de tenir compte des capacités cognitives et physiques du patient"
+   ]
+  },
+  {
+   "id": "p-esp",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 28",
+   "citation": [
+    "Envisager de prescrire un dispositif d’espacement à toutes les personnes (y compris aux adultes) utilisant des inhalateurs-doseurs"
+   ]
+  },
+  {
+   "id": "p-suivi",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 30",
+   "citation": [
+    "au minimum trois mois après le diagnostic initial de la MPOC, puis à nouveau dans les trois à six mois suivants"
+   ]
+  },
+  {
+   "id": "p-suivi2",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 30",
+   "citation": [
+    "un suivi plus étroit est indiqué au bout de 3 à 6 mois lorsque le risque d’exacerbation aiguë de la MPOC est élevé, et au bout de 9 à 12 mois lorsque ce risque faible"
+   ]
+  },
+  {
+   "id": "p-visite",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 31",
+   "citation": [
+    "surveiller la fréquence et la gravité de toutes les exacerbations aiguës de la MPOC",
+    "évaluer l’observance et les effets secondaires",
+    "vérifier la technique d’inhalation",
+    "se renseigner sur le tabagisme ou l’exposition à la fumée"
+   ]
+  },
+  {
+   "id": "p-demo",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 31",
+   "citation": [
+    "demander aux patients de faire une démonstration de leur technique"
+   ]
+  },
+  {
+   "id": "p-spiro",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 32",
+   "citation": [
+    "Les examens spirométriques périodiques (idéalement une fois par an) permettent de suivre l’évolution du VEMS dans le temps"
+   ]
+  },
+  {
+   "id": "p-spiro2",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 32",
+   "citation": [
+    "Chez les patients dont l’état est stable et le diagnostic confirmé, les examens spirométriques pourraient être effectués moins fréquemment"
+   ]
+  },
+  {
+   "id": "p-exac",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 33",
+   "citation": [
+    "L’exacerbation aiguë de la MPOC est définie par une aggravation aiguë de la dyspnée ou de la toux et des expectorations pendant plus de 48 heures"
+   ]
+  },
+  {
+   "id": "p-exdiff",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 33a",
+   "citation": [
+    "pneumonie, épanchement pleural, insuffisance cardiaque congestive, embolie pulmonaire, pneumothorax"
+   ]
+  },
+  {
+   "id": "p-exnon",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 33a",
+   "citation": [
+    "Ces symptômes n’étant pas spécifiques de la MPOC, un diagnostic différentiel doit être envisagé"
+   ]
+  },
+  {
+   "id": "p-extemps",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 33c",
+   "citation": [
+    "il peut atteindre 4 à 6 semaines, et certains patients ne retrouvent jamais leur état précédant l’exacerbation"
+   ]
+  },
+  {
+   "id": "p-hop",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 34",
+   "citation": [
+    "aggravation soudaine de la dyspnée au repos, fréquence respiratoire élevée, changements de l’état mental (confusion, somnolence) • Saturation en O2 < 88 % • Insuffisance respiratoire aiguë • Nouveaux signes physiques manifestes, par exemple, cyanose, œdème périphérique"
+   ]
+  },
+  {
+   "id": "p-hop2",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 34",
+   "citation": [
+    "Exacerbation aiguë de la MPOC ne répondant pas à la prise en charge initiale • Affections concomitantes importantes • Soutien à domicile insuffisant"
+   ]
+  },
+  {
+   "id": "p-plan",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 35",
+   "citation": [
+    "Avoir un plan d’action en cas d’exacerbations de la MPOC permet aux patients de reconnaître les symptômes plus tôt et d’instaurer le traitement indiqué plus rapidement"
+   ]
+  },
+  {
+   "id": "p-exbaca",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 36",
+   "citation": [
+    "1 ou 2 inhalations toutes les 1 à 2 heures jusqu’à 2 à 3 doses, puis toutes les 2 à 4 heures en fonction de la réponse"
+   ]
+  },
+  {
+   "id": "p-examca",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 36",
+   "citation": [
+    "le traitement par un BACA avec ou sans anticholinergique à courte durée d’action doit être instauré"
+   ]
+  },
+  {
+   "id": "p-pred",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 37",
+   "citation": [
+    "une dose quotidienne de 30 à 50 mg de prednisone par voie orale est indiquée"
+   ]
+  },
+  {
+   "id": "p-pred5",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 37",
+   "citation": [
+    "Les lignes directrices recommandent une durée de 5 jours"
+   ]
+  },
+  {
+   "id": "p-continuer",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 37c",
+   "citation": [
+    "Les lignes directrices actuelles recommandent de poursuivre tous les traitements habituels pendant une exacerbation"
+   ]
+  },
+  {
+   "id": "p-atb",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 38a",
+   "citation": [
+    "Les lignes directrices recommandent des antibiotiques lorsque la couleur (purulence) des expectorations a changé et si la dyspnée ou le volume des expectorations a augmenté"
+   ]
+  },
+  {
+   "id": "p-atbd",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 38b",
+   "citation": [
+    "La durée habituelle de l’antibiothérapie est de 5 à 7 jours"
+   ]
+  },
+  {
+   "id": "p-atb1",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 5",
+   "citation": [
+    "Amoxicilline, doxycycline, triméthoprime-sulfaméthoxazole (TMP/SMX) Clarithromycine, azithromycine, céfuroxime, cefprozil"
+   ]
+  },
+  {
+   "id": "p-atb2",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 5",
+   "citation": [
+    "Amoxicilline-acide clavulanique Lévofloxacine, moxifloxacine"
+   ]
+  },
+  {
+   "id": "p-atb3",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Tableau 5",
+   "citation": [
+    "Risque d’infection à Pseudomonas æruginosa : fonction respiratoire très médiocre (VEMS < 35 % de la valeur prévue) ou multiples facteurs de risque",
+    "Ciprofloxacine"
+   ]
+  },
+  {
+   "id": "p-ref",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Point 39",
+   "citation": [
+    "Incertitude liée au diagnostic",
+    "Patient de moins de 40 ans, présentant une MPOC avec des antécédents de tabagisme limités",
+    "Déficit en A1AT soupçonné ou confirmé",
+    "Exacerbations aiguës de la MPOC graves ou récurrentes (plus d’une par an) malgré une trithérapie optimisée",
+    "Perte pondérale > 10 % au cours des six derniers mois ou IMC < 21"
+   ]
+  },
+  {
+   "id": "p-tabac",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Les avantages de l’abandon du tabagisme sont évidents, même dans les cas de MPOC grave : réduction de la mortalité et ralentissement de la détérioration de la fonction respiratoire"
+   ]
+  },
+  {
+   "id": "p-tabac2",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "L’association du counselling à la pharmacothérapie est l’intervention la plus efficace pour arrêter de fumer en cas de MPOC"
+   ]
+  },
+  {
+   "id": "p-tabac3",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "la varénicline et le bupropion sont associés aux taux d’abstinence les plus élevés comparativement au traitement de remplacement de la nicotine"
+   ]
+  },
+  {
+   "id": "p-vacc",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Vaccins contre la grippe, la COVID-19, le pneumocoque, la coqueluche (s’il n’a pas été administré à l’adolescence), le zona et le virus respiratoire syncytial"
+   ]
+  },
+  {
+   "id": "p-nutri",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Les patients atteints de malnutrition ont besoin d’un apport nutritionnel incluant des suppléments de protéines"
+   ]
+  },
+  {
+   "id": "p-exerc",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "L’association du renforcement musculaire et de l’entraînement en endurance a entraîné de meilleurs résultats"
+   ]
+  },
+  {
+   "id": "p-readcont",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "des exercices physiques, l’information des patients (p. ex. prise en charge des exacerbations de la MPOC) et des interventions d’autoprise en charge"
+   ]
+  },
+  {
+   "id": "p-readacces",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Lorsque l’accès aux programmes de réadaptation pulmonaire est limité",
+    "penser à recommander des programmes en ligne"
+   ]
+  },
+  {
+   "id": "p-o2",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "L’oxygénothérapie d’appoint de longue durée prolonge la survie des personnes présentant une hypoxémie artérielle sévère au repos"
+   ]
+  },
+  {
+   "id": "p-o2crit",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "une PaO2 ≤ 55 mm Hg ou une SaO2 ≤ 88 %, avec ou sans hypercapnie confirmée deux fois au cours d’une période de 3 semaines, ou une PaO2 de 55-60 mm Hg"
+   ]
+  },
+  {
+   "id": "p-o2pap",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "en présence de signes d’hypertension pulmonaire, de polyglobulie"
+   ]
+  },
+  {
+   "id": "p-o2dose",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Doit être administrée pendant au moins 15 heures par jour avec une saturation en O2 cible ≥ 90 %. Réévaluer après 60 à 90 jours"
+   ]
+  },
+  {
+   "id": "p-pall",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Les soins palliatifs et de fin de vie doivent être envisagés chez tous les patients atteints de MPOC avancée"
+   ]
+  },
+  {
+   "id": "p-palls",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 3",
+   "citation": [
+    "la réanimation, les directives préalables et les préférences quant au lieu du décès"
+   ]
+  },
+  {
+   "id": "p-dtio",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 2",
+   "citation": [
+    "HandiHaler : 18 mcg (1 capsule) une fois par jour Respimat : 5 mcg (2 inhalations) une fois par jour"
+   ]
+  },
+  {
+   "id": "p-dsalb",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Aérosol-doseur : 100-200 mcg (1-2 inhalations) 4 f.p.j. au besoin"
+   ]
+  },
+  {
+   "id": "p-dduo",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Tiotropium-olodatérol (Inspiolto) Respimat : 5/5 mcg (2 inhalations) une fois par jour"
+   ]
+  },
+  {
+   "id": "p-dtri",
+   "source": "SRC-FMPE-MPOC-2026",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Glycopyrronium-formotérol-budésonide (Breztri) Aerosphere : 14,4/10/320 mcg (2 inhalations) 2 f.p.j"
+   ]
+  },
+  {
+   "id": "x-pao2",
+   "source": "SRC-MERCK-MPOC-EXACERBATION",
+   "lieu": "Oxygen",
+   "citation": [
+    "The target level for partial pressure of arterial oxygen (PaO 2) is approximately 60 mm Hg; higher levels offer little advantage and increase the risk of hypercapnia"
+   ]
+  },
+  {
+   "id": "x-ventu",
+   "source": "SRC-MERCK-MPOC-EXACERBATION",
+   "lieu": "Oxygen",
+   "citation": [
+    "oxygen should be given via nasal prongs or Venturi mask so it can be closely regulated"
+   ]
+  },
+  {
+   "id": "x-vni",
+   "source": "SRC-MERCK-MPOC-EXACERBATION",
+   "lieu": "Ventilatory support",
+   "citation": [
+    "severe exacerbations (defined as a pH < 7.30 in hemodynamically stable patients not at immediate risk of respiratory arrest)",
+    "Noninvasive ventilation appears to decrease daytime hypercapnia, the need for intubation, hospital stay, and mortality"
+   ]
+  },
+  {
+   "id": "x-intub",
+   "source": "SRC-MERCK-MPOC-EXACERBATION",
+   "lieu": "Ventilatory support",
+   "citation": [
+    "deteriorating mental status, and progressive respiratory fatigue are indications for endotracheal intubation and mechanical ventilation"
+   ]
+  },
+  {
+   "id": "x-voeux",
+   "source": "SRC-MERCK-MPOC-EXACERBATION",
+   "lieu": "Ventilatory support",
+   "citation": [
+    "discussion of their wishes regarding intubation and mechanical ventilation should be initiated and documented (see Advance Directives) while their condition is stable"
+   ]
+  },
+  {
+   "id": "x-o2rev",
+   "source": "SRC-MERCK-MPOC-EXACERBATION",
+   "lieu": "Oxygen",
+   "citation": [
+    "Many patients who require oxygen at home for the first time",
+    "improve within 30 days and no longer require oxygen"
+   ]
+  },
+  {
+   "id": "n-cp",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.2.76",
+   "citation": [
+    "Suspect a diagnosis of cor pulmonale for people with: peripheral oedema (swelling) a raised venous pressure"
+   ]
+  },
+  {
+   "id": "n-trois",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.2.130",
+   "citation": [
+    "For people who have used 3 or more courses of oral corticosteroids and/or oral antibiotics in the last year, investigate the possible reasons for this"
+   ]
+  },
+  {
+   "id": "n-peur",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.2.133",
+   "citation": [
+    "Ask people with COPD if they experience breathlessness they find frightening"
+   ]
+  },
+  {
+   "id": "n-hosp",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.3.3",
+   "citation": [
+    "obtain a chest X-ray measure arterial blood gas tensions and record the inspired oxygen concentration record an ECG (to exclude comorbidities) perform a full blood count and measure urea and electrolyte concentrations"
+   ]
+  },
+  {
+   "id": "n-cult",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.3.2",
+   "citation": [
+    "sending sputum samples for culture is not recommended in routine practice"
+   ]
+  },
+  {
+   "id": "n-nebul",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.3.11",
+   "citation": [
+    "If a person with COPD is hypercapnic or acidotic the nebuliser should be driven by compressed air rather than oxygen"
+   ]
+  },
+  {
+   "id": "n-oxym",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.3.28",
+   "citation": [
+    "pulse oximetry gives no information about the PaCO 2 or pH"
+   ]
+  },
+  {
+   "id": "n-osteo",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.3.18",
+   "citation": [
+    "Think about osteoporosis prophylaxis for people who need frequent courses of oral corticosteroids"
+   ]
+  },
+  {
+   "id": "n-azi",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Recommandation 1.2.47",
+   "citation": [
+    "an electrocardiogram (ECG) to rule out prolonged QT interval and baseline liver function tests"
+   ]
+  },
+  {
+   "id": "n-bnp",
+   "source": "SRC-NICE-NG115",
+   "lieu": "Tableau 2",
+   "citation": [
+    "ECG and serum natriuretic peptides To assess cardiac status if cardiac disease or pulmonary hypertension are suspected"
+   ]
+  }
+ ]
+}
