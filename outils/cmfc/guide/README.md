@@ -33,6 +33,14 @@ l'information utile sur chaque sujet et ses sous-sujets ; les questions manquée
   celle du hibou, déjà approuvée. Les règles pour téléphone sont limitées à `@media screen`, sinon elles s'appliquent aux PDF.
   Après un changement de style d'écran qui touche aussi l'impression : mettre `{}` dans `pdf.json`, puis refaire les PDF.
 
+## Style du texte (révision d'ensemble, 24 déc. 2026)
+
+- **Consignes à l'infinitif** (« Mesurer le potassium »), jamais « vous » à l'impératif ni « tu ». Dans « Pièges fréquents », l'infinitif
+  décrit l'erreur ; la bonne conduite s'écrit alors « il faut… » ou « mieux vaut… ».
+- **Mêmes abréviations partout** : RIN (pas INR), C-LDL, TDM (pas scan), mm Hg, mcg, « 2 fois par jour » (pas BID ni TID).
+- Un module du PABP dépassé par une norme plus récente n'est pas suivi sur ce point, et le texte le dit.
+- **PDF complet** : il n'est refait qu'avec `--complet`. Le refaire à la fin d'une série de changements, sinon il retarde sur les pages.
+
 ## Fichiers
 
 - `sujets/NNN.md` : le texte d'un sujet (format plus bas). `extraits/NNN.json` : les passages cités en plus de ceux de
