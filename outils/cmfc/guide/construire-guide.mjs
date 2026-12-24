@@ -25,7 +25,11 @@ const mots = s => textes(s).reduce((n, x) => n + (x.t.match(/[\p{L}\d][\p{L}\d'�
 const elements = l => { const m = new Map();
   for (const o of l) { const [, n, a] = o.id.match(/^KE-\d{3}-(\d+)([a-z]*)$/), k = Number(n); if (!m.has(k)) m.set(k, { n: k, t: o.texte_element, o: [], sous: [] }); const x = m.get(k); x.o.push(o); if (o.texte_sous_element) x.sous.push({ l: a, t: o.texte_sous_element, o }); }
   return [...m.values()]; };
-const enonce = (x, lien = () => "") => `<p class="gl-ob-t">${typo(h(x.t))}${x.sous.length ? "" : lien(x.o)}</p>${x.sous.length ? `<ul>${x.sous.map(y => `<li><span class="gl-ob-l">${y.l || "•"}</span><span>${typo(h(y.t))}${lien([y.o])}</span></li>`).join("")}</ul>` : ""}`;
+// Les puces du document officiel, collées dans la phrase, deviennent une liste ; le texte reste mot pour mot.
+const puces = t => { const [tete, ...l] = t.split("•").map(y => y.trim()); return { tete, l: l.filter(Boolean) }; };
+const listeOb = (l, fin = "") => `<ul>${l.map((t, k) => `<li><span class="gl-ob-l">•</span><span>${typo(h(t))}${k === l.length - 1 ? fin : ""}</span></li>`).join("")}</ul>`;
+const enonce = (x, lien = () => "") => { const p = puces(x.t), fin = x.sous.length ? "" : lien(x.o);
+  return `<p class="gl-ob-t">${typo(h(p.tete))}${p.l.length ? "" : fin}</p>${p.l.length ? listeOb(p.l, fin) : ""}${x.sous.length ? `<ul>${x.sous.map(y => { const q = puces(y.t), f = lien([y.o]); return `<li><span class="gl-ob-l">${y.l || "•"}</span>${q.l.length ? `<div>${typo(h(q.tete))}${listeOb(q.l, f)}</div>` : `<span>${typo(h(q.tete))}${f}</span>`}</li>`; }).join("")}</ul>` : ""}`; };
 const minutes = s => Math.max(1, Math.round(mots(s) / 200));
 const TETE = (titre, desc, css, js) => `<!doctype html>
 <html lang="fr-CA">

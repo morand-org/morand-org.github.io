@@ -1,0 +1,909 @@
+{
+ "sources": [
+  {
+   "id": "SRC-FMPE-PARKINSON-2025",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Parkinsonisme et maladie de Parkinson",
+   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+   "reference": "Module PABP, vol. 33 (2), février 2025",
+   "annee": 2025,
+   "rang": 5,
+   "type": "module de formation",
+   "liens": {
+    "texte_integral": "https://fmpe.org/"
+   },
+   "langue": "français",
+   "portee": "Canada"
+  },
+  {
+   "id": "SRC-MERCK-TREMBLEMENT",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Tremor",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/neurologic-disorders/movement-and-cerebellar-disorders/tremor"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "p-def",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 1",
+   "citation": [
+    "une bradykinésie (ralentissement ou réduction des mouvements) associée à un des symptômes suivants ou aux deux : tremblements au repos (généralement de 4 à 6 battements/seconde ou Hertz) et rigidité. L’absence de tremblements ne permet pas d’écarter le parkinsonisme"
+   ]
+  },
+  {
+   "id": "p-instab",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 1",
+   "citation": [
+    "L’instabilité posturale est généralement un symptôme tardif du parkinsonisme qui, si elle est observée au stade initial de la maladie, constitue un signe d’alarme de parkinsonisme atypique"
+   ]
+  },
+  {
+   "id": "p-causes",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 2",
+   "citation": [
+    "la maladie de Parkinson (jusqu’à 80 % des cas), le parkinsonisme vasculaire (env. 5 %), le parkinsonisme d’origine médicamenteuse (env. 3 %)"
+   ]
+  },
+  {
+   "id": "p-jeune",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 4",
+   "citation": [
+    "la maladie est rare chez les personnes de moins de 50 ans"
+   ]
+  },
+  {
+   "id": "p-famille",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 5",
+   "citation": [
+    "Jusqu’à 15 % des patients atteints de la maladie de Parkinson ont un parent au premier degré atteint"
+   ]
+  },
+  {
+   "id": "p-clin",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 6",
+   "citation": [
+    "Le diagnostic de la maladie de Parkinson chez une personne atteinte de parkinsonisme est clinique"
+   ]
+  },
+  {
+   "id": "p-premot",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "Les symptômes prémoteurs particulièrement courants sont la constipation, l’hyposmie/anosmie et le TCSP"
+   ]
+  },
+  {
+   "id": "p-tcsp",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 8",
+   "citation": [
+    "Coups de poing ou de pied involontaires",
+    "Chute du lit"
+   ]
+  },
+  {
+   "id": "p-avq",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 9",
+   "citation": [
+    "l’invalidité importante et la perte d’autonomie apparaissent généralement 3 à 7 ans après la survenue des symptômes moteurs"
+   ]
+  },
+  {
+   "id": "p-dem75",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 9",
+   "citation": [
+    "Au moins 75 % des patients atteints de la maladie de Parkinson seront atteints de démence 10 ans après l’apparition des symptômes"
+   ]
+  },
+  {
+   "id": "p-bouton",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "boutonner une chemise, s’arranger, se retourner dans son lit",
+    "lenteur de la marche, pied qui traîne ou balancement réduit des bras"
+   ]
+  },
+  {
+   "id": "p-emiet",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "frottement répété de l’index et du pouce"
+   ]
+  },
+  {
+   "id": "p-unil",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "Les tremblements sont généralement unilatéraux au moment de la consultation initiale. Des tremblements bilatéraux doivent inciter le médecin à rechercher d’autres causes"
+   ]
+  },
+  {
+   "id": "p-gds",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "qui ne comporte pas de questions sur les fonctions motrices (p. ex. l’échelle de dépression gériatrique)"
+   ]
+  },
+  {
+   "id": "p-meds",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "Passer en revue les affections médicales en cours et antérieures, et les médicaments susceptibles de provoquer un parkinsonisme"
+   ]
+  },
+  {
+   "id": "p-revele",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "si certains médicaments sont susceptibles de causer un parkinsonisme, ils peuvent aussi révéler une maladie de Parkinson infraclinique"
+   ]
+  },
+  {
+   "id": "p-visage",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 11",
+   "citation": [
+    "à la recherche d’un faciès figé",
+    "une hypophonie ou d’une dysarthrie",
+    "les mouvements extraoculaires"
+   ]
+  },
+  {
+   "id": "p-repos",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 12",
+   "citation": [
+    "placer ses mains sur ses cuisses, de manière détendue, les paumes vers le haut, en position assise. Le tremblement de repos est suscité par un stress cognitif"
+   ]
+  },
+  {
+   "id": "p-nez",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 12",
+   "citation": [
+    "Le tremblement d’action peut être évalué à l’aide d’une épreuve du doigt sur le nez.",
+    "le tremblement de repos habituel peut diminuer ou même s’arrêter avec le mouvement, tandis qu’un tremblement d’action évoquerait un tremblement essentiel"
+   ]
+  },
+  {
+   "id": "p-brady",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 13",
+   "citation": [
+    "un ralentissement progressif de la vitesse d’exécution ou de l’amplitude des mouvements",
+    "Tapotement des doigts (pouce et index), des orteils ou du talon",
+    "Ouverture et fermeture de la main"
+   ]
+  },
+  {
+   "id": "p-rigid",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 14",
+   "citation": [
+    "en mobilisant passivement les membres et le cou",
+    "la résistance au mouvement est la même, que les mouvements soient lents ou rapides"
+   ]
+  },
+  {
+   "id": "p-micro",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 15",
+   "citation": [
+    "une micrographie, qui se manifeste par une écriture de plus en plus petite"
+   ]
+  },
+  {
+   "id": "p-ortho",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 16",
+   "citation": [
+    "Une baisse de la tension artérielle de 20/10 après le passage de la position couchée à la position debout",
+    "L’absence d’augmentation de la fréquence cardiaque"
+   ]
+  },
+  {
+   "id": "p-poids",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 17",
+   "citation": [
+    "Le poids du patient doit être suivi au fil du temps, car la perte pondérale est fréquente"
+   ]
+  },
+  {
+   "id": "p-image",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 18",
+   "citation": [
+    "ils ne sont pas recommandés par les lignes directrices canadiennes",
+    "en particulier un parkinsonisme vasculaire",
+    "il peut être raisonnable d’effectuer des analyses de sang et des examens de neuro-imagerie"
+   ]
+  },
+  {
+   "id": "p-essent",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Le tremblement est absent au repos",
+    "l’écriture est généralement large et tremblée",
+    "Le tremblement affecte également la tête, le cou et la voix"
+   ]
+  },
+  {
+   "id": "p-antips",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "les antipsychotiques typiques",
+    "Antiémétiques",
+    "métoclopramide et",
+    "prochlorpérazine"
+   ]
+  },
+  {
+   "id": "p-unan",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Les symptômes peuvent mettre jusqu’à un an avant de disparaître"
+   ]
+  },
+  {
+   "id": "p-arretmed",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Ne pas traiter par la lévodopa; arrêter le traitement ou changer le médicament provoquant le parkinsonisme"
+   ]
+  },
+  {
+   "id": "p-hpn",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Blocage notable lors de la marche avec élargissement du polygone de sustentation",
+    "Miction impérieuse ou incontinence urinaire",
+    "Atteinte cognitive"
+   ]
+  },
+  {
+   "id": "p-psp",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Chutes précoces",
+    "Expression faciale de",
+    "verticalité",
+    "limitée ou ralentie du regard"
+   ]
+  },
+  {
+   "id": "p-ams",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Troubles autonomes précoces et importants",
+    "incontinence urinaire, dysfonction érectile et hypotension orthostatique"
+   ]
+  },
+  {
+   "id": "p-dcl",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Démence concomitante ou précédant les symptômes moteurs",
+    "Dysfonctionnement cognitif fluctuant",
+    "Hallucinations visuelles précoces"
+   ]
+  },
+  {
+   "id": "p-vasc",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Apparition possiblement plus",
+    "soudaine en cas d’AVC",
+    "Bradykinésie symétrique"
+   ]
+  },
+  {
+   "id": "p-moins",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 21",
+   "citation": [
+    "Déclin rapide de la démarche se traduisant par une invalidité précoce et des chutes",
+    "Apparition précoce d’une démence, d’hallucinations visuelles, de dysphagie, d’un dysfonctionnement autonome sévère, d’une atteinte symétrique et de dyskinésies",
+    "Antécédents de traumatismes crâniens répétés"
+   ]
+  },
+  {
+   "id": "p-levo",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 22",
+   "citation": [
+    "La lévodopa est le traitement de première intention recommandé pour les patients atteints de la maladie de Parkinson âgés de plus de 60 ans et ceux présentant une atteinte cognitive"
+   ]
+  },
+  {
+   "id": "p-essai",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 22",
+   "citation": [
+    "L’absence de réponse malgré un essai adéquat de lévodopa laisse entrevoir un autre diagnostic"
+   ]
+  },
+  {
+   "id": "p-attentes",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 22",
+   "citation": [
+    "ce médicament est censé atténuer la bradykinésie et la rigidité, mais que son effet sur les tremblements est inconstant et qu’il n’a probablement aucun effet sur l’équilibre"
+   ]
+  },
+  {
+   "id": "p-deuxsem",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 22",
+   "citation": [
+    "Après un traitement d’au moins deux semaines à la dose cible"
+   ]
+  },
+  {
+   "id": "p-spec",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 22",
+   "citation": [
+    "Orienter le patient chez un spécialiste s’il ne répond pas à l’essai d’un traitement dopaminergique"
+   ]
+  },
+  {
+   "id": "p-titre",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Encadré 3",
+   "citation": [
+    "un comprimé de lévodopa à 100 mg/ carbidopa à 25 mg par voie orale 3 fois par jour, 30 minutes avant les repas",
+    "Semaine 1 Un demi-comprimé Un demi-comprimé Un demi-comprimé",
+    "Semaine 4 1 comprimé 1 comprimé 1 comprimé"
+   ]
+  },
+  {
+   "id": "p-repas",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Encadré 3",
+   "citation": [
+    "la prendre 30 minutes avant ou au moins 60 à 90 minutes après un repas"
+   ]
+  },
+  {
+   "id": "p-ralentir",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 23",
+   "citation": [
+    "il n’existe actuellement aucun médicament pouvant ralentir l’évolution de la maladie"
+   ]
+  },
+  {
+   "id": "p-stop",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 25",
+   "citation": [
+    "Il faut éviter d’arrêter soudainement les traitements dopaminergiques (p. ex. lorsqu’il faut être à jeun avant une intervention chirurgicale)",
+    "une rigidité sévère, des symptômes parkinsoniens, de la fièvre, une instabilité neurovégétative"
+   ]
+  },
+  {
+   "id": "p-epuise",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 26",
+   "citation": [
+    "Augmenter la dose et/ou la fréquence d’administration de la lévodopa",
+    "L’entacapone à la lévodopa/carbidopa",
+    "Agoniste dopaminergique",
+    "IMAO-B"
+   ]
+  },
+  {
+   "id": "p-agon",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 27",
+   "citation": [
+    "un trouble du contrôle des impulsions, la psychose, des accès de sommeil, de l’hypotension et l’œdème aux jambes. Ils sont déconseillés chez les patients âgés atteints de la maladie de Parkinson, ceux présentant une atteinte cognitive ou chez toute personne ayant des antécédents d’impulsivité"
+   ]
+  },
+  {
+   "id": "p-imao",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 28",
+   "citation": [
+    "comme traitement initial chez les patients présentant des symptômes moteurs légers au départ",
+    "plus indiqués pour les patients de moins de 60 ans"
+   ]
+  },
+  {
+   "id": "p-amant",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 30",
+   "citation": [
+    "L’amantadine est utilisée comme traitement d’appoint à la lévodopa/carbidopa pour corriger la dyskinésie"
+   ]
+  },
+  {
+   "id": "p-eviter",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 32",
+   "citation": [
+    "Éviter les antagonistes dopaminergiques, y compris les antipsychotiques (à l’exception de la quétiapine et de la clozapine), le métoclopramide (qui traverse la barrière hémato-encéphalique) et la prochlorpérazine"
+   ]
+  },
+  {
+   "id": "p-ordre",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Encadré 4",
+   "citation": [
+    "Médicaments anticholinergiques 2. Amantadine 3. Agonistes dopaminergiques 4. Inhibiteurs de la monoamine-oxydase B 5. Entacapone 6. Lévodopa (dernier recours)"
+   ]
+  },
+  {
+   "id": "p-marchette",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 34",
+   "citation": [
+    "la marchette à quatre roues s’est avérée supérieure, assurant une démarche plus sûre et plus régulière"
+   ]
+  },
+  {
+   "id": "p-exerc",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 35",
+   "citation": [
+    "150 minutes d’exercice modéré par semaine"
+   ]
+  },
+  {
+   "id": "p-danse",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 35",
+   "citation": [
+    "la danse et la rééducation de la démarche et l’entraînement d’équilibre atténuent les symptômes moteurs"
+   ]
+  },
+  {
+   "id": "p-consti",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 37",
+   "citation": [
+    "La constipation risque de déstabiliser l’absorption de la lévodopa/carbidopa"
+   ]
+  },
+  {
+   "id": "p-peg",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 37",
+   "citation": [
+    "Le polyéthylèneglycol (PEG) 3350",
+    "est un traitement de première intention",
+    "l’ajout d’un laxatif de contact (p. ex. sennosides)"
+   ]
+  },
+  {
+   "id": "p-hypo",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 38",
+   "citation": [
+    "ajuster la posologie des antihypertenseurs",
+    "Consommer plus de liquide et de sel",
+    "Porter des vêtements compressifs",
+    "Surélever la tête du lit"
+   ]
+  },
+  {
+   "id": "p-mido",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 39",
+   "citation": [
+    "La midodrine, à raison d’une posologie initiale de 2,5 mg à 8 h, à 12 h et à 16 h",
+    "ils ne doivent pas s’allonger pendant 4 heures"
+   ]
+  },
+  {
+   "id": "p-domp",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 39",
+   "citation": [
+    "elle n’aggrave pas les symptômes de la maladie de Parkinson car elle ne traverse pas la barrière hémato-encéphalique"
+   ]
+  },
+  {
+   "id": "p-melat",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 41",
+   "citation": [
+    "en retirant les meubles ou les objets à proximité du lit",
+    "La mélatonine (de préférence à libération prolongée) à raison de 3 à 15 mg est le traitement de première intention du TCSP"
+   ]
+  },
+  {
+   "id": "p-cog",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 42",
+   "citation": [
+    "Il convient de leur faire passer des tests de dépistage à l’aide d’outils validés tels que le MMSE, l’échelle MoCA ou l’échelle RUDAS"
+   ]
+  },
+  {
+   "id": "p-exces",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 43",
+   "citation": [
+    "celle-ci peut être attribuable à un excès de dopamine",
+    "La quétiapine serait une option thérapeutique si nécessaire"
+   ]
+  },
+  {
+   "id": "p-os",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 44",
+   "citation": [
+    "un risque accru d’ostéoporose et de fractures ostéoporotiques majeures",
+    "Évaluer le risque de chutes et d’ostéoporose"
+   ]
+  },
+  {
+   "id": "p-equipe",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 45",
+   "citation": [
+    "Pharmaciens • Physiothérapeutes et programmes conçus pour les dyskinésies • Ergothérapeutes • Orthophonistes • Diététistes"
+   ]
+  },
+  {
+   "id": "p-aidants",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 46",
+   "citation": [
+    "Les groupes de soutien peuvent aider les conjoints et les proches aidants"
+   ]
+  },
+  {
+   "id": "p-pps",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 49",
+   "citation": [
+    "avant que les fonctions cognitives du patient ne déclinent"
+   ]
+  },
+  {
+   "id": "p-devants",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 50",
+   "citation": [
+    "les patients préfèrent que leur médecin de soins primaires prenne les devants"
+   ]
+  },
+  {
+   "id": "p-eilevo",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Annexe 2",
+   "citation": [
+    "hypotension orthostatique, hallucinations, dyskinésie, dépression"
+   ]
+  },
+  {
+   "id": "p-cilevo",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Annexe 2",
+   "citation": [
+    "IMAO non sélectifs (dans les 14 derniers jours), glaucome à angle fermé, antécédents de psychose"
+   ]
+  },
+  {
+   "id": "p-cimao",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Annexe 2",
+   "citation": [
+    "ne pas utiliser dans les 14 jours suivant la prise de tout",
+    "antidépresseur (y compris le millepertuis) ou d’autres médicaments",
+    "à activité sérotoninergique"
+   ]
+  },
+  {
+   "id": "p-eientac",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Annexe 2",
+   "citation": [
+    "nausées, dyskinésies, changement de couleur des urines, diarrhée"
+   ]
+  },
+  {
+   "id": "p-eiamant",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Annexe 2",
+   "citation": [
+    "hypotension orthostatique, constipation, sécheresse de la bouche",
+    "livedo reticularis"
+   ]
+  },
+  {
+   "id": "p-isrs",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Annexe 3",
+   "citation": [
+    "La thérapie cognitivo-comportementale peut faciliter la prise en charge des symptômes, en plus des antidépresseurs",
+    "Les ISRS et les IRSN (p. ex. citalopram, paroxétine, venlafaxine) sont efficaces"
+   ]
+  },
+  {
+   "id": "p-donep",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Annexe 3",
+   "citation": [
+    "le donépézil ou la rivastigmine doivent être essayés",
+    "l’anorexie, la bradycardie ou l’aggravation de l’hypotension"
+   ]
+  },
+  {
+   "id": "p-quet",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Annexe 3",
+   "citation": [
+    "La première étape consiste à traiter les affections médicales sous-jacentes (p. ex. constipation, infection des voies urinaires)",
+    "Tous les antipsychotiques sont associés à un taux accru de mortalité"
+   ]
+  },
+  {
+   "id": "p-conduite",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Commentaires, cas numéro 2",
+   "citation": [
+    "La diminution des capacités cognitives a une incidence sur la sécurité au volant"
+   ]
+  },
+  {
+   "id": "p-instaurer",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Points clés",
+   "citation": [
+    "Le traitement par la lévodopa doit être instauré si les symptômes moteurs affectent le fonctionnement et qu’aucun signe d’alarme n’évoque un autre diagnostic",
+    "Une réponse positive et manifeste au traitement par la lévodopa concourt au diagnostic"
+   ]
+  },
+  {
+   "id": "p-medsym",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Tableau 2",
+   "citation": [
+    "parkinsonisme bilatéral",
+    "et symétrique; peut",
+    "comme une maladie de"
+   ]
+  },
+  {
+   "id": "p-lent",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 22",
+   "citation": [
+    "Chez les patients âgés, la dose du traitement dopaminergique doit être augmentée plus lentement"
+   ]
+  },
+  {
+   "id": "p-agonplace",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 27",
+   "citation": [
+    "ils maîtrisent moins efficacement les symptômes moteurs que la lévodopa",
+    "pour remédier à l’atténuation de l’effet thérapeutique de la lévodopa en fin de dose"
+   ]
+  },
+  {
+   "id": "p-entac",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 29",
+   "citation": [
+    "Inefficace en monothérapie, elle est généralement administrée en plus de l’association lévodopa/carbidopa"
+   ]
+  },
+  {
+   "id": "p-fluct",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 26",
+   "citation": [
+    "Aux stades avancés de la maladie de Parkinson, les patients présentent souvent des fluctuations et complications motrices",
+    "généralement par un spécialiste",
+    "Une fois que la constipation est prise en charge"
+   ]
+  },
+  {
+   "id": "p-tot",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Commentaires, cas numéro 1",
+   "citation": [
+    "l’orienter rapidement en physiothérapie, en ergothérapie et en orthophonie, avant que les symptômes ne s’aggravent"
+   ]
+  },
+  {
+   "id": "p-ergo",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Commentaires, cas numéro 2",
+   "citation": [
+    "orienter Gevork vers un ergothérapeute en mesure d’évaluer ses besoins en matière d’appareils fonctionnels"
+   ]
+  },
+  {
+   "id": "p-diet",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Commentaires, cas numéro 1",
+   "citation": [
+    "les modifications alimentaires susceptibles d’améliorer l’absorption et l’efficacité de la",
+    "elle pourrait être orientée chez un diététiste"
+   ]
+  },
+  {
+   "id": "p-epuisement",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Commentaires, cas numéro 2",
+   "citation": [
+    "les proches aidants s’exposent à un risque accru d’épuisement"
+   ]
+  },
+  {
+   "id": "p-fibres",
+   "source": "SRC-FMPE-PARKINSON-2025",
+   "lieu": "Renseignements généraux, point 37",
+   "citation": [
+    "l’augmentation de l’apport en liquides et en fibres, l’exercice physique"
+   ]
+  },
+  {
+   "id": "t-types",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Classification",
+   "citation": [
+    "Resting tremors are visible at rest and occur when a body part is completely supported",
+    "Postural tremors occur when a limb is maintained in a fixed position against gravity",
+    "Intention tremors have a crescendo and increase as the affected body part reaches its target"
+   ]
+  },
+  {
+   "id": "t-physio",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Etiology",
+   "citation": [
+    "It is an action or postural tremor that tends to affect both hands about equally with a small amplitude",
+    "Anxiety",
+    "Consumption of caffeine",
+    "hyperthyroidism"
+   ]
+  },
+  {
+   "id": "t-physmed",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Etiology",
+   "citation": [
+    "theophylline, beta-adrenergic agonists, glucocorticoids, and valproate"
+   ]
+  },
+  {
+   "id": "t-essent",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Table",
+   "citation": [
+    "usually symmetric and affecting both upper extremities and sometimes the head and voice, particularly in patients with a family history of tremor",
+    "May be suppressed with low doses of alcohol"
+   ]
+  },
+  {
+   "id": "t-cereb",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Table",
+   "citation": [
+    "ataxia, dysmetria, dysdiadochokinesia",
+    "MRI of the brain"
+   ]
+  },
+  {
+   "id": "t-wilson",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Table",
+   "citation": [
+    "in children or young adults, often with signs of hepatic failure",
+    "serum ceruloplasmin"
+   ]
+  },
+  {
+   "id": "t-exam",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Physical examination",
+   "citation": [
+    "at rest and fully supported",
+    "holding the arms outstretched",
+    "The patient is walking or doing tasks",
+    "mental distraction tasks (eg, serial subtraction of 7 from 100)"
+   ]
+  },
+  {
+   "id": "t-alarme",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Red flags",
+   "citation": [
+    "Abrupt onset",
+    "Onset in people < 50 and with no family history of benign tremor",
+    "Other neurologic deficits",
+    "Tachycardia and agitation"
+   ]
+  },
+  {
+   "id": "t-propra",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Treatment",
+   "citation": [
+    "Propranolol (or other beta-blockers) is often effective, as is primidone"
+   ]
+  },
+  {
+   "id": "t-compare",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Table",
+   "citation": [
+    "Cogwheel rigidity Normal Facial expression Decreased Normal Gait Decreased arm swing Normal or mild imbalance"
+   ]
+  },
+  {
+   "id": "t-fonct",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Interpretation",
+   "citation": [
+    "Functional tremor is characterized by rapid onset, with variable frequency and distribution"
+   ]
+  },
+  {
+   "id": "t-anti",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Treatment",
+   "citation": [
+    "Anticholinergic medications may be considered in certain cases",
+    "decreased mental concentration, dry mouth, dry eyes, urinary retention",
+    "their adverse effects",
+    "may outweigh their benefits, particularly in older adults"
+   ]
+  },
+  {
+   "id": "t-entrain",
+   "source": "SRC-MERCK-TREMBLEMENT",
+   "lieu": "Table",
+   "citation": [
+    "Increased by attention and lessened by distraction of patient",
+    "change or elimination of tremor as the patient performs a voluntary rhythmic movement with the unaffected limb"
+   ]
+  }
+ ]
+}
