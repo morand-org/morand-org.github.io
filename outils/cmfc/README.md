@@ -425,7 +425,7 @@ que la bonne réponse ; pas de renseignement sans rapport (le vérificateur bloq
 ## Page `/cmfc/` (prototype caché)
 
 **Le guide d'abord** (demande du propriétaire, 24 déc. 2026) : le guide de lecture est l'outil principal d'étude, les banques de questions
-viennent ensuite. L'accueil suit cet ordre : 1. le guide (carte verte, « Reprendre » à la première section non lue, cinq prochains sujets) ;
+viennent ensuite. L'accueil suit cet ordre : 1. le guide (encadré beige, « Reprendre » à la première section non lue, cinq prochains sujets) ;
 2. les banques de questions (sélecteur de format, défi, révision, examen blanc, duel, statistiques) ; 3. les sujets, dont le titre mène au
 guide et le bouton aux questions. `#section-NNN-ancre` pose seulement les questions d'une section, sans limite quotidienne, et la fin
 ramène à cette section. Même présentation partout (accueil, jeu, duel, statistiques, guide) : double filet, arrondis de 4 à 6 px,
@@ -472,6 +472,8 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
 - Style « Gravures » (approuvé par le propriétaire, 22 déc. 2026) : titre et hibou en en-tête, une gravure au trait par mode
   (`cmfc/gravures/*.webp`, dessinées avec Gemini). Elles servent de masque CSS (`.cm-grav[data-grav]`) : la couleur vient de
   `--cm-gravure`, donc un seul fichier sert au clair et au sombre. Un seul bouton plein par écran, les autres au trait.
+- Encadré « Guide de lecture » de l'accueil (23 déc. 2026) : `gravures/guide.webp` garde ses couleurs au clair (signet vert) et sert de
+  masque au sombre ; bouton de lecture plein, à l'encre. Même gravure en tête de `/cmfc/guide/`.
 - Sujets : huit domaines repliables, pour l'affichage seulement (`DOMAINES` dans `cmfc/cmfc.js`), avec recherche et filtres.
   Un sujet absent de la liste paraît sous « Autres sujets ». Le titre ouvre le guide (quand le sujet est écrit), le bouton ouvre la révision du sujet.
 - Tests : scénarios `cmfc` (vignettes), `cmfcExamen` (examen blanc) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.

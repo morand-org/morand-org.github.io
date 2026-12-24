@@ -113,7 +113,7 @@ ${x.blocs.map(bloc).join("\n")}
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><a href="/cmfc/guide/">Guide de lecture</a><span aria-hidden="true">›</span><span>${h(t.titre)}</span></nav>
   <header class="cr-intro cm-tete gl-tete"><div class="cm-tete-texte">
     <p class="gl-rang">Sujet ${t.rang} de ${info.length}</p>
-    <h1 class="cm-titre">${h(t.titre)}</h1>
+    <h1 class="cm-titre">${h(t.titre).replace(/\//g, "/<wbr>")}</h1>
     <p class="gl-chapeau">${tx(s.chapeau)}</p>
     <p class="gl-meta"><span>${min} minutes de lecture</span><span>${obs.length} objectif${obs.length > 1 ? "s" : ""} du CMFC</span><span>${s.sections.length} sections</span><span>${refs.length} sources</span><span>Mis à jour le ${DATE(s.date)}</span></p>
     <p class="gl-actions"><a class="lo-bouton" href="/cmfc/#reviser-${id}">S'exercer sur ce sujet</a>${aPdf ? `<a class="lo-bouton" href="${pdf}" download>PDF</a>` : ""}</p>
@@ -149,7 +149,7 @@ function accueil() {
     <p class="gl-actions"><a class="lo-bouton gl-plein" data-reprendre href="/cmfc/guide/${I.get(ecrits[0]).slug}/">Commencer la lecture</a>${aPdf ? `<a class="lo-bouton" href="/cmfc/guide/pdf/guide-cmfc-complet.pdf" download>PDF complet</a>` : ""}<a class="lo-bouton" href="/cmfc/">Banques de questions</a></p>
     <div class="gl-progres" data-progres hidden><p></p><span class="gl-piste"><i></i></span></div>
     ${AVIS}
-  </div><span class="cm-grav gl-livres" data-grav="livres" role="img" aria-label="Gravure de trois livres empilés, avec un stéthoscope, un rameau et un marteau à réflexes"></span></header>
+  </div><span class="cm-grav gl-livres" data-grav="guide" role="img" aria-label="Gravure de vieux livres reliés, dont un marqué d'un signet vert, avec une loupe et une lampe à huile"></span></header>
   <section class="gl-relire" data-relire hidden aria-labelledby="gl-relire-t"><h2 class="gl-titre-3" id="gl-relire-t">À relire selon vos erreurs</h2><ol></ol></section>
   <section class="cm-section-sujets gl-liste" aria-labelledby="gl-sujets-t">
     <div class="cm-sujets-tete"><h2 class="cm-titre-2" id="gl-sujets-t">Les sujets</h2>

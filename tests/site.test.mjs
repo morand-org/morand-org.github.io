@@ -2180,6 +2180,9 @@ async function cmfcGuide(nav) {
   const fusion = await p.evaluate(() => { const S = window.CmfcSuivi, f = (x, y) => S.reunir({ ...S.vide(), lus: x }, { ...S.vide(), lus: y }).lus; return [f({ a: -5 }, { a: 3 }).a, f({ a: 3 }, { a: -5 }).a, f({}, { b: 2 }).b]; });
   verifier("CMFC, guide : section marquée lue, gardée, comptée à l'accueil, puis retirée ; entre deux appareils, la dernière marque l'emporte", lu[0] === 1 && lu[1].startsWith("1 lue sur") && prog.startsWith("1 section lue") && retire.length === 1 && retire[0] < 0 && fusion.join() === "-5,-5,2", { lu, prog, retire, fusion });
   await ctx.close();
+  { const t = await ouvrir(nav, "/cmfc/guide/", { largeur: 320 }), trop = [], pages = await t.p.$$eval(".gl-sujets a[href]", l => l.map(x => x.getAttribute("href")));
+    for (const h of pages) { await t.p.goto(BASE + h); const d = await t.p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (d > 0) trop.push([h, d]); }
+    verifier("CMFC, guide : aucun sujet ne déborde à 320 px", pages.length === ids.length && !trop.length, { n: pages.length, trop }); await t.ctx.close(); }
   for (const largeur of [320, 390]) { const t = await ouvrir(nav, u, { largeur }); const d = await t.p.evaluate(() => document.documentElement.scrollWidth - innerWidth); verifier(`CMFC, guide : aucun débordement à ${largeur} px`, d <= 0 && !t.erreurs.length, { d, e: t.erreurs }); await t.ctx.close(); }
   // Le guide d'abord : carte en tête de la page CMFC, reprise de lecture, puis les questions d'une section et le retour au guide.
   const lus1 = Object.fromEntries(un.sections.slice(0, -1).map(x => [`${ids[0]}#${x[0]}`, 3]));

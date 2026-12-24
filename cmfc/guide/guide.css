@@ -104,8 +104,8 @@
 .gl-texte .gl-ob li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); margin: 4px 0 0; font: 400 1rem/1.5 var(--sans); color: var(--cp-encre); }
 .gl-texte .gl-ob li::before { content: none; }
 .gl-ob-l { font-weight: 600; color: var(--cm-accent); }
-.gl-ob-ou { white-space: nowrap; font: 500 0.86rem/1.5 var(--sans); }
-.gl-ob-ou a { margin-left: 4px; color: var(--cm-accent); text-underline-offset: 3px; }
+.gl-ob-ou { font: 500 0.86rem/1.5 var(--sans); }
+.gl-ob-ou a { display: inline-block; margin-left: 4px; white-space: nowrap; color: var(--cm-accent); text-underline-offset: 3px; }
 .gl-texte .gl-ob .gl-ob-p { margin: 6px 0 0; font: 400 0.86rem/1.45 var(--sans); color: var(--cp-encre-2); }
 .gl-ob-p span + span { margin-left: 1.2em; }
 .gl-cible { margin: 0 0 22px; padding: 14px 18px 15px; border-radius: 6px; background: var(--cm-accent-pale); }
