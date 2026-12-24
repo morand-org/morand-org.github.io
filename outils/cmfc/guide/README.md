@@ -21,6 +21,17 @@ l'information utile sur chaque sujet et ses sous-sujets ; les questions manquée
 - **Validation** : double contrôle (comparaison au texte de la source, puis seconde passe séparée), mention générale permanente ; pas de
   relecture par un médecin prévue.
 - **Démarrage** : ordre officiel, sans arrêt, publication par groupes sans redemander.
+- **Outil principal** (24 déc. 2026) : le guide passe avant les banques de questions. Chaque section finit par « N questions sur cette
+  section » (`/cmfc/#section-NNN-ancre`), chaque sujet par « Vérifiez ce que vous avez retenu ». Ces blocs ne sont pas dans les PDF et
+  n'en changent pas l'empreinte.
+- **Objectifs du CMFC en évidence** (demande du propriétaire, 24 déc. 2026) : chaque sujet s'ouvre sur « Ce que l'examen évalue » (tous les
+  objectifs du registre, numéro et énoncé officiels mot pour mot, phases, habiletés, liens vers les sections) ; chaque section commence
+  par l'énoncé de ses objectifs, ou dit qu'elle est un complément. Tout vient du registre, rien à écrire dans `sujets/NNN.md`.
+- **Part lue** (demande du propriétaire, 24 déc. 2026) : une petite barre et un pourcentage par sujet, sur la page du guide et dans la liste
+  des sujets de `/cmfc/` (`jauge`, `cmfc/suivi.js`) : sections marquées lues sur le nombre de sections du sujet.
+- **Présentation** (24 déc. 2026) : celle de `/cmfc/` (`cmfc.css`, puis `guide.css`). La gravure `cmfc/gravures/livres.webp` est tirée de
+  celle du hibou, déjà approuvée. Les règles pour téléphone sont limitées à `@media screen`, sinon elles s'appliquent aux PDF.
+  Après un changement de style d'écran qui touche aussi l'impression : mettre `{}` dans `pdf.json`, puis refaire les PDF.
 
 ## Fichiers
 

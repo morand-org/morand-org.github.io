@@ -45,11 +45,15 @@
     <linearGradient id="cp-or-plein" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca3"/><stop offset=".45" stop-color="#d2ad62"/><stop offset="1" stop-color="#9c7631"/></linearGradient>
     <linearGradient id="cp-or-sombre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39a4e"/><stop offset="1" stop-color="#7d5a22"/></linearGradient>
   </defs></svg>
-  <section class="ml-jeu st-carte" aria-labelledby="st-titre">
-    <span class="cm-grav cm-reglage-grav" data-grav="stats" aria-hidden="true"></span>
-    <h1 class="mc-titre" id="st-titre">Statistiques</h1>
-    <div class="mc-barre mc-barre-classement" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
-    <p class="st-note" id="st-compte"></p>
+  <header class="cr-intro cm-tete">
+    <div class="cm-tete-texte">
+      <h1 class="cm-titre" id="st-titre">Statistiques</h1>
+      <p class="cm-chapeau" id="st-compte"></p>
+      <div class="mc-barre" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
+    </div>
+    <span class="cm-grav st-balance" data-grav="stats" aria-hidden="true"></span>
+  </header>
+  <section class="st-carte" aria-labelledby="st-titre">
     <p class="ml-message" id="st-chargement" role="status">Chargement…</p>
     <div id="st-moi" hidden>
       <dl class="st-tuiles" id="st-tuiles"></dl>
@@ -97,13 +101,13 @@
         <h2 id="st-h-duels">Mes duels</h2>
         <p class="st-note" id="st-duels-note"></p>
         <ul class="st-duels" id="st-duels"></ul>
-        <p class="st-centre"><a class="lo-bouton cm-or" href="/cmfc/duel/">Jouer un duel</a></p>
+        <p class="st-go"><a class="lo-bouton cm-or" href="/cmfc/duel/">Jouer un duel</a></p>
       </section>
     </div>
   </section>
 
-  <section class="ml-jeu st-carte" aria-labelledby="st-h-classement">
-    <h2 class="mc-titre" id="st-h-classement">Classements</h2>
+  <section class="st-carte st-classements" aria-labelledby="st-h-classement">
+    <h2 class="cm-titre-2" id="st-h-classement">Classements</h2>
     <p class="mc-message" id="st-ferme" hidden>Les classements du CMFC ouvriront bientôt. D'ici là, vos records et vos duels sont gardés sur cet appareil ; ils y entreront ensuite.</p>
     <div id="st-classement" hidden>
       <div class="mc-choix"><label class="cache" for="st-epreuve">Épreuve</label><select id="st-epreuve"></select></div>

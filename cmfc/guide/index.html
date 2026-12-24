@@ -26,7 +26,7 @@
 <script src="/cmfc/suivi.js" defer></script>
 <script src="/cmfc/guide/guide.js" defer></script>
 </head>
-<body class="cp-corps cm-corps gl-corps" data-accueil data-total="411">
+<body class="cp-corps cm-corps gl-corps" data-accueil data-total="417">
 <header class="cr-tete">
   <a class="cr-marque" href="/">Morand</a>
   <nav class="cr-onglets" aria-label="Outils Morand">
@@ -38,127 +38,134 @@
     <a href="/locomoteur/">MSK</a>
   </nav>
 </header>
-<main class="cp-page gl-page gl-accueil">
+<main class="ml-page cp-page cm-page gl-page gl-accueil">
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><span>Guide de lecture</span></nav>
-  <header class="gl-tete">
-    <p class="gl-rang">Examen CMFC</p>
-    <h1>Guide de lecture</h1>
-    <p class="gl-chapeau">Les 105 sujets de l'examen, dans l'ordre officiel. Chaque affirmation renvoie à sa source, canadienne d'abord.</p>
-    <p class="gl-etat"><b>52 sujets sur 105</b> en ligne ; les autres s'ajoutent au fur et à mesure.</p>
-    
+  <header class="cr-intro cm-tete gl-tete"><div class="cm-tete-texte">
+    <h1 class="cm-titre">Guide de <span>lecture</span></h1>
+    <p class="gl-chapeau">Les 105 sujets de l'examen, dans l'ordre officiel. Chacun part des objectifs du CMFC, énoncés en toutes lettres, et chaque affirmation renvoie à sa source.</p>
+    <p class="gl-etat"><b>53 sujets sur 105</b> en ligne ; les autres s'ajoutent au fur et à mesure.</p>
+    <p class="gl-actions"><a class="lo-bouton gl-plein" data-reprendre href="/cmfc/guide/accident-vasculaire-cerebral/">Commencer la lecture</a><a class="lo-bouton" href="/cmfc/">Banques de questions</a></p>
     <div class="gl-progres" data-progres hidden><p></p><span class="gl-piste"><i></i></span></div>
     <p class="gl-avis">Texte comparé à ses sources, mais <strong>non relu par un médecin</strong>. Il sert à l'étude et ne remplace ni les lignes directrices ni le jugement clinique.</p>
-  </header>
-  <section class="gl-relire" data-relire hidden aria-labelledby="gl-relire-t"><h2 id="gl-relire-t">À relire selon vos erreurs</h2><ol></ol></section>
-  <div class="gl-cherche"><label for="gl-q">Chercher dans le guide</label><input id="gl-q" type="search" autocomplete="off" placeholder="thrombolyse, dose d'épinéphrine…"></div>
-  <ol class="gl-resultats" id="gl-resultats" hidden></ol><p class="gl-aucun" id="gl-aucun" role="status" hidden></p>
-  <ol class="gl-sujets" id="gl-sujets">
-    <li data-id="001" data-n="14"><a href="/cmfc/guide/accident-vasculaire-cerebral/"><span class="gl-num">1</span><span class="gl-su-t">Accident vasculaire cérébral</span><span class="gl-su-p"></span></a></li>
-    <li data-id="002" data-n="9"><a href="/cmfc/guide/allergie/"><span class="gl-num">2</span><span class="gl-su-t">Allergie</span><span class="gl-su-p"></span></a></li>
-    <li data-id="003" data-n="10"><a href="/cmfc/guide/anemie/"><span class="gl-num">3</span><span class="gl-su-t">Anémie</span><span class="gl-su-p"></span></a></li>
-    <li data-id="004" data-n="7"><a href="/cmfc/guide/antibiotiques/"><span class="gl-num">4</span><span class="gl-su-t">Antibiotiques</span><span class="gl-su-p"></span></a></li>
-    <li data-id="005" data-n="9"><a href="/cmfc/guide/anxiete/"><span class="gl-num">5</span><span class="gl-su-t">Anxiété</span><span class="gl-su-p"></span></a></li>
-    <li data-id="006" data-n="7"><a href="/cmfc/guide/apprentissage/"><span class="gl-num">6</span><span class="gl-su-t">Apprentissage (Patients/soi-même)</span><span class="gl-su-p"></span></a></li>
-    <li data-id="007" data-n="7"><a href="/cmfc/guide/aptitude-mentale/"><span class="gl-num">7</span><span class="gl-su-t">Aptitude mentale</span><span class="gl-su-p"></span></a></li>
-    <li data-id="008" data-n="8"><a href="/cmfc/guide/arthropathie/"><span class="gl-num">8</span><span class="gl-su-t">Arthropathie</span><span class="gl-su-p"></span></a></li>
-    <li data-id="009" data-n="7"><a href="/cmfc/guide/asthme/"><span class="gl-num">9</span><span class="gl-su-t">Asthme</span><span class="gl-su-p"></span></a></li>
-    <li data-id="010" data-n="7"><a href="/cmfc/guide/cancer/"><span class="gl-num">10</span><span class="gl-su-t">Cancer</span><span class="gl-su-p"></span></a></li>
-    <li data-id="011" data-n="6"><a href="/cmfc/guide/cardiopathie-ischemique/"><span class="gl-num">11</span><span class="gl-su-t">Cardiopathie ischémique</span><span class="gl-su-p"></span></a></li>
-    <li data-id="012" data-n="7"><a href="/cmfc/guide/cephalee/"><span class="gl-num">12</span><span class="gl-su-t">Céphalée</span><span class="gl-su-p"></span></a></li>
-    <li data-id="013" data-n="6"><a href="/cmfc/guide/cessation-du-tabagisme/"><span class="gl-num">13</span><span class="gl-su-t">Cessation du tabagisme</span><span class="gl-su-p"></span></a></li>
-    <li data-id="014" data-n="8"><a href="/cmfc/guide/contraception/"><span class="gl-num">14</span><span class="gl-su-t">Contraception</span><span class="gl-su-p"></span></a></li>
-    <li data-id="015" data-n="9"><a href="/cmfc/guide/convulsions/"><span class="gl-num">15</span><span class="gl-su-t">Convulsions</span><span class="gl-su-p"></span></a></li>
-    <li data-id="016" data-n="8"><a href="/cmfc/guide/counseling/"><span class="gl-num">16</span><span class="gl-su-t">Counseling</span><span class="gl-su-p"></span></a></li>
-    <li data-id="017" data-n="10"><a href="/cmfc/guide/crise/"><span class="gl-num">17</span><span class="gl-su-t">Crise</span><span class="gl-su-p"></span></a></li>
-    <li data-id="018" data-n="12"><a href="/cmfc/guide/demence/"><span class="gl-num">18</span><span class="gl-su-t">Démence</span><span class="gl-su-p"></span></a></li>
-    <li data-id="019" data-n="9"><a href="/cmfc/guide/depression/"><span class="gl-num">19</span><span class="gl-su-t">Dépression</span><span class="gl-su-p"></span></a></li>
-    <li data-id="020" data-n="8"><a href="/cmfc/guide/dermatologie/"><span class="gl-num">20</span><span class="gl-su-t">Dermatologie</span><span class="gl-su-p"></span></a></li>
-    <li data-id="021" data-n="8"><a href="/cmfc/guide/deshydratation/"><span class="gl-num">21</span><span class="gl-su-t">Déshydratation</span><span class="gl-su-p"></span></a></li>
-    <li data-id="022" data-n="7"><a href="/cmfc/guide/deuil/"><span class="gl-num">22</span><span class="gl-su-t">Deuil</span><span class="gl-su-p"></span></a></li>
-    <li data-id="023" data-n="9"><a href="/cmfc/guide/diabete/"><span class="gl-num">23</span><span class="gl-su-t">Diabète</span><span class="gl-su-p"></span></a></li>
-    <li data-id="024" data-n="8"><a href="/cmfc/guide/diarrhee/"><span class="gl-num">24</span><span class="gl-su-t">Diarrhée</span><span class="gl-su-p"></span></a></li>
-    <li data-id="025" data-n="11"><a href="/cmfc/guide/douleur/"><span class="gl-num">25</span><span class="gl-su-t">Douleur</span><span class="gl-su-p"></span></a></li>
-    <li data-id="026" data-n="10"><a href="/cmfc/guide/douleur-abdominale/"><span class="gl-num">26</span><span class="gl-su-t">Douleur abdominale</span><span class="gl-su-p"></span></a></li>
-    <li data-id="027" data-n="8"><a href="/cmfc/guide/douleur-au-cou/"><span class="gl-num">27</span><span class="gl-su-t">Douleur au cou</span><span class="gl-su-p"></span></a></li>
-    <li data-id="028" data-n="10"><a href="/cmfc/guide/douleur-chronique/"><span class="gl-num">28</span><span class="gl-su-t">Douleur chronique</span><span class="gl-su-p"></span></a></li>
-    <li data-id="029" data-n="6"><a href="/cmfc/guide/douleur-thoracique/"><span class="gl-num">29</span><span class="gl-su-t">Douleur thoracique</span><span class="gl-su-p"></span></a></li>
-    <li data-id="030" data-n="8"><a href="/cmfc/guide/dyspepsie/"><span class="gl-num">30</span><span class="gl-su-t">Dyspepsie</span><span class="gl-su-p"></span></a></li>
-    <li data-id="031" data-n="5"><a href="/cmfc/guide/dysurie/"><span class="gl-num">31</span><span class="gl-su-t">Dysurie</span><span class="gl-su-p"></span></a></li>
-    <li data-id="032" data-n="5"><a href="/cmfc/guide/empoisonnement/"><span class="gl-num">32</span><span class="gl-su-t">Empoisonnement</span><span class="gl-su-p"></span></a></li>
-    <li data-id="033" data-n="5"><a href="/cmfc/guide/enfants/"><span class="gl-num">33</span><span class="gl-su-t">Enfants</span><span class="gl-su-p"></span></a></li>
-    <li data-id="034" data-n="6"><a href="/cmfc/guide/epistaxis/"><span class="gl-num">34</span><span class="gl-su-t">Épistaxis</span><span class="gl-su-p"></span></a></li>
-    <li data-id="035" data-n="5"><a href="/cmfc/guide/eruption-cutanee/"><span class="gl-num">35</span><span class="gl-su-t">Éruption cutanée</span><span class="gl-su-p"></span></a></li>
-    <li data-id="036" data-n="6"><a href="/cmfc/guide/essoufflement/"><span class="gl-num">36</span><span class="gl-su-t">Essoufflement</span><span class="gl-su-p"></span></a></li>
-    <li data-id="037" data-n="7"><a href="/cmfc/guide/etourdissements/"><span class="gl-num">37</span><span class="gl-su-t">Étourdissements</span><span class="gl-su-p"></span></a></li>
-    <li data-id="038" data-n="6"><a href="/cmfc/guide/examen-medical-periodique-depistage/"><span class="gl-num">38</span><span class="gl-su-t">Examen médical périodique/dépistage</span><span class="gl-su-p"></span></a></li>
-    <li data-id="039" data-n="7"><a href="/cmfc/guide/famille/"><span class="gl-num">39</span><span class="gl-su-t">Famille</span><span class="gl-su-p"></span></a></li>
-    <li data-id="040" data-n="7"><a href="/cmfc/guide/fatigue/"><span class="gl-num">40</span><span class="gl-su-t">Fatigue</span><span class="gl-su-p"></span></a></li>
-    <li data-id="041" data-n="6"><a href="/cmfc/guide/faux-croup/"><span class="gl-num">41</span><span class="gl-su-t">Faux croup</span><span class="gl-su-p"></span></a></li>
-    <li data-id="042" data-n="8"><a href="/cmfc/guide/fibrillation-auriculaire/"><span class="gl-num">42</span><span class="gl-su-t">Fibrillation auriculaire</span><span class="gl-su-p"></span></a></li>
-    <li data-id="043" data-n="9"><a href="/cmfc/guide/fievre/"><span class="gl-num">43</span><span class="gl-su-t">Fièvre</span><span class="gl-su-p"></span></a></li>
-    <li data-id="044" data-n="7"><a href="/cmfc/guide/fractures/"><span class="gl-num">44</span><span class="gl-su-t">Fractures</span><span class="gl-su-p"></span></a></li>
-    <li data-id="045" data-n="10"><a href="/cmfc/guide/grossesse/"><span class="gl-num">45</span><span class="gl-su-t">Grossesse</span><span class="gl-su-p"></span></a></li>
-    <li data-id="046" data-n="11"><a href="/cmfc/guide/habitudes-de-vie/"><span class="gl-num">46</span><span class="gl-su-t">Habitudes de vie</span><span class="gl-su-p"></span></a></li>
-    <li data-id="047" data-n="12"><a href="/cmfc/guide/hepatite/"><span class="gl-num">47</span><span class="gl-su-t">Hépatite</span><span class="gl-su-p"></span></a></li>
-    <li data-id="048" data-n="7"><a href="/cmfc/guide/hyperlipidemie/"><span class="gl-num">48</span><span class="gl-su-t">Hyperlipidémie</span><span class="gl-su-p"></span></a></li>
-    <li data-id="049" data-n="8"><a href="/cmfc/guide/hypertension/"><span class="gl-num">49</span><span class="gl-su-t">Hypertension</span><span class="gl-su-p"></span></a></li>
-    <li data-id="050" data-n="8"><a href="/cmfc/guide/immigrants/"><span class="gl-num">50</span><span class="gl-su-t">Immigrants</span><span class="gl-su-p"></span></a></li>
-    <li data-id="051" data-n="6"><a href="/cmfc/guide/immunisation/"><span class="gl-num">51</span><span class="gl-su-t">Immunisation</span><span class="gl-su-p"></span></a></li>
-    <li data-id="052" data-n="7"><a href="/cmfc/guide/incapacite/"><span class="gl-num">52</span><span class="gl-su-t">Incapacité</span><span class="gl-su-p"></span></a></li>
-    <li class="gl-avenir"><span class="gl-num">53</span><span class="gl-su-t">Infections</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">54</span><span class="gl-su-t">Infections des voies respiratoires supérieures</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">55</span><span class="gl-su-t">Infections transmises sexuellement</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">56</span><span class="gl-su-t">Infection urinaire</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">57</span><span class="gl-su-t">Infertilité</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">58</span><span class="gl-su-t">Insomnie</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">59</span><span class="gl-su-t">Insuffisance cardiaque</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">60</span><span class="gl-su-t">Insuffisance rénale</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">61</span><span class="gl-su-t">Lacérations</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">62</span><span class="gl-su-t">Lombalgie</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">63</span><span class="gl-su-t">Maladie chronique</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">64</span><span class="gl-su-t">Maladie pulmonaire obstructive chronique (MPOC)</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">65</span><span class="gl-su-t">Masse au sein</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">66</span><span class="gl-su-t">Mauvaises nouvelles</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">67</span><span class="gl-su-t">Médecine des voyages</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">68</span><span class="gl-su-t">Méningite</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">69</span><span class="gl-su-t">Ménopause</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">70</span><span class="gl-su-t">Nouveau-né</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">71</span><span class="gl-su-t">Obésité</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">72</span><span class="gl-su-t">Œil rouge</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">73</span><span class="gl-su-t">Ostéoporose</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">74</span><span class="gl-su-t">Otalgie</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">75</span><span class="gl-su-t">Parkinsonisme</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">76</span><span class="gl-su-t">Patient difficile</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">77</span><span class="gl-su-t">Personnes âgées</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">78</span><span class="gl-su-t">Perte de connaissance</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">79</span><span class="gl-su-t">Perte de poids</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">80</span><span class="gl-su-t">Pneumonie</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">81</span><span class="gl-su-t">Problèmes médicaux multiples</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">82</span><span class="gl-su-t">Problèmes propres à chaque genre</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">83</span><span class="gl-su-t">Prostate</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">84</span><span class="gl-su-t">Réanimation cardio-respiratoire</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">85</span><span class="gl-su-t">Saignement gastro-intestinal</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">86</span><span class="gl-su-t">Saignement vaginal</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">87</span><span class="gl-su-t">Schizophrénie</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">88</span><span class="gl-su-t">Sexualité</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">89</span><span class="gl-su-t">Soins du nourrisson</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">90</span><span class="gl-su-t">Soins palliatifs</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">91</span><span class="gl-su-t">Somatisation</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">92</span><span class="gl-su-t">Stress</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">93</span><span class="gl-su-t">Suicide</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">94</span><span class="gl-su-t">Thrombose veineuse profonde</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">95</span><span class="gl-su-t">Thyroïde</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">96</span><span class="gl-su-t">Toux</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">97</span><span class="gl-su-t">Traumatisme</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">98</span><span class="gl-su-t">Trouble de comportement</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">99</span><span class="gl-su-t">Trouble de la personnalité</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">100</span><span class="gl-su-t">Troubles alimentaires</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">101</span><span class="gl-su-t">Usage de substances et addiction</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">102</span><span class="gl-su-t">Vaginite</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">103</span><span class="gl-su-t">Viol/agression sexuelle</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">104</span><span class="gl-su-t">Violence familiale (sexuelle, physique, psychologique)</span><span class="gl-su-p">à venir</span></li>
-    <li class="gl-avenir"><span class="gl-num">105</span><span class="gl-su-t">Violence/patient agressif</span><span class="gl-su-p">à venir</span></li>
-  </ol>
+  </div><span class="cm-grav gl-livres" data-grav="guide" role="img" aria-label="Gravure de vieux livres reliés, dont un marqué d'un signet vert, avec une loupe et une lampe à huile"></span></header>
+  <section class="gl-relire" data-relire hidden aria-labelledby="gl-relire-t"><h2 class="gl-titre-3" id="gl-relire-t">À relire selon vos erreurs</h2><ol></ol></section>
+  <section class="cm-section-sujets gl-liste" aria-labelledby="gl-sujets-t">
+    <div class="cm-sujets-tete"><h2 class="cm-titre-2" id="gl-sujets-t">Les sujets</h2>
+      <div class="cm-cherche"><label for="gl-q">Chercher dans le guide</label><input id="gl-q" type="search" autocomplete="off" placeholder="thrombolyse, dose d'épinéphrine…"></div></div>
+    <p class="gl-aucun" id="gl-aucun" role="status" hidden></p><ol class="gl-resultats" id="gl-resultats" hidden></ol>
+    <div id="gl-sujets">
+      <ol class="gl-sujets">
+        <li data-id="001" data-n="14"><a href="/cmfc/guide/accident-vasculaire-cerebral/"><span class="gl-num">1</span><span class="gl-su-t">Accident vasculaire cérébral</span><span class="gl-su-p">15 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="002" data-n="9"><a href="/cmfc/guide/allergie/"><span class="gl-num">2</span><span class="gl-su-t">Allergie</span><span class="gl-su-p">14 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="003" data-n="10"><a href="/cmfc/guide/anemie/"><span class="gl-num">3</span><span class="gl-su-t">Anémie</span><span class="gl-su-p">12 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="004" data-n="7"><a href="/cmfc/guide/antibiotiques/"><span class="gl-num">4</span><span class="gl-su-t">Antibiotiques</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="005" data-n="9"><a href="/cmfc/guide/anxiete/"><span class="gl-num">5</span><span class="gl-su-t">Anxiété</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="006" data-n="7"><a href="/cmfc/guide/apprentissage/"><span class="gl-num">6</span><span class="gl-su-t">Apprentissage (Patients/soi-même)</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="007" data-n="7"><a href="/cmfc/guide/aptitude-mentale/"><span class="gl-num">7</span><span class="gl-su-t">Aptitude mentale</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="008" data-n="8"><a href="/cmfc/guide/arthropathie/"><span class="gl-num">8</span><span class="gl-su-t">Arthropathie</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="009" data-n="7"><a href="/cmfc/guide/asthme/"><span class="gl-num">9</span><span class="gl-su-t">Asthme</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="010" data-n="7"><a href="/cmfc/guide/cancer/"><span class="gl-num">10</span><span class="gl-su-t">Cancer</span><span class="gl-su-p">8 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="011" data-n="6"><a href="/cmfc/guide/cardiopathie-ischemique/"><span class="gl-num">11</span><span class="gl-su-t">Cardiopathie ischémique</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="012" data-n="7"><a href="/cmfc/guide/cephalee/"><span class="gl-num">12</span><span class="gl-su-t">Céphalée</span><span class="gl-su-p">8 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="013" data-n="6"><a href="/cmfc/guide/cessation-du-tabagisme/"><span class="gl-num">13</span><span class="gl-su-t">Cessation du tabagisme</span><span class="gl-su-p">6 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="014" data-n="8"><a href="/cmfc/guide/contraception/"><span class="gl-num">14</span><span class="gl-su-t">Contraception</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="015" data-n="9"><a href="/cmfc/guide/convulsions/"><span class="gl-num">15</span><span class="gl-su-t">Convulsions</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="016" data-n="8"><a href="/cmfc/guide/counseling/"><span class="gl-num">16</span><span class="gl-su-t">Counseling</span><span class="gl-su-p">12 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="017" data-n="10"><a href="/cmfc/guide/crise/"><span class="gl-num">17</span><span class="gl-su-t">Crise</span><span class="gl-su-p">11 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="018" data-n="12"><a href="/cmfc/guide/demence/"><span class="gl-num">18</span><span class="gl-su-t">Démence</span><span class="gl-su-p">14 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="019" data-n="9"><a href="/cmfc/guide/depression/"><span class="gl-num">19</span><span class="gl-su-t">Dépression</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="020" data-n="8"><a href="/cmfc/guide/dermatologie/"><span class="gl-num">20</span><span class="gl-su-t">Dermatologie</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="021" data-n="8"><a href="/cmfc/guide/deshydratation/"><span class="gl-num">21</span><span class="gl-su-t">Déshydratation</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="022" data-n="7"><a href="/cmfc/guide/deuil/"><span class="gl-num">22</span><span class="gl-su-t">Deuil</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="023" data-n="9"><a href="/cmfc/guide/diabete/"><span class="gl-num">23</span><span class="gl-su-t">Diabète</span><span class="gl-su-p">11 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="024" data-n="8"><a href="/cmfc/guide/diarrhee/"><span class="gl-num">24</span><span class="gl-su-t">Diarrhée</span><span class="gl-su-p">11 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="025" data-n="11"><a href="/cmfc/guide/douleur/"><span class="gl-num">25</span><span class="gl-su-t">Douleur</span><span class="gl-su-p">11 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="026" data-n="10"><a href="/cmfc/guide/douleur-abdominale/"><span class="gl-num">26</span><span class="gl-su-t">Douleur abdominale</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="027" data-n="8"><a href="/cmfc/guide/douleur-au-cou/"><span class="gl-num">27</span><span class="gl-su-t">Douleur au cou</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="028" data-n="10"><a href="/cmfc/guide/douleur-chronique/"><span class="gl-num">28</span><span class="gl-su-t">Douleur chronique</span><span class="gl-su-p">11 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="029" data-n="6"><a href="/cmfc/guide/douleur-thoracique/"><span class="gl-num">29</span><span class="gl-su-t">Douleur thoracique</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="030" data-n="8"><a href="/cmfc/guide/dyspepsie/"><span class="gl-num">30</span><span class="gl-su-t">Dyspepsie</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="031" data-n="5"><a href="/cmfc/guide/dysurie/"><span class="gl-num">31</span><span class="gl-su-t">Dysurie</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="032" data-n="5"><a href="/cmfc/guide/empoisonnement/"><span class="gl-num">32</span><span class="gl-su-t">Empoisonnement</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="033" data-n="5"><a href="/cmfc/guide/enfants/"><span class="gl-num">33</span><span class="gl-su-t">Enfants</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="034" data-n="6"><a href="/cmfc/guide/epistaxis/"><span class="gl-num">34</span><span class="gl-su-t">Épistaxis</span><span class="gl-su-p">8 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="035" data-n="5"><a href="/cmfc/guide/eruption-cutanee/"><span class="gl-num">35</span><span class="gl-su-t">Éruption cutanée</span><span class="gl-su-p">11 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="036" data-n="6"><a href="/cmfc/guide/essoufflement/"><span class="gl-num">36</span><span class="gl-su-t">Essoufflement</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="037" data-n="7"><a href="/cmfc/guide/etourdissements/"><span class="gl-num">37</span><span class="gl-su-t">Étourdissements</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="038" data-n="6"><a href="/cmfc/guide/examen-medical-periodique-depistage/"><span class="gl-num">38</span><span class="gl-su-t">Examen médical périodique/dépistage</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="039" data-n="7"><a href="/cmfc/guide/famille/"><span class="gl-num">39</span><span class="gl-su-t">Famille</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="040" data-n="7"><a href="/cmfc/guide/fatigue/"><span class="gl-num">40</span><span class="gl-su-t">Fatigue</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="041" data-n="6"><a href="/cmfc/guide/faux-croup/"><span class="gl-num">41</span><span class="gl-su-t">Faux croup</span><span class="gl-su-p">7 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="042" data-n="8"><a href="/cmfc/guide/fibrillation-auriculaire/"><span class="gl-num">42</span><span class="gl-su-t">Fibrillation auriculaire</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="043" data-n="9"><a href="/cmfc/guide/fievre/"><span class="gl-num">43</span><span class="gl-su-t">Fièvre</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="044" data-n="7"><a href="/cmfc/guide/fractures/"><span class="gl-num">44</span><span class="gl-su-t">Fractures</span><span class="gl-su-p">8 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="045" data-n="10"><a href="/cmfc/guide/grossesse/"><span class="gl-num">45</span><span class="gl-su-t">Grossesse</span><span class="gl-su-p">20 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="046" data-n="11"><a href="/cmfc/guide/habitudes-de-vie/"><span class="gl-num">46</span><span class="gl-su-t">Habitudes de vie</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="047" data-n="12"><a href="/cmfc/guide/hepatite/"><span class="gl-num">47</span><span class="gl-su-t">Hépatite</span><span class="gl-su-p">13 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="048" data-n="7"><a href="/cmfc/guide/hyperlipidemie/"><span class="gl-num">48</span><span class="gl-su-t">Hyperlipidémie</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="049" data-n="8"><a href="/cmfc/guide/hypertension/"><span class="gl-num">49</span><span class="gl-su-t">Hypertension</span><span class="gl-su-p">10 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="050" data-n="8"><a href="/cmfc/guide/immigrants/"><span class="gl-num">50</span><span class="gl-su-t">Immigrants</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="051" data-n="6"><a href="/cmfc/guide/immunisation/"><span class="gl-num">51</span><span class="gl-su-t">Immunisation</span><span class="gl-su-p">11 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="052" data-n="7"><a href="/cmfc/guide/incapacite/"><span class="gl-num">52</span><span class="gl-su-t">Incapacité</span><span class="gl-su-p">9 min</span><span class="gl-su-j"></span></a></li>
+        <li data-id="053" data-n="6"><a href="/cmfc/guide/infections/"><span class="gl-num">53</span><span class="gl-su-t">Infections</span><span class="gl-su-p">7 min</span><span class="gl-su-j"></span></a></li>
+      </ol>
+      <h3 class="gl-titre-3">À venir</h3>
+      <ol class="gl-sujets gl-suite">
+        <li class="gl-avenir" value="54"><span class="gl-num">54</span><span class="gl-su-t">Infections des voies respiratoires supérieures</span></li>
+        <li class="gl-avenir" value="55"><span class="gl-num">55</span><span class="gl-su-t">Infections transmises sexuellement</span></li>
+        <li class="gl-avenir" value="56"><span class="gl-num">56</span><span class="gl-su-t">Infection urinaire</span></li>
+        <li class="gl-avenir" value="57"><span class="gl-num">57</span><span class="gl-su-t">Infertilité</span></li>
+        <li class="gl-avenir" value="58"><span class="gl-num">58</span><span class="gl-su-t">Insomnie</span></li>
+        <li class="gl-avenir" value="59"><span class="gl-num">59</span><span class="gl-su-t">Insuffisance cardiaque</span></li>
+        <li class="gl-avenir" value="60"><span class="gl-num">60</span><span class="gl-su-t">Insuffisance rénale</span></li>
+        <li class="gl-avenir" value="61"><span class="gl-num">61</span><span class="gl-su-t">Lacérations</span></li>
+        <li class="gl-avenir" value="62"><span class="gl-num">62</span><span class="gl-su-t">Lombalgie</span></li>
+        <li class="gl-avenir" value="63"><span class="gl-num">63</span><span class="gl-su-t">Maladie chronique</span></li>
+        <li class="gl-avenir" value="64"><span class="gl-num">64</span><span class="gl-su-t">Maladie pulmonaire obstructive chronique (MPOC)</span></li>
+        <li class="gl-avenir" value="65"><span class="gl-num">65</span><span class="gl-su-t">Masse au sein</span></li>
+        <li class="gl-avenir" value="66"><span class="gl-num">66</span><span class="gl-su-t">Mauvaises nouvelles</span></li>
+        <li class="gl-avenir" value="67"><span class="gl-num">67</span><span class="gl-su-t">Médecine des voyages</span></li>
+        <li class="gl-avenir" value="68"><span class="gl-num">68</span><span class="gl-su-t">Méningite</span></li>
+        <li class="gl-avenir" value="69"><span class="gl-num">69</span><span class="gl-su-t">Ménopause</span></li>
+        <li class="gl-avenir" value="70"><span class="gl-num">70</span><span class="gl-su-t">Nouveau-né</span></li>
+        <li class="gl-avenir" value="71"><span class="gl-num">71</span><span class="gl-su-t">Obésité</span></li>
+        <li class="gl-avenir" value="72"><span class="gl-num">72</span><span class="gl-su-t">Œil rouge</span></li>
+        <li class="gl-avenir" value="73"><span class="gl-num">73</span><span class="gl-su-t">Ostéoporose</span></li>
+        <li class="gl-avenir" value="74"><span class="gl-num">74</span><span class="gl-su-t">Otalgie</span></li>
+        <li class="gl-avenir" value="75"><span class="gl-num">75</span><span class="gl-su-t">Parkinsonisme</span></li>
+        <li class="gl-avenir" value="76"><span class="gl-num">76</span><span class="gl-su-t">Patient difficile</span></li>
+        <li class="gl-avenir" value="77"><span class="gl-num">77</span><span class="gl-su-t">Personnes âgées</span></li>
+        <li class="gl-avenir" value="78"><span class="gl-num">78</span><span class="gl-su-t">Perte de connaissance</span></li>
+        <li class="gl-avenir" value="79"><span class="gl-num">79</span><span class="gl-su-t">Perte de poids</span></li>
+        <li class="gl-avenir" value="80"><span class="gl-num">80</span><span class="gl-su-t">Pneumonie</span></li>
+        <li class="gl-avenir" value="81"><span class="gl-num">81</span><span class="gl-su-t">Problèmes médicaux multiples</span></li>
+        <li class="gl-avenir" value="82"><span class="gl-num">82</span><span class="gl-su-t">Problèmes propres à chaque genre</span></li>
+        <li class="gl-avenir" value="83"><span class="gl-num">83</span><span class="gl-su-t">Prostate</span></li>
+        <li class="gl-avenir" value="84"><span class="gl-num">84</span><span class="gl-su-t">Réanimation cardio-respiratoire</span></li>
+        <li class="gl-avenir" value="85"><span class="gl-num">85</span><span class="gl-su-t">Saignement gastro-intestinal</span></li>
+        <li class="gl-avenir" value="86"><span class="gl-num">86</span><span class="gl-su-t">Saignement vaginal</span></li>
+        <li class="gl-avenir" value="87"><span class="gl-num">87</span><span class="gl-su-t">Schizophrénie</span></li>
+        <li class="gl-avenir" value="88"><span class="gl-num">88</span><span class="gl-su-t">Sexualité</span></li>
+        <li class="gl-avenir" value="89"><span class="gl-num">89</span><span class="gl-su-t">Soins du nourrisson</span></li>
+        <li class="gl-avenir" value="90"><span class="gl-num">90</span><span class="gl-su-t">Soins palliatifs</span></li>
+        <li class="gl-avenir" value="91"><span class="gl-num">91</span><span class="gl-su-t">Somatisation</span></li>
+        <li class="gl-avenir" value="92"><span class="gl-num">92</span><span class="gl-su-t">Stress</span></li>
+        <li class="gl-avenir" value="93"><span class="gl-num">93</span><span class="gl-su-t">Suicide</span></li>
+        <li class="gl-avenir" value="94"><span class="gl-num">94</span><span class="gl-su-t">Thrombose veineuse profonde</span></li>
+        <li class="gl-avenir" value="95"><span class="gl-num">95</span><span class="gl-su-t">Thyroïde</span></li>
+        <li class="gl-avenir" value="96"><span class="gl-num">96</span><span class="gl-su-t">Toux</span></li>
+        <li class="gl-avenir" value="97"><span class="gl-num">97</span><span class="gl-su-t">Traumatisme</span></li>
+        <li class="gl-avenir" value="98"><span class="gl-num">98</span><span class="gl-su-t">Trouble de comportement</span></li>
+        <li class="gl-avenir" value="99"><span class="gl-num">99</span><span class="gl-su-t">Trouble de la personnalité</span></li>
+        <li class="gl-avenir" value="100"><span class="gl-num">100</span><span class="gl-su-t">Troubles alimentaires</span></li>
+        <li class="gl-avenir" value="101"><span class="gl-num">101</span><span class="gl-su-t">Usage de substances et addiction</span></li>
+        <li class="gl-avenir" value="102"><span class="gl-num">102</span><span class="gl-su-t">Vaginite</span></li>
+        <li class="gl-avenir" value="103"><span class="gl-num">103</span><span class="gl-su-t">Viol/agression sexuelle</span></li>
+        <li class="gl-avenir" value="104"><span class="gl-num">104</span><span class="gl-su-t">Violence familiale (sexuelle, physique, psychologique)</span></li>
+        <li class="gl-avenir" value="105"><span class="gl-num">105</span><span class="gl-su-t">Violence/patient agressif</span></li>
+      </ol>
+    </div>
+  </section>
 </main>
 </body>
 </html>

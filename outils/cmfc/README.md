@@ -424,6 +424,13 @@ que la bonne réponse ; pas de renseignement sans rapport (le vérificateur bloq
 
 ## Page `/cmfc/` (prototype caché)
 
+**Le guide d'abord** (demande du propriétaire, 24 déc. 2026) : le guide de lecture est l'outil principal d'étude, les banques de questions
+viennent ensuite. L'accueil suit cet ordre : 1. le guide (encadré beige, « Reprendre » à la première section non lue, cinq prochains sujets) ;
+2. les banques de questions (sélecteur de format, défi, révision, examen blanc, duel, statistiques) ; 3. les sujets, dont le titre mène au
+guide et le bouton aux questions. `#section-NNN-ancre` pose seulement les questions d'une section, sans limite quotidienne, et la fin
+ramène à cette section. Même présentation partout (accueil, jeu, duel, statistiques, guide) : double filet, arrondis de 4 à 6 px,
+étiquettes en minuscules, un seul bouton plein par écran.
+
 Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site ; depuis le 19 déc. 2026, seul un petit lien de
 l'accueil y mène (« Examen CMFC » dans l'en-tête sur ordinateur, « CMFC » au téléphone, demande du propriétaire) ; progrès gardés sur
 l'appareil (`localStorage` « morand-cmfc-v2 » ; la v1, en questions isolées numérotées autrement, est abandonnée), sans compte ni
@@ -437,7 +444,7 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
   rétrécit par crans pour tenir (`ajuster()`) ; sur un petit téléphone, un long cas se lit d'abord seul (« Voir les choix »), puis se
   replie (« Relire le cas »). La correction s'ouvre à droite sur ordinateur, en panneau au bas de l'écran sur téléphone et tablette ;
   « Question suivante » est toujours visible. Test : `SCENARIOS=cmfcEcran`.
-- Sélecteur de format en haut de la page (« Vignettes CMFC » ou « Questions éclair »), gardé sur l'appareil. Défi du jour et
+- Sélecteur de format en tête des banques de questions (« Vignettes CMFC » ou « Questions éclair »), gardé sur l'appareil. Défi du jour et
   révision existent dans les deux formats, chacun avec son propre défi et sa propre limite de nouvelles questions ; la maîtrise d'un
   sujet compte les deux formats.
 - Défi du jour (vignettes) : des cas entiers, de sujets différents, qui font 10 questions (3 ou 4 cas), les mêmes pour tous le même jour
@@ -466,9 +473,9 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
   (`cmfc/gravures/*.webp`, dessinées avec Gemini). Elles servent de masque CSS (`.cm-grav[data-grav]`) : la couleur vient de
   `--cm-gravure`, donc un seul fichier sert au clair et au sombre. Un seul bouton plein par écran, les autres au trait.
 - Encadré « Guide de lecture » de l'accueil (23 déc. 2026) : `gravures/guide.webp` garde ses couleurs au clair (signet vert) et sert de
-  masque au sombre ; bouton « Lire » plein, à l'encre.
+  masque au sombre ; bouton de lecture plein, à l'encre. Même gravure en tête de `/cmfc/guide/`.
 - Sujets : huit domaines repliables, pour l'affichage seulement (`DOMAINES` dans `cmfc/cmfc.js`), avec recherche et filtres.
-  Un sujet absent de la liste paraît sous « Autres sujets ». Toucher un sujet ouvre sa révision.
+  Un sujet absent de la liste paraît sous « Autres sujets ». Le titre ouvre le guide (quand le sujet est écrit), le bouton ouvre la révision du sujet.
 - Tests : scénarios `cmfc` (vignettes), `cmfcExamen` (examen blanc) et `cmfcEclair` (questions éclair) de `tests/site.test.mjs`.
 
 ## Comptes, statistiques et duels (22 décembre 2026)
@@ -476,7 +483,7 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
 Mêmes comptes que Géographie (`capitales/compte/compte.js` : connexion Google, pseudo, portrait), facultatifs.
 
 - `cmfc/suivi.js` : progrès de l'appareil (`morand-cmfc-v2`), réunion de deux appareils, envoi au compte, classements.
-- `/cmfc/statistiques/` : réussite par sujet, par phase et par milieu, sujets à revoir, 30 derniers jours, duels (privé) ;
+- `/cmfc/statistiques/` : sections du guide lues, réussite par sujet, par phase et par milieu, sujets à revoir, 30 derniers jours, duels (privé) ;
   classements publics : duels, défi du jour (vignettes, éclair), contre-la-montre (2 et 5 min) et série. Seules les parties
   « tous les sujets » y entrent.
 - `/cmfc/duel/` : deux joueurs, chacun sur son appareil, code de 4 lettres ; questions éclair, tous les sujets (un sujet différent

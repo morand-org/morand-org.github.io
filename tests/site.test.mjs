@@ -2026,7 +2026,7 @@ async function cmfc(nav) {
   // Retour à l'accueil : défi fait (score), série d'un jour ; « Voir » rouvre le résultat sans rejouer.
   await p.click("#cm-fin-accueil"); await p.waitForTimeout(80);
   const ac = await p.evaluate(() => ({ etat: document.querySelector("#cm-defi-etat").textContent, bouton: document.querySelector("#cm-defi-go").textContent,
-    serie: document.querySelector("#cm-defi-serie").textContent, vues: Object.fromEntries([...document.querySelectorAll(".cm-sujet-l")].map(li => [li.querySelector("h3").textContent, li.querySelector(".cm-sujet-etat").textContent])) }));
+    serie: document.querySelector("#cm-defi-serie").textContent, vues: Object.fromEntries([...document.querySelectorAll(".cm-sujet-l")].map(li => [li.querySelector("h3").textContent, li.querySelector(".cm-sujet-go").title])) }));
   await p.click("#cm-defi-go"); await p.waitForTimeout(80);
   const revoir = await p.evaluate(() => !document.querySelector("#cm-fin").hidden && document.querySelector("#cm-partie").hidden);
   const vuesParSujet = B.sujets.map(s => vues.filter(id => Q.get(id).sujet === s.id).length);
@@ -2174,12 +2174,31 @@ async function cmfcGuide(nav) {
   verifier("CMFC, guide : page d'un sujet, sections de renvois.json, notes vers des sources présentes", !s.morts && s.sec.join() === un.sections.map(x => x[0]).join() && s.sources === s.notes && !erreurs.length, { ...s, erreurs });
   await p.click(`[data-lu="${s.sec[1]}"]`); await p.reload(); await p.waitForTimeout(200);
   const lu = await p.evaluate(() => [document.querySelectorAll('[data-lu][aria-pressed="true"]').length, document.querySelector("[data-lu-total]").textContent]);
-  await p.goto(BASE + "/cmfc/guide/"); await p.waitForTimeout(300); const prog = await p.textContent("[data-progres] p");
+  await p.goto(BASE + "/cmfc/guide/"); await p.waitForTimeout(300); const prog = await p.textContent("[data-progres] p"), jauges = await p.evaluate(id => { const j = document.querySelector(`.gl-sujets [data-id="${id}"] .cm-jauge`); return { pc: j.textContent.replace(/\u00a0/g, " "), large: j.querySelector("i").getBoundingClientRect().width > 0, n: document.querySelectorAll(".gl-sujets .cm-jauge").length, zero: document.querySelectorAll(".gl-sujets .cm-jauge-0").length }; }, ids[0]);
+  verifier("CMFC, guide : une barre et un pourcentage de lecture par sujet", jauges.pc === `${Math.round(100 / un.sections.length)} %` && jauges.large && jauges.n === ids.length && jauges.zero === ids.length - 1, jauges);
   await p.goto(BASE + u); await p.click(`[data-lu="${s.sec[1]}"]`); const retire = await p.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k)).lus), CLE);
   const fusion = await p.evaluate(() => { const S = window.CmfcSuivi, f = (x, y) => S.reunir({ ...S.vide(), lus: x }, { ...S.vide(), lus: y }).lus; return [f({ a: -5 }, { a: 3 }).a, f({ a: 3 }, { a: -5 }).a, f({}, { b: 2 }).b]; });
   verifier("CMFC, guide : section marquée lue, gardée, comptée à l'accueil, puis retirée ; entre deux appareils, la dernière marque l'emporte", lu[0] === 1 && lu[1].startsWith("1 lue sur") && prog.startsWith("1 section lue") && retire.length === 1 && retire[0] < 0 && fusion.join() === "-5,-5,2", { lu, prog, retire, fusion });
   await ctx.close();
+  { const t = await ouvrir(nav, "/cmfc/guide/", { largeur: 320 }), trop = [], pages = await t.p.$$eval(".gl-sujets a[href]", l => l.map(x => x.getAttribute("href")));
+    for (const h of pages) { await t.p.goto(BASE + h); const d = await t.p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (d > 0) trop.push([h, d]); }
+    verifier("CMFC, guide : aucun sujet ne déborde à 320 px", pages.length === ids.length && !trop.length, { n: pages.length, trop }); await t.ctx.close(); }
   for (const largeur of [320, 390]) { const t = await ouvrir(nav, u, { largeur }); const d = await t.p.evaluate(() => document.documentElement.scrollWidth - innerWidth); verifier(`CMFC, guide : aucun débordement à ${largeur} px`, d <= 0 && !t.erreurs.length, { d, e: t.erreurs }); await t.ctx.close(); }
+  // Le guide d'abord : carte en tête de la page CMFC, reprise de lecture, puis les questions d'une section et le retour au guide.
+  const lus1 = Object.fromEntries(un.sections.slice(0, -1).map(x => [`${ids[0]}#${x[0]}`, 3]));
+  const h = await ouvrir(nav, "/cmfc/", { largeur: 1280 }); await h.p.waitForTimeout(500);
+  const g0 = await h.p.evaluate(() => { const c = document.querySelector("#cm-accueil .cm-guide"), b = document.querySelector("#cm-defi-go"); return { avant: !!(c && b && c.compareDocumentPosition(b) & 4), go: document.querySelector("#cm-guide-go").getAttribute("href"), txt: document.querySelector("#cm-guide-go").textContent, suite: document.querySelectorAll("#cm-guide-suite a").length,
+    sujets: [...document.querySelectorAll(".cm-sujet-l h3 a")].map(x => x.getAttribute("href")) }; });
+  const g1 = await h.p.evaluate(([u, k]) => { const S = window.CmfcSuivi, m = S.lire(); m.lus = Object.fromEntries(k.map(x => [x, 3])); S.ecrire(m); return m.lus; }, [u, Object.keys(lus1)]);
+  await h.p.reload(); await h.p.waitForTimeout(500); const g2 = await h.p.evaluate(() => ({ go: document.querySelector("#cm-guide-go").getAttribute("href"), txt: document.querySelector("#cm-guide-go").textContent }));
+  verifier("CMFC : le guide vient en premier, chaque sujet écrit y mène, et « Reprendre » ouvre la première section non lue", g0.avant && g0.go.startsWith("/cmfc/guide/") && g0.suite === 5 && g0.sujets.length === ids.length && g0.sujets.includes(u) && g2.go === `${u}#${un.sections.at(-1)[0]}` && /Reprendre/.test(g2.txt) && !h.erreurs.length, { ...g0, sujets: g0.sujets.length, g1, g2, e: h.erreurs });
+  const anc = un.sections.find((x, i) => Object.values(R.q).some((k, j) => k === i && Object.keys(R.q)[j].slice(2, 5) === ids[0]))[0], rang = un.sections.findIndex(x => x[0] === anc);
+  const attendues = Object.entries(R.q).filter(([q, k]) => q.slice(2, 5) === ids[0] && k === rang).length;
+  await h.p.goto(BASE + u); await h.p.click(`#${anc} .gl-ex`); await h.p.waitForSelector("#cm-partie:not([hidden])"); await h.p.waitForTimeout(200);
+  const sur = await h.p.textContent("#cm-partie .ml-sur"), qs = await h.p.getAttribute("#cm-partie", "data-question"); await h.p.click("#cm-choix [data-k=\"0\"]"); if (await h.p.isVisible("#cm-valider")) await h.p.click("#cm-valider"); await h.p.click("#cm-terminer"); await h.p.waitForTimeout(200);
+  const retourG = await h.p.getAttribute("#cm-fin-guide", "href");
+  verifier("CMFC, guide : « questions sur cette section » ne pose que celles de la section, et la fin y ramène", R.q[qs] === rang && sur.includes(`1 / ${attendues}`) && retourG === `${u}#${anc}` && !h.erreurs.length, { qs, sur, attendues, retourG, e: h.erreurs });
+  await h.ctx.close();
   // Depuis les questions : le lien sous la correction, la liste à la fin et les statistiques mènent à la section de renvois.json.
   const E = B.eclair.filter(q => q.sujet === ids[0]), stock = { [CLE]: JSON.stringify({ format: "eclair", rep: { [E[0].id]: { n: 2, ok: 0, boite: 0, due: "2099-01-01" } } }) }, lien = q => { const x = un.sections[R.q[q]]; return `${u}#${x[0]}`; };
   // (Le stockage de départ est remis à chaque page : les statistiques ne voient que E[0].)
@@ -2207,7 +2226,7 @@ async function cmfcEclair(nav) {
   const a = await p.evaluate(c => ({ aide: document.querySelector("#cm-format-aide").textContent, tag: document.querySelector("#cm-defi-tag").textContent,
     cartes: [...document.querySelectorAll("#cm-accueil .cp-mode")].filter(e => e.offsetParent !== null).length, domaines: document.querySelectorAll("#cm-sujets .cm-domaine").length,
     chrono: document.querySelector("#cm-chrono-etat").textContent, serie: document.querySelector("#cm-serie-etat").textContent,
-    format: JSON.parse(localStorage.getItem(c)).format, hyp: [...document.querySelectorAll(".cm-sujet-l")].find(li => li.querySelector("h3").textContent === "Hypertension").querySelector(".cm-sujet-etat").textContent }), CLE);
+    format: JSON.parse(localStorage.getItem(c)).format, hyp: [...document.querySelectorAll(".cm-sujet-l")].find(li => li.querySelector("h3").textContent === "Hypertension").querySelector(".cm-sujet-go").title }), CLE);
   const nHyp = B.questions.filter(q => q.sujet === "049").length, nHypE = B.eclair.filter(q => q.sujet === "049").length;
   verifier("CMFC éclair, accueil : quatre modes (défi, révision, contre-la-montre, série), duel et statistiques, aide du format, choix gardé ; chaque sujet compte ses questions en cas et éclair",
     a.cartes === 6 && a.aide.startsWith("Une phrase, quatre choix courts") && a.tag.startsWith("10 questions éclair") && a.domaines === 8 && a.chrono === "2 ou 5 minutes"
@@ -2444,6 +2463,12 @@ function fichiers() {
   verifier("CMFC : duel et statistiques non indexés, sans style ni script en ligne, avec les comptes de Géographie", ["cmfc/duel/index.html", "cmfc/statistiques/index.html", "cmfc/guide/index.html", ...Object.values(JSON.parse(lire("cmfc/guide/renvois.json")).sujets).map(s => `cmfc/guide/${s.slug}/index.html`)].every(f => { const h = lire(f);
     return h.includes('<meta name="robots" content="noindex, nofollow">') && !/ style="|<script(?! src)/.test(h) && h.includes('src="/capitales/compte/compte.js"') && h.includes('src="/cmfc/suivi.js"'); }));
   const cmOutil = args => { try { execFileSync("node", args, { cwd: RACINE, stdio: "pipe" }); return true; } catch (e) { return String(e.stdout || "") + String(e.stderr || ""); } };
+  const glPages = Object.values(JSON.parse(lire("cmfc/guide/renvois.json")).sujets).map(s => `cmfc/guide/${s.slug}/index.html`);
+  verifier("CMFC, guide : aucun code de lien « {NNN# » resté dans une page, gravure et questions du sujet présentes", glPages.every(f => { const h = lire(f); return !/\{\d{3}#/.test(h) && h.includes('class="cm-grav gl-livres"') && h.includes('class="gl-verif"'); }) && fs.existsSync(path.join(RACINE, "cmfc/gravures/livres.webp")), glPages.filter(f => /\{\d{3}#/.test(lire(f))));
+  const glObj = Object.entries(JSON.parse(lire("cmfc/guide/renvois.json")).sujets).filter(([id, s]) => { const h = lire(`cmfc/guide/${s.slug}/index.html`), tete = h.slice(h.indexOf('class="gl-examen"'), h.indexOf("</ol></section>")).replace(/<[^>]+>/g, "").replace(/\u00a0/g, " ").replace(/&amp;/g, "&");
+    const f = fs.readdirSync(path.join(RACINE, "outils/cmfc/registre")).find(x => x.startsWith(id + "-")), l = JSON.parse(lire("outils/cmfc/registre/" + f)).objectifs;
+    return !l.every(o => tete.includes(o.texte_element.replace(/\u00a0/g, " ")) && tete.includes((o.texte_sous_element || "").replace(/\u00a0/g, " "))) || (h.match(/class="gl-cible"|class="gl-hors"/g) || []).length !== s.sections.length; }).map(([id]) => id);
+  verifier("CMFC, guide : tous les objectifs officiels, mot pour mot, en tête de chaque sujet, et ceux de chaque section à son début", !glObj.length, glObj);
   const glTextes = cmOutil(["outils/cmfc/guide/verifier-guide.mjs"]), glAJour = cmOutil(["outils/cmfc/guide/construire-guide.mjs", "--verifier"]), glPdf = cmOutil(["outils/cmfc/guide/construire-pdf.cjs", "--verifier"]);
   verifier("CMFC, guide : textes conformes à leurs passages cités, pages et PDF à jour", glTextes === true && glAJour === true && glPdf === true, { glTextes, glAJour, glPdf });
   const cmBanque = cmOutil(["outils/cmfc/verifier-banque.mjs"]), cmAJour = cmOutil(["outils/cmfc/construire-banque.mjs", "--verifier"]);

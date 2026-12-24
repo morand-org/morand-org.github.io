@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Examen CMFC | Morand</title>
-<meta name="description" content="Préparation à l'examen de certification en médecine de famille du CMFC : cas cliniques au format des SAMP et questions éclair, défi du jour, révision espacée, contre-la-montre.">
+<meta name="description" content="Préparation à l'examen de certification en médecine de famille du CMFC : guide de lecture des 105 sujets, puis cas cliniques au format des SAMP et questions éclair, défi du jour et révision espacée.">
 <meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
@@ -45,14 +45,7 @@
   <section class="cr-intro ml-intro cm-tete">
     <div class="cm-tete-texte">
       <h1 class="cm-titre">Examen <span>CMFC</span></h1>
-      <p class="cm-chapeau">Les 105 sujets prioritaires en médecine familiale, en cas cliniques et en questions éclair.</p>
-      <div class="cm-format">
-        <fieldset class="cp-segment" id="cm-format"><legend>Format des questions</legend>
-          <label><input type="radio" name="cm-format" value="cas" checked><span>Vignettes CMFC</span></label>
-          <label><input type="radio" name="cm-format" value="eclair"><span>Questions éclair</span></label>
-        </fieldset>
-        <p class="cm-format-aide" id="cm-format-aide">Cas cliniques au format des SAMP : une vignette, puis de deux à cinq questions.</p>
-      </div>
+      <p class="cm-chapeau">Les 105 sujets prioritaires en médecine familiale : lisez d'abord le guide, puis exercez-vous avec les banques de questions.</p>
       <div class="mc-barre" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
     </div>
     <span class="cm-grav cm-hibou" data-grav="hibou" role="img" aria-label="Gravure d'un hibou grand-duc perché sur trois livres, avec un stéthoscope et un marteau à réflexes"></span>
@@ -83,10 +76,35 @@
     <symbol id="cm-i-non" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
   </defs></svg>
 
-  <!-- Accueil : le défi et la révision en vedette, les autres modes, puis les sujets par domaine -->
+  <!-- Accueil : le guide de lecture d'abord (outil principal, demande du propriétaire, 24 déc. 2026), puis les banques de questions, puis les sujets par domaine -->
   <section class="ml-jeu cp-accueil" id="cm-accueil" aria-label="Examen CMFC">
+    <section class="cm-guide" aria-labelledby="cm-g-guide">
+      <div class="cm-guide-texte">
+        <h2 class="cm-titre-2" id="cm-g-guide">Guide <span>de lecture</span></h2>
+        <p><strong>Chaque sujet part des objectifs officiels du CMFC</strong>, puis y répond en sections courtes, avec tableaux, pièges et sources.</p>
+        <p class="cm-guide-etat" id="cm-guide-etat"></p>
+        <span class="cm-guide-piste" id="cm-guide-piste" aria-hidden="true" hidden><i></i></span>
+        <p class="cm-guide-go"><a class="lo-bouton cm-guide-plein" id="cm-guide-go" href="/cmfc/guide/">Commencer la lecture</a><a class="lo-bouton" href="/cmfc/guide/">Tous les sujets</a></p>
+        <p class="cm-guide-relire" id="cm-guide-relire" hidden><a href="/cmfc/guide/"></a></p>
+      </div>
+      <span class="cm-grav" data-grav="guide" aria-hidden="true"></span>
+      <div class="cm-guide-table">
+        <h3 id="cm-guide-suite-t">À lire ensuite</h3>
+        <ol id="cm-guide-suite" aria-labelledby="cm-guide-suite-t"></ol>
+      </div>
+    </section>
+
     <section class="cm-modes" aria-labelledby="cm-g-modes">
-      <h2 class="cp-lecteur" id="cm-g-modes">Modes de révision</h2>
+      <div class="cm-modes-tete"><div><h2 class="cm-titre-2" id="cm-g-modes">Banques de questions</h2>
+        <p>Après la lecture, vérifiez ce que vous avez retenu. Chaque erreur renvoie à la section à relire.</p></div>
+      <div class="cm-format">
+        <fieldset class="cp-segment" id="cm-format"><legend>Format des questions</legend>
+          <label><input type="radio" name="cm-format" value="cas" checked><span>Vignettes CMFC</span></label>
+          <label><input type="radio" name="cm-format" value="eclair"><span>Questions éclair</span></label>
+        </fieldset>
+        <p class="cm-format-aide" id="cm-format-aide">Cas cliniques au format des SAMP : une vignette, puis de deux à cinq questions.</p>
+      </div>
+      </div>
       <div class="cm-vedettes">
         <div class="cp-mode cm-mode cm-vedette cm-vedette-defi">
           <span class="cm-grav" data-grav="defi" aria-hidden="true"></span>
@@ -159,13 +177,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="cm-guide" aria-labelledby="cm-g-guide">
-      <span class="cm-grav" data-grav="guide" aria-hidden="true"></span>
-      <div class="cm-guide-corps"><h2 class="cm-titre-2" id="cm-g-guide">Guide <span>de lecture</span></h2>
-      <p><strong>Un résumé par sujet</strong>, dans l'ordre officiel, avec ses sources. Après une erreur, un lien mène à la section à relire.</p>
-      <p class="cm-mode-go"><a class="lo-bouton" href="/cmfc/guide/" aria-label="Lire le guide de lecture">Lire</a></p></div>
     </section>
 
     <section class="cm-section-sujets" aria-labelledby="cm-g-sujets">
@@ -263,13 +274,14 @@
     <div class="cm-fin-relire" id="cm-fin-relire" hidden><h3>À relire dans le guide</h3><ul></ul></div>
     <h3 class="cm-fin-reprise" id="cm-fin-reprise" hidden>Questions manquées</h3>
     <ol class="cm-fin-liste" id="cm-fin-liste"></ol>
-    <p class="ml-actions"><button type="button" class="lo-bouton" id="cm-fin-accueil">Retour à l'accueil</button></p>
+    <p class="ml-actions"><button type="button" class="lo-bouton" id="cm-fin-accueil">Retour à l'accueil</button><a class="ml-btn-sec" id="cm-fin-guide" href="/cmfc/guide/" hidden>Retour au guide</a></p>
   </section>
 
   <details class="cr-sources">
     <summary><h2>À propos</h2></summary>
     <p class="cr-petit">Objectifs : <i>Les objectifs d'évaluation pour la certification en médecine de famille</i>, 2e éd., Collège des médecins de famille du Canada, 2020. Le texte des éléments clés est reproduit tel quel, à des fins éducatives. Morand n'est pas affilié au CMFC.</p>
-    <p class="cr-petit">Deux formats : les vignettes suivent les Lignes directrices pour la rédaction des SAMP du CMFC (une vignette, de deux à cinq questions, QCM ou menus) ; les questions éclair tiennent en une phrase, avec quatre choix courts et une correction brève. Les deux reposent sur les mêmes sources vérifiées.</p>
+    <p class="cr-petit">Le guide de lecture est l'outil principal : il traite chaque élément clé du CMFC, dans l'ordre officiel, et cite ses sources. Il est comparé à ces sources, mais non relu par un médecin. Les sujets s'ajoutent au fur et à mesure.</p>
+    <p class="cr-petit">Deux formats de questions : les vignettes suivent les Lignes directrices pour la rédaction des SAMP du CMFC (une vignette, de deux à cinq questions, QCM ou menus) ; les questions éclair tiennent en une phrase, avec quatre choix courts et une correction brève. Les deux reposent sur les mêmes sources vérifiées.</p>
     <p class="cr-petit">L'examen blanc tire 10 cas de sujets différents, au plus près du plan directeur des SAMP du CMFC (milieux de soins et phases de la rencontre clinique), et laisse une heure. Aucune correction avant la fin.</p>
     <p class="cr-petit">Les questions sont rédigées pour Morand à partir de lignes directrices canadiennes. Chaque affirmation de l'explication est comparée aux passages cités, montrés sous chaque correction avec le lien vers le document. La bonne réponse suit la norme canadienne ; une particularité québécoise est signalée dans l'explication. Rang des sources : 1, recommandation canadienne officielle ; 2, société médicale canadienne ; 3, organisme national ; 4, guide provincial, régional ou institutionnel ; 5, synthèse ; 6, étude.</p>
     <p class="cr-petit">Outil d'étude : il ne remplace pas le jugement clinique ni les documents officiels. Vos résultats restent sur cet appareil ; avec un compte (facultatif, le même que dans Géographie), ils vous suivent d'un appareil à l'autre.</p>
