@@ -7,7 +7,7 @@
   const nombre = n => new Intl.NumberFormat("fr-CA").format(n), s = n => n > 1 ? "s" : "", pct = (ok, n) => n ? Math.round(100 * ok / n) : 0;
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."];
   const jourLisible = j => { const [, m, d] = j.split("-").map(Number); return `${d} ${MOIS[m - 1]}`; };
-  let B = null, Q = null;
+  let B = null, Q = null, R = { sujets: {}, q: {} };
 
   /* ---------- Mes statistiques ---------- */
   function calculer(m) {
@@ -32,8 +32,8 @@
     const c = SU.session();
     $("#st-compte").textContent = !MC || !MC.disponible ? "Vos statistiques sont gardées sur cet appareil." : !c ? "Vos statistiques sont gardées sur cet appareil. Avec un compte, elles vous suivent d'un appareil à l'autre."
       : SU.ouvert === false ? "Vos statistiques sont gardées sur cet appareil ; la synchronisation entre appareils ouvrira bientôt." : "Vos statistiques, visibles par vous seulement, vous suivent d'un appareil à l'autre.";
-    const defi = Math.max(serie(m.defi), serie(m.defiE));
-    $("#st-tuiles").replaceChildren(...[["Réponses", nombre(t.n), t.vues ? `${nombre(t.vues)} question${s(t.vues)} vue${s(t.vues)}` : ""], ["Réussite", t.n ? pct(t.ok, t.n) + " %" : "–", t.n ? `${nombre(t.ok)} réussie${s(t.ok)}` : ""],
+    const defi = Math.max(serie(m.defi), serie(m.defiE)), L = SU.lecture(m, R);
+    $("#st-tuiles").replaceChildren(...[["Lecture du guide", `${nombre(L.lues)} / ${nombre(L.total)}`, `section${s(L.lues)} lue${s(L.lues)}${L.finis ? `, ${nombre(L.finis)} sujet${s(L.finis)} au complet` : ""}`], ["Réponses", nombre(t.n), t.vues ? `${nombre(t.vues)} question${s(t.vues)} vue${s(t.vues)}` : ""], ["Réussite", t.n ? pct(t.ok, t.n) + " %" : "–", t.n ? `${nombre(t.ok)} réussie${s(t.ok)}` : ""],
       ["Sujets commencés", `${t.sujets.size} / ${B.sujets.length}`, t.maitrisees ? `${nombre(t.maitrisees)} question${s(t.maitrisees)} maîtrisée${s(t.maitrisees)}` : ""], ["Série du défi", defi, `jour${s(defi)} de suite`]]
       .map(([a, b, d]) => { const x = el("div", "st-tuile"), v = el("dd", "", b); if (d) v.append(el("small", "", d)); x.append(el("dt", "", a), v); return x; }));
 
@@ -54,7 +54,7 @@
     const faibles = [...t.sujets].filter(([, x]) => x.n >= 5 && x.ok < x.n).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n || b[1].n - a[1].n).slice(0, 5);
     $("#st-revoir-note").textContent = faibles.length ? "Les sujets où votre réussite est la plus basse (au moins 5 réponses)." : "Répondez à au moins 5 questions d'un sujet pour voir ici ceux à revoir.";
     $("#st-revoir").replaceChildren(...faibles.map(([id, x]) => { const li = el("li"), d = el("div"), b = barre(nomDe(id), `${nombre(x.n)} réponses`, x), a = el("a", "", "Réviser");
-      d.className = "st-barre"; d.title = b.title; d.append(...b.childNodes); a.href = "/cmfc/#reviser-" + encodeURIComponent(id); a.setAttribute("aria-label", "Réviser : " + nomDe(id)); li.append(d, a); return li; }));
+      d.className = "st-barre"; d.title = b.title; d.append(...b.childNodes); const g = R.sujets[id], lire = el("a", "", "Lire"); if (g) { lire.href = `/cmfc/guide/${g.slug}/`; lire.setAttribute("aria-label", "Lire dans le guide : " + nomDe(id)); } a.href = "/cmfc/#reviser-" + encodeURIComponent(id); a.setAttribute("aria-label", "Réviser : " + nomDe(id)); li.append(d, ...(g ? [lire] : []), a); return li; }));
     SU.sectionsFaibles(m, 6).then(l => SU.remplirRelire($("#st-relire"), l));
     const vide = { n: 0, ok: 0 }, groupe = (sel, def, vals) => $(sel).replaceChildren(...Object.entries(def).map(([k, d]) => barre(d.nom, `(${d.poids} %)`, vals[k] || vide)));
     groupe("#st-phases", B.phases, t.phases); groupe("#st-milieux", B.milieux, t.milieux);
@@ -100,7 +100,7 @@
   sel.addEventListener("change", () => { history.replaceState(null, "", "#" + sel.value); classement(); });
   addEventListener("hashchange", classement);
 
-  fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => { B = b; Q = new Map([...b.questions, ...b.eclair].map(q => [q.id, q])); afficher(); })
+  Promise.all([fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), SU.chargerRenvois()]).then(([b, rv]) => { B = b; R = rv; Q = new Map([...b.questions, ...b.eclair].map(q => [q.id, q])); afficher(); })
     .catch(() => { $("#st-chargement").textContent = "Les statistiques n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page."; });
   document.addEventListener("morand-cmfc-synchro", () => { if (B) afficher(); });
   document.addEventListener("morand-cmfc-classements", classement);

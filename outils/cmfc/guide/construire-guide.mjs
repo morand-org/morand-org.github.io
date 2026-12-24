@@ -13,7 +13,7 @@ const info = SUJETS.map(s => ({ id: idDe(s.rang), rang: s.rang, titre: s.titre, 
 if (new Set(info.map(x => x.slug)).size !== info.length) throw new Error("Deux sujets ont la même adresse");
 const I = new Map(info.map(x => [x.id, x]));
 const h = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const typo = t => t.replace(/ (?=[?!:;%»])/g, "\u00a0").replace(/« /g, "«\u00a0").replace(/(\d) (?=(?:mg|g|kg|mL|L|mmol|mm|cm|µg|mcg|ans|jours?|mois|semaines?|heures?|minutes?|h|unités|UI|°C|\d{3})(?![\p{L}\d]))/gu, "$1\u00a0");
+const typo = t => t.replace(/\b(p\.) (ex\.)/g, "$1\u00a0$2").replace(/ (?=[?!:;%»])/g, "\u00a0").replace(/« /g, "«\u00a0").replace(/(\d) (?=(?:mg|g|kg|mL|L|mmol|mm|cm|µg|mcg|ans|jours?|mois|semaines?|heures?|minutes?|h|unités|UI|°C|\d{3})(?![\p{L}\d]))/gu, "$1\u00a0");
 const joindre = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " et " + l[l.length - 1];
 const RANGS = { 1: "Recommandation canadienne officielle", 2: "Société médicale canadienne", 3: "Organisme national ou professionnel", 4: "Source provinciale ou d'établissement", 5: "Synthèse", 6: "Étude primaire" };
 const lienDe = s => { const l = s.liens || {}, k = ["fr", "texte_integral", "article", "pdf"].find(x => l[x]) || Object.keys(l)[0]; return k ? l[k] : null; };
@@ -21,6 +21,12 @@ const DATE = j => { const [a, m, d] = j.split("-").map(Number); return `${d === 
 const ICONES = { retenir: "À retenir", piege: "Pièges fréquents", alarme: "Signaux d'alarme", quebec: "Au Québec" };
 const mots = s => textes(s).reduce((n, x) => n + (x.t.match(/[\p{L}\d][\p{L}\d'’.,/-]*/gu) || []).length, 0);
 
+// Objectifs du CMFC, énoncé officiel mot pour mot, regroupés par élément clé : [{ n, t, lettres, sous: [{ l, t, o }], o: [...] }]
+const elements = l => { const m = new Map();
+  for (const o of l) { const [, n, a] = o.id.match(/^KE-\d{3}-(\d+)([a-z]*)$/), k = Number(n); if (!m.has(k)) m.set(k, { n: k, t: o.texte_element, o: [], sous: [] }); const x = m.get(k); x.o.push(o); if (o.texte_sous_element) x.sous.push({ l: a, t: o.texte_sous_element, o }); }
+  return [...m.values()]; };
+const enonce = (x, lien = () => "") => `<p class="gl-ob-t">${typo(h(x.t))}${x.sous.length ? "" : lien(x.o)}</p>${x.sous.length ? `<ul>${x.sous.map(y => `<li><span class="gl-ob-l">${y.l || "•"}</span><span>${typo(h(y.t))}${lien([y.o])}</span></li>`).join("")}</ul>` : ""}`;
+const minutes = s => Math.max(1, Math.round(mots(s) / 200));
 const TETE = (titre, desc, css, js) => `<!doctype html>
 <html lang="fr-CA">
 <head>
@@ -70,9 +76,9 @@ function page(id) {
     const k = r.type === "objectif" ? "CMFC" : r.e.source; if (!num.has(k)) { num.set(k, refs.push(k)); passages.set(k, []); }
     const l = passages.get(k), x = r.type === "objectif" ? r.o : r.e; if (!l.includes(x)) l.push(x); return num.get(k); };
   const notes = c => { if (!c || !c.length) return ""; const n = [...new Set(c.map(note))].sort((a, b) => a - b); return `<sup class="gl-n">${n.map(x => `<a href="#s${x}">${x}</a>`).join(" ")}</sup>`; };
-  const en = t0 => typo(h(t0)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\{(\d{3})(?:#([a-z0-9-]+))?\|([^}]+)\}/g, (_, i, a, x) => {
+  const en = t0 => typo(h(t0)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\{(\d{3})(?:#([a-z0-9-]*))?\|([^}]+)\}/g, (_, i, a, x) => {
     const d = I.get(i); if (!d) throw new Error(`${id} : lien vers le sujet ${i}`); if (a && G.has(i) && !G.get(i).sections.some(z => z.ancre === a)) throw new Error(`${id} : lien vers ${i}#${a}`);
-    return d.ecrit ? `<a href="/cmfc/guide/${d.slug}/${a ? "#" + a : ""}">${x}</a>` : x; });
+    return d.ecrit && i !== id ? `<a href="/cmfc/guide/${d.slug}/${a ? "#" + a : ""}">${x}</a>` : x; });
   const tx = x => en(x.t) + notes(x.c);
   const bloc = b => {
     if (b.type === "h3") return `<h3>${en(b.t)}</h3>`;
@@ -87,34 +93,39 @@ function page(id) {
     throw new Error(b.type);
   };
   const intro = s.blocs.map(bloc).join("\n"), corps = s.sections.map((x, k) => {
-    const ob = x.objectifs.map(o => O.get(o)), el = [...new Map(ob.map(o => [o.texte_element, ob.filter(y => y.texte_element === o.texte_element)])).entries()];
+    const el = elements(x.objectifs.map(o => O.get(o)));
     return `<section class="gl-section" id="${x.ancre}" aria-labelledby="t-${x.ancre}">
 <div class="gl-section-tete"><h2 id="t-${x.ancre}"><span class="gl-num">${k + 1}</span> ${en(x.titre)}</h2></div>
+${el.length ? `<div class="gl-cible"><p class="gl-cible-t">${el.length > 1 ? `Objectifs ${joindre(el.map(y => y.n))}` : `Objectif ${el[0].n}`} du CMFC</p>${el.map(y => `<div class="gl-ob">${enonce(y)}</div>`).join("")}</div>` : `<p class="gl-hors">Complément utile en pratique, sans objectif précis du CMFC.</p>`}
 ${x.blocs.map(bloc).join("\n")}
-${el.length ? `<details class="gl-objectifs"><summary>Éléments clés du CMFC couverts ici (${el.length})</summary><ul>${el.map(([t, l]) => { const so = l.map(o => o.texte_sous_element).filter(Boolean); return `<li>${h(t)}${so.length ? `<ul>${so.map(y => `<li>${h(y)}</li>`).join("")}</ul>` : ""}</li>`; }).join("")}</ul></details>` : ""}
-<p class="gl-lu"><button type="button" class="gl-lu-b" data-lu="${x.ancre}" aria-pressed="false">Marquer comme lue</button></p>
+<div class="gl-fin"><p class="gl-lu">${nq(id, k) ? `<a class="gl-ex" href="/cmfc/#section-${id}-${x.ancre}">${nq(id, k)} question${nq(id, k) > 1 ? "s" : ""} sur cette section</a>` : ""}<button type="button" class="gl-lu-b" data-lu="${x.ancre}" aria-pressed="false">Marquer comme lue</button></p></div>
 </section>`; }).join("\n");
   const biblio = refs.map((k, i) => { const l = passages.get(k);
     if (k === "CMFC") return `<li id="s${i + 1}"><span class="gl-src-t">Objectifs d'évaluation de la compétence en médecine familiale, partie 3</span> <span class="gl-src-m">Collège des médecins de famille du Canada</span></li>`;
     const x = S.get(k), u = lienDe(x), inter = x.regionale === "international" || /international/i.test(x.type || "");
     return `<li id="s${i + 1}"><span class="gl-src-t">${u ? `<a href="${h(u)}" target="_blank" rel="noopener">${typo(h(x.titre))}</a>` : typo(h(x.titre))}</span> <span class="gl-src-m">${typo(h(`${x.organisme} · ${x.annee}${x.reference && !x.reference.includes(x.titre) ? " · " + x.reference : ""}`))}</span>${inter ? ` <span class="gl-inter">International</span>` : ""}<details><summary>${l.length > 1 ? `Passages cités (${l.length})` : "Passage cité"} · ${RANGS[x.rang]}</summary>${l.map(e => `<p>${h(e.lieu)}</p>${e.citation.map(c => `<blockquote>«\u00a0${h(c)}\u00a0»</blockquote>`).join("")}`).join("")}</details></li>`; }).join("\n");
   const av = info[t.rang - 2], ap = info[t.rang], voisin = (x, sens) => x && x.ecrit ? `<a class="gl-${sens}" rel="${sens === "av" ? "prev" : "next"}" href="/cmfc/guide/${x.slug}/"><small>${sens === "av" ? "Sujet précédent" : "Sujet suivant"}</small>${x.rang}. ${h(x.titre)}</a>` : `<span></span>`;
-  const min = Math.max(1, Math.round(mots(s) / 200)), pdf = `/cmfc/guide/pdf/${id}-${t.slug}.pdf`, aPdf = fs.existsSync(path.join(RACINE, pdf));
-  return TETE(t.titre, `Guide de lecture pour l'examen de médecine familiale : ${t.titre}.`, "", ` data-sujet="${id}"`) + `<main class="cp-page gl-page">
+  const obs = elements([...O.values()].filter(o => o.id.slice(3, 6) === id)), ou = l => { const z = s.sections.map((x, k) => [x, k]).filter(([x]) => l.some(o => x.objectifs.includes(o.id))); return z.length ? ` <span class="gl-ob-ou">${z.map(([x, k]) => `<a href="#${x.ancre}">Section ${k + 1}<span class="cache"> : ${en(x.titre)}</span></a>`).join(" ")}</span>` : ""; };
+  const lib = (x, c) => [...new Set(x.o.flatMap(o => (o[c] || []).map(y => y.libelle)))].join(", ").replace(/, (.)/g, (_, c1) => ", " + c1.toLowerCase());
+  const exige = `<section class="gl-examen" id="cibles-cmfc" aria-labelledby="t-cibles"><h2 id="t-cibles">Ce que l'examen évalue</h2><p class="gl-examen-aide">${obs.length > 1 ? `Les ${obs.length} objectifs` : "L'objectif"} du CMFC pour ce sujet, avec ${obs.length > 1 ? "leur" : "son"} énoncé officiel.</p><ol>${obs.map(x => `<li><span class="gl-num">${x.n}</span><div class="gl-ob">${enonce(x, ou)}<p class="gl-ob-p">${["phases", "habiletes"].map(c => [c, lib(x, c)]).filter(([, t]) => t).map(([c, t]) => `<span>${{ phases: "Phase", habiletes: "Compétence" }[c]}${t.includes(",") ? "s" : ""} : ${h(t[0].toLowerCase() + t.slice(1))}</span>`).join(" ")}</p></div></li>`).join("")}</ol></section>`;
+  const min = minutes(s), pdf = `/cmfc/guide/pdf/${id}-${t.slug}.pdf`, aPdf = fs.existsSync(path.join(RACINE, pdf));
+  return TETE(t.titre, `Guide de lecture pour l'examen de médecine familiale : ${t.titre}.`, "", ` data-sujet="${id}"`) + `<main class="ml-page cp-page cm-page gl-page">
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><a href="/cmfc/guide/">Guide de lecture</a><span aria-hidden="true">›</span><span>${h(t.titre)}</span></nav>
-  <header class="gl-tete">
+  <header class="cr-intro cm-tete gl-tete"><div class="cm-tete-texte">
     <p class="gl-rang">Sujet ${t.rang} de ${info.length}</p>
-    <h1>${h(t.titre)}</h1>
+    <h1 class="cm-titre">${h(t.titre)}</h1>
     <p class="gl-chapeau">${tx(s.chapeau)}</p>
-    <p class="gl-meta"><span>${min} minutes de lecture</span><span>${s.sections.length} sections</span><span>${refs.length} sources</span><span>Mis à jour le ${DATE(s.date)}</span></p>
-    <p class="gl-actions"><a class="lo-bouton gl-plein" href="/cmfc/#reviser-${id}">S'exercer sur ce sujet</a>${aPdf ? `<a class="lo-bouton" href="${pdf}" download>PDF</a>` : ""}</p>
+    <p class="gl-meta"><span>${min} minutes de lecture</span><span>${obs.length} objectif${obs.length > 1 ? "s" : ""} du CMFC</span><span>${s.sections.length} sections</span><span>${refs.length} sources</span><span>Mis à jour le ${DATE(s.date)}</span></p>
+    <p class="gl-actions"><a class="lo-bouton" href="/cmfc/#reviser-${id}">S'exercer sur ce sujet</a>${aPdf ? `<a class="lo-bouton" href="${pdf}" download>PDF</a>` : ""}</p>
     ${AVIS}
-  </header>
+  </div><span class="cm-grav gl-livres" data-grav="livres" aria-hidden="true"></span></header>
   <div class="gl-cadre">
-    <details class="gl-plan" open><summary>Dans ce sujet <span class="gl-plan-n" data-lu-total></span></summary><nav aria-label="Sections"><ol>${s.sections.map(x => `<li><a href="#${x.ancre}" data-plan="${x.ancre}">${en(x.titre)}</a></li>`).join("")}<li><a href="#sources">Sources</a></li></ol></nav></details>
+    <details class="gl-plan" open><summary>Dans ce sujet <span class="gl-plan-n" data-lu-total></span></summary><span class="gl-piste" aria-hidden="true"><i data-lu-piste></i></span><nav aria-label="Sections"><ol><li><a href="#cibles-cmfc">Ce que l'examen évalue</a></li>${s.sections.map(x => `<li><a href="#${x.ancre}" data-plan="${x.ancre}">${en(x.titre)}</a></li>`).join("")}<li><a href="#sources">Sources</a></li></ol></nav></details>
     <article class="gl-texte">
+${exige}
 ${intro}
 ${corps}
+<aside class="gl-verif" aria-labelledby="t-verif"><h2 id="t-verif">Vérifiez ce que vous avez retenu</h2><p>${(({ cas, ecl }) => `${ecl} questions éclair et ${cas} questions en cas cliniques sur ce sujet. Chaque erreur ramène à la section à relire.`)(nbQ(id))}</p><p class="gl-actions"><a class="lo-bouton" href="/cmfc/#reviser-${id}">S'exercer sur ce sujet</a></p></aside>
 <section class="gl-section gl-sources" id="sources" aria-labelledby="t-sources"><div class="gl-section-tete"><h2 id="t-sources">Sources</h2></div>
 <ol>
 ${biblio}
@@ -129,23 +140,31 @@ ${biblio}
 }
 function accueil() {
   const n = ecrits.length, tot = info.length, total = [...G.values()].reduce((a, s) => a + s.sections.length, 0), aPdf = fs.existsSync(path.join(SORTIE, "pdf", "guide-cmfc-complet.pdf"));
-  return TETE("Guide de lecture", "Guide de lecture pour l'examen de médecine familiale du CMFC : les 105 sujets, dans l'ordre officiel, avec leurs sources.", "", ` data-accueil data-total="${total}"`) + `<main class="cp-page gl-page gl-accueil">
+  return TETE("Guide de lecture", "Guide de lecture pour l'examen de médecine familiale du CMFC : les 105 sujets, dans l'ordre officiel, avec leurs sources.", "", ` data-accueil data-total="${total}"`) + `<main class="ml-page cp-page cm-page gl-page gl-accueil">
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><span>Guide de lecture</span></nav>
-  <header class="gl-tete">
-    <p class="gl-rang">Examen CMFC</p>
-    <h1>Guide de lecture</h1>
-    <p class="gl-chapeau">Les ${tot} sujets de l'examen, dans l'ordre officiel. Chaque affirmation renvoie à sa source, canadienne d'abord.</p>
+  <header class="cr-intro cm-tete gl-tete"><div class="cm-tete-texte">
+    <h1 class="cm-titre">Guide de <span>lecture</span></h1>
+    <p class="gl-chapeau">Les ${tot} sujets de l'examen, dans l'ordre officiel. Chacun part des objectifs du CMFC, énoncés en toutes lettres, et chaque affirmation renvoie à sa source.</p>
     ${n < tot ? `<p class="gl-etat"><b>${n} sujet${n > 1 ? "s" : ""} sur ${tot}</b> en ligne ; les autres s'ajoutent au fur et à mesure.</p>` : ""}
-    ${aPdf ? `<p class="gl-actions"><a class="lo-bouton" href="/cmfc/guide/pdf/guide-cmfc-complet.pdf" download>PDF complet</a></p>` : ""}
+    <p class="gl-actions"><a class="lo-bouton gl-plein" data-reprendre href="/cmfc/guide/${I.get(ecrits[0]).slug}/">Commencer la lecture</a>${aPdf ? `<a class="lo-bouton" href="/cmfc/guide/pdf/guide-cmfc-complet.pdf" download>PDF complet</a>` : ""}<a class="lo-bouton" href="/cmfc/">Banques de questions</a></p>
     <div class="gl-progres" data-progres hidden><p></p><span class="gl-piste"><i></i></span></div>
     ${AVIS}
-  </header>
-  <section class="gl-relire" data-relire hidden aria-labelledby="gl-relire-t"><h2 id="gl-relire-t">À relire selon vos erreurs</h2><ol></ol></section>
-  <div class="gl-cherche"><label for="gl-q">Chercher dans le guide</label><input id="gl-q" type="search" autocomplete="off" placeholder="thrombolyse, dose d'épinéphrine…"></div>
-  <ol class="gl-resultats" id="gl-resultats" hidden></ol><p class="gl-aucun" id="gl-aucun" role="status" hidden></p>
-  <ol class="gl-sujets" id="gl-sujets">
-${info.map(x => x.ecrit ? `    <li data-id="${x.id}" data-n="${G.get(x.id).sections.length}"><a href="/cmfc/guide/${x.slug}/"><span class="gl-num">${x.rang}</span><span class="gl-su-t">${h(x.titre)}</span><span class="gl-su-p"></span></a></li>` : `    <li class="gl-avenir"><span class="gl-num">${x.rang}</span><span class="gl-su-t">${h(x.titre)}</span><span class="gl-su-p">à venir</span></li>`).join("\n")}
-  </ol>
+  </div><span class="cm-grav gl-livres" data-grav="livres" role="img" aria-label="Gravure de trois livres empilés, avec un stéthoscope, un rameau et un marteau à réflexes"></span></header>
+  <section class="gl-relire" data-relire hidden aria-labelledby="gl-relire-t"><h2 class="gl-titre-3" id="gl-relire-t">À relire selon vos erreurs</h2><ol></ol></section>
+  <section class="cm-section-sujets gl-liste" aria-labelledby="gl-sujets-t">
+    <div class="cm-sujets-tete"><h2 class="cm-titre-2" id="gl-sujets-t">Les sujets</h2>
+      <div class="cm-cherche"><label for="gl-q">Chercher dans le guide</label><input id="gl-q" type="search" autocomplete="off" placeholder="thrombolyse, dose d'épinéphrine…"></div></div>
+    <p class="gl-aucun" id="gl-aucun" role="status" hidden></p><ol class="gl-resultats" id="gl-resultats" hidden></ol>
+    <div id="gl-sujets">
+      <ol class="gl-sujets">
+${info.filter(x => x.ecrit).map(x => { const s = G.get(x.id); return `        <li data-id="${x.id}" data-n="${s.sections.length}"><a href="/cmfc/guide/${x.slug}/"><span class="gl-num">${x.rang}</span><span class="gl-su-t">${h(x.titre)}</span><span class="gl-su-p">${minutes(s)} min</span><span class="gl-su-j"></span></a></li>`; }).join("\n")}
+      </ol>
+${n < tot ? `      <h3 class="gl-titre-3">À venir</h3>
+      <ol class="gl-sujets gl-suite">
+${info.filter(x => !x.ecrit).map(x => `        <li class="gl-avenir" value="${x.rang}"><span class="gl-num">${x.rang}</span><span class="gl-su-t">${h(x.titre)}</span></li>`).join("\n")}
+      </ol>
+` : ""}    </div>
+  </section>
 </main>
 </body>
 </html>
@@ -159,7 +178,7 @@ function renvois() {
   for (const id of ecrits) {
     const s = G.get(id), sec = s.sections.map(x => { const T = textes({ sections: [x], blocs: [] }), w = new Map(); for (const m of sac(T.map(y => y.t).join(" "))) w.set(m, (w.get(m) || 0) + 1); return { x, w, c: new Set(T.flatMap(y => (y.c || []).map(z => (resoudre(z, id, E, O) || {}).cle))) }; });
     const df = new Map(); for (const { w } of sec) for (const m of w.keys()) df.set(m, (df.get(m) || 0) + 1);
-    r.sujets[id] = { slug: I.get(id).slug, titre: I.get(id).titre, sections: s.sections.map(x => [x.ancre, x.titre]) };
+    r.sujets[id] = { slug: I.get(id).slug, titre: I.get(id).titre, min: minutes(s), sections: s.sections.map(x => [x.ancre, x.titre]) };
     for (const q of [...B.questions, ...B.eclair].filter(q => q.sujet === id)) {
       const texte = sac([q.enonce, ...q.bonnes.map(k => q.choix[k]), ...q.bonnes.map(k => q.choix[k]), q.explication].join(" ")), uniq = new Set(texte);
       const note = sec.map(({ x, w, c }) => { let p = 0; for (const m of uniq) if (w.has(m)) p += Math.log(1 + sec.length / df.get(m)) * Math.min(2, 1 + w.get(m) / 6); p = p / Math.sqrt(8 + uniq.size);
@@ -171,7 +190,11 @@ function renvois() {
 }
 const recherche = () => JSON.stringify(ecrits.flatMap(id => G.get(id).sections.map(x => [id, x.ancre, x.titre, textes({ sections: [x], blocs: [] }).slice(1).map(y => y.t.replace(/\*\*/g, "").replace(/\{[^|}]*\|([^}]+)\}/g, "$1")).join(" · ")]))) + "\n";
 
-const fichiers = new Map([["index.html", accueil()], ["renvois.json", renvois()], ["recherche.json", recherche()], ...ecrits.map(id => [I.get(id).slug + "/index.html", page(id)])]);
+// Questions rattachées à chaque section et à chaque sujet : liens « S'exercer » des pages.
+const RV = renvois(), parSection = new Map(), BQ = lireJSON(path.join(RACINE, "cmfc", "banque.json"));
+for (const [q, k] of Object.entries(JSON.parse(RV).q)) { const c = q.split("-")[1] + "#" + k; parSection.set(c, (parSection.get(c) || 0) + 1); }
+const nq = (id, k) => parSection.get(id + "#" + k) || 0, nbQ = id => ({ cas: BQ.questions.filter(q => q.sujet === id).length, ecl: BQ.eclair.filter(q => q.sujet === id).length });
+const fichiers = new Map([["index.html", accueil()], ["renvois.json", RV], ["recherche.json", recherche()], ...ecrits.map(id => [I.get(id).slug + "/index.html", page(id)])]);
 let ecart = 0;
 for (const [f, t] of fichiers) { const p = path.join(SORTIE, f), a = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null; if (a === t) continue; ecart++; if (verifier) { console.log("À reconstruire :", f); continue; } fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); }
 for (const d of fs.existsSync(SORTIE) ? fs.readdirSync(SORTIE, { withFileTypes: true }) : []) if (d.isDirectory() && d.name !== "pdf" && !fichiers.has(d.name + "/index.html")) { ecart++; console.log("Page sans sujet :", d.name); if (!verifier) fs.rmSync(path.join(SORTIE, d.name), { recursive: true }); }

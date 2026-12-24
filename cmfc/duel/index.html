@@ -51,24 +51,25 @@
   <p class="dl-reseau" id="du-reseau" role="status" hidden></p>
 
   <!-- Accueil : identité, créer ou rejoindre -->
-  <section class="ml-jeu du-carte" id="du-accueil" aria-labelledby="du-titre">
-    <span class="cm-grav cm-reglage-grav" data-grav="duel" aria-hidden="true"></span>
-    <h1 class="mc-titre" id="du-titre">Duel</h1>
-    <p class="du-sous">À deux, chacun sur son appareil. 20 secondes par question éclair : 10 points par bonne réponse, plus un bonus de vitesse jusqu'à 10.</p>
+  <section class="du-carte" id="du-accueil" aria-labelledby="du-titre">
+    <div class="cr-intro cm-tete"><div class="cm-tete-texte">
+    <h1 class="cm-titre" id="du-titre">Duel</h1>
+    <p class="cm-chapeau">À deux, chacun sur son appareil. 20 secondes par question éclair : 10 points par bonne réponse, plus un bonus de vitesse jusqu'à 10.</p>
     <p class="mc-message" id="du-config" hidden>Le duel n'est pas relié à sa base pour l'instant.</p>
     <div class="dl-identite">
       <span class="dl-identite-portrait" id="du-moi-portrait"></span>
       <div class="dl-identite-texte"><p class="cp-mode-tag">Vous</p><p class="dl-identite-nom" id="du-moi-nom"></p><p class="dl-identite-bas" id="du-moi-bas"></p></div>
     </div>
+    </div><span class="cm-grav du-plumes" data-grav="duel" aria-hidden="true"></span></div>
     <div class="du-entrees">
       <div class="du-bloc">
-        <h2 class="cp-mode-tag">Nouvelle partie</h2>
+        <h2>Nouvelle partie</h2>
         <p>Vous choisissez le sujet et le nombre de questions.</p>
         <p><button type="button" class="lo-bouton cm-or" id="du-creer">Créer une partie</button></p>
       </div>
       <form class="du-bloc" id="du-form" autocomplete="off">
-        <h2 class="cp-mode-tag">Rejoindre</h2>
-        <label class="cache" for="du-code">Code de la partie</label>
+        <h2>Rejoindre</h2>
+        <label for="du-code">Le code à 4 lettres de l'autre joueur</label>
         <input class="dl-champ dl-champ-code" id="du-code" type="text" maxlength="4" placeholder="CODE" autocapitalize="characters" spellcheck="false" enterkeyhint="go" inputmode="text">
         <p><button type="submit" class="lo-bouton cm-or" id="du-rejoindre">Rejoindre</button></p>
       </form>

@@ -204,9 +204,26 @@
     bloc.querySelector("ul").replaceChildren(...r.map(x => { const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("small"); a.href = x.lien; a.textContent = `${x.sujet} : ${x.titre}`; s.textContent = `${x.n} manquée${x.n > 1 ? "s" : ""}`; li.append(a, s); return li; }));
     bloc.hidden = !r.length;
   }
+  // Où en est la lecture : les sujets écrits, dans l'ordre officiel ({ id, titre, min, n, lues, lien vers la première section non lue }), et ce qui vient
+  // ensuite : le dernier sujet ouvert s'il n'est pas fini, sinon le suivant dans l'ordre.
+  // Part lue d'un sujet, en % : jamais 0 si une section est lue, jamais 100 s'il en reste une.
+  const partLue = (lues, n) => !lues ? 0 : lues >= n ? 100 : Math.min(99, Math.max(1, Math.round(100 * lues / n)));
+  // Petite barre de lecture (page du guide, page CMFC) : <span class="cm-jauge"><span><i></i></span><b>38 %</b></span>
+  function jauge(e, lues, n) {
+    const p = partLue(lues, n); if (!e.firstChild) { const t = document.createElement("span"), b = document.createElement("b"); t.append(document.createElement("i")); e.classList.add("cm-jauge"); e.append(t, b); }
+    e.style.setProperty("--p", p + "%"); e.classList.toggle("cm-jauge-0", !p); e.classList.toggle("cm-jauge-fin", p === 100); e.lastChild.textContent = p + "\u00a0%"; e.title = `${lues} section${lues > 1 ? "s" : ""} lue${lues > 1 ? "s" : ""} sur ${n}`; return e;
+  }
+  function lecture(m, R) {
+    const sujets = Object.entries(R.sujets).sort(([a], [b]) => a.localeCompare(b)).map(([id, s]) => {
+      const dates = s.sections.map(x => m.lus[id + "#" + x[0]] || 0), i = dates.findIndex(d => !(d > 0)), lues = dates.filter(d => d > 0).length;
+      return { id, titre: s.titre, min: s.min, n: s.sections.length, lues, vu: Math.max(0, ...dates), page: `/cmfc/guide/${s.slug}/`, lien: `/cmfc/guide/${s.slug}/${lues && i >= 0 ? "#" + s.sections[i][0] : ""}` };
+    });
+    const k = sujets.reduce((a, x, i) => x.vu > (a < 0 ? 0 : sujets[a].vu) ? i : a, -1), ordre = k < 0 ? sujets : [...sujets.slice(k), ...sujets.slice(0, k)];
+    return { sujets, suite: ordre.filter(x => x.lues < x.n), lues: sujets.reduce((a, x) => a + x.lues, 0), total: sujets.reduce((a, x) => a + x.n, 0), finis: sujets.filter(x => x.lues === x.n).length };
+  }
   function marquerLu(sujet, ancre, oui) { const m = lire(); m.lus[sujet + "#" + ancre] = oui ? Date.now() : -Date.now(); ecrire(m); pousser(); }
 
   if (session()) setTimeout(synchroniser, 0);
   window.CmfcSuivi = { CLE, PERMANENTES, DU_JOUR, aujourdhui, plusJours, vide, lire, ecrire, compter, reunir, synchroniser, pousser, classementsOuverts, classement, rang, finDePartie, nomEpreuve, unite,
-    victoires, chargerRenvois, sectionDe, lireSection, sectionsManquees, sectionsFaibles, aRelire, remplirRelire, marquerLu, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
+    victoires, chargerRenvois, sectionDe, lireSection, sectionsManquees, sectionsFaibles, aRelire, remplirRelire, lecture, partLue, jauge, marquerLu, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
 })();

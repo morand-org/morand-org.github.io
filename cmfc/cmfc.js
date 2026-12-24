@@ -5,6 +5,7 @@
    - Questions éclair : une phrase, quatre choix courts, une correction brève. Défi du jour, révision espacée,
      contre-la-montre et série sans faute ; ces deux derniers ne changent pas le calendrier de révision.
    - Examen blanc : 10 cas en 1 heure, sans correction avant la fin (choix du propriétaire, 22 déc. 2026).
+   Avant les questions, le guide de lecture (/cmfc/guide/) : l'outil principal, en tête de l'accueil (demande du propriétaire, 24 déc. 2026).
    La maîtrise d'un sujet compte les deux formats.
    Progrès gardé sur l'appareil, et sur le compte (les mêmes comptes que Géographie) : cmfc/suivi.js (CmfcSuivi). */
 (() => {
@@ -40,7 +41,7 @@
   const hasard = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const melanger = (t, r = Math.random) => { const a = t.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  let B = null, Q = new Map(), S = new Map(), partie = null, format = "cas", reglage = "revision", chronoId = null, attente = null;
+  let B = null, Q = new Map(), S = new Map(), partie = null, R = { sujets: {}, q: {} }, L = null, format = "cas", reglage = "revision", chronoId = null, attente = null;
   const pool = (f, sujet) => (f === "eclair" ? B.eclair : B.questions).filter(q => !sujet || q.sujet === sujet);
 
   /* ---------- Calendrier de révision ---------- */
@@ -142,8 +143,20 @@
     $("#cm-sujets-vide").textContent = total ? "" : filtre === "revoir" && !q ? "Rien à revoir aujourd'hui." : "Aucun sujet ne correspond. Essayez un autre mot ou le filtre « Tous ».";
   }
   const reviserSujet = id => { ouvrirReglage("revision"); $("#cm-sujet").value = id; majReglage(); };
+  // Le guide d'abord : où reprendre, les prochains sujets, les sections à relire selon les erreurs.
+  function majGuide(m) {
+    L = SU.lecture(m, R); const [x] = L.suite, go = $("#cm-guide-go"), nb = L.sujets.length;
+    $("#cm-guide-etat").textContent = !nb ? "" : L.lues ? typo(`${L.lues} section${L.lues > 1 ? "s" : ""} lue${L.lues > 1 ? "s" : ""} sur ${L.total}${L.finis ? ` · ${pluriel(L.finis, "sujet")} au complet` : ""}`) : nb < B.total_sujets ? `${nb} sujets sur ${B.total_sujets} en ligne` : `${nb} sujets`;
+    $("#cm-guide-piste").hidden = !L.lues; $("#cm-guide-piste i").style.setProperty("--p", 100 * L.lues / (L.total || 1) + "%");
+    go.href = x ? x.lien : "/cmfc/guide/"; go.textContent = !x ? "Relire le guide" : x.lues ? "Reprendre la lecture" : L.lues ? "Sujet suivant" : "Commencer la lecture";
+    if (x) go.setAttribute("aria-label", `${go.textContent} : ${x.titre}`); else go.removeAttribute("aria-label");
+    document.querySelector(".cm-guide-table").hidden = !x;
+    $("#cm-guide-suite").replaceChildren(...L.suite.slice(0, 5).map(s => { const li = el("li"), a = el("a"); a.href = s.lien; a.append(el("b", "", String(Number(s.id))), el("span", "", s.titre), el("small", "", s.lues ? `${s.lues} / ${s.n} lues` : `${s.min} min`)); li.append(a); return li; }));
+    SU.sectionsFaibles(m, 99).then(l => { const p = $("#cm-guide-relire"); p.hidden = !l.length; p.querySelector("a").textContent = l.length === 1 ? "1 section à relire selon vos erreurs" : `${l.length} sections à relire selon vos erreurs`; });
+  }
   function majAccueil() {
     const m = lire(), jour = aujourdhui(), d = defis(m, format)[jour], eclair = format === "eclair";
+    majGuide(m); const lus = new Map(L.sujets.map(x => [x.id, x]));
     document.querySelector(`input[name="cm-format"][value="${format}"]`).checked = true;
     $("#cm-format-aide").textContent = eclair ? "Une phrase, quatre choix courts, une correction brève." : "Cas cliniques au format des SAMP : une vignette, puis de deux à cinq questions.";
     $("#cm-defi-tag").textContent = eclair ? "10 questions éclair · les mêmes pour tous" : "10 questions en cas · les mêmes pour tous";
@@ -183,12 +196,15 @@
         const enCas = B.questions.filter(q => q.sujet === s.id), ecl = B.eclair.filter(q => q.sujet === s.id), qs = [...enCas, ...ecl];
         const vues = l => l.filter(q => m.rep[q.id]).length;
         const dues = qs.filter(q => m.rep[q.id] && m.rep[q.id].due && m.rep[q.id].due <= jour).length;
-        const li = el("li", "cm-sujet-l"), h = el("h3"), go = el("button", "", s.titre), e = el("p", "cm-sujet-etat");
+        // Le titre mène au guide ; le bouton, aux questions du sujet.
+        const li = el("li", "cm-sujet-l"), h = el("h3"), g = lus.get(s.id), nom = el(g ? "a" : "span", "", s.titre), go = el("button", "cm-sujet-go"), e = el("p", "cm-sujet-etat"), nv = vues(qs);
+        if (g) nom.href = g.page; else li.classList.add("cm-sans-guide");
+        go.textContent = nv ? `${nv} / ${qs.length} questions` : `${qs.length} questions`;
         const etat = [enCas.length ? `${vues(enCas)} / ${enCas.length} en cas` : "", ecl.length ? `${vues(ecl)} / ${ecl.length} éclair` : ""].filter(Boolean).join(" · ");
-        li.dataset.cherche = sansAccent(s.titre); li.dataset.etat = dues ? "revoir" : vues(qs) ? "vu" : "neuf";
-        go.type = "button"; e.id = "cm-etat-" + s.id; go.setAttribute("aria-describedby", e.id); go.addEventListener("click", () => reviserSujet(s.id));
-        e.append(document.createTextNode(etat)); if (dues) e.append(document.createTextNode(" · "), el("b", "", `${dues} à revoir`));
-        h.append(go); li.append(h, e); ul.append(li);
+        li.dataset.cherche = sansAccent(s.titre); li.dataset.etat = dues ? "revoir" : nv || g && g.lues ? "vu" : "neuf";
+        go.type = "button"; e.id = "cm-etat-" + s.id; nom.setAttribute("aria-describedby", e.id); go.title = etat; go.setAttribute("aria-label", `S'exercer : ${s.titre}, ${etat}`); go.addEventListener("click", () => reviserSujet(s.id));
+        e.append(document.createTextNode(!g ? "Guide à venir" : g.lues === g.n ? "Guide lu" : g.lues ? `${g.lues} / ${g.n} sections lues` : typo(`${g.min} min de lecture`))); if (dues) e.append(document.createTextNode(" · "), el("b", "", `${dues} à revoir`));
+        h.append(nom); li.append(h, e, ...(g ? [SU.jauge(el("span"), g.lues, g.n)] : []), go); ul.append(li);
       }
       boite.append(tete, ul); liste.append(boite);
     }
@@ -207,6 +223,7 @@
   const ECRANS = ["#cm-accueil", "#cm-reglage", "#cm-partie", "#cm-plan", "#cm-fin"];
   function montrer(id) {
     for (const e of ECRANS) $(e).hidden = e !== id;
+    if (id !== "#cm-fin") $("#cm-fin-guide").hidden = true;   // montré seulement à la fin d'une révision
     document.body.classList.toggle("cp-en-jeu", id !== "#cm-accueil");
     document.body.classList.toggle("cm-en-question", id === "#cm-partie");   // plein écran : la page ne défile plus
     $("#cm-terminer").hidden = id !== "#cm-partie";
@@ -263,6 +280,14 @@
     const d = d0[jour];
     if (d.fini) return finDefi(jour, format);
     partie = { mode: "defi", format, jour, ids: d.ids, cas: [...new Set(d.ids.map(id => Q.get(id).cas).filter(Boolean))], i: d.scores.findIndex(s => s === null), scores: d.scores.slice(), choisi: [] };
+    poser();
+  }
+  // Depuis le guide : toutes les questions rattachées à une section, les éclair d'abord, puis celles en cas. Elles suivent le calendrier de révision.
+  function exercerSection(sujet, ancre) {
+    const su = R.sujets[sujet], k = su ? su.sections.findIndex(x => x[0] === ancre) : -1, l = f => pool(f, sujet).filter(q => R.q[q.id] === k);
+    const ids = k < 0 ? [] : [...melanger(l("eclair")), ...l("cas").sort((a, b) => a.id.localeCompare(b.id))].map(q => q.id);
+    if (!ids.length) return reviserSujet(S.has(sujet) ? sujet : "");
+    partie = { mode: "revision", format: "eclair", sujet, section: { titre: su.sections[k][1], lien: `/cmfc/guide/${su.slug}/#${ancre}` }, ids, nouvelles: new Set(), i: 0, scores: [], choisi: [] };
     poser();
   }
   function demarrer() {
@@ -331,6 +356,7 @@
   const enExamen = () => !!partie && partie.mode === "examen";
   const etiquette = () => enExamen() ? `Examen · ${partie.i + 1} / ${partie.ids.length}` : partie.mode === "chrono" ? `Contre-la-montre · ${pluriel(partie.bonnes, "bonne réponse")}`
     : partie.mode === "serie" ? `Série sans faute · ${partie.bonnes}`
+    : partie.section ? `Section du guide · ${partie.i + 1} / ${partie.ids.length}`
     : `${NOMS[partie.mode][partie.format]} · ${partie.i + 1} / ${partie.ids.length}`;
   function poser() {
     const q = Q.get(partie.ids[partie.i]), eclair = q.format === "eclair";
@@ -564,14 +590,15 @@
   }
   function finRevision() {
     arreter();
-    const faites = partie.ids.filter((_, i) => partie.scores[i] !== undefined), r = aReviser(lire(), partie.sujet, partie.format);
+    const sec = partie.section, guide = R.sujets[partie.sujet], faites = partie.ids.filter((_, i) => partie.scores[i] !== undefined), r = aReviser(lire(), partie.sujet, partie.format);
     const pts = somme(partie.scores), max = maxDes(faites), reussies = faites.filter(id => partie.scores[partie.ids.indexOf(id)] === maxDe(Q.get(id))).length;
-    $("#cm-fin-titre").textContent = faites.length ? "Révision terminée" : "Révision interrompue";
+    $("#cm-fin-titre").textContent = !faites.length ? "Révision interrompue" : sec ? sec.titre : "Révision terminée";
+    $("#cm-fin-guide").hidden = !guide; if (guide) { $("#cm-fin-guide").href = sec ? sec.lien : `/cmfc/guide/${guide.slug}/`; $("#cm-fin-guide").textContent = sec ? "Retour à la section" : "Lire ce sujet dans le guide"; }
     $("#cm-fin-score").textContent = faites.length ? `${points(pts, max)} · ${reussies} question${reussies > 1 ? "s" : ""} réussie${reussies > 1 ? "s" : ""} sur ${faites.length}` : "";
     cases(partie.ids, partie.scores);
     $("#cm-fin-serie").hidden = true; SU.finDePartie($("#cm-fin-classement"), ""); SU.pousser();
     const reste = r.dues.length + r.nouvelles.length;
-    $("#cm-fin-suite").textContent = reste ? `Encore aujourd'hui : ${pluriel(reste, "question")}` : "Les questions manquées reviendront demain";
+    $("#cm-fin-suite").textContent = sec ? partie.scores.some((x, i) => x !== undefined && x < maxDe(Q.get(partie.ids[i]))) ? "Les questions manquées reviendront demain dans la révision du jour" : "" : reste ? `Encore aujourd'hui : ${pluriel(reste, "question")}` : "Les questions manquées reviendront demain";
     listeFin(partie.ids, partie.scores);
     partie = null; montrer("#cm-fin"); $("#cm-fin-titre").focus();
   }
@@ -788,7 +815,8 @@
   // Progrès d'un autre appareil réuni à celui-ci : l'accueil se met à jour.
   document.addEventListener("morand-cmfc-synchro", () => { if (B && !$("#cm-accueil").hidden) majAccueil(); });
 
-  fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => {
+  Promise.all([fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), SU.chargerRenvois()]).then(([b, rv]) => {
+    R = rv;
     b.eclair = b.eclair || [];
     B = b; Q = new Map([...b.questions, ...b.eclair].map(q => [q.id, q])); S = new Map(b.sujets.map(s => [s.id, s]));
     format = lire().format === "eclair" && b.eclair.length ? "eclair" : "cas";
@@ -801,5 +829,8 @@
     // Depuis les statistiques : « Réviser » un sujet (/cmfc/#reviser-049).
     const h = /^#reviser-(.+)$/.exec(location.hash);
     if (h && S.has(decodeURIComponent(h[1]))) { history.replaceState(null, "", location.pathname + location.search); reviserSujet(decodeURIComponent(h[1])); }
+    // Depuis une section du guide : ses questions (/cmfc/#section-049-confirmer).
+    const x = /^#section-(\d{3})-([a-z0-9-]+)$/.exec(location.hash);
+    if (x) { history.replaceState(null, "", location.pathname + location.search); exercerSection(x[1], x[2]); }
   }).catch(() => { $("#cm-chargement").textContent = "Les questions n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page."; });
 })();

@@ -1,4 +1,4 @@
-/* Guide de lecture CMFC (Morand) : sections lues (gardées avec le progrès de la section, donc avec le compte), plan qui suit la lecture,
+/* Guide de lecture CMFC (Morand) : outil principal de la section ; sections lues (gardées avec le progrès de la section, donc avec le compte), plan qui suit la lecture,
    recherche dans tout le guide et sections à relire selon les erreurs. Pages construites par outils/cmfc/guide/construire-guide.mjs. */
 (function () {
   "use strict";
@@ -10,7 +10,7 @@
   function lues() {
     const l = SU.lire().lus || {}, b = tous("[data-lu]"); let n = 0;
     for (const x of b) { const oui = l[sujet + "#" + x.dataset.lu] > 0; n += oui; x.setAttribute("aria-pressed", String(oui)); x.textContent = oui ? "Section lue" : "Marquer comme lue"; const p = $(`[data-plan="${x.dataset.lu}"]`); p.classList.toggle("gl-vu", oui); }
-    $("[data-lu-total]").textContent = `${n} lue${s(n)} sur ${b.length}`;
+    $("[data-lu-total]").textContent = `${n} lue${s(n)} sur ${b.length} · ${SU.partLue(n, b.length)}\u00a0%`; $("[data-lu-piste]").style.setProperty("--p", 100 * n / b.length + "%");
   }
   if (sujet) {
     for (const b of tous("[data-lu]")) b.addEventListener("click", () => { SU.marquerLu(sujet, b.dataset.lu, b.getAttribute("aria-pressed") !== "true"); lues(); });
@@ -28,8 +28,9 @@
   function progres() {
     const v = SU.lire().lus || {}, l = Object.keys(v).filter(k => v[k] > 0), par = {}, total = Number(document.body.dataset.total); let n = 0;
     for (const k of l) par[k.slice(0, 3)] = (par[k.slice(0, 3)] || 0) + 1;
-    for (const li of tous(".gl-sujets [data-id]")) { const m = Math.min(par[li.dataset.id] || 0, Number(li.dataset.n)); n += m; li.querySelector(".gl-su-p").textContent = m ? m === Number(li.dataset.n) ? "✓ lu" : `${m} / ${li.dataset.n}` : ""; }
-    const p = $("[data-progres]"); p.hidden = !n; if (n) { p.querySelector("p").textContent = `${n} section${s(n)} lue${s(n)} sur ${total}`; p.querySelector("i").style.setProperty("--p", 100 * n / total + "%"); }
+    for (const li of tous(".gl-sujets [data-id]")) { const m = Math.min(par[li.dataset.id] || 0, Number(li.dataset.n)); n += m; SU.jauge(li.querySelector(".gl-su-j"), m, Number(li.dataset.n)); }
+    SU.chargerRenvois().then(R => { const [x] = Object.keys(R.sujets).length ? SU.lecture(SU.lire(), R).suite : [], b = $("[data-reprendre]"); if (x && n) { b.href = x.lien; b.textContent = `${x.lues ? "Reprendre" : "Lire ensuite"} : ${x.titre}`; } });
+    const p = $("[data-progres]"); p.hidden = !n; if (n) { p.querySelector("p").textContent = `${n} section${s(n)} lue${s(n)} sur ${total} · ${SU.partLue(n, total)}\u00a0%`; p.querySelector("i").style.setProperty("--p", 100 * n / total + "%"); }
   }
   async function relire() {
     const l = await SU.sectionsFaibles(SU.lire(), 6); $("[data-relire]").hidden = !l.length;

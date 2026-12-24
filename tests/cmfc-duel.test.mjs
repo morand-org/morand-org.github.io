@@ -235,8 +235,8 @@ try {
   await a2.evaluate(() => { const m = CmfcSuivi.lire(); m.rep["Q-001-001"] = { n: 6, ok: 2, boite: 1, prochaine: CmfcSuivi.aujourdhui(), vu: CmfcSuivi.aujourdhui(), dernier: 0 }; CmfcSuivi.ecrire(m); });
   await connecter(a2, "alice"); await a2.goto(STATS); await a2.waitForFunction(() => /1 duel/.test(document.querySelector("#st-duels-note").textContent), null, { timeout: 15000 });
   verifier("Synchronisation : le deuxième appareil réunit les deux progrès", await a2.evaluate(() => { const m = CmfcSuivi.lire(); return m.records["chrono|120|tous"] === 12 && m.rep["Q-001-001"].n === 6 && Object.keys(m.duels).length === 1; }));
-  verifier("Statistiques : un sujet peu réussi est proposé à la révision", /#reviser-001$/.test(await a2.getAttribute("#st-revoir a", "href")));
-  await a2.click("#st-revoir a"); await a2.waitForSelector("#cm-reglage:not([hidden])");
+  verifier("Statistiques : un sujet peu réussi est proposé à la révision", /#reviser-001$/.test(await a2.getAttribute("#st-revoir a:last-child", "href")));
+  await a2.click("#st-revoir a:last-child"); await a2.waitForSelector("#cm-reglage:not([hidden])");
   verifier("« Réviser » ouvre la révision de ce sujet", await a2.inputValue("#cm-sujet") === "001");
   await a2.click("#cm-vers-accueil").catch(() => {}); await a2.goto(SITE + "/cmfc/" + EMU); await a2.waitForSelector("#cm-stats-etat:not(:empty)"); await capture(a2, "accueil", true);
   verifier("Accueil CMFC : compte, duel et statistiques", /Alice/.test(await texteDe(a2, "[data-compte-pastille]")) && await texteDe(a2, "#cm-duel-etat") === "1 duel · 1 victoire" && /aujourd'hui · 100/.test(await texteDe(a2, "#cm-stats-etat")), await texteDe(a2, "#cm-stats-etat"));

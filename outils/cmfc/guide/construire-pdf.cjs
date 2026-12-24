@@ -11,7 +11,7 @@ const verifier = process.argv.includes("--verifier"), complet = process.argv.inc
 const sujets = Object.entries(JSON.parse(fs.readFileSync(path.join(G, "renvois.json"), "utf8")).sujets).sort(([a], [b]) => a.localeCompare(b));
 const css = fs.readFileSync(path.join(G, "guide.css"), "utf8").replace(/^[\s\S]*@media print/, "");
 // Empreinte du texte imprimé : ni les boutons ni le style d'écran ne refont un PDF.
-const corps = slug => fs.readFileSync(path.join(G, slug, "index.html"), "utf8").replace(/<p class="gl-actions">.*?<\/p>/s, "").replace(/<nav class="gl-voisins".*?<\/nav>/s, "").replace(/<(p|header) class="gl-lu".*?<\/p>/gs, "").replace(/^[\s\S]*?<main/, "<main");
+const corps = slug => fs.readFileSync(path.join(G, slug, "index.html"), "utf8").replace(/<aside class="gl-verif".*?<\/aside>/s, "").replace(/<div class="gl-fin">.*?<\/p><\/div>/gs, "").replace(/<p class="gl-actions">.*?<\/p>/s, "").replace(/<nav class="gl-voisins".*?<\/nav>/s, "").replace(/<(p|header) class="gl-lu".*?<\/p>/gs, "").replace(/^[\s\S]*?<main/, "<main");
 const empreinte = t => crypto.createHash("sha256").update(t + css).digest("hex").slice(0, 16);
 const memo = fs.existsSync(M) ? JSON.parse(fs.readFileSync(M, "utf8")) : {};
 const nom = ([id, s]) => `${id}-${s.slug}.pdf`, aFaire = sujets.filter(x => memo[x[0]] !== empreinte(corps(x[1].slug)) || !fs.existsSync(path.join(P, nom(x))));
