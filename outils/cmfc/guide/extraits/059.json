@@ -1,0 +1,922 @@
+{
+ "sources": [
+  {
+   "id": "SRC-BC-IC-MEDICAMENTS-2023",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Appendix C: Commonly Used Drugs in Heart Failure Care",
+   "organisme": "BC Guidelines (Colombie-Britannique)",
+   "reference": "Heart Failure, Diagnosis and Management, annexe C, 26 juillet 2023",
+   "annee": 2023,
+   "rang": 4,
+   "type": "ligne directrice provinciale",
+   "liens": {
+    "texte_integral": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/hf_appendixc.pdf"
+   },
+   "langue": "anglais",
+   "portee": "Colombie-Britannique"
+  },
+  {
+   "id": "SRC-BC-IC-HABITUDES-2023",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Appendix A: Health Behavior Modifications and Self-monitoring Recommendations",
+   "organisme": "BC Guidelines (Colombie-Britannique)",
+   "reference": "Heart Failure, Diagnosis and Management, annexe A, 26 juillet 2023",
+   "annee": 2023,
+   "rang": 4,
+   "type": "ligne directrice provinciale",
+   "liens": {
+    "texte_integral": "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/hf_appendixa.pdf"
+   },
+   "langue": "anglais",
+   "portee": "Colombie-Britannique"
+  },
+  {
+   "id": "SRC-MERCK-IC-AIGUE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Acute Heart Failure",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/cardiovascular-disorders/heart-failure/acute-heart-failure"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-NICE-NG106",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Chronic heart failure in adults: diagnosis and management",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NG106",
+   "annee": 2025,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "p-def",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 1",
+   "citation": [
+    "un syndrome complexe associant les signes cliniques et les symptômes d’un faible débit cardiaque et/ou d’une congestion pulmonaire ou systémique au repos ou à l’effort",
+    "environ 3,5 % des personnes de 40 ans ou plus"
+   ]
+  },
+  {
+   "id": "p-coro",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 2",
+   "citation": [
+    "Environ 70 % des adultes canadiens de 40 ans ou plus atteints d’IC présentent une coronaropathie sous-jacente"
+   ]
+  },
+  {
+   "id": "p-risque",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Tableau 1",
+   "citation": [
+    "* Coronaropathie * Hypertension Cardiopathie valvulaire Fibrillation auriculaire/autre arythmie Diabète sucré Dyslipidémie Obésité Chimiothérapie/radiothérapie Antécédents familiaux de myocardiopathie Obésité Consommation importante d’alcool",
+    "De loin les causes les plus fréquentes"
+   ]
+  },
+  {
+   "id": "p-initial",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 5",
+   "citation": [
+    "Les examens initiaux comprennent une radiographie thoracique, un ECG et des analyses de laboratoire"
+   ]
+  },
+  {
+   "id": "p-seuil",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 5",
+   "citation": [
+    "BNP < 50 pg/mL. • NT-proBNP < 125 pg/mL"
+   ]
+  },
+  {
+   "id": "p-aigu",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 5",
+   "citation": [
+    "Pour écarter l’IC (BNP < 100 pg/mL, NTproBNP < 300 pg/mL)",
+    "(BNP > 400 pg/mL ou NT-proBNP > 900 pg/mL pour les personnes de 50 à 75 ans ou > 1 800 pour celles de > 75 ans)"
+   ]
+  },
+  {
+   "id": "p-alter",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 5",
+   "citation": [
+    "L’âge, la dysfonction rénale, l’obésité et d’autres facteurs peuvent altérer les taux de peptide natriurétique"
+   ]
+  },
+  {
+   "id": "p-echo",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 5",
+   "citation": [
+    "Une échocardiographie est recommandée dans les cas d’IC soupçonnée",
+    "L’évaluation de la FEVG est nécessaire pour orienter les plans thérapeutiques"
+   ]
+  },
+  {
+   "id": "p-mpoc",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 6",
+   "citation": [
+    "La MPOC et l’IC sont concomitantes chez environ 20 % des patients et leurs symptômes peuvent se chevaucher"
+   ]
+  },
+  {
+   "id": "p-diffc",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 6",
+   "citation": [
+    "par une maladie thyroïdienne, l’obésité, un",
+    "déconditionnement, l’anémie, une cirrhose"
+   ]
+  },
+  {
+   "id": "p-aggrav",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 6",
+   "citation": [
+    "dysfonction rénale et apnée du sommeil"
+   ]
+  },
+  {
+   "id": "p-framing",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Tableau 2",
+   "citation": [
+    "L’IC est présente si ≥ 2 critères majeurs sont remplis ou si 1 critère majeur et 2 critères mineurs sont remplis"
+   ]
+  },
+  {
+   "id": "p-major",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Œdème pulmonaire aigu Cardiomégalie Reflux hépato-jugulaire Distension de la veine du cou Dyspnée nocturne paroxystique / orthopnée"
+   ]
+  },
+  {
+   "id": "p-minor",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Œdème à la cheville Dyspnée à l’effort Hépatomégalie Toux nocturne Épanchement pleural Tachycardie"
+   ]
+  },
+  {
+   "id": "p-fepqui",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Tableau 3",
+   "citation": [
+    "Plus fréquente chez les femmes",
+    "d’hypertension, > 80 %"
+   ]
+  },
+  {
+   "id": "p-btmpoc",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "La MPOC n’est pas une contreindication des bêtabloquants"
+   ]
+  },
+  {
+   "id": "p-asthme",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "L’asthme ou le syndrome de chevauchement de l’asthme et de la MPOC (SCAM) peut s’aggraver avec la prise de bêtabloquants"
+   ]
+  },
+  {
+   "id": "p-diur",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 10",
+   "citation": [
+    "une dose minimale efficace permettant d’atteindre et de maintenir l’euvolémie"
+   ]
+  },
+  {
+   "id": "p-digox",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 11",
+   "citation": [
+    "La digoxine peut être bénéfique chez les sujets présentant des symptômes graves persistants",
+    "atténue les symptômes congestifs"
+   ]
+  },
+  {
+   "id": "p-digox2",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 11",
+   "citation": [
+    "Son utilisation doit se faire à la lumière des risques de mortalité liés au médicament par rapport aux améliorations de la qualité de vie"
+   ]
+  },
+  {
+   "id": "p-hyperk",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 12",
+   "citation": [
+    "L’hyperkaliémie légère ne nécessite pas l’arrêt des IECA/ARM, mais exige une surveillance étroite du patient"
+   ]
+  },
+  {
+   "id": "p-fer",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 14",
+   "citation": [
+    "(ferritine < 100 ou 100-299 avec saturation de la transferrine < 20 %) par l’administration de carboxymaltose ferrique par voie intraveineuse améliore les symptômes et les capacités fonctionnelles"
+   ]
+  },
+  {
+   "id": "p-feroral",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 14",
+   "citation": [
+    "La prise de suppléments de fer par voie orale n’a pas amélioré la capacité à l’effort"
+   ]
+  },
+  {
+   "id": "p-comorb",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 15",
+   "citation": [
+    "Il est donc essentiel d’optimiser la prise en charge pharmacologique et non pharmacologique de ces comorbidités (p. ex. hypertension, coronaropathie, fibrillation auriculaire)"
+   ]
+  },
+  {
+   "id": "p-icc",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Médicaments à éviter",
+   "citation": [
+    "La SCC recommande d’éviter le diltiazem, le vérapamil, la nifédipine et la félodipine. L’amlodipine peut être envisagée"
+   ]
+  },
+  {
+   "id": "p-ains",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Médicaments à éviter",
+   "citation": [
+    "La SCC déconseille l’utilisation d’AINS et d’inhibiteurs de la COX-2 chez les personnes atteintes d’IC",
+    "entraîner une rétention sodique et hydrique, aggraver la fonction rénale"
+   ]
+  },
+  {
+   "id": "p-sel",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 20",
+   "citation": [
+    "La diminution de l’apport en sel est appuyée par des données encore débattues, contradictoires et de faible qualité"
+   ]
+  },
+  {
+   "id": "p-liquide",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 21",
+   "citation": [
+    "La restriction liquidienne à environ 2 L/jour chez les patients présentant une rétention hydrique ou une congestion non maîtrisée par des diurétiques fait l’objet d’une faible recommandation"
+   ]
+  },
+  {
+   "id": "p-exo",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 17",
+   "citation": [
+    "L’activité physique est vivement recommandée chez tous les patients atteints d’IC",
+    "la réadaptation axée sur l’exercice diminue les taux d’hospitalisations"
+   ]
+  },
+  {
+   "id": "p-exoci",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 19",
+   "citation": [
+    "Ischémie instable • IC ou arythmie non maîtrisée • Hypertension non maîtrisée • Cardiopathie valvulaire grave et symptomatique"
+   ]
+  },
+  {
+   "id": "p-alcool",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 22",
+   "citation": [
+    "d’éviter complètement l’alcool si sa consommation excessive était un facteur causal ou contributif de l’IC"
+   ]
+  },
+  {
+   "id": "p-balance",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 23",
+   "citation": [
+    "d’utiliser la même balance à chaque fois et de déterminer le poids de référence"
+   ]
+  },
+  {
+   "id": "p-obst",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 24",
+   "citation": [
+    "La dépression, qui peut altérer les fonctions cognitives et faire baisser les niveaux d’énergie",
+    "Les troubles cognitifs"
+   ]
+  },
+  {
+   "id": "p-dire",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Encadré, auto-prise en charge",
+   "citation": [
+    "demander au patient de reformuler ce qu’on vient de lui dire pour vérifier s’il a compris",
+    "inobservance involontaire (p. ex., repas au restaurant, repas de fêtes, médicaments en vente libre)"
+   ]
+  },
+  {
+   "id": "p-pilul",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 25",
+   "citation": [
+    "demander à ce qu’il ne soit pas mis dans des emballages favorisant l’observance afin qu’il soit facile de modifier sa dose quotidienne"
+   ]
+  },
+  {
+   "id": "p-tot",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 23",
+   "citation": [
+    "Amorcer la planification préalable des soins tant que les patients se « portent bien » compte tenu des taux de mortalité élevés"
+   ]
+  },
+  {
+   "id": "p-b3",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Annexe 1",
+   "citation": [
+    "3e et 4e bruits cardiaques (+RV 11)"
+   ]
+  },
+  {
+   "id": "p-bilan",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Annexe 1",
+   "citation": [
+    "(hémogramme complet, électrolytes, fonction rénale, analyse d’urine, glycémie, ± fonction thyroïdienne)"
+   ]
+  },
+  {
+   "id": "p-iv",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Un conseiller en IC pour les interventions avancées (assistance mécanique circulatoire/greffe) • Soins palliatifs"
+   ]
+  },
+  {
+   "id": "p-ieca",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Sténose bilatérale de l’artère rénale • Hyperkaliémie (K+ > 5,5 mmol/L) • Allergie : œdème de Quincke"
+   ]
+  },
+  {
+   "id": "p-btmise",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Bradycardie (FC < 60 bpm ou symptomatique) • Hypotension (TAS < 90 mm Hg ou symptômes) • Asthme"
+   ]
+  },
+  {
+   "id": "p-arm",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 16",
+   "citation": [
+    "un ARM chez les patients dont les taux sériques de potassium sont < 5,0 mmol/L et dont le TFGe est > 30 mL/min"
+   ]
+  },
+  {
+   "id": "p-diurmise",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Hypokaliémie • Déshydratation/déplétion du volume des liquides • Détérioration de la fonction rénale • Goutte"
+   ]
+  },
+  {
+   "id": "p-valv",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 26",
+   "citation": [
+    "Prise en charge lorsque la valvulopathie ou la coronaropathie contribue considérablement à l’IC"
+   ]
+  },
+  {
+   "id": "p-clin",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 26",
+   "citation": [
+    "Prise en charge après des hospitalisations récentes ou multiples",
+    "Nouveau diagnostic d’IC"
+   ]
+  },
+  {
+   "id": "p-pharm",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Renseignements généraux, point 26",
+   "citation": [
+    "par les pharmaciens et la gestion collaborative des traitements médicamenteux ont permis de réduire le nombre d’hospitalisations"
+   ]
+  },
+  {
+   "id": "p-btci",
+   "source": "SRC-FMPE-INSUFFISANCE-CARDIAQUE-2019",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Contre-indication IC aiguë décompensée"
+   ]
+  },
+  {
+   "id": "b-dep",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Prise en charge",
+   "citation": [
+    "age alone should not preclude attempts to optimize GDMT"
+   ]
+  },
+  {
+   "id": "b-paral",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Prise en charge, FE réduite",
+   "citation": [
+    "It is preferable to titrate medication doses simultaneously and as quickly as possible",
+    "even at low doses"
+   ]
+  },
+  {
+   "id": "b-relapse",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Prise en charge",
+   "citation": [
+    "there is evidence of relapse when GDMT is reduced or eliminated, so continuing with GDMT is recommended"
+   ]
+  },
+  {
+   "id": "b-bnpnon",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Diagnostic",
+   "citation": [
+    "BNP is NOT recommended to screen asymptomatic patients without risk factors, or for interval monitoring of disease severity or therapeutic response"
+   ]
+  },
+  {
+   "id": "b-def",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Définition",
+   "citation": [
+    "Signs and/or symptoms caused by a structural and/or functional cardiac abnormality based on ECHO findings AND Elevated natriuretic peptide levels (BNP or NT-proBNP*) OR objective evidence of cardiogenic, pulmonary or systemic congestion"
+   ]
+  },
+  {
+   "id": "b-orient",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Orientation",
+   "citation": [
+    "Persistent symptoms or signs of HF despite attempts TO OPTIMIZE medical therapy",
+    "If a rare underlying etiology is suspected",
+    "Management after a recent admission or repeated admissions to hospital"
+   ]
+  },
+  {
+   "id": "b-dci",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Dispositifs",
+   "citation": [
+    "Appropriate ICD utilization is associated with improved mortality, but does not improve quality of life"
+   ]
+  },
+  {
+   "id": "b-crt",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Dispositifs",
+   "citation": [
+    "CRT may be considered in patients with NYHA class II – IV symptoms despite maximally tolerated HF therapies"
+   ]
+  },
+  {
+   "id": "b-detresse",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Soins palliatifs",
+   "citation": [
+    "Do not delay advance care planning conversations or palliative care for a patient with serious illness who has physical, psychological, social, or spiritual distress because they are pursuing disease-directed treatment"
+   ]
+  },
+  {
+   "id": "j-pause",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Outil, jours de maladie",
+   "citation": [
+    "I cannot keep “anything down” for more than 24 hours, I will PAUSE (temporarily stop) the following medicine(s)",
+    "sacubitril-valsartan (ENTRESTO)",
+    "SGLT2 inhibitor (e.g. dapagliflozin FORXIGA, empagliflozin JARDIANCE)"
+   ]
+  },
+  {
+   "id": "j-reprise",
+   "source": "SRC-BC-IC-2023",
+   "lieu": "Outil, jours de maladie",
+   "citation": [
+    "I will START these medications again at my usual dose when I am feeling well"
+   ]
+  },
+  {
+   "id": "m-ramipril",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Inhibiteurs de l'enzyme de conversion",
+   "citation": [
+    "Initial: 1.25 – 2.5 mg",
+    "Target: 5 mg BID"
+   ]
+  },
+  {
+   "id": "m-arni",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Sacubitril-valsartan",
+   "citation": [
+    "Target: 97/103 mg BID"
+   ]
+  },
+  {
+   "id": "m-arni0",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Sacubitril-valsartan",
+   "citation": [
+    "Initial: 24/26 mg"
+   ]
+  },
+  {
+   "id": "m-arni36",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Sacubitril-valsartan",
+   "citation": [
+    "Stop ACEI 36h prior to starting ARNI"
+   ]
+  },
+  {
+   "id": "m-bisop",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Bêtabloquants",
+   "citation": [
+    "Initial: 1.25 mg daily",
+    "Target: 10 mg daily"
+   ]
+  },
+  {
+   "id": "m-spiro",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Antagonistes des minéralocorticoïdes",
+   "citation": [
+    "Initial: 12.5 mg daily",
+    "Target: 25 – 50 mg"
+   ]
+  },
+  {
+   "id": "m-spirolab",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Antagonistes des minéralocorticoïdes",
+   "citation": [
+    "3 and 7 days after initiation"
+   ]
+  },
+  {
+   "id": "m-empa",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Inhibiteurs du SGLT2",
+   "citation": [
+    "Initial: 10 mg daily",
+    "SGLT2 inhibitors should not be used in"
+   ]
+  },
+  {
+   "id": "m-dt1",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Inhibiteurs du SGLT2",
+   "citation": [
+    "individuals with type 1 diabetes"
+   ]
+  },
+  {
+   "id": "m-furo",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Diurétiques",
+   "citation": [
+    "Initial: 20 – 40 mg daily"
+   ]
+  },
+  {
+   "id": "m-digox",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Digoxine",
+   "citation": [
+    "Digoxin has a narrow therapeutic index"
+   ]
+  },
+  {
+   "id": "m-creat",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Inhibiteurs de l'enzyme de conversion",
+   "citation": [
+    "if the increase stabilizes at 30%, there"
+   ]
+  },
+  {
+   "id": "m-myc",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Inhibiteurs du SGLT2",
+   "citation": [
+    "Genital mycotic"
+   ]
+  },
+  {
+   "id": "m-lent",
+   "source": "SRC-BC-IC-MEDICAMENTS-2023",
+   "lieu": "Bêtabloquants",
+   "citation": [
+    "Beta blockers should be started at low"
+   ]
+  },
+  {
+   "id": "h-exo",
+   "source": "SRC-BC-IC-HABITUDES-2023",
+   "lieu": "Annexe A",
+   "citation": [
+    "If the patient has stable symptoms and volume status recommend 30 minutes of continuous moderate exercise"
+   ]
+  },
+  {
+   "id": "h-vaccin",
+   "source": "SRC-BC-IC-HABITUDES-2023",
+   "lieu": "Annexe A",
+   "citation": [
+    "Encourage an annual influenza vaccine. It is recommended that all patients receive a one-time only pneumococcal vaccine"
+   ]
+  },
+  {
+   "id": "h-liq",
+   "source": "SRC-BC-IC-HABITUDES-2023",
+   "lieu": "Annexe A",
+   "citation": [
+    "Recommend the patient limit fluid intake if they report symptoms of congestion, if there are signs of fluid overload, or if patient is on diuretics"
+   ]
+  },
+  {
+   "id": "h-jaune",
+   "source": "SRC-BC-IC-HABITUDES-2023",
+   "lieu": "Annexe B",
+   "citation": [
+    "You feel more short of breath than usual.",
+    "You have increased swelling in your feet, ankles, legs, or stomach.",
+    "You feel lightheaded or dizzy, and this is new for you"
+   ]
+  },
+  {
+   "id": "a-hosp",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Traitement",
+   "citation": [
+    "Immediate inpatient treatment is required for patients with acute or worsening heart failure (HF) due to certain disorders (eg, acute myocardial infarction, atrial fibrillation with a very rapid ventricular rate, severe hypertension, acute valvular regurgitation), as well as for patients with pulmonary edema, severe symptoms, new-onset HF, or HF unresponsive to outpatient treatment",
+    "Patients with mild exacerbations of previously diagnosed HF can be treated at home"
+   ]
+  },
+  {
+   "id": "a-normal",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Analyses de laboratoire",
+   "citation": [
+    "a normal BNP level does not exclude the diagnosis of heart failure, particularly in patients with HFpEF and/or obesity"
+   ]
+  },
+  {
+   "id": "a-vieux",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "may be erroneously attributed to obesity or old age",
+    "should be moderate in any patient who is older or has diabetes"
+   ]
+  },
+  {
+   "id": "a-signes",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "exertional dyspnea or fatigue, orthopnea, edema, tachycardia, pulmonary crackles, S3, jugular venous distention"
+   ]
+  },
+  {
+   "id": "a-confus",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Symptômes et signes",
+   "citation": [
+    "Some of these less specific symptoms (eg, confusion) are more common in older patients"
+   ]
+  },
+  {
+   "id": "a-cause",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Examen",
+   "citation": [
+    "anemia, hyperthyroidism, alcohol use disorder, hemochromatosis, atrial fibrillation with rapid rate, mitral regurgitation"
+   ]
+  },
+  {
+   "id": "a-survie",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Pronostic",
+   "citation": [
+    "Overall combined 5-year survival is estimated at 34%, and 10-year survival at 17%"
+   ]
+  },
+  {
+   "id": "a-segm",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Autres examens",
+   "citation": [
+    "Localized or segmental wall motion abnormalities strongly suggest underlying coronary artery disease"
+   ]
+  },
+  {
+   "id": "a-souffle",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "in patients with a history of myocardial infarction, hypertension, valvular disorders, or murmurs"
+   ]
+  },
+  {
+   "id": "a-rx",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Radiographie",
+   "citation": [
+    "an enlarged cardiac silhouette, pleural effusion, fluid in the major fissure"
+   ]
+  },
+  {
+   "id": "a-ecg",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "ECG",
+   "citation": [
+    "previous myocardial infarction, left ventricular hypertrophy, left bundle branch block, or tachyarrhythmia",
+    "may help identify the cause"
+   ]
+  },
+  {
+   "id": "a-coro",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Autres examens",
+   "citation": [
+    "Coronary angiography or CT coronary angiography is indicated when coronary artery disease is suspected or the etiology of HF is uncertain"
+   ]
+  },
+  {
+   "id": "a-sinus",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Arythmies",
+   "citation": [
+    "(eg, hyperthyroidism, pulmonary emboli, fever, anemia, pain)"
+   ]
+  },
+  {
+   "id": "a-diur",
+   "source": "SRC-MERCK-IC-AIGUE",
+   "lieu": "Traitement",
+   "citation": [
+    "The mainstay of the pharmacologic management of acute heart failure is decongestive therapy with diuretics"
+   ]
+  },
+  {
+   "id": "o-signes",
+   "source": "SRC-MERCK-OEDEME-PULMONAIRE",
+   "lieu": "Signes",
+   "citation": [
+    "extreme dyspnea, restlessness, and anxiety with a sense of suffocation"
+   ]
+  },
+  {
+   "id": "o-mousse",
+   "source": "SRC-MERCK-OEDEME-PULMONAIRE",
+   "lieu": "Résumé",
+   "citation": [
+    "blood-tinged frothy sputum"
+   ]
+  },
+  {
+   "id": "o-crep",
+   "source": "SRC-MERCK-OEDEME-PULMONAIRE",
+   "lieu": "Signes",
+   "citation": [
+    "Inspiratory fine crackles are widely dispersed"
+   ]
+  },
+  {
+   "id": "o-trait",
+   "source": "SRC-MERCK-OEDEME-PULMONAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "providing oxygen and appropriate ventilatory support, administering diuretics (often in combination with vasodilators and/or inotropes depending upon the blood pressure, perfusion, and cardiac function), identifying and correcting the underlying cause"
+   ]
+  },
+  {
+   "id": "o-cause",
+   "source": "SRC-MERCK-OEDEME-PULMONAIRE",
+   "lieu": "Causes",
+   "citation": [
+    "30 to 40% of cases result from acute coronary ischemia",
+    "Medication or dietary nonadherence is often involved"
+   ]
+  },
+  {
+   "id": "o-vni",
+   "source": "SRC-MERCK-OEDEME-PULMONAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "Noninvasive ventilatory assistance with bilevel positive airway pressure (BiPAP) is helpful if hypoxia is significant"
+   ]
+  },
+  {
+   "id": "o-morph",
+   "source": "SRC-MERCK-OEDEME-PULMONAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "is decreasingly used (except in palliative care)"
+   ]
+  },
+  {
+   "id": "n-2000",
+   "source": "SRC-NICE-NG106",
+   "lieu": "Diagnostic",
+   "citation": [
+    "an NT‑proBNP level more than 2,000 nanogram per litre (236 picomole per litre) urgently, to have specialist assessment and transthoracic echocardiography within 2 weeks"
+   ]
+  },
+  {
+   "id": "n-pron",
+   "source": "SRC-NICE-NG106",
+   "lieu": "Information",
+   "citation": [
+    "Discuss the person's prognosis in a sensitive, open and honest manner",
+    "discuss the risk of sudden death"
+   ]
+  },
+  {
+   "id": "n-selk",
+   "source": "SRC-NICE-NG106",
+   "lieu": "Sel et liquides",
+   "citation": [
+    "avoid salt substitutes that contain potassium"
+   ]
+  },
+  {
+   "id": "n-dci",
+   "source": "SRC-NICE-NG106",
+   "lieu": "Défibrillateur",
+   "citation": [
+    "Review the benefits and potential harms of a cardioverter defibrillator remaining active in a person with heart failure"
+   ]
+  },
+  {
+   "id": "n-sel",
+   "source": "SRC-NICE-NG106",
+   "lieu": "Sel et liquides",
+   "citation": [
+    "Do not routinely advise people with heart failure to restrict their sodium or fluid consumption"
+   ]
+  }
+ ]
+}
