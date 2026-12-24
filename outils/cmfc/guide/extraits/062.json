@@ -1,0 +1,964 @@
+{
+ "sources": [
+  {
+   "id": "SRC-NICE-NG59",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Low back pain and sciatica in over 16s: assessment and management",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NG59, mise à jour de 2026",
+   "annee": 2026,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  },
+  {
+   "id": "SRC-MERCK-QUEUE-CHEVAL",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Cauda Equina Syndrome",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/cauda-equina-syndrome"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-MERCK-ABCES-EPIDURAL",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Spinal Epidural Abscess",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/spinal-epidural-abscess"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-MERCK-SPONDYLITE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Ankylosing Spondylitis",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/joint-disorders/ankylosing-spondylitis"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-MERCK-STENOSE-LOMBAIRE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Lumbar Spinal Stenosis",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/neck-and-back-pain/lumbar-spinal-stenosis"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-AFP-LOMBALGIE-2012",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Diagnosis and Treatment of Acute Low Back Pain",
+   "organisme": "American Family Physician (American Academy of Family Physicians)",
+   "reference": "Am Fam Physician. 2012;85(4):343-350",
+   "annee": 2012,
+   "rang": 5,
+   "type": "article de synthèse",
+   "liens": {
+    "texte_integral": "https://www.aafp.org/pubs/afp/issues/2012/0215/p343.html"
+   },
+   "langue": "anglais",
+   "portee": "États-Unis"
+  },
+  {
+   "id": "SRC-MERCK-RADICULOPATHIE-LOMBAIRE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Lumbosacral Radiculopathy (Sciatica)",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/neck-and-back-pain/lumbosacral-radiculopathy"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "p-freq",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Points 1 et 2",
+   "citation": [
+    "La lombalgie non spécifique représente environ 90 % des cas de douleur au bas du dos en soins primaires. Moins de 2 % des patients souffrant d’une lombalgie présentent une maladie sous-jacente grave"
+   ]
+  },
+  {
+   "id": "p-chro",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 2",
+   "citation": [
+    "Seuls 2 à 7 % des patients finissent par présenter une lombalgie chronique (douleur essentiellement constante > 12 semaines depuis l’apparition)"
+   ]
+  },
+  {
+   "id": "p-anam",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 3",
+   "citation": [
+    "Facteurs précipitants (p. ex. traumatisme) • Douleur : douleur dominante au dos ou à la jambe",
+    "facteurs qui l’exacerbent et la soulagent, répercussions sur le fonctionnement • Symptômes neurologiques et généraux • Épisodes antérieurs"
+   ]
+  },
+  {
+   "id": "p-alarme",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 1",
+   "citation": [
+    "perte soudaine ou évolutive du contrôle de la vessie/des intestins, anesthésie en selle • Douleur intense qui s’aggrave, surtout la nuit ou en position allongée • Traumatisme grave • Perte pondérale, antécédent de cancer, fièvre, suppression immunitaire ou utilisation de drogue i.v. • Patient de > 50 ans (notamment > 65 ans) présentant un premier épisode de dorsalgie grave • Raideur matinale pendant > 30 min"
+   ]
+  },
+  {
+   "id": "p-cortico",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 5",
+   "citation": [
+    "la plus forte probabilité de fracture après le test était l’utilisation prolongée de corticostéroïdes",
+    "la plus forte probabilité de tumeur maligne après le test était un antécédent de cancer"
+   ]
+  },
+  {
+   "id": "p-plusieurs",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 2",
+   "citation": [
+    "La probabilité de fracture est plus élevée lorsque plusieurs signes d’alarme sont présents"
+   ]
+  },
+  {
+   "id": "p-inspect",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 7",
+   "citation": [
+    "Évaluer la peau pour écarter tout trouble cutané, y compris le zona. S’assurer d’évaluer « l’articulation du dessous » (c.-à-d., dépistage au niveau de la hanche)"
+   ]
+  },
+  {
+   "id": "p-amplitude",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 7",
+   "citation": [
+    "amplitude du mouvement pendant la flexion, l’extension et la flexion latérale"
+   ]
+  },
+  {
+   "id": "p-l4",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 7",
+   "citation": [
+    "L3-L4 : force du quadriceps; réflexe : patellaire"
+   ]
+  },
+  {
+   "id": "p-l5",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 7",
+   "citation": [
+    "L4-L5 : marche sur les talons, dorsiflexion de la cheville et force de l’extension du gros orteil (dorsiflexion) (L5)"
+   ]
+  },
+  {
+   "id": "p-s1",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 7",
+   "citation": [
+    "S1 : force de flexion plantaire du gros orteil, marche sur les orteils, élévation des orteils, réflexe : achilléen"
+   ]
+  },
+  {
+   "id": "p-selle",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 7",
+   "citation": [
+    "S2-S4 : test de la sensation en selle"
+   ]
+  },
+  {
+   "id": "p-abdo",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 7",
+   "citation": [
+    "Envisager un examen abdominal (compte tenu de la possibilité qu’une douleur à un organe viscéral irradie vers la colonne vertébrale) et une évaluation vasculaire (claudication)"
+   ]
+  },
+  {
+   "id": "p-foyer",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 7",
+   "citation": [
+    "examiner les foyers possibles de tumeur maligne (sein, prostate, ganglions lymphatiques) ou les sources infectieuses (douleur au flanc ou sus-pubienne, infection de la peau"
+   ]
+  },
+  {
+   "id": "p-jaunes",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 3",
+   "citation": [
+    "Croyance selon laquelle la douleur et l’activité sont nuisibles Comportements propres à un « état de malade » (p. ex., longue période de repos) Humeur maussade/négative, retrait social",
+    "Problèmes professionnels, insatisfaction professionnelle"
+   ]
+  },
+  {
+   "id": "p-jaunesagir",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 8",
+   "citation": [
+    "Il est crucial de déterminer et de prendre en charge rapidement les facteurs de risque de chronicité pour prévenir les incapacités à long terme et la perte d’emploi"
+   ]
+  },
+  {
+   "id": "p-travail",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 9",
+   "citation": [
+    "Maintenir les patients actifs sur les plans physique et professionnel si possible, même s’il faut modifier leurs tâches"
+   ]
+  },
+  {
+   "id": "p-irrad",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 4",
+   "citation": [
+    "Affections pelviennes Maladie rénale Maladie GI Anévrisme de l’aorte abdominale Zona"
+   ]
+  },
+  {
+   "id": "p-inutile",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 11",
+   "citation": [
+    "les examens d’imagerie sont généralement inutiles, car leur avantage n’a pas été montré et certaines données attestent leur effet nuisible"
+   ]
+  },
+  {
+   "id": "p-nuit",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 11",
+   "citation": [
+    "étaient plus susceptibles de rechercher des soins de suivi",
+    "Une probabilité accrue de subir une intervention chirurgicale",
+    "L’exposition inutile à des rayonnements"
+   ]
+  },
+  {
+   "id": "p-labo",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 13",
+   "citation": [
+    "la FSC avec formule leucocytaire, la VSG et le taux de protéine C-réactive, peuvent être utiles lorsqu’on soupçonne une infection ou un néoplasme"
+   ]
+  },
+  {
+   "id": "p-rxcancer",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 5",
+   "citation": [
+    "Nouvelle apparition d’une lombalgie avec antécédents de cancer. • Facteurs de risque multiples de cancer"
+   ]
+  },
+  {
+   "id": "p-rx46",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 5",
+   "citation": [
+    "Après quatre à six semaines de traitement conservateur contre la lombalgie chez des patients : • présentant des facteurs de risque mineurs de cancer"
+   ]
+  },
+  {
+   "id": "p-spondyl",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 5",
+   "citation": [
+    "raideur matinale qui s’améliore avec l’activité physique, douleur alternant entre les deux fesses, réveil pendant la seconde partie de la nuit"
+   ]
+  },
+  {
+   "id": "p-tassement",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 5",
+   "citation": [
+    "antécédent d’ostéoporose, utilisation de glucocorticoïdes, traumatisme important ou âge avancé (> 65 ans pour les hommes, > 75 ans pour les femmes)"
+   ]
+  },
+  {
+   "id": "p-irminf",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 5",
+   "citation": [
+    "apparition d’une nouvelle lombalgie avec fièvre et antécédents d’utilisation de drogue par voie intraveineuse ou infection récente (urinaire, cutanée)"
+   ]
+  },
+  {
+   "id": "p-irmcauda",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 5",
+   "citation": [
+    "nouvelle rétention urinaire, incontinence fécale ou anesthésie en selle; • des déficits neurologiques graves ou évolutifs"
+   ]
+  },
+  {
+   "id": "p-irm6",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 5",
+   "citation": [
+    "Après un essai de six semaines de physiothérapie +/- pharmacothérapie chez des patients présentant : • des signes/symptômes de radiculopathie"
+   ]
+  },
+  {
+   "id": "p-irmstenose",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Tableau 5",
+   "citation": [
+    "sténose vertébrale symptomatique (douleur qui irradie vers la jambe, âge avancé ou pseudoclaudication) et qui sont candidats à une intervention chirurgicale"
+   ]
+  },
+  {
+   "id": "p-rassurer",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 14",
+   "citation": [
+    "d’être rassurés au sujet du très faible risque de trouble sous-jacent grave",
+    "la plupart des patients constatent une amélioration en une à six semaines) et le risque de récurrences (25 % des patients présentent une récurrence dans l’année qui suit, et plus de 75 % des patients en présentent une durant leur vie)"
+   ]
+  },
+  {
+   "id": "p-actif",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 14",
+   "citation": [
+    "recommandations les incitant à rester actifs et à poursuivre leurs activités habituelles, y compris le travail"
+   ]
+  },
+  {
+   "id": "p-info",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 15",
+   "citation": [
+    "permettait de les rassurer à court et à long terme et de réduire le nombre de visites en soins primaires motivées par une lombalgie"
+   ]
+  },
+  {
+   "id": "p-exchoix",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 16",
+   "citation": [
+    "ils sont plus susceptibles de faire des exercices si ces derniers sont adaptés à leurs préférences"
+   ]
+  },
+  {
+   "id": "p-duree",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 24",
+   "citation": [
+    "Les traitements de la lombalgie aiguë doivent être envisagés sur une durée limitée (plusieurs jours à une semaine, rarement jusqu’à un mois)"
+   ]
+  },
+  {
+   "id": "p-30",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 24",
+   "citation": [
+    "une réduction de 30 à 40 % de la douleur est considérée comme un succès",
+    "il faut graduellement diminuer sa dose et l’arrêter"
+   ]
+  },
+  {
+   "id": "p-opio",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 26",
+   "citation": [
+    "ils sont envisagés en dernier recours"
+   ]
+  },
+  {
+   "id": "p-prevex",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 29",
+   "citation": [
+    "Les exercices combinés à l’information des patients ont réduit le risque d’apparition d’un épisode de lombalgie (RR : 0,55"
+   ]
+  },
+  {
+   "id": "p-prevtype",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 30",
+   "citation": [
+    "tout exercice général tel que les étirements, le renforcement musculaire, l’entraînement en endurance et l’enseignement de la posture, pourrait convenir"
+   ]
+  },
+  {
+   "id": "p-poids",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Point 31",
+   "citation": [
+    "les recommandations visant la perte de poids ou l’abandon du tabagisme dans le but de réduire l’apparition ou la récurrence de la douleur ne sont pas appuyées par des données probantes concluantes"
+   ]
+  },
+  {
+   "id": "p-ergo",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Commentaires, cas numéro 3",
+   "citation": [
+    "est-ce qu’elle soulève des objets lourds, est-ce qu’elle effectue des torsions ou des flexions"
+   ]
+  },
+  {
+   "id": "p-reeval",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 1",
+   "citation": [
+    "Une semaine : si la douleur est sévère et qu’elle n’a pas été soulagée • Six semaines : si le rétablissement n’est pas significatif"
+   ]
+  },
+  {
+   "id": "p-chronique",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 1",
+   "citation": [
+    "Faire part au patient d’un diagnostic clair, lui demander de rester actif, lui expliquer le faible lien entre la douleur ressentie et le risque de lésions"
+   ]
+  },
+  {
+   "id": "p-chaleur",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Conseiller aux patients d’éviter d’appliquer de la chaleur directement sur la peau et de ne pas l’appliquer pendant plus de 15 à 20 minutes"
+   ]
+  },
+  {
+   "id": "p-chaleff",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Douleur et fonctionnement : effet modéré, immédiat (p/r au placebo)"
+   ]
+  },
+  {
+   "id": "p-manip",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 2",
+   "citation": [
+    "Contre-indiquée chez les patients atteints d’une déficience neurologique grave ou évolutive"
+   ]
+  },
+  {
+   "id": "p-ains",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Risque de complications GI – prophylaxie par des IPP chez les patients de > 45 ans"
+   ]
+  },
+  {
+   "id": "p-aceta",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Max. – aiguë : 4 g/jour; chronique : 3 g/jour Aiguë – (douleur et fonctionnement : aucun effet"
+   ]
+  },
+  {
+   "id": "p-aceta2",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 3",
+   "citation": [
+    "Plus sûr que les AINS, mais les doses plus élevées peuvent augmenter les taux d’enzymes hépatiques"
+   ]
+  },
+  {
+   "id": "p-relax",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 3",
+   "citation": [
+    "5 mg – 10 mg 3 f.p.j. Utiliser la plus faible dose pendant le moins de temps possible (≤ 2 semaines)",
+    "L’avantage est maximal pendant la première semaine Chronique – preuves insuffisantes"
+   ]
+  },
+  {
+   "id": "p-dulox",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 3",
+   "citation": [
+    "30 mg – 90 mg par jour Aiguë – non indiqué Chronique – douleur et fonctionnement : léger effet"
+   ]
+  },
+  {
+   "id": "p-ibu",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 3",
+   "citation": [
+    "400 mg – 800 mg 3 f.p.j."
+   ]
+  },
+  {
+   "id": "p-fortuit",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Conseils pour la discussion",
+   "citation": [
+    "Ces tests révèlent souvent des affections vertébrales sans aucun lien avec la lombalgie"
+   ]
+  },
+  {
+   "id": "p-conseil",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Conseils pour la discussion",
+   "citation": [
+    "ressentent une amélioration en l’espace d’une à six semaines, qu’elles passent un examen d’imagerie ou non"
+   ]
+  },
+  {
+   "id": "p-chronique2",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 1",
+   "citation": [
+    "Prescrire des exercices • Options analgésiques, dans l’ordre suivant : - AINS"
+   ]
+  },
+  {
+   "id": "p-gaba",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 1",
+   "citation": [
+    "Anticonvulsivants si la douleur est neuropathique"
+   ]
+  },
+  {
+   "id": "p-acu",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Annexe 2",
+   "citation": [
+    "À recommander comme traitement à court terme ou d’appoint"
+   ]
+  },
+  {
+   "id": "p-lit",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Feuillet pour les patients",
+   "citation": [
+    "L’alitement peut vous causer plus de tort que de bien"
+   ]
+  },
+  {
+   "id": "p-24",
+   "source": "SRC-FMPE-LOMBALGIE-2017",
+   "lieu": "Conseil clinique",
+   "citation": [
+    "Sur une période de 24 heures, y a-t-il un moment durant lequel vous n’avez aucune douleur"
+   ]
+  },
+  {
+   "id": "n-revoir",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.1.1",
+   "citation": [
+    "particularly if they develop new or changed symptoms. Exclude specific causes of low back pain, for example, cancer, infection, trauma or inflammatory disease"
+   ]
+  },
+  {
+   "id": "n-start",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.1.2",
+   "citation": [
+    "Consider using risk stratification (for example, the STarT Back risk assessment tool)"
+   ]
+  },
+  {
+   "id": "n-ex",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.2",
+   "citation": [
+    "Take people's specific needs, preferences and capabilities into account when choosing the type of exercise"
+   ]
+  },
+  {
+   "id": "n-manuel",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.7",
+   "citation": [
+    "but only as part of a treatment package that includes exercise"
+   ]
+  },
+  {
+   "id": "n-pas",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandations 1.2.3 à 1.2.11",
+   "citation": [
+    "Do not offer belts or corsets",
+    "Do not offer acupuncture",
+    "Do not offer transcutaneous electrical nerve simulation (TENS)"
+   ]
+  },
+  {
+   "id": "n-sciat",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.16",
+   "citation": [
+    "Do not offer gabapentinoids, other antiepileptics, oral corticosteroids or benzodiazepines for managing sciatica as there is no overall evidence of benefit and there is evidence of harm"
+   ]
+  },
+  {
+   "id": "n-ains",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.24",
+   "citation": [
+    "Prescribe oral NSAIDs for low back pain at the lowest effective dose for the shortest possible period of time"
+   ]
+  },
+  {
+   "id": "n-risque",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.22",
+   "citation": [
+    "gastrointestinal, liver and cardio-renal toxicity, and the person's risk factors, including age"
+   ]
+  },
+  {
+   "id": "n-faible",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.25",
+   "citation": [
+    "Consider weak opioids (with or without paracetamol) for managing acute low back pain only if an NSAID is contraindicated, not tolerated or has been ineffective"
+   ]
+  },
+  {
+   "id": "n-paracet",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.26",
+   "citation": [
+    "Do not offer paracetamol alone for managing low back pain"
+   ]
+  },
+  {
+   "id": "n-opchron",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.28",
+   "citation": [
+    "Do not offer opioids for managing chronic low back pain"
+   ]
+  },
+  {
+   "id": "n-antidep",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.2.29",
+   "citation": [
+    "Do not offer selective serotonin reuptake inhibitors, serotonin–norepinephrine reuptake inhibitors or tricyclic antidepressants for managing low back pain"
+   ]
+  },
+  {
+   "id": "n-inject",
+   "source": "SRC-NICE-NG59",
+   "lieu": "Recommandation 1.3.1",
+   "citation": [
+    "Do not offer spinal injections for managing low back pain"
+   ]
+  },
+  {
+   "id": "q-cause",
+   "source": "SRC-MERCK-QUEUE-CHEVAL",
+   "lieu": "Introduction",
+   "citation": [
+    "Cauda equina syndrome most commonly results from a herniated disc in the lumbar spine"
+   ]
+  },
+  {
+   "id": "q-signes",
+   "source": "SRC-MERCK-QUEUE-CHEVAL",
+   "lieu": "Signes",
+   "citation": [
+    "bilateral leg weakness",
+    "sensory loss in the distribution of the affected nerve roots (often in the saddle area), as well as bladder, bowel, and pudendal dysfunction (eg, urinary retention, urinary frequency, urinary or fecal incontinence, erectile dysfunction, loss of rectal tone"
+   ]
+  },
+  {
+   "id": "q-reflexe",
+   "source": "SRC-MERCK-QUEUE-CHEVAL",
+   "lieu": "Signes",
+   "citation": [
+    "muscle tone and deep tendon reflexes are decreased in the legs"
+   ]
+  },
+  {
+   "id": "q-suite",
+   "source": "SRC-MERCK-QUEUE-CHEVAL",
+   "lieu": "Signes",
+   "citation": [
+    "Without treatment, cauda equina syndrome can cause complete paralysis of the lower extremities"
+   ]
+  },
+  {
+   "id": "q-irm",
+   "source": "SRC-MERCK-QUEUE-CHEVAL",
+   "lieu": "Diagnostic",
+   "citation": [
+    "MRI should be done immediately if available"
+   ]
+  },
+  {
+   "id": "e-signes",
+   "source": "SRC-MERCK-ABCES-EPIDURAL",
+   "lieu": "Signes",
+   "citation": [
+    "local or radicular back pain and percussion tenderness, which become severe; pain may be worsened by recumbency. Fever is common"
+   ]
+  },
+  {
+   "id": "e-irm",
+   "source": "SRC-MERCK-ABCES-EPIDURAL",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Consider immediate MRI to diagnose spinal epidural abscess if patients have unexplained back pain, even without neurologic findings, particularly if focal percussion tenderness and risk factors (eg, injection drug use, recent infection or bacteremia) are present"
+   ]
+  },
+  {
+   "id": "s-soupcon",
+   "source": "SRC-MERCK-SPONDYLITE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "nocturnal back pain plus prolonged morning stiffness and kyphosis, diminished chest expansion, Achilles or patellar tendinitis, or unexplained anterior uveitis. A first-degree relative with ankylosing spondylitis should raise suspicion"
+   ]
+  },
+  {
+   "id": "s-bilan",
+   "source": "SRC-MERCK-SPONDYLITE",
+   "lieu": "Diagnostic",
+   "citation": [
+    "Lumbosacral spine and sacroiliac joint radiography Blood tests"
+   ]
+  },
+  {
+   "id": "s-ains",
+   "source": "SRC-MERCK-SPONDYLITE",
+   "lieu": "Traitement",
+   "citation": [
+    "NSAIDs are first-line therapy for most patients"
+   ]
+  },
+  {
+   "id": "t-marche",
+   "source": "SRC-MERCK-STENOSE-LOMBAIRE",
+   "lieu": "Signes",
+   "citation": [
+    "pain occurs in the buttocks, thighs, or calves during walking, running, climbing stairs, or even standing",
+    "The pain is not relieved by standing still but by flexing the back or by sitting"
+   ]
+  },
+  {
+   "id": "t-trait",
+   "source": "SRC-MERCK-STENOSE-LOMBAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "Activity as tolerated, analgesics, and sometimes medications that relieve neuropathic pain Physical therapy Possibly epidural glucocorticoid injections Surgery for severe cases"
+   ]
+  },
+  {
+   "id": "t-panier",
+   "source": "SRC-MERCK-STENOSE-LOMBAIRE",
+   "lieu": "Signes",
+   "citation": [
+    "some relief when pushing a shopping cart"
+   ]
+  },
+  {
+   "id": "a-tassement",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Compression fracture History of trauma (unless osteoporotic), point tenderness at spine level, pain worsens with flexion"
+   ]
+  },
+  {
+   "id": "a-hernie",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Leg pain is greater than back pain and worsens when sitting",
+    "pain from L4-S1 nerve roots radiates to below the knee"
+   ]
+  },
+  {
+   "id": "a-entorse",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Diffuse back pain with or without buttock pain, pain worsens with movement and improves with rest"
+   ]
+  },
+  {
+   "id": "a-facette",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Tableau 1",
+   "citation": [
+    "disk pain often worsens with flexion activity or sitting, facet pain often worsens with extension activity, standing, or walking"
+   ]
+  },
+  {
+   "id": "a-aaa",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Abdominal aortic aneurysm Abdominal discomfort, pulsatile abdominal mass"
+   ]
+  },
+  {
+   "id": "a-pyelo",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Tableau 1",
+   "citation": [
+    "renal colic, pyelonephritis Costovertebral angle pain, abnormal urinalysis results, possible fever"
+   ]
+  },
+  {
+   "id": "a-discite",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Constant pain, spinous process tenderness, often no fever, normal complete blood count, elevated erythrocyte sedimentation rate and/ or C-reactive protein level"
+   ]
+  },
+  {
+   "id": "a-lit",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Recommandations",
+   "citation": [
+    "Bed rest is not helpful for nonspecific acute low back pain"
+   ]
+  },
+  {
+   "id": "a-physio",
+   "source": "SRC-AFP-LOMBALGIE-2012",
+   "lieu": "Recommandations",
+   "citation": [
+    "physical therapy (McKenzie method and spine stabilization) may lessen the risk of recurrence"
+   ]
+  },
+  {
+   "id": "c-doul",
+   "source": "SRC-NICE-NG234",
+   "lieu": "Encadré 1",
+   "citation": [
+    "severe unremitting back pain progressive back pain",
+    "back pain aggravated by straining (for example, coughing, sneezing or bowel movements)"
+   ]
+  },
+  {
+   "id": "c-urg",
+   "source": "SRC-NICE-NG234",
+   "lieu": "Recommandation 1.3.2",
+   "citation": [
+    "Treat this as an oncological emergency"
+   ]
+  },
+  {
+   "id": "d-repos",
+   "source": "SRC-MERCK-COU-DOS",
+   "lieu": "Traitement",
+   "citation": [
+    "prolonged bed rest, spinal traction, and corsets are not beneficial"
+   ]
+  },
+  {
+   "id": "r-trajet",
+   "source": "SRC-MERCK-RADICULOPATHIE-LOMBAIRE",
+   "lieu": "Signes",
+   "citation": [
+    "pain radiates along the course of the sciatic nerve (symptoms related to nerve roots L4, L5, and S1), most often down the buttocks and posterior aspect of the leg to below the knee",
+    "typically burning, lancinating, or stabbing"
+   ]
+  },
+  {
+   "id": "r-toux",
+   "source": "SRC-MERCK-RADICULOPATHIE-LOMBAIRE",
+   "lieu": "Signes",
+   "citation": [
+    "The Valsalva maneuver or coughing may worsen pain due to disc herniation"
+   ]
+  },
+  {
+   "id": "r-slr",
+   "source": "SRC-MERCK-RADICULOPATHIE-LOMBAIRE",
+   "lieu": "Signes",
+   "citation": [
+    "pain that radiates down the leg when the leg is slowly raised to 60 °",
+    "This finding is sensitive for lumbosacral radiculopathy; pain radiating down the affected leg when the contralateral leg is lifted (crossed straight leg raising) is more specific"
+   ]
+  },
+  {
+   "id": "r-trait",
+   "source": "SRC-MERCK-RADICULOPATHIE-LOMBAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "Activity as tolerated, analgesics, and sometimes medications that relieve neuropathic pain Physical therapy"
+   ]
+  },
+  {
+   "id": "r-chir",
+   "source": "SRC-MERCK-RADICULOPATHIE-LOMBAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "Surgery is indicated for cauda equina syndrome or for unequivocal disc herniation plus one of the following: Muscular weakness that is worsening or not resolving Other progressive neurologic deficits Intolerable, intractable pain that interferes with job or personal functions"
+   ]
+  },
+  {
+   "id": "r-six",
+   "source": "SRC-MERCK-RADICULOPATHIE-LOMBAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "has not lessened after 6 weeks of conservative treatment"
+   ]
+  }
+ ]
+}

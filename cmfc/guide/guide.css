@@ -100,6 +100,7 @@
 .gl-texte .gl-examen ol > li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); margin: 0; padding: 13px 0 12px; border-top: 1px solid color-mix(in srgb, var(--cm-accent-2) 40%, transparent); }
 .gl-examen .gl-num { font: 400 1.35rem/1.25 var(--serif); color: var(--cm-accent); }
 .gl-texte .gl-ob .gl-ob-t { margin: 0; font: 600 1rem/1.5 var(--sans); color: var(--cp-encre); text-wrap: pretty; }
+.gl-texte { overflow-wrap: break-word; }
 .gl-texte .gl-ob ul { margin: 6px 0 0; padding: 0; list-style: none; }
 .gl-texte .gl-ob li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); margin: 4px 0 0; font: 400 1rem/1.5 var(--sans); color: var(--cp-encre); }
 .gl-texte .gl-ob li::before { content: none; }
