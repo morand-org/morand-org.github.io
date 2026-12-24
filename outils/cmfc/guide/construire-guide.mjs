@@ -26,7 +26,7 @@ const elements = l => { const m = new Map();
   for (const o of l) { const [, n, a] = o.id.match(/^KE-\d{3}-(\d+)([a-z]*)$/), k = Number(n); if (!m.has(k)) m.set(k, { n: k, t: o.texte_element, o: [], sous: [] }); const x = m.get(k); x.o.push(o); if (o.texte_sous_element) x.sous.push({ l: a, t: o.texte_sous_element, o }); }
   return [...m.values()]; };
 // Les puces du document officiel, collées dans la phrase, deviennent une liste ; le texte reste mot pour mot.
-const puces = t => { const [tete, ...l] = t.split("•").map(y => y.trim()); return { tete, l: l.filter(Boolean) }; };
+const puces = t => { const [tete, ...l] = t.split(/•|(?<=[:;.)]) - /).map(y => y.trim()); return { tete, l: l.filter(Boolean) }; };
 const listeOb = (l, fin = "") => `<ul>${l.map((t, k) => `<li><span class="gl-ob-l">•</span><span>${typo(h(t))}${k === l.length - 1 ? fin : ""}</span></li>`).join("")}</ul>`;
 const enonce = (x, lien = () => "") => { const p = puces(x.t), fin = x.sous.length ? "" : lien(x.o);
   return `<p class="gl-ob-t">${typo(h(p.tete))}${p.l.length ? "" : fin}</p>${p.l.length ? listeOb(p.l, fin) : ""}${x.sous.length ? `<ul>${x.sous.map(y => { const q = puces(y.t), f = lien([y.o]); return `<li><span class="gl-ob-l">${y.l || "•"}</span>${q.l.length ? `<div>${typo(h(q.tete))}${listeOb(q.l, f)}</div>` : `<span>${typo(h(q.tete))}${f}</span>`}</li>`; }).join("")}</ul>` : ""}`; };
@@ -76,7 +76,7 @@ const AVIS = `<p class="gl-avis">Texte comparé à ses sources, mais <strong>non
 
 /* Tableaux à deux colonnes, au téléphone : deux listes côte à côte restent en colonnes (gl-par) ;
    un en-tête qui porte le sens est répété sur chaque ligne (gl-eti). Les autres (« Conduite », « Indices ») se comprennent seuls. */
-const LISTES = new Set(["Majeurs|Mineurs", "Prolonger|Cesser plus tôt", "Au lieu de|Dites plutôt", "En H|En T", "Cystite|Pyélonéphrite", "Humeur et pensée|Corps", "Symptômes et événements|Troubles associés", "Non modifiables|Modifiables", "Plutôt le cœur|Moins probable, sans l'exclure", "Plus à risque|Conséquences à chercher", "But vague|But précis", "Consensus canadien de 2020|Autres critères du module"]);
+const LISTES = new Set(["À l'histoire|À l'examen", "Majeurs|Mineurs", "Prolonger|Cesser plus tôt", "Au lieu de|Dites plutôt", "En H|En T", "Cystite|Pyélonéphrite", "Humeur et pensée|Corps", "Symptômes et événements|Troubles associés", "Non modifiables|Modifiables", "Plutôt le cœur|Moins probable, sans l'exclure", "Plus à risque|Conséquences à chercher", "But vague|But précis", "Consensus canadien de 2020|Autres critères du module"]);
 const ETIQUETTE = /( si|remonte à|éviter|fenêtre|par année|de plus .*|risque.*|qui|quand|délai|plus de|occasion|moment|période|seuil et sens|pronostic|non abusive|rythme|éviter ou demander un avis|change|perdre|penser à|penser d'abord à|y penser|examen|test|cible|contrôle)$/i;
 const genreDeux = (a, b) => { const n = x => x.replace(/\*\*/g, "").replace(/’/g, "'").trim(); return LISTES.has(`${n(a)}|${n(b)}`) ? " gl-par" : ETIQUETTE.test(n(b)) ? " gl-eti" : ""; };
 
