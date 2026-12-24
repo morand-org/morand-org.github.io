@@ -76,7 +76,7 @@ const AVIS = `<p class="gl-avis">Texte comparé à ses sources, mais <strong>non
 
 /* Tableaux à deux colonnes, au téléphone : deux listes côte à côte restent en colonnes (gl-par) ;
    un en-tête qui porte le sens est répété sur chaque ligne (gl-eti). Les autres (« Conduite », « Indices ») se comprennent seuls. */
-const LISTES = new Set(["Majeurs|Mineurs", "Cystite|Pyélonéphrite", "Humeur et pensée|Corps", "Symptômes et événements|Troubles associés", "Non modifiables|Modifiables", "Plutôt le cœur|Moins probable, sans l'exclure", "Plus à risque|Conséquences à chercher", "But vague|But précis", "Consensus canadien de 2020|Autres critères du module"]);
+const LISTES = new Set(["Majeurs|Mineurs", "Prolonger|Cesser plus tôt", "En H|En T", "Cystite|Pyélonéphrite", "Humeur et pensée|Corps", "Symptômes et événements|Troubles associés", "Non modifiables|Modifiables", "Plutôt le cœur|Moins probable, sans l'exclure", "Plus à risque|Conséquences à chercher", "But vague|But précis", "Consensus canadien de 2020|Autres critères du module"]);
 const ETIQUETTE = /( si|remonte à|éviter|fenêtre|par année|de plus .*|risque.*|qui|quand|délai|plus de|occasion|moment|période|seuil et sens|pronostic|non abusive|rythme|éviter ou demander un avis|change|perdre|penser à|penser d'abord à|y penser|examen|test|cible|contrôle)$/i;
 const genreDeux = (a, b) => { const n = x => x.replace(/\*\*/g, "").replace(/’/g, "'").trim(); return LISTES.has(`${n(a)}|${n(b)}`) ? " gl-par" : ETIQUETTE.test(n(b)) ? " gl-eti" : ""; };
 
