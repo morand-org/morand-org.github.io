@@ -149,7 +149,7 @@
     {
       "id": "C-048-02",
       "milieu": "bureau",
-      "vignette": "Mme Poirier, 51 ans, revient pour ses résultats. Son LDL-C est de 4,4 mmol/L et son risque de Framingham de 7 %. Son bilan hépatique et sa glycémie à jeun sont normaux. Elle se dit fatiguée, frileuse et constipée depuis l'automne. Elle a pris 4 kg. Elle boit quatre verres de vin par soir. Elle ne fume pas, marche peu et ne prend aucun médicament. Ses règles s'espacent depuis un an. Sa mère a pris une statine à 70 ans, sans événement cardiovasculaire. À l'examen, vous voyez des dépôts jaunâtres sur ses paupières. Sa pression est de 128/80 mm Hg, son pouls de 58/min et son IMC de 28 kg/m². Sa peau est sèche.",
+      "vignette": "Mme Poirier, 51 ans, revient pour ses résultats. Son C-LDL est de 4,4 mmol/L et son risque de Framingham de 7 %. Son bilan hépatique et sa glycémie à jeun sont normaux. Elle se dit fatiguée, frileuse et constipée depuis l'automne. Elle a pris 4 kg. Elle boit quatre verres de vin par soir. Elle ne fume pas, marche peu et ne prend aucun médicament. Ses règles s'espacent depuis un an. Sa mère a pris une statine à 70 ans, sans événement cardiovasculaire. À l'examen, vous voyez des dépôts jaunâtres sur ses paupières. Sa pression est de 128/80 mm Hg, son pouls de 58/min et son IMC de 28 kg/m². Sa peau est sèche.",
       "questions": [
         {
           "id": "Q-048-004",
@@ -264,9 +264,9 @@
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), le changement des habitudes de vie (p. ex. cessation tabagique, saine alimentation) est l'intervention de première intention pour tous les groupes de risque. Avec un risque faible, un LDL-C de 4,4 mmol/L est sous le seuil de 5,0 mmol/L qui justifie un traitement. Le guide déconseille les oméga-3 en vente libre pour réduire le risque.",
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), le changement des habitudes de vie (p. ex. cessation tabagique, saine alimentation) est l'intervention de première intention pour tous les groupes de risque. Avec un risque faible, un C-LDL de 4,4 mmol/L est sous le seuil de 5,0 mmol/L qui justifie un traitement. Le guide déconseille les oméga-3 en vente libre pour réduire le risque.",
           "pourquoi_pas": {
-            "1": "Avec un risque faible, un LDL-C de 4,4 mmol/L est sous le seuil de traitement.",
+            "1": "Avec un risque faible, un C-LDL de 4,4 mmol/L est sous le seuil de traitement.",
             "2": "Les habitudes de vie sont l'intervention de première intention.",
             "3": "Les habitudes de vie sont l'intervention de première intention.",
             "4": "Le guide déconseille les oméga-3 en vente libre pour réduire le risque cardiovasculaire."
@@ -341,7 +341,7 @@
     {
       "id": "C-048-03",
       "milieu": "bureau",
-      "vignette": "M. Bergeron, 58 ans, vient discuter de son bilan. Il n'a pas d'autre maladie et ne prend aucun médicament. Il est sédentaire et ne fume pas. Sa pression est de 136/84 mm Hg. Son IMC est de 27 kg/m² et son examen cardiaque est normal. Son LDL-C est de 3,8 mmol/L. Son risque cardiovasculaire selon le score de Framingham modifié est de 14 % sur 10 ans. Il préfère éviter les médicaments s'il le peut. Son frère de 62 ans « a cessé sa statine à cause de crampes ». Il travaille dans un bureau et mange de la charcuterie presque chaque midi. Sa glycémie et sa créatinine sont normales.",
+      "vignette": "M. Bergeron, 58 ans, vient discuter de son bilan. Il n'a pas d'autre maladie et ne prend aucun médicament. Il est sédentaire et ne fume pas. Sa pression est de 136/84 mm Hg. Son IMC est de 27 kg/m² et son examen cardiaque est normal. Son C-LDL est de 3,8 mmol/L. Son risque cardiovasculaire selon le score de Framingham modifié est de 14 % sur 10 ans. Il préfère éviter les médicaments s'il le peut. Son frère de 62 ans « a cessé sa statine à cause de crampes ». Il travaille dans un bureau et mange de la charcuterie presque chaque midi. Sa glycémie et sa créatinine sont normales.",
       "questions": [
         {
           "id": "Q-048-008",
@@ -354,19 +354,19 @@
           "choix": [
             "Une statine est indiquée",
             "Un fibrate est indiqué",
-            "Un traitement si le LDL-C dépasse 5",
+            "Un traitement si le C-LDL dépasse 5",
             "Une statine après 65 ans",
             "Un traitement si le risque dépasse 30 %"
           ],
           "bonnes": [
             0
           ],
-          "explication": "les lignes directrices canadiennes harmonisées C-CHANGE (2022) recommandent une statine chez les personnes à risque intermédiaire (Framingham modifié de 10 à 19 %) dont le LDL-C est d'au moins 3,5 mmol/L. le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021) retient les mêmes valeurs pour le risque intermédiaire.",
+          "explication": "les lignes directrices canadiennes harmonisées C-CHANGE (2022) recommandent une statine chez les personnes à risque intermédiaire (Framingham modifié de 10 à 19 %) dont le C-LDL est d'au moins 3,5 mmol/L. le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021) retient les mêmes valeurs pour le risque intermédiaire.",
           "pourquoi_pas": {
             "1": "Le traitement recommandé dans ce profil est une statine.",
             "2": "Le seuil de 5,0 mmol/L s'applique aux personnes à faible risque.",
-            "3": "L'indication dépend du risque et du LDL-C, pas d'un âge.",
-            "4": "Le risque intermédiaire (10 à 19 %) suffit avec un LDL-C de 3,5 mmol/L ou plus."
+            "3": "L'indication dépend du risque et du C-LDL, pas d'un âge.",
+            "4": "Le risque intermédiaire (10 à 19 %) suffit avec un C-LDL de 3,5 mmol/L ou plus."
           },
           "sources": [
             {
@@ -397,17 +397,17 @@
           "choix": [
             "Une décision partagée avec lui",
             "Selon le seul résultat du score",
-            "Selon le seul taux de LDL-C",
+            "Selon le seul taux de C-LDL",
             "Par une prescription d'emblée",
             "En le dirigeant en cardiologie"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on commence une statine seulement après avoir évalué objectivement les risques, les bienfaits et les préférences de la personne, au cours d'une discussion individualisée. Chaque baisse de 1 mmol/L du LDL-C réduit d'environ 20 à 22 % le risque relatif d'événements vasculaires majeurs.",
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on commence une statine seulement après avoir évalué objectivement les risques, les bienfaits et les préférences de la personne, au cours d'une discussion individualisée. Chaque baisse de 1 mmol/L du C-LDL réduit d'environ 20 à 22 % le risque relatif d'événements vasculaires majeurs.",
           "pourquoi_pas": {
             "1": "Le score guide l'indication, mais la décision se prend avec le patient.",
-            "2": "Le LDL-C guide l'indication, mais la décision se prend avec le patient.",
+            "2": "Le C-LDL guide l'indication, mais la décision se prend avec le patient.",
             "3": "Le guide demande une discussion individualisée avant de commencer.",
             "4": "La prévention primaire se gère en première ligne."
           },
@@ -432,7 +432,7 @@
           "objectifs": [
             "KE-048-05"
           ],
-          "enonce": "Quelle réduction du risque relatif d'événements vasculaires majeurs lui annoncez-vous par baisse de 1 mmol/L du LDL-C ? Choisissez-en UNE.",
+          "enonce": "Quelle réduction du risque relatif d'événements vasculaires majeurs lui annoncez-vous par baisse de 1 mmol/L du C-LDL ? Choisissez-en UNE.",
           "choix": [
             "Environ 20 %",
             "Environ 5 %",
@@ -443,7 +443,7 @@
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), chaque baisse de 1 mmol/L du LDL-C réduit de 20 à 22 % le risque relatif d'événements vasculaires majeurs.",
+          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), chaque baisse de 1 mmol/L du C-LDL réduit de 20 à 22 % le risque relatif d'événements vasculaires majeurs.",
           "pourquoi_pas": {
             "1": "La réduction est d'environ 20 à 22 %.",
             "2": "La réduction est d'environ 20 à 22 %.",
@@ -478,7 +478,7 @@
             "Une femme de 45 ans à faible risque",
             "Un homme de 40 ans en bonne santé",
             "Une femme de 38 ans hypothyroïdienne traitée",
-            "Un homme de 50 ans au LDL-C de 3,0"
+            "Un homme de 50 ans au C-LDL de 3,0"
           ],
           "bonnes": [
             0,
