@@ -200,7 +200,14 @@
   .gl-table .gl-c2 tbody th, .gl-table tbody th:first-child { width: auto; padding: 0 0 3px; border: 0; }
   .gl-table td, .gl-table td:first-child { padding: 2px 0 5px; border: 0; }
   .gl-table tr { padding: 12px 16px 8px; border-top: 1px solid var(--cp-bandeau-bord, var(--filet)); }
-  .gl-table table:not(.gl-c2) td::before { content: attr(data-t); display: block; font-size: 0.8rem; color: var(--cp-encre-2); }
+  .gl-table table:not(.gl-c2) td::before, .gl-table .gl-eti td::before { content: attr(data-t); display: block; font-size: 0.8rem; color: var(--cp-encre-2); }
+  .gl-table .gl-par { display: table; table-layout: fixed; }
+  .gl-table .gl-par caption { display: table-caption; }
+  .gl-table .gl-par thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  .gl-table .gl-par tbody { display: table-row-group; }
+  .gl-table .gl-par tr { display: table-row; }
+  .gl-table .gl-par th, .gl-table .gl-par tbody th, .gl-table .gl-par tbody th:first-child, .gl-table .gl-par td { display: table-cell; width: 50%; padding: 10px 12px; border-top: 1px solid var(--cp-bandeau-bord, var(--filet)); font-weight: 400; overflow-wrap: break-word; }
+  .gl-table .gl-par thead th { font-weight: 600; }
   .gl-algo { padding: 16px; }
   .gl-relire { padding: 24px 20px 12px; }
   .gl-voisins { grid-template-columns: 1fr; gap: 12px; } .gl-voisins span:empty { display: none; } .gl-voisins .gl-ap { text-align: left; }
