@@ -271,6 +271,7 @@
 .cm-cle .cm-cle-tag { margin: 0; font: 600 0.82rem/1.4 var(--sans); color: var(--cm-accent); }
 .cm-cle .cm-cle-texte { margin: 4px 0 4px; font: 400 1rem/1.55 var(--serif); color: var(--cp-encre); }
 .cm-cle .cm-cle-sous { margin: 0 0 4px 14px; font: 400 1rem/1.55 var(--serif); color: var(--cp-encre); }
+.cm-cle .cm-cle-puces { padding: 0 0 0 1.2em; list-style: disc; } .cm-cle-puces li::marker { color: var(--cm-accent); }
 .cm-cle small { display: block; margin-top: 6px; font: 400 0.72rem/1.4 var(--sans); color: var(--cp-encre-2); }
 .cm-sources { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .cm-source { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border: 1px solid var(--cp-bandeau-bord); border-radius: 6px;
