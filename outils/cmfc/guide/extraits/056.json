@@ -1,0 +1,948 @@
+{
+ "sources": [
+  {
+   "id": "SRC-NICE-NG111",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Pyelonephritis (acute): antimicrobial prescribing",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NG111",
+   "annee": 2018,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng111/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  },
+  {
+   "id": "SRC-NICE-NG109",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Urinary tract infection (lower): antimicrobial prescribing",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NG109",
+   "annee": 2018,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/ng109/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  },
+  {
+   "id": "SRC-MERCK-CALCUL-URINAIRE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Urinary Calculi",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/genitourinary-disorders/urinary-calculi/urinary-calculi"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-MERCK-INFECTION-URINAIRE-ENFANT",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Urinary Tract Infection (UTI) in Children",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/pediatrics/miscellaneous-bacterial-infections-in-infants-and-children/urinary-tract-infection-uti-in-children"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "i-grossesse",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Portée du guide",
+   "citation": [
+    "Les recommandations ne s’appliquent pas",
+    "durant la grossesse"
+   ]
+  },
+  {
+   "id": "i-femme",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Terminologie",
+   "citation": [
+    "sans facteurs de risque de complication, indépendam"
+   ]
+  },
+  {
+   "id": "i-germes",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Bactéries uropathogènes",
+   "citation": [
+    "Escherichia coli",
+    "(le plus fréquemment)",
+    "Sa détection répétée peut requérir une investigation supplémentaire (p. ex. possibilité d’un calcul rénal)"
+   ]
+  },
+  {
+   "id": "i-aureus",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Bactéries uropathogènes, note 3",
+   "citation": [
+    "Sa détection peut requérir une investigation supplémentaire (p. ex. possibilité d’une bactériémie ou d’une complication des voies urinaires)"
+   ]
+  },
+  {
+   "id": "i-deux",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Présentation clinique",
+   "citation": [
+    "Une infection urinaire se caractérise généralement par la présence d’au moins deux symptômes et signes d’apparition récente"
+   ]
+  },
+  {
+   "id": "i-pyelo",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Présentation clinique",
+   "citation": [
+    "Fièvre ou sensation de fièvre (p. ex. frissons",
+    "Douleur ou inconfort costo-vertébral (au dos)",
+    "Symptômes ou signes suggestifs d’une cystite"
+   ]
+  },
+  {
+   "id": "i-cystite",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Présentation clinique",
+   "citation": [
+    "Dysurie (sensation de brûlure et d’inconfort à la",
+    "Urgenturie (urgence mictionnelle)",
+    "Pollakiurie (envie fréquente d’uriner)",
+    "Douleur ou malaise suspubien",
+    "Hématurie (présence de sang dans les urines)"
+   ]
+  },
+  {
+   "id": "i-vomit",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Présentation clinique",
+   "citation": [
+    "Des nausées et des vomissements peuvent accompagner le tableau clinique d’une pyélonéphrite"
+   ]
+  },
+  {
+   "id": "i-normaux",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Présentation clinique",
+   "citation": [
+    "Lors d’une cystite, les signes vitaux sont généralement normaux, y compris la température (absence de fièvre)"
+   ]
+  },
+  {
+   "id": "i-trouble",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Présentation clinique",
+   "citation": [
+    "d’une urine trouble ou malodorante est non spécifique de l’infection urinaire"
+   ]
+  },
+  {
+   "id": "i-examen",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Examen physique",
+   "citation": [
+    "Mesure des signes vitaux",
+    "Examen abdominal et lombaire"
+   ]
+  },
+  {
+   "id": "i-examh",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Examen physique",
+   "citation": [
+    "Si présence de fièvre chez un homme",
+    "Examen testiculaire ou prostatique"
+   ]
+  },
+  {
+   "id": "i-autrecause",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Examen physique, personne âgée",
+   "citation": [
+    "Avant de conclure à la présence d’une infection urinaire sur la seule base de ces manifestations, il importe de rechercher la survenue ou la persistance de symptômes et signes suggestifs d’une infection urinaire et d’envisager une autre condition de santé"
+   ]
+  },
+  {
+   "id": "i-masque",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Examen physique, personne âgée",
+   "citation": [
+    "elles peuvent éprouver des difficultés à exprimer leurs symptômes, ou ceux-ci peuvent être masqués ou absents (p. ex. fièvre)"
+   ]
+  },
+  {
+   "id": "i-sondesx",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Examen physique, sonde",
+   "citation": [
+    "peuvent ne pas présenter certains symptômes typiques d’une infection urinaire",
+    "altération de l'état mental",
+    "malaise ou léthargie sans",
+    "hématurie aigüe"
+   ]
+  },
+  {
+   "id": "i-sondelab",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Analyses, sonde",
+   "citation": [
+    "la sonde urinaire peut induire une bactériurie et une",
+    "pyurie asymptomatiques persistantes",
+    "RECOMMANDÉE en cas de sepsis urinaire"
+   ]
+  },
+  {
+   "id": "i-sondetx",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "Le retrait ou le remplacement d’une sonde urinaire à demeure ne devrait pas retarder l’amorce du traitement antibiotique"
+   ]
+  },
+  {
+   "id": "i-orientf",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Autre condition, femmes",
+   "citation": [
+    "Pertes vaginales inhabituelles",
+    "Prurit vulvaire",
+    "Symptômes de grossesse",
+    "Douleur pelvienne sans symptômes urinaires"
+   ]
+  },
+  {
+   "id": "i-orienth",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Autre condition, hommes",
+   "citation": [
+    "Douleur importante à la palpation de la prostate",
+    "Érythème ou œdème du scrotum",
+    "Sensibilité de l’épididyme ou du testicule"
+   ]
+  },
+  {
+   "id": "i-vider",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Autre condition",
+   "citation": [
+    "Difficulté à vider la vessie accompagnée d’une sensation de plénitude vésicale ou d’une douleur",
+    "Pneumaturie"
+   ]
+  },
+  {
+   "id": "i-pretest",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Analyses",
+   "citation": [
+    "en tenant compte de la probabilité clinique prétest"
+   ]
+  },
+  {
+   "id": "i-controle",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Analyses",
+   "citation": [
+    "Le recours à une culture d’urine n’est PAS RECOMMANDÉ en contrôle ou de routine",
+    "sauf en cas d’évolution clinique défavorable"
+   ]
+  },
+  {
+   "id": "i-doute",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Analyses, cystite non compliquée",
+   "citation": [
+    "profil gériatrique",
+    "risque élevé d’antibiorésistance",
+    "résultats négatifs de l’analyse urinaire en présence de symptômes et signes cliniques"
+   ]
+  },
+  {
+   "id": "i-hemo",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Analyses, pyélonéphrite",
+   "citation": [
+    "présence de fièvre avec atteinte",
+    "des hémocultures",
+    "une formule sanguine complète et une mesure de la créatinine devraient également être envisagées"
+   ]
+  },
+  {
+   "id": "i-resist",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Résistance",
+   "citation": [
+    "Fosfomycine",
+    "Résistance <5% <5% 5 % à 15 % 10 % à 20 % 15 % à 25 % 10 % à 35 %"
+   ]
+  },
+  {
+   "id": "i-analg",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Principes de traitement",
+   "citation": [
+    "de l’acétaminophène ou de l’ibuprofène peuvent être envisagés, à moins d’une contre-indication"
+   ]
+  },
+  {
+   "id": "i-immuno",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Antibiothérapie",
+   "citation": [
+    "une durée plus longue pourrait être envisagée selon le jugement clinique, notamment pour les personnes immunosupprimées"
+   ]
+  },
+  {
+   "id": "i-fem",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Cystite chez la femme",
+   "citation": [
+    "Nitrofurantoïne2,3 monohydrate/ 100 mg PO BID",
+    "macrocristaux 5 jours 7 jours",
+    "Triméthoprime- 160/800 mg PO BID 3 jours",
+    "Fosfomycine 3 g PO Une dose unique 3 doses espacées de 48 h"
+   ]
+  },
+  {
+   "id": "i-tmpf",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Cystite chez la femme, triméthoprime-sulfaméthoxazole",
+   "citation": [
+    "5 jours 7 jours Nitrofurantoïne2,3 50 mg PO QID (7 à 10 jours) macrocristaux seuls Triméthoprime- 160/800 mg PO BID 3 jours"
+   ]
+  },
+  {
+   "id": "i-bl",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Cystite chez la femme, bêta-lactamines",
+   "citation": [
+    "Amoxicilline-clavulanate2 875/125 mg PO BID 5 jours 7 jours",
+    "Céfixime2 400 mg PO DIE"
+   ]
+  },
+  {
+   "id": "i-hom",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Cystite chez l'homme",
+   "citation": [
+    "Triméthoprime-sulfaméthoxazole2 160/800 mg PO BID (7 à 10 jours)",
+    "Ciprofloxacine2 500 mg PO BID 7 jours"
+   ]
+  },
+  {
+   "id": "i-homalt",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Cystite chez l'homme, solutions de rechange",
+   "citation": [
+    "Nitrofurantoïne2 7 jours 100 mg PO BID",
+    "Fosfomycine (trométhamine de) 3 g PO 3 doses espacées de 48 h à 72h"
+   ]
+  },
+  {
+   "id": "i-pyelotx",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Pyélonéphrite",
+   "citation": [
+    "10 jours",
+    "Triméthoprime-sulfaméthoxazole3 160/800 mg PO BID (7 à 14 jours)",
+    "Ciprofloxacine3 500 mg PO BID Femme : 7 jours (7 à 10 jours)",
+    "Homme : 10 jours"
+   ]
+  },
+  {
+   "id": "i-pyelobl",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Pyélonéphrite, bêta-lactamines",
+   "citation": [
+    "Amoxicilline-clavulanate3 875/125 mg PO BID 10 jours",
+    "Cefixime3 400 mg PO DIE"
+   ]
+  },
+  {
+   "id": "i-fqdanger",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Pyélonéphrite, note 4",
+   "citation": [
+    "anévrisme et dissection aortique, tendinopathie, diarrhée"
+   ]
+  },
+  {
+   "id": "i-rein",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Antibiothérapie, notes",
+   "citation": [
+    "un ajustement posologique peut être requis selon la fonction rénale"
+   ]
+  },
+  {
+   "id": "i-prophy",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Prévention des récidives",
+   "citation": [
+    "En cas d’échec des autres stratégies de prévention, et après l’exclusion d’une anomalie anatomique ou fonctionnelle",
+    "antibioprophylaxie post-coïtale ou continue"
+   ]
+  },
+  {
+   "id": "i-prophyd",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Prévention des récidives",
+   "citation": [
+    "Antibioprophylaxie postcoïtale (3 à 6 mois)",
+    "100 mg PO au cours des 2 heures"
+   ]
+  },
+  {
+   "id": "i-auto",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Traitement des récidives",
+   "citation": [
+    "un traitement auto-instauré, en cas de détection des symptômes par la personne, peut également être envisagé"
+   ]
+  },
+  {
+   "id": "i-canne",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Prévention des récidives",
+   "citation": [
+    "concernant l’efficacité des produits à base de canneberges et des probiotiques intravaginaux"
+   ]
+  },
+  {
+   "id": "i-reeval",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Suivi",
+   "citation": [
+    "en cas de non-amélioration ou d’aggravation des symptômes malgré la prise du traitement ou en cas de réapparition rapide des symptômes (2 à 4 semaines après le traitement initial)"
+   ]
+  },
+  {
+   "id": "i-ajuster",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Suivi",
+   "citation": [
+    "vérifier que la souche bactérienne est sensible à l’antibiotique prescrit et ajuster le traitement en conséquence",
+    "à spectre étroit"
+   ]
+  },
+  {
+   "id": "i-hop",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Consultation en milieu hospitalier",
+   "citation": [
+    "rétention urinaire aigüe",
+    "suspicion de sepsis",
+    "symptômes systémiques (p. ex. fièvre, frissons, vomissements ou confusion) chez une personne qui porte une sonde urinaire à demeure"
+   ]
+  },
+  {
+   "id": "i-spec",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Médecine spécialisée",
+   "citation": [
+    "présence d’une hématurie persistante non expliquée",
+    "d’une pyélonéphrite non compliquée"
+   ]
+  },
+  {
+   "id": "i-residu",
+   "source": "SRC-INESSS-INFECTION-URINAIRE-2024",
+   "lieu": "Médecine spécialisée",
+   "citation": [
+    "d’une infection urinaire associée à un résidu vésical post-mictionnel significatif (plus de 1"
+   ]
+  },
+  {
+   "id": "c-compl",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Encadré 1",
+   "citation": [
+    "Any UTI with concerns for renal dysfunction (e.g., poor flow, increased creatinine), abdomino-pelvic mass(es), abscess(es), or persistent fever despite 48 to 72 hours of antibiotic treatment"
+   ]
+  },
+  {
+   "id": "c-deux",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Encadré 1",
+   "citation": [
+    "An aF-UTI does not necessarily indicate cystitis in infants <2 months old, who can have pyelonephritis without fever"
+   ]
+  },
+  {
+   "id": "c-nonverbal",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Quand investiguer",
+   "citation": [
+    "the features of UTI may be limited to pyrexia without a focus. Other non-specific features can include irritability, vomiting, or sepsis-like presentations"
+   ]
+  },
+  {
+   "id": "c-odeur",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Quand investiguer",
+   "citation": [
+    "Changes in urine appearance and odour are generally unreliable indicators"
+   ]
+  },
+  {
+   "id": "c-sac",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Prélèvement",
+   "citation": [
+    "Bag-U samples are most useful in office settings when a UA is needed to evaluate an incontinent child with low pretest probability of UTI"
+   ]
+  },
+  {
+   "id": "c-cath",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Prélèvement",
+   "citation": [
+    "The preferred specimen for urine culture in incontinent children is cath-U"
+   ]
+  },
+  {
+   "id": "c-vpn",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Dépistage par bandelette",
+   "citation": [
+    "As the negative predictive value of urinalysis exceeds 95%, the absence of pyuria (≥trace LE) or nitrituria, with a few exceptions, supports not proceeding to culture"
+   ]
+  },
+  {
+   "id": "c-refaire",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Dépistage par bandelette",
+   "citation": [
+    "a repeat UA within 24 to 48 hours may reduce the chances of missing an early UTI"
+   ]
+  },
+  {
+   "id": "c-avant",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Culture",
+   "citation": [
+    "Urine should be collected before initiating antibiotics because a single dose of antibiotic can render urine culture negative"
+   ]
+  },
+  {
+   "id": "c-contam",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Culture",
+   "citation": [
+    "polymicrobial growth, even when uropathogenic , usually reflects contamination"
+   ]
+  },
+  {
+   "id": "c-fincult",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Culture",
+   "citation": [
+    "End-of-treatment cultures should be avoided"
+   ]
+  },
+  {
+   "id": "c-pseudo",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Culture",
+   "citation": [
+    "Pseudomonas species, or Enterococcus species is more common in recurrent or catheter-related UTIs, and may increase suspicion for GU anomalies"
+   ]
+  },
+  {
+   "id": "c-rein",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Autres tests",
+   "citation": [
+    "Documentation of baseline renal function in children with pyelonephritis is important"
+   ]
+  },
+  {
+   "id": "c-hemoc",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Autres tests",
+   "citation": [
+    "Blood cultures are indicated at any age when ill-appearance or clinical features of sepsis are present, with a lower threshold for testing febrile infants <2 to 3 months old"
+   ]
+  },
+  {
+   "id": "c-hosp",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Hospitalisation",
+   "citation": [
+    "systemically unwell, have features suggestive of urosepsis or meningitis, or have complicated UTI (c-UTI). Children with c-UTI require urgent imaging"
+   ]
+  },
+  {
+   "id": "c-petits",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Hospitalisation",
+   "citation": [
+    "Febrile infants <2 months old, who are at higher risk for IBI, require careful evaluation and admission while awaiting defervescence and pending cultures"
+   ]
+  },
+  {
+   "id": "c-cepha",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Cystitis: 50 mg/kg/day Febrile UTI: 100 mg/kg/day",
+    "(in four divided doses) Preferred empiric therapy for non-MDR outpatient UTI, provided low resistance"
+   ]
+  },
+  {
+   "id": "c-cefix",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Cefixime 8 mg/kg/day (in two divided doses) Reserve for outpatient use when resistance to first-line agents is high"
+   ]
+  },
+  {
+   "id": "c-nitro",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Without kidney penetration, use is limited to cystitis"
+   ]
+  },
+  {
+   "id": "c-arret",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Recommandations",
+   "citation": [
+    "When a culture excludes UTI, empiric antimicrobials should be discontinued"
+   ]
+  },
+  {
+   "id": "c-vcug",
+   "source": "SRC-SCP-INFECTION-URINAIRE-2026",
+   "lieu": "Cystographie",
+   "citation": [
+    "A VCUG is recommended",
+    "when features of high-grade vesico-ureteric refluxVUR, scarring, or hydronephrosis have been identified"
+   ]
+  },
+  {
+   "id": "m-risqueh",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Facteurs de risque, hommes",
+   "citation": [
+    "Benign prostatic hyperplasia with obstruction, common among men over age 50",
+    "Any other cause of obstruction of the urinary tract (eg, prostate cancer, urethral stricture)"
+   ]
+  },
+  {
+   "id": "m-risquef",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Facteurs de risque, femmes",
+   "citation": [
+    "Sexual intercourse Diaphragm and spermicide use Antibiotic use"
+   ]
+  },
+  {
+   "id": "m-risque",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Facteurs de risque",
+   "citation": [
+    "Recent instrumentation or indwelling catheters",
+    "Renal stones Neurologic conditions that interfere with normal voiding"
+   ]
+  },
+  {
+   "id": "m-rigide",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Pyélonéphrite, signes",
+   "citation": [
+    "Costovertebral angle percussion tenderness is generally present on the infected side"
+   ]
+  },
+  {
+   "id": "m-age",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Personne âgée ou sonde",
+   "citation": [
+    "may sometimes present with sepsis and delirium but without symptoms referable to the urinary tract"
+   ]
+  },
+  {
+   "id": "m-imagerie",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Imagerie",
+   "citation": [
+    "Most adults do not require assessment for structural abnormalities unless any of the following apply",
+    "Recurrent UTIs Complicated (eg, diabetes, immunocompromise) History of renal stones Prior renal surgery Not responding to therapy"
+   ]
+  },
+  {
+   "id": "m-depist",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Dépistage",
+   "citation": [
+    "Pregnant patients at 12 to 16 weeks gestation or at the first prenatal visit"
+   ]
+  },
+  {
+   "id": "m-gpyelo",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "Pregnant patients with pyelonephritis should initially be treated as inpatients",
+    "Fluoroquinolones and TMP/SMX should be avoided because of potential adverse fetal"
+   ]
+  },
+  {
+   "id": "m-epith",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Culture",
+   "citation": [
+    "Samples containing large numbers of epithelial cells are contaminated and are unlikely to be helpful"
+   ]
+  },
+  {
+   "id": "m-sterile",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Analyse d'urine",
+   "citation": [
+    "Pyuria in the absence of bacteriuria and of UTI is possible, for example, if patients have nephrolithiasis, a uroepithelial tumor, appendicitis"
+   ]
+  },
+  {
+   "id": "m-diab",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Pyélonéphrite",
+   "citation": [
+    "Papillary necrosis may occur in acute pyelonephritis associated with diabetes, obstruction"
+   ]
+  },
+  {
+   "id": "m-pneu",
+   "source": "SRC-MERCK-INFECTION-URINAIRE",
+   "lieu": "Cystite, signes",
+   "citation": [
+    "Pneumaturia (passage of air in the urine) can occur when infection results from a vesicoenteric or vesicovaginal fistula or from emphysematous cystitis"
+   ]
+  },
+  {
+   "id": "n-avant",
+   "source": "SRC-NICE-NG111",
+   "lieu": "1.1.2",
+   "citation": [
+    "obtain a midstream urine sample before antibiotics are taken and send for culture and susceptibility testing"
+   ]
+  },
+  {
+   "id": "n-reeval",
+   "source": "SRC-NICE-NG111",
+   "lieu": "1.1.8",
+   "citation": [
+    "Reassess if symptoms worsen at any time, or do not start to improve within 48 hours of taking the antibiotic"
+   ]
+  },
+  {
+   "id": "n-orienter",
+   "source": "SRC-NICE-NG111",
+   "lieu": "1.1.10",
+   "citation": [
+    "are significantly dehydrated or unable to take oral fluids and medicines or are pregnant or have a higher risk of developing complications"
+   ]
+  },
+  {
+   "id": "n-soi",
+   "source": "SRC-NICE-NG111",
+   "lieu": "1.2",
+   "citation": [
+    "Advise people with acute pyelonephritis about drinking enough fluids to avoid dehydration"
+   ]
+  },
+  {
+   "id": "n-ivreeval",
+   "source": "SRC-NICE-NG111",
+   "lieu": "1.3.3",
+   "citation": [
+    "Review intravenous antibiotics by 48 hours and consider stepping down to oral antibiotics where possible"
+   ]
+  },
+  {
+   "id": "n-gros",
+   "source": "SRC-NICE-NG111",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Cefalexin: 500 mg twice or three times a day (up to 1 g to 1.5 g three or four times a day for severe infections) for 7 to 10 days"
+   ]
+  },
+  {
+   "id": "n-iv",
+   "source": "SRC-NICE-NG111",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Ceftriaxone: 1 g to 2 g once a day"
+   ]
+  },
+  {
+   "id": "l-gros",
+   "source": "SRC-NICE-NG109",
+   "lieu": "1.1.5 et 1.1.6",
+   "citation": [
+    "Offer an immediate antibiotic prescription",
+    "to pregnant women and men with lower UTI",
+    "Obtain a midstream urine sample from pregnant women and men before antibiotics are taken"
+   ]
+  },
+  {
+   "id": "l-asymp",
+   "source": "SRC-NICE-NG109",
+   "lieu": "1.2.1",
+   "citation": [
+    "is treated with antibiotics in pregnant women because it is a risk factor for pyelonephritis and premature delivery"
+   ]
+  },
+  {
+   "id": "l-choix",
+   "source": "SRC-NICE-NG109",
+   "lieu": "Tableau 2",
+   "citation": [
+    "100 mg modified-release twice a day (or, if unavailable, 50 mg four times a day) for 7 days Not recommended in third trimester unless benefit outweighs risk; avoid around term, and during labour and delivery"
+   ]
+  },
+  {
+   "id": "l-choix2",
+   "source": "SRC-NICE-NG109",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Amoxicillin (only if culture results are available and susceptible): 500 mg three times a day for 7 days Cefalexin: 500 mg twice a day for 7 days"
+   ]
+  },
+  {
+   "id": "l-secours",
+   "source": "SRC-NICE-NG109",
+   "lieu": "1.1.13",
+   "citation": [
+    "using the back-up prescription if symptoms do not start to improve within 48 hours or if they worsen at any time"
+   ]
+  },
+  {
+   "id": "k-colique",
+   "source": "SRC-MERCK-CALCUL-URINAIRE",
+   "lieu": "Symptômes",
+   "citation": [
+    "typically excruciating and intermittent, often occurs cyclically, and lasts 20 to 60 minutes",
+    "Patients with renal colic may be unable to lie still"
+   ]
+  },
+  {
+   "id": "k-distal",
+   "source": "SRC-MERCK-CALCUL-URINAIRE",
+   "lieu": "Symptômes",
+   "citation": [
+    "Suprapubic pain along with urinary urgency and frequency suggests a distal ureteral, ureterovesical, or bladder calculus"
+   ]
+  },
+  {
+   "id": "k-infect",
+   "source": "SRC-MERCK-CALCUL-URINAIRE",
+   "lieu": "Symptômes",
+   "citation": [
+    "Other patients may have symptoms of a urinary tract infection, such as fever, dysuria, or cloudy or foul-smelling urine"
+   ]
+  },
+  {
+   "id": "k-tdm",
+   "source": "SRC-MERCK-CALCUL-URINAIRE",
+   "lieu": "Imagerie",
+   "citation": [
+    "Noncontrast CT is the preferred initial imaging study in most patients"
+   ]
+  },
+  {
+   "id": "k-sang",
+   "source": "SRC-MERCK-CALCUL-URINAIRE",
+   "lieu": "Analyse d'urine",
+   "citation": [
+    "Macroscopic or microscopic hematuria is common, but urine may be normal despite having multiple calculi"
+   ]
+  },
+  {
+   "id": "k-drainer",
+   "source": "SRC-MERCK-CALCUL-URINAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "In patients with suspected infection and obstruction, initial treatment is relief of obstruction as soon as possible with a cystoscopically placed ureteral stent or percutaneous nephrostomy tube"
+   ]
+  },
+  {
+   "id": "k-maison",
+   "source": "SRC-MERCK-CALCUL-URINAIRE",
+   "lieu": "Traitement",
+   "citation": [
+    "Patients with calculi < 1 cm in diameter who have no infection or obstruction, whose pain is controlled with analgesics, and who can tolerate liquids can be treated at home"
+   ]
+  },
+  {
+   "id": "e-nouveau",
+   "source": "SRC-MERCK-INFECTION-URINAIRE-ENFANT",
+   "lieu": "Nouveau-né",
+   "citation": [
+    "poor feeding, diarrhea, failure to thrive, vomiting, mild jaundice",
+    "lethargy, fever, and hypothermia"
+   ]
+  },
+  {
+   "id": "e-febrile",
+   "source": "SRC-MERCK-INFECTION-URINAIRE-ENFANT",
+   "lieu": "Nourrisson",
+   "citation": [
+    "About 4 to 10% of febrile infants without localizing signs have UTI"
+   ]
+  },
+  {
+   "id": "e-deux",
+   "source": "SRC-MERCK-INFECTION-URINAIRE-ENFANT",
+   "lieu": "Moins de 2 ans",
+   "citation": [
+    "fever, gastrointestinal symptoms (eg, vomiting, diarrhea, abdominal pain), or foul-smelling urine"
+   ]
+  },
+  {
+   "id": "e-grand",
+   "source": "SRC-MERCK-INFECTION-URINAIRE-ENFANT",
+   "lieu": "Plus de 2 ans",
+   "citation": [
+    "Symptoms of cystitis include dysuria, frequency, hematuria, urinary retention, suprapubic pain, urgency"
+   ]
+  },
+  {
+   "id": "e-anom",
+   "source": "SRC-MERCK-INFECTION-URINAIRE-ENFANT",
+   "lieu": "Anomalie congénitale",
+   "citation": [
+    "abdominal masses, enlarged kidneys, abnormal urethral orifice, and signs of lower spinal malformations. Diminished force of the urinary stream may be the only clue to obstruction or neurogenic bladder"
+   ]
+  }
+ ]
+}
