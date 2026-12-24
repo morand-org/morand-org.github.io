@@ -495,7 +495,7 @@
     const s = S.get(q.sujet);
     for (const id of q.objectifs) {
       const o = B.objectifs[id], d = el("div", "cm-cle");
-      const puces = (t, c) => { const [tete, ...l] = t.split("•").map(y => y.trim()); if (tete) d.append(el("p", c, tete)); if (l.length) { const u = el("ul", c + " cm-cle-puces"); for (const y of l) if (y) u.append(el("li", "", y)); d.append(u); } };
+      const puces = (t, c) => { const [tete, ...l] = t.split(/•|(?<=[:;.)]) - /).map(y => y.trim()); if (tete) d.append(el("p", c, tete)); if (l.length) { const u = el("ul", c + " cm-cle-puces"); for (const y of l) if (y) u.append(el("li", "", y)); d.append(u); } };
       d.append(el("p", "cm-cle-tag", `Élément clé du CMFC · ${s.titre}`)); puces(o.element, "cm-cle-texte");
       if (o.sous) puces(o.sous, "cm-cle-sous");
       d.append(el("small", "", B.attribution));
