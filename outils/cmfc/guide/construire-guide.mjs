@@ -70,6 +70,12 @@ const TETE = (titre, desc, css, js) => `<!doctype html>
 `;
 const AVIS = `<p class="gl-avis">Texte comparé à ses sources, mais <strong>non relu par un médecin</strong>. Il sert à l'étude et ne remplace ni les lignes directrices ni le jugement clinique.</p>`;
 
+/* Tableaux à deux colonnes, au téléphone : deux listes côte à côte restent en colonnes (gl-par) ;
+   un en-tête qui porte le sens est répété sur chaque ligne (gl-eti). Les autres (« Conduite », « Indices ») se comprennent seuls. */
+const LISTES = new Set(["Majeurs|Mineurs", "Cystite|Pyélonéphrite", "Humeur et pensée|Corps", "Symptômes et événements|Troubles associés", "Non modifiables|Modifiables", "Plutôt le cœur|Moins probable, sans l'exclure", "Plus à risque|Conséquences à chercher", "But vague|But précis", "Consensus canadien de 2020|Autres critères du module"]);
+const ETIQUETTE = /( si|remonte à|éviter|fenêtre|par année|de plus .*|risque.*|qui|quand|délai|plus de|occasion|moment|période|seuil et sens|pronostic|non abusive|rythme|éviter ou demander un avis|change|perdre|penser à|penser d'abord à|y penser|examen|test|cible|contrôle)$/i;
+const genreDeux = (a, b) => { const n = x => x.replace(/\*\*/g, "").replace(/’/g, "'").trim(); return LISTES.has(`${n(a)}|${n(b)}`) ? " gl-par" : ETIQUETTE.test(n(b)) ? " gl-eti" : ""; };
+
 function page(id) {
   const s = G.get(id), t = I.get(id), refs = [], num = new Map(), passages = new Map();
   const note = cle => { const r = resoudre(cle, id, E, O); if (!r) throw new Error(`${id} : ${cle}`);
@@ -85,7 +91,7 @@ function page(id) {
     if (b.type === "p") return `<p>${tx(b)}</p>`;
     if (b.type === "liste") { const g = b.ord ? "ol" : "ul"; return `<${g}>${b.items.map(i => `<li>${tx(i)}${i.sous.length ? `<ul>${i.sous.map(j => `<li>${tx(j)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</${g}>`; }
     if (b.type === "table") { const [e, ...l] = b.lignes, n = e.length;
-      return `<div class="gl-table" role="region" aria-label="${h(b.titre)}" tabindex="0"><table class="gl-c${n}"><caption>${en(b.titre)}${notes(b.c)}</caption><thead><tr>${e.map(x => `<th scope="col">${tx(x)}</th>`).join("")}</tr></thead><tbody>${l.map(r => `<tr>${r.map((x, k) => k ? `<td data-t="${h(e[k].t.replace(/\*\*/g, ""))}">${tx(x)}</td>` : `<th scope="row">${tx(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+      return `<div class="gl-table" role="region" aria-label="${h(b.titre)}" tabindex="0"><table class="gl-c${n}${n === 2 ? genreDeux(e[0].t, e[1].t) : ""}"><caption>${en(b.titre)}${notes(b.c)}</caption><thead><tr>${e.map(x => `<th scope="col">${tx(x)}</th>`).join("")}</tr></thead><tbody>${l.map(r => `<tr>${r.map((x, k) => k ? `<td data-t="${h(e[k].t.replace(/\*\*/g, ""))}">${tx(x)}</td>` : `<th scope="row">${tx(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
     if (b.type === "boite") return `<aside class="gl-boite gl-${b.genre}"><p class="gl-boite-t">${ICONES[b.genre]}</p>${b.blocs.map(bloc).join("")}</aside>`;
     if (b.type === "algo") { let r = "", br = []; const fin = () => { if (br.length) r += `<ul class="gl-br">${br.join("")}</ul>`; br = []; };
       for (const x of b.blocs) { if (x.type === "branche") br.push(`<li><b>${en(x.rep)}</b><span>${tx(x)}</span></li>`); else { fin(); r += `<p class="gl-${x.type}">${tx(x)}</p>`; } }
