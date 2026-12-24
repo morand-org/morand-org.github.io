@@ -1,0 +1,987 @@
+{
+ "sources": [
+  {
+   "id": "SRC-NICE-CG78",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Borderline personality disorder: recognition and management",
+   "organisme": "National Institute for Health and Care Excellence (NICE)",
+   "reference": "NICE CG78, 2009",
+   "annee": 2009,
+   "rang": 3,
+   "type": "ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.nice.org.uk/guidance/cg78/chapter/Recommendations"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni"
+  },
+  {
+   "id": "SRC-MERCK-PERSONNALITE-ANTISOCIALE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Antisocial Personality Disorder (ASPD)",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/psychiatric-disorders/personality-disorders/antisocial-personality-disorder-aspd"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  },
+  {
+   "id": "SRC-AFP-PERSONNALITE-2011",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Personality Disorders: Review and Clinical Application in Daily Practice",
+   "organisme": "American Family Physician (American Academy of Family Physicians)",
+   "reference": "Am Fam Physician 2011;84(11):1253-1260",
+   "annee": 2011,
+   "rang": 5,
+   "type": "article de synthèse",
+   "liens": {
+    "texte_integral": "https://www.aafp.org/pubs/afp/issues/2011/1201/p1253.html"
+   },
+   "langue": "anglais",
+   "portee": "États-Unis"
+  },
+  {
+   "id": "SRC-MERCK-DEMENCE-FRONTOTEMPORALE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-24"
+   },
+   "titre": "Frontotemporal Dementia (FTD)",
+   "organisme": "Merck Manual Professional Version",
+   "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+   "annee": 2026,
+   "rang": 5,
+   "type": "manuel",
+   "liens": {
+    "texte_integral": "https://www.merckmanuals.com/professional/neurologic-disorders/delirium-and-dementia/frontotemporal-dementia-ftd"
+   },
+   "langue": "anglais",
+   "portee": "international"
+  }
+ ],
+ "extraits": [
+  {
+   "id": "o-trait",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Introduction",
+   "citation": [
+    "Personality disorders exist when these traits become so pronounced, rigid, and maladaptive that they impair work and/or interpersonal functioning"
+   ]
+  },
+  {
+   "id": "o-traits",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Introduction",
+   "citation": [
+    "Personality traits represent patterns of thinking, perceiving, reacting, and relating that are relatively stable over time"
+   ]
+  },
+  {
+   "id": "o-debut",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Introduction",
+   "citation": [
+    "Personality disorders usually start to become evident during late adolescence or early adulthood"
+   ]
+  },
+  {
+   "id": "o-temps",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Introduction",
+   "citation": [
+    "Many gradually become less severe with age"
+   ]
+  },
+  {
+   "id": "o-plusieurs",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Introduction",
+   "citation": [
+    "most patients who meet criteria for one type also meet criteria for one or more others"
+   ]
+  },
+  {
+   "id": "o-freq",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Introduction",
+   "citation": [
+    "About 9% of the general population"
+   ]
+  },
+  {
+   "id": "o-hered",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Introduction",
+   "citation": [
+    "This degree of heritability argues against the common assumption that personality disorders are character flaws primarily shaped by an adverse environment"
+   ]
+  },
+  {
+   "id": "o-a",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Types",
+   "citation": [
+    "Paranoid: Mistrust and suspicion Schizoid: Disinterest in others Schizotypal: Eccentric ideas and behavior"
+   ]
+  },
+  {
+   "id": "o-bas",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Types",
+   "citation": [
+    "Antisocial: Social irresponsibility, disregard for others, deceitfulness, and manipulation of others for personal gain"
+   ]
+  },
+  {
+   "id": "o-bbo",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Types",
+   "citation": [
+    "Borderline: Inner emptiness, unstable relationships, and emotional dysregulation"
+   ]
+  },
+  {
+   "id": "o-bhi",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Types",
+   "citation": [
+    "Histrionic: Attention seeking and excessive emotionality"
+   ]
+  },
+  {
+   "id": "o-bna",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Types",
+   "citation": [
+    "Narcissistic: Self-grandiosity, need for admiration, and lack of empathy"
+   ]
+  },
+  {
+   "id": "o-cav",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Types",
+   "citation": [
+    "Avoidant: Avoidance of interpersonal contact due to rejection sensitivity"
+   ]
+  },
+  {
+   "id": "o-cde",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Types",
+   "citation": [
+    "Dependent: Submissiveness and a need to be taken care of"
+   ]
+  },
+  {
+   "id": "o-cob",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Types",
+   "citation": [
+    "Obsessive-compulsive: Perfectionism, rigidity, and obstinacy"
+   ]
+  },
+  {
+   "id": "o-famille",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Symptoms and Signs",
+   "citation": [
+    "physical and mental problems in their spouse and/or children"
+   ]
+  },
+  {
+   "id": "o-frustre",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Symptoms and Signs",
+   "citation": [
+    "often seem inconsistent, confusing, and frustrating to people around them (including clinicians)"
+   ]
+  },
+  {
+   "id": "o-insight",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Symptoms and Signs",
+   "citation": [
+    "often lack insight regarding the impact of their behavior on interpersonal relationships"
+   ]
+  },
+  {
+   "id": "o-plainte",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "their chief complaints are often of depression or anxiety rather than of the manifestations of their personality disorder"
+   ]
+  },
+  {
+   "id": "o-crit",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "a persistent, inflexible, pervasive pattern of maladaptive traits involving ≥ 2 of the following",
+    "Cognition",
+    "Affectivity",
+    "Interpersonal functioning Impulse control"
+   ]
+  },
+  {
+   "id": "o-effet",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "must cause significant distress or impaired functioning in social, occupational, and other important areas",
+    "The pattern is stable and has an early onset (traced back to at least adolescence or early adulthood)"
+   ]
+  },
+  {
+   "id": "o-exclure",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "other possible causes of the symptoms (eg, other mental health disorders, substance use, head trauma) must be excluded"
+   ]
+  },
+  {
+   "id": "o-jeune",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "in patients < 18 years, the pattern must have been present for ≥ 1 year, except for antisocial personality disorder, which cannot be diagnosed in patients < 18 years"
+   ]
+  },
+  {
+   "id": "o-tiers",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "clinicians may need to obtain history from other clinicians who have treated these patients previously, family members, friends, or others who have contact with them"
+   ]
+  },
+  {
+   "id": "o-psycho",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Treatment",
+   "citation": [
+    "The gold standard of treatment for personality disorders is psychotherapy"
+   ]
+  },
+  {
+   "id": "o-medic",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Treatment",
+   "citation": [
+    "personality disorders are not very responsive to medications, although some medications can effectively target specific symptoms (eg, depression, anxiety)"
+   ]
+  },
+  {
+   "id": "o-coexiste",
+   "source": "SRC-MERCK-PERSONNALITE",
+   "lieu": "Treatment",
+   "citation": [
+    "depressive disorders, anxiety, substance-related disorders, somatic symptom disorders, and eating disorders"
+   ]
+  },
+  {
+   "id": "i-crit",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "shown by ≥ 5 of the following: Desperate efforts to avoid abandonment (actual or imagined) Unstable, intense relationships that alternate between idealizing and devaluing the other person An unstable self-image or sense of self Impulsivity in ≥ 2 areas"
+   ]
+  },
+  {
+   "id": "i-crit2",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "Repeated suicidal behavior and/or gestures or threats or self-mutilation Rapid changes in mood",
+    "Persistent feelings of emptiness Inappropriately intense anger or problems controlling anger Temporary paranoid thoughts or severe dissociative symptoms triggered by stress"
+   ]
+  },
+  {
+   "id": "i-bipol",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Differential diagnosis",
+   "citation": [
+    "mood and behavior change rapidly in response to stressors, especially interpersonal ones, whereas in bipolar disorder, moods are more sustained and less reactive"
+   ]
+  },
+  {
+   "id": "i-heures",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Symptoms and signs",
+   "citation": [
+    "usually last only a few hours and rarely last more than a few days"
+   ]
+  },
+  {
+   "id": "i-substance",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Differential diagnosis",
+   "citation": [
+    "particularly during periods of sobriety, helps distinguish the 2 disorders"
+   ]
+  },
+  {
+   "id": "i-tspt",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Differential diagnosis",
+   "citation": [
+    "patients with posttraumatic stress disorder have recurrent symptoms associated with reexperiencing the traumatic event"
+   ]
+  },
+  {
+   "id": "i-deprime",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Differential diagnosis",
+   "citation": [
+    "the negative self-image, insecure attachments, and sensitivity to rejection"
+   ]
+  },
+  {
+   "id": "i-suicide",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Symptoms and signs",
+   "citation": [
+    "About 8 to 10% of these patients die by suicide"
+   ]
+  },
+  {
+   "id": "i-enfance",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Etiology",
+   "citation": [
+    "A childhood history of physical and sexual abuse, neglect, separation from caregivers, and/or loss of a parent is common"
+   ]
+  },
+  {
+   "id": "i-retard",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Symptoms and signs",
+   "citation": [
+    "they may become panicky or furious when someone important to them is a few minutes late or cancels an engagement"
+   ]
+  },
+  {
+   "id": "i-honte",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Symptoms and signs",
+   "citation": [
+    "After the outburst, they often feel ashamed and guilty"
+   ]
+  },
+  {
+   "id": "i-clivage",
+   "source": "SRC-MERCK-PERSONNALITE-LIMITE",
+   "lieu": "Symptoms and signs",
+   "citation": [
+    "This shift from idealization to devaluation reflects black-and-white thinking (splitting, polarization of good and bad)"
+   ]
+  },
+  {
+   "id": "q-acces",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.1.1.1",
+   "citation": [
+    "should not be excluded from any health or social care service because of their diagnosis or because they have self-harmed"
+   ]
+  },
+  {
+   "id": "q-espoir",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.1.3.1",
+   "citation": [
+    "explore treatment options in an atmosphere of hope and optimism, explaining that recovery is possible and attainable"
+   ]
+  },
+  {
+   "id": "q-famille",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.1.4.1",
+   "citation": [
+    "Ask directly whether the person with borderline personality disorder wants their family or carers to be involved in their care"
+   ]
+  },
+  {
+   "id": "q-fins",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.1.6.1",
+   "citation": [
+    "withdrawal and ending of treatments or services, and transition from one service to another, may evoke strong emotions and reactions",
+    "such changes are discussed carefully beforehand"
+   ]
+  },
+  {
+   "id": "q-soutien",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.1.8.2",
+   "citation": [
+    "should have routine access to supervision and staff support"
+   ]
+  },
+  {
+   "id": "q-reco",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.2.1.1",
+   "citation": [
+    "repeatedly self-harmed or shown persistent risk-taking behaviour or marked emotional instability, consider referring them"
+   ]
+  },
+  {
+   "id": "q-crise",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.2.2.1",
+   "citation": [
+    "assess the current level of risk to self or others ask about previous episodes and effective management strategies used in the past help to manage their anxiety by enhancing coping skills and helping them to focus on the current problems encourage them to identify manageable changes that will enable them to deal with the current problems offer a follow-up appointment at an agreed time"
+   ]
+  },
+  {
+   "id": "q-ref",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.2.3.1",
+   "citation": [
+    "their levels of distress and/or the risk to self or others are increasing",
+    "have not subsided despite attempts to reduce anxiety and improve coping skills they request further help from specialist services"
+   ]
+  },
+  {
+   "id": "q-buts",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.2.1",
+   "citation": [
+    "identify manageable short-term treatment aims",
+    "long-term goals",
+    "these goals should be realistic"
+   ]
+  },
+  {
+   "id": "q-plan",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.2.1",
+   "citation": [
+    "develop a crisis plan that identifies potential triggers that could lead to a crisis, specifies self-management strategies likely to be effective and establishes how to access services"
+   ]
+  },
+  {
+   "id": "q-risque",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.3.1",
+   "citation": [
+    "differentiate between long-term and more immediate risks identify the risks posed to self and others, including the welfare of any dependent children"
+   ]
+  },
+  {
+   "id": "q-breve",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.4.4",
+   "citation": [
+    "Do not use brief psychological interventions (of less than 3 months' duration) specifically for borderline personality disorder"
+   ]
+  },
+  {
+   "id": "q-tcd",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.4.5",
+   "citation": [
+    "consider a comprehensive dialectical behaviour therapy programme"
+   ]
+  },
+  {
+   "id": "q-medic",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.5.1",
+   "citation": [
+    "Drug treatment should not be used specifically for borderline personality disorder"
+   ]
+  },
+  {
+   "id": "q-comorb",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.5.3",
+   "citation": [
+    "Drug treatment may be considered in the overall treatment of comorbid conditions"
+   ]
+  },
+  {
+   "id": "q-semaine",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.5.4",
+   "citation": [
+    "Short-term use of sedative medication may be considered cautiously as part of the overall treatment plan for people with borderline personality disorder in a crisis",
+    "no longer than 1 week"
+   ]
+  },
+  {
+   "id": "q-revoir",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.5.6",
+   "citation": [
+    "with the aim of reducing and stopping unnecessary drug treatment"
+   ]
+  },
+  {
+   "id": "q-valider",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.7.1",
+   "citation": [
+    "maintain a calm and non-threatening attitude try to understand the crisis from the person's point of view",
+    "avoid minimising the person's stated reasons for the crisis refrain from offering solutions before receiving full clarification of the problems"
+   ]
+  },
+  {
+   "id": "q-comprimes",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.7.3",
+   "citation": [
+    "prescribe fewer tablets more frequently if there is a significant risk of overdose"
+   ]
+  },
+  {
+   "id": "q-seul",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.7.2",
+   "citation": [
+    "use a single drug avoid polypharmacy whenever possible"
+   ]
+  },
+  {
+   "id": "q-diag",
+   "source": "SRC-NICE-CG78",
+   "lieu": "1.3.6.1",
+   "citation": [
+    "especially if either diagnosis has been made during a crisis or emergency presentation"
+   ]
+  },
+  {
+   "id": "y-crit",
+   "source": "SRC-MERCK-PERSONNALITE-ANTISOCIALE",
+   "lieu": "Diagnosis",
+   "citation": [
+    "This disregard is shown by the presence of ≥ 3 of the following"
+   ]
+  },
+  {
+   "id": "y-signes",
+   "source": "SRC-MERCK-PERSONNALITE-ANTISOCIALE",
+   "lieu": "Symptoms and Signs",
+   "citation": [
+    "They may deceive, exploit, con, or manipulate people to get what they want",
+    "These patients are impulsive",
+    "Remorse for actions is lacking"
+   ]
+  },
+  {
+   "id": "y-agressif",
+   "source": "SRC-MERCK-PERSONNALITE-ANTISOCIALE",
+   "lieu": "Symptoms and Signs",
+   "citation": [
+    "easily provoked and physically aggressive; they may start fights or abuse their spouse or partner"
+   ]
+  },
+  {
+   "id": "r-conscience",
+   "source": "SRC-AFP-RENCONTRE-DIFFICILE-2013",
+   "lieu": "Recommandations",
+   "citation": [
+    "Try to be aware of your own inner feelings. This results in fewer patients being labeled as “challenging”"
+   ]
+  },
+  {
+   "id": "r-depend",
+   "source": "SRC-AFP-RENCONTRE-DIFFICILE-2013",
+   "lieu": "Tableau 3",
+   "citation": [
+    "Establish boundaries early and consistently maintain them",
+    "Assure the patient that you will not abandon him or her Schedule regular follow-up appointments"
+   ]
+  },
+  {
+   "id": "r-exige",
+   "source": "SRC-AFP-RENCONTRE-DIFFICILE-2013",
+   "lieu": "Tableau 3",
+   "citation": [
+    "may be reacting to fear and loss",
+    "If a specific emotion is evident, address it with the patient; do not react defensively",
+    "Reinforce that the patient is entitled to good medical care"
+   ]
+  },
+  {
+   "id": "r-destruct",
+   "source": "SRC-AFP-RENCONTRE-DIFFICILE-2013",
+   "lieu": "Tableau 3",
+   "citation": [
+    "Set realistic expectations",
+    "Celebrate each small success with the patient"
+   ]
+  },
+  {
+   "id": "r-medecin",
+   "source": "SRC-AFP-RENCONTRE-DIFFICILE-2013",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Emotional burnout",
+    "Sleep deprivation"
+   ]
+  },
+  {
+   "id": "w-reaction",
+   "source": "SRC-AFP-PATIENT-DIFFICILE-2005",
+   "lieu": "Prise en charge psychiatrique",
+   "citation": [
+    "A strong negative emotional reaction to the patient (in an otherwise caring physician) may suggest a personality disorder diagnosis in the patient"
+   ]
+  },
+  {
+   "id": "w-soutien",
+   "source": "SRC-AFP-PATIENT-DIFFICILE-2005",
+   "lieu": "Responsabilité du médecin",
+   "citation": [
+    "a trusted colleague, a support group such as a Balint group, or a psychotherapist"
+   ]
+  },
+  {
+   "id": "w-contre",
+   "source": "SRC-AFP-PATIENT-DIFFICILE-2005",
+   "lieu": "Stratégies à éviter",
+   "citation": [
+    "exporting it to another physician does not make the difficulty disappear",
+    "Accusing the patient of being problematic"
+   ]
+  },
+  {
+   "id": "w-suivi",
+   "source": "SRC-AFP-PATIENT-DIFFICILE-2005",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Schedule regular follow-up visits at two- to three-week intervals",
+    "Promote continuity of care"
+   ]
+  },
+  {
+   "id": "w-je",
+   "source": "SRC-AFP-PATIENT-DIFFICILE-2005",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Increase “I” messages"
+   ]
+  },
+  {
+   "id": "w-limites",
+   "source": "SRC-AFP-PATIENT-DIFFICILE-2005",
+   "lieu": "Tableau 2",
+   "citation": [
+    "appropriate use of telephone or e-mail contact",
+    "Set firm limits Discuss and enforce your policies"
+   ]
+  },
+  {
+   "id": "w-continuite",
+   "source": "SRC-AFP-PATIENT-DIFFICILE-2005",
+   "lieu": "Tableau 2",
+   "citation": [
+    "the involvement of multiple health care professionals may result in conflicting or confusing approaches"
+   ]
+  },
+  {
+   "id": "v-pers",
+   "source": "SRC-MERCK-EVALUATION-MEDICALE-PSY",
+   "lieu": "Table, personality change",
+   "citation": [
+    "Personality change Cerebrovascular disease Dementia Epilepsy Advanced HIV infection Hyperadrenocorticism Hypoadrenocorticism Hypothyroidism Mass lesion Multiple sclerosis SLE Traumatic brain injury"
+   ]
+  },
+  {
+   "id": "v-quand",
+   "source": "SRC-MERCK-EVALUATION-MEDICALE-PSY",
+   "lieu": "Evaluation",
+   "citation": [
+    "Psychiatric symptoms that are unusual based on patient characteristics"
+   ]
+  },
+  {
+   "id": "v-med",
+   "source": "SRC-MERCK-EVALUATION-MEDICALE-PSY",
+   "lieu": "Overview",
+   "citation": [
+    "Central nervous system–active medications (eg, antiseizure medications, antidepressants, antipsychotics, sedative/hypnotics, stimulants) Anticholinergics (eg, antihistamines) Corticosteroids"
+   ]
+  },
+  {
+   "id": "v-sub",
+   "source": "SRC-MERCK-EVALUATION-MEDICALE-PSY",
+   "lieu": "Overview",
+   "citation": [
+    "Substances such as alcohol, amphetamines, marijuana (cannabis), cocaine, hallucinogens"
+   ]
+  },
+  {
+   "id": "v-pas",
+   "source": "SRC-MERCK-EVALUATION-MEDICALE-PSY",
+   "lieu": "Pearls & Pitfalls",
+   "citation": [
+    "Do not assume that all psychiatric symptoms in patients with a known psychiatric disorder are due to that disorder"
+   ]
+  },
+  {
+   "id": "a-motifs",
+   "source": "SRC-MERCK-AUTOMUTILATION",
+   "lieu": "Introduction",
+   "citation": [
+    "A way to reduce tension or negative feelings A way to resolve interpersonal difficulties Self-punishment for perceived faults A plea for help"
+   ]
+  },
+  {
+   "id": "a-risque",
+   "source": "SRC-MERCK-AUTOMUTILATION",
+   "lieu": "Introduction",
+   "citation": [
+    "especially those who have used multiple methods of self-harm, are likely to have other co-occurring psychiatric disorders and increased risk of suicide"
+   ]
+  },
+  {
+   "id": "k-securite",
+   "source": "SRC-ACPM-FIN-RELATION",
+   "lieu": "Permitted conditions",
+   "citation": [
+    "Unless there is a real risk of harm to you, your staff or other patients"
+   ]
+  },
+  {
+   "id": "k-pas",
+   "source": "SRC-ACPM-FIN-RELATION",
+   "lieu": "Permitted conditions",
+   "citation": [
+    "the patient does not need urgent or emergent care; and you have given the patient reasonable notice"
+   ]
+  },
+  {
+   "id": "k-lettre",
+   "source": "SRC-ACPM-FIN-RELATION",
+   "lieu": "Steps",
+   "citation": [
+    "send a letter to the patient"
+   ]
+  },
+  {
+   "id": "k-interim",
+   "source": "SRC-ACPM-FIN-RELATION",
+   "lieu": "Steps",
+   "citation": [
+    "Inform the patient that you will provide only urgent or emergent care in the interim"
+   ]
+  },
+  {
+   "id": "j-avert",
+   "source": "SRC-CMQ-FIN-RELATION",
+   "lieu": "Question 3",
+   "citation": [
+    "des avertissements doivent être préalablement servis à la patiente ou au patient et son comportement répréhensible doit s’être répété"
+   ]
+  },
+  {
+   "id": "j-non",
+   "source": "SRC-CMQ-FIN-RELATION",
+   "lieu": "Question 4",
+   "citation": [
+    "problème d’assiduité aux rendez-vous; manque de collaboration au plan de traitement"
+   ]
+  },
+  {
+   "id": "j-suite",
+   "source": "SRC-CMQ-FIN-RELATION",
+   "lieu": "Question 7",
+   "citation": [
+    "diriger tout patient vulnérable vers une ou un collègue",
+    "renouveler vos médicaments pour une durée maximale de deux ans"
+   ]
+  },
+  {
+   "id": "p-nuire",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Introduction",
+   "citation": [
+    "these behaviors often leave physicians feeling helpless, frustrated, irritated, or angry"
+   ]
+  },
+  {
+   "id": "p-para",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster A",
+   "citation": [
+    "Physicians should provide a formal, honest, and professional discussion without being too friendly, too warm, or too humorous",
+    "allow these patients to express grievances without confirming or confronting the paranoid beliefs"
+   ]
+  },
+  {
+   "id": "p-schizoty",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster A",
+   "citation": [
+    "adopt a professional stance, provide clear explanations, tolerate odd beliefs and behaviors, and avoid overinvolvement"
+   ]
+  },
+  {
+   "id": "p-schizoi",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster A",
+   "citation": [
+    "may not respond to stimuli in a typical way"
+   ]
+  },
+  {
+   "id": "p-limite",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster B",
+   "citation": [
+    "Physicians should avoid excessive familiarity with these patients because it can lead to mistrust",
+    "limits must be set, a venue for frequent follow-up (e.g., telephone or office visits) must be created, and clear explanations without technical jargon must be provided"
+   ]
+  },
+  {
+   "id": "p-hist",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster B",
+   "citation": [
+    "they require empathy with boundary setting",
+    "Emphasizing objective data while maintaining a professional concern for the patient's feelings"
+   ]
+  },
+  {
+   "id": "p-anti",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster B",
+   "citation": [
+    "be fair and consistent, and set clear limits"
+   ]
+  },
+  {
+   "id": "p-antisub",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster B",
+   "citation": [
+    "It is associated with substance abuse, acute anxiety, delusional states, and factitious disorders"
+   ]
+  },
+  {
+   "id": "p-narc",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster B",
+   "citation": [
+    "the physician should focus on concrete points and attempt to channel patient traits into improving their health"
+   ]
+  },
+  {
+   "id": "p-narccrit",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster B",
+   "citation": [
+    "constructive criticism to patients with narcissistic personality disorder should be carefully worded, because these patients may interpret this as humiliating or degrading"
+   ]
+  },
+  {
+   "id": "p-evit",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster C",
+   "citation": [
+    "Encouraging the patient in a nonjudgmental manner to report symptoms and validating the patient's concerns are helpful"
+   ]
+  },
+  {
+   "id": "p-obs",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster C",
+   "citation": [
+    "Physicians should be thorough with examinations and explanations, but should not focus on variables or uncertainties"
+   ]
+  },
+  {
+   "id": "p-toc",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster C",
+   "citation": [
+    "patients with obsessive-compulsive disorder tend to have recurrent unpleasant thoughts and ritualized behaviors"
+   ]
+  },
+  {
+   "id": "p-dep",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster C",
+   "citation": [
+    "Physicians should provide reassurance and schedule routine follow-up (e.g., telephone or office visits)"
+   ]
+  },
+  {
+   "id": "p-depviol",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Cluster C",
+   "citation": [
+    "is more common in victims of spousal abuse"
+   ]
+  },
+  {
+   "id": "p-perm",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Tableau 4",
+   "citation": [
+    "Ask for permission to discuss the problem",
+    "I'm concerned about our working relationship"
+   ]
+  },
+  {
+   "id": "p-echelle",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Tableau 4",
+   "citation": [
+    "On a scale of 1 to 10, how confident are you that you will succeed in making a behavior change?"
+   ]
+  },
+  {
+   "id": "p-prob",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Tableau 5",
+   "citation": [
+    "Problem identification",
+    "Consider multiple potential solutions",
+    "Seek patient commitment",
+    "Summary statement"
+   ]
+  },
+  {
+   "id": "p-crise",
+   "source": "SRC-AFP-PERSONNALITE-2011",
+   "lieu": "Outils",
+   "citation": [
+    "physicians should consider a collaboratively developed crisis and safety plan, particularly for those with borderline personality disorder"
+   ]
+  },
+  {
+   "id": "x-age",
+   "source": "SRC-MERCK-DEMENCE-FRONTOTEMPORALE",
+   "lieu": "Overview",
+   "citation": [
+    "Age at onset is typically younger (age 55 to 65 years) than in Alzheimer disease"
+   ]
+  },
+  {
+   "id": "x-pers",
+   "source": "SRC-MERCK-DEMENCE-FRONTOTEMPORALE",
+   "lieu": "Symptoms and Signs",
+   "citation": [
+    "affects personality, behavior, and language function (syntax and fluency) more and memory less than does Alzheimer disease"
+   ]
+  }
+ ]
+}
