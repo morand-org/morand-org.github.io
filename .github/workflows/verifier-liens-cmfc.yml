@@ -1,9 +1,9 @@
-# Chaque lundi, visite les liens des sources de la section CMFC. S'il en manque, ouvre un ticket (ou met à jour celui qui est
+# Chaque mardi matin, visite les liens des sources de la section CMFC. S'il en manque, ouvre un ticket (ou met à jour celui qui est
 # ouvert) ; si tout répond, ferme le ticket. Ne modifie jamais le site. À la main : onglet « Actions », « Run workflow ».
 name: Vérifier les liens du CMFC
 on:
   schedule:
-    - cron: '43 10 * * 1'
+    - cron: '43 10 * * 2' # mardi, vers 6 h au Québec
   workflow_dispatch:
 permissions:
   contents: read
