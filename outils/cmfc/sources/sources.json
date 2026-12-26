@@ -2046,6 +2046,16 @@
           "objectifs": [
             "KE-045-11"
           ]
+        },
+        {
+          "id": "SRC-OB-pe-suivi",
+          "lieu": "Section 4.4",
+          "citation": [
+            "de vérifier la pression artérielle de 3 à 6 jours suivant l’accouchement"
+          ],
+          "objectifs": [
+            "KE-045-07b"
+          ]
         }
       ]
     },
@@ -3936,6 +3946,28 @@
             "KE-018-03",
             "KE-018-07d"
           ]
+        },
+        {
+          "id": "SRC-CCC5-iche-arret",
+          "lieu": "Tableau 8, déprescription",
+          "citation": [
+            "(eg, frontotemporal dementia, other neurodegenerative conditions), ChEI should be discontinued"
+          ],
+          "objectifs": [
+            "KE-018-03",
+            "KE-018-07d"
+          ]
+        },
+        {
+          "id": "SRC-CCC5-iche-vasc",
+          "lieu": "Atteinte cognitive vasculaire",
+          "citation": [
+            "may be considered for the treatment of vascular cognitive impairment in selected patients"
+          ],
+          "objectifs": [
+            "KE-018-03",
+            "KE-018-07d"
+          ]
         }
       ]
     },
@@ -4488,7 +4520,8 @@
           ],
           "objectifs": [
             "KE-058-05",
-            "KE-101-06b"
+            "KE-101-06b",
+            "KE-101-06a"
           ]
         },
         {
@@ -7174,6 +7207,18 @@
             "KE-059-09a",
             "KE-059-09b"
           ]
+        },
+        {
+          "id": "SRC-IC-avance",
+          "lieu": "Orientation",
+          "citation": [
+            "Persistent symptoms or signs of HF despite attempts TO OPTIMIZE medical therapy",
+            "If a rare underlying etiology is suspected",
+            "Management after a recent admission or repeated admissions to hospital"
+          ],
+          "objectifs": [
+            "KE-059-08"
+          ]
         }
       ]
     },
@@ -7249,7 +7294,8 @@
             "KE-011-04",
             "KE-011-06",
             "KE-037-05",
-            "KE-030-01"
+            "KE-030-01",
+            "KE-029-02"
           ]
         }
       ]
@@ -7447,7 +7493,8 @@
           ],
           "objectifs": [
             "KE-059-09a",
-            "KE-010-07"
+            "KE-010-07",
+            "KE-059-08"
           ]
         },
         {
@@ -15972,7 +16019,8 @@
           ],
           "objectifs": [
             "KE-101-09",
-            "KE-101-06c"
+            "KE-101-06c",
+            "KE-101-07b"
           ]
         },
         {
@@ -45094,6 +45142,2103 @@
           ],
           "objectifs": [
             "KE-069-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-DOULEUR-THORACIQUE",
+      "titre": "Chest Pain",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/chest-pain"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DT-spasme",
+          "lieu": "Histoire",
+          "citation": [
+            "coronary artery spasm (eg, cocaine, triptans) or GI disease (particularly alcohol, nonsteroidal anti-inflammatory drugs)"
+          ],
+          "objectifs": [
+            "KE-029-01"
+          ]
+        },
+        {
+          "id": "SRC-DT-zona",
+          "lieu": "Tableau",
+          "citation": [
+            "Sharp, band-like pain in the thorax unilaterally",
+            "Pain may precede rash by several days"
+          ],
+          "objectifs": [
+            "KE-029-04a"
+          ]
+        },
+        {
+          "id": "SRC-DT-reflux",
+          "lieu": "Tableau",
+          "citation": [
+            "Recurrent burning pain radiating from epigastrium to throat that is exacerbated by bending down or lying down and relieved by antacids"
+          ],
+          "objectifs": [
+            "KE-029-04a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-NICE-CG95",
+      "titre": "Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis (CG95)",
+      "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+      "reference": "NICE guideline CG95, 2010, mise à jour 2016",
+      "annee": 2016,
+      "rang": 3,
+      "type": "Ligne directrice nationale étrangère",
+      "liens": {
+        "en": "https://www.nice.org.uk/guidance/cg95/chapter/Recommendations"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Royaume-Uni ; utilisée parce que les lignes directrices canadiennes de cardiologie n'ont pas pu être lues.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DT-ecg-normal",
+          "lieu": "1.2.2.5",
+          "citation": [
+            "Do not exclude an ACS when people have a normal resting 12‑lead ECG",
+            "taking serial resting 12‑lead ECGs reviewing previous resting 12‑lead ECGs recording additional ECG leads"
+          ],
+          "objectifs": [
+            "KE-029-03"
+          ]
+        },
+        {
+          "id": "SRC-CI-ecg",
+          "lieu": "1.3.3.11",
+          "citation": [
+            "Do not rule out a diagnosis of stable angina on the basis of a normal resting 12‑lead ECG"
+          ],
+          "objectifs": [
+            "KE-011-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-NICE-NG185",
+      "titre": "Acute coronary syndromes (NG185)",
+      "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+      "reference": "NICE guideline NG185, 2020",
+      "annee": 2020,
+      "rang": 3,
+      "type": "Ligne directrice nationale étrangère",
+      "liens": {
+        "en": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Royaume-Uni ; utilisée parce que les lignes directrices canadiennes de cardiologie n'ont pas pu être lues.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DT-fibrinolyse",
+          "lieu": "1.1.19",
+          "citation": [
+            "Offer fibrinolysis to people with acute STEMI presenting within 12 hours of onset of symptoms if primary PCI cannot be delivered within 120 minutes",
+            "Offer an electrocardiogram (ECG) to people with acute STEMI treated with fibrinolysis, 60 to 90 minutes after administration"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        },
+        {
+          "id": "SRC-DT-angioplastie",
+          "lieu": "1.1.6",
+          "citation": [
+            "as the preferred coronary reperfusion strategy for people with acute STEMI, if: presentation is within 12 hours of onset of symptoms and primary PCI can be delivered within 120 minutes of the time when fibrinolysis could have been given"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-DISSECTION-AORTE",
+      "titre": "Aortic Dissection",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/aortic-dissection"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DT-aorte-tdm",
+          "lieu": "Diagnostic",
+          "citation": [
+            "CTA is typically the first-line imaging modality"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        },
+        {
+          "id": "SRC-DT-aorte-douleur",
+          "lieu": "Signes et symptômes",
+          "citation": [
+            "excruciating precordial or interscapular pain, often described as tearing or ripping, occurs abruptly",
+            "The pain frequently migrates from the original location"
+          ],
+          "objectifs": [
+            "KE-029-01",
+            "KE-029-02"
+          ]
+        },
+        {
+          "id": "SRC-DT-aorte-pouls",
+          "lieu": "Signes et symptômes",
+          "citation": [
+            "Approximately 20 to 30% of patients have partial or complete deficits of major arterial pulses",
+            "Limb blood pressures may differ, sometimes by > 30 mm Hg"
+          ],
+          "objectifs": [
+            "KE-029-01"
+          ]
+        },
+        {
+          "id": "SRC-DT-aorte-tx",
+          "lieu": "Traitement",
+          "citation": [
+            "started immediately to maintain systolic blood pressure at ≤ 120 mm Hg",
+            "target heart rate of 60 to 80 beats per minute. A beta-blocker is usually the first-line medication",
+            "Labetalol (an alpha- and beta-adrenergic blocker) IV"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        },
+        {
+          "id": "SRC-DT-aorte-vaso",
+          "lieu": "Traitement",
+          "citation": [
+            "do not use a vasodilator (eg, nitroprusside) without a beta-blocker"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        },
+        {
+          "id": "SRC-DT-aorte-risque",
+          "lieu": "Introduction",
+          "citation": [
+            "patients with hypertension are especially at risk for aortic dissection",
+            "Marfan syndrome, Ehlers-Danlos syndrome"
+          ],
+          "objectifs": [
+            "KE-029-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-PNEUMOTHORAX-TENSION",
+      "titre": "Tension Pneumothorax",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/tension-pneumothorax"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DT-tension-attendre",
+          "lieu": "Diagnostic",
+          "citation": [
+            "treatment should not be delayed pending radiographic confirmation"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        },
+        {
+          "id": "SRC-DT-tension-diff",
+          "lieu": "Diagnostic",
+          "citation": [
+            "tension pneumothorax can be differentiated clinically by its unilateral absence of breath sounds and hyperresonance to percussion"
+          ],
+          "objectifs": [
+            "KE-029-02",
+            "KE-029-01"
+          ]
+        },
+        {
+          "id": "SRC-DT-tension-espace",
+          "lieu": "Treatment",
+          "citation": [
+            "inserting a large-bore (eg, 14- or 16-gauge) needle or with finger thoracostomy, into the fourth or fifth intercostal space along the midaxillary line"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-PNEUMOTHORAX",
+      "titre": "Pneumothorax",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/pulmonary-disorders/mediastinal-and-pleural-disorders/pneumothorax"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DT-tension-drain",
+          "lieu": "Traitement",
+          "citation": [
+            "Emergency decompression must be followed immediately by tube thoracostomy"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        },
+        {
+          "id": "SRC-DT-pneumo-tabac",
+          "lieu": "Traitement",
+          "citation": [
+            "should also undergo smoking cessation counseling"
+          ],
+          "objectifs": [
+            "KE-029-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-PERICARDITE",
+      "titre": "Pericarditis",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/cardiovascular-disorders/myocarditis-and-pericarditis/pericarditis"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DT-pericardite-criteres",
+          "lieu": "Diagnostic",
+          "citation": [
+            "Pericardial friction rub ECG: Diffuse PR depression and/or ST elevation Inflammatory markers: Elevated C-reactive protein or erythrocyte sedimentation rate Echocardiography (or other imaging): New or worsening pericardial effusion"
+          ],
+          "objectifs": [
+            "KE-029-01",
+            "KE-029-04b"
+          ]
+        },
+        {
+          "id": "SRC-DT-pericardite-tx",
+          "lieu": "Traitement",
+          "citation": [
+            "aspirin (325 to 650 mg orally every 4 to 6 hours) or another NSAID (eg, ibuprofen 600 to 800 mg orally every 6 to 8 hours)",
+            "with colchicine (eg, 0.5 or 0.6 mg once or twice daily)"
+          ],
+          "objectifs": [
+            "KE-029-04b"
+          ]
+        },
+        {
+          "id": "SRC-DT-pericardite-3mois",
+          "lieu": "Traitement",
+          "citation": [
+            "Colchicine for 3 months as an adjunct significantly decreases the recurrence rate"
+          ],
+          "objectifs": [
+            "KE-029-04b"
+          ]
+        },
+        {
+          "id": "SRC-DT-pericardite-sport",
+          "lieu": "Traitement",
+          "citation": [
+            "Strenuous exercise, including competitive sports, should be restricted",
+            "A graduated return to exercise should be employed"
+          ],
+          "objectifs": [
+            "KE-029-04b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-AFP-DOULEUR-THORACIQUE-2020",
+      "titre": "Acute Chest Pain in Adults : Outpatient Evaluation",
+      "organisme": "American Family Physician (American Academy of Family Physicians)",
+      "reference": "Am Fam Physician 2020;102(12):721-727",
+      "annee": 2020,
+      "rang": 5,
+      "type": "Article de synthèse",
+      "liens": {
+        "en": "https://www.aafp.org/pubs/afp/issues/2020/1215/p721.html"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "États-Unis ; soins de première ligne.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DT-pericardite-ecg",
+          "lieu": "Péricardite",
+          "citation": [
+            "increases with inspiration or when reclining and is lessened by leaning forward. ECG usually demonstrates diffuse ST segment elevation and PR interval depression"
+          ],
+          "objectifs": [
+            "KE-029-01"
+          ]
+        },
+        {
+          "id": "SRC-DT-reflux-ipp",
+          "lieu": "Reflux",
+          "citation": [
+            "A one-week trial of a high-dose proton pump inhibitor is modestly sensitive and specific for GERD"
+          ],
+          "objectifs": [
+            "KE-029-04b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-DOULEUR-EVALUATION-2022",
+      "titre": "Managing Patients with Pain in Primary Care, partie 1 : évaluation et approches",
+      "organisme": "BC Guidelines (Colombie-Britannique)",
+      "reference": "BCGuidelines.ca, partie 1",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "liens": {
+        "en": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/managing-patients-with-pain-in-primary-care-part-1"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Adultes de 19 ans et plus, soins primaires ; douleur non cancéreuse.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-cancer",
+          "lieu": "Tableau 1",
+          "citation": [
+            "History of cancer; age >50; unexplained weight loss; night pain or supine pain; severe fatigue"
+          ],
+          "objectifs": [
+            "KE-028-02"
+          ]
+        },
+        {
+          "id": "SRC-DC-reexamen",
+          "lieu": "Douleur subaiguë",
+          "citation": [
+            "Consider repeating a detailed and/or targeted physical exam",
+            "Brief Pain Inventory"
+          ],
+          "objectifs": [
+            "KE-028-03b",
+            "KE-028-01a"
+          ]
+        },
+        {
+          "id": "SRC-DC-quatre",
+          "lieu": "Douleur chronique",
+          "citation": [
+            "1. What is going on? 2. Could it be something else? 3. Could two things be going on at once? 4. Is the diagnosis still supported by the available evidence?"
+          ],
+          "objectifs": [
+            "KE-028-03b",
+            "KE-028-01b"
+          ]
+        },
+        {
+          "id": "SRC-DC-stigma",
+          "lieu": "Approche",
+          "citation": [
+            "Patients seeking management of their pain may at times face social stigma and negative assumptions about their motives, leading to less than adequate care"
+          ],
+          "objectifs": [
+            "KE-028-03a"
+          ]
+        },
+        {
+          "id": "SRC-DC-stable",
+          "lieu": "Douleur chronique",
+          "citation": [
+            "This can be beneficial even for long-term patients who appear stable"
+          ],
+          "objectifs": [
+            "KE-028-01b"
+          ]
+        },
+        {
+          "id": "SRC-DC-mecanismes",
+          "lieu": "Définition",
+          "citation": [
+            "Nociceptive: arises from actual or threatened damage to underlying tissue",
+            "Inflammatory: perception of noxious stimuli that occur during an inflammatory or immune response",
+            "Neuropathic: results from damaged or dysfunctional nerves",
+            "Nociplastic: altered pain perception without clear evidence of actual or threatened tissue damage such as in fibromyalgia"
+          ],
+          "objectifs": [
+            "KE-028-01a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-NICE-NG193",
+      "titre": "Chronic pain (primary and secondary) in over 16s : assessment of all chronic pain and management of chronic primary pain",
+      "organisme": "National Institute for Health and Care Excellence (NICE, Royaume-Uni)",
+      "reference": "NG193, recommandations",
+      "annee": 2021,
+      "rang": 3,
+      "type": "Ligne directrice internationale",
+      "liens": {
+        "en": "https://www.nice.org.uk/guidance/ng193/chapter/Recommendations"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Royaume-Uni ; 16 ans et plus.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-poussee",
+          "lieu": "1.1.23",
+          "citation": [
+            "review the care and support plan consider investigating and managing any new symptoms discuss what might have contributed to the flare-up"
+          ],
+          "objectifs": [
+            "KE-028-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-FMPE-DOULEUR-PASSEPORT-2024",
+      "titre": "Mon Passeport pour une meilleure prise en charge de la douleur musculosquelettique chronique",
+      "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+      "reference": "Outil du module PABP, novembre 2024",
+      "annee": 2024,
+      "rang": 5,
+      "type": "outil pour le patient",
+      "liens": {
+        "fr": "https://fmpe.org/"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Canada",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-reelle",
+          "lieu": "Introduction",
+          "citation": [
+            "nous savons que votre douleur est bien réelle",
+            "la douleur chronique est en partie liée à des problèmes touchant votre système neurologique"
+          ],
+          "objectifs": [
+            "KE-028-03a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-BC-DOULEUR-PHARMACO-2022",
+      "titre": "Managing Patients with Pain in Primary Care, partie 2 : prise en charge pharmacologique",
+      "organisme": "BC Guidelines (Colombie-Britannique)",
+      "reference": "BCGuidelines.ca, partie 2",
+      "annee": 2022,
+      "rang": 4,
+      "type": "Ligne directrice provinciale",
+      "liens": {
+        "en": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/managing-patients-with-pain-in-primary-care-part-2"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Adultes de 19 ans et plus, soins primaires ; douleur non cancéreuse.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-differencier",
+          "lieu": "Sevrage, mises en garde",
+          "citation": [
+            "A clinician needs to differentiate between worsening or non-responsive chronic pain, and untreated or unmasked OUD"
+          ],
+          "objectifs": [
+            "KE-028-09"
+          ]
+        },
+        {
+          "id": "SRC-DC-ecart",
+          "lieu": "Patients déjà sous opioïdes",
+          "citation": [
+            "Divergence from the treatment agreement may suggest a need to re-evaluate the clinical situation and consider the biopsychosocial stressors that may be present"
+          ],
+          "objectifs": [
+            "KE-028-09"
+          ]
+        },
+        {
+          "id": "SRC-DC-supervision",
+          "lieu": "Sevrage, indications",
+          "citation": [
+            "mitigation steps need to be taken such as daily witnessed dispensing or lowering the dose"
+          ],
+          "objectifs": [
+            "KE-028-07",
+            "KE-028-08c"
+          ]
+        },
+        {
+          "id": "SRC-DC-entente",
+          "lieu": "Suivi",
+          "citation": [
+            "a written treatment agreement is encouraged",
+            "Breach of agreements should not be used as a method to justify termination of opioid therapy, nor should they be used to support discharging a patient from a practice. Instead, they should be used to support opening a conversation"
+          ],
+          "objectifs": [
+            "KE-028-07",
+            "KE-028-08c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-FIBROMYALGIE",
+      "titre": "Fibromyalgia",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/bursa-muscle-and-tendon-disorders/fibromyalgia"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DC-fibromyalgie",
+          "lieu": "Diagnostic",
+          "citation": [
+            "widespread pain for at least 3 months, particularly when accompanied by other core somatic symptoms such as fatigue and sleep disturbance"
+          ],
+          "objectifs": [
+            "KE-028-01a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-FMPE-RETOUR-TRAVAIL-2022",
+      "titre": "Retour au travail : aider les personnes concernées à reprendre le travail et déterminer les restrictions",
+      "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+      "reference": "Module PABP, vol. 30 (9), août 2022",
+      "annee": 2022,
+      "rang": 5,
+      "type": "Module de formation canadien (synthèse des données probantes)",
+      "liens": {
+        "fr": "https://trouvetaclinique.ca/guides/fmpe/pabp-retour-travail.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Canada ; source principale pour le retour au travail.",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-RT-limites-vie",
+          "lieu": "Point 14",
+          "citation": [
+            "la nécessité de s’enquérir des activités de la vie quotidienne, des rôles sociaux et des limites que les symptômes imposent au"
+          ],
+          "objectifs": [
+            "KE-019-12a"
+          ]
+        },
+        {
+          "id": "SRC-RT-limites",
+          "lieu": "Conseil 4",
+          "citation": [
+            "Ne vous prononcez pas sur la capacité du patient à travailler ou non",
+            "indiquez plutôt les limitations fonctionnelles et laissez à l’employeur le soin de décider si elles sont compatibles avec les exigences du travail"
+          ],
+          "objectifs": [
+            "KE-019-12a"
+          ]
+        },
+        {
+          "id": "SRC-RT-dates",
+          "lieu": "Point 26",
+          "citation": [
+            "temporaires ou permanentes, en estimer la durée, le cas échéant, et indiquer la ou les dates de suivi et de réévaluation"
+          ],
+          "objectifs": [
+            "KE-019-12a"
+          ]
+        },
+        {
+          "id": "SRC-RT-progressif",
+          "lieu": "Point 23",
+          "citation": [
+            "le retour au travail est un processus itératif dont le but est de rétablir un fonctionnement productif de manière progressive"
+          ],
+          "objectifs": [
+            "KE-019-12b"
+          ]
+        },
+        {
+          "id": "SRC-RT-employeur",
+          "lieu": "Point 15",
+          "citation": [
+            "La communication et la collaboration avec l’employeur et le coordonnateur du retour au travail du patient",
+            "peuvent faciliter la reprise d’une activité sûre et valorisante"
+          ],
+          "objectifs": [
+            "KE-019-12b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-PREECLAMPSIE",
+      "titre": "Preeclampsia and Eclampsia",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/antenatal-complications/preeclampsia-and-eclampsia"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OB-pe-grave",
+          "lieu": "Diagnosis",
+          "citation": [
+            "The blood pressure criterion is systolic BP ≥ 160 mm Hg and/or diastolic BP ≥ 110 mm Hg",
+            "Thrombocytopenia",
+            "Impaired liver function",
+            "Severe persistent right upper quadrant or epigastric pain unresponsive to medications Renal insufficiency",
+            "Pulmonary edema New-onset headache unresponsive to medication and not accounted for by alternative diagnoses Visual disturbances"
+          ],
+          "objectifs": [
+            "KE-045-07a"
+          ]
+        },
+        {
+          "id": "SRC-OB-pe-mg",
+          "lieu": "Treatment",
+          "citation": [
+            "If patients have preeclampsia with severe features, magnesium sulfate is given to prevent seizures. As soon as eclampsia is diagnosed, magnesium sulfate must be given",
+            "Magnesium sulfate 4 g IV over 20 minutes is given, followed by a constant IV infusion of 2 g/hour.",
+            "calcium gluconate 1 g IV"
+          ],
+          "objectifs": [
+            "KE-045-07b"
+          ]
+        },
+        {
+          "id": "SRC-OB-pe-accoucher",
+          "lieu": "Treatment",
+          "citation": [
+            "Definitive treatment for preeclampsia is delivery.",
+            "Pregnancy of ≥ 37 weeks Preeclampsia with severe features if pregnancy is ≥ 34 weeks Deteriorating renal, pulmonary, cardiac, or hepatic function (including HELLP syndrome) Nonreassuring results of fetal monitoring or testing Eclampsia"
+          ],
+          "objectifs": [
+            "KE-045-07b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-REVUE-HTA-GROSSESSE-2026",
+      "titre": "Pharmacotherapy for Hypertensive Disorders of Pregnancy: A Systematic Review and Narrative Synthesis of Clinical Practice Guidelines",
+      "organisme": "Mudhune, Wiafe et Oosthuizen",
+      "reference": "Prépublication Research Square, février 2026 ; tableau qui résume la directive no 426 de la SOGC (2022)",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Revue systématique, prépublication",
+      "liens": {
+        "en": "https://doi.org/10.21203/rs.3.rs-8889945/v1"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-26",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OB-pe-pression",
+          "lieu": "Tableau, directive no 426 de la SOGC",
+          "citation": [
+            "Labetalol, extended release nifedipine, methyldopa Recommendation: Strong, moderate DBP 85 mmHg"
+          ],
+          "objectifs": [
+            "KE-045-07b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-DECOLLEMENT-PLACENTA",
+      "titre": "Placental Abruption (Abruptio Placentae)",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/antenatal-complications/placental-abruption-abruptio-placentae"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OB-dp-signes",
+          "lieu": "Symptoms and Signs",
+          "citation": [
+            "the uterus may be painful, tender, and irritable to palpation.",
+            "uterine pain and tenderness may appear out of proportion to the volume of bleeding."
+          ],
+          "objectifs": [
+            "KE-045-09a"
+          ]
+        },
+        {
+          "id": "SRC-OB-dp-echo",
+          "lieu": "Diagnosis",
+          "citation": [
+            "Normal ultrasonographic findings do not rule out placental abruption.",
+            "Serum fibrinogen and fibrin-split products",
+            "Kleihauer-Betke test if the patient has Rh-negative blood"
+          ],
+          "objectifs": [
+            "KE-045-09a",
+            "KE-045-09b"
+          ]
+        },
+        {
+          "id": "SRC-OB-dp-kb",
+          "lieu": "Diagnosis",
+          "citation": [
+            "to calculate the dose of Rho(D) immune globulin needed"
+          ],
+          "objectifs": [
+            "KE-045-09b"
+          ]
+        },
+        {
+          "id": "SRC-OB-dp-tx",
+          "lieu": "Treatment",
+          "citation": [
+            "Prompt cesarean delivery is usually indicated if placental abruption plus any of the following is present: Maternal hemodynamic instability Nonreassuring fetal heart rate pattern Term pregnancy (≥ 37 weeks)",
+            "vaginal delivery may be attempted if all of the following are present: The mother is hemodynamically stable. The fetal heart rate pattern is reassuring."
+          ],
+          "objectifs": [
+            "KE-045-09b"
+          ]
+        },
+        {
+          "id": "SRC-OB-dp-soutien",
+          "lieu": "Treatment",
+          "citation": [
+            "Sometimes prompt delivery and aggressive hemodynamic supportive measures"
+          ],
+          "objectifs": [
+            "KE-045-09b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-DYSTOCIE-EPAULE",
+      "titre": "Shoulder Dystocia",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/intrapartum-complications/shoulder-dystocia"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OB-ep-diag",
+          "lieu": "Diagnosis",
+          "citation": [
+            "the fetal head is delivered but then retracts against the maternal perineum (turtle sign) and then the anterior shoulder does not deliver despite gentle, downward traction"
+          ],
+          "objectifs": [
+            "KE-045-09a"
+          ]
+        },
+        {
+          "id": "SRC-OB-ep-mc",
+          "lieu": "Management",
+          "citation": [
+            "Announce to the clinical team that there is a shoulder dystocia and call for additional obstetrics, pediatrics, and anesthesiology staff",
+            "The woman’s thighs are hyperflexed to widen the pelvic outlet (McRoberts maneuver), and suprapubic pressure is applied to rotate and dislodge the anterior shoulder. Fundal pressure is avoided because it may worsen the condition or cause uterine rupture."
+          ],
+          "objectifs": [
+            "KE-045-09b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-FMPE-ORL-2022",
+      "titre": "Aperçus en otorhinolaryngologie : vertige positionnel paroxystique bénin, perte auditive, rhinosinusite chronique",
+      "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+      "reference": "Module PABP, vol. 30 (5), mai 2022",
+      "annee": 2022,
+      "rang": 5,
+      "type": "module de formation",
+      "liens": {
+        "fr": "https://trouvetaclinique.ca/guides/fmpe/pabp-orl.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Canada",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-VE-dh",
+          "lieu": "Point 2",
+          "citation": [
+            "de courts épisodes (< 2 minutes) de vertiges sans nystagmus spontané ou provoqué par la direction du regard",
+            "la manœuvre doit être refaite en dirigeant l’oreille controlatérale vers le bas"
+          ],
+          "objectifs": [
+            "KE-037-04"
+          ]
+        },
+        {
+          "id": "SRC-VE-dhpos",
+          "lieu": "Point 2",
+          "citation": [
+            "nystagmus vertical dirigé vers le haut ou un nystagmus rotatoire",
+            "période de latence de quelques secondes et s’épuise généralement après 30 à 40 secondes"
+          ],
+          "objectifs": [
+            "KE-037-04"
+          ]
+        },
+        {
+          "id": "SRC-VE-image",
+          "lieu": "Point 5",
+          "citation": [
+            "L’imagerie et les examens vestibulaires ne sont pas indiqués chez les patients qui répondent aux critères diagnostiques du VPPB",
+            "évoquant une cause centrale de leurs vertiges doivent passer un examen de neuro-imagerie et être orientés d’urgence"
+          ],
+          "objectifs": [
+            "KE-037-08"
+          ]
+        },
+        {
+          "id": "SRC-VE-epley",
+          "lieu": "Point 6",
+          "citation": [
+            "est recommandée pour le traitement du VPPB diagnostiqué",
+            "elle entraîne une résolution des vertiges en 4 à 6 semaines"
+          ],
+          "objectifs": [
+            "KE-037-02",
+            "KE-037-04"
+          ]
+        },
+        {
+          "id": "SRC-VE-vppb",
+          "lieu": "Point 1 du cas, annexe 2",
+          "citation": [
+            "Provoqué par un changement de position de la tête, atténué par le repos"
+          ],
+          "objectifs": [
+            "KE-037-02"
+          ]
+        },
+        {
+          "id": "SRC-VE-hints",
+          "lieu": "Annexe 3",
+          "citation": [
+            "Le résultat du test HINTS est rassurant",
+            "absence de désalignement vertical des axes oculaires",
+            "anomalie au test d’impulsion de la tête et aucune perte auditive aiguë"
+          ],
+          "objectifs": [
+            "KE-037-01",
+            "KE-037-04"
+          ]
+        },
+        {
+          "id": "SRC-VE-hints-avc",
+          "lieu": "Annexe 3",
+          "citation": [
+            "un résultat normal chez une personne présentant des vertiges continus ou un nystagmus spontané est inquiétant et indique une cause centrale comme un AVC"
+          ],
+          "objectifs": [
+            "KE-037-01",
+            "KE-037-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-ANOREXIE",
+      "titre": "Anorexia Nervosa",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/psychiatric-disorders/feeding-and-eating-disorders/anorexia-nervosa"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-24",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-TA-renutrition",
+          "lieu": "Treatment",
+          "citation": [
+            "Refeeding syndrome, a potentially serious metabolic derangement characterized by hypophosphatemia and other electrolyte abnormalities"
+          ],
+          "objectifs": [
+            "KE-100-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-SUICIDE",
+      "titre": "Suicidal Behavior",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/psychiatric-disorders/suicidal-behavior/suicidal-behavior"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-24",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-SU-blessure",
+          "lieu": "Treatment",
+          "citation": [
+            "Any suicidal act, regardless of whether it is a gesture or an attempt, must be taken seriously. Every person with a serious self-injury should be evaluated and treated for the physical injury and assessed for suicide risk."
+          ],
+          "objectifs": [
+            "KE-093-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-FRACTURE-VERTEBRALE",
+      "titre": "Vertebral Compression Fractures",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/injuries-poisoning/fractures/vertebral-compression-fractures"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-SU-chute",
+          "lieu": "Diagnosis",
+          "citation": [
+            "If the cause was a fall or jump from a height, clinicians should check for calcaneus fractures and for additional vertebral fractures. If suicidal ideation is suspected or expressed, a psychiatrist should be consulted."
+          ],
+          "objectifs": [
+            "KE-093-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-EMPOISONNEMENT",
+      "titre": "General Principles of Poisoning",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/general-principles-of-poisoning"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-SU-acetaminophene",
+          "lieu": "Testing",
+          "citation": [
+            "Many authorities recommend measuring acetaminophen levels in all patients with mixed ingestions because acetaminophen ingestion is common, is often asymptomatic during the early stages, and can cause serious delayed toxicity that can be prevented by an antidote."
+          ],
+          "objectifs": [
+            "KE-093-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-SALICYLATES",
+      "titre": "Aspirin and Other Salicylate Poisoning",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/aspirin-and-other-salicylate-poisoning"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-SU-salicylate",
+          "lieu": "Signes",
+          "citation": [
+            "early symptoms include nausea, vomiting, tinnitus, and hyperventilation. Later symptoms include hyperactivity, fever, confusion, and seizures"
+          ],
+          "objectifs": [
+            "KE-093-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-GROSSESSE-ECTOPIQUE",
+      "titre": "Ectopic Pregnancy",
+      "organisme": "Merck Manual, édition professionnelle",
+      "reference": "Page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/abnormalities-of-pregnancy/ectopic-pregnancy"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-GEU-examen",
+          "lieu": "Signes et symptômes",
+          "citation": [
+            "Pelvic examination should be done carefully because excessive pressure may rupture the pregnancy"
+          ],
+          "objectifs": [
+            "KE-026-03c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-AFP-RADIOGRAPHIE-CERVICALE-1999",
+      "titre": "Cervical Spine Radiographs in the Trauma Patient",
+      "organisme": "American Family Physician (American Academy of Family Physicians)",
+      "reference": "Am Fam Physician 1999;59(2):331-342",
+      "annee": 1999,
+      "rang": 5,
+      "type": "Synthèse clinique",
+      "liens": {
+        "en": "https://www.aafp.org/pubs/afp/issues/1999/0115/p331.html"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International ; utilisée seulement pour la technique et la lecture des radiographies.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-RC-trois",
+          "lieu": "Incidences",
+          "citation": [
+            "An adequate cervical spine series includes three views: a true lateral view, which must include all seven cervical vertebrae as well as the C7-T1 junction, an anteroposterior view and an open-mouth odontoid view"
+          ],
+          "objectifs": [
+            "KE-027-05"
+          ]
+        },
+        {
+          "id": "SRC-RC-incomplet",
+          "lieu": "Incidences",
+          "citation": [
+            "The patient should be maintained in cervical immobilization, and plain films should be repeated or computed tomographic (CT) scans obtained until all vertebrae are clearly visible"
+          ],
+          "objectifs": [
+            "KE-027-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-FIEVRE-ORIGINE-INCONNUE",
+      "titre": "Fever of Unknown Origin (FUO)",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/infectious-diseases/biology-of-infectious-disease/fever-of-unknown-origin-fuo"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-FI-echo",
+          "lieu": "Testing",
+          "citation": [
+            "If blood cultures are positive or heart murmurs or peripheral signs suggest endocarditis, echocardiography is done."
+          ],
+          "objectifs": [
+            "KE-043-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-FIEVRE",
+      "titre": "Fever",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 23 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/infectious-diseases/biology-of-infectious-disease/fever"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-FI-aine",
+          "lieu": "Geriatrics Essentials",
+          "citation": [
+            "In frail older adults, infection is less likely to cause fever, and even when elevated by infection, temperature may be lower than the standard definition of fever. Similarly, other inflammatory symptoms, such as focal pain, may be less prominent. Frequently, alteration of mental status or decline in daily functioning may be the only other initial manifestations of pneumonia or urinary tract infection."
+          ],
+          "objectifs": [
+            "KE-043-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-MONONUCLEOSE",
+      "titre": "Infectious Mononucleosis (Mono)",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/infectious-diseases/herpesviruses/infectious-mononucleosis"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-24",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-MN-ganglions",
+          "lieu": "Diagnosis",
+          "citation": [
+            "posterior cervical or generalized adenopathy or hepatosplenomegaly suggests infectious mononucleosis",
+            "detection of streptococci in the oropharynx does not exclude infectious mononucleosis"
+          ],
+          "objectifs": [
+            "KE-054-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-FMPE-APNEE-SOMMEIL-2023",
+      "titre": "Apnée du sommeil d'origine obstructive chez l'adulte",
+      "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+      "reference": "Module PABP, vol. 31 (14), novembre 2023",
+      "annee": 2023,
+      "rang": 5,
+      "type": "module de formation",
+      "liens": {
+        "fr": "https://trouvetaclinique.ca/guides/fmpe/pabp-apnee-sommeil.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Canada",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-AP-conjoint",
+          "lieu": "Encadré 4",
+          "citation": [
+            "Ronflement (ronflements signalés par le ou la Fatigue au réveil (sommeil non réparateur) partenaire ou apnée en présence d’une autre personne)",
+            "Céphalées matinales"
+          ],
+          "objectifs": [
+            "KE-058-02b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-FMPE-MPOC-2026",
+      "titre": "Maladie pulmonaire obstructive chronique",
+      "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+      "reference": "Module PABP, vol. 34 (2), février 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "module de formation",
+      "liens": {
+        "fr": "https://fmpe.org/"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Canada",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-24",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-MP-differentiel",
+          "lieu": "Point 33a",
+          "citation": [
+            "pneumonie, épanchement pleural, insuffisance cardiaque congestive, embolie pulmonaire, pneumothorax"
+          ],
+          "objectifs": [
+            "KE-064-08"
+          ]
+        },
+        {
+          "id": "SRC-PN-prednisone",
+          "lieu": "Point 37",
+          "citation": [
+            "une dose quotidienne de 30 à 50 mg de prednisone par voie orale est indiquée",
+            "limiter la durée du traitement par la prednisone à cinq jours"
+          ],
+          "objectifs": [
+            "KE-080-04a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-COMA",
+      "titre": "Overview of Coma and Impaired Consciousness",
+      "organisme": "Merck Manual Professional Version",
+      "reference": "Merck Manual Professional Version, page consultée le 24 décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "manuel",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/overview-of-coma-and-impaired-consciousness"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "international",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-24",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CO-haleine",
+          "lieu": "Examination",
+          "citation": [
+            "A bitten tongue: Seizure",
+            "Breath odor: Toxicity due to alcohol or another substance, or diabetic ketoacidosis"
+          ],
+          "objectifs": [
+            "KE-078-03"
+          ]
+        },
+        {
+          "id": "SRC-CO-asterixis",
+          "lieu": "Examination",
+          "citation": [
+            "Asterixis and multifocal myoclonus suggest metabolic disorders such as uremia, hepatic encephalopathy, hypoxic encephalopathy, and drug toxicity"
+          ],
+          "objectifs": [
+            "KE-078-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-QC-LEGIONELLOSE",
+      "titre": "Légionellose",
+      "organisme": "Gouvernement du Québec",
+      "reference": "Québec.ca, page consultée le 24 décembre 2026",
+      "annee": 2026,
+      "rang": 4,
+      "type": "information pour les patients",
+      "liens": {
+        "fr": "https://www.quebec.ca/sante/problemes-de-sante/a-z/legionellose"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Québec",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-24",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-PN-legionelle",
+          "lieu": "Sources d'infection",
+          "citation": [
+            "les tours de refroidissement à l’eau; les spas, les bains à remous"
+          ],
+          "objectifs": [
+            "KE-080-11"
+          ]
+        },
+        {
+          "id": "SRC-PN-legionelle-air",
+          "lieu": "Transmission",
+          "citation": [
+            "en respirant des microgouttelettes d’eau contaminées",
+            "La maladie ne se transmet pas d’une personne à une autre"
+          ],
+          "objectifs": [
+            "KE-080-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-ANGINE",
+      "titre": "Stable Angina",
+      "organisme": "Merck Manual, version professionnelle",
+      "reference": "Merck Manual Professional, consulté en décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel de référence",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/stable-angina"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International ; reproduit la classification de la Société canadienne de cardiologie.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CI-effort",
+          "lieu": "Épreuve d'effort",
+          "citation": [
+            "approximately 46 to 68% and a specificity of approximately 54 to 77% for obstructive coronary artery disease",
+            "exercise ECG alone can miss severe CAD (even left main or 3-vessel disease)"
+          ],
+          "objectifs": [
+            "KE-011-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CMPA-OPIOIDES-2015",
+      "titre": "Preventing the misuse of opioids",
+      "organisme": "Association canadienne de protection médicale (ACPM)",
+      "reference": "Article de 2015, page consultée le 26 décembre 2026",
+      "annee": 2015,
+      "rang": 3,
+      "type": "Conseils médico-légaux",
+      "liens": {
+        "en": "https://www.cmpa-acpm.ca/en/advice-publications/browse-articles/2015/preventing-the-misuse-of-opioids"
+      },
+      "statut": "actuel",
+      "statut_note": "Document consulté le 26 décembre 2026.",
+      "portee": "Canada.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-26",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CMPA-OP-emotions",
+          "lieu": "Prévention du mésusage",
+          "citation": [
+            "Physicians should also be mindful of their own emotional responses and biases, as well as those of other team members, which may interfere with the objective assessment of a particular patient"
+          ],
+          "objectifs": [
+            "KE-028-08a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CMPA-CONFLITS-2017",
+      "titre": "How to manage conflict and aggressive behaviour in medical practice",
+      "organisme": "Association canadienne de protection médicale (ACPM)",
+      "reference": "Article de 2017, page consultée le 26 décembre 2026",
+      "annee": 2017,
+      "rang": 3,
+      "type": "Conseils médico-légaux",
+      "liens": {
+        "en": "https://www.cmpa-acpm.ca/en/advice-publications/browse-articles/2017/how-to-manage-conflict-and-aggressive-behaviour-in-medical-practice"
+      },
+      "statut": "actuel",
+      "statut_note": "Document consulté le 26 décembre 2026.",
+      "portee": "Canada.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-26",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CMPA-CONFLITS-equipe",
+          "lieu": "Après l'événement",
+          "citation": [
+            "Discussions on how to approach patients with challenging behaviours and debriefs with the team after an occurrence may contribute to the overall positive culture for physicians and their staff"
+          ],
+          "objectifs": [
+            "KE-028-08b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-SRPC-DOULEUR-2014",
+      "titre": "A stepwise approach to treating pain and addiction in a rural district",
+      "organisme": "Société de la médecine rurale du Canada",
+      "reference": "Can J Rural Med, 2014;19(1)",
+      "annee": 2014,
+      "rang": 3,
+      "type": "Description de programme",
+      "liens": {
+        "en": "https://www.cfpc.ca/uploadedFiles/Directories/_PDFs/Rural%20medicine.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Document consulté le 26 décembre 2026.",
+      "portee": "Nouvelle-Écosse.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-26",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-SRPC-plan-urgence",
+          "lieu": "Plan de douleur à l'urgence",
+          "citation": [
+            "who used the emergency department on a regular basis",
+            "comprehensive pain plan was developed that incorporated involvement of the patient, their family physician and others involved in the patient's care"
+          ],
+          "objectifs": [
+            "KE-028-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-AHRQ-CEPHALEE",
+      "titre": "Worst headache (étude de cas)",
+      "organisme": "Agency for Healthcare Research and Quality, PSNet",
+      "reference": "WebM&M, page consultée le 26 décembre 2026",
+      "annee": 2026,
+      "rang": 4,
+      "type": "Revue de sécurité des patients",
+      "liens": {
+        "en": "https://psnet.ahrq.gov/web-mm/worst-headache"
+      },
+      "statut": "actuel",
+      "statut_note": "Document consulté le 26 décembre 2026.",
+      "portee": "États-Unis.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-26",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-AHRQ-analgesique",
+          "lieu": "Idées fausses",
+          "citation": [
+            "Another common misconception is that reduction of pain with analgesics excludes severe intracranial pathology",
+            "no diagnostic information should be ascribed to this response"
+          ],
+          "objectifs": [
+            "KE-012-02d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-CCS-ICFEN-2025",
+      "titre": "Heart Failure with Nonreduced Ejection Fraction, Guideline Pocket Guide (ligne directrice 2025)",
+      "organisme": "Société cardiovasculaire du Canada et Société canadienne d'insuffisance cardiaque",
+      "reference": "Guide de poche, mars 2026 ; ligne directrice : Can J Cardiol 2025;41(10):1857-1874",
+      "annee": 2025,
+      "rang": 2,
+      "type": "Ligne directrice canadienne",
+      "liens": {
+        "en": "https://ccs.ca/wp-content/uploads/2026/04/CCS_Pocket_Guide_HFnrEF_ENG.pdf"
+      },
+      "statut": "actuel",
+      "statut_note": "Document consulté le 26 décembre 2026.",
+      "portee": "Canada.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-26",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CCS-ICFEN-sglt2",
+          "lieu": "Recommandation 1",
+          "citation": [
+            "We recommend the use of SGLT2i for people with HF Strong Recommendation; 1. and LVEF > 40% to reduce the risk of HFH"
+          ],
+          "objectifs": [
+            "KE-059-06a",
+            "KE-059-06b"
+          ]
+        },
+        {
+          "id": "SRC-CCS-ICFEN-arm",
+          "lieu": "Recommandation 2",
+          "citation": [
+            "We recommend the use of MRAs for people with HF"
+          ],
+          "objectifs": [
+            "KE-059-06a",
+            "KE-059-06b"
+          ]
+        },
+        {
+          "id": "SRC-CCS-ICFEN-arni",
+          "lieu": "Recommandation 3",
+          "citation": [
+            "We suggest the use of ARNI for people with symptomatic",
+            "hypotension to reduce the risk of HFH"
+          ],
+          "objectifs": [
+            "KE-059-06a",
+            "KE-059-06b"
+          ]
+        },
+        {
+          "id": "SRC-CCS-ICFEN-glp1",
+          "lieu": "Recommandation 4",
+          "citation": [
+            "We suggest the use of evidence-based drugs with GLP-1",
+            "LVEF ≥ 45%, and body mass index Evidence ≥ 30kg/m2"
+          ],
+          "objectifs": [
+            "KE-059-06a",
+            "KE-059-06b"
+          ]
+        },
+        {
+          "id": "SRC-CCS-ICFEN-def",
+          "lieu": "Nomenclature",
+          "citation": [
+            "CCS/CHFS 2025 Guideline Update",
+            "into a single unified term – heart failure with nonreduced ejection fraction (HFnrEF)"
+          ],
+          "objectifs": [
+            "KE-059-06a"
+          ]
+        },
+        {
+          "id": "SRC-CCS-ICFEN-doses",
+          "lieu": "Médicaments et doses",
+          "citation": [
+            "Finerenone 10-20 mg daily 20-40 mg daily",
+            "Spironolactone 12.5-25 mg daily 25-50 mg daily"
+          ],
+          "objectifs": [
+            "KE-059-06b"
+          ]
+        },
+        {
+          "id": "SRC-CCS-ICFEN-suivi",
+          "lieu": "Antagonistes des minéralocorticoïdes, suivi",
+          "citation": [
+            "function and electrolytes 1 week",
+            "Discontinue MRA if potassium"
+          ],
+          "objectifs": [
+            "KE-059-06b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-NICE-NUTRITION-CG32",
+      "titre": "Nutrition support for adults (CG32), recommandations",
+      "organisme": "National Institute for Health and Care Excellence (NICE)",
+      "reference": "CG32, page consultée le 26 décembre 2026",
+      "annee": 2017,
+      "rang": 3,
+      "type": "Ligne directrice",
+      "liens": {
+        "en": "https://www.nice.org.uk/guidance/cg32/chapter/Recommendations"
+      },
+      "statut": "actuel",
+      "statut_note": "Document consulté le 26 décembre 2026.",
+      "portee": "Royaume-Uni.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-26",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-NICE-NUT-risque",
+          "lieu": "Encadré 1, risque élevé",
+          "citation": [
+            "BMI less than 16 kg/m 2 unintentional weight loss greater than 15% within the last 3 to 6 months little or no nutritional intake for more than 10 days"
+          ],
+          "objectifs": [
+            "KE-100-05b"
+          ]
+        },
+        {
+          "id": "SRC-NICE-NUT-soins",
+          "lieu": "Personnes à risque élevé",
+          "citation": [
+            "monitoring cardiac rhythm continually in these people",
+            "oral thiamin 200 to 300 mg daily",
+            "providing oral, enteral or intravenous supplements of potassium"
+          ],
+          "objectifs": [
+            "KE-100-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-DENUTRITION",
+      "titre": "Protein-Energy Undernutrition (PEU)",
+      "organisme": "Le Manuel Merck, version professionnelle",
+      "reference": "Page consultée le 26 décembre 2026",
+      "annee": 2026,
+      "rang": 4,
+      "type": "Manuel médical",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu"
+      },
+      "statut": "actuel",
+      "statut_note": "Document consulté le 26 décembre 2026.",
+      "portee": "International.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-26",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-MERCK-DEN-renutrition",
+          "lieu": "Complications du traitement",
+          "citation": [
+            "including fluid overload, electrolyte deficits, hyperglycemia, cardiac arrhythmias"
+          ],
+          "objectifs": [
+            "KE-100-05b"
+          ]
+        },
+        {
+          "id": "SRC-MERCK-DEN-phosphate",
+          "lieu": "Hypophosphatémie",
+          "citation": [
+            "Hypophosphatemia can cause muscle weakness, paresthesias, seizures, coma, and arrhythmias"
+          ],
+          "objectifs": [
+            "KE-100-05b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-ARTERITE",
+      "titre": "Giant Cell Arteritis",
+      "organisme": "Merck Manual, version professionnelle",
+      "reference": "Merck Manual Professional, consulté en décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel de référence",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/vasculitis/giant-cell-arteritis"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International ; complète Alberta Health Services pour les doses.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-ACG-dose",
+          "lieu": "Traitement",
+          "citation": [
+            "an initial dose of prednisone 40 to 60 mg orally once a day",
+            "If patients have visual disturbances, an initial dose of IV methylprednisolone 500 to 1000 mg once a day for 3 to 5 days"
+          ],
+          "objectifs": [
+            "KE-008-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-MERCK-DEPRESSION",
+      "titre": "Depressive Disorders",
+      "organisme": "Manuel Merck, version professionnelle",
+      "reference": "merckmanuals.com, consulté en décembre 2026",
+      "annee": 2026,
+      "rang": 5,
+      "type": "Manuel de référence international",
+      "liens": {
+        "en": "https://www.merckmanuals.com/professional/psychiatric-disorders/mood-disorders/depressive-disorders"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "International ; critères diagnostiques du DSM-5-TR.",
+      "langue": "anglais",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-DEU-prolonge",
+          "lieu": "Trouble de deuil prolongé",
+          "citation": [
+            "≥ 1 year ago (for children and adolescents, ≥ 6 months ago) and have a grief response that exceeds societal, cultural, or religious norms",
+            "accompanied by significant functional impairment",
+            "nearly every day for at least the last month"
+          ],
+          "objectifs": [
+            "KE-022-03",
+            "KE-022-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-FMPE-OPIOIDES-2025",
+      "titre": "Trouble lié à l'usage d'opioïdes",
+      "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+      "reference": "Module PABP, vol. 33 (11), novembre 2025",
+      "annee": 2025,
+      "rang": 5,
+      "type": "module de formation",
+      "liens": {
+        "fr": "https://fmpe.org/"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Canada",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-24",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-OPI-precipite",
+          "lieu": "Point 33",
+          "citation": [
+            "un sevrage précipité peut survenir lorsque l’association buprénorphine-naloxone se substitue à d’autres opioïdes possiblement encore présents"
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        },
+        {
+          "id": "SRC-OPI-delai",
+          "lieu": "Tableau 3",
+          "citation": [
+            "Opioïdes à courte durée d’action ≥ 12 heures • Exemples : héroïne, oxycodone, hydromorphone Opioïdes à action intermédiaire ≥ 24 heures • Exemples : morphine orale à libération prolongée, fentanyl* (confirmé ou soupçonné) Opioïdes à longue durée d’action 48 à 72 heures ou plus"
+          ],
+          "objectifs": [
+            "KE-101-09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRC-FMPE-CANNABIS-2024",
+      "titre": "Cannabis : démarches thérapeutiques et dilemmes",
+      "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
+      "reference": "Module PABP, vol. 32 (11), novembre 2024",
+      "annee": 2024,
+      "rang": 5,
+      "type": "module de formation",
+      "liens": {
+        "fr": "https://fmpe.org/"
+      },
+      "statut": "actuel",
+      "statut_note": "Source du guide de lecture.",
+      "portee": "Canada",
+      "langue": "français",
+      "verification": {
+        "date": "2026-12-23",
+        "acces": "Texte complet",
+        "methode": "Citations comparées automatiquement au texte téléchargé"
+      },
+      "extraits": [
+        {
+          "id": "SRC-CAN-vomir",
+          "lieu": "Point 23",
+          "citation": [
+            "qui présentent des vomissements récurrents. Les bains chauds soulagent les symptômes chez plus de 90 % des patients",
+            "L’arrêt de la consommation de cannabis est le meilleur traitement"
+          ],
+          "objectifs": [
+            "KE-101-05",
+            "KE-101-09"
           ]
         }
       ]

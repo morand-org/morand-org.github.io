@@ -696,6 +696,172 @@
      }
     }
    ]
+  },
+  {
+   "id": "C-101-05",
+   "milieu": "bureau",
+   "vignette": "Mme Caron, 48 ans, est une nouvelle patiente. Elle demande le renouvellement de son lorazépam, 1 mg deux fois par jour, commencé il y a six ans après un deuil. Elle demande aussi de l'oxycodone pour une lombalgie chronique, « comme ma sœur ». Elle a essayé l'acétaminophène quelques jours, sans physiothérapie ni AINS. Elle prend trois ou quatre verres de vin chaque soir et a tenté d'arrêter à deux reprises. Elle travaille comme comptable, conduit chaque jour et vit avec sa fille de 15 ans. Elle n'a pas d'idées suicidaires. Tension artérielle : 142/88 mm Hg ; fréquence cardiaque : 84/min. L'examen du dos est normal, sans déficit neurologique. Elle est alerte, sans tremblement.",
+   "questions": [
+    {
+     "id": "Q-101-015",
+     "format": "menu",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-101-07a"
+     ],
+     "enonce": "Quelles réponses vous feraient renoncer à un essai d'opioïde ? Choisissez-en DEUX.",
+     "choix": [
+      "Un trouble actif lié à l'alcool",
+      "Une surdose d'opioïde passée",
+      "Une arthrose à la radiographie",
+      "Une insomnie de longue date",
+      "Une constipation chronique",
+      "Un échec de l'acétaminophène"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "La ligne directrice canadienne de 2025 recommande de ne pas offrir d'essai d'opioïde après une surdose d'opioïde ou devant un trouble actif de l'usage d'alcool.",
+     "pourquoi_pas": {
+      "2": "L'imagerie ne décide pas de l'essai d'un opioïde.",
+      "3": "Elle demande une prudence, sans exclure l'essai à elle seule.",
+      "4": "Elle se prévient et se traite.",
+      "5": "Il invite à optimiser les autres traitements ; il n'est pas une contre-indication."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OPI25-r3-4",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-016",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-06a"
+     ],
+     "enonce": "Que faites-vous de son lorazépam ? Choisissez-en UNE.",
+     "choix": [
+      "En revoir l'utilité et offrir une baisse graduelle",
+      "Le renouveler tel quel, car la dose est stable",
+      "Le cesser aujourd'hui, à cause de l'alcool",
+      "Le remplacer par du zopiclone au coucher",
+      "Le doubler, puis cesser l'alcool ensuite"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On offre une diminution graduelle à toute personne qui prend une benzodiazépine de façon prolongée, après avoir discuté des dangers et de la perte d'efficacité.",
+     "pourquoi_pas": {
+      "1": "Le besoin se réévalue ; l'efficacité baisse avec le temps, et les dangers demeurent.",
+      "2": "Un arrêt soudain après six ans expose à un sevrage grave.",
+      "3": "C'est un somnifère de même famille d'effets, avec les mêmes dangers.",
+      "4": "Une dose plus forte avec l'alcool augmente la sédation."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-BZRA-offrir",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-07b"
+     ],
+     "enonce": "Elle insiste pour l'oxycodone. Quel danger de la combinaison avec le lorazépam lui expliquez-vous surtout ? Choisissez-en UNE.",
+     "choix": [
+      "L'arrêt respiratoire",
+      "La perte de mémoire",
+      "L'atteinte du foie",
+      "La prise de poids",
+      "L'hypertension grave"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Prendre un opioïde avec une benzodiazépine augmente le risque de dépression respiratoire, d'hypotension et d'arrêt cardiaque. L'alcool l'augmente encore.",
+     "pourquoi_pas": {
+      "1": "Elle est possible avec le lorazépam, mais ce n'est pas le danger principal.",
+      "2": "Elle concerne surtout l'acétaminophène ajouté à l'oxycodone.",
+      "3": "Ce n'est pas le danger de cette combinaison.",
+      "4": "Le risque est plutôt une baisse de la tension."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-CHOISIR-ADD-benzo",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-101-018",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-101-07b"
+     ],
+     "enonce": "Que proposez-vous pour sa lombalgie ? Choisissez-en UNE.",
+     "choix": [
+      "Optimiser d'abord les traitements sans opioïde",
+      "Un essai d'oxycodone à faible dose pour deux mois",
+      "Du tramadol, moins risqué que l'oxycodone",
+      "De la prégabaline avec le lorazépam",
+      "Une IRM lombaire avant tout traitement"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "On optimise les médicaments non opioïdes et les traitements non pharmacologiques avant d'envisager un opioïde.",
+     "pourquoi_pas": {
+      "1": "Les autres traitements ne sont pas optimisés, et l'alcool la rend à risque.",
+      "2": "Le tramadol est un opioïde, avec les mêmes dangers.",
+      "3": "Les deux dépriment la respiration, surtout avec l'alcool.",
+      "4": "Sans signal d'alarme, l'imagerie est en général inutile."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-OPI25-r1",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
   }
  ]
 }

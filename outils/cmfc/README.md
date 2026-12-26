@@ -88,7 +88,7 @@ Vérification de cohérence (registre, sources, cas et questions, questions écl
 node outils/cmfc/verifier-banque.mjs
 ```
 
-État au 2026-12-22 : 105 sujets sur 105, 487 cas et 1876 questions, plus 2451 questions éclair, aucune relue ; 530 sources, 2769 extraits vérifiés.
+État au 2026-12-26 : 105 sujets sur 105, 499 cas et 1925 questions, plus 2483 questions éclair, aucune relue ; 577 sources, 2894 extraits vérifiés.
 
 | Sujet | Cas | Questions | Questions éclair |
 |---|---|---|---|

@@ -512,6 +512,70 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-029-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-04a"
+      ],
+      "enonce": "Douleur en bande d'un seul côté du thorax depuis deux jours, peau normale : quel diagnostic garder en tête ?",
+      "choix": [
+        "Un zona avant l'éruption",
+        "Une costochondrite débutante",
+        "Une hernie hiatale",
+        "Un spasme de l'œsophage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La douleur du zona peut précéder l'éruption de plusieurs jours : on revoit la peau.",
+      "sources": [
+        {
+          "extrait": "SRC-DT-zona",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-029-017",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-029-04b"
+      ],
+      "enonce": "Brûlure rétrosternale en position couchée, cause cardiaque écartée, aucun signal d'alarme : comment tester l'hypothèse du reflux ?",
+      "choix": [
+        "Essai d'un IPP une semaine",
+        "Endoscopie digestive haute",
+        "Gorgée barytée",
+        "Manométrie de l'œsophage"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un essai d'une semaine d'un IPP à forte dose aide à confirmer le reflux quand le cœur a été écarté.",
+      "sources": [
+        {
+          "extrait": "SRC-DT-reflux-ipp",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

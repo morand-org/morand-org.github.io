@@ -902,6 +902,74 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-101-028",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-09"
+      ],
+      "enonce": "Homme qui a pris de l'oxycodone il y a trois heures et veut commencer la buprénorphine-naloxone : que craindre d'une dose immédiate ?",
+      "choix": [
+        "Un sevrage précipité",
+        "Une dépression respiratoire",
+        "Un syndrome sérotoninergique",
+        "Une hépatite aiguë"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La buprénorphine déplace l'opioïde encore présent. On attend au moins 12 heures et des signes nets de sevrage, sauf protocole à microdoses.",
+      "sources": [
+        {
+          "extrait": "SRC-OPI-precipite",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-OPI-delai",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-101-029",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-101-05"
+      ],
+      "enonce": "Homme de 24 ans qui fume du cannabis chaque jour, vomissements par crises soulagés par les bains chauds : quel traitement prévient les récidives ?",
+      "choix": [
+        "L'arrêt du cannabis",
+        "Un antiémétique quotidien",
+        "Un IPP quotidien",
+        "Le cannabis comestible"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "C'est un syndrome d'hyperémèse cannabinoïde : l'arrêt du cannabis est le meilleur traitement.",
+      "sources": [
+        {
+          "extrait": "SRC-CAN-vomir",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

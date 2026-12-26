@@ -541,6 +541,724 @@
           }
         }
       ]
+    },
+    {
+      "id": "C-029-05",
+      "milieu": "bureau",
+      "vignette": "M. Lavoie, 57 ans, se présente sans rendez-vous. Depuis 40 minutes, il ressent un serrement au centre de la poitrine, apparu en pelletant, avec des nausées et des sueurs. Il croit à une indigestion : il a mangé gras à midi. Deux antiacides n'ont rien changé. Il prend du ramipril et de la rosuvastatine, et fume un demi-paquet par jour. Il n'a pas d'allergie et n'a jamais eu de nitroglycérine. Tension artérielle : 148/92 mm Hg aux deux bras ; fréquence cardiaque : 96/min ; saturation : 96 %. L'auscultation est normale, et la palpation du thorax ne reproduit pas la douleur. L'ECG fait à votre clinique est normal. L'hôpital est à 20 minutes.",
+      "questions": [
+        {
+          "id": "Q-029-012",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-029-01"
+          ],
+          "enonce": "Quels produits, qui peuvent causer un spasme coronarien, recherchez-vous à l'histoire ? Choisissez-en DEUX.",
+          "choix": [
+            "La cocaïne",
+            "Un triptan",
+            "Un AINS",
+            "L'alcool",
+            "Une statine",
+            "Un IPP"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "La cocaïne et les triptans peuvent causer un spasme des coronaires. L'alcool et les AINS orientent plutôt vers une cause digestive.",
+          "pourquoi_pas": {
+            "2": "Un AINS oriente plutôt vers une cause digestive de la douleur.",
+            "3": "L'alcool oriente surtout vers une cause digestive.",
+            "4": "Une statine cause des douleurs musculaires, pas un spasme coronarien.",
+            "5": "Un IPP traite le reflux ; il ne cause pas de spasme coronarien."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-spasme",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-013",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-03"
+          ],
+          "enonce": "Comment interprétez-vous l'ECG normal de M. Lavoie ? Choisissez-en UNE.",
+          "choix": [
+            "Il n'exclut pas un syndrome coronarien aigu",
+            "Il écarte un infarctus en cours",
+            "Il appuie l'hypothèse d'une cause digestive",
+            "Il permet d'attendre une épreuve d'effort",
+            "Il suffit si une première troponine est normale"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Un ECG de repos normal n'écarte pas un syndrome coronarien aigu. On refait des ECG en série, on compare aux anciens et on ajoute des dérivations au besoin.",
+          "pourquoi_pas": {
+            "1": "Un ECG normal au repos n'exclut pas un syndrome coronarien aigu ; on le répète.",
+            "2": "L'ECG normal ne départage pas une cause cardiaque et une cause digestive.",
+            "3": "Une douleur en cours évocatrice demande un transfert, pas une épreuve d'effort.",
+            "4": "Une seule troponine normale ne suffit pas non plus : la mesure se fait en série."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-ecg-normal",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-014",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Quels gestes posez-vous à la clinique, sans attendre ? Choisissez-en DEUX.",
+          "choix": [
+            "Appeler le 9-1-1",
+            "Faire croquer de l'AAS",
+            "Donner de l'oxygène au masque",
+            "Doser la troponine sur place",
+            "Le faire conduire par un proche",
+            "Essayer un autre antiacide"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Devant un syndrome coronarien aigu possible, on appelle le 9-1-1, on obtient un défibrillateur et on fait croquer de l'AAS en l'absence d'allergie.",
+          "pourquoi_pas": {
+            "2": "La saturation est à 96 % : l'oxygène n'est pas donné de façon systématique.",
+            "3": "Le dosage retarderait le transfert.",
+            "4": "Une arythmie peut survenir en route : il doit partir en ambulance, avec un défibrillateur.",
+            "5": "L'effet d'un antiacide ne départage pas les causes, et l'essai fait perdre du temps."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CS-gestes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "À l'hôpital, un nouvel ECG montre une élévation de ST inférieure. La douleur a commencé il y a deux heures, et le centre d'angioplastie est à trois heures de route. Quelle reperfusion privilégiez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Une fibrinolyse dès maintenant",
+            "Un transfert pour angioplastie primaire",
+            "Une anticoagulation, puis une réévaluation",
+            "Un pontage en urgence",
+            "Une fibrinolyse après la deuxième troponine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Dans les 12 heures suivant le début, on offre une fibrinolyse quand l'angioplastie ne peut pas être faite en moins de 120 minutes.",
+          "pourquoi_pas": {
+            "1": "L'angioplastie primaire est préférée seulement si elle est possible dans les 120 minutes.",
+            "2": "L'anticoagulation seule ne rouvre pas l'artère.",
+            "3": "Le pontage n'est pas la première reperfusion d'un infarctus avec élévation de ST.",
+            "4": "L'élévation de ST suffit ; attendre la troponine retarde la reperfusion."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-fibrinolyse",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DT-angioplastie",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-029-06",
+      "milieu": "urgence",
+      "vignette": "M. Rousseau, 63 ans, arrive en ambulance pour une douleur apparue d'un coup il y a une heure, pendant qu'il lisait. Elle « déchire » l'avant de sa poitrine et s'est déplacée entre les omoplates. Il a failli perdre connaissance au début. Il a une hypertension mal maîtrisée et a cessé ses médicaments il y a trois mois. Il fume. Tension artérielle : 188/104 mm Hg au bras droit et 146/88 mm Hg au bras gauche ; fréquence cardiaque : 104/min ; saturation : 97 %. Le pouls radial gauche est faible. L'abdomen est souple et les mollets sont normaux. L'ECG montre une hypertrophie ventriculaire gauche, sans élévation de ST. Les ambulanciers ne lui ont encore donné aucun médicament.",
+      "questions": [
+        {
+          "id": "Q-029-016",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-029-01"
+          ],
+          "enonce": "Quels antécédents recherchez-vous, car ils augmentent le risque de la maladie que vous soupçonnez ? Choisissez-en DEUX.",
+          "choix": [
+            "Un syndrome de Marfan",
+            "Un syndrome d'Ehlers-Danlos",
+            "Un facteur V Leiden",
+            "Une hémochromatose",
+            "Une maladie de Crohn",
+            "Une drépanocytose"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "L'hypertension est le facteur principal de la dissection aortique. Les maladies du tissu conjonctif, comme les syndromes de Marfan et d'Ehlers-Danlos, y exposent aussi.",
+          "pourquoi_pas": {
+            "2": "Il augmente le risque de thrombose veineuse, pas de dissection.",
+            "3": "Elle atteint surtout le foie, le pancréas et le muscle cardiaque.",
+            "4": "Elle n'est pas un facteur de risque reconnu de dissection.",
+            "5": "Elle cause des crises douloureuses et un syndrome thoracique aigu, pas une dissection."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-aorte-risque",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DT-aorte-pouls",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-017",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Quel examen demandez-vous en premier pour confirmer votre hypothèse ? Choisissez-en UNE.",
+          "choix": [
+            "Une angio-TDM de l'aorte",
+            "Une radiographie du thorax",
+            "Des troponines en série",
+            "Une coronarographie",
+            "Une scintigraphie pulmonaire"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "L'angio-TDM est l'examen de première intention devant une dissection aortique soupçonnée.",
+          "pourquoi_pas": {
+            "1": "Le médiastin est souvent élargi, mais la radiographie ne confirme ni n'écarte la dissection.",
+            "2": "Une troponine élevée peut aussi venir d'une dissection ; elle ne la confirme pas.",
+            "3": "Elle vise les coronaires et retarderait le diagnostic.",
+            "4": "Elle cherche une embolie ; l'inégalité des pouls oriente vers l'aorte."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-aorte-tdm",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DT-aorte-douleur",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-018",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Quel médicament donnez-vous en premier ? Choisissez-en UNE.",
+          "choix": [
+            "Un bêtabloquant intraveineux",
+            "Un vasodilatateur intraveineux seul",
+            "De l'AAS et de l'héparine",
+            "Une fibrinolyse intraveineuse",
+            "Un IECA par la bouche"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le bêtabloquant intraveineux, comme le labétalol, est en général le premier choix. Un vasodilatateur s'ajoute ensuite au besoin, jamais seul.",
+          "pourquoi_pas": {
+            "1": "Sans bêtabloquant, un vasodilatateur ne doit pas être utilisé.",
+            "2": "Ce traitement vise un syndrome coronarien et aggrave le risque de saignement.",
+            "3": "Elle peut être mortelle dans une dissection, et il n'y a pas d'élévation de ST.",
+            "4": "L'effet est trop lent et n'abaisse pas la fréquence cardiaque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-aorte-tx",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DT-aorte-vaso",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-019",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Quelles cibles visez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Systolique de 120 ou moins, pouls de 60 à 80",
+            "Systolique de 140 ou moins, pouls de 60 à 80",
+            "Systolique de 120 ou moins, pouls de 90 à 110",
+            "Systolique de 160 ou moins, pouls laissé tel quel"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "On vise vite une pression systolique de 120 mm Hg ou moins et une fréquence cardiaque de 60 à 80 par minute, pour limiter la progression de la dissection.",
+          "pourquoi_pas": {
+            "1": "La cible de pression est plus basse : 120 mm Hg ou moins.",
+            "2": "Le pouls doit aussi être ralenti, à 60 à 80 battements par minute.",
+            "3": "Cette pression et ce pouls continueraient d'étendre la dissection."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-aorte-tx",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-029-07",
+      "milieu": "hopital",
+      "vignette": "Vous êtes de garde. Une femme de 71 ans atteinte de MPOC est hospitalisée depuis deux jours pour une exacerbation. Elle reçoit de la prednisone, un antibiotique et des bronchodilatateurs, et elle est sous ventilation non invasive depuis ce soir. À 3 h, l'infirmière vous appelle : douleur thoracique droite soudaine, agitation et sueurs. Tension artérielle : 78/44 mm Hg (128/70 mm Hg à minuit) ; fréquence cardiaque : 132/min ; fréquence respiratoire : 36/min ; saturation : 82 % malgré l'oxygène. Les veines du cou sont gonflées. À droite, le murmure vésiculaire est absent et la percussion est très sonore. Les bruits du cœur sont bien audibles et les mollets sont normaux. L'appareil de radiographie mobile peut arriver dans dix minutes.",
+      "questions": [
+        {
+          "id": "Q-029-020",
+          "format": "qcm",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Quel signe distingue le mieux ce tableau d'une tamponnade ? Choisissez-en UNE.",
+          "choix": [
+            "Le murmure absent d'un seul côté",
+            "Les veines du cou gonflées",
+            "La chute de la tension artérielle",
+            "L'accélération du pouls",
+            "L'agitation avec des sueurs"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Les deux font chuter la pression et gonfler les veines du cou. Seul le pneumothorax sous tension abolit le murmure d'un côté, avec une percussion très sonore.",
+          "pourquoi_pas": {
+            "1": "Elles le sont aussi dans la tamponnade.",
+            "2": "Elle survient dans les deux cas.",
+            "3": "Elle n'aide pas à les distinguer.",
+            "4": "Ce sont des signes de choc, communs aux deux."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-tension-diff",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-021",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Quelle est la prochaine étape ? Choisissez-en UNE.",
+          "choix": [
+            "Décompresser le thorax droit tout de suite",
+            "Attendre la radiographie au chevet",
+            "Augmenter la pression de ventilation",
+            "Faire une angio-TDM thoracique",
+            "Faire une péricardiocentèse en urgence"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le pneumothorax sous tension est un diagnostic clinique : on décomprime sans attendre la radiographie.",
+          "pourquoi_pas": {
+            "1": "Le traitement ne doit pas attendre la confirmation radiologique.",
+            "2": "La pression positive aggrave un pneumothorax sous tension.",
+            "3": "La patiente est instable, et le diagnostic est clinique.",
+            "4": "Le murmure absent à droite et les bruits du cœur audibles n'orientent pas vers une tamponnade."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-tension-attendre",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-022",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Où insérez-vous l'aiguille ? Choisissez-en UNE.",
+          "choix": [
+            "4e ou 5e espace, ligne axillaire moyenne",
+            "2e espace, ligne axillaire moyenne",
+            "5e espace, ligne médioclaviculaire",
+            "8e espace, ligne axillaire postérieure",
+            "2e espace, au bord du sternum"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "On utilise une aiguille de calibre 14 ou 16 au 4e ou 5e espace intercostal, sur la ligne axillaire moyenne.",
+          "pourquoi_pas": {
+            "1": "Le 2e espace est une solution de rechange, mais sur la ligne médioclaviculaire.",
+            "2": "Ce point expose le cœur, le foie ou le diaphragme.",
+            "3": "Ce point est trop bas : il risque d'atteindre l'abdomen.",
+            "4": "Ce point expose les vaisseaux thoraciques internes."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-tension-espace",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-023",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "La tension remonte à 112/68 mm Hg après la décompression. Que faites-vous ensuite ? Choisissez-en UNE.",
+          "choix": [
+            "Installer sans attendre un drain thoracique",
+            "Observer, puis radiographie à 4 heures",
+            "Retirer l'aiguille et la surveiller",
+            "Refaire une aspiration au besoin",
+            "Planifier une pleurodèse demain matin"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La décompression à l'aiguille est temporaire : elle doit être suivie tout de suite d'un drain thoracique.",
+          "pourquoi_pas": {
+            "1": "L'observation convient au petit pneumothorax spontané sans symptôme.",
+            "2": "Le pneumothorax reviendrait sous pression positive.",
+            "3": "L'aiguille n'est qu'un geste temporaire.",
+            "4": "La pleurodèse vise à prévenir les récidives ; elle ne remplace pas le drain."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-tension-drain",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-024",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-029-02"
+          ],
+          "enonce": "Elle est prête à retourner chez elle et fume encore dix cigarettes par jour. Quel conseil fait partie du suivi après un pneumothorax ? Choisissez-en UNE.",
+          "choix": [
+            "Un soutien pour cesser de fumer",
+            "Un antibiotique en prévention",
+            "Une ceinture autour du thorax",
+            "Un antitussif pris chaque jour",
+            "Un arrêt de ses bronchodilatateurs"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Après un pneumothorax, on offre aussi un soutien pour cesser de fumer.",
+          "pourquoi_pas": {
+            "1": "Il ne prévient pas un pneumothorax.",
+            "2": "Elle nuit à la respiration et ne prévient rien.",
+            "3": "Il n'est pas un traitement préventif du pneumothorax.",
+            "4": "Ils restent utiles pour sa MPOC."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-pneumo-tabac",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-029-08",
+      "milieu": "bureau",
+      "vignette": "M. Nguyen, 29 ans, consulte pour une douleur au centre de la poitrine depuis hier. Elle est vive, augmente à l'inspiration profonde et en position couchée, et diminue quand il s'assoit penché vers l'avant. Elle irradie au trapèze gauche. Il a eu un rhume avec fièvre il y a dix jours. Il s'entraîne pour un triathlon prévu dans six semaines, ne prend aucun médicament et ne fume pas. Température : 37,8 °C ; tension artérielle : 122/76 mm Hg aux deux bras ; fréquence cardiaque : 88/min ; saturation : 99 %. Vous entendez un frottement au bord gauche du sternum. Les veines du cou, les poumons et les mollets sont normaux. L'ECG montre une élévation diffuse de ST et un sous-décalage de PR.",
+      "questions": [
+        {
+          "id": "Q-029-025",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-029-01",
+            "KE-029-04b"
+          ],
+          "enonce": "Quels examens demandez-vous pour étayer le diagnostic et chercher une complication ? Choisissez-en DEUX.",
+          "choix": [
+            "Une protéine C réactive",
+            "Une échocardiographie",
+            "Des D-dimères",
+            "Une épreuve d'effort",
+            "Une gorgée barytée",
+            "Un angioscanner coronarien"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Des marqueurs inflammatoires élevés appuient le diagnostic, et l'échocardiographie cherche un épanchement péricardique.",
+          "pourquoi_pas": {
+            "2": "Le tableau est typique d'une péricardite ; une embolie n'est pas l'hypothèse principale.",
+            "3": "L'effort est déconseillé pendant une péricardite, et la douleur n'est pas coronarienne.",
+            "4": "Elle cherche une cause œsophagienne, sans indice ici.",
+            "5": "L'élévation de ST est diffuse, chez un homme jeune sans facteur de risque."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-pericardite-criteres",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DT-pericardite-ecg",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-026",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-04b"
+          ],
+          "enonce": "Quel traitement de départ lui prescrivez-vous ? Choisissez-en UNE.",
+          "choix": [
+            "Un AINS avec de la colchicine",
+            "Un AINS seul, au besoin",
+            "De la prednisone seule",
+            "Un antiviral avec du repos",
+            "De l'acétaminophène seul"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le traitement de la péricardite aiguë associe l'AAS ou un autre AINS à la colchicine.",
+          "pourquoi_pas": {
+            "1": "La colchicine en ajout diminue les récidives.",
+            "2": "Un AINS ou l'AAS vient d'abord, avec la colchicine.",
+            "3": "Le traitement usuel est anti-inflammatoire, pas antiviral.",
+            "4": "Il ne traite pas l'inflammation du péricarde."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-pericardite-tx",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-027",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-029-04b"
+          ],
+          "enonce": "Pendant combien de temps prévoyez-vous la colchicine ? Choisissez-en UNE.",
+          "choix": [
+            "3 mois",
+            "10 jours",
+            "4 semaines",
+            "12 mois"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Trois mois de colchicine diminuent nettement les récidives.",
+          "pourquoi_pas": {
+            "1": "Cette durée est trop courte pour réduire les récidives.",
+            "2": "Le bienfait démontré porte sur 3 mois.",
+            "3": "Une première péricardite ne demande pas un traitement aussi long."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-pericardite-3mois",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-029-028",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-029-04b"
+          ],
+          "enonce": "Que lui conseillez-vous pour son entraînement ? Choisissez-en UNE.",
+          "choix": [
+            "Reprendre peu à peu, une fois guéri",
+            "Reprendre après 48 heures sans douleur",
+            "Continuer, mais à intensité modérée",
+            "Garder la date prévue du triathlon"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "On évite l'exercice intense, compétitions comprises, puis on reprend graduellement après la guérison.",
+          "pourquoi_pas": {
+            "1": "La fin de la douleur ne suffit pas à confirmer la guérison.",
+            "2": "L'exercice intense est à éviter, et le retour se fait par étapes après la guérison.",
+            "3": "Les sports de compétition sont à éviter tant que la péricardite est active."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DT-pericardite-sport",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     }
   ]
 }

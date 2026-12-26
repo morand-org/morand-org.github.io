@@ -928,6 +928,70 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-043-029",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-04"
+      ],
+      "enonce": "Fièvre depuis quatre semaines, souffle cardiaque nouveau, hémocultures en cours : quelle imagerie demander d'abord ?",
+      "choix": [
+        "Une échocardiographie",
+        "Une scintigraphie osseuse",
+        "Une TEP",
+        "Une TDM du crâne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un souffle cardiaque ou des hémocultures positives font chercher une endocardite par échocardiographie.",
+      "sources": [
+        {
+          "extrait": "SRC-FI-echo",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-043-030",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-043-08"
+      ],
+      "enonce": "Femme de 88 ans confuse depuis hier, température de 37,2 °C : quelle conclusion tirer sur une infection ?",
+      "choix": [
+        "Elle reste possible",
+        "Elle est peu probable",
+        "Elle est virale",
+        "Elle serait bénigne"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Chez la personne âgée fragile, une infection cause moins souvent de la fièvre. Une confusion ou une perte d'autonomie en est parfois le seul signe.",
+      "sources": [
+        {
+          "extrait": "SRC-FI-aine",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

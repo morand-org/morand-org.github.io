@@ -967,6 +967,38 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-012-030",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-02d"
+      ],
+      "enonce": "Céphalée en coup de tonnerre ce matin, disparue après un triptan : que faire à l'urgence ?",
+      "choix": [
+        "Investiguer quand même",
+        "Donner congé avec un triptan",
+        "Commencer un préventif de la migraine",
+        "Observer deux heures, puis congé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un soulagement par un médicament n'écarte pas une cause grave, comme une hémorragie sous-arachnoïdienne.",
+      "sources": [
+        {
+          "extrait": "SRC-AHRQ-analgesique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

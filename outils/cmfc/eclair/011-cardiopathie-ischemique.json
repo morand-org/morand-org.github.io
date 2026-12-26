@@ -778,6 +778,42 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-011-025",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-011-03"
+      ],
+      "enonce": "Homme de 60 ans, serrement à l'effort soulagé par le repos, épreuve d'effort normale : que conclure ?",
+      "choix": [
+        "Une coronaropathie reste possible",
+        "Une coronaropathie est écartée",
+        "Une cause digestive est probable",
+        "Un suivi annuel suffit"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'épreuve d'effort peut manquer une coronaropathie, même grave. Une histoire typique garde l'hypothèse ouverte.",
+      "sources": [
+        {
+          "extrait": "SRC-CI-effort",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CI-ecg",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

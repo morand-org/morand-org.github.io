@@ -713,6 +713,42 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-037-023",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-037-01"
+      ],
+      "enonce": "Vertige continu depuis dix heures avec nystagmus spontané ; le test d'impulsion de la tête est normal : que craindre ?",
+      "choix": [
+        "Un accident vasculaire cérébral",
+        "Une névrite vestibulaire",
+        "Une maladie de Ménière",
+        "Un vertige positionnel bénin"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Dans un vertige continu, un test d'impulsion de la tête normal est inquiétant : il oriente vers une cause centrale. Une anomalie orienterait vers une névrite.",
+      "sources": [
+        {
+          "extrait": "SRC-VE-hints-avc",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-VE-hints",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

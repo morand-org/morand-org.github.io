@@ -509,6 +509,363 @@
           }
         }
       ]
+    },
+    {
+      "id": "C-028-04",
+      "milieu": "bureau",
+      "vignette": "Mme Gagnon, 66 ans, est une nouvelle patiente : son médecin a pris sa retraite. Elle a une lombalgie chronique depuis dix ans, attribuée à l'arthrose sur une radiographie de 2019. Elle prend de l'acétaminophène et de la duloxétine, et marche chaque jour. Depuis six semaines, la douleur est plus haute et plus forte, et elle la réveille la nuit. Elle a perdu 5 kg sans le vouloir. Elle a été traitée pour un cancer du sein il y a huit ans et a fumé jusqu'à 60 ans. Elle demande un opioïde « pour pouvoir dormir ». Une vertèbre dorsale basse est sensible à la percussion. La force, les réflexes et la sensibilité périanale sont normaux. Vous n'avez pas encore reçu son dossier.",
+      "questions": [
+        {
+          "id": "Q-028-012",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-028-02"
+          ],
+          "enonce": "Comment interprétez-vous ce changement de sa douleur ? Choisissez-en UNE.",
+          "choix": [
+            "Une nouvelle cause à investiguer maintenant",
+            "Une poussée de son arthrose lombaire",
+            "Une hyperalgésie liée à la duloxétine",
+            "Une sensibilisation du système nerveux",
+            "Une demande d'opioïde à élucider d'abord"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une douleur chronique qui s'intensifie n'a pas forcément la même cause qu'avant. Un cancer connu, une perte de poids inexpliquée et une douleur la nuit sont des signes d'alarme.",
+          "pourquoi_pas": {
+            "1": "La douleur a changé de siège et de caractère, avec une perte de poids et un cancer passé.",
+            "2": "L'hyperalgésie est un effet des opioïdes ; elle n'en prend pas.",
+            "3": "Elle expliquerait une douleur diffuse et durable, pas ces signes d'alarme nouveaux.",
+            "4": "La demande s'explique par une douleur nouvelle ; la cause passe en premier."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-cancer",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-poussee",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-013",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-028-03b"
+          ],
+          "enonce": "Comment vérifiez-vous vous-même le diagnostic posé par son ancien médecin ? Choisissez-en DEUX.",
+          "choix": [
+            "Refaire un examen physique ciblé",
+            "Envisager deux problèmes à la fois",
+            "Attendre l'arrivée de son dossier",
+            "Vous fier à la radiographie de 2019",
+            "Juger selon l'effet d'un opioïde",
+            "Juger selon le score de la douleur"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "On reprend l'examen et on se pose quatre questions : que se passe-t-il ? Est-ce autre chose ? Y a-t-il deux problèmes à la fois ? Les données appuient-elles encore le diagnostic ?",
+          "pourquoi_pas": {
+            "2": "Le dossier aidera, mais les signes d'alarme demandent d'agir aujourd'hui.",
+            "3": "Elle est antérieure au changement de la douleur.",
+            "4": "Un soulagement ne renseigne pas sur la cause.",
+            "5": "Un score mesure l'intensité, pas la cause."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-quatre",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-reexamen",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-014",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-03a"
+          ],
+          "enonce": "Elle ajoute : « On m'a déjà traitée de droguée parce que je me plaignais. » Que répondez-vous d'abord ? Choisissez-en UNE.",
+          "choix": [
+            "« Votre douleur est réelle, et je la prends au sérieux. »",
+            "« Nous en reparlerons quand j'aurai votre dossier. »",
+            "« Avez-vous déjà eu un problème de consommation ? »",
+            "« À votre âge, ce genre de douleur est fréquent. »",
+            "« Je préfère ne pas prescrire d'opioïde au départ. »"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Bien des personnes qui ont une douleur chronique ont été jugées ou mal soignées. Reconnaître que la douleur est réelle ouvre la relation.",
+          "pourquoi_pas": {
+            "1": "Cette réponse repousse la relation et la douleur à plus tard.",
+            "2": "La question est utile plus tard ; posée ici, elle confirme sa crainte d'être jugée.",
+            "3": "Cette phrase banalise sa douleur et les signes d'alarme.",
+            "4": "Elle ne l'a pas encore entendu dire que sa douleur est crue ; la relation vient d'abord."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-reelle",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-stigma",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-015",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-01b"
+          ],
+          "enonce": "L'investigation montre une fracture vertébrale ostéoporotique, sans cancer. Six mois plus tard, sa douleur est revenue à son niveau habituel. Quand revoyez-vous la cause de sa douleur chronique ? Choisissez-en UNE.",
+          "choix": [
+            "De temps en temps, même si elle est stable",
+            "Seulement si la douleur change de siège",
+            "Seulement si elle redemande un opioïde",
+            "Une seule fois, à la réception du dossier",
+            "Au moment d'une nouvelle imagerie"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Revoir la cause est utile même chez une personne suivie depuis longtemps et qui paraît stable.",
+          "pourquoi_pas": {
+            "1": "Une cause peut évoluer sans changement de siège.",
+            "2": "La réévaluation ne dépend pas de la demande de médicament.",
+            "3": "La cause se réévalue dans le temps.",
+            "4": "L'imagerie de routine n'est pas ce qui déclenche la réévaluation."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-stable",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-quatre",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-028-05",
+      "milieu": "bureau",
+      "vignette": "M. Morin, 41 ans, prend de l'hydromorphone à libération prolongée depuis deux ans pour une douleur chronique au genou après un accident de travail. Il a signé une entente : un seul prescripteur, une seule pharmacie, des remises aux quatre semaines. Ce matin, il s'emporte à l'accueil. Il a perdu son flacon et veut une nouvelle ordonnance tout de suite, sept jours avant la date prévue. C'est la deuxième perte en trois mois, et la secrétaire est ébranlée. Le registre montre une ordonnance de codéine d'une clinique sans rendez-vous il y a dix jours. Il dort mal depuis sa séparation, boit « plus qu'avant » et ne sort plus son chien. Il est alerte, sans signe de sevrage ni d'intoxication. Tension artérielle : 138/84 mm Hg.",
+      "questions": [
+        {
+          "id": "Q-028-016",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-08a"
+          ],
+          "enonce": "Vous êtes irrité et vous vous sentez trahi. Que faites-vous avant de le voir ? Choisissez-en UNE.",
+          "choix": [
+            "Prendre conscience de votre réaction",
+            "Rédiger une lettre de fin de suivi",
+            "Préparer l'ordonnance pour le calmer",
+            "Demander à un collègue de le recevoir",
+            "Relire l'entente pour l'opposer à lui"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le médecin doit rester attentif à ses propres émotions et à ses préjugés : ils peuvent nuire à une évaluation objective.",
+          "pourquoi_pas": {
+            "1": "Un manquement à l'entente ne justifie pas de mettre fin au suivi.",
+            "2": "Prescrire sous la pression évite la discussion sans régler la cause.",
+            "3": "Son suivi vous revient, et la situation n'est pas dangereuse.",
+            "4": "L'entente sert à ouvrir la discussion, pas à confronter la personne."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CMPA-OP-emotions",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-017",
+          "format": "menu",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-028-09"
+          ],
+          "enonce": "Quelles explications devez-vous départager ? Choisissez-en DEUX.",
+          "choix": [
+            "Une douleur mal soulagée",
+            "Un trouble de l'usage d'opioïdes",
+            "Un effet secondaire de l'AINS",
+            "Une allergie à l'hydromorphone",
+            "Une démence débutante",
+            "Une hyperthyroïdie méconnue"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Un écart à l'entente invite à refaire l'évaluation : douleur qui s'aggrave ou répond mal, trouble de l'usage d'opioïdes, et stress comme la séparation ou l'alcool.",
+          "pourquoi_pas": {
+            "2": "Il ne prend pas d'AINS, et cela n'expliquerait pas les pertes de flacon.",
+            "3": "Rien n'évoque une réaction allergique.",
+            "4": "À 41 ans, alerte, avec deux prescripteurs, ce n'est pas l'hypothèse à chercher.",
+            "5": "L'irritabilité s'explique mieux par le contexte ; aucun autre signe ne l'appuie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-differencier",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-ecart",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-018",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-08c",
+            "KE-028-07"
+          ],
+          "enonce": "L'évaluation reste incertaine. Que faites-vous pour son ordonnance ? Choisissez-en UNE.",
+          "choix": [
+            "De petites remises supervisées à la pharmacie",
+            "Un arrêt de l'hydromorphone dès aujourd'hui",
+            "Un remplacement complet du flacon perdu",
+            "Un refus d'ici la date prévue du renouvellement",
+            "Un passage à la codéine de l'autre clinique"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Quand on craint un usage différent de l'ordonnance, on réduit le risque : prise quotidienne supervisée, piluliers préparés par la pharmacie ou dose plus basse.",
+          "pourquoi_pas": {
+            "1": "Un manquement n'oblige pas à cesser ; l'arrêt soudain est dangereux.",
+            "2": "Remettre la même quantité ne réduit pas le risque de mésusage.",
+            "3": "Sept jours sans opioïde l'exposent à un sevrage.",
+            "4": "Deux prescripteurs augmentent le risque ; la codéine ne règle rien."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-DC-supervision",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-DC-entente",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-028-019",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-028-08b"
+          ],
+          "enonce": "Que faites-vous pour la secrétaire et l'équipe après la visite ? Choisissez-en UNE.",
+          "choix": [
+            "En reparler ensemble et prévoir la suite",
+            "Leur demander d'éviter le sujet",
+            "Inscrire le patient sur une liste d'exclusion",
+            "Leur rappeler que c'est propre à ce métier",
+            "Confier l'accueil du patient à une seule personne"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Un retour en équipe après un comportement difficile, et une discussion sur la façon d'y répondre, protègent le climat de travail.",
+          "pourquoi_pas": {
+            "1": "Le silence laisse l'équipe seule avec l'événement.",
+            "2": "Un premier emportement sans menace ne justifie pas une exclusion.",
+            "3": "Cette réponse banalise l'effet de l'événement.",
+            "4": "Une seule personne porterait alors le problème."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-CMPA-CONFLITS-equipe",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     }
   ]
 }

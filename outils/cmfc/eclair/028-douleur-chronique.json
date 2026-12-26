@@ -615,6 +615,74 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-028-020",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-028-01a"
+      ],
+      "enonce": "Douleur diffuse depuis six mois, fatigue, sommeil non réparateur, articulations sans enflure : quel mécanisme de douleur domine ?",
+      "choix": [
+        "Nociplastique",
+        "Neuropathique",
+        "Inflammatoire",
+        "Nociceptif"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Une douleur étendue depuis au moins 3 mois, avec fatigue et mauvais sommeil, évoque une fibromyalgie : la perception est modifiée, sans lésion claire.",
+      "sources": [
+        {
+          "extrait": "SRC-DC-mecanismes",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-DC-fibromyalgie",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-028-021",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-028-05b"
+      ],
+      "enonce": "Douleur chronique avec visites fréquentes à l'urgence pour des poussées : à qui transmettre le plan de traitement ?",
+      "choix": [
+        "À l'urgence, avec son accord",
+        "À son assureur, avec son accord",
+        "Au patient seul, par écrit",
+        "Au spécialiste consulté, sans plus"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un plan bâti avec la personne et son médecin aide l'équipe de l'urgence à soigner les poussées de façon cohérente.",
+      "sources": [
+        {
+          "extrait": "SRC-SRPC-plan-urgence",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }
