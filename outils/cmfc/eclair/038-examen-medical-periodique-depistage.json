@@ -201,15 +201,20 @@
         {
           "extrait": "SRC-CHOISIR-MF-col",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-QC-VPH-5ans",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-19",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
-      }
+      },
+      "nuance_qc": "Au Québec, le test VPH remplace le test Pap : tous les 5 ans, de 25 à 65 ans."
     },
     {
       "id": "E-038-007",
@@ -233,15 +238,20 @@
         {
           "extrait": "SRC-CHOISIR-MF-col",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-QC-VPH-5ans",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-19",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
-      }
+      },
+      "nuance_qc": "Au Québec, le test VPH remplace le test Pap : tous les 5 ans, de 25 à 65 ans."
     },
     {
       "id": "E-038-008",
@@ -292,7 +302,7 @@
       "bonnes": [
         0
       ],
-      "explication": "Le GÉCSSP recommande le dépistage du cancer colorectal de 50 à 74 ans, par recherche de sang occulte dans les selles tous les 2 ans ou par sigmoïdoscopie tous les 10 ans, et de ne pas dépister à 75 ans et plus.",
+      "explication": "Le GÉCSSP recommande le dépistage de 50 à 74 ans, par recherche de sang occulte tous les 2 ans ou sigmoïdoscopie tous les 10 ans. Quelques provinces, dont l'Ontario depuis juillet 2026, commencent maintenant à 45 ans.",
       "sources": [
         {
           "extrait": "SRC-GECSSP-CCR-recommandations",
@@ -739,26 +749,30 @@
       "objectifs": [
         "KE-038-04"
       ],
-      "enonce": "Quel est le statut de la mise à jour 2024 du GÉCSSP sur le dépistage du cancer du sein ?",
+      "enonce": "Deux lignes directrices canadiennes récentes se contredisent sur un dépistage : quel critère pèse le plus dans votre choix ?",
       "choix": [
-        "Un projet non entériné",
-        "Une norme en vigueur",
-        "Un avis de l'INESSS",
-        "Une norme de l'Agence canadienne"
+        "La qualité des preuves",
+        "La date de publication",
+        "Le nombre d'auteurs",
+        "L'habitude du groupe"
       ],
       "bonnes": [
         0
       ],
-      "explication": "La mise à jour 2024 du GÉCSSP sur le dépistage du cancer du sein est un projet de recommandations, que l'Agence de la santé publique du Canada n'a ni entériné ni appliqué.",
+      "explication": "La force d'une recommandation dépend de la qualité des données, de l'équilibre entre bénéfices et méfaits, des valeurs des patients et des ressources.",
       "sources": [
         {
-          "extrait": "SRC-GECSSP-SEIN-projet",
+          "extrait": "SRC-FMPE-DC-forces",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-GECSSP-GR-force",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-19",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
@@ -771,26 +785,34 @@
       "objectifs": [
         "KE-038-04"
       ],
-      "enonce": "Qu'a-t-on annoncé en mars 2025 au sujet du GÉCSSP ?",
+      "enonce": "Une nouvelle recommandation de dépistage est faible, car les bénéfices et les méfaits s'équilibrent : comment l'appliquer au bureau ?",
       "choix": [
-        "Une pause de ses travaux",
-        "Sa fusion avec l'INESSS",
-        "Un mandat de 10 ans",
-        "Le retrait de ses avis"
+        "Décider selon les valeurs du patient",
+        "L'appliquer à tout patient admissible",
+        "L'écarter jusqu'à une étude solide",
+        "La réserver aux patients anxieux"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Une pause temporaire des travaux du GÉCSSP a été annoncée en mars 2025 ; certaines lignes directrices, comme celle sur la cessation du tabagisme, étaient alors déjà soumises pour publication.",
+      "explication": "Quand l'équilibre est serré, les valeurs et les préférences du patient font pencher la décision : on présente les bénéfices et les méfaits, puis on choisit ensemble.",
       "sources": [
         {
-          "extrait": "SRC-GECSSP-TABAC-pause",
+          "extrait": "SRC-GECSSP-GR-force",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-FMPE-DC-forces",
+          "role": "complementaire"
+        },
+        {
+          "extrait": "SRC-GECSSP-SEIN-information",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-19",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null

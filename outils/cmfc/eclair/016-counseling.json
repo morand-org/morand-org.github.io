@@ -653,7 +653,7 @@
       "objectifs": [
         "KE-016-02"
       ],
-      "enonce": "Qui paie la psychothérapie offerte en cabinet privé ?",
+      "enonce": "Qui paie habituellement la psychothérapie donnée par un psychologue en cabinet privé ?",
       "choix": [
         "Le patient",
         "Le régime public",
@@ -668,15 +668,20 @@
         {
           "extrait": "SRC-PSY-cout",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-QC-SME-pqptm",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-22",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
-      }
+      },
+      "nuance_qc": "Le Programme québécois pour les troubles mentaux offre des autosoins et de la psychothérapie dans le réseau public."
     },
     {
       "id": "E-016-022",
@@ -685,7 +690,7 @@
       "objectifs": [
         "KE-016-02"
       ],
-      "enonce": "Quelle psychothérapie est couverte par le régime public ?",
+      "enonce": "En cabinet privé, quelle psychothérapie est couverte par le régime public ?",
       "choix": [
         "Celle d'un médecin",
         "Celle d'un psychologue privé",
@@ -700,15 +705,20 @@
         {
           "extrait": "SRC-PSY-medecin",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-QC-SME-pqptm",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-22",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
-      }
+      },
+      "nuance_qc": "Le Programme québécois pour les troubles mentaux offre des autosoins et de la psychothérapie dans le réseau public."
     },
     {
       "id": "E-016-023",

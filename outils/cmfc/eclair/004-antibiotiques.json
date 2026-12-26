@@ -178,32 +178,32 @@
       "format": "eclair",
       "phase": "anamnese",
       "objectifs": [
-        "KE-004-03"
+        "KE-004-01"
       ],
-      "enonce": "Quel renseignement sur une réaction passée à la pénicilline aide le plus à évaluer le risque d'allergie ?",
+      "enonce": "Fille de 8 ans fébrile, crépitants à une base, sans détresse et bien hydratée : quel antibiotique donner en externe ?",
       "choix": [
-        "Sa nature et son délai d'apparition",
-        "Les allergies connues des parents",
-        "Le nombre de cures reçues avant",
-        "L'âge actuel de la personne"
+        "L'amoxicilline",
+        "L'azithromycine",
+        "La céfuroxime",
+        "La clindamycine"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon la SCP, une anamnèse détaillée de la réaction est essentielle pour évaluer le niveau de risque et décider d'une épreuve ; un antécédent familial d'allergie aux bêta-lactamines n'augmente pas le risque.",
+      "explication": "L'amoxicilline est le traitement usuel de la pneumonie traitée à la maison chez l'enfant ; 5 jours suffisent si elle n'est pas grave.",
       "sources": [
         {
-          "extrait": "SRC-SCP-BL-histoire",
+          "extrait": "SRC-SCP-PNP-amoxicilline",
           "role": "principale"
         },
         {
-          "extrait": "SRC-CHOISIR-AMMI-penicilline",
-          "role": "principale"
+          "extrait": "SRC-CHOISIR-AMMI-PAC-enfant",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-18",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
@@ -246,28 +246,28 @@
       "format": "eclair",
       "phase": "diagnostic",
       "objectifs": [
-        "KE-004-03"
+        "KE-004-01"
       ],
-      "enonce": "Quelle proportion des enfants étiquetés allergiques aux bêta-lactamines tolèrent l'épreuve de provocation en allergie ?",
+      "enonce": "Garçon de 4 ans, otite moyenne aiguë sans complication qui demande de l'amoxicilline : combien de jours la donner ?",
       "choix": [
-        "De 94 à 96 %",
-        "De 70 à 75 %",
-        "De 80 à 85 %",
-        "De 50 à 60 %"
+        "5 jours",
+        "3 jours",
+        "10 jours",
+        "14 jours"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon la SCP, de 94 à 96 % des enfants étiquetés allergiques aux bêta-lactamines et orientés en allergie tolèrent l'épreuve de provocation.",
+      "explication": "Dès 2 ans, 5 jours d'amoxicilline font aussi bien que 10 dans l'otite sans complication ; avant 2 ans, on donne 10 jours.",
       "sources": [
         {
-          "extrait": "SRC-SCP-BL-etiquette",
+          "extrait": "SRC-SCP-OMA-amoxicilline",
           "role": "principale"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-18",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
@@ -278,32 +278,32 @@
       "format": "eclair",
       "phase": "diagnostic",
       "objectifs": [
-        "KE-004-03"
+        "KE-004-01"
       ],
-      "enonce": "Sur 100 personnes qui disent être allergiques à une pénicilline, combien ont une allergie confirmée ?",
+      "enonce": "Pharyngite à streptocoque sous pénicilline V, toujours fébrile après trois jours : que vérifier avant de changer d'antibiotique ?",
       "choix": [
-        "Moins de 10",
-        "Environ 20",
-        "Environ 35",
-        "Environ 50"
+        "La prise réelle du traitement",
+        "Le titre des antistreptolysines",
+        "La résistance à la pénicilline",
+        "Le portage chez les proches"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon l'INESSS, les vraies allergies aux pénicillines sont peu fréquentes : sur 100 personnes qui en rapportent une, moins de 10 ont une allergie confirmée, et moins de 6 % chez l'enfant.",
+      "explication": "Sans réponse après 48 à 72 heures, on vérifie d'abord si le traitement est bien pris et bien accepté. Les streptocoques du groupe A restent sensibles à la pénicilline.",
       "sources": [
         {
-          "extrait": "SRC-INESSS-PH-allergie",
+          "extrait": "SRC-INESSS-PH-adulte",
           "role": "principale"
         },
         {
-          "extrait": "SRC-SCP-BL-etiquette",
+          "extrait": "SRC-SCP-SGA-traitement",
           "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-18",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
@@ -350,28 +350,28 @@
       "format": "eclair",
       "phase": "prise_en_charge",
       "objectifs": [
-        "KE-004-03"
+        "KE-004-01"
       ],
-      "enonce": "Chez l'enfant à faible risque d'allergie à la pénicilline, quelle épreuve confirme l'absence d'allergie ?",
+      "enonce": "Rhinosinusite bactérienne chez une femme qui a pris de l'amoxicilline il y a six semaines : que prescrire ?",
       "choix": [
-        "Une dose test d'amoxicilline observée",
-        "Un dosage des IgE totales",
-        "Une formule sanguine avec éosinophiles",
-        "Un test épicutané aux pénicillines"
+        "Un antibiotique d'une autre classe",
+        "De l'amoxicilline à dose doublée",
+        "De l'azithromycine pendant cinq jours",
+        "De l'amoxicilline pendant trois semaines"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon la SCP, une dose test unique d'amoxicilline (15 mg/kg) suivie d'une heure d'observation rassure et confirme l'absence d'allergie chez la personne à faible risque.",
+      "explication": "Après un antibiotique dans les trois derniers mois, on change de classe. L'azithromycine n'a pas d'indication dans la rhinosinusite bactérienne.",
       "sources": [
         {
-          "extrait": "SRC-SCP-BL-risque",
+          "extrait": "SRC-INESSS-RSA-traitement",
           "role": "principale"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-18",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null

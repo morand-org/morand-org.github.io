@@ -757,30 +757,35 @@
       "objectifs": [
         "KE-080-09"
       ],
-      "enonce": "Quel vaccin pourrait protéger contre la pneumonie les personnes de plus de 65 ans vivant dans la communauté ?",
+      "enonce": "Femme de 67 ans en bonne santé, jamais vaccinée contre le pneumocoque : que lui offrir ?",
       "choix": [
-        "Le vaccin contre l'influenza",
-        "Le vaccin contre le zona",
-        "Le vaccin contre le méningocoque",
-        "Le vaccin contre l'hépatite B"
+        "Une dose de vaccin conjugué",
+        "Une dose de vaccin polysaccharidique",
+        "Un vaccin conjugué chaque automne",
+        "Un polysaccharidique aux cinq ans"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon l'INESSS, le vaccin contre l'influenza pourrait protéger contre la pneumonie les personnes de plus de 65 ans vivant dans la communauté ; le vaccin contre le pneumocoque vise les populations à risque.",
+      "explication": "Un vaccin conjugué, en une seule dose, est offert dès 65 ans. Il a remplacé le vaccin polysaccharidique.",
       "sources": [
         {
-          "extrait": "SRC-INESSS-PAC-vaccination",
+          "extrait": "SRC-PIQ-ADU-pneu",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-PIQ-PNEU-calendrier",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-18",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
-      }
+      },
+      "nuance_qc": "Au Québec, il s'agit du Pneu-C-21."
     },
     {
       "id": "E-080-025",

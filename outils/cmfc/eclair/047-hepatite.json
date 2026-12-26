@@ -850,6 +850,70 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-047-027",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-047-07a"
+      ],
+      "enonce": "Homme de 52 ans né au Canada, sans facteur de risque, jamais testé : quel dépistage de l'hépatite B lui offrir ?",
+      "choix": [
+        "AgHBs, anti-HBs et anti-HBc ensemble",
+        "AgHBs seul, puis aux cinq ans",
+        "ALT, puis AgHBs si élevée",
+        "Anti-HBs seul avant de vacciner"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Depuis 2025, la ligne directrice canadienne recommande de tester chaque adulte une fois, avec les trois marqueurs ensemble.",
+      "sources": [
+        {
+          "extrait": "SRC-CASL-HB-tous",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-047-028",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-047-09"
+      ],
+      "enonce": "Femme de 53 ans, hépatite B chronique sans cirrhose, ALT normale : quelle surveillance du cancer du foie proposer ?",
+      "choix": [
+        "Échographie et alpha-fœtoprotéine aux six mois",
+        "Alpha-fœtoprotéine seule aux six mois",
+        "TDM de l'abdomen aux deux ans",
+        "Échographie dès l'apparition d'une cirrhose"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Même sans cirrhose, la surveillance aux 6 mois commence à 50 ans chez la femme, à 40 ans chez l'homme et à 30 ans chez la personne noire.",
+      "sources": [
+        {
+          "extrait": "SRC-CASL-HB-chc",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

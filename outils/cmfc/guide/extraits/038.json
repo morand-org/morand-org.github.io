@@ -1,24 +1,6 @@
 {
  "sources": [
   {
-   "id": "SRC-FMPE-DEPISTAGE-CANCER-2023",
-   "verification": {
-    "methode": "Passages comparés automatiquement au texte téléchargé",
-    "date": "2026-12-23"
-   },
-   "titre": "Dépistage du cancer chez l'adulte : mises à jour, controverses",
-   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
-   "reference": "Module PABP, vol. 31 (5), mai 2023",
-   "annee": 2023,
-   "rang": 5,
-   "type": "module de formation",
-   "liens": {
-    "texte_integral": "https://trouvetaclinique.ca/guides/fmpe/pabp-depistage-cancer.pdf"
-   },
-   "langue": "français",
-   "portee": "Canada"
-  },
-  {
    "id": "SRC-FMPE-PREVENTION-CARDIOVASCULAIRE-2018",
    "verification": {
     "methode": "Passages comparés automatiquement au texte téléchargé",
@@ -233,6 +215,24 @@
    },
    "langue": "anglais",
    "portee": "international"
+  },
+  {
+   "id": "SRC-PCCC-COLORECTAL-2026",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "Colorectal cancer screening in Canada: Program overview",
+   "organisme": "Partenariat canadien contre le cancer",
+   "reference": "Analyse de l'environnement, 2026",
+   "annee": 2026,
+   "rang": 3,
+   "type": "Tableau comparatif national",
+   "liens": {
+    "texte_integral": "https://www.partnershipagainstcancer.ca/?p=74299"
+   },
+   "langue": "anglais",
+   "portee": "Provinces et territoires."
   }
  ],
  "extraits": [
@@ -857,6 +857,22 @@
    "lieu": "Transition",
    "citation": [
     "Un délai de trois ans est recommandé entre le plus récent dépistage par test Pap et le prochain dépistage avec le test VPH"
+   ]
+  },
+  {
+   "id": "pc-45",
+   "source": "SRC-PCCC-COLORECTAL-2026",
+   "lieu": "Vue d'ensemble",
+   "citation": [
+    "In 2026, PEI and Ontario became the first provinces to lower the start age for colorectal cancer screening to 45"
+   ]
+  },
+  {
+   "id": "pc-qc",
+   "source": "SRC-PCCC-COLORECTAL-2026",
+   "lieu": "Tableau",
+   "citation": [
+    "QC* 50-74 2 years FIT Asymptomatic, average risk individuals"
    ]
   }
  ]
