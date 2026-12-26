@@ -1988,7 +1988,7 @@ async function cmfc(nav) {
     const c = await p.evaluate(() => ({ verdict: document.querySelector("#cm-verdict").textContent, corps: document.querySelector("#cm-corr-corps").textContent,
       bonnes: document.querySelectorAll("#cm-choix .cm-bonne, #cm-choix .cm-oubliee").length, statut: document.querySelector("#cm-statut-q").textContent }));
     const obj = B.objectifs[q.objectifs[0]], src = B.sources[B.extraits[q.sources[0].extrait].source];
-    if (!(c.corps.includes(q.explication) && c.corps.includes(obj.element) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin : pas encore")
+    if (!(c.corps.includes(q.explication) && sansPuces(c.corps).includes(sansPuces(obj.element)) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin : pas encore")
       && c.bonnes === q.bonnes.length && c.statut === "Non relue" && (q.format === "menu" ? c.verdict === `1 point sur ${q.a_choisir}.` : c.verdict === (attendu[i] ? "Bonne réponse." : "Pas tout à fait."))))
       { corrOk = false; console.error("  correction :", id, c.verdict); }
     await p.click("#cm-suivante"); await p.waitForTimeout(80);
@@ -2256,7 +2256,7 @@ async function cmfcEclair(nav) {
     const c = await p.evaluate(() => ({ verdict: document.querySelector("#cm-verdict").textContent, corps: document.querySelector("#cm-corr-corps").textContent,
       bonnes: document.querySelectorAll("#cm-choix .cm-bonne").length }));
     const obj = B.objectifs[q.objectifs[0]], src = B.sources[B.extraits[q.sources[0].extrait].source];
-    if (!(c.corps.includes(q.explication) && c.corps.includes(obj.element) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin : pas encore")
+    if (!(c.corps.includes(q.explication) && sansPuces(c.corps).includes(sansPuces(obj.element)) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin : pas encore")
       && c.bonnes === 1 && c.verdict === (attendu[i] ? "Bonne réponse." : "Pas tout à fait.") && (attendu[i] || c.corps.includes(`Bonne réponse : ${q.choix[q.bonnes[0]]} (choix `))))
       { corrOk = false; console.error("  correction :", id, c.verdict); }
     await p.click("#cm-suivante"); await p.waitForTimeout(80);
@@ -2984,6 +2984,9 @@ async function morandle(nav) {
     await ctx.close();
   }
 }
+
+// La page présente en liste les objectifs qui contiennent des puces : comparer sans puces ni espaces.
+function sansPuces(t) { return t.replace(/•|(?<=[:;.)]) - /g, "").replace(/\s/g, ""); }
 
 const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
