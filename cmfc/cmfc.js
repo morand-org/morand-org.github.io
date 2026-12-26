@@ -1,4 +1,5 @@
-/* Examen CMFC (Morand). Banque : /cmfc/banque.json (outils/cmfc/construire-banque.mjs).
+/* Examen CMFC (Morand). Banque : /cmfc/banque/ (outils/cmfc/construire-banque.mjs), un index
+   léger puis un fichier par sujet, chargé quand une question du sujet arrive (CmfcSuivi.chargerBanque).
    Deux formats, au choix en haut de la page (choix du propriétaire, 17 déc. 2026) :
    - Vignettes CMFC : questions en cas cliniques, comme les SAMP (une vignette, puis 2 à 5 questions). Pointage du CMFC :
      1 point par bonne réponse choisie (un menu « choisissez-en trois » vaut 3 points). Défi du jour et révision espacée.
@@ -31,6 +32,7 @@
   const points = (pts, max) => `${pts} / ${max} point${max > 1 ? "s" : ""}`;
   const pluriel = (n, mots) => `${n} ${n > 1 ? mots.replace(/(\S+)/g, "$1s") : mots}`;   // « 2 bonnes réponses »
   const dateLisible = j => { const [a, m, d] = j.split("-").map(Number); return `${d} ${MOIS[m - 1]} ${a}`; };
+  const moisLisible = j => { const [a, m] = j.split("-").map(Number); return `${MOIS[m - 1]} ${a}`; };
   const minutes = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
   const defis = (m, f) => f === "eclair" ? m.defiE : m.defi;
@@ -41,6 +43,7 @@
   const hasard = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const melanger = (t, r = Math.random) => { const a = t.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+  let charger = null, pret = null;   // textes des questions, par sujet
   let B = null, Q = new Map(), S = new Map(), partie = null, R = { sujets: {}, q: {} }, L = null, format = "cas", reglage = "revision", chronoId = null, attente = null;
   const pool = (f, sujet) => (f === "eclair" ? B.eclair : B.questions).filter(q => !sujet || q.sujet === sujet);
 
@@ -310,7 +313,7 @@
   }
   // Le temps du contre-la-montre ; à zéro, la partie finit, même au milieu d'une question.
   function majChrono() {
-    if (!partie || partie.mode !== "chrono") return;
+    if (!partie || partie.mode !== "chrono" || partie.attente) return;
     const ms = Math.max(0, partie.fin - performance.now()), reste = Math.ceil(ms / 1000), c = $("#cm-chrono");
     c.hidden = false; c.textContent = minutes(reste); c.classList.toggle("cm-urgent", reste <= 10);
     $("#cm-progres").style.setProperty("--avance", Math.round((1 - ms / (partie.duree * 1000)) * 100) + "%");
@@ -358,7 +361,20 @@
     : partie.mode === "serie" ? `Série sans faute · ${partie.bonnes}`
     : partie.section ? `Section du guide · ${partie.i + 1} / ${partie.ids.length}`
     : `${NOMS[partie.mode][partie.format]} · ${partie.i + 1} / ${partie.ids.length}`;
+  // Les textes d'un sujet se chargent quand une de ses questions arrive ; les trois suivantes se préparent d'avance.
+  const sujetsDe = ids => [...new Set(ids.map(id => Q.get(id).sujet))];
+  function avecTextes(ids, suite) {
+    const l = sujetsDe(ids), p = partie, t0 = performance.now(); if (l.every(pret)) return suite();
+    if (p) p.attente = true;   // les horloges s'arrêtent, les clics sont ignorés
+    charger(l).then(() => { if (partie !== p) return; if (p) { p.attente = false; if (p.fin) p.fin += performance.now() - t0; } suite(); },
+      () => { if (partie !== p) return; if (p) p.attente = false; accueil(); $("#cm-chargement").textContent = "Les questions n'ont pas pu être chargées. Vérifiez la connexion, puis réessayez."; $("#cm-chargement").scrollIntoView({ block: "center" }); });
+  }
   function poser() {
+    avecTextes([partie.ids[partie.i]], poserQuestion);
+    if (partie) charger(sujetsDe(partie.ids.slice(partie.i + 1, partie.i + 4))).catch(() => {});
+  }
+  function poserQuestion() {
+    $("#cm-chargement").textContent = "";
     const q = Q.get(partie.ids[partie.i]), eclair = q.format === "eclair";
     // Ordre des choix : mêlé (dans la banque, la bonne réponse est souvent la première) ; au défi, le même pour tous.
     partie.ordre = melanger(q.choix.map((_, k) => k), partie.mode === "defi" ? hasard(graine(partie.jour + q.id)) : enExamen() ? hasard(graine(partie.ex.t + q.id)) : Math.random);
@@ -521,7 +537,7 @@
       const src = B.sources[id], li = el("li", "cm-source"), t = el("div");
       t.append(el("p", "cm-source-role", g.role === "principale" ? "Source principale" : "Source complémentaire"), el("span", "cm-source-titre", src.titre));
       const meta = el("p"); const rang = el("span", "cm-rang" + (src.regionale ? " cm-regionale" : ""), `Rang ${src.rang}${src.regionale ? " · source régionale" : ""}`);
-      rang.title = RANGS[src.rang] || ""; meta.append(rang, document.createTextNode(typo(`${src.organisme} · ${src.annee}`))); t.append(meta);
+      rang.title = RANGS[src.rang] || ""; meta.append(rang, document.createTextNode(typo(`${src.organisme} · ${src.annee}${src.verif ? ` · vérifiée en ${moisLisible(src.verif)}` : ""}`))); t.append(meta);
       const det = el("details"); det.append(el("summary", "", g.extraits.length > 1 ? `Passages cités (${g.extraits.length})` : "Passage cité"));
       for (const e of g.extraits) { det.append(el("p", "", e.lieu)); for (const c of e.citation) det.append(el("blockquote", "", `« ${c} »`)); }
       t.append(det);
@@ -533,7 +549,7 @@
 
   function suivante() {
     clearTimeout(attente); attente = null;
-    if (!partie) return;
+    if (!partie || partie.attente) return;
     if (rapide()) {
       if (partie.mode === "serie" && partie.erreur) return finJeu();
       // Contre-la-montre : quand toutes les questions sont passées, on recommence dans un autre ordre. Série : toutes réussies, c'est fini.
@@ -575,7 +591,8 @@
       li.append(icone(e === "ok" ? "cm-i-ok" : "cm-i-non"), t, el("small", "", `${s} / ${maxDe(q)}`));
       ol.append(li); });
   }
-  function finDefi(jour, f) {
+  const finDefi = (jour, f) => avecTextes(defis(lire(), f)[jour].ids, () => bilanDefi(jour, f));   // repris un autre moment : ses premières questions ne sont pas chargées
+  function bilanDefi(jour, f) {
     arreter();
     const m = lire(), d = defis(m, f)[jour], se = serieDefi(m, f);
     $("#cm-fin-titre").textContent = f === "eclair" ? "Défi éclair terminé" : "Défi du jour terminé";
@@ -671,11 +688,10 @@
     const m = lire(); let ex = examenEnCours(m);
     if (!ex) { ex = { t: Date.now(), ids: tirerExamen(m), rep: {}, marq: [], reste: DUREE_EXAMEN, i: 0 }; if (!ex.ids.length) return; m.examen = ex; ecrire(m); }
     partie = { mode: "examen", format: "cas", ex, ids: ex.ids, cas: [...new Set(ex.ids.map(id => Q.get(id).cas))], i: ex.i, scores: [], choisi: [], fin: performance.now() + ex.reste * 1000, garde: 0 };
-    majTempsExamen(); chronoId = setInterval(majTempsExamen, 250);
-    poser();
+    avecTextes(ex.ids, () => { majTempsExamen(); chronoId = setInterval(majTempsExamen, 250); poser(); });   // tout l'examen d'avance : l'heure ne part qu'ensuite
   }
   function majTempsExamen() {
-    if (!enExamen()) return;
+    if (!enExamen() || partie.attente) return;
     const reste = Math.max(0, Math.ceil((partie.fin - performance.now()) / 1000));
     for (const c of [$("#cm-chrono"), $("#cm-plan-chrono")]) { c.hidden = false; c.textContent = minutes(reste); c.classList.toggle("cm-urgent", reste <= 300); }
     partie.ex.reste = reste;
@@ -704,7 +720,7 @@
     garderExamen(); majNavExamen(Q.get(id));
   }
   function allerExamen(i) {
-    if (i < 0) return;
+    if (i < 0 || partie.attente) return;
     if (i >= partie.ids.length) return ouvrirPlan();
     partie.i = i; garderExamen(); poser();
   }
@@ -787,7 +803,7 @@
   $("#cm-serie-go").addEventListener("click", () => ouvrirReglage("serie"));
   $("#cm-examen-go").addEventListener("click", () => examenEnCours(lire()) ? demarrerExamen() : ouvrirReglage("examen"));
   $("#cm-ex-nouveau").addEventListener("click", () => { const m = lire(); m.examen = null; ecrire(m); demarrerExamen(); });
-  $("#cm-ex-dernier").addEventListener("click", () => { const l = lire().examens; montrerExamen(l[l.length - 1]); });
+  $("#cm-ex-dernier").addEventListener("click", () => { const l = lire().examens, d = l[l.length - 1]; avecTextes(d.ids, () => montrerExamen(d)); });
   $("#cm-ex-avant").addEventListener("click", () => allerExamen(partie.i - 1));
   $("#cm-ex-apres").addEventListener("click", () => allerExamen(partie.i + 1));
   $("#cm-ex-marquer").addEventListener("click", marquerQuestion);
@@ -816,10 +832,8 @@
   // Progrès d'un autre appareil réuni à celui-ci : l'accueil se met à jour.
   document.addEventListener("morand-cmfc-synchro", () => { if (B && !$("#cm-accueil").hidden) majAccueil(); });
 
-  Promise.all([fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), SU.chargerRenvois()]).then(([b, rv]) => {
-    R = rv;
-    b.eclair = b.eclair || [];
-    B = b; Q = new Map([...b.questions, ...b.eclair].map(q => [q.id, q])); S = new Map(b.sujets.map(s => [s.id, s]));
+  Promise.all([SU.chargerBanque(), SU.chargerRenvois()]).then(([bq, rv]) => {
+    const b = bq.B; R = rv; ({ B, Q, pret, charger } = bq); S = new Map(b.sujets.map(s => [s.id, s]));
     format = lire().format === "eclair" && b.eclair.length ? "eclair" : "cas";
     $("#cm-avis-sujets").textContent = `${b.sujets.length} sujets`;
     $("#cm-avis-questions").textContent = `${Object.keys(b.cas).length} cas cliniques, ${b.questions.length} questions${b.eclair.length ? ` et ${b.eclair.length} questions éclair` : ""}`;

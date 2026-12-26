@@ -15,6 +15,7 @@
    - quatre choix de un à six mots, une seule bonne réponse, de longueur semblable ;
    - correction d'une ou deux phrases (60 mots au plus), avec source et objectif du sujet, comme les cas. */
 import fs from "node:fs";
+import { empreinte } from "./empreinte.mjs";
 import path from "node:path";
 
 const DOSSIER = path.dirname(new URL(import.meta.url).pathname);
@@ -85,7 +86,7 @@ const idsQuestions = new Set();
 let nbQuestions = 0, nbRelues = 0, nbQcm = 0, bonneLaPlusLongue = 0, bonneLaPlusCourte = 0;
 const compteMilieux = Object.fromEntries(MILIEUX.map(m => [m, 0])), comptePhases = Object.fromEntries(PHASES.map(p => [p, 0]));
 
-function verifierQuestion(n, x, rang, pref) {
+function verifierQuestion(n, x, rang, pref, vignette) {
   nbQuestions++;
   verifier(`${n} : identifiant unique`, !idsQuestions.has(x.id)); idsQuestions.add(x.id);
   verifier(`${n} : identifiant Q-${pref}-NNN`, new RegExp(`^Q-${pref}-\\d{3}$`).test(x.id));
@@ -149,6 +150,7 @@ function verifierQuestion(n, x, rang, pref) {
   const st = x.statut || {};
   verifier(`${n} : source vérifiée datée et signée`, DATE.test(st.source_verifiee?.date || "") && !!st.source_verifiee?.par, st.source_verifiee);
   verifier(`${n} : relecture nulle ou datée et signée`, st.relue === null || (DATE.test(st.relue?.date || "") && !!st.relue?.par), st.relue);
+  if (st.relue) verifier(`${n} : texte inchangé depuis la relecture (sinon, retirer « relue »)`, st.relue.empreinte === empreinte(x, vignette), st.relue);
   if (st.relue) nbRelues++;
   const texte = JSON.stringify([x.enonce, x.choix, x.explication, x.pourquoi_pas, x.perle, x.nuance_qc]);
   verifier(`${n} : sans tiret cadratin`, !CADRATIN.test(texte));
@@ -179,7 +181,7 @@ for (const f of jsonDe("questions")) {
     verifier(`${n} : de deux à cinq questions`, qs.length >= 2 && qs.length <= 5, qs.length);
     const reponses = qs.reduce((a, q) => a + (q.format === "menu" ? q.a_choisir || 0 : 1), 0);
     verifier(`${n} : de cinq à dix réponses`, reponses >= 5 && reponses <= 10, reponses);
-    for (const x of qs) verifierQuestion(`${n} : ${x.id}`, x, rang, pref);
+    for (const x of qs) verifierQuestion(`${n} : ${x.id}`, x, rang, pref, c.vignette);
   }
 }
 // Questions éclair : une phrase, quatre choix courts, une correction brève
@@ -241,6 +243,7 @@ for (const f of fs.existsSync(path.join(DOSSIER, "eclair")) ? jsonDe("eclair") :
     const st = x.statut || {};
     verifier(`${n} : source vérifiée datée et signée`, DATE.test(st.source_verifiee?.date || "") && !!st.source_verifiee?.par, st.source_verifiee);
     verifier(`${n} : relecture nulle ou datée et signée`, st.relue === null || (DATE.test(st.relue?.date || "") && !!st.relue?.par), st.relue);
+    if (st.relue) verifier(`${n} : texte inchangé depuis la relecture (sinon, retirer « relue »)`, st.relue.empreinte === empreinte(x, ""), st.relue);
     const texte = JSON.stringify([x.enonce, x.choix, x.explication, x.nuance_qc]);
     verifier(`${n} : sans tiret cadratin`, !CADRATIN.test(texte));
     verifier(`${n} : sans double espace`, !/ {2}/.test(texte));

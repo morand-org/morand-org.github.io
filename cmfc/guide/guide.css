@@ -214,6 +214,7 @@
 }
 
 /* Impression et PDF : même en-tête, encadrés et tableaux en filets, rien qui se coupe mal */
+@media print { .gl-src-verif { display: none; } }
 @media print {
   html { background: #fff; }
   .gl-imprime { break-before: page; }

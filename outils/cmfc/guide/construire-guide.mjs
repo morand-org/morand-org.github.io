@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { RACINE, SUJETS, idDe, slugDe, lire, textes, resoudre, objectifs, sources, sujetsEcrits, texteDe, lireJSON } from "./format.mjs";
+import { lireBanque } from "../lire-banque.mjs";
 const verifier = process.argv.includes("--verifier"), SORTIE = path.join(RACINE, "cmfc", "guide");
 const O = objectifs(), { S, E } = sources(), ecrits = sujetsEcrits(), erreurs = [];
 const G = new Map(ecrits.map(id => [id, lire(id, texteDe(id), erreurs)]));
@@ -17,6 +18,7 @@ const typo = t => t.replace(/\b(p\.) (ex\.)/g, "$1\u00a0$2").replace(/ (?=[?!:;%
 const joindre = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " et " + l[l.length - 1];
 const RANGS = { 1: "Recommandation canadienne officielle", 2: "Société médicale canadienne", 3: "Organisme national ou professionnel", 4: "Source provinciale ou d'établissement", 5: "Synthèse", 6: "Étude primaire" };
 const lienDe = s => { const l = s.liens || {}, k = ["fr", "texte_integral", "article", "pdf"].find(x => l[x]) || Object.keys(l)[0]; return k ? l[k] : null; };
+const MOIS_DE = j => DATE(j).replace(/^\S+ /, "");
 const DATE = j => { const [a, m, d] = j.split("-").map(Number); return `${d === 1 ? "1er" : d} ${["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"][m - 1]} ${a}`; };
 const ICONES = { retenir: "À retenir", piege: "Pièges fréquents", alarme: "Signaux d'alarme", quebec: "Au Québec" };
 const mots = s => textes(s).reduce((n, x) => n + (x.t.match(/[\p{L}\d][\p{L}\d'’.,/-]*/gu) || []).length, 0);
@@ -113,7 +115,7 @@ ${x.blocs.map(bloc).join("\n")}
   const biblio = refs.map((k, i) => { const l = passages.get(k);
     if (k === "CMFC") return `<li id="s${i + 1}"><span class="gl-src-t">Objectifs d'évaluation de la compétence en médecine familiale, partie 3</span> <span class="gl-src-m">Collège des médecins de famille du Canada</span></li>`;
     const x = S.get(k), u = lienDe(x), inter = x.regionale === "international" || /international/i.test(x.type || "");
-    return `<li id="s${i + 1}"><span class="gl-src-t">${u ? `<a href="${h(u)}" target="_blank" rel="noopener">${typo(h(x.titre))}</a>` : typo(h(x.titre))}</span> <span class="gl-src-m">${typo(h(`${x.organisme} · ${x.annee}${x.reference && !x.reference.includes(x.titre) ? " · " + x.reference : ""}`))}</span>${inter ? ` <span class="gl-inter">International</span>` : ""}<details><summary>${l.length > 1 ? `Passages cités (${l.length})` : "Passage cité"} · ${RANGS[x.rang]}</summary>${l.map(e => `<p>${h(e.lieu)}</p>${e.citation.map(c => `<blockquote>«\u00a0${h(c)}\u00a0»</blockquote>`).join("")}`).join("")}</details></li>`; }).join("\n");
+    return `<li id="s${i + 1}"><span class="gl-src-t">${u ? `<a href="${h(u)}" target="_blank" rel="noopener">${typo(h(x.titre))}</a>` : typo(h(x.titre))}</span> <span class="gl-src-m">${typo(h(`${x.organisme} · ${x.annee}${x.reference && !x.reference.includes(x.titre) ? " · " + x.reference : ""}`))}</span>${x.verification?.date ? `<span class="gl-src-m gl-src-verif"> · vérifiée en ${MOIS_DE(x.verification.date)}</span>` : ""}${inter ? ` <span class="gl-inter">International</span>` : ""}<details><summary>${l.length > 1 ? `Passages cités (${l.length})` : "Passage cité"} · ${RANGS[x.rang]}</summary>${l.map(e => `<p>${h(e.lieu)}</p>${e.citation.map(c => `<blockquote>«\u00a0${h(c)}\u00a0»</blockquote>`).join("")}`).join("")}</details></li>`; }).join("\n");
   const av = info[t.rang - 2], ap = info[t.rang], voisin = (x, sens) => x && x.ecrit ? `<a class="gl-${sens}" rel="${sens === "av" ? "prev" : "next"}" href="/cmfc/guide/${x.slug}/"><small>${sens === "av" ? "Sujet précédent" : "Sujet suivant"}</small>${x.rang}. ${h(x.titre)}</a>` : `<span></span>`;
   const obs = elements([...O.values()].filter(o => o.id.slice(3, 6) === id)), ou = l => { const z = s.sections.map((x, k) => [x, k]).filter(([x]) => l.some(o => x.objectifs.includes(o.id))); return z.length ? ` <span class="gl-ob-ou">${z.map(([x, k]) => `<a href="#${x.ancre}">Section ${k + 1}<span class="cache"> : ${en(x.titre)}</span></a>`).join(" ")}</span>` : ""; };
   const lib = (x, c) => [...new Set(x.o.flatMap(o => (o[c] || []).map(y => y.libelle)))].join(", ").replace(/, (.)/g, (_, c1) => ", " + c1.toLowerCase());
@@ -184,7 +186,7 @@ ${info.filter(x => !x.ecrit).map(x => `        <li class="gl-avenir" value="${x.
 /* ---------- Renvois : chaque question vers la section la plus proche ---------- */
 const sac = t => (t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[a-z]{4,}|\d+/g) || []).map(m => m.length > 6 ? m.slice(0, 7) : m.replace(/s$/, ""));
 function renvois() {
-  const B = lireJSON(path.join(RACINE, "cmfc", "banque.json")), r = { sujets: {}, q: {} };
+  const B = lireBanque(RACINE), r = { sujets: {}, q: {} };
   for (const id of ecrits) {
     const s = G.get(id), sec = s.sections.map(x => { const T = textes({ sections: [x], blocs: [] }), w = new Map(); for (const m of sac(T.map(y => y.t).join(" "))) w.set(m, (w.get(m) || 0) + 1); return { x, w, c: new Set(T.flatMap(y => (y.c || []).map(z => (resoudre(z, id, E, O) || {}).cle))) }; });
     const df = new Map(); for (const { w } of sec) for (const m of w.keys()) df.set(m, (df.get(m) || 0) + 1);
@@ -201,7 +203,7 @@ function renvois() {
 const recherche = () => JSON.stringify(ecrits.flatMap(id => G.get(id).sections.map(x => [id, x.ancre, x.titre, textes({ sections: [x], blocs: [] }).slice(1).map(y => y.t.replace(/\*\*/g, "").replace(/\{[^|}]*\|([^}]+)\}/g, "$1")).join(" · ")]))) + "\n";
 
 // Questions rattachées à chaque section et à chaque sujet : liens « S'exercer » des pages.
-const RV = renvois(), parSection = new Map(), BQ = lireJSON(path.join(RACINE, "cmfc", "banque.json"));
+const RV = renvois(), parSection = new Map(), BQ = lireBanque(RACINE);
 for (const [q, k] of Object.entries(JSON.parse(RV).q)) { const c = q.split("-")[1] + "#" + k; parSection.set(c, (parSection.get(c) || 0) + 1); }
 const nq = (id, k) => parSection.get(id + "#" + k) || 0, nbQ = id => ({ cas: BQ.questions.filter(q => q.sujet === id).length, ecl: BQ.eclair.filter(q => q.sujet === id).length });
 const fichiers = new Map([["index.html", accueil()], ["renvois.json", RV], ["recherche.json", recherche()], ...ecrits.map(id => [I.get(id).slug + "/index.html", page(id)])]);

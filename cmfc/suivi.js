@@ -178,6 +178,22 @@
     return `mailto:contact@trouvetaclinique.ca?subject=${encodeURIComponent(`Morand, examen CMFC : question ${id}`)}&body=${encodeURIComponent(corps)}`;
   }
 
+  /* ---------- Banque (/cmfc/banque/) : un index léger, puis un fichier par sujet, chargé au besoin ---------- */
+  // chargerBanque() : { B, Q, pret(sujet), charger([sujets]) }. Avant « charger », une question n'a que son sujet, sa phase, son format et son cas.
+  let banque = null;
+  const chercher = async (u, essais = 2) => { try { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (essais > 1) return chercher(u, essais - 1); throw e; } };
+  const chargerBanque = () => banque || (banque = chercher("/cmfc/banque/index.json").then(B => {
+    Object.assign(B, { objectifs: {}, sources: {}, extraits: {} });
+    const Q = new Map([...B.questions, ...B.eclair].map(q => [q.id, q])), prets = new Set(), encours = new Map();
+    const un = s => prets.has(s) ? null : encours.get(s) || encours.set(s, chercher(`/cmfc/banque/${s}.json?v=${B.version}`).then(p => {
+      for (const q of p.questions) if (Q.has(q.id)) Object.assign(Q.get(q.id), q);
+      for (const [k, v] of Object.entries(p.cas)) if (B.cas[k]) B.cas[k].vignette = v;
+      for (const k of ["objectifs", "sources", "extraits"]) Object.assign(B[k], p[k]);
+      prets.add(s);
+    }).finally(() => encours.delete(s))).get(s);
+    return { B, Q, pret: s => prets.has(s), charger: l => Promise.all([...new Set(l)].map(un)) };
+  }).catch(e => { banque = null; throw e; }));
+
   /* ---------- Guide de lecture (/cmfc/guide/) ---------- */
   // renvois.json : la section du guide qui répond à chaque question, construite par outils/cmfc/guide/construire-guide.mjs.
   let renvois = null;
@@ -225,5 +241,5 @@
 
   if (session()) setTimeout(synchroniser, 0);
   window.CmfcSuivi = { CLE, PERMANENTES, DU_JOUR, aujourdhui, plusJours, vide, lire, ecrire, compter, reunir, synchroniser, pousser, classementsOuverts, classement, rang, finDePartie, nomEpreuve, unite,
-    victoires, chargerRenvois, sectionDe, lireSection, sectionsManquees, sectionsFaibles, aRelire, remplirRelire, lecture, partLue, jauge, marquerLu, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
+    victoires, chargerBanque, chargerRenvois, sectionDe, lireSection, sectionsManquees, sectionsFaibles, aRelire, remplirRelire, lecture, partLue, jauge, marquerLu, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
 })();

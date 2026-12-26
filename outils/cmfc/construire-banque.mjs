@@ -1,14 +1,15 @@
-// Construit cmfc/banque.json (la banque lue par la page /cmfc/) à partir du registre, des sources et des questions.
-//   node outils/cmfc/construire-banque.mjs              écrit cmfc/banque.json
-//   node outils/cmfc/construire-banque.mjs --verifier   vérifie seulement que cmfc/banque.json est à jour (code 1 sinon)
+// Construit cmfc/banque/ (la banque lue par les pages /cmfc/ : index.json et un fichier par sujet) à partir du registre, des sources et des questions.
+//   node outils/cmfc/construire-banque.mjs              écrit cmfc/banque/
+//   node outils/cmfc/construire-banque.mjs --verifier   vérifie seulement que cmfc/banque/ est à jour (code 1 sinon)
 // Vérifier d'abord la banque elle-même : node outils/cmfc/verifier-banque.mjs
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { empreinte } from "./empreinte.mjs";
 
 const ICI = path.dirname(new URL(import.meta.url).pathname);
 const RACINE = path.resolve(ICI, "..", "..");
-const SORTIE = path.join(RACINE, "cmfc", "banque.json");
+const SORTIE = path.join(RACINE, "cmfc", "banque");
 const lireJSON = f => JSON.parse(fs.readFileSync(f, "utf8"));
 
 // Domaine de chaque sujet (icône de la page). Un sujet absent de cette table arrête la construction.
@@ -73,7 +74,7 @@ function citer(q) {
       const src = toutesSources.get(e.source), liens = src.liens || {};
       const cle = ORDRE_LIENS.find(k => liens[k]) || Object.keys(liens)[0];
       sources[e.source] = { titre: src.titre_fr || src.titre, organisme: src.organisme, reference: src.reference, annee: src.annee, rang: src.rang,
-        type: src.type, ...(src.source_regionale ? { regionale: true } : {}), statut: src.statut, lien: liens[cle] };
+        type: src.type, ...(src.source_regionale ? { regionale: true } : {}), statut: src.statut, lien: liens[cle], ...(src.verification?.date ? { verif: src.verification.date } : {}) };
     }
   }
 }
@@ -121,18 +122,32 @@ for (const f of fs.existsSync(dossierEclair) ? fs.readdirSync(dossierEclair).fil
 }
 sujets.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
 
-const objectifsCites = Object.fromEntries(Object.entries(objectifs).filter(([k]) => [...questions, ...eclair].some(q => q.objectifs.includes(k))));
-const contenu = { attribution: "Les objectifs d'évaluation pour la certification en médecine de famille, 2e éd., Collège des médecins de famille du Canada, 2020. Texte reproduit à des fins éducatives.",
-  total_sujets: sujetsOfficiels.length, milieux: MILIEUX, phases: PHASES, sujets, objectifs: objectifsCites, sources, extraits, cas, questions, eclair };
-const corps = JSON.stringify(contenu);
-const banque = JSON.stringify({ version: crypto.createHash("sha256").update(corps).digest("hex").slice(0, 12), ...contenu }) + "\n";
+// Un index léger (accueil, statistiques, tirage) et un fichier par sujet, chargé seulement quand on en a besoin (audit du 25 déc. 2026).
+const LEGERS = ["id", "sujet", "cas", "phase", "format", "a_choisir", "relue"];
+const leger = q => Object.fromEntries(LEGERS.filter(k => q[k] !== undefined).map(k => [k, q[k]]));
+const lourd = q => Object.fromEntries(Object.entries(q).filter(([k]) => k === "id" || !LEGERS.includes(k)));
+const garder = (o, cles) => Object.fromEntries([...new Set(cles)].map(k => [k, o[k]]));
+const parties = Object.fromEntries(sujets.map(s => {
+  const qs = [...questions, ...eclair].filter(q => q.sujet === s.id), ex = garder(extraits, qs.flatMap(q => q.sources.map(x => x.extrait)));
+  return [s.id, { cas: Object.fromEntries(Object.entries(cas).filter(([, c]) => c.sujet === s.id).map(([k, c]) => [k, c.vignette])), questions: qs.map(q => ({ ...lourd(q), empreinte: empreinte(q, q.cas ? cas[q.cas].vignette : "") })),
+    objectifs: garder(objectifs, qs.flatMap(q => q.objectifs)), sources: garder(sources, Object.values(ex).map(e => e.source)), extraits: ex }];
+}));
+const index = { attribution: "Les objectifs d'évaluation pour la certification en médecine de famille, 2e éd., Collège des médecins de famille du Canada, 2020. Texte reproduit à des fins éducatives.",
+  total_sujets: sujetsOfficiels.length, milieux: MILIEUX, phases: PHASES, sujets,
+  cas: Object.fromEntries(Object.entries(cas).map(([k, { vignette, ...c }]) => [k, c])), questions: questions.map(leger), eclair: eclair.map(leger) };
+const version = crypto.createHash("sha256").update(JSON.stringify([index, parties])).digest("hex").slice(0, 12);
+const fichiers = { "index.json": { version, ...index }, ...Object.fromEntries(Object.entries(parties).map(([k, v]) => [`${k}.json`, v])) };
 
+const lu = f => { try { return fs.readFileSync(path.join(SORTIE, f), "utf8"); } catch (e) { return ""; } };
+const presents = fs.existsSync(SORTIE) ? fs.readdirSync(SORTIE).filter(f => f.endsWith(".json")) : [], enTrop = presents.filter(f => !fichiers[f]);
+const ecrits = Object.entries(fichiers).map(([f, v]) => [f, JSON.stringify(v) + "\n"]), change = ecrits.filter(([f, t]) => lu(f) !== t);
 if (process.argv.includes("--verifier")) {
-  const actuel = fs.existsSync(SORTIE) ? fs.readFileSync(SORTIE, "utf8") : "";
-  if (actuel !== banque) { console.error("cmfc/banque.json n'est pas à jour : node outils/cmfc/construire-banque.mjs"); process.exit(1); }
-  console.log("cmfc/banque.json est à jour.");
+  if (change.length || enTrop.length) { console.error("cmfc/banque/ n'est pas à jour : node outils/cmfc/construire-banque.mjs"); process.exit(1); }
+  console.log("cmfc/banque/ est à jour.");
 } else {
-  fs.mkdirSync(path.dirname(SORTIE), { recursive: true });
-  fs.writeFileSync(SORTIE, banque);
-  console.log(`cmfc/banque.json : ${Object.keys(cas).length} cas, ${questions.length} questions, ${eclair.length} questions éclair, ${sujets.length} sujets, ${Object.keys(sources).length} sources, ${Math.round(banque.length / 1024)} Ko`);
+  fs.mkdirSync(SORTIE, { recursive: true });
+  for (const [f, t] of change) fs.writeFileSync(path.join(SORTIE, f), t);
+  for (const f of enTrop) fs.unlinkSync(path.join(SORTIE, f));
+  const ko = t => Math.round(Buffer.byteLength(t) / 1024);
+  console.log(`cmfc/banque/ : ${Object.keys(cas).length} cas, ${questions.length} questions, ${eclair.length} questions éclair, ${sujets.length} sujets, ${Object.keys(sources).length} sources ; index ${ko(ecrits[0][1])} Ko, sujets ${ko(ecrits.slice(1).map(x => x[1]).join(""))} Ko ; ${change.length} fichier(s) écrit(s)`);
 }

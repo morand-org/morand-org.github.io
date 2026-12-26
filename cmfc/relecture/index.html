@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Relecture | Examen CMFC | Morand</title>
+<meta name="description" content="Relecture des questions de l'examen de médecine familiale par un médecin.">
+<meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/crds/crds.css">
+<link rel="stylesheet" href="/locomoteur/locomoteur.css">
+<link rel="stylesheet" href="/locomoteur/morandle/morandle.css">
+<link rel="stylesheet" href="/capitales/capitales.css">
+<link rel="stylesheet" href="/capitales/compte/compte.css">
+<link rel="stylesheet" href="/cmfc/cmfc.css">
+<link rel="stylesheet" href="/cmfc/relecture/relecture.css">
+<script src="/capitales/duel/config.js" defer></script>
+<script src="/capitales/compte/compte.js" defer></script>
+<script src="/cmfc/suivi.js" defer></script>
+<script src="/cmfc/relecture/relecture.js" defer></script>
+</head>
+<body class="cp-corps cm-corps">
+<header class="cr-tete">
+  <a class="cr-marque" href="/">Morand</a>
+  <nav class="cr-onglets" aria-label="Outils Morand">
+    <a href="/wealth/">Wealth</a>
+    <a href="/guides/">Guide</a>
+    <a href="/map/">Map</a>
+    <a href="/crds/">CRDS</a>
+    <a href="/codes/">Codes</a>
+    <a href="/locomoteur/">MSK</a>
+  </nav>
+</header>
+<main class="ml-page cp-page cm-page rl-page">
+  <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><span>Relecture</span></nav>
+  <header class="cr-intro cm-tete">
+    <div class="cm-tete-texte">
+      <h1 class="cm-titre" id="rl-titre">Relecture</h1>
+      <p class="cm-chapeau">Pour les médecins&nbsp;: approuver une question ou noter ce qui est à corriger. Les traitements et les urgences d'abord.</p>
+    </div>
+  </header>
+  <p class="ml-message" id="rl-chargement" role="status">Chargement…</p>
+  <section class="rl-barre" id="rl-barre" aria-label="Choix des questions" hidden>
+    <label>Sujet<select id="rl-sujet"><option value="">Tous les sujets</option></select></label>
+    <label>Format<select id="rl-format"><option value="">Tous</option><option value="cas">Vignettes</option><option value="eclair">Éclair</option></select></label>
+    <label>Montrer<select id="rl-etat"><option value="reste">À relire</option><option value="non">À corriger</option><option value="oui">Approuvées</option></select></label>
+    <p class="rl-compte" id="rl-compte" role="status"></p>
+  </section>
+  <article class="rl-carte" id="rl-carte" aria-labelledby="rl-enonce" hidden>
+    <p class="rl-meta" id="rl-meta"></p>
+    <div id="rl-cas"><p class="cm-vignette" id="rl-vignette"></p><ul class="cm-cas-suite-liste" id="rl-suite"></ul></div>
+    <h2 id="rl-enonce" tabindex="-1"></h2>
+    <ol class="rl-choix" id="rl-choix"></ol>
+    <h3>Explication</h3><p id="rl-explication"></p>
+    <div id="rl-plus"></div>
+    <h3>Objectif du CMFC</h3><div id="rl-objectifs"></div>
+    <h3>Sources</h3><ul class="rl-sources" id="rl-sources"></ul>
+    <div class="rl-actions">
+      <label for="rl-note">Ce qui est à corriger (facultatif si vous approuvez)</label>
+      <textarea id="rl-note" rows="2" maxlength="1200"></textarea>
+      <div class="rl-boutons">
+        <button type="button" class="lo-bouton cm-or" id="rl-oui">Approuver</button>
+        <button type="button" class="lo-bouton" id="rl-non">À corriger</button>
+        <button type="button" class="lo-bouton" id="rl-passer">Passer</button>
+        <button type="button" class="rl-lien" id="rl-avant">Question précédente</button>
+      </div>
+    </div>
+  </article>
+  <p class="ml-message" id="rl-vide" hidden>Aucune question pour ce choix.</p>
+  <section class="rl-fin" id="rl-fin" aria-labelledby="rl-h-fin" hidden>
+    <h2 id="rl-h-fin">Mes relectures</h2>
+    <p id="rl-bilan"></p>
+    <p>Elles restent sur cet appareil. Téléchargez le fichier et transmettez-le pour que les questions approuvées portent la mention «&nbsp;Relue par un médecin&nbsp;» et que les autres soient corrigées.</p>
+    <div class="rl-boutons">
+      <button type="button" class="lo-bouton cm-or" id="rl-telecharger">Télécharger le fichier</button>
+      <label class="lo-bouton rl-import">Reprendre un fichier<input type="file" id="rl-fichier" accept="application/json,.json"></label>
+    </div>
+    <p class="ml-message" id="rl-message" role="status"></p>
+  </section>
+</main>
+<footer class="cr-pied"><a href="/confidentialite/">Confidentialité</a><span>MMXXVI</span></footer>
+</body>
+</html>

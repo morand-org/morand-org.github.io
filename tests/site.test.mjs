@@ -7,6 +7,7 @@ import http from "node:http";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";
+import { lireBanque } from "../outils/cmfc/lire-banque.mjs";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -1945,7 +1946,7 @@ async function migraine(nav) {
    chaque question), révision espacée (1, 3, 7, 14, 30 jours ; 10 nouvelles par jour, cas par cas ; sujet facultatif ; une question
    manquée revient seule, avec sa vignette et ce que les questions précédentes du cas ont appris). */
 async function cmfc(nav) {
-  const B = JSON.parse(lire("cmfc/banque.json")), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
+  const B = lireBanque(RACINE), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
   const JOUR = "2026-12-15T15:00:00Z", DEMAIN = "2026-12-16T15:00:00Z";
   const maxDe = q => q.format === "menu" ? q.a_choisir : 1, nbCas = Object.keys(B.cas).length;
   const infosAvant = q => { const c = B.cas[q.cas]; return c.questions.slice(0, c.questions.indexOf(q.id)).map(id => Q.get(id).info).filter(Boolean); };
@@ -2086,9 +2087,52 @@ async function cmfc(nav) {
    (10 questions, un sujet après l'autre, les mêmes pour tous, correction brève à chaque question, distinct du défi en cas) ;
    révision éclair (20 nouvelles par jour) ; contre-la-montre (2 ou 5 min, questions manquées reprises à la fin) et série sans faute
    (la première erreur est corrigée en entier) : ces deux modes gardent un record et ne touchent pas au calendrier de révision. */
+/* Banque chargée par sujet, et relecture par un médecin (/cmfc/relecture/, sans lien depuis le site). */
+async function cmfcRelecture(nav) {
+  const B = lireBanque(RACINE), Q = new Map([...B.questions, ...B.eclair].map(q => [q.id, q])), CLE = "morand-cmfc-relecture";
+  // L'accueil et les statistiques ne lisent que l'index ; une révision ne charge que ses sujets ; une panne est dite, puis on peut réessayer.
+  let { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur: 390 }); const lus = [];
+  p.on("request", r => { const m = /\/cmfc\/banque\/(\d{3})\.json\?v=([0-9a-f]{12})$/.exec(r.url()); if (m) lus.push(m[1]); });
+  const alleger = JSON.stringify(JSON.parse(lire("cmfc/banque/index.json")).questions[0]);
+  verifier("CMFC, chargement : l'index ne contient ni énoncé ni réponse, et reste sous 600 Ko", !/enonce|bonnes|choix"/.test(alleger) && fs.statSync(path.join(RACINE, "cmfc/banque/index.json")).size < 600e3, alleger);
+  await p.waitForSelector("#cm-revision-go:not([disabled])"); await p.waitForTimeout(200);
+  verifier("CMFC, chargement : aucun sujet chargé à l'accueil", !lus.length, lus);
+  await ctx.route("**/cmfc/banque/0*.json*", r => r.abort());
+  await p.click("#cm-revision-go"); await p.selectOption("#cm-sujet", "001"); await p.click("#cm-commencer");
+  await p.waitForFunction(() => /n'ont pas pu être chargées/.test(document.querySelector("#cm-chargement").textContent));
+  verifier("CMFC, chargement : connexion perdue, la page le dit et revient à l'accueil", await p.isVisible("#cm-accueil") && await p.isHidden("#cm-partie"));
+  await ctx.unroute("**/cmfc/banque/0*.json*"); lus.length = 0;
+  await p.click("#cm-revision-go"); await p.selectOption("#cm-sujet", "001"); await p.click("#cm-commencer"); await p.waitForSelector("#cm-partie:not([hidden])");
+  const id = await p.getAttribute("#cm-partie", "data-question");
+  verifier("CMFC, chargement : une révision ne charge que son sujet, une fois", lus.join() === "001" && await p.textContent("#cm-vignette").then(t => t.replace(/\u00a0/g, " ")) === B.cas[Q.get(id).cas].vignette && await p.textContent("#cm-chargement") === "", { lus, id });
+  verifier("CMFC, chargement : aucune erreur de script", !erreurs.length, erreurs); await ctx.close();
+
+  ({ ctx, p, erreurs } = await ouvrir(nav, "/cmfc/relecture/", { largeur: 390 }));
+  await p.waitForSelector("#rl-carte:not([hidden])"); await p.waitForSelector("#rl-oui:not([disabled])");
+  const cle = async () => /[QE]-\d{3}-\d{3}/.exec(await p.textContent("#rl-meta"))[0], memo = () => p.evaluate(c => JSON.parse(localStorage.getItem(c) || "{}"), CLE);
+  const q1 = await cle(), x1 = Q.get(q1);
+  verifier("CMFC, relecture : une urgence ou un traitement d'abord ; bonnes réponses, explication et sources montrées", x1.cas && ["urgence", "hopital"].includes(B.cas[x1.cas].milieu)
+    && (await p.locator("#rl-choix .rl-bon").count()) === x1.bonnes.length && (await p.locator("#rl-sources li").count()) === x1.sources.length, q1);
+  await p.click("#rl-oui"); await p.waitForFunction(i => !document.querySelector("#rl-meta").textContent.includes(i) && !document.querySelector("#rl-oui").disabled, q1);
+  const q2 = await cle(); await p.click("#rl-non");
+  verifier("CMFC, relecture : « À corriger » demande une note", !(await memo())[q2] && await p.evaluate(() => document.activeElement.id === "rl-note"));
+  await p.fill("#rl-note", "Dose à revoir"); await p.click("#rl-non"); await p.waitForFunction(i => !document.querySelector("#rl-meta").textContent.includes(i) && !document.querySelector("#rl-oui").disabled, q2);
+  const m = await memo();
+  verifier("CMFC, relecture : approbation et correction gardées, avec l'empreinte du texte relu", m[q1].v === "oui" && m[q1].e === x1.empreinte && m[q2].v === "non" && m[q2].note === "Dose à revoir", m);
+  const [tel] = await Promise.all([p.waitForEvent("download"), p.click("#rl-telecharger")]), f = await tel.path();
+  const outil = execFileSync("node", ["outils/cmfc/appliquer-relecture.mjs", f], { cwd: RACINE, encoding: "utf8" });
+  verifier("CMFC, relecture : le fichier téléchargé est lu par l'outil (une approuvée, une à corriger), sans rien écrire", /^1 question/.test(outil) && outil.includes(`${q2} (`) && outil.includes("Dose à revoir") && /rien d'écrit/.test(outil), outil);
+  await p.evaluate(c => localStorage.removeItem(c), CLE); await p.reload(); await p.waitForSelector("#rl-oui:not([disabled])");
+  await p.setInputFiles("#rl-fichier", { name: "r.json", mimeType: "application/json", buffer: fs.readFileSync(f) }); await p.waitForFunction(() => /2 relectures/.test(document.querySelector("#rl-message").textContent));
+  await p.selectOption("#rl-etat", "non"); await p.waitForFunction(i => document.querySelector("#rl-meta").textContent.includes(i), q2);
+  verifier("CMFC, relecture : fichier repris sur un autre appareil, et questions « à corriger » retrouvées avec leur note", await p.inputValue("#rl-note") === "Dose à revoir");
+  verifier("CMFC, relecture : rien ne déborde, aucune erreur de script", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && !erreurs.length, erreurs);
+  await ctx.close();
+}
+
 /* Examen blanc : 10 cas en 1 heure, selon le plan ; aucune correction avant la fin ; marquer, revenir, pause et reprise ; bilan. */
 async function cmfcExamen(nav) {
-  const B = JSON.parse(lire("cmfc/banque.json")), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2", maxDe = q => q.format === "menu" ? q.a_choisir : 1;
+  const B = lireBanque(RACINE), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2", maxDe = q => q.format === "menu" ? q.a_choisir : 1;
   const progres = p => p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE);
   const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur: 390 });
   // Dix tirages : le plan des milieux est respecté, les sujets sont différents, les phases restent près du plan.
@@ -2161,7 +2205,7 @@ async function cmfcExamen(nav) {
 
 // Guide de lecture CMFC : accueil, recherche, un sujet (ancres, notes, sections lues), téléphone, et renvois depuis les questions.
 async function cmfcGuide(nav) {
-  const CLE = "morand-cmfc-v2", R = JSON.parse(lire("cmfc/guide/renvois.json")), B = JSON.parse(lire("cmfc/banque.json")), ids = Object.keys(R.sujets), un = R.sujets[ids[0]], u = `/cmfc/guide/${un.slug}/`;
+  const CLE = "morand-cmfc-v2", R = JSON.parse(lire("cmfc/guide/renvois.json")), B = lireBanque(RACINE), ids = Object.keys(R.sujets), un = R.sujets[ids[0]], u = `/cmfc/guide/${un.slug}/`;
   const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/guide/", { largeur: 1280 });
   const a = await p.evaluate(() => ({ n: document.querySelectorAll(".gl-sujets li").length, liens: document.querySelectorAll(".gl-sujets a").length, avis: document.querySelector(".gl-avis").textContent }));
   await p.fill("#gl-q", un.sections[0][1]); await p.waitForTimeout(500);
@@ -2213,7 +2257,7 @@ async function cmfcGuide(nav) {
 }
 
 async function cmfcEclair(nav) {
-  const B = JSON.parse(lire("cmfc/banque.json")), E = new Map(B.eclair.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
+  const B = lireBanque(RACINE), E = new Map(B.eclair.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
   const JOUR = "2026-12-15T15:00:00Z", nSujetsE = new Set(B.eclair.map(q => q.sujet)).size;
   const versEclair = p => p.click('#cm-format label:has(input[value="eclair"])').then(() => p.waitForTimeout(60));
   const fausse = q => q.choix.findIndex((_, j) => !q.bonnes.includes(j));
@@ -2460,7 +2504,7 @@ function fichiers() {
   const versCmfc = pagesSite.filter(f => /href="\/cmfc\//.test(fs.readFileSync(path.join(RACINE, f), "utf8")));
   verifier("CMFC : page non indexée, absente du plan du site, seul l'accueil y mène (petit lien d'en-tête), sans style ni script en ligne",
     cm.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/cmfc/")) && versCmfc.join() === "index.html" && !/ style="|<script(?! src)/.test(cm), versCmfc);
-  verifier("CMFC : duel et statistiques non indexés, sans style ni script en ligne, avec les comptes de Géographie", ["cmfc/duel/index.html", "cmfc/statistiques/index.html", "cmfc/guide/index.html", ...Object.values(JSON.parse(lire("cmfc/guide/renvois.json")).sujets).map(s => `cmfc/guide/${s.slug}/index.html`)].every(f => { const h = lire(f);
+  verifier("CMFC : duel et statistiques non indexés, sans style ni script en ligne, avec les comptes de Géographie", ["cmfc/duel/index.html", "cmfc/statistiques/index.html", "cmfc/relecture/index.html", "cmfc/guide/index.html", ...Object.values(JSON.parse(lire("cmfc/guide/renvois.json")).sujets).map(s => `cmfc/guide/${s.slug}/index.html`)].every(f => { const h = lire(f);
     return h.includes('<meta name="robots" content="noindex, nofollow">') && !/ style="|<script(?! src)/.test(h) && h.includes('src="/capitales/compte/compte.js"') && h.includes('src="/cmfc/suivi.js"'); }));
   const cmOutil = args => { try { execFileSync("node", args, { cwd: RACINE, stdio: "pipe" }); return true; } catch (e) { return String(e.stdout || "") + String(e.stderr || ""); } };
   const glPages = Object.values(JSON.parse(lire("cmfc/guide/renvois.json")).sujets).map(s => `cmfc/guide/${s.slug}/index.html`);
@@ -2472,7 +2516,7 @@ function fichiers() {
   const glTextes = cmOutil(["outils/cmfc/guide/verifier-guide.mjs"]), glAJour = cmOutil(["outils/cmfc/guide/construire-guide.mjs", "--verifier"]), glPdf = cmOutil(["outils/cmfc/guide/construire-pdf.cjs", "--verifier"]);
   verifier("CMFC, guide : textes conformes à leurs passages cités, pages et PDF à jour", glTextes === true && glAJour === true && glPdf === true, { glTextes, glAJour, glPdf });
   const cmBanque = cmOutil(["outils/cmfc/verifier-banque.mjs"]), cmAJour = cmOutil(["outils/cmfc/construire-banque.mjs", "--verifier"]);
-  verifier("CMFC : banque cohérente (outils/cmfc/verifier-banque.mjs) et cmfc/banque.json à jour (construire-banque.mjs)", cmBanque === true && cmAJour === true,
+  verifier("CMFC : banque cohérente (outils/cmfc/verifier-banque.mjs) et cmfc/banque/ à jour (construire-banque.mjs)", cmBanque === true && cmAJour === true,
     [cmBanque, cmAJour].filter(x => x !== true).map(x => x.slice(-400)));
   // Tableaux 2026 : sous le tableau, une légende courte (les cotes) reste visible ; la légende complète et les renvois se replient
   // derrière « Légende et renvois » (ouverts dans le guide PDF, et à l'impression par /morand/impression.js).
@@ -2988,7 +3032,7 @@ async function morandle(nav) {
 // La page présente en liste les objectifs qui contiennent des puces : comparer sans puces ni espaces.
 function sansPuces(t) { return t.replace(/•|(?<=[:;.)]) - /g, "").replace(/\s/g, ""); }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
+const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

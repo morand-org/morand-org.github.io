@@ -7,6 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import net from "node:net";
 import path from "node:path";
+import { lireBanque } from "../outils/cmfc/lire-banque.mjs";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -79,7 +80,7 @@ function verifier(nom, condition, detail) {
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- Navigateurs ---------- */
-const nav = await chromium.launch(), erreurs = [], BANQUE = JSON.parse(fs.readFileSync(path.join(RACINE, "cmfc/banque.json"), "utf8")), PAR = new Map(BANQUE.eclair.map(q => [q.id, q]));
+const nav = await chromium.launch(), erreurs = [], BANQUE = lireBanque(RACINE), PAR = new Map(BANQUE.eclair.map(q => [q.id, q]));
 const [largeur, hauteur] = (process.env.VUE || "390x844").split("x").map(Number);
 async function appareil(nom) {
   const ctx = await nav.newContext({ viewport: { width: largeur, height: hauteur }, colorScheme: process.env.SOMBRE ? "dark" : "light", bypassCSP: true, serviceWorkers: "block" });

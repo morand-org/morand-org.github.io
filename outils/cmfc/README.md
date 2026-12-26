@@ -54,13 +54,15 @@ le 15 déc. 2026 (choix du propriétaire).
   la vignette aux questions suivantes du cas.
 - `format` : `qcm` (4 ou 5 choix, une bonne réponse) ou `menu` (`a_choisir` de 2 à 5 bonnes réponses, au moins 2 distracteurs
   par bonne réponse), les deux formats du SAMP. Choix sans point final, de longueur semblable (la bonne réponse ne doit pas se
-  deviner à sa longueur : au plus 35 % des QCM où elle est la plus longue, autant la plus courte), sans absolus ni mots vagues
+  deviner à sa longueur : au plus 30 % des QCM où elle est la plus longue, autant la plus courte), sans absolus ni mots vagues
   (toujours, jamais, aucun, souvent…), énoncés sans négation, noms génériques, sigles écrits en toutes lettres.
 - `explication` (affichée après la réponse), `pourquoi_pas` (une raison pour chaque choix faux), `perle` et
   `nuance_qc` (facultatifs). La bonne réponse suit la norme canadienne ; la particularité québécoise va dans `nuance_qc`.
 - `sources` : extraits cités, rôle `principale` (soutient la réponse) ou `complementaire` (précise un cas, une exception).
 - `statut` : deux étapes distinctes. `source_verifiee` (chaque affirmation comparée aux extraits cités) et `relue`
   (relecture clinique par un médecin, `null` tant qu'elle n'est pas faite). Une question non relue n'est pas validée.
+  La relecture se fait sur `/cmfc/relecture/` (page sans lien depuis le site, réponses gardées sur l'appareil) ; son fichier se reporte avec
+  `node outils/cmfc/appliquer-relecture.mjs fichier.json --ecrire`. `relue.empreinte` : un texte modifié ensuite n'est plus « relu ».
 
 ## Questions éclair (`eclair/`)
 
@@ -69,7 +71,7 @@ vite tous les sujets. Mêmes sources vérifiées, mêmes objectifs du registre, 
 
 - Un fichier par sujet, même nom que dans `questions/` : `{ sujet, note, questions: [...] }`.
 - Question (`E-<rang>-<numéro>`, `format: "eclair"`) : une seule phrase interrogative de 45 mots au plus, sans négation ni
-  consigne ; exactement 4 choix de 1 à 6 mots, une seule bonne réponse, de longueur semblable (au plus 35 % des questions éclair
+  consigne ; exactement 4 choix de 1 à 6 mots, une seule bonne réponse, de longueur semblable (au plus 25 % des questions éclair
   où elle est la plus longue, autant la plus courte), sans absolus ; une `explication` d'au plus 2 phrases et 60 mots ; `phase`,
   `objectifs`, `sources` et `nuance_qc` facultative comme pour les cas. Pas de `pourquoi_pas` ni de vignette.
 - Niveau (23 déc. 2026, demande du propriétaire : les réponses étaient trop évidentes) : chaque faux choix est une erreur qu'un
@@ -436,7 +438,7 @@ l'accueil y mène (« Examen CMFC » dans l'en-tête sur ordinateur, « CMFC » 
 l'appareil (`localStorage` « morand-cmfc-v2 » ; la v1, en questions isolées numérotées autrement, est abandonnée), sans compte ni
 classement pour l'instant (les comptes de Géographie et les règles de la base ne sont pas touchés).
 
-- `cmfc/banque.json` : construite par `node outils/cmfc/construire-banque.mjs` (registre, sources et questions) ; à refaire après
+- `cmfc/banque/` (`index.json`, léger, et un fichier par sujet, chargé au besoin ; `lire-banque.mjs` réunit le tout) : construit par `node outils/cmfc/construire-banque.mjs` (registre, sources et questions) ; à refaire après
   chaque changement de la banque. Les tests (`SCENARIOS=fichiers`) refusent une banque incohérente ou pas à jour.
 - Chaque question s'affiche sous la vignette de son cas (milieu, rang de la question dans le cas) et, au besoin, la « suite du
   cas » : ce que les questions précédentes du cas ont appris.
@@ -511,5 +513,10 @@ la publication des règles, règles, synchronisation, classements, suppression d
 ## Guide de lecture (`/cmfc/guide/`)
 
 Un résumé par sujet, dans l'ordre officiel, chaque affirmation citée : format, règles et commandes dans `guide/README.md`.
-Après un changement de la banque (`cmfc/banque.json`), relancer aussi `node outils/cmfc/guide/construire-guide.mjs` : `renvois.json`
+Après un changement de la banque (`cmfc/banque/`), relancer aussi `node outils/cmfc/guide/construire-guide.mjs` : `renvois.json`
 relie chaque question à la section à relire.
+
+## Suivi des sources
+
+`.github/workflows/verifier-liens-cmfc.yml`, le mardi matin : liens introuvables, puis sources vérifiées il y a plus d'un an
+(`sources-a-revoir.mjs` ; `--tout` pour la liste complète). Chacun a son ticket. La date de vérification s'affiche sous chaque source.
