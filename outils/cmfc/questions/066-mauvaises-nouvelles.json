@@ -20,20 +20,20 @@
      "enonce": "Que répondez-vous à la résidente ? Choisissez-en UNE.",
      "choix": [
       "Trouver une pièce privée, à un moment réservé",
-      "Tirer le rideau et parler à voix basse",
-      "L'annoncer vite, avant la fin de la tournée",
-      "Laisser une note écrite à la patiente",
-      "Demander à la voisine de se boucher les oreilles"
+      "Tirer le rideau et le faire à trois, à voix basse",
+      "Attendre la sortie de la voisine et de ses visiteurs",
+      "Le faire après la tournée, debout à son chevet",
+      "Demander à l'oncologue de l'annoncer demain"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une mauvaise nouvelle s'annonce dans un lieu privé, assis, sans interruption.",
      "pourquoi_pas": {
-      "1": "Un rideau ne protège pas la confidentialité.",
-      "2": "Une tournée laisse peu de temps et beaucoup de témoins.",
-      "3": "Une note la laisse seule avec la nouvelle.",
-      "4": "La mesure est déplacée et ne protège pas la patiente."
+      "1": "Le rideau n'arrête pas la voix, et les voisines entendraient.",
+      "2": "L'intimité ne serait pas assurée, et l'attente se prolonge sans raison.",
+      "3": "Le moment est meilleur, mais le lieu et la posture ne conviennent pas.",
+      "4": "Elle attend depuis trois jours, et vous avez le résultat."
      },
      "sources": [
       {
@@ -43,7 +43,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -115,20 +115,20 @@
      "enonce": "Sa sœur vous arrête : « Dites-moi ce que montre la biopsie. » Que faites-vous ? Choisissez-en UNE.",
      "choix": [
       "Demander d'abord l'accord de la patiente",
-      "Lui donner le résultat en privé",
-      "Lui dire que tout est normal",
-      "Lui demander de l'annoncer à la patiente",
-      "Refuser de lui parler et partir"
+      "Lui dire que le résultat est arrivé, sans plus",
+      "Le lui donner, car elle est la plus proche parente",
+      "Lui demander d'être présente à l'annonce",
+      "Lui dire que rien n'est encore connu"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le résultat appartient à la patiente. On obtient son accord avant d'informer la famille.",
      "pourquoi_pas": {
-      "1": "La confidentialité s'applique même en privé.",
-      "2": "Un mensonge brise la confiance.",
-      "3": "L'annonce revient au médecin.",
-      "4": "On peut expliquer la règle avec gentillesse."
+      "1": "Cette information appartient déjà à la patiente.",
+      "2": "La patiente est apte ; le lien de parenté ne donne pas ce droit.",
+      "3": "C'est à la patiente de choisir qui l'accompagne.",
+      "4": "C'est faux, et la confiance en souffrirait."
      },
      "sources": [
       {
@@ -142,7 +142,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -164,21 +164,21 @@
      ],
      "enonce": "Comment organisez-vous l'annonce ? Choisissez-en UNE.",
      "choix": [
-      "Joindre un interprète professionnel par téléphone",
-      "Faire traduire son petit-fils, phrase par phrase",
-      "Lui parler lentement en français",
-      "Lui remettre le rapport de radiologie",
-      "Attendre qu'il apprenne le français"
+      "Joindre un interprète par téléphone",
+      "Reporter l'annonce à la visite d'une interprète, dans dix jours",
+      "Demander à sa fille, au téléphone, de traduire",
+      "Utiliser une application de traduction",
+      "Faire traduire le petit-fils, avec des mots simples"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un interprète formé assure l'exactitude et protège l'enfant, qui ne doit pas porter une telle nouvelle.",
      "pourquoi_pas": {
-      "1": "La nouvelle est trop lourde pour un enfant, et la traduction serait incertaine.",
-      "2": "Il ne comprendrait pas, malgré ses signes de tête.",
-      "3": "Le rapport est technique et dans une langue qu'il lit mal.",
-      "4": "Le délai nuirait à ses soins."
+      "1": "Un interprète est joignable par téléphone aujourd'hui.",
+      "2": "Un proche peut filtrer la nouvelle, et la charge est lourde pour elle.",
+      "3": "Elle ne convient pas à une annonce aussi lourde.",
+      "4": "Un enfant ne doit pas porter cette nouvelle."
      },
      "sources": [
       {
@@ -192,7 +192,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -208,21 +208,21 @@
      ],
      "enonce": "L'interprète est en ligne et l'enfant attend dehors. Par quoi commencez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Ce qu'il sait déjà et veut savoir",
-      "Le nom exact de la maladie",
-      "Les statistiques de survie",
-      "Le plan de chimiothérapie",
-      "La liste complète de ses médicaments"
+      "Ce qu'il sait et ce qu'il veut savoir",
+      "Le résultat, en une phrase claire",
+      "Les examens encore nécessaires",
+      "Un résumé de ses symptômes et de ses images",
+      "La présence de sa fille à la discussion"
      ],
      "bonnes": [
       0
      ],
      "explication": "On part de sa compréhension et de ses préférences ; certaines personnes veulent peu de détails ou la présence d'un proche.",
      "pourquoi_pas": {
-      "1": "On prépare la personne avant de nommer la maladie.",
-      "2": "Les chiffres ne sont donnés que s'il les demande.",
-      "3": "Le plan vient après l'annonce.",
-      "4": "Ce n'est pas la priorité."
+      "1": "La phrase claire vient, une fois sa compréhension et ses souhaits connus.",
+      "2": "Les étapes suivantes viennent après l'annonce.",
+      "3": "Il attend un résultat ; on part de ce qu'il comprend.",
+      "4": "On lui demande d'abord s'il la souhaite."
      },
      "sources": [
       {
@@ -236,7 +236,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -253,20 +253,20 @@
      "enonce": "Il sourit et hoche encore la tête après l'annonce. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
       "Lui faire dire en ses mots ce qu'il a compris",
-      "Conclure qu'il accepte la nouvelle avec sérénité",
-      "Répéter la même phrase plus fort",
-      "Passer aux rendez-vous d'oncologie",
-      "Demander à l'interprète s'il a compris"
+      "Lui demander s'il a des questions",
+      "Demander à l'interprète s'il a bien compris",
+      "Répéter l'essentiel avec d'autres mots",
+      "Lui remettre un résumé écrit en vietnamien"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un signe de tête peut être une politesse. La reformulation permet de vérifier la compréhension.",
      "pourquoi_pas": {
-      "1": "Le sourire peut cacher l'incompréhension ou le choc.",
-      "2": "Le volume n'améliore pas la compréhension.",
-      "3": "La suite dépend de ce qu'il a compris.",
-      "4": "L'interprète ne peut pas répondre à sa place."
+      "1": "Un « non » poli ne prouve pas qu'il a compris.",
+      "2": "C'est au patient de le montrer.",
+      "3": "Répéter ne vérifie pas la compréhension.",
+      "4": "L'écrit aide ensuite, sans remplacer la vérification."
      },
      "sources": [
       {
@@ -280,7 +280,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -296,20 +296,20 @@
      "enonce": "Sa fille appelle le lendemain et demande qu'on lui cache la vérité, comme dans leur coutume. Que répondez-vous ? Choisissez-en UNE.",
      "choix": [
       "Que vous suivrez le souhait de son père",
-      "Que vous lui cacherez tout, par respect",
-      "Que cette coutume est interdite au Canada",
-      "Que vous refusez de parler à la famille",
-      "Que son père sait déjà tout"
+      "Que vous parlerez seulement avec elle désormais",
+      "Que la loi vous oblige à tout lui dire",
+      "Que vous attendrez qu'il pose des questions",
+      "Que l'oncologue décidera avec la famille"
      ],
      "bonnes": [
       0
      ],
      "explication": "On respecte la culture en demandant au patient lui-même ce qu'il veut savoir et qui doit l'entendre.",
      "pourquoi_pas": {
-      "1": "Le choix revient au patient apte.",
-      "2": "La réponse est fausse et blessante.",
-      "3": "On peut lui parler si son père y consent.",
-      "4": "Révéler ce qu'il sait serait un bris de confidentialité."
+      "1": "Son père est apte ; c'est lui qui décide.",
+      "2": "Une personne peut choisir de ne pas tout savoir ; on le lui demande.",
+      "3": "Il pourrait se taire par politesse.",
+      "4": "La décision revient à son père."
      },
      "sources": [
       {
@@ -323,7 +323,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -339,21 +339,21 @@
      ],
      "enonce": "Il dit vouloir en parler à sa femme ce soir. Que lui demandez-vous avant son départ ? Choisissez-en UNE.",
      "choix": [
-      "Quel soutien il aura à la maison ce soir",
-      "S'il accepte une chimiothérapie",
-      "S'il a déjà choisi son lieu de décès",
-      "Combien de cigarettes il fumait par jour",
-      "S'il veut une copie des images"
+      "Qui sera avec lui ce soir",
+      "Ce qu'il pense d'une chimiothérapie",
+      "Quelles directives de fin de vie il souhaite",
+      "Quand il a commencé à fumer",
+      "Comment il compte l'annoncer à sa fille"
      ],
      "bonnes": [
       0
      ],
      "explication": "On s'assure qu'il n'est pas seul avec la nouvelle, puis on fixe un suivi.",
      "pourquoi_pas": {
-      "1": "La décision viendra après la consultation en oncologie.",
-      "2": "La question est prématurée et brutale.",
-      "3": "Le tabac peut attendre et sonnerait comme un reproche.",
-      "4": "Les images ne l'aident pas ce soir."
+      "1": "La décision peut attendre la consultation.",
+      "2": "Le sujet est important, mais prématuré le jour de l'annonce.",
+      "3": "L'histoire ne change rien ce soir.",
+      "4": "Il a parlé de sa femme ; on suit son rythme."
      },
      "sources": [
       {
@@ -367,7 +367,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -392,10 +392,10 @@
      "choix": [
       "Changer de blouse",
       "Les conduire dans une pièce privée avec la travailleuse sociale",
-      "Leur annoncer la nouvelle dans le corridor",
-      "Demander au policier de le leur dire",
-      "Attendre une heure pour les ménager",
-      "Leur téléphoner depuis le poste"
+      "Attendre l'arrivée de leur fille",
+      "Demander au policier de rester pour l'annonce",
+      "Remplir le constat de décès",
+      "Leur dire dans le corridor que c'est grave"
      ],
      "bonnes": [
       0,
@@ -404,10 +404,10 @@
      "a_choisir": 2,
      "explication": "Un lieu calme, une tenue propre et une personne pour les soutenir préparent l'annonce.",
      "pourquoi_pas": {
-      "2": "Le corridor ne protège ni leur intimité ni leur peine.",
-      "3": "L'annonce revient au médecin.",
-      "4": "L'attente ajoute à l'angoisse.",
-      "5": "Ils sont sur place ; on leur parle en personne."
+      "2": "On n'attend pas : ils demandent déjà où il est.",
+      "3": "Sa présence n'est pas nécessaire et peut les intimider.",
+      "4": "Le papier peut attendre.",
+      "5": "Le lieu ne convient pas, et le message retarde la vérité."
      },
      "sources": [
       {
@@ -421,7 +421,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -436,21 +436,21 @@
      ],
      "enonce": "Comment leur annoncez-vous le décès ? Choisissez-en UNE.",
      "choix": [
-      "« J'ai une très mauvaise nouvelle. Votre fils est mort »",
-      "« Votre fils nous a quittés pour un monde meilleur »",
-      "« Son activité cardiaque n'est pas revenue »",
-      "« Il ne portait pas de casque, malheureusement »",
-      "« Son état est critique, préparez-vous »"
+      "« J'ai une très mauvaise nouvelle. Votre fils est mort. »",
+      "« Je suis désolé. Votre fils nous a quittés tantôt. »",
+      "« Nous avons tout tenté, mais son cœur s'est arrêté. »",
+      "« Votre fils a eu un accident très grave en moto. »",
+      "« Avant tout, dites-moi ce que vous savez déjà. »"
      ],
      "bonnes": [
       0
      ],
      "explication": "On avertit, puis on emploie un mot clair. Les détours créent de la confusion.",
      "pourquoi_pas": {
-      "1": "L'expression est floue et présume de leurs croyances.",
-      "2": "Le jargon peut laisser un espoir.",
-      "3": "La phrase blâme leur fils.",
-      "4": "Ce serait faux : il est mort."
+      "1": "L'expression peut être mal comprise.",
+      "2": "Certains parents entendront qu'on peut encore le réanimer.",
+      "3": "Ils le savent déjà ; la phrase retarde l'essentiel.",
+      "4": "La question convient à d'autres annonces ; ici, ils demandent où il est."
      },
      "sources": [
       {
@@ -464,7 +464,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -573,20 +573,20 @@
      "enonce": "Par quoi commencez-vous la visite ? Choisissez-en UNE.",
      "choix": [
       "« Qu'avez-vous retenu de notre rencontre ? »",
-      "« Pourquoi n'avez-vous pas pris rendez-vous ? »",
-      "« Il ne faut pas lire Internet »",
-      "« Voici les traitements offerts »",
-      "« Avez-vous informé votre employeur ? »"
+      "« Voulez-vous que j'appelle la clinique pour vous ? »",
+      "« Qu'est-ce qui vous a empêchée de prendre rendez-vous ? »",
+      "« Voici ce que les nouveaux traitements permettent. »",
+      "« Comment dormez-vous depuis dix jours ? »"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le suivi sert à vérifier ce que la personne a compris et l'effet de la nouvelle.",
      "pourquoi_pas": {
-      "1": "La question sonne comme un reproche.",
-      "2": "La phrase juge sa recherche d'information.",
-      "3": "Elle ne peut pas l'entendre avant d'être comprise.",
-      "4": "L'emploi n'est pas la première urgence."
+      "1": "L'aide viendra, une fois qu'on sait ce qu'elle a compris.",
+      "2": "La question peut sonner comme un reproche.",
+      "3": "L'information passe mal avant l'écoute.",
+      "4": "Le sommeil compte, mais on part de sa compréhension de la nouvelle."
      },
      "sources": [
       {
@@ -600,7 +600,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -669,20 +669,20 @@
      "enonce": "Comment corrigez-vous sa crainte du fauteuil roulant ? Choisissez-en UNE.",
      "choix": [
       "Reconnaître sa peur, puis donner des faits",
-      "Lui garantir qu'elle marchera à 80 ans",
-      "Lui dire de penser à autre chose",
-      "Lui lire les statistiques d'une étude",
-      "Lui dire de voir avec le spécialiste"
+      "Lui donner les statistiques d'évolution récentes",
+      "Lui dire que les traitements empêchent ce risque",
+      "Lui conseiller de ne plus lire sur le sujet",
+      "Laisser la clinique spécialisée répondre"
      ],
      "bonnes": [
       0
      ],
      "explication": "On accueille l'émotion avant l'information, donnée par petites portions et en mots clairs.",
      "pourquoi_pas": {
-      "1": "Une promesse impossible brise la confiance.",
-      "2": "La phrase nie sa peur.",
-      "3": "Les chiffres bruts sont difficiles à interpréter.",
-      "4": "Elle resterait seule avec sa peur."
+      "1": "Des chiffres donnés avant d'accueillir la peur ne rassurent pas.",
+      "2": "Personne ne peut le garantir.",
+      "3": "Elle cherche des réponses ; on l'oriente vers de bonnes sources.",
+      "4": "L'attente prolonge sa peur, et vous pouvez en parler."
      },
      "sources": [
       {
@@ -696,7 +696,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -721,12 +721,12 @@
       "Éteindre le téléviseur",
       "Vérifier qu'elle entend bien",
       "Lui demander qui elle veut près d'elle",
-      "Demander au fils de l'annoncer",
-      "Parler depuis la porte",
-      "Commencer par l'examen physique complet",
-      "Remettre l'annonce à la visite suivante",
-      "Faire venir les petits-enfants",
-      "Expliquer d'abord la leucémie au fils"
+      "Expliquer d'abord le résultat à son fils",
+      "Accepter que son fils filme la discussion",
+      "Prendre sa pression et sa température",
+      "Lui parler fort depuis le seuil du salon",
+      "Attendre la visite de l'hématologue",
+      "Lui demander si elle veut des transfusions"
      ],
      "bonnes": [
       0,
@@ -736,12 +736,12 @@
      "a_choisir": 3,
      "explication": "Même à domicile, on crée un lieu calme, on compense la surdité et on respecte son choix des personnes présentes.",
      "pourquoi_pas": {
-      "3": "L'annonce revient au médecin.",
-      "4": "On s'assoit près d'elle, à sa hauteur.",
-      "5": "L'examen retarde l'annonce qu'elle attend.",
-      "6": "Elle a deviné que c'est sérieux.",
-      "7": "Elle décidera de leur présence.",
-      "8": "Le fils ne doit pas le savoir avant elle."
+      "3": "Elle est apte ; elle le reçoit en premier.",
+      "4": "On lui demande d'abord si elle est d'accord.",
+      "5": "Les mesures sont faites et peuvent attendre.",
+      "6": "On s'approche, à sa hauteur, face à elle.",
+      "7": "Elle devine déjà ; vous avez le résultat.",
+      "8": "La décision vient après l'annonce."
      },
      "sources": [
       {
@@ -755,7 +755,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

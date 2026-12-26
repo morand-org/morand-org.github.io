@@ -19,21 +19,21 @@
      ],
      "enonce": "Comment menez-vous l'entrevue ? Choisissez-en UNE.",
      "choix": [
-      "Avec le garçon de 14 ans comme interprète",
-      "Avec des gestes et des dessins",
-      "Avec un interprète formé",
-      "Avec le voisin qui les accompagne",
-      "Avec le père seulement"
+      "Avec le garçon de 14 ans, s'il est d'accord",
+      "Avec une application de traduction sur votre téléphone",
+      "Avec un interprète formé, en personne ou par téléphone",
+      "Avec un voisin que la famille a choisi",
+      "Avec le père, qui a apporté les documents"
      ],
      "bonnes": [
       2
      ],
      "explication": "On fait appel à un interprète formé dès que possible et on évite les enfants comme interprètes.",
      "pourquoi_pas": {
-      "0": "Ce rôle pèse sur l'enfant et fausse l'échange.",
-      "1": "Trop imprécis pour une histoire médicale.",
-      "3": "Un proche peut omettre ou filtrer, et la confidentialité en souffre.",
-      "4": "La mère et les enfants perdraient leur voix."
+      "0": "Un enfant ne doit pas servir d'interprète, même volontaire.",
+      "1": "Elle peut dépanner, mais expose à des erreurs dans une première évaluation.",
+      "3": "Un proche peut omettre ou changer des propos, et la confidentialité en souffre.",
+      "4": "La mère et les enfants doivent aussi être entendus."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -62,21 +62,21 @@
      ],
      "enonce": "Que concluez-vous sur les vaccins des deux aînés ? Choisissez-en UNE.",
      "choix": [
-      "L'examen d'immigration les a mis à jour",
-      "La parole du père suffit",
-      "Ils sont à jour comme la plus jeune",
-      "Ils sont considérés comme non vaccinés",
-      "Une cicatrice au bras confirme la série"
+      "L'examen d'immigration a mis leurs vaccins à jour",
+      "Une sérologie complète est requise avant de vacciner",
+      "La parole du père suffit pour les deux premières doses",
+      "Ils sont présumés non vaccinés, faute de preuve",
+      "Leur calendrier suit celui de la plus jeune"
      ],
      "bonnes": [
       3
      ],
      "explication": "Seul un document écrit compte. Sans preuve, on présume que l'enfant n'est pas vacciné.",
      "pourquoi_pas": {
-      "0": "Cet examen ne comprend pas la mise à jour des vaccins.",
-      "1": "Le souvenir du parent n'est pas une preuve.",
-      "2": "Le document d'un enfant ne vaut pas pour les autres.",
-      "4": "Le BCG laisse une cicatrice, pas les autres vaccins."
+      "0": "Cet examen ne met pas les vaccins à jour.",
+      "1": "On ne retarde pas la vaccination pour des sérologies de routine.",
+      "2": "Seule une preuve écrite compte.",
+      "4": "Le document ne vaut que pour elle."
      },
      "sources": [
       {
@@ -94,7 +94,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -153,12 +153,12 @@
      ],
      "enonce": "La famille semble épuisée. Quels éléments cherchez-vous à cette étape ? Choisissez-en DEUX.",
      "choix": [
-      "La valeur des biens laissés au pays",
+      "L'état de leurs finances au pays d'origine",
       "Le soutien dont ils disposent ici",
-      "Le trajet exact entre les deux pays",
+      "Un trouble de stress post-traumatique chez chacun",
       "L'exposition à la guerre ou à la violence",
-      "Leurs regrets d'avoir quitté leur pays",
-      "Leur préférence entre deux quartiers"
+      "Un récit détaillé des événements vécus",
+      "Leur intention de demander la citoyenneté"
      ],
      "bonnes": [
       1,
@@ -167,10 +167,10 @@
      "a_choisir": 2,
      "explication": "On évalue le réseau de soutien de chaque famille et on garde en tête la guerre, la violence ou la torture dans son parcours.",
      "pourquoi_pas": {
-      "0": "Cette question peut paraître intrusive et n'oriente pas les soins.",
-      "2": "Les détails du parcours peuvent attendre qu'ils soient en confiance.",
-      "4": "Les supposer peut les heurter ; on part de ce qu'ils vivent.",
-      "5": "Elle ne renseigne pas sur leur épuisement."
+      "0": "L'information aide peu les soins actuels.",
+      "2": "On ne dépiste pas ce trouble de routine ; on reste attentif aux signes.",
+      "4": "Un récit forcé à la première visite peut nuire.",
+      "5": "Elle ne change pas les soins d'aujourd'hui."
      },
      "sources": [
       {
@@ -184,7 +184,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -206,21 +206,21 @@
      ],
      "enonce": "Comment réagissez-vous au refus de l'examen ? Choisissez-en UNE.",
      "choix": [
-      "Insister, car l'examen est indiqué",
-      "Remettre l'examen à l'an prochain",
-      "Renvoyer le couple à l'urgence",
+      "Expliquer que l'examen est indiqué et le faire",
+      "Faire l'examen avec une infirmière dans la pièce",
+      "Demander une échographie à la place de l'examen",
       "Proposer qu'une collègue l'examine",
-      "Prescrire un antibiotique sans examen"
+      "Demander à Farida seule si elle accepte, par gestes"
      ],
      "bonnes": [
       3
      ],
      "explication": "On adapte l'approche au contexte culturel quand c'est possible, sans renoncer au soin nécessaire.",
      "pourquoi_pas": {
-      "0": "La pression rompt la confiance.",
-      "1": "Trois semaines de douleur demandent une évaluation.",
-      "2": "L'urgence ne règle pas l'obstacle.",
-      "4": "Un traitement à l'aveugle peut masquer la cause."
+      "0": "Le refus doit être respecté.",
+      "1": "La présence d'une tierce personne ne répond pas à la demande.",
+      "2": "L'échographie complète l'examen ; une solution simple existe.",
+      "4": "Un consentement par gestes n'est pas valable ; il faut une interprète."
      },
      "sources": [
       {
@@ -234,7 +234,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -251,20 +251,20 @@
      "enonce": "Comment obtenir son histoire à elle ? Choisissez-en UNE.",
      "choix": [
       "Prévoir du temps seule avec une interprète",
+      "Prévoir une interprète, avec le mari présent",
+      "La voir seule, avec une application de traduction",
       "Demander au mari de traduire mot à mot",
-      "Lui faire remplir un questionnaire en français",
-      "Vous fier aux gestes de Farida",
-      "Demander à sa fille de 9 ans de traduire"
+      "Appeler une amie de Farida au téléphone"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une interprète professionnelle et un moment en privé permettent d'entendre la patiente, y compris sur la violence ou la sexualité.",
      "pourquoi_pas": {
-      "1": "Il resterait un filtre, sans confidentialité.",
-      "2": "Elle ne lit peut-être pas le français.",
-      "3": "Trop imprécis.",
-      "4": "Un enfant ne doit pas servir d'interprète."
+      "1": "La présence du mari peut l'empêcher de parler.",
+      "2": "Le moment seule est bon, mais l'outil est peu sûr pour un sujet sensible.",
+      "3": "Un proche filtre, et elle ne peut pas parler de lui.",
+      "4": "Une amie n'est pas neutre et la confidentialité est en jeu."
      },
      "sources": [
       {
@@ -282,7 +282,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -297,10 +297,10 @@
      ],
      "enonce": "L'interprète, ancienne infirmière, vous dit : « C'est une infection urinaire, donnez-lui un antibiotique. » Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Suivre son avis d'infirmière",
-      "Continuer sans interprète",
-      "Lui demander d'examiner la patiente",
-      "Noter son diagnostic au dossier",
+      "Demander une analyse d'urine selon son hypothèse",
+      "Lui demander ce qui l'a menée à cette conclusion",
+      "Mettre fin à l'appel et poursuivre avec le mari",
+      "La remercier et noter son avis au dossier",
       "La ramener à la traduction des propos"
      ],
      "bonnes": [
@@ -308,10 +308,10 @@
      ],
      "explication": "Un interprète ne dirige pas l'entrevue ; c'est un risque connu quand il a été professionnel de la santé. Le jugement clinique vous revient.",
      "pourquoi_pas": {
-      "0": "Elle traduit ; elle n'a pas ce rôle.",
-      "1": "L'interprète reste nécessaire.",
-      "2": "Hors de son rôle.",
-      "3": "Son hypothèse n'est pas une donnée clinique."
+      "0": "L'analyse peut être utile, mais son rôle doit d'abord être clarifié.",
+      "1": "La discussion clinique avec l'interprète l'éloigne de son rôle.",
+      "2": "Un proche est un moins bon choix encore.",
+      "3": "Son avis n'est pas une évaluation clinique."
      },
      "sources": [
       {
@@ -321,7 +321,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -336,12 +336,12 @@
      ],
      "enonce": "Elle dit prendre « quelque chose de naturel » pour la douleur. Quelles questions sont les plus utiles ? Choisissez-en DEUX.",
      "choix": [
-      "« Pourquoi n'avez-vous rien dit avant ? »",
+      "« Avez-vous parlé de ce produit à votre mari ? »",
       "« Que contient ce produit, l'avez-vous ici ? »",
-      "« Savez-vous que cela ne marche pas ? »",
+      "« Savez-vous qu'il peut être dangereux ? »",
       "« Qui vous l'a conseillé ou préparé ? »",
-      "« Pouvez-vous le cesser tout de suite ? »",
-      "« Combien l'avez-vous payé ? »"
+      "« Accepteriez-vous un vrai médicament ? »",
+      "« Depuis quand avez-vous cessé d'en prendre ? »"
      ],
      "bonnes": [
       1,
@@ -350,10 +350,10 @@
      "a_choisir": 2,
      "explication": "On demande sans juger quels remèdes et quels praticiens la personne utilise : produits, contenu, source.",
      "pourquoi_pas": {
-      "0": "Un reproche qui ferme l'échange.",
-      "2": "Un jugement, avant même de savoir ce que c'est.",
-      "4": "Prématuré sans connaître le produit.",
-      "5": "Sans utilité clinique."
+      "0": "La question peut la mettre en difficulté sans aider l'évaluation.",
+      "2": "Elle juge avant de savoir ce que c'est.",
+      "4": "Le mot « vrai » dévalorise sa façon de se soigner.",
+      "5": "Elle dit en prendre encore."
      },
      "sources": [
       {
@@ -367,7 +367,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -389,21 +389,21 @@
      ],
      "enonce": "Quelle hypothèse devez-vous maintenant explorer activement ? Choisissez-en UNE.",
      "choix": [
-      "Une simulation pour obtenir un congé",
+      "Une carence en vitamine B12",
       "Une dépression",
-      "Un manque d'effort au cours",
-      "Une carence en vitamine D",
-      "Une migraine sans aura"
+      "Une céphalée par abus d'analgésiques",
+      "Une tuberculose extrapulmonaire",
+      "Une fibromyalgie"
      ],
      "bonnes": [
       1
      ],
      "explication": "Les réfugiés ont un risque accru de détresse et de dépression. La culture façonne l'expression des symptômes, souvent corporels.",
      "pourquoi_pas": {
-      "0": "Un jugement sans fondement.",
-      "2": "L'abandon du cours est un signe, pas une cause.",
-      "3": "N'explique pas l'ensemble.",
-      "4": "N'explique ni la fatigue ni le retrait."
+      "0": "Les bilans sont normaux, et elle n'explique pas le retrait.",
+      "2": "La prise n'est pas décrite comme fréquente, et le tableau dépasse la céphalée.",
+      "3": "La perte de poids la fait évoquer, mais il mange un repas par jour et n'a pas de fièvre.",
+      "4": "Elle n'explique pas l'arrêt de son cours ni son isolement."
      },
      "sources": [
       {
@@ -417,7 +417,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -432,21 +432,21 @@
      ],
      "enonce": "Comment aborder ce qu'il a vécu avant son arrivée ? Choisissez-en UNE.",
      "choix": [
-      "Lui demander un récit détaillé d'emblée",
-      "Attendre qu'il en parle, sans rien ouvrir",
+      "Lui demander un récit complet en une seule visite",
+      "Attendre qu'il en parle de lui-même",
       "Poser une question ouverte, à son rythme",
-      "Lui faire lire une liste de tortures",
-      "Demander à un compatriote de raconter"
+      "Lui faire remplir un questionnaire sur la torture",
+      "L'orienter vers un psychologue avant d'en parler"
      ],
      "bonnes": [
       2
      ],
      "explication": "On s'informe de tout le parcours : avant, pendant et après la migration. La question est directe, mais la personne choisit ce qu'elle raconte.",
      "pourquoi_pas": {
-      "0": "Un récit forcé peut raviver le trauma.",
-      "1": "Il pourrait ne jamais en parler.",
-      "3": "Brutal et sans soutien.",
-      "4": "Un bris de confidentialité."
+      "0": "Un récit imposé peut raviver la détresse.",
+      "1": "Il peut croire que le sujet ne vous intéresse pas.",
+      "3": "Un formulaire n'ouvre pas la relation.",
+      "4": "L'orientation peut venir, mais une question simple vous revient."
      },
      "sources": [
       {
@@ -460,7 +460,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -477,11 +477,11 @@
      "enonce": "Il a perdu ses proches et ne connaît personne ici. Que proposez-vous en plus du traitement de la dépression ? Choisissez-en DEUX.",
      "choix": [
       "Un lien avec un organisme communautaire",
-      "Un déménagement dans une autre ville",
+      "Un somnifère pour les trois prochains mois",
       "Un suivi régulier de son fonctionnement",
-      "Un arrêt de tout contact avec son pays",
-      "Une benzodiazépine à long terme",
-      "Une autre série de bilans sanguins"
+      "Un rappel de reprendre son cours de français",
+      "Une nouvelle imagerie du dos et de la tête",
+      "Une visite aux trois mois"
      ],
      "bonnes": [
       0,
@@ -490,10 +490,10 @@
      "a_choisir": 2,
      "explication": "Le réseau de soutien et le suivi du fonctionnement social et professionnel font partie des soins.",
      "pourquoi_pas": {
-      "1": "L'isolerait davantage.",
-      "3": "Coupe un lien peut-être précieux.",
-      "4": "Risque de dépendance, sans traiter la dépression.",
-      "5": "Les bilans sont déjà normaux."
+      "1": "L'usage prolongé expose à la dépendance.",
+      "3": "Le cours aidera, mais il l'a quitté à cause de ses symptômes.",
+      "4": "Les examens sont normaux ; en refaire renforce l'inquiétude.",
+      "5": "Avec une dépression et une perte de 5 kg, le suivi doit être plus rapproché."
      },
      "sources": [
       {
@@ -511,7 +511,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -526,21 +526,21 @@
      ],
      "enonce": "Il mentionne des tisanes préparées par un aîné de sa communauté. Comment poursuivez-vous ? Choisissez-en UNE.",
      "choix": [
-      "« Ces produits sont dangereux, cessez-les. »",
-      "« Cela n'a pas d'effet sur le moral. »",
-      "« Je préfère ne pas en tenir compte. »",
+      "« Je dois savoir si elles nuisent à l'antidépresseur. »",
+      "« Vous pouvez continuer, c'est sans danger. »",
+      "« Il vaut mieux les cesser le temps du traitement. »",
       "« Cela vous aide-t-il ? Que contiennent-elles ? »",
-      "« Votre aîné devrait suivre une formation. »"
+      "« Votre aîné sait-il que vous êtes malade ? »"
      ],
      "bonnes": [
       3
      ],
      "explication": "On s'informe des remèdes traditionnels avec respect : leur contenu, leur effet, le sens qu'ils ont pour la personne.",
      "pourquoi_pas": {
-      "0": "Une conclusion sans information.",
-      "1": "Un jugement qui ferme l'échange.",
-      "2": "Une interaction pourrait vous échapper.",
-      "4": "Méprisant."
+      "0": "L'interaction compte, mais l'entrée en matière paraît méfiante.",
+      "1": "On ne peut pas le dire sans connaître leur contenu.",
+      "2": "La consigne est prématurée et peut rompre la confiance.",
+      "4": "La question ne renseigne ni sur le contenu ni sur l'effet."
      },
      "sources": [
       {
@@ -554,7 +554,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

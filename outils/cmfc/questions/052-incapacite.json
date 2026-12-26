@@ -19,21 +19,21 @@
      ],
      "enonce": "Quelle question aide le plus à passer de la blessure à l'incapacité ? Choisissez-en UNE.",
      "choix": [
-      "« Combien mesurez-vous ? »",
+      "« Quelle est l'intensité de la douleur sur 10 ? »",
       "« Quelles tâches n'arrivez-vous plus à faire ? »",
-      "« Avez-vous eu une radiographie ? »",
-      "« Aimez-vous encore votre métier ? »",
-      "« Avez-vous déjà eu mal à l'autre épaule ? »"
+      "« Combien de journées avez-vous manquées ? »",
+      "« La douleur vous réveille-t-elle encore ? »",
+      "« Quel mouvement déclenche la douleur ? »"
      ],
      "bonnes": [
       1
      ],
      "explication": "L'incapacité naît de la rencontre entre une atteinte et des tâches précises. On demande donc la nature du travail et ce qui est limité.",
      "pourquoi_pas": {
-      "0": "Sans effet sur l'évaluation.",
-      "2": "L'image ne dit rien des tâches.",
-      "3": "Utile plus tard, mais ne décrit pas la limite.",
-      "4": "Précise l'atteinte, pas l'incapacité."
+      "0": "L'intensité ne dit pas ce qu'elle ne peut plus faire.",
+      "2": "L'absence est un effet ; elle ne précise pas les limites.",
+      "3": "La question suit le symptôme, pas la capacité de travail.",
+      "4": "Elle décrit l'atteinte, pas son effet sur les tâches."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -63,10 +63,10 @@
      "enonce": "Quelles autres sphères de sa vie devez-vous évaluer ? Choisissez-en DEUX.",
      "choix": [
       "Son revenu pendant l'arrêt",
-      "Son angle maximal d'élévation",
-      "Son aide pour les enfants",
       "Son avis sur une infiltration",
-      "Son usage de glace à l'épaule",
+      "Son aide pour les enfants",
+      "L'amplitude active de son épaule",
+      "Son usage du naproxène",
       "Ses anciennes blessures au bras"
      ],
      "bonnes": [
@@ -76,10 +76,10 @@
      "a_choisir": 2,
      "explication": "L'incapacité touche les finances, la famille, l'humeur et le travail. Une travailleuse autonome, seule avec deux enfants, est vulnérable.",
      "pourquoi_pas": {
-      "1": "C'est une mesure de l'examen, pas une sphère de sa vie.",
-      "3": "C'est un choix de traitement.",
-      "4": "C'est un soin de la blessure.",
-      "5": "Elles touchent le diagnostic, pas ses rôles."
+      "1": "La question touche le traitement, pas une sphère de vie.",
+      "3": "L'examen est déjà fait.",
+      "4": "L'information est utile, mais n'évalue pas les effets de l'incapacité.",
+      "5": "L'antécédent n'éclaire pas sa situation actuelle."
      },
      "sources": [
       {
@@ -93,7 +93,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -155,21 +155,21 @@
      ],
      "enonce": "Quel changement réduit le plus le risque de récidive ? Choisissez-en UNE.",
      "choix": [
-      "Porter une attelle rigide au travail",
-      "Prendre un anti-inflammatoire chaque matin",
-      "Régler la chaise des clientes plus bas",
-      "Travailler plus vite pour finir tôt",
-      "Dormir sur l'épaule atteinte"
+      "Porter une attelle au travail",
+      "Prendre du naproxène avant chaque quart",
+      "Baisser la chaise des clientes",
+      "Alterner le bras droit et le bras gauche",
+      "Prendre une pause plus longue à midi"
      ],
      "bonnes": [
       2
      ],
      "explication": "Abaisser la chaise évite les bras levés : une mesure d'ergonomie simple, à la source du problème.",
      "pourquoi_pas": {
-      "0": "L'immobilisation enraidit l'épaule.",
-      "1": "Un médicament ne corrige pas la cause.",
-      "3": "La cadence augmente la charge.",
-      "4": "Comprime l'épaule."
+      "0": "Immobiliser l'épaule l'affaiblit et la raidit.",
+      "1": "Il masque la douleur sans changer la cause.",
+      "3": "Elle est droitière, et les deux bras resteraient levés.",
+      "4": "Le repos aide, mais dix heures de bras levés demeurent."
      },
      "sources": [
       {
@@ -183,7 +183,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -206,20 +206,20 @@
      "enonce": "Quelle question posez-vous en premier ? Choisissez-en UNE.",
      "choix": [
       "« Êtes-vous tombée cette année ? »",
-      "« Dormez-vous bien ? »",
-      "« Mangez-vous assez de fibres ? »",
-      "« Voyez-vous vos petits-enfants ? »",
-      "« Avez-vous froid l'hiver ? »"
+      "« Avez-vous mal aux genoux la nuit ? »",
+      "« Prenez-vous le lorazépam chaque soir ? »",
+      "« Voulez-vous une aide pour le bain ? »",
+      "« Votre vue a-t-elle baissé depuis l'automne ? »"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les aînés parlent rarement de leurs chutes d'eux-mêmes. On pose la question chaque année et après tout changement de l'état.",
      "pourquoi_pas": {
-      "1": "Utile, mais moins urgent devant ces indices.",
-      "2": "Secondaire ici.",
-      "3": "À explorer ensuite, pour l'isolement.",
-      "4": "Peu utile."
+      "1": "La douleur compte, mais le bleu et la main au mur orientent vers les chutes.",
+      "2": "La question suivra : elle précise un facteur de risque de chute.",
+      "3": "L'aide se planifie une fois le risque évalué.",
+      "4": "Elle précise une cause possible, après avoir su si elle est tombée."
      },
      "sources": [
       {
@@ -233,7 +233,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -400,21 +400,21 @@
      ],
      "enonce": "Que retenez-vous de cet écart entre ses résultats et ses propos ? Choisissez-en UNE.",
      "choix": [
-      "Il exagère pour obtenir un congé",
+      "Sa dépression est mal évaluée par le questionnaire",
       "Son fonctionnement reste à évaluer",
-      "Son traitement a échoué",
-      "Il a besoin d'un autre anti-inflammatoire",
-      "Le questionnaire est à refaire demain"
+      "Son arthrite est plus active qu'à l'examen",
+      "La venlafaxine cause de la fatigue",
+      "Il cherche un arrêt de travail"
      ],
      "bonnes": [
       1
      ],
      "explication": "Contrôler les symptômes ne garantit pas le fonctionnement. Devant une maladie chronique, on cherche l'incapacité même quand les mesures s'améliorent.",
      "pourquoi_pas": {
-      "0": "Un jugement sans fondement.",
-      "2": "Les mesures indiquent le contraire.",
-      "3": "Ses articulations sont peu enflées.",
-      "4": "Il donnerait le même résultat."
+      "0": "Le score s'améliore ; ses propos portent sur ce qu'il arrive à faire.",
+      "2": "Les articulations sont peu enflées ; l'écart est ailleurs.",
+      "3": "C'est possible, mais il corrige jusqu'à minuit.",
+      "4": "Il n'a pas manqué une journée et veut enseigner."
      },
      "sources": [
       {
@@ -428,7 +428,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -445,11 +445,11 @@
      "enonce": "Quelles questions explorent le mieux ses difficultés ? Choisissez-en DEUX.",
      "choix": [
       "« Que laissez-vous tomber à la maison ? »",
-      "« Prenez-vous votre venlafaxine le matin ? »",
+      "« Combien d'heures dormez-vous ? »",
       "« Qu'est-ce qui est le plus dur au travail ? »",
-      "« Voulez-vous augmenter le méthotrexate ? »",
-      "« Vos résultats sanguins sont-ils normaux ? »",
-      "« Votre humeur va mieux, n'est-ce pas ? »"
+      "« Avez-vous encore des raideurs le matin ? »",
+      "« Votre humeur est-elle meilleure qu'avant ? »",
+      "« Aimeriez-vous un arrêt de travail ? »"
      ],
      "bonnes": [
       0,
@@ -458,10 +458,10 @@
      "a_choisir": 2,
      "explication": "On explore les sphères physique, émotionnelle et sociale : travail, famille, loisirs, argent.",
      "pourquoi_pas": {
-      "1": "Elle porte sur le médicament, pas sur sa vie quotidienne.",
-      "3": "Ses articulations sont peu enflées ; la question revient aux médicaments.",
-      "4": "Elle ne dit rien de son fonctionnement.",
-      "5": "Cette question suggère la réponse et ferme la discussion."
+      "1": "La réponse est connue : six heures.",
+      "3": "La question suit un symptôme déjà décrit.",
+      "4": "Le questionnaire y répond déjà.",
+      "5": "La question propose une solution avant d'avoir compris le problème."
      },
      "sources": [
       {
@@ -475,7 +475,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -491,21 +491,21 @@
      ],
      "enonce": "Il veut continuer à enseigner. Quel plan convient ? Choisissez-en UNE.",
      "choix": [
-      "Un congé d'invalidité permanent",
-      "Une dose plus forte d'antidépresseur seulement",
-      "Des mesures d'adaptation au travail et un suivi",
-      "Une démission pour réduire le stress",
-      "Un congé jusqu'à la prochaine rentrée"
+      "Un arrêt de travail jusqu'à la prochaine rentrée",
+      "Un ajustement du méthotrexate et de la venlafaxine",
+      "Des tâches adaptées, un traitement et un suivi",
+      "Un retour aux cours de piano pour se détendre",
+      "Une invalidité à long terme"
      ],
      "bonnes": [
       2
      ],
      "explication": "Une approche globale joint le traitement, l'adaptation des tâches, l'activité physique et un suivi régulier avec le milieu de travail.",
      "pourquoi_pas": {
-      "0": "Il veut et peut travailler.",
-      "1": "Ses symptômes sont déjà mieux contrôlés.",
-      "3": "Il perdrait un rôle qui compte pour lui.",
-      "4": "Une absence longue allonge l'incapacité."
+      "0": "Il veut enseigner, et un long arrêt rend le retour plus difficile.",
+      "1": "Ses maladies sont maîtrisées ; c'est le fonctionnement qui ne suit pas.",
+      "3": "Le loisir aide, mais ne change pas la charge de travail.",
+      "4": "Il fonctionne encore, et des mesures simples n'ont pas été essayées."
      },
      "sources": [
       {
@@ -523,7 +523,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -539,10 +539,10 @@
      ],
      "enonce": "L'école demande au médecin « le diagnostic et la liste des médicaments ». Que transmettez-vous, avec son accord ? Choisissez-en UNE.",
      "choix": [
-      "Le dossier complet",
       "Le diagnostic, sans les médicaments",
-      "Une lettre qui dit « malade »",
-      "Une réponse verbale à la direction",
+      "Le diagnostic physique, sans la dépression",
+      "Le dossier des douze derniers mois",
+      "Une lettre qui le déclare apte, sans détail",
       "Ses limites et capacités de travail"
      ],
      "bonnes": [
@@ -550,10 +550,10 @@
      ],
      "explication": "L'employeur a besoin des capacités fonctionnelles pour adapter les tâches, pas du diagnostic.",
      "pourquoi_pas": {
-      "0": "Bris de confidentialité.",
-      "1": "Le diagnostic n'est pas nécessaire à l'adaptation.",
-      "2": "Trop vague pour adapter les tâches.",
-      "3": "Sans trace ni limites claires."
+      "0": "Le diagnostic n'est pas nécessaire pour adapter les tâches.",
+      "1": "Le problème reste le même : l'école a besoin des capacités.",
+      "2": "On transmet le minimum utile.",
+      "3": "Elle n'aide pas l'école à adapter ses tâches."
      },
      "sources": [
       {
@@ -563,7 +563,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

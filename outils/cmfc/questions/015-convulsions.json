@@ -20,20 +20,20 @@
      "enonce": "Quelle est votre première intervention ? Choisissez-en UNE.",
      "choix": [
       "La placer sur le côté et aspirer les sécrétions",
-      "Lui ouvrir la bouche pour y glisser un objet",
-      "La maintenir fermement pour freiner les mouvements",
-      "Attendre la fin de la crise avant d'intervenir",
-      "Lui faire boire du jus sucré à petites gorgées"
+      "L'intuber sans attendre, car elle a 89 % de saturation",
+      "Poser une voie intraosseuse pour le lorazépam",
+      "Lui insérer une canule dans la bouche",
+      "Lui donner un bolus de phénytoïne"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), le maintien inadéquat des voies respiratoires est le risque immédiat le plus grave de l'état de mal épileptique. On place l'enfant sur le côté et on aspire les sécrétions facilement accessibles ; il ne faut pas forcer l'ouverture de la bouche. On donne ensuite de l'oxygène à 100 %.",
+     "explication": "Le maintien des voies respiratoires passe en premier : l'hypoxie est le danger immédiat. On place l'enfant sur le côté, on aspire les sécrétions accessibles et on donne de l'oxygène.",
      "pourquoi_pas": {
-      "1": "Il ne faut pas forcer l'ouverture de la bouche.",
-      "2": "Contenir les mouvements ne protège pas les voies respiratoires.",
-      "3": "L'état de mal est une urgence : on agit sans attendre la fin de la crise.",
-      "4": "Rien ne doit être donné par la bouche à un enfant en crise."
+      "1": "On dégage d'abord les voies respiratoires et on donne de l'oxygène.",
+      "2": "L'accès viendra ; une benzodiazépine peut aussi se donner par le nez ou la joue.",
+      "3": "On n'ouvre pas la bouche de force pendant une crise.",
+      "4": "La benzodiazépine vient d'abord, une fois les voies respiratoires dégagées."
      },
      "sources": [
       {
@@ -43,7 +43,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -98,20 +98,20 @@
      "enonce": "Quel examen faites-vous au chevet dès maintenant ? Choisissez-en UNE.",
      "choix": [
       "Une glycémie capillaire",
-      "Un électroencéphalogramme",
+      "Un dosage du sodium sérique",
+      "Un gaz capillaire",
       "Une TDM cérébrale",
-      "Une ponction lombaire",
-      "Un dosage d'antiépileptique"
+      "Une ponction lombaire"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon la Société canadienne de pédiatrie (SCP, état de mal épileptique convulsif, mise à jour 2026), une glycémie au chevet doit être obtenue d'emblée. Une glycémie de 3,3 mmol/L ou moins exige un bolus de dextrose. L'hypoglycémie est l'une des causes potentiellement mortelles de l'état de mal à diagnostiquer et à traiter immédiatement.",
+     "explication": "L'hypoglycémie est une cause rapide à corriger : à 3,3 mmol/L ou moins, on donne un bolus de dextrose.",
      "pourquoi_pas": {
-      "1": "L'EEG ne fait pas partie des premières mesures au chevet.",
-      "2": "L'imagerie peut être indiquée plus tard, selon le tableau clinique.",
-      "3": "La ponction lombaire est reportée en présence de signes d'hypertension intracrânienne et n'est pas la première mesure.",
-      "4": "Elle n'a pas d'épilepsie connue ni de traitement antiépileptique."
+      "1": "Il est utile, mais le résultat prend du temps, et une cause se corrige tout de suite au chevet.",
+      "2": "Il n'oriente pas vers une cause traitable aussi vite.",
+      "3": "Elle suit la stabilisation, si le tableau l'exige.",
+      "4": "Elle est contre-indiquée pendant une crise, et l'enfant n'a pas de fièvre."
      },
      "sources": [
       {
@@ -125,7 +125,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -239,20 +239,20 @@
      "enonce": "Quelle information est la plus utile pour savoir s'il s'agit d'une crise épileptique ? Choisissez-en UNE.",
      "choix": [
       "Le récit détaillé du collègue témoin",
-      "Le dosage de sa prolactine sérique",
-      "Son impression personnelle de l'épisode",
-      "Un électroencéphalogramme dans un an",
-      "Le résultat de sa dernière prise de sang"
+      "La morsure du côté de la langue",
+      "Le dosage de la CK et des lactates",
+      "Un électroencéphalogramme de routine",
+      "Ses trois nuits de travail de suite"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), le diagnostic ne repose pas sur un élément isolé, mais sur la description de l'événement, les symptômes associés et les autres renseignements. Une anamnèse détaillée doit être obtenue du patient et d'un témoin de l'événement, si possible, pour déterminer si une crise épileptique a probablement eu lieu.",
+     "explication": "Le diagnostic repose sur la description de l'événement et des symptômes qui l'accompagnent. Le témoin a vu ce que le patient ne peut pas raconter.",
      "pourquoi_pas": {
-      "1": "Un résultat isolé ne permet pas de poser le diagnostic.",
-      "2": "Il ne se souvient pas de l'épisode : le témoin en sait davantage.",
-      "3": "Un examen tardif n'aide pas à décrire l'épisode.",
-      "4": "Une analyse antérieure ne décrit pas l'épisode."
+      "1": "Elle appuie une crise, mais aucun signe isolé ne suffit.",
+      "2": "Ils montent aussi après un effort ou une syncope avec secousses.",
+      "3": "Il peut être normal entre les crises et ne remplace pas l'histoire.",
+      "4": "La privation de sommeil est un facteur déclenchant, pas un critère."
      },
      "sources": [
       {
@@ -262,7 +262,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -371,20 +371,20 @@
      "enonce": "Quel examen d'imagerie peut être envisagé en urgence chez cet adulte ? Choisissez-en UNE.",
      "choix": [
       "Une TDM cérébrale",
-      "Une échographie abdominale",
-      "Une radiographie du crâne",
-      "Une scintigraphie osseuse",
-      "Une coronarographie"
+      "Une radiographie de la colonne cervicale",
+      "Une IRM cérébrale",
+      "Une angio-TDM pulmonaire",
+      "Un doppler des carotides"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon les lignes directrices ontariennes sur l'épilepsie (2015, source provinciale), comme une hémorragie intracrânienne, un AVC ou une tumeur cérébrale peuvent se manifester par une crise chez l'adulte, une TDM cérébrale urgente peut être envisagée après une première crise. Un examen neurologique anormal ou un début focal augmentent la probabilité d'une TDM anormale.",
+     "explication": "Une hémorragie, un AVC ou une tumeur peuvent se révéler par une première crise chez l'adulte. Une TDM cérébrale urgente peut donc être envisagée.",
      "pourquoi_pas": {
-      "1": "L'échographie abdominale ne cherche pas une cause cérébrale de crise.",
-      "2": "La radiographie du crâne ne montre pas les lésions cérébrales.",
-      "3": "La scintigraphie osseuse n'a pas de rôle dans une première crise.",
-      "4": "La coronarographie ne cherche pas une cause cérébrale de crise."
+      "1": "Rien n'indique un trauma au cou.",
+      "2": "C'est le meilleur examen en différé, rarement l'examen d'urgence.",
+      "3": "Le tableau n'évoque pas une embolie.",
+      "4": "Il n'explore pas la cause d'une crise."
      },
      "sources": [
       {
@@ -394,7 +394,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -409,21 +409,21 @@
      ],
      "enonce": "Son bilan à l'urgence est normal. Que lui conseillez-vous au sujet de la conduite automobile ? Choisissez-en UNE.",
      "choix": [
-      "Attendre la fin d'une évaluation neurologique complète",
-      "Conduire dès demain matin s'il se sent bien reposé et alerte",
-      "Conduire seulement le jour pendant un mois",
-      "Conduire en évitant les autoroutes et les ponts",
-      "Conduire dès qu'il prend un antiépileptique"
+      "Attendre une évaluation neurologique complète",
+      "Attendre deux semaines sans autre épisode",
+      "Conduire de jour, sur de courts trajets",
+      "Conduire dès la prise d'un antiépileptique",
+      "Conduire, puisque son bilan est normal"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), après une crise unique non provoquée, le conducteur d'un véhicule non commercial peut conduire si une évaluation neurologique complète a été faite pour en trouver la cause, que l'épilepsie n'a pas été diagnostiquée, et que l'imagerie et l'EEG ne suggèrent pas un risque accru de récidive.",
+     "explication": "Après une crise unique non provoquée, il peut conduire un véhicule privé une fois l'évaluation neurologique complète faite, sans épilepsie trouvée.",
      "pourquoi_pas": {
-      "1": "Se sentir bien ne suffit pas : l'évaluation neurologique doit être faite d'abord.",
-      "2": "Une restriction d'horaire ne remplace pas l'évaluation exigée.",
-      "3": "Éviter certaines routes ne réduit pas le risque d'une nouvelle crise au volant.",
-      "4": "La prise d'un médicament ne remplace pas l'évaluation neurologique exigée."
+      "1": "Un délai court ne remplace pas l'évaluation de la cause.",
+      "2": "Une restriction d'horaire n'est pas la norme après une crise.",
+      "3": "Le médicament seul n'autorise pas la conduite.",
+      "4": "Un bilan d'urgence normal n'écarte pas l'épilepsie."
      },
      "nuance_qc": "Au Québec, une seule crise convulsive sans cause évidente après une investigation neurologique et cardiaque, avec un EEG sans activité épileptique, est essentiellement incompatible avec la conduite d'un véhicule de classe 5 pendant les trois mois qui suivent (guide de la SAAQ).",
      "sources": [
@@ -438,7 +438,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -795,20 +795,20 @@
      "enonce": "Que doit-il faire s'il refait une crise une fois sa conduite reprise ? Choisissez-en UNE.",
      "choix": [
       "Cesser de conduire et aviser l'autorité et son médecin",
-      "Doubler sa dose et continuer de conduire",
-      "Conduire seulement de jour pendant un mois",
-      "Attendre une deuxième crise avant d'aviser qui que ce soit",
-      "Aviser son assureur et continuer de conduire"
+      "Cesser de conduire jusqu'à la hausse de sa dose",
+      "Conduire et aviser son médecin à la prochaine visite",
+      "Aviser son médecin, seul juge de la conduite",
+      "Cesser de conduire pendant deux semaines"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon la norme canadienne d'aptitude à conduire du CCATM (2021), le conducteur atteint d'épilepsie doit cesser de conduire et aviser l'autorité responsable des permis et son médecin s'il fait une crise.",
+     "explication": "Un conducteur atteint d'épilepsie qui fait une crise cesse de conduire et avise l'autorité des permis et son médecin.",
      "pourquoi_pas": {
-      "1": "Modifier seul sa dose n'est pas sécuritaire et ne permet pas de continuer à conduire.",
-      "2": "Une restriction d'horaire n'est pas prévue après une crise.",
-      "3": "Il doit cesser de conduire dès la première crise.",
-      "4": "L'avis à l'assureur ne remplace pas l'arrêt de la conduite."
+      "1": "Le changement de dose ne suffit pas pour reprendre.",
+      "2": "Il doit cesser aussitôt.",
+      "3": "L'autorité responsable des permis doit aussi être avisée.",
+      "4": "La reprise dépend d'une évaluation, pas d'un délai aussi court."
      },
      "sources": [
       {
@@ -818,7 +818,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

@@ -19,21 +19,21 @@
      ],
      "enonce": "Que faites-vous d'abord ? Choisissez-en UNE.",
      "choix": [
-      "Le voir maintenant et prévenir les patients en attente",
-      "Lui donner un long rendez-vous pour la semaine prochaine",
-      "Le diriger vers une clinique sans rendez-vous",
-      "Lui remettre une ordonnance par la secrétaire",
-      "Lui demander d'écrire ses problèmes et de revenir"
+      "Le recevoir maintenant et évaluer le danger",
+      "Lui offrir la première plage libre demain matin",
+      "Le diriger vers le service Info-Social 811",
+      "Demander à l'infirmière de lui donner à manger",
+      "L'envoyer à l'urgence psychiatrique"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une crise ne se planifie pas. On prend le temps nécessaire, même sans rendez-vous, surtout pour évaluer le danger.",
      "pourquoi_pas": {
-      "1": "Un délai d'une semaine laisse une personne en crise sans évaluation du risque.",
-      "2": "Vous le connaissez depuis dix ans ; l'envoyer ailleurs brise la continuité.",
-      "3": "Un médicament sans évaluation est risqué.",
-      "4": "La consigne retarde l'évaluation et le laisse seul."
+      "1": "Le risque suicidaire doit être évalué avant qu'il reparte.",
+      "2": "La ligne est utile, mais il est devant vous et vous connaissez son histoire.",
+      "3": "Le geste est bon, mais ne remplace pas l'évaluation du danger.",
+      "4": "Rien n'indique encore un danger immédiat ; on l'évalue d'abord."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -64,20 +64,20 @@
      "enonce": "Quelle réponse l'aide le plus au début de l'entretien ? Choisissez-en UNE.",
      "choix": [
       "« C'est beaucoup d'un seul coup ; racontez-moi. »",
-      "« Vous trouverez un meilleur emploi, c'est certain. »",
-      "« D'autres ont vécu bien pire et s'en sont sortis. »",
-      "« Calmez-vous, sinon je ne pourrai pas vous aider. »",
-      "« Votre conjointe a sûrement ses raisons, non ? »"
+      "« Avant tout, avez-vous des idées suicidaires ? »",
+      "« Vous avez déjà traversé des épreuves semblables. »",
+      "« Voyons ce qu'on peut régler en premier. »",
+      "« Je peux vous prescrire de quoi dormir ce soir. »"
      ],
      "bonnes": [
       0
      ],
      "explication": "L'écoute active, l'empathie et la validation de l'émotion diminuent la détresse et permettent d'explorer la situation.",
      "pourquoi_pas": {
-      "1": "Une réassurance prématurée ferme la discussion.",
-      "2": "La comparaison minimise sa souffrance.",
-      "3": "Cette condition ajoute de la pression.",
-      "4": "La question prend parti et le met sur la défensive."
+      "1": "La question viendra vite, mais ouvrir par elle coupe l'expression de la détresse.",
+      "2": "La phrase rassure trop vite et minimise ce qu'il vit.",
+      "3": "La résolution de problèmes vient après l'écoute.",
+      "4": "Un médicament n'est pas la première réponse à une crise."
      },
      "sources": [
       {
@@ -91,7 +91,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -214,20 +214,20 @@
      "enonce": "Que faites-vous du lorazépam ? Choisissez-en UNE.",
      "choix": [
       "Convenir dès maintenant d'un plan de baisse et d'arrêt",
-      "Le renouveler pour un an, puisqu'elle dort encore si mal",
-      "L'arrêter aujourd'hui, sans autre mesure",
+      "Le renouveler un mois, puis en rediscuter",
+      "Le cesser aujourd'hui, car elle est endormie",
       "Le remplacer par de la quétiapine au coucher",
-      "Doubler la dose du soir jusqu'à son relogement"
+      "Garder seulement la dose du soir, sans date de fin"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une benzodiazépine commencée durant une crise ne se poursuit pas sans révision. Le plan de diminution et d'arrêt se discute tôt avec la personne.",
      "pourquoi_pas": {
-      "1": "Une ordonnance longue favorise la dépendance.",
-      "2": "Après deux semaines de prise régulière, un arrêt brusque peut causer un rebond.",
-      "3": "Un antipsychotique est déconseillé pour l'insomnie primaire.",
-      "4": "Une hausse augmente la sédation et la dépendance."
+      "1": "On repousse la question et la dépendance s'installe.",
+      "2": "Après deux semaines de prises régulières, un arrêt brusque peut causer un rebond d'anxiété et d'insomnie.",
+      "3": "Un antipsychotique n'est pas indiqué pour l'insomnie d'une crise.",
+      "4": "La dose baisse, mais l'usage se prolonge sans plan."
      },
      "sources": [
       {
@@ -245,7 +245,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -261,20 +261,20 @@
      "enonce": "Que vous inspirent ses soirées de jeu en ligne ? Choisissez-en UNE.",
      "choix": [
       "Une stratégie d'adaptation à explorer sans jugement",
-      "Un loisir utile à encourager jusqu'à son relogement complet",
-      "Une preuve qu'elle se remet bien de l'incendie",
-      "Un sujet privé qui ne concerne pas ses soins",
-      "Un trouble de la personnalité à confirmer"
+      "Un trouble de jeu à traiter sans tarder",
+      "Un effet du lorazépam sur son jugement",
+      "Un signe de trouble de stress post-traumatique",
+      "Un répit utile, sans suite à donner"
      ],
      "bonnes": [
       0
      ],
      "explication": "Après une crise, on cherche les façons nuisibles de s'adapter : jeu, alcool, drogues, tabac, alimentation. On demande aussi combien elle y dépense.",
      "pourquoi_pas": {
-      "1": "Le jeu utilisé pour fuir peut devenir problématique, surtout avec un manque d'argent.",
-      "2": "Elle se dit à bout et dort mal.",
-      "3": "Les conduites d'adaptation font partie de l'évaluation.",
-      "4": "Un comportement récent après un sinistre ne pose pas ce diagnostic."
+      "1": "Deux semaines de jeu pour ne pas penser ne suffisent pas à ce diagnostic.",
+      "2": "Elle décrit clairement une façon d'éviter ses pensées.",
+      "3": "L'évitement peut en faire partie, mais ce seul signe ne suffit pas.",
+      "4": "Une stratégie d'évitement peut devenir nuisible ; on l'explore."
      },
      "sources": [
       {
@@ -284,7 +284,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -299,21 +299,21 @@
      ],
      "enonce": "Que répondez-vous à sa demande d'argent ? Choisissez-en UNE.",
      "choix": [
-      "Refuser avec tact et l'aider à joindre un service d'aide",
-      "Lui prêter la somme, mais en lui demandant un reçu bien signé",
-      "Lui donner l'argent, sans l'inscrire au dossier",
-      "Demander à la secrétaire de lui avancer la somme",
-      "Lui offrir de travailler à la clinique en échange"
+      "Refuser avec tact et l'aider à joindre un service",
+      "Lui prêter la somme, avec une entente écrite",
+      "Lui donner la somme de façon anonyme",
+      "Refuser et passer à un autre sujet",
+      "Demander à sa sœur de lui prêter la somme"
      ],
      "bonnes": [
       0
      ],
      "explication": "Prêter de l'argent franchit les limites professionnelles et transforme la relation. On oriente vers les ressources communautaires.",
      "pourquoi_pas": {
-      "1": "Un reçu ne rend pas le prêt acceptable.",
-      "2": "Le geste brouille la relation et le cacher aggrave le problème.",
-      "3": "Déléguer le prêt au personnel franchit la même limite.",
-      "4": "Un échange de services crée une double relation."
+      "1": "Une entente ne change rien : le prêt transforme la relation de soins.",
+      "2": "Le don reste un geste financier entre médecin et patiente, et il est caché.",
+      "3": "Son besoin est réel ; on l'aide à trouver une ressource.",
+      "4": "On n'intervient pas auprès de la famille sans son accord."
      },
      "sources": [
       {
@@ -327,7 +327,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -477,20 +477,20 @@
      "enonce": "Que faites-vous maintenant ? Choisissez-en UNE.",
      "choix": [
       "Vous présenter et l'aider à se situer ici et maintenant",
-      "Lui demander de raconter toute l'agression passée en détail",
-      "Lui dire de fermer les yeux et de se détendre",
-      "La maintenir en place pour fermer la plaie",
-      "Lui administrer un sédatif avant tout échange"
+      "Lui demander ce que cette scène lui rappelle",
+      "La toucher doucement à l'épaule pour la ramener",
+      "Demander une tomodensitométrie de la tête sans délai",
+      "Lui donner du lorazépam avant de poursuivre"
      ],
      "bonnes": [
       0
      ],
      "explication": "L'ancrage ramène l'attention au présent : dire qui on est, où elle est, lui faire nommer ce qu'elle voit, les yeux ouverts.",
      "pourquoi_pas": {
-      "1": "Le récit détaillé peut aggraver la détresse ; on se limite à ce qui est utile aux soins.",
-      "2": "Le mot « détendez-vous » et les yeux fermés peuvent être eux-mêmes déclencheurs.",
-      "3": "La contention est traumatisante, surtout pour une personne déjà agressée.",
-      "4": "La sédation sans consentement enlève encore du contrôle."
+      "1": "Revenir au trauma pendant la dissociation peut l'aggraver.",
+      "2": "Un contact non consenti peut être vécu comme une agression.",
+      "3": "La réaction a suivi le rideau tiré et l'ordre de s'étendre ; l'examen est normal.",
+      "4": "Un sédatif n'est pas la première mesure et brouille l'évaluation."
      },
      "sources": [
       {
@@ -508,7 +508,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -524,20 +524,20 @@
      "enonce": "Elle répond de nouveau. Comment poursuivez-vous la réparation de la plaie ? Choisissez-en UNE.",
      "choix": [
       "Lui offrir des choix et expliquer chaque étape",
-      "Agir vite, sans parler, pour abréger la visite",
-      "Reporter la réparation à la semaine suivante",
-      "Demander à l'agent de rester près du lit",
-      "Lui promettre qu'elle n'aura plus peur ici"
+      "Lui offrir une sédation pour abréger le geste",
+      "Procéder vite, en expliquant à la fin",
+      "Demander à l'agent de rester pour la rassurer",
+      "Remettre la réparation à demain"
      ],
      "bonnes": [
       0
      ],
      "explication": "La sécurité, la confiance, le choix et la collaboration sont les principes des soins qui tiennent compte des traumas.",
      "pourquoi_pas": {
-      "1": "Le silence et la rapidité renforcent la perte de contrôle.",
-      "2": "Une plaie se ferme dans les heures qui suivent.",
-      "3": "L'agent est associé à l'élément déclencheur.",
-      "4": "On évite les promesses qu'on ne peut pas tenir."
+      "1": "La perte de contrôle peut raviver le trauma ; on lui offre d'abord des choix.",
+      "2": "L'explication doit précéder chaque étape.",
+      "3": "La présence de l'agent a contribué à la réaction.",
+      "4": "La plaie se ferme aujourd'hui, à son rythme."
      },
      "sources": [
       {
@@ -551,7 +551,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -573,21 +573,21 @@
      ],
      "enonce": "Quelle est votre première action ? Choisissez-en UNE.",
      "choix": [
-      "Vous présenter, garder votre calme et évaluer le passager",
-      "Exiger un atterrissage immédiat avant d'avoir vu le passager",
-      "Attendre de voir si un autre médecin se propose",
-      "Demander au passager s'il a une assurance médicale",
-      "Lui faire signer une décharge de responsabilité"
+      "Vous présenter, puis évaluer le passager",
+      "Demander un déroutement de l'avion",
+      "Lui donner l'AAS de la trousse de bord",
+      "Laisser l'infirmière commencer l'évaluation",
+      "Demander au personnel sa liste de médicaments"
      ],
      "bonnes": [
       0
      ],
      "explication": "En situation imprévue, on agit avec calme et méthode : se présenter, sécuriser les lieux, évaluer, puis décider.",
      "pourquoi_pas": {
-      "1": "La décision se prend avec l'équipage, à partir d'une évaluation.",
-      "2": "Attendre retarde des soins peut-être vitaux ; au Québec, l'aide est même une obligation légale.",
-      "3": "L'assurance n'a pas de place dans une urgence.",
-      "4": "Une décharge n'est pas exigée et fait perdre du temps."
+      "1": "La décision se prend après l'évaluation, avec le soutien au sol.",
+      "2": "L'AAS suit une évaluation rapide, dont la recherche d'une allergie.",
+      "3": "Son aide est précieuse, mais vous prenez la direction des soins.",
+      "4": "L'information viendra ; l'état du passager passe d'abord."
      },
      "sources": [
       {
@@ -601,7 +601,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -621,11 +621,11 @@
       "L'oxygène et la trousse de bord",
       "Le soutien médical au sol, par radio",
       "La nitroglycérine d'un autre passager",
-      "Les conseils des passagers voisins",
-      "Un appel à son médecin de famille",
-      "Les bagages de la soute",
-      "Une application médicale en ligne",
-      "Un atterrissage immédiat en terrain dégagé"
+      "Le tracé cardiaque de la montre d'un passager",
+      "Un passager qui a déjà fait un infarctus",
+      "Son médecin de famille, par téléphone",
+      "Ses médicaments, dans la soute",
+      "Une application d'aide à la décision"
      ],
      "bonnes": [
       0,
@@ -635,12 +635,12 @@
      "a_choisir": 3,
      "explication": "On repère les personnes compétentes et le matériel disponible, et on demande de l'aide tôt.",
      "pourquoi_pas": {
-      "3": "Un médicament d'autrui n'est ni vérifié ni sûr ; on utilise la trousse de bord.",
-      "4": "Ils nuisent au calme et à la confidentialité.",
-      "5": "Il est injoignable en vol et retarde les soins.",
-      "6": "Ils sont inaccessibles en vol.",
-      "7": "Le service au sol, joint par radio, donne un avis adapté à la situation.",
-      "8": "La décision de dérouter revient au commandant, vers une piste."
+      "3": "On n'utilise pas le médicament d'autrui sans avis ; la trousse de bord passe d'abord.",
+      "4": "Il ne permet pas d'écarter un infarctus et fait perdre du temps.",
+      "5": "Son expérience ne remplace pas une formation en soins.",
+      "6": "Il n'aiderait pas à une décision immédiate.",
+      "7": "La soute n'est pas accessible en vol.",
+      "8": "La connexion est incertaine, et le soutien au sol est plus sûr."
      },
      "sources": [
       {
@@ -654,7 +654,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -670,20 +670,20 @@
      "enonce": "Jusqu'où vont vos soins dans ce contexte ? Choisissez-en UNE.",
      "choix": [
       "Des soins de base, jusqu'au relais aux secours",
-      "Les mêmes soins que dans une salle d'urgence",
-      "Une surveillance à distance, sans intervenir",
-      "Des gestes invasifs, vu l'éloignement de la piste",
-      "Un avis verbal, sans toucher au passager"
+      "Les soins habituels d'une salle d'urgence",
+      "Des conseils à l'infirmière, qui donne les soins",
+      "Une surveillance, sans donner de médicament",
+      "Les soins que demande le personnel de bord"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les soins possibles hors d'un milieu clinique sont plus simples. On répond au danger immédiat avec ce qui est disponible, puis on transfère les soins aux secours.",
      "pourquoi_pas": {
-      "1": "Les moyens d'une salle d'urgence n'existent pas à bord.",
-      "2": "S'abstenir d'agir ne répond pas au danger.",
-      "3": "Un geste invasif sans matériel ni surveillance expose à un tort.",
-      "4": "L'évaluation demande un examen, avec son accord."
+      "1": "Le matériel et le milieu ne le permettent pas.",
+      "2": "Vous êtes le médecin présent ; vous évaluez le passager vous-même.",
+      "3": "Un traitement simple, comme l'AAS, peut être indiqué.",
+      "4": "Le jugement clinique vous revient."
      },
      "sources": [
       {
@@ -697,7 +697,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -720,20 +720,20 @@
      "enonce": "Pourquoi l'accompagnement à l'urgence était-il le bon choix ? Choisissez-en UNE.",
      "choix": [
       "Le risque suicidaire était élevé et immédiat",
-      "Le personnel ne voulait plus lui parler",
-      "La clinique fermait dans l'heure suivante",
-      "Le congédiement exigeait un certificat",
-      "Les menaces méritaient une sanction"
+      "Les menaces envers la secrétaire étaient graves",
+      "Un médecin de famille ne peut évaluer ce risque",
+      "La perte d'emploi est un critère d'hospitalisation",
+      "Son attente d'une heure avait aggravé la crise"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une intention exprimée avec un moyen à portée constitue un risque élevé et immédiat : on envoie à l'urgence, accompagné.",
      "pourquoi_pas": {
-      "1": "Le malaise du personnel se traite autrement.",
-      "2": "L'horaire ne détermine pas le niveau de risque.",
-      "3": "Un certificat ne demande pas l'urgence.",
-      "4": "L'urgence sert à protéger, pas à punir."
+      "1": "Elles demandent un plan de sécurité, mais c'est le risque suicidaire qui commande l'urgence.",
+      "2": "Il le peut ; le danger immédiat justifie l'urgence.",
+      "3": "C'est un facteur de stress, pas un critère.",
+      "4": "L'attente a pu jouer, mais ne justifie pas l'envoi à l'urgence."
      },
      "sources": [
       {
@@ -747,7 +747,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -765,12 +765,12 @@
       "Une procédure d'urgence écrite",
       "Une formation du personnel",
       "Un bouton d'alarme à l'accueil",
-      "Un refus des patients en crise",
-      "Une porte barrée de l'intérieur",
-      "Un seul employé sur place le soir",
-      "Des chaises entre lui et la sortie",
-      "Un silence sur l'incident d'hier",
-      "Une fouille de chaque patient"
+      "Un seul employé le soir",
+      "Un refus écrit après un cri",
+      "Une porte d'accueil verrouillée",
+      "Un appel à la police d'emblée",
+      "Un transfert de ces patients",
+      "Une caméra comme mesure principale"
      ],
      "bonnes": [
       0,
@@ -780,12 +780,12 @@
      "a_choisir": 3,
      "explication": "Un plan de sécurité écrit, connu du personnel, avec un moyen d'appeler à l'aide et des sorties dégagées, prépare le milieu aux crises.",
      "pourquoi_pas": {
-      "3": "Refuser ces patients les prive de soins.",
-      "4": "Une porte barrée empêche de fuir ou de recevoir de l'aide.",
-      "5": "Un employé seul est plus vulnérable.",
-      "6": "Les meubles ne doivent pas bloquer la sortie.",
-      "7": "Une rencontre après l'événement aide l'équipe.",
-      "8": "La fouille systématique est disproportionnée et stigmatisante."
+      "3": "Le personnel ne doit pas être isolé.",
+      "4": "On prévoit une réponse graduée, pas une exclusion automatique.",
+      "5": "Elle peut coincer le personnel avec la personne.",
+      "6": "La réponse doit être proportionnée au danger.",
+      "7": "Les crises surviennent partout ; l'équipe doit s'y préparer.",
+      "8": "Elle enregistre, mais n'appelle pas à l'aide."
      },
      "sources": [
       {
@@ -803,7 +803,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -818,21 +818,21 @@
      ],
      "enonce": "Comment disposez-vous les bureaux de consultation ? Choisissez-en UNE.",
      "choix": [
-      "Le personnel près de la sortie, sans meuble pour la bloquer",
-      "Le bureau contre la porte pour décourager les départs",
-      "Le patient et le médecin assis face à face, dans le coin du fond",
-      "Des objets lourds sur le bureau pour pouvoir se défendre",
-      "Une porte verrouillée dès le début de chaque consultation"
+      "Le personnel près d'une sortie dégagée",
+      "Le patient près de la porte, le personnel au fond",
+      "Le bureau entre les deux, devant la porte",
+      "Les deux chaises au fond, loin du corridor",
+      "La porte verrouillée, avec la clé au bureau"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une sortie rapide et dégagée évite que quelqu'un soit coincé.",
      "pourquoi_pas": {
-      "1": "Un meuble devant la porte empêche de sortir.",
-      "2": "Le coin du fond coince les deux personnes.",
-      "3": "Un objet lourd peut devenir une arme.",
-      "4": "Une porte verrouillée empêche la fuite et l'arrivée d'aide."
+      "1": "Le personnel pourrait être coincé.",
+      "2": "Un meuble devant la sortie la bloque.",
+      "3": "Personne ne pourrait sortir vite.",
+      "4": "Une porte verrouillée retarde la sortie et l'aide."
      },
      "sources": [
       {
@@ -842,7 +842,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

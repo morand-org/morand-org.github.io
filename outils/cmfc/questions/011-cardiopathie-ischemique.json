@@ -144,21 +144,21 @@
           ],
           "enonce": "Elle a attendu une heure avant de venir, en voiture avec son fils. Quel conseil lui donner si de tels symptômes reviennent ? Choisissez-en UNE.",
           "choix": [
-            "Appeler le 9-1-1 sans attendre",
-            "Prendre rendez-vous au cabinet le lendemain",
-            "Se reposer une heure, puis réévaluer",
-            "Appeler une amie pour se faire conduire",
-            "Prendre un anti-inflammatoire et attendre"
+            "Appeler le 9-1-1 sans attendre et rester au repos",
+            "Venir plus vite à l'urgence, conduite par son fils",
+            "Appeler Info-Santé 811 pour savoir quoi faire",
+            "Croquer de l'AAS, puis attendre dix minutes",
+            "Prendre sa pression et venir si elle est élevée"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), devant les signes d'une crise cardiaque, il faut appeler le 9-1-1 ou le numéro d'urgence local immédiatement et faire chercher un défibrillateur externe automatisé.",
+          "explication": "Devant des signes de crise cardiaque, même sans douleur à la poitrine, on appelle le 9-1-1 tout de suite et on fait chercher un défibrillateur.",
           "pourquoi_pas": {
-            "1": "Devant des signes de crise cardiaque, Cœur + AVC recommande d'appeler le 9-1-1 immédiatement.",
-            "2": "Devant des signes de crise cardiaque, Cœur + AVC recommande d'appeler le 9-1-1 immédiatement.",
-            "3": "Devant des signes de crise cardiaque, Cœur + AVC recommande d'appeler le 9-1-1 immédiatement.",
-            "4": "Devant des signes de crise cardiaque, Cœur + AVC recommande d'appeler le 9-1-1 immédiatement."
+            "1": "Une arythmie peut survenir en route ; l'ambulance a un défibrillateur.",
+            "2": "L'appel retarde l'aide devant des signes d'infarctus.",
+            "3": "L'AAS ne remplace pas l'appel, et l'attente est dangereuse.",
+            "4": "Une pression normale n'écarte pas un infarctus."
           },
           "sources": [
             {
@@ -172,7 +172,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -365,20 +365,20 @@
           "enonce": "Comment lui présenter son risque pour l'aider à changer ses habitudes ? Choisissez-en UNE.",
           "choix": [
             "Par son âge cardiaque, comparé à son âge réel",
-            "Par la liste des médicaments qu'il pourrait prendre",
-            "Par les résultats d'un électrocardiogramme de repos",
-            "Par les complications possibles d'un pontage",
-            "Par sa pression artérielle de la journée seulement"
+            "Par une description de l'infarctus de son père",
+            "Par le résultat de son électrocardiogramme",
+            "Par son risque relatif, comparé à un non-fumeur",
+            "Par une liste de cibles à atteindre avant six mois"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Le CMFC demande d'élaborer le plan de réduction du risque en collaboration avec le patient. Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), informer le patient de son risque global améliore l'efficacité des changements ; des analogies comme « l'âge cardiovasculaire » ou « l'âge du cœur » peuvent l'aider à comprendre son risque.",
+          "explication": "Faire connaître à la personne son risque global rend les changements plus efficaces. L'âge cardiaque l'illustre simplement et aide à bâtir le plan avec elle.",
           "pourquoi_pas": {
-            "1": "La SCC propose de communiquer le risque global, par exemple avec l'âge cardiovasculaire ou l'âge du cœur.",
-            "2": "La SCC propose de communiquer le risque global, par exemple avec l'âge cardiovasculaire ou l'âge du cœur.",
-            "3": "La SCC propose de communiquer le risque global, par exemple avec l'âge cardiovasculaire ou l'âge du cœur.",
-            "4": "La SCC propose de communiquer le risque global, par exemple avec l'âge cardiovasculaire ou l'âge du cœur."
+            "1": "L'événement à 72 ans n'est pas précoce, et la peur motive peu.",
+            "2": "Un ECG de repos ne mesure pas son risque et n'est pas indiqué.",
+            "3": "Un risque relatif seul se comprend mal et peut exagérer.",
+            "4": "Le plan se bâtit avec lui, une fois le risque compris."
           },
           "sources": [
             {
@@ -388,7 +388,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -414,12 +414,12 @@
             "Ce qui a déclenché la douleur",
             "Combien de temps elle a duré",
             "Ce qui l'a soulagée",
-            "Sa température du matin",
-            "Ses heures de sommeil",
-            "Le nombre de pas de la journée",
-            "Ses apports en sel du jour",
-            "Sa saturation au repos",
-            "Son poids de la semaine"
+            "Sa pression au moment de la douleur",
+            "Son pouls au réveil",
+            "Son poids chaque matin",
+            "Le contenu de ses repas du jour",
+            "La couleur de ses selles",
+            "Son humeur avant de se coucher"
           ],
           "bonnes": [
             0,
@@ -427,14 +427,14 @@
             2
           ],
           "a_choisir": 3,
-          "explication": "Le CMFC demande de vérifier le contrôle des symptômes et l'observance dans le suivi de la cardiopathie ischémique. Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), la personne qui a une angine stable note ce qui la déclenche, combien de temps elle dure et ce qui a soulagé la douleur, prend ses médicaments exactement comme prescrits et garde sa nitroglycérine sur elle.",
+          "explication": "Pour chaque épisode d'angine, on note le déclencheur, la durée et ce qui a soulagé la douleur. Un changement dans ces éléments annonce une angine instable.",
           "pourquoi_pas": {
-            "3": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
-            "4": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
-            "5": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
-            "6": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
-            "7": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC.",
-            "8": "Cet élément ne fait pas partie du suivi d'un épisode d'angine proposé par Cœur + AVC."
+            "3": "La mesure peut aider, mais ne fait pas partie des trois éléments de base, et il oublie déjà.",
+            "4": "Il ne renseigne pas sur l'épisode.",
+            "5": "La pesée sert dans l'insuffisance cardiaque, qu'il n'a pas.",
+            "6": "Un repas lourd peut déclencher l'angine ; c'est alors le déclencheur qu'on note.",
+            "7": "Rien n'évoque un saignement.",
+            "8": "Elle ne décrit pas l'épisode."
           },
           "sources": [
             {
@@ -444,7 +444,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -503,21 +503,21 @@
           ],
           "enonce": "Que doit-il faire si la douleur dure plus de quelques minutes malgré le repos et la nitro ? Choisissez-en UNE.",
           "choix": [
-            "Appeler le 9-1-1 immédiatement",
-            "Prendre rendez-vous au cabinet cette semaine",
-            "Attendre une heure avant de réévaluer",
-            "Appeler la clinique le lendemain matin",
-            "Prendre un anti-inflammatoire"
+            "Appeler le 9-1-1 sans attendre, assis au repos",
+            "Prendre une quatrième dose, puis se coucher",
+            "Demander à sa fille de le conduire à l'urgence",
+            "Appeler la clinique pour un rendez-vous le jour même",
+            "Prendre une dose de plus de son bêtabloquant"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), si l'angine dure plus de quelques minutes, il faut appeler le 9-1-1 ou le numéro d'urgence local immédiatement. L'angine instable, qui ne cède ni au repos ni à la nitroglycérine, est une urgence médicale.",
+          "explication": "Une angine qui ne cède ni au repos ni à la nitroglycérine est instable : on appelle le 9-1-1.",
           "pourquoi_pas": {
-            "1": "Une angine qui dure plus de quelques minutes demande d'appeler le 9-1-1 immédiatement.",
-            "2": "Une angine qui dure plus de quelques minutes demande d'appeler le 9-1-1 immédiatement.",
-            "3": "Une angine qui dure plus de quelques minutes demande d'appeler le 9-1-1 immédiatement.",
-            "4": "Une angine qui dure plus de quelques minutes demande d'appeler le 9-1-1 immédiatement."
+            "1": "La répétition retarde l'aide.",
+            "2": "L'ambulance est plus sûre, à cause du risque d'arythmie.",
+            "3": "Une douleur qui persiste est une urgence.",
+            "4": "Il a déjà un pouls à 60, et l'aide serait retardée."
           },
           "sources": [
             {
@@ -531,7 +531,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -679,20 +679,20 @@
           "enonce": "Quelle réadaptation cardiaque lui proposer, vu la distance ? Choisissez-en UNE.",
           "choix": [
             "Un programme de réadaptation à domicile",
-            "Un repos strict pendant trois mois",
-            "Une réadaptation seulement s'il récidive",
-            "Une attente d'une place au centre éloigné",
-            "Une marche libre, sans programme ni suivi"
+            "Une réadaptation plus tard, s'il fait un autre épisode",
+            "Un programme au centre, une fois par mois",
+            "Un retour au travail comme exercice",
+            "Une marche libre, revue à trois mois"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la Société canadienne de cardiologie (SCC), citée par C-CHANGE (2022), la réadaptation cardiaque est recommandée pour la plupart des patients atteints d'une maladie cardiovasculaire documentée. Choisir avec soin (Société canadienne de cardiologie, 2025) recommande d'offrir la réadaptation à domicile, et pas seulement en centre, après un infarctus, une angine, une insuffisance cardiaque ou une revascularisation.",
+          "explication": "La réadaptation cardiaque est recommandée à la plupart des personnes qui ont une maladie cardiovasculaire. Un programme à domicile convient quand la distance empêche d'aller au centre.",
           "pourquoi_pas": {
-            "1": "La réadaptation cardiaque est recommandée après un infarctus, et un programme à domicile peut remplacer le programme en centre.",
-            "2": "La réadaptation cardiaque est recommandée après un infarctus, et un programme à domicile peut remplacer le programme en centre.",
-            "3": "La réadaptation cardiaque est recommandée après un infarctus, et un programme à domicile peut remplacer le programme en centre.",
-            "4": "La réadaptation cardiaque est recommandée après un infarctus, et un programme à domicile peut remplacer le programme en centre."
+            "1": "Elle est recommandée dès ce premier infarctus.",
+            "2": "La distance et la fréquence rendent l'abandon probable.",
+            "3": "Le travail ne remplace pas un programme encadré.",
+            "4": "Sans encadrement, il perd l'enseignement, le suivi et le soutien."
           },
           "sources": [
             {
@@ -706,7 +706,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -1004,22 +1004,22 @@
           "choix": [
             "Un stress émotionnel",
             "Un repas copieux",
-            "Une pression sur la paroi thoracique",
-            "Une rotation du tronc",
-            "Une inspiration profonde",
-            "Une quinte de toux"
+            "La pression du thorax",
+            "Une inspiration forte",
+            "La position couchée",
+            "Un mouvement du bras"
           ],
           "bonnes": [
             0,
             1
           ],
           "a_choisir": 2,
-          "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), l'angine stable est déclenchée par l'activité physique, le stress émotionnel, les repas copieux et le froid ou la chaleur extrêmes.",
+          "explication": "L'activité, le stress émotionnel, un repas copieux et les températures extrêmes déclenchent l'angine stable.",
           "pourquoi_pas": {
-            "2": "Ce n'est pas un déclencheur de l'angine stable ; Cœur + AVC nomme l'effort, le stress émotionnel, les repas copieux et les températures extrêmes.",
-            "3": "Ce n'est pas un déclencheur de l'angine stable ; Cœur + AVC nomme l'effort, le stress émotionnel, les repas copieux et les températures extrêmes.",
-            "4": "Ce n'est pas un déclencheur de l'angine stable ; Cœur + AVC nomme l'effort, le stress émotionnel, les repas copieux et les températures extrêmes.",
-            "5": "Ce n'est pas un déclencheur de l'angine stable ; Cœur + AVC nomme l'effort, le stress émotionnel, les repas copieux et les températures extrêmes."
+            "2": "Elle évoque une douleur musculosquelettique.",
+            "3": "Elle évoque une cause pleurale ou péricardique.",
+            "4": "Elle évoque le reflux.",
+            "5": "Il évoque une douleur de l'épaule ou de la paroi."
           },
           "sources": [
             {
@@ -1029,7 +1029,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -1045,20 +1045,20 @@
           "enonce": "Vous lui prescrivez de la nitroglycérine en vaporisateur. Quel conseil lui donner ? Choisissez-en UNE.",
           "choix": [
             "La garder sur elle en tout temps",
-            "La ranger dans la pharmacie de la maison",
-            "L'utiliser seulement après une heure de douleur",
-            "En prendre chaque matin, même sans douleur",
-            "Cesser ses autres médicaments quand elle l'utilise"
+            "La prendre debout, pour un effet plus rapide",
+            "La prendre avant chaque marche, sans exception",
+            "La garder au réfrigérateur pour la conserver",
+            "En prendre une seule dose par jour au plus"
           ],
           "bonnes": [
             0
           ],
           "explication": "Selon Cœur + AVC (Fondation des maladies du cœur et de l'AVC du Canada), la personne qui prend de la nitroglycérine doit la garder sur elle en tout temps et prendre ses médicaments exactement comme prescrits.",
           "pourquoi_pas": {
-            "1": "La nitroglycérine doit être gardée sur soi, pour être prise dès l'épisode.",
-            "2": "L'angine stable cède en 5 minutes au repos ou à la nitroglycérine ; une douleur qui dure plus de quelques minutes demande le 9-1-1.",
-            "3": "La nitroglycérine en vaporisateur sert à soulager un épisode, pas à être prise chaque matin.",
-            "4": "Les médicaments prescrits se prennent exactement comme prescrits."
+            "1": "Debout, elle risque une chute de tension ; on la prend assise.",
+            "2": "Une prise préventive est possible avant un effort prévu, mais ce n'est pas la règle de base.",
+            "3": "Elle doit être à portée de main, à la température ambiante.",
+            "4": "Une nouvelle dose est permise si la douleur persiste, en appelant le 9-1-1."
           },
           "sources": [
             {
@@ -1072,7 +1072,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
