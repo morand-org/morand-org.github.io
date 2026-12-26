@@ -238,14 +238,14 @@
      "enonce": "Quelles régions examinez-vous aujourd'hui en plus de ses mains ? Choisissez-en TROIS.",
      "choix": [
       "Les plantes des pieds",
-      "Le fond d'œil des deux yeux",
+      "Les plis derrière les oreilles seulement",
       "Le cuir chevelu",
-      "Les cordes vocales",
+      "Le fond des yeux, à l'ophtalmoscope",
       "La muqueuse de la bouche",
-      "Les conduits auditifs",
-      "Les fosses nasales",
-      "Le canal anal par anuscopie",
-      "Les sinus de la face"
+      "Les tympans et les conduits auditifs",
+      "Les fosses nasales, au spéculum",
+      "Le canal anal, par anuscopie",
+      "Le larynx, au miroir"
      ],
      "bonnes": [
       0,
@@ -255,12 +255,12 @@
      "a_choisir": 3,
      "explication": "Devant une lésion suspecte, on inspecte toute la peau, y compris les zones souvent oubliées : cuir chevelu, bouche, plantes, périnée et arrière du cou.",
      "pourquoi_pas": {
-      "1": "Il n'est pas un site de routine sans symptôme visuel.",
-      "3": "Elle n'a pas de dysphonie ; ce n'est pas un site de dépistage.",
-      "5": "Ils ne font pas partie des zones souvent oubliées.",
-      "6": "On n'y cherche pas un mélanome sans symptôme.",
-      "7": "L'inspection du périnée suffit sans symptôme.",
-      "8": "Ils ne s'examinent pas à l'œil et ne sont pas en cause."
+      "1": "L'examen couvre toute la peau, sans se limiter à un pli.",
+      "3": "Il n'est pas de routine devant une lésion de l'ongle.",
+      "5": "Ils ne font pas partie de l'examen de la peau.",
+      "6": "L'examen n'est pas utile sans symptôme.",
+      "7": "L'inspection du périnée suffit.",
+      "8": "Rien ne l'indique."
      },
      "sources": [
       {
@@ -274,7 +274,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -420,11 +420,11 @@
      "enonce": "Quels signes cherchez-vous à l'examen pour appuyer ce diagnostic ? Choisissez-en DEUX.",
      "choix": [
       "Des crépitements sous la peau",
-      "Une atteinte symétrique des jambes",
+      "Une bordure surélevée et bien nette",
       "Des phlyctènes hémorragiques",
-      "Des squames au centre",
-      "Une hyperpigmentation brune ancienne",
-      "Un prurit intense"
+      "Une traînée rouge vers l'aine",
+      "Une collection fluctuante",
+      "Une peau brune et épaissie à la cheville"
      ],
      "bonnes": [
       0,
@@ -433,10 +433,10 @@
      "a_choisir": 2,
      "explication": "Du gaz sous la peau, des phlyctènes hémorragiques, une nécrose et une progression fulminante appuient le diagnostic.",
      "pourquoi_pas": {
-      "1": "Elle oriente vers une dermatite de stase.",
-      "3": "Elles évoquent une dermatophytie ou un eczéma.",
-      "4": "Elle témoigne d'une insuffisance veineuse.",
-      "5": "Il évoque un eczéma ou une allergie."
+      "1": "Elle évoque un érysipèle.",
+      "3": "Elle évoque une lymphangite.",
+      "4": "Elle évoque un abcès.",
+      "5": "Elle évoque une insuffisance veineuse."
      },
      "sources": [
       {
@@ -450,7 +450,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -556,12 +556,12 @@
      ],
      "enonce": "Quelles régions de la peau examinez-vous en priorité, même sans plainte ? Choisissez-en DEUX.",
      "choix": [
-      "La nuque",
-      "Le sacrum",
-      "Le pli de l'aine",
-      "Les talons",
-      "Les cuisses",
-      "Le thorax"
+      "Les plis sous les seins",
+      "Le sacrum et les hanches",
+      "Les points d'injection",
+      "Les talons et les chevilles",
+      "Les avant-bras",
+      "La peau de l'aine"
      ],
      "bonnes": [
       1,
@@ -570,10 +570,10 @@
      "a_choisir": 2,
      "explication": "Chez une personne alitée, les lésions de pression se forment sur les saillies osseuses, surtout le bas du dos, les hanches et les talons. Le diabète et l'artériopathie ajoutent un risque aux pieds.",
      "pourquoi_pas": {
-      "0": "Elle supporte peu de poids par rapport au sacrum et aux talons.",
-      "2": "Il peut macérer, mais ne subit pas de pression.",
-      "4": "Couchée sur le dos, elle n'appuie pas sur une saillie osseuse à cet endroit.",
-      "5": "Il ne repose pas sur le matelas en position dorsale."
+      "0": "L'intertrigo y est possible, mais les saillies osseuses passent d'abord.",
+      "2": "On les vérifie, mais ils ne sont pas les plus à risque.",
+      "4": "Ils portent peu le poids du corps.",
+      "5": "L'humidité l'irrite, mais la pression menace surtout les saillies osseuses."
      },
      "sources": [
       {
@@ -587,7 +587,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -819,14 +819,14 @@
      "enonce": "Que cherchez-vous à préciser au sujet de sa vie personnelle et sociale ? Choisissez-en TROIS.",
      "choix": [
       "Son humeur et des idées suicidaires",
-      "Le nombre exact de comédons sur le nez",
+      "Les traitements pris par son père",
       "Les activités qu'il évite",
-      "Son taux de testostérone",
+      "Son régime en produits laitiers",
       "Ses attentes envers le traitement",
-      "La gravité de la maladie de peau de son père",
-      "Sa réponse à la doxycycline",
-      "La marque de son savon antiseptique",
-      "Sa consommation de produits laitiers"
+      "Le nombre de lavages du visage par jour",
+      "Son taux de testostérone",
+      "La date de sa dernière prise de sang",
+      "Le coût de ses produits pour la peau"
      ],
      "bonnes": [
       0,
@@ -836,12 +836,12 @@
      "a_choisir": 3,
      "explication": "Une maladie de la peau peut causer de l'anxiété et une dépression. L'isolement de cet adolescent demande d'explorer son humeur, ses évitements et ses attentes.",
      "pourquoi_pas": {
-      "1": "C'est une donnée d'examen, pas de sa vie sociale.",
-      "3": "Il n'est pas indiqué chez un garçon sans signe d'excès hormonal.",
-      "5": "Elle renseigne sur l'hérédité, pas sur son vécu.",
-      "6": "Elle est déjà connue et relève du traitement.",
-      "7": "C'est un détail de soins de la peau.",
-      "8": "Son rôle est incertain et ne touche pas sa vie sociale."
+      "1": "Ils informent peu sur ce qu'il vit.",
+      "3": "Il peut être abordé, mais ne touche pas sa vie sociale.",
+      "5": "Il est déjà connu et relève des soins de la peau.",
+      "6": "Le dosage n'est pas utile chez un garçon avec une acné ordinaire.",
+      "7": "Elle n'aide pas à comprendre ses difficultés.",
+      "8": "La question est pratique, mais passe après son humeur."
      },
      "sources": [
       {
@@ -855,7 +855,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

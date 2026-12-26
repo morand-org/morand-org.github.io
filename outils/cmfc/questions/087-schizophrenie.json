@@ -159,20 +159,20 @@
      "enonce": "Sa mère vous téléphone le lendemain pour connaître le diagnostic ; il a refusé que vous lui parliez. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
       "Écouter ses observations sans divulguer d'information",
-      "Lui donner le diagnostic, puisqu'il habite encore chez elle",
-      "Refuser l'appel et noter le refus au dossier",
-      "Lui envoyer le résumé du dossier par la poste",
-      "Lui dire de consulter elle-même un psychiatre"
+      "Confirmer le diagnostic, puisqu'elle l'a amené à consulter",
+      "Lui dire que vous ne pouvez pas lui parler du tout",
+      "Lui parler en termes généraux de la schizophrénie",
+      "Rappeler son fils pour obtenir son accord avant d'écouter"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un adulte apte décide de ce qui est transmis à ses proches. On peut recevoir ce que la famille a observé et reparler plus tard au patient des avantages de cet échange.",
      "pourquoi_pas": {
-      "1": "Habiter chez un parent ne remplace pas le consentement d'un adulte apte.",
-      "2": "Refuser l'appel prive l'équipe d'observations utiles ; écouter ne brise pas le secret.",
-      "3": "Envoyer le dossier sans consentement est un bris de confidentialité.",
-      "4": "Cette réponse n'aide pas la mère et ne règle pas la question de la confidentialité."
+      "1": "Son refus tient, même si elle a aidé.",
+      "2": "On peut écouter sans rien révéler ; ses observations sont précieuses.",
+      "3": "On laisserait deviner le diagnostic.",
+      "4": "On peut l'écouter dès maintenant et en reparler avec lui."
      },
      "sources": [
       {
@@ -186,7 +186,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -349,21 +349,21 @@
      ],
      "enonce": "Elle aimerait travailler à temps partiel. Que lui proposez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Un programme de soutien à l'emploi",
-      "Un arrêt de travail prolongé",
-      "Une année complète sans symptômes d'abord",
-      "Un emploi de nuit, plus calme",
-      "Une hausse préventive de la dose"
+      "Un programme de soutien à l'emploi, dès maintenant",
+      "Un atelier protégé avant un emploi régulier",
+      "Un bilan cognitif avant toute recherche",
+      "Un délai jusqu'à la baisse de l'olanzapine",
+      "Du bénévolat pendant un an, puis un emploi"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les programmes de soutien à l'emploi, les interventions familiales et la thérapie cognitivo-comportementale sont fortement appuyés par les données canadiennes.",
      "pourquoi_pas": {
-      "1": "L'inactivité imposée nuit au rétablissement et contredit son projet.",
-      "2": "Attendre une année sans symptômes prive la patiente d'une intervention efficace.",
-      "3": "Le travail de nuit perturbe le sommeil et peut déstabiliser la maladie.",
-      "4": "On vise la plus petite dose efficace ; une hausse préventive ajoute des effets indésirables."
+      "1": "L'emploi soutenu en milieu ordinaire donne de meilleurs résultats.",
+      "2": "Il n'est pas un préalable et retarde le projet.",
+      "3": "Elle est stable ; le travail n'exige pas de changer le traitement.",
+      "4": "L'étape n'est pas nécessaire si elle veut travailler."
      },
      "sources": [
       {
@@ -377,7 +377,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -543,20 +543,20 @@
      "enonce": "Il sera hospitalisé en psychiatrie. Quel est votre rôle comme médecin de famille ? Choisissez-en UNE.",
      "choix": [
       "Garder le contact avec l'équipe et prévoir un suivi rapide",
-      "Fermer son dossier jusqu'à un congé définitif",
-      "Laisser la psychiatrie s'occuper aussi de toute sa santé physique",
-      "Attendre qu'il vous rappelle s'il en a besoin",
-      "Lui conseiller un autre médecin de famille"
+      "Attendre le résumé de congé avant de fixer une visite",
+      "Laisser la psychiatrie assurer aussi sa santé physique",
+      "Reprendre la rispéridone à la même dose à son congé",
+      "Confier le suivi à sa sœur, qui le connaît bien"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les soins partagés supposent une communication régulière avec les services de santé mentale et un rôle clair pour le médecin de famille après le congé.",
      "pourquoi_pas": {
-      "1": "Fermer le dossier brise la continuité au moment où le risque de rechute est élevé.",
-      "2": "La santé physique de ces patients reste une responsabilité de première ligne.",
-      "3": "Après une décompensation, l'absence de rendez-vous fixé mène à une perte de suivi.",
-      "4": "Changer de médecin rompt le lien sans motif."
+      "1": "Il peut tarder ; le retour à la maison est une période à risque.",
+      "2": "Les risques métaboliques relèvent aussi de votre suivi.",
+      "3": "L'équipe ajustera le traitement ; il a rechuté.",
+      "4": "Elle aide, mais ne remplace pas les soins."
      },
      "sources": [
       {
@@ -566,7 +566,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

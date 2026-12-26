@@ -380,19 +380,19 @@
           "choix": [
             "En parallèle, ajustés le plus vite possible",
             "Un à la fois, chacun à dose cible avant le suivant",
-            "Après six mois de ramipril à dose maximale",
-            "Seulement s'il est encore essoufflé dans un an",
-            "Après une deuxième échographie de contrôle"
+            "Le diurétique d'abord, puis les autres à sec",
+            "À dose cible d'emblée, si la pression le permet",
+            "Après une nouvelle échographie à trois mois"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), il vaut mieux ajuster les doses en même temps et le plus vite possible (approche en parallèle), plutôt que d'ajuster un médicament avant d'en commencer un autre (approche séquentielle stricte). Les principes : traiter tôt, associer les quatre médicaments, augmenter rapidement les doses et viser la dose cible de chacun.",
+          "explication": "On commence les classes en parallèle, à faible dose, et on les ajuste le plus vite possible, au lieu d'attendre la dose cible de l'une avant de commencer l'autre.",
           "pourquoi_pas": {
-            "1": "L'approche séquentielle stricte est moins souhaitable que l'approche en parallèle.",
-            "2": "La quadrithérapie se commence tôt ; attendre retarde des traitements qui réduisent la mortalité.",
-            "3": "La quadrithérapie se commence tôt, chez tous les patients admissibles qui ont une fraction d'éjection réduite.",
-            "4": "L'échographie de contrôle se fait une fois les doses maximales tolérées atteintes, pas avant de commencer le traitement."
+            "1": "Cette méthode retarde de plusieurs mois le bénéfice sur la survie.",
+            "2": "Il soulage, sans prolonger la vie ; on n'attend pas.",
+            "3": "On commence à faible dose et on augmente aux deux semaines environ.",
+            "4": "L'échographie suit le traitement optimal ; elle ne le précède pas."
           },
           "sources": [
             {
@@ -406,7 +406,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -563,20 +563,20 @@
           "enonce": "Elle ne présente pas de signe de danger. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "Traiter la surcharge et revoir l'enseignement",
-            "Revoir l'enseignement à la visite dans trois mois",
-            "Prescrire un antibiotique pour une infection présumée",
-            "Ajouter la digoxine sans revoir ses habitudes",
+            "Doubler le furosémide et ne rien changer d'autre",
+            "L'envoyer à l'urgence pour un diurétique intraveineux",
+            "Reprendre le furosémide et la revoir dans un mois",
             "Cesser son bêtabloquant jusqu'au poids habituel"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), une aggravation se traite le plus tôt possible, car la surcharge progresse souvent depuis des jours ou des semaines quand le patient la signale. Il faut identifier et traiter les déclencheurs, traiter la surcharge, optimiser les traitements et renforcer l'enseignement. Sans amélioration, on envisage de diriger vers une clinique d'insuffisance cardiaque ou un spécialiste.",
+          "explication": "Une aggravation se traite tôt : on reprend et ajuste le diurétique, on corrige la cause (sel, doses sautées) et on revoit l'autosurveillance.",
           "pourquoi_pas": {
-            "1": "L'aggravation doit être prise en charge le plus tôt possible pour éviter un déclin, une hospitalisation ou un décès.",
-            "2": "Rien n'oriente vers une infection, alors que deux déclencheurs sont évidents.",
-            "3": "La digoxine ne fait pas partie de la quadrithérapie, et l'enseignement doit être renforcé.",
-            "4": "La ligne directrice demande d'optimiser les traitements, pas de les retirer."
+            "1": "Elle saute ses doses ; la cause resterait.",
+            "2": "Elle est bien au repos, sans signe de danger ; on traite à domicile avec un suivi rapproché.",
+            "3": "Le suivi doit se faire en quelques jours.",
+            "4": "Sans choc ni bradycardie, on le garde."
           },
           "sources": [
             {
@@ -586,7 +586,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -604,12 +604,12 @@
             "Se peser chaque matin avant le déjeuner",
             "Signaler un gain de 2 kg en deux jours",
             "Limiter le sodium à moins de 2000 mg par jour",
-            "Boire au moins 3 litres par jour",
-            "Se peser une fois par mois",
-            "Cesser l'activité physique",
-            "Éviter le vaccin contre la grippe",
-            "Prendre le diurétique seulement si enflée",
-            "Saler ses plats à volonté"
+            "Boire davantage si elle prend plus de furosémide",
+            "Se peser le soir, une fois les chevilles enflées",
+            "Signaler un gain de 5 kg en un mois",
+            "Remplacer le sel par un substitut au potassium",
+            "Prendre le diurétique les jours sans sortie",
+            "Garder les jambes élevées toute la journée"
           ],
           "bonnes": [
             0,
@@ -617,14 +617,14 @@
             2
           ],
           "a_choisir": 3,
-          "explication": "Le CMFC demande d'assurer l'éducation et l'autosurveillance pour réduire les exacerbations. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), la personne se pèse chaque matin avant le déjeuner, signale un gain de 2 kg en deux jours ou de 2,5 kg en une semaine, limite le sodium à moins de 2000 mg par jour et ses liquides à 1,5 à 2 litres par jour, prend ses médicaments exactement comme prescrit et reçoit le vaccin antigrippal chaque année.",
+          "explication": "Pesée chaque matin avant le déjeuner, appel si le poids monte de 2 kg en deux jours, et sodium limité à moins de 2000 mg par jour.",
           "pourquoi_pas": {
-            "3": "L'apport recommandé est de 1,5 à 2 litres par jour.",
-            "4": "La pesée est quotidienne.",
-            "5": "Si les symptômes et le volume sont stables, la ligne directrice recommande 30 minutes d'exercice modéré.",
-            "6": "La ligne directrice encourage le vaccin antigrippal chaque année.",
-            "7": "Les médicaments se prennent exactement comme prescrit.",
-            "8": "Le sodium se limite à moins de 2000 mg par jour."
+            "3": "Compenser par des liquides annule l'effet.",
+            "4": "On se pèse le matin, dans les mêmes conditions.",
+            "5": "Le seuil est trop tardif.",
+            "6": "Il peut causer une hyperkaliémie avec ses médicaments.",
+            "7": "L'horaire peut s'ajuster, mais sans sauter de dose.",
+            "8": "Le repos prolongé nuit ; l'activité est encouragée."
           },
           "sources": [
             {
@@ -642,7 +642,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -837,20 +837,20 @@
           "enonce": "Avant de lui parler de son pronostic, quelle est la première chose à explorer avec lui ? Choisissez-en UNE.",
           "choix": [
             "Ce qu'il comprend de sa maladie",
-            "Sa fraction d'éjection la plus récente",
-            "Ses doses de diurétique de la semaine",
-            "Son dernier taux de potassium",
-            "La date de son prochain rendez-vous"
+            "Ce que sa fille souhaite pour lui",
+            "Son désir de réanimation",
+            "L'endroit où il veut mourir",
+            "Son humeur et son sommeil"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Choisir avec soin (SCC, 2025), des conversations précoces sur la compréhension de la maladie, les souhaits et les objectifs des patients atteints d'une maladie chronique grave ou évolutive évitent des examens ou des traitements potentiellement nuisibles. Les patients apprécient ces discussions pour mieux comprendre leur pronostic.",
+          "explication": "On part de ce que la personne comprend, puis on demande ce qu'elle veut savoir. Les souhaits et les objectifs suivent.",
           "pourquoi_pas": {
-            "1": "La discussion commence par sa compréhension de la maladie, ses souhaits et ses objectifs, pas par les résultats ou le traitement.",
-            "2": "La discussion commence par sa compréhension de la maladie, ses souhaits et ses objectifs, pas par les résultats ou le traitement.",
-            "3": "La discussion commence par sa compréhension de la maladie, ses souhaits et ses objectifs, pas par les résultats ou le traitement.",
-            "4": "La discussion commence par sa compréhension de la maladie, ses souhaits et ses objectifs, pas par les résultats ou le traitement."
+            "1": "Son avis compte, mais il est lucide : on commence par lui.",
+            "2": "La question se pose après avoir partagé la compréhension et les buts.",
+            "3": "Elle est prématurée avant d'avoir parlé de la maladie.",
+            "4": "Ils sont à évaluer, sans ouvrir la discussion du pronostic."
           },
           "sources": [
             {
@@ -864,7 +864,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -880,20 +880,20 @@
           "enonce": "Que répondez-vous à la question de sa fille sur un nouveau traitement ? Choisissez-en UNE.",
           "choix": [
             "Décider selon son pronostic, ses préférences et ses objectifs",
-            "Ajouter un traitement sans discuter de ses objectifs",
-            "Le diriger vers la pose d'un défibrillateur implantable",
-            "Éviter de parler du pronostic devant lui et sa fille",
-            "Demander une coronarographie avant toute décision"
+            "Offrir un essai du traitement, puis juger de son effet",
+            "Demander l'avis d'une clinique d'insuffisance cardiaque",
+            "Dire qu'il n'y a plus rien à faire pour lui",
+            "Laisser sa fille choisir, vu la gravité"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Le CMFC demande de donner au patient et à sa famille un pronostic réaliste quand l'état se détériore. Choisir avec soin (SCC, 2025) recommande de ne pas offrir de traitement en raison d'un gain de survie sans avoir établi le pronostic, les préférences et les objectifs de soins du patient.",
+          "explication": "On n'offre pas un traitement pour prolonger la vie sans avoir établi le pronostic, les préférences et les objectifs de la personne.",
           "pourquoi_pas": {
-            "1": "Choisir avec soin recommande d'établir d'abord le pronostic, les préférences et les objectifs de soins.",
-            "2": "Selon la Colombie-Britannique, le défibrillateur implantable n'est pas à envisager en présence de symptômes actifs de classe IV de la NYHA.",
-            "3": "Les patients apprécient les discussions sur les objectifs de soins pour mieux comprendre leur pronostic.",
-            "4": "Un examen ne s'offre pas sans avoir établi le pronostic, les préférences et les objectifs de soins."
+            "1": "On évalue d'abord s'il répond à ce qu'il souhaite.",
+            "2": "L'avis est possible, après une discussion de ses buts.",
+            "3": "On peut beaucoup pour ses symptômes et son confort.",
+            "4": "Il est lucide et décide lui-même."
           },
           "nuance_qc": "Au Québec, la discussion mène aux niveaux de soins : l'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue et les options appropriées. Les directives médicales anticipées (DMA) relèvent de la Loi concernant les soins de fin de vie.",
           "sources": [
@@ -908,7 +908,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -925,22 +925,22 @@
           "choix": [
             "Le soulagement de sa dyspnée",
             "Le soutien de sa fille aidante",
-            "Un défibrillateur implantable",
-            "Une coronarographie de contrôle",
-            "Une épreuve d'effort annuelle",
-            "Une limite de 500 mL de liquides par jour"
+            "Un arrêt immédiat du diurétique",
+            "Une hospitalisation pour finir ses jours",
+            "Une gastrostomie pour la perte de poids",
+            "Un défibrillateur pour prévenir la mort subite"
           ],
           "bonnes": [
             0,
             1
           ],
           "a_choisir": 2,
-          "explication": "Le CMFC demande d'introduire les principes des soins palliatifs quand c'est pertinent pour le patient. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale), une approche palliative s'intègre à mesure que la maladie progresse ou selon la préférence du patient. Elle traite la douleur, la dyspnée et les autres symptômes, priorise la qualité de vie et peut inclure le soutien de la famille et des proches aidants.",
+          "explication": "L'approche palliative ajoute le soulagement des symptômes et le soutien des proches aux soins de la maladie.",
           "pourquoi_pas": {
-            "2": "Le défibrillateur implantable n'est pas à envisager en présence de symptômes actifs de classe IV de la NYHA.",
-            "3": "Cet examen ne fait pas partie de l'approche palliative décrite par la ligne directrice.",
-            "4": "Cet examen ne fait pas partie de l'approche palliative décrite par la ligne directrice.",
-            "5": "Une restriction aussi stricte ajoute à l'inconfort."
+            "2": "Il soulage l'essoufflement ; on le garde.",
+            "3": "Il veut rester à la maison.",
+            "4": "Elle n'améliore pas la survie ni le confort à ce stade.",
+            "5": "Il n'apporte pas de bénéfice à cette étape."
           },
           "sources": [
             {
@@ -954,7 +954,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -970,20 +970,20 @@
           "enonce": "Il demande qui décidera pour lui s'il ne peut plus s'exprimer. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "L'aider à désigner un mandataire et à noter ses volontés",
-            "Reporter la discussion à sa prochaine hospitalisation",
-            "Laisser l'équipe de l'urgence décider le moment venu",
-            "Attendre qu'il soit inapte pour en parler à sa fille",
-            "Confier la décision à son cardiologue traitant"
+            "Inscrire « ne pas réanimer » au dossier dès aujourd'hui",
+            "Lui dire que sa fille décidera d'office",
+            "L'adresser à un notaire avant d'en reparler",
+            "Attendre une période plus stable"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Choisir avec soin (SCC, 2025), il faut s'assurer que le patient discute de ses souhaits et de ses objectifs, les consigne et désigne un mandataire. La Société canadienne des médecins de soins palliatifs recommande de ne pas retarder ces conversations, et la Colombie-Britannique de les amorcer tôt dans l'évolution de la maladie.",
+          "explication": "On aide la personne à parler de ses souhaits, à les écrire et à désigner qui parlera pour elle, sans attendre une crise.",
           "pourquoi_pas": {
-            "1": "La planification préalable des soins ne doit pas être retardée ; elle comprend le choix d'un mandataire et l'expression des volontés du patient.",
-            "2": "La planification préalable des soins ne doit pas être retardée ; elle comprend le choix d'un mandataire et l'expression des volontés du patient.",
-            "3": "La planification préalable des soins ne doit pas être retardée ; elle comprend le choix d'un mandataire et l'expression des volontés du patient.",
-            "4": "La planification préalable des soins ne doit pas être retardée ; elle comprend le choix d'un mandataire et l'expression des volontés du patient."
+            "1": "L'ordonnance suit une discussion de ses volontés, qui commence à peine.",
+            "2": "La loi prévoit des proches, mais ses volontés doivent être connues et écrites.",
+            "3": "Un notaire peut aider, mais la discussion médicale se fait maintenant.",
+            "4": "Il est lucide aujourd'hui et son état se détériore."
           },
           "nuance_qc": "Au Québec, la discussion mène aux niveaux de soins : l'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue et les options appropriées. Les directives médicales anticipées (DMA) relèvent de la Loi concernant les soins de fin de vie.",
           "sources": [
@@ -1006,7 +1006,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

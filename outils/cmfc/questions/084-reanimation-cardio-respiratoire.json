@@ -111,19 +111,19 @@
      ],
      "enonce": "La fille demande à rester dans la pièce. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Lui demander de sortir jusqu'à la fin de la réanimation",
+      "La faire sortir et l'informer toutes les dix minutes",
       "Lui offrir de rester avec un accompagnateur désigné",
-      "L'autoriser à rester si elle garde le silence",
-      "Lui confier une tâche simple pour l'occuper"
+      "La laisser entrer seule, dans un coin de la pièce",
+      "Lui demander de décider de l'arrêt des manœuvres"
      ],
      "bonnes": [
       1
      ],
      "explication": "La présence de la famille ne nuit pas au patient, et ses effets psychologiques sont neutres ou favorables. Une personne d'expérience accompagne le proche, explique et le soutient.",
      "pourquoi_pas": {
-      "0": "L'exclusion systématique n'est pas justifiée par les données.",
-      "2": "Elle a besoin d'explications et de soutien.",
-      "3": "Un proche n'a pas à participer aux soins."
+      "0": "L'information aide, mais on peut lui offrir de rester.",
+      "2": "Sans accompagnement, elle peut mal comprendre ce qu'elle voit.",
+      "3": "La décision médicale ne doit pas reposer sur elle."
      },
      "sources": [
       {
@@ -137,7 +137,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -194,19 +194,19 @@
      ],
      "enonce": "Malgré 45 minutes de réanimation bien conduite, la patiente décède. Comment terminez-vous votre intervention auprès de la fille ? Choisissez-en UNE.",
      "choix": [
-      "Lui remettre un dépliant et le numéro de la morgue",
-      "Laisser l'infirmière l'informer pendant que vous écrivez la note",
-      "L'informer vous-même, dans un endroit calme, et prévoir un soutien",
-      "Lui expliquer en détail le protocole avant de dire le décès"
+      "Laisser l'infirmière qui la connaît lui annoncer",
+      "L'informer dans le corridor, pour ne pas la faire attendre",
+      "L'informer vous-même, au calme, et prévoir un soutien",
+      "Commencer par la demande d'autopsie"
      ],
      "bonnes": [
       2
      ],
      "explication": "L'accompagnement de la famille fait partie de la réanimation. On annonce clairement le décès, on laisse place aux émotions, on répond aux questions et on offre un suivi.",
      "pourquoi_pas": {
-      "0": "Le soutien doit être humain et immédiat.",
-      "1": "L'annonce relève de votre responsabilité.",
-      "3": "Retarder l'annonce augmente la détresse."
+      "0": "Vous dirigiez la réanimation ; l'annonce vous revient, avec son appui.",
+      "1": "L'annonce demande un endroit calme et privé.",
+      "3": "La demande vient plus tard, une fois la nouvelle reçue."
      },
      "sources": [
       {
@@ -216,7 +216,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -643,19 +643,19 @@
      ],
      "enonce": "Il refuse clairement la réanimation et l'intubation. Le fils s'y oppose. Quelle décision prenez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Maintenir la réanimation tant que le fils n'est pas d'accord",
+      "Garder le niveau actuel jusqu'à une entente familiale",
       "Suivre la volonté du père, qui est apte",
-      "Demander au tribunal de trancher le désaccord",
-      "Choisir une réanimation limitée à cinq minutes"
+      "Demander une évaluation de l'aptitude, vu le désaccord",
+      "Noter le refus et attendre une visite avec le notaire"
      ],
      "bonnes": [
       1
      ],
      "explication": "Une personne apte décide de ses soins. On inscrit sa décision et on propose, avec son accord, une rencontre avec le fils pour l'expliquer.",
      "pourquoi_pas": {
-      "0": "Un proche ne décide pas à la place d'une personne apte.",
-      "2": "Aucun litige n'existe : le patient est apte.",
-      "3": "Une réanimation symbolique ne respecte pas son refus."
+      "0": "Une réanimation non voulue pourrait survenir entre-temps.",
+      "2": "Il est apte ; un désaccord n'est pas un motif de doute.",
+      "3": "Sa décision vaut dès qu'il la donne et qu'elle est inscrite."
      },
      "sources": [
       {
@@ -669,7 +669,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -684,9 +684,9 @@
      ],
      "enonce": "Quand prévoyez-vous réviser ce niveau de soins ? Choisissez-en UNE.",
      "choix": [
-      "Dans cinq ans, au renouvellement du dossier",
-      "Seulement si son fils en fait la demande",
-      "Au moment où il devient inapte",
+      "Une fois par année, à date fixe",
+      "Quand le fils aura accepté la décision",
+      "À sa prochaine hospitalisation",
       "À tout changement de son état ou à sa demande"
      ],
      "bonnes": [
@@ -694,9 +694,9 @@
      ],
      "explication": "Le niveau de soins se révise lors d'un changement de l'état de santé, à la demande du patient et périodiquement. Celui de cet homme, vieux de trois ans, ne correspondait plus à ses volontés.",
      "pourquoi_pas": {
-      "0": "Ce délai est trop long pour une maladie avancée.",
-      "1": "La demande peut venir du patient, et l'équipe doit aussi la prévoir.",
-      "2": "Il serait alors trop tard pour l'entendre."
+      "0": "Un rythme fixe ne suffit pas si son état change avant.",
+      "1": "La révision ne dépend pas de lui.",
+      "2": "Il faut un niveau à jour avant d'y arriver."
      },
      "sources": [
       {
@@ -706,7 +706,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -899,9 +899,9 @@
      ],
      "enonce": "Après l'événement, l'équipe réalise que plusieurs compétences n'étaient plus à jour. Quelle action améliore le plus la réponse au prochain arrêt ? Choisissez-en UNE.",
      "choix": [
-      "Afficher le protocole sur la porte de la salle",
-      "Confier les réanimations au médecin le plus âgé",
-      "Transférer chaque enfant sans réanimation initiale",
+      "Afficher l'algorithme pédiatrique dans la salle",
+      "Commander un ruban de mesure du poids",
+      "Transférer plus vite les enfants en arrêt",
       "Planifier des simulations et renouveler les cours"
      ],
      "bonnes": [
@@ -909,9 +909,9 @@
      ],
      "explication": "Les attestations de réanimation expirent, et les protocoles changent : atropine, bicarbonate et calcium ne sont plus systématiques. Le maintien des compétences est une responsabilité professionnelle.",
      "pourquoi_pas": {
-      "0": "Une affiche ne maintient pas l'habileté.",
-      "1": "L'âge ne garantit pas des compétences à jour.",
-      "2": "Le délai avant la réanimation serait fatal."
+      "0": "L'aide-mémoire est utile, sans remplacer la pratique.",
+      "1": "L'outil aide au dosage, mais l'équipe doit savoir s'en servir.",
+      "2": "La réanimation initiale se fait sur place."
      },
      "sources": [
       {
@@ -925,7 +925,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

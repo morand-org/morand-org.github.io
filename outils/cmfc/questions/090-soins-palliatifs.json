@@ -391,20 +391,20 @@
           "enonce": "Son mari demande si les nausées vont durer. Quelle est la réponse la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "Elles diminuent en général après 5 à 10 jours de morphine",
-            "Elles dureront tant que la morphine sera poursuivie",
-            "Elles révèlent une allergie qui impose de cesser la morphine",
-            "Elles imposent de remplacer la morphine par le fentanyl",
-            "Elles sont le signe d'une dose de morphine trop élevée"
+            "Elles dureront, mais un laxatif les préviendra",
+            "Elles viennent sans doute de la tumeur, pas de la morphine",
+            "Elles imposent de passer au fentanyl dès maintenant",
+            "Elles montrent que la dose est trop forte"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Beaucoup de patients qui commencent un opioïde ont des nausées ou des vomissements ; chez la plupart, la tolérance survient en 5 à 10 jours. Le patient qui commence un opioïde pour une douleur modérée à intense devrait avoir accès à un antiémétique préventif, à prendre au besoin. Elle a commencé la morphine il y a une semaine : on lui offre un antiémétique au besoin en attendant cette tolérance.",
+          "explication": "Chez la plupart des gens, la tolérance aux nausées survient en 5 à 10 jours. Un antiémétique au besoin aide pendant ce temps.",
           "pourquoi_pas": {
-            "1": "Une tolérance aux nausées survient chez la plupart des patients en 5 à 10 jours.",
-            "2": "Les nausées du début sont un effet indésirable attendu, et non une allergie.",
-            "3": "Les nausées du début s'atténuent en général ; elles n'imposent pas de changer d'opioïde.",
-            "4": "Beaucoup de patients qui commencent un opioïde ont des nausées, même à dose adaptée."
+            "1": "Le laxatif prévient la constipation, qui peut aggraver les nausées.",
+            "2": "Elles ont commencé avec la morphine ; les deux causes sont possibles.",
+            "3": "On traite d'abord les nausées, qui passent d'habitude.",
+            "4": "Elles surviennent au début, même à la bonne dose."
           },
           "sources": [
             {
@@ -414,7 +414,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -527,22 +527,22 @@
           "choix": [
             "Une infection",
             "Une hypercalcémie",
-            "Une carence en vitamine B12",
+            "Une anémie",
+            "Une dépression",
             "Une hypothyroïdie",
-            "Une maladie d'Alzheimer",
-            "Une dépression"
+            "Une apnée du sommeil"
           ],
           "bonnes": [
             0,
             1
           ],
           "a_choisir": 2,
-          "explication": "Si la sédation persiste au moins 2 à 3 jours, la ligne directrice albertaine demande de rechercher d'autres causes : une atteinte du système nerveux central, une déshydratation, une infection ou une hypercalcémie. Devant un délirium, on recherche aussi une infection, un trouble électrolytique et une progression de la maladie. Chez lui, les métastases osseuses rendent l'hypercalcémie plausible.",
+          "explication": "Si la sédation dure plus de 2 à 3 jours, on cherche une autre cause : infection, hypercalcémie, déshydratation ou atteinte du cerveau. Les métastases osseuses augmentent le risque d'hypercalcémie.",
           "pourquoi_pas": {
-            "2": "Ce n'est pas une des causes de sédation persistante que la ligne directrice demande de rechercher : elle cite l'atteinte du système nerveux central, la déshydratation, l'infection et l'hypercalcémie.",
-            "3": "Ce n'est pas une des causes de sédation persistante que la ligne directrice demande de rechercher : elle cite l'atteinte du système nerveux central, la déshydratation, l'infection et l'hypercalcémie.",
-            "4": "Ce n'est pas une des causes de sédation persistante que la ligne directrice demande de rechercher : elle cite l'atteinte du système nerveux central, la déshydratation, l'infection et l'hypercalcémie.",
-            "5": "Ce n'est pas une des causes de sédation persistante que la ligne directrice demande de rechercher : elle cite l'atteinte du système nerveux central, la déshydratation, l'infection et l'hypercalcémie."
+            "2": "Elle fatigue, mais cause peu une somnolence persistante à elle seule.",
+            "3": "Elle peut ralentir, mais on cherche d'abord une cause physique aiguë.",
+            "4": "Elle s'installe lentement et explique mal ces trois jours.",
+            "5": "Elle n'est pas nouvelle et n'explique pas le changement."
           },
           "sources": [
             {
@@ -552,7 +552,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -627,20 +627,20 @@
           "enonce": "Pour connaître ses priorités, quelle question est la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "Qu'est-ce qui vous préoccupe le plus en ce moment ?",
-            "Voulez-vous savoir combien de temps il vous reste ?",
-            "Prenez-vous vos médicaments comme on vous l'a prescrit ?",
-            "Votre douleur est-elle plus forte le matin ou le soir ?",
-            "Avez-vous pensé à une maison de soins palliatifs ?"
+            "Quels traitements voulez-vous poursuivre ?",
+            "Que comprenez-vous de votre maladie ?",
+            "Voulez-vous parler du temps qu'il vous reste ?",
+            "Votre fille sait-elle ce qui se passe ?"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Le modèle de l'ACSP place la personne au centre de ses soins : elle a le droit de déterminer ses objectifs de soins et d'établir ses priorités pour les soins présents et futurs. Chaque question qu'elle soulève s'accompagne d'attentes, de besoins, d'espoirs et de craintes. Une question ouverte sur ce qui la préoccupe le plus lui permet de nommer elle-même ce qui compte pour elle, ce que le CMFC demande de rechercher.",
+          "explication": "Une question ouverte laisse la personne nommer ce qui compte : ses craintes, ses espoirs et ses besoins.",
           "pourquoi_pas": {
-            "1": "Le pronostic peut être abordé selon ce qu'elle souhaite savoir, mais cette question fermée ne fait pas ressortir ses priorités.",
-            "2": "Cette question fermée porte sur l'observance, et non sur ce qui compte pour elle.",
-            "3": "Sa douleur est bien soulagée ; cette question fermée ne fait pas ressortir ses priorités.",
-            "4": "Cette question oriente vers un lieu de soins avant de connaître ses priorités."
+            "1": "La question porte sur les soins avant ce qui compte pour elle.",
+            "2": "Elle prépare bien une annonce, mais ne donne pas ses priorités.",
+            "3": "Le pronostic s'aborde quand elle est prête.",
+            "4": "La question suppose que sa fille est sa première préoccupation."
           },
           "sources": [
             {
@@ -654,7 +654,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -670,20 +670,20 @@
           "enonce": "Elle s'inquiète surtout de l'avenir de sa fille et de ses finances. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "L'orienter vers une travailleuse sociale de l'équipe de soins",
-            "Lui conseiller d'attendre la fin de la chimiothérapie",
-            "Lui prescrire un anxiolytique pour apaiser ses inquiétudes",
-            "Lui suggérer d'en parler plutôt à son oncologue",
-            "Lui recommander de confier ces questions à sa fille"
+            "Lui conseiller de nommer sa sœur tutrice par écrit",
+            "Lui remettre l'adresse d'un notaire",
+            "Lui offrir un anxiolytique le temps d'y voir clair",
+            "En parler à son oncologue pour revoir la chimiothérapie"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le modèle de l'ACSP, les soins palliatifs sont donnés le plus efficacement par une équipe interprofessionnelle ; les professionnels forment avec la famille et les proches un cercle de soins autour de la personne. L'équipe peut comprendre notamment des intervenants en soins spirituels, des diététistes, des infirmières, des pharmaciens, des médecins, des psychologues et des travailleurs sociaux. Le CMFC demande d'offrir l'expertise des autres disciplines et l'accès aux ressources du milieu selon les besoins de la patiente.",
+          "explication": "L'équipe palliative est interprofessionnelle : la travailleuse sociale aide pour les revenus, la garde de l'adolescente et le soutien de la famille.",
           "pourquoi_pas": {
-            "1": "Ses inquiétudes causent une détresse maintenant ; Choisir avec soin recommande de ne pas retarder les soins palliatifs parce qu'un traitement se poursuit.",
-            "2": "Un anxiolytique ne règle ni l'avenir de sa fille ni ses finances.",
-            "3": "Ces questions relèvent de l'équipe interprofessionnelle, dont le travail social.",
-            "4": "Sa fille a 15 ans ; c'est à l'équipe de soutenir la mère dans ces démarches."
+            "1": "C'est peut-être une solution, mais l'aide d'une professionnelle précède le conseil.",
+            "2": "Un notaire peut aider, sans répondre aux finances ni au soutien de l'adolescente.",
+            "3": "Ses inquiétudes sont réelles et demandent une aide concrète.",
+            "4": "Le traitement n'est pas en cause."
           },
           "sources": [
             {
@@ -697,7 +697,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -1013,22 +1013,22 @@
           "choix": [
             "Lui offrir du répit grâce aux ressources du milieu",
             "Prévoir pour elle un soutien face à la perte et au deuil",
-            "Lui prescrire un somnifère pour l'aider à dormir",
-            "Attendre qu'elle demande elle-même de l'aide",
-            "Limiter ce qu'on lui dit de l'état de son mari",
-            "Lui proposer d'en parler seulement après le décès"
+            "Lui conseiller de placer son mari avant l'épuisement",
+            "Lui prescrire un somnifère pour ses nuits",
+            "Lui dire d'appeler si elle n'en peut plus",
+            "La former à donner seule les soins de fin de vie"
           ],
           "bonnes": [
             0,
             1
           ],
           "a_choisir": 2,
-          "explication": "Le modèle de l'ACSP demande d'offrir du répit aux proches aidants et des soins liés au deuil, à la perte et au chagrin. Les soins palliatifs s'adressent à la personne et à sa famille, et les professionnels forment avec les proches un cercle de soins. Le CMFC demande d'offrir un soutien personnel, l'expertise des autres disciplines et l'accès aux ressources du milieu.",
+          "explication": "On offre du répit aux proches et un soutien pour la perte et le deuil, avant et après le décès.",
           "pourquoi_pas": {
-            "2": "Le modèle de l'ACSP demande d'offrir du répit aux proches aidants ; un somnifère ne réduit pas sa charge de soins.",
-            "3": "Elle est épuisée et inquiète : on lui offre de l'aide sans attendre.",
-            "4": "Elle fait partie du cercle de soins ; on la tient informée, avec l'accord de son mari.",
-            "5": "La perte et le chagrin se vivent déjà avant le décès ; le soutien commence maintenant."
+            "2": "Il souhaite rester chez lui ; on la soutient d'abord.",
+            "3": "Elle doit se lever la nuit, et la cause est la douleur de son mari.",
+            "4": "L'aide est offerte d'avance, sans attendre une crise.",
+            "5": "La charge augmenterait ; l'équipe partage les soins."
           },
           "sources": [
             {
@@ -1042,7 +1042,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

@@ -261,21 +261,21 @@
      ],
      "enonce": "Quelle source complète le mieux son histoire ? Choisissez-en UNE.",
      "choix": [
-      "Le concierge de son immeuble",
-      "Son ancien employeur",
+      "Sa pharmacie, pour les renouvellements",
+      "Une prise de sang avec TSH et B12",
       "Sa fille, avec son accord",
-      "Son profil sur les réseaux sociaux",
-      "Son voisin de palier"
+      "Un questionnaire qu'il remplit chez lui",
+      "La secrétaire, qui a pris ses appels"
      ],
      "bonnes": [
       2
      ],
      "explication": "Le témoignage d'un proche fiable est essentiel, car la personne perçoit mal ses déficits. On obtient son accord.",
      "pourquoi_pas": {
-      "0": "Bris de confidentialité.",
-      "1": "Il ne le voit plus au quotidien.",
-      "3": "Ni fiable ni approprié.",
-      "4": "Bris de confidentialité."
+      "0": "Elle renseigne sur l'observance, pas sur le fonctionnement quotidien.",
+      "1": "Le bilan cherche une cause ; il ne complète pas l'histoire.",
+      "3": "Il perçoit mal ses difficultés.",
+      "4": "Elle connaît quelques faits, pas sa vie à domicile."
      },
      "sources": [
       {
@@ -289,7 +289,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -498,20 +498,20 @@
      "enonce": "Deux semaines plus tard, il est plus confus et accepte d'être évalué. Quelle question aide le plus à juger si le déficit est réversible ? Choisissez-en UNE.",
      "choix": [
       "« A-t-il eu un nouveau médicament ? »",
-      "« Quel métier faisait-il ? »",
-      "« A-t-il des frères et sœurs ? »",
-      "« Est-il droitier ou gaucher ? »",
-      "« Depuis quand vit-il ici ? »"
+      "« Depuis quand est-il seul le soir ? »",
+      "« Oubliait-il déjà des choses avant l'AVC ? »",
+      "« Sait-il quel jour on est ? »",
+      "« Accepterait-il d'aller en résidence ? »"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un changement rapide évoque une cause traitable : médicament, infection, trouble métabolique. On juge la sévérité, la réversibilité et la durée avant de décider.",
      "pourquoi_pas": {
-      "1": "Utile pour interpréter un test, pas pour la réversibilité.",
-      "2": "Utile plus tard, pour un représentant.",
-      "3": "Sans effet sur la réversibilité.",
-      "4": "Peu contributif."
+      "1": "Le contexte aide au plan, pas à la réversibilité.",
+      "2": "La question éclaire la durée, pas le changement des deux semaines.",
+      "3": "L'orientation mesure le déficit, sans en montrer la cause.",
+      "4": "Le choix se discute une fois la cause cherchée."
      },
      "sources": [
       {
@@ -525,7 +525,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -636,21 +636,21 @@
      ],
      "enonce": "Que tentez-vous en premier, tout en assurant la sécurité ? Choisissez-en UNE.",
      "choix": [
-      "Le contenir avant toute discussion",
-      "Lui dire qu'il pourra partir ce soir",
-      "Chercher son accord pour rester",
-      "Demander à sa mère de signer",
-      "Injecter un antipsychotique d'office"
+      "Signer une garde préventive avant de lui parler",
+      "Lui offrir une dose d'aripiprazole avant de décider",
+      "Chercher son accord pour rester à l'hôpital",
+      "Obtenir le consentement de sa mère à l'hospitalisation",
+      "Appeler les policiers pour qu'ils le raccompagnent"
      ],
      "bonnes": [
       2
      ],
      "explication": "La première démarche est de rechercher son consentement. La garde reste une mesure d'exception.",
      "pourquoi_pas": {
-      "0": "Il est calme ; la contention est un dernier recours.",
-      "1": "Un mensonge qui détruit la confiance.",
-      "3": "La mère ne consent pas pour un adulte dans ce cadre.",
-      "4": "La garde n'autorise pas le traitement forcé hors urgence."
+      "0": "La garde suit un refus et un danger ; on cherche d'abord son accord.",
+      "1": "Le traitement ne remplace pas une décision sur son séjour.",
+      "3": "Il est majeur ; sa mère ne peut pas consentir à sa place à la garde.",
+      "4": "Le danger est réel ; il doit être évalué ici."
      },
      "sources": [
       {
@@ -664,7 +664,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -734,20 +734,20 @@
      "enonce": "Sa mère pleure : « Je l'ai trahi. » Quelle réponse est la plus aidante ? Choisissez-en UNE.",
      "choix": [
       "Expliquer pourquoi la garde est nécessaire",
-      "L'inviter à rentrer et à vous laisser faire",
-      "Lui dire qu'il ne lui en voudra pas",
-      "Éviter le sujet pour la ménager",
-      "L'orienter vers le service des plaintes"
+      "La rassurer : il la remerciera un jour",
+      "Lui dire que c'est la voisine qui a donné l'alerte",
+      "Lui rappeler qu'il aurait pu mettre le feu",
+      "Lui conseiller de prendre du repos chez elle"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les proches sont parties prenantes. On explique le but de la mesure et on les associe à la suite.",
      "pourquoi_pas": {
-      "1": "Ses informations et sa présence comptent.",
-      "2": "Vous ne pouvez pas le promettre.",
-      "3": "Le silence nourrit la culpabilité.",
-      "4": "Ne répond pas à sa détresse."
+      "1": "Vous ne pouvez pas le promettre.",
+      "2": "La réponse évite sa culpabilité et expose la voisine.",
+      "3": "Le fait est juste, mais ajoute à sa peur.",
+      "4": "On l'éloigne au lieu de l'associer aux soins."
      },
      "sources": [
       {
@@ -757,7 +757,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -772,21 +772,21 @@
      ],
      "enonce": "Vous êtes aussi son médecin de famille. Il demande : « Vous m'abandonnez à la psychiatrie ? » Que répondez-vous ? Choisissez-en UNE.",
      "choix": [
-      "« C'est l'équipe de psychiatrie qui décide maintenant. »",
-      "« Vous aurez un nouveau médecin. »",
-      "« On en parlera si vous guérissez. »",
+      "« Je suivrai votre dossier par les résumés de l'hôpital. »",
+      "« La psychiatrie s'occupera mieux de vous. »",
+      "« Je n'ai pas le choix, c'est la loi. »",
       "« Je reste votre médecin et je vous reverrai. »",
-      "« Il fallait y penser avant. »"
+      "« Reprenez vos médicaments et tout ira bien. »"
      ],
      "bonnes": [
       3
      ],
      "explication": "On précise son rôle continu : le lien avec le médecin de famille se poursuit pendant et après la garde.",
      "pourquoi_pas": {
-      "0": "Vrai en partie, mais se retire de son suivi.",
-      "1": "Une rupture au pire moment.",
-      "2": "Pose une condition à la relation.",
-      "4": "Blessant."
+      "0": "Le lien se maintient avec lui, pas par des documents.",
+      "1": "La phrase confirme son sentiment d'abandon.",
+      "2": "Elle est exacte en partie, mais ne répond pas à sa question.",
+      "4": "La réponse le blâme et promet trop."
      },
      "sources": [
       {
@@ -796,7 +796,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -818,21 +818,21 @@
      ],
      "enonce": "Comment annoncez-vous la nouvelle ? Choisissez-en UNE.",
      "choix": [
-      "Par lettre, pour éviter un conflit",
-      "En demandant à sa conjointe de cacher les clés",
+      "En lui offrant de reprendre le test dans un mois",
+      "En lui suggérant de conduire de jour seulement",
       "Clairement, en accueillant sa réaction",
-      "En disant que son auto est trop vieille",
-      "En lui laissant six mois pour s'y faire"
+      "En laissant la SAAQ l'aviser par lettre",
+      "En demandant à sa fille de lui parler d'abord"
      ],
      "bonnes": [
       2
      ],
      "explication": "La perte du permis touche l'autonomie et l'identité. On l'annonce clairement, avec empathie, et on prévoit la suite.",
      "pourquoi_pas": {
-      "0": "Froid, sans soutien.",
-      "1": "Déplace le conflit dans le couple.",
-      "3": "Un faux motif.",
-      "4": "Le danger est actuel."
+      "0": "L'évaluation est claire ; l'offre donne un faux espoir.",
+      "1": "Le résultat ne permet plus de conduire.",
+      "3": "L'avis officiel suivra, mais il doit l'apprendre de vous.",
+      "4": "L'annonce vous revient ; la famille l'appuie."
      },
      "sources": [
       {
@@ -846,7 +846,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -903,21 +903,21 @@
      ],
      "enonce": "Que mettez-vous au plan pour les prochaines semaines ? Choisissez-en UNE.",
      "choix": [
-      "Un nouveau test de conduite chaque mois",
-      "Un rappel écrit des amendes possibles",
-      "Une ordonnance d'antidépresseur préventif",
+      "Un renouvellement de l'évaluation sur route au printemps",
+      "Un déménagement au village dès ce mois",
+      "Une hausse du donépézil",
       "Un transport de rechange et un suivi rapproché",
-      "Une permission de conduire au village"
+      "Une consigne à la conjointe de cacher les clés"
      ],
      "bonnes": [
       3
      ],
      "explication": "Le plan prévoit des solutions de transport, le soutien de la conjointe et un suivi de l'humeur.",
      "pourquoi_pas": {
-      "0": "Entretient un faux espoir.",
-      "1": "Punitif et peu utile.",
-      "2": "On traite une dépression, on ne la prévient pas ainsi.",
-      "4": "Il s'est perdu au retour de l'épicerie."
+      "0": "La démence progresse ; ce n'est pas le plan des prochaines semaines.",
+      "1": "La décision est trop rapide et bouleverse le couple.",
+      "2": "Elle ne rend pas la conduite sécuritaire.",
+      "4": "La mesure peut servir plus tard ; elle ne remplace pas un plan."
      },
      "sources": [
       {
@@ -927,7 +927,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

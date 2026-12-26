@@ -104,14 +104,14 @@
      "enonce": "Quelles mesures prenez-vous ? Choisissez-en TROIS.",
      "choix": [
       "Transfuser des produits sanguins tôt",
-      "Donner quatre litres de soluté froid",
+      "Donner quatre litres de cristalloïde avant le sang",
       "Réchauffer le patient et les liquides",
       "Attendre l'hémoglobine avant de transfuser",
-      "Donner de la dopamine en premier",
+      "Commencer une perfusion de noradrénaline en premier",
       "Contrôler les saignements externes et stabiliser le bassin",
-      "Élever la tête du lit à 45 degrés",
-      "Donner un bolus d'albumine toutes les heures",
-      "Restreindre l'oxygène à deux litres"
+      "Viser une pression systolique de 140",
+      "Faire une TDM complète avant de poursuivre",
+      "Refroidir le patient pour protéger le cerveau"
      ],
      "bonnes": [
       0,
@@ -121,12 +121,12 @@
      "a_choisir": 3,
      "explication": "On arrête le saignement, on remplace le sang par du sang, on limite les cristalloïdes et on prévient l'hypothermie, qui aggrave l'acidose et la coagulopathie.",
      "pourquoi_pas": {
-      "1": "Il dilue les facteurs de coagulation et refroidit.",
-      "3": "L'hémoglobine initiale peut être normale.",
-      "4": "Un vasopresseur ne remplace pas le volume perdu.",
-      "6": "Cette position diminue la perfusion.",
-      "7": "Elle ne corrige pas la coagulopathie.",
-      "8": "L'oxygénation doit être optimale."
+      "1": "L'excès dilue les facteurs de coagulation et refroidit.",
+      "3": "Elle peut être normale au début d'une hémorragie.",
+      "4": "On remplace d'abord le volume perdu.",
+      "6": "Une pression trop élevée peut relancer le saignement.",
+      "7": "Il est instable ; l'examen ne passe pas avant la réanimation.",
+      "8": "L'hypothermie aggrave la coagulopathie."
      },
      "sources": [
       {
@@ -144,7 +144,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -160,19 +160,19 @@
      ],
      "enonce": "Quand appelez-vous le centre de traumatologie ? Choisissez-en UNE.",
      "choix": [
-      "Après la tomodensitométrie de l'abdomen",
+      "Après la TDM du corps entier",
       "Dès que la gravité est reconnue",
-      "Quand la tension est normale depuis une heure",
-      "Après la visite du chirurgien de garde demain"
+      "Quand la pression est stable depuis une heure",
+      "Après la réponse à la transfusion"
      ],
      "bonnes": [
       1
      ],
      "explication": "Le transfert se demande tôt, pendant la réanimation. Les examens qui ne changent pas les gestes immédiats ne doivent pas le retarder.",
      "pourquoi_pas": {
-      "0": "Cet examen retarde les soins définitifs.",
-      "2": "La stabilité peut demander une chirurgie au centre receveur.",
-      "3": "Le patient peut mourir d'ici là."
+      "0": "L'examen retarde le transfert sans changer les gestes immédiats.",
+      "2": "L'appel se fait pendant la réanimation, avec les conseils du centre.",
+      "3": "L'attente fait perdre du temps ; le transfert s'organise en parallèle."
      },
      "sources": [
       {
@@ -186,7 +186,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -481,11 +481,11 @@
      ],
      "enonce": "Comment le réchauffez-vous ? Choisissez-en DEUX.",
      "choix": [
-      "Lui faire faire des exercices",
-      "Lui donner une boisson alcoolisée",
+      "Lui frictionner les bras et les jambes",
+      "Le plonger dans un bain chaud",
       "Retirer ses vêtements mouillés",
-      "Frictionner vigoureusement les membres",
-      "Lui donner un bain chaud debout",
+      "Lui faire boire un liquide chaud sucré",
+      "Réchauffer d'abord les membres, avant le tronc",
       "Utiliser de l'air chaud pulsé"
      ],
      "bonnes": [
@@ -495,10 +495,10 @@
      "a_choisir": 2,
      "explication": "On retire les vêtements mouillés, on isole, et on réchauffe activement le tronc avec de l'air pulsé et des solutés réchauffés. On le manipule doucement.",
      "pourquoi_pas": {
-      "0": "L'exercice augmente la chute de température et le risque d'arythmie.",
-      "1": "L'alcool dilate les vaisseaux et aggrave la perte de chaleur.",
-      "3": "La friction abîme la peau et mobilise le sang froid.",
-      "4": "Il est instable et sa surveillance serait impossible."
+      "0": "La friction abîme la peau et peut provoquer une arythmie.",
+      "1": "Il est confus et sous collet ; la surveillance devient impossible.",
+      "3": "Il est confus et risque d'aspirer.",
+      "4": "Le sang froid retourne au cœur et la pression baisse."
      },
      "sources": [
       {
@@ -512,7 +512,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -629,11 +629,11 @@
      "enonce": "Après avoir soulagé sa douleur et immobilisé le bras, que faites-vous ? Choisissez-en DEUX.",
      "choix": [
       "Signaler la situation à la protection de la jeunesse",
-      "Confronter le conjoint devant la mère",
-      "Donner congé avec un rendez-vous en orthopédie",
+      "Donner congé, avec un suivi en orthopédie",
+      "Faire une série osseuse, puis décider du signalement",
       "L'hospitaliser et demander un avis spécialisé",
-      "Attendre des preuves avant d'agir",
-      "Demander à la mère de changer sa version"
+      "Demander au père sa version avant de signaler",
+      "Appeler la garderie pour connaître ses antécédents"
      ],
      "bonnes": [
       0,
@@ -642,10 +642,10 @@
      "a_choisir": 2,
      "explication": "Le doute raisonnable suffit pour signaler. L'enfant reste en lieu sûr pendant l'évaluation : série osseuse, examen du fond d'œil, imagerie de la tête et bilan de coagulation selon l'avis spécialisé.",
      "pourquoi_pas": {
-      "1": "La confrontation peut mettre l'enfant et la mère en danger.",
-      "2": "Le congé l'expose à une nouvelle blessure.",
-      "4": "Le signalement ne demande pas de preuve.",
-      "5": "On note les paroles exactes sans les influencer."
+      "1": "L'enfant retournerait dans un milieu peut-être dangereux.",
+      "2": "Le soupçon suffit ; le signalement ne dépend pas du résultat.",
+      "4": "L'enquête ne vous revient pas.",
+      "5": "L'appel sans accord brise la confidentialité et retarde la protection."
      },
      "sources": [
       {
@@ -659,7 +659,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -800,12 +800,12 @@
      ],
      "enonce": "Que vérifiez-vous avant son départ ? Choisissez-en DEUX.",
      "choix": [
-      "Une résonance magnétique du bassin",
+      "Une TDM de contrôle du bassin",
       "La fixation du tube et des voies veineuses",
-      "La signature du consentement au don d'organes",
-      "Un repas léger pour le trajet",
+      "Un retrait de la ceinture pelvienne pour le confort",
+      "Un rapport écrit envoyé après son arrivée",
       "Un rapport verbal complet au médecin receveur",
-      "Un retrait de la ceinture pelvienne"
+      "Une dose de sédatif assez forte pour tout le trajet"
      ],
      "bonnes": [
       1,
@@ -814,10 +814,10 @@
      "a_choisir": 2,
      "explication": "Le transport déloge les tubes et les voies. On sécurise tout, on envoie du personnel et des médicaments, et on parle directement au médecin receveur.",
      "pourquoi_pas": {
-      "0": "Elle retarde le transfert.",
-      "2": "Ce n'est pas le moment de cette discussion.",
-      "3": "Elle doit rester à jeun.",
-      "5": "Elle stabilise le bassin et reste en place."
+      "0": "Elle retarde le départ, sans changer la conduite.",
+      "2": "La ceinture limite le saignement ; on la garde.",
+      "3": "Le receveur doit savoir avant l'arrivée.",
+      "5": "La sédation s'ajuste en route, sous surveillance."
      },
      "sources": [
       {
@@ -827,7 +827,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -843,11 +843,11 @@
      "enonce": "Pour l'école du quartier, quels messages de prévention ont le plus de poids ? Choisissez-en DEUX.",
      "choix": [
       "Porter un casque homologué à vélo",
-      "Rouler sur le trottoir en ville",
-      "Porter des vêtements foncés",
-      "S'asseoir à l'avant dès cinq ans",
+      "Rouler face aux autos pour les voir",
+      "Passer à la ceinture seule dès cinq ans",
+      "Porter un casque déjà tombé, s'il est intact à l'œil",
       "Garder l'enfant dans un siège adapté à sa taille",
-      "Circuler à contresens pour voir les autos"
+      "Asseoir l'enfant à l'avant pour mieux le surveiller"
      ],
      "bonnes": [
       0,
@@ -856,10 +856,10 @@
      "a_choisir": 2,
      "explication": "Le casque réduit les blessures à la tête. La ceinture et le siège d'auto adapté diminuent de moitié environ le risque de décès ou de blessure grave.",
      "pourquoi_pas": {
-      "1": "Le trottoir expose aux collisions aux entrées.",
-      "2": "Ils rendent le cycliste moins visible.",
-      "3": "Le siège arrière est plus sûr pour les enfants.",
-      "5": "Les autos ne s'attendent pas à un vélo de ce côté."
+      "1": "Le cycliste roule dans le sens de la circulation.",
+      "2": "Le siège d'appoint reste nécessaire tant que l'enfant est trop petit.",
+      "3": "Un casque qui a subi un choc doit être remplacé.",
+      "5": "L'arrière est plus sûr jusqu'à 12 ans environ."
      },
      "sources": [
       {
@@ -873,7 +873,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

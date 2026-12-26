@@ -20,20 +20,20 @@
           "enonce": "Que faites-vous au sujet de la prévention lors de cette visite ? Choisissez-en UNE.",
           "choix": [
             "Aborder ses dépistages pendant cette visite",
-            "Traiter la verrue et rien de plus",
-            "Lui fixer un examen complet chaque année",
-            "Prescrire un bilan sanguin complet",
-            "Attendre qu'il demande un bilan"
+            "Traiter la verrue et lui fixer un examen annuel",
+            "Demander un bilan sanguin et le revoir selon le résultat",
+            "Lui remettre un dépliant sur le dépistage",
+            "Attendre qu'il ait un médecin de famille attitré"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas faire d'examen physique annuel chez l'adulte asymptomatique sans facteur de risque important ; les visites de prévention augmentent toutefois l'adoption des interventions préventives, comme le dépistage du cancer du côlon. Une visite pour un autre motif est une occasion d'aborder la prévention.",
+          "explication": "Chaque visite est une occasion de prévention, surtout chez une personne qui consulte peu. On cible les dépistages prouvés selon l'âge et le risque.",
           "pourquoi_pas": {
-            "1": "Une visite pour un autre motif est une occasion d'aborder ses dépistages.",
-            "2": "Choisir avec soin déconseille l'examen physique annuel chez l'adulte asymptomatique sans facteur de risque important.",
-            "3": "Choisir avec soin déconseille les bilans sanguins annuels non justifiés par le profil de risque.",
-            "4": "Le médecin profite des occasions pour aborder lui-même la prévention."
+            "1": "L'examen annuel complet n'est pas utile, et il pourrait ne pas revenir.",
+            "2": "Un bilan large ne remplace pas les dépistages indiqués à son âge.",
+            "3": "Après dix ans sans suivi, une offre directe est plus efficace.",
+            "4": "L'occasion peut ne pas se représenter."
           },
           "sources": [
             {
@@ -47,7 +47,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -312,20 +312,20 @@
           "enonce": "Elle insiste pour avoir des prises de sang chaque année. Que lui expliquez-vous ? Choisissez-en UNE.",
           "choix": [
             "Les tests se choisissent selon ses risques",
-            "Chaque adulte devrait en avoir chaque année",
-            "Un bilan annuel prévient les maladies",
-            "Les prises de sang n'ont pas d'inconvénient",
-            "Le bilan remplace l'examen médical"
+            "Un bilan normal cette année vaudra pour cinq ans",
+            "Les tests sont plus utiles quand on se sent bien",
+            "Le bilan sera fait une fois pour la rassurer",
+            "La régie limite ces tests à un par an"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas faire de bilans sanguins de dépistage chaque année sauf si le profil de risque l'indique. La décision de faire des tests de dépistage, et le choix des tests, tiennent compte de l'âge, du sexe et des facteurs de risque.",
+          "explication": "Le choix d'un test de dépistage dépend de l'âge, du sexe et des risques. Un bilan annuel sans raison mène à des faux positifs et à des examens inutiles.",
           "pourquoi_pas": {
-            "1": "Les bilans annuels ne sont indiqués que si le profil de risque le justifie.",
-            "2": "Un bilan non ciblé n'est pas une mesure de prévention recommandée.",
-            "3": "Le choix des tests doit être réfléchi ; un test non indiqué peut entraîner d'autres examens.",
-            "4": "Le bilan ne remplace pas une évaluation ciblée des risques."
+            "1": "Le délai dépend de chaque test et du risque.",
+            "2": "Chez une personne sans risque, les faux positifs sont alors plus nombreux.",
+            "3": "La concession expose à des résultats faussement anormaux.",
+            "4": "La raison est clinique, pas administrative."
           },
           "sources": [
             {
@@ -335,7 +335,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -396,20 +396,20 @@
           "enonce": "Elle demande un examen physique complet chaque année. Que lui proposez-vous ? Choisissez-en UNE.",
           "choix": [
             "Une visite de prévention ciblée",
-            "Un examen complet chaque année",
-            "Un examen complet aux 6 mois",
-            "Un suivi seulement si symptômes",
-            "Un bilan sanguin annuel complet"
+            "Un examen complet aux cinq ans",
+            "Un suivi seulement en cas de symptôme",
+            "Un examen des seins et de la thyroïde chaque année",
+            "Un questionnaire de santé rempli en ligne"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Choisir avec soin (médecine familiale, 2026), il ne faut pas faire d'examen physique annuel chez l'adulte asymptomatique sans facteur de risque important. Les visites de prévention augmentent toutefois l'adoption du test Pap et du dépistage du cancer du côlon, et peuvent diminuer l'inquiétude.",
+          "explication": "L'examen annuel complet n'est pas recommandé chez l'adulte sans symptômes ni risque. Une visite de prévention ciblée augmente le recours aux dépistages utiles.",
           "pourquoi_pas": {
-            "1": "L'examen physique annuel est déconseillé chez l'adulte asymptomatique sans facteur de risque important.",
-            "2": "L'examen physique annuel est déjà déconseillé ; un examen aux 6 mois l'est encore plus.",
-            "3": "Les visites de prévention augmentent l'adoption des dépistages recommandés.",
-            "4": "Les bilans sanguins annuels ne sont indiqués que selon le profil de risque."
+            "1": "L'examen complet de routine n'est pas utile sans facteur de risque.",
+            "2": "On manquerait les dépistages indiqués.",
+            "3": "Ces examens de routine ne sont pas recommandés chez une femme sans symptômes.",
+            "4": "Il peut préparer la visite, sans la remplacer."
           },
           "sources": [
             {
@@ -423,7 +423,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

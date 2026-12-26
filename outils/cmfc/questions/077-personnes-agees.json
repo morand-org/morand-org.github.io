@@ -554,21 +554,21 @@
           ],
           "enonce": "Pendant l'évaluation, quelle mesure aide le mieux à limiter sa confusion ? Choisissez-en UNE.",
           "choix": [
-            "Veiller au port de ses lunettes et de ses appareils auditifs",
-            "La garder au lit jusqu'à ce que l'épisode aigu soit terminé",
-            "Installer des contentions au lit pour prévenir les chutes",
-            "Lui donner un sédatif au coucher pour qu'elle dorme mieux",
-            "Limiter les visites de sa famille pour qu'elle se repose"
+            "Veiller au port de ses lunettes et de ses appareils",
+            "La laisser dormir le jour pour qu'elle récupère",
+            "Lui donner de la quétiapine le soir en prévention",
+            "Limiter les visites de sa famille",
+            "La changer de chambre pour plus de calme"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Parmi les interventions préventives systématiques, le cadre du MSSS demande d'assurer le port des lunettes et des appareils auditifs pour maintenir l'état cognitif. L'alitement entraîne du delirium, du déconditionnement, des chutes et une perte d'autonomie, et la mobilisation est rarement contre-indiquée. Choisir avec soin déconseille les contentions physiques pour les symptômes du delirium et recommande plutôt la présence de la famille, de bénévoles ou d'accompagnateurs ; il déconseille aussi les sédatifs-hypnotiques comme premier choix pour le delirium.",
+          "explication": "Lunettes, appareils auditifs, lever, repères et présence des proches préviennent le delirium. L'alitement et les sédatifs l'aggravent.",
           "pourquoi_pas": {
-            "1": "L'alitement favorise le delirium, le déconditionnement, les chutes et la perte d'autonomie.",
-            "2": "Les contentions augmentent l'agitation et causent des complications ; elles sont à éviter.",
-            "3": "Les sédatifs-hypnotiques ne sont pas un premier choix pour le delirium chez la personne âgée.",
-            "4": "La présence de la famille est recommandée ; elle aide plutôt qu'elle ne nuit."
+            "1": "L'inversion du sommeil aggrave le delirium.",
+            "2": "Un antipsychotique ne prévient pas le delirium.",
+            "3": "La présence des proches l'oriente et la rassure.",
+            "4": "Un nouveau milieu la désoriente davantage."
           },
           "sources": [
             {
@@ -590,7 +590,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -664,21 +664,21 @@
           ],
           "enonce": "Quelle est la conduite la plus appropriée pour préparer son congé ? Choisissez-en UNE.",
           "choix": [
-            "Planifier le congé avec sa conjointe et les services de soutien à domicile",
-            "Le retourner chez lui comme prévu, puisque son cœur est stabilisé",
-            "L'orienter d'emblée vers un CHSLD en raison de sa perte d'autonomie",
-            "Le garder au lit jusqu'au congé pour éviter une chute à l'hôpital",
-            "Laisser sa conjointe organiser seule l'aide dont il aura besoin"
+            "Planifier le congé avec sa conjointe et le soutien à domicile",
+            "Le retourner chez lui et demander au CLSC d'évaluer ensuite",
+            "L'orienter vers un CHSLD, vu l'escalier et la marchette",
+            "Prolonger le séjour jusqu'à la marche sans aide",
+            "Demander à la conjointe si elle se sent capable"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Le départ de l'hôpital est une transition qui rend la personne âgée particulièrement vulnérable. Selon le cadre du MSSS, il doit être planifié, avec des interventions qui favorisent la continuité des soins, le maintien ou l'amélioration de l'autonomie et un plan de service de soutien à domicile, en collaboration avec l'équipe qui prendra le relais et avec les proches aidants. L'alitement accélère la perte d'autonomie, et la mobilisation est rarement contre-indiquée.",
+          "explication": "Le congé est une période vulnérable. On le planifie avec les proches et les services, pour assurer la continuité et la récupération de l'autonomie.",
           "pourquoi_pas": {
-            "1": "Sa perte d'autonomie récente et son logement sans ascenseur exigent un plan de soutien avant le retour.",
-            "2": "Rien n'indique que le soutien à domicile ne suffira pas ; le plan vise d'abord le maintien et l'amélioration de son autonomie.",
-            "3": "L'alitement aggrave le déconditionnement et le risque de chute ; la mobilisation est rarement contre-indiquée.",
-            "4": "Le plan se fait en collaboration avec les proches aidants et les services de soutien à domicile, pas par la conjointe seule."
+            "1": "L'aide doit être en place dès l'arrivée.",
+            "2": "L'hébergement ne se décide pas avant d'avoir tenté une réadaptation.",
+            "3": "L'hôpital favorise le déconditionnement ; la réadaptation se fait ailleurs.",
+            "4": "Son avis compte, mais elle a besoin d'aide concrète."
           },
           "nuance_qc": "Au Québec, le soutien à domicile relève du CLSC.",
           "sources": [
@@ -693,7 +693,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -709,20 +709,20 @@
           "enonce": "Sa conjointe dit qu'il la fait répéter et qu'il a buté deux fois sur le tapis du corridor la nuit. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "Évaluer sa vision et son audition avant le congé",
-            "Attribuer ces difficultés au vieillissement normal",
-            "Lui prescrire un somnifère pour qu'il ne se lève plus la nuit",
-            "Lui conseiller de rester au lit la nuit jusqu'au matin",
-            "Attendre une première chute avant de faire une évaluation"
+            "Retirer le tapis et réévaluer dans trois mois",
+            "Lui conseiller une veilleuse et une toilette avant le coucher",
+            "Demander une TDM cérébrale",
+            "Attribuer ces difficultés à la fatigue du séjour"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Chez la personne âgée, on recherche les facteurs de risque modifiables, comme un trouble visuel ou une atteinte auditive, pour promouvoir la sécurité et l'autonomie. Le cadre du MSSS rappelle que les atteintes sensorielles nuisent à la communication, à la sécurité et à l'adaptation, et que les problèmes de santé sont souvent attribués à tort au vieillissement normal. Le Groupe d'étude canadien recommande de ne pas dépister un trouble visuel chez les 65 ans et plus sans plainte ; ici, des difficultés sont rapportées, et on les évalue.",
+          "explication": "Un trouble de la vision ou de l'audition se corrige et augmente le risque de chute, d'isolement et de confusion. On les évalue avant le retour à la maison.",
           "pourquoi_pas": {
-            "1": "Attribuer ces difficultés au vieillissement normal retarde la correction de facteurs de risque de chute.",
-            "2": "Les sédatifs-hypnotiques augmentent le risque de chutes et de fractures chez la personne âgée.",
-            "3": "Rester au lit favorise le déconditionnement et les chutes, sans corriger la cause.",
-            "4": "Il a déjà buté deux fois : on évalue les facteurs de risque modifiables sans attendre une chute."
+            "1": "Le geste est bon, mais ne cherche pas la cause.",
+            "2": "Le conseil aide, sans évaluer la vision ni l'audition.",
+            "3": "Aucun signe neurologique ne l'indique.",
+            "4": "On passerait à côté de facteurs modifiables."
           },
           "sources": [
             {
@@ -744,7 +744,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -810,20 +810,20 @@
           "enonce": "Elle répond avoir de la difficulté à entendre au restaurant et en groupe. Quelle est la prochaine étape ? Choisissez-en UNE.",
           "choix": [
             "Confirmer l'atteinte auditive par une audiométrie",
-            "La rassurer, puisque c'est normal à son âge",
-            "Lui conseiller d'éviter les sorties en groupe",
-            "Commencer un inhibiteur de la cholinestérase",
-            "Attendre que son fils remarque une aggravation"
+            "Lui prescrire un appareil auditif",
+            "Refaire un test cognitif dans six mois",
+            "Demander une résonance magnétique du cerveau",
+            "La rassurer, puisqu'elle entend bien au bureau"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Si une personne rapporte des symptômes d'atteinte auditive, l'atteinte doit être confirmée par une audiométrie, selon la 5e Conférence canadienne de consensus. Une atteinte auditive non corrigée nuit à la communication et à la sécurité, et elle est souvent attribuée à tort au vieillissement normal.",
+          "explication": "Une difficulté rapportée se confirme par une audiométrie. Une surdité non corrigée nuit à la communication et peut imiter un trouble cognitif.",
           "pourquoi_pas": {
-            "1": "Les problèmes de santé de la personne âgée sont souvent attribués à tort au vieillissement normal ; il faut confirmer l'atteinte.",
-            "2": "Éviter les sorties l'isole sans corriger la cause ; on confirme d'abord l'atteinte auditive.",
-            "3": "Aucun diagnostic de démence n'est posé ; l'atteinte auditive rapportée doit d'abord être confirmée.",
-            "4": "Des symptômes rapportés justifient une audiométrie maintenant."
+            "1": "L'appareil suit l'évaluation, qui en précise le type.",
+            "2": "Une surdité peut fausser le test ; on la cherche d'abord.",
+            "3": "Elle ne répond pas à une difficulté d'entendre en groupe.",
+            "4": "Une difficulté dans le bruit est un signe précoce."
           },
           "sources": [
             {
@@ -837,7 +837,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -1008,21 +1008,21 @@
           ],
           "enonce": "Comment interpréter l'absence de toux et de fièvre franche chez elle ? Choisissez-en UNE.",
           "choix": [
-            "Elle n'écarte pas une pneumonie, vu sa présentation",
-            "Elle écarte une infection pulmonaire chez elle",
-            "Elle oriente plutôt vers une cause psychiatrique",
-            "Elle montre que ses chutes sont d'origine mécanique",
-            "Elle permet de la renvoyer sans autre examen"
+            "Elle n'écarte pas une pneumonie, vu son âge",
+            "Elle oriente vers une infection urinaire",
+            "Elle oriente vers un AVC",
+            "Elle permet d'attendre le résultat des prises de sang",
+            "Elle suggère une hypothyroïdie mal traitée"
           ],
           "bonnes": [
             0
           ],
-          "explication": "L'élément clé du CMFC le rappelle : chez la personne âgée, le mode de présentation des maladies peut être atypique, par exemple celui de la pneumonie, et on ne l'écarte pas sans une évaluation minutieuse. Le cadre du MSSS décrit des présentations souvent syndromiques, comme la chute ou le delirium, avec un risque de retard de diagnostic. Sa tachypnée et sa saturation basse doivent faire chercher une cause pulmonaire.",
+          "explication": "Chez la personne âgée, une pneumonie peut se montrer par des chutes ou une confusion, sans toux ni fièvre franche.",
           "pourquoi_pas": {
-            "1": "Chez la personne âgée, la présentation d'une pneumonie peut être atypique ; l'absence de toux ou de fièvre franche ne l'écarte pas.",
-            "2": "Une confusion récente avec des signes vitaux anormaux évoque d'abord une maladie aiguë.",
-            "3": "Ses signes vitaux anormaux et sa confusion récente évoquent une cause médicale, pas une chute mécanique.",
-            "4": "Une présentation atypique impose une évaluation minutieuse avant tout congé."
+            "1": "Aucun symptôme urinaire ; la respiration rapide et la saturation orientent vers les poumons.",
+            "2": "La confusion et les chutes le font évoquer, sans expliquer la saturation à 90 %.",
+            "3": "La saturation est basse ; l'évaluation est immédiate.",
+            "4": "Elle ralentit le pouls ; il est ici à 104."
           },
           "sources": [
             {
@@ -1036,7 +1036,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

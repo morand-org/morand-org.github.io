@@ -121,20 +121,20 @@
      "enonce": "Quelle phrase aide le mieux à établir un terrain d'entente ? Choisissez-en UNE.",
      "choix": [
       "« Votre douleur est réelle ; le stress peut l'amplifier. »",
-      "« Vos tests sont normaux, vous n'avez donc rien. »",
-      "« C'est dans votre tête, mais un psychologue peut vous aider. »",
-      "« Je vais refaire le bilan pour vous rassurer. »",
-      "« Il faut arrêter de consulter autant de médecins. »"
+      "« Vos tests sont normaux, ce qui est très rassurant. »",
+      "« Le stress cause vos douleurs ; un psychologue vous aidera. »",
+      "« Je vais refaire un bilan complet pour être certain. »",
+      "« Je vous crois, et on trouvera la cause. »"
      ],
      "bonnes": [
       0
      ],
      "explication": "On reconnaît que les symptômes sont réels et on explique que les émotions peuvent y contribuer. Cette validation prépare l'explication du lien entre le corps et l'esprit.",
      "pourquoi_pas": {
-      "1": "Dire qu'elle n'a rien nie son vécu et l'incite à consulter ailleurs.",
-      "2": "Cette phrase est blessante et rompt l'alliance.",
-      "3": "Des tests répétés sans motif entretiennent l'inquiétude.",
-      "4": "Le reproche renforce le sentiment d'être rejetée."
+      "1": "L'information ne la rassure pas et ne nomme pas sa douleur.",
+      "2": "L'explication réduit tout au stress et peut être reçue comme un rejet.",
+      "3": "La répétition entretient l'inquiétude.",
+      "4": "La validation est bonne, mais la promesse relance la quête d'une maladie."
      },
      "sources": [
       {
@@ -148,7 +148,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -213,21 +213,21 @@
      ],
      "enonce": "Que faites-vous de votre réaction à la vue de son nom ? Choisissez-en UNE.",
      "choix": [
-      "La reconnaître pour éviter qu'elle fausse votre jugement",
-      "L'ignorer, car un médecin doit rester neutre",
-      "La lui dire pour qu'il téléphone moins",
-      "Écourter la visite pour préserver votre énergie",
-      "Transférer son dossier à un nouveau collègue"
+      "La reconnaître pour garder un jugement juste",
+      "La mettre de côté pour rester neutre",
+      "Demander un bilan plus large pour compenser",
+      "Lui dire que ses appels vous fatiguent",
+      "Confier l'évaluation d'aujourd'hui à un collègue"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les émotions du médecin créent des biais affectifs qui nuisent au raisonnement. Les reconnaître permet de les gérer et de rester juste.",
      "pourquoi_pas": {
-      "1": "Nier sa réaction ne la fait pas disparaître et laisse le biais agir.",
-      "2": "Le patient n'a pas à porter la frustration du médecin.",
-      "3": "Écourter la visite aujourd'hui ferait manquer un symptôme nouveau.",
-      "4": "Le transfert rompt la continuité, qui est un élément du traitement."
+      "1": "Une émotion ignorée influence quand même le jugement.",
+      "2": "L'excès d'examens est un autre effet du biais.",
+      "3": "L'aveu nuit au lien et ne corrige pas votre jugement.",
+      "4": "L'essoufflement est nouveau et vous revient aujourd'hui."
      },
      "sources": [
       {
@@ -241,7 +241,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -305,20 +305,20 @@
      "enonce": "L'anémie est traitée et l'essoufflement disparaît. Quel suivi proposez-vous pour son trouble somatique ? Choisissez-en UNE.",
      "choix": [
       "Des visites régulières fixées d'avance avec vous",
-      "Des visites seulement quand un symptôme apparaît",
-      "Une seule visite par année, avec un bilan complet",
-      "Un suivi partagé entre quatre spécialistes",
-      "Un suivi à l'urgence en cas de nouveaux symptômes"
+      "Des visites au besoin, avec un accès rapide",
+      "Une visite annuelle, puisque l'anémie était organique",
+      "Un suivi en psychiatrie, sans visite avec vous",
+      "Un bilan sanguin à chaque visite pour le rassurer"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un seul médecin qui coordonne les soins, avec des visites planifiées, rassure le patient et permet de voir les changements cliniquement importants.",
      "pourquoi_pas": {
-      "1": "Lier les visites aux symptômes renforce la recherche de symptômes.",
-      "2": "Une visite par année est trop peu pour suivre l'évolution.",
-      "3": "Plusieurs intervenants sans meneur donnent des messages contradictoires.",
-      "4": "L'urgence fragmente les soins et multiplie les tests."
+      "1": "L'accès selon les symptômes renforce la recherche de soins.",
+      "2": "Un trouble somatique demande un suivi plus régulier.",
+      "3": "Un seul médecin de famille coordonne les soins.",
+      "4": "Les examens suivent l'évaluation clinique, pas l'inquiétude."
      },
      "sources": [
       {
@@ -332,7 +332,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -445,20 +445,20 @@
      "enonce": "L'intoxication est confirmée. Quelle mesure préviendrait une autre erreur de ce type ? Choisissez-en UNE.",
      "choix": [
       "Évaluer tout symptôme nouveau avant de l'attribuer à la psychiatrie",
-      "Diriger d'emblée ces patients vers l'équipe de psychiatrie",
-      "Inscrire le diagnostic psychiatrique en tête du triage",
-      "Demander un bilan complet à chaque visite de ces patients",
-      "Éviter le lithium chez les patients qui consultent beaucoup"
+      "Doser le lithium à chaque visite à l'urgence, sans l'examiner",
+      "Faire voir ces patients par la psychiatrie avant le médecin",
+      "Retirer le diagnostic psychiatrique du dossier de triage",
+      "Remplacer le lithium par un autre stabilisateur"
      ],
      "bonnes": [
       0
      ],
      "explication": "L'étiquette psychiatrique crée un biais. La prévention repose sur une évaluation clinique complète avant toute attribution.",
      "pourquoi_pas": {
-      "1": "Ce trajet retarde l'évaluation médicale.",
-      "2": "Mettre l'étiquette en évidence renforce le biais.",
-      "3": "Un bilan systématique n'est pas judicieux ; c'est l'évaluation qui guide les tests.",
-      "4": "Le lithium est un traitement efficace ; on en surveille le taux."
+      "1": "Le dosage aide, mais l'examen aurait déjà orienté.",
+      "2": "L'ordre renforce le même biais.",
+      "3": "L'information est utile, car elle mène au lithium.",
+      "4": "Il est efficace ; l'erreur vient du raisonnement."
      },
      "sources": [
       {
@@ -468,7 +468,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -572,21 +572,21 @@
      ],
      "enonce": "Que répondez-vous à la demande d'une deuxième résonance ? Choisissez-en UNE.",
      "choix": [
-      "Expliquer le motif du refus et les signes qui le feraient revoir",
-      "Accepter, puisque les parents ont besoin d'être rassurés",
-      "Refuser sans détail, car la décision est médicale",
-      "Demander à un autre service de prendre la décision",
-      "Répéter la résonance chaque mois jusqu'à la guérison"
+      "Expliquer le refus et les signes qui le feraient revoir",
+      "Accepter une dernière fois, à condition que ce soit la fin",
+      "Refuser en citant les coûts et la liste d'attente",
+      "Accepter le transfert pour obtenir un deuxième avis",
+      "Proposer une TDM à la place, plus rapide"
      ],
      "bonnes": [
       0
      ],
      "explication": "On fixe des limites aux examens en partageant son raisonnement et en précisant les signes qui justifieraient une nouvelle recherche.",
      "pourquoi_pas": {
-      "1": "Des tests répétés entretiennent l'anxiété et retardent le traitement.",
-      "2": "Un refus sans explication donne aux parents l'impression d'être écartés.",
-      "3": "Se décharger de la décision multiplie les messages contradictoires.",
-      "4": "Un calendrier d'examens entretient l'idée d'une maladie manquée."
+      "1": "L'examen entretient l'idée d'une lésion manquée.",
+      "2": "L'argument ne répond pas à leur crainte.",
+      "3": "L'avis retarde la réadaptation ; le diagnostic repose sur des signes positifs.",
+      "4": "L'examen est moins sensible et irradie sans raison."
      },
      "sources": [
       {
@@ -604,7 +604,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -621,10 +621,10 @@
      "choix": [
       "Une thérapie cognitivo-comportementale",
       "Une réadaptation en physiothérapie",
-      "Un fauteuil roulant à la maison",
-      "Un arrêt scolaire de trois mois",
-      "Un traitement de cortisone",
-      "Un repos au lit prolongé"
+      "Un congé scolaire jusqu'au retour de la force",
+      "Des béquilles pour les prochains mois",
+      "Une benzodiazépine avant les séances",
+      "Une nouvelle évaluation neurologique chaque mois"
      ],
      "bonnes": [
       0,
@@ -633,10 +633,10 @@
      "a_choisir": 2,
      "explication": "La psychothérapie factuelle et la réadaptation, avec un retour rapide à l'école et aux activités, sont préférables à l'attente d'une disparition complète des symptômes.",
      "pourquoi_pas": {
-      "2": "Une aide à la marche devient difficile à retirer.",
-      "3": "L'absence scolaire prolongée aggrave l'incapacité.",
-      "4": "La cortisone traite une maladie inflammatoire, absente ici.",
-      "5": "Le repos au lit mène au déconditionnement."
+      "2": "Le retour rapide à l'école aide au rétablissement.",
+      "3": "Une aide prolongée peut entretenir la faiblesse.",
+      "4": "Elle nuit à l'apprentissage et n'est pas indiquée.",
+      "5": "Elle entretient le doute, sauf signe nouveau."
      },
      "sources": [
       {
@@ -650,7 +650,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -666,20 +666,20 @@
      "enonce": "Quelle explication donnez-vous à la famille ? Choisissez-en UNE.",
      "choix": [
       "Un problème de logiciel plutôt que de matériel",
-      "Une maladie rare que nos tests ne savent pas détecter",
-      "Une façon d'éviter ses examens scolaires",
-      "Une lésion trop petite pour être visible",
-      "Un caprice passager lié à l'adolescence"
+      "Une réaction au stress qu'elle peut maîtriser si elle essaie",
+      "Une lésion trop petite pour que l'image la montre",
+      "Un trouble que la psychiatrie traitera",
+      "Une faiblesse inexpliquée, à surveiller"
      ],
      "bonnes": [
       0
      ],
      "explication": "La SCP propose l'image du logiciel et du matériel : le système nerveux est intact, mais son fonctionnement est perturbé. L'image normalise le trouble sans blâmer.",
      "pourquoi_pas": {
-      "1": "Parler d'une maladie rare relance la recherche d'examens.",
-      "2": "Cette interprétation accuse l'adolescente de le faire exprès.",
-      "3": "Annoncer une lésion invisible est faux et inquiétant.",
-      "4": "Le mot caprice nie la souffrance."
+      "1": "L'explication la rend responsable de la faiblesse.",
+      "2": "L'explication est fausse et entretient la recherche.",
+      "3": "Elle peut aider, mais l'explication ne dit pas ce qui se passe.",
+      "4": "Le diagnostic repose sur des signes ; le laisser vague inquiète."
      },
      "sources": [
       {
@@ -693,7 +693,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

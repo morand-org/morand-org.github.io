@@ -62,18 +62,18 @@
      "enonce": "Que faites-vous pour l'oreille droite ? Choisissez-en UNE.",
      "choix": [
       "Retirer le cérumen pour voir le tympan",
-      "Présumer une otite, vu la fièvre",
-      "Traiter les deux oreilles par prudence",
-      "Demander une tomodensitométrie"
+      "Conclure à une otite, puisque l'autre tympan est rouge",
+      "Prescrire un antibiotique et le revoir lundi",
+      "Mettre des gouttes de peroxyde et le revoir dans une semaine"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le diagnostic d'otite moyenne aiguë repose sur la vue d'un tympan qui bombe. On dégage donc le conduit avant de conclure.",
      "pourquoi_pas": {
-      "1": "La fièvre et l'otalgie seules ne suffisent pas.",
-      "2": "Un antibiotique sans diagnostic expose à des effets indésirables.",
-      "3": "Elle irradie et ne remplace pas l'otoscopie."
+      "1": "Un tympan rouge et mobile n'est pas une otite, et l'autre n'a pas été vu.",
+      "2": "On traiterait sans diagnostic.",
+      "3": "Le diagnostic doit se faire aujourd'hui, avec la fièvre."
      },
      "sources": [
       {
@@ -87,7 +87,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -145,9 +145,9 @@
      ],
      "enonce": "L'examen complet est rassurant. Que proposez-vous à la mère ? Choisissez-en UNE.",
      "choix": [
-      "Des gouttes antibiotiques dans l'oreille",
-      "De l'amoxicilline pendant dix jours",
-      "Un décongestionnant oral",
+      "De l'amoxicilline à commencer si la fièvre dure",
+      "Un sirop contre la toux et la congestion",
+      "Des gouttes analgésiques dans l'oreille",
       "Un analgésique et un suivi si la fièvre dure"
      ],
      "bonnes": [
@@ -155,9 +155,9 @@
      ],
      "explication": "Le confort passe par l'acétaminophène ou l'ibuprofène à la bonne dose. On explique les signes qui doivent la ramener et on revoit l'enfant si la fièvre persiste.",
      "pourquoi_pas": {
-      "0": "Elles traitent une otite externe.",
-      "1": "Il n'y a pas d'otite moyenne aiguë.",
-      "2": "Il est inefficace et risqué chez un jeune enfant."
+      "0": "Le tympan est normal ; il n'y a pas d'otite à traiter.",
+      "1": "Ces produits sont déconseillés avant six ans.",
+      "2": "La douleur se traite par la bouche, et l'effet des gouttes est bref."
      },
      "sources": [
       {
@@ -171,7 +171,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -193,9 +193,9 @@
      ],
      "enonce": "Quelle prise en charge respecte le mieux les recommandations canadiennes ? Choisissez-en UNE.",
      "choix": [
-      "Un antibiotique intramusculaire aujourd'hui",
+      "De l'amoxicilline pendant dix jours dès aujourd'hui",
       "Une observation de 48 heures avec analgésie",
-      "Une myringotomie dans les 24 heures",
+      "De l'azithromycine pendant cinq jours",
       "Un antibiotique topique pendant sept jours"
      ],
      "bonnes": [
@@ -203,9 +203,9 @@
      ],
      "explication": "Avec une fièvre de moins de 39 °C, une maladie de moins de 48 heures, un bon état général et un suivi assuré, l'observation est appropriée : beaucoup d'otites guérissent seules.",
      "pourquoi_pas": {
-      "0": "Il se réserve aux vomissements ou aux échecs du traitement oral.",
-      "2": "Elle sert à des complications.",
-      "3": "Il n'atteint pas l'oreille moyenne si le tympan est intact."
+      "0": "Ses symptômes sont légers et récents ; l'observation est possible.",
+      "2": "Ce n'est pas un premier choix, et l'observation est possible.",
+      "3": "Il traite une otite externe ou un tympan percé."
      },
      "sources": [
       {
@@ -219,7 +219,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -399,9 +399,9 @@
      ],
      "enonce": "Que signifie un examen normal de l'oreille chez cet homme ? Choisissez-en UNE.",
      "choix": [
-      "Une otite moyenne en guérison",
-      "Une douleur d'origine psychologique",
-      "Une otite externe débutante",
+      "Un dysfonctionnement de la trompe d'Eustache",
+      "Une otite traitée, avec une douleur résiduelle",
+      "Une névralgie du trijumeau",
       "Une douleur projetée d'une autre région"
      ],
      "bonnes": [
@@ -409,9 +409,9 @@
      ],
      "explication": "Près de la moitié des otalgies viennent d'une autre région. Une douleur sans autre symptôme de l'oreille, avec une otoscopie normale, oriente vers une cause projetée.",
      "pourquoi_pas": {
-      "0": "Deux mois de douleur et un tympan normal ne correspondent pas.",
-      "1": "On cherche d'abord une cause organique, surtout avec une perte de poids.",
-      "2": "La traction du pavillon et le conduit seraient douloureux."
+      "0": "Il donne une pression, avec un tympan souvent rétracté.",
+      "1": "La douleur a persisté malgré deux antibiotiques, sans signe d'otite.",
+      "2": "Elle donne des chocs brefs, sans dysphagie ni perte de poids."
      },
      "sources": [
       {
@@ -421,7 +421,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -610,18 +610,18 @@
      "enonce": "Quelle conduite proposez-vous ? Choisissez-en UNE.",
      "choix": [
       "Un transfert urgent pour évaluation et imagerie",
-      "Un autre antibiotique topique pendant dix jours",
-      "Un nettoyage du conduit chaque semaine",
-      "Un antifongique topique d'essai"
+      "De la ciprofloxacine par la bouche et un suivi dans une semaine",
+      "Un prélèvement, puis un autre antibiotique topique",
+      "Un nettoyage du conduit et un antifongique topique"
      ],
      "bonnes": [
       0
      ],
      "explication": "L'infection atteint l'os de la base du crâne. Il faut une évaluation urgente en otorhinolaryngologie, une imagerie et un antibiotique par voie générale, si cela respecte ses objectifs de soins.",
      "pourquoi_pas": {
-      "1": "Il n'atteint pas l'os.",
-      "2": "Il aide, mais ne traite pas l'infection osseuse.",
-      "3": "Il retarderait le traitement."
+      "1": "Le traitement général est requis, mais l'imagerie et l'avis urgent aussi.",
+      "2": "Les gouttes ne traitent pas une infection de l'os.",
+      "3": "Le tissu de granulation et la douleur nocturne évoquent une forme maligne."
      },
      "sources": [
       {
@@ -631,7 +631,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

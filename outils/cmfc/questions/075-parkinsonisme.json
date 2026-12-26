@@ -208,20 +208,20 @@
      "enonce": "Quelle hypothèse devez-vous rechercher activement devant ce déclin ? Choisissez-en UNE.",
      "choix": [
       "Une maladie de Parkinson",
-      "Une polymyalgia rheumatica",
-      "Une sténose spinale lombaire",
-      "Une hypothyroïdie fruste",
-      "Une myasthénie oculaire"
+      "Une démence vasculaire",
+      "Une dépression du grand âge",
+      "Une hydrocéphalie à pression normale",
+      "Une arthrose des hanches"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), on doit soupçonner une maladie de Parkinson chez la personne qui présente un tremblement, une raideur, une lenteur, des troubles de l'équilibre ou de la marche. Ici, la marche à petits pas, la lenteur, le faciès peu expressif et la rigidité orientent vers cette cause traitable du déclin fonctionnel.",
+     "explication": "Lenteur, rigidité d'un côté, petits pas et visage figé évoquent une maladie de Parkinson, même sans tremblement.",
      "pourquoi_pas": {
-      "1": "La polymyalgie donne des douleurs des ceintures, pas une rigidité avec lenteur et petits pas.",
-      "2": "La sténose spinale n'explique pas le faciès peu expressif ni la rigidité du poignet.",
-      "3": "L'hypothyroïdie n'explique pas la rigidité focale et la marche à petits pas.",
-      "4": "La myasthénie oculaire touche les paupières et les yeux, pas la marche."
+      "1": "Rien n'indique un trouble cognitif, et les signes moteurs dominent.",
+      "2": "Le visage peu expressif peut l'imiter, mais n'explique pas la rigidité du poignet.",
+      "3": "Elle touche la marche, l'urine et la cognition, sans rigidité d'un seul côté.",
+      "4": "Elle gêne la marche, sans figer le visage ni ralentir l'habillage."
      },
      "sources": [
       {
@@ -231,7 +231,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -385,20 +385,20 @@
      "enonce": "Il veut arrêter tous ses médicaments dès ce soir. Que lui expliquez-vous ? Choisissez-en UNE.",
      "choix": [
       "Un arrêt brusque peut causer un syndrome malin",
-      "Un arrêt brusque est sans danger à son âge",
-      "Il peut arrêter, puis tout reprendre au besoin",
-      "Il peut arrêter seulement la lévodopa ce soir",
-      "L'arrêt brusque améliore le sommeil la nuit"
+      "Un arrêt du pramipexole seul est sans danger ce soir",
+      "Un arrêt de deux jours permettra de voir la cause",
+      "Un arrêt le soir évite la somnolence au volant",
+      "Un antipsychotique permettra de tout arrêter"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), les antiparkinsoniens ne doivent pas être arrêtés brusquement, ni manquer soudainement (par exemple lors d'une gastroentérite ou d'une chirurgie abdominale), pour éviter une akinésie aiguë ou un syndrome malin des neuroleptiques. Les changements se font graduellement, sous supervision.",
+     "explication": "Un arrêt brusque peut causer une forte raideur, de la fièvre et une confusion, comme un syndrome malin. On diminue par étapes, en commençant par l'agoniste.",
      "pourquoi_pas": {
-      "1": "L'arrêt brusque comporte un risque grave, quel que soit l'âge.",
-      "2": "Un arrêt suivi d'une reprise expose au même risque d'akinésie aiguë.",
-      "3": "Arrêter brusquement la lévodopa expose au syndrome malin.",
-      "4": "L'arrêt brusque n'est pas une mesure pour le sommeil et comporte un risque grave."
+      "1": "Un agoniste se retire aussi peu à peu.",
+      "2": "L'interruption, même brève, est dangereuse.",
+      "3": "On traite la somnolence en diminuant l'agoniste par étapes.",
+      "4": "Plusieurs aggravent le parkinsonisme, et l'arrêt reste dangereux."
      },
      "sources": [
       {
@@ -408,7 +408,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -573,20 +573,20 @@
      "enonce": "À quel moment abordez-vous ses besoins en soins palliatifs ? Choisissez-en UNE.",
      "choix": [
       "Dès maintenant, puis au fil de la maladie",
-      "Seulement dans les dernières semaines de vie",
-      "Seulement s'il cesse de répondre à la lévodopa",
-      "Seulement après une hospitalisation",
-      "Seulement à la demande de sa conjointe"
+      "Quand la lévodopa ne fait plus d'effet",
+      "Après l'évaluation de sa mémoire",
+      "À la prochaine hospitalisation",
+      "Quand il aura moins de tristesse"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), les besoins en soins palliatifs des personnes atteintes de la maladie de Parkinson doivent être considérés à toutes les phases de la maladie, ce qui comprend l'option de l'aide médicale à mourir. Sa demande de parler de l'avenir est une occasion de les aborder.",
+     "explication": "Les besoins en soins palliatifs s'évaluent à toutes les phases de la maladie. Il ouvre lui-même la porte.",
      "pourquoi_pas": {
-      "1": "Attendre les dernières semaines prive le patient d'une planification au moment où il peut y participer.",
-      "2": "La réponse au traitement n'est pas la condition pour aborder les soins palliatifs.",
-      "3": "Une hospitalisation n'est pas un préalable.",
-      "4": "C'est le patient lui-même qui demande d'en parler."
+      "1": "Les besoins sont déjà là : chutes, déglutition, questions sur l'avenir.",
+      "2": "L'évaluation est utile, sans retarder la discussion pendant qu'il peut y prendre part.",
+      "3": "Une crise n'est pas un bon moment pour en parler.",
+      "4": "L'humeur se traite en même temps ; c'est lui qui pose la question."
      },
      "sources": [
       {
@@ -596,7 +596,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -614,22 +614,22 @@
      "choix": [
       "Une physiothérapie propre à la maladie de Parkinson",
       "Une orthophonie pour la déglutition et la salive",
-      "Une contention au fauteuil pendant la journée",
-      "Un repos au lit prolongé pour éviter les chutes",
-      "Un collier cervical souple porté le jour",
-      "Une diète liquide sans évaluation préalable"
+      "Une hausse de la lévodopa avant chaque repas",
+      "Des épaississants dans ses liquides dès aujourd'hui",
+      "Un fauteuil roulant pour ses déplacements",
+      "Une benzodiazépine contre la raideur"
      ],
      "bonnes": [
       0,
       1
      ],
      "a_choisir": 2,
-     "explication": "Selon la ligne directrice canadienne sur la maladie de Parkinson (Grimes et coll., JAMC 2019), on offre une physiothérapie propre à la maladie de Parkinson aux personnes qui ont des troubles de l'équilibre ou de la motricité, et une orthophonie à celles qui ont des troubles de la communication, de la déglutition ou de la salive.",
+     "explication": "La physiothérapie adaptée aide l'équilibre et la marche ; l'orthophonie évalue la déglutition, la parole et la salive.",
      "pourquoi_pas": {
-      "2": "Cette mesure ne fait pas partie des interventions recommandées et peut nuire à son autonomie.",
-      "3": "Cette mesure ne fait pas partie des interventions recommandées et peut nuire à son autonomie.",
-      "4": "Cette mesure ne fait pas partie des interventions recommandées et peut nuire à son autonomie.",
-      "5": "Cette mesure ne fait pas partie des interventions recommandées et peut nuire à son autonomie."
+      "2": "L'ajustement peut aider, mais ne remplace pas l'évaluation de la déglutition.",
+      "3": "On évalue d'abord la déglutition.",
+      "4": "L'immobilité accroît la perte de force.",
+      "5": "Elle augmente les chutes et la confusion."
      },
      "sources": [
       {
@@ -639,7 +639,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

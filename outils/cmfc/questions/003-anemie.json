@@ -444,11 +444,11 @@
             "Des signes d'insuffisance cardiaque",
             "Un AVC en cours",
             "Une ferritine à 25 µg/L",
-            "Un âge de 75 ans",
-            "Une fièvre à 38,2 °C",
-            "Un VGM à 82 fL",
-            "Une créatinine à 110 µmol/L",
-            "Une hémoglobine de 78 g/L seule"
+            "Une hémoglobine passée de 80 à 78 g/L, sans symptôme",
+            "Une fatigue légère à l'effort",
+            "Un taux de réticulocytes bas",
+            "Une maladie rénale de stade 4",
+            "Une chirurgie mineure prévue dans un mois"
           ],
           "bonnes": [
             0,
@@ -458,12 +458,12 @@
           "a_choisir": 3,
           "explication": "Selon Choisir avec soin (Société canadienne de médecine interne), on ne transfuse pas pour un seuil arbitraire d'hémoglobine en l'absence de symptômes, de maladie coronarienne active, d'insuffisance cardiaque ou d'AVC. Ce sont ces situations qui évoquent un risque de décompensation.",
           "pourquoi_pas": {
-            "3": "Une ferritine basse appelle un traitement martial, pas une transfusion, chez un patient stable.",
-            "4": "L'âge seul ne justifie pas une transfusion.",
-            "5": "Une fièvre légère ne fait pas partie des critères énumérés.",
-            "6": "Le VGM oriente l'investigation, pas la décision de transfuser.",
-            "7": "Une créatinine normale ne modifie pas la décision.",
-            "8": "Un chiffre d'hémoglobine isolé ne justifie pas une transfusion chez un patient stable."
+            "3": "Elle se traite par du fer.",
+            "4": "Une petite baisse sans symptôme ne justifie pas une transfusion.",
+            "5": "On cherche la cause et on observe, sans transfuser d'emblée.",
+            "6": "Il oriente la recherche de la cause, pas la transfusion.",
+            "7": "Elle explique une anémie qui se traite autrement.",
+            "8": "Le délai permet de corriger l'anémie par du fer."
           },
           "sources": [
             {
@@ -477,7 +477,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

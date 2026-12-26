@@ -498,20 +498,20 @@
           "enonce": "Quel diagnostic devez-vous évoquer en premier lieu ? Choisissez-en UNE.",
           "choix": [
             "Une prostatite aiguë",
-            "Une cystite simple",
-            "Une hypertrophie bénigne",
-            "Un cancer de la prostate",
-            "Une colique néphrétique"
+            "Une pyélonéphrite aiguë",
+            "Une urétrite à gonocoque",
+            "Une cystite aiguë",
+            "Un abcès périanal"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon l'INESSS (infection urinaire, 2024), la fièvre chez un homme qui a des symptômes urinaires doit faire rechercher une prostatite par l'examen de la prostate. Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), la dysurie, l'hématurie, la douleur pelvienne ou à l'aine, la fièvre et les frissons évoquent une prostatite aiguë.",
+          "explication": "Fièvre, symptômes urinaires, douleur au périnée et jet faible chez un homme évoquent une prostatite aiguë. L'examen de la prostate se fait en douceur.",
           "pourquoi_pas": {
-            "1": "Chez l'homme, l'infection urinaire est considérée comme compliquée ; la fièvre et la douleur périnéale évoquent la prostate.",
-            "2": "L'HBP ne cause pas de fièvre.",
-            "3": "Le tableau fébrile aigu évoque une infection, pas un cancer.",
-            "4": "La colique néphrétique cause une douleur au flanc, pas ce tableau fébrile avec douleur périnéale."
+            "1": "Elle donne de la fièvre, mais surtout une douleur au flanc.",
+            "2": "Elle donne un écoulement et des brûlures, d'habitude sans fièvre.",
+            "3": "Elle ne cause pas de fièvre à 39 °C ni de douleur au périnée.",
+            "4": "Il donne une douleur au périnée, sans jet faible ni brûlures."
           },
           "sources": [
             {
@@ -529,7 +529,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -590,19 +590,19 @@
           "choix": [
             "Une analyse et une culture d'urine",
             "Une bandelette urinaire seule",
-            "Un dosage sanguin de l'APS",
-            "Une cytologie urinaire",
-            "Un écouvillon de la gorge"
+            "Un APS, pour confirmer la prostatite",
+            "Une culture après massage de la prostate",
+            "Un dépistage des ITSS, sans culture"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon l'INESSS (infection urinaire, 2024), être un homme est un facteur de risque de complication : l'analyse et la culture d'urine sont recommandées pour toute personne qui présente une cystite compliquée ou une pyélonéphrite. La bandelette seule ne devrait pas servir à exclure une infection urinaire.",
+          "explication": "Chez l'homme, une infection urinaire est à risque de complication : on demande une analyse et une culture d'urine avant l'antibiotique.",
           "pourquoi_pas": {
-            "1": "La bandelette urinaire seule ne devrait pas être utilisée pour exclure une infection urinaire.",
-            "2": "Il faut éviter le dosage de l'APS en présence de signes de prostatite aiguë.",
-            "3": "La cytologie urinaire ne sert pas au diagnostic d'une infection.",
-            "4": "Un écouvillon de la gorge n'aide pas au diagnostic de cette infection."
+            "1": "Elle ne suffit pas chez l'homme ; la culture guide le traitement.",
+            "2": "L'inflammation l'élève, et le résultat prête à confusion.",
+            "3": "Le massage est à éviter dans une prostatite aiguë : il peut causer une bactériémie.",
+            "4": "Il se fait selon le risque, en plus de la culture."
           },
           "sources": [
             {
@@ -620,7 +620,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -679,20 +679,20 @@
           "enonce": "Un APS demandé au triage revient à 12 µg/L. Que retenez-vous de ce résultat ? Choisissez-en UNE.",
           "choix": [
             "La prostatite peut élever l'APS",
-            "Il confirme un cancer de la prostate",
-            "Un antibiotique servira à le baisser",
-            "Sa baisse sous traitement exclura un cancer",
-            "Il exige une biopsie en urgence"
+            "Un cancer est probable à ce niveau",
+            "Une baisse sous antibiotique écarte un cancer",
+            "Une biopsie doit suivre la fin du traitement",
+            "Une valeur élevée allonge l'antibiotique"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (diagnostic, 2020), la prostatite est une cause d'élévation de l'APS, et le dosage devrait être évité en présence de signes de prostatite aiguë. Il ne faut pas utiliser d'antibiotiques pour tenter de faire baisser l'APS, et une baisse sous antibiotiques n'exclut pas un cancer.",
+          "explication": "La prostatite élève l'APS. On évite ce dosage pendant l'infection et on ne se fie pas à sa baisse sous antibiotique.",
           "pourquoi_pas": {
-            "1": "La prostatite peut élever l'APS ; ce résultat ne confirme rien.",
-            "2": "Il ne faut pas utiliser d'antibiotiques pour tenter de faire baisser l'APS.",
-            "3": "Une baisse de l'APS sous antibiotiques n'exclut pas un cancer.",
-            "4": "Une biopsie n'est pas indiquée pendant une prostatite aiguë sur ce seul résultat."
+            "1": "L'APS n'est pas interprétable pendant une infection.",
+            "2": "La baisse ne l'exclut pas.",
+            "3": "On refait d'abord le dosage une fois l'infection guérie, si le dépistage est souhaité.",
+            "4": "La durée dépend du tableau clinique et de la culture."
           },
           "sources": [
             {
@@ -710,7 +710,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -852,21 +852,21 @@
           ],
           "enonce": "Que faites-vous au sujet de ses peurs et de son sommeil ? Choisissez-en UNE.",
           "choix": [
-            "Rechercher une détresse psychologique",
-            "Le rassurer sans explorer davantage",
-            "Prescrire une benzodiazépine au coucher",
-            "Attendre le prochain dosage de l'APS",
-            "Le diriger vers l'urgence ce soir"
+            "Rechercher une dépression et une peur de la récidive",
+            "Augmenter la fréquence des dosages d'APS",
+            "Lui rappeler que l'hormonothérapie agit bien",
+            "Prescrire de la trazodone pour ses nuits",
+            "Conseiller à sa conjointe de l'accompagner davantage"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur le cancer de la prostate (suivi, 2020), le suivi doit tenir compte de la détresse psychologique (dépression, anxiété, inquiétude, peur de la récidive), des changements de la fonction sexuelle et des difficultés sociales. Un programme de soutien pour les patients atteints d'un cancer de la prostate et leurs proches peut être proposé.",
+          "explication": "Le suivi comprend la détresse psychologique, la peur de la récidive et la fonction sexuelle. La privation androgénique peut aussi toucher l'humeur et le sommeil.",
           "pourquoi_pas": {
-            "1": "La peur de la récidive et l'isolement doivent être explorés.",
-            "2": "Une benzodiazépine ne répond pas à la détresse et augmente le risque de chute chez la personne âgée.",
-            "3": "La détresse doit être évaluée maintenant, sans attendre un dosage.",
-            "4": "Rien n'indique une urgence ; la détresse s'évalue dans le suivi."
+            "1": "Chaque dosage peut nourrir sa peur sans la traiter.",
+            "2": "L'information ne remplace pas l'écoute de sa détresse.",
+            "3": "On évalue d'abord l'humeur, les bouffées de chaleur et la peur.",
+            "4": "Son appui aide, mais on évalue le patient."
           },
           "sources": [
             {
@@ -884,7 +884,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

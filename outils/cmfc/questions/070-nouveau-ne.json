@@ -499,20 +499,20 @@
           "enonce": "Que faites-vous au sujet de son dépistage auditif ? Choisissez-en UNE.",
           "choix": [
             "Vérifier qu'il est planifié, sinon l'organiser",
-            "L'attendre à la visite de 18 mois",
-            "Le faire seulement si un parent s'inquiète",
-            "L'observer au cabinet à la place",
-            "Le réserver aux bébés prématurés"
+            "Le demander à la visite de deux mois si elle réagit peu",
+            "Le remplacer par un test au bureau avec une clochette",
+            "Le demander si un proche a eu une surdité jeune",
+            "Attendre l'appel de l'hôpital, sans vérifier"
           ],
           "bonnes": [
             0
           ],
           "explication": "Selon la SCP (2018, réaffirmé en 2026), au congé, les dépistages auditif et néonatal doivent être planifiés s'ils n'ont pas été faits à l'hôpital. Les programmes de dépistage néonatal, dont celui des troubles auditifs, permettent un repérage, un suivi et une intervention rapides et devraient être offerts à tous les nourrissons.",
           "pourquoi_pas": {
-            "1": "Le dépistage doit être planifié dès le congé s'il n'a pas été fait à l'hôpital.",
-            "2": "Le dépistage doit être offert à tous les nourrissons, sans attendre l'inquiétude des parents.",
-            "3": "Le dépistage auditif doit être offert à tous les nourrissons ; une observation au cabinet ne le remplace pas.",
-            "4": "Le dépistage doit être offert à tous les nourrissons."
+            "1": "Une surdité partielle passe inaperçue ; le dépistage vise le premier mois.",
+            "2": "L'observation manque la plupart des pertes légères ou modérées.",
+            "3": "Beaucoup d'enfants atteints n'ont pas d'antécédent familial.",
+            "4": "Le congé précoce est justement l'occasion d'un oubli."
           },
           "sources": [
             {
@@ -526,7 +526,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -588,20 +588,20 @@
           "enonce": "Sa mère vous demande quoi lui donner. Que lui recommandez-vous ? Choisissez-en UNE.",
           "choix": [
             "Une préparation commerciale de lait de vache",
-            "Une boisson végétale enrichie en calcium",
-            "Une préparation à base de soya du commerce",
-            "Du lait de chèvre entier, dilué à moitié",
-            "Une préparation maison au lait évaporé"
+            "Une préparation à base de soya, mieux digérée",
+            "Une préparation hydrolysée, pour prévenir les allergies",
+            "Du lait de chèvre dilué, plus doux pour l'intestin",
+            "Une préparation dite de deuxième âge"
           ],
           "bonnes": [
             0
           ],
           "explication": "Selon la SCP (Soins de nos enfants), si l'allaitement n'est pas possible, on donne une préparation commerciale pour nourrissons enrichie de fer jusqu'à 12 mois, à base de lait de vache. Les préparations maison au lait en conserve, évaporé ou entier (vache ou chèvre) et les boissons végétales, même enrichies, ne conviennent pas. L'élément clé du CMFC demande de soutenir sa décision sans porter de jugement.",
           "pourquoi_pas": {
-            "1": "Les boissons végétales, même enrichies, sont incomplètes pour le nourrisson.",
-            "2": "La préparation au soya est réservée à la galactosémie ou à l'impossibilité de consommer des produits laitiers pour des raisons culturelles ou religieuses.",
-            "3": "Les préparations maison au lait entier de vache ou de chèvre ne sont pas recommandées.",
-            "4": "Les préparations maison au lait évaporé ne sont pas recommandées comme substitut du lait maternel."
+            "1": "Elle se réserve à des indications précises, comme la galactosémie.",
+            "2": "Elle ne prévient pas les allergies et coûte plus cher.",
+            "3": "Il manque de nutriments et n'est pas sûr à cet âge.",
+            "4": "Elle ne convient pas à un nouveau-né."
           },
           "sources": [
             {
@@ -615,7 +615,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -632,10 +632,10 @@
           "choix": [
             "La tenir pendant le boire, sans caler le biberon",
             "Éviter le jus et les boissons sucrées",
-            "Caler le biberon pour qu'elle boive seule",
-            "Offrir de l'eau sucrée entre les boires",
-            "Ajouter de la vitamine D en gouttes",
-            "La coucher avec son biberon"
+            "Lui faire finir chaque biberon",
+            "Ajouter une céréale au biberon du soir",
+            "Offrir de l'eau entre les boires",
+            "Réchauffer le biberon au four à micro-ondes"
           ],
           "bonnes": [
             0,
@@ -644,10 +644,10 @@
           "a_choisir": 2,
           "explication": "Selon la SCP (Soins de nos enfants), on ne cale jamais le biberon : cela expose au risque d'étouffement et à la carie précoce. Trop de jus peut causer des caries ; le guide Rourke conseille d'éviter le jus et les boissons riches en sucre et de ne pas donner de biberon au lit. La vitamine D est déjà ajoutée aux préparations : la plupart des bébés à terme qui en reçoivent n'ont pas besoin de supplément.",
           "pourquoi_pas": {
-            "2": "Caler le biberon expose au risque d'étouffement et à la carie précoce.",
-            "3": "Le guide Rourke conseille d'éviter les boissons riches en sucre.",
-            "4": "La vitamine D est déjà ajoutée aux préparations ; la plupart des bébés à terme qui en reçoivent n'ont pas besoin de supplément.",
-            "5": "Le guide Rourke conseille de ne pas donner de biberon au lit."
+            "2": "On respecte ses signes de satiété.",
+            "3": "Elle n'aide pas au sommeil et augmente le risque d'étouffement.",
+            "4": "L'eau remplace des calories et peut abaisser le sodium.",
+            "5": "La chaleur inégale peut la brûler."
           },
           "sources": [
             {
@@ -665,7 +665,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -773,20 +773,20 @@
           "enonce": "Que faites-vous ? Choisissez-en UNE.",
           "choix": [
             "Transfert urgent : bilan de sepsis et antibiotiques IV",
-            "Le revoir demain au cabinet, après une nuit de boires",
-            "Formule sanguine et CRP en externe demain matin",
-            "Amoxicilline orale et nouvelle visite dans 48 heures",
-            "Observation 6 heures à domicile avant de décider"
+            "Le voir au bureau dans l'heure pour un examen complet",
+            "Formule sanguine et CRP au laboratoire ce matin",
+            "Une dose d'acétaminophène et un suivi dans deux heures",
+            "Un boire à la seringue, puis une nouvelle évaluation"
           ],
           "bonnes": [
             0
           ],
           "explication": "Selon la SCP (2017), le nouveau-né qui présente des signes cliniques de sepsis doit être investigué rapidement (formule sanguine, hémoculture et ponction lombaire, plus une radiographie pulmonaire s'il a des signes respiratoires) et recevoir des antibiotiques intraveineux empiriques. L'ampicilline et un aminoside couvrent les germes les plus fréquents du sepsis précoce.",
           "pourquoi_pas": {
-            "1": "Les signes de sepsis exigent un bilan et des antibiotiques intraveineux rapides ; on n'attend pas au lendemain.",
-            "2": "Une CRP isolée ou les indices leucocytaires ne servent pas à exclure un sepsis ; il faut un bilan complet et des antibiotiques IV.",
-            "3": "Le nouveau-né qui a des signes de sepsis reçoit des antibiotiques intraveineux après un bilan complet.",
-            "4": "L'observation de 6 heures vaut pour le nouveau-né qui a seulement des signes respiratoires précoces, sans facteur de risque ; Zacharie a d'autres signes."
+            "1": "L'examen est déjà assez inquiétant ; on ne retarde pas le transfert.",
+            "2": "Un résultat normal n'écarte pas un sepsis.",
+            "3": "Il n'a pas de fièvre, et le délai est dangereux.",
+            "4": "La détresse respiratoire rend le boire risqué."
           },
           "sources": [
             {
@@ -804,7 +804,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

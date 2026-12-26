@@ -108,19 +108,19 @@
      ],
      "enonce": "La culture reste négative et il ne fait plus de fièvre. L'orthopédiste conclut à une goutte. Quel traitement de la crise convient le mieux ? Choisissez-en UNE.",
      "choix": [
-      "De l'indométacine à pleine dose",
-      "De l'allopurinol à forte dose",
+      "Du naproxène pendant cinq jours",
+      "De la colchicine toutes les heures jusqu'à la diarrhée",
       "De la prednisone par la bouche",
-      "De l'oxycodone en monothérapie"
+      "De l'allopurinol, commencé seul aujourd'hui"
      ],
      "bonnes": [
       2
      ],
      "explication": "Les AINS, la colchicine et les corticostéroïdes sont tous de première intention ; le choix dépend des maladies associées. Avec un débit de filtration de 34 mL/min, un corticostéroïde est le choix le plus sûr.",
      "pourquoi_pas": {
-      "0": "Un AINS risque d'aggraver l'insuffisance rénale.",
-      "1": "Il prévient les crises, mais ne traite pas celle-ci.",
-      "3": "Il ne traite pas l'inflammation."
+      "0": "Un AINS peut aggraver une fonction rénale à 34 mL/min.",
+      "1": "Ce mode d'emploi est abandonné, et le risque de toxicité est élevé avec ses reins.",
+      "3": "Il prévient les crises ; il ne traite pas celle-ci."
      },
      "sources": [
       {
@@ -134,7 +134,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -518,19 +518,19 @@
      ],
      "enonce": "Le test d'amplification est positif pour la gonorrhée. Quelle mesure protège ses proches ? Choisissez-en UNE.",
      "choix": [
+      "Un dépistage de ses partenaires des deux dernières semaines",
       "Une prophylaxie pour ses colocataires",
-      "Une désinfection de son logement",
-      "Un dépistage annuel de sa famille",
-      "Un traitement de ses partenaires"
+      "Un condom jusqu'à la fin de l'enflure",
+      "Un traitement de ses partenaires, joints sans délai"
      ],
      "bonnes": [
       3
      ],
      "explication": "Une arthrite réactionnelle ou infectieuse liée à une infection transmissible sexuellement oblige à joindre les partenaires, à déclarer le cas et à offrir le dépistage des autres infections.",
      "pourquoi_pas": {
-      "0": "La transmission est sexuelle.",
-      "1": "Elle ne prévient pas cette infection.",
-      "2": "La famille n'est pas exposée."
+      "0": "La période à couvrir est plus longue, et on traite sans attendre le résultat.",
+      "1": "L'infection se transmet par contact sexuel.",
+      "2": "Il s'abstient jusqu'à la fin du traitement, mais les partenaires restent infectés."
      },
      "sources": [
       {
@@ -540,7 +540,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

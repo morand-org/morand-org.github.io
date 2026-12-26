@@ -246,12 +246,12 @@ for (const f of fs.existsSync(path.join(DOSSIER, "eclair")) ? jsonDe("eclair") :
     verifier(`${n} : sans double espace`, !/ {2}/.test(texte));
   }
 }
-verifier("éclair : bonne réponse la plus longue dans au plus 35 % des questions", eclairLong <= 0.35 * nbEclair, `${eclairLong} / ${nbEclair}`);
-verifier("éclair : bonne réponse la plus courte dans au plus 35 % des questions", eclairCourt <= 0.35 * nbEclair, `${eclairCourt} / ${nbEclair}`);
+verifier("éclair : bonne réponse la plus longue dans au plus 25 % des questions", eclairLong <= 0.25 * nbEclair, `${eclairLong} / ${nbEclair}`);
+verifier("éclair : bonne réponse la plus courte dans au plus 25 % des questions", eclairCourt <= 0.25 * nbEclair, `${eclairCourt} / ${nbEclair}`);
 
 // Indice de longueur dans l'ensemble de la banque : la bonne réponse ne doit pas être, le plus souvent, la plus longue (ou la plus courte).
-verifier("banque : bonne réponse la plus longue dans au plus 35 % des QCM", bonneLaPlusLongue <= 0.35 * nbQcm, `${bonneLaPlusLongue} / ${nbQcm}`);
-verifier("banque : bonne réponse la plus courte dans au plus 35 % des QCM", bonneLaPlusCourte <= 0.35 * nbQcm, `${bonneLaPlusCourte} / ${nbQcm}`);
+verifier("banque : bonne réponse la plus longue dans au plus 30 % des QCM", bonneLaPlusLongue <= 0.30 * nbQcm, `${bonneLaPlusLongue} / ${nbQcm}`);
+verifier("banque : bonne réponse la plus courte dans au plus 30 % des QCM", bonneLaPlusCourte <= 0.30 * nbQcm, `${bonneLaPlusCourte} / ${nbQcm}`);
 
 // Couverture (information, pas un échec)
 const couvertParSource = new Set([...extraits.values()].flatMap(e => e.objectifs));

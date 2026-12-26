@@ -253,18 +253,18 @@
      "enonce": "Il n'a pas de contre-indication. Quelle analgésie proposez-vous d'abord ? Choisissez-en UNE.",
      "choix": [
       "Un AINS pour quelques jours",
-      "De l'hydromorphone au besoin",
-      "De la prégabaline trois fois par jour",
-      "Une infiltration épidurale"
+      "De l'acétaminophène à dose maximale, à heures fixes",
+      "Du tramadol pour quelques jours",
+      "De la prégabaline au coucher"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un AINS à la dose efficace la plus faible, pour une courte durée, est un premier choix. On réévalue le soulagement et on ajuste.",
      "pourquoi_pas": {
-      "1": "Les opioïdes ne sont pas un premier choix et comportent un risque de dépendance.",
-      "2": "Elle n'aide pas dans une lombalgie sans atteinte nerveuse.",
-      "3": "Elle ne convient pas à une lombalgie axiale."
+      "1": "Il a eu peu d'effet, et son efficacité est faible dans la lombalgie aiguë.",
+      "2": "On réserve l'opioïde aux échecs des autres traitements.",
+      "3": "Elle n'est pas efficace dans une lombalgie sans atteinte de racine."
      },
      "sources": [
       {
@@ -278,7 +278,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -472,12 +472,12 @@
      ],
      "enonce": "La douleur est à 7 sur 10 malgré l'acétaminophène au besoin. Que faites-vous ? Choisissez-en DEUX.",
      "choix": [
-      "Attendre l'imagerie avant de traiter la douleur",
+      "Attendre l'imagerie pour choisir l'analgésie",
       "Donner l'acétaminophène à heures fixes",
-      "Lui rappeler que la douleur est normale à son âge",
-      "Cesser l'analgésie pour ne pas masquer les signes",
+      "Donner un AINS à dose élevée",
+      "Donner un timbre de fentanyl dès ce soir",
       "Ajouter une petite dose d'opioïde et réévaluer",
-      "Donner un relaxant musculaire le soir"
+      "Ajouter un relaxant musculaire le soir"
      ],
      "bonnes": [
       1,
@@ -486,10 +486,10 @@
      "a_choisir": 2,
      "explication": "On traite rapidement une douleur intense probablement liée à un cancer : analgésie de base régulière, opioïde à petite dose, réévaluation et ajustement fréquents.",
      "pourquoi_pas": {
-      "0": "L'analgésie ne gêne pas l'investigation.",
-      "2": "Cette attitude retarde le soulagement et le diagnostic.",
-      "3": "L'analgésie ne masque pas un déficit neurologique.",
-      "5": "Il augmente le risque de chute et de confusion à cet âge."
+      "0": "Le soulagement ne retarde pas l'investigation.",
+      "2": "L'âge et la maladie aiguë augmentent le risque rénal et digestif.",
+      "3": "Il ne convient pas à une patiente qui n'a jamais pris d'opioïde.",
+      "5": "Il cause confusion et chutes, sans traiter cette douleur."
      },
      "sources": [
       {
@@ -499,7 +499,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -650,19 +650,19 @@
      ],
      "enonce": "Le fils vous demande ce qui prévient le mieux les récidives de lombalgie. Que répondez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Un corset pendant les efforts",
-      "Des manipulations préventives chaque mois",
+      "Une ceinture lombaire au travail",
+      "Des semelles sur mesure",
       "Une activité physique régulière",
-      "Un matelas très ferme"
+      "Du repos dès les premières douleurs"
      ],
      "bonnes": [
       2
      ],
      "explication": "Rester actif et garder un dos fort est la mesure la plus utile. On y ajoute de bonnes techniques de levage et l'arrêt du tabac.",
      "pourquoi_pas": {
-      "0": "Il ne prévient pas les récidives.",
-      "1": "Leur effet préventif n'est pas établi.",
-      "3": "La fermeté du matelas n'a pas d'effet préventif démontré."
+      "0": "Elle ne prévient pas les récidives.",
+      "1": "Elles n'ont pas d'effet démontré.",
+      "3": "Le repos au lit retarde la récupération."
      },
      "sources": [
       {
@@ -672,7 +672,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

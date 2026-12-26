@@ -212,7 +212,7 @@
           "bonnes": [
             0
           ],
-          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), M. Pelletier n'a aucun critère du CRB65 : il est orienté, sa fréquence respiratoire est inférieure à 30, sa tension est normale et il a moins de 65 ans. Un score de 0 correspond à un risque faible et à un traitement à domicile, le jugement clinique restant nécessaire.",
+          "explication": "Aucun critère : il est orienté, sa fréquence respiratoire est sous 30, sa pression est normale et il a moins de 65 ans. Un score de 0 correspond à un faible risque : le traitement se fait à domicile.",
           "pourquoi_pas": {
             "1": "Son score est de 0.",
             "2": "Un score de 0 correspond à un traitement à domicile.",
@@ -227,7 +227,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -332,20 +332,20 @@
           "enonce": "La radiographie ne montre pas de complication et vous changez d'antibiotique. Quel choix est approprié ? Choisissez-en UNE.",
           "choix": [
             "Un antibiotique d'une autre classe",
-            "La même amoxicilline à dose doublée",
-            "La même amoxicilline pendant 14 jours",
-            "Un antiviral contre l'influenza",
-            "Une corticothérapie orale seule"
+            "La même amoxicilline à dose plus forte",
+            "La même amoxicilline, prolongée à 14 jours",
+            "Une céphalosporine orale de la même famille",
+            "L'ajout de prednisone à l'amoxicilline"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), l'échec du traitement de première intention après 72 à 96 heures justifie un antibiotique d'une classe différente parmi les choix de première intention (macrolide, pénicilline ou tétracycline), ou une bithérapie. Après un macrolide, on préfère une pénicilline à une tétracycline, à cause du risque de résistance croisée.",
+          "explication": "Un échec après 72 à 96 heures justifie un antibiotique d'une autre classe, par exemple pour couvrir les bactéries atypiques.",
           "pourquoi_pas": {
-            "1": "En cas d'échec, on change de classe plutôt que d'augmenter la dose.",
-            "2": "Prolonger un traitement inefficace ne règle pas l'échec.",
-            "3": "Rien n'indique une grippe ; l'échec d'une pneumonie bactérienne demande un autre antibiotique.",
-            "4": "Les corticostéroïdes ne traitent pas l'infection."
+            "1": "L'échec après 72 à 96 heures impose un changement de classe.",
+            "2": "Prolonger un traitement inefficace retarde la guérison.",
+            "3": "Une bêta-lactamine couvre mal les bactéries atypiques, comme la première.",
+            "4": "Elle n'est pas indiquée ici et ne corrige pas l'échec."
           },
           "sources": [
             {
@@ -355,7 +355,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -373,22 +373,22 @@
           "choix": [
             "Un arrêt tabagique soutenu",
             "Une radiographie de contrôle à 8 semaines",
-            "Une culture d'expectorations de contrôle",
-            "Une antibioprophylaxie chaque hiver",
-            "Un vaccin contre l'hépatite A",
-            "Un sirop antitussif pendant 1 mois"
+            "Une TDM thoracique à une semaine",
+            "Une spirométrie avant la fin du traitement",
+            "Un antibiotique en réserve pour l'hiver",
+            "Une culture d'expectorations de contrôle"
           ],
           "bonnes": [
             0,
             1
           ],
           "a_choisir": 2,
-          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), la prévention de la pneumonie passe par l'arrêt du tabagisme et la vaccination des populations à risque. Une radiographie de contrôle est généralement recommandée environ 8 semaines après le diagnostic chez les patients à risque de néoplasie pulmonaire, comme les fumeurs ou anciens fumeurs d'âge moyen.",
+          "explication": "L'arrêt du tabac et les vaccins préviennent la pneumonie. Chez un fumeur de plus de 50 ans, une radiographie environ 8 semaines plus tard cherche une lésion cachée.",
           "pourquoi_pas": {
-            "2": "La culture d'expectorations n'a pas de rôle dans le suivi d'une pneumonie guérie.",
-            "3": "Une antibioprophylaxie n'est pas une mesure de prévention de la pneumonie.",
-            "4": "Le vaccin contre l'hépatite A n'a pas de lien avec la pneumonie.",
-            "5": "Un antitussif prolongé n'a pas de rôle préventif."
+            "2": "La radiographie de contrôle suffit et se fait plus tard.",
+            "3": "Elle est utile chez un fumeur, mais une fois l'infection guérie.",
+            "4": "Il favorise la résistance et retarde l'évaluation.",
+            "5": "La guérison se juge à l'évolution clinique."
           },
           "sources": [
             {
@@ -402,7 +402,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

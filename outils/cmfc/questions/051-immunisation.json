@@ -156,11 +156,11 @@
      "enonce": "Les vaccins sont donnés. Que devez-vous consigner ? Choisissez-en DEUX.",
      "choix": [
       "Le vaccin donné, au dossier et au registre",
-      "La durée des pleurs de l'enfant",
+      "La liste des effets indésirables lus à la mère",
       "Le consentement obtenu du parent",
-      "L'opinion de sa mère sur les vaccins",
-      "Le numéro de la chambre d'examen",
-      "La liste des vaccins reçus par sa mère"
+      "L'enflure attendue au point d'injection",
+      "La date de péremption du prochain vaccin",
+      "L'accord verbal de la garderie"
      ],
      "bonnes": [
       0,
@@ -169,10 +169,10 @@
      "a_choisir": 2,
      "explication": "On note les vaccinations au dossier, au registre et au carnet, ainsi que le consentement ou le refus.",
      "pourquoi_pas": {
-      "1": "Des pleurs brefs sont attendus et n'ont pas à être notés de routine.",
-      "3": "C'est son consentement qui compte au dossier.",
-      "4": "Il n'a pas de valeur clinique ni légale.",
-      "5": "Elle va au dossier de la mère."
+      "1": "L'information donnée se résume ; la liste n'est pas exigée.",
+      "3": "Seule une réaction constatée se note.",
+      "4": "Elle sera vérifiée le moment venu.",
+      "5": "La garderie n'a pas à consentir."
      },
      "nuance_qc": "Au Québec, l'inscription au registre provincial de vaccination est prévue par la loi pour toute vaccination ; elle ne demande pas de consentement distinct.",
      "sources": [
@@ -187,7 +187,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -209,21 +209,21 @@
      ],
      "enonce": "Par quoi commencez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Leur remettre un dépliant à lire à la maison",
-      "Énumérer les risques connus de chaque vaccin",
-      "Leur faire signer un formulaire de refus",
+      "Leur présenter les bienfaits de chaque vaccin",
+      "Corriger ce qu'ils ont lu en ligne",
+      "Leur proposer de commencer par un seul vaccin",
       "Leur demander ce qui les inquiète au juste",
-      "Leur expliquer le calendrier jusqu'à 18 ans"
+      "Leur raconter un cas grave de coqueluche"
      ],
      "bonnes": [
       3
      ],
      "explication": "On répond d'abord aux craintes réelles des parents, sans jugement. Explorer leurs raisons guide tout le reste.",
      "pourquoi_pas": {
-      "0": "Le dépliant ne remplace pas l'échange.",
-      "1": "On risque de leur apporter des craintes nouvelles.",
-      "2": "Prématuré : ils hésitent, ils n'ont pas refusé.",
-      "4": "L'information arrive avant d'avoir compris l'obstacle."
+      "0": "L'exposé rate sa cible si l'on ignore leur inquiétude.",
+      "1": "La correction d'emblée peut les braquer.",
+      "2": "On offre une solution avant de comprendre la crainte.",
+      "4": "La peur peut renforcer l'hésitation."
      },
      "sources": [
       {
@@ -237,7 +237,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -338,21 +338,21 @@
      ],
      "enonce": "Malgré l'échange, ils refusent aujourd'hui. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Signaler la famille à la protection de la jeunesse",
-      "Leur demander de trouver un autre médecin",
+      "Donner un délai : les vaccins ou un autre médecin",
+      "Signaler une négligence à la protection de la jeunesse",
       "Noter le refus et rouvrir la discussion au suivi",
-      "Vacciner leur fils au prochain rendez-vous sans le dire",
-      "Clore le sujet pour garder leur confiance"
+      "Ne plus en parler, pour garder leur confiance",
+      "Leur proposer un vaccin de remplacement homéopathique"
      ],
      "bonnes": [
       2
      ],
      "explication": "Le refus se note au dossier et la relation continue. Retirer les soins ne convainc pas les parents et nuit à l'enfant.",
      "pourquoi_pas": {
-      "0": "Un refus de vaccin n'est pas un signalement en soi.",
-      "1": "Contraire à l'intérêt de l'enfant.",
-      "3": "Sans consentement, c'est une faute.",
-      "4": "On perd les occasions futures."
+      "0": "L'ultimatum rompt le lien et n'aide pas l'enfant.",
+      "1": "Le refus d'un vaccin de routine n'est pas, à lui seul, un motif.",
+      "3": "On peut en reparler avec respect, et bien des parents changent d'avis.",
+      "4": "Ces produits ne protègent pas."
      },
      "sources": [
       {
@@ -366,7 +366,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

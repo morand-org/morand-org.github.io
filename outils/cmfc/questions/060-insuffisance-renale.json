@@ -59,20 +59,20 @@
           "enonce": "Il ignorait son diagnostic. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "Lui expliquer son diagnostic et ses suites",
-            "Attendre une baisse plus marquée",
-            "Le diriger en néphrologie pour l'annonce",
-            "Lui remettre un dépliant sans en parler",
-            "Éviter d'en parler pour ne pas l'inquiéter"
+            "Attendre l'albuminurie avant de lui en parler",
+            "Lui dire que ses reins vieillissent normalement",
+            "Le diriger en néphrologie pour l'explication",
+            "Corriger ses médicaments et en parler la prochaine fois"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), il faut mieux faire connaître le diagnostic d'insuffisance rénale chronique aux patients ; la prise en charge comprend l'alimentation, le tabagisme, l'activité physique et la compréhension des médicaments.",
+          "explication": "La personne doit connaître son diagnostic pour se protéger : AINS à éviter, pression, diabète, alimentation et suivi.",
           "pourquoi_pas": {
-            "1": "Le patient doit connaître son diagnostic dès qu'il est posé.",
-            "2": "L'annonce et l'éducation se font en première ligne.",
-            "3": "Le dépliant peut compléter, pas remplacer, l'explication.",
-            "4": "Le patient doit connaître son diagnostic pour participer à sa prise en charge."
+            "1": "Le DFGe abaissé depuis plus de trois mois suffit au diagnostic.",
+            "2": "La phrase minimise une maladie qui se traite.",
+            "3": "Le diagnostic et l'enseignement relèvent de la première ligne.",
+            "4": "Il doit savoir pourquoi on retire l'ibuprofène."
           },
           "sources": [
             {
@@ -82,7 +82,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -333,21 +333,21 @@
           ],
           "enonce": "Une fois rétablie, quel conseil lui donnez-vous pour les canicules de l'été ? Choisissez-en UNE.",
           "choix": [
-            "Surveiller son hydratation de près",
-            "Doubler son diurétique",
-            "Restreindre ses liquides",
-            "Prendre du sel en comprimés",
-            "Rester au soleil le matin"
+            "Surveiller son hydratation et appeler si elle est malade",
+            "Boire trois litres par jour, malgré l'insuffisance cardiaque",
+            "Cesser ramipril et furosémide tout l'été",
+            "Doubler le furosémide si ses chevilles enflent",
+            "Prendre des boissons pour sportifs chaque jour"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la Direction de santé publique de Santé Québec Capitale-Nationale, les personnes atteintes de maladie rénale ont une surmortalité lors des vagues de chaleur, et la déshydratation peut causer une intoxication à certains médicaments. Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on suspend certains médicaments en cas de déshydratation.",
+          "explication": "La maladie rénale augmente le risque lors des canicules : la déshydratation peut aggraver la fonction rénale et rendre des médicaments toxiques.",
           "pourquoi_pas": {
-            "1": "Un diurétique plus fort aggraverait la déshydratation.",
-            "2": "Restreindre les liquides augmente le risque de déshydratation.",
-            "3": "Le sel en comprimés n'est pas un conseil de prévention de la chaleur.",
-            "4": "L'exposition au soleil augmente la chaleur subie."
+            "1": "L'excès peut décompenser son cœur.",
+            "2": "On les suspend lors d'une maladie qui déshydrate, pas toute la saison.",
+            "3": "L'ajustement se fait avec l'équipe ; la chaleur la déshydrate.",
+            "4": "Le sel et le sucre peuvent nuire à son cœur et à ses reins."
           },
           "sources": [
             {
@@ -361,7 +361,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -639,21 +639,21 @@
           ],
           "enonce": "Que lui proposez-vous pour son arthrose ? Choisissez-en UNE.",
           "choix": [
-            "De l'acétaminophène",
-            "Du naproxène",
-            "Du célécoxib",
-            "Une dose plus faible d'ibuprofène",
-            "De l'AAS à forte dose"
+            "De l'acétaminophène à heures fixes",
+            "Du célécoxib, plus sûr pour l'estomac",
+            "Du naproxène avec un protecteur gastrique",
+            "De l'ibuprofène les jours de douleur seulement",
+            "De la morphine à courte action"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Choisir avec soin (Société canadienne de néphrologie), on ne prescrit pas d'AINS en cas d'insuffisance rénale chronique : ils peuvent aggraver la fonction rénale. le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025) recommande la prudence et propose l'acétaminophène comme solution de rechange.",
+          "explication": "Les AINS, sélectifs ou non, peuvent aggraver la fonction rénale. L'acétaminophène est le premier choix.",
           "pourquoi_pas": {
-            "1": "Le naproxène est un AINS.",
-            "2": "Le célécoxib est un AINS.",
-            "3": "Une dose plus faible reste un AINS.",
-            "4": "L'AAS à forte dose a les effets d'un AINS."
+            "1": "Il a les mêmes effets sur le rein que les autres AINS.",
+            "2": "Le protecteur ne protège pas le rein.",
+            "3": "Même intermittent, il est à éviter avec un DFGe à 27.",
+            "4": "Ses métabolites s'accumulent dans l'insuffisance rénale."
           },
           "sources": [
             {
@@ -667,7 +667,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -772,20 +772,20 @@
           "enonce": "Que transmettez-vous au néphrologue dans votre demande ? Choisissez-en UNE.",
           "choix": [
             "Ses objectifs de soins et sa fragilité",
-            "Seulement ses résultats de laboratoire",
-            "Une demande de dialyse dès que possible",
-            "La liste de ses rendez-vous passés",
-            "Son poids et sa taille seulement"
+            "Son souhait de commencer la dialyse avant les symptômes",
+            "Ses valeurs de laboratoire des cinq dernières années",
+            "L'avis de sa fille sur la dialyse",
+            "Son score au test cognitif"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Choisir avec soin (Société canadienne de néphrologie), la dialyse chronique ne doit pas commencer sans une décision partagée entre le patient, sa famille et l'équipe de néphrologie, qui tient compte des objectifs et des préférences du patient. Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on encourage la planification préalable des soins, qui peut aller jusqu'au choix de ne pas commencer la dialyse (soins conservateurs).",
+          "explication": "La décision de dialyser se partage avec la personne et sa famille. Ses objectifs et sa fragilité orientent la réponse du néphrologue.",
           "pourquoi_pas": {
-            "1": "Ses préférences et sa fragilité influencent directement la décision clinique.",
-            "2": "Elle a exprimé le souhait de ne pas être « branchée à une machine ».",
-            "3": "Cette information n'aide pas la décision clinique.",
-            "4": "Ses préférences et sa démence doivent être communiquées."
+            "1": "Elle n'a rien demandé, et une dialyse précoce n'apporte pas de bénéfice.",
+            "2": "Elles sont utiles, mais ne disent pas ce qu'elle veut.",
+            "3": "On commence par les souhaits de la patiente.",
+            "4": "Il complète la demande, sans remplacer ses objectifs."
           },
           "sources": [
             {
@@ -799,7 +799,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -815,20 +815,20 @@
           "enonce": "Que lui proposez-vous, avec sa fille ? Choisissez-en UNE.",
           "choix": [
             "Une planification préalable des soins",
-            "Une dialyse préventive",
-            "Un transfert en CHSLD",
-            "Une biopsie rénale",
-            "Une consultation en psychiatrie"
+            "Une fistule faite en prévision d'une dialyse",
+            "Une visite d'unités de dialyse",
+            "Un déménagement plus près de l'hôpital",
+            "Une diète très pauvre en protéines"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur l'insuffisance rénale chronique (2025), on encourage les patients atteints d'insuffisance rénale chronique à envisager une planification préalable des soins et leurs objectifs de soins futurs, y compris en fin de vie ; certains choisissent de ne pas commencer la dialyse.",
+          "explication": "On invite la personne à parler tôt de ses objectifs de soins et de fin de vie, pendant qu'elle peut les exprimer.",
           "pourquoi_pas": {
-            "1": "Elle refuse d'être « branchée à une machine » ; la dialyse n'est pas préventive.",
-            "2": "Elle souhaite rester chez elle ; rien ne justifie un transfert.",
-            "3": "La biopsie n'aide pas la planification de ses soins.",
-            "4": "Rien n'indique un besoin de consultation en psychiatrie."
+            "1": "On n'y pense qu'après avoir discuté de ses souhaits.",
+            "2": "Elle suppose une décision qui n'est pas prise.",
+            "3": "Elle veut rester chez elle.",
+            "4": "Elle pèse 46 kg et mange peu ; la dénutrition est un danger."
           },
           "sources": [
             {
@@ -838,7 +838,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

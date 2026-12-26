@@ -666,20 +666,20 @@
           "enonce": "Que précisez-vous d'abord ? Choisissez-en UNE.",
           "choix": [
             "La raison de sa demande et ses expositions",
-            "Ses antécédents familiaux de cancer",
-            "Son statut vaccinal contre la grippe",
-            "Ses habitudes alimentaires et sportives",
-            "Son dernier bilan lipidique"
+            "Son accord pour aviser ses partenaires",
+            "La date de son dernier vaccin contre l'hépatite B",
+            "Sa préférence pour un prélèvement d'urine",
+            "La présence d'une infection chez ses parents"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), les raisons du dépistage et l'évaluation du niveau de risque (partenaires, pratiques, consommation, moment de la dernière activité à risque) déterminent les infections à rechercher, les analyses à faire et le counseling à offrir.",
+          "explication": "La raison de la demande et les expositions (partenaires, pratiques, moment) déterminent les infections à chercher, les sites à prélever et le délai des tests.",
           "pourquoi_pas": {
-            "1": "Les antécédents familiaux de cancer ne guident pas le dépistage des ITSS.",
-            "2": "La vaccination contre la grippe ne guide pas le dépistage des ITSS.",
-            "3": "Les habitudes alimentaires ne guident pas le dépistage des ITSS.",
-            "4": "Le bilan lipidique n'a pas de lien avec sa demande."
+            "1": "La question se pose si un test est positif.",
+            "2": "Elle est utile, mais ne détermine pas les tests à faire.",
+            "3": "Le type de prélèvement dépend d'abord des pratiques.",
+            "4": "Elle n'oriente pas ici le dépistage."
           },
           "sources": [
             {
@@ -693,7 +693,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -798,10 +798,10 @@
           "choix": [
             "Favoriser des comportements sexuels sécuritaires",
             "Soutenir ses décisions sur la vaccination et le dépistage",
-            "Lui prescrire un antibiotique en prévention",
-            "Lui recommander l'abstinence définitive",
-            "Remplacer les prochains dépistages par le condom",
-            "Éviter de parler de ses partenaires"
+            "Obtenir la liste de ses partenaires à des fins de suivi",
+            "Le convaincre d'avoir un seul partenaire",
+            "Espacer les dépistages si les résultats sont négatifs",
+            "Lui donner une doxycycline à garder en réserve"
           ],
           "bonnes": [
             0,
@@ -810,10 +810,10 @@
           "a_choisir": 2,
           "explication": "Selon le Guide québécois de dépistage des ITSS (MSSS), le counseling préventif, adapté aux risques décelés, vise à favoriser l'adoption et le maintien de comportements sécuritaires, à soutenir la prise de décision sur l'immunisation et le dépistage, et à favoriser la participation à la notification des partenaires.",
           "pourquoi_pas": {
-            "2": "Un antibiotique préventif ne fait pas partie du counseling préventif.",
-            "3": "Le counseling soutient des comportements sécuritaires, adaptés à la personne.",
-            "4": "Le dépistage reste indiqué selon le risque, même avec le condom.",
-            "5": "Le counseling favorise au contraire la notification des partenaires."
+            "2": "Elle sert si une infection est trouvée, pas à la prévention.",
+            "3": "On respecte ses choix et on réduit les risques.",
+            "4": "La fréquence dépend du risque, pas d'un résultat.",
+            "5": "Elle ne s'offre pas d'emblée ; l'indication dépend du risque."
           },
           "sources": [
             {
@@ -823,7 +823,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
