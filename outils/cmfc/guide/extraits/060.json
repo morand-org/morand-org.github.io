@@ -143,6 +143,24 @@
    },
    "langue": "français",
    "portee": "Canada"
+  },
+  {
+   "id": "SRC-CAR-CONTRASTE-2022",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "Canadian Association of Radiologists Guidance on Contrast Associated Acute Kidney Injury",
+   "organisme": "Association canadienne des radiologistes, avec des néphrologues canadiens",
+   "reference": "Can J Kidney Health Dis, 2022",
+   "annee": 2022,
+   "rang": 2,
+   "type": "Ligne directrice",
+   "liens": {
+    "texte_integral": "https://doi.org/10.1177/20543581221097455"
+   },
+   "langue": "anglais",
+   "portee": "Canada."
   }
  ],
  "extraits": [
@@ -1065,6 +1083,40 @@
    "lieu": "Tableau 1",
    "citation": [
     "Nitrofurantoin (if estimated glomerular filtration rate [eGFR] is 45 ml/minute or more)"
+   ]
+  },
+  {
+   "id": "ct-metf",
+   "source": "SRC-CAR-CONTRASTE-2022",
+   "lieu": "Médicaments",
+   "citation": [
+    "Not recommending the routine discontinuation of any drugs to decrease risk of AKI, except metformin when eGFR is less than 30 mL/min/1.73 m2"
+   ]
+  },
+  {
+   "id": "ct-ira",
+   "source": "SRC-CAR-CONTRASTE-2022",
+   "lieu": "Médicaments",
+   "citation": [
+    "patients with AKI or an eGFR ≤30 mL/min/1.73 m2, it",
+    "remains appropriate to stop metformin at the time of, or prior to, ICM injection"
+   ]
+  },
+  {
+   "id": "ct-48",
+   "source": "SRC-CAR-CONTRASTE-2022",
+   "lieu": "Médicaments",
+   "citation": [
+    "for at least 48 hours and only then if kidney function remains stable"
+   ]
+  },
+  {
+   "id": "ct-urg",
+   "source": "SRC-CAR-CONTRASTE-2022",
+   "lieu": "Urgence",
+   "citation": [
+    "an indicated contrast-enhanced imaging study",
+    "should proceed without delay"
    ]
   }
  ]

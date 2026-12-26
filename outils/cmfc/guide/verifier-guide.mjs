@@ -43,6 +43,8 @@ for (const id of choix.length ? choix : sujetsEcrits()) {
     for (const v of nombresDe(x.t.replace(/\*\*/g, "").replace(/\{[^}]*\}/g, "").replace(/\b(CHADS|CHA2DS|HbA|B|D|T|H|C|FEV|VEMS|SARS-CoV-|GLP-|SGLT|COX-|IgG|CD|P|Q|A|G|F|PM)[-_]?\d+\w*/g, ""))) { nNombres++; if (!src.has(v)) e(x.n, `nombre ${v} absent des passages cités : « ${x.t.slice(0, 100)} »`); }
   }
   nMots += mots; if (mots < 1800 || mots > 4600) avis.push(`${id} : ${mots} mots`);
+  if (!s.blocs.some(b => b.type === "boite" && b.genre === "retenir")) err.push(`${id} : l'encadré « retenir » doit précéder la première section`);
+  const ancres = s.sections.map(x => x.ancre); for (const a of ancres) if (ancres.indexOf(a) !== ancres.lastIndexOf(a) || ["cibles-cmfc", "liste-sources"].includes(a) || /^s\d+$/.test(a)) err.push(`${id} : ancre « ${a} » en double ou réservée`);
   for (const g of ["retenir", "piege"]) if (!JSON.stringify(s).includes(`"genre":"${g}"`)) err.push(`${id} : aucun encadré « ${g} »`);
   // Passages préparés pour ce sujet mais jamais cités
   const cites = new Set(T.flatMap(x => [...(x.c || []), ...((x.heritage && x.heritage.c) || [])]));

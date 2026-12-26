@@ -297,7 +297,7 @@
      "objectifs": [
       "KE-086-02b"
      ],
-     "enonce": "Elle est de groupe O négatif, sans anticorps. Que lui donnez-vous ? Choisissez-en UNE.",
+     "enonce": "Elle est de groupe O négatif, sans anticorps. Quel traitement pouvez-vous envisager avec elle ? Choisissez-en UNE.",
      "choix": [
       "Une immunoglobuline anti-D",
       "Un concentré de plaquettes",
@@ -308,7 +308,7 @@
      "bonnes": [
       0
      ],
-     "explication": "Une patiente Rh négatif qui saigne pendant sa grossesse peut avoir besoin d'une immunoglobuline anti-D, selon la Société des obstétriciens et gynécologues du Canada (SOGC). Elle prévient l'allo-immunisation. L'algorithme du CIUSSS de l'Ouest-de-l'Île-de-Montréal (source régionale) prévoit une dose de 300 mcg.",
+     "explication": "De 8 à 12 semaines, la SOGC (2024) ne donne pas l'immunoglobuline anti-D d'office, mais permet de l'envisager avec la patiente qui accepte mal un faible risque d'allo-immunisation. Avant 8 semaines, elle n'est pas recommandée ; après 12 semaines, la dose est de 300 mcg.",
      "pourquoi_pas": {
       "1": "Rien n'indique une thrombopénie.",
       "2": "Une anémie n'est pas démontrée et le fer ne prévient pas l'immunisation.",
@@ -317,21 +317,30 @@
      },
      "sources": [
       {
-       "extrait": "SRC-SOGC-PG-Rh",
+       "extrait": "SRC-RH448-812",
        "role": "principale"
       },
       {
+       "extrait": "SRC-RH448-moins8",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-RH448-12",
+       "role": "complementaire"
+      },
+      {
        "extrait": "SRC-T1-Rh",
-       "role": "principale"
+       "role": "complementaire"
       }
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
-     }
+     },
+     "nuance_qc": "Certains protocoles locaux, comme l'algorithme du CIUSSS de l'Ouest-de-l'Île-de-Montréal, donnent encore 300 mcg au premier trimestre."
     },
     {
      "id": "Q-086-008",
@@ -623,7 +632,7 @@
      "objectifs": [
       "KE-086-04"
      ],
-     "enonce": "Quels éléments de son histoire augmentent la probabilité d'un cancer de l'endomètre ? Choisissez-en DEUX.",
+     "enonce": "Quels antécédents, s'ils étaient présents, augmenteraient la probabilité d'un cancer de l'endomètre ? Choisissez-en DEUX.",
      "choix": [
       "Un syndrome des ovaires polykystiques",
       "Un diabète",

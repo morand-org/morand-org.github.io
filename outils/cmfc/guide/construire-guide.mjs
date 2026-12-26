@@ -117,7 +117,7 @@ ${x.blocs.map(bloc).join("\n")}
   const av = info[t.rang - 2], ap = info[t.rang], voisin = (x, sens) => x && x.ecrit ? `<a class="gl-${sens}" rel="${sens === "av" ? "prev" : "next"}" href="/cmfc/guide/${x.slug}/"><small>${sens === "av" ? "Sujet précédent" : "Sujet suivant"}</small>${x.rang}. ${h(x.titre)}</a>` : `<span></span>`;
   const obs = elements([...O.values()].filter(o => o.id.slice(3, 6) === id)), ou = l => { const z = s.sections.map((x, k) => [x, k]).filter(([x]) => l.some(o => x.objectifs.includes(o.id))); return z.length ? ` <span class="gl-ob-ou">${z.map(([x, k]) => `<a href="#${x.ancre}">Section ${k + 1}<span class="cache"> : ${en(x.titre)}</span></a>`).join(" ")}</span>` : ""; };
   const lib = (x, c) => [...new Set(x.o.flatMap(o => (o[c] || []).map(y => y.libelle)))].join(", ").replace(/, (.)/g, (_, c1) => ", " + c1.toLowerCase());
-  const exige = `<section class="gl-examen" id="cibles-cmfc" aria-labelledby="t-cibles"><h2 id="t-cibles">Ce que l'examen évalue</h2><p class="gl-examen-aide">${obs.length > 1 ? `Les ${obs.length} objectifs` : "L'objectif"} du CMFC pour ce sujet, avec ${obs.length > 1 ? "leur" : "son"} énoncé officiel.</p><ol>${obs.map(x => `<li><span class="gl-num">${x.n}</span><div class="gl-ob">${enonce(x, ou)}<p class="gl-ob-p">${["phases", "habiletes"].map(c => [c, lib(x, c)]).filter(([, t]) => t).map(([c, t]) => `<span>${{ phases: "Phase", habiletes: "Compétence" }[c]}${t.includes(",") ? "s" : ""} : ${h(t[0].toLowerCase() + t.slice(1))}</span>`).join(" ")}</p></div></li>`).join("")}</ol></section>`;
+  const exige = `<section class="gl-examen" id="cibles-cmfc" aria-labelledby="cibles-cmfc-t"><h2 id="cibles-cmfc-t">Ce que l'examen évalue</h2><p class="gl-examen-aide">${obs.length > 1 ? `Les ${obs.length} objectifs` : "L'objectif"} du CMFC pour ce sujet, avec ${obs.length > 1 ? "leur" : "son"} énoncé officiel.</p><ol>${obs.map(x => `<li><span class="gl-num">${x.n}</span><div class="gl-ob">${enonce(x, ou)}<p class="gl-ob-p">${["phases", "habiletes"].map(c => [c, lib(x, c)]).filter(([, t]) => t).map(([c, t]) => `<span>${{ phases: "Phase", habiletes: "Compétence" }[c]}${t.includes(",") ? "s" : ""} : ${h(t[0].toLowerCase() + t.slice(1))}</span>`).join(" ")}</p></div></li>`).join("")}</ol></section>`;
   const min = minutes(s), pdf = `/cmfc/guide/pdf/${id}-${t.slug}.pdf`, aPdf = fs.existsSync(path.join(RACINE, pdf));
   return TETE(t.titre, `Guide de lecture pour l'examen de médecine familiale : ${t.titre}.`, "", ` data-sujet="${id}"`) + `<main class="ml-page cp-page cm-page gl-page">
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><a href="/cmfc/guide/">Guide de lecture</a><span aria-hidden="true">›</span><span>${h(t.titre)}</span></nav>
@@ -130,13 +130,13 @@ ${x.blocs.map(bloc).join("\n")}
     ${AVIS}
   </div><span class="cm-grav gl-livres" data-grav="livres" aria-hidden="true"></span></header>
   <div class="gl-cadre">
-    <details class="gl-plan" open><summary>Dans ce sujet <span class="gl-plan-n" data-lu-total></span></summary><span class="gl-piste" aria-hidden="true"><i data-lu-piste></i></span><nav aria-label="Sections"><ol><li><a href="#cibles-cmfc">Ce que l'examen évalue</a></li>${s.sections.map(x => `<li><a href="#${x.ancre}" data-plan="${x.ancre}">${en(x.titre)}</a></li>`).join("")}<li><a href="#sources">Sources</a></li></ol></nav></details>
+    <details class="gl-plan" open><summary>Dans ce sujet <span class="gl-plan-n" data-lu-total></span></summary><span class="gl-piste" aria-hidden="true"><i data-lu-piste></i></span><nav aria-label="Sections"><ol><li><a href="#cibles-cmfc">Ce que l'examen évalue</a></li>${s.sections.map(x => `<li><a href="#${x.ancre}" data-plan="${x.ancre}">${en(x.titre)}</a></li>`).join("")}<li><a href="#liste-sources">Sources</a></li></ol></nav></details>
     <article class="gl-texte">
 ${exige}
 ${intro}
 ${corps}
-<aside class="gl-verif" aria-labelledby="t-verif"><h2 id="t-verif">Vérifiez ce que vous avez retenu</h2><p>${(({ cas, ecl }) => `${ecl} questions éclair et ${cas} questions en cas cliniques sur ce sujet. Chaque erreur ramène à la section à relire.`)(nbQ(id))}</p><p class="gl-actions"><a class="lo-bouton" href="/cmfc/#reviser-${id}">S'exercer sur ce sujet</a></p></aside>
-<section class="gl-section gl-sources" id="sources" aria-labelledby="t-sources"><div class="gl-section-tete"><h2 id="t-sources">Sources</h2></div>
+<aside class="gl-verif" aria-labelledby="gl-verif-t"><h2 id="gl-verif-t">Vérifiez ce que vous avez retenu</h2><p>${(({ cas, ecl }) => `${ecl} questions éclair et ${cas} questions en cas cliniques sur ce sujet. Chaque erreur ramène à la section à relire.`)(nbQ(id))}</p><p class="gl-actions"><a class="lo-bouton" href="/cmfc/#reviser-${id}">S'exercer sur ce sujet</a></p></aside>
+<section class="gl-section gl-sources" id="liste-sources" aria-labelledby="liste-sources-t"><div class="gl-section-tete"><h2 id="liste-sources-t">Sources</h2></div>
 <ol>
 ${biblio}
 </ol></section>

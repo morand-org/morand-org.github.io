@@ -35,6 +35,24 @@
    },
    "langue": "français",
    "portee": "Canada ; soins primaires."
+  },
+  {
+   "id": "SRC-DC-CONDUITE-2018",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "Chapter 21: Diabetes and Driving",
+   "organisme": "Diabète Canada",
+   "reference": "Lignes directrices de pratique clinique, 2018",
+   "annee": 2018,
+   "rang": 2,
+   "type": "Ligne directrice",
+   "liens": {
+    "texte_integral": "https://guidelines.diabetes.ca/cpg/chapter21"
+   },
+   "langue": "anglais",
+   "portee": "Canada."
   }
  ],
  "extraits": [
@@ -483,15 +501,6 @@
    ]
   },
   {
-   "id": "i-auto",
-   "source": "SRC-FMPE-INSULINOTHERAPIE-2023",
-   "lieu": "Sécurité au volant, points 31 à 33",
-   "citation": [
-    "La glycémie doit être mesurée avant de prendre le volant et toutes les 4 heures pendant les longs trajets. Elle doit être supérieure à 5 pour pouvoir conduire",
-    "jusqu’à 40 minutes après un épisode"
-   ]
-  },
-  {
    "id": "i-malad",
    "source": "SRC-FMPE-INSULINOTHERAPIE-2023",
    "lieu": "Journées de maladie, point 34",
@@ -770,6 +779,22 @@
    "lieu": "Traitement",
    "citation": [
     "on ne doit envisager ces antidépresseurs avec les patients qu’après l’échec des autres options"
+   ]
+  },
+  {
+   "id": "v-seuil",
+   "source": "SRC-DC-CONDUITE-2018",
+   "lieu": "Recommandations",
+   "citation": [
+    "If the BG level is <4.0 mmol/L, they should not drive until at least 40 minutes after successful treatment of hypoglycemia has increased their BG level to at least 5.0 mmol/L"
+   ]
+  },
+  {
+   "id": "v-mesure",
+   "source": "SRC-DC-CONDUITE-2018",
+   "lieu": "Recommandations",
+   "citation": [
+    "measuring their BG level immediately before and at least every 4 hours while driving"
    ]
   }
  ]
